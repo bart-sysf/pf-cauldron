@@ -1,11 +1,11 @@
-import type { CharacterChoices } from '../engine/character.ts';
+import { pointBuyBudgets, pointBuyCosts, rolledTotal, type AbilityRoll, type PointBuyBudget } from '../engine/ability-generation.ts';
+import { abilities, alignments, characterSteps, type CharacterChoices } from '../engine/character.ts';
 import type { AbilityId } from '../catalog/types.ts';
 
-const SCHEMA_VERSION = 2;
-const abilities: AbilityId[] = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+const SCHEMA_VERSION = 3;
 
 export interface CharacterRecord {
-  schemaVersion: 2;
+  schemaVersion: 3;
   id: string;
   rulesetVersion: string;
   sourceVersions: Record<string, string>;
@@ -40,8 +40,58 @@ function isBaseChoices(value: unknown): value is Record<string, unknown> {
 function stringList(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((entry) => typeof entry === 'string');
 }
-function isChoices(value: unknown): value is CharacterChoices {
+function isPreviousChoices(value: unknown): value is Record<string, unknown> {
   return isBaseChoices(value) && object(value.picks) && Object.values(value.picks).every(stringList);
+}
+function isGeneration(value: unknown): boolean {
+  if (!object(value)) return false;
+  if (value.method === 'manual') return true;
+  if (value.method === 'point-buy') return pointBuyBudgets.includes(value.budget as PointBuyBudget);
+  if (value.method !== 'roll' || !Array.isArray(value.rolls) || value.rolls.length !== 6 || !object(value.assignments)) return false;
+  const ids = new Set<string>();
+  for (const roll of value.rolls) {
+    if (!object(roll) || typeof roll.id !== 'string' || !roll.id || ids.has(roll.id)
+      || !Array.isArray(roll.dice) || roll.dice.length !== 4
+      || !roll.dice.every((die) => Number.isInteger(die) && die >= 1 && die <= 6)
+      || roll.total !== rolledTotal(roll.dice as AbilityRoll['dice'])) return false;
+    ids.add(roll.id);
+  }
+  const used = new Set<string>();
+  for (const id of abilities) {
+    const assignment = value.assignments[id];
+    if (assignment === null) continue;
+    if (typeof assignment !== 'string' || !ids.has(assignment) || used.has(assignment)) return false;
+    used.add(assignment);
+  }
+  return true;
+}
+function isChoices(value: unknown): value is CharacterChoices {
+  if (!isPreviousChoices(value) || !alignments.some((alignment) => alignment === value.alignment)
+    || !['hair', 'height', 'age', 'eyes', 'weight'].every((key) => typeof value[key] === 'string')
+    || (value.creationStep !== null && !characterSteps.includes(value.creationStep as typeof characterSteps[number]))
+    || !isGeneration(value.generation)) return false;
+  const choices = value as unknown as CharacterChoices;
+  if (choices.generation.method === 'roll') {
+    const generation = choices.generation;
+    return abilities.every((id) => choices.baseScores[id]
+      === (generation.rolls.find((roll) => roll.id === generation.assignments[id])?.total ?? null));
+  }
+  if (choices.generation.method === 'point-buy') {
+    return abilities.every((id) => {
+      const score = choices.baseScores[id];
+      return score !== null && Object.hasOwn(pointBuyCosts, score);
+    });
+  }
+  return true;
+}
+function normalizePrevious(choices: Record<string, unknown>): CharacterChoices {
+  return {
+    ...choices, alignment: '', hair: '', height: '', age: '', eyes: '', weight: '',
+    generation: { method: 'manual' }, creationStep: null,
+  } as unknown as CharacterChoices;
+}
+function isPreviousRecord(value: unknown): value is RecordIdentity & { choices: Record<string, unknown> } {
+  return isIdentity(value) && value.schemaVersion === 2 && isPreviousChoices(value.choices);
 }
 interface RecordIdentity {
   schemaVersion: number;
@@ -86,7 +136,7 @@ function migrate(value: RecordIdentity & { choices: Record<string, unknown> }, s
   }
   return {
     schemaVersion: SCHEMA_VERSION, id: value.id, rulesetVersion: 'pf1e:level-1:2', sourceVersions: { ...sourceVersions },
-    choices: { name, raceId, classId, baseScores, skillRanks, picks } as CharacterChoices,
+    choices: normalizePrevious({ name, raceId, classId, baseScores, skillRanks, picks }),
   };
 }
 function message(error: unknown): string {
@@ -136,6 +186,10 @@ export function createCharacterStorage(options: StorageOptions) {
         observed = structuredClone(value);
         return state = { status: 'restored', record: migrate(value, sourceVersions) };
       }
+      if (isPreviousRecord(value) && value.rulesetVersion === options.rulesetVersion && sameSources(sourceVersions, value.sourceVersions)) {
+        observed = structuredClone(value);
+        return state = {status:'restored',record:{...value,schemaVersion:3,choices:normalizePrevious(value.choices)}};
+      }
       if (!isRecord(value)) {
         return state = { status: 'recovery', reason: 'The saved character uses an unsupported format or is unreadable. It has been preserved. Start over only when you are ready to replace it.' };
       }
@@ -179,7 +233,7 @@ export function createCharacterStorage(options: StorageOptions) {
             if (!replace) {
               const saved: unknown = current.result;
               const sameCharacter = observed === undefined ? saved === undefined
-                : (isRecord(saved) || isLegacyRecord(saved)) && saved.id === observed.id
+                : (isRecord(saved) || isLegacyRecord(saved) || isPreviousRecord(saved)) && saved.id === observed.id
                   && saved.schemaVersion === observed.schemaVersion
                   && saved.rulesetVersion === observed.rulesetVersion
                   && sameSources(saved.sourceVersions, observed.sourceVersions);

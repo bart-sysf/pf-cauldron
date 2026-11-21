@@ -113,9 +113,8 @@ defineExpose({ focusField });
 </script>
 
 <template>
-  <section class="form-section choices-section" aria-labelledby="choices-heading">
-    <h2 id="choices-heading">Character choices</h2>
-    <nav class="choice-index" aria-label="Choice categories">
+  <section class="form-section choices-section" aria-label="Character choices">
+    <nav v-if="workspaces.length > 1" class="choice-index" aria-label="Choice categories">
       <button v-for="entry in workspaces" :key="entry.id" type="button" class="choice-category"
         :aria-current="group?.id === entry.id ? 'true' : undefined" aria-controls="choice-panel"
         :aria-label="`${entry.name}, ${entry.used} of ${entry.allowed} used`"
@@ -125,7 +124,7 @@ defineExpose({ focusField });
     </nav>
     <div v-if="group" id="choice-panel" class="choice-panel" :aria-label="group.name">
       <header class="choice-panel-heading">
-        <h3>{{ group.name }}</h3>
+        <h2>{{ group.name }}</h2>
         <p class="budget-line"><strong>{{ group.used }} / {{ group.allowed }}</strong> choices used</p>
       </header>
       <p v-if="group.reason" id="choice-group-reason" class="section-note">{{ group.reason }}</p>
@@ -149,7 +148,7 @@ defineExpose({ focusField });
         <p v-if="slot.rule" class="section-note">{{ slot.rule }}</p>
         <p v-if="slot.reason && slot.reason !== group.reason" id="choice-slot-reason" class="section-note">{{ slot.reason }}</p>
       </template>
-      <div class="choice-layout" :class="{ 'choice-list-workspace': listLayout }">
+      <div v-if="slot" class="choice-layout" :class="{ 'choice-list-workspace': listLayout }">
         <div class="choice-available">
           <div class="choice-filters">
             <div v-if="listLayout" class="choice-list-heading">

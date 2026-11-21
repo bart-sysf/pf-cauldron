@@ -11,6 +11,7 @@ defineEmits<{ edit: [field: string] }>();
 
 const fieldNames: Record<string, string> = {
   name: 'Character name', race: 'Race', class: 'Class', skills: 'Skills',
+  'ability-method': 'Ability generation',
 };
 
 const actions = computed(() => {

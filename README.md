@@ -1,6 +1,6 @@
 # FeatForge
 
-FeatForge is a local character builder for Pathfinder First Edition. The Core starter catalog covers an unequipped level 1 Human or Dwarf Fighter or Rogue, including manually entered ability scores, skill ranks, feats, languages, and a favored class benefit.
+FeatForge is a local character builder for Pathfinder First Edition. The Core starter catalog covers an unequipped level 1 Human or Dwarf Fighter or Rogue, including point-buy, rolled or manually entered ability scores, skill ranks, feats, languages, and a favored class benefit.
 
 ## Develop locally
 
@@ -23,6 +23,24 @@ pnpm run preview
 Open [the built preview](http://localhost:4321) after stopping the development server. Use `pnpm exec astro preview stop` to stop the preview. FeatForge runs as a static site and requires no remote API.
 
 The browser stores one character, complete or incomplete, in IndexedDB. Use the same browser, host and port to resume. For example, `localhost:4321` and `127.0.0.1:4321` store separate characters. Clearing this site's browser data removes the save.
+
+## Create and resume a character
+
+New characters start with Character information, followed by Ability scores, Class and favored benefit, Skills, Languages, and Feats and other choices. Every step allows incomplete inputs and offers a return to the dashboard. Name, race and class are required for completion. Alignment and appearance details are optional and do not change statistics. Physical descriptions accept plain text and units.
+
+The dashboard shows the whole character, derived unequipped statistics and remaining actions. Each editable heading opens its standalone editor, including sections that are still empty. Correction actions open the relevant control for a missing choice or retained conflict. Skills disclose their ranks and totals. Automatic grants and selected choices retain their granting owner and source. Changes to race, class or abilities keep invalid selections visible until cleared.
+
+Restoring at the root opens the dashboard. **Resume creation** returns an unfinished character to its saved wizard step. After the final step, it returns to the earliest unresolved section. Standalone edits preserve the wizard checkpoint. Section URLs such as `/#/edit/skills` and `/#/create/abilities` support reload and browser Back/Forward. Keep the same origin to retain access to the browser save.
+
+### Generate ability scores
+
+- **Point buy** starts six base scores at 10 with a Standard Fantasy budget of 15. Low (10), High (20) and Epic (25) presets are available. Purchases use the Core cumulative costs for scores 7–18, and lowering scores refunds points. The budget must be spent exactly for completion. Changing a preset keeps allocations and can expose an overage.
+- **Roll** generates six independent 4d6 results, dropping the lowest die from each. Assign each result once, including separately identified equal totals. Assignments and actual dice survive saving and reloading. Only an intentional roll or reroll creates new dice.
+- **Manual** accepts six whole-number base scores from 3–18, with blank entries allowed while incomplete. It has no point budget.
+
+Method changes that replace entered values can be cancelled. Racial adjustments apply after base generation, including selectable adjustments on the ability page. The dashboard shows base, racial adjustment, final score and modifier separately.
+
+Existing supported saves reopen as manual characters, with optional identity details blank. Saving intentionally upgrades their format; older application versions may show unsupported-format recovery for upgraded saves. Keep those records intact when rolling back the application and use a compatible reader to recover them. Save/retry status and confirmed replacement remain available throughout the flow.
 
 ## Extend the catalog
 
@@ -51,3 +69,5 @@ A `choice-groups` entry sets the category name and its order. A `choice-grants` 
 A `choice-options` entry can join an existing group or target one grant using `grantId`. Requirements can name a `race` or `class`, require `any-class`, or check a `minimum-ability` against the final ability score. Options can modify a statistic or add skill ranks. An ability adjustment pool takes one pick and accepts explicit ability adjustments with identity-based requirements. This lets adjustments count toward later qualifications.
 
 The test-only Training source adds [Stone hall practice and Drill routine](tests/fixtures/catalog/extension/grants.yaml) for Dwarves and Fighters. Its [options](tests/fixtures/catalog/extension/options.yaml) also add Extra Training to Core's favored class benefit category. A grant points to the race or class that provides the allowance. The manifest identifies the source book for each option.
+
+Choice workspaces route by stable standard group IDs and typed grant pools. Ability adjustments appear in Ability scores, the favored benefit in Class, and language grants in Languages. Feats and other choices holds the remaining grants. Unknown or inactive saved slots remain reachable for correction.

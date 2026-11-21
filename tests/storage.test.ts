@@ -1,9 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
+import { coreCatalog } from '../src/catalog/core';
+import type { AbilityRoll } from '../src/engine/ability-generation';
+import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 import { createCharacterStorage } from '../src/storage/character-storage';
-import type { CharacterChoices } from '../src/engine/character';
 
 const draft = (): CharacterChoices => ({
+  ...createCharacter(), generation: { method: 'manual' }, creationStep: null,
   name: 'Draft', raceId: '', classId: '',
   baseScores: { str: 14, dex: null, con: 12, int: 14, wis: 10, cha: 8 },
   skillRanks: {}, picks: {},
@@ -67,8 +70,10 @@ describe('local character storage', () => {
     expect(put).not.toHaveBeenCalled();
     if (loaded.status !== 'restored') throw new Error('Expected migrated record');
     expect(loaded.record).toEqual({
-      schemaVersion: 2, id: original.id, ...versions,
+      schemaVersion: 3, id: original.id, ...versions,
       choices: {
+        alignment: '', hair: '', height: '', age: '', eyes: '', weight: '',
+        generation: { method: 'manual' }, creationStep: null,
         name: original.choices.name, raceId: 'human', classId: 'fighter',
         baseScores: original.choices.baseScores, skillRanks: original.choices.skillRanks,
         picks: {
@@ -146,7 +151,7 @@ describe('local character storage', () => {
     if (loaded.status !== 'restored') throw new Error('Expected migrated record');
     expect(await readRaw(indexedDB)).toEqual(original);
     expect((await store.save(loaded.record.choices)).ok).toBe(true);
-    expect(await readRaw(indexedDB)).toMatchObject({ schemaVersion: 2, id: original.id, sourceVersions });
+    expect(await readRaw(indexedDB)).toMatchObject({ schemaVersion: 3, id: original.id, sourceVersions });
   });
 
   it('does not migrate v1 data into an unrelated target ruleset or source set', async () => {
@@ -192,7 +197,7 @@ describe('local character storage', () => {
     expect(loaded.status).toBe('restored');
     if (loaded.status !== 'restored' || !saved.ok) throw new Error('Expected record');
     expect(loaded.record).toEqual(saved.record);
-    expect(loaded.record).toMatchObject({ schemaVersion: 2, ...versions, choices: draft() });
+    expect(loaded.record).toMatchObject({ schemaVersion: 3, ...versions, choices: draft() });
   });
 
   it('serializes autosaves and snapshots inputs at call time', async () => {
@@ -328,5 +333,107 @@ describe('local character storage', () => {
     const choices = { ...draft(), skillRanks: { climb: -1 } };
     expect((await store.save(choices)).ok).toBe(false);
     expect(await make().load()).toEqual({ status: 'empty' });
+  });
+});
+
+
+function rollingDraft(): CharacterChoices {
+  return {
+    ...draft(), hair: 'Black', height: '173 cm', alignment: 'Neutral', creationStep: 'languages',
+    baseScores: { str: 14, dex: null, con: null, int: null, wis: null, cha: null },
+    generation: {
+      method: 'roll',
+      rolls: Array.from({ length: 6 }, (_, index): AbilityRoll => ({ id: `r${index}`, dice: [1, 6, 6, 2], total: 14 })),
+      assignments: { str: 'r0', dex: null, con: null, int: null, wis: null, cha: null },
+    },
+  };
+}
+
+describe('schema 3 compatibility', () => {
+  it.each([1, 2])('keeps a complete manual character complete after migrating schema %s', async (schemaVersion) => {
+    const { make, indexedDB } = setup();
+    const original = legacyRecord();
+    Object.assign(original.choices, { skillRanks: { climb: 1, ride: 1, survival: 1, swim: 1, perception: 1 } });
+    original.choices.feats = { 'level-one': 'toughness', 'human-bonus': 'iron-will', 'fighter-bonus': 'improved-initiative' };
+    original.choices.bonusLanguages = ['dwarven', 'orc'];
+    const wire = schemaVersion === 1 ? original : {
+      schemaVersion: 2, id: original.id, ...versions,
+      choices: {
+        name: original.choices.name, raceId: 'human', classId: 'fighter',
+        baseScores: original.choices.baseScores, skillRanks: original.choices.skillRanks,
+        picks: {
+          'human-adjustment': ['racial-str'], 'favored-benefit': ['favored-hp'], 'bonus-languages': ['dwarven', 'orc'],
+          'level-one': ['toughness'], 'human-bonus': ['iron-will'], 'fighter-bonus': ['improved-initiative'],
+        },
+      },
+    };
+    await seed(indexedDB, wire);
+    const loaded = await make().load();
+    if (loaded.status !== 'restored') throw new Error('Expected migrated character');
+    expect(loaded.record.choices.generation).toEqual({ method: 'manual' });
+    expect(evaluateCharacter(coreCatalog, loaded.record.choices).issues).toEqual([]);
+    expect(await readRaw(indexedDB)).toEqual(wire);
+  });
+
+  it('captures nested roll assignments and checkpoint before queued writes run', async () => {
+    const { make } = setup();
+    const store = make();
+    const choices = rollingDraft();
+    const snapshot = structuredClone(choices);
+    const saved = store.save(choices);
+    if (choices.generation.method !== 'roll') throw new Error('Expected rolled draft');
+    choices.creationStep = 'class';
+    choices.generation.assignments.str = 'r1';
+    choices.generation.rolls[0].dice[0] = 2;
+    expect((await saved).ok).toBe(true);
+    const loaded = await make().load();
+    expect(loaded.status === 'restored' && loaded.record.choices).toEqual(snapshot);
+  });
+
+  it.each([null, 13])('restores v2 manual values without touching the observed record (%s)', async (dex) => {
+    const { make, indexedDB } = setup();
+    const original = {
+      schemaVersion: 2, id: 'v2-hero', ...versions,
+      choices: {
+        name: 'Prior hero', raceId: 'human', classId: 'fighter', baseScores: { ...draft().baseScores, dex },
+        picks: { 'unknown-slot': ['unknown-pick'] }, skillRanks: { 'unknown-skill': 1 },
+      },
+    };
+    await seed(indexedDB, original);
+    const first = make();
+    const stale = make();
+    const loaded = await first.load();
+    await stale.load();
+    if (loaded.status !== 'restored') throw new Error('Expected v2 migration');
+    expect(loaded.record.choices).toMatchObject({
+      ...original.choices, generation: { method: 'manual' }, creationStep: null, alignment: '', hair: '',
+    });
+    expect(await readRaw(indexedDB)).toEqual(original);
+    expect((await first.save(loaded.record.choices)).ok).toBe(true);
+    expect(await readRaw(indexedDB)).toMatchObject({ schemaVersion: 3, id: 'v2-hero' });
+    expect(await stale.save(loaded.record.choices)).toMatchObject({ ok: false, message: expect.stringContaining('Another tab') });
+  });
+
+  it('round trips partially assigned rolls, identity, and checkpoint without randomness', async () => {
+    const { make } = setup();
+    const choices = rollingDraft();
+    expect((await make().save(choices)).ok).toBe(true);
+    const loaded = await make().load();
+    expect(loaded.status === 'restored' && loaded.record.choices).toEqual(choices);
+  });
+
+  it.each([
+    { generation: { method: 'point-buy', budget: 17 } },
+    { generation: { method: 'point-buy', budget: 15 } },
+    { generation: { method: 'roll', rolls: [], assignments: {} } },
+    { creationStep: 'unknown' },
+    { alignment: 'True Neutral' },
+    { hair: 42 },
+  ])('preserves malformed new fields for recovery', async (override) => {
+    const { make, indexedDB } = setup();
+    const record = { schemaVersion: 3, id: 'broken', ...versions, choices: { ...draft(), ...override } };
+    await seed(indexedDB, record);
+    expect((await make().load()).status).toBe('recovery');
+    expect(await readRaw(indexedDB)).toEqual(record);
   });
 });

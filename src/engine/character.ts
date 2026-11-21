@@ -1,15 +1,30 @@
 import { abilityNames, type AbilityId, type Catalog, type StatId } from '../catalog/types';
 import { changePicks, makeChoiceEvaluator, type CharacterIssue, type ChoiceCommand } from './choices';
+import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from './ability-generation';
 
 export { abilityNames };
+export const alignments = [
+  '', 'Lawful Good', 'Neutral Good', 'Chaotic Good', 'Lawful Neutral', 'Neutral', 'Chaotic Neutral',
+  'Lawful Evil', 'Neutral Evil', 'Chaotic Evil',
+] as const;
+export const characterSteps = ['information', 'abilities', 'class', 'skills', 'languages', 'feats'] as const;
+export type CharacterStep = typeof characterSteps[number];
 export type { EvaluatedChoiceGroup } from './choices';
 
-export const abilities = Object.keys(abilityNames) as AbilityId[];
+export const abilities = abilityIds;
 export const level = 1;
 export const rulesetVersion = 'pf1e:level-1:2';
 
 export interface CharacterChoices {
   name: string;
+  alignment: string;
+  hair: string;
+  height: string;
+  age: string;
+  eyes: string;
+  weight: string;
+  generation: AbilityGeneration;
+  creationStep: CharacterStep | null;
   raceId: string;
   classId: string;
   baseScores: Record<AbilityId, number | null>;
@@ -20,9 +35,17 @@ export interface CharacterChoices {
 export function createCharacter(): CharacterChoices {
   return {
     name: '',
+    alignment: '',
+    hair: '',
+    height: '',
+    age: '',
+    eyes: '',
+    weight: '',
+    generation: { method: 'point-buy', budget: 15 },
+    creationStep: 'information',
     raceId: '',
     classId: '',
-    baseScores: { str: null, dex: null, con: null, int: null, wis: null, cha: null },
+    baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
     skillRanks: {},
     picks: {},
   };
@@ -36,7 +59,8 @@ interface AbilityResult {
 }
 
 export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
-  const issues: CharacterIssue[] = [];
+  const generation = evaluateAbilityGeneration(choices);
+  const issues: CharacterIssue[] = [...generation.issues];
   function issue(field: string, message: string) {
     issues.push({ field, message });
   }
@@ -56,9 +80,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   for (const ability of abilities) {
     const base = choices.baseScores[ability];
     const adjustment = adjustments.reduce((sum, effect) => effect.ability === ability ? sum + effect.value : sum, 0);
-    const valid = base !== null && Number.isInteger(base) && base >= 3 && base <= 18;
-    if (!valid) issue(`ability:${ability}`, 'Enter a whole number from 3 to 18.');
-    const score = valid ? base + adjustment : null;
+    const score = base !== null && generation.validAbilities.has(ability) ? base + adjustment : null;
     scores[ability] = { base, adjustment, score, modifier: score === null ? null : Math.floor((score - 10) / 2) };
   }
 
@@ -116,6 +138,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   issues.push(...evaluated.issues);
   return {
     complete: issues.length === 0,
+    generation,
     issues,
     race,
     characterClass,

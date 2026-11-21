@@ -1,6 +1,6 @@
 import {
   abilityNames, standardGroups, type AbilityId, type Catalog, type CharacterClass, type ChoiceEffect,
-  type ChoiceGrant, type GrantOwner, type Prerequisite, type Race, type StatId,
+  type ChoiceGrant, type ChoicePool, type GrantOwner, type Prerequisite, type Race, type StatId,
 } from '../catalog/types';
 
 export interface EvaluatedChoiceOption {
@@ -34,6 +34,7 @@ export interface GrantedChoice {
 export interface EvaluatedChoiceSlot {
   id: string;
   name: string;
+  poolKind: ChoicePool['kind'] | 'unavailable';
   owner?: string;
   source: string;
   used: number;
@@ -235,7 +236,7 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
     ? grant.pool.category === 'combat' ? 'Combat feats only.' : 'General and combat feats are allowed.'
     : undefined;
   const slot: EvaluatedChoiceSlot = {
-    id, name, owner, source: grant.source, field, used: picks.length, allowed: allowance,
+    id, name, owner, poolKind: grant.pool.kind, source: grant.source, field, used: picks.length, allowed: allowance,
     replaceable, rule, reason: definition.reason ?? overageReason ?? fullReason, selected,
     options: candidates.map(({ id, name, source, detail, automatic, blocked }) => ({
       id, name, source, detail, automatic,
@@ -258,7 +259,7 @@ function unavailableSlot(catalog: Catalog, id: string, picks: string[]) {
     };
   });
   const slot: EvaluatedChoiceSlot = {
-    id, name: `Unavailable slot (${id})`, source: 'Saved character', field, used: picks.length,
+    id, name: `Unavailable slot (${id})`, poolKind: 'unavailable', source: 'Saved character', field, used: picks.length,
     allowed: 0, replaceable: false, reason, selected, options: [],
   };
   return {

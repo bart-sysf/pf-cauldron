@@ -65,7 +65,7 @@ components:
 
 ## Overview
 
-The builder is a working character sheet. The editor groups familiar controls around choices. The sheet puts the results close at hand while leaving full review one action away.
+The dashboard is the working character sheet and the landing view for saved characters. Addressable section editors share one draft, and a skippable wizard guides first-time creation. The sheet connects derived results and unresolved actions to the controls that determine them.
 
 ## Colors
 
@@ -77,7 +77,9 @@ Bitter identifies the app and sheet headings. The system sans-serif carries cont
 
 ## Layout
 
-The desktop editor pairs one continuous form with a sticky dashboard containing actions and statistics. At 52rem the gaps narrow. At 42rem the Actions widget sits above the full-width form and Review character opens the statistics in a single-column view.
+The dashboard presents identity, actions, unequipped statistics, ability breakdowns, race and class features, skills, languages, feats and extension choices. Real heading links open each editor even when a section is empty. Longer skill totals disclose on demand. Identity and statistic grids reduce their columns on narrow screens. Dashboard and editor navigation remain available without a desktop sidebar.
+
+The wizard displays the current step with Back, Next and Dashboard navigation. A standalone editor offers a direct return to the overview. Resume creation appears for unfinished characters and opens the saved checkpoint or earliest unresolved step after the sequence is traversed. Navigation focuses the editor heading or targeted correction control.
 
 ## Elevation & Depth
 
@@ -89,10 +91,10 @@ Use the smaller radii for native controls and buttons. Reserve the sheet radius 
 
 ## Components
 
-Primary buttons move between editing and review. Secondary buttons support saving retries and cancellation. Native selects choose identity and the target grant. A compact category index opens the relevant choice workspace. Eligible results appear first, with Show all and name search scoped to the workspace. Automatic grants use separate text. The dashboard lists pending actions and retained conflicts with links to the controls that resolve them.
+Primary actions advance creation or resume its checkpoint. Native links navigate between the dashboard and section editors. Secondary buttons support saving retries and cancellation. Native selects choose race, class, alignment and the target grant. Optional appearance fields accept plain text. Ability controls identify the generation method and distinguish base, adjustment, final and modifier values. Point buy shows spent and remaining points. Roll and manual methods show assigned counts. Replacing scores through method changes or rerolls requires an explicit decision with cancellation. A compact category index opens the relevant choice workspace. Eligible results appear first, with Show all and name search scoped to the workspace. Automatic grants use separate text. The dashboard lists pending actions and retained conflicts with links to the controls that resolve them.
 
 ## Choice lists
 
 Feats combines the level, racial and class slots. Feats and other repeatable choices offer separate available and selected lists with an inspector. Above 61rem the inspector and selected list sit beside the available list. On narrower screens they stack and the selected list has a jump button. Click a row to inspect its rules and source. Double-click or use Select to choose an eligible option. A selected row opens the same inspector and has a Clear action. Single choices keep their continuous panel.
 
-One target list is mounted at a time, with twenty results initially and a next-results action. Celadon marks the active category, inspected option and effective selections. Rust marks retained conflicts. The inspector separates granting owner from source book. Dashboard and review correction links focus a selected choice’s Clear button or the relevant input. Filtering and inspection never save the character.
+One target list is mounted at a time, with twenty results initially and a next-results action. Celadon marks the active category, inspected option and effective selections. Rust marks retained conflicts. The inspector separates granting owner from source book. Dashboard correction links focus a selected choice’s Clear button or the relevant input. Filtering and inspection never save the character.

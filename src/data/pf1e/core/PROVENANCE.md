@@ -17,6 +17,8 @@ legacy official Reference Document, hosted by Archives of Nethys:
 - Skill abilities and trained-only flags: https://legacy.aonprd.com/coreRulebook/skillDescriptions.html
 - Feat categories, prerequisites and effects: https://legacy.aonprd.com/coreRulebook/feats.html
 - General character creation rules: https://legacy.aonprd.com/coreRulebook/gettingStarted.html
+- Ability generation, purchase costs and modifiers: https://legacy.aonprd.com/coreRulebook/gettingStarted.html#generating-ability-scores
+- The nine alignments: https://legacy.aonprd.com/coreRulebook/additionalRules.html#alignment
 - Source Open Content declaration and exact OGL text: https://legacy.aonprd.com/openGameLicense.html
 
 `OGL-1.0a.txt` preserves the official page's license text and complete Section 15
@@ -36,3 +38,15 @@ Toughness is modeled at level 1 only. No equipment effects are calculated.
 The separate `tests/fixtures/catalog/extension.yaml` is synthetic test content,
 not an additional published feat. It demonstrates supported operations without
 claiming a new source rule.
+
+Ability generation uses the Core purchase costs for base scores 7–18:
+−4, −2, −1, 0, 1, 2, 3, 5, 7, 10, 13 and 17 respectively. Fantasy budgets
+are Low 10, Standard 15, High 20 and Epic 25. The rolled method uses six
+independent sets of four six-sided dice, dropping each set's lowest die. Manual
+entry accepts whole-number base scores 3–18. Racial adjustments apply after
+generation. Ability modifiers use floor((final score − 10) / 2). Exact-budget
+completion, saved assignments and cancellation are application behavior.
+
+Alignment combines lawful/neutral/chaotic with good/neutral/evil, using “Neutral”
+for the center. Alignment and entered appearance details are descriptive only in
+this starter and have no effects on derived statistics.

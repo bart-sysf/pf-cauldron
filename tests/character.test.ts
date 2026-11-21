@@ -5,6 +5,7 @@ import { applyChoice, createCharacter, evaluateCharacter, type CharacterChoices 
 function humanFighter(): CharacterChoices {
   return {
     ...createCharacter(),
+    generation: { method: 'manual' as const },
     name: 'Aster Vale',
     raceId: 'human',
     classId: 'fighter',
@@ -49,6 +50,7 @@ describe('level 1 rules', () => {
   it('evaluates a Dwarf Rogue with the correct base rules and eligibility', () => {
     const choices = {
       ...createCharacter(),
+      generation: { method: 'manual' as const },
       name: 'Nori',
       raceId: 'dwarf',
       classId: 'rogue',
@@ -93,6 +95,7 @@ describe('level 1 rules', () => {
     const humanRogue = raceId === 'human' && classId === 'rogue';
     const result = evaluateCharacter(coreCatalog, {
       ...createCharacter(),
+      generation: { method: 'manual' as const },
       raceId,
       classId,
       picks: {

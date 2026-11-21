@@ -16,6 +16,7 @@ const versions = Object.fromEntries(catalog.manifests.map(({ id, version }) => [
 function dwarfFighter(): CharacterChoices {
   return {
     ...createCharacter(),
+    generation: { method: 'manual' as const },
     name: 'Lena',
     raceId: 'dwarf',
     classId: 'fighter',
