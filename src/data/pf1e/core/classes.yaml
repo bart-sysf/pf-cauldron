@@ -1,0 +1,30 @@
+kind: classes
+entries:
+  - id: fighter
+    name: Fighter
+    hitDie: 10
+    skillRanks: 2
+    bab: 1
+    fort: 2
+    ref: 0
+    will: 0
+    classSkills: [climb, handle-animal, intimidate, ride, survival, swim]
+    effects:
+      - { kind: extra-feat, id: fighter-bonus, category: combat, count: 1 }
+    features: [Bonus combat feat, Weapon and armor proficiency]
+    situational: ['Proficient with simple and martial weapons, all armor, and shields including tower shields.']
+  - id: rogue
+    name: Rogue
+    hitDie: 8
+    skillRanks: 8
+    bab: 0
+    fort: 0
+    ref: 2
+    will: 0
+    classSkills: [acrobatics, bluff, climb, diplomacy, disguise, escape-artist, intimidate, perception, sense-motive, stealth, swim, use-magic-device]
+    effects: []
+    features: [Sneak attack, Trapfinding, Weapon and armor proficiency]
+    situational:
+      - 'Sneak attack adds 1d6 against a flanked target or one denied its Dexterity bonus to AC. Ranged attacks must be within 30 feet.'
+      - 'Trapfinding adds +1 Perception to locate traps and +1 Disable Device at level 1. Magical traps can be disarmed.'
+      - 'Proficient with simple weapons, hand crossbow, rapier, sap, shortbow, short sword, and light armor.'

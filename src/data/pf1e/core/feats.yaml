@@ -1,0 +1,23 @@
+kind: feats
+entries:
+  - id: dodge
+    name: Dodge
+    note: 'The +1 dodge bonus to AC is lost whenever you are denied your Dexterity bonus to AC.'
+    category: combat
+    prerequisites: [{ kind: minimum-ability, ability: dex, value: 13 }]
+    effects: [{ kind: stat-modifier, stat: ac, value: 1 }]
+  - id: improved-initiative
+    name: Improved Initiative
+    category: combat
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: initiative, value: 4 }]
+  - id: toughness
+    name: Toughness
+    category: general
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: hp, value: 3 }]
+  - id: iron-will
+    name: Iron Will
+    category: general
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: will, value: 2 }]

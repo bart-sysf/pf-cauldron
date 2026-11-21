@@ -1,0 +1,31 @@
+kind: races
+entries:
+  - id: human
+    name: Human
+    effects:
+      - { kind: ability-adjustment, ability: chosen, value: 2 }
+      - { kind: extra-feat, id: human-bonus, category: general, count: 1 }
+      - { kind: skill-ranks, value: 1 }
+    features: [Bonus feat, Skilled]
+    situational: []
+    languages: [common]
+    bonusLanguages: [dwarven, giant, gnome, goblin, orc, terran, undercommon]
+  - id: dwarf
+    name: Dwarf
+    effects:
+      - { kind: ability-adjustment, ability: con, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: -2 }
+    features: [Slow and steady, Darkvision, Defensive training, Greed, Hatred, Hardy, Stability, Stonecunning, Weapon familiarity]
+    situational:
+      - 'Speed 20 feet. Armor and encumbrance do not reduce this speed.'
+      - 'Darkvision reaches 60 feet.'
+      - '+4 dodge AC against giants.'
+      - '+2 Appraise for nonmagical goods containing precious metals or gemstones.'
+      - '+1 attack against orcs and goblinoids.'
+      - '+2 saves against poison, spells, and spell-like abilities.'
+      - '+4 CMD against bull rush or trip while standing on the ground.'
+      - '+2 Perception to notice unusual stonework. Automatic check within 10 feet.'
+      - 'Weapon familiarity grants battleaxe, heavy pick, and warhammer proficiency. Dwarven weapons count as martial.'
+    languages: [common, dwarven]
+    bonusLanguages: [giant, gnome, goblin, orc, terran, undercommon]

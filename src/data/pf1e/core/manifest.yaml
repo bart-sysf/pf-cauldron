@@ -1,0 +1,7 @@
+kind: manifest
+id: core
+name: Core starter catalog
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://legacy.aonprd.com/coreRulebook/gettingStarted.html
