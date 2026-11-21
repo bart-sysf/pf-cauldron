@@ -1,11 +1,11 @@
 import type { CharacterChoices } from '../engine/character.ts';
 import type { AbilityId } from '../catalog/types.ts';
 
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 const abilities: AbilityId[] = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 
 export interface CharacterRecord {
-  schemaVersion: 1;
+  schemaVersion: 2;
   id: string;
   rulesetVersion: string;
   sourceVersions: Record<string, string>;
@@ -30,20 +30,64 @@ function object(value: unknown): value is Record<string, unknown> {
 function stringMap(value: unknown): value is Record<string, string> {
   return object(value) && Object.values(value).every((entry) => typeof entry === 'string');
 }
-function isChoices(value: unknown): value is CharacterChoices {
-  if (!object(value) || !object(value.baseScores) || !object(value.skillRanks)) return false;
-  return typeof value.name === 'string' && typeof value.raceId === 'string' && typeof value.classId === 'string'
-    && abilities.every((id) => value.baseScores && object(value.baseScores)
+function isBaseChoices(value: unknown): value is Record<string, unknown> {
+  return object(value) && object(value.baseScores) && object(value.skillRanks)
+    && typeof value.name === 'string' && typeof value.raceId === 'string' && typeof value.classId === 'string'
+    && abilities.every((id) => object(value.baseScores)
       && (value.baseScores[id] === null || Number.isFinite(value.baseScores[id])))
-    && (value.racialAbility === '' || abilities.includes(value.racialAbility as AbilityId))
-    && ['', 'hp', 'skill'].includes(value.favoredBonus as string)
-    && Object.values(value.skillRanks).every((rank) => Number.isSafeInteger(rank) && (rank as number) >= 0)
-    && stringMap(value.feats) && Array.isArray(value.bonusLanguages)
-    && value.bonusLanguages.every((language) => typeof language === 'string');
+    && Object.values(value.skillRanks).every((rank) => Number.isSafeInteger(rank) && (rank as number) >= 0);
+}
+function stringList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((entry) => typeof entry === 'string');
+}
+function isChoices(value: unknown): value is CharacterChoices {
+  return isBaseChoices(value) && object(value.picks) && Object.values(value.picks).every(stringList);
+}
+interface RecordIdentity {
+  schemaVersion: number;
+  id: string;
+  rulesetVersion: string;
+  sourceVersions: Record<string, string>;
+}
+function isIdentity(value: unknown): value is RecordIdentity & Record<string, unknown> {
+  return object(value) && typeof value.id === 'string' && value.id.length > 0
+    && typeof value.rulesetVersion === 'string' && stringMap(value.sourceVersions);
 }
 function isRecord(value: unknown): value is CharacterRecord {
-  return object(value) && value.schemaVersion === SCHEMA_VERSION && typeof value.id === 'string' && value.id.length > 0
-    && typeof value.rulesetVersion === 'string' && stringMap(value.sourceVersions) && isChoices(value.choices);
+  return isIdentity(value) && value.schemaVersion === SCHEMA_VERSION && isChoices(value.choices);
+}
+function sameSources(left: Record<string, string>, right: Record<string, string>): boolean {
+  return Object.keys(left).length === Object.keys(right).length
+    && Object.entries(left).every(([id, version]) => right[id] === version);
+}
+function isLegacyRecord(value: unknown): value is RecordIdentity & { choices: Record<string, unknown> } {
+  return isIdentity(value) && value.schemaVersion === 1
+    && value.rulesetVersion === 'pf1e:level-1:1' && sameSources(value.sourceVersions, { core: '1.0.0' })
+    && isBaseChoices(value.choices)
+    && (value.choices.racialAbility === '' || abilities.includes(value.choices.racialAbility as AbilityId))
+    && ['', 'hp', 'skill'].includes(value.choices.favoredBonus as string)
+    && stringMap(value.choices.feats) && stringList(value.choices.bonusLanguages);
+}
+function migrate(value: RecordIdentity & { choices: Record<string, unknown> }, sourceVersions: Record<string, string>): CharacterRecord {
+  const { name, raceId, classId, baseScores, skillRanks, racialAbility, favoredBonus, feats, bonusLanguages } = value.choices;
+  const picks: Record<string, string[]> = {
+    'human-adjustment': racialAbility ? [`racial-${racialAbility}`] : [],
+    'favored-benefit': favoredBonus ? [`favored-${favoredBonus}`] : [],
+    'bonus-languages': bonusLanguages as string[],
+  };
+  for (const [slot, feat] of Object.entries(feats as Record<string, string>)) {
+    let key = slot;
+    // Preserve malformed/inactive legacy keys as visible unknown slots. Never
+    // overwrite a standard pick or another original feat key while escaping.
+    if (Object.hasOwn(picks, key)) {
+      do { key = `legacy-feat:${key}`; } while (Object.hasOwn(feats as object, key) || Object.hasOwn(picks, key));
+    }
+    Object.defineProperty(picks, key, { value: feat ? [feat] : [], enumerable: true, writable: true, configurable: true });
+  }
+  return {
+    schemaVersion: SCHEMA_VERSION, id: value.id, rulesetVersion: 'pf1e:level-1:2', sourceVersions: { ...sourceVersions },
+    choices: { name, raceId, classId, baseScores, skillRanks, picks } as CharacterChoices,
+  };
 }
 function message(error: unknown): string {
   return error instanceof Error ? error.message : 'Browser storage is unavailable.';
@@ -54,6 +98,7 @@ export function createCharacterStorage(options: StorageOptions) {
   const sourceVersions = { ...options.sourceVersions };
   let queue: Promise<unknown> = Promise.resolve();
   let state: LoadResult | undefined;
+  let observed: RecordIdentity | undefined;
 
   function enqueue<T>(operation: () => Promise<T>): Promise<T> {
     const result = queue.then(operation);
@@ -84,15 +129,20 @@ export function createCharacterStorage(options: StorageOptions) {
         tx.onerror = () => reject(tx.error);
         tx.onabort = () => reject(tx.error ?? new Error('Storage read aborted.'));
       });
+      observed = undefined;
       if (value === undefined) return state = { status: 'empty' };
+      if (isLegacyRecord(value) && options.rulesetVersion === 'pf1e:level-1:2'
+        && sourceVersions.core === '1.0.0') {
+        observed = structuredClone(value);
+        return state = { status: 'restored', record: migrate(value, sourceVersions) };
+      }
       if (!isRecord(value)) {
         return state = { status: 'recovery', reason: 'The saved character uses an unsupported format or is unreadable. It has been preserved. Start over only when you are ready to replace it.' };
       }
-      const sameSources = Object.keys(sourceVersions).length === Object.keys(value.sourceVersions).length
-        && Object.entries(sourceVersions).every(([id, version]) => value.sourceVersions[id] === version);
-      if (value.rulesetVersion !== options.rulesetVersion || !sameSources) {
+      if (value.rulesetVersion !== options.rulesetVersion || !sameSources(sourceVersions, value.sourceVersions)) {
         return state = { status: 'recovery', reason: 'The saved character uses different rules or source versions. It has been preserved. Start over only when you are ready to replace it.' };
       }
+      observed = structuredClone(value);
       return state = { status: 'restored', record: value };
     } catch (error) {
       return state = { status: 'error', message: message(error) };
@@ -128,12 +178,11 @@ export function createCharacterStorage(options: StorageOptions) {
             // the character since this instance loaded its editable choices.
             if (!replace) {
               const saved: unknown = current.result;
-              const expectedId = state?.status === 'restored' ? state.record.id : undefined;
-              const sameCharacter = expectedId === undefined ? saved === undefined
-                : isRecord(saved) && saved.id === expectedId
-                  && saved.rulesetVersion === options.rulesetVersion
-                  && Object.keys(saved.sourceVersions).length === Object.keys(sourceVersions).length
-                  && Object.entries(sourceVersions).every(([id, version]) => saved.sourceVersions[id] === version);
+              const sameCharacter = observed === undefined ? saved === undefined
+                : (isRecord(saved) || isLegacyRecord(saved)) && saved.id === observed.id
+                  && saved.schemaVersion === observed.schemaVersion
+                  && saved.rulesetVersion === observed.rulesetVersion
+                  && sameSources(saved.sourceVersions, observed.sourceVersions);
               if (!sameCharacter) throw new Error('Another tab changed the saved character. Reload to resume it, or confirm starting over to replace it.');
             }
             store.put(record, 'current');
@@ -143,6 +192,7 @@ export function createCharacterStorage(options: StorageOptions) {
           }
         };
       });
+      observed = structuredClone(record);
       state = { status: 'restored', record };
       return { ok: true, record: structuredClone(record) };
     } catch (error) {

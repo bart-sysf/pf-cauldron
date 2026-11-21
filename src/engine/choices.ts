@@ -1,0 +1,357 @@
+import {
+  abilityNames, standardGroups, type AbilityId, type Catalog, type CharacterClass, type ChoiceEffect,
+  type ChoiceGrant, type GrantOwner, type Prerequisite, type Race, type StatId,
+} from '../catalog/types';
+
+export interface EvaluatedChoiceOption {
+  id: string;
+  name: string;
+  source: string;
+  detail: string[];
+  reason?: string;
+  automatic?: boolean;
+}
+
+export interface SelectedChoice {
+  id: string;
+  name: string;
+  source?: string;
+  detail: string[];
+  field: string;
+  reason?: string;
+  effective: boolean;
+  index: number;
+}
+
+export interface GrantedChoice {
+  id: string;
+  name: string;
+  owner: string;
+  source: string;
+  detail: string[];
+}
+
+export interface EvaluatedChoiceSlot {
+  id: string;
+  name: string;
+  owner?: string;
+  source: string;
+  used: number;
+  allowed: number;
+  replaceable: boolean;
+  rule?: string;
+  reason?: string;
+  field: string;
+  options: EvaluatedChoiceOption[];
+  selected: SelectedChoice[];
+}
+
+export interface EvaluatedChoiceGroup {
+  id: string;
+  name: string;
+  slots: EvaluatedChoiceSlot[];
+  granted: GrantedChoice[];
+  used: number;
+  allowed: number;
+  reason?: string;
+}
+
+export interface CharacterIssue {
+  field: string;
+  message: string;
+  groupId?: string;
+}
+
+type Picks = Record<string, string[]>;
+type FinalScores = Record<AbilityId, { score: number | null; modifier: number | null }>;
+type Identity = { race?: Race; characterClass?: CharacterClass };
+type Context = Identity & { scores?: FinalScores };
+type Option = Omit<EvaluatedChoiceOption, 'reason'> & { effects: ChoiceEffect[]; blocked?: string };
+
+interface SlotDefinition {
+  id: string;
+  name: string;
+  grant: ChoiceGrant;
+  owner?: string;
+  allowance: number;
+  reason?: string;
+  replaceable: boolean;
+  picks: string[];
+}
+
+const stats: Record<StatId, string> = {
+  hp: 'maximum HP', initiative: 'initiative', ac: 'AC', fort: 'Fortitude save',
+  ref: 'Reflex save', will: 'Will save',
+};
+
+export function effectDescription(effect: ChoiceEffect) {
+  const sign = effect.value >= 0 ? '+' : '';
+  if (effect.kind === 'stat-modifier') return `${sign}${effect.value} ${stats[effect.stat]}`;
+  if (effect.kind === 'skill-ranks') return `${sign}${effect.value} skill ${effect.value === 1 ? 'rank' : 'ranks'}`;
+  return `${sign}${effect.value} ${abilityNames[effect.ability]}`;
+}
+
+function ownerName(catalog: Catalog, owner: GrantOwner | undefined, context: Identity) {
+  if (owner?.kind === 'race') return catalog.races.find(({ id }) => id === owner.id)?.name;
+  if (owner?.kind === 'class') return catalog.classes.find(({ id }) => id === owner.id)?.name;
+  if (owner?.kind === 'any-class') return context.characterClass?.name;
+}
+
+function conditionReason(catalog: Catalog, condition: Prerequisite, context: Context) {
+  if (condition.kind === 'race' && context.race?.id !== condition.id) {
+    return `Requires ${ownerName(catalog, condition, context)} as your race.`;
+  }
+  if (condition.kind === 'class' && context.characterClass?.id !== condition.id) {
+    return `Requires ${ownerName(catalog, condition, context)} as your class.`;
+  }
+  if (condition.kind === 'any-class' && !context.characterClass) return 'Choose a class to unlock this choice.';
+  if (condition.kind === 'minimum-ability') {
+    const score = context.scores?.[condition.ability].score;
+    if (score == null || score < condition.value) return `Requires ${abilityNames[condition.ability]} ${condition.value}.`;
+  }
+}
+
+function firstBlocked(catalog: Catalog, conditions: Prerequisite[], context: Context) {
+  for (const condition of conditions) {
+    const reason = conditionReason(catalog, condition, context);
+    if (reason) return reason;
+  }
+}
+
+function getPicks(picks: Picks, id: string) {
+  return Object.hasOwn(picks, id) ? picks[id] : [];
+}
+
+function slotDefinitions(catalog: Catalog, picks: Picks, context: Context) {
+  return catalog.choiceGrants.flatMap((grant): SlotDefinition[] => {
+    const owner = ownerName(catalog, grant.owner, context);
+    let reason = grant.owner && conditionReason(catalog, grant.owner, context);
+    let allowance = grant.allowance.kind === 'fixed' ? grant.allowance.count : 0;
+    if (grant.pool.kind === 'languages') {
+      const intelligence = context.scores?.int.modifier;
+      if (!context.race) reason ??= 'Choose a race to see its bonus languages.';
+      else if (intelligence == null) reason ??= 'Enter Intelligence to determine your bonus languages.';
+      else if (intelligence <= 0) reason ??= 'A positive final Intelligence modifier grants bonus languages.';
+      else allowance = intelligence;
+    }
+    const count = grant.pool.kind === 'feats' ? allowance : 1;
+    return Array.from({ length: count }, (_, index) => {
+      const id = index ? `${grant.id}:${index + 1}` : grant.id;
+      return {
+        grant, id, name: count === 1 ? grant.name : `${grant.name} ${index + 1}`,
+        owner: owner ?? (grant.pool.kind === 'languages' ? context.race?.name : undefined),
+        allowance: reason ? 0 : grant.pool.kind === 'feats' ? 1 : allowance,
+        reason, replaceable: grant.pool.kind !== 'languages' && (grant.pool.kind === 'feats' || allowance === 1),
+        picks: getPicks(picks, id),
+      };
+    });
+  });
+}
+
+function candidateOptions(catalog: Catalog, definition: SlotDefinition, context: Context): Option[] {
+  const { grant } = definition;
+  const pool = grant.pool;
+  if (pool.kind === 'feats') {
+    return catalog.feats.map((feat) => ({
+      id: feat.id, name: feat.name, source: catalog.sourceById[feat.id],
+      detail: [
+        feat.category === 'combat' ? 'Combat feat' : 'General feat',
+        ...feat.effects.map(effectDescription), ...(feat.note ? [feat.note] : []),
+      ],
+      effects: feat.effects,
+      blocked: pool.category === 'combat' && feat.category !== 'combat'
+        ? 'This slot requires a combat feat.' : firstBlocked(catalog, feat.prerequisites, context),
+    }));
+  }
+  if (pool.kind === 'languages') {
+    return catalog.languages.map((language) => {
+      const automatic = context.race?.languages.includes(language.id);
+      const allowed = context.race?.bonusLanguages.includes(language.id);
+      return {
+        ...language, source: catalog.sourceById[language.id], effects: [], automatic,
+        detail: [automatic ? `You already speak ${language.name}.` : `Learn to speak ${language.name}.`],
+        blocked: automatic ? `Granted automatically by ${context.race?.name}.`
+          : context.race && !allowed ? `${context.race.name} does not grant this as a bonus language.` : undefined,
+      };
+    });
+  }
+  return catalog.choiceOptions.filter((option) => option.groupId === grant.groupId
+    && (!option.grantId || option.grantId === grant.id)).map((option) => ({
+    id: option.id, name: option.name, source: option.source,
+    effects: option.effects,
+    detail: [...option.effects.map(effectDescription).filter((detail) => detail !== option.name), ...(option.note ? [option.note] : [])],
+    blocked: firstBlocked(catalog, option.prerequisites, context),
+  }));
+}
+
+function fieldId(slotId: string) {
+  const safeId = slotId.replace(/[^a-z0-9:-]/gi, (character) => `_${character.charCodeAt(0).toString(16)}_`);
+  return `choice:${safeId}`;
+}
+
+function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Context, featSlots: SlotDefinition[]) {
+  const { grant, id, name, owner, allowance, picks, replaceable } = definition;
+  const field = fieldId(id);
+  const overage = allowance > 0 && picks.length > allowance;
+  const overageReason = overage ? `Clear ${picks.length - allowance} to bring this choice within its allowance.` : undefined;
+  const issues: CharacterIssue[] = [];
+  const effects: ChoiceEffect[] = [];
+  const addIssue = (target: string, message: string) => issues.push({ field: target, message, groupId: grant.groupId });
+  function duplicate(optionId: string) {
+    if (picks.indexOf(optionId) !== picks.lastIndexOf(optionId)) return 'Choose each option only once in this slot.';
+    if (grant.pool.kind === 'feats') {
+      const other = featSlots.find((slot) => slot.id !== id && slot.picks.includes(optionId));
+      if (other) return `Already selected in ${other.name}.`;
+    }
+  }
+
+  const candidates = candidateOptions(catalog, definition, context).sort((a, b) =>
+    a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+  const byId = new Map(candidates.map((option) => [option.id, option]));
+  const selected: SelectedChoice[] = picks.map((optionId, index) => {
+    const option = byId.get(optionId);
+    const reason = !option ? 'This option is unavailable in the current catalog.'
+      : option.automatic ? option.blocked
+        : definition.reason ?? overageReason ?? option.blocked ?? duplicate(optionId);
+    const target = `${field}:${index}`;
+    if (reason) addIssue(target, reason);
+    else if (option) effects.push(...option.effects);
+    return {
+      id: optionId, name: option?.name ?? optionId, source: option?.source, detail: option?.detail ?? [],
+      field: target, reason, effective: !reason, index,
+    };
+  });
+  if (grant.required && picks.length < allowance) {
+    const remaining = allowance - picks.length;
+    const prompt = grant.pool.kind === 'feats' ? 'Choose a feat.'
+      : grant.pool.kind === 'languages'
+        ? `Choose ${remaining} more bonus ${remaining === 1 ? 'language' : 'languages'}.`
+        : `Choose ${remaining === 1 ? 'an option' : `${remaining} more options`} for ${name}.`;
+    addIssue(field, prompt);
+  }
+  const fullReason = !replaceable && allowance > 0 && picks.length >= allowance
+    ? 'Clear a selection to free an allowance.' : undefined;
+  const rule = grant.pool.kind === 'feats'
+    ? grant.pool.category === 'combat' ? 'Combat feats only.' : 'General and combat feats are allowed.'
+    : undefined;
+  const slot: EvaluatedChoiceSlot = {
+    id, name, owner, source: grant.source, field, used: picks.length, allowed: allowance,
+    replaceable, rule, reason: definition.reason ?? overageReason ?? fullReason, selected,
+    options: candidates.map(({ id, name, source, detail, automatic, blocked }) => ({
+      id, name, source, detail, automatic,
+      reason: blocked ?? definition.reason ?? overageReason ?? duplicate(id)
+        ?? (picks.includes(id) ? 'Already selected in this slot.' : fullReason),
+    })),
+  };
+  return { groupId: grant.groupId, slot, issues, effects };
+}
+
+function unavailableSlot(catalog: Catalog, id: string, picks: string[]) {
+  const groupId = catalog.choiceGroups.find(({ id }) => id === standardGroups.levelFeat)?.id ?? catalog.choiceGroups[0].id;
+  const field = fieldId(id);
+  const reason = 'This slot is unavailable in the current catalog.';
+  const selected: SelectedChoice[] = picks.map((optionId, index) => {
+    const option = [...catalog.feats, ...catalog.choiceOptions, ...catalog.languages].find(({ id }) => id === optionId);
+    return {
+      id: optionId, name: option?.name ?? optionId, source: option && catalog.sourceById[option.id],
+      field: `${field}:${index}`, reason, effective: false, index, detail: [],
+    };
+  });
+  const slot: EvaluatedChoiceSlot = {
+    id, name: `Unavailable slot (${id})`, source: 'Saved character', field, used: picks.length,
+    allowed: 0, replaceable: false, reason, selected, options: [],
+  };
+  return {
+    groupId, slot, effects: [] as ChoiceEffect[],
+    issues: selected.map((pick) => ({ field: pick.field, groupId, message: reason })),
+  };
+}
+
+export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, identity: Identity) {
+  const evaluate = (definition: SlotDefinition, context: Context, featSlots: SlotDefinition[] = []) =>
+    evaluateSlot(catalog, definition, context, featSlots);
+  const adjustments = slotDefinitions(catalog, picks, identity)
+    .filter(({ grant }) => grant.pool.kind === 'ability-adjustments')
+    .map((slot) => evaluate(slot, identity));
+
+  return {
+    adjustments: adjustments.flatMap(({ effects }) => effects),
+    finish(scores: FinalScores) {
+      const context = { ...identity, scores };
+      const definitions = slotDefinitions(catalog, picks, context);
+      const featSlots = definitions.filter(({ grant, allowance }) => grant.pool.kind === 'feats' && allowance > 0);
+      const knownSlots = new Set(definitions.map(({ id }) => id));
+      const slots = [
+        ...adjustments,
+        ...definitions.filter(({ grant }) => grant.pool.kind !== 'ability-adjustments').map((slot) => evaluate(slot, context, featSlots)),
+        ...Object.entries(picks)
+          .filter(([id, entries]) => entries.length && !knownSlots.has(id))
+          .map(([id, entries]) => unavailableSlot(catalog, id, entries)),
+      ];
+      const automatic = grantedChoices(catalog, identity.race);
+      const choiceGroups: EvaluatedChoiceGroup[] = catalog.choiceGroups.map((group) => {
+        const groupSlots = slots.filter(({ groupId }) => groupId === group.id).map(({ slot }) => slot);
+        const used = groupSlots.reduce((sum, slot) => sum + slot.used, 0);
+        const allowed = groupSlots.reduce((sum, slot) => sum + slot.allowed, 0);
+        return {
+          ...group, slots: groupSlots, used, allowed, granted: automatic[group.id] ?? [],
+          reason: groupSlots.length === 1 ? groupSlots[0].reason
+            : !allowed && !groupSlots.length ? 'This category has no choice grants in the current catalog.' : undefined,
+        };
+      });
+      const languageSlots = definitions.filter(({ grant }) => grant.pool.kind === 'languages');
+      const languageIds = new Set(languageSlots.map(({ id }) => id));
+      const languageChoices = slots.filter(({ slot }) => languageIds.has(slot.id))
+        .flatMap(({ slot }) => slot.selected.filter(({ effective }) => effective).map(({ id }) => id));
+      return {
+        choiceGroups, issues: slots.flatMap(({ issues }) => issues),
+        effects: slots.flatMap(({ effects }) => effects).filter((effect) => effect.kind !== 'ability-adjustment'),
+        languages: {
+          automatic: identity.race?.languages ?? [],
+          budget: identity.race && scores.int.modifier !== null ? languageSlots.reduce((sum, slot) => sum + slot.allowance, 0) : null,
+          validChoices: languageChoices,
+        },
+      };
+    },
+  };
+}
+
+function grantedChoices(catalog: Catalog, race: Race | undefined): Record<string, GrantedChoice[]> {
+  if (!race) return {};
+  return {
+    [standardGroups.languages]: race.languages.flatMap((id) => {
+      const language = catalog.languages.find((language) => language.id === id);
+      return language ? [{ ...language, owner: race.name, source: catalog.sourceById[id], detail: [] }] : [];
+    }),
+    [standardGroups.ability]: race.effects.flatMap((effect) => {
+      if (effect.kind !== 'ability-adjustment' || effect.ability === 'chosen') return [];
+      const { ability, value } = effect;
+      return [{
+        id: ability, name: effectDescription({ kind: 'ability-adjustment', ability, value }), owner: race.name,
+        source: catalog.sourceById[race.id], detail: [],
+      }];
+    }),
+  };
+}
+
+export type ChoiceCommand = { slotId: string; optionId: string } | { slotId: string; index: number };
+
+/** Return a new map for accepted commands. Browsing and rejected commands have no saveable change. */
+export function changePicks(picks: Picks, groups: EvaluatedChoiceGroup[], command: ChoiceCommand): Picks | undefined {
+  const slot = groups.flatMap(({ slots }) => slots).find(({ id }) => id === command.slotId);
+  if (!slot) return;
+  const selected = getPicks(picks, slot.id);
+  let values: string[];
+  if ('index' in command) {
+    if (!Number.isInteger(command.index) || command.index < 0 || command.index >= selected.length) return;
+    values = selected.filter((_, index) => index !== command.index);
+  } else {
+    const option = slot.options.find(({ id }) => id === command.optionId);
+    if (!option || option.reason || option.automatic || !slot.allowed || selected.includes(option.id)
+      || (selected.length >= slot.allowed && !slot.replaceable)) return;
+    values = slot.replaceable ? [option.id] : [...selected, option.id];
+  }
+  const next = { ...picks, [slot.id]: values };
+  if (!values.length) delete next[slot.id];
+  return next;
+}

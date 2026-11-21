@@ -1,0 +1,16 @@
+kind: choice-grants
+entries:
+  - id: test-stone-hall
+    name: Stone hall practice
+    groupId: test-racial-training
+    owner: { kind: race, id: dwarf }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: false
+  - id: test-fighter-drill
+    name: Drill routine
+    groupId: test-class-training
+    owner: { kind: class, id: fighter }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: false

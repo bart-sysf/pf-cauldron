@@ -6,9 +6,21 @@ import type { CharacterChoices } from '../src/engine/character';
 const draft = (): CharacterChoices => ({
   name: 'Draft', raceId: '', classId: '',
   baseScores: { str: 14, dex: null, con: 12, int: 14, wis: 10, cha: 8 },
-  racialAbility: '', favoredBonus: '', skillRanks: {}, feats: {}, bonusLanguages: [],
+  skillRanks: {}, picks: {},
 });
-const versions = { rulesetVersion: 'pf1e-level1-v1', sourceVersions: { core: '1' } };
+const versions = { rulesetVersion: 'pf1e:level-1:2', sourceVersions: { core: '1.0.0' } };
+// Independently constructed from the shipped v1 wire format, never the current draft helper.
+const legacyRecord = () => ({
+  schemaVersion: 1, id: 'original-character',
+  rulesetVersion: 'pf1e:level-1:1', sourceVersions: { core: '1.0.0' },
+  choices: {
+    name: 'Legacy hero', raceId: 'human', classId: 'fighter',
+    baseScores: { str: 14, dex: 13, con: 12, int: 14, wis: 10, cha: 8 },
+    racialAbility: 'str', favoredBonus: 'hp', skillRanks: { climb: 1, missingSkill: 2 },
+    feats: { 'level-one': 'improved-initiative', 'human-bonus': 'missing-feat', 'fighter-bonus:2': '' } as Record<string, string>,
+    bonusLanguages: ['dwarven', 'missing-language'],
+  },
+});
 function setup() {
   const indexedDB = new IDBFactory();
   return { indexedDB, make: () => createCharacterStorage({ ...versions, indexedDB }) };
@@ -29,7 +41,147 @@ async function seed(indexedDB: IDBFactory, value: unknown) {
   db.close();
 }
 
+async function readRaw(indexedDB: IDBFactory): Promise<unknown> {
+  const db = await new Promise<IDBDatabase>((resolve) => {
+    const request = indexedDB.open('featforge', 1);
+    request.onsuccess = () => resolve(request.result);
+  });
+  try {
+    return await new Promise((resolve) => {
+      const tx = db.transaction('characters', 'readonly');
+      const request = tx.objectStore('characters').get('current');
+      tx.oncomplete = () => resolve(request.result);
+    });
+  } finally { db.close(); }
+}
+
 describe('local character storage', () => {
+  it('decodes the actual v1 record without replacing identity or writing until an edit', async () => {
+    const { make, indexedDB } = setup();
+    const original = legacyRecord();
+    await seed(indexedDB, original);
+    const put = vi.spyOn(IDBObjectStore.prototype, 'put');
+    const store = make();
+    const loaded = await store.load();
+    expect(loaded.status).toBe('restored');
+    expect(put).not.toHaveBeenCalled();
+    if (loaded.status !== 'restored') throw new Error('Expected migrated record');
+    expect(loaded.record).toEqual({
+      schemaVersion: 2, id: original.id, ...versions,
+      choices: {
+        name: original.choices.name, raceId: 'human', classId: 'fighter',
+        baseScores: original.choices.baseScores, skillRanks: original.choices.skillRanks,
+        picks: {
+          'human-adjustment': ['racial-str'], 'favored-benefit': ['favored-hp'],
+          'bonus-languages': ['dwarven', 'missing-language'],
+          'level-one': ['improved-initiative'], 'human-bonus': ['missing-feat'], 'fighter-bonus:2': [],
+        },
+      },
+    });
+    put.mockImplementationOnce(() => { throw new DOMException('Quota exhausted', 'QuotaExceededError'); });
+    expect((await store.save({ ...loaded.record.choices, name: 'Edited' })).ok).toBe(false);
+    expect(await readRaw(indexedDB)).toEqual(original);
+    const saved = await store.save({ ...loaded.record.choices, name: 'Edited' });
+    expect(saved.ok).toBe(true);
+    expect(saved.ok && saved.record.id).toBe(original.id);
+    expect(await readRaw(indexedDB)).toEqual(saved.ok && saved.record);
+    put.mockRestore();
+  });
+
+  it('migrates empty selections and retains inactive unknown slot keys', async () => {
+    const { make, indexedDB } = setup();
+    const original = legacyRecord();
+    Object.assign(original.choices, { raceId: '', classId: '', racialAbility: '', favoredBonus: '', bonusLanguages: [], feats: { 'unknown-slot': 'unknown-option' } });
+    await seed(indexedDB, original);
+    const loaded = await make().load();
+    expect(loaded.status === 'restored' && loaded.record.choices.picks).toEqual({
+      'human-adjustment': [], 'favored-benefit': [], 'bonus-languages': [], 'unknown-slot': ['unknown-option'],
+    });
+  });
+
+  it.each([
+    { rulesetVersion: 'pf1e:level-1:0' },
+    { sourceVersions: { core: '0.9.0' } },
+    { sourceVersions: { core: '1.0.0', extra: '1.0.0' } },
+    { choices: { ...legacyRecord().choices, favoredBonus: 'unknown' } },
+  ])('preserves unsupported or ambiguous predecessors', async (override) => {
+    const { make, indexedDB } = setup();
+    const original = { ...legacyRecord(), ...override };
+    await seed(indexedDB, original);
+    const store = make();
+    expect((await store.load()).status).toBe('recovery');
+    expect((await store.save(draft())).ok).toBe(false);
+    expect(await readRaw(indexedDB)).toEqual(original);
+  });
+
+  it('retains colliding legacy feat keys under unique unknown slots without overwriting any picks', async () => {
+    const { make, indexedDB } = setup();
+    const original = legacyRecord();
+    original.choices.feats = {
+      'human-adjustment': 'valuable-feat', 'legacy-feat:human-adjustment': 'other-feat',
+      'favored-benefit': 'third-feat', 'bonus-languages': 'fourth-feat',
+    };
+    Object.defineProperty(original.choices.feats, '__proto__', { value: 'prototype-feat', enumerable: true });
+    await seed(indexedDB, original);
+    const loaded = await make().load();
+    expect(loaded.status).toBe('restored');
+    expect(loaded.status === 'restored' && loaded.record.choices.picks).toEqual(JSON.parse(JSON.stringify({
+      'human-adjustment': ['racial-str'], 'favored-benefit': ['favored-hp'],
+      'bonus-languages': ['dwarven', 'missing-language'],
+      'legacy-feat:legacy-feat:human-adjustment': ['valuable-feat'],
+      'legacy-feat:human-adjustment': ['other-feat'],
+      'legacy-feat:favored-benefit': ['third-feat'], 'legacy-feat:bonus-languages': ['fourth-feat'],
+      ...JSON.parse('{"__proto__":["prototype-feat"]}'),
+    })));
+  });
+
+  it('migrates the exact Core predecessor into a build with an additional bundled source', async () => {
+    const indexedDB = new IDBFactory();
+    const original = legacyRecord();
+    await seed(indexedDB, original);
+    const sourceVersions = { ...versions.sourceVersions, 'test-training': '1.0.0' };
+    const store = createCharacterStorage({ ...versions, sourceVersions, indexedDB });
+    const loaded = await store.load();
+    expect(loaded.status).toBe('restored');
+    if (loaded.status !== 'restored') throw new Error('Expected migrated record');
+    expect(await readRaw(indexedDB)).toEqual(original);
+    expect((await store.save(loaded.record.choices)).ok).toBe(true);
+    expect(await readRaw(indexedDB)).toMatchObject({ schemaVersion: 2, id: original.id, sourceVersions });
+  });
+
+  it('does not migrate v1 data into an unrelated target ruleset or source set', async () => {
+    const indexedDB = new IDBFactory();
+    await seed(indexedDB, legacyRecord());
+    for (const target of [
+      { ...versions, rulesetVersion: 'unrelated' },
+      { ...versions, sourceVersions: { core: '2.0.0' } },
+    ]) {
+      expect((await createCharacterStorage({ ...target, indexedDB }).load()).status).toBe('recovery');
+    }
+  });
+
+  it('blocks a stale original v1 tab after an ordinary edit upgrades the record', async () => {
+    const { make, indexedDB } = setup();
+    const original = legacyRecord();
+    await seed(indexedDB, original);
+    const oldTabSnapshot = await readRaw(indexedDB) as ReturnType<typeof legacyRecord>;
+    const store = make();
+    const loaded = await store.load();
+    expect(loaded.status).toBe('restored');
+    if (loaded.status !== 'restored') throw new Error('Expected migrated record');
+    const saved = await store.save(loaded.record.choices);
+    expect(saved.ok).toBe(true);
+    // Freeze the shipped v1 client's compatibility/compare conditions independently
+    // of the new decoder. Its old schema gate must refuse the upgraded record.
+    const current = await readRaw(indexedDB) as ReturnType<typeof legacyRecord>;
+    const oldTabCanWrite = current.schemaVersion === 1 && current.id === oldTabSnapshot.id
+      && current.rulesetVersion === oldTabSnapshot.rulesetVersion
+      && Object.keys(current.sourceVersions).length === Object.keys(oldTabSnapshot.sourceVersions).length
+      && Object.entries(oldTabSnapshot.sourceVersions).every(([id, version]) => current.sourceVersions[id as 'core'] === version);
+    expect(oldTabCanWrite).toBe(false);
+    expect(await readRaw(indexedDB)).toEqual(saved.ok && saved.record);
+  });
+
   it('restores editable incomplete choices and persisted versions', async () => {
     const { make } = setup();
     const store = make();
@@ -40,7 +192,7 @@ describe('local character storage', () => {
     expect(loaded.status).toBe('restored');
     if (loaded.status !== 'restored' || !saved.ok) throw new Error('Expected record');
     expect(loaded.record).toEqual(saved.record);
-    expect(loaded.record).toMatchObject({ schemaVersion: 1, ...versions, choices: draft() });
+    expect(loaded.record).toMatchObject({ schemaVersion: 2, ...versions, choices: draft() });
   });
 
   it('serializes autosaves and snapshots inputs at call time', async () => {

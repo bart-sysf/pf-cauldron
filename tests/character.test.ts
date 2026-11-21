@@ -1,31 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
-import { createCharacter, evaluateCharacter } from '../src/engine/character';
+import { applyChoice, createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 
-function humanFighter() {
+function humanFighter(): CharacterChoices {
   return {
     ...createCharacter(),
     name: 'Aster Vale',
     raceId: 'human',
     classId: 'fighter',
     baseScores: { str: 14, dex: 13, con: 12, int: 14, wis: 10, cha: 8 },
-    racialAbility: 'str' as const,
-    favoredBonus: 'hp' as const,
     skillRanks: { climb: 1, ride: 1, survival: 1, swim: 1, perception: 1 },
-    bonusLanguages: ['dwarven', 'orc'],
+    picks: {
+      'human-adjustment': ['racial-str'],
+      'favored-benefit': ['favored-hp'],
+      'bonus-languages': ['dwarven', 'orc'],
+    },
   };
 }
 
-function completeFighter() {
+function completeFighter(): CharacterChoices {
   const choices = humanFighter();
-  const result = evaluateCharacter(coreCatalog, choices);
-  const [general, racial, fighter] = result.featSlots;
   return {
     ...choices,
-    feats: {
-      [general.id]: 'toughness',
-      [racial.id]: 'iron-will',
-      [fighter.id]: 'improved-initiative',
+    picks: {
+      ...choices.picks,
+      'level-one': ['toughness'],
+      'human-bonus': ['iron-will'],
+      'fighter-bonus': ['improved-initiative'],
     },
   };
 }
@@ -52,16 +53,18 @@ describe('level 1 rules', () => {
       raceId: 'dwarf',
       classId: 'rogue',
       baseScores: { str: 10, dex: 14, con: 12, int: 10, wis: 10, cha: 10 },
-      favoredBonus: 'hp' as const,
+      picks: { 'favored-benefit': ['favored-hp'] },
     };
     const result = evaluateCharacter(coreCatalog, choices);
     expect(result.abilities.con.score).toBe(14);
     expect(result.abilities.wis.score).toBe(12);
     expect(result.abilities.cha.score).toBe(8);
     expect(result.stats).toMatchObject({ hp: 11, bab: 0, ref: 4, will: 1 });
-    expect(result.featSlots.map(({ category }) => category)).toEqual(['general']);
+    expect(result.choiceGroups.slice(0, 3).map(({ allowed }) => allowed)).toEqual([1, 0, 0]);
     expect(result.languages.automatic).toEqual(['common', 'dwarven']);
-    expect(result.languages.eligible).toEqual(['giant', 'gnome', 'goblin', 'orc', 'terran', 'undercommon']);
+    const languages = result.choiceGroups.find(({ id }) => id === 'bonus-languages')!;
+    expect(languages.slots[0].options.filter(({ automatic }) => automatic).map(({ id }) => id)).toEqual(['common', 'dwarven']);
+    expect(languages.slots[0].options.every(({ reason }) => reason)).toBe(true);
     expect(result.languages.budget).toBe(0);
     expect(result.skillBudget).toBe(8);
     expect(result.skills.find(({ id }) => id === 'use-magic-device')).toMatchObject({
@@ -71,14 +74,14 @@ describe('level 1 rules', () => {
 
   it('retains a previously selected Dodge and removes its effect when Dexterity falls to 12', () => {
     const choices = completeFighter();
-    const [general, racial, fighter] = evaluateCharacter(coreCatalog, choices).featSlots;
-    choices.feats = { [general.id]: 'toughness', [racial.id]: 'iron-will', [fighter.id]: 'dodge' };
+    choices.picks['fighter-bonus'] = ['dodge'];
     expect(evaluateCharacter(coreCatalog, choices).stats.ac).toBe(12);
     choices.baseScores.dex = 12;
     const result = evaluateCharacter(coreCatalog, choices);
     expect(result.stats.ac).toBe(11);
-    expect(result.featSlots[2]).toMatchObject({ selected: 'dodge', contributed: false });
-    expect(result.issues.find(({ field }) => field === `feat:${fighter.id}`)?.message).toMatch(/Dexterity 13/);
+    const fighter = result.choiceGroups[2].slots[0];
+    expect(fighter.selected).toMatchObject([{ id: 'dodge', effective: false }]);
+    expect(result.issues.find(({ field }) => field === fighter.selected[0].field)?.message).toMatch(/Dexterity 13/);
   });
 
   it.each([
@@ -92,8 +95,10 @@ describe('level 1 rules', () => {
       ...createCharacter(),
       raceId,
       classId,
-      favoredBonus: humanRogue ? 'skill' : 'hp',
-      racialAbility: humanRogue ? 'int' : 'str',
+      picks: {
+        'favored-benefit': [humanRogue ? 'favored-skill' : 'favored-hp'],
+        ...(raceId === 'human' ? { 'human-adjustment': [humanRogue ? 'racial-int' : 'racial-str'] } : {}),
+      },
       baseScores: { str: 10, dex: 10, con: 10, int, wis: 10, cha: 10 },
       skillRanks: humanRogue ? Object.fromEntries(coreCatalog.skills.slice(0, 15).map(({ id }) => [id, 1])) : {},
     });
@@ -112,12 +117,13 @@ describe('level 1 rules', () => {
       classId: 'rogue',
       baseScores: { str: 14, dex: 13, con: 12, int: 3, wis: 10, cha: 8 },
       skillRanks: { ...choices.skillRanks, perception: 1, acrobatics: 1 },
-      bonusLanguages: ['dwarven', 'orc', 'orc'],
+      picks: { ...choices.picks, 'bonus-languages': ['dwarven', 'orc', 'orc'] },
     });
     expect(invalidated.issues.map(({ field }) => field)).toEqual(expect.arrayContaining([
-      'skills', 'languages', 'language:0', 'language:1', 'language:2',
+      'skills', 'choice:bonus-languages:0', 'choice:bonus-languages:1', 'choice:bonus-languages:2',
     ]));
-    expect(invalidated.inactiveFeats).toHaveLength(2);
+    expect(invalidated.choiceGroups.slice(1, 3).flatMap(({ slots }) => slots.flatMap(({ selected }) => selected))
+      .every(({ effective }) => !effective)).toBe(true);
     expect(invalidated.languages.validChoices).toEqual([]);
     expect(invalidated.stats.initiative).toBe(1);
   });
@@ -129,15 +135,15 @@ describe('level 1 rules', () => {
     expect(result.skills.find(({ id }) => id === 'perception')?.total).toBe(1);
     expect(result.skills.find(({ id }) => id === 'handle-animal')?.unavailable).toBe(true);
     expect(result.skills.find(({ id }) => id === 'intimidate')?.total).toBe(-1);
-    const [general, racial, fighter] = result.featSlots;
     const duplicate = evaluateCharacter(coreCatalog, {
       ...choices,
-      feats: { [general.id]: 'improved-initiative', [racial.id]: 'iron-will', [fighter.id]: 'improved-initiative' },
+      picks: { ...choices.picks, 'level-one': ['improved-initiative'] },
     });
-    expect(duplicate.featSlots.filter(({ contributed }) => contributed)).toHaveLength(1);
+    const featPicks = duplicate.choiceGroups.slice(0, 3).flatMap(({ slots }) => slots.flatMap(({ selected }) => selected));
+    expect(featPicks.filter(({ effective }) => effective)).toHaveLength(1);
     expect(duplicate.stats.initiative).toBe(1);
     expect(duplicate.complete).toBe(false);
-    expect(result.featSlots[2].options.find(({ id }) => id === 'toughness')?.reason).toMatch(/combat/i);
+    expect(result.choiceGroups[2].slots[0].options.find(({ id }) => id === 'toughness')?.reason).toMatch(/combat/i);
   });
 
   it('permits all slots to be filled with low Dexterity by moving Improved Initiative to Fighter', () => {
@@ -145,4 +151,81 @@ describe('level 1 rules', () => {
     choices.baseScores.dex = 3;
     expect(evaluateCharacter(coreCatalog, choices).complete).toBe(true);
   });
+});
+
+describe('rule-aware choice categories', () => {
+  it('offers the same ordered categories before and after selecting a race and class', () => {
+    const blank = evaluateCharacter(coreCatalog, createCharacter());
+    const active = evaluateCharacter(coreCatalog, humanFighter());
+    const dwarfRogue = evaluateCharacter(coreCatalog, { ...createCharacter(), raceId: 'dwarf', classId: 'rogue' });
+    const ids = ['level-feat', 'racial-bonus-feats', 'class-bonus-feats', 'favored-benefit', 'racial-adjustment', 'bonus-languages'];
+    expect(blank.choiceGroups.map(({ id }) => id)).toEqual(ids);
+    expect(active.choiceGroups.map(({ id }) => id)).toEqual(ids);
+    expect(dwarfRogue.choiceGroups.map(({ id }) => id)).toEqual(ids);
+    expect(blank.choiceGroups.map(({ allowed }) => allowed)).toEqual([1, 0, 0, 0, 0, 0]);
+    expect(blank.choiceGroups[3].slots[0].options.map(({ id }) => id)).toEqual(['favored-hp', 'favored-skill']);
+    expect(blank.choiceGroups[4].slots[0].options).toHaveLength(6);
+    expect(blank.choiceGroups[5].slots[0].options).toHaveLength(8);
+  });
+
+  it('retains but deactivates the Fighter slot on Rogue and restores it on Fighter', () => {
+    const choices = completeFighter();
+    choices.picks = { ...choices.picks, 'fighter-bonus': ['dodge'] };
+    const result = () => evaluateCharacter(coreCatalog, choices);
+    expect(result().stats.ac).toBe(12);
+    choices.baseScores.dex = 12;
+    expect(result().stats.ac).toBe(11);
+    expect(result().choiceGroups[2].slots[0].selected[0].reason).toMatch(/Dexterity 13/);
+    choices.baseScores.dex = 13;
+    expect(result().stats.ac).toBe(12);
+    choices.classId = 'rogue';
+    expect(result().stats.ac).toBe(11);
+    expect(result().choiceGroups[2].slots[0].selected[0]).toMatchObject({ id: 'dodge', effective: false });
+    expect(result().issues).toContainEqual(expect.objectContaining({ groupId: 'class-bonus-feats' }));
+    choices.classId = 'fighter';
+    expect(result().stats.ac).toBe(12);
+  });
+});
+
+it('enforces replacements, zero-grant commands and a shrinking language allowance without mutating the draft', () => {
+  const choices = completeFighter();
+  choices.baseScores.dex = 12;
+  const result = () => evaluateCharacter(coreCatalog, choices);
+  const pick = (slotId: string, optionId: string) => applyChoice(choices, result(), { slotId, optionId });
+  expect(pick('fighter-bonus', 'dodge')).toBeUndefined();
+  expect(result().stats.initiative).toBe(5);
+
+  choices.baseScores.dex = 13;
+  choices.picks = pick('fighter-bonus', 'dodge')!;
+  expect(result().stats).toMatchObject({ ac: 12, initiative: 1 });
+  expect(pick('bonus-languages', 'giant')).toBeUndefined();
+  choices.baseScores.int = 12;
+  expect(result().languages.validChoices).toEqual([]);
+  expect(result().choiceGroups[5].slots[0].selected.every(({ reason }) => reason?.includes('allowance'))).toBe(true);
+  choices.picks = applyChoice(choices, result(), { slotId: 'bonus-languages', index: 1 })!;
+  expect(result().languages.validChoices).toEqual(['dwarven']);
+
+  choices.raceId = 'dwarf';
+  expect(result().abilities.str.adjustment).toBe(0);
+  expect(result().languages.automatic).toEqual(['common', 'dwarven']);
+  expect(result().languages.validChoices).toEqual([]);
+  expect(result().choiceGroups[1].slots[0].selected[0]).toMatchObject({ id: 'iron-will', effective: false });
+  expect(result().choiceGroups[4].granted.map(({ name }) => name)).toEqual(['+2 Constitution', '+2 Wisdom', '-2 Charisma']);
+  expect(result().choiceGroups[5].slots[0].selected[0]).toMatchObject({ id: 'dwarven', effective: false });
+  choices.raceId = 'human';
+  expect(result().abilities.str.adjustment).toBe(2);
+  expect(result().choiceGroups[1].slots[0].selected[0].effective).toBe(true);
+  expect(result().languages.validChoices).toEqual(['dwarven']);
+});
+
+it('exposes and clears both an unknown slot and an unknown option from a readable draft', () => {
+  const choices = completeFighter();
+  choices.picks = { ...choices.picks, 'human-bonus': ['unknown-feat'], 'unknown-slot': ['rare-feat'] };
+  const result = evaluateCharacter(coreCatalog, choices);
+  expect(result.issues).toEqual(expect.arrayContaining([
+    expect.objectContaining({ field: 'choice:unknown-slot:0', message: expect.stringMatching(/unavailable/) }),
+    expect.objectContaining({ field: 'choice:human-bonus:0', message: expect.stringMatching(/unavailable/) }),
+  ]));
+  expect(applyChoice(choices, result, { slotId: 'unknown-slot', index: 0 })).not.toHaveProperty('unknown-slot');
+  expect(choices.picks['unknown-slot']).toEqual(['rare-feat']);
 });

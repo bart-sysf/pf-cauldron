@@ -3,7 +3,6 @@ entries:
   - id: human
     name: Human
     effects:
-      - { kind: ability-adjustment, ability: chosen, value: 2 }
       - { kind: extra-feat, id: human-bonus, category: general, count: 1 }
       - { kind: skill-ranks, value: 1 }
     features: [Bonus feat, Skilled]

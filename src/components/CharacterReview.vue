@@ -1,30 +1,25 @@
 <script setup lang="ts">
-import type { Catalog } from '../catalog/types';
-import { abilities, abilityNames, type CharacterChoices, type evaluateCharacter } from '../engine/character';
+import { abilities, abilityNames, type evaluateCharacter } from '../engine/character';
 import CharacterStats from './CharacterStats.vue';
 
-const { catalog } = defineProps<{
-  catalog: Catalog;
+const { result } = defineProps<{
   result: ReturnType<typeof evaluateCharacter>;
   name: string;
   summaryLabel: string;
-  favoredBonus: CharacterChoices['favoredBonus'];
 }>();
 defineEmits<{ edit: [field?: string] }>();
-
-const languageName = (id: string) => catalog.languages.find((language) => language.id === id)?.name ?? id;
 
 function signed(value: number | null) {
   return value === null ? '—' : value >= 0 ? `+${value}` : String(value);
 }
 
 function issueLabel(field: string) {
+  const choiceGroup = result.choiceGroups.find((entry) => entry.slots.some((slot) => slot.field === field || slot.selected.some((pick) => pick.field === field)));
+  if (choiceGroup) return choiceGroup.name;
   const [group, id] = field.split(':');
   if (group === 'ability') return abilities.find((ability) => ability === id) ? abilityNames[id as keyof typeof abilityNames] : 'Ability score';
-  if (group === 'feat') return 'Feat';
   if (group === 'skill' || group === 'skills') return 'Skills';
-  if (group === 'language' || group === 'languages') return 'Languages';
-  const labels: Record<string, string> = { name: 'Character name', race: 'Race', class: 'Class', favored: 'Favored class', racialAbility: 'Racial ability' };
+  const labels: Record<string, string> = { name: 'Character name', race: 'Race', class: 'Class' };
   return labels[field] ?? 'Character details';
 }
 </script>
@@ -66,7 +61,7 @@ function issueLabel(field: string) {
       </section>
       <div class="review-columns">
         <section class="review-section" aria-labelledby="feature-review-heading">
-          <h3 id="feature-review-heading">Race and class features</h3>
+          <h3 id="feature-review-heading">Granted race and class features</h3>
           <p v-if="!result.race && !result.characterClass" class="section-note">Choose a race and class to see their features.</p>
           <div v-for="entry in [result.race, result.characterClass].filter((item) => item !== undefined)" :key="entry.id" class="feature-group">
             <h4>{{ entry.name }}</h4>
@@ -75,35 +70,23 @@ function issueLabel(field: string) {
               <li v-for="detail in entry.situational" :key="detail">{{ detail }}</li>
             </ul>
           </div>
-          <p v-if="result.characterClass" class="feature-group">
-            <strong>Favored class benefit</strong>
-            <span v-if="favoredBonus === 'hp'"> · +1 maximum HP</span>
-            <span v-else-if="favoredBonus === 'skill'"> · +1 skill rank</span>
-            <span v-else> · Choose a benefit</span>
-          </p>
         </section>
         <div>
-          <section class="review-section" aria-labelledby="feat-review-heading">
-            <h3 id="feat-review-heading">Feats</h3>
-            <dl class="choice-list">
-              <div v-for="slot in result.featSlots" :key="slot.id">
-                <dt>{{ slot.source }} feat</dt>
-                <dd>
-                  {{ slot.options.find((option) => option.id === slot.selected)?.name || slot.selected || 'Unselected' }}
-                  <span v-if="slot.selected && !slot.contributed" class="error"> · Inactive</span>
-                  <small v-if="slot.contributed && catalog.feats.find((feat) => feat.id === slot.selected)?.note" class="section-note">
-                    {{ catalog.feats.find((feat) => feat.id === slot.selected)?.note }}
-                  </small>
-                </dd>
-              </div>
-            </dl>
-          </section>
-          <section class="review-section" aria-labelledby="language-review-heading">
-            <h3 id="language-review-heading">Languages</h3>
-            <dl class="choice-list">
-              <div><dt>Starting</dt><dd>{{ result.languages.automatic.map(languageName).join(', ') || '—' }}</dd></div>
-              <div><dt>Bonus</dt><dd>{{ result.languages.validChoices.map(languageName).join(', ') || '—' }}</dd></div>
-            </dl>
+          <section class="review-section" aria-labelledby="choice-review-heading">
+            <h3 id="choice-review-heading">Character choices</h3>
+            <div v-for="group in result.choiceGroups" :key="group.id" class="review-choice-group">
+              <h4>{{ group.name }} <span class="section-note">· {{ group.used }} / {{ group.allowed }}</span></h4>
+              <p v-for="grant in group.granted" :key="grant.id" class="section-note">{{ grant.name }} · Granted by {{ grant.owner }} · Source: {{ grant.source }}</p>
+              <template v-for="slot in group.slots" :key="slot.id">
+                <p v-if="!slot.selected.length && slot.allowed" class="section-note">{{ slot.name }} · Unselected</p>
+                <div v-for="pick in slot.selected" :key="pick.field" class="review-pick">
+                  <button type="button" class="issue-link" @click="$emit('edit', pick.field)">{{ pick.name }}{{ pick.effective ? '' : ' · Inactive conflict' }}</button>
+                  <p class="section-note">{{ slot.name }}<span v-if="slot.owner"> · Granted by {{ slot.owner }}</span><span v-if="pick.source"> · Source: {{ pick.source }}</span></p>
+                  <p v-for="detail in pick.detail" :key="detail" class="section-note">{{ detail }}</p>
+                  <p v-if="pick.reason" class="error">{{ pick.reason }}</p>
+                </div>
+              </template>
+            </div>
           </section>
         </div>
       </div>

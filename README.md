@@ -40,4 +40,14 @@ entries:
       - { kind: stat-modifier, stat: will, value: 1 }
 ```
 
-The loader includes this file in the next build. An existing rule operation needs only YAML. A new operation needs corresponding schema and engine support. Run `pnpm test` and `pnpm run build` to validate the catalog. See the [expansion fixture](tests/fixtures/catalog/extension.yaml) and [rules provenance](src/data/pf1e/core/PROVENANCE.md) for examples and the [Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for distribution terms.
+The loader includes this file in the next build. An existing rule operation needs only YAML. A new operation needs corresponding schema and engine support. Run `pnpm test` and `pnpm run build` to validate the catalog. See the [expansion fixture](tests/fixtures/catalog/extension/feats.yaml) and [rules provenance](src/data/pf1e/core/PROVENANCE.md) for examples and the [Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for distribution terms.
+
+### Add a race or class choice
+
+Put each bundled source in its own directory under `src/data/pf1e/`, with one `manifest` document. Give entities and options unique IDs across all sources. Group IDs and grant IDs each have their own namespace. Keep them stable because stored drafts refer to grant slots and option IDs.
+
+A `choice-groups` entry sets the category name and its order. A `choice-grants` entry gives that group an allowance, a pool and an optional owner. The owner can require a named race or class, or any class. A fixed allowance takes one to ten picks. Language grants use the final Intelligence modifier and the race's `bonusLanguages` list. Feat grants specify `general` or `combat`. A fixed feat allowance creates one slot per pick and uses the grant ID for the first, then appends `:2`, `:3`, and so on. Existing `extra-feat` race and class effects produce the same slots.
+
+A `choice-options` entry can join an existing group or target one grant using `grantId`. Requirements can name a `race` or `class`, require `any-class`, or check a `minimum-ability` against the final ability score. Options can modify a statistic or add skill ranks. An ability adjustment pool takes one pick and accepts explicit ability adjustments with identity-based requirements. This lets adjustments count toward later qualifications.
+
+The test-only Training source adds [Stone hall practice and Drill routine](tests/fixtures/catalog/extension/grants.yaml) for Dwarves and Fighters. Its [options](tests/fixtures/catalog/extension/options.yaml) also add Extra Training to Core's favored class benefit category. A grant points to the race or class that provides the allowance. The manifest identifies the source book for each option.

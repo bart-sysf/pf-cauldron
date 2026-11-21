@@ -1,0 +1,8 @@
+kind: manifest
+id: test-training
+name: Test Training catalog
+book: Test Training Notes
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://example.test/test-training

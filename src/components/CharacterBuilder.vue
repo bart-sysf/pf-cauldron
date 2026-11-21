@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue';
 import type { AbilityId, Catalog } from '../catalog/types';
-import { abilities, abilityNames, createCharacter, evaluateCharacter, rulesetVersion } from '../engine/character';
+import { abilities, abilityNames, applyChoice, createCharacter, evaluateCharacter, rulesetVersion } from '../engine/character';
 import { createCharacterStorage, type LoadResult } from '../storage/character-storage';
 import CharacterReview from './CharacterReview.vue';
 import CharacterStats from './CharacterStats.vue';
+import ChoiceEditor from './ChoiceEditor.vue';
 
 const { catalog } = defineProps<{ catalog: Catalog }>();
 const storage = createCharacterStorage({
   rulesetVersion,
-  sourceVersions: { [catalog.manifest.id]: catalog.manifest.version },
+  sourceVersions: Object.fromEntries(catalog.manifests.map((manifest) => [manifest.id, manifest.version])),
 });
 
 const phase = ref<'loading' | 'start' | 'editor'>('loading');
@@ -25,10 +26,8 @@ let saveSequence = 0
 let pendingReplacement = false
 let saveQueue = Promise.resolve();
 
-const languageName = (id: string) => catalog.languages.find((language) => language.id === id)?.name ?? id;
-const visibleLanguages = computed(() => Array.from(new Set([
-  ...current.value.languages.eligible, ...choices.value.bonusLanguages,
-])));
+const choiceEditor = ref<InstanceType<typeof ChoiceEditor>>();
+const activeGroup = ref('level-feat');
 const characterName = computed(() => choices.value.name.trim() || 'Unnamed character');
 const savedName = computed(() => saved.value.status === 'restored' ? saved.value.record.choices.name.trim() : '');
 const summaryLabel = computed(() => [current.value.race?.name, current.value.characterClass?.name].filter(Boolean).join(' · '));
@@ -52,8 +51,7 @@ function snapshot() {
     ...draft,
     baseScores: { ...draft.baseScores },
     skillRanks: { ...draft.skillRanks },
-    feats: { ...draft.feats },
-    bonusLanguages: [...draft.bonusLanguages],
+    picks: Object.fromEntries(Object.entries(draft.picks).map(([id, picks]) => [id, [...picks]])),
   };
 }
 
@@ -89,6 +87,7 @@ function openEditor(replace = false) {
   phase.value = 'start';
   choices.value = restores && previous ? structuredClone(previous) : createCharacter();
   view.value = 'edit';
+  activeGroup.value = 'level-feat';
   showErrors.value = false;
   confirmReplacement.value = false;
   saveMessage.value = '';
@@ -114,16 +113,26 @@ function openReview() {
   focusWhenReady('review-heading');
 }
 
-function edit(field = 'name') {
+async function edit(field = 'name') {
   view.value = 'edit';
+  await nextTick();
+  if (await choiceEditor.value?.focusField(field)) return;
   const targets: Record<string, string> = {
-    name: 'character-name', race: 'character-race', class: 'character-class',
-    favored: 'favored-benefit', racialAbility: 'racial-ability', languages: 'languages-heading',
-    skills: 'skills-heading',
+    name: 'character-name', race: 'character-race', class: 'character-class', skills: 'skills-heading',
   };
-  const languageIndex = field.startsWith('language:') ? Number(field.split(':')[1]) : null;
-  const target = languageIndex === null ? targets[field] ?? field : `language:${choices.value.bonusLanguages[languageIndex]}`;
-  focusWhenReady(target);
+  focusWhenReady(targets[field] ?? field);
+}
+
+async function selectChoice(command: { slotId: string; optionId: string } | { slotId: string; index: number }) {
+  const picks = applyChoice(choices.value, current.value, command);
+  if (!picks) return;
+  choices.value.picks = picks;
+  const next = current.value.choiceGroups.flatMap(({ slots }) => slots).find(({ id }) => id === command.slotId);
+  const selected = 'optionId' in command && next?.selected.find(({ id }) => id === command.optionId);
+  await nextTick();
+  const focus = selected || next;
+  if (focus && await choiceEditor.value?.focusField(focus.field)) return;
+  document.getElementById('choice-search')?.focus();
 }
 
 function setScore(ability: AbilityId, event: Event) {
@@ -135,17 +144,6 @@ function toggleRank(id: string, event: Event) {
   const input = event.target as HTMLInputElement;
   if (input.checked) choices.value.skillRanks[id] = 1;
   else delete choices.value.skillRanks[id];
-}
-
-function toggleLanguage(id: string, event: Event) {
-  const input = event.target as HTMLInputElement;
-  choices.value.bonusLanguages = input.checked
-    ? [...choices.value.bonusLanguages, id]
-    : choices.value.bonusLanguages.filter((language) => language !== id);
-}
-
-function languageIssue(id: string) {
-  return issue(`language:${choices.value.bonusLanguages.indexOf(id)}`);
 }
 
 function signed(number: number | null) {
@@ -228,8 +226,8 @@ function signed(number: number | null) {
       <button class="button button-secondary" type="button" @click="saveDraft()">Retry saving</button>
     </div>
 
-    <CharacterReview v-if="view === 'review'" :catalog="catalog" :result="current" :name="characterName"
-      :summary-label="summaryLabel" :favored-bonus="choices.favoredBonus" @edit="edit" />
+    <CharacterReview v-if="view === 'review'" :result="current" :name="characterName"
+      :summary-label="summaryLabel" @edit="edit" />
 
     <div v-else class="editor-grid">
       <form class="builder-form" novalidate @submit.prevent="openReview">
@@ -261,31 +259,11 @@ function signed(number: number | null) {
               <p v-if="showErrors && issue('class')" id="class-error" class="error">{{ issue('class') }}</p>
             </div>
           </div>
-          <div v-if="current.characterClass" class="field favored-field">
-            <label for="favored-benefit">Favored class benefit</label>
-            <select id="favored-benefit" v-model="choices.favoredBonus" :aria-invalid="showErrors && !!issue('favored')" aria-describedby="favored-error">
-              <option value="">Select a benefit</option>
-              <option value="hp">+1 maximum HP</option>
-              <option value="skill">+1 skill rank</option>
-            </select>
-            <p v-if="showErrors && issue('favored')" id="favored-error" class="error">{{ issue('favored') }}</p>
-          </div>
         </section>
 
         <section class="form-section" aria-labelledby="abilities-heading">
           <h2 id="abilities-heading">Ability scores</h2>
           <p class="section-note">Enter whole numbers from 3 to 18 before racial adjustments.</p>
-          <div v-if="current.racialChoiceRequired" class="field racial-field">
-            <label for="racial-ability">Racial ability adjustment</label>
-            <select id="racial-ability" v-model="choices.racialAbility" :aria-invalid="showErrors && !!issue('racialAbility')" aria-describedby="racial-error">
-              <option value="">Select an ability</option>
-              <option v-for="ability in abilities" :key="ability" :value="ability">{{ abilityNames[ability] }}</option>
-            </select>
-            <p v-if="showErrors && issue('racialAbility')" id="racial-error" class="error">{{ issue('racialAbility') }}</p>
-          </div>
-          <p v-else-if="choices.raceId && choices.racialAbility" class="section-note">
-            Previous racial choice: {{ abilityNames[choices.racialAbility] }} (inactive).
-          </p>
           <table class="builder-table ability-table">
             <thead><tr><th scope="col">Ability</th><th scope="col">Base</th><th scope="col">Race</th><th scope="col">Final</th><th scope="col"><abbr title="Modifier">Mod</abbr></th></tr></thead>
             <tbody>
@@ -310,6 +288,8 @@ function signed(number: number | null) {
           </table>
         </section>
 
+        <ChoiceEditor ref="choiceEditor" v-model:active-group="activeGroup" :groups="current.choiceGroups" @select="selectChoice" />
+
         <section class="form-section" aria-labelledby="skills-heading">
           <h2 id="skills-heading" tabindex="-1">Skills</h2>
           <p v-if="current.skillBudget === null" class="section-note">Choose a class and enter Intelligence to calculate the rank budget.</p>
@@ -333,49 +313,6 @@ function signed(number: number | null) {
           <div v-for="[id, rank] in current.inactiveSkills" :key="id" class="invalid-choice">
             <span>{{ id }} · {{ rank }} inactive {{ rank === 1 ? 'rank' : 'ranks' }}</span>
             <button :id="`skill:${id}`" class="button button-quiet" type="button" @click="delete choices.skillRanks[id]">Remove rank</button>
-          </div>
-        </section>
-
-        <section class="form-section" aria-labelledby="feats-heading">
-          <h2 id="feats-heading">Feats</h2>
-          <p class="section-note">Each feat can fill one slot. Clear a slot to move its feat.</p>
-          <div v-for="slot in current.featSlots" :key="slot.id" class="field feat-field">
-            <label :for="`feat:${slot.id}`">{{ slot.source }} feat <span class="field-tag">{{ slot.category === 'combat' ? 'Combat only' : 'General' }}</span></label>
-            <select :id="`feat:${slot.id}`" v-model="choices.feats[slot.id]"
-              :aria-invalid="(showErrors || !!slot.selected) && !!issue(`feat:${slot.id}`)" :aria-describedby="`feat-error-${slot.id}`">
-              <option value="">Select a feat</option>
-              <option v-if="slot.selected && !slot.options.some((option) => option.id === slot.selected)" :value="slot.selected">{{ slot.selected }} (unavailable)</option>
-              <option v-for="option in slot.options" :key="option.id" :value="option.id" :disabled="!!option.reason && option.id !== slot.selected">
-                {{ option.name }}{{ option.reason ? ` · ${option.reason}` : '' }}
-              </option>
-            </select>
-            <p v-if="(showErrors || slot.selected) && issue(`feat:${slot.id}`)" :id="`feat-error-${slot.id}`" class="error">{{ issue(`feat:${slot.id}`) }}</p>
-          </div>
-          <div v-for="slot in current.inactiveFeats" :key="slot.id" class="invalid-choice">
-            <p><strong>{{ slot.name }}</strong> <span class="error">{{ issue(`feat:${slot.id}`) }}</span></p>
-            <button :id="`feat:${slot.id}`" class="button button-quiet" type="button" @click="delete choices.feats[slot.id]">Remove feat</button>
-          </div>
-        </section>
-
-        <section class="form-section" aria-labelledby="languages-heading">
-          <h2 id="languages-heading" tabindex="-1">Languages</h2>
-          <h3>Starting languages</h3>
-          <p v-if="current.languages.automatic.length">{{ current.languages.automatic.map(languageName).join(', ') }}</p>
-          <p v-else class="section-note">Choose a race to see starting languages.</p>
-          <h3>Bonus languages</h3>
-          <p v-if="current.languages.budget === null" class="section-note">Choose a race and enter Intelligence to calculate bonus languages.</p>
-          <p v-else class="budget-line"><strong>{{ choices.bonusLanguages.length }} / {{ current.languages.budget }}</strong> bonus languages selected</p>
-          <p v-if="issue('languages')" :class="['section-note', { error: current.languages.budget !== null && choices.bonusLanguages.length > current.languages.budget }]">{{ issue('languages') }}</p>
-          <div v-if="visibleLanguages.length" class="language-grid">
-            <div v-for="id in visibleLanguages" :key="id" class="language-option">
-              <label :for="`language:${id}`">
-                <input :id="`language:${id}`" type="checkbox" :checked="choices.bonusLanguages.includes(id)"
-                  :disabled="!choices.bonusLanguages.includes(id) && choices.bonusLanguages.length >= (current.languages.budget ?? 0)"
-                  @change="toggleLanguage(id, $event)" />
-                {{ languageName(id) }}
-              </label>
-              <small v-if="languageIssue(id)" class="error">{{ languageIssue(id) }}</small>
-            </div>
           </div>
         </section>
 

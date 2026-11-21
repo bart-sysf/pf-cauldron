@@ -27,10 +27,42 @@ const statModifier = z.strictObject({
   stat: z.enum(['hp', 'initiative', 'ac', 'fort', 'ref', 'will']),
   value: integer,
 });
-const prerequisite = z.strictObject({
+const minimumAbility = z.strictObject({
   kind: z.literal('minimum-ability'),
   ability,
   value: z.number().int().min(3).max(30),
+});
+
+const raceOwner = z.strictObject({ kind: z.literal('race'), id });
+const classOwner = z.strictObject({ kind: z.literal('class'), id });
+const anyClass = z.strictObject({ kind: z.literal('any-class') });
+const owner = z.discriminatedUnion('kind', [raceOwner, classOwner, anyClass]);
+const prerequisite = z.discriminatedUnion('kind', [minimumAbility, raceOwner, classOwner, anyClass]);
+
+const choiceGroup = z.strictObject({ ...entity, order: z.number().int().min(0).max(10_000) });
+const choiceGrant = z.strictObject({
+  ...entity,
+  groupId: id,
+  owner: owner.optional(),
+  allowance: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('fixed'), count: z.number().int().min(1).max(10) }),
+    z.strictObject({ kind: z.literal('intelligence') }),
+  ]),
+  pool: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('feats'), category }),
+    z.strictObject({ kind: z.literal('options') }),
+    z.strictObject({ kind: z.literal('languages') }),
+    z.strictObject({ kind: z.literal('ability-adjustments') }),
+  ]),
+  required: z.boolean(),
+});
+const choiceOption = z.strictObject({
+  ...entity,
+  groupId: id,
+  grantId: id.optional(),
+  note: z.string().trim().min(1).optional(),
+  prerequisites: z.array(prerequisite),
+  effects: z.array(z.discriminatedUnion('kind', [abilityAdjustment.extend({ ability }), skillRanks, statModifier])).min(1),
 });
 
 const race = z.strictObject({
@@ -68,10 +100,14 @@ const manifest = z.strictObject({
   ruleset: z.literal('pf1e'),
   license: z.literal('OGL-1.0a'),
   sourceUrl: z.url(),
+  book: z.string().trim().min(1).optional(),
 });
 
 export const documentSchema = z.discriminatedUnion('kind', [
   manifest,
+  z.strictObject({ kind: z.literal('choice-groups'), entries: z.array(choiceGroup) }),
+  z.strictObject({ kind: z.literal('choice-grants'), entries: z.array(choiceGrant) }),
+  z.strictObject({ kind: z.literal('choice-options'), entries: z.array(choiceOption) }),
   z.strictObject({ kind: z.literal('races'), entries: z.array(race) }),
   z.strictObject({ kind: z.literal('classes'), entries: z.array(characterClass) }),
   z.strictObject({ kind: z.literal('skills'), entries: z.array(skill) }),

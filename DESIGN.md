@@ -89,4 +89,8 @@ Use the smaller radii for native controls and buttons. Reserve the sheet radius 
 
 ## Components
 
-Primary buttons move between editing and review. Secondary buttons support saving retries and cancellation. Native selects expose allowed choices and reasons for blocked feats. The sheet uses a divided statistics grid and a textual completion state.
+Primary buttons move between editing and review. Secondary buttons support saving retries and cancellation. Native selects choose identity and the target grant. A compact category index opens one shared choice panel. Eligible results appear first; Show all and name search stay scoped to that category. Compact inspect rows reveal rules and source attribution before Select. Selected choices and retained conflicts remain above filtered results, with a Clear action. Automatic grants use separate text and never appear as picks. The sheet uses a divided statistics grid and a textual completion state.
+
+## Choice lists
+
+Category navigation stays above the detail panel at every width. One target list is mounted at a time, with twenty results initially and an explicit next-results action. Celadon marks the active category, inspected option and effective selections; rust marks retained conflicts. The inspected option separates granting owner from source book. Review repeats evaluated choices and directs correction links to a selected choice’s Clear button or the target heading. Filtering and inspection never save the character.

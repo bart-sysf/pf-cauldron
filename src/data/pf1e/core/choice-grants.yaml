@@ -1,0 +1,28 @@
+kind: choice-grants
+entries:
+  - id: level-one
+    name: Level 1 feat
+    groupId: level-feat
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: feats, category: general }
+    required: true
+  - id: favored-benefit
+    name: Favored class benefit
+    groupId: favored-benefit
+    owner: { kind: any-class }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: human-adjustment
+    name: Chosen racial adjustment
+    groupId: racial-adjustment
+    owner: { kind: race, id: human }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: ability-adjustments }
+    required: true
+  - id: bonus-languages
+    name: Bonus languages
+    groupId: bonus-languages
+    allowance: { kind: intelligence }
+    pool: { kind: languages }
+    required: true
