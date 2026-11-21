@@ -77,7 +77,7 @@ Bitter identifies the app and sheet headings. The system sans-serif carries cont
 
 ## Layout
 
-The desktop editor pairs one continuous form with a sticky sheet. At 52rem the gaps narrow. At 42rem the form takes the full width and the Review character action opens the same statistics in a single-column view.
+The desktop editor pairs one continuous form with a sticky dashboard containing actions and statistics. At 52rem the gaps narrow. At 42rem the Actions widget sits above the full-width form and Review character opens the statistics in a single-column view.
 
 ## Elevation & Depth
 
@@ -89,8 +89,10 @@ Use the smaller radii for native controls and buttons. Reserve the sheet radius 
 
 ## Components
 
-Primary buttons move between editing and review. Secondary buttons support saving retries and cancellation. Native selects choose identity and the target grant. A compact category index opens one shared choice panel. Eligible results appear first; Show all and name search stay scoped to that category. Compact inspect rows reveal rules and source attribution before Select. Selected choices and retained conflicts remain above filtered results, with a Clear action. Automatic grants use separate text and never appear as picks. The sheet uses a divided statistics grid and a textual completion state.
+Primary buttons move between editing and review. Secondary buttons support saving retries and cancellation. Native selects choose identity and the target grant. A compact category index opens the relevant choice workspace. Eligible results appear first, with Show all and name search scoped to the workspace. Automatic grants use separate text. The dashboard lists pending actions and retained conflicts with links to the controls that resolve them.
 
 ## Choice lists
 
-Category navigation stays above the detail panel at every width. One target list is mounted at a time, with twenty results initially and an explicit next-results action. Celadon marks the active category, inspected option and effective selections; rust marks retained conflicts. The inspected option separates granting owner from source book. Review repeats evaluated choices and directs correction links to a selected choice’s Clear button or the target heading. Filtering and inspection never save the character.
+Feats combines the level, racial and class slots. Feats and other repeatable choices offer separate available and selected lists with an inspector. Above 61rem the inspector and selected list sit beside the available list. On narrower screens they stack and the selected list has a jump button. Click a row to inspect its rules and source. Double-click or use Select to choose an eligible option. A selected row opens the same inspector and has a Clear action. Single choices keep their continuous panel.
+
+One target list is mounted at a time, with twenty results initially and a next-results action. Celadon marks the active category, inspected option and effective selections. Rust marks retained conflicts. The inspector separates granting owner from source book. Dashboard and review correction links focus a selected choice’s Clear button or the relevant input. Filtering and inspection never save the character.

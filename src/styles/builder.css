@@ -96,8 +96,9 @@ h4 { font-size: .9375rem; }
 .button-danger { background: var(--error); color: white; }
 .button-danger:hover, .button-danger:active { background: #67291f; }
 
-.editor-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16.75rem, 20rem); gap: 1.5rem; align-items: start; }
+.editor-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16.75rem, 20rem); grid-template-areas: "form dashboard"; gap: 1.5rem; align-items: start; }
 .builder-form, .live-sheet, .review-sheet { border: 1px solid var(--line); background: var(--paper); border-radius: .875rem; min-width: 0; }
+.builder-form { grid-area: form; }
 .form-section { padding: 1.75rem clamp(1rem, 3vw, 2.25rem); }
 .form-section + .form-section { border-top: 1px solid var(--line); }
 .form-section h2 { margin-block-end: .75rem; }
@@ -151,7 +152,17 @@ input[type="checkbox"]:disabled { cursor: default; }
 .language-option label:has(:disabled) { color: var(--muted); cursor: default; }
 .language-option small { display: block; }
 
-.live-sheet { position: sticky; top: 1.25rem; }
+.live-sheet { grid-area: dashboard; position: sticky; top: 1.25rem; }
+.live-statistics .sheet-heading { border-radius: 0; }
+.action-widget { padding: .85rem 1rem; font-size: .875rem; }
+.action-widget summary { cursor: pointer; color: var(--spruce); }
+.action-count { float: inline-end; margin-inline-start: .4rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.action-widget .section-note { margin-block-start: .55rem; }
+.action-widget .action-list { list-style: none; margin: .55rem 0 0; padding: .125rem; max-block-size: 12rem; overflow: auto; }
+.action-widget .action-list li + li { border-top: 1px solid var(--line); }
+.action-widget .issue-link { padding: .45rem .25rem; color: var(--spruce); width: 100%; overflow-wrap: anywhere; }
+.action-widget li[data-conflict="true"] { background: var(--error-ground); }
+.action-widget li[data-conflict="true"] .issue-link { color: var(--error); }
 .sheet-heading { background: var(--spruce); color: #fff; padding: 1.35rem 1.35rem 1.2rem; border-radius: .8rem .8rem 0 0; }
 .sheet-heading h2 { font-size: 1.5rem; }
 .sheet-heading p { margin-block-start: .3rem; font-size: .875rem; color: #d5e9dd; }
@@ -209,7 +220,9 @@ input[type="checkbox"]:disabled { cursor: default; }
   .editor-heading { flex-direction: column; gap: .8rem; }
   .editor-actions { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; gap: .5rem; }
   .editor-grid, .review-columns { grid-template-columns: minmax(0, 1fr); }
-  .live-sheet { display: none; }
+  .editor-grid { grid-template-areas: "dashboard" "form"; }
+  .live-sheet { position: static; }
+  .live-statistics { display: none; }
   .form-section { padding-block: 1.25rem; }
   .builder-table :is(th, td) { padding-inline: .3rem; }
   .review-columns { gap: 0; }
@@ -221,7 +234,7 @@ input[type="checkbox"]:disabled { cursor: default; }
   *, *::before, *::after { transition: none !important; }
 }
 
-/* One working panel serves every catalog choice category. */
+/* Single choices use a continuous panel. Multiple choices expose separate lists. */
 .choice-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem; margin-block: 1rem 1.25rem; }
 .choice-category { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .55rem .65rem; text-align: start; font: 600 .8125rem/1.35 var(--sans); background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: .375rem; cursor: pointer; }
 .choice-category > span:first-child { overflow-wrap: anywhere; }
@@ -236,7 +249,23 @@ input[type="checkbox"]:disabled { cursor: default; }
 .selected-choice > div { min-width: 0; overflow-wrap: anywhere; }
 .selected-choice[data-effective="false"] { background: var(--error-ground); }
 .selected-choice > button { flex-shrink: 0; }
+.selected-choice-name.issue-link { color: var(--spruce); font-weight: 650; padding-block: 0; }
 .choice-target { margin-block: 1rem; }
+.choice-layout { display: grid; grid-template-areas: "selected" "filters" "inspection" "results"; }
+.choice-available, .choice-side { display: contents; }
+.choice-filters { grid-area: filters; }
+.choice-inspection { grid-area: inspection; }
+.choice-result-panel { grid-area: results; min-width: 0; }
+.choice-selected { grid-area: selected; }
+.choice-list-workspace { grid-template-areas: "filters" "results" "inspection" "selected"; }
+.choice-list-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-block-start: 1rem; }
+.choice-list-heading .choice-jump { min-height: 2.25rem; font-size: .75rem; }
+.choice-list-workspace .choice-results { max-block-size: 17rem; overflow: auto; }
+.choice-list-workspace .choice-option { user-select: none; }
+.choice-mouse-hint { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .choice-mouse-hint { display: block; margin-block-end: .45rem; }
+}
 .choice-toolbar { display: flex; gap: .75rem; align-items: end; margin-block: 1.1rem .5rem; }
 .choice-toolbar .field { flex: 1; }
 .choice-toolbar > button { flex-shrink: 0; }
@@ -252,11 +281,19 @@ input[type="checkbox"]:disabled { cursor: default; }
 .choice-inspection p { margin-block-start: .4rem; }
 .choice-inspection .button { margin-block-start: .75rem; max-width: 100%; overflow-wrap: anywhere; }
 .choice-more { margin-block-start: .75rem; }
-.button:disabled { color: var(--muted); background: var(--ground); border-color: var(--line); cursor: default; }
+.button:disabled, .button:disabled:hover { color: var(--muted); background: var(--ground); border-color: var(--line); cursor: default; }
 .review-choice-group { margin-block-start: 1rem; }
 .review-pick { margin-block-start: .5rem; overflow-wrap: anywhere; }
 .review-pick .issue-link { color: var(--green); }
-#inspected-choice-heading:focus { outline: 3px solid var(--green); outline-offset: 4px; }
+#inspected-choice-heading:focus, #selected-choices-heading:focus { outline: 3px solid var(--green); outline-offset: 4px; }
+@media (min-width: 61rem) {
+  .choice-list-workspace { grid-template-areas: "available side"; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; }
+  .choice-list-workspace .choice-available { display: block; grid-area: available; min-width: 0; }
+  .choice-list-workspace .choice-side { display: block; grid-area: side; min-width: 0; overflow-wrap: anywhere; }
+  .choice-list-workspace .choice-toolbar { flex-wrap: wrap; align-items: start; gap: .5rem; margin-block-start: .55rem; }
+  .choice-list-workspace .choice-toolbar .field { flex-basis: 100%; }
+  .choice-list-workspace .choice-jump { display: none; }
+}
 @media (max-width: 24rem) {
   .choice-toolbar { flex-wrap: wrap; }
   .choice-toolbar .field { flex-basis: 100%; }

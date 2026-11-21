@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue';
 import type { AbilityId, Catalog } from '../catalog/types';
 import { abilities, abilityNames, applyChoice, createCharacter, evaluateCharacter, rulesetVersion } from '../engine/character';
 import { createCharacterStorage, type LoadResult } from '../storage/character-storage';
+import CharacterActions from './CharacterActions.vue';
 import CharacterReview from './CharacterReview.vue';
 import CharacterStats from './CharacterStats.vue';
 import ChoiceEditor from './ChoiceEditor.vue';
@@ -230,6 +231,21 @@ function signed(number: number | null) {
       :summary-label="summaryLabel" @edit="edit" />
 
     <div v-else class="editor-grid">
+      <aside class="live-sheet" aria-label="Character dashboard">
+        <CharacterActions :result="current" dashboard @edit="edit" />
+        <section class="live-statistics" aria-labelledby="live-sheet-heading">
+          <div class="sheet-heading">
+            <h2 id="live-sheet-heading">{{ characterName }}</h2>
+            <p>{{ summaryLabel || 'Level 1 character' }}</p>
+          </div>
+          <div class="sheet-body">
+            <CharacterStats :stats="current.stats" />
+            <p class="sheet-state" :data-complete="current.complete" role="status">
+              {{ current.complete ? 'Character complete' : 'Character in progress' }}
+            </p>
+          </div>
+        </section>
+      </aside>
       <form class="builder-form" novalidate @submit.prevent="openReview">
         <section class="form-section" aria-labelledby="details-heading">
           <h2 id="details-heading">Character details</h2>
@@ -321,18 +337,6 @@ function signed(number: number | null) {
         </div>
       </form>
 
-      <aside class="live-sheet" aria-labelledby="live-sheet-heading">
-        <div class="sheet-heading">
-          <h2 id="live-sheet-heading">{{ characterName }}</h2>
-          <p>{{ summaryLabel || 'Level 1 character' }}</p>
-        </div>
-        <div class="sheet-body">
-          <CharacterStats :stats="current.stats" />
-          <p class="sheet-state" :data-complete="current.complete" role="status">
-            {{ current.complete ? 'Character complete' : 'Character in progress' }}
-          </p>
-        </div>
-      </aside>
     </div>
   </main>
 </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { abilities, abilityNames, type evaluateCharacter } from '../engine/character';
+import CharacterActions from './CharacterActions.vue';
 import CharacterStats from './CharacterStats.vue';
 
 const { result } = defineProps<{
@@ -13,15 +14,6 @@ function signed(value: number | null) {
   return value === null ? '—' : value >= 0 ? `+${value}` : String(value);
 }
 
-function issueLabel(field: string) {
-  const choiceGroup = result.choiceGroups.find((entry) => entry.slots.some((slot) => slot.field === field || slot.selected.some((pick) => pick.field === field)));
-  if (choiceGroup) return choiceGroup.name;
-  const [group, id] = field.split(':');
-  if (group === 'ability') return abilities.find((ability) => ability === id) ? abilityNames[id as keyof typeof abilityNames] : 'Ability score';
-  if (group === 'skill' || group === 'skills') return 'Skills';
-  const labels: Record<string, string> = { name: 'Character name', race: 'Race', class: 'Class' };
-  return labels[field] ?? 'Character details';
-}
 </script>
 
 <template>
@@ -32,14 +24,7 @@ function issueLabel(field: string) {
     </header>
     <div class="review-body">
       <p class="sheet-state" :data-complete="result.complete" role="status">{{ result.complete ? 'Character complete' : 'Character in progress' }}</p>
-      <section v-if="result.issues.length" class="review-issues" aria-labelledby="review-issues-heading">
-        <h3 id="review-issues-heading">Choices to finish</h3>
-        <ul>
-          <li v-for="{ field, message } in result.issues" :key="field">
-            <button class="issue-link" type="button" @click="$emit('edit', field)">{{ issueLabel(field) }} · {{ message }}</button>
-          </li>
-        </ul>
-      </section>
+      <CharacterActions :result="result" @edit="$emit('edit', $event)" />
       <section class="review-section" aria-labelledby="statistics-heading">
         <h3 id="statistics-heading">Unequipped statistics</h3>
         <CharacterStats :stats="result.stats" />

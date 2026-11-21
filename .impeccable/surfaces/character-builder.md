@@ -18,6 +18,8 @@ Mode: Operate
 
 ## Choice editor implementation
 
-Keep the continuous working sheet and adjacent summary. The category index and shared panel replace separate favored-benefit, racial-adjustment, feat and language controls. Eligible-first browsing, Show all, name search and twenty-result disclosure share one vocabulary. A selected/conflict area spans the category’s targets and stays outside its filters. Owner and source remain distinct, automatic grants remain separate, and review corrections open the relevant category before focusing Clear or the target search field. Phone layouts retain the category index and Review action within the single column.
+Keep the continuous working sheet and adjacent dashboard. The Feats workspace combines the level, racial and class feat slots. Repeatable choices use available and selected lists with an option inspector alongside them on wide screens. A row opens its details and double-click chooses it under the same rules as the Select button. Phone layouts stack the panels and offer a jump to the selected list. Single-pick categories stay in a continuous panel.
+
+Eligible-first browsing, Show all, name search and twenty-result disclosure share one vocabulary. Selected entries span the category’s targets and stay outside its filters. Owner and source remain distinct and automatic grants remain separate. The dashboard Actions widget and review share the evaluator’s open actions, put conflicts first, and focus the affected input, slot search or Clear button.
 
 Firefox verification at desktop and 375px covered zero allowance, long names, incremental results, retained conflicts, and keyboard correction. The editor and review fit both widths without horizontal scrolling.
