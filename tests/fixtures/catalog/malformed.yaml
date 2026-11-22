@@ -1,0 +1,7 @@
+kind: feats
+entries:
+  - id: malformed
+    name: Malformed
+    category: general
+    prerequisites: []
+    effects: [{ kind: unsupported-operation, value: 4 }]

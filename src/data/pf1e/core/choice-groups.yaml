@@ -1,0 +1,8 @@
+kind: choice-groups
+entries:
+  - { id: level-feat, name: Level feat, order: 10 }
+  - { id: racial-bonus-feats, name: Racial bonus feats, order: 20 }
+  - { id: class-bonus-feats, name: Class bonus feats, order: 30 }
+  - { id: favored-benefit, name: Favored class benefit, order: 40 }
+  - { id: racial-adjustment, name: Racial ability adjustment, order: 50 }
+  - { id: bonus-languages, name: Bonus languages, order: 60 }

@@ -1,0 +1,48 @@
+kind: choice-options
+entries:
+  - id: favored-hp
+    name: +1 maximum HP
+    groupId: favored-benefit
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: hp, value: 1 }]
+  - id: favored-skill
+    name: +1 skill rank
+    groupId: favored-benefit
+    prerequisites: []
+    effects: [{ kind: skill-ranks, value: 1 }]
+  - id: racial-str
+    name: Strength
+    groupId: racial-adjustment
+    grantId: human-adjustment
+    prerequisites: []
+    effects: [{ kind: ability-adjustment, ability: str, value: 2 }]
+  - id: racial-dex
+    name: Dexterity
+    groupId: racial-adjustment
+    grantId: human-adjustment
+    prerequisites: []
+    effects: [{ kind: ability-adjustment, ability: dex, value: 2 }]
+  - id: racial-con
+    name: Constitution
+    groupId: racial-adjustment
+    grantId: human-adjustment
+    prerequisites: []
+    effects: [{ kind: ability-adjustment, ability: con, value: 2 }]
+  - id: racial-int
+    name: Intelligence
+    groupId: racial-adjustment
+    grantId: human-adjustment
+    prerequisites: []
+    effects: [{ kind: ability-adjustment, ability: int, value: 2 }]
+  - id: racial-wis
+    name: Wisdom
+    groupId: racial-adjustment
+    grantId: human-adjustment
+    prerequisites: []
+    effects: [{ kind: ability-adjustment, ability: wis, value: 2 }]
+  - id: racial-cha
+    name: Charisma
+    groupId: racial-adjustment
+    grantId: human-adjustment
+    prerequisites: []
+    effects: [{ kind: ability-adjustment, ability: cha, value: 2 }]

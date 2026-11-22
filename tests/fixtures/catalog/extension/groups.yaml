@@ -1,0 +1,4 @@
+kind: choice-groups
+entries:
+  - { id: test-racial-training, name: Stone hall practice, order: 70 }
+  - { id: test-class-training, name: Drill routine, order: 80 }

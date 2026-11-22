@@ -1,0 +1,10 @@
+kind: languages
+entries:
+  - { id: common, name: Common }
+  - { id: dwarven, name: Dwarven }
+  - { id: giant, name: Giant }
+  - { id: gnome, name: Gnome }
+  - { id: goblin, name: Goblin }
+  - { id: orc, name: Orc }
+  - { id: terran, name: Terran }
+  - { id: undercommon, name: Undercommon }

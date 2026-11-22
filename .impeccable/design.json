@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-21T09:57:00Z",
+  "title": "Design System for FeatForge",
+  "extensions": {
+    "typographyMeta": {
+      "display": { "displayName": "Bitter", "purpose": "App and sheet headings" },
+      "body": { "displayName": "System sans-serif", "purpose": "Form, sheet and review text" }
+    },
+    "motion": [
+      { "name": "interaction", "value": "160ms ease-out", "purpose": "Button background and border feedback" }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "52rem" },
+      { "name": "single-column", "value": "42rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Moves between the editor and review.",
+      "html": "<button class=\"ds-primary\">Review character</button>",
+      "css": ".ds-primary { background: var(--green, #236352); color: white; border: 1px solid transparent; border-radius: .4rem; min-height: 2.625rem; padding: .5rem .875rem; font: 650 .875rem/1.3 system-ui; cursor: pointer; } .ds-primary:is(:hover, :active) { background: var(--spruce, #153a30); } .ds-primary:focus-visible { outline: 3px solid var(--green, #236352); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Contains a supporting action.",
+      "html": "<button class=\"ds-secondary\">Retry saving</button>",
+      "css": ".ds-secondary { background: var(--paper, #fdfefa); color: var(--spruce, #153a30); border: 1px solid var(--field-line, #849b8e); border-radius: .4rem; min-height: 2.625rem; padding: .5rem .875rem; font: 650 .875rem/1.3 system-ui; cursor: pointer; } .ds-secondary:is(:hover, :active) { background: var(--selected, #deefe3); border-color: var(--green, #236352); } .ds-secondary:focus-visible { outline: 3px solid var(--green, #236352); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text input",
+      "kind": "input",
+      "refersTo": "text-input",
+      "description": "Uses the browser's native entry and focus affordances.",
+      "html": "<label class=\"ds-field\">Character name<input type=\"text\"></label>",
+      "css": ".ds-field { display: grid; gap: .35rem; font: 650 .875rem/1.55 system-ui; color: var(--ink, #1c2925); } .ds-field input { border: 1px solid var(--field-line, #849b8e); border-radius: .375rem; padding: .45rem .625rem; font: 1rem/1.55 system-ui; } .ds-field input:hover { border-color: var(--green, #236352); } .ds-field input:focus-visible { outline: 3px solid var(--green, #236352); outline-offset: 3px; }"
+    },
+    {
+      "name": "Character sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "Keeps the character name above a divided statistics grid.",
+      "html": "<section class=\"ds-sheet\"><header>Character sheet</header><dl><div><dt>Level</dt><dd>1</dd></div><div><dt>Max HP</dt><dd>15</dd></div></dl></section>",
+      "css": ".ds-sheet { border: 1px solid var(--line, #d3dfd5); border-radius: .875rem; color: var(--ink, #1c2925); background: var(--paper, #fdfefa); font: .875rem/1.55 system-ui; } .ds-sheet header { background: var(--spruce, #153a30); color: white; border-radius: .8rem .8rem 0 0; padding: 1.35rem; font: 700 1.5rem/1.25 'Bitter Variable', Georgia, serif; } .ds-sheet dl { display: grid; grid-template-columns: 1fr 1fr; margin: .25rem 1.35rem 1.25rem; } .ds-sheet dl div { padding: .7rem 0 .55rem; border-bottom: 1px solid var(--line, #d3dfd5); } .ds-sheet dd { margin: .125rem 0 0; font-size: 1.25rem; font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A working character sheet",
+    "overview": "The builder is a working character sheet. The editor groups familiar controls around choices. The sheet puts the results close at hand while leaving full review one action away.",
+    "keyCharacteristics": ["Spruce header", "Continuous form", "Derived statistics grid"]
+  }
+}

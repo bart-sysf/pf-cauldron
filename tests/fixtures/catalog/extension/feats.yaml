@@ -1,0 +1,8 @@
+# Synthetic test content, not a published Pathfinder feat.
+kind: feats
+entries:
+  - id: test-resolute
+    name: Test Resolute
+    category: combat
+    prerequisites: [{ kind: minimum-ability, ability: wis, value: 13 }]
+    effects: [{ kind: stat-modifier, stat: will, value: 1 }]

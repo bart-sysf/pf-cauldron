@@ -1,0 +1,18 @@
+kind: skills
+entries:
+  - { id: acrobatics, name: Acrobatics, ability: dex, trainedOnly: false }
+  - { id: bluff, name: Bluff, ability: cha, trainedOnly: false }
+  - { id: climb, name: Climb, ability: str, trainedOnly: false }
+  - { id: diplomacy, name: Diplomacy, ability: cha, trainedOnly: false }
+  - { id: disguise, name: Disguise, ability: cha, trainedOnly: false }
+  - { id: escape-artist, name: Escape Artist, ability: dex, trainedOnly: false }
+  - { id: handle-animal, name: Handle Animal, ability: cha, trainedOnly: true }
+  - { id: heal, name: Heal, ability: wis, trainedOnly: false }
+  - { id: intimidate, name: Intimidate, ability: cha, trainedOnly: false }
+  - { id: perception, name: Perception, ability: wis, trainedOnly: false }
+  - { id: ride, name: Ride, ability: dex, trainedOnly: false }
+  - { id: sense-motive, name: Sense Motive, ability: wis, trainedOnly: false }
+  - { id: stealth, name: Stealth, ability: dex, trainedOnly: false }
+  - { id: survival, name: Survival, ability: wis, trainedOnly: false }
+  - { id: swim, name: Swim, ability: str, trainedOnly: false }
+  - { id: use-magic-device, name: Use Magic Device, ability: cha, trainedOnly: true }

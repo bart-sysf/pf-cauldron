@@ -1,0 +1,19 @@
+kind: choice-options
+entries:
+  - id: test-lantern-watch
+    name: Lantern Watch
+    groupId: test-racial-training
+    prerequisites:
+      - { kind: any-class }
+      - { kind: minimum-ability, ability: wis, value: 13 }
+    effects: [{ kind: stat-modifier, stat: fort, value: 1 }]
+  - id: test-shield-drill
+    name: Shield Drill
+    groupId: test-class-training
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: [{ kind: stat-modifier, stat: ac, value: 1 }]
+  - id: test-extra-training
+    name: Extra Training
+    groupId: favored-benefit
+    prerequisites: [{ kind: class, id: fighter }]
+    effects: [{ kind: skill-ranks, value: 2 }]
