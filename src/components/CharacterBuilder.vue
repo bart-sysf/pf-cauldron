@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import type { Catalog } from '../catalog/types';
 import {
-  alignments, applyChoice, characterSteps, createCharacter, evaluateCharacter, rulesetVersion,
+  applyChoice, characterSteps, createCharacter, evaluateCharacter, rulesetVersion,
   type CharacterChoices, type CharacterStep,
 } from '../engine/character';
 import {
@@ -40,6 +40,10 @@ const choices = computed({
     if (active.value) active.value.choices = value;
   },
 });
+const deityId = computed({
+  get: () => choices.value.deityId ?? '',
+  set: (id: string) => { choices.value.deityId = id; },
+});
 const current = computed(() => evaluateCharacter(catalog, choices.value));
 const activeId = computed(() => active.value?.id ?? '');
 const section = computed(() => view.value.mode === 'dashboard' ? undefined : view.value.section);
@@ -49,6 +53,9 @@ const choiceEditor = ref<InstanceType<typeof ChoiceEditor>>();
 const activeGroup = ref('');
 const inspectorTarget = ref<HTMLElement>();
 const jumpReturn = shallowRef<HTMLElement>();
+const deleteDialog = ref<HTMLDialogElement>();
+const deleting = ref(false);
+const deleteError = ref('');
 const issue = (field: string) => current.value.issues.find((entry) => entry.field === field)?.message;
 const dashboardHref = computed(() => characterHref({ mode: 'dashboard' }, activeId.value));
 const resumeHref = computed(() => {
@@ -68,27 +75,30 @@ const appearance = [
 const characterName = (name: string) => name.trim() || 'Unnamed character';
 const rosterRows = computed(() => {
   if (roster.value?.status !== 'listed') return [];
-  return [...roster.value.characters].sort((left, right) =>
-    characterName(left.name).localeCompare(characterName(right.name))
+  return roster.value.characters.map(({ id, choices }) => ({
+    id,
+    name: characterName(choices.name),
+    details: entryDetails(choices),
+    outstanding: evaluateCharacter(catalog, choices).issues.length,
+  })).sort((left, right) => left.name.localeCompare(right.name)
     || (left.id < right.id ? -1 : left.id === right.id ? 0 : 1),
   );
 });
 const nameCounts = computed(() => {
   const counts = new Map<string, number>();
   for (const row of rosterRows.value) {
-    const name = characterName(row.name);
-    counts.set(name, (counts.get(name) ?? 0) + 1);
+    counts.set(row.name, (counts.get(row.name) ?? 0) + 1);
   }
   return counts;
 });
-const entryDetails = ({ raceId, classId }: RosterEntry) => [
+const entryDetails = ({ raceId, classId }: RosterEntry['choices']) => [
   catalog.races.find(({ id }) => id === raceId)?.name,
   catalog.classes.find(({ id }) => id === classId)?.name,
 ].filter(Boolean).join(' · ');
 
-function distinguishingId(row: RosterEntry) {
+function distinguishingId(row: { id: string; name: string }) {
   let size = Math.min(8, row.id.length);
-  const peers = rosterRows.value.filter(({ name, id }) => id !== row.id && characterName(name) === characterName(row.name));
+  const peers = rosterRows.value.filter(({ name, id }) => id !== row.id && name === row.name);
   while (size < row.id.length && peers.some(({ id }) => id.slice(0, size) === row.id.slice(0, size))) size++;
   return row.id.slice(0, size);
 }
@@ -105,7 +115,8 @@ async function focusCorrection(field: string, navigation: number) {
   if (await choiceEditor.value?.focusField(field)) return;
   if (navigation !== routeSequence) return;
   const targets: Record<string, string> = {
-    name: 'character-name', race: 'character-race', class: 'character-class', skills: 'skills-budget',
+    name: 'character-name', race: 'character-race', deity: 'character-deity',
+    alignment: 'character-alignment', class: 'character-class', skills: 'skills-budget',
   };
   const target = document.getElementById(targets[field] ?? field);
   if (target && !target.matches(':disabled')) target.focus();
@@ -118,6 +129,7 @@ let routeSequence = 0;
 async function showLocation({ journey, focus = true, reload = false }: {
   journey?: Journey; focus?: boolean; reload?: boolean;
 } = {}) {
+  deleteDialog.value?.close();
   const navigation = ++routeSequence;
   const url = new URL(location.href);
   const route = characterRoute(url);
@@ -278,6 +290,34 @@ function save({ ranksOnly = false } = {}) {
   void session.flush();
 }
 
+function openDelete() {
+  deleteError.value = '';
+  deleteDialog.value?.showModal();
+}
+
+async function deleteCharacter() {
+  const session = active.value;
+  if (!session || deleting.value) return;
+  deleting.value = true;
+  deleteError.value = '';
+  try {
+    await session.settled();
+    const result = await storage.remove(session.id, session.revision);
+    if (!result.ok) {
+      deleteError.value = result.message;
+      return;
+    }
+    session.stop();
+    sessions.delete(session.id);
+    if (active.value === session) {
+      history.replaceState(null, '', '/');
+      await showLocation();
+    }
+  } finally {
+    deleting.value = false;
+  }
+}
+
 function rememberContentFocus(event: FocusEvent) {
   if (event.target instanceof HTMLElement) jumpReturn.value = event.target;
 }
@@ -316,9 +356,12 @@ function jumpBack() {
       <ul v-if="rosterRows.length" class="roster-list">
         <li v-for="entry in rosterRows" :key="entry.id">
           <a :href="characterHref(destination, entry.id)">
-            <strong>{{ characterName(entry.name) }}</strong>
-            <span v-if="entryDetails(entry)">{{ entryDetails(entry) }}</span>
-            <span v-if="(nameCounts.get(characterName(entry.name)) ?? 0) > 1" class="roster-id">ID {{ distinguishingId(entry) }}</span>
+            <span class="roster-character">
+              <strong>{{ entry.name }}</strong>
+              <span v-if="entry.details">{{ entry.details }}</span>
+              <span v-if="(nameCounts.get(entry.name) ?? 0) > 1" class="roster-id">ID {{ distinguishingId(entry) }}</span>
+            </span>
+            <span class="roster-count">{{ entry.outstanding }} open {{ entry.outstanding === 1 ? 'action' : 'actions' }}</span>
           </a>
         </li>
       </ul>
@@ -355,7 +398,7 @@ function jumpBack() {
         <div v-else :key="`${activeId}:${view.mode}:${section}`" class="builder-form">
           <section v-if="section === 'information'" class="form-section" aria-label="Identity and appearance">
             <div class="detail-grid">
-              <div class="field character-name">
+              <div class="field">
                 <label for="character-name">Character name</label>
                 <input id="character-name" v-model="choices.name" type="text" autocomplete="off" :aria-describedby="issue('name') ? 'name-error' : undefined" />
                 <p v-if="issue('name')" id="name-error" class="section-note">{{ issue('name') }}</p>
@@ -369,11 +412,33 @@ function jumpBack() {
                 </select>
                 <p v-if="issue('race')" id="race-error" class="section-note">{{ issue('race') }}</p>
               </div>
+            </div>
+            <div class="detail-grid faith-fields">
+              <div class="field">
+                <label for="character-deity">Deity <span class="section-note">Optional</span></label>
+                <select id="character-deity" v-model="deityId" :aria-invalid="issue('deity') ? true : undefined"
+                  :aria-describedby="issue('deity') ? 'deity-error' : current.deity ? 'deity-details' : undefined">
+                  <option value="">No deity</option>
+                  <option v-if="choices.deityId && !current.deity" :value="choices.deityId">{{ choices.deityId }} (unavailable)</option>
+                  <option v-for="deity in catalog.deities" :key="deity.id" :value="deity.id">{{ deity.name }}</option>
+                </select>
+                <div v-if="current.deity" id="deity-details" class="deity-details">
+                  <strong>{{ current.deity.alignment }}</strong>
+                  <p>{{ current.deity.description }}</p>
+                </div>
+                <p v-if="issue('deity')" id="deity-error" class="error">{{ issue('deity') }}</p>
+              </div>
               <div class="field">
                 <label for="character-alignment">Alignment</label>
-                <select id="character-alignment" v-model="choices.alignment">
-                  <option v-for="alignment in alignments" :key="alignment" :value="alignment">{{ alignment || 'Unset' }}</option>
+                <select id="character-alignment" v-model="choices.alignment" :aria-invalid="issue('alignment') ? true : undefined"
+                  :aria-describedby="current.alignmentRestriction ? (issue('alignment') ? 'alignment-note alignment-error' : 'alignment-note') : undefined">
+                  <option v-for="{ alignment, reason } in current.alignmentOptions" :key="alignment" :value="alignment"
+                    :disabled="Boolean(reason)" :title="reason">{{ alignment || 'Unset' }}{{ reason ? ' (restricted)' : '' }}</option>
                 </select>
+                <p v-if="current.alignmentRestriction" id="alignment-note" class="section-note">{{ current.alignmentRestriction }}</p>
+                <p v-if="issue('alignment')" id="alignment-error" class="error">
+                  {{ choices.alignment ? 'Choose a permitted alignment to keep this deity.' : issue('alignment') }}
+                </p>
               </div>
             </div>
             <div class="appearance-fields">
@@ -409,23 +474,14 @@ function jumpBack() {
       </div>
       <aside id="character-actions" class="character-actions" tabindex="-1" aria-labelledby="character-actions-heading">
         <h2 id="character-actions-heading">{{ section ? 'Step actions' : 'Character actions' }}</h2>
-        <p v-if="!section" class="sheet-state" :data-complete="current.complete" role="status">{{ current.complete ? 'Character complete' : 'Character in progress' }}</p>
         <nav v-if="view.mode === 'create'" class="step-actions" aria-label="Creation steps">
-          <a v-if="stepIndex > 0" class="button button-secondary" :href="stepHref(characterSteps[stepIndex - 1])" data-journey="checkpoint">Previous</a>
-          <a v-if="stepIndex < characterSteps.length - 1" class="button button-primary" :href="stepHref(characterSteps[stepIndex + 1])" data-journey="checkpoint">Next</a>
-          <a v-else class="button button-primary" :href="dashboardHref" data-journey="finish">Finish creation</a>
+          <a v-if="stepIndex > 0" class="action-text" :href="stepHref(characterSteps[stepIndex - 1])" data-journey="checkpoint">Previous</a>
+          <a v-if="stepIndex < characterSteps.length - 1" class="button step-next"
+            :class="section === 'skills' && pendingSkills ? 'button-secondary' : 'button-primary'"
+            :href="stepHref(characterSteps[stepIndex + 1])" data-journey="checkpoint">Next</a>
+          <a v-else class="button button-primary step-next" :href="dashboardHref" data-journey="finish">Finish creation</a>
         </nav>
-        <div class="actions">
-          <a v-if="!section && resumeHref" :href="resumeHref" class="button button-primary" data-journey="checkpoint">Resume creation</a>
-          <a v-if="section" class="button button-secondary" :href="dashboardHref">Return to dashboard</a>
-          <a class="button button-quiet" href="/">Saved characters</a>
-        </div>
-        <div class="save-controls">
-          <button v-if="active.status !== 'conflict'" class="button button-secondary" type="button" @click="save()">{{ active.message ? 'Retry saving' : 'Save' }}</button>
-          <span class="save-status" :data-status="active.status" role="status">{{ saveLabel }}</span>
-          <p v-if="active.message" class="error" role="alert">{{ active.message }}</p>
-          <button v-if="active.status === 'conflict'" type="button" class="button button-secondary" @click="showLocation({ reload: true })">Reload saved character</button>
-        </div>
+        <a v-else-if="!section && resumeHref" :href="resumeHref" class="button button-primary resume-action" data-journey="checkpoint">Resume creation</a>
         <div v-if="pendingSkills" class="rank-actions">
           <p v-if="active.skillMessage" class="error" role="alert">{{ active.skillMessage }}</p>
           <template v-if="section === 'skills'">
@@ -438,8 +494,31 @@ function jumpBack() {
         </div>
         <CharacterActions v-if="!section" :result="current" :edit-href="editHref" />
         <div ref="inspectorTarget"></div>
+        <div class="save-controls">
+          <div class="save-row">
+            <button v-if="active.status === 'conflict'" type="button" class="button button-secondary" @click="showLocation({ reload: true })">Reload saved character</button>
+            <button v-else class="button button-secondary" type="button" @click="save()">{{ active.message ? 'Retry saving' : 'Save' }}</button>
+            <span class="save-status" :data-status="active.status" role="status">{{ saveLabel }}</span>
+          </div>
+          <p v-if="active.message" class="error" role="alert">{{ active.message }}</p>
+          <a class="delete-link" href="#delete-character" aria-haspopup="dialog" @click.prevent="openDelete">Delete this character</a>
+        </div>
+        <nav class="character-links" aria-label="Character navigation">
+          <a v-if="section" class="action-text" :href="dashboardHref">Return to dashboard</a>
+          <a class="action-text" href="/">Saved characters</a>
+        </nav>
         <a class="action-jump return-to-content" href="#character-view-heading" @click.prevent="jumpBack">Back to character content</a>
       </aside>
     </div>
+    <dialog id="delete-character" ref="deleteDialog" class="delete-dialog"
+      aria-labelledby="delete-heading" aria-describedby="delete-description" @cancel="deleting && $event.preventDefault()">
+      <h2 id="delete-heading">Delete this character?</h2>
+      <p id="delete-description"><strong>{{ characterName(choices.name) }}</strong> will be permanently removed from this browser.</p>
+      <p v-if="deleteError" class="error" role="alert">{{ deleteError }}</p>
+      <div class="actions">
+        <button class="button button-secondary" type="button" autofocus :disabled="deleting" @click="deleteDialog?.close()">Cancel</button>
+        <button class="button button-danger" type="button" :disabled="deleting" @click="deleteCharacter">{{ deleting ? 'Deleting…' : 'Delete character' }}</button>
+      </div>
+    </dialog>
   </main>
 </template>

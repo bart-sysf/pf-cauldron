@@ -80,7 +80,7 @@ export function choiceGroupsForSection(groups: EvaluatedChoiceGroup[], section: 
 }
 
 export function sectionForField(field: string, groups: EvaluatedChoiceGroup[]): CharacterStep {
-  if (field === 'name' || field === 'race') return 'information';
+  if (['name', 'race', 'deity', 'alignment'].includes(field)) return 'information';
   if (field === 'class') return 'class';
   if (field === 'ability-method' || field.startsWith('ability:')) return 'abilities';
   if (field === 'skills' || field.startsWith('skill:')) return 'skills';

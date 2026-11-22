@@ -1,0 +1,27 @@
+kind: deities
+entries:
+  - id: luma-of-the-hearth
+    name: Luma of the Hearth
+    description: Patron of safe homes, hospitality and keeping one's word.
+    alignment: Lawful Good
+    allowedAlignments: [Lawful Good, Neutral Good, Lawful Neutral]
+  - id: keeper-of-green-roots
+    name: Keeper of Green Roots
+    description: Guardian of wild places and the cycles of growth and decay.
+    alignment: Neutral
+    allowedAlignments: [Neutral Good, Lawful Neutral, Neutral, Chaotic Neutral, Neutral Evil]
+  - id: the-waywind
+    name: The Waywind
+    description: Patron of travelers, unlikely discoveries and freely chosen paths.
+    alignment: Chaotic Good
+    allowedAlignments: [Neutral Good, Chaotic Good, Chaotic Neutral]
+  - id: the-iron-witness
+    name: The Iron Witness
+    description: Patron of binding contracts, strict hierarchies and ambition.
+    alignment: Lawful Evil
+    allowedAlignments: [Lawful Neutral, Lawful Evil, Neutral Evil]
+  - id: the-ash-crown
+    name: The Ash Crown
+    description: Patron of ruin, vengeance and the downfall of rulers.
+    alignment: Chaotic Evil
+    allowedAlignments: [Chaotic Neutral, Neutral Evil, Chaotic Evil]

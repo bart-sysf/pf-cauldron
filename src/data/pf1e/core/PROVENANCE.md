@@ -18,7 +18,7 @@ legacy official Reference Document, hosted by Archives of Nethys:
 - Feat categories, prerequisites and effects: https://legacy.aonprd.com/coreRulebook/feats.html
 - General character creation rules: https://legacy.aonprd.com/coreRulebook/gettingStarted.html
 - Ability generation, purchase costs and modifiers: https://legacy.aonprd.com/coreRulebook/gettingStarted.html#generating-ability-scores
-- The nine alignments: https://legacy.aonprd.com/coreRulebook/additionalRules.html#alignment
+- The nine alignments and one-step distance: https://legacy.aonprd.com/coreRulebook/additionalRules.html#alignment
 - Source Open Content declaration and exact OGL text: https://legacy.aonprd.com/openGameLicense.html
 
 `OGL-1.0a.txt` preserves the official page's license text and complete Section 15
@@ -48,5 +48,7 @@ generation. Ability modifiers use floor((final score − 10) / 2). Exact-budget
 completion, saved assignments and cancellation are application behavior.
 
 Alignment combines lawful/neutral/chaotic with good/neutral/evil, using “Neutral”
-for the center. Alignment and entered appearance details are descriptive only in
-this starter and have no effects on derived statistics.
+for the center. The optional deity entries are original examples. FeatForge
+requires a follower of a selected deity to choose one of that deity’s listed
+alignments. The starter entries use the Core one-step guideline on either axis.
+Deity, alignment and appearance have no effects on derived statistics.

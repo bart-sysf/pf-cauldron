@@ -1,12 +1,9 @@
-import { abilityNames, type AbilityId, type Catalog, type StatId } from '../catalog/types';
+import { abilityNames, alignmentNames, type AbilityId, type Catalog, type StatId } from '../catalog/types';
 import { changePicks, makeChoiceEvaluator, type CharacterIssue, type ChoiceCommand } from './choices';
 import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from './ability-generation';
 
 export { abilityNames };
-export const alignments = [
-  '', 'Lawful Good', 'Neutral Good', 'Chaotic Good', 'Lawful Neutral', 'Neutral', 'Chaotic Neutral',
-  'Lawful Evil', 'Neutral Evil', 'Chaotic Evil',
-] as const;
+export const alignments = ['', ...alignmentNames] as const;
 export const characterSteps = ['information', 'abilities', 'class', 'skills', 'languages', 'feats'] as const;
 export type CharacterStep = typeof characterSteps[number];
 export type { EvaluatedChoiceGroup } from './choices';
@@ -18,6 +15,7 @@ export const rulesetVersion = 'pf1e:level-1:2';
 export interface CharacterChoices {
   name: string;
   alignment: string;
+  deityId?: string;
   hair: string;
   height: string;
   age: string;
@@ -36,6 +34,7 @@ export function createCharacter(): CharacterChoices {
   return {
     name: '',
     alignment: '',
+    deityId: '',
     hair: '',
     height: '',
     age: '',
@@ -67,6 +66,16 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
 
   const race = catalog.races.find(({ id }) => id === choices.raceId);
   const characterClass = catalog.classes.find(({ id }) => id === choices.classId);
+  const deity = catalog.deities.find(({ id }) => id === choices.deityId);
+  const alignmentRestriction = deity ? `${deity.name} accepts these alignments: ${deity.allowedAlignments.join(', ')}.` : '';
+  const alignmentOptions = alignments.map((alignment) => ({
+    alignment,
+    reason: alignment && deity && !deity.allowedAlignments.includes(alignment) ? alignmentRestriction : undefined,
+  }));
+  if (choices.deityId && !deity) issue('deity', 'Choose a deity from the current catalog or clear this choice.');
+  if (deity && !deity.allowedAlignments.some((alignment) => alignment === choices.alignment)) {
+    issue('alignment', choices.alignment ? alignmentRestriction : 'Choose an alignment allowed by your deity.');
+  }
   if (!choices.name.trim()) issue('name', 'Enter a character name.');
   if (!race) issue('race', choices.raceId ? 'Choose a race from the current catalog.' : 'Choose a race.');
   if (!characterClass) issue('class', choices.classId ? 'Choose a class from the current catalog.' : 'Choose a class.');
@@ -142,6 +151,9 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     issues,
     race,
     characterClass,
+    deity,
+    alignmentOptions,
+    alignmentRestriction,
     abilities: scores,
     stats,
     skillBudget,

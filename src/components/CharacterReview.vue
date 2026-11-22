@@ -14,6 +14,7 @@ const props = defineProps<{
 const identity = computed(() => [
   ['Race', props.result.race?.name || '—'],
   ['Class', props.result.characterClass?.name || '—'],
+  ['Deity', props.result.deity?.name || props.choices.deityId || '—'],
   ['Alignment', props.choices.alignment || '—'],
   ...(['hair', 'height', 'age', 'eyes', 'weight'] as const)
     .filter((field) => props.choices[field])
