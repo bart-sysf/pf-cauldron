@@ -246,6 +246,11 @@ input[type="checkbox"]:disabled { cursor: default; }
 .selected-choice > button { flex-shrink: 0; }
 .selected-choice-name.issue-link { color: var(--spruce); font-weight: 650; padding-block: 0; }
 .choice-target { margin-block: 1rem; }
+.feat-allowances { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .5rem; margin-block: 1rem; padding: 0; list-style: none; }
+.feat-allowances li { padding: .625rem .75rem; border: 1px solid var(--line); border-radius: .375rem; font-size: .875rem; }
+.feat-allowances strong, .feat-allowances span { display: block; }
+.feat-allowances span { color: var(--muted); }
+.feat-allowances p { margin-block-start: .25rem; overflow-wrap: anywhere; }
 .choice-layout { display: grid; grid-template-areas: "selected" "filters" "inspection" "results"; }
 .choice-available, .choice-side { display: contents; }
 .choice-filters { grid-area: filters; }

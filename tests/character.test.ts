@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
 import { applyChoice, createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
+import { featChoices } from '../src/engine/choices';
 
 function humanFighter(): CharacterChoices {
   return {
@@ -31,6 +32,40 @@ function completeFighter(): CharacterChoices {
     },
   };
 }
+
+describe('automatic feat slots', () => {
+  it('uses the combat-only slot first and leaves general slots for unrestricted choices', () => {
+    const choices = humanFighter();
+    const result = () => evaluateCharacter(coreCatalog, choices);
+    const find = (id: string) => featChoices(result().choiceGroups.flatMap(({ slots }) => slots)).find((option) => option.id === id)!;
+    const select = (id: string) => {
+      const option = find(id);
+      choices.picks = applyChoice(choices, result(), { slotId: option.target!.id, optionId: id })!;
+    };
+
+    expect(find('dodge').target?.id).toBe('fighter-bonus');
+    expect(find('toughness').target?.id).toBe('level-one');
+    select('dodge');
+    expect(find('dodge').target).toBeUndefined();
+    expect(find('improved-initiative').target?.id).toBe('level-one');
+    select('toughness');
+    expect(find('improved-initiative').target?.id).toBe('human-bonus');
+    select('improved-initiative');
+    expect(find('iron-will')).toMatchObject({ reason: expect.stringMatching(/no compatible/i) });
+    expect(find('iron-will').target).toBeUndefined();
+    expect(choices.picks['fighter-bonus']).toEqual(['dodge']);
+  });
+
+  it('reports prerequisites and only offers candidates that fit the remaining slots', () => {
+    const choices = humanFighter();
+    choices.baseScores.dex = 12;
+    choices.picks['level-one'] = ['toughness'];
+    choices.picks['human-bonus'] = ['iron-will'];
+    const options = featChoices(evaluateCharacter(coreCatalog, choices).choiceGroups.flatMap(({ slots }) => slots));
+    expect(options.filter(({ target }) => target).map(({ id }) => id)).toEqual(['improved-initiative']);
+    expect(options.find(({ id }) => id === 'dodge')?.reason).toMatch(/Dexterity 13/);
+  });
+});
 
 describe('level 1 rules', () => {
   it('completes the Human Fighter reference sheet', () => {

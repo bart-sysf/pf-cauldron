@@ -35,6 +35,7 @@ export interface EvaluatedChoiceSlot {
   id: string;
   name: string;
   poolKind: ChoicePool['kind'] | 'unavailable';
+  featCategory?: Extract<ChoicePool, { kind: 'feats' }>['category'];
   owner?: string;
   source: string;
   used: number;
@@ -237,6 +238,7 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
     : undefined;
   const slot: EvaluatedChoiceSlot = {
     id, name, owner, poolKind: grant.pool.kind, source: grant.source, field, used: picks.length, allowed: allowance,
+    featCategory: grant.pool.kind === 'feats' ? grant.pool.category : undefined,
     replaceable, rule, reason: definition.reason ?? overageReason ?? fullReason, selected,
     options: candidates.map(({ id, name, source, detail, automatic, blocked }) => ({
       id, name, source, detail, automatic,
@@ -336,6 +338,33 @@ function grantedChoices(catalog: Catalog, race: Race | undefined): Record<string
 }
 
 export type ChoiceCommand = { slotId: string; optionId: string } | { slotId: string; index: number };
+
+export function featChoices(slots: EvaluatedChoiceSlot[]) {
+  const ordered = [
+    ...slots.filter(({ featCategory }) => featCategory === 'combat'),
+    ...slots.filter(({ featCategory }) => featCategory === 'general'),
+  ];
+  const byId = new Map<string, { slot: EvaluatedChoiceSlot; option: EvaluatedChoiceOption }[]>();
+  for (const slot of ordered) {
+    for (const option of slot.options) {
+      const candidate = { slot, option };
+      const entries = byId.get(option.id);
+      if (entries) entries.push(candidate);
+      else byId.set(option.id, [candidate]);
+    }
+  }
+  return [...byId.values()].map((entries) => {
+    const compatible = entries.filter(({ slot, option }) => slot.allowed > 0 && !option.reason);
+    const available = compatible.find(({ slot }) => slot.used < slot.allowed);
+    if (available) return { ...available.option, target: available.slot };
+    const fallback = entries.find(({ slot }) => slot.featCategory === 'general') ?? entries[0];
+    return {
+      ...fallback.option,
+      target: undefined,
+      reason: compatible.length ? 'No compatible feat slots are open. Clear a selected feat to make room.' : fallback.option.reason,
+    };
+  }).sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+}
 
 /** Return a new map for accepted commands. Browsing and rejected commands have no saveable change. */
 export function changePicks(picks: Picks, groups: EvaluatedChoiceGroup[], command: ChoiceCommand): Picks | undefined {

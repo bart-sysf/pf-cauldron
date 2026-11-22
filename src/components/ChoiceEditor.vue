@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
-import { standardGroups } from '../catalog/types';
 import type { EvaluatedChoiceGroup } from '../engine/character';
+import { featChoices, type EvaluatedChoiceSlot } from '../engine/choices';
 
 const props = defineProps<{ groups: EvaluatedChoiceGroup[]; activeGroup: string }>();
 const emit = defineEmits<{
@@ -13,24 +13,34 @@ const search = ref('');
 const limit = ref(20);
 const targetId = ref('');
 const inspectedId = ref('');
-const featGroupIds = new Set([standardGroups.levelFeat, standardGroups.racialFeats, standardGroups.classFeats]);
+const inspectedSlotId = ref('');
+const featWorkspaceId = '$feats';
+const isFeatSlot = ({ poolKind }: EvaluatedChoiceSlot) => poolKind === 'feats' || poolKind === 'unavailable';
 const workspaces = computed<EvaluatedChoiceGroup[]>(() => {
-  const featGroups = props.groups.filter(({ id }) => featGroupIds.has(id));
-  const first = featGroups[0];
-  if (!first) return props.groups;
-  const feats = {
-    id: first.id,
+  const slots = props.groups.flatMap((entry) => entry.slots.filter(isFeatSlot));
+  if (!slots.length) return props.groups;
+  const otherGroups = props.groups.flatMap((entry) => {
+    const remaining = entry.slots.filter((slot) => !isFeatSlot(slot));
+    if (remaining.length === entry.slots.length) return [entry];
+    if (!remaining.length && !entry.granted.length) return [];
+    return [{
+      ...entry, slots: remaining,
+      used: remaining.reduce((total, slot) => total + slot.used, 0),
+      allowed: remaining.reduce((total, slot) => total + slot.allowed, 0),
+      reason: remaining.length === 1 ? remaining[0].reason : undefined,
+    }];
+  });
+  return [{
+    id: featWorkspaceId,
     name: 'Feats',
-    slots: featGroups.flatMap(({ slots }) => slots),
-    granted: featGroups.flatMap(({ granted }) => granted),
-    used: featGroups.reduce((total, entry) => total + entry.used, 0),
-    allowed: featGroups.reduce((total, entry) => total + entry.allowed, 0),
-  };
-  return props.groups.filter(({ id }) => id === first.id || !featGroupIds.has(id))
-    .map((entry) => entry.id === first.id ? feats : entry);
+    slots,
+    granted: [],
+    used: slots.reduce((total, slot) => total + slot.used, 0),
+    allowed: slots.reduce((total, slot) => total + slot.allowed, 0),
+  }, ...otherGroups];
 });
 const group = computed(() => workspaces.value.find((entry) => entry.id === props.activeGroup) ?? workspaces.value[0]);
-const isFeats = computed(() => !!group.value && featGroupIds.has(group.value.id));
+const isFeats = computed(() => group.value?.id === featWorkspaceId);
 const listLayout = computed(() => isFeats.value
   || group.value?.slots.some((entry) => !entry.replaceable && entry.options.length > 0));
 const slot = computed(() => group.value?.slots.find((entry) => entry.id === targetId.value)
@@ -38,12 +48,27 @@ const slot = computed(() => group.value?.slots.find((entry) => entry.id === targ
 const selected = computed(() => group.value?.slots.flatMap((entry) => entry.selected.map((pick) => ({
   ...pick, slotId: entry.id, slotName: entry.name, inspectable: entry.options.some(({ id }) => id === pick.id),
 }))) ?? []);
-const filtered = computed(() => (slot.value?.options ?? []).filter((option) => (showAll.value || !option.reason) && option.name.toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase())));
+const featOptions = computed(() => isFeats.value ? featChoices(group.value?.slots ?? []) : []);
+const featAllowances = computed(() => ([
+  { category: 'general', label: 'General feat slots' },
+  { category: 'combat', label: 'Combat-only feat slots' },
+]).map(({ category, label }) => {
+  const open = group.value?.slots.filter((slot) => slot.featCategory === category && slot.used < slot.allowed) ?? [];
+  return { label, open };
+}));
+const options = computed(() => isFeats.value ? featOptions.value : slot.value?.options ?? []);
+const filtered = computed(() => options.value.filter((option) => (showAll.value || !option.reason) && option.name.toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase())));
 const visible = computed(() => filtered.value.slice(0, limit.value));
-const inspected = computed(() => slot.value?.options.find((entry) => entry.id === inspectedId.value));
+const inspectedSlot = computed(() => isFeats.value
+  ? group.value?.slots.find((entry) => entry.id === inspectedSlotId.value
+    && entry.selected.some((pick) => pick.id === inspectedId.value))
+  : slot.value);
+const inspectedFeatTarget = computed(() => featOptions.value.find((option) => option.id === inspectedId.value)?.target);
+const inspected = computed(() => (inspectedSlot.value?.options ?? options.value).find((entry) => entry.id === inspectedId.value));
 const inspectedPick = computed(() => listLayout.value
-  ? slot.value?.selected.find(({ id }) => id === inspectedId.value)
+  ? inspectedSlot.value?.selected.find(({ id }) => id === inspectedId.value)
   : undefined);
+const slotReason = computed(() => isFeats.value ? undefined : slot.value?.reason);
 const searchInput = ref<HTMLInputElement>();
 const inspectionHeading = ref<HTMLElement>();
 const selectedHeading = ref<HTMLElement>();
@@ -54,6 +79,7 @@ watch(() => group.value?.id, () => {
   limit.value = 20;
   targetId.value = group.value?.slots.find((entry) => entry.allowed > 0)?.id ?? group.value?.slots[0]?.id ?? '';
   inspectedId.value = '';
+  inspectedSlotId.value = '';
 }, { immediate: true });
 watch([search, showAll, targetId], () => { limit.value = 20; });
 watch(() => slot.value?.id, () => { inspectedId.value = ''; });
@@ -63,6 +89,7 @@ async function inspect(id: string, event: MouseEvent) {
     inspectedId.value = '';
     return;
   }
+  inspectedSlotId.value = '';
   inspectedId.value = id;
   if (listLayout.value && event.detail > 0 && !('pointerType' in event && event.pointerType === 'touch')) return;
   await nextTick();
@@ -70,7 +97,8 @@ async function inspect(id: string, event: MouseEvent) {
 }
 
 async function inspectSelected(slotId: string, id: string) {
-  targetId.value = slotId;
+  if (isFeats.value) inspectedSlotId.value = slotId;
+  else targetId.value = slotId;
   await nextTick();
   inspectedId.value = id;
   await nextTick();
@@ -78,11 +106,12 @@ async function inspectSelected(slotId: string, id: string) {
 }
 
 function selectOption(id: string) {
-  const target = slot.value;
-  const option = target?.options.find((entry) => entry.id === id);
-  if (target && option && !option.reason && !option.automatic) {
-    emit('select', { slotId: target.id, optionId: option.id });
-  }
+  const option = options.value.find((entry) => entry.id === id);
+  if (!option || option.reason || option.automatic) return;
+  const target = isFeats.value ? featOptions.value.find((entry) => entry.id === id)?.target : slot.value;
+  if (!target) return;
+  if (isFeats.value) inspectedSlotId.value = target.id;
+  emit('select', { slotId: target.id, optionId: id });
 }
 
 async function loadMore() {
@@ -104,7 +133,7 @@ async function focusField(field: string) {
   emit('update:activeGroup', destination.id);
   await nextTick();
   const target = destination.slots.find((entry) => entry.field === field || entry.selected.some((pick) => pick.field === field));
-  if (target) targetId.value = target.id;
+  if (target && !isFeats.value) targetId.value = target.id;
   await nextTick();
   (document.getElementById(`choice-clear-${field}`) ?? searchInput.value)?.focus();
   return true;
@@ -136,9 +165,16 @@ defineExpose({ focusField });
           <p v-for="detail in grant.detail" :key="detail" class="section-note">{{ detail }}</p>
         </div>
       </div>
-      <template v-if="slot">
+      <ul v-if="isFeats" class="feat-allowances" aria-label="Feat slots remaining">
+        <li v-for="{ label, open } in featAllowances" :key="label">
+          <strong>{{ label }}</strong>
+          <span>{{ open.length }} remaining</span>
+          <p v-if="open.length" class="section-note">{{ open.map(({ name }) => name).join(' · ') }}</p>
+        </li>
+      </ul>
+      <template v-else-if="slot">
         <div v-if="group.slots.length > 1" class="field choice-target">
-          <label for="choice-target">{{ isFeats ? 'Feat slot' : 'Choose a target' }}</label>
+          <label for="choice-target">Choose a target</label>
           <select id="choice-target" :value="slot.id" @change="targetId = ($event.target as HTMLSelectElement).value">
             <option v-for="target in group.slots" :key="target.id" :value="target.id">{{ target.name }} · {{ target.used }} / {{ target.allowed }}</option>
           </select>
@@ -167,7 +203,8 @@ defineExpose({ focusField });
             <p class="section-note choice-result-count" role="status">{{ visible.length }} of {{ filtered.length }} {{ showAll ? 'matching choices' : 'eligible choices' }}</p>
             <p v-if="listLayout && visible.length" class="section-note choice-mouse-hint">Click to inspect. Double-click an eligible row to choose it.</p>
             <div v-if="!filtered.length" class="choice-empty">
-              <p>{{ search.trim() ? 'No choices match this name.' : showAll ? 'There are no candidates for this target.' : 'No eligible choices for this target yet.' }}</p>
+              <p v-if="isFeats && !showAll && !search.trim() && featAllowances.every(({ open }) => !open.length)">No feat slots are open. Clear a selected feat to make room.</p>
+              <p v-else>{{ search.trim() ? 'No choices match this name.' : showAll ? 'There are no candidates.' : 'No eligible choices yet.' }}</p>
               <p v-if="!search.trim() && !showAll" class="section-note">{{ slot?.reason || group.reason ? 'Show all to browse the candidates.' : 'Show all to inspect options and their requirements.' }}</p>
               <button v-if="search" type="button" class="button button-quiet" @click="clearSearch">Clear search</button>
             </div>
@@ -177,28 +214,29 @@ defineExpose({ focusField });
                   :aria-controls="inspectedId === option.id ? 'choice-inspection' : undefined"
                   :aria-describedby="option.reason
                     ? option.reason === group.reason ? 'choice-group-reason'
-                      : option.reason === slot?.reason ? 'choice-slot-reason' : `candidate-reason-${option.id}`
+                      : option.reason === slotReason ? 'choice-slot-reason' : `candidate-reason-${option.id}`
                     : undefined"
                   @click="inspect(option.id, $event)"
                   @dblclick="listLayout && selectOption(option.id)">
                   <span>{{ option.name }}</span><span class="section-note">{{ option.automatic ? 'Automatic' : option.reason ? 'Unavailable' : 'Eligible' }}<template v-if="!listLayout"> · Inspect</template></span>
                 </button>
-                <p v-if="option.reason && option.reason !== slot?.reason && option.reason !== group.reason" :id="`candidate-reason-${option.id}`" class="error candidate-reason">{{ option.reason }}</p>
+                <p v-if="option.reason && option.reason !== slotReason && option.reason !== group.reason" :id="`candidate-reason-${option.id}`" class="error candidate-reason">{{ option.reason }}</p>
               </li>
             </ul>
             <button v-if="visible.length < filtered.length" type="button" class="button button-secondary choice-more" @click="loadMore">Show next {{ Math.min(20, filtered.length - visible.length) }}</button>
           </div>
         </div>
         <div class="choice-side">
-          <section v-if="inspected && slot" id="choice-inspection" class="choice-inspection" aria-labelledby="inspected-choice-heading">
+          <section v-if="inspected" id="choice-inspection" class="choice-inspection" aria-labelledby="inspected-choice-heading">
             <h4 id="inspected-choice-heading" ref="inspectionHeading" tabindex="-1">{{ inspected.name }}</h4>
-            <p class="section-note"><span v-if="slot.owner">Granted by {{ slot.owner }} · </span>Source: {{ inspected.source }}</p>
+            <p class="section-note"><span v-if="(inspectedSlot ?? inspectedFeatTarget)?.owner">Granted by {{ (inspectedSlot ?? inspectedFeatTarget)?.owner }} · </span>Source: {{ inspected.source }}</p>
             <p v-for="detail in inspected.detail" :key="detail">{{ detail }}</p>
-            <p v-if="inspectedPick?.effective" class="section-note">Selected in this slot.</p>
+            <p v-if="inspectedPick?.effective" class="section-note">Selected in {{ inspectedSlot?.name }}.</p>
+            <p v-else-if="inspectedFeatTarget && !inspectedPick" class="section-note">Uses {{ inspectedFeatTarget.name }}.</p>
             <p v-else-if="inspected.reason" id="inspected-choice-reason" class="error">{{ inspectedPick?.reason ?? inspected.reason }}</p>
             <button v-if="!inspectedPick" type="button" class="button button-primary" :disabled="!!inspected.reason || inspected.automatic"
               :aria-describedby="inspected.reason ? 'inspected-choice-reason' : undefined"
-              @click="selectOption(inspected.id)">{{ slot.replaceable && slot.used ? 'Replace with ' : 'Select ' }}{{ inspected.name }}</button>
+              @click="selectOption(inspected.id)">{{ !isFeats && slot?.replaceable && slot.used ? 'Replace with ' : 'Select ' }}{{ inspected.name }}</button>
           </section>
           <section v-else-if="listLayout" class="choice-inspection" aria-label="Option details">
             <h4>Option details</h4>
