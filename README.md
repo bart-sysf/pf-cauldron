@@ -60,6 +60,8 @@ Open [the local image](http://localhost:4387/). The same image serves the roster
 
 Pull requests check types, tests, static output and HTTP responses from the image. A qualifying merge into `main` publishes a GitHub release and the image `ghcr.io/bart-sysf/pf-featforge:<version>`. Semantic-release selects the version. `breaking:` requests a major bump, `feat:` a minor bump, and `fix:` or `chore:` a patch bump. The Git tag, `VERSION` and `CHANGELOG.md` come from that release. A Trivy scan reports fixable high and critical findings after the image publishes.
 
+GHCR controls package visibility separately from repository visibility. The first publish creates a private package by default. Sign in to GHCR with package read access before inspecting or pulling a private image.
+
 ```sh
 gh release view --repo bart-sysf/pf-featforge v<version>
 docker buildx imagetools inspect ghcr.io/bart-sysf/pf-featforge:<version>
