@@ -1,3 +1,15 @@
+# [1.1.0](https://github.com/bart-sysf/pf-featforge/compare/v1.0.0...v1.1.0) (2026-11-22)
+
+
+### Bug Fixes
+
+* use the Pathfinder First Edition Core pantheon ([028474d](https://github.com/bart-sysf/pf-featforge/commit/028474d94c3cfb40550b7036dd5036cbcab3696d))
+
+
+### Features
+
+* add deity selection and character actions ([a86ce6a](https://github.com/bart-sysf/pf-featforge/commit/a86ce6a19814ad7cfea5185cc133d9d40729232f))
+
 # 1.0.0 (2026-11-22)
 
 
