@@ -2,6 +2,7 @@ import {
   abilityNames, standardGroups, type AbilityId, type Catalog, type CharacterClass, type ChoiceEffect,
   type ChoiceGrant, type ChoicePool, type GrantOwner, type Prerequisite, type Race, type StatId,
 } from '../catalog/types';
+import { firstPrerequisite, type RuleContext } from './prerequisites';
 
 export interface EvaluatedChoiceOption {
   id: string;
@@ -66,8 +67,8 @@ export interface CharacterIssue {
 
 type Picks = Record<string, string[]>;
 type FinalScores = Record<AbilityId, { score: number | null; modifier: number | null }>;
-type Identity = { race?: Race; characterClass?: CharacterClass };
-type Context = Identity & { scores?: FinalScores };
+type Identity = { race?: Race; characterClass?: CharacterClass; favoredAtStart?: boolean };
+type Context = Identity & { scores?: FinalScores; rules?: RuleContext };
 type Option = Omit<EvaluatedChoiceOption, 'reason'> & { effects: ChoiceEffect[]; blocked?: string };
 
 interface SlotDefinition {
@@ -86,8 +87,12 @@ const stats: Record<StatId, string> = {
   ref: 'Reflex save', will: 'Will save',
 };
 
-export function effectDescription(effect: ChoiceEffect) {
+export function effectDescription(effect: ChoiceEffect, skillName?: string) {
+  if (effect.kind === 'proficiency') return `Proficiency with ${effect.id.replaceAll('-', ' ')}`;
+  if (effect.kind === 'grant-feat') return `Grants the ${skillName ?? effect.id} feat`;
+  if (effect.kind === 'skill-focus') return `+3 ${skillName ?? effect.skill} (+6 at 10 ranks)`;
   const sign = effect.value >= 0 ? '+' : '';
+  if (effect.kind === 'skill-modifier') return `${sign}${effect.value} ${skillName ?? effect.skill}`;
   if (effect.kind === 'stat-modifier') return `${sign}${effect.value} ${stats[effect.stat]}`;
   if (effect.kind === 'skill-ranks') return `${sign}${effect.value} skill ${effect.value === 1 ? 'rank' : 'ranks'}`;
   return `${sign}${effect.value} ${abilityNames[effect.ability]}`;
@@ -114,10 +119,9 @@ function conditionReason(catalog: Catalog, condition: Prerequisite, context: Con
 }
 
 function firstBlocked(catalog: Catalog, conditions: Prerequisite[], context: Context) {
-  for (const condition of conditions) {
-    const reason = conditionReason(catalog, condition, context);
-    if (reason) return reason;
-  }
+  return firstPrerequisite(catalog, conditions, {
+    raceId: context.race?.id, classId: context.characterClass?.id, abilities: context.scores, ...context.rules,
+  });
 }
 
 function getPicks(picks: Picks, id: string) {
@@ -126,8 +130,12 @@ function getPicks(picks: Picks, id: string) {
 
 function slotDefinitions(catalog: Catalog, picks: Picks, context: Context) {
   return catalog.choiceGrants.flatMap((grant): SlotDefinition[] => {
+    if (grant.trigger) return [];
     const owner = ownerName(catalog, grant.owner, context);
     let reason = grant.owner && conditionReason(catalog, grant.owner, context);
+    if (grant.id === 'favored-benefit' && context.favoredAtStart === false && context.characterClass) {
+      reason ??= 'The starting class is not a favored class.';
+    }
     let allowance = grant.allowance.kind === 'fixed' ? grant.allowance.count : 0;
     if (grant.pool.kind === 'languages') {
       const intelligence = context.scores?.int.modifier;
@@ -155,10 +163,10 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
   const pool = grant.pool;
   if (pool.kind === 'feats') {
     return catalog.feats.map((feat) => ({
-      id: feat.id, name: feat.name, source: catalog.sourceById[feat.id],
+      id: feat.id, name: feat.name, source: catalog.sourceByKind.feats[feat.id],
       detail: [
         feat.category === 'combat' ? 'Combat feat' : 'General feat',
-        ...feat.effects.map(effectDescription), ...(feat.note ? [feat.note] : []),
+        ...feat.effects.map((effect) => effectDescription(effect)), ...(feat.note ? [feat.note] : []),
       ],
       effects: feat.effects,
       blocked: pool.category === 'combat' && feat.category !== 'combat'
@@ -168,9 +176,9 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
   if (pool.kind === 'languages') {
     return catalog.languages.map((language) => {
       const automatic = context.race?.languages.includes(language.id);
-      const allowed = context.race?.bonusLanguages.includes(language.id);
+      const allowed = !language.secret && (context.race?.openBonusLanguages || context.race?.bonusLanguages.includes(language.id));
       return {
-        ...language, source: catalog.sourceById[language.id], effects: [], automatic,
+        ...language, source: catalog.sourceByKind.languages[language.id], effects: [], automatic,
         detail: [automatic ? `You already speak ${language.name}.` : `Learn to speak ${language.name}.`],
         blocked: automatic ? `Granted automatically by ${context.race?.name}.`
           : context.race && !allowed ? `${context.race.name} does not grant this as a bonus language.` : undefined,
@@ -181,7 +189,8 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
     && (!option.grantId || option.grantId === grant.id)).map((option) => ({
     id: option.id, name: option.name, source: option.source,
     effects: option.effects,
-    detail: [...option.effects.map(effectDescription).filter((detail) => detail !== option.name), ...(option.note ? [option.note] : [])],
+    detail: [...option.effects.map((effect) => effectDescription(effect, 'skill' in effect
+      ? catalog.skills.find(({ id }) => id === effect.skill)?.name : undefined)).filter((detail) => detail !== option.name), ...(option.note ? [option.note] : [])],
     blocked: firstBlocked(catalog, option.prerequisites, context),
   }));
 }
@@ -279,10 +288,25 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, identity: Id
 
   return {
     adjustments: adjustments.flatMap(({ effects }) => effects),
-    finish(scores: FinalScores) {
-      const context = { ...identity, scores };
+    finish(scores: FinalScores, rules?: RuleContext) {
+      const feats = new Set(rules?.feats);
+      const proficiencies = new Set(rules?.proficiencies);
+      const context = { ...identity, scores, rules: { ...rules, feats, proficiencies } };
       const definitions = slotDefinitions(catalog, picks, context);
       const featSlots = definitions.filter(({ grant, allowance }) => grant.pool.kind === 'feats' && allowance > 0);
+      for (let changed = true; changed;) {
+        changed = false;
+        for (const slot of featSlots) {
+          const candidate = slot.picks.length === 1 ? catalog.feats.find(({ id }) => id === slot.picks[0]) : undefined;
+          if (!candidate || feats.has(candidate.id) || (slot.grant.pool.kind === 'feats' && slot.grant.pool.category === 'combat' && candidate.category !== 'combat')
+            || featSlots.some((other) => other !== slot && other.picks.includes(candidate.id))
+            || firstBlocked(catalog, candidate.prerequisites, context)) continue;
+          if (candidate.parameter) feats.add(candidate.parameter.baseId);
+          for (const effect of candidate.effects) if (effect.kind === 'proficiency') proficiencies.add(effect.id);
+          feats.add(candidate.id);
+          changed = true;
+        }
+      }
       const knownSlots = new Set(definitions.map(({ id }) => id));
       const slots = [
         ...adjustments,
@@ -324,14 +348,14 @@ function grantedChoices(catalog: Catalog, race: Race | undefined): Record<string
   return {
     [standardGroups.languages]: race.languages.flatMap((id) => {
       const language = catalog.languages.find((language) => language.id === id);
-      return language ? [{ ...language, owner: race.name, source: catalog.sourceById[id], detail: [] }] : [];
+      return language ? [{ ...language, owner: race.name, source: catalog.sourceByKind.languages[id], detail: [] }] : [];
     }),
     [standardGroups.ability]: race.effects.flatMap((effect) => {
       if (effect.kind !== 'ability-adjustment' || effect.ability === 'chosen') return [];
       const { ability, value } = effect;
       return [{
         id: ability, name: effectDescription({ kind: 'ability-adjustment', ability, value }), owner: race.name,
-        source: catalog.sourceById[race.id], detail: [],
+        source: catalog.sourceByKind.races[race.id], detail: [],
       }];
     }),
   };

@@ -1,10 +1,23 @@
 kind: languages
 entries:
   - { id: common, name: Common }
+  - { id: abyssal, name: Abyssal }
+  - { id: aklo, name: Aklo }
+  - { id: aquan, name: Aquan }
+  - { id: auran, name: Auran }
+  - { id: celestial, name: Celestial }
+  - { id: draconic, name: Draconic }
+  - { id: druidic, name: Druidic, secret: true }
   - { id: dwarven, name: Dwarven }
+  - { id: elven, name: Elven }
   - { id: giant, name: Giant }
+  - { id: gnoll, name: Gnoll }
   - { id: gnome, name: Gnome }
   - { id: goblin, name: Goblin }
+  - { id: halfling, name: Halfling }
+  - { id: ignan, name: Ignan }
+  - { id: infernal, name: Infernal }
   - { id: orc, name: Orc }
+  - { id: sylvan, name: Sylvan }
   - { id: terran, name: Terran }
   - { id: undercommon, name: Undercommon }

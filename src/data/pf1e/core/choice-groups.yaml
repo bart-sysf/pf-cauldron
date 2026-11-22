@@ -6,3 +6,5 @@ entries:
   - { id: favored-benefit, name: Favored class benefit, order: 40 }
   - { id: racial-adjustment, name: Racial ability adjustment, order: 50 }
   - { id: bonus-languages, name: Bonus languages, order: 60 }
+  - { id: gnome-obsessive, name: Gnome Obsessive, order: 70 }
+  - { id: half-elf-adaptability, name: Half-Elf Adaptability, order: 80 }

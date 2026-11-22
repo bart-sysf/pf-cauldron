@@ -1,0 +1,47 @@
+# Domain keys use spell levels. Bloodline keys use Sorcerer class levels.
+kind: spell-grants
+domains:
+  air: { 1: obscuring-mist, 2: wind-wall, 3: gaseous-form, 4: air-walk, 5: control-winds, 6: chain-lightning, 7: elemental-body-iv, 8: whirlwind, 9: elemental-swarm }
+  animal: { 1: calm-animals, 2: hold-animal, 3: dominate-animal, 4: summon-nature-s-ally-iv, 5: beast-shape-iii, 6: antilife-shell, 7: animal-shapes, 8: summon-nature-s-ally-viii, 9: shapechange }
+  artifice: { 1: animate-rope, 2: wood-shape, 3: stone-shape, 4: minor-creation, 5: fabricate, 6: major-creation, 7: wall-of-iron, 8: statue, 9: prismatic-sphere }
+  chaos: { 1: protection-from-law, 2: align-weapon, 3: magic-circle-against-law, 4: chaos-hammer, 5: dispel-law, 6: animate-objects, 7: word-of-chaos, 8: cloak-of-chaos, 9: summon-monster-ix }
+  charm: { 1: charm-person, 2: calm-emotions, 3: suggestion, 4: heroism, 5: charm-monster, 6: geas-quest, 7: insanity, 8: demand, 9: dominate-monster }
+  community: { 1: bless, 2: shield-other, 3: prayer, 4: imbue-with-spell-ability, 5: telepathic-bond, 6: heroes-feast, 7: refuge, 8: cure-critical-wounds-mass, 9: miracle }
+  darkness: { 1: obscuring-mist, 2: blindness-deafness, 3: deeper-darkness, 4: shadow-conjuration, 5: summon-monster-v, 6: shadow-walk, 7: power-word-blind, 8: shadow-evocation-greater, 9: shades }
+  death: { 1: cause-fear, 2: death-knell, 3: animate-dead, 4: death-ward, 5: slay-living, 6: create-undead, 7: destruction, 8: create-greater-undead, 9: wail-of-the-banshee }
+  destruction: { 1: true-strike, 2: shatter, 3: rage, 4: inflict-critical-wounds, 5: shout, 6: harm, 7: disintegrate, 8: earthquake, 9: implosion }
+  earth: { 1: magic-stone, 2: soften-earth-and-stone, 3: stone-shape, 4: spike-stones, 5: wall-of-stone, 6: stoneskin, 7: elemental-body-iv, 8: earthquake, 9: elemental-swarm }
+  evil: { 1: protection-from-good, 2: align-weapon, 3: magic-circle-against-good, 4: unholy-blight, 5: dispel-good, 6: create-undead, 7: blasphemy, 8: unholy-aura, 9: summon-monster-ix }
+  fire: { 1: burning-hands, 2: produce-flame, 3: fireball, 4: wall-of-fire, 5: fire-shield, 6: fire-seeds, 7: elemental-body-iv, 8: incendiary-cloud, 9: elemental-swarm }
+  glory: { 1: shield-of-faith, 2: bless-weapon, 3: searing-light, 4: holy-smite, 5: righteous-might, 6: undeath-to-death, 7: holy-sword, 8: holy-aura, 9: gate }
+  good: { 1: protection-from-evil, 2: align-weapon, 3: magic-circle-against-evil, 4: holy-smite, 5: dispel-evil, 6: blade-barrier, 7: holy-word, 8: holy-aura, 9: summon-monster-ix }
+  healing: { 1: cure-light-wounds, 2: cure-moderate-wounds, 3: cure-serious-wounds, 4: cure-critical-wounds, 5: breath-of-life, 6: heal, 7: regenerate, 8: cure-critical-wounds-mass, 9: heal-mass }
+  knowledge: { 1: comprehend-languages, 2: detect-thoughts, 3: speak-with-dead, 4: divination, 5: true-seeing, 6: find-the-path, 7: legend-lore, 8: discern-location, 9: foresight }
+  law: { 1: protection-from-chaos, 2: align-weapon, 3: magic-circle-against-chaos, 4: order-s-wrath, 5: dispel-chaos, 6: hold-monster, 7: dictum, 8: shield-of-law, 9: summon-monster-ix }
+  liberation: { 1: remove-fear, 2: remove-paralysis, 3: remove-curse, 4: freedom-of-movement, 5: break-enchantment, 6: dispel-magic-greater, 7: refuge, 8: mind-blank, 9: freedom }
+  luck: { 1: true-strike, 2: aid, 3: protection-from-energy, 4: freedom-of-movement, 5: break-enchantment, 6: mislead, 7: spell-turning, 8: moment-of-prescience, 9: miracle }
+  madness: { 1: confusion-lesser, 2: touch-of-idiocy, 3: rage, 4: confusion, 5: nightmare, 6: phantasmal-killer, 7: insanity, 8: scintillating-pattern, 9: weird }
+  magic: { 1: identify, 2: magic-mouth, 3: dispel-magic, 4: imbue-with-spell-ability, 5: spell-resistance, 6: antimagic-field, 7: spell-turning, 8: protection-from-spells, 9: mage-s-disjunction }
+  nobility: { 1: divine-favor, 2: enthrall, 3: magic-vestment, 4: discern-lies, 5: command-greater, 6: geas-quest, 7: repulsion, 8: demand, 9: storm-of-vengeance }
+  plant: { 1: entangle, 2: barkskin, 3: plant-growth, 4: command-plants, 5: wall-of-thorns, 6: repel-wood, 7: animate-plants, 8: control-plants, 9: shambler }
+  protection: { 1: sanctuary, 2: shield-other, 3: protection-from-energy, 4: spell-immunity, 5: spell-resistance, 6: antimagic-field, 7: repulsion, 8: mind-blank, 9: prismatic-sphere }
+  repose: { 1: deathwatch, 2: gentle-repose, 3: speak-with-dead, 4: death-ward, 5: slay-living, 6: undeath-to-death, 7: destruction, 8: waves-of-exhaustion, 9: wail-of-the-banshee }
+  rune: { 1: erase, 2: secret-page, 3: glyph-of-warding, 4: explosive-runes, 5: planar-binding-lesser, 6: glyph-of-warding-greater, 7: instant-summons, 8: symbol-of-death, 9: teleportation-circle }
+  strength: { 1: enlarge-person, 2: bull-s-strength, 3: magic-vestment, 4: spell-immunity, 5: righteous-might, 6: stoneskin, 7: grasping-hand, 8: clenched-fist, 9: crushing-hand }
+  sun: { 1: endure-elements, 2: heat-metal, 3: searing-light, 4: fire-shield, 5: flame-strike, 6: fire-seeds, 7: sunbeam, 8: sunburst, 9: prismatic-sphere }
+  travel: { 1: longstrider, 2: locate-object, 3: fly, 4: dimension-door, 5: teleport, 6: find-the-path, 7: teleport-greater, 8: phase-door, 9: astral-projection }
+  trickery: { 1: disguise-self, 2: invisibility, 3: nondetection, 4: confusion, 5: false-vision, 6: mislead, 7: screen, 8: invisibility-mass, 9: time-stop }
+  war: { 1: magic-weapon, 2: spiritual-weapon, 3: magic-vestment, 4: divine-power, 5: flame-strike, 6: blade-barrier, 7: power-word-blind, 8: power-word-stun, 9: power-word-kill }
+  water: { 1: obscuring-mist, 2: fog-cloud, 3: water-breathing, 4: control-water, 5: ice-storm, 6: cone-of-cold, 7: elemental-body-iv, 8: horrid-wilting, 9: elemental-swarm }
+  weather: { 1: obscuring-mist, 2: fog-cloud, 3: call-lightning, 4: sleet-storm, 5: ice-storm, 6: control-winds, 7: control-weather, 8: whirlwind, 9: storm-of-vengeance }
+bloodlines:
+  aberrant: { 3: enlarge-person, 5: see-invisibility, 7: tongues, 9: black-tentacles, 11: feeblemind, 13: veil, 15: plane-shift, 17: mind-blank, 19: shapechange }
+  abyssal: { 3: cause-fear, 5: bull-s-strength, 7: rage, 9: stoneskin, 11: dismissal, 13: transformation, 15: teleport-greater, 17: unholy-aura, 19: summon-monster-ix }
+  arcane: { 3: identify, 5: invisibility, 7: dispel-magic, 9: dimension-door, 11: overland-flight, 13: true-seeing, 15: teleport-greater, 17: power-word-stun, 19: wish }
+  celestial: { 3: bless, 5: resist-energy, 7: magic-circle-against-evil, 9: remove-curse, 11: flame-strike, 13: dispel-magic-greater, 15: banishment, 17: sunburst, 19: gate }
+  destined: { 3: alarm, 5: blur, 7: protection-from-energy, 9: freedom-of-movement, 11: break-enchantment, 13: mislead, 15: spell-turning, 17: moment-of-prescience, 19: foresight }
+  draconic: { 3: mage-armor, 5: resist-energy, 7: fly, 9: fear, 11: spell-resistance, 13: form-of-the-dragon-i, 15: form-of-the-dragon-ii, 17: form-of-the-dragon-iii, 19: wish }
+  elemental: { 3: burning-hands, 5: scorching-ray, 7: protection-from-energy, 9: elemental-body-i, 11: elemental-body-ii, 13: elemental-body-iii, 15: elemental-body-iv, 17: summon-monster-viii, 19: elemental-swarm }
+  fey: { 3: entangle, 5: hideous-laughter, 7: deep-slumber, 9: poison, 11: tree-stride, 13: mislead, 15: phase-door, 17: irresistible-dance, 19: shapechange }
+  infernal: { 3: protection-from-good, 5: scorching-ray, 7: suggestion, 9: charm-monster, 11: dominate-person, 13: planar-binding, 15: teleport-greater, 17: power-word-stun, 19: meteor-swarm }
+  undead: { 3: chill-touch, 5: false-life, 7: vampiric-touch, 9: animate-dead, 11: waves-of-fatigue, 13: undeath-to-death, 15: finger-of-death, 17: horrid-wilting, 19: energy-drain }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { abilities, abilityNames, type CharacterChoices, type evaluateCharacter } from '../engine/character';
+import { abilities, abilityNames, type CharacterChoices, type CharacterStep, type evaluateCharacter } from '../engine/character';
 import { choiceGroupsForSection, sectionHref, sectionLabels } from '../engine/character-sections';
 import CharacterStats from './CharacterStats.vue';
 
@@ -9,47 +9,76 @@ const props = defineProps<{
   choices: CharacterChoices;
   characterId: string;
   editHref: (field: string) => string;
+  only?: CharacterStep;
 }>();
 
 const identity = computed(() => [
-  ['Race', props.result.race?.name || '—'],
-  ['Class', props.result.characterClass?.name || '—'],
-  ['Deity', props.result.deity?.name || props.choices.deityId || '—'],
-  ['Alignment', props.choices.alignment || '—'],
-  ...(['hair', 'height', 'age', 'eyes', 'weight'] as const)
-    .filter((field) => props.choices[field])
-    .map((field) => [field.charAt(0).toUpperCase() + field.slice(1), props.choices[field]]),
-]);
+  ['Gender', props.choices.gender.trim()],
+  ['Handedness', ({ left: 'Left-handed', right: 'Right-handed', ambidextrous: 'Ambidextrous' } as Record<string, string>)[props.choices.handedness]],
+  ['Region', props.choices.region.trim()],
+].filter(([, value]) => value));
+const optional = computed(() => [
+  ['Deity', props.result.deity?.name],
+  ['Alignment', props.choices.alignment],
+  ['Divine concept', props.choices.divineConcept?.trim()],
+  ...(['age', 'hair', 'height', 'eyes', 'weight'] as const).map((key) =>
+    [key.charAt(0).toUpperCase() + key.slice(1), props.choices[key].trim()]),
+].filter(([, value]) => value));
 const reviewSections = ['abilities', 'class', 'skills', 'languages', 'feats'] as const;
-const sections = computed(() => reviewSections.map((id) => ({
+const sections = computed(() => reviewSections.filter((id) => !props.only || id === props.only).map((id) => ({
   id, groups: choiceGroupsForSection(props.result.choiceGroups, id),
 })));
 
 function signed(value: number | null) {
   return value === null ? '—' : value >= 0 ? `+${value}` : String(value);
 }
+
+function editLink(section: CharacterStep) {
+  return sectionHref('edit', section, props.characterId);
+}
 </script>
 
 <template>
   <article class="review-sheet character-dashboard">
-    <header class="sheet-heading">
-      <h2 id="review-heading" tabindex="-1">{{ choices.name.trim() || 'Unnamed character' }}</h2>
-      <p>Level 1<span v-if="result.race"> · {{ result.race.name }}</span><span v-if="result.characterClass"> · {{ result.characterClass.name }}</span><span v-if="choices.alignment"> · {{ choices.alignment }}</span></p>
+    <header v-if="!only" class="sheet-heading">
+      <h1 id="character-view-heading" tabindex="-1">{{ choices.name.trim() || 'Unnamed character' }}</h1>
+      <p><span v-if="result.race">{{ result.race.name }} · </span>Level {{ result.totalLevel }}<span v-if="result.classBreakdown.length"> · {{ result.classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / ') }}</span></p>
     </header>
     <div class="review-body">
-      <section class="review-section" aria-labelledby="information-review-heading">
-        <h3 id="information-review-heading"><a :href="sectionHref('edit', 'information', characterId)">Character information</a></h3>
-        <dl class="identity-grid">
+      <section v-if="!only" class="review-section" aria-labelledby="statistics-heading">
+        <h2 id="statistics-heading">Unequipped statistics</h2>
+        <CharacterStats :stats="result.stats" :iterative-attacks="result.progression.iterativeAttacks" />
+      </section>
+      <section v-if="!only" class="review-section" aria-labelledby="information-review-heading">
+        <div class="review-section-heading">
+          <h2 id="information-review-heading">Character information</h2>
+          <a class="edit-link" :href="editLink('information')" aria-label="Edit character information">Edit</a>
+        </div>
+        <dl v-if="identity.length" class="identity-grid compact-identity-grid">
           <div v-for="[label, value] in identity" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
         </dl>
-      </section>
-      <section class="review-section" aria-labelledby="statistics-heading">
-        <h3 id="statistics-heading">Unequipped statistics</h3>
-        <p class="section-note">Derived from <a :href="sectionHref('edit', 'information', characterId)">race</a>, <a :href="sectionHref('edit', 'abilities', characterId)">abilities</a>, <a :href="sectionHref('edit', 'class', characterId)">class</a> and <a :href="sectionHref('edit', 'feats', characterId)">choices</a>. Unknown figures appear as —.</p>
-        <CharacterStats :stats="result.stats" />
+        <details v-if="choices.bio.trim() || optional.length || result.optionalDetails.length || result.optionalConflicts.length"
+          class="dashboard-details optional-profile">
+          <summary>Optional details</summary>
+          <p v-if="choices.bio.trim()" class="bio-summary">{{ choices.bio }}</p>
+          <dl v-if="optional.length" class="identity-grid">
+            <div v-for="[label, value] in optional" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+          </dl>
+          <ul v-if="result.optionalDetails.length || result.optionalConflicts.length" class="optional-prompts">
+            <li v-for="item in result.optionalConflicts" :key="item.field" class="error">
+              <a class="issue-link" :href="editHref(item.field)">{{ item.message }}</a>
+            </li>
+            <li v-for="item in result.optionalDetails" :key="item.field">
+              <a class="issue-link" :href="editHref(item.field)">{{ item.message }}</a>
+            </li>
+          </ul>
+        </details>
       </section>
       <section v-for="section in sections" :key="section.id" class="review-section" :aria-labelledby="`${section.id}-review-heading`">
-        <h3 :id="`${section.id}-review-heading`"><a :href="sectionHref('edit', section.id, characterId)">{{ sectionLabels[section.id] }}</a></h3>
+        <div class="review-section-heading">
+          <h2 :id="`${section.id}-review-heading`">{{ sectionLabels[section.id] }}</h2>
+          <a v-if="!only" class="edit-link" :href="editLink(section.id)" :aria-label="`Edit ${sectionLabels[section.id].toLowerCase()}`">Edit</a>
+        </div>
         <template v-if="section.id === 'abilities'">
           <p class="section-note">
             {{ result.generation.method === 'point-buy' ? 'Point buy' : result.generation.method === 'roll' ? '4d6 drop lowest' : 'Manual entry' }}
@@ -57,8 +86,8 @@ function signed(value: number | null) {
             <template v-else> · {{ result.generation.assigned }} / 6 {{ result.generation.method === 'roll' ? 'results assigned' : 'valid entries' }}</template>
           </p>
           <table class="builder-table ability-review-table">
-            <caption class="section-note">Base scores, racial adjustments, final scores and modifiers</caption>
-            <thead><tr><th scope="col">Ability</th><th scope="col">Base</th><th scope="col">Race</th><th scope="col">Final</th><th scope="col"><abbr title="Modifier">Mod</abbr></th></tr></thead>
+            <caption class="section-note">Base scores, adjustments, final scores and modifiers</caption>
+            <thead><tr><th scope="col">Ability</th><th scope="col">Base</th><th scope="col">Adj.</th><th scope="col">Final</th><th scope="col"><abbr title="Modifier">Mod</abbr></th></tr></thead>
             <tbody>
               <tr v-for="ability in abilities" :key="ability">
                 <th scope="row">{{ abilityNames[ability] }}</th>
@@ -71,15 +100,53 @@ function signed(value: number | null) {
           </table>
         </template>
         <template v-if="section.id === 'class'">
-          <p class="section-note">Race and class features come from <a :href="sectionHref('edit', 'information', characterId)">Character information</a> and <a :href="sectionHref('edit', 'class', characterId)">Class</a>.</p>
-          <p v-if="!result.race && !result.characterClass" class="section-note">Choose a race and class to see their features.</p>
-          <div v-for="entry in [result.race, result.characterClass].filter((item) => item !== undefined)" :key="entry.id" class="feature-group">
-            <h4>{{ entry.name }}</h4>
-            <p>{{ entry.features.join(', ') }}</p>
-            <ul v-if="entry.situational.length" class="situational-list">
-              <li v-for="detail in entry.situational" :key="detail">{{ detail }}</li>
-            </ul>
-          </div>
+          <details v-if="result.race || result.progression.classHistory.length" class="dashboard-details">
+            <summary>Class and racial notes</summary>
+            <div v-if="result.race" class="feature-group">
+              <h3>{{ result.race.name }}</h3>
+              <p>{{ result.race.features.join(', ') }}</p>
+              <ul v-if="result.race.situational.length" class="situational-list">
+                <li v-for="detail in result.race.situational" :key="detail">{{ detail }}</li>
+              </ul>
+            </div>
+            <div v-for="entry in result.progression.classHistory" :key="entry.id" class="feature-group">
+              <h3>{{ entry.name }} {{ entry.level }}</h3>
+              <p v-if="entry.restriction" class="section-note">{{ entry.restriction }}</p>
+              <ol class="situational-list">
+                <li v-for="(row, index) in entry.features" :key="index">{{ row.join(', ') || 'No new features' }}</li>
+              </ol>
+              <dl v-if="entry.detail" class="identity-grid">
+                <div v-for="(value, label) in entry.detail" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+              </dl>
+              <ul v-if="entry.id === result.characterClass?.id && result.characterClass.situational.length" class="situational-list">
+                <li v-for="detail in result.characterClass.situational" :key="detail">{{ detail }}</li>
+              </ul>
+            </div>
+          </details>
+          <details v-if="result.progression.selectedFeatures.length" class="dashboard-details">
+            <summary>Selected class features</summary>
+            <div v-for="feature in result.progression.selectedFeatures" :key="feature.id" class="feature-group">
+              <h3>{{ feature.name }}</h3>
+              <p v-if="feature.note">{{ feature.note }}</p>
+              <p class="section-note">{{ feature.source }}</p>
+            </div>
+          </details>
+          <template v-for="entry in result.progression.classHistory" :key="entry.id">
+            <details v-if="entry.casting" class="dashboard-details">
+              <summary>{{ entry.name }} spellcasting · Caster level {{ entry.casting.casterLevel }}</summary>
+              <table class="builder-table">
+                <thead><tr><th scope="col">Spell level</th><th scope="col">Base slots</th><th scope="col">Ability bonus</th><th scope="col">Extra slots</th></tr></thead>
+                <tbody>
+                  <tr v-for="slot in entry.casting.slots" :key="slot.level">
+                    <th scope="row">{{ slot.level }}</th><td>{{ slot.atWill ? 'At will' : slot.base ?? '—' }}</td>
+                    <td>{{ slot.bonus }}</td><td>{{ slot.extra }}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p v-if="entry.casting.learned.length"><strong>Selected spells</strong> · {{ entry.casting.learned.map(({ name }) => name).join(', ') }}</p>
+              <p v-if="entry.casting.granted.length"><strong>Granted spells</strong> · {{ entry.casting.granted.map(({ name }) => name).join(', ') }}</p>
+            </details>
+          </template>
         </template>
         <template v-if="section.id === 'skills'">
           <p class="section-note">{{ result.spentRanks }} / {{ result.skillBudget ?? '—' }} ranks assigned<span v-if="result.skillBudget === null"> · Class and final Intelligence determine the allowance.</span></p>
@@ -92,7 +159,11 @@ function signed(value: number | null) {
                   <th scope="row">{{ skill.name }} <span class="skill-ability">{{ skill.ability.toUpperCase() }}</span></th>
                   <td>{{ result.characterClass ? skill.classSkill ? 'Yes' : 'No' : '—' }}</td>
                   <td>{{ skill.rank }}</td>
-                  <td :class="{ emphasis: !skill.unavailable }">{{ skill.unavailable ? 'Untrained' : signed(skill.total) }}</td>
+                  <td :class="{ emphasis: !skill.unavailable }">{{ skill.unavailable ? 'Untrained' : signed(skill.total) }}
+                    <small v-for="alternative in skill.alternatives" :key="alternative.name" class="section-note">
+                      {{ signed(alternative.total) }} via {{ alternative.name }}
+                    </small>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -102,9 +173,11 @@ function signed(value: number | null) {
           </details>
         </template>
         <p v-if="section.id === 'languages'" class="section-note">{{ result.languages.automatic.length + result.languages.validChoices.length }} effective languages · {{ result.languages.validChoices.length }} / {{ result.languages.budget ?? '—' }} bonus languages selected</p>
-        <p v-if="section.id === 'feats' && !section.groups.length" class="section-note">No additional choice grants in the current catalog.</p>
-        <div v-for="group in section.groups" :key="group.id" class="review-choice-group">
-          <h4>{{ group.name }} <span class="section-note">· {{ group.used }} / {{ group.allowed }}</span></h4>
+        <ul v-if="section.id === 'feats' && result.progression.feats.length" class="situational-list">
+          <li v-for="feat in result.progression.feats" :key="feat.id">{{ feat.name }}</li>
+        </ul>
+        <details v-for="group in section.groups" :key="group.id" class="review-choice-group dashboard-details">
+          <summary>{{ group.name }} <span class="section-note">· {{ group.used }} / {{ group.allowed }}</span></summary>
           <p v-if="group.reason" class="section-note">{{ group.reason }}</p>
           <div v-for="grant in group.granted" :key="grant.id" class="review-pick">
             <p>{{ grant.name }} <span class="section-note">· Automatic</span></p>
@@ -114,13 +187,14 @@ function signed(value: number | null) {
           <template v-for="slot in group.slots" :key="slot.id">
             <p v-if="!slot.selected.length" class="section-note">{{ slot.name }} · {{ slot.allowed ? 'Unselected' : slot.reason || 'No allowance' }}</p>
             <div v-for="pick in slot.selected" :key="pick.field" class="review-pick" :data-effective="pick.effective">
-              <a class="issue-link" :href="editHref(pick.field)">{{ pick.name }}{{ pick.effective ? '' : ' · Inactive conflict' }}</a>
+              <a v-if="!only" class="issue-link" :href="editHref(pick.field)">{{ pick.name }}{{ pick.effective ? '' : ' · Inactive conflict' }}</a>
+              <p v-else>{{ pick.name }}</p>
               <p class="section-note">{{ slot.name }}<span v-if="slot.owner"> · Granted by {{ slot.owner }}</span> · Source: {{ pick.source || slot.source }}</p>
               <p v-for="detail in pick.detail" :key="detail" class="section-note">{{ detail }}</p>
               <p v-if="pick.reason" class="error">{{ pick.reason }}</p>
             </div>
           </template>
-        </div>
+        </details>
       </section>
     </div>
   </article>
@@ -128,6 +202,8 @@ function signed(value: number | null) {
 
 <style scoped>
 .character-dashboard { width: 100%; }
+.review-section-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; }
+.review-section-heading h2 { margin-block: 0; }
 .identity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem 1.25rem; margin-block: 1rem 0; }
 .identity-grid dt { font-size: .8125rem; color: var(--muted); }
 .identity-grid dd { margin: .1rem 0 0; overflow-wrap: anywhere; }

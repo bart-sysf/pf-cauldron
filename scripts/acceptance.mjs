@@ -157,14 +157,16 @@ await withFirefox(async browser => {
     await evaluate(`(${control}).focus()`);
     await browser.key(key);
   });
-  const set = (control, value) => perform(id(control), expression => evaluate(`(() => {
+  const setValue = (expression, value, target = browser.context) => evaluate(`(() => {
     const control = ${expression};
     control.value = ${quote(String(value))};
     control.dispatchEvent(new Event('input', { bubbles: true }));
     control.dispatchEvent(new Event('change', { bubbles: true }));
-  })()`));
+  })()`, target);
+  const set = (control, value) => perform(id(control), expression => setValue(expression, value));
   const at = (path, character) => wait(
-    `location.pathname + location.search === ${quote(route(path, character))}`,
+    `location.pathname + location.search === ${quote(route(path, character))}
+      && !!document.querySelector('main:not([aria-busy="true"])')`,
     `Expected route ${route(path, character)}`,
   );
   const go = (path, character) => browser.navigate(origin + route(path, character));
@@ -178,7 +180,8 @@ await withFirefox(async browser => {
     'The page overflows the viewport',
   );
   const openSection = async (label, path, character) => {
-    await activate(`(${labeled('.review-section a', label)}) ?? (${link(label)})`);
+    const edit = query(`a[aria-label=${quote(`Edit ${label.toLowerCase()}`)}]`);
+    await activate(`(${edit}) ?? (${link(label)})`);
     await at(path, character);
   };
 
@@ -208,12 +211,17 @@ await withFirefox(async browser => {
     return character;
   }
 
-  async function choose(label, key = ENTER) {
+  async function choose(label, key = ENTER, checkReturn = false) {
+    if (!await evaluate(`!!(${option(label)})`)) await set('choice-search', label);
     await activate(option(label), key);
     await wait(`document.activeElement.id === 'inspected-choice-heading'`, `Inspector did not focus for ${label}`);
-    assert(await evaluate(`${id('character-actions')}.contains(${id('choice-inspection')})`), 'Inspector is outside the action column');
+    assert(!await evaluate(`document.querySelector('.editor-action-area')?.contains(${id('choice-inspection')})`), 'Inspector is inside the editor action area');
     assert.equal(await evaluate(`document.querySelectorAll('#choice-inspection').length`), 1);
     assert.match(await text(id('choice-inspection')), /source/i);
+    if (checkReturn) {
+      await activate(button('Back to choice'), key);
+      await wait(`document.activeElement === ${option(label)}`, 'Returning from the inspector did not focus the same option');
+    }
     await activate(button(`Select ${label}`), key);
     await wait(`document.activeElement.getAttribute('aria-label')?.startsWith('Clear ')`, `Selected row did not focus for ${label}`);
   }
@@ -236,6 +244,19 @@ await withFirefox(async browser => {
   async function budget(remaining) {
     const expected = new RegExp(`\\b${remaining}\\s+(?:ranks?\\s+)?remaining\\b`, 'i');
     assert.match(await text(id('skills-budget')), expected);
+  }
+
+  async function assertActionOrder(form = '.builder-form') {
+    assert.equal(await evaluate(`document.querySelectorAll('main .editor-action-area').length`), 1);
+    assert(await evaluate(`(() => {
+      const heading = document.querySelector('.editor-heading');
+      const actions = document.querySelector('.editor-action-area');
+      const form = ${query(form)};
+      const follows = (first, second) => Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+      return heading && actions && form && follows(heading, actions) && follows(actions, form)
+        && heading.getBoundingClientRect().bottom <= actions.getBoundingClientRect().top
+        && actions.getBoundingClientRect().bottom <= form.getBoundingClientRect().top;
+    })()`), 'Expected heading, editor actions, and form in that visual and DOM order');
   }
 
   async function assertColumns() {
@@ -273,16 +294,57 @@ await withFirefox(async browser => {
     await browser.command('browsingContext.activate', { context: browser.context });
   }
 
+  async function allocateLevelRanks(target = browser.context) {
+    const skillSection = query('section[aria-labelledby="advance-skills-heading"]');
+    await until(() => evaluate(`!!${skillSection}`, target), 'Level up skill allocation did not render');
+    const status = await evaluate(`${skillSection}.querySelector('[role="status"]').textContent`, target);
+    const totals = status.match(/(\d+)\s*\/\s*(\d+)/);
+    assert(totals, 'Level up skill ranks did not show totals');
+    let remaining = Number(totals[2]) - Number(totals[1]);
+    await evaluate(`${skillSection}.querySelector('details').open = true`, target);
+    const inputs = JSON.parse(await evaluate(`JSON.stringify([...(${skillSection}).querySelectorAll('input[type="number"]')]
+      .map(input => ({ label: input.getAttribute('aria-label'), max: Number(input.max), used: Number(input.value) })))`, target));
+    for (const input of inputs) {
+      if (!remaining) break;
+      const counts = Math.min(remaining, input.max - input.used);
+      if (counts <= 0) continue;
+      await setValue(query(`input[aria-label=${quote(input.label)}]`), input.used + counts, target);
+      remaining -= counts;
+    }
+    assert.equal(remaining, 0, 'The draft did not accept the skill rank allowance');
+  }
+
+  const applyLevel = button('Apply level');
+  const readyToLevel = target => until(
+    () => evaluate(`Boolean((${applyLevel}) && !(${applyLevel}).disabled)`, target),
+    'Apply level did not enable after completing the draft',
+  );
+
+  async function chooseInGrant(category, grantId, label) {
+    const categoryButton = query(`button.choice-category[aria-label^=${quote(category)}]`);
+    if (await evaluate(`!!${categoryButton}`)) await activate(categoryButton);
+    if (grantId && await evaluate(`!!${id('choice-target')}`)) await set('choice-target', grantId);
+    await choose(label);
+  }
+
+  const hpTotal = async () => Number(await text(`(${labeled('.stat-grid dt', 'Max HP')})?.nextElementSibling`));
+
   try {
     await browser.resize(1440, 900);
     await go('/');
     await browser.command('browsingContext.activate', { context: browser.context });
     await evaluate('window.focus()');
-    await wait(`document.querySelector('astro-island:not([ssr])') !== null`, 'Character builder did not hydrate');
+    await wait(`(${query('main h1')})?.textContent.trim() === 'Dashboard'
+      && !!${query('.roster-empty')}`, 'Empty Dashboard did not finish restoring saved characters');
+    assert.equal(await text(query('main h1')), 'Dashboard');
+    assert.equal(await text(query('main h2')), 'Saved characters');
+    assert.match(await text(query('.roster-empty')), /No characters saved yet/);
+    assert(await evaluate(`!!${query('footer a[href="/sources/"]')} && !!${query('footer a[href="/privacy/"]')}`));
+    await browser.screenshot(join(output, 'desktop-empty-dashboard.png'));
     const name = 'Aster Vale';
     const first = await startCharacter(name);
     assert.equal(await active(), 'character-view-heading');
-    await assertColumns();
+    await assertActionOrder();
     await set('character-race', 'human');
     await set('character-alignment', 'Lawful Good');
     await activate(link('Next'));
@@ -295,14 +357,15 @@ await withFirefox(async browser => {
     for (const ability of ['str', 'dex', 'con', 'int', 'wis', 'cha']) {
       await set(`ability:${ability}`, ['dex', 'int'].includes(ability) ? 14 : 10);
     }
-    await choose('Constitution');
+    await set('ability:con', 12);
+    await choose('Constitution', ENTER, true);
     await activate(button('Save'));
     await saved();
     const savedAbilities = await record(first);
     await activate(button('Save'));
     await saved();
     assert.equal((await record(first)).revision, savedAbilities.revision, 'Unchanged Save increased the revision');
-    await activate(link('Return to dashboard'));
+    await activate(link('Return to character'));
     await at('/dashboard/', first);
     await assertColumns();
     const resume = `(${link('Resume creation')}) ?? (${link('Resume')})`;
@@ -312,7 +375,8 @@ await withFirefox(async browser => {
     await activate(link('Next'));
     await at('/create/class/', first);
     await set('character-class', 'fighter');
-    await choose('+1 maximum HP');
+    await set('character-favored-1', 'fighter');
+    await chooseInGrant('Favored class benefit', undefined, '+1 maximum HP');
     await activate(link('Next'));
     await at('/create/skills/', first);
 
@@ -359,6 +423,7 @@ await withFirefox(async browser => {
     await at('/create/feats/', first);
     await choose('Dodge');
     await choose('Iron Will');
+    await set('choice-search', 'Improved Initiative');
     await doubleClick(option('Improved Initiative'));
     await wait(`document.activeElement.getAttribute('aria-label')?.includes('Clear Improved Initiative')`, 'Double-click did not assign the eligible feat');
     assert.equal(await evaluate(`[...document.querySelectorAll('.selected-choice')].filter(row => row.textContent.includes('Improved Initiative')).length`), 1);
@@ -366,20 +431,46 @@ await withFirefox(async browser => {
     await at('/dashboard/', first);
     await saved();
     assert.equal((await record(first)).record.choices.creationStep, null);
-    assert.equal(await text(query('.sheet-state')), 'Character complete');
+    assert.equal(await text(query('main h1')), name);
+    assert.match(await text(query('.action-widget')), /0 open actions/);
+    assert.match(await text(query('.action-widget')), /profile reminders/);
+    await activate(query('.action-widget > summary'));
+    const genderReminder = query('[data-profile="true"] a[href*="focus=gender"]');
+    await activate(genderReminder);
+    await wait(`location.pathname === '/edit/information/' && document.activeElement.id === 'character-gender'`, 'Gender reminder did not open the focused field');
+    await set('character-gender', 'Woman');
+    await set('character-handedness', 'left');
+    await activate(link('Return to character'));
+    await at('/dashboard/', first);
+    assert.match(await text(query('.action-widget')), /0 open actions/);
+    const optional = query('.optional-profile summary');
+    await activate(optional);
+    await activate(query('.optional-profile a[href*="focus=bio"]'));
+    await wait(`location.pathname === '/edit/information/' && document.activeElement.id === 'character-bio'`, 'Optional Bio reminder did not open the focused field');
+    const bio = 'Chronicles the roads between Sandpoint and Magnimar.\n' + 'Northbound'.repeat(40);
+    await set('character-bio', bio);
+    await set('character-region', 'Varisia');
+    await activate(link('Return to character'));
+    await at('/dashboard/', first);
+    await reload();
+    await wait(`!!${optional}`, 'Saved sheet did not reappear after reload');
+    await activate(optional);
+    assert.equal(await text(query('.bio-summary')), bio);
+    assert.deepEqual((await record(first)).record.choices.bio, bio);
+    await activate(optional);
     await evaluate('scrollTo(0, 0)');
     await browser.screenshot(join(output, 'desktop-dashboard.png'));
     console.log('Passed desktop wizard, ranked skills, save revisions and feat selection.');
 
     await openSection('Ability scores', '/edit/abilities/', first);
     await set('ability:dex', 10);
-    await activate(link('Return to dashboard'));
+    await activate(link('Return to character'));
     const conflict = `[...document.querySelectorAll('#character-actions .issue-link')].find(el => el.textContent.includes('Dodge'))`;
     await activate(conflict);
     await wait(`location.pathname === '/edit/feats/' && new URLSearchParams(location.search).get('character') === ${quote(first)}`, 'Correction opened a different character or section');
     await wait(`document.activeElement.id.startsWith('choice-clear-')`, 'Correction did not focus the retained choice');
     await activate('document.activeElement');
-    await activate(link('Return to dashboard'));
+    await activate(link('Return to character'));
     await at('/dashboard/', first);
     assert(!await evaluate(`!!(${conflict})`), 'Corrected conflict is still listed');
     await saved();
@@ -393,7 +484,7 @@ await withFirefox(async browser => {
     await go('/sources/');
     await browser.navigate(origin + '/#/edit/skills');
     await at('/edit/skills/', first);
-    await activate(link('Return to dashboard'));
+    await activate(link('Return to character'));
     await activate(charLink('/', null));
     const second = await startCharacter(name);
     assert.notEqual(first, second);
@@ -438,24 +529,20 @@ await withFirefox(async browser => {
 
     await browser.resize(768, 900);
     await assertNoOverflow();
-    await browser.resize(375, 800);
+    await browser.resize(390, 844);
     await assertNoOverflow();
-    await wait(`!!${id('character-actions')}`, 'Phone actions region missing');
-    const jump = query('a[href="#character-actions"]');
-    assert.equal(await evaluate(`document.querySelectorAll('#character-actions').length`), 1);
-    assert(await evaluate(`Boolean(${rank('climb')}.compareDocumentPosition(${id('character-actions')}) & Node.DOCUMENT_POSITION_FOLLOWING)`));
-    await activate(jump);
-    await wait(`${id('character-actions')}.contains(document.activeElement)`, 'Jump link did not focus the actions region');
+    await assertActionOrder();
+    assert.equal(await evaluate(`[...document.querySelectorAll('.editor-action-area a')].filter(el => el.textContent.trim() === 'Return to character').length`), 1);
     assert(await evaluate(`${rank('climb')}.getBoundingClientRect().height >= 44`), 'Rank button is too small for touch');
     await activate(rank('climb'), SPACE);
     await budget(1);
-    await activate(link('Return to dashboard'));
+    await activate(link('Return to character'));
     await activate(charLink('/', null));
     await activate(charLink('/dashboard/', second));
     await at('/dashboard/', second);
     await openSection('Skills', '/edit/skills/', second);
     assert(!await evaluate(`document.querySelector('.allocation-table [data-pending="true"]')`), 'Another character received a pending rank');
-    await activate(link('Return to dashboard'));
+    await activate(link('Return to character'));
     await activate(charLink('/', null));
     await activate(charLink('/dashboard/', first));
     await at('/dashboard/', first);
@@ -464,16 +551,27 @@ await withFirefox(async browser => {
     assert.deepEqual((await record(first)).record.choices.skillRanks, trained);
     await activate(id('cancel-ranks'), SPACE);
     await budget(0);
-    await activate(link('Return to dashboard'));
+    await activate(link('Return to character'));
     await at('/dashboard/', first);
+    const jump = query('a[href="#character-actions"]');
+    assert.equal(await evaluate(`document.querySelectorAll('#character-actions').length`), 1);
+    await activate(jump);
+    await wait(`${id('character-actions')}.contains(document.activeElement)`, 'Phone jump link did not focus the actions region');
     await openSection('Character information', '/edit/information/', first);
     await set('character-name', 'Aster Vale, Pathfinder Society Chronicler and Explorer of the Northern Reaches');
-    await activate(link('Return to dashboard'));
+    await activate(link('Return to character'));
+    await at('/dashboard/', first);
     await assertNoOverflow();
+    await activate(optional);
+    await assertNoOverflow();
+    assert.equal(await text(query('.bio-summary')), bio);
+    assert(await evaluate(`/pre-line|pre-wrap|break-spaces/.test(getComputedStyle(${query('.bio-summary')}).whiteSpace)`), 'The phone layout did not preserve Bio line breaks');
+    await activate(optional);
+    await evaluate('scrollTo(0, 0)');
     await browser.screenshot(join(output, 'phone-dashboard.png'));
     await openSection('Ability scores', '/edit/abilities/', first);
     await set('ability:dex', 14);
-    await activate(link('Return to dashboard'));
+    await activate(link('Return to character'));
     await at('/dashboard/', first);
     await openSection('Feats and other choices', '/edit/feats/', first);
     await choose('Dodge', SPACE);
@@ -482,7 +580,168 @@ await withFirefox(async browser => {
     await browser.resize(768, 900);
     await evaluate(`document.documentElement.style.zoom = '200%'`);
     await assertNoOverflow();
+    await assertActionOrder();
     await evaluate(`document.documentElement.style.zoom = ''`);
+    await activate(link('Return to character'));
+    await at('/dashboard/', first);
+    const startLevel = await record(first);
+    const startingHP = await hpTotal();
+    await activate(link('Level up'));
+    await at('/level-up/', first);
+    const levelForm = '#level-up-form';
+    await assertActionOrder(levelForm);
+    await set('hit-die-result', 4);
+    await set('advance-class', 'rogue');
+    assert.equal(await evaluate(`${id('hit-die-result')}.value`), '', 'Switching classes retained the old Hit Die result');
+    await browser.resize(390, 844);
+    await assertNoOverflow();
+    await assertActionOrder(levelForm);
+    await browser.screenshot(join(output, 'phone-level-up.png'));
+    await browser.resize(768, 900);
+    await evaluate(`document.documentElement.style.zoom = '200%'`);
+    await assertNoOverflow();
+    await assertActionOrder(levelForm);
+    await evaluate(`document.documentElement.style.zoom = ''`);
+    await browser.resize(1440, 900);
+
+    await activate(button('Roll d8'), SPACE);
+    const roll = await evaluate(`Number(${id('hit-die-result')}.value)`);
+    assert(roll >= 1 && roll <= 8 && Number.isInteger(roll));
+    await set('hit-die-result', 6);
+    assert.match(await text(query('.hp-preview')), /Constitution \+2.*HP gained \+8/);
+    await browser.screenshot(join(output, 'desktop-level-up.png'));
+    await activate(link('Cancel'));
+    await at('/dashboard/', first);
+    assert.deepEqual(await record(first), startLevel, 'Cancelling advancement changed the saved character');
+
+    await activate(link('Level up'));
+    await at('/level-up/', first);
+    await set('hit-die-result', 1);
+    await evaluate('history.back()');
+    await at('/dashboard/', first);
+    assert.deepEqual(await record(first), startLevel, 'Back navigation changed the saved character');
+
+    await activate(link('Level up'));
+    await at('/level-up/', first);
+    await set('advance-class', 'rogue');
+    await set('hit-die-result', 6);
+    await allocateLevelRanks();
+    await readyToLevel();
+
+    const stale = await browser.command('browsingContext.create', { type: 'tab', background: true });
+    await browser.navigate(origin + route('/level-up/', first), stale.context);
+    await until(() => evaluate(`!!${id('advance-class')}`, stale.context), 'Second tab Level up did not load');
+    await setValue(id('advance-class'), 'rogue', stale.context);
+    await setValue(id('hit-die-result'), 6, stale.context);
+    await allocateLevelRanks(stale.context);
+    await readyToLevel(stale.context);
+
+    await evaluate(`(() => {
+      const originalPut = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function (...args) {
+        if (this.name === 'roster') {
+          IDBObjectStore.prototype.put = originalPut;
+          throw new DOMException('Acceptance write rejected', 'QuotaExceededError');
+        }
+        return originalPut.apply(this, args);
+      };
+    })()`);
+    await activate(applyLevel);
+    await wait(`document.querySelector('.editor-action-area [role="alert"]')?.textContent.includes('Acceptance write rejected')`, 'Failed level save was not explained');
+    await at('/level-up/', first);
+    assert.equal(await evaluate(`Number(${id('hit-die-result')}.value)`), 6);
+    assert.deepEqual(await record(first), startLevel, 'A failed write changed the saved character');
+
+    await doubleClick(applyLevel);
+    await at('/dashboard/', first);
+    await saved();
+    const advanced = await record(first);
+    assert.equal(advanced.revision, startLevel.revision + 1, 'Submitting one level produced more than one revision');
+    assert.equal(advanced.record.choices.advancement.length, 1);
+    assert.equal(advanced.record.choices.advancement[0].hitDieResult, 6);
+    assert.match(await text(query('.sheet-heading')), /Level 2.*Fighter 1.*Rogue 1/);
+    assert.equal(await hpTotal(), startingHP + 8);
+
+    await evaluate(`(${applyLevel}).click()`, stale.context);
+    await until(() => evaluate(`!!(${button('Reload saved character')})`, stale.context), 'Second tab did not detect a stale revision');
+    assert.deepEqual(await record(first), advanced, 'The stale tab replaced the committed advancement');
+    await browser.command('browsingContext.close', { context: stale.context });
+    await browser.command('browsingContext.activate', { context: browser.context });
+    await reload();
+    await wait(`(${query('.sheet-heading')})?.textContent.includes('Rogue 1')`, 'Committed multiclass level was absent after reload');
+    assert.equal(await hpTotal(), startingHP + 8);
+
+    await activate(link('Level up'));
+    await at('/level-up/', first);
+    await set('advance-class', 'fighter');
+    await set('hit-die-result', 3);
+    await set('advance-favored', 'hp');
+    await allocateLevelRanks();
+    await chooseInGrant('Level feat', undefined, 'Toughness');
+    await chooseInGrant('Class bonus feats', undefined, 'Weapon Finesse');
+    await readyToLevel();
+    await activate(applyLevel);
+    await at('/dashboard/', first);
+    await wait(`(${query('.sheet-heading')})?.textContent.includes('Fighter 2')`, 'Repeat-class advancement was not rendered');
+    assert.match(await text(query('.sheet-heading')), /Level 3.*Fighter 2.*Rogue 1/);
+
+    await activate(link('Level up'));
+    await at('/level-up/', first);
+    await set('advance-class', 'wizard');
+    await set('hit-die-result', 3);
+    await set('ability-increase', 'str');
+    await allocateLevelRanks();
+    await chooseInGrant('Class choices', 'wizard-school:wizard:1', 'Universalist');
+    await chooseInGrant('Class choices', 'wizard-bond:wizard:1', 'Familiar');
+    await chooseInGrant('Class choices', 'wizard-familiar:wizard:1', 'Rat');
+    for (const spell of ['Mage Armor', 'Magic Missile', 'Shield', 'Charm Person', 'Grease']) {
+      await chooseInGrant('Class choices', 'spells:wizard:1:1', spell);
+    }
+    await readyToLevel();
+    await activate(applyLevel);
+    await at('/dashboard/', first);
+    await wait(`(${query('.sheet-heading')})?.textContent.includes('Wizard 1')`, 'Wizard multiclass level was not rendered');
+    const wizardLevel = (await record(first)).record.choices.advancement.at(-1);
+    assert.equal(wizardLevel.classId, 'wizard');
+    assert.deepEqual(wizardLevel.picks['wizard-familiar:wizard:1'], ['wizard-familiar-rat']);
+    assert(wizardLevel.picks['spells:wizard:1:1'].includes('magic-missile'));
+    assert.match(await text(`${query('#class-review-heading')}?.closest("section")`), /Magic Missile/);
+    console.log('Passed roll and override, level cancellation, atomic retry, stale-tab rejection, repeat and multiclass advancement, and Wizard spell choices.');
+
+    await go('/level-up/', second);
+    await wait(`/(?:finish|complete).*creation/i.test(document.querySelector('main').innerText)`, 'Incomplete character could directly level up');
+    await go('/level-up/', 'missing / advancement&character');
+    await wait(`/character not found/i.test(document.querySelector('main').innerText)`, 'Missing advancement record was not explained');
+
+    await browser.resize(390, 844);
+    await go('/create/information/', second);
+    await wait(`!!${id('character-name')}`, 'Phone creation editor did not load');
+    await assertActionOrder();
+    await assertNoOverflow();
+    await browser.resize(768, 900);
+    await evaluate(`document.documentElement.style.zoom = '200%'`);
+    await assertActionOrder();
+    await assertNoOverflow();
+    await evaluate(`document.documentElement.style.zoom = ''`);
+
+    await go('/edit/information/', second);
+    await wait(`!!${id('character-name')}`, 'Deletion fixture did not load');
+    await activate(labeled('.delete-disclosure summary', 'More actions'));
+    await activate(link('Delete this character'));
+    await wait(`${id('delete-character')}.open`, 'Deletion confirmation did not open');
+    await activate(button('Delete character'));
+    await at('/');
+    await wait(`!!${charLink('/dashboard/', first)} && !${charLink('/dashboard/', second)}`, 'Roster did not reflect the confirmed deletion');
+    assert.equal((await readRoster()).length, 1);
+    await browser.screenshot(join(output, 'desktop-populated-dashboard.png'));
+    await browser.resize(390, 844);
+    await assertNoOverflow();
+    await browser.screenshot(join(output, 'phone-populated-dashboard.png'));
+    await activate(link('Privacy Policy'));
+    await at('/privacy/');
+    assert.match(await text(query('main h1')), /Privacy Policy/);
+    assert.match(await text(query('main')), /placeholder/i);
+    assert(await evaluate(`document.querySelector('footer').getBoundingClientRect().bottom >= innerHeight - 1`), 'Short-page footer does not reach the bottom of the viewport');
     await go('/sources/');
     assert(await evaluate(`/license|sources|provenance/i.test(document.body.innerText)`));
     assert.equal(await evaluate(`!!${id('character-view-heading')}`), false, 'Sources mounted the character builder');

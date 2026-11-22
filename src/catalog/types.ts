@@ -11,6 +11,10 @@ export type Effect =
   | { kind: 'ability-adjustment'; ability: AbilityId | 'chosen'; value: number }
   | { kind: 'extra-feat'; id: string; category: 'general' | 'combat'; count: number }
   | { kind: 'skill-ranks'; value: number }
+  | { kind: 'skill-modifier'; skill: string; value: number }
+  | { kind: 'skill-focus'; skill: string }
+  | { kind: 'grant-feat'; id: string }
+  | { kind: 'proficiency'; id: string }
   | { kind: 'stat-modifier'; stat: StatId; value: number };
 
 export const abilityNames: Record<AbilityId, string> = {
@@ -24,13 +28,17 @@ export const abilityNames: Record<AbilityId, string> = {
 
 export type ChoiceEffect =
   | { kind: 'ability-adjustment'; ability: AbilityId; value: number }
-  | Extract<Effect, { kind: 'skill-ranks' | 'stat-modifier' }>;
+  | Extract<Effect, { kind: 'skill-ranks' | 'stat-modifier' | 'skill-modifier' | 'skill-focus' | 'grant-feat' | 'proficiency' }>;
 
 export type Prerequisite =
   | { kind: 'minimum-ability'; ability: AbilityId; value: number }
   | { kind: 'race' | 'class'; id: string }
-  | { kind: 'any-class' };
-
+  | { kind: 'any-class' }
+  | { kind: 'minimum-bab' | 'minimum-character-level' | 'minimum-caster-level'; value: number }
+  | { kind: 'minimum-class-level'; id: string; value: number }
+  | { kind: 'skill-ranks'; id: string; value: number }
+  | { kind: 'feat' | 'class-feature' | 'proficiency'; id: string }
+  | { kind: 'special'; note: string };
 
 export interface Entity {
   id: string;
@@ -43,7 +51,40 @@ export interface Race extends Entity {
   situational: string[];
   languages: string[];
   bonusLanguages: string[];
+  openBonusLanguages?: boolean;
 }
+
+export type BaseSave = 'fort' | 'ref' | 'will';
+export type ClassAlignment = 'nonlawful' | 'neutral-axis' | 'lawful' | 'lawful-good' | 'cleric';
+
+export interface ClassLevel {
+  level: number;
+  features: string[];
+  featureIds?: string[];
+  details?: Record<string, string>;
+  slots?: (number | null)[];
+  known?: (number | null)[];
+}
+export interface ClassProgression {
+  bab: 'fast' | 'medium' | 'slow';
+  goodSaves: BaseSave[];
+  alignment?: ClassAlignment;
+  casting?: {
+    ability: AbilityId;
+    firstLevel: number;
+    casterLevelOffset: number;
+    mode: 'known' | 'spellbook' | 'list';
+    atWill: boolean;
+  };
+  levels: ClassLevel[];
+}
+
+export interface Spell extends Entity {
+  school: string;
+  descriptors: string[];
+  levels: Record<string, number>;
+}
+export type SpellGrantMap = Record<string, Record<string, string>>;
 
 export interface CharacterClass extends Entity {
   hitDie: number;
@@ -53,6 +94,8 @@ export interface CharacterClass extends Entity {
   ref: number;
   will: number;
   classSkills: string[];
+  progression?: ClassProgression;
+  proficiencies?: string[];
   effects: Effect[];
   features: string[];
   situational: string[];
@@ -67,13 +110,17 @@ export interface Feat extends Entity {
   note?: string;
   category: 'general' | 'combat';
   prerequisites: Prerequisite[];
-  effects: Extract<Effect, { kind: 'stat-modifier' }>[];
+  effects: Extract<Effect, { kind: 'stat-modifier' | 'skill-modifier' | 'skill-focus' | 'proficiency' }>[];
+  parameter?: { kind: 'skill' | 'weapon' | 'school'; baseId: string; target: string };
+
 }
 
 export interface Deity extends Entity {
   description: string;
   alignment: Alignment;
   allowedAlignments: Alignment[];
+  domains?: string[];
+  favoredWeapon?: string;
 }
 
 export interface Manifest extends Entity {
@@ -101,7 +148,12 @@ export interface ChoiceGrant extends Entity {
   allowance: { kind: 'fixed'; count: number } | { kind: 'intelligence' };
   pool: ChoicePool;
   required: boolean;
+  trigger?: { kind: 'character-level'; levels: number[] } | { kind: 'class-level'; classId: string; levels: number[] };
+  prerequisites?: Prerequisite[];
+  allowRepeat?: boolean;
+  ignorePrerequisites?: boolean;
 }
+
 
 export interface ChoiceOption extends Entity {
   groupId: string;
@@ -125,6 +177,7 @@ export interface Catalog {
   manifest: Manifest;
   manifests: Manifest[];
   sourceById: Record<string, string>;
+  sourceByKind: Record<string, Record<string, string>>;
   choiceGroups: ChoiceGroup[];
   choiceGrants: ChoiceGrant[];
   choiceOptions: ChoiceOption[];
@@ -133,5 +186,7 @@ export interface Catalog {
   skills: Skill[];
   feats: Feat[];
   deities: Deity[];
-  languages: Entity[];
+  spells: Spell[];
+  spellGrants: { domains: SpellGrantMap; bloodlines: SpellGrantMap };
+  languages: (Entity & { secret?: boolean })[];
 }

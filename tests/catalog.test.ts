@@ -11,12 +11,18 @@ const files = () => yamlFiles(root);
 const extension = () => yamlFiles(new URL('./fixtures/catalog/extension/', import.meta.url), 'extension/');
 
 describe('catalog', () => {
-  it('loads the Core starter with enough skills for every supported budget', () => {
+  it('loads every Core class, race and skill family', () => {
     const catalog = loadCatalog(files());
-    expect(catalog.races.map(x => x.id)).toEqual(['human', 'dwarf']);
-    expect(catalog.classes.map(x => x.id)).toEqual(['fighter', 'rogue']);
-    expect(catalog.skills).toHaveLength(16);
-    expect(catalog.feats).toHaveLength(4);
+    expect(catalog.races.map(({ id }) => id)).toEqual(['human', 'dwarf', 'elf', 'gnome', 'half-elf', 'half-orc', 'halfling']);
+    expect(catalog.classes.map(({ id }) => id)).toEqual(['barbarian', 'bard', 'cleric', 'druid', 'fighter', 'monk', 'paladin', 'ranger', 'rogue', 'sorcerer', 'wizard']);
+    expect(catalog.classes.every(({ progression }) => progression?.levels.length === 20)).toBe(true);
+    expect(catalog.skills.filter(({ id }) => id.startsWith('knowledge-'))).toHaveLength(10);
+    expect(catalog.feats.find(({ id }) => id === 'weapon-focus-longsword')).toMatchObject({
+      parameter: { kind: 'weapon', baseId: 'weapon-focus', target: 'longsword' },
+    });
+    expect(catalog.spells.find(({ id }) => id === 'magic-missile')).toMatchObject({
+      levels: { wizard: 1, sorcerer: 1 },
+    });
     expect(catalog.deities.map(({ name }) => name)).toEqual([
       'Abadar', 'Asmodeus', 'Calistria', 'Cayden Cailean', 'Desna', 'Erastil', 'Gorum', 'Gozreh',
       'Iomedae', 'Irori', 'Lamashtu', 'Nethys', 'Norgorber', 'Pharasma', 'Rovagug', 'Sarenrae',
@@ -45,7 +51,7 @@ describe('catalog', () => {
   it('rejects unsupported prerequisites with their field', () => {
     const input = files();
     input['feats.yaml'] = input['feats.yaml']!.replace('minimum-ability', 'unknown-prerequisite');
-    expect(() => loadCatalog(input)).toThrow(/feats.yaml.*prerequisites.0.kind/);
+    expect(() => loadCatalog(input)).toThrow(/feats.yaml.*prerequisites.\d+.kind/);
   });
   it('rejects duplicate slot IDs', () => {
     const input = files();

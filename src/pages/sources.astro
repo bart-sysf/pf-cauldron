@@ -2,6 +2,7 @@
 import '@fontsource-variable/bitter';
 import '../styles/builder.css';
 import { openGameLicense, provenance } from '../catalog/notices';
+import SiteFooter from '../components/SiteFooter.astro';
 ---
 
 <html lang="en">
@@ -10,7 +11,7 @@ import { openGameLicense, provenance } from '../catalog/notices';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Rules sources and license · FeatForge</title>
   </head>
-  <body>
+  <body class="site-frame">
     <header class="app-header">
       <div class="app-shell app-header-inner">
         <a class="wordmark" href="/">FeatForge</a>
@@ -18,7 +19,7 @@ import { openGameLicense, provenance } from '../catalog/notices';
     </header>
     <main class="app-shell sources-page">
       <h1>Rules sources and license</h1>
-      <p>Core starter catalog for Pathfinder First Edition.</p>
+      <p>Core Rulebook catalog for Pathfinder First Edition.</p>
       <section class="community-use-notice" aria-labelledby="community-use-heading">
         <h2 id="community-use-heading">Paizo Community Use Policy</h2>
         <p>
@@ -37,5 +38,6 @@ import { openGameLicense, provenance } from '../catalog/notices';
         <pre>{openGameLicense}</pre>
       </details>
     </main>
+    <SiteFooter />
   </body>
 </html>

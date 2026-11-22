@@ -1,0 +1,3118 @@
+# Class levels come from the Core spell lists and individual spell entries.
+kind: spells
+entries:
+  - id: acid-arrow
+    name: "Acid Arrow"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: [acid]
+  - id: acid-fog
+    name: "Acid Fog"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: conjuration
+    descriptors: [acid]
+  - id: acid-splash
+    name: "Acid Splash"
+    levels: { sorcerer: 0, wizard: 0 }
+    school: conjuration
+    descriptors: [acid]
+  - id: aid
+    name: "Aid"
+    levels: { cleric: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: air-walk
+    name: "Air Walk"
+    levels: { cleric: 4, druid: 4 }
+    school: transmutation
+    descriptors: [air]
+  - id: alarm
+    name: "Alarm"
+    levels: { bard: 1, ranger: 1, sorcerer: 1, wizard: 1 }
+    school: abjuration
+    descriptors: []
+  - id: align-weapon
+    name: "Align Weapon"
+    levels: { cleric: 2 }
+    school: transmutation
+    descriptors: []
+  - id: alter-self
+    name: "Alter Self"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: analyze-dweomer
+    name: "Analyze Dweomer"
+    levels: { bard: 6, sorcerer: 6, wizard: 6 }
+    school: divination
+    descriptors: []
+  - id: animal-growth
+    name: "Animal Growth"
+    levels: { druid: 5, ranger: 4, sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: animal-messenger
+    name: "Animal Messenger"
+    levels: { bard: 2, druid: 2, ranger: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: animal-shapes
+    name: "Animal Shapes"
+    levels: { druid: 8 }
+    school: transmutation
+    descriptors: []
+  - id: animal-trance
+    name: "Animal Trance"
+    levels: { bard: 2, druid: 2 }
+    school: enchantment
+    descriptors: [mind-affecting, sonic]
+  - id: animate-dead
+    name: "Animate Dead"
+    levels: { cleric: 3, sorcerer: 4, wizard: 4 }
+    school: necromancy
+    descriptors: [evil]
+  - id: animate-objects
+    name: "Animate Objects"
+    levels: { bard: 6, cleric: 6 }
+    school: transmutation
+    descriptors: []
+  - id: animate-plants
+    name: "Animate Plants"
+    levels: { druid: 7 }
+    school: transmutation
+    descriptors: []
+  - id: animate-rope
+    name: "Animate Rope"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: antilife-shell
+    name: "Antilife Shell"
+    levels: { cleric: 6, druid: 6 }
+    school: abjuration
+    descriptors: []
+  - id: antimagic-field
+    name: "Antimagic Field"
+    levels: { cleric: 8, sorcerer: 6, wizard: 6 }
+    school: abjuration
+    descriptors: []
+  - id: antipathy
+    name: "Antipathy"
+    levels: { druid: 9, sorcerer: 8, wizard: 8 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: antiplant-shell
+    name: "Antiplant Shell"
+    levels: { druid: 4 }
+    school: abjuration
+    descriptors: []
+  - id: arcane-eye
+    name: "Arcane Eye"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: divination
+    descriptors: []
+  - id: arcane-lock
+    name: "Arcane Lock"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: []
+  - id: arcane-mark
+    name: "Arcane Mark"
+    levels: { sorcerer: 0, wizard: 0 }
+    school: universal
+    descriptors: []
+  - id: arcane-sight
+    name: "Arcane Sight"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: divination
+    descriptors: []
+  - id: arcane-sight-greater
+    name: "Arcane Sight, Greater"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: divination
+    descriptors: []
+  - id: astral-projection
+    name: "Astral Projection"
+    levels: { cleric: 9, sorcerer: 9, wizard: 9 }
+    school: necromancy
+    descriptors: []
+  - id: atonement
+    name: "Atonement"
+    levels: { cleric: 5, druid: 5 }
+    school: abjuration
+    descriptors: []
+  - id: augury
+    name: "Augury"
+    levels: { cleric: 2 }
+    school: divination
+    descriptors: []
+  - id: awaken
+    name: "Awaken"
+    levels: { druid: 5 }
+    school: transmutation
+    descriptors: []
+  - id: baleful-polymorph
+    name: "Baleful Polymorph"
+    levels: { druid: 5, sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: bane
+    name: "Bane"
+    levels: { cleric: 1 }
+    school: enchantment
+    descriptors: [fear, mind-affecting]
+  - id: banishment
+    name: "Banishment"
+    levels: { cleric: 6, sorcerer: 7, wizard: 7 }
+    school: abjuration
+    descriptors: []
+  - id: barkskin
+    name: "Barkskin"
+    levels: { druid: 2, ranger: 2 }
+    school: transmutation
+    descriptors: []
+  - id: bear-s-endurance
+    name: "Bear's Endurance"
+    levels: { cleric: 2, druid: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: bear-s-endurance-mass
+    name: "Bear's Endurance, Mass"
+    levels: { cleric: 6, druid: 6, sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: beast-shape-i
+    name: "Beast Shape I"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: beast-shape-ii
+    name: "Beast Shape II"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: beast-shape-iii
+    name: "Beast Shape III"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: beast-shape-iv
+    name: "Beast Shape IV"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: bestow-curse
+    name: "Bestow Curse"
+    levels: { cleric: 3, sorcerer: 4, wizard: 4 }
+    school: necromancy
+    descriptors: []
+  - id: binding
+    name: "Binding"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: black-tentacles
+    name: "Black Tentacles"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: conjuration
+    descriptors: []
+  - id: blade-barrier
+    name: "Blade Barrier"
+    levels: { cleric: 6 }
+    school: evocation
+    descriptors: [force]
+  - id: blasphemy
+    name: "Blasphemy"
+    levels: { cleric: 7 }
+    school: evocation
+    descriptors: [evil, sonic]
+  - id: bleed
+    name: "Bleed"
+    levels: { cleric: 0, sorcerer: 0, wizard: 0 }
+    school: necromancy
+    descriptors: []
+  - id: bless
+    name: "Bless"
+    levels: { cleric: 1, paladin: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: bless-water
+    name: "Bless Water"
+    levels: { cleric: 1, paladin: 1 }
+    school: transmutation
+    descriptors: [good]
+  - id: bless-weapon
+    name: "Bless Weapon"
+    levels: { paladin: 1 }
+    school: transmutation
+    descriptors: []
+  - id: blight
+    name: "Blight"
+    levels: { druid: 4, sorcerer: 5, wizard: 5 }
+    school: necromancy
+    descriptors: []
+  - id: blindness-deafness
+    name: "Blindness/Deafness"
+    levels: { bard: 2, cleric: 3, sorcerer: 2, wizard: 2 }
+    school: necromancy
+    descriptors: []
+  - id: blink
+    name: "Blink"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: blur
+    name: "Blur"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: []
+  - id: break-enchantment
+    name: "Break Enchantment"
+    levels: { bard: 4, cleric: 5, paladin: 4, sorcerer: 5, wizard: 5 }
+    school: abjuration
+    descriptors: []
+  - id: breath-of-life
+    name: "Breath of Life"
+    levels: { cleric: 5 }
+    school: conjuration
+    descriptors: []
+  - id: bull-s-strength
+    name: "Bull's Strength"
+    levels: { cleric: 2, druid: 2, paladin: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: bull-s-strength-mass
+    name: "Bull's Strength, Mass"
+    levels: { cleric: 6, druid: 6, sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: burning-hands
+    name: "Burning Hands"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: evocation
+    descriptors: [fire]
+  - id: call-lightning
+    name: "Call Lightning"
+    levels: { druid: 3 }
+    school: evocation
+    descriptors: [electricity]
+  - id: call-lightning-storm
+    name: "Call Lightning Storm"
+    levels: { druid: 5 }
+    school: evocation
+    descriptors: [electricity]
+  - id: calm-animals
+    name: "Calm Animals"
+    levels: { druid: 1, ranger: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: calm-emotions
+    name: "Calm Emotions"
+    levels: { bard: 2, cleric: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: cat-s-grace
+    name: "Cat's Grace"
+    levels: { bard: 2, druid: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: cat-s-grace-mass
+    name: "Cat's Grace, Mass"
+    levels: { bard: 6, druid: 6, sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: cause-fear
+    name: "Cause Fear"
+    levels: { bard: 1, cleric: 1, sorcerer: 1, wizard: 1 }
+    school: necromancy
+    descriptors: [fear, mind-affecting]
+  - id: chain-lightning
+    name: "Chain Lightning"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: evocation
+    descriptors: [electricity]
+  - id: changestaff
+    name: "Changestaff"
+    levels: { druid: 7 }
+    school: transmutation
+    descriptors: []
+  - id: chaos-hammer
+    name: "Chaos Hammer"
+    levels: { cleric: 4 }
+    school: evocation
+    descriptors: [chaotic]
+  - id: charm-animal
+    name: "Charm Animal"
+    levels: { druid: 1, ranger: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: charm-monster
+    name: "Charm Monster"
+    levels: { bard: 3, sorcerer: 4, wizard: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: charm-monster-mass
+    name: "Charm Monster, Mass"
+    levels: { bard: 6, sorcerer: 8, wizard: 8 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: charm-person
+    name: "Charm Person"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: chill-metal
+    name: "Chill Metal"
+    levels: { druid: 2 }
+    school: transmutation
+    descriptors: [cold]
+  - id: chill-touch
+    name: "Chill Touch"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: necromancy
+    descriptors: []
+  - id: circle-of-death
+    name: "Circle of Death"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: necromancy
+    descriptors: [death]
+  - id: clairaudience-clairvoyance
+    name: "Clairaudience/Clairvoyance"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: divination
+    descriptors: []
+  - id: clenched-fist
+    name: "Clenched Fist"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: evocation
+    descriptors: [force]
+  - id: cloak-of-chaos
+    name: "Cloak of Chaos"
+    levels: { cleric: 8 }
+    school: abjuration
+    descriptors: [chaotic]
+  - id: clone
+    name: "Clone"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: necromancy
+    descriptors: []
+  - id: cloudkill
+    name: "Cloudkill"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: conjuration
+    descriptors: []
+  - id: color-spray
+    name: "Color Spray"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: command
+    name: "Command"
+    levels: { cleric: 1 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+  - id: command-greater
+    name: "Command, Greater"
+    levels: { cleric: 5 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+  - id: command-plants
+    name: "Command Plants"
+    levels: { druid: 4, ranger: 3 }
+    school: transmutation
+    descriptors: []
+  - id: command-undead
+    name: "Command Undead"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: necromancy
+    descriptors: []
+  - id: commune
+    name: "Commune"
+    levels: { cleric: 5 }
+    school: divination
+    descriptors: []
+  - id: commune-with-nature
+    name: "Commune with Nature"
+    levels: { druid: 5, ranger: 4 }
+    school: divination
+    descriptors: []
+  - id: comprehend-languages
+    name: "Comprehend Languages"
+    levels: { bard: 1, cleric: 1, sorcerer: 1, wizard: 1 }
+    school: divination
+    descriptors: []
+  - id: cone-of-cold
+    name: "Cone of Cold"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: evocation
+    descriptors: [cold]
+  - id: confusion
+    name: "Confusion"
+    levels: { bard: 3, sorcerer: 4, wizard: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: confusion-lesser
+    name: "Confusion, Lesser"
+    levels: { bard: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: consecrate
+    name: "Consecrate"
+    levels: { cleric: 2 }
+    school: evocation
+    descriptors: [good]
+  - id: contact-other-plane
+    name: "Contact Other Plane"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: divination
+    descriptors: []
+  - id: contagion
+    name: "Contagion"
+    levels: { cleric: 3, druid: 3, sorcerer: 4, wizard: 4 }
+    school: necromancy
+    descriptors: [evil]
+  - id: contingency
+    name: "Contingency"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: evocation
+    descriptors: []
+  - id: continual-flame
+    name: "Continual Flame"
+    levels: { cleric: 3, sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [light]
+  - id: control-plants
+    name: "Control Plants"
+    levels: { druid: 8 }
+    school: transmutation
+    descriptors: []
+  - id: control-undead
+    name: "Control Undead"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: necromancy
+    descriptors: []
+  - id: control-water
+    name: "Control Water"
+    levels: { cleric: 4, druid: 4, sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: [water]
+  - id: control-weather
+    name: "Control Weather"
+    levels: { cleric: 7, druid: 7, sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: control-winds
+    name: "Control Winds"
+    levels: { druid: 5 }
+    school: transmutation
+    descriptors: [air]
+  - id: create-food-and-water
+    name: "Create Food and Water"
+    levels: { cleric: 3 }
+    school: conjuration
+    descriptors: []
+  - id: create-greater-undead
+    name: "Create Greater Undead"
+    levels: { cleric: 8, sorcerer: 8, wizard: 8 }
+    school: necromancy
+    descriptors: [evil]
+  - id: create-undead
+    name: "Create Undead"
+    levels: { cleric: 6, sorcerer: 6, wizard: 6 }
+    school: necromancy
+    descriptors: [evil]
+  - id: create-water
+    name: "Create Water"
+    levels: { cleric: 0, druid: 0, paladin: 1 }
+    school: conjuration
+    descriptors: [water]
+  - id: creeping-doom
+    name: "Creeping Doom"
+    levels: { druid: 7 }
+    school: conjuration
+    descriptors: []
+  - id: crushing-despair
+    name: "Crushing Despair"
+    levels: { bard: 3, sorcerer: 4, wizard: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: crushing-hand
+    name: "Crushing Hand"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: evocation
+    descriptors: [force]
+  - id: cure-critical-wounds
+    name: "Cure Critical Wounds"
+    levels: { bard: 4, cleric: 4, druid: 5 }
+    school: conjuration
+    descriptors: []
+  - id: cure-critical-wounds-mass
+    name: "Cure Critical Wounds, Mass"
+    levels: { cleric: 8, druid: 9 }
+    school: conjuration
+    descriptors: []
+  - id: cure-light-wounds
+    name: "Cure Light Wounds"
+    levels: { bard: 1, cleric: 1, druid: 1, paladin: 1, ranger: 2 }
+    school: conjuration
+    descriptors: []
+  - id: cure-light-wounds-mass
+    name: "Cure Light Wounds, Mass"
+    levels: { bard: 5, cleric: 5, druid: 6 }
+    school: conjuration
+    descriptors: []
+  - id: cure-moderate-wounds
+    name: "Cure Moderate Wounds"
+    levels: { bard: 2, cleric: 2, druid: 3, paladin: 3, ranger: 3 }
+    school: conjuration
+    descriptors: []
+  - id: cure-moderate-wounds-mass
+    name: "Cure Moderate Wounds, Mass"
+    levels: { bard: 6, cleric: 6, druid: 7 }
+    school: conjuration
+    descriptors: []
+  - id: cure-serious-wounds
+    name: "Cure Serious Wounds"
+    levels: { bard: 3, cleric: 3, druid: 4, paladin: 4, ranger: 4 }
+    school: conjuration
+    descriptors: []
+  - id: cure-serious-wounds-mass
+    name: "Cure Serious Wounds, Mass"
+    levels: { cleric: 7, druid: 8 }
+    school: conjuration
+    descriptors: []
+  - id: curse-water
+    name: "Curse Water"
+    levels: { cleric: 1 }
+    school: necromancy
+    descriptors: [evil]
+  - id: dancing-lights
+    name: "Dancing Lights"
+    levels: { bard: 0, sorcerer: 0, wizard: 0 }
+    school: evocation
+    descriptors: [light]
+  - id: darkness
+    name: "Darkness"
+    levels: { bard: 2, cleric: 2, sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [darkness]
+  - id: darkvision
+    name: "Darkvision"
+    levels: { ranger: 3, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: daylight
+    name: "Daylight"
+    levels: { bard: 3, cleric: 3, druid: 3, paladin: 3, sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [light]
+  - id: daze
+    name: "Daze"
+    levels: { bard: 0, sorcerer: 0, wizard: 0 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: daze-monster
+    name: "Daze Monster"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: death-knell
+    name: "Death Knell"
+    levels: { cleric: 2 }
+    school: necromancy
+    descriptors: [death, evil]
+  - id: death-ward
+    name: "Death Ward"
+    levels: { cleric: 4, druid: 5, paladin: 4 }
+    school: necromancy
+    descriptors: []
+  - id: deathwatch
+    name: "Deathwatch"
+    levels: { cleric: 1 }
+    school: necromancy
+    descriptors: []
+  - id: deep-slumber
+    name: "Deep Slumber"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: deeper-darkness
+    name: "Deeper Darkness"
+    levels: { cleric: 3 }
+    school: evocation
+    descriptors: [darkness]
+  - id: delay-poison
+    name: "Delay Poison"
+    levels: { bard: 2, cleric: 2, druid: 2, paladin: 2, ranger: 1 }
+    school: conjuration
+    descriptors: []
+  - id: delayed-blast-fireball
+    name: "Delayed Blast Fireball"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: evocation
+    descriptors: [fire]
+  - id: demand
+    name: "Demand"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: desecrate
+    name: "Desecrate"
+    levels: { cleric: 2 }
+    school: evocation
+    descriptors: [evil]
+  - id: destruction
+    name: "Destruction"
+    levels: { cleric: 7 }
+    school: necromancy
+    descriptors: [death]
+  - id: detect-animals-or-plants
+    name: "Detect Animals or Plants"
+    levels: { druid: 1, ranger: 1 }
+    school: divination
+    descriptors: []
+  - id: detect-chaos
+    name: "Detect Chaos"
+    levels: { cleric: 1 }
+    school: divination
+    descriptors: []
+  - id: detect-evil
+    name: "Detect Evil"
+    levels: { cleric: 1 }
+    school: divination
+    descriptors: []
+  - id: detect-good
+    name: "Detect Good"
+    levels: { cleric: 1 }
+    school: divination
+    descriptors: []
+  - id: detect-law
+    name: "Detect Law"
+    levels: { cleric: 1 }
+    school: divination
+    descriptors: []
+  - id: detect-magic
+    name: "Detect Magic"
+    levels: { bard: 0, cleric: 0, druid: 0, sorcerer: 0, wizard: 0 }
+    school: divination
+    descriptors: []
+  - id: detect-poison
+    name: "Detect Poison"
+    levels: { cleric: 0, druid: 0, paladin: 1, ranger: 1, sorcerer: 0, wizard: 0 }
+    school: divination
+    descriptors: []
+  - id: detect-scrying
+    name: "Detect Scrying"
+    levels: { bard: 4, sorcerer: 4, wizard: 4 }
+    school: divination
+    descriptors: []
+  - id: detect-secret-doors
+    name: "Detect Secret Doors"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: divination
+    descriptors: []
+  - id: detect-snares-and-pits
+    name: "Detect Snares and Pits"
+    levels: { druid: 1, ranger: 1 }
+    school: divination
+    descriptors: []
+  - id: detect-thoughts
+    name: "Detect Thoughts"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: divination
+    descriptors: [mind-affecting]
+  - id: detect-undead
+    name: "Detect Undead"
+    levels: { cleric: 1, paladin: 1, sorcerer: 1, wizard: 1 }
+    school: divination
+    descriptors: []
+  - id: dictum
+    name: "Dictum"
+    levels: { cleric: 7 }
+    school: evocation
+    descriptors: [lawful, sonic]
+  - id: dimension-door
+    name: "Dimension Door"
+    levels: { bard: 4, sorcerer: 4, wizard: 4 }
+    school: conjuration
+    descriptors: []
+  - id: dimensional-anchor
+    name: "Dimensional Anchor"
+    levels: { cleric: 4, sorcerer: 4, wizard: 4 }
+    school: abjuration
+    descriptors: []
+  - id: dimensional-lock
+    name: "Dimensional Lock"
+    levels: { cleric: 8, sorcerer: 8, wizard: 8 }
+    school: abjuration
+    descriptors: []
+  - id: diminish-plants
+    name: "Diminish Plants"
+    levels: { druid: 3, ranger: 3 }
+    school: transmutation
+    descriptors: []
+  - id: discern-lies
+    name: "Discern Lies"
+    levels: { cleric: 4, paladin: 3 }
+    school: divination
+    descriptors: []
+  - id: discern-location
+    name: "Discern Location"
+    levels: { cleric: 8, sorcerer: 8, wizard: 8 }
+    school: divination
+    descriptors: []
+  - id: disguise-self
+    name: "Disguise Self"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: illusion
+    descriptors: []
+  - id: disintegrate
+    name: "Disintegrate"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: dismissal
+    name: "Dismissal"
+    levels: { cleric: 4, sorcerer: 5, wizard: 5 }
+    school: abjuration
+    descriptors: []
+  - id: dispel-chaos
+    name: "Dispel Chaos"
+    levels: { cleric: 5, paladin: 4 }
+    school: abjuration
+    descriptors: [lawful]
+  - id: dispel-evil
+    name: "Dispel Evil"
+    levels: { cleric: 5, paladin: 4 }
+    school: abjuration
+    descriptors: [good]
+  - id: dispel-good
+    name: "Dispel Good"
+    levels: { cleric: 5 }
+    school: abjuration
+    descriptors: [evil]
+  - id: dispel-law
+    name: "Dispel Law"
+    levels: { cleric: 5 }
+    school: abjuration
+    descriptors: [chaotic]
+  - id: dispel-magic
+    name: "Dispel Magic"
+    levels: { bard: 3, cleric: 3, druid: 4, paladin: 3, sorcerer: 3, wizard: 3 }
+    school: abjuration
+    descriptors: []
+  - id: dispel-magic-greater
+    name: "Dispel Magic, Greater"
+    levels: { bard: 5, cleric: 6, druid: 6, sorcerer: 6, wizard: 6 }
+    school: abjuration
+    descriptors: []
+  - id: displacement
+    name: "Displacement"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: illusion
+    descriptors: []
+  - id: disrupt-undead
+    name: "Disrupt Undead"
+    levels: { sorcerer: 0, wizard: 0 }
+    school: necromancy
+    descriptors: []
+  - id: disrupting-weapon
+    name: "Disrupting Weapon"
+    levels: { cleric: 5 }
+    school: transmutation
+    descriptors: []
+  - id: divination
+    name: "Divination"
+    levels: { cleric: 4 }
+    school: divination
+    descriptors: []
+  - id: divine-favor
+    name: "Divine Favor"
+    levels: { cleric: 1, paladin: 1 }
+    school: evocation
+    descriptors: []
+  - id: divine-power
+    name: "Divine Power"
+    levels: { cleric: 4 }
+    school: evocation
+    descriptors: []
+  - id: dominate-animal
+    name: "Dominate Animal"
+    levels: { druid: 3 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: dominate-monster
+    name: "Dominate Monster"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: dominate-person
+    name: "Dominate Person"
+    levels: { bard: 4, sorcerer: 5, wizard: 5 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: doom
+    name: "Doom"
+    levels: { cleric: 1 }
+    school: necromancy
+    descriptors: [fear, mind-affecting]
+  - id: dream
+    name: "Dream"
+    levels: { bard: 5, sorcerer: 5, wizard: 5 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: eagle-s-splendor
+    name: "Eagle's Splendor"
+    levels: { bard: 2, cleric: 2, paladin: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: eagle-s-splendor-mass
+    name: "Eagle's Splendor, Mass"
+    levels: { bard: 6, cleric: 6, sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: earthquake
+    name: "Earthquake"
+    levels: { cleric: 8, druid: 8 }
+    school: evocation
+    descriptors: [earth]
+  - id: elemental-body-i
+    name: "Elemental Body I"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: elemental-body-ii
+    name: "Elemental Body II"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: elemental-body-iii
+    name: "Elemental Body III"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: elemental-body-iv
+    name: "Elemental Body IV"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: elemental-swarm
+    name: "Elemental Swarm"
+    levels: { druid: 9 }
+    school: conjuration
+    descriptors: []
+  - id: endure-elements
+    name: "Endure Elements"
+    levels: { cleric: 1, druid: 1, paladin: 1, ranger: 1, sorcerer: 1, wizard: 1 }
+    school: abjuration
+    descriptors: []
+  - id: energy-drain
+    name: "Energy Drain"
+    levels: { cleric: 9, sorcerer: 9, wizard: 9 }
+    school: necromancy
+    descriptors: []
+  - id: enervation
+    name: "Enervation"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: necromancy
+    descriptors: []
+  - id: enlarge-person
+    name: "Enlarge Person"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: enlarge-person-mass
+    name: "Enlarge Person, Mass"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: entangle
+    name: "Entangle"
+    levels: { druid: 1, ranger: 1 }
+    school: transmutation
+    descriptors: []
+  - id: enthrall
+    name: "Enthrall"
+    levels: { bard: 2, cleric: 2 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting, sonic]
+  - id: entropic-shield
+    name: "Entropic Shield"
+    levels: { cleric: 1 }
+    school: abjuration
+    descriptors: []
+  - id: erase
+    name: "Erase"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: ethereal-jaunt
+    name: "Ethereal Jaunt"
+    levels: { cleric: 7, sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: etherealness
+    name: "Etherealness"
+    levels: { cleric: 9, sorcerer: 9, wizard: 9 }
+    school: transmutation
+    descriptors: []
+  - id: expeditious-retreat
+    name: "Expeditious Retreat"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: explosive-runes
+    name: "Explosive Runes"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: abjuration
+    descriptors: [force]
+  - id: eyebite
+    name: "Eyebite"
+    levels: { bard: 6, sorcerer: 6, wizard: 6 }
+    school: necromancy
+    descriptors: []
+  - id: fabricate
+    name: "Fabricate"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: faerie-fire
+    name: "Faerie Fire"
+    levels: { druid: 1 }
+    school: evocation
+    descriptors: [light]
+  - id: false-life
+    name: "False Life"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: necromancy
+    descriptors: []
+  - id: false-vision
+    name: "False Vision"
+    levels: { bard: 5, sorcerer: 5, wizard: 5 }
+    school: illusion
+    descriptors: []
+  - id: fear
+    name: "Fear"
+    levels: { bard: 3, sorcerer: 4, wizard: 4 }
+    school: necromancy
+    descriptors: [fear, mind-affecting]
+  - id: feather-fall
+    name: "Feather Fall"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: feeblemind
+    name: "Feeblemind"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: find-the-path
+    name: "Find the Path"
+    levels: { bard: 6, cleric: 6, druid: 6 }
+    school: divination
+    descriptors: []
+  - id: find-traps
+    name: "Find Traps"
+    levels: { cleric: 2 }
+    school: divination
+    descriptors: []
+  - id: finger-of-death
+    name: "Finger of Death"
+    levels: { druid: 8, sorcerer: 7, wizard: 7 }
+    school: necromancy
+    descriptors: [death]
+  - id: fire-seeds
+    name: "Fire Seeds"
+    levels: { druid: 6 }
+    school: conjuration
+    descriptors: [fire]
+  - id: fire-shield
+    name: "Fire Shield"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [fire-or-cold]
+  - id: fire-storm
+    name: "Fire Storm"
+    levels: { cleric: 8, druid: 7 }
+    school: evocation
+    descriptors: [fire]
+  - id: fire-trap
+    name: "Fire Trap"
+    levels: { druid: 2, sorcerer: 4, wizard: 4 }
+    school: abjuration
+    descriptors: [fire]
+  - id: fireball
+    name: "Fireball"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [fire]
+  - id: flame-arrow
+    name: "Flame Arrow"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: [fire]
+  - id: flame-blade
+    name: "Flame Blade"
+    levels: { druid: 2 }
+    school: evocation
+    descriptors: [fire]
+  - id: flame-strike
+    name: "Flame Strike"
+    levels: { cleric: 5, druid: 4 }
+    school: evocation
+    descriptors: [fire]
+  - id: flaming-sphere
+    name: "Flaming Sphere"
+    levels: { druid: 2, sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [fire]
+  - id: flare
+    name: "Flare"
+    levels: { bard: 0, druid: 0, sorcerer: 0, wizard: 0 }
+    school: evocation
+    descriptors: [light]
+  - id: flesh-to-stone
+    name: "Flesh to Stone"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: floating-disk
+    name: "Floating Disk"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: evocation
+    descriptors: [force]
+  - id: fly
+    name: "Fly"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: fog-cloud
+    name: "Fog Cloud"
+    levels: { druid: 2, sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: []
+  - id: forbiddance
+    name: "Forbiddance"
+    levels: { cleric: 6 }
+    school: abjuration
+    descriptors: []
+  - id: forcecage
+    name: "Forcecage"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: evocation
+    descriptors: [force]
+  - id: forceful-hand
+    name: "Forceful Hand"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: evocation
+    descriptors: [force]
+  - id: foresight
+    name: "Foresight"
+    levels: { druid: 9, sorcerer: 9, wizard: 9 }
+    school: divination
+    descriptors: []
+  - id: form-of-the-dragon-i
+    name: "Form of the Dragon I"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: form-of-the-dragon-ii
+    name: "Form of the Dragon II"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: form-of-the-dragon-iii
+    name: "Form of the Dragon III"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: transmutation
+    descriptors: []
+  - id: fox-s-cunning
+    name: "Fox's Cunning"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: fox-s-cunning-mass
+    name: "Fox's Cunning, Mass"
+    levels: { bard: 6, sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: freedom
+    name: "Freedom"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: abjuration
+    descriptors: []
+  - id: freedom-of-movement
+    name: "Freedom of Movement"
+    levels: { bard: 4, cleric: 4, druid: 4, ranger: 4 }
+    school: abjuration
+    descriptors: []
+  - id: freezing-sphere
+    name: "Freezing Sphere"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: evocation
+    descriptors: [cold]
+  - id: gaseous-form
+    name: "Gaseous Form"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: gate
+    name: "Gate"
+    levels: { cleric: 9, sorcerer: 9, wizard: 9 }
+    school: conjuration
+    descriptors: []
+  - id: geas-lesser
+    name: "Geas, Lesser"
+    levels: { bard: 3, sorcerer: 4, wizard: 4 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+  - id: geas-quest
+    name: "Geas/Quest"
+    levels: { bard: 6, cleric: 6, sorcerer: 6, wizard: 6 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+  - id: gentle-repose
+    name: "Gentle Repose"
+    levels: { cleric: 2, sorcerer: 3, wizard: 3 }
+    school: necromancy
+    descriptors: []
+  - id: ghost-sound
+    name: "Ghost Sound"
+    levels: { bard: 0, sorcerer: 0, wizard: 0 }
+    school: illusion
+    descriptors: []
+  - id: ghoul-touch
+    name: "Ghoul touch"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: necromancy
+    descriptors: []
+  - id: giant-form-i
+    name: "Giant Form I"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: giant-form-ii
+    name: "Giant Form II"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: transmutation
+    descriptors: []
+  - id: giant-vermin
+    name: "Giant Vermin"
+    levels: { cleric: 4, druid: 4 }
+    school: transmutation
+    descriptors: []
+  - id: glibness
+    name: "Glibness"
+    levels: { bard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: glitterdust
+    name: "Glitterdust"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: []
+  - id: globe-of-invulnerability
+    name: "Globe of Invulnerability"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: abjuration
+    descriptors: []
+  - id: globe-of-invulnerability-lesser
+    name: "Globe of Invulnerability, Lesser"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: abjuration
+    descriptors: []
+  - id: glyph-of-warding
+    name: "Glyph of Warding"
+    levels: { cleric: 3 }
+    school: abjuration
+    descriptors: []
+  - id: glyph-of-warding-greater
+    name: "Glyph of Warding, Greater"
+    levels: { cleric: 6 }
+    school: abjuration
+    descriptors: []
+  - id: good-hope
+    name: "Good Hope"
+    levels: { bard: 3 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: goodberry
+    name: "Goodberry"
+    levels: { druid: 1 }
+    school: transmutation
+    descriptors: []
+  - id: grasping-hand
+    name: "Grasping Hand"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: evocation
+    descriptors: [force]
+  - id: grease
+    name: "Grease"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: []
+  - id: guards-and-wards
+    name: "Guards and Wards"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: abjuration
+    descriptors: []
+  - id: guidance
+    name: "Guidance"
+    levels: { cleric: 0, druid: 0 }
+    school: divination
+    descriptors: []
+  - id: gust-of-wind
+    name: "Gust of Wind"
+    levels: { druid: 2, sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [air]
+  - id: hallow
+    name: "Hallow"
+    levels: { cleric: 5, druid: 5 }
+    school: evocation
+    descriptors: [good]
+  - id: hallucinatory-terrain
+    name: "Hallucinatory Terrain"
+    levels: { bard: 4, sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: []
+  - id: halt-undead
+    name: "Halt Undead"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: necromancy
+    descriptors: []
+  - id: harm
+    name: "Harm"
+    levels: { cleric: 6 }
+    school: necromancy
+    descriptors: []
+  - id: haste
+    name: "Haste"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: heal
+    name: "Heal"
+    levels: { cleric: 6, druid: 7 }
+    school: conjuration
+    descriptors: []
+  - id: heal-mass
+    name: "Heal, Mass"
+    levels: { cleric: 9 }
+    school: conjuration
+    descriptors: []
+  - id: heal-mount
+    name: "Heal Mount"
+    levels: { paladin: 3 }
+    school: conjuration
+    descriptors: []
+  - id: heat-metal
+    name: "Heat Metal"
+    levels: { druid: 2 }
+    school: transmutation
+    descriptors: [fire]
+  - id: helping-hand
+    name: "Helping Hand"
+    levels: { cleric: 3 }
+    school: evocation
+    descriptors: []
+  - id: heroes-feast
+    name: "Heroes' Feast"
+    levels: { bard: 6, cleric: 6 }
+    school: conjuration
+    descriptors: [creation]
+  - id: heroism
+    name: "Heroism"
+    levels: { bard: 2, sorcerer: 3, wizard: 3 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: heroism-greater
+    name: "Heroism, Greater"
+    levels: { bard: 5, sorcerer: 6, wizard: 6 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: hide-from-animals
+    name: "Hide from Animals"
+    levels: { druid: 1, ranger: 1 }
+    school: abjuration
+    descriptors: []
+  - id: hide-from-undead
+    name: "Hide from Undead"
+    levels: { cleric: 1 }
+    school: abjuration
+    descriptors: []
+  - id: hideous-laughter
+    name: "Hideous Laughter"
+    levels: { bard: 1, sorcerer: 2, wizard: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: hold-animal
+    name: "Hold Animal"
+    levels: { druid: 2, ranger: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: hold-monster
+    name: "Hold Monster"
+    levels: { bard: 4, sorcerer: 5, wizard: 5 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: hold-monster-mass
+    name: "Hold Monster, Mass"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: hold-person
+    name: "Hold Person"
+    levels: { bard: 2, cleric: 2, sorcerer: 3, wizard: 3 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: hold-person-mass
+    name: "Hold Person, Mass"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: hold-portal
+    name: "Hold Portal"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: abjuration
+    descriptors: []
+  - id: holy-aura
+    name: "Holy Aura"
+    levels: { cleric: 8 }
+    school: abjuration
+    descriptors: [good]
+  - id: holy-smite
+    name: "Holy Smite"
+    levels: { cleric: 4 }
+    school: evocation
+    descriptors: [good]
+  - id: holy-sword
+    name: "Holy Sword"
+    levels: { paladin: 4 }
+    school: evocation
+    descriptors: [good]
+  - id: holy-word
+    name: "Holy Word"
+    levels: { cleric: 7 }
+    school: evocation
+    descriptors: [good, sonic]
+  - id: horrid-wilting
+    name: "Horrid Wilting"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: necromancy
+    descriptors: []
+  - id: hypnotic-pattern
+    name: "Hypnotic Pattern"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: hypnotism
+    name: "Hypnotism"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: ice-storm
+    name: "Ice Storm"
+    levels: { druid: 4, sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [cold]
+  - id: identify
+    name: "Identify"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: divination
+    descriptors: []
+  - id: illusory-script
+    name: "Illusory Script"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: illusory-wall
+    name: "Illusory Wall"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: []
+  - id: imbue-with-spell-ability
+    name: "Imbue with Spell Ability"
+    levels: { cleric: 4 }
+    school: evocation
+    descriptors: []
+  - id: implosion
+    name: "Implosion"
+    levels: { cleric: 9 }
+    school: evocation
+    descriptors: []
+  - id: imprisonment
+    name: "Imprisonment"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: abjuration
+    descriptors: []
+  - id: incendiary-cloud
+    name: "Incendiary Cloud"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: conjuration
+    descriptors: [fire]
+  - id: inflict-critical-wounds
+    name: "Inflict Critical Wounds"
+    levels: { cleric: 4 }
+    school: necromancy
+    descriptors: []
+  - id: inflict-critical-wounds-mass
+    name: "Inflict Critical Wounds, Mass"
+    levels: { cleric: 8 }
+    school: necromancy
+    descriptors: []
+  - id: inflict-light-wounds
+    name: "Inflict Light Wounds"
+    levels: { cleric: 1 }
+    school: necromancy
+    descriptors: []
+  - id: inflict-light-wounds-mass
+    name: "Inflict Light Wounds, Mass"
+    levels: { cleric: 5 }
+    school: necromancy
+    descriptors: []
+  - id: inflict-moderate-wounds
+    name: "Inflict Moderate Wounds"
+    levels: { cleric: 2 }
+    school: necromancy
+    descriptors: []
+  - id: inflict-moderate-wounds-mass
+    name: "Inflict Moderate Wounds, Mass"
+    levels: { cleric: 6 }
+    school: necromancy
+    descriptors: []
+  - id: inflict-serious-wounds
+    name: "Inflict Serious Wounds"
+    levels: { cleric: 3 }
+    school: necromancy
+    descriptors: []
+  - id: inflict-serious-wounds-mass
+    name: "Inflict Serious Wounds, Mass"
+    levels: { cleric: 7 }
+    school: necromancy
+    descriptors: []
+  - id: insanity
+    name: "Insanity"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: insect-plague
+    name: "Insect Plague"
+    levels: { cleric: 5, druid: 5 }
+    school: conjuration
+    descriptors: []
+  - id: instant-summons
+    name: "Instant Summons"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: conjuration
+    descriptors: []
+  - id: interposing-hand
+    name: "Interposing Hand"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: evocation
+    descriptors: [force]
+  - id: invisibility
+    name: "Invisibility"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: []
+  - id: invisibility-greater
+    name: "Invisibility, Greater"
+    levels: { bard: 4, sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: []
+  - id: invisibility-mass
+    name: "Invisibility, Mass"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: illusion
+    descriptors: []
+  - id: invisibility-purge
+    name: "Invisibility Purge"
+    levels: { cleric: 3 }
+    school: evocation
+    descriptors: []
+  - id: invisibility-sphere
+    name: "Invisibility Sphere"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: illusion
+    descriptors: []
+  - id: iron-body
+    name: "Iron Body"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: transmutation
+    descriptors: []
+  - id: ironwood
+    name: "Ironwood"
+    levels: { druid: 6 }
+    school: transmutation
+    descriptors: []
+  - id: irresistible-dance
+    name: "Irresistible Dance"
+    levels: { bard: 6, sorcerer: 8, wizard: 8 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: jump
+    name: "Jump"
+    levels: { druid: 1, ranger: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: keen-edge
+    name: "Keen Edge"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: knock
+    name: "Knock"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: know-direction
+    name: "Know Direction"
+    levels: { bard: 0, druid: 0 }
+    school: divination
+    descriptors: []
+  - id: legend-lore
+    name: "Legend Lore"
+    levels: { bard: 4, sorcerer: 6, wizard: 6 }
+    school: divination
+    descriptors: []
+  - id: levitate
+    name: "Levitate"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: light
+    name: "Light"
+    levels: { bard: 0, cleric: 0, druid: 0, sorcerer: 0, wizard: 0 }
+    school: evocation
+    descriptors: [light]
+  - id: lightning-bolt
+    name: "Lightning Bolt"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [electricity]
+  - id: limited-wish
+    name: "Limited Wish"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: universal
+    descriptors: []
+  - id: liveoak
+    name: "Liveoak"
+    levels: { druid: 6 }
+    school: transmutation
+    descriptors: []
+  - id: locate-creature
+    name: "Locate Creature"
+    levels: { bard: 4, sorcerer: 4, wizard: 4 }
+    school: divination
+    descriptors: []
+  - id: locate-object
+    name: "Locate Object"
+    levels: { bard: 2, cleric: 3, sorcerer: 2, wizard: 2 }
+    school: divination
+    descriptors: []
+  - id: longstrider
+    name: "Longstrider"
+    levels: { druid: 1, ranger: 1 }
+    school: transmutation
+    descriptors: []
+  - id: lullaby
+    name: "Lullaby"
+    levels: { bard: 0 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: mage-armor
+    name: "Mage Armor"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: [force]
+  - id: mage-hand
+    name: "Mage Hand"
+    levels: { bard: 0, sorcerer: 0, wizard: 0 }
+    school: transmutation
+    descriptors: []
+  - id: mage-s-disjunction
+    name: "Mage's Disjunction"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: abjuration
+    descriptors: []
+  - id: mage-s-faithful-hound
+    name: "Mage's Faithful Hound"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: conjuration
+    descriptors: []
+  - id: mage-s-lucubration
+    name: "Mage's Lucubration"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: mage-s-magnificent-mansion
+    name: "Mage's Magnificent Mansion"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: conjuration
+    descriptors: []
+  - id: mage-s-private-sanctum
+    name: "Mage's Private Sanctum"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: abjuration
+    descriptors: []
+  - id: mage-s-sword
+    name: "Mage's Sword"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: evocation
+    descriptors: [force]
+  - id: magic-aura
+    name: "Magic Aura"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: illusion
+    descriptors: []
+  - id: magic-circle-against-chaos
+    name: "Magic Circle against Chaos"
+    levels: { cleric: 3, paladin: 3, sorcerer: 3, wizard: 3 }
+    school: abjuration
+    descriptors: [lawful]
+  - id: magic-circle-against-evil
+    name: "Magic Circle against Evil"
+    levels: { cleric: 3, paladin: 3, sorcerer: 3, wizard: 3 }
+    school: abjuration
+    descriptors: [good]
+  - id: magic-circle-against-good
+    name: "Magic Circle against Good"
+    levels: { cleric: 3, sorcerer: 3, wizard: 3 }
+    school: abjuration
+    descriptors: [evil]
+  - id: magic-circle-against-law
+    name: "Magic Circle against Law"
+    levels: { cleric: 3, sorcerer: 3, wizard: 3 }
+    school: abjuration
+    descriptors: [chaotic]
+  - id: magic-fang
+    name: "Magic Fang"
+    levels: { druid: 1, ranger: 1 }
+    school: transmutation
+    descriptors: []
+  - id: magic-fang-greater
+    name: "Magic Fang, Greater"
+    levels: { druid: 3, ranger: 3 }
+    school: transmutation
+    descriptors: []
+  - id: magic-jar
+    name: "Magic Jar"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: necromancy
+    descriptors: []
+  - id: magic-missile
+    name: "Magic Missile"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: evocation
+    descriptors: [force]
+  - id: magic-mouth
+    name: "Magic Mouth"
+    levels: { bard: 1, sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: []
+  - id: magic-stone
+    name: "Magic Stone"
+    levels: { cleric: 1, druid: 1 }
+    school: transmutation
+    descriptors: []
+  - id: magic-vestment
+    name: "Magic Vestment"
+    levels: { cleric: 3 }
+    school: transmutation
+    descriptors: []
+  - id: magic-weapon
+    name: "Magic Weapon"
+    levels: { cleric: 1, paladin: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: magic-weapon-greater
+    name: "Magic Weapon, Greater"
+    levels: { cleric: 4, paladin: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: major-creation
+    name: "Major Creation"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: conjuration
+    descriptors: []
+  - id: major-image
+    name: "Major Image"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: illusion
+    descriptors: []
+  - id: make-whole
+    name: "Make Whole"
+    levels: { cleric: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: mark-of-justice
+    name: "Mark of Justice"
+    levels: { cleric: 5, paladin: 4 }
+    school: necromancy
+    descriptors: []
+  - id: maze
+    name: "Maze"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: conjuration
+    descriptors: []
+  - id: meld-into-stone
+    name: "Meld into Stone"
+    levels: { cleric: 3, druid: 3 }
+    school: transmutation
+    descriptors: [earth]
+  - id: mending
+    name: "Mending"
+    levels: { bard: 0, cleric: 0, druid: 0, sorcerer: 0, wizard: 0 }
+    school: transmutation
+    descriptors: []
+  - id: message
+    name: "Message"
+    levels: { bard: 0, sorcerer: 0, wizard: 0 }
+    school: transmutation
+    descriptors: [language-dependent]
+  - id: meteor-swarm
+    name: "Meteor Swarm"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: evocation
+    descriptors: [fire]
+  - id: mind-blank
+    name: "Mind Blank"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: abjuration
+    descriptors: []
+  - id: mind-fog
+    name: "Mind Fog"
+    levels: { bard: 5, sorcerer: 5, wizard: 5 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: minor-creation
+    name: "Minor Creation"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: conjuration
+    descriptors: []
+  - id: minor-image
+    name: "Minor Image"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: []
+  - id: miracle
+    name: "Miracle"
+    levels: { cleric: 9 }
+    school: evocation
+    descriptors: []
+  - id: mirage-arcana
+    name: "Mirage Arcana"
+    levels: { bard: 5, sorcerer: 5, wizard: 5 }
+    school: illusion
+    descriptors: []
+  - id: mirror-image
+    name: "Mirror Image"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: []
+  - id: misdirection
+    name: "Misdirection"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: []
+  - id: mislead
+    name: "Mislead"
+    levels: { bard: 5, sorcerer: 6, wizard: 6 }
+    school: illusion
+    descriptors: []
+  - id: mnemonic-enhancer
+    name: "Mnemonic Enhancer"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: modify-memory
+    name: "Modify Memory"
+    levels: { bard: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: moment-of-prescience
+    name: "Moment of Prescience"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: divination
+    descriptors: []
+  - id: mount
+    name: "Mount"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: []
+  - id: move-earth
+    name: "Move Earth"
+    levels: { druid: 6, sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: [earth]
+  - id: neutralize-poison
+    name: "Neutralize Poison"
+    levels: { bard: 4, cleric: 4, druid: 3, paladin: 4, ranger: 3 }
+    school: conjuration
+    descriptors: []
+  - id: nightmare
+    name: "Nightmare"
+    levels: { bard: 5, sorcerer: 5, wizard: 5 }
+    school: illusion
+    descriptors: [mind-affecting, evil]
+  - id: nondetection
+    name: "Nondetection"
+    levels: { ranger: 4, sorcerer: 3, wizard: 3 }
+    school: abjuration
+    descriptors: []
+  - id: obscure-object
+    name: "Obscure Object"
+    levels: { bard: 1, cleric: 3, sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: []
+  - id: obscuring-mist
+    name: "Obscuring Mist"
+    levels: { cleric: 1, druid: 1, sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: []
+  - id: open-close
+    name: "Open/Close"
+    levels: { bard: 0, sorcerer: 0, wizard: 0 }
+    school: transmutation
+    descriptors: []
+  - id: order-s-wrath
+    name: "Order's Wrath"
+    levels: { cleric: 4 }
+    school: evocation
+    descriptors: [lawful]
+  - id: overland-flight
+    name: "Overland Flight"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: owl-s-wisdom
+    name: "Owl's Wisdom"
+    levels: { cleric: 2, druid: 2, paladin: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: owl-s-wisdom-mass
+    name: "Owl's Wisdom, Mass"
+    levels: { cleric: 6, druid: 6, sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: pass-without-trace
+    name: "Pass without Trace"
+    levels: { druid: 1, ranger: 1 }
+    school: transmutation
+    descriptors: []
+  - id: passwall
+    name: "Passwall"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: permanency
+    name: "Permanency"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: universal
+    descriptors: []
+  - id: permanent-image
+    name: "Permanent Image"
+    levels: { bard: 6, sorcerer: 6, wizard: 6 }
+    school: illusion
+    descriptors: []
+  - id: persistent-image
+    name: "Persistent Image"
+    levels: { bard: 5, sorcerer: 5, wizard: 5 }
+    school: illusion
+    descriptors: []
+  - id: phantasmal-killer
+    name: "Phantasmal Killer"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: [fear, mind-affecting]
+  - id: phantom-steed
+    name: "Phantom Steed"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: []
+  - id: phantom-trap
+    name: "Phantom Trap"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: []
+  - id: phase-door
+    name: "Phase Door"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: conjuration
+    descriptors: []
+  - id: planar-ally
+    name: "Planar Ally"
+    levels: { cleric: 6 }
+    school: conjuration
+    descriptors: []
+  - id: planar-ally-greater
+    name: "Planar Ally, Greater"
+    levels: { cleric: 8 }
+    school: conjuration
+    descriptors: []
+  - id: planar-ally-lesser
+    name: "Planar Ally, Lesser"
+    levels: { cleric: 4 }
+    school: conjuration
+    descriptors: []
+  - id: planar-binding
+    name: "Planar Binding"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: conjuration
+    descriptors: []
+  - id: planar-binding-greater
+    name: "Planar Binding, Greater"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: conjuration
+    descriptors: []
+  - id: planar-binding-lesser
+    name: "Planar Binding, Lesser"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: conjuration
+    descriptors: []
+  - id: plane-shift
+    name: "Plane Shift"
+    levels: { cleric: 5, sorcerer: 7, wizard: 7 }
+    school: conjuration
+    descriptors: []
+  - id: plant-growth
+    name: "Plant Growth"
+    levels: { druid: 3, ranger: 3 }
+    school: transmutation
+    descriptors: []
+  - id: plant-shape-i
+    name: "Plant Shape I"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: plant-shape-ii
+    name: "Plant Shape II"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: plant-shape-iii
+    name: "Plant Shape III"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: poison
+    name: "Poison"
+    levels: { cleric: 4, druid: 3 }
+    school: necromancy
+    descriptors: []
+  - id: polar-ray
+    name: "Polar Ray"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: evocation
+    descriptors: [cold]
+  - id: polymorph
+    name: "Polymorph"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: polymorph-any-object
+    name: "Polymorph Any Object"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: transmutation
+    descriptors: []
+  - id: polymorph-greater
+    name: "Polymorph, Greater"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: power-word-blind
+    name: "Power Word Blind"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: power-word-kill
+    name: "Power Word Kill"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: enchantment
+    descriptors: [death, mind-affecting]
+  - id: power-word-stun
+    name: "Power Word Stun"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: prayer
+    name: "Prayer"
+    levels: { cleric: 3, paladin: 3 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: prestidigitation
+    name: "Prestidigitation"
+    levels: { bard: 0, sorcerer: 0, wizard: 0 }
+    school: universal
+    descriptors: []
+  - id: prismatic-sphere
+    name: "Prismatic Sphere"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: abjuration
+    descriptors: []
+  - id: prismatic-spray
+    name: "Prismatic Spray"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: evocation
+    descriptors: []
+  - id: prismatic-wall
+    name: "Prismatic Wall"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: abjuration
+    descriptors: []
+  - id: produce-flame
+    name: "Produce Flame"
+    levels: { druid: 1 }
+    school: evocation
+    descriptors: [fire]
+  - id: programmed-image
+    name: "Programmed Image"
+    levels: { bard: 6, sorcerer: 6, wizard: 6 }
+    school: illusion
+    descriptors: []
+  - id: project-image
+    name: "Project Image"
+    levels: { bard: 6, sorcerer: 7, wizard: 7 }
+    school: illusion
+    descriptors: []
+  - id: protection-from-arrows
+    name: "Protection from Arrows"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: []
+  - id: protection-from-chaos
+    name: "Protection from Chaos"
+    levels: { cleric: 1, paladin: 1, sorcerer: 1, wizard: 1 }
+    school: abjuration
+    descriptors: [lawful]
+  - id: protection-from-energy
+    name: "Protection from Energy"
+    levels: { cleric: 3, druid: 3, ranger: 2, sorcerer: 3, wizard: 3 }
+    school: abjuration
+    descriptors: []
+  - id: protection-from-evil
+    name: "Protection from Evil"
+    levels: { cleric: 1, paladin: 1, sorcerer: 1, wizard: 1 }
+    school: abjuration
+    descriptors: [good]
+  - id: protection-from-good
+    name: "Protection from Good"
+    levels: { cleric: 1, sorcerer: 1, wizard: 1 }
+    school: abjuration
+    descriptors: [evil]
+  - id: protection-from-law
+    name: "Protection from Law"
+    levels: { cleric: 1, sorcerer: 1, wizard: 1 }
+    school: abjuration
+    descriptors: [chaotic]
+  - id: protection-from-spells
+    name: "Protection from Spells"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: abjuration
+    descriptors: []
+  - id: prying-eyes
+    name: "Prying Eyes"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: divination
+    descriptors: []
+  - id: prying-eyes-greater
+    name: "Prying Eyes, Greater"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: divination
+    descriptors: []
+  - id: purify-food-and-drink
+    name: "Purify Food and Drink"
+    levels: { cleric: 0, druid: 0 }
+    school: transmutation
+    descriptors: []
+  - id: pyrotechnics
+    name: "Pyrotechnics"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: quench
+    name: "Quench"
+    levels: { druid: 3 }
+    school: transmutation
+    descriptors: []
+  - id: rage
+    name: "Rage"
+    levels: { bard: 2, sorcerer: 3, wizard: 3 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: rainbow-pattern
+    name: "Rainbow Pattern"
+    levels: { bard: 4, sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: raise-dead
+    name: "Raise Dead"
+    levels: { cleric: 5 }
+    school: conjuration
+    descriptors: []
+  - id: ray-of-enfeeblement
+    name: "Ray of Enfeeblement"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: necromancy
+    descriptors: []
+  - id: ray-of-exhaustion
+    name: "Ray of Exhaustion"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: necromancy
+    descriptors: []
+  - id: ray-of-frost
+    name: "Ray of Frost"
+    levels: { sorcerer: 0, wizard: 0 }
+    school: evocation
+    descriptors: [cold]
+  - id: read-magic
+    name: "Read Magic"
+    levels: { bard: 0, cleric: 0, druid: 0, paladin: 1, ranger: 1, sorcerer: 0, wizard: 0 }
+    school: divination
+    descriptors: []
+  - id: reduce-animal
+    name: "Reduce Animal"
+    levels: { druid: 2, ranger: 3 }
+    school: transmutation
+    descriptors: []
+  - id: reduce-person
+    name: "Reduce Person"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: reduce-person-mass
+    name: "Reduce Person, Mass"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: refuge
+    name: "Refuge"
+    levels: { cleric: 7, sorcerer: 9, wizard: 9 }
+    school: conjuration
+    descriptors: []
+  - id: regenerate
+    name: "Regenerate"
+    levels: { cleric: 7, druid: 9 }
+    school: conjuration
+    descriptors: []
+  - id: reincarnate
+    name: "Reincarnate"
+    levels: { druid: 4 }
+    school: transmutation
+    descriptors: []
+  - id: remove-blindness-deafness
+    name: "Remove Blindness/Deafness"
+    levels: { cleric: 3, paladin: 3 }
+    school: conjuration
+    descriptors: []
+  - id: remove-curse
+    name: "Remove Curse"
+    levels: { bard: 3, cleric: 3, paladin: 3, sorcerer: 4, wizard: 4 }
+    school: abjuration
+    descriptors: []
+  - id: remove-disease
+    name: "Remove Disease"
+    levels: { cleric: 3, druid: 3, ranger: 3 }
+    school: conjuration
+    descriptors: []
+  - id: remove-fear
+    name: "Remove Fear"
+    levels: { bard: 1, cleric: 1 }
+    school: abjuration
+    descriptors: []
+  - id: remove-paralysis
+    name: "Remove Paralysis"
+    levels: { cleric: 2, paladin: 2 }
+    school: conjuration
+    descriptors: []
+  - id: repel-metal-or-stone
+    name: "Repel Metal or Stone"
+    levels: { druid: 8 }
+    school: abjuration
+    descriptors: [earth]
+  - id: repel-vermin
+    name: "Repel Vermin"
+    levels: { bard: 4, cleric: 4, druid: 4, ranger: 3 }
+    school: abjuration
+    descriptors: []
+  - id: repel-wood
+    name: "Repel Wood"
+    levels: { druid: 6 }
+    school: transmutation
+    descriptors: []
+  - id: repulsion
+    name: "Repulsion"
+    levels: { cleric: 7, sorcerer: 6, wizard: 6 }
+    school: abjuration
+    descriptors: []
+  - id: resilient-sphere
+    name: "Resilient Sphere"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [force]
+  - id: resist-energy
+    name: "Resist Energy"
+    levels: { cleric: 2, druid: 2, paladin: 2, ranger: 1, sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: []
+  - id: resistance
+    name: "Resistance"
+    levels: { bard: 0, cleric: 0, druid: 0, paladin: 1, sorcerer: 0, wizard: 0 }
+    school: abjuration
+    descriptors: []
+  - id: restoration
+    name: "Restoration"
+    levels: { cleric: 4, paladin: 4 }
+    school: conjuration
+    descriptors: []
+  - id: restoration-greater
+    name: "Restoration, Greater"
+    levels: { cleric: 7 }
+    school: conjuration
+    descriptors: []
+  - id: restoration-lesser
+    name: "Restoration, Lesser"
+    levels: { cleric: 2, druid: 2, paladin: 1 }
+    school: conjuration
+    descriptors: []
+  - id: resurrection
+    name: "Resurrection"
+    levels: { cleric: 7 }
+    school: conjuration
+    descriptors: []
+  - id: reverse-gravity
+    name: "Reverse Gravity"
+    levels: { druid: 8, sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: righteous-might
+    name: "Righteous Might"
+    levels: { cleric: 5 }
+    school: transmutation
+    descriptors: []
+  - id: rope-trick
+    name: "Rope Trick"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: rusting-grasp
+    name: "Rusting Grasp"
+    levels: { druid: 4 }
+    school: transmutation
+    descriptors: []
+  - id: sanctuary
+    name: "Sanctuary"
+    levels: { cleric: 1 }
+    school: abjuration
+    descriptors: []
+  - id: scare
+    name: "Scare"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: necromancy
+    descriptors: [fear, mind-affecting]
+  - id: scintillating-pattern
+    name: "Scintillating Pattern"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: scorching-ray
+    name: "Scorching Ray"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [fire]
+  - id: screen
+    name: "Screen"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: illusion
+    descriptors: []
+  - id: scrying
+    name: "Scrying"
+    levels: { bard: 3, cleric: 5, druid: 4, sorcerer: 4, wizard: 4 }
+    school: divination
+    descriptors: []
+  - id: scrying-greater
+    name: "Scrying, Greater"
+    levels: { bard: 6, cleric: 7, druid: 7, sorcerer: 7, wizard: 7 }
+    school: divination
+    descriptors: []
+  - id: sculpt-sound
+    name: "Sculpt Sound"
+    levels: { bard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: searing-light
+    name: "Searing Light"
+    levels: { cleric: 3 }
+    school: evocation
+    descriptors: []
+  - id: secret-chest
+    name: "Secret Chest"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: conjuration
+    descriptors: []
+  - id: secret-page
+    name: "Secret Page"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: secure-shelter
+    name: "Secure Shelter"
+    levels: { bard: 4, sorcerer: 4, wizard: 4 }
+    school: conjuration
+    descriptors: []
+  - id: see-invisibility
+    name: "See Invisibility"
+    levels: { bard: 3, sorcerer: 2, wizard: 2 }
+    school: divination
+    descriptors: []
+  - id: seeming
+    name: "Seeming"
+    levels: { bard: 5, sorcerer: 5, wizard: 5 }
+    school: illusion
+    descriptors: []
+  - id: sending
+    name: "Sending"
+    levels: { cleric: 4, sorcerer: 5, wizard: 5 }
+    school: evocation
+    descriptors: []
+  - id: sepia-snake-sigil
+    name: "Sepia Snake Sigil"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: [force]
+  - id: sequester
+    name: "Sequester"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: abjuration
+    descriptors: []
+  - id: shades
+    name: "Shades"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: illusion
+    descriptors: []
+  - id: shadow-conjuration
+    name: "Shadow Conjuration"
+    levels: { bard: 4, sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: []
+  - id: shadow-conjuration-greater
+    name: "Shadow Conjuration, Greater"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: illusion
+    descriptors: []
+  - id: shadow-evocation
+    name: "Shadow Evocation"
+    levels: { bard: 5, sorcerer: 5, wizard: 5 }
+    school: illusion
+    descriptors: []
+  - id: shadow-evocation-greater
+    name: "Shadow Evocation, Greater"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: illusion
+    descriptors: []
+  - id: shadow-walk
+    name: "Shadow Walk"
+    levels: { bard: 5, sorcerer: 6, wizard: 6 }
+    school: illusion
+    descriptors: []
+  - id: shambler
+    name: "Shambler"
+    levels: { druid: 9 }
+    school: conjuration
+    descriptors: []
+  - id: shapechange
+    name: "Shapechange"
+    levels: { druid: 9, sorcerer: 9, wizard: 9 }
+    school: transmutation
+    descriptors: []
+  - id: shatter
+    name: "Shatter"
+    levels: { bard: 2, cleric: 2, sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [sonic]
+  - id: shield
+    name: "Shield"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: abjuration
+    descriptors: [force]
+  - id: shield-of-faith
+    name: "Shield of Faith"
+    levels: { cleric: 1 }
+    school: abjuration
+    descriptors: []
+  - id: shield-of-law
+    name: "Shield of Law"
+    levels: { cleric: 8 }
+    school: abjuration
+    descriptors: [lawful]
+  - id: shield-other
+    name: "Shield Other"
+    levels: { cleric: 2, paladin: 2 }
+    school: abjuration
+    descriptors: []
+  - id: shillelagh
+    name: "Shillelagh"
+    levels: { druid: 1 }
+    school: transmutation
+    descriptors: []
+  - id: shocking-grasp
+    name: "Shocking Grasp"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: evocation
+    descriptors: [electricity]
+  - id: shout
+    name: "Shout"
+    levels: { bard: 4, sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [sonic]
+  - id: shout-greater
+    name: "Shout, Greater"
+    levels: { bard: 6, sorcerer: 8, wizard: 8 }
+    school: evocation
+    descriptors: [sonic]
+  - id: shrink-item
+    name: "Shrink Item"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: silence
+    name: "Silence"
+    levels: { bard: 2, cleric: 2 }
+    school: illusion
+    descriptors: []
+  - id: silent-image
+    name: "Silent Image"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: illusion
+    descriptors: []
+  - id: simulacrum
+    name: "Simulacrum"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: illusion
+    descriptors: []
+  - id: slay-living
+    name: "Slay Living"
+    levels: { cleric: 5 }
+    school: necromancy
+    descriptors: [death]
+  - id: sleep
+    name: "Sleep"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: sleet-storm
+    name: "Sleet Storm"
+    levels: { druid: 3, sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: [cold]
+  - id: slow
+    name: "Slow"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: snare
+    name: "Snare"
+    levels: { druid: 3, ranger: 2 }
+    school: transmutation
+    descriptors: []
+  - id: soften-earth-and-stone
+    name: "Soften Earth and Stone"
+    levels: { druid: 2 }
+    school: transmutation
+    descriptors: [earth]
+  - id: solid-fog
+    name: "Solid Fog"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: conjuration
+    descriptors: []
+  - id: song-of-discord
+    name: "Song of Discord"
+    levels: { bard: 5 }
+    school: enchantment
+    descriptors: [mind-affecting, sonic]
+  - id: soul-bind
+    name: "Soul Bind"
+    levels: { cleric: 9, sorcerer: 9, wizard: 9 }
+    school: necromancy
+    descriptors: []
+  - id: sound-burst
+    name: "Sound Burst"
+    levels: { bard: 2, cleric: 2 }
+    school: evocation
+    descriptors: [sonic]
+  - id: speak-with-animals
+    name: "Speak with Animals"
+    levels: { bard: 3, druid: 1, ranger: 1 }
+    school: divination
+    descriptors: []
+  - id: speak-with-dead
+    name: "Speak with Dead"
+    levels: { cleric: 3 }
+    school: necromancy
+    descriptors: [language-dependent]
+  - id: speak-with-plants
+    name: "Speak with Plants"
+    levels: { bard: 4, druid: 3, ranger: 2 }
+    school: divination
+    descriptors: []
+  - id: spectral-hand
+    name: "Spectral Hand"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: necromancy
+    descriptors: []
+  - id: spell-immunity
+    name: "Spell Immunity"
+    levels: { cleric: 4 }
+    school: abjuration
+    descriptors: []
+  - id: spell-immunity-greater
+    name: "Spell Immunity, Greater"
+    levels: { cleric: 8 }
+    school: abjuration
+    descriptors: []
+  - id: spell-resistance
+    name: "Spell Resistance"
+    levels: { cleric: 5 }
+    school: abjuration
+    descriptors: []
+  - id: spell-turning
+    name: "Spell Turning"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: abjuration
+    descriptors: []
+  - id: spellstaff
+    name: "Spellstaff"
+    levels: { druid: 6 }
+    school: transmutation
+    descriptors: []
+  - id: spider-climb
+    name: "Spider Climb"
+    levels: { druid: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: spike-growth
+    name: "Spike Growth"
+    levels: { druid: 3, ranger: 2 }
+    school: transmutation
+    descriptors: []
+  - id: spike-stones
+    name: "Spike Stones"
+    levels: { druid: 4 }
+    school: transmutation
+    descriptors: [earth]
+  - id: spiritual-weapon
+    name: "Spiritual Weapon"
+    levels: { cleric: 2 }
+    school: evocation
+    descriptors: [force]
+  - id: stabilize
+    name: "Stabilize"
+    levels: { cleric: 0, druid: 0 }
+    school: conjuration
+    descriptors: []
+  - id: statue
+    name: "Statue"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: status
+    name: "Status"
+    levels: { cleric: 2 }
+    school: divination
+    descriptors: []
+  - id: stinking-cloud
+    name: "Stinking Cloud"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: []
+  - id: stone-shape
+    name: "Stone Shape"
+    levels: { cleric: 3, druid: 3, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: [earth]
+  - id: stone-tell
+    name: "Stone Tell"
+    levels: { druid: 6 }
+    school: divination
+    descriptors: []
+  - id: stone-to-flesh
+    name: "Stone to Flesh"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: stoneskin
+    name: "Stoneskin"
+    levels: { druid: 5, sorcerer: 4, wizard: 4 }
+    school: abjuration
+    descriptors: []
+  - id: storm-of-vengeance
+    name: "Storm of Vengeance"
+    levels: { cleric: 9, druid: 9 }
+    school: conjuration
+    descriptors: []
+  - id: suggestion
+    name: "Suggestion"
+    levels: { bard: 2, sorcerer: 3, wizard: 3 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+  - id: suggestion-mass
+    name: "Suggestion, Mass"
+    levels: { bard: 5, sorcerer: 6, wizard: 6 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+  - id: summon-instrument
+    name: "Summon Instrument"
+    levels: { bard: 0 }
+    school: conjuration
+    descriptors: []
+  - id: summon-monster-i
+    name: "Summon Monster I"
+    levels: { bard: 1, cleric: 1, sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: []
+  - id: summon-monster-ii
+    name: "Summon Monster II"
+    levels: { bard: 2, cleric: 2, sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: []
+  - id: summon-monster-iii
+    name: "Summon Monster III"
+    levels: { bard: 3, cleric: 3, sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: []
+  - id: summon-monster-iv
+    name: "Summon Monster IV"
+    levels: { bard: 4, cleric: 4, sorcerer: 4, wizard: 4 }
+    school: conjuration
+    descriptors: []
+  - id: summon-monster-ix
+    name: "Summon Monster IX"
+    levels: { cleric: 9, sorcerer: 9, wizard: 9 }
+    school: conjuration
+    descriptors: []
+  - id: summon-monster-v
+    name: "Summon Monster V"
+    levels: { bard: 5, cleric: 5, sorcerer: 5, wizard: 5 }
+    school: conjuration
+    descriptors: []
+  - id: summon-monster-vi
+    name: "Summon Monster VI"
+    levels: { bard: 6, cleric: 6, sorcerer: 6, wizard: 6 }
+    school: conjuration
+    descriptors: []
+  - id: summon-monster-vii
+    name: "Summon Monster VII"
+    levels: { cleric: 7, sorcerer: 7, wizard: 7 }
+    school: conjuration
+    descriptors: []
+  - id: summon-monster-viii
+    name: "Summon Monster VIII"
+    levels: { cleric: 8, sorcerer: 8, wizard: 8 }
+    school: conjuration
+    descriptors: []
+  - id: summon-nature-s-ally-i
+    name: "Summon Nature's Ally I"
+    levels: { druid: 1, ranger: 1 }
+    school: conjuration
+    descriptors: []
+  - id: summon-nature-s-ally-ii
+    name: "Summon Nature's Ally II"
+    levels: { druid: 2, ranger: 2 }
+    school: conjuration
+    descriptors: []
+  - id: summon-nature-s-ally-iii
+    name: "Summon Nature's Ally III"
+    levels: { druid: 3, ranger: 3 }
+    school: conjuration
+    descriptors: []
+  - id: summon-nature-s-ally-iv
+    name: "Summon Nature's Ally IV"
+    levels: { druid: 4, ranger: 4 }
+    school: conjuration
+    descriptors: []
+  - id: summon-nature-s-ally-ix
+    name: "Summon Nature's Ally IX"
+    levels: { druid: 9 }
+    school: conjuration
+    descriptors: []
+  - id: summon-nature-s-ally-v
+    name: "Summon Nature's Ally V"
+    levels: { druid: 5 }
+    school: conjuration
+    descriptors: []
+  - id: summon-nature-s-ally-vi
+    name: "Summon Nature's Ally VI"
+    levels: { druid: 6 }
+    school: conjuration
+    descriptors: []
+  - id: summon-nature-s-ally-vii
+    name: "Summon Nature's Ally VII"
+    levels: { druid: 7 }
+    school: conjuration
+    descriptors: []
+  - id: summon-nature-s-ally-viii
+    name: "Summon Nature's Ally VIII"
+    levels: { druid: 8 }
+    school: conjuration
+    descriptors: []
+  - id: summon-swarm
+    name: "Summon Swarm"
+    levels: { bard: 2, druid: 2, sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: []
+  - id: sunbeam
+    name: "Sunbeam"
+    levels: { druid: 7 }
+    school: evocation
+    descriptors: [light]
+  - id: sunburst
+    name: "Sunburst"
+    levels: { druid: 8, sorcerer: 8, wizard: 8 }
+    school: evocation
+    descriptors: [light]
+  - id: symbol-of-death
+    name: "Symbol of Death"
+    levels: { cleric: 8, sorcerer: 8, wizard: 8 }
+    school: necromancy
+    descriptors: [death]
+  - id: symbol-of-fear
+    name: "Symbol of Fear"
+    levels: { cleric: 6, sorcerer: 6, wizard: 6 }
+    school: necromancy
+    descriptors: [fear, mind-affecting]
+  - id: symbol-of-insanity
+    name: "Symbol of Insanity"
+    levels: { cleric: 8, sorcerer: 8, wizard: 8 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: symbol-of-pain
+    name: "Symbol of Pain"
+    levels: { cleric: 5, sorcerer: 5, wizard: 5 }
+    school: necromancy
+    descriptors: [evil]
+  - id: symbol-of-persuasion
+    name: "Symbol of Persuasion"
+    levels: { cleric: 6, sorcerer: 6, wizard: 6 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: symbol-of-sleep
+    name: "Symbol of Sleep"
+    levels: { cleric: 5, sorcerer: 5, wizard: 5 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: symbol-of-stunning
+    name: "Symbol of Stunning"
+    levels: { cleric: 7, sorcerer: 7, wizard: 7 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: symbol-of-weakness
+    name: "Symbol of Weakness"
+    levels: { cleric: 7, sorcerer: 7, wizard: 7 }
+    school: necromancy
+    descriptors: []
+  - id: sympathetic-vibration
+    name: "Sympathetic Vibration"
+    levels: { bard: 6 }
+    school: evocation
+    descriptors: [sonic]
+  - id: sympathy
+    name: "Sympathy"
+    levels: { druid: 9, sorcerer: 8, wizard: 8 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: telekinesis
+    name: "Telekinesis"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: telekinetic-sphere
+    name: "Telekinetic Sphere"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: evocation
+    descriptors: [force]
+  - id: telepathic-bond
+    name: "Telepathic Bond"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: divination
+    descriptors: []
+  - id: teleport
+    name: "Teleport"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: conjuration
+    descriptors: []
+  - id: teleport-greater
+    name: "Teleport, Greater"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: conjuration
+    descriptors: []
+  - id: teleport-object
+    name: "Teleport Object"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: conjuration
+    descriptors: []
+  - id: teleportation-circle
+    name: "Teleportation Circle"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: conjuration
+    descriptors: []
+  - id: temporal-stasis
+    name: "Temporal Stasis"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: transmutation
+    descriptors: []
+  - id: time-stop
+    name: "Time Stop"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: transmutation
+    descriptors: []
+  - id: tiny-hut
+    name: "Tiny Hut"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [force]
+  - id: tongues
+    name: "Tongues"
+    levels: { bard: 2, cleric: 4, sorcerer: 3, wizard: 3 }
+    school: divination
+    descriptors: []
+  - id: touch-of-fatigue
+    name: "Touch of Fatigue"
+    levels: { sorcerer: 0, wizard: 0 }
+    school: necromancy
+    descriptors: []
+  - id: touch-of-idiocy
+    name: "Touch of Idiocy"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: transformation
+    name: "Transformation"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: transmute-metal-to-wood
+    name: "Transmute Metal to Wood"
+    levels: { druid: 7 }
+    school: transmutation
+    descriptors: []
+  - id: transmute-mud-to-rock
+    name: "Transmute Mud to Rock"
+    levels: { druid: 5, sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: [earth]
+  - id: transmute-rock-to-mud
+    name: "Transmute Rock to Mud"
+    levels: { druid: 5, sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: [earth]
+  - id: transport-via-plants
+    name: "Transport via Plants"
+    levels: { druid: 6 }
+    school: conjuration
+    descriptors: []
+  - id: trap-the-soul
+    name: "Trap the Soul"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: conjuration
+    descriptors: []
+  - id: tree-shape
+    name: "Tree Shape"
+    levels: { druid: 2, ranger: 3 }
+    school: transmutation
+    descriptors: []
+  - id: tree-stride
+    name: "Tree Stride"
+    levels: { druid: 5, ranger: 4 }
+    school: conjuration
+    descriptors: []
+  - id: true-resurrection
+    name: "True Resurrection"
+    levels: { cleric: 9 }
+    school: conjuration
+    descriptors: []
+  - id: true-seeing
+    name: "True Seeing"
+    levels: { cleric: 5, druid: 7, sorcerer: 6, wizard: 6 }
+    school: divination
+    descriptors: []
+  - id: true-strike
+    name: "True Strike"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: divination
+    descriptors: []
+  - id: undeath-to-death
+    name: "Undeath to Death"
+    levels: { cleric: 6, sorcerer: 6, wizard: 6 }
+    school: necromancy
+    descriptors: []
+  - id: undetectable-alignment
+    name: "Undetectable Alignment"
+    levels: { bard: 1, cleric: 2, paladin: 2 }
+    school: abjuration
+    descriptors: []
+  - id: unhallow
+    name: "Unhallow"
+    levels: { cleric: 5, druid: 5 }
+    school: evocation
+    descriptors: [evil]
+  - id: unholy-aura
+    name: "Unholy Aura"
+    levels: { cleric: 8 }
+    school: abjuration
+    descriptors: [evil]
+  - id: unholy-blight
+    name: "Unholy Blight"
+    levels: { cleric: 4 }
+    school: evocation
+    descriptors: [evil]
+  - id: unseen-servant
+    name: "Unseen Servant"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: []
+  - id: vampiric-touch
+    name: "Vampiric touch"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: necromancy
+    descriptors: []
+  - id: veil
+    name: "Veil"
+    levels: { bard: 6, sorcerer: 6, wizard: 6 }
+    school: illusion
+    descriptors: []
+  - id: ventriloquism
+    name: "Ventriloquism"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: illusion
+    descriptors: []
+  - id: virtue
+    name: "Virtue"
+    levels: { cleric: 0, druid: 0, paladin: 1 }
+    school: transmutation
+    descriptors: []
+  - id: vision
+    name: "Vision"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: divination
+    descriptors: []
+  - id: wail-of-the-banshee
+    name: "Wail of the Banshee"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: necromancy
+    descriptors: [death, sonic]
+  - id: wall-of-fire
+    name: "Wall of Fire"
+    levels: { druid: 5, sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [fire]
+  - id: wall-of-force
+    name: "Wall of Force"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: evocation
+    descriptors: [force]
+  - id: wall-of-ice
+    name: "Wall of Ice"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [cold]
+  - id: wall-of-iron
+    name: "Wall of Iron"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: conjuration
+    descriptors: []
+  - id: wall-of-stone
+    name: "Wall of Stone"
+    levels: { cleric: 5, druid: 6, sorcerer: 5, wizard: 5 }
+    school: conjuration
+    descriptors: [earth]
+  - id: wall-of-thorns
+    name: "Wall of Thorns"
+    levels: { druid: 5 }
+    school: conjuration
+    descriptors: []
+  - id: warp-wood
+    name: "Warp Wood"
+    levels: { druid: 2 }
+    school: transmutation
+    descriptors: []
+  - id: water-breathing
+    name: "Water Breathing"
+    levels: { cleric: 3, druid: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: water-walk
+    name: "Water Walk"
+    levels: { cleric: 3, ranger: 3 }
+    school: transmutation
+    descriptors: [water]
+  - id: waves-of-exhaustion
+    name: "Waves of Exhaustion"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: necromancy
+    descriptors: []
+  - id: waves-of-fatigue
+    name: "Waves of Fatigue"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: necromancy
+    descriptors: []
+  - id: web
+    name: "Web"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: []
+  - id: weird
+    name: "Weird"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: illusion
+    descriptors: [fear, mind-affecting]
+  - id: whirlwind
+    name: "Whirlwind"
+    levels: { druid: 8 }
+    school: evocation
+    descriptors: [air]
+  - id: whispering-wind
+    name: "Whispering Wind"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: [air]
+  - id: wind-walk
+    name: "Wind Walk"
+    levels: { cleric: 6, druid: 7 }
+    school: transmutation
+    descriptors: [air]
+  - id: wind-wall
+    name: "Wind Wall"
+    levels: { cleric: 3, druid: 3, ranger: 2, sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [air]
+  - id: wish
+    name: "Wish"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: universal
+    descriptors: []
+  - id: wood-shape
+    name: "Wood Shape"
+    levels: { druid: 2 }
+    school: transmutation
+    descriptors: []
+  - id: word-of-chaos
+    name: "Word of Chaos"
+    levels: { cleric: 7 }
+    school: evocation
+    descriptors: [chaotic, sonic]
+  - id: word-of-recall
+    name: "Word of Recall"
+    levels: { cleric: 6, druid: 8 }
+    school: conjuration
+    descriptors: []
+  - id: zone-of-silence
+    name: "Zone of Silence"
+    levels: { bard: 4 }
+    school: illusion
+    descriptors: []
+  - id: zone-of-truth
+    name: "Zone of Truth"
+    levels: { cleric: 2, paladin: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]

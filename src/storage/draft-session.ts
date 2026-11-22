@@ -4,6 +4,7 @@ import type { PendingRanks } from '../engine/skill-allocation';
 import type { createCharacterStorage } from './character-storage';
 
 type Storage = ReturnType<typeof createCharacterStorage>;
+type SaveResult = Awaited<ReturnType<Storage['save']>>;
 
 function snapshot(draft: CharacterChoices): CharacterChoices {
   const generation = draft.generation;
@@ -18,6 +19,12 @@ function snapshot(draft: CharacterChoices): CharacterChoices {
     baseScores: { ...draft.baseScores },
     skillRanks: { ...draft.skillRanks },
     picks: Object.fromEntries(Object.entries(draft.picks).map(([id, picks]) => [id, [...picks]])),
+    favoredClassIds: [...draft.favoredClassIds],
+    advancement: draft.advancement.map((entry) => ({
+      ...entry, skillRanks: { ...entry.skillRanks },
+      picks: Object.fromEntries(Object.entries(entry.picks).map(([id, picks]) => [id, [...picks]])),
+      replacements: entry.replacements.map((replacement) => ({ ...replacement })),
+    })),
   };
 }
 
@@ -32,9 +39,11 @@ export function createDraftSession(storage: Storage, id: string, choices: Charac
   });
   let queue = Promise.resolve();
   let sequence = 0;
+  let publishing = false;
+  let committing = false;
 
   function enqueue() {
-    if (state.status === 'conflict') return queue;
+    if (state.status === 'conflict' || publishing) return queue;
     const draft = snapshot(state.choices);
     const pending = ++sequence;
     state.status = 'saving';
@@ -55,10 +64,47 @@ export function createDraftSession(storage: Storage, id: string, choices: Charac
     return queue;
   }
 
+  async function commit(prepare: (current: CharacterChoices) => CharacterChoices | undefined): Promise<SaveResult> {
+    if (committing) return { ok: false, reason: 'error', message: 'A save is already in progress.' };
+    committing = true;
+    try {
+      await queue;
+      if (state.status === 'conflict') return { ok: false, reason: 'conflict', message: state.message };
+      if (state.revision === null || state.status !== 'saved' || Object.keys(state.pendingRanks).length) {
+        return { ok: false, reason: 'error', message: 'Save the current character and resolve pending skill ranks first.' };
+      }
+      const next = prepare(snapshot(state.choices));
+      if (!next) return { ok: false, reason: 'error', message: 'Review the current level requirements before saving.' };
+      const revision = state.revision;
+      const draft = snapshot(next);
+      state.status = 'saving';
+      const write = storage.save(id, revision, draft);
+      queue = write.then(() => undefined);
+      const result = await write;
+      if (result.ok) {
+        publishing = true;
+        state.choices = result.record.choices;
+        state.revision = result.revision;
+        state.status = 'saved';
+        publishing = false;
+      } else if (result.reason === 'conflict') {
+        state.status = 'conflict';
+        state.message = result.message;
+      } else {
+        // The detached level was never published. The existing character remains saved.
+        state.status = 'saved';
+      }
+      return result;
+    } finally {
+      committing = false;
+    }
+  }
+
   const stop = watch(() => state.choices, enqueue, { deep: true, flush: 'sync' });
   return Object.assign(state, {
     flush: () => state.status === 'unsaved' ? enqueue() : queue,
     settled: () => queue,
+    commit,
     stop,
   });
 }

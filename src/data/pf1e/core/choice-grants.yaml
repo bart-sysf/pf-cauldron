@@ -20,6 +20,20 @@ entries:
     allowance: { kind: fixed, count: 1 }
     pool: { kind: ability-adjustments }
     required: true
+  - id: gnome-obsessive
+    name: Gnome Obsessive skill
+    groupId: gnome-obsessive
+    owner: { kind: race, id: gnome }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: half-elf-adaptability
+    name: Half-Elf Adaptability skill
+    groupId: half-elf-adaptability
+    owner: { kind: race, id: half-elf }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
   - id: bonus-languages
     name: Bonus languages
     groupId: bonus-languages

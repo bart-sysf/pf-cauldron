@@ -1,0 +1,272 @@
+<script setup lang="ts">
+import { computed, nextTick, ref } from 'vue';
+import type { AbilityId, Catalog } from '../catalog/types';
+import { abilities, abilityNames, evaluateCharacter, type AdvancementEntry, type CharacterChoices } from '../engine/character';
+import { changePicks, type ChoiceCommand } from '../engine/choices';
+import { evaluateAdvancement, rollHitDie } from '../engine/progression';
+import type { DraftSession } from '../storage/draft-session';
+import ChoiceEditor from './ChoiceEditor.vue';
+
+const props = defineProps<{
+  catalog: Catalog;
+  choices: CharacterChoices;
+  result: ReturnType<typeof evaluateCharacter>;
+  session: DraftSession;
+  dashboardHref: string;
+  block?: string;
+  editHref: (field: string) => string;
+}>();
+const emit = defineEmits<{ applied: []; reload: [] }>();
+
+const classes = computed(() => props.catalog.classes.filter((entry) =>
+  (props.result.classBreakdown.find(({ id }) => id === entry.id)?.level ?? 0) < (entry.progression?.levels.length ?? 1)));
+const newDraft = (classId: string): AdvancementEntry => ({ classId, hitDieResult: 0, skillRanks: {}, picks: {}, replacements: [] });
+const draft = ref(newDraft(classes.value.some(({ id }) => id === props.choices.classId) ? props.choices.classId : ''));
+const inputDie = ref('');
+const saving = ref(false);
+const message = ref('');
+const activeGroup = ref('');
+const choiceEditor = ref<InstanceType<typeof ChoiceEditor>>();
+const inspector = ref<HTMLElement>();
+const skillSearch = ref('');
+const evaluation = computed(() => evaluateAdvancement(props.catalog, props.choices, props.result, draft.value));
+const classOptions = computed(() => classes.value.map((entry) => {
+  const level = props.result.classBreakdown.find(({ id }) => id === entry.id)?.level ?? 0;
+  return { ...entry, title: level ? `${entry.name} ${level} → ${level + 1}` : `${entry.name} 1` };
+}));
+const visibleSkills = computed(() => {
+  const search = skillSearch.value.trim().toLowerCase();
+  return props.result.skills.filter((skill) => !search || skill.name.toLowerCase().includes(search) || draft.value.skillRanks[skill.id]);
+});
+const rankCount = computed(() => Object.values(draft.value.skillRanks).reduce((sum, count) => sum + count, 0));
+const replacementTargets = computed(() => evaluation.value.replacementChoices.filter(({ grantId }, index, grants) =>
+  grants.findIndex((grant) => grant.grantId === grantId) === index));
+const ability = (id: AbilityId) => evaluation.value.next.scores[id].score;
+const signed = (value: number | null) => value === null ? '—' : value >= 0 ? `+${value}` : String(value);
+const dieFaces: Record<number, string> = {
+  6: '3,3 21,3 21,21 3,21',
+  8: '12,2 22,12 12,22 2,12',
+  10: '12,2 22,9 18,21 6,21 2,9',
+  12: '12,2 21,8 21,16 12,22 3,16 3,8',
+};
+const dieEdges: Record<number, string> = {
+  6: 'M3 3l5 5h13M8 8v13', 8: 'M12 2 8 12l4 10 4-10-4-10M2 12h20',
+  10: 'M12 2 7 12l5 9 5-9-5-10M2 9l5 3m10 0 5-3', 12: 'm12 6 6 4-2 7H8l-2-7 6-4ZM12 2v4m9 2-3 2m3 6-5 1m-4 5-4-5m-5-1 5 1m-5-9 3 2',
+};
+
+function updateDie(value: string) {
+  inputDie.value = value;
+  draft.value.hitDieResult = value === '' ? 0 : Number(value);
+}
+function changeClass(id: string) {
+  draft.value = {
+    ...newDraft(id), abilityIncrease: draft.value.abilityIncrease, skillRanks: draft.value.skillRanks,
+    picks: Object.fromEntries(Object.entries(draft.value.picks).filter(([id]) => id.startsWith('level-feat:character:'))),
+  };
+  inputDie.value = '';
+  message.value = '';
+  activeGroup.value = '';
+}
+async function changeChoice(command: ChoiceCommand) {
+  const next = changePicks(draft.value.picks, evaluation.value.groups, command);
+  if (!next) return;
+  draft.value.picks = next;
+  const slot = evaluation.value.groups.flatMap(({ slots }) => slots).find(({ id }) => id === command.slotId);
+  const selected = 'optionId' in command && slot?.selected.find(({ id }) => id === command.optionId);
+  await nextTick();
+  const target = selected || slot;
+  if (target) await choiceEditor.value?.focusField(target.field);
+}
+function updateRanks(id: string, value: string) {
+  const ranks = { ...draft.value.skillRanks };
+  if (value === '' || value === '0') delete ranks[id];
+  else ranks[id] = Number(value);
+  draft.value.skillRanks = ranks;
+}
+function replacementName(id: string) {
+  return props.catalog.spells.find((entry) => entry.id === id)?.name
+    ?? props.catalog.feats.find((entry) => entry.id === id)?.name ?? id;
+}
+function operation(grantId: string) {
+  return draft.value.replacements.find((entry) => entry.grantId === grantId);
+}
+function changeReplacement(grantId: string, previousId: string, optionId = '') {
+  const other = draft.value.replacements.filter((entry) => entry.grantId !== grantId);
+  draft.value.replacements = previousId ? [...other, { grantId, previousId, optionId }] : other;
+}
+async function apply() {
+  if (saving.value || props.block || !evaluation.value.commit) return;
+  saving.value = true;
+  message.value = '';
+  try {
+    const pending = JSON.parse(JSON.stringify(draft.value)) as AdvancementEntry;
+    const result = await props.session.commit((current) =>
+      evaluateAdvancement(props.catalog, current, evaluateCharacter(props.catalog, current), pending).commit);
+    if (result.ok) emit('applied');
+    else message.value = result.message;
+  } finally {
+    saving.value = false;
+  }
+}
+</script>
+
+<template>
+  <div class="editor-heading">
+    <div>
+      <h1 id="character-view-heading" tabindex="-1">Level up</h1>
+      <p class="step-indicator">{{ choices.name.trim() || 'Unnamed character' }} · Level {{ result.totalLevel }}<template v-if="!block"> → {{ result.totalLevel + 1 }}</template></p>
+    </div>
+  </div>
+  <section class="editor-action-area" aria-label="Level up actions">
+    <a :href="dashboardHref" class="action-text">Cancel</a>
+    <button v-if="session.status === 'conflict'" type="button" class="button button-secondary" @click="emit('reload')">Reload saved character</button>
+    <button v-else type="submit" form="level-up-form" class="button button-primary" :disabled="!!block || !evaluation.commit || saving">
+      {{ saving ? 'Applying level…' : 'Apply level' }}
+    </button>
+    <p v-if="message" class="error" role="alert">{{ message }}</p>
+  </section>
+  <div v-if="block" class="form-section">
+    <p role="status">{{ block }}</p>
+    <ul v-if="result.mechanicalIssues.length">
+      <li v-for="issue in result.mechanicalIssues" :key="issue.field">
+        <a :href="editHref(issue.field)">{{ issue.message }}</a>
+      </li>
+    </ul>
+    <a v-if="Object.keys(session.pendingRanks).length" :href="editHref('skills')">Review pending skill ranks</a>
+  </div>
+  <form v-else id="level-up-form" class="builder-form advancement-form" @submit.prevent="apply">
+    <fieldset :disabled="saving">
+      <section class="form-section" aria-labelledby="advance-class-heading">
+        <h2 id="advance-class-heading">Class and hit points</h2>
+        <div class="detail-grid">
+          <div class="field">
+            <label for="advance-class">Class to advance</label>
+            <select id="advance-class" :value="draft.classId" @change="changeClass(($event.target as HTMLSelectElement).value)">
+              <option value="">Select a class</option>
+              <option v-for="entry in classOptions" :key="entry.id" :value="entry.id">{{ entry.title }}</option>
+            </select>
+          </div>
+          <div v-if="evaluation.entry" class="field">
+            <label for="hit-die-result">Hit Die result</label>
+            <div class="die-control">
+              <input id="hit-die-result" type="number" required min="1" :max="evaluation.entry.hitDie" step="1"
+                :value="inputDie" @input="updateDie(($event.target as HTMLInputElement).value)" />
+              <button type="button" class="button button-secondary" @click="updateDie(String(rollHitDie(evaluation.entry!.hitDie)))">
+                <svg class="die-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <polygon :points="dieFaces[evaluation.entry.hitDie]" />
+                  <path :d="dieEdges[evaluation.entry.hitDie]" />
+                </svg>
+                Roll d{{ evaluation.entry.hitDie }}
+              </button>
+            </div>
+          </div>
+        </div>
+        <p v-if="evaluation.entry" class="hp-preview" role="status">
+          Constitution {{ signed(evaluation.next.scores.con.modifier) }} · HP gained <strong>{{ signed(evaluation.hpGain) }}</strong>
+        </p>
+        <p v-if="inputDie && evaluation.issues.some(({ field }) => field === 'hit-die')" class="error">
+          {{ evaluation.issues.find(({ field }) => field === 'hit-die')?.message }}
+        </p>
+        <p v-for="issue in evaluation.issues.filter(({ field }) => ['alignment', 'deity', 'divine-concept'].includes(field))"
+          :key="issue.field" class="error">{{ issue.message }} <a :href="editHref(issue.field)">Edit character information</a></p>
+      </section>
+
+      <section v-if="evaluation.entry && (evaluation.abilityDue || evaluation.favoredDue)" class="form-section" aria-labelledby="advance-rewards-heading">
+        <h2 id="advance-rewards-heading">Level benefits</h2>
+        <div class="detail-grid">
+          <div v-if="evaluation.abilityDue" class="field">
+            <label for="ability-increase">Ability increase</label>
+            <select id="ability-increase" v-model="draft.abilityIncrease">
+              <option :value="undefined">Choose an ability</option>
+              <option v-for="id in abilities" :key="id" :value="id">{{ abilityNames[id] }} ({{ result.abilities[id].score }} → {{ ability(id) === result.abilities[id].score ? (ability(id) ?? 0) + 1 : ability(id) }})</option>
+            </select>
+          </div>
+          <div v-if="evaluation.favoredDue" class="field">
+            <label for="advance-favored">Favored class benefit</label>
+            <select id="advance-favored" v-model="draft.favoredBenefit">
+              <option :value="undefined">Choose a benefit</option>
+              <option value="hp">+1 maximum HP</option>
+              <option value="skill">+1 skill rank</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section v-if="evaluation.rankBudget !== null" class="form-section" aria-labelledby="advance-skills-heading">
+        <h2 id="advance-skills-heading">Skill ranks</h2>
+        <p role="status">{{ rankCount }} / {{ evaluation.rankBudget }} ranks assigned</p>
+        <div class="field">
+          <label for="advance-skill-search">Find a skill</label>
+          <input id="advance-skill-search" v-model="skillSearch" type="search" />
+        </div>
+        <details class="dashboard-details">
+          <summary>Allocate ranks</summary>
+          <table class="builder-table">
+            <thead><tr><th scope="col">Skill</th><th scope="col">Current ranks</th><th scope="col">Add ranks</th></tr></thead>
+            <tbody><tr v-for="skill in visibleSkills" :key="skill.id">
+              <th scope="row">{{ skill.name }}</th><td>{{ skill.rank }}</td>
+              <td><input type="number" min="0" :max="evaluation.totalLevel - skill.rank" step="1" :aria-label="`Add ranks to ${skill.name}`"
+                :value="draft.skillRanks[skill.id] || ''" @input="updateRanks(skill.id, ($event.target as HTMLInputElement).value)" /></td>
+            </tr></tbody>
+          </table>
+        </details>
+      </section>
+
+      <ChoiceEditor v-if="evaluation.groups.length" ref="choiceEditor" v-model:active-group="activeGroup" :groups="evaluation.groups"
+        :inspector-target="inspector" @select="changeChoice" />
+      <div ref="inspector" class="advancement-inspector"></div>
+      <section v-if="replacementTargets.length" class="form-section">
+        <h2>Optional replacements</h2>
+        <div v-for="record in replacementTargets" :key="record.grantId" class="detail-grid">
+          <div class="field">
+            <label :for="record.grantId">Replace a {{ record.kind }}</label>
+            <select :id="record.grantId" :value="operation(record.grantId)?.previousId ?? ''"
+              @change="changeReplacement(record.grantId, ($event.target as HTMLSelectElement).value)">
+              <option value="">Keep current choices</option>
+              <option v-for="item in evaluation.replacementChoices.filter(({ grantId }) => grantId === record.grantId)"
+                :key="item.previousId" :value="item.previousId">{{ replacementName(item.previousId) }}</option>
+            </select>
+          </div>
+          <div v-if="operation(record.grantId)" class="field">
+            <label :for="`new-${record.grantId}`">New {{ record.kind }}</label>
+            <select :id="`new-${record.grantId}`" :value="operation(record.grantId)?.optionId"
+              @change="changeReplacement(record.grantId, operation(record.grantId)!.previousId, ($event.target as HTMLSelectElement).value)">
+              <option value="">Choose a replacement</option>
+              <option v-for="id in evaluation.replacementChoices.find((item) => item.grantId === record.grantId
+                && item.previousId === operation(record.grantId)?.previousId)?.options" :key="id" :value="id">{{ replacementName(id) }}</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section v-if="evaluation.entry" class="form-section advancement-preview" aria-labelledby="level-preview-heading">
+        <h2 id="level-preview-heading">Level preview</h2>
+        <p>{{ evaluation.preview.classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / ') }}</p>
+        <dl class="detail-grid">
+          <div><dt>Maximum HP</dt><dd>{{ result.stats.hp ?? '—' }} → {{ evaluation.preview.stats.hp ?? '—' }}</dd></div>
+          <div><dt>Base attack bonus</dt><dd>{{ signed(result.stats.bab) }} → {{ signed(evaluation.preview.stats.bab) }}</dd></div>
+          <div><dt>Fortitude</dt><dd>{{ signed(result.stats.fort) }} → {{ signed(evaluation.preview.stats.fort) }}</dd></div>
+          <div><dt>Reflex</dt><dd>{{ signed(result.stats.ref) }} → {{ signed(evaluation.preview.stats.ref) }}</dd></div>
+          <div><dt>Will</dt><dd>{{ signed(result.stats.will) }} → {{ signed(evaluation.preview.stats.will) }}</dd></div>
+        </dl>
+        <details v-if="evaluation.issues.filter(({ field }) => field !== 'hit-die').length" class="dashboard-details">
+          <summary>Choices still needed</summary>
+          <ul><li v-for="issue in evaluation.issues.filter(({ field }) => field !== 'hit-die')" :key="`${issue.field}:${issue.message}`">{{ issue.message }}</li></ul>
+        </details>
+      </section>
+    </fieldset>
+  </form>
+</template>
+
+<style scoped>
+.advancement-form > fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+.advancement-form .form-section + .form-section { margin-block-start: 1.5rem; }
+.die-control { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.die-control input { inline-size: 5rem; }
+.die-icon { inline-size: 1.25rem; block-size: 1.25rem; margin-inline-end: .35rem; vertical-align: middle; }
+.hp-preview { margin-block-end: 0; }
+.advancement-form td input { inline-size: 4rem; }
+.advancement-inspector:empty { display: none; }
+.advancement-preview dd { margin-inline-start: 0; font-variant-numeric: tabular-nums; }
+.advancement-preview dt { color: var(--muted); }
+</style>

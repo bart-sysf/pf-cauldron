@@ -1,0 +1,210 @@
+import { standardGroups, type Catalog, type CharacterClass, type ChoiceEffect, type ChoiceGrant, type Feat, type Prerequisite } from '../catalog/types';
+import type { CharacterChoices } from './character';
+import { effectDescription, type CharacterIssue, type EvaluatedChoiceGroup, type EvaluatedChoiceSlot } from './choices';
+import { firstPrerequisite, type RuleContext } from './prerequisites';
+
+export interface LevelOption {
+  id: string;
+  name: string;
+  source: string;
+  detail: string[];
+  effects: ChoiceEffect[];
+  prerequisites: Prerequisite[];
+  featId?: string;
+  restriction?: string;
+  repeat?: boolean;
+}
+export interface LevelGrant {
+  id: string;
+  name: string;
+  groupId: string;
+  source: string;
+  count: number;
+  optional?: boolean;
+  allowRepeat?: boolean;
+  prerequisites?: Prerequisite[];
+  options: LevelOption[];
+}
+
+function featToOption(catalog: Catalog, feat: Feat, ignorePrerequisites = false): LevelOption {
+  return {
+    id: feat.id, name: feat.name, source: catalog.sourceByKind.feats[feat.id], featId: feat.id,
+    detail: [...(feat.note ? [feat.note] : []), ...feat.effects.map((effect) => effectDescription(effect))],
+    effects: feat.effects, prerequisites: ignorePrerequisites ? [] : feat.prerequisites,
+  };
+}
+
+const featOption = (catalog: Catalog, id: string, ignorePrerequisites = false) =>
+  catalog.feats.filter((feat) => feat.id === id || feat.parameter?.baseId === id)
+    .map((feat) => featToOption(catalog, feat, ignorePrerequisites));
+
+export function featPool(catalog: Catalog, category: 'general' | 'combat') {
+  return catalog.feats.filter((feat) => category === 'general' || feat.category === 'combat')
+    .map((feat) => featToOption(catalog, feat));
+}
+
+function classRestriction(catalog: Catalog, choices: CharacterChoices, optionId: string, context: RuleContext) {
+  const deity = catalog.deities.find(({ id }) => id === choices.deityId);
+  if (optionId.startsWith('cleric-domain-')) {
+    const domain = optionId.slice('cleric-domain-'.length);
+    if (deity?.domains && !deity.domains.includes(domain)) return `${deity.name} does not grant this domain.`;
+    const alignments: Record<string, string> = { chaos: 'Chaotic', evil: 'Evil', good: 'Good', law: 'Lawful' };
+    if (alignments[domain] && !choices.alignment.includes(alignments[domain])) return `Requires a ${alignments[domain].toLowerCase()} alignment.`;
+  }
+  if (optionId.startsWith('cleric-channel-')) {
+    const alignment = `${choices.alignment} ${deity?.alignment ?? ''}`;
+    if (alignment.includes('Good') && optionId !== 'cleric-channel-positive') return 'Good clerics and clerics of good deities channel positive energy.';
+    if (alignment.includes('Evil') && optionId !== 'cleric-channel-negative') return 'Evil clerics and clerics of evil deities channel negative energy.';
+  }
+  if (optionId.startsWith('wizard-opposition-') && context.features?.has(optionId.replace('opposition', 'school'))) {
+    return 'Choose an opposition school different from your specialization.';
+  }
+}
+
+function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOption[] {
+  if (grant.pool.kind === 'feats') return featPool(catalog, grant.pool.category);
+  return catalog.choiceOptions.filter((option) => option.groupId === grant.groupId && (!option.grantId || option.grantId === grant.id))
+    .flatMap((option) => {
+      const base: LevelOption = {
+        id: option.id, name: option.name, source: option.source,
+        detail: option.note ? [option.note] : [],
+        effects: option.effects.filter((effect) => effect.kind !== 'grant-feat'),
+        prerequisites: option.prerequisites, repeat: option.id === 'rogue-talent-skill-mastery',
+      };
+      const granted = option.effects.find((effect) => effect.kind === 'grant-feat');
+      if (!granted || granted.kind !== 'grant-feat') return [base];
+      return featOption(catalog, granted.id, grant.ignorePrerequisites).map((feat) => ({
+        ...base, featId: feat.id,
+        id: feat.id === granted.id ? base.id : `${base.id}:${feat.id}`,
+        name: feat.id === granted.id ? base.name : feat.name,
+        detail: [...base.detail, ...feat.detail],
+        effects: [...base.effects, ...feat.effects],
+        prerequisites: [...base.prerequisites, ...feat.prerequisites],
+      }));
+    });
+}
+
+export function levelGrants(catalog: Catalog, characterClass: CharacterClass, classLevel: number, totalLevel: number): LevelGrant[] {
+  const core = catalog.manifest.book ?? catalog.manifest.name;
+  const result = catalog.choiceGrants.flatMap((grant): LevelGrant[] => {
+    const trigger = grant.trigger;
+    if (!trigger || (grant.owner?.kind === 'class' && grant.owner.id !== characterClass.id)) return [];
+    const subject = trigger.kind === 'class-level' ? characterClass.id : 'character';
+    const level = trigger.kind === 'class-level' ? classLevel : totalLevel;
+    if (!trigger.levels.includes(level) || (trigger.kind === 'class-level' && trigger.classId !== characterClass.id)) return [];
+    return [{
+      id: `${grant.id}:${subject}:${level}`, groupId: grant.groupId, name: grant.name, source: grant.source,
+      count: grant.allowance.kind === 'fixed' ? grant.allowance.count : 0,
+      optional: !grant.required, prerequisites: grant.prerequisites, allowRepeat: grant.allowRepeat,
+      options: configuredOptions(catalog, grant),
+    }];
+  });
+  if (totalLevel > 1 && totalLevel % 2 === 1) result.push({
+    id: `level-feat:character:${totalLevel}`, groupId: standardGroups.levelFeat,
+    name: `Level ${totalLevel} feat`, source: core, count: 1, options: featPool(catalog, 'general'),
+  });
+  if (totalLevel > 1 && classLevel === 1) {
+    for (const effect of characterClass.effects) {
+      if (effect.kind !== 'extra-feat') continue;
+      result.push({
+        id: `${effect.id}:${characterClass.id}:1`, groupId: standardGroups.classFeats,
+        name: `${characterClass.name} bonus feat`, source: core, count: effect.count, options: featPool(catalog, effect.category),
+      });
+    }
+  }
+  if (characterClass.id === 'fighter' && classLevel % 2 === 0) result.push({
+    id: `fighter-bonus:fighter:${classLevel}`, groupId: standardGroups.classFeats,
+    name: 'Fighter bonus feat', source: core, count: 1, options: featPool(catalog, 'combat'),
+  });
+  if (characterClass.id === 'wizard' && classLevel % 5 === 0) result.push({
+    id: `wizard-bonus:wizard:${classLevel}`, groupId: standardGroups.classFeats,
+    name: 'Wizard bonus feat', source: core, count: 1,
+    options: featPool(catalog, 'general').filter(({ id }) =>
+      id === 'spell-mastery' || /^(brew-potion|craft-|forge-ring|scribe-scroll|empower-spell|enlarge-spell|extend-spell|heighten-spell|maximize-spell|quicken-spell|silent-spell|still-spell|widen-spell)/.test(id)),
+  });
+  return result;
+}
+
+export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, grants: LevelGrant[],
+  picks: Record<string, string[]>, seedContext: RuleContext, validateProfile = true) {
+  const features = new Set(seedContext.features);
+  const feats = new Set(seedContext.feats);
+  const selected = new Map<string, { grant: LevelGrant; option: LevelOption }>();
+  const proficiencies = new Set(seedContext.proficiencies);
+  const context = { ...seedContext, features, feats, proficiencies };
+  const selections = grants.flatMap((grant) => (Object.hasOwn(picks, grant.id) ? picks[grant.id] : []).map((key, index) => ({
+    grant, key, index, option: grant.options.find(({ id }) => id === key),
+  })));
+  const grantReason = (grant: LevelGrant) => firstPrerequisite(catalog, grant.prerequisites ?? [], context);
+  function optionReason(grant: LevelGrant, option: LevelOption) {
+    return grantReason(grant)
+      ?? (validateProfile ? classRestriction(catalog, choices, option.id, context) : undefined)
+      ?? option.restriction
+      ?? firstPrerequisite(catalog, option.prerequisites, context);
+  }
+  for (let progress = true; progress;) {
+    progress = false;
+    for (const { grant, key, index, option } of selections) {
+      const id = `${grant.id}:${index}`;
+      if (selected.has(id) || !option || index >= grant.count || optionReason(grant, option)) continue;
+      if ((!grant.allowRepeat && !option.repeat && features.has(key)) || (option.featId && feats.has(option.featId))) continue;
+      if (selections.some((entry) => entry.grant === grant && entry.index < index && entry.key === key)) continue;
+      selected.set(id, { grant, option });
+      features.add(key);
+      for (const effect of option.effects) if (effect.kind === 'proficiency') proficiencies.add(effect.id);
+      if (key === 'barbarian-rage-power-low-light-vision') features.add('low-light-vision');
+      if (key === 'wizard-school-necromancy' || key.startsWith('cleric-channel-')) features.add('channel-energy');
+      if (key.startsWith('wizard-school-') && key !== 'wizard-school-universalist') features.add('wizard-specialist');
+      if (option.featId) {
+        feats.add(option.featId);
+        const feat = catalog.feats.find((feat) => feat.id === option.featId);
+        if (feat?.parameter) feats.add(feat.parameter.baseId);
+      }
+      progress = true;
+    }
+  }
+
+  const issues: CharacterIssue[] = [];
+  const groups = new Map<string, EvaluatedChoiceGroup>();
+  const known = new Set(grants.map(({ id }) => id));
+  for (const grant of grants) {
+    const field = `choice:${grant.id}`;
+    const group = groups.get(grant.groupId) ?? {
+      id: grant.groupId, name: catalog.choiceGroups.find(({ id }) => id === grant.groupId)?.name ?? grant.name,
+      slots: [], granted: [], used: 0, allowed: 0,
+    };
+    const addIssue = (field: string, message: string) => issues.push({ field, message, groupId: grant.groupId });
+    const blocked = grantReason(grant);
+    const values = selections.filter((entry) => entry.grant === grant);
+    const active = !blocked;
+    if (active && !grant.optional && values.length < grant.count) addIssue(field, `Choose ${grant.count - values.length} for ${grant.name}.`);
+    const slot: EvaluatedChoiceSlot = {
+      id: grant.id, name: grant.name, field, source: grant.source, poolKind: 'options', reason: blocked,
+      used: values.length, allowed: active ? grant.count : 0, replaceable: active && grant.count === 1,
+      selected: values.map(({ key, index, option }) => {
+        const target = `${field}:${index}`;
+        const effective = selected.has(`${grant.id}:${index}`);
+        const reason = effective ? undefined
+          : !option ? 'This option is unavailable. Enable its source or clear the selection.'
+            : optionReason(grant, option) ?? (index >= grant.count ? 'This grant has no remaining choices.' : 'This choice is already selected.');
+        if (reason) addIssue(target, reason);
+        return { id: key, name: option?.name ?? key, field: target, detail: option?.detail ?? [], effective, index, reason, source: option?.source };
+      }),
+      options: grant.options.map((option) => ({
+        ...option,
+        reason: optionReason(grant, option)
+          ?? (values.some(({ key }) => key === option.id) || (!grant.allowRepeat && !option.repeat && features.has(option.id))
+            || (option.featId && feats.has(option.featId)) ? 'Already selected.' : undefined),
+      })),
+    };
+    if (!active && !values.length) continue;
+    group.slots.push(slot);
+    group.used += slot.used;
+    group.allowed += slot.allowed;
+    groups.set(grant.groupId, group);
+  }
+  for (const [id, values] of Object.entries(picks)) {
+    if (!known.has(id) && values.length) issues.push({ field: `choice:${id}`, message: 'This grant is unavailable. Enable its source or clear the selection.' });
+  }
+  return { groups: [...groups.values()], selected: [...selected.values()], features, feats, issues };
+}

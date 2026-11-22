@@ -1,12 +1,12 @@
 import { pointBuyBudgets, pointBuyCosts, rolledTotal, type AbilityRoll, type PointBuyBudget } from '../engine/ability-generation.ts';
-import { abilities, alignments, characterSteps, type CharacterChoices } from '../engine/character.ts';
+import { abilities, alignments, characterSteps, handednessOptions, type CharacterChoices } from '../engine/character.ts';
 import type { AbilityId } from '../catalog/types.ts';
 
-const SCHEMA_VERSION = 3;
+const SCHEMA_VERSION = 4;
 const DATABASE_VERSION = 2;
 
 export interface CharacterRecord {
-  schemaVersion: 3;
+  schemaVersion: typeof SCHEMA_VERSION;
   id: string;
   rulesetVersion: string;
   sourceVersions: Record<string, string>;
@@ -73,9 +73,10 @@ function isGeneration(value: unknown): boolean {
   }
   return true;
 }
-function isChoices(value: unknown): value is CharacterChoices {
+function isV3Choices(value: unknown): value is Record<string, unknown> {
   if (!isPreviousChoices(value) || !alignments.some((alignment) => alignment === value.alignment)
     || (value.deityId !== undefined && typeof value.deityId !== 'string')
+    || (value.divineConcept !== undefined && typeof value.divineConcept !== 'string')
     || !['hair', 'height', 'age', 'eyes', 'weight'].every((key) => typeof value[key] === 'string')
     || (value.creationStep !== null && !characterSteps.includes(value.creationStep as typeof characterSteps[number]))
     || !isGeneration(value.generation)) return false;
@@ -93,11 +94,35 @@ function isChoices(value: unknown): value is CharacterChoices {
   }
   return true;
 }
-function normalizePrevious(choices: Record<string, unknown>): CharacterChoices {
+function isAdvancement(value: unknown): boolean {
+  return Array.isArray(value) && value.length <= 19 && value.every((entry) =>
+    object(entry) && typeof entry.classId === 'string' && Number.isSafeInteger(entry.hitDieResult)
+    && (entry.abilityIncrease === undefined || abilities.includes(entry.abilityIncrease as AbilityId))
+    && (entry.favoredBenefit === undefined || entry.favoredBenefit === 'hp' || entry.favoredBenefit === 'skill')
+    && object(entry.skillRanks) && Object.values(entry.skillRanks).every(Number.isSafeInteger)
+    && object(entry.picks) && Object.values(entry.picks).every(stringList)
+    && Array.isArray(entry.replacements) && entry.replacements.every((replacement) =>
+      object(replacement) && ['grantId', 'previousId', 'optionId'].every((key) => typeof replacement[key] === 'string'),
+    ),
+  );
+}
+function isChoices(value: unknown): value is CharacterChoices {
+  return isV3Choices(value) && ['gender', 'region', 'bio'].every((key) => typeof value[key] === 'string')
+    && handednessOptions.some((option) => option === value.handedness)
+    && stringList(value.favoredClassIds) && isAdvancement(value.advancement);
+}
+function addProfileAndHistory(choices: Record<string, unknown>): CharacterChoices {
   return {
+    ...choices,
+    gender: '', handedness: '', region: '', bio: '', divineConcept: '', advancement: [],
+    favoredClassIds: choices.classId === 'fighter' || choices.classId === 'rogue' ? [choices.classId] : [],
+  } as unknown as CharacterChoices;
+}
+function normalizePrevious(choices: Record<string, unknown>): CharacterChoices {
+  return addProfileAndHistory({
     ...choices, alignment: '', hair: '', height: '', age: '', eyes: '', weight: '',
     generation: { method: 'manual' }, creationStep: null,
-  } as unknown as CharacterChoices;
+  });
 }
 function isPreviousRecord(value: unknown): value is RecordIdentity & { choices: Record<string, unknown> } {
   return isIdentity(value) && value.schemaVersion === 2 && isPreviousChoices(value.choices);
@@ -127,7 +152,7 @@ function isLegacyRecord(value: unknown): value is RecordIdentity & { choices: Re
     && ['', 'hp', 'skill'].includes(value.choices.favoredBonus as string)
     && stringMap(value.choices.feats) && stringList(value.choices.bonusLanguages);
 }
-function migrate(value: RecordIdentity & { choices: Record<string, unknown> }, sourceVersions: Record<string, string>): CharacterRecord {
+function migrateLegacyChoices(value: RecordIdentity & { choices: Record<string, unknown> }): CharacterChoices {
   const { name, raceId, classId, baseScores, skillRanks, racialAbility, favoredBonus, feats, bonusLanguages } = value.choices;
   const picks: Record<string, string[]> = {
     'human-adjustment': racialAbility ? [`racial-${racialAbility}`] : [],
@@ -143,10 +168,7 @@ function migrate(value: RecordIdentity & { choices: Record<string, unknown> }, s
     }
     Object.defineProperty(picks, key, { value: feat ? [feat] : [], enumerable: true, writable: true, configurable: true });
   }
-  return {
-    schemaVersion: SCHEMA_VERSION, id: value.id, rulesetVersion: 'pf1e:level-1:2', sourceVersions: { ...sourceVersions },
-    choices: normalizePrevious({ name, raceId, classId, baseScores, skillRanks, picks }),
-  };
+  return normalizePrevious({ name, raceId, classId, baseScores, skillRanks, picks });
 }
 function message(error: unknown): string {
   return error instanceof Error ? error.message : 'Browser storage is unavailable.';
@@ -155,6 +177,28 @@ function message(error: unknown): string {
 /** Browser-local characters with revision checks for edits from multiple tabs. */
 export function createCharacterStorage(options: StorageOptions) {
   const sourceVersions = { ...options.sourceVersions };
+  function normalizeRecord(value: unknown): CharacterRecord | undefined {
+    if (!isIdentity(value)) return;
+    const currentRules = value.rulesetVersion === options.rulesetVersion;
+    const exactSources = sameSources(value.sourceVersions, sourceVersions);
+    const compatibleCore = currentRules && typeof sourceVersions.core === 'string'
+      && value.sourceVersions.core === sourceVersions.core
+      && Object.entries(value.sourceVersions).every(([id, version]) => !Object.hasOwn(sourceVersions, id) || sourceVersions[id] === version);
+    if (isRecord(value) && currentRules && (exactSources || compatibleCore)) return value;
+    const knownStarter = sameSources(value.sourceVersions, { core: '1.0.0' })
+      && (options.rulesetVersion === 'pf1e:advancement:1' && sourceVersions.core === '2.0.0'
+        || options.rulesetVersion === 'pf1e:level-1:2' && sourceVersions.core === '1.0.0');
+    let choices: CharacterChoices | undefined;
+    if (knownStarter && isLegacyRecord(value)) choices = migrateLegacyChoices(value);
+    if ((knownStarter && value.rulesetVersion === 'pf1e:level-1:2') || (currentRules && exactSources)) {
+      if (isPreviousRecord(value)) choices = normalizePrevious(value.choices);
+      if (value.schemaVersion === 3 && isV3Choices(value.choices)) choices = addProfileAndHistory(value.choices);
+    }
+    if (choices) return {
+      schemaVersion: SCHEMA_VERSION, id: value.id, rulesetVersion: options.rulesetVersion,
+      sourceVersions: { ...sourceVersions }, choices,
+    };
+  }
   const queues = new Map<string, Promise<unknown>>();
   function enqueue<T>(id: string, operation: () => Promise<T>): Promise<T> {
     const previous = queues.get(id) ?? Promise.resolve();
@@ -179,10 +223,7 @@ export function createCharacterStorage(options: StorageOptions) {
         current.onsuccess = () => {
           const value: unknown = current.result;
           if (value === undefined) return;
-          let record: CharacterRecord | undefined;
-          if (isLegacyRecord(value) && options.rulesetVersion === 'pf1e:level-1:2' && sourceVersions.core === '1.0.0') record = migrate(value, sourceVersions);
-          else if (isPreviousRecord(value) && value.rulesetVersion === options.rulesetVersion && sameSources(sourceVersions, value.sourceVersions)) record = { ...value, schemaVersion: 3, choices: normalizePrevious(value.choices) };
-          else if (isRecord(value) && value.rulesetVersion === options.rulesetVersion && sameSources(sourceVersions, value.sourceVersions)) record = value;
+          const record = normalizeRecord(value);
           if (record) {
             try {
               const add = roster.add({ id: record.id, revision: 1, record } satisfies StoredCharacter);
@@ -231,10 +272,11 @@ export function createCharacterStorage(options: StorageOptions) {
       db?.close();
     }
   }
-  function compatible(entry: unknown, id: string): entry is StoredCharacter {
-    return object(entry) && entry.id === id && Number.isSafeInteger(entry.revision) && (entry.revision as number) > 0
-      && isRecord(entry.record) && entry.record.id === id && entry.record.rulesetVersion === options.rulesetVersion
-      && sameSources(sourceVersions, entry.record.sourceVersions);
+  function readStored(entry: unknown, id: string): StoredCharacter | undefined {
+    if (!object(entry) || entry.id !== id || typeof entry.revision !== 'number'
+      || !Number.isSafeInteger(entry.revision) || entry.revision < 1) return;
+    const record = normalizeRecord(entry.record);
+    if (record?.id === id) return { id, revision: entry.revision, record };
   }
   function makeRecord(id: string, choices: CharacterChoices): CharacterRecord {
     if (!id) throw new Error('A character ID is required.');
@@ -257,8 +299,8 @@ export function createCharacterStorage(options: StorageOptions) {
           }
           const get = store.get(id);
           get.onsuccess = () => {
-            const existing = get.result as StoredCharacter | undefined;
-            if (!compatible(existing, id) || existing.revision !== expectedRevision || expectedRevision === Number.MAX_SAFE_INTEGER) {
+            const existing = readStored(get.result, id);
+            if (!existing || existing.revision !== expectedRevision || expectedRevision === Number.MAX_SAFE_INTEGER) {
               conflict = true;
               tx.abort();
               return;
@@ -286,8 +328,10 @@ export function createCharacterStorage(options: StorageOptions) {
     list: async () => {
       try {
         const entries = await transact<StoredCharacter[]>('readonly', (tx) => tx.objectStore('roster').getAll());
-        const characters: CharacterSummary[] = entries.filter((entry) => typeof entry?.id === 'string' && compatible(entry, entry.id))
-          .map(({ id, record }) => ({ id, choices: record.choices }))
+        const characters: CharacterSummary[] = entries.flatMap((entry) => {
+          const stored = typeof entry?.id === 'string' ? readStored(entry, entry.id) : undefined;
+          return stored ? [{ id: stored.id, choices: stored.record.choices }] : [];
+        })
           .sort((a, b) => a.choices.name.localeCompare(b.choices.name) || a.id.localeCompare(b.id));
         let recovery: string | undefined;
         const raw = await transact<unknown>('readonly', (tx) => tx.objectStore('characters').get('current'), ['roster', 'characters']);
@@ -303,8 +347,9 @@ export function createCharacterStorage(options: StorageOptions) {
           const raw = await transact<unknown>('readonly', (tx) => tx.objectStore('characters').get('current'), 'characters');
           return object(raw) && raw.id === id ? recovery : { status: 'missing' as const };
         }
-        if (!compatible(stored, id)) return recovery;
-        return { status: 'restored' as const, record: structuredClone(stored.record), revision: stored.revision };
+        const normalized = readStored(stored, id);
+        if (!normalized) return recovery;
+        return { status: 'restored' as const, record: structuredClone(normalized.record), revision: normalized.revision };
       } catch (error) { return { status: 'error' as const, message: message(error) }; }
     },
     remove: (id: string, expectedRevision: number | null) => enqueue<RemoveResult>(id, async () => {
@@ -315,9 +360,9 @@ export function createCharacterStorage(options: StorageOptions) {
           const store = tx.objectStore('roster');
           const get = store.get(id);
           get.onsuccess = () => {
-            const existing = get.result as StoredCharacter | undefined;
-            if (existing === undefined) return;
-            if (!compatible(existing, id) || existing.revision !== expectedRevision) {
+            if (get.result === undefined) return;
+            const existing = readStored(get.result, id);
+            if (!existing || existing.revision !== expectedRevision) {
               conflict = true;
               tx.abort();
               return;

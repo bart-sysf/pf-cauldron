@@ -9,6 +9,7 @@ import {
   characterHref, characterRoute, choiceGroupsForSection, sectionForField, sectionHref, sectionLabels, type CharacterView,
 } from '../engine/character-sections';
 import type { ChoiceCommand } from '../engine/choices';
+import { levelCap } from '../engine/progression';
 import { applySkillAllocation } from '../engine/skill-allocation';
 import { createCharacterStorage } from '../storage/character-storage';
 import { createDraftSession, type DraftSession } from '../storage/draft-session';
@@ -17,6 +18,7 @@ import CharacterActions from './CharacterActions.vue';
 import CharacterReview from './CharacterReview.vue';
 import ChoiceEditor from './ChoiceEditor.vue';
 import SkillsEditor from './SkillsEditor.vue';
+import LevelUp from './LevelUp.vue';
 
 const { catalog } = defineProps<{ catalog: Catalog }>();
 const storage = createCharacterStorage({
@@ -24,7 +26,6 @@ const storage = createCharacterStorage({
   sourceVersions: Object.fromEntries(catalog.manifests.map((manifest) => [manifest.id, manifest.version])),
 });
 type RosterResult = Awaited<ReturnType<typeof storage.list>>;
-type RosterEntry = Extract<RosterResult, { status: 'listed' }>['characters'][number];
 
 const phase = ref<'loading' | 'roster' | 'missing' | 'error' | 'character'>('loading');
 const view = ref<CharacterView>({ mode: 'dashboard' });
@@ -46,7 +47,7 @@ const deityId = computed({
 });
 const current = computed(() => evaluateCharacter(catalog, choices.value));
 const activeId = computed(() => active.value?.id ?? '');
-const section = computed(() => view.value.mode === 'dashboard' ? undefined : view.value.section);
+const section = computed(() => 'section' in view.value ? view.value.section : undefined);
 const stepIndex = computed(() => section.value ? characterSteps.indexOf(section.value) : -1);
 const sectionGroups = computed(() => section.value ? choiceGroupsForSection(current.value.choiceGroups, section.value) : []);
 const choiceEditor = ref<InstanceType<typeof ChoiceEditor>>();
@@ -56,14 +57,31 @@ const jumpReturn = shallowRef<HTMLElement>();
 const deleteDialog = ref<HTMLDialogElement>();
 const deleting = ref(false);
 const deleteError = ref('');
-const issue = (field: string) => current.value.issues.find((entry) => entry.field === field)?.message;
+const issue = (field: string) => [...current.value.issues, ...current.value.optionalConflicts].find((entry) => entry.field === field)?.message;
+const committed = computed(() => choices.value.advancement.length > 0);
+const lockedSection = computed(() => committed.value && section.value && section.value !== 'information');
+const favoredCount = computed(() => choices.value.raceId === 'half-elf' ? 2 : 1);
 const dashboardHref = computed(() => characterHref({ mode: 'dashboard' }, activeId.value));
 const resumeHref = computed(() => {
-  const unresolved = current.value.issues.map(({ field }) => sectionForField(field, current.value.choiceGroups));
+  const unresolved = current.value.mechanicalIssues.map(({ field }) => sectionForField(field, current.value.choiceGroups));
   const next = choices.value.creationStep ?? characterSteps.find((step) => unresolved.includes(step));
   return next && sectionHref('create', next, activeId.value);
 });
 const pendingSkills = computed(() => Object.keys(active.value?.pendingRanks ?? {}).length > 0);
+const levelUpBlock = computed(() => {
+  if (current.value.totalLevel >= levelCap) return 'This character has reached the level 20 cap.';
+  if (active.value?.status === 'conflict') return 'Reload the saved character to resolve the current save conflict.';
+  if (pendingSkills.value) return 'Apply or cancel pending skill ranks first.';
+  if (active.value?.revision == null || active.value.status === 'unsaved') return 'Save this character first.';
+  if (choices.value.creationStep !== null) return 'Finish the character creation steps first.';
+  if (!current.value.characterClass?.progression || current.value.abilities.con.modifier === null || current.value.mechanicalIssues.length) {
+    return 'Resolve the remaining mechanical choices first.';
+  }
+});
+const levelUpHref = computed(() => characterHref({ mode: 'level-up' }, activeId.value));
+const destinationTitle = computed(() => destination.value.mode === 'dashboard' ? 'Dashboard'
+  : destination.value.mode === 'level-up' ? 'Choose a character to level up'
+    : 'section' in destination.value ? `Choose a character for ${sectionLabels[destination.value.section]}` : 'Dashboard');
 const saveLabel = computed(() => ({
   saved: 'Saved on this browser', saving: 'Saving…', unsaved: 'Changes unsaved', conflict: 'Save conflict',
 })[active.value?.status ?? 'unsaved']);
@@ -75,12 +93,15 @@ const appearance = [
 const characterName = (name: string) => name.trim() || 'Unnamed character';
 const rosterRows = computed(() => {
   if (roster.value?.status !== 'listed') return [];
-  return roster.value.characters.map(({ id, choices }) => ({
-    id,
-    name: characterName(choices.name),
-    details: entryDetails(choices),
-    outstanding: evaluateCharacter(catalog, choices).issues.length,
-  })).sort((left, right) => left.name.localeCompare(right.name)
+  return roster.value.characters.map(({ id, choices }) => {
+    const { race, totalLevel, classBreakdown, issues } = evaluateCharacter(catalog, choices);
+    const classes = classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / ');
+    return {
+      id, name: characterName(choices.name),
+      details: [race?.name, `Level ${totalLevel}`, classes].filter(Boolean).join(' · '),
+      outstanding: issues.length,
+    };
+  }).sort((left, right) => left.name.localeCompare(right.name)
     || (left.id < right.id ? -1 : left.id === right.id ? 0 : 1),
   );
 });
@@ -91,10 +112,6 @@ const nameCounts = computed(() => {
   }
   return counts;
 });
-const entryDetails = ({ raceId, classId }: RosterEntry['choices']) => [
-  catalog.races.find(({ id }) => id === raceId)?.name,
-  catalog.classes.find(({ id }) => id === classId)?.name,
-].filter(Boolean).join(' · ');
 
 function distinguishingId(row: { id: string; name: string }) {
   let size = Math.min(8, row.id.length);
@@ -117,8 +134,13 @@ async function focusCorrection(field: string, navigation: number) {
   const targets: Record<string, string> = {
     name: 'character-name', race: 'character-race', deity: 'character-deity',
     alignment: 'character-alignment', class: 'character-class', skills: 'skills-budget',
+    'favored-classes': 'character-favored-1', 'divine-concept': 'character-divine-concept',
+    gender: 'character-gender', handedness: 'character-handedness', region: 'character-region',
+    bio: 'character-bio', age: 'character-age', hair: 'character-hair', height: 'character-height',
+    eyes: 'character-eyes', weight: 'character-weight',
   };
   const target = document.getElementById(targets[field] ?? field);
+  target?.closest('details')?.setAttribute('open', '');
   if (target && !target.matches(':disabled')) target.focus();
   else focusHeading();
 }
@@ -155,7 +177,7 @@ async function showLocation({ journey, focus = true, reload = false }: {
       sessions.set(route.id, session);
     }
     if (previous !== session || view.value.mode !== route.view.mode
-        || (route.view.mode !== 'dashboard' && route.view.section !== section.value)) {
+        || ('section' in route.view && route.view.section !== section.value)) {
       activeGroup.value = '';
       jumpReturn.value = undefined;
     }
@@ -164,7 +186,7 @@ async function showLocation({ journey, focus = true, reload = false }: {
     phase.value = 'character';
     if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
     if (journey === 'finish') session.choices.creationStep = null;
-    title(section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    title(route.view.mode === 'level-up' ? 'Level up' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
     await nextTick();
     if (navigation !== routeSequence) return;
     if (route.field) await focusCorrection(route.field, navigation);
@@ -188,7 +210,7 @@ async function showLocation({ journey, focus = true, reload = false }: {
   }
   if (route.kind === 'roster' && url.hash) history.replaceState(null, '', '/');
   phase.value = 'roster';
-  title('Saved characters');
+  title(destinationTitle.value);
   await nextTick();
   if (focus && navigation === routeSequence) focusHeading();
 }
@@ -250,6 +272,7 @@ function editHref(field: string) {
 }
 
 async function selectChoice(command: ChoiceCommand) {
+  if (committed.value) return;
   const picks = applyChoice(choices.value, current.value, command);
   if (!picks) return;
   choices.value.picks = picks;
@@ -259,6 +282,24 @@ async function selectChoice(command: ChoiceCommand) {
   const focus = selected || next;
   if (focus && await choiceEditor.value?.focusField(focus.field)) return;
   document.getElementById('choice-search')?.focus();
+}
+
+function chooseFavored(index: number, id: string) {
+  const next = Array.from({ length: favoredCount.value }, (_, position) => choices.value.favoredClassIds[position] ?? '');
+  next[index] = id;
+  if (!next.some(Boolean)) choices.value.favoredClassIds = [];
+  else choices.value.favoredClassIds = next;
+  if (next.some(Boolean) && !next.includes(choices.value.classId) && choices.value.picks['favored-benefit']?.length) {
+    const picks = { ...choices.value.picks };
+    delete picks['favored-benefit'];
+    choices.value.picks = picks;
+  }
+}
+
+function levelApplied() {
+  if (view.value.mode !== 'level-up') return;
+  history.replaceState(null, '', dashboardHref.value);
+  void showLocation();
 }
 
 function cancelRanks() {
@@ -344,13 +385,15 @@ function jumpBack() {
   </header>
 
   <main v-if="phase === 'loading'" class="app-shell entry" aria-busy="true">
-    <h1>Level 1 character builder</h1>
+    <h1>FeatForge</h1>
     <p role="status">Loading saved characters…</p>
   </main>
 
   <main v-else-if="phase === 'roster'" class="app-shell entry">
     <div class="entry-card">
-      <h1 id="character-view-heading" tabindex="-1">{{ destination.mode === 'dashboard' ? 'Saved characters' : `Choose a character for ${sectionLabels[destination.section]}` }}</h1>
+      <h1 id="character-view-heading" tabindex="-1">{{ destinationTitle }}</h1>
+      <p v-if="destination.mode === 'dashboard'" class="entry-intro">Create a Pathfinder First Edition character or reopen a saved one. Characters are saved in this browser.</p>
+      <h2 v-if="destination.mode === 'dashboard'" class="roster-heading">Saved characters</h2>
       <p v-if="roster?.status === 'error'" class="feedback error" role="alert">{{ roster.message }}</p>
       <p v-if="roster?.status === 'listed' && roster.recovery" class="feedback error" role="status">{{ roster.recovery }}</p>
       <ul v-if="rosterRows.length" class="roster-list">
@@ -365,7 +408,7 @@ function jumpBack() {
           </a>
         </li>
       </ul>
-      <p v-else-if="roster?.status === 'listed'" class="entry-intro">Start a level 1 Pathfinder character. Your characters are saved in this browser.</p>
+      <p v-else-if="roster?.status === 'listed'" class="roster-empty">No characters saved yet.</p>
       <div class="actions">
         <button id="new-character" type="button" class="button button-primary" @click="openNew">New character</button>
         <button v-if="roster?.status === 'error'" type="button" class="button button-secondary" @click="showLocation()">Retry loading</button>
@@ -378,26 +421,72 @@ function jumpBack() {
       <h1 id="character-view-heading" tabindex="-1">{{ phase === 'missing' ? 'Character not found' : 'Character unavailable' }}</h1>
       <p role="status">{{ phase === 'missing' ? 'This link points to a character that is missing from this browser.' : accessMessage }}</p>
       <div class="actions">
-        <a class="button button-primary" href="/">Saved characters</a>
+            <a class="button button-primary" href="/">Dashboard</a>
         <button v-if="phase === 'error'" class="button button-secondary" type="button" @click="showLocation({ reload: true })">Retry loading</button>
       </div>
     </div>
   </main>
 
+  <main v-else-if="active && view.mode === 'level-up'" class="app-shell editor">
+    <LevelUp :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :block="levelUpBlock"
+      :dashboard-href="dashboardHref" :edit-href="editHref" @reload="showLocation({ reload: true })" @applied="levelApplied" />
+  </main>
+
   <main v-else-if="active" class="app-shell editor">
-    <div class="editor-heading">
+    <div v-if="section" class="editor-heading">
       <div>
-        <h1 id="character-view-heading" tabindex="-1">{{ section ? sectionLabels[section] : 'Character dashboard' }}</h1>
+        <h1 id="character-view-heading" tabindex="-1">{{ sectionLabels[section] }}</h1>
         <p v-if="view.mode === 'create'" class="step-indicator">Step {{ stepIndex + 1 }} of {{ characterSteps.length }}</p>
       </div>
-      <a class="action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to actions</a>
     </div>
+    <a v-else class="action-jump sheet-action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to character actions</a>
+    <section v-if="section" class="editor-action-area" aria-label="Editor actions">
+      <nav v-if="view.mode === 'create'" class="step-actions" aria-label="Creation steps">
+        <a v-if="stepIndex > 0" class="action-text" :href="stepHref(characterSteps[stepIndex - 1])" data-journey="checkpoint">Previous</a>
+        <a v-if="stepIndex < characterSteps.length - 1" class="button step-next"
+          :class="section === 'skills' && pendingSkills ? 'button-secondary' : 'button-primary'"
+          :href="stepHref(characterSteps[stepIndex + 1])" data-journey="checkpoint">Next</a>
+        <a v-else class="button button-primary step-next" :href="dashboardHref" data-journey="finish">Finish creation</a>
+        <a class="action-text" :href="dashboardHref">Return to character</a>
+      </nav>
+      <nav v-else class="step-actions" aria-label="Character navigation">
+        <a class="button button-secondary" :href="dashboardHref">Return to character</a>
+      </nav>
+      <div v-if="pendingSkills" class="rank-actions">
+        <p v-if="active.skillMessage" class="error" role="alert">{{ active.skillMessage }}</p>
+        <template v-if="section === 'skills'">
+          <div class="actions">
+            <button id="apply-ranks" class="button button-primary" type="button" :disabled="active.status === 'conflict'" @click="save({ ranksOnly: true })">Apply ranks</button>
+            <button id="cancel-ranks" class="button button-quiet" type="button" @click="cancelRanks">Cancel rank changes</button>
+          </div>
+        </template>
+        <a v-else :href="sectionHref('edit', 'skills', activeId)">Review pending skill ranks</a>
+      </div>
+      <div class="save-controls">
+        <div class="save-row">
+          <button v-if="active.status === 'conflict'" type="button" class="button button-secondary" @click="showLocation({ reload: true })">Reload saved character</button>
+          <button v-else class="button button-secondary" type="button" @click="save()">{{ active.message ? 'Retry saving' : 'Save' }}</button>
+          <span class="save-status" :data-status="active.status" role="status">{{ saveLabel }}</span>
+        </div>
+        <p v-if="active.message" class="error" role="alert">{{ active.message }}</p>
+      </div>
+      <details class="delete-disclosure">
+        <summary>More actions</summary>
+        <a class="delete-link" href="#delete-character" aria-haspopup="dialog" @click.prevent="openDelete">Delete this character</a>
+      </details>
+    </section>
     <div class="character-workspace">
       <div class="character-content" @focusin="rememberContentFocus">
         <CharacterReview v-if="!section" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" />
+        <div v-else-if="lockedSection" class="builder-form">
+          <section class="form-section">
+            <p>These starting choices were committed when this character advanced. The character sheet shows the current totals and details.</p>
+            <CharacterReview :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" :only="section" />
+          </section>
+        </div>
         <div v-else :key="`${activeId}:${view.mode}:${section}`" class="builder-form">
           <section v-if="section === 'information'" class="form-section" aria-label="Identity and appearance">
-            <div class="detail-grid">
+        <div class="detail-grid">
               <div class="field">
                 <label for="character-name">Character name</label>
                 <input id="character-name" v-model="choices.name" type="text" autocomplete="off" :aria-describedby="issue('name') ? 'name-error' : undefined" />
@@ -405,12 +494,26 @@ function jumpBack() {
               </div>
               <div class="field">
                 <label for="character-race">Race</label>
-                <select id="character-race" v-model="choices.raceId" :aria-describedby="issue('race') ? 'race-error' : undefined">
+                <select id="character-race" v-model="choices.raceId" :disabled="committed" :aria-describedby="issue('race') ? 'race-error' : undefined">
                   <option value="">Select a race</option>
                   <option v-if="choices.raceId && !current.race" :value="choices.raceId">{{ choices.raceId }} (unavailable)</option>
                   <option v-for="race in catalog.races" :key="race.id" :value="race.id">{{ race.name }}</option>
                 </select>
-                <p v-if="issue('race')" id="race-error" class="section-note">{{ issue('race') }}</p>
+                <p v-if="committed" class="section-note">The starting race was committed at advancement.</p>
+                <p v-else-if="issue('race')" id="race-error" class="section-note">{{ issue('race') }}</p>
+              </div>
+              <div class="field">
+                <label for="character-gender">Gender</label>
+                <input id="character-gender" v-model="choices.gender" type="text" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="character-handedness">Handedness</label>
+                <select id="character-handedness" v-model="choices.handedness">
+                  <option value="">Unset</option>
+                  <option value="left">Left-handed</option>
+                  <option value="right">Right-handed</option>
+                  <option value="ambidextrous">Ambidextrous</option>
+                </select>
               </div>
             </div>
             <div class="detail-grid faith-fields">
@@ -437,8 +540,13 @@ function jumpBack() {
                 </select>
                 <p v-if="current.alignmentRestriction" id="alignment-note" class="section-note">{{ current.alignmentRestriction }}</p>
                 <p v-if="issue('alignment')" id="alignment-error" class="error">
-                  {{ choices.alignment ? 'Choose a permitted alignment to keep this deity.' : issue('alignment') }}
+                  {{ issue('alignment') }}
                 </p>
+              </div>
+              <div class="field">
+                <label for="character-divine-concept">Divine concept <span class="section-note">For clerics without a deity</span></label>
+                <input id="character-divine-concept" v-model="choices.divineConcept" type="text" autocomplete="off" />
+                <p v-if="issue('divine-concept')" class="error">{{ issue('divine-concept') }}</p>
               </div>
             </div>
             <div class="appearance-fields">
@@ -447,6 +555,18 @@ function jumpBack() {
                 <div v-for="{ key, label } in appearance" :key="key" class="field">
                   <label :for="`character-${key}`">{{ label }}</label>
                   <input :id="`character-${key}`" v-model="choices[key]" type="text" autocomplete="off" />
+                </div>
+              </div>
+            </div>
+            <div class="profile-fields">
+              <div class="detail-grid">
+                <div class="field">
+                  <label for="character-region">Region <span class="section-note">Optional</span></label>
+                  <input id="character-region" v-model="choices.region" type="text" autocomplete="off" />
+                </div>
+                <div class="field field-wide">
+                  <label for="character-bio">Bio <span class="section-note">Optional</span></label>
+                  <textarea id="character-bio" v-model="choices.bio" rows="5"></textarea>
                 </div>
               </div>
             </div>
@@ -464,6 +584,23 @@ function jumpBack() {
               </select>
               <p v-if="issue('class')" id="class-error" class="section-note">{{ issue('class') }}</p>
             </div>
+            <p v-for="field in ['alignment', 'deity', 'divine-concept']" :key="field" class="section-note">
+              <template v-if="current.mechanicalIssues.some((entry) => entry.field === field)">
+                {{ issue(field) }} <a :href="editHref(field)">Edit {{ field.replace('-', ' ') }}</a>
+              </template>
+            </p>
+            <div v-if="current.characterClass" class="detail-grid">
+              <div v-for="index in favoredCount" :key="index" class="field">
+                <label :for="`character-favored-${index}`">Favored class{{ favoredCount > 1 ? ' ' + index : '' }}</label>
+                <select :id="`character-favored-${index}`" :value="choices.favoredClassIds[index - 1] ?? ''"
+                  @change="chooseFavored(index - 1, ($event.target as HTMLSelectElement).value)">
+                  <option value="">Choose a favored class</option>
+                  <option v-for="entry in catalog.classes" :key="entry.id" :value="entry.id"
+                    :disabled="choices.favoredClassIds.some((id, selected) => id === entry.id && selected !== index - 1)">{{ entry.name }}</option>
+                </select>
+              </div>
+              <p v-if="issue('favored-classes')" class="section-note">{{ issue('favored-classes') }}</p>
+            </div>
           </section>
 
           <SkillsEditor v-else-if="section === 'skills'" v-model="active.pendingRanks"
@@ -471,29 +608,18 @@ function jumpBack() {
           <ChoiceEditor v-if="sectionGroups.length" ref="choiceEditor" v-model:active-group="activeGroup"
             :groups="sectionGroups" :inspector-target="inspectorTarget" @select="selectChoice" />
         </div>
+        <div ref="inspectorTarget"></div>
       </div>
-      <aside id="character-actions" class="character-actions" tabindex="-1" aria-labelledby="character-actions-heading">
-        <h2 id="character-actions-heading">{{ section ? 'Step actions' : 'Character actions' }}</h2>
-        <nav v-if="view.mode === 'create'" class="step-actions" aria-label="Creation steps">
-          <a v-if="stepIndex > 0" class="action-text" :href="stepHref(characterSteps[stepIndex - 1])" data-journey="checkpoint">Previous</a>
-          <a v-if="stepIndex < characterSteps.length - 1" class="button step-next"
-            :class="section === 'skills' && pendingSkills ? 'button-secondary' : 'button-primary'"
-            :href="stepHref(characterSteps[stepIndex + 1])" data-journey="checkpoint">Next</a>
-          <a v-else class="button button-primary step-next" :href="dashboardHref" data-journey="finish">Finish creation</a>
-        </nav>
-        <a v-else-if="!section && resumeHref" :href="resumeHref" class="button button-primary resume-action" data-journey="checkpoint">Resume creation</a>
+      <aside v-if="!section" id="character-actions" class="character-actions" tabindex="-1" aria-labelledby="character-actions-heading">
+        <h2 id="character-actions-heading">Character actions</h2>
+        <a v-if="resumeHref && !committed" :href="resumeHref" class="button button-primary resume-action" data-journey="checkpoint">Resume creation</a>
+        <a v-else-if="!levelUpBlock" :href="levelUpHref" class="button button-primary resume-action">Level up</a>
+        <p v-else-if="current.totalLevel >= levelCap" class="section-note">Level 20 cap reached</p>
         <div v-if="pendingSkills" class="rank-actions">
           <p v-if="active.skillMessage" class="error" role="alert">{{ active.skillMessage }}</p>
-          <template v-if="section === 'skills'">
-            <div class="actions">
-              <button id="apply-ranks" class="button button-primary" type="button" :disabled="active.status === 'conflict'" @click="save({ ranksOnly: true })">Apply ranks</button>
-              <button id="cancel-ranks" class="button button-quiet" type="button" @click="cancelRanks">Cancel</button>
-            </div>
-          </template>
-          <a v-else :href="sectionHref('edit', 'skills', activeId)">Review pending skill ranks</a>
+          <a :href="sectionHref('edit', 'skills', activeId)">Review pending skill ranks</a>
         </div>
-        <CharacterActions v-if="!section" :result="current" :edit-href="editHref" />
-        <div ref="inspectorTarget"></div>
+        <CharacterActions :result="current" :edit-href="editHref" />
         <div class="save-controls">
           <div class="save-row">
             <button v-if="active.status === 'conflict'" type="button" class="button button-secondary" @click="showLocation({ reload: true })">Reload saved character</button>
@@ -501,11 +627,13 @@ function jumpBack() {
             <span class="save-status" :data-status="active.status" role="status">{{ saveLabel }}</span>
           </div>
           <p v-if="active.message" class="error" role="alert">{{ active.message }}</p>
-          <a class="delete-link" href="#delete-character" aria-haspopup="dialog" @click.prevent="openDelete">Delete this character</a>
+          <details class="delete-disclosure">
+            <summary>More actions</summary>
+            <a class="delete-link" href="#delete-character" aria-haspopup="dialog" @click.prevent="openDelete">Delete this character</a>
+          </details>
         </div>
         <nav class="character-links" aria-label="Character navigation">
-          <a v-if="section" class="action-text" :href="dashboardHref">Return to dashboard</a>
-          <a class="action-text" href="/">Saved characters</a>
+          <a class="action-text" href="/">Dashboard</a>
         </nav>
         <a class="action-jump return-to-content" href="#character-view-heading" @click.prevent="jumpBack">Back to character content</a>
       </aside>
