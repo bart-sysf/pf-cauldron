@@ -13,15 +13,15 @@ export interface CharacterRecord {
   choices: CharacterChoices;
 }
 export interface StoredCharacter { id: string; revision: number; record: CharacterRecord }
-export interface CharacterSummary { id: string; name: string; raceId: string; classId: string }
+export interface CharacterSummary { id: string; choices: CharacterChoices }
 export type LoadResult =
   | { status: 'restored'; record: CharacterRecord; revision: number }
   | { status: 'missing' }
   | { status: 'recovery'; reason: string }
   | { status: 'error'; message: string };
-export type SaveResult =
-  | { ok: true; record: CharacterRecord; revision: number }
-  | { ok: false; reason: 'conflict' | 'error'; message: string };
+type WriteFailure = { ok: false; reason: 'conflict' | 'error'; message: string };
+export type SaveResult = { ok: true; record: CharacterRecord; revision: number } | WriteFailure;
+type RemoveResult = { ok: true } | WriteFailure;
 export type ListResult =
   | { status: 'listed'; characters: CharacterSummary[]; recovery?: string }
   | { status: 'error'; message: string };
@@ -75,6 +75,7 @@ function isGeneration(value: unknown): boolean {
 }
 function isChoices(value: unknown): value is CharacterChoices {
   if (!isPreviousChoices(value) || !alignments.some((alignment) => alignment === value.alignment)
+    || (value.deityId !== undefined && typeof value.deityId !== 'string')
     || !['hair', 'height', 'age', 'eyes', 'weight'].every((key) => typeof value[key] === 'string')
     || (value.creationStep !== null && !characterSteps.includes(value.creationStep as typeof characterSteps[number]))
     || !isGeneration(value.generation)) return false;
@@ -286,8 +287,8 @@ export function createCharacterStorage(options: StorageOptions) {
       try {
         const entries = await transact<StoredCharacter[]>('readonly', (tx) => tx.objectStore('roster').getAll());
         const characters: CharacterSummary[] = entries.filter((entry) => typeof entry?.id === 'string' && compatible(entry, entry.id))
-          .map(({ id, record }) => ({ id, name: record.choices.name, raceId: record.choices.raceId, classId: record.choices.classId }))
-          .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+          .map(({ id, record }) => ({ id, choices: record.choices }))
+          .sort((a, b) => a.choices.name.localeCompare(b.choices.name) || a.id.localeCompare(b.id));
         let recovery: string | undefined;
         const raw = await transact<unknown>('readonly', (tx) => tx.objectStore('characters').get('current'), ['roster', 'characters']);
         if (raw !== undefined || entries.length !== characters.length) recovery = 'Some saved data needs recovery and has been preserved.';
@@ -306,6 +307,38 @@ export function createCharacterStorage(options: StorageOptions) {
         return { status: 'restored' as const, record: structuredClone(stored.record), revision: stored.revision };
       } catch (error) { return { status: 'error' as const, message: message(error) }; }
     },
+    remove: (id: string, expectedRevision: number | null) => enqueue<RemoveResult>(id, async () => {
+      let conflict = false;
+      let writeFailure: unknown;
+      try {
+        await transact<StoredCharacter | undefined>('readwrite', (tx) => {
+          const store = tx.objectStore('roster');
+          const get = store.get(id);
+          get.onsuccess = () => {
+            const existing = get.result as StoredCharacter | undefined;
+            if (existing === undefined) return;
+            if (!compatible(existing, id) || existing.revision !== expectedRevision) {
+              conflict = true;
+              tx.abort();
+              return;
+            }
+            try {
+              const remove = store.delete(id);
+              remove.onerror = () => { writeFailure = remove.error; };
+            } catch (error) {
+              writeFailure = error;
+              tx.abort();
+            }
+          };
+          return get;
+        });
+        return { ok: true };
+      } catch (error) {
+        return conflict
+          ? { ok: false, reason: 'conflict', message: 'This character changed in another tab. Reload it before deleting.' }
+          : { ok: false, reason: 'error', message: message(writeFailure ?? error) };
+      }
+    }),
     create: (id: string, choices: CharacterChoices) => snapshotSave(id, 0, choices, true),
     save: (id: string, expectedRevision: number, choices: CharacterChoices) => snapshotSave(id, expectedRevision, choices, false),
   };

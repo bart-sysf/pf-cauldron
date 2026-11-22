@@ -95,8 +95,8 @@ describe('versioned character roster', () => {
     const listed = await store.list();
     expect(listed.status).toBe('listed');
     if (listed.status === 'listed') expect(listed.characters).toEqual([
-      { id: 'other/id', name: 'Draft', raceId: '', classId: '' },
-      { id: 'same name/?', name: 'Draft', raceId: '', classId: '' },
+      { id: 'other/id', choices: draft() },
+      { id: 'same name/?', choices: draft() },
     ]);
     expect((await store.load('same name/?')).status).toBe('restored');
     expect((await store.load('unknown')).status).toEqual('missing');
@@ -111,6 +111,32 @@ describe('versioned character roster', () => {
     expect(winner).toMatchObject({ ok: true, revision: 2 });
     expect(stale).toMatchObject({ ok: false, reason: 'conflict' });
     expect(await store.load('hero')).toMatchObject({ status: 'restored', record: { choices: { name: 'Winner' } }, revision: 2 });
+  });
+
+  it('deletes only the current revision and leaves stale tabs unable to recreate it', async () => {
+    const { make } = setup();
+    const store = make();
+    const otherTab = make();
+    await store.create('hero', draft());
+    await store.create('other', draft());
+    await otherTab.save('hero', 1, { ...draft(), name: 'Newer edit' });
+    expect(await store.remove('hero', 1)).toMatchObject({ ok: false, reason: 'conflict' });
+    expect(await store.remove('hero', 2)).toEqual({ ok: true });
+    expect(await store.load('hero')).toEqual({ status: 'missing' });
+    expect(await otherTab.save('hero', 2, draft())).toMatchObject({ ok: false, reason: 'conflict' });
+    expect(await store.list()).toMatchObject({ characters: [{ id: 'other' }] });
+  });
+
+  it('accepts records saved before deity selection and saves a deity ID', async () => {
+    const { indexedDB, make } = setup();
+    const { deityId: _deity, ...choices } = draft();
+    await seed(indexedDB, { schemaVersion: 3, id: 'pre-deity', ...versions, choices });
+    const store = make();
+    const loaded = await store.load('pre-deity');
+    expect(loaded).toMatchObject({ status: 'restored', revision: 1 });
+    if (loaded.status !== 'restored') throw new Error('Expected character to be restored');
+    expect(await store.save('pre-deity', 1, { ...loaded.record.choices, deityId: 'erastil' }))
+      .toMatchObject({ ok: true, record: { choices: { deityId: 'erastil' } } });
   });
 
   it('keeps incompatible legacy bytes while listing healthy rows and recovery notice', async () => {

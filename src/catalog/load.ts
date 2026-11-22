@@ -57,7 +57,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   const manifests: Manifest[] = [];
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById'> = {
-    races: [], classes: [], skills: [], feats: [], languages: [],
+    races: [], classes: [], skills: [], feats: [], deities: [], languages: [],
     choiceGroups: [], choiceGrants: [], choiceOptions: [],
   };
   const entities = new Map<string, string>();
@@ -138,6 +138,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         case 'classes': catalog.classes.push(...document.entries); break;
         case 'skills': catalog.skills.push(...document.entries); break;
         case 'feats': catalog.feats.push(...document.entries); break;
+        case 'deities': catalog.deities.push(...document.entries); break;
         case 'languages': catalog.languages.push(...document.entries); break;
         case 'choice-groups': catalog.choiceGroups.push(...document.entries); break;
       }

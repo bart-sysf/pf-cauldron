@@ -17,6 +17,11 @@ describe('catalog', () => {
     expect(catalog.classes.map(x => x.id)).toEqual(['fighter', 'rogue']);
     expect(catalog.skills).toHaveLength(16);
     expect(catalog.feats).toHaveLength(4);
+    expect(catalog.deities.map(({ name }) => name)).toEqual([
+      'Abadar', 'Asmodeus', 'Calistria', 'Cayden Cailean', 'Desna', 'Erastil', 'Gorum', 'Gozreh',
+      'Iomedae', 'Irori', 'Lamashtu', 'Nethys', 'Norgorber', 'Pharasma', 'Rovagug', 'Sarenrae',
+      'Shelyn', 'Torag', 'Urgathoa', 'Zon-Kuthon',
+    ]);
     expect(coreCatalog).toEqual(catalog);
     expect(JSON.parse(JSON.stringify(catalog))).toEqual(catalog);
   });

@@ -1,4 +1,10 @@
 export type AbilityId = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
+export const alignmentNames = [
+  'Lawful Good', 'Neutral Good', 'Chaotic Good', 'Lawful Neutral', 'Neutral', 'Chaotic Neutral',
+  'Lawful Evil', 'Neutral Evil', 'Chaotic Evil',
+] as const;
+export type Alignment = typeof alignmentNames[number];
+
 export type StatId = 'hp' | 'initiative' | 'ac' | 'fort' | 'ref' | 'will';
 
 export type Effect =
@@ -64,6 +70,12 @@ export interface Feat extends Entity {
   effects: Extract<Effect, { kind: 'stat-modifier' }>[];
 }
 
+export interface Deity extends Entity {
+  description: string;
+  alignment: Alignment;
+  allowedAlignments: Alignment[];
+}
+
 export interface Manifest extends Entity {
   version: string;
   ruleset: 'pf1e';
@@ -120,5 +132,6 @@ export interface Catalog {
   classes: CharacterClass[];
   skills: Skill[];
   feats: Feat[];
+  deities: Deity[];
   languages: Entity[];
 }

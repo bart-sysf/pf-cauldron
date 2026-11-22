@@ -26,9 +26,9 @@ The browser saves your character roster in IndexedDB. Use the same browser, host
 
 ## Create and resume a character
 
-Open **Saved characters** at `/` to start a new character or reopen a sheet. New characters start with Character information, followed by Ability scores, Class and favored benefit, Skills, Languages, and Feats and other choices. Every step allows incomplete inputs and offers a return to the dashboard. Name, race and class are required for completion. Alignment and appearance details are optional and do not change statistics. Physical descriptions accept plain text and units.
+Open **Saved characters** at `/` to start a new character or reopen a sheet. New characters start with Character information, followed by Ability scores, Class and favored benefit, Skills, Languages, and Feats and other choices. Every step allows incomplete inputs and offers a return to the dashboard. Name, race and class are required for completion. Deity and appearance details are optional and do not change statistics. Selecting a Core Rulebook deity makes a compatible alignment required for completion. Physical descriptions accept plain text and units.
 
-The dashboard shows the whole character, derived unequipped statistics and remaining actions. Each editable heading opens its standalone editor, including sections that are still empty. Correction actions open the relevant control for a missing choice or retained conflict. Skills disclose their ranks and totals. Automatic grants and selected choices retain their granting owner and source. Changes to race, class or abilities keep invalid selections visible until cleared.
+The roster shows an open-action count for each character. The dashboard shows the whole character, derived unequipped statistics and remaining actions. Each editable heading opens its standalone editor, including sections that are still empty. Correction actions open the relevant control for a missing choice or retained conflict. Skills disclose their ranks and totals. Automatic grants and selected choices retain their granting owner and source. Changes to race, class or abilities keep invalid selections visible until cleared.
 
 **Resume creation** opens the saved wizard step or the earliest unresolved section after Finish. Standalone edits preserve the wizard checkpoint. Bookmark a sheet at `/dashboard/?character=<id>` or a step at `/create/abilities/?character=<id>` or `/edit/skills/?character=<id>`. These links support direct loads, reload, and browser history. Older hash bookmarks open the same step and ask you to choose a sheet when the roster contains several.
 
@@ -40,11 +40,15 @@ The dashboard shows the whole character, derived unequipped statistics and remai
 
 Method changes that replace entered values can be cancelled. Racial adjustments apply after base generation, including selectable adjustments on the ability page. The dashboard shows base, racial adjustment, final score and modifier separately.
 
-The roster upgrade automatically moves a compatible single-character save under its original ID. Early saves reopen with manual ability generation and optional identity details blank. Unsupported records stay intact and the roster shows a recovery notice. If an older tab blocks the upgrade, close old FeatForge tabs and retry. If two tabs change the same character, FeatForge preserves the first committed revision and offers the other tab a reload.
+The roster upgrade automatically moves a compatible single-character save under its original ID. Early saves reopen with manual ability generation and optional identity details blank. Unsupported records stay intact and the roster shows a recovery notice. If an older tab blocks the upgrade, close old FeatForge tabs and retry. If two tabs change the same character, FeatForge preserves the first committed revision and offers the other tab a reload. The character menu’s **Delete this character** link asks for confirmation before removing the sheet from this browser.
 
 ### Buy skill ranks
 
 In **Skills**, Buy or Refund stages rank changes and updates the preview totals and remaining allowance. Each level 1 skill holds up to one rank. A trained class skill receives +3 in addition to its rank and ability modifier. **Apply ranks** or **Save** commits the batch. **Cancel** clears the pending changes. The dashboard displays saved assignments and links to a pending batch. Leaving the page with an uncommitted batch can prompt you to stay.
+
+## Rules sources
+
+Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.
 
 ## Package and release
 

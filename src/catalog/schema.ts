@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { alignmentNames } from './types';
 
 const id = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
 const ability = z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha']);
@@ -92,6 +93,14 @@ const feat = z.strictObject({
   prerequisites: z.array(prerequisite),
   effects: z.array(statModifier),
 });
+const alignment = z.enum(alignmentNames);
+const deity = z.strictObject({
+  ...entity,
+  description: z.string().trim().min(1),
+  alignment,
+  allowedAlignments: z.array(alignment).min(1)
+    .refine((entries) => new Set(entries).size === entries.length, 'Alignments must be unique.'),
+});
 const language = z.strictObject(entity);
 const manifest = z.strictObject({
   kind: z.literal('manifest'),
@@ -112,5 +121,6 @@ export const documentSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('classes'), entries: z.array(characterClass) }),
   z.strictObject({ kind: z.literal('skills'), entries: z.array(skill) }),
   z.strictObject({ kind: z.literal('feats'), entries: z.array(feat) }),
+  z.strictObject({ kind: z.literal('deities'), entries: z.array(deity) }),
   z.strictObject({ kind: z.literal('languages'), entries: z.array(language) }),
 ]);
