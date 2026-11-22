@@ -135,8 +135,8 @@ describe('versioned character roster', () => {
     const loaded = await store.load('pre-deity');
     expect(loaded).toMatchObject({ status: 'restored', revision: 1 });
     if (loaded.status !== 'restored') throw new Error('Expected character to be restored');
-    expect(await store.save('pre-deity', 1, { ...loaded.record.choices, deityId: 'luma-of-the-hearth' }))
-      .toMatchObject({ ok: true, record: { choices: { deityId: 'luma-of-the-hearth' } } });
+    expect(await store.save('pre-deity', 1, { ...loaded.record.choices, deityId: 'erastil' }))
+      .toMatchObject({ ok: true, record: { choices: { deityId: 'erastil' } } });
   });
 
   it('keeps incompatible legacy bytes while listing healthy rows and recovery notice', async () => {

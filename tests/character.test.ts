@@ -69,10 +69,10 @@ describe('automatic feat slots', () => {
 
 describe('deity alignment', () => {
   it('keeps an incompatible saved alignment visible and explains the restriction', () => {
-    const choices = { ...completeFighter(), deityId: 'luma-of-the-hearth', alignment: 'Chaotic Good' };
+    const choices = { ...completeFighter(), deityId: 'erastil', alignment: 'Chaotic Good' };
     const result = evaluateCharacter(coreCatalog, choices);
-    expect(result.deity?.name).toBe('Luma of the Hearth');
-    expect(result.issues).toEqual([{ field: 'alignment', message: expect.stringContaining('Luma of the Hearth') }]);
+    expect(result.deity?.name).toBe('Erastil');
+    expect(result.issues).toEqual([{ field: 'alignment', message: expect.stringContaining('Erastil') }]);
     expect(result.alignmentOptions.find(({ alignment }) => alignment === 'Chaotic Good')?.reason).toBeTruthy();
     expect(result.alignmentOptions.find(({ alignment }) => alignment === 'Neutral Good')?.reason).toBeUndefined();
     expect(choices.alignment).toBe('Chaotic Good');
@@ -82,7 +82,7 @@ describe('deity alignment', () => {
   it('requires an eligible alignment only when a deity is selected', () => {
     const choices = completeFighter();
     expect(evaluateCharacter(coreCatalog, choices).complete).toBe(true);
-    expect(evaluateCharacter(coreCatalog, { ...choices, deityId: 'luma-of-the-hearth' }).issues)
+    expect(evaluateCharacter(coreCatalog, { ...choices, deityId: 'erastil' }).issues)
       .toEqual([{ field: 'alignment', message: expect.any(String) }]);
     expect(evaluateCharacter(coreCatalog, { ...choices, deityId: 'unknown-deity' }).issues)
       .toEqual([{ field: 'deity', message: expect.any(String) }]);

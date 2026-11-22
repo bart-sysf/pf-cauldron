@@ -3,10 +3,13 @@
 The game mechanics in this directory, including the concise original mechanical
 summaries in `races.yaml` and `classes.yaml`, are Open Game Content under the
 Open Game License version 1.0a. See [the included license](OGL-1.0a.txt), including
-its Section 15 copyright notices. The application code and visual design are not
-designated as Open Game Content by this notice. No artwork, setting lore, logos,
-or other Paizo Product Identity is included in this catalog. Source names below
-are attribution, not an endorsement or a compatibility license.
+its Section 15 copyright notices.
+
+Paizo deity names and descriptive references in `deities.yaml` are used under
+[Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The
+application code, visual design and these deity references are outside the Open
+Game Content designation. See the Community Use notice on the site’s Rules
+sources and license page.
 
 Mechanics were transcribed into a small level 1 subset on 2026-11-21 from the
 legacy official Reference Document, hosted by Archives of Nethys:
@@ -48,7 +51,11 @@ generation. Ability modifiers use floor((final score − 10) / 2). Exact-budget
 completion, saved assignments and cancellation are application behavior.
 
 Alignment combines lawful/neutral/chaotic with good/neutral/evil, using “Neutral”
-for the center. The optional deity entries are original examples. FeatForge
-requires a follower of a selected deity to choose one of that deity’s listed
-alignments. The starter entries use the Core one-step guideline on either axis.
+for the center. The catalog includes the twenty deities from the Pathfinder RPG
+Core Rulebook’s Deities of Golarion table. Names, deity alignments and portfolios
+were cross-checked against Archives of Nethys:
+https://aonprd.com/DeitiesByGroup.aspx
+
+For this builder, selecting a deity requires a character alignment within one
+step of the deity’s alignment on either axis, following the Core cleric rule.
 Deity, alignment and appearance have no effects on derived statistics.

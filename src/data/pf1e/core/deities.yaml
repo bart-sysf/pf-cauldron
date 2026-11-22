@@ -1,27 +1,103 @@
+# Paizo deity references are used under the Community Use Policy. See PROVENANCE.md.
 kind: deities
 entries:
-  - id: luma-of-the-hearth
-    name: Luma of the Hearth
-    description: Patron of safe homes, hospitality and keeping one's word.
-    alignment: Lawful Good
-    allowedAlignments: [Lawful Good, Neutral Good, Lawful Neutral]
-  - id: keeper-of-green-roots
-    name: Keeper of Green Roots
-    description: Guardian of wild places and the cycles of growth and decay.
-    alignment: Neutral
-    allowedAlignments: [Neutral Good, Lawful Neutral, Neutral, Chaotic Neutral, Neutral Evil]
-  - id: the-waywind
-    name: The Waywind
-    description: Patron of travelers, unlikely discoveries and freely chosen paths.
-    alignment: Chaotic Good
-    allowedAlignments: [Neutral Good, Chaotic Good, Chaotic Neutral]
-  - id: the-iron-witness
-    name: The Iron Witness
-    description: Patron of binding contracts, strict hierarchies and ambition.
+  - id: abadar
+    name: Abadar
+    description: Patron of civilization, trade and the rule of law.
+    alignment: Lawful Neutral
+    allowedAlignments: [Lawful Good, Lawful Neutral, Neutral, Lawful Evil]
+  - id: asmodeus
+    name: Asmodeus
+    description: Patron of infernal bargains, pride and tyrannical rule.
     alignment: Lawful Evil
     allowedAlignments: [Lawful Neutral, Lawful Evil, Neutral Evil]
-  - id: the-ash-crown
-    name: The Ash Crown
-    description: Patron of ruin, vengeance and the downfall of rulers.
+  - id: calistria
+    name: Calistria
+    description: Goddess of desire, deception and retribution.
+    alignment: Chaotic Neutral
+    allowedAlignments: [Chaotic Good, Neutral, Chaotic Neutral, Chaotic Evil]
+  - id: cayden-cailean
+    name: Cayden Cailean
+    description: Patron of freedom, courage and good drink.
+    alignment: Chaotic Good
+    allowedAlignments: [Neutral Good, Chaotic Good, Chaotic Neutral]
+  - id: desna
+    name: Desna
+    description: Goddess of dreams, good fortune and journeys under the stars.
+    alignment: Chaotic Good
+    allowedAlignments: [Neutral Good, Chaotic Good, Chaotic Neutral]
+  - id: erastil
+    name: Erastil
+    description: Guardian of families and rural communities, revered by farmers and hunters.
+    alignment: Lawful Good
+    allowedAlignments: [Lawful Good, Neutral Good, Lawful Neutral]
+  - id: gorum
+    name: Gorum
+    description: God of battle, martial strength and weapons.
+    alignment: Chaotic Neutral
+    allowedAlignments: [Chaotic Good, Neutral, Chaotic Neutral, Chaotic Evil]
+  - id: gozreh
+    name: Gozreh
+    description: Deity of the natural world, especially the sea and weather.
+    alignment: Neutral
+    allowedAlignments: [Neutral Good, Lawful Neutral, Neutral, Chaotic Neutral, Neutral Evil]
+  - id: iomedae
+    name: Iomedae
+    description: Goddess of just rule, honor and courage in battle.
+    alignment: Lawful Good
+    allowedAlignments: [Lawful Good, Neutral Good, Lawful Neutral]
+  - id: irori
+    name: Irori
+    description: Patron of learning and self-perfection through discipline.
+    alignment: Lawful Neutral
+    allowedAlignments: [Lawful Good, Lawful Neutral, Neutral, Lawful Evil]
+  - id: lamashtu
+    name: Lamashtu
+    description: Goddess of monsters, nightmares and madness.
     alignment: Chaotic Evil
     allowedAlignments: [Chaotic Neutral, Neutral Evil, Chaotic Evil]
+  - id: nethys
+    name: Nethys
+    description: God of magic in its protective and destructive forms.
+    alignment: Neutral
+    allowedAlignments: [Neutral Good, Lawful Neutral, Neutral, Chaotic Neutral, Neutral Evil]
+  - id: norgorber
+    name: Norgorber
+    description: Patron of secrets, poison, murder and greed.
+    alignment: Neutral Evil
+    allowedAlignments: [Neutral, Lawful Evil, Neutral Evil, Chaotic Evil]
+  - id: pharasma
+    name: Pharasma
+    description: Goddess of birth and death who watches over fate and prophecy.
+    alignment: Neutral
+    allowedAlignments: [Neutral Good, Lawful Neutral, Neutral, Chaotic Neutral, Neutral Evil]
+  - id: rovagug
+    name: Rovagug
+    description: God of ruin whose wrath brings calamity.
+    alignment: Chaotic Evil
+    allowedAlignments: [Chaotic Neutral, Neutral Evil, Chaotic Evil]
+  - id: sarenrae
+    name: Sarenrae
+    description: Sun goddess who champions healing, honesty and redemption.
+    alignment: Neutral Good
+    allowedAlignments: [Lawful Good, Neutral Good, Chaotic Good, Neutral]
+  - id: shelyn
+    name: Shelyn
+    description: Patron of artists and musicians, and goddess of beauty and love.
+    alignment: Neutral Good
+    allowedAlignments: [Lawful Good, Neutral Good, Chaotic Good, Neutral]
+  - id: torag
+    name: Torag
+    description: God of smithing, defense and careful strategy.
+    alignment: Lawful Good
+    allowedAlignments: [Lawful Good, Neutral Good, Lawful Neutral]
+  - id: urgathoa
+    name: Urgathoa
+    description: Goddess of unrestrained appetite, disease and undeath.
+    alignment: Neutral Evil
+    allowedAlignments: [Neutral, Lawful Evil, Neutral Evil, Chaotic Evil]
+  - id: zon-kuthon
+    name: Zon-Kuthon
+    description: God of darkness, pain, envy and loss.
+    alignment: Lawful Evil
+    allowedAlignments: [Lawful Neutral, Lawful Evil, Neutral Evil]
