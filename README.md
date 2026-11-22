@@ -17,7 +17,7 @@ Open [the development site](http://localhost:4321). Use `pnpm exec astro dev sta
 pnpm test
 pnpm run check
 pnpm run build
-pnpm run preview
+pnpm run preview --background
 ```
 
 Open [the built preview](http://localhost:4321) after stopping the development server. Use `pnpm exec astro preview stop` to stop the preview. FeatForge runs as a static site and requires no remote API.

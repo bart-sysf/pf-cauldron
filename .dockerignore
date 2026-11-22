@@ -1,0 +1,5 @@
+*
+!dist/
+!dist/**
+!.docker/
+!.docker/default.conf
