@@ -1,0 +1,267 @@
+name: Build and release
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Verify action lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh extension install github/gh-actions-lock
+          gh actions-lock --verify
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - name: Install Aikido Safe Chain
+        run: |
+          curl -fsSL https://github.com/AikidoSec/safe-chain/releases/download/1.5.27/install-safe-chain.sh -o /tmp/install-safe-chain.sh
+          echo "600ebddcb3aaf1fd53653a8d7985df44528722c0f5ee7eb9fff86f26a1a4e5a8  /tmp/install-safe-chain.sh" | sha256sum -c -
+          sh /tmp/install-safe-chain.sh --ci
+          rm /tmp/install-safe-chain.sh
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          run_install: false
+          cache: false
+      - name: Verify Safe Chain protects pnpm
+        run: |
+          export PATH="$HOME/.safe-chain/shims:$HOME/.safe-chain/bin:$PATH"
+          cd /tmp
+          pnpm safe-chain-verify
+          cd "$GITHUB_WORKSPACE"
+          pnpm_path="$(command -v pnpm)"
+          test "$pnpm_path" = "$HOME/.safe-chain/shims/pnpm" || { echo "pnpm is not routed through Safe Chain: $pnpm_path" >&2; exit 1; }
+          pnpm --version
+          pnpm install --frozen-lockfile
+      - run: pnpm test
+      - name: Verify release gate fixtures
+        run: node --test scripts/release/gate.fixtures.mjs
+      - run: pnpm run check
+      - run: pnpm run build
+      - uses: docker/setup-buildx-action@v4.4.1
+      - name: Build production image
+        run: docker buildx build --load --target production -t pf-featforge:verified .
+      - name: Smoke production image
+        run: |
+          docker run --rm -d --read-only --tmpfs /tmp -p 127.0.0.1:4387:8080 --name featforge-smoke pf-featforge:verified
+          trap 'docker rm -f featforge-smoke >/dev/null 2>&1 || true' EXIT
+          for attempt in {1..30}; do curl -fsS http://127.0.0.1:4387/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4387/ >/dev/null
+          curl -fsS http://127.0.0.1:4387/sources/ >/dev/null
+          curl -fsS http://127.0.0.1:4387/dashboard/ >/dev/null
+          for section in information abilities class skills languages feats; do
+            for mode in create edit; do curl -fsS "http://127.0.0.1:4387/$mode/$section/" >/dev/null; done
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4387/missing/)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4387/50x.html)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4387/_astro/missing.js)" = 404
+          asset=$(find dist/_astro -type f \( -name '*.css' -o -name '*.js' \) -print -quit)
+          test -n "$asset"
+          asset_path="/${asset#dist/}"
+          headers=$(curl -fsSI "http://127.0.0.1:4387$asset_path")
+          grep -Eqi '^Content-Type: (text/css|application/javascript)' <<<"$headers"
+          grep -Eqi '^Cache-Control: public, immutable' <<<"$headers"
+      - name: Save verified image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker save pf-featforge:verified -o /tmp/pf-featforge-image.tar
+      - uses: actions/upload-artifact@v6.0.0
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: verified-image
+          path: /tmp/pf-featforge-image.tar
+          if-no-files-found: error
+
+  authorize:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Verify merged PR and release retry eligibility
+        env:
+          REPOSITORY: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_REF: ${{ github.ref }}
+          EVENT_SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          prs=$(gh api "repos/$REPOSITORY/commits/$EVENT_SHA/pulls")
+          current_main=$(git ls-remote origin refs/heads/main | cut -f1)
+          git fetch --tags origin
+          prior_release=$(node scripts/release/prior-release.mjs "$EVENT_SHA")
+          export PRS_JSON="$prs" CURRENT_MAIN="$current_main" PRIOR_RELEASE_JSON="$prior_release"
+          node --input-type=module -e 'import {authorizeRelease} from "./scripts/release/gate.mjs"; const ok=authorizeRelease({event:process.env.EVENT_NAME,ref:process.env.EVENT_REF,repository:process.env.REPOSITORY,expectedRepository:"bart-sysf/pf-featforge",commit:process.env.EVENT_SHA,pullRequests:JSON.parse(process.env.PRS_JSON),currentMain:process.env.CURRENT_MAIN,existingRelease:process.env.PRIOR_RELEASE_JSON!=="null"}); if (!ok) { console.error("Release denied: event/PR association failed, or this is a stale SHA with no corresponding release."); process.exit(1); }'
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [verify, authorize]
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      packages: write
+    concurrency:
+      group: featforge-release-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v7.0.0
+        with:
+          name: verified-image
+          path: /tmp
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - name: Find release already created for this approved SHA
+        id: prior
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPROVED_SHA: ${{ github.sha }}
+        run: |
+          git fetch --tags origin
+          prior_release=$(node scripts/release/prior-release.mjs "$APPROVED_SHA")
+          echo "prior_release=$prior_release" >> "$GITHUB_OUTPUT"
+          prior_version=$(node -e 'const p=JSON.parse(process.argv[1]); if (p) process.stdout.write(p.version)' "$prior_release")
+          echo "version=$prior_version" >> "$GITHUB_OUTPUT"
+      - name: Require current main before new semantic release
+        if: steps.prior.outputs.version == ''
+        run: |
+          remote=$(git ls-remote origin refs/heads/main | cut -f1)
+          test "$remote" = "$GITHUB_SHA" || { echo "Refusing stale release: main is $remote, verified image is $GITHUB_SHA" >&2; exit 1; }
+      - name: Run semantic release
+        id: semantic
+        uses: cycjimmy/semantic-release-action@v8.1.4
+        if: steps.prior.outputs.version == ''
+        with:
+          semantic_version: 25.0.2
+          extra_plugins: |
+            @semantic-release/changelog@6.0.3
+            @semantic-release/commit-analyzer@13.0.1
+            @semantic-release/exec@7.1.0
+            @semantic-release/git@10.0.1
+            @semantic-release/github@12.0.2
+            @semantic-release/release-notes-generator@14.1.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Resolve release or authorized missing-image retry
+        id: version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASED: ${{ steps.semantic.outputs.new_release_published }}
+          RELEASE_VERSION: ${{ steps.semantic.outputs.new_release_version }}
+          PRIOR_RELEASE_JSON: ${{ steps.prior.outputs.prior_release }}
+        run: |
+          resolved=$(node --input-type=module -e 'import {releaseVersion} from "./scripts/release/gate.mjs"; const p=JSON.parse(process.env.PRIOR_RELEASE_JSON||"null"); const r=releaseVersion({published:process.env.RELEASED==="true",version:process.env.RELEASE_VERSION,existingTag:p}); if(r) process.stdout.write(r.version)')
+          if [[ -n "$resolved" ]]; then echo "version=$resolved" >> "$GITHUB_OUTPUT"; else echo 'No release belongs to this approved main SHA; skipping image publication.'; fi
+      - name: Load verified image
+        if: steps.version.outputs.version != ''
+        run: docker load -i /tmp/pf-featforge-image.tar
+      - uses: docker/login-action@v4.8.0
+        if: steps.version.outputs.version != ''
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish image only when version is missing
+        if: steps.version.outputs.version != ''
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          image="ghcr.io/bart-sysf/pf-featforge:$VERSION"
+          manifest_output=$(docker manifest inspect "$image" 2>&1) && manifest_found=true || manifest_found=false
+          action=$(MANIFEST_FOUND="$manifest_found" MANIFEST_OUTPUT="$manifest_output" node --input-type=module -e '
+            import {imageTagAction} from "./scripts/release/gate.mjs";
+            console.log(imageTagAction({found:process.env.MANIFEST_FOUND==="true",output:process.env.MANIFEST_OUTPUT}));')
+          if [[ "$action" == publish ]]; then
+            docker tag pf-featforge:verified "$image"
+            docker push "$image"
+          else
+            echo "$image already exists; preserving immutable tag."
+          fi
+
+  scan:
+    if: needs.release.outputs.version != ''
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      packages: read
+      issues: write
+    steps:
+      - name: Login to GHCR
+        uses: docker/login-action@v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Scan released image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ghcr.io/bart-sysf/pf-featforge:${{ needs.release.outputs.version }}
+          format: json
+          output: trivy-results.json
+          exit-code: '0'
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+      - name: Record scan summary
+        uses: actions/github-script@v9.0.0
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('trivy-results.json', 'utf8'));
+            const vulns = (report.Results || []).flatMap(r => r.Vulnerabilities || []);
+            await core.summary.addHeading('Trivy scan: pf-featforge', 3)
+              .addRaw(`Image: ghcr.io/bart-sysf/pf-featforge:${process.env.VERSION}`).addBreak()
+              .addRaw(`HIGH: ${vulns.filter(v => v.Severity === 'HIGH').length}; CRITICAL: ${vulns.filter(v => v.Severity === 'CRITICAL').length}`).write();
+      - name: Create or update Trivy findings issue
+        uses: actions/github-script@v9.0.0
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('trivy-results.json', 'utf8'));
+            const vulns = (report.Results || []).flatMap(r => r.Vulnerabilities || []);
+            if (!vulns.length) { core.info('No Trivy findings detected.'); return; }
+            const label = 'trivy-findings';
+            try { await github.rest.issues.getLabel({ ...context.repo, name: label }); }
+            catch { await github.rest.issues.createLabel({ ...context.repo, name: label, color: 'd73a4a', description: 'Automated Trivy vulnerability findings' }); }
+            const title = 'security: trivy findings for pf-featforge';
+            const body = `Trivy found ${vulns.length} HIGH/CRITICAL vulnerabilities in ghcr.io/bart-sysf/pf-featforge:${process.env.VERSION}.\n\nWorkflow: ${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+            const { data } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: label, per_page: 100 });
+            const existing = data.find(issue => issue.title === title);
+            if (existing) await github.rest.issues.update({ ...context.repo, issue_number: existing.number, body });
+            else await github.rest.issues.create({ ...context.repo, title, body, labels: [label], assignees: ['bart-sysf'] });

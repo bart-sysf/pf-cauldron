@@ -3,7 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue';
 import type { EvaluatedChoiceGroup } from '../engine/character';
 import { featChoices, type EvaluatedChoiceSlot } from '../engine/choices';
 
-const props = defineProps<{ groups: EvaluatedChoiceGroup[]; activeGroup: string }>();
+const props = defineProps<{ groups: EvaluatedChoiceGroup[]; activeGroup: string; inspectorTarget?: HTMLElement }>();
 const emit = defineEmits<{
   'update:activeGroup': [id: string];
   select: [command: { slotId: string; optionId: string } | { slotId: string; index: number }];
@@ -65,12 +65,11 @@ const inspectedSlot = computed(() => isFeats.value
   : slot.value);
 const inspectedFeatTarget = computed(() => featOptions.value.find((option) => option.id === inspectedId.value)?.target);
 const inspected = computed(() => (inspectedSlot.value?.options ?? options.value).find((entry) => entry.id === inspectedId.value));
-const inspectedPick = computed(() => listLayout.value
-  ? inspectedSlot.value?.selected.find(({ id }) => id === inspectedId.value)
-  : undefined);
+const inspectedPick = computed(() => inspectedSlot.value?.selected.find(({ id }) => id === inspectedId.value));
 const slotReason = computed(() => isFeats.value ? undefined : slot.value?.reason);
 const searchInput = ref<HTMLInputElement>();
 const inspectionHeading = ref<HTMLElement>();
+const inspectionOrigin = ref<HTMLElement>();
 const selectedHeading = ref<HTMLElement>();
 const results = ref<HTMLElement>();
 watch(() => group.value?.id, () => {
@@ -81,7 +80,12 @@ watch(() => group.value?.id, () => {
   inspectedId.value = '';
   inspectedSlotId.value = '';
 }, { immediate: true });
-watch([search, showAll, targetId], () => { limit.value = 20; });
+watch([search, showAll, targetId], () => {
+  limit.value = 20;
+  inspectedId.value = '';
+  inspectedSlotId.value = '';
+  inspectionOrigin.value = undefined;
+});
 watch(() => slot.value?.id, () => { inspectedId.value = ''; });
 
 async function inspect(id: string, event: MouseEvent) {
@@ -89,6 +93,7 @@ async function inspect(id: string, event: MouseEvent) {
     inspectedId.value = '';
     return;
   }
+  if (event.currentTarget instanceof HTMLElement) inspectionOrigin.value = event.currentTarget;
   inspectedSlotId.value = '';
   inspectedId.value = id;
   if (listLayout.value && event.detail > 0 && !('pointerType' in event && event.pointerType === 'touch')) return;
@@ -96,13 +101,20 @@ async function inspect(id: string, event: MouseEvent) {
   inspectionHeading.value?.focus();
 }
 
-async function inspectSelected(slotId: string, id: string) {
+async function inspectSelected(slotId: string, id: string, event: MouseEvent) {
+  const origin = event.currentTarget;
   if (isFeats.value) inspectedSlotId.value = slotId;
   else targetId.value = slotId;
   await nextTick();
+  if (origin instanceof HTMLElement) inspectionOrigin.value = origin;
   inspectedId.value = id;
   await nextTick();
   inspectionHeading.value?.focus();
+}
+
+function returnToChoice() {
+  if (inspectionOrigin.value?.isConnected) inspectionOrigin.value.focus();
+  else searchInput.value?.focus();
 }
 
 function selectOption(id: string) {
@@ -227,28 +239,34 @@ defineExpose({ focusField });
           </div>
         </div>
         <div class="choice-side">
-          <section v-if="inspected" id="choice-inspection" class="choice-inspection" aria-labelledby="inspected-choice-heading">
-            <h4 id="inspected-choice-heading" ref="inspectionHeading" tabindex="-1">{{ inspected.name }}</h4>
-            <p class="section-note"><span v-if="(inspectedSlot ?? inspectedFeatTarget)?.owner">Granted by {{ (inspectedSlot ?? inspectedFeatTarget)?.owner }} · </span>Source: {{ inspected.source }}</p>
-            <p v-for="detail in inspected.detail" :key="detail">{{ detail }}</p>
-            <p v-if="inspectedPick?.effective" class="section-note">Selected in {{ inspectedSlot?.name }}.</p>
-            <p v-else-if="inspectedFeatTarget && !inspectedPick" class="section-note">Uses {{ inspectedFeatTarget.name }}.</p>
-            <p v-else-if="inspected.reason" id="inspected-choice-reason" class="error">{{ inspectedPick?.reason ?? inspected.reason }}</p>
-            <button v-if="!inspectedPick" type="button" class="button button-primary" :disabled="!!inspected.reason || inspected.automatic"
-              :aria-describedby="inspected.reason ? 'inspected-choice-reason' : undefined"
-              @click="selectOption(inspected.id)">{{ !isFeats && slot?.replaceable && slot.used ? 'Replace with ' : 'Select ' }}{{ inspected.name }}</button>
-          </section>
-          <section v-else-if="listLayout" class="choice-inspection" aria-label="Option details">
-            <h4>Option details</h4>
-            <p class="section-note">Open a row to view its requirements and effects.</p>
-          </section>
+          <Teleport v-if="inspectorTarget" :to="inspectorTarget">
+            <section v-if="inspected" id="choice-inspection" class="choice-inspection" aria-labelledby="inspected-choice-heading">
+              <h3 id="inspected-choice-heading" ref="inspectionHeading" tabindex="-1">{{ inspected.name }}</h3>
+              <p class="section-note"><span v-if="(inspectedSlot ?? inspectedFeatTarget)?.owner">Granted by {{ (inspectedSlot ?? inspectedFeatTarget)?.owner }} · </span>Source: {{ inspected.source }}</p>
+              <p v-for="detail in inspected.detail" :key="detail">{{ detail }}</p>
+              <p v-if="inspectedPick?.effective" class="section-note">Selected in {{ inspectedSlot?.name }}.</p>
+              <p v-else-if="inspectedPick?.reason || inspected.reason" id="inspected-choice-reason" class="error">{{ inspectedPick?.reason ?? inspected.reason }}</p>
+              <p v-else-if="inspectedFeatTarget" class="section-note">Uses {{ inspectedFeatTarget.name }}.</p>
+              <p v-else class="section-note">{{ inspected.automatic ? 'Granted automatically' : 'Eligible' }}</p>
+              <button v-if="inspectedPick && inspectedSlot" type="button" class="button button-secondary"
+                @click="emit('select', { slotId: inspectedSlot.id, index: inspectedPick.index })">Clear {{ inspected.name }}</button>
+              <button v-else-if="!inspected.automatic" type="button" class="button button-primary" :disabled="!!inspected.reason"
+                :aria-describedby="inspected.reason ? 'inspected-choice-reason' : undefined"
+                @click="selectOption(inspected.id)">{{ !isFeats && slot?.replaceable && slot.used ? 'Replace with ' : 'Select ' }}{{ inspected.name }}</button>
+              <button type="button" class="button button-quiet" @click="returnToChoice">Back to choice</button>
+            </section>
+            <section v-else class="choice-inspection" aria-label="Choice details">
+              <h3>Choice details</h3>
+              <p class="section-note">Open a choice to see its requirements and effects.</p>
+            </section>
+          </Teleport>
           <section v-if="selected.length || listLayout" class="choice-selected" aria-labelledby="selected-choices-heading">
             <h4 id="selected-choices-heading" ref="selectedHeading" tabindex="-1">{{ isFeats ? 'Selected feats' : listLayout ? 'Selected choices' : 'Selected choices and conflicts' }}</h4>
             <p v-if="!selected.length" class="section-note">{{ isFeats ? 'No feats selected.' : 'No choices selected.' }}</p>
             <div v-for="pick in selected" :key="`${pick.slotId}:${pick.index}`" class="selected-choice" :data-effective="pick.effective">
               <div>
-                <button v-if="listLayout && pick.inspectable" type="button" class="issue-link selected-choice-name"
-                  @click="inspectSelected(pick.slotId, pick.id)">{{ pick.name }}</button>
+                <button v-if="pick.inspectable" type="button" class="issue-link selected-choice-name"
+                  @click="inspectSelected(pick.slotId, pick.id, $event)">{{ pick.name }}</button>
                 <strong v-else>{{ pick.name }}</strong><span v-if="!listLayout || !pick.effective"
                   :class="pick.effective ? 'section-note' : 'error'"> · {{ pick.effective ? 'Selected' : 'Inactive conflict' }}</span>
                 <p class="section-note">{{ pick.slotName }}<span v-if="pick.source && !listLayout"> · Source: {{ pick.source }}</span></p>

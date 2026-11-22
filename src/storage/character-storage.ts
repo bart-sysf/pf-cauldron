@@ -3,6 +3,7 @@ import { abilities, alignments, characterSteps, type CharacterChoices } from '..
 import type { AbilityId } from '../catalog/types.ts';
 
 const SCHEMA_VERSION = 3;
+const DATABASE_VERSION = 2;
 
 export interface CharacterRecord {
   schemaVersion: 3;
@@ -11,12 +12,19 @@ export interface CharacterRecord {
   sourceVersions: Record<string, string>;
   choices: CharacterChoices;
 }
+export interface StoredCharacter { id: string; revision: number; record: CharacterRecord }
+export interface CharacterSummary { id: string; name: string; raceId: string; classId: string }
 export type LoadResult =
-  | { status: 'empty' }
-  | { status: 'restored'; record: CharacterRecord }
+  | { status: 'restored'; record: CharacterRecord; revision: number }
+  | { status: 'missing' }
   | { status: 'recovery'; reason: string }
   | { status: 'error'; message: string };
-export type SaveResult = { ok: true; record: CharacterRecord } | { ok: false; message: string };
+export type SaveResult =
+  | { ok: true; record: CharacterRecord; revision: number }
+  | { ok: false; reason: 'conflict' | 'error'; message: string };
+export type ListResult =
+  | { status: 'listed'; characters: CharacterSummary[]; recovery?: string }
+  | { status: 'error'; message: string };
 export interface StorageOptions {
   rulesetVersion: string;
   sourceVersions: Record<string, string>;
@@ -35,7 +43,7 @@ function isBaseChoices(value: unknown): value is Record<string, unknown> {
     && typeof value.name === 'string' && typeof value.raceId === 'string' && typeof value.classId === 'string'
     && abilities.every((id) => object(value.baseScores)
       && (value.baseScores[id] === null || Number.isFinite(value.baseScores[id])))
-    && Object.values(value.skillRanks).every((rank) => Number.isSafeInteger(rank) && (rank as number) >= 0);
+    && Object.values(value.skillRanks).every(Number.isFinite);
 }
 function stringList(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((entry) => typeof entry === 'string');
@@ -143,132 +151,162 @@ function message(error: unknown): string {
   return error instanceof Error ? error.message : 'Browser storage is unavailable.';
 }
 
-/** One local character. Inputs remain editable even when rules validation reports incomplete choices. */
+/** Browser-local characters with revision checks for edits from multiple tabs. */
 export function createCharacterStorage(options: StorageOptions) {
   const sourceVersions = { ...options.sourceVersions };
-  let queue: Promise<unknown> = Promise.resolve();
-  let state: LoadResult | undefined;
-  let observed: RecordIdentity | undefined;
-
-  function enqueue<T>(operation: () => Promise<T>): Promise<T> {
-    const result = queue.then(operation);
-    queue = result.catch(() => undefined);
+  const queues = new Map<string, Promise<unknown>>();
+  function enqueue<T>(id: string, operation: () => Promise<T>): Promise<T> {
+    const previous = queues.get(id) ?? Promise.resolve();
+    const result = previous.then(operation);
+    const settled = result.then(() => undefined, () => undefined);
+    queues.set(id, settled);
+    void settled.then(() => { if (queues.get(id) === settled) queues.delete(id); });
     return result;
   }
   async function open(): Promise<IDBDatabase> {
     const factory = options.indexedDB ?? globalThis.indexedDB;
     if (!factory) throw new Error('Browser storage is unavailable. Your current form is not saved.');
     return new Promise((resolve, reject) => {
-      const request = factory.open(options.databaseName ?? 'featforge', 1);
+      const request = factory.open(options.databaseName ?? 'featforge', DATABASE_VERSION);
+      let settled = false;
       request.onupgradeneeded = () => {
-        if (!request.result.objectStoreNames.contains('characters')) request.result.createObjectStore('characters');
-      };
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error ?? new Error('Unable to open browser storage.'));
-      request.onblocked = () => reject(new Error('Browser storage is blocked by another open tab.'));
-    });
-  }
-  async function read(): Promise<LoadResult> {
-    let db: IDBDatabase | undefined;
-    try {
-      db = await open();
-      const value = await new Promise<unknown>((resolve, reject) => {
-        const tx = db!.transaction('characters', 'readonly');
-        const request = tx.objectStore('characters').get('current');
-        tx.oncomplete = () => resolve(request.result);
-        tx.onerror = () => reject(tx.error);
-        tx.onabort = () => reject(tx.error ?? new Error('Storage read aborted.'));
-      });
-      observed = undefined;
-      if (value === undefined) return state = { status: 'empty' };
-      if (isLegacyRecord(value) && options.rulesetVersion === 'pf1e:level-1:2'
-        && sourceVersions.core === '1.0.0') {
-        observed = structuredClone(value);
-        return state = { status: 'restored', record: migrate(value, sourceVersions) };
-      }
-      if (isPreviousRecord(value) && value.rulesetVersion === options.rulesetVersion && sameSources(sourceVersions, value.sourceVersions)) {
-        observed = structuredClone(value);
-        return state = {status:'restored',record:{...value,schemaVersion:3,choices:normalizePrevious(value.choices)}};
-      }
-      if (!isRecord(value)) {
-        return state = { status: 'recovery', reason: 'The saved character uses an unsupported format or is unreadable. It has been preserved. Start over only when you are ready to replace it.' };
-      }
-      if (value.rulesetVersion !== options.rulesetVersion || !sameSources(sourceVersions, value.sourceVersions)) {
-        return state = { status: 'recovery', reason: 'The saved character uses different rules or source versions. It has been preserved. Start over only when you are ready to replace it.' };
-      }
-      observed = structuredClone(value);
-      return state = { status: 'restored', record: value };
-    } catch (error) {
-      return state = { status: 'error', message: message(error) };
-    } finally {
-      db?.close();
-    }
-  }
-  async function write(choices: CharacterChoices, replace: boolean): Promise<SaveResult> {
-    let db: IDBDatabase | undefined;
-    try {
-      if (!isChoices(choices)) return { ok: false, message: 'The current choices cannot be saved because their format is invalid.' };
-      // Retry a failed read rather than treating unavailable storage as an empty character.
-      if (!state || state.status === 'error') await read();
-      if (state?.status === 'error') return { ok: false, message: state.message };
-      if (state?.status === 'recovery' && !replace) return { ok: false, message: state.reason };
-      const record: CharacterRecord = {
-        schemaVersion: SCHEMA_VERSION,
-        id: !replace && state?.status === 'restored' ? state.record.id : globalThis.crypto.randomUUID(),
-        rulesetVersion: options.rulesetVersion, sourceVersions: { ...sourceVersions }, choices,
-      };
-      db = await open();
-      await new Promise<void>((resolve, reject) => {
-        const tx = db!.transaction('characters', 'readwrite');
-        const store = tx.objectStore('characters');
-        let failure: unknown;
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(failure ?? tx.error);
-        tx.onabort = () => reject(failure ?? tx.error ?? new Error('Storage write aborted.'));
-        const current = store.get('current');
+        const db = request.result;
+        const tx = request.transaction!;
+        const oldStore = db.objectStoreNames.contains('characters') ? tx.objectStore('characters') : db.createObjectStore('characters');
+        const roster = db.objectStoreNames.contains('roster') ? tx.objectStore('roster') : db.createObjectStore('roster', { keyPath: 'id' });
+        const current = oldStore.get('current');
         current.onsuccess = () => {
-          try {
-            // Compare and write atomically: another tab may have created or replaced
-            // the character since this instance loaded its editable choices.
-            if (!replace) {
-              const saved: unknown = current.result;
-              const sameCharacter = observed === undefined ? saved === undefined
-                : (isRecord(saved) || isLegacyRecord(saved) || isPreviousRecord(saved)) && saved.id === observed.id
-                  && saved.schemaVersion === observed.schemaVersion
-                  && saved.rulesetVersion === observed.rulesetVersion
-                  && sameSources(saved.sourceVersions, observed.sourceVersions);
-              if (!sameCharacter) throw new Error('Another tab changed the saved character. Reload to resume it, or confirm starting over to replace it.');
+          const value: unknown = current.result;
+          if (value === undefined) return;
+          let record: CharacterRecord | undefined;
+          if (isLegacyRecord(value) && options.rulesetVersion === 'pf1e:level-1:2' && sourceVersions.core === '1.0.0') record = migrate(value, sourceVersions);
+          else if (isPreviousRecord(value) && value.rulesetVersion === options.rulesetVersion && sameSources(sourceVersions, value.sourceVersions)) record = { ...value, schemaVersion: 3, choices: normalizePrevious(value.choices) };
+          else if (isRecord(value) && value.rulesetVersion === options.rulesetVersion && sameSources(sourceVersions, value.sourceVersions)) record = value;
+          if (record) {
+            try {
+              const add = roster.add({ id: record.id, revision: 1, record } satisfies StoredCharacter);
+              add.onsuccess = () => oldStore.delete('current');
+              add.onerror = (event) => {
+                // Retain the legacy bytes and let the database upgrade finish if an
+                // earlier roster row already owns this ID.
+                if (add.error?.name === 'ConstraintError') event.preventDefault();
+              };
+            } catch {
+              // A synchronous storage failure must roll back the whole upgrade,
+              // including store creation, so the original v1 record can be retried.
+              tx.abort();
             }
-            store.put(record, 'current');
-          } catch (error) {
-            failure = error;
-            tx.abort();
           }
         };
+      };
+      request.onsuccess = () => {
+        if (settled) { request.result.close(); return; }
+        settled = true;
+        request.result.onversionchange = () => request.result.close();
+        resolve(request.result);
+      };
+      request.onerror = () => { if (!settled) { settled = true; reject(request.error ?? new Error('Unable to open browser storage.')); } };
+      request.onblocked = () => { if (!settled) { settled = true; reject(new Error('Browser storage upgrade is blocked by another open tab. Close old FeatForge tabs and retry.')); } };
+    });
+  }
+  async function transact<T>(mode: IDBTransactionMode, action: (tx: IDBTransaction) => IDBRequest<T>, stores: string | string[] = 'roster'): Promise<T> {
+    let db: IDBDatabase | undefined;
+    try {
+      db = await open();
+      return await new Promise<T>((resolve, reject) => {
+        const tx = db!.transaction(stores, mode);
+        let value: T;
+        let failure: unknown;
+        try {
+          const request = action(tx);
+          request.addEventListener('success', () => { value = request.result; });
+          request.onerror = () => { failure = request.error; };
+        } catch (error) { failure = error; tx.abort(); }
+        tx.oncomplete = () => resolve(value!);
+        tx.onerror = () => reject(failure ?? tx.error);
+        tx.onabort = () => reject(failure ?? tx.error ?? new Error('Storage transaction aborted.'));
       });
-      observed = structuredClone(record);
-      state = { status: 'restored', record };
-      return { ok: true, record: structuredClone(record) };
-    } catch (error) {
-      return { ok: false, message: `Your current form is not saved. ${message(error)}` };
     } finally {
       db?.close();
     }
   }
-  function snapshotSave(choices: CharacterChoices, replace: boolean): Promise<SaveResult> {
+  function compatible(entry: unknown, id: string): entry is StoredCharacter {
+    return object(entry) && entry.id === id && Number.isSafeInteger(entry.revision) && (entry.revision as number) > 0
+      && isRecord(entry.record) && entry.record.id === id && entry.record.rulesetVersion === options.rulesetVersion
+      && sameSources(sourceVersions, entry.record.sourceVersions);
+  }
+  function makeRecord(id: string, choices: CharacterChoices): CharacterRecord {
+    if (!id) throw new Error('A character ID is required.');
+    if (!isChoices(choices)) throw new Error('The current choices cannot be saved because their format is invalid.');
+    return { schemaVersion: SCHEMA_VERSION, id, rulesetVersion: options.rulesetVersion, sourceVersions: { ...sourceVersions }, choices: structuredClone(choices) };
+  }
+  async function snapshotSave(id: string, expectedRevision: number, choices: CharacterChoices, create: boolean) {
+    let conflict = false;
+    let writeFailure: unknown;
     try {
-      // Capture at submission time, before any queued asynchronous writes run.
       const snapshot = structuredClone(choices);
-      return enqueue(() => write(snapshot, replace));
+      return await enqueue(id, async () => {
+        const record = makeRecord(id, snapshot);
+        await transact<StoredCharacter | undefined>('readwrite', (tx) => {
+          const store = tx.objectStore('roster');
+          if (create) {
+            const request = store.add({ id, revision: 1, record } satisfies StoredCharacter);
+            request.onerror = () => { conflict = request.error?.name === 'ConstraintError'; };
+            return store.get(id);
+          }
+          const get = store.get(id);
+          get.onsuccess = () => {
+            const existing = get.result as StoredCharacter | undefined;
+            if (!compatible(existing, id) || existing.revision !== expectedRevision || expectedRevision === Number.MAX_SAFE_INTEGER) {
+              conflict = true;
+              tx.abort();
+              return;
+            }
+            try {
+              const put = store.put({ id, revision: expectedRevision + 1, record } satisfies StoredCharacter);
+              put.onerror = () => { writeFailure = put.error; };
+            } catch (error) {
+              writeFailure = error;
+              tx.abort();
+            }
+          };
+          return get;
+        });
+        const revision = create ? 1 : expectedRevision + 1;
+        return { ok: true as const, record: structuredClone(record), revision };
+      });
     } catch (error) {
-      return Promise.resolve({ ok: false, message: `Your current form is not saved. ${message(error)}` });
+      return conflict
+        ? { ok: false as const, reason: 'conflict' as const, message: 'This character changed in another tab. Reload it or return to the roster.' }
+        : { ok: false as const, reason: 'error' as const, message: message(writeFailure ?? error) };
     }
   }
   return {
-    load: () => enqueue(read),
-    save: (choices: CharacterChoices) => snapshotSave(choices, false),
-    replace: (choices: CharacterChoices, confirmed: boolean): Promise<SaveResult> => confirmed
-      ? snapshotSave(choices, true)
-      : Promise.resolve({ ok: false, message: 'Confirm before replacing the saved character.' }),
+    list: async () => {
+      try {
+        const entries = await transact<StoredCharacter[]>('readonly', (tx) => tx.objectStore('roster').getAll());
+        const characters: CharacterSummary[] = entries.filter((entry) => typeof entry?.id === 'string' && compatible(entry, entry.id))
+          .map(({ id, record }) => ({ id, name: record.choices.name, raceId: record.choices.raceId, classId: record.choices.classId }))
+          .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+        let recovery: string | undefined;
+        const raw = await transact<unknown>('readonly', (tx) => tx.objectStore('characters').get('current'), ['roster', 'characters']);
+        if (raw !== undefined || entries.length !== characters.length) recovery = 'Some saved data needs recovery and has been preserved.';
+        return { status: 'listed' as const, characters, ...(recovery ? { recovery } : {}) };
+      } catch (error) { return { status: 'error' as const, message: message(error) }; }
+    },
+    load: async (id: string) => {
+      try {
+        const stored = await transact<StoredCharacter | undefined>('readonly', (tx) => tx.objectStore('roster').get(id));
+        const recovery = { status: 'recovery' as const, reason: 'This character uses an unsupported format or different rules and has been preserved.' };
+        if (stored === undefined) {
+          const raw = await transact<unknown>('readonly', (tx) => tx.objectStore('characters').get('current'), 'characters');
+          return object(raw) && raw.id === id ? recovery : { status: 'missing' as const };
+        }
+        if (!compatible(stored, id)) return recovery;
+        return { status: 'restored' as const, record: structuredClone(stored.record), revision: stored.revision };
+      } catch (error) { return { status: 'error' as const, message: message(error) }; }
+    },
+    create: (id: string, choices: CharacterChoices) => snapshotSave(id, 0, choices, true),
+    save: (id: string, expectedRevision: number, choices: CharacterChoices) => snapshotSave(id, expectedRevision, choices, false),
   };
 }

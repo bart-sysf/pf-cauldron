@@ -1,174 +1,240 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import type { Catalog } from '../catalog/types';
 import {
-  alignments, applyChoice, characterSteps, createCharacter, evaluateCharacter, rulesetVersion, type CharacterStep,
+  alignments, applyChoice, characterSteps, createCharacter, evaluateCharacter, rulesetVersion,
+  type CharacterChoices, type CharacterStep,
 } from '../engine/character';
-import { choiceGroupsForSection, sectionForField, sectionHref, sectionLabels, viewFromHash, type CharacterView } from '../engine/character-sections';
+import {
+  characterHref, characterRoute, choiceGroupsForSection, sectionForField, sectionHref, sectionLabels, type CharacterView,
+} from '../engine/character-sections';
 import type { ChoiceCommand } from '../engine/choices';
-import { createCharacterStorage, type LoadResult } from '../storage/character-storage';
+import { applySkillAllocation } from '../engine/skill-allocation';
+import { createCharacterStorage } from '../storage/character-storage';
+import { createDraftSession, type DraftSession } from '../storage/draft-session';
 import AbilityEditor from './AbilityEditor.vue';
+import CharacterActions from './CharacterActions.vue';
 import CharacterReview from './CharacterReview.vue';
 import ChoiceEditor from './ChoiceEditor.vue';
+import SkillsEditor from './SkillsEditor.vue';
 
 const { catalog } = defineProps<{ catalog: Catalog }>();
 const storage = createCharacterStorage({
   rulesetVersion,
   sourceVersions: Object.fromEntries(catalog.manifests.map((manifest) => [manifest.id, manifest.version])),
 });
-const phase = ref<'loading' | 'start' | 'character'>('loading');
-const view = ref<CharacterView>({ mode: 'dashboard' });
-const saved = shallowRef<LoadResult>({ status: 'empty' });
-const choices = ref(createCharacter());
-const current = computed(() => evaluateCharacter(catalog, choices.value));
-const confirmReplacement = ref(false);
-const saveStatus = ref<'saved' | 'saving' | 'unsaved'>('unsaved');
-const saveMessage = ref('');
-let saveSequence = 0;
-let pendingReplacement = false;
-let saveQueue = Promise.resolve();
+type RosterResult = Awaited<ReturnType<typeof storage.list>>;
+type RosterEntry = Extract<RosterResult, { status: 'listed' }>['characters'][number];
 
-const choiceEditor = ref<InstanceType<typeof ChoiceEditor>>();
-const activeGroup = ref('');
+const phase = ref<'loading' | 'roster' | 'missing' | 'error' | 'character'>('loading');
+const view = ref<CharacterView>({ mode: 'dashboard' });
+const destination = ref<CharacterView>({ mode: 'dashboard' });
+const roster = shallowRef<RosterResult>();
+const accessMessage = ref('');
+const active = shallowRef<DraftSession>();
+const sessions = new Map<string, DraftSession>();
+const blank = createCharacter();
+const choices = computed({
+  get: () => active.value?.choices ?? blank,
+  set: (value: CharacterChoices) => {
+    if (active.value) active.value.choices = value;
+  },
+});
+const current = computed(() => evaluateCharacter(catalog, choices.value));
+const activeId = computed(() => active.value?.id ?? '');
 const section = computed(() => view.value.mode === 'dashboard' ? undefined : view.value.section);
 const stepIndex = computed(() => section.value ? characterSteps.indexOf(section.value) : -1);
 const sectionGroups = computed(() => section.value ? choiceGroupsForSection(current.value.choiceGroups, section.value) : []);
+const choiceEditor = ref<InstanceType<typeof ChoiceEditor>>();
+const activeGroup = ref('');
+const inspectorTarget = ref<HTMLElement>();
+const jumpReturn = shallowRef<HTMLElement>();
 const issue = (field: string) => current.value.issues.find((entry) => entry.field === field)?.message;
+const dashboardHref = computed(() => characterHref({ mode: 'dashboard' }, activeId.value));
 const resumeHref = computed(() => {
-  if (current.value.complete) return;
   const unresolved = current.value.issues.map(({ field }) => sectionForField(field, current.value.choiceGroups));
   const next = choices.value.creationStep ?? characterSteps.find((step) => unresolved.includes(step));
-  return next && sectionHref('create', next);
+  return next && sectionHref('create', next, activeId.value);
 });
-const saveLabel = computed(() => {
-  if (saveStatus.value === 'saved') return 'Saved on this browser';
-  if (saveStatus.value === 'saving') return 'Saving…';
-  return 'Changes unsaved';
-});
+const pendingSkills = computed(() => Object.keys(active.value?.pendingRanks ?? {}).length > 0);
+const saveLabel = computed(() => ({
+  saved: 'Saved on this browser', saving: 'Saving…', unsaved: 'Changes unsaved', conflict: 'Save conflict',
+})[active.value?.status ?? 'unsaved']);
 const appearance = [
   { key: 'hair', label: 'Hair' }, { key: 'height', label: 'Height' }, { key: 'age', label: 'Age' },
   { key: 'eyes', label: 'Eyes' }, { key: 'weight', label: 'Weight' },
 ] as const;
 
-function focusWhenReady(id: string) {
-  void nextTick(() => document.getElementById(id)?.focus());
-}
-
-function applyLocation({ checkpoint = false, focus = true } = {}) {
-  if (phase.value !== 'character') return;
-  const next = viewFromHash(location.hash);
-  if (next.mode === 'dashboard' && location.hash) history.replaceState(null, '', location.pathname + location.search);
-  if (next.mode !== view.value.mode || (next.mode !== 'dashboard' && next.section !== section.value)) activeGroup.value = '';
-  view.value = next;
-  if (checkpoint && next.mode === 'create') choices.value.creationStep = next.section;
-  if (focus) focusWhenReady('character-view-heading');
-}
-
-function handleHashChange() {
-  applyLocation({ checkpoint: true });
-}
-
-async function loadStart() {
-  phase.value = 'loading';
-  saved.value = await storage.load();
-  if (saved.value.status === 'restored') {
-    choices.value = structuredClone(saved.value.record.choices);
-    saveStatus.value = 'saved';
-    phase.value = 'character';
-    applyLocation({ focus: !!location.hash });
-  } else {
-    phase.value = 'start';
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('hashchange', handleHashChange);
-  void loadStart();
+const characterName = (name: string) => name.trim() || 'Unnamed character';
+const rosterRows = computed(() => {
+  if (roster.value?.status !== 'listed') return [];
+  return [...roster.value.characters].sort((left, right) =>
+    characterName(left.name).localeCompare(characterName(right.name))
+    || (left.id < right.id ? -1 : left.id === right.id ? 0 : 1),
+  );
 });
-onUnmounted(() => window.removeEventListener('hashchange', handleHashChange));
+const nameCounts = computed(() => {
+  const counts = new Map<string, number>();
+  for (const row of rosterRows.value) {
+    const name = characterName(row.name);
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  return counts;
+});
+const entryDetails = ({ raceId, classId }: RosterEntry) => [
+  catalog.races.find(({ id }) => id === raceId)?.name,
+  catalog.classes.find(({ id }) => id === classId)?.name,
+].filter(Boolean).join(' · ');
 
-function snapshot() {
-  const draft = choices.value;
-  const generation = draft.generation;
-  return {
-    ...draft,
-    generation: generation.method === 'roll'
-      ? { ...generation, assignments: { ...generation.assignments }, rolls: generation.rolls.map((roll) => ({ ...roll, dice: [...roll.dice] as typeof roll.dice })) }
-      : { ...generation },
-    baseScores: { ...draft.baseScores },
-    skillRanks: { ...draft.skillRanks },
-    picks: Object.fromEntries(Object.entries(draft.picks).map(([id, picks]) => [id, [...picks]])),
-  };
+function distinguishingId(row: RosterEntry) {
+  let size = Math.min(8, row.id.length);
+  const peers = rosterRows.value.filter(({ name, id }) => id !== row.id && characterName(name) === characterName(row.name));
+  while (size < row.id.length && peers.some(({ id }) => id.slice(0, size) === row.id.slice(0, size))) size++;
+  return row.id.slice(0, size);
 }
 
-async function saveDraft(replace = false) {
-  const sequence = ++saveSequence;
-  saveStatus.value = 'saving';
-  const draft = snapshot();
-  saveQueue = saveQueue.then(async () => {
-    if (replace) pendingReplacement = true;
-    const result = await (pendingReplacement ? storage.replace(draft, true) : storage.save(draft));
-    if (result.ok) {
-      pendingReplacement = false;
-      saved.value = { status: 'restored', record: result.record };
-    }
-    if (sequence !== saveSequence) return;
-    saveStatus.value = result.ok ? 'saved' : 'unsaved';
-    saveMessage.value = result.ok ? '' : result.message;
-  });
-  await saveQueue;
+function title(text: string) {
+  document.title = `${text} · FeatForge`;
 }
 
-watch(choices, () => {
-  if (phase.value === 'character') void saveDraft();
-}, { deep: true, flush: 'sync' });
-
-function openNew(replace = false) {
-  phase.value = 'start';
-  choices.value = createCharacter();
-  confirmReplacement.value = false;
-  saveMessage.value = '';
-  saveStatus.value = 'unsaved';
-  phase.value = 'character';
-  navigate(sectionHref('create', 'information'));
-  void saveDraft(replace);
+function focusHeading() {
+  document.getElementById('character-view-heading')?.focus();
 }
 
-function requestReplacement() {
-  confirmReplacement.value = true;
-  focusWhenReady('cancel-replacement');
-}
-
-function cancelReplacement() {
-  confirmReplacement.value = false;
-  focusWhenReady('new-character');
-}
-
-function navigate(hash: string, focus = true) {
-  if (location.hash !== hash) history.pushState(null, '', location.pathname + location.search + hash);
-  applyLocation({ focus });
-}
-
-function showDashboard(event: MouseEvent, finish = false) {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  if (finish) choices.value.creationStep = null;
-  navigate('');
-}
-
-function stepHref(step: CharacterStep | undefined) {
-  return step ? sectionHref('create', step) : location.pathname + location.search;
-}
-
-async function edit(field: string) {
-  const destination = sectionForField(field, current.value.choiceGroups);
-  navigate(sectionHref('edit', destination), false);
-  await nextTick();
+async function focusCorrection(field: string, navigation: number) {
   if (await choiceEditor.value?.focusField(field)) return;
+  if (navigation !== routeSequence) return;
   const targets: Record<string, string> = {
     name: 'character-name', race: 'character-race', class: 'character-class', skills: 'skills-budget',
   };
-  (document.getElementById(targets[field] ?? field) ?? document.getElementById('character-view-heading'))?.focus();
+  const target = document.getElementById(targets[field] ?? field);
+  if (target && !target.matches(':disabled')) target.focus();
+  else focusHeading();
+}
+
+type Journey = 'checkpoint' | 'finish';
+let routeSequence = 0;
+
+async function showLocation({ journey, focus = true, reload = false }: {
+  journey?: Journey; focus?: boolean; reload?: boolean;
+} = {}) {
+  const navigation = ++routeSequence;
+  const url = new URL(location.href);
+  const route = characterRoute(url);
+  accessMessage.value = '';
+  const previous = active.value;
+  if (route.kind === 'character') {
+    let session = reload ? undefined : sessions.get(route.id);
+    if (!session) {
+      phase.value = 'loading';
+      const result = await storage.load(route.id);
+      if (navigation !== routeSequence) return;
+      if (result.status !== 'restored') {
+        active.value = undefined;
+        phase.value = result.status === 'missing' ? 'missing' : 'error';
+        accessMessage.value = result.status === 'recovery' ? result.reason : result.status === 'error' ? result.message : '';
+        title(result.status === 'missing' ? 'Character missing' : 'Character unavailable');
+        await nextTick();
+        if (focus && navigation === routeSequence) focusHeading();
+        return;
+      }
+      sessions.get(route.id)?.stop();
+      session = createDraftSession(storage, route.id, result.record.choices, result.revision);
+      sessions.set(route.id, session);
+    }
+    if (previous !== session || view.value.mode !== route.view.mode
+        || (route.view.mode !== 'dashboard' && route.view.section !== section.value)) {
+      activeGroup.value = '';
+      jumpReturn.value = undefined;
+    }
+    active.value = session;
+    view.value = route.view;
+    phase.value = 'character';
+    if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
+    if (journey === 'finish') session.choices.creationStep = null;
+    title(section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    await nextTick();
+    if (navigation !== routeSequence) return;
+    if (route.field) await focusCorrection(route.field, navigation);
+    else if (focus) focusHeading();
+    return;
+  }
+
+  active.value = undefined;
+  phase.value = 'loading';
+  destination.value = route.kind === 'choose' || route.kind === 'legacy' ? route.view : { mode: 'dashboard' };
+  await Promise.all([...sessions.values()].map(({ settled }) => settled()));
+  if (navigation !== routeSequence) return;
+  const list = await storage.list();
+  if (navigation !== routeSequence) return;
+  roster.value = list;
+
+  if (route.kind === 'legacy' && list.status === 'listed' && list.characters.length === 1) {
+    history.replaceState(null, '', characterHref(route.view, list.characters[0].id));
+    await showLocation({ focus });
+    return;
+  }
+  if (route.kind === 'roster' && url.hash) history.replaceState(null, '', '/');
+  phase.value = 'roster';
+  title('Saved characters');
+  await nextTick();
+  if (focus && navigation === routeSequence) focusHeading();
+}
+
+function navigate(href: string, journey?: Journey) {
+  if (href !== location.pathname + location.search + location.hash) history.pushState(null, '', href);
+  void showLocation({ journey });
+}
+
+function onLink(event: MouseEvent) {
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (!(event.target instanceof Element)) return;
+  const anchor = event.target.closest<HTMLAnchorElement>('a[href]');
+  if (!anchor || (anchor.target && anchor.target !== '_self') || anchor.hasAttribute('download')) return;
+  const url = new URL(anchor.href);
+  if (url.origin !== location.origin || url.hash || characterRoute(url).kind === 'unknown') return;
+  event.preventDefault();
+  const journey = anchor.dataset.journey;
+  navigate(url.pathname + url.search, journey === 'checkpoint' || journey === 'finish' ? journey : undefined);
+}
+
+function onHistory() {
+  void showLocation();
+}
+
+function beforeUnload(event: BeforeUnloadEvent) {
+  if (![...sessions.values()].some(({ pendingRanks }) => Object.keys(pendingRanks).length)) return;
+  event.preventDefault();
+  event.returnValue = true;
+}
+
+onMounted(() => {
+  document.addEventListener('click', onLink);
+  window.addEventListener('popstate', onHistory);
+  window.addEventListener('beforeunload', beforeUnload);
+  void showLocation({ focus: false });
+});
+onUnmounted(() => {
+  document.removeEventListener('click', onLink);
+  window.removeEventListener('popstate', onHistory);
+  window.removeEventListener('beforeunload', beforeUnload);
+  sessions.forEach(({ stop }) => stop());
+});
+
+function openNew() {
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  const session = createDraftSession(storage, id, createCharacter(), null);
+  sessions.set(id, session);
+  void session.flush();
+  navigate(sectionHref('create', 'information', id));
+}
+
+function stepHref(step: CharacterStep) {
+  return sectionHref('create', step, activeId.value);
+}
+
+function editHref(field: string) {
+  return sectionHref('edit', sectionForField(field, current.value.choiceGroups), activeId.value, field);
 }
 
 async function selectChoice(command: ChoiceCommand) {
@@ -180,16 +246,49 @@ async function selectChoice(command: ChoiceCommand) {
   await nextTick();
   const focus = selected || next;
   if (focus && await choiceEditor.value?.focusField(focus.field)) return;
-  focusWhenReady('choice-search');
+  document.getElementById('choice-search')?.focus();
 }
 
-function toggleRank(id: string, event: Event) {
-  if ((event.target as HTMLInputElement).checked) choices.value.skillRanks[id] = 1;
-  else delete choices.value.skillRanks[id];
+function cancelRanks() {
+  if (!active.value) return;
+  active.value.pendingRanks = {};
+  active.value.skillMessage = '';
+  document.getElementById('skills-budget')?.focus();
 }
 
-function signed(value: number | null) {
-  return value === null ? '—' : value >= 0 ? `+${value}` : String(value);
+function applyRanks(session: DraftSession) {
+  const ranks = applySkillAllocation(catalog, session.choices, session.pendingRanks);
+  if (!ranks) {
+    session.skillMessage = 'This purchase no longer fits the current skill budget. Adjust the pending ranks and try again.';
+    return false;
+  }
+  session.pendingRanks = {};
+  session.skillMessage = '';
+  session.choices.skillRanks = ranks;
+  return true;
+}
+
+function save({ ranksOnly = false } = {}) {
+  const session = active.value;
+  if (!session || session.status === 'conflict') return;
+  if (pendingSkills.value) {
+    if (!applyRanks(session)) return;
+    if (ranksOnly) document.getElementById('skills-budget')?.focus();
+  } else if (ranksOnly) return;
+  void session.flush();
+}
+
+function rememberContentFocus(event: FocusEvent) {
+  if (event.target instanceof HTMLElement) jumpReturn.value = event.target;
+}
+
+function jumpToActions() {
+  document.getElementById('character-actions')?.focus();
+}
+
+function jumpBack() {
+  if (jumpReturn.value?.isConnected) jumpReturn.value.focus();
+  else focusHeading();
 }
 </script>
 
@@ -197,151 +296,150 @@ function signed(value: number | null) {
   <header class="app-header">
     <div class="app-shell app-header-inner">
       <div class="app-brand">
-        <span class="wordmark">FeatForge</span>
+        <a class="wordmark" href="/">FeatForge</a>
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="ruleset-label">Pathfinder 1e</span>
       </div>
-      <button v-if="phase === 'character' && !confirmReplacement" id="new-character" class="button button-quiet button-header" type="button" @click="requestReplacement">New character</button>
     </div>
   </header>
 
   <main v-if="phase === 'loading'" class="app-shell entry" aria-busy="true">
     <h1>Level 1 character builder</h1>
-    <p role="status">Checking for a saved character…</p>
+    <p role="status">Loading saved characters…</p>
   </main>
 
-  <main v-else-if="phase === 'start'" class="app-shell entry">
+  <main v-else-if="phase === 'roster'" class="app-shell entry">
     <div class="entry-card">
-      <h1>Level 1 character builder</h1>
-      <p class="entry-intro">Build a Pathfinder First Edition character with the {{ catalog.manifest.name }}.</p>
-      <p v-if="saved.status === 'recovery'" class="feedback error" role="status">{{ saved.reason }}</p>
-      <p v-if="saved.status === 'error'" class="feedback error" role="status">{{ saved.message }} Your saved character could not be loaded.</p>
-      <div v-if="!confirmReplacement" class="actions">
-        <button v-if="saved.status === 'empty'" class="button button-primary" type="button" @click="openNew()">Start a character</button>
-        <button v-if="saved.status === 'recovery'" id="new-character" type="button" class="button button-secondary" @click="requestReplacement">Replace saved character</button>
-        <button v-if="saved.status === 'error'" class="button button-secondary" type="button" @click="loadStart">Retry loading</button>
+      <h1 id="character-view-heading" tabindex="-1">{{ destination.mode === 'dashboard' ? 'Saved characters' : `Choose a character for ${sectionLabels[destination.section]}` }}</h1>
+      <p v-if="roster?.status === 'error'" class="feedback error" role="alert">{{ roster.message }}</p>
+      <p v-if="roster?.status === 'listed' && roster.recovery" class="feedback error" role="status">{{ roster.recovery }}</p>
+      <ul v-if="rosterRows.length" class="roster-list">
+        <li v-for="entry in rosterRows" :key="entry.id">
+          <a :href="characterHref(destination, entry.id)">
+            <strong>{{ characterName(entry.name) }}</strong>
+            <span v-if="entryDetails(entry)">{{ entryDetails(entry) }}</span>
+            <span v-if="(nameCounts.get(characterName(entry.name)) ?? 0) > 1" class="roster-id">ID {{ distinguishingId(entry) }}</span>
+          </a>
+        </li>
+      </ul>
+      <p v-else-if="roster?.status === 'listed'" class="entry-intro">Start a level 1 Pathfinder character. Your characters are saved in this browser.</p>
+      <div class="actions">
+        <button id="new-character" type="button" class="button button-primary" @click="openNew">New character</button>
+        <button v-if="roster?.status === 'error'" type="button" class="button button-secondary" @click="showLocation()">Retry loading</button>
       </div>
-      <section v-else class="confirmation" aria-labelledby="entry-replace-heading">
-        <h2 id="entry-replace-heading">Replace the saved character?</h2>
-        <p>Starting over replaces the character stored in this browser.</p>
-        <div class="actions">
-          <button id="cancel-replacement" class="button button-secondary" type="button" @click="cancelReplacement">Cancel</button>
-          <button class="button button-danger" type="button" @click="openNew(true)">Replace saved character</button>
-        </div>
-      </section>
     </div>
   </main>
 
-  <main v-else class="app-shell editor" :class="{ 'section-editor': section }">
-    <section v-if="confirmReplacement" class="confirmation" aria-labelledby="replace-heading">
-      <h2 id="replace-heading">Replace the saved character?</h2>
-      <p>Starting over replaces the character stored in this browser.</p>
+  <main v-else-if="phase === 'missing' || phase === 'error'" class="app-shell entry">
+    <div class="entry-card">
+      <h1 id="character-view-heading" tabindex="-1">{{ phase === 'missing' ? 'Character not found' : 'Character unavailable' }}</h1>
+      <p role="status">{{ phase === 'missing' ? 'This link points to a character that is missing from this browser.' : accessMessage }}</p>
       <div class="actions">
-        <button id="cancel-replacement" class="button button-secondary" type="button" @click="cancelReplacement">Keep editing</button>
-        <button class="button button-danger" type="button" @click="openNew(true)">Replace saved character</button>
+        <a class="button button-primary" href="/">Saved characters</a>
+        <button v-if="phase === 'error'" class="button button-secondary" type="button" @click="showLocation({ reload: true })">Retry loading</button>
       </div>
-    </section>
+    </div>
+  </main>
 
+  <main v-else-if="active" class="app-shell editor">
     <div class="editor-heading">
       <div>
-        <p v-if="view.mode === 'create'" class="step-indicator">Step {{ stepIndex + 1 }} of {{ characterSteps.length }}</p>
         <h1 id="character-view-heading" tabindex="-1">{{ section ? sectionLabels[section] : 'Character dashboard' }}</h1>
+        <p v-if="view.mode === 'create'" class="step-indicator">Step {{ stepIndex + 1 }} of {{ characterSteps.length }}</p>
       </div>
-      <div class="editor-actions">
-        <span class="save-status" :data-status="saveStatus" role="status">{{ saveLabel }}</span>
-        <a v-if="section" class="button button-secondary" :href="stepHref(undefined)" @click="showDashboard($event)">Return to dashboard</a>
-      </div>
+      <a class="action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to actions</a>
     </div>
-
-    <div v-if="saveMessage && saveStatus === 'unsaved'" class="save-error">
-      <p role="alert">{{ saveMessage }}</p>
-      <button class="button button-secondary" type="button" @click="saveDraft()">Retry saving</button>
-    </div>
-
-    <CharacterReview v-if="!section" :result="current" :choices="choices" :resume-href="resumeHref" @edit="edit" />
-
-    <template v-else>
-      <nav v-if="view.mode === 'create'" class="step-actions" aria-label="Creation steps">
-        <a v-if="stepIndex > 0" class="button button-secondary" :href="stepHref(characterSteps[stepIndex - 1])">Back</a>
-        <a v-if="stepIndex < characterSteps.length - 1" class="button button-primary" :href="stepHref(characterSteps[stepIndex + 1])">Next</a>
-        <a v-else class="button button-primary" :href="stepHref(undefined)" @click="showDashboard($event, true)">Finish creation</a>
-      </nav>
-      <div :key="section" class="builder-form">
-        <section v-if="section === 'information'" class="form-section" aria-label="Identity and appearance">
-          <div class="detail-grid">
-            <div class="field character-name">
-              <label for="character-name">Character name</label>
-              <input id="character-name" v-model="choices.name" type="text" autocomplete="off" :aria-describedby="issue('name') ? 'name-error' : undefined" />
-              <p v-if="issue('name')" id="name-error" class="section-note">{{ issue('name') }}</p>
-            </div>
-            <div class="field">
-              <label for="character-race">Race</label>
-              <select id="character-race" v-model="choices.raceId" :aria-describedby="issue('race') ? 'race-error' : undefined">
-                <option value="">Select a race</option>
-                <option v-if="choices.raceId && !current.race" :value="choices.raceId">{{ choices.raceId }} (unavailable)</option>
-                <option v-for="race in catalog.races" :key="race.id" :value="race.id">{{ race.name }}</option>
-              </select>
-              <p v-if="issue('race')" id="race-error" class="section-note">{{ issue('race') }}</p>
-            </div>
-            <div class="field">
-              <label for="character-alignment">Alignment</label>
-              <select id="character-alignment" v-model="choices.alignment">
-                <option v-for="alignment in alignments" :key="alignment" :value="alignment">{{ alignment || 'Unset' }}</option>
-              </select>
-            </div>
-          </div>
-          <div class="appearance-fields">
-            <h2>Appearance <span class="section-note">Optional</span></h2>
+    <div class="character-workspace">
+      <div class="character-content" @focusin="rememberContentFocus">
+        <CharacterReview v-if="!section" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" />
+        <div v-else :key="`${activeId}:${view.mode}:${section}`" class="builder-form">
+          <section v-if="section === 'information'" class="form-section" aria-label="Identity and appearance">
             <div class="detail-grid">
-              <div v-for="{ key, label } in appearance" :key="key" class="field">
-                <label :for="`character-${key}`">{{ label }}</label>
-                <input :id="`character-${key}`" v-model="choices[key]" type="text" autocomplete="off" />
+              <div class="field character-name">
+                <label for="character-name">Character name</label>
+                <input id="character-name" v-model="choices.name" type="text" autocomplete="off" :aria-describedby="issue('name') ? 'name-error' : undefined" />
+                <p v-if="issue('name')" id="name-error" class="section-note">{{ issue('name') }}</p>
+              </div>
+              <div class="field">
+                <label for="character-race">Race</label>
+                <select id="character-race" v-model="choices.raceId" :aria-describedby="issue('race') ? 'race-error' : undefined">
+                  <option value="">Select a race</option>
+                  <option v-if="choices.raceId && !current.race" :value="choices.raceId">{{ choices.raceId }} (unavailable)</option>
+                  <option v-for="race in catalog.races" :key="race.id" :value="race.id">{{ race.name }}</option>
+                </select>
+                <p v-if="issue('race')" id="race-error" class="section-note">{{ issue('race') }}</p>
+              </div>
+              <div class="field">
+                <label for="character-alignment">Alignment</label>
+                <select id="character-alignment" v-model="choices.alignment">
+                  <option v-for="alignment in alignments" :key="alignment" :value="alignment">{{ alignment || 'Unset' }}</option>
+                </select>
               </div>
             </div>
-          </div>
-        </section>
+            <div class="appearance-fields">
+              <h2>Appearance <span class="section-note">Optional</span></h2>
+              <div class="detail-grid">
+                <div v-for="{ key, label } in appearance" :key="key" class="field">
+                  <label :for="`character-${key}`">{{ label }}</label>
+                  <input :id="`character-${key}`" v-model="choices[key]" type="text" autocomplete="off" />
+                </div>
+              </div>
+            </div>
+          </section>
 
-        <AbilityEditor v-else-if="section === 'abilities'" v-model="choices" :result="current" />
+          <AbilityEditor v-else-if="section === 'abilities'" v-model="choices" :result="current" />
 
-        <section v-else-if="section === 'class'" class="form-section" aria-label="Character class">
-          <div class="field class-field">
-            <label for="character-class">Class</label>
-            <select id="character-class" v-model="choices.classId" :aria-describedby="issue('class') ? 'class-error' : undefined">
-              <option value="">Select a class</option>
-              <option v-if="choices.classId && !current.characterClass" :value="choices.classId">{{ choices.classId }} (unavailable)</option>
-              <option v-for="entry in catalog.classes" :key="entry.id" :value="entry.id">{{ entry.name }}</option>
-            </select>
-            <p v-if="issue('class')" id="class-error" class="section-note">{{ issue('class') }}</p>
-          </div>
-        </section>
+          <section v-else-if="section === 'class'" class="form-section" aria-label="Character class">
+            <div class="field class-field">
+              <label for="character-class">Class</label>
+              <select id="character-class" v-model="choices.classId" :aria-describedby="issue('class') ? 'class-error' : undefined">
+                <option value="">Select a class</option>
+                <option v-if="choices.classId && !current.characterClass" :value="choices.classId">{{ choices.classId }} (unavailable)</option>
+                <option v-for="entry in catalog.classes" :key="entry.id" :value="entry.id">{{ entry.name }}</option>
+              </select>
+              <p v-if="issue('class')" id="class-error" class="section-note">{{ issue('class') }}</p>
+            </div>
+          </section>
 
-        <section v-else-if="section === 'skills'" class="form-section" aria-label="Skill ranks and totals">
-          <p id="skills-budget" tabindex="-1" v-if="current.skillBudget === null" class="section-note">Choose a <a href="#/edit/class">class</a> and enter Intelligence in <a href="#/edit/abilities">Ability scores</a> to calculate the rank budget.</p>
-          <p id="skills-budget" tabindex="-1" v-else class="budget-line"><strong>{{ current.spentRanks }} / {{ current.skillBudget }}</strong> ranks assigned</p>
-          <p v-if="issue('skills')" :class="['section-note', { error: current.skillBudget !== null && current.spentRanks > current.skillBudget }]">{{ issue('skills') }}</p>
-          <p v-if="current.skillBudget !== null && current.spentRanks > current.skillBudget" class="section-note">Skill totals omit ranks while the budget is exceeded.</p>
-          <table class="builder-table skills-table">
-            <thead><tr><th scope="col">Skill</th><th scope="col"><abbr title="Class skill">Class</abbr></th><th scope="col">Rank</th><th scope="col">Total</th></tr></thead>
-            <tbody>
-              <tr v-for="skill in current.skills" :key="skill.id">
-                <th scope="row">
-                  <label :for="`skill:${skill.id}`">{{ skill.name }} <span class="skill-ability">{{ skill.ability.toUpperCase() }}</span></label>
-                  <small v-if="issue(`skill:${skill.id}`)" class="error">{{ issue(`skill:${skill.id}`) }}</small>
-                </th>
-                <td>{{ current.characterClass ? skill.classSkill ? 'Yes' : 'No' : '—' }}</td>
-                <td><input :id="`skill:${skill.id}`" type="checkbox" :checked="!!skill.rank" :aria-label="`Assign a rank to ${skill.name}`" @change="toggleRank(skill.id, $event)" /></td>
-                <td :class="{ emphasis: !skill.unavailable }">{{ skill.unavailable ? 'Untrained' : signed(skill.total) }}</td>
-              </tr>
-            </tbody>
-          </table>
-          <div v-for="[id, rank] in current.inactiveSkills" :key="id" class="invalid-choice">
-            <span>{{ id }} · {{ rank }} inactive {{ rank === 1 ? 'rank' : 'ranks' }}</span>
-            <button :id="`skill:${id}`" class="button button-quiet" type="button" @click="delete choices.skillRanks[id]">Remove rank</button>
-          </div>
-        </section>
-
-        <ChoiceEditor v-if="sectionGroups.length" ref="choiceEditor" v-model:active-group="activeGroup" :groups="sectionGroups" @select="selectChoice" />
+          <SkillsEditor v-else-if="section === 'skills'" v-model="active.pendingRanks"
+            :catalog="catalog" :choices="choices" :result="current" :character-id="activeId" />
+          <ChoiceEditor v-if="sectionGroups.length" ref="choiceEditor" v-model:active-group="activeGroup"
+            :groups="sectionGroups" :inspector-target="inspectorTarget" @select="selectChoice" />
+        </div>
       </div>
-    </template>
+      <aside id="character-actions" class="character-actions" tabindex="-1" aria-labelledby="character-actions-heading">
+        <h2 id="character-actions-heading">{{ section ? 'Step actions' : 'Character actions' }}</h2>
+        <p v-if="!section" class="sheet-state" :data-complete="current.complete" role="status">{{ current.complete ? 'Character complete' : 'Character in progress' }}</p>
+        <nav v-if="view.mode === 'create'" class="step-actions" aria-label="Creation steps">
+          <a v-if="stepIndex > 0" class="button button-secondary" :href="stepHref(characterSteps[stepIndex - 1])" data-journey="checkpoint">Previous</a>
+          <a v-if="stepIndex < characterSteps.length - 1" class="button button-primary" :href="stepHref(characterSteps[stepIndex + 1])" data-journey="checkpoint">Next</a>
+          <a v-else class="button button-primary" :href="dashboardHref" data-journey="finish">Finish creation</a>
+        </nav>
+        <div class="actions">
+          <a v-if="!section && resumeHref" :href="resumeHref" class="button button-primary" data-journey="checkpoint">Resume creation</a>
+          <a v-if="section" class="button button-secondary" :href="dashboardHref">Return to dashboard</a>
+          <a class="button button-quiet" href="/">Saved characters</a>
+        </div>
+        <div class="save-controls">
+          <button v-if="active.status !== 'conflict'" class="button button-secondary" type="button" @click="save()">{{ active.message ? 'Retry saving' : 'Save' }}</button>
+          <span class="save-status" :data-status="active.status" role="status">{{ saveLabel }}</span>
+          <p v-if="active.message" class="error" role="alert">{{ active.message }}</p>
+          <button v-if="active.status === 'conflict'" type="button" class="button button-secondary" @click="showLocation({ reload: true })">Reload saved character</button>
+        </div>
+        <div v-if="pendingSkills" class="rank-actions">
+          <p v-if="active.skillMessage" class="error" role="alert">{{ active.skillMessage }}</p>
+          <template v-if="section === 'skills'">
+            <div class="actions">
+              <button id="apply-ranks" class="button button-primary" type="button" :disabled="active.status === 'conflict'" @click="save({ ranksOnly: true })">Apply ranks</button>
+              <button id="cancel-ranks" class="button button-quiet" type="button" @click="cancelRanks">Cancel</button>
+            </div>
+          </template>
+          <a v-else :href="sectionHref('edit', 'skills', activeId)">Review pending skill ranks</a>
+        </div>
+        <CharacterActions v-if="!section" :result="current" :edit-href="editHref" />
+        <div ref="inspectorTarget"></div>
+        <a class="action-jump return-to-content" href="#character-view-heading" @click.prevent="jumpBack">Back to character content</a>
+      </aside>
+    </div>
   </main>
 </template>

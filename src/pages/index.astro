@@ -1,23 +1,5 @@
 ---
-import '@fontsource-variable/bitter';
-import '../styles/builder.css';
-import CharacterBuilder from '../components/CharacterBuilder.vue';
-import { coreCatalog } from '../catalog/core';
+import BuilderPage from '../layouts/BuilderPage.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="description" content="Create and review a level 1 Pathfinder First Edition character with the FeatForge Core starter catalog." />
-    <title>FeatForge · PF1e character builder</title>
-  </head>
-  <body>
-    <CharacterBuilder client:load catalog={coreCatalog} />
-    <noscript>Enable JavaScript to use the character builder.</noscript>
-    <footer class="site-footer">
-      <a href="/sources/">Rules sources and license</a>
-    </footer>
-  </body>
-</html>
+<BuilderPage />
