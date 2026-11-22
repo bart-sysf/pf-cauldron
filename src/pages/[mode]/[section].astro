@@ -1,0 +1,12 @@
+---
+import BuilderPage from '../../layouts/BuilderPage.astro';
+import { characterSteps } from '../../engine/character';
+
+export function getStaticPaths() {
+  return ['create', 'edit'].flatMap((mode) =>
+    characterSteps.map((section) => ({ params: { mode, section } })),
+  );
+}
+---
+
+<BuilderPage />

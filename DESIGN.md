@@ -31,6 +31,11 @@ typography:
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.55
+  compact:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: 1.4
 rounded:
   control: "0.375rem"
   button: "0.4rem"
@@ -69,7 +74,7 @@ The dashboard is the working character sheet and the landing view for saved char
 
 ## Colors
 
-Spruce covers the header and character name on the sheet. Celadon separates the page ground from the paper surfaces. Green marks the primary action, focus, selected controls and completion. Rust marks errors and confirmed replacement.
+Spruce covers the header and character name on the sheet. Celadon separates the page ground from the paper surfaces. Green marks the primary action, focus, selected controls and completion. Rust marks validation and save conflicts.
 
 ## Typography
 
@@ -77,9 +82,9 @@ Bitter identifies the app and sheet headings. The system sans-serif carries cont
 
 ## Layout
 
-The dashboard presents identity, actions, unequipped statistics, ability breakdowns, race and class features, skills, languages, feats and extension choices. Real heading links open each editor even when a section is empty. Longer skill totals disclose on demand. Identity and statistic grids reduce their columns on narrow screens. Dashboard and editor navigation remain available without a desktop sidebar.
+The sheet groups identity, unequipped statistics, ability breakdowns, race and class features, skills, languages and feats in the main column. Heading links open the editors, including empty sections. Longer skill totals disclose on demand. The adjacent action column keeps completion, save feedback, navigation and unresolved choices together. At 61rem and below this column follows the content. A jump link reaches it and a return link restores focus to the working control when available.
 
-The wizard displays the current step with Back, Next and Dashboard navigation. A standalone editor offers a direct return to the overview. Resume creation appears for unfinished characters and opens the saved checkpoint or earliest unresolved step after the sequence is traversed. Navigation focuses the editor heading or targeted correction control.
+The wizard shows the current step above the form and places Previous, Next, Finish and Return to dashboard in the action column. Standalone editing offers the same save and dashboard controls. Resume creation opens the saved checkpoint or the earliest unresolved step after Finish. Navigation focuses the heading or the correction control.
 
 ## Elevation & Depth
 
@@ -97,6 +102,8 @@ Primary actions advance creation or resume its checkpoint. Native links navigate
 
 Feats shows the open general and combat-only allowances together. One available list combines feats across those slots. Double-click or use Select to add an eligible feat. A combat feat fills an open combat-only slot first, then uses an open general slot. The inspector shows the planned slot and selected feats keep their slot labels. Clear a selected feat to free its slot.
 
-Feats and other repeatable choices offer separate available and selected lists with an inspector. Above 61rem the inspector and selected list sit beside the available list. On narrower screens they stack and the selected list has a jump button. Click a row to inspect its rules and source. A selected row opens the same inspector and has a Clear action. Single choices keep their continuous panel.
+Feats and other repeatable choices offer separate available and selected lists with an inspector. The available and selected lists sit in the main column. A single inspector sits in the shared action column and follows the lists when the layout stacks. Click a row to inspect its rules and source. A selected row opens the same inspector and has a Clear action. Single choices keep their continuous panel.
 
 The active list starts with twenty results and has a next-results action. Show all includes entries blocked by a prerequisite or the remaining slots. Celadon marks the active category, inspected option and effective selections. Rust marks retained conflicts. The inspector separates granting owner from source book. Dashboard correction links focus a selected choice’s Clear button or the relevant input. Filtering and inspection never save the character.
+
+Skills show committed ranks, pending purchases or refunds, and the preview budget together. The shared action column holds Apply ranks and Cancel. Pending rows use the celadon selection surface.

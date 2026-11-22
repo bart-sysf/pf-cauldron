@@ -8,18 +8,16 @@ Mode: Operate
 
 **Own-world.** Deep spruce carries the app header and the sheet's identity. Soft celadon frames a warm white working surface. Rust marks validation. Slab lettering identifies the working sheet and a compact sans-serif keeps dense controls legible.
 
-**Story.** Start or resume, choose race and class, set scores and distribute choices. Read the derived result and choose any review issue to return to its control.
+**Story.** Open a sheet from the browser roster or start a character. Follow the six steps, review the results and use correction links to reach the relevant control.
 
-**First viewport.** The editor shows its title and save state above a continuous form. The adjoining desk-height sheet keeps the character and eight summary statistics in view. On phones the review action opens a single-column sheet.
+**First viewport.** The sheet starts with its identity and working content. Editor form controls and available choices occupy the same main column. The wide layout keeps a separate column for actions, save feedback and the inspected choice. On narrow screens content comes first and a jump link reaches the action column.
 
-**Form.** Code-led task editor with an adjoining live sheet. The optional concept launcher was unavailable.
+**Form.** Use semantic groups and borders to distinguish portions of the sheet. Keep the common action column in the same position across dashboard and editors. Under 61rem it falls into the natural DOM order below the working content. The return link restores focus to the last control when possible.
 
-**Finish.** Unreviewed and undocumented is unfinished. The build ends with the finish review, the verdict and the visual design record.
+## Choice and skill editing
 
-## Choice editor implementation
+The Feats workspace combines level, racial and class slots. Repeatable choices retain available and selected lists in the main column. A row opens its requirements, effects, granting owner and source in the shared inspector. Double-click adds an eligible option under the same rules as Select. Keyboard inspection focuses the detail heading and the return control leads back to the option. A correction link focuses the relevant input, search field or Clear button.
 
-Keep the continuous working sheet and adjacent dashboard. The Feats workspace combines the level, racial and class feat slots. Repeatable choices use available and selected lists with an option inspector alongside them on wide screens. A row opens its details and double-click chooses it under the same rules as the Select button. Phone layouts stack the panels and offer a jump to the selected list. Single-pick categories stay in a continuous panel.
+Eligible-first browsing, Show all, name search and twenty-result disclosure share one vocabulary. Selected entries span the category’s targets and stay outside its filters. Automatic grants remain separate. The dashboard’s open actions show retained conflicts first.
 
-Eligible-first browsing, Show all, name search and twenty-result disclosure share one vocabulary. Selected entries span the category’s targets and stay outside its filters. Owner and source remain distinct and automatic grants remain separate. The dashboard Actions widget and review share the evaluator’s open actions, put conflicts first, and focus the affected input, slot search or Clear button.
-
-Firefox verification at desktop and 375px covered zero allowance, long names, incremental results, retained conflicts, and keyboard correction. The editor and review fit both widths without horizontal scrolling.
+Skills use explicit Buy, Refund and Undo controls. The main column shows assigned, pending and remaining ranks, and the right column holds Apply ranks and Cancel. Dashboard totals reflect committed purchases.

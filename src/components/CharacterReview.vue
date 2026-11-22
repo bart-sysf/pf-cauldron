@@ -2,15 +2,14 @@
 import { computed } from 'vue';
 import { abilities, abilityNames, type CharacterChoices, type evaluateCharacter } from '../engine/character';
 import { choiceGroupsForSection, sectionHref, sectionLabels } from '../engine/character-sections';
-import CharacterActions from './CharacterActions.vue';
 import CharacterStats from './CharacterStats.vue';
 
 const props = defineProps<{
   result: ReturnType<typeof evaluateCharacter>;
   choices: CharacterChoices;
-  resumeHref?: string;
+  characterId: string;
+  editHref: (field: string) => string;
 }>();
-defineEmits<{ edit: [field: string] }>();
 
 const identity = computed(() => [
   ['Race', props.result.race?.name || '—'],
@@ -37,24 +36,19 @@ function signed(value: number | null) {
       <p>Level 1<span v-if="result.race"> · {{ result.race.name }}</span><span v-if="result.characterClass"> · {{ result.characterClass.name }}</span><span v-if="choices.alignment"> · {{ choices.alignment }}</span></p>
     </header>
     <div class="review-body">
-      <div class="dashboard-status">
-        <p class="sheet-state" :data-complete="result.complete" role="status">{{ result.complete ? 'Character complete' : 'Character in progress' }}</p>
-        <a v-if="resumeHref" :href="resumeHref" class="button button-primary">Resume creation</a>
-      </div>
-      <CharacterActions :result="result" dashboard @edit="$emit('edit', $event)" />
       <section class="review-section" aria-labelledby="information-review-heading">
-        <h3 id="information-review-heading"><a href="#/edit/information">Character information</a></h3>
+        <h3 id="information-review-heading"><a :href="sectionHref('edit', 'information', characterId)">Character information</a></h3>
         <dl class="identity-grid">
           <div v-for="[label, value] in identity" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
         </dl>
       </section>
       <section class="review-section" aria-labelledby="statistics-heading">
         <h3 id="statistics-heading">Unequipped statistics</h3>
-        <p class="section-note">Derived from <a href="#/edit/information">race</a>, <a href="#/edit/abilities">abilities</a>, <a href="#/edit/class">class</a> and <a href="#/edit/feats">choices</a>. Unknown figures appear as —.</p>
+        <p class="section-note">Derived from <a :href="sectionHref('edit', 'information', characterId)">race</a>, <a :href="sectionHref('edit', 'abilities', characterId)">abilities</a>, <a :href="sectionHref('edit', 'class', characterId)">class</a> and <a :href="sectionHref('edit', 'feats', characterId)">choices</a>. Unknown figures appear as —.</p>
         <CharacterStats :stats="result.stats" />
       </section>
       <section v-for="section in sections" :key="section.id" class="review-section" :aria-labelledby="`${section.id}-review-heading`">
-        <h3 :id="`${section.id}-review-heading`"><a :href="sectionHref('edit', section.id)">{{ sectionLabels[section.id] }}</a></h3>
+        <h3 :id="`${section.id}-review-heading`"><a :href="sectionHref('edit', section.id, characterId)">{{ sectionLabels[section.id] }}</a></h3>
         <template v-if="section.id === 'abilities'">
           <p class="section-note">
             {{ result.generation.method === 'point-buy' ? 'Point buy' : result.generation.method === 'roll' ? '4d6 drop lowest' : 'Manual entry' }}
@@ -76,7 +70,7 @@ function signed(value: number | null) {
           </table>
         </template>
         <template v-if="section.id === 'class'">
-          <p class="section-note">Race and class features come from <a href="#/edit/information">Character information</a> and <a href="#/edit/class">Class</a>.</p>
+          <p class="section-note">Race and class features come from <a :href="sectionHref('edit', 'information', characterId)">Character information</a> and <a :href="sectionHref('edit', 'class', characterId)">Class</a>.</p>
           <p v-if="!result.race && !result.characterClass" class="section-note">Choose a race and class to see their features.</p>
           <div v-for="entry in [result.race, result.characterClass].filter((item) => item !== undefined)" :key="entry.id" class="feature-group">
             <h4>{{ entry.name }}</h4>
@@ -102,7 +96,7 @@ function signed(value: number | null) {
               </tbody>
             </table>
             <div v-for="[id, rank] in result.inactiveSkills" :key="id" class="review-pick">
-              <button class="issue-link" type="button" @click="$emit('edit', `skill:${id}`)">{{ id }} · {{ rank }} retained rank · Unavailable skill</button>
+              <a class="issue-link" :href="editHref(`skill:${id}`)">{{ id }} · {{ rank }} retained rank · Unavailable skill</a>
             </div>
           </details>
         </template>
@@ -119,7 +113,7 @@ function signed(value: number | null) {
           <template v-for="slot in group.slots" :key="slot.id">
             <p v-if="!slot.selected.length" class="section-note">{{ slot.name }} · {{ slot.allowed ? 'Unselected' : slot.reason || 'No allowance' }}</p>
             <div v-for="pick in slot.selected" :key="pick.field" class="review-pick" :data-effective="pick.effective">
-              <button type="button" class="issue-link" @click="$emit('edit', pick.field)">{{ pick.name }}{{ pick.effective ? '' : ' · Inactive conflict' }}</button>
+              <a class="issue-link" :href="editHref(pick.field)">{{ pick.name }}{{ pick.effective ? '' : ' · Inactive conflict' }}</a>
               <p class="section-note">{{ slot.name }}<span v-if="slot.owner"> · Granted by {{ slot.owner }}</span> · Source: {{ pick.source || slot.source }}</p>
               <p v-for="detail in pick.detail" :key="detail" class="section-note">{{ detail }}</p>
               <p v-if="pick.reason" class="error">{{ pick.reason }}</p>
@@ -133,9 +127,6 @@ function signed(value: number | null) {
 
 <style scoped>
 .character-dashboard { width: 100%; }
-.dashboard-status { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding-block: 1rem; }
-.dashboard-status .sheet-state { margin: 0; }
-.dashboard-status .button { text-decoration: none; }
 .identity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem 1.25rem; margin-block: 1rem 0; }
 .identity-grid dt { font-size: .8125rem; color: var(--muted); }
 .identity-grid dd { margin: .1rem 0 0; overflow-wrap: anywhere; }

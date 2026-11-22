@@ -50,8 +50,8 @@ describe('bundled catalog extension', () => {
 
     expect(versions).toEqual({ core: '1.0.0', 'test-training': '1.0.0' });
     const options = { indexedDB: new IDBFactory(), rulesetVersion, sourceVersions: versions };
-    expect((await createCharacterStorage(options).save(choices)).ok).toBe(true);
-    const restored = await createCharacterStorage(options).load();
+    expect((await createCharacterStorage(options).create('extended-character', choices)).ok).toBe(true);
+    const restored = await createCharacterStorage(options).load('extended-character');
     expect(restored.status).toBe('restored');
     if (restored.status !== 'restored') throw new Error('Saved fixture could not be restored.');
     expect(restored.record.choices).toEqual(choices);

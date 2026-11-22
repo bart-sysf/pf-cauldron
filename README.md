@@ -22,15 +22,15 @@ pnpm run preview
 
 Open [the built preview](http://localhost:4321) after stopping the development server. Use `pnpm exec astro preview stop` to stop the preview. FeatForge runs as a static site and requires no remote API.
 
-The browser stores one character, complete or incomplete, in IndexedDB. Use the same browser, host and port to resume. For example, `localhost:4321` and `127.0.0.1:4321` store separate characters. Clearing this site's browser data removes the save.
+The browser saves your character roster in IndexedDB. Use the same browser, host and port to reopen a bookmark. For example, `localhost:4321` and `127.0.0.1:4321` have separate rosters. Clearing this site’s browser data removes that roster.
 
 ## Create and resume a character
 
-New characters start with Character information, followed by Ability scores, Class and favored benefit, Skills, Languages, and Feats and other choices. Every step allows incomplete inputs and offers a return to the dashboard. Name, race and class are required for completion. Alignment and appearance details are optional and do not change statistics. Physical descriptions accept plain text and units.
+Open **Saved characters** at `/` to start a new character or reopen a sheet. New characters start with Character information, followed by Ability scores, Class and favored benefit, Skills, Languages, and Feats and other choices. Every step allows incomplete inputs and offers a return to the dashboard. Name, race and class are required for completion. Alignment and appearance details are optional and do not change statistics. Physical descriptions accept plain text and units.
 
 The dashboard shows the whole character, derived unequipped statistics and remaining actions. Each editable heading opens its standalone editor, including sections that are still empty. Correction actions open the relevant control for a missing choice or retained conflict. Skills disclose their ranks and totals. Automatic grants and selected choices retain their granting owner and source. Changes to race, class or abilities keep invalid selections visible until cleared.
 
-Restoring at the root opens the dashboard. **Resume creation** returns an unfinished character to its saved wizard step. After the final step, it returns to the earliest unresolved section. Standalone edits preserve the wizard checkpoint. Section URLs such as `/#/edit/skills` and `/#/create/abilities` support reload and browser Back/Forward. Keep the same origin to retain access to the browser save.
+**Resume creation** opens the saved wizard step or the earliest unresolved section after Finish. Standalone edits preserve the wizard checkpoint. Bookmark a sheet at `/dashboard/?character=<id>` or a step at `/create/abilities/?character=<id>` or `/edit/skills/?character=<id>`. These links support direct loads, reload, and browser history. Older hash bookmarks open the same step and ask you to choose a sheet when the roster contains several.
 
 ### Generate ability scores
 
@@ -40,7 +40,32 @@ Restoring at the root opens the dashboard. **Resume creation** returns an unfini
 
 Method changes that replace entered values can be cancelled. Racial adjustments apply after base generation, including selectable adjustments on the ability page. The dashboard shows base, racial adjustment, final score and modifier separately.
 
-Existing supported saves reopen as manual characters, with optional identity details blank. Saving intentionally upgrades their format; older application versions may show unsupported-format recovery for upgraded saves. Keep those records intact when rolling back the application and use a compatible reader to recover them. Save/retry status and confirmed replacement remain available throughout the flow.
+The roster upgrade automatically moves a compatible single-character save under its original ID. Early saves reopen with manual ability generation and optional identity details blank. Unsupported records stay intact and the roster shows a recovery notice. If an older tab blocks the upgrade, close old FeatForge tabs and retry. If two tabs change the same character, FeatForge preserves the first committed revision and offers the other tab a reload.
+
+### Buy skill ranks
+
+In **Skills**, Buy or Refund stages rank changes and updates the preview totals and remaining allowance. Each level 1 skill holds up to one rank. A trained class skill receives +3 in addition to its rank and ability modifier. **Apply ranks** or **Save** commits the batch. **Cancel** clears the pending changes. The dashboard displays saved assignments and links to a pending batch. Leaving the page with an uncommitted batch can prompt you to stay.
+
+## Package and release
+
+Build the static site before packaging it so Docker uses the checked output.
+
+```sh
+pnpm run build
+docker build --target production -t pf-featforge:local .
+docker run --rm --read-only --tmpfs /tmp -p 127.0.0.1:4387:8080 pf-featforge:local
+```
+
+Open [the local image](http://localhost:4387/). The same image serves the roster, dashboard, section URLs, rules sources and generated assets. To check the character flow in an isolated headless Firefox profile, run `node scripts/acceptance.mjs http://localhost:4387/`.
+
+Pull requests check types, tests, static output and HTTP responses from the image. A qualifying merge into `main` publishes a GitHub release and the image `ghcr.io/bart-sysf/pf-featforge:<version>`. Semantic-release selects the version. `breaking:` requests a major bump, `feat:` a minor bump, and `fix:` or `chore:` a patch bump. The Git tag, `VERSION` and `CHANGELOG.md` come from that release. A Trivy scan reports fixable high and critical findings after the image publishes.
+
+```sh
+gh release view --repo bart-sysf/pf-featforge v<version>
+docker buildx imagetools inspect ghcr.io/bart-sysf/pf-featforge:<version>
+```
+
+If GitHub release succeeds but the image upload fails, rerun the original approved workflow so it can recover that version from the Git tag and publish the verified image. An existing tag stays intact. For a defective release, merge a reviewed fix or revert to release a new version. Use a roster-aware build on the same browser origin to recover after the database upgrade. Any live deployment requires a separate SyS-F orchestrator pull request.
 
 ## Extend the catalog
 

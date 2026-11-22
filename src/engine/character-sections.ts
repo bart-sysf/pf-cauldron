@@ -13,15 +13,39 @@ export const sectionLabels: Record<CharacterStep, string> = {
 
 export type CharacterView = { mode: 'dashboard' } | { mode: 'create' | 'edit'; section: CharacterStep };
 
-export function viewFromHash(hash: string): CharacterView {
-  const match = /^#\/(create|edit)\/([^/]+)$/.exec(hash);
+export type CharacterRoute =
+  | { kind: 'roster' | 'unknown' }
+  | { kind: 'choose' | 'legacy'; view: CharacterView }
+  | { kind: 'character'; view: CharacterView; id: string; field?: string };
+
+function sectionView(path: string): CharacterView | undefined {
+  const match = /^\/(create|edit)\/([^/]+)\/?$/.exec(path);
   const mode = match?.[1];
   const section = characterSteps.find((step) => step === match?.[2]);
-  return section && (mode === 'create' || mode === 'edit') ? { mode, section } : { mode: 'dashboard' };
+  if (section && (mode === 'create' || mode === 'edit')) return { mode, section };
 }
 
-export function sectionHref(mode: 'create' | 'edit', section: CharacterStep) {
-  return `#/${mode}/${section}`;
+export function characterRoute(url: URL): CharacterRoute {
+  if (url.pathname === '/') {
+    const view = sectionView(url.hash.slice(1));
+    return view ? { kind: 'legacy', view } : { kind: 'roster' };
+  }
+  const view = /^\/dashboard\/?$/.test(url.pathname) ? { mode: 'dashboard' } as const : sectionView(url.pathname);
+  if (!view) return { kind: 'unknown' };
+  const [id, ...duplicates] = url.searchParams.getAll('character');
+  if (!id?.trim() || duplicates.length) return { kind: 'choose', view };
+  return { kind: 'character', view, id, field: url.searchParams.get('focus') ?? undefined };
+}
+
+export function characterHref(view: CharacterView, id: string, field?: string) {
+  const query = new URLSearchParams({ character: id });
+  if (field) query.set('focus', field);
+  const path = view.mode === 'dashboard' ? '/dashboard/' : `/${view.mode}/${view.section}/`;
+  return `${path}?${query}`;
+}
+
+export function sectionHref(mode: 'create' | 'edit', section: CharacterStep, id: string, field?: string) {
+  return characterHref({ mode, section }, id, field);
 }
 
 type ChoiceSection = Extract<CharacterStep, 'abilities' | 'class' | 'languages' | 'feats'>;
