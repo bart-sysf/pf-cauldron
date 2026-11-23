@@ -1,61 +1,87 @@
-# Core starter catalog
+# Core Rulebook catalog
 
-The game mechanics in this directory, including the concise original mechanical
-summaries in `races.yaml` and `classes.yaml`, are Open Game Content under the
-Open Game License version 1.0a. See [the included license](OGL-1.0a.txt), including
-its Section 15 copyright notices.
+The Pathfinder First Edition mechanics in this directory are Open Game Content
+under the Open Game License version 1.0a. This includes the original rules
+summaries in the race, class, feat and choice files. The included license
+preserves the official wording and complete Section 15 notice list, with a
+final copyright notice for the catalog’s original Open Game Content.
+[Open Game License and Section 15](OGL-1.0a.txt) · [Source declaration](https://legacy.aonprd.com/openGameLicense.html)
 
-Paizo deity names and descriptive references in `deities.yaml` are used under
-[Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The
-application code, visual design and these deity references are outside the Open
-Game Content designation. See the Community Use notice on the site’s Rules
-sources and license page.
+The application code and visual design are outside the catalog’s Open Game
+Content designation. The deity names and references in `deities.yaml` retain
+their separate Community Use designation. The twenty existing deity records
+were cross-checked for alignment, portfolio, domains and favored weapon against
+Archives of Nethys. Cleric eligibility and choices use the one-step alignment
+rule, the deity's domains and the character's alignment. The class also allows
+a GM-approved divine concept with compatible domains.
+[Paizo Community Use Policy](https://paizo.com/licenses/communityuse) · [Archives of Nethys deity index](https://aonprd.com/DeitiesByGroup.aspx) · [Cleric rules](https://legacy.aonprd.com/coreRulebook/classes/cleric.html#domains)
 
-Mechanics were transcribed into a small level 1 subset on 2026-11-21 from the
-legacy official Reference Document, hosted by Archives of Nethys:
+## Character and advancement rules
 
-- Races, ability adjustments, traits and languages: https://legacy.aonprd.com/coreRulebook/races.html
-- Fighter numbers, class skills and features: https://legacy.aonprd.com/coreRulebook/classes/fighter.html
-- Original Rogue numbers, class skills and features: https://legacy.aonprd.com/coreRulebook/classes/rogue.html
-- Skill abilities and trained-only flags: https://legacy.aonprd.com/coreRulebook/skillDescriptions.html
-- Feat categories, prerequisites and effects: https://legacy.aonprd.com/coreRulebook/feats.html
-- General character creation rules: https://legacy.aonprd.com/coreRulebook/gettingStarted.html
-- Ability generation, purchase costs and modifiers: https://legacy.aonprd.com/coreRulebook/gettingStarted.html#generating-ability-scores
-- The nine alignments and one-step distance: https://legacy.aonprd.com/coreRulebook/additionalRules.html#alignment
-- Source Open Content declaration and exact OGL text: https://legacy.aonprd.com/openGameLicense.html
+- Race data covers all seven Core Rulebook races, including ability adjustments,
+  starting and bonus languages, size and racial traits. Half-Elf and Half-Orc
+  each have their own adjustment choice. Gnome Obsessive and Half-Elf
+  Adaptability have their own skill choices. The Human and Half-Elf bonus
+  language list uses eligible languages in the active catalog.
+  [Core races](https://legacy.aonprd.com/coreRulebook/races.html)
+- Level rows track named features and spell access at their owning class level.
+  Character level controls general feats, ability increases and maximum skill
+  ranks. Base attack bonus and base saves use each class’s cumulative values and
+  add across classes. Hit points use the starting maximum or the later recorded
+  die result plus Constitution, with a minimum of one HP per level. Eligible
+  favored class levels add the recorded reward.
+  [Character advancement](https://legacy.aonprd.com/coreRulebook/classes.html#character-advancement) · [Constitution](https://legacy.aonprd.com/coreRulebook/gettingStarted.html#constitution-con)
+- Skills use the Core governing abilities, class lists, trained-only flags and
+  individual specialties. The class skill bonus requires at least one rank.
+  Feats use Core names, categories, prerequisites and passive effects where the
+  sheet has a corresponding statistic. Toughness uses its total Hit Dice
+  scaling. Dodge’s AC bonus applies while the character retains Dexterity to AC.
+  [Skill acquisition](https://legacy.aonprd.com/coreRulebook/usingSkills.html) · [Skill descriptions](https://legacy.aonprd.com/coreRulebook/skillDescriptions.html) · [Core feats](https://legacy.aonprd.com/coreRulebook/feats.html)
+- Ability generation uses the Core purchase costs for base scores 7–18.
+  Low, Standard, High and Epic budgets are 10, 15, 20 and 25. The rolled method
+  uses six independent sets of four six-sided dice and drops each set’s lowest
+  die. Manual entry accepts whole base scores 3–18. Racial adjustments apply
+  after generation. Modifiers use the rounded-down value of (score − 10) ÷ 2.
+  Exact-budget completion, saved assignments and cancellation are application
+  behavior. [Ability generation](https://legacy.aonprd.com/coreRulebook/gettingStarted.html#generating-ability-scores)
+- Alignment uses the lawful, neutral and chaotic axis and the good, neutral and
+  evil axis, with Neutral at the center. [Alignment](https://legacy.aonprd.com/coreRulebook/additionalRules.html#alignment)
 
-`OGL-1.0a.txt` preserves the official page's license text and complete Section 15
-notice list, with a final copyright notice for this catalog's original Open Game
-Content. HTML markup is removed and HTML character entities are decoded; the
-license wording is unchanged. The full notice list is retained even though this
-starter uses only Core mechanics. The source declaration identifies the game
-mechanics as Open Game Content and excludes the source's Product Identity.
+## Class and choice sources
 
-Coverage: Human and Dwarf; original Fighter and Rogue at level 1; sixteen skills;
-Dodge, Improved Initiative, Toughness and Iron Will; eight languages. Human bonus
-languages are intentionally a subset. Context-sensitive racial and class benefits
-are displayed separately from unconditional numeric totals. Dodge is represented
-in the unequipped AC total; its dodge bonus is lost when denied Dexterity to AC.
-Toughness is modeled at level 1 only. No equipment effects are calculated.
+Class progressions and the class-owned choice pools and prerequisites come from
+the original Core class tables and rules sections. The prose in the catalog
+summarizes when selected abilities apply. Stat and skill totals use the effects
+the sheet can calculate from the character's saved choices.
 
-The separate `tests/fixtures/catalog/extension.yaml` is synthetic test content,
-not an additional published feat. It demonstrates supported operations without
-claiming a new source rule.
+| Class and source | Choice and progression data |
+| --- | --- |
+| [Barbarian](https://legacy.aonprd.com/coreRulebook/classes/barbarian.html) | Rage powers, gated powers and stackable selections |
+| [Bard](https://legacy.aonprd.com/coreRulebook/classes/bard.html) | Versatile Performance specialties, spells per day and spells known |
+| [Cleric](https://legacy.aonprd.com/coreRulebook/classes/cleric.html) | Domains, channel polarity, spells per day and domain slots |
+| [Druid](https://legacy.aonprd.com/coreRulebook/classes/druid.html) | Nature bond, domain or animal companion, spells per day |
+| [Fighter](https://legacy.aonprd.com/coreRulebook/classes/fighter.html) | Combat bonus feats, replacement levels and weapon training groups |
+| [Monk](https://legacy.aonprd.com/coreRulebook/classes/monk.html) | Bonus feat pools, flurry, unarmed damage, AC and speed progressions |
+| [Paladin](https://legacy.aonprd.com/coreRulebook/classes/paladin.html) | Mercies, divine bond, mount and delayed casting |
+| [Ranger](https://legacy.aonprd.com/coreRulebook/classes/ranger.html) | Favored enemies and terrains, combat styles, hunter’s bond and delayed casting |
+| [Rogue](https://legacy.aonprd.com/coreRulebook/classes/rogue.html) | Talents, advanced talents and their dependencies |
+| [Sorcerer](https://legacy.aonprd.com/coreRulebook/classes/sorcerer.html) | Bloodlines, ancestry, bloodline feats and spells, spells per day and spells known |
+| [Wizard](https://legacy.aonprd.com/coreRulebook/classes/wizard.html) | Arcane school, opposition, bond, familiars, spells per day and spellbook access |
 
-Ability generation uses the Core purchase costs for base scores 7–18:
-−4, −2, −1, 0, 1, 2, 3, 5, 7, 10, 13 and 17 respectively. Fantasy budgets
-are Low 10, Standard 15, High 20 and Epic 25. The rolled method uses six
-independent sets of four six-sided dice, dropping each set's lowest die. Manual
-entry accepts whole-number base scores 3–18. Racial adjustments apply after
-generation. Ability modifiers use floor((final score − 10) / 2). Exact-budget
-completion, saved assignments and cancellation are application behavior.
+`spells.yaml` uses the Core spell lists and spell stat blocks for stable spell
+IDs, names, eligible class levels, schools and descriptors. The individual
+spell entries explain effects and descriptors that depend on a casting choice.
+`spell-grants.yaml` maps domain spells by spell level and bloodline spells by
+sorcerer class level. The domain list includes 33 Core domains. The bloodline
+list includes 10 Core bloodlines. Schools and bloodlines have access rules in
+their individual class sections.
+[Core spell lists](https://legacy.aonprd.com/coreRulebook/spellLists.html) · [Spell index](https://legacy.aonprd.com/coreRulebook/spellIndex.html) · [Magic and bonus slots](https://legacy.aonprd.com/coreRulebook/magic.html)
 
-Alignment combines lawful/neutral/chaotic with good/neutral/evil, using “Neutral”
-for the center. The catalog includes the twenty deities from the Pathfinder RPG
-Core Rulebook’s Deities of Golarion table. Names, deity alignments and portfolios
-were cross-checked against Archives of Nethys:
-https://aonprd.com/DeitiesByGroup.aspx
+The sheet records rules that affect persistent character totals and choices.
+Notes describe combat-only modifiers, equipment-dependent benefits, daily
+selections, ability uses and immunities. Spell progression records access and
+selected spells for future preparation support. Daily preparation, spent slots,
+casting and resolution are outside the sheet’s scope.
 
-For this builder, selecting a deity requires a character alignment within one
-step of the deity’s alignment on either axis, following the Core cleric rule.
-Deity, alignment and appearance have no effects on derived statistics.
+Catalog extension fixtures use synthetic sources to exercise references and
+advancement grants.

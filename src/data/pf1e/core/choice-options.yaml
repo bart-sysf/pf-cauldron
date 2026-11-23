@@ -46,3 +46,453 @@ entries:
     grantId: human-adjustment
     prerequisites: []
     effects: [{ kind: ability-adjustment, ability: cha, value: 2 }]
+  - id: gnome-obsessive-craft-alchemy
+    name: Craft (Alchemy)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-alchemy, value: 2 }]
+  - id: gnome-obsessive-craft-armor
+    name: Craft (Armor)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-armor, value: 2 }]
+  - id: gnome-obsessive-craft-bows
+    name: Craft (Bows)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-bows, value: 2 }]
+  - id: gnome-obsessive-craft-traps
+    name: Craft (Traps)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-traps, value: 2 }]
+  - id: gnome-obsessive-craft-weapons
+    name: Craft (Weapons)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-weapons, value: 2 }]
+  - id: gnome-obsessive-craft-clothing
+    name: Craft (Clothing)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-clothing, value: 2 }]
+  - id: gnome-obsessive-craft-jewelry
+    name: Craft (Jewelry)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-jewelry, value: 2 }]
+  - id: gnome-obsessive-craft-leather
+    name: Craft (Leather)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-leather, value: 2 }]
+  - id: gnome-obsessive-craft-stone
+    name: Craft (Stone)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-stone, value: 2 }]
+  - id: gnome-obsessive-craft-wood
+    name: Craft (Wood)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-wood, value: 2 }]
+  - id: gnome-obsessive-profession-farmer
+    name: Profession (Farmer)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-farmer, value: 2 }]
+  - id: gnome-obsessive-profession-gardener
+    name: Profession (Gardener)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-gardener, value: 2 }]
+  - id: gnome-obsessive-profession-herbalist
+    name: Profession (Herbalist)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-herbalist, value: 2 }]
+  - id: gnome-obsessive-profession-hunter
+    name: Profession (Hunter)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-hunter, value: 2 }]
+  - id: gnome-obsessive-profession-merchant
+    name: Profession (Merchant)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-merchant, value: 2 }]
+  - id: gnome-obsessive-profession-soldier
+    name: Profession (Soldier)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-soldier, value: 2 }]
+  - id: gnome-obsessive-profession-warden
+    name: Profession (Warden)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-warden, value: 2 }]
+  - id: half-elf-skill-focus-acrobatics
+    name: Skill Focus (Acrobatics)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: acrobatics }]
+  - id: half-elf-skill-focus-appraise
+    name: Skill Focus (Appraise)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: appraise }]
+  - id: half-elf-skill-focus-bluff
+    name: Skill Focus (Bluff)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: bluff }]
+  - id: half-elf-skill-focus-climb
+    name: Skill Focus (Climb)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: climb }]
+  - id: half-elf-skill-focus-craft-alchemy
+    name: Skill Focus (Craft (alchemy))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-alchemy }]
+  - id: half-elf-skill-focus-craft-armor
+    name: Skill Focus (Craft (armor))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-armor }]
+  - id: half-elf-skill-focus-craft-bows
+    name: Skill Focus (Craft (bows))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-bows }]
+  - id: half-elf-skill-focus-craft-clothing
+    name: Skill Focus (Craft (clothing))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-clothing }]
+  - id: half-elf-skill-focus-craft-jewelry
+    name: Skill Focus (Craft (jewelry))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-jewelry }]
+  - id: half-elf-skill-focus-craft-leather
+    name: Skill Focus (Craft (leather))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-leather }]
+  - id: half-elf-skill-focus-craft-stone
+    name: Skill Focus (Craft (stone))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-stone }]
+  - id: half-elf-skill-focus-craft-traps
+    name: Skill Focus (Craft (traps))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-traps }]
+  - id: half-elf-skill-focus-craft-weapons
+    name: Skill Focus (Craft (weapons))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-weapons }]
+  - id: half-elf-skill-focus-craft-wood
+    name: Skill Focus (Craft (wood))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-wood }]
+  - id: half-elf-skill-focus-diplomacy
+    name: Skill Focus (Diplomacy)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: diplomacy }]
+  - id: half-elf-skill-focus-disable-device
+    name: Skill Focus (Disable Device)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: disable-device }]
+  - id: half-elf-skill-focus-disguise
+    name: Skill Focus (Disguise)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: disguise }]
+  - id: half-elf-skill-focus-escape-artist
+    name: Skill Focus (Escape Artist)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: escape-artist }]
+  - id: half-elf-skill-focus-fly
+    name: Skill Focus (Fly)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: fly }]
+  - id: half-elf-skill-focus-handle-animal
+    name: Skill Focus (Handle Animal)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: handle-animal }]
+  - id: half-elf-skill-focus-heal
+    name: Skill Focus (Heal)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: heal }]
+  - id: half-elf-skill-focus-intimidate
+    name: Skill Focus (Intimidate)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: intimidate }]
+  - id: half-elf-skill-focus-knowledge-arcana
+    name: Skill Focus (Knowledge (arcana))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: knowledge-arcana }]
+  - id: half-elf-skill-focus-knowledge-dungeoneering
+    name: Skill Focus (Knowledge (dungeoneering))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: knowledge-dungeoneering }]
+  - id: half-elf-skill-focus-knowledge-engineering
+    name: Skill Focus (Knowledge (engineering))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: knowledge-engineering }]
+  - id: half-elf-skill-focus-knowledge-geography
+    name: Skill Focus (Knowledge (geography))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: knowledge-geography }]
+  - id: half-elf-skill-focus-knowledge-history
+    name: Skill Focus (Knowledge (history))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: knowledge-history }]
+  - id: half-elf-skill-focus-knowledge-local
+    name: Skill Focus (Knowledge (local))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: knowledge-local }]
+  - id: half-elf-skill-focus-knowledge-nature
+    name: Skill Focus (Knowledge (nature))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: knowledge-nature }]
+  - id: half-elf-skill-focus-knowledge-nobility
+    name: Skill Focus (Knowledge (nobility))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: knowledge-nobility }]
+  - id: half-elf-skill-focus-knowledge-planes
+    name: Skill Focus (Knowledge (planes))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: knowledge-planes }]
+  - id: half-elf-skill-focus-knowledge-religion
+    name: Skill Focus (Knowledge (religion))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: knowledge-religion }]
+  - id: half-elf-skill-focus-linguistics
+    name: Skill Focus (Linguistics)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: linguistics }]
+  - id: half-elf-skill-focus-perception
+    name: Skill Focus (Perception)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: perception }]
+  - id: half-elf-skill-focus-perform-act
+    name: Skill Focus (Perform (act))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: perform-act }]
+  - id: half-elf-skill-focus-perform-comedy
+    name: Skill Focus (Perform (comedy))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: perform-comedy }]
+  - id: half-elf-skill-focus-perform-dance
+    name: Skill Focus (Perform (dance))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: perform-dance }]
+  - id: half-elf-skill-focus-perform-keyboard-instruments
+    name: Skill Focus (Perform (keyboard instruments))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: perform-keyboard-instruments }]
+  - id: half-elf-skill-focus-perform-oratory
+    name: Skill Focus (Perform (oratory))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: perform-oratory }]
+  - id: half-elf-skill-focus-perform-percussion-instruments
+    name: Skill Focus (Perform (percussion instruments))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: perform-percussion-instruments }]
+  - id: half-elf-skill-focus-perform-sing
+    name: Skill Focus (Perform (sing))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: perform-sing }]
+  - id: half-elf-skill-focus-perform-string-instruments
+    name: Skill Focus (Perform (string instruments))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: perform-string-instruments }]
+  - id: half-elf-skill-focus-perform-wind-instruments
+    name: Skill Focus (Perform (wind instruments))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: perform-wind-instruments }]
+  - id: half-elf-skill-focus-profession-farmer
+    name: Skill Focus (Profession (farmer))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-farmer }]
+  - id: half-elf-skill-focus-profession-gardener
+    name: Skill Focus (Profession (gardener))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-gardener }]
+  - id: half-elf-skill-focus-profession-herbalist
+    name: Skill Focus (Profession (herbalist))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-herbalist }]
+  - id: half-elf-skill-focus-profession-hunter
+    name: Skill Focus (Profession (hunter))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-hunter }]
+  - id: half-elf-skill-focus-profession-merchant
+    name: Skill Focus (Profession (merchant))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-merchant }]
+  - id: half-elf-skill-focus-profession-soldier
+    name: Skill Focus (Profession (soldier))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-soldier }]
+  - id: half-elf-skill-focus-profession-warden
+    name: Skill Focus (Profession (warden))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-warden }]
+  - id: half-elf-skill-focus-ride
+    name: Skill Focus (Ride)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: ride }]
+  - id: half-elf-skill-focus-sense-motive
+    name: Skill Focus (Sense Motive)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: sense-motive }]
+  - id: half-elf-skill-focus-sleight-of-hand
+    name: Skill Focus (Sleight of Hand)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: sleight-of-hand }]
+  - id: half-elf-skill-focus-spellcraft
+    name: Skill Focus (Spellcraft)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: spellcraft }]
+  - id: half-elf-skill-focus-stealth
+    name: Skill Focus (Stealth)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: stealth }]
+  - id: half-elf-skill-focus-survival
+    name: Skill Focus (Survival)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: survival }]
+  - id: half-elf-skill-focus-swim
+    name: Skill Focus (Swim)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: swim }]
+  - id: half-elf-skill-focus-use-magic-device
+    name: Skill Focus (Use Magic Device)
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: use-magic-device }]

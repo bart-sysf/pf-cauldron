@@ -17,3 +17,15 @@ entries:
     groupId: favored-benefit
     prerequisites: [{ kind: class, id: fighter }]
     effects: [{ kind: skill-ranks, value: 2 }]
+  - id: test-keep-watch
+    name: Keep watch
+    groupId: test-class-training
+    grantId: test-initiation
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: initiative, value: 1 }]
+  - id: test-take-cover
+    name: Take cover
+    groupId: test-class-training
+    grantId: test-initiation
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: ac, value: 1 }]

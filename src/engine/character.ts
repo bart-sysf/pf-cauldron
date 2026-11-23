@@ -1,6 +1,8 @@
-import { abilityNames, alignmentNames, type AbilityId, type Catalog, type StatId } from '../catalog/types';
+import { abilityNames, alignmentNames, type AbilityId, type Catalog } from '../catalog/types';
 import { changePicks, makeChoiceEvaluator, type CharacterIssue, type ChoiceCommand } from './choices';
 import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from './ability-generation';
+import { characterProgression, favoredClasses, oldLevelPicks, startingLevelGrants, startingRuleContext, type StartingState } from './progression';
+import { classEligibility } from './prerequisites';
 
 export { abilityNames };
 export const alignments = ['', ...alignmentNames] as const;
@@ -10,12 +12,30 @@ export type { EvaluatedChoiceGroup } from './choices';
 
 export const abilities = abilityIds;
 export const level = 1;
-export const rulesetVersion = 'pf1e:level-1:2';
+export const rulesetVersion = 'pf1e:advancement:1';
+
+export const handednessOptions = ['', 'left', 'right', 'ambidextrous'] as const;
+export type Handedness = typeof handednessOptions[number];
+
+export interface AdvancementEntry {
+  classId: string;
+  hitDieResult: number;
+  abilityIncrease?: AbilityId;
+  favoredBenefit?: 'hp' | 'skill';
+  skillRanks: Record<string, number>;
+  picks: Record<string, string[]>;
+  replacements: { grantId: string; previousId: string; optionId: string }[];
+}
 
 export interface CharacterChoices {
   name: string;
+  gender: string;
+  handedness: Handedness;
+  region: string;
+  bio: string;
   alignment: string;
   deityId?: string;
+  divineConcept?: string;
   hair: string;
   height: string;
   age: string;
@@ -25,6 +45,8 @@ export interface CharacterChoices {
   creationStep: CharacterStep | null;
   raceId: string;
   classId: string;
+  favoredClassIds: string[];
+  advancement: AdvancementEntry[];
   baseScores: Record<AbilityId, number | null>;
   skillRanks: Record<string, number>;
   picks: Record<string, string[]>;
@@ -33,8 +55,13 @@ export interface CharacterChoices {
 export function createCharacter(): CharacterChoices {
   return {
     name: '',
+    gender: '',
+    handedness: '',
+    region: '',
+    bio: '',
     alignment: '',
     deityId: '',
+    divineConcept: '',
     hair: '',
     height: '',
     age: '',
@@ -44,6 +71,8 @@ export function createCharacter(): CharacterChoices {
     creationStep: 'information',
     raceId: '',
     classId: '',
+    favoredClassIds: [],
+    advancement: [],
     baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
     skillRanks: {},
     picks: {},
@@ -72,15 +101,42 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     alignment,
     reason: alignment && deity && !deity.allowedAlignments.includes(alignment) ? alignmentRestriction : undefined,
   }));
-  if (choices.deityId && !deity) issue('deity', 'Choose a deity from the current catalog or clear this choice.');
-  if (deity && !deity.allowedAlignments.some((alignment) => alignment === choices.alignment)) {
-    issue('alignment', choices.alignment ? alignmentRestriction : 'Choose an alignment allowed by your deity.');
+  const profileReminders: CharacterIssue[] = [];
+  if (!choices.name.trim()) profileReminders.push({ field: 'name', message: 'Enter a character name.' });
+  if (!choices.gender.trim()) profileReminders.push({ field: 'gender', message: 'Enter a gender.' });
+  if (!choices.handedness) profileReminders.push({ field: 'handedness', message: 'Choose a handedness.' });
+  const optionalDetails: CharacterIssue[] = [
+    ['deity', choices.deityId, 'Choose a deity'],
+    ['alignment', choices.alignment, 'Choose an alignment'],
+    ['region', choices.region, 'Add a region'],
+    ['bio', choices.bio, 'Add a bio'],
+    ['age', choices.age, 'Add an age'],
+    ['hair', choices.hair, 'Add hair details'],
+    ['height', choices.height, 'Add a height'],
+    ['eyes', choices.eyes, 'Add eye details'],
+    ['weight', choices.weight, 'Add a weight'],
+  ].flatMap(([field, value, message]) => value?.trim() ? [] : [{ field: field!, message: message! }]);
+  const optionalConflicts: CharacterIssue[] = [];
+  if (choices.deityId && !deity) optionalConflicts.push({ field: 'deity', message: 'Choose a deity from the current catalog or clear this choice.' });
+  if (deity && choices.alignment && !deity.allowedAlignments.includes(choices.alignment as typeof deity.alignment)) {
+    optionalConflicts.push({ field: 'alignment', message: alignmentRestriction });
   }
-  if (!choices.name.trim()) issue('name', 'Enter a character name.');
   if (!race) issue('race', choices.raceId ? 'Choose a race from the current catalog.' : 'Choose a race.');
   if (!characterClass) issue('class', choices.classId ? 'Choose a class from the current catalog.' : 'Choose a class.');
 
-  const choiceEvaluator = makeChoiceEvaluator(catalog, choices.picks, { race, characterClass });
+  const favored = favoredClasses(choices);
+  const favoredLimit = race?.id === 'half-elf' ? 2 : 1;
+  const namedFavored = favored.filter((id) => catalog.classes.some((entry) => entry.id === id));
+  if (characterClass && (namedFavored.length !== favoredLimit || new Set(namedFavored).size !== favoredLimit)) {
+    issue('favored-classes', `Choose ${favoredLimit === 1 ? 'a favored class' : 'two different favored classes'}.`);
+  }
+  if (characterClass && !choices.advancement.length) {
+    const restriction = classEligibility(catalog, characterClass, choices.alignment, choices.deityId, choices.divineConcept);
+    if (restriction) issues.push(restriction);
+  }
+  const choiceEvaluator = makeChoiceEvaluator(catalog, oldLevelPicks(choices), {
+    race, characterClass, favoredAtStart: Boolean(characterClass && favored.includes(characterClass.id)),
+  });
   const automaticEffects = [...(race?.effects ?? []), ...(characterClass?.effects ?? [])];
   const adjustments = [...automaticEffects, ...choiceEvaluator.adjustments].filter(
     (effect) => effect.kind === 'ability-adjustment',
@@ -93,17 +149,11 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     scores[ability] = { base, adjustment, score, modifier: score === null ? null : Math.floor((score - 10) / 2) };
   }
 
-  const evaluated = choiceEvaluator.finish(scores);
-  const modifiers: Record<StatId, number> = { hp: 0, initiative: 0, ac: 0, fort: 0, ref: 0, will: 0 };
-  let additionalRanks = 0;
-  for (const effect of [...automaticEffects, ...evaluated.effects]) {
-    if (effect.kind === 'stat-modifier') modifiers[effect.stat] += effect.value;
-    if (effect.kind === 'skill-ranks') additionalRanks += effect.value;
-  }
-
+  const evaluated = choiceEvaluator.finish(scores, startingRuleContext(catalog, choices, scores));
+  const effects = [...automaticEffects, ...evaluated.effects];
   const intelligence = scores.int.modifier;
   const skillBudget = characterClass && intelligence !== null
-    ? Math.max(1, characterClass.skillRanks + intelligence) + additionalRanks
+    ? Math.max(1, characterClass.skillRanks + intelligence) + effects.reduce((sum, effect) => effect.kind === 'skill-ranks' ? sum + effect.value : sum, 0)
     : null;
   const spentRanks = Object.values(choices.skillRanks).reduce(
     (sum, rank) => sum + (Number.isInteger(rank) && rank > 0 ? rank : 0), 0,
@@ -117,51 +167,59 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   const knownSkills = new Set(catalog.skills.map(({ id }) => id));
   const inactiveSkills = Object.entries(choices.skillRanks).filter(([id, rank]) => !knownSkills.has(id) && rank !== 0);
   for (const [id] of inactiveSkills) issue(`skill:${id}`, `Remove the rank in unavailable skill ${id}.`);
-
-  const skills = catalog.skills.map((skill) => {
-    const rank = Object.hasOwn(choices.skillRanks, skill.id) ? choices.skillRanks[skill.id] : 0;
-    if (rank !== 0 && rank !== 1) issue(`skill:${skill.id}`, 'At level 1, use zero or one rank.');
-    const validRank = rank === 1 && skillBudget !== null && spentRanks <= skillBudget ? 1 : 0;
-    const classSkill = characterClass?.classSkills.includes(skill.id) ?? false;
-    const ability = scores[skill.ability].modifier;
-    const unavailable = skill.trainedOnly && !validRank;
-    const total = ability === null || unavailable ? null : ability + validRank + (classSkill && validRank ? 3 : 0);
-    return { ...skill, rank, classSkill, unavailable, total };
-  });
-
-  const dexterity = scores.dex.modifier;
-  const constitution = scores.con.modifier;
-  const wisdom = scores.wis.modifier;
-  const stats = {
-    hp: characterClass && constitution !== null
-      ? Math.max(1, characterClass.hitDie + constitution) + modifiers.hp
-      : null,
-    initiative: dexterity === null ? null : dexterity + modifiers.initiative,
-    bab: characterClass?.bab ?? null,
-    fort: characterClass && constitution !== null ? characterClass.fort + constitution + modifiers.fort : null,
-    ref: characterClass && dexterity !== null ? characterClass.ref + dexterity + modifiers.ref : null,
-    will: characterClass && wisdom !== null ? characterClass.will + wisdom + modifiers.will : null,
-    ac: dexterity === null ? null : 10 + dexterity + modifiers.ac,
+  const validRanks: Record<string, number> = {};
+  for (const [id, rank] of Object.entries(choices.skillRanks)) {
+    if (!knownSkills.has(id)) continue;
+    if (rank !== 0 && rank !== 1) issue(`skill:${id}`, 'At level 1, use zero or one rank.');
+    if (rank === 1 && skillBudget !== null && spentRanks <= skillBudget) validRanks[id] = 1;
+  }
+  const featSlots = evaluated.choiceGroups.flatMap(({ slots }) => slots.flatMap((slot) =>
+    slot.featCategory ? slot.selected.filter(({ effective }) => effective).map(({ id }) => ({ id, grantId: slot.id })) : [],
+  ));
+  const starting: StartingState = { abilities: scores, effects, skillRanks: validRanks, featSlots };
+  const grants = startingLevelGrants(catalog, choices, starting);
+  const progression = characterProgression(catalog, choices, starting, grants);
+  const mechanicalIssues = [...issues, ...evaluated.issues, ...grants.issues, ...progression.state.issues];
+  const groups = new Map(evaluated.choiceGroups.map((group) => [group.id, group]));
+  for (const group of grants.groups) {
+    const existing = groups.get(group.id);
+    groups.set(group.id, existing ? {
+      ...existing, slots: [...existing.slots, ...group.slots],
+      used: existing.used + group.used, allowed: existing.allowed + group.allowed, reason: group.reason,
+    } : group);
+  }
+  const skills = progression.skills.map((skill) => ({
+    ...skill, rank: choices.advancement.length ? skill.rank : choices.skillRanks[skill.id] ?? 0,
+  }));
+  const languages = {
+    ...evaluated.languages,
+    automatic: progression.classBreakdown.some(({ id }) => id === 'druid')
+      ? [...evaluated.languages.automatic, 'druidic'] : evaluated.languages.automatic,
   };
-
-  issues.push(...evaluated.issues);
   return {
-    complete: issues.length === 0,
+    complete: mechanicalIssues.length === 0,
     generation,
-    issues,
+    issues: [...mechanicalIssues, ...profileReminders],
+    mechanicalIssues,
+    profileReminders,
+    optionalDetails,
+    optionalConflicts,
+    totalLevel: progression.totalLevel,
+    classBreakdown: progression.classBreakdown,
+    progression,
     race,
     characterClass,
     deity,
     alignmentOptions,
     alignmentRestriction,
-    abilities: scores,
-    stats,
-    skillBudget,
-    spentRanks,
+    abilities: progression.state.scores,
+    stats: progression.stats,
+    skillBudget: progression.skillBudget,
+    spentRanks: choices.advancement.length ? progression.spentRanks : spentRanks,
     skills,
     inactiveSkills,
-    choiceGroups: evaluated.choiceGroups,
-    languages: evaluated.languages,
+    choiceGroups: [...groups.values()],
+    languages,
   };
 }
 

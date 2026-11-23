@@ -3,6 +3,7 @@ import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { coreCatalog } from '../src/catalog/core';
 import type { AbilityRoll } from '../src/engine/ability-generation';
 import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
+import { createDraftSession } from '../src/storage/draft-session';
 import { createCharacterStorage } from '../src/storage/character-storage';
 
 const draft = (): CharacterChoices => ({
@@ -87,6 +88,47 @@ function rollingDraft(): CharacterChoices {
 }
 
 describe('versioned character roster', () => {
+  it('restores a shipped v3 roster row without profile fields at its original revision', async () => {
+    const { indexedDB } = setup();
+    const { gender: _gender, handedness: _handedness, region: _region, bio: _bio,
+      favoredClassIds: _favored, advancement: _advancement, ...oldChoices } = draft();
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open('featforge', 2);
+      request.onupgradeneeded = () => {
+        request.result.createObjectStore('characters');
+        request.result.createObjectStore('roster', { keyPath: 'id' });
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('roster', 'readwrite');
+      tx.objectStore('roster').put({ id: 'old', revision: 7, record: {
+        schemaVersion: 3, id: 'old', ...versions,
+        choices: { ...oldChoices, classId: 'fighter', creationStep: 'skills', picks: { 'favored-benefit': ['favored-hp'] } },
+      } });
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+    const store = createCharacterStorage({
+      indexedDB, rulesetVersion: 'pf1e:advancement:1', sourceVersions: { core: '2.0.0' },
+    });
+    expect(await store.list()).toMatchObject({ status: 'listed', characters: [{ id: 'old' }] });
+    const loaded = await store.load('old');
+    expect(loaded).toMatchObject({ status: 'restored', revision: 7, record: {
+      schemaVersion: 4, choices: {
+        gender: '', handedness: '', region: '', bio: '', favoredClassIds: ['fighter'],
+        advancement: [], creationStep: 'skills', picks: { 'favored-benefit': ['favored-hp'] },
+      },
+    } });
+    if (loaded.status !== 'restored') throw new Error('Expected v3 character');
+    expect(await store.save('old', 6, loaded.record.choices)).toMatchObject({ ok: false, reason: 'conflict' });
+    expect(await store.remove('old', 6)).toMatchObject({ ok: false, reason: 'conflict' });
+    expect(await store.save('old', 7, { ...loaded.record.choices, bio: 'One\nTwo' })).toMatchObject({ ok: true, revision: 8 });
+    expect(await store.load('old')).toMatchObject({ status: 'restored', revision: 8, record: { choices: { bio: 'One\nTwo' } } });
+  });
+
   it('creates isolated IDs and lists deterministic summaries for same-name characters', async () => {
     const store = setup().make();
     const first = await store.create('same name/?', draft());
@@ -111,6 +153,47 @@ describe('versioned character roster', () => {
     expect(winner).toMatchObject({ ok: true, revision: 2 });
     expect(stale).toMatchObject({ ok: false, reason: 'conflict' });
     expect(await store.load('hero')).toMatchObject({ status: 'restored', record: { choices: { name: 'Winner' } }, revision: 2 });
+  });
+
+  it('retains the existing character after a failed level write and commits one revision on retry', async () => {
+    const store = setup().make();
+    const start = draft();
+    await store.create('hero', start);
+    const session = createDraftSession(store, 'hero', start, 1);
+    const entry = { classId: 'fighter', hitDieResult: 3, skillRanks: {}, picks: {}, replacements: [] };
+    const prepare = (choices: CharacterChoices) => ({ ...choices, advancement: [...choices.advancement, entry] });
+    const put = vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementationOnce(() => {
+      throw new DOMException('Quota exhausted', 'QuotaExceededError');
+    });
+    expect(await session.commit(prepare)).toMatchObject({ ok: false, reason: 'error' });
+    put.mockRestore();
+    expect(session.revision).toBe(1);
+    expect(session.choices.advancement).toEqual([]);
+    expect(await session.commit(prepare)).toMatchObject({ ok: true, revision: 2 });
+    await session.settled();
+    expect(await store.load('hero')).toMatchObject({
+      status: 'restored', revision: 2, record: { choices: { advancement: [entry] } },
+    });
+    session.stop();
+  });
+
+  it('rejects a duplicate level submission and a competing tab on the same revision', async () => {
+    const { make } = setup();
+    const a = make(), b = make();
+    await a.create('hero', draft());
+    const first = createDraftSession(a, 'hero', draft(), 1);
+    const second = createDraftSession(b, 'hero', draft(), 1);
+    const entry = { classId: 'fighter', hitDieResult: 3, skillRanks: {}, picks: {}, replacements: [] };
+    const prepare = (choices: CharacterChoices) => ({ ...choices, advancement: [...choices.advancement, entry] });
+    const [resultA, duplicate, resultB] = await Promise.all([first.commit(prepare), first.commit(prepare), second.commit(prepare)]);
+    expect(duplicate).toMatchObject({ ok: false, reason: 'error' });
+    expect([resultA, resultB].filter(({ ok }) => ok)).toHaveLength(1);
+    expect([resultA, resultB]).toContainEqual(expect.objectContaining({ ok: false, reason: 'conflict' }));
+    expect(await a.load('hero')).toMatchObject({
+      status: 'restored', revision: 2, record: { choices: { advancement: [entry] } },
+    });
+    first.stop();
+    second.stop();
   });
 
   it('deletes only the current revision and leaves stale tabs unable to recreate it', async () => {
@@ -170,7 +253,7 @@ describe('versioned character roster', () => {
     await seed(indexedDB, previous);
     expect(await make().load(previous.id)).toMatchObject({
       status: 'restored', revision: 1,
-      record: { schemaVersion: 3, id: previous.id, choices: { name: 'Previous', generation: { method: 'manual' }, creationStep: null } },
+      record: { schemaVersion: 4, id: previous.id, choices: { name: 'Previous', generation: { method: 'manual' }, creationStep: null } },
     });
     expect(await readRaw(indexedDB)).toBeUndefined();
   });
@@ -179,7 +262,7 @@ describe('versioned character roster', () => {
     const { make, indexedDB } = setup();
     const current = { schemaVersion: 3, id: 'three', ...versions, choices: draft() };
     await seed(indexedDB, current);
-    expect(await make().load('three')).toMatchObject({ status: 'restored', revision: 1, record: current });
+    expect(await make().load('three')).toMatchObject({ status: 'restored', revision: 1, record: { ...current, schemaVersion: 4 } });
     expect(await readRaw(indexedDB)).toBeUndefined();
   });
 
@@ -304,7 +387,8 @@ describe('versioned character roster', () => {
     const loaded = await make().load(original.id);
     if (loaded.status !== 'restored') throw new Error('Expected migrated character');
     expect(loaded.record.choices.generation).toEqual({ method: 'manual' });
-    expect(evaluateCharacter(coreCatalog, loaded.record.choices).issues).toEqual([]);
+    expect(evaluateCharacter(coreCatalog, loaded.record.choices).mechanicalIssues).toEqual([]);
+    expect(evaluateCharacter(coreCatalog, loaded.record.choices).profileReminders.map(({ field }) => field)).toEqual(['gender', 'handedness']);
     expect(await readRaw(indexedDB)).toBeUndefined();
   });
 

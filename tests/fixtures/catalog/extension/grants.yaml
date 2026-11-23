@@ -14,3 +14,11 @@ entries:
     allowance: { kind: fixed, count: 1 }
     pool: { kind: options }
     required: false
+  - id: test-initiation
+    name: Savant initiation
+    groupId: test-class-training
+    owner: { kind: class, id: test-savant }
+    trigger: { kind: class-level, classId: test-savant, levels: [2] }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true

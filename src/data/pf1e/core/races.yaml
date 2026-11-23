@@ -8,7 +8,8 @@ entries:
     features: [Bonus feat, Skilled]
     situational: []
     languages: [common]
-    bonusLanguages: [dwarven, giant, gnome, goblin, orc, terran, undercommon]
+    openBonusLanguages: true
+    bonusLanguages: []
   - id: dwarf
     name: Dwarf
     effects:
@@ -28,3 +29,88 @@ entries:
       - 'Weapon familiarity grants battleaxe, heavy pick, and warhammer proficiency. Dwarven weapons count as martial.'
     languages: [common, dwarven]
     bonusLanguages: [giant, gnome, goblin, orc, terran, undercommon]
+  - id: elf
+    name: Elf
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: int, value: 2 }
+      - { kind: ability-adjustment, ability: con, value: -2 }
+      - { kind: skill-modifier, skill: perception, value: 2 }
+    features: [Low-light vision, Elven immunities, Elven magic, Keen senses, Weapon familiarity]
+    situational:
+      - 'Speed 30 feet.'
+      - 'Low-light vision sees twice as far as humans in dim light.'
+      - 'Immune to magic sleep effects; +2 saves against enchantment spells and effects.'
+      - 'Elven magic grants +2 caster level checks to overcome spell resistance and +2 Spellcraft to identify magic item properties.'
+      - 'Weapon familiarity grants longbow, composite longbow, longsword, rapier, and shortbow proficiency; Elven weapons count as martial.'
+    languages: [common, elven]
+    bonusLanguages: [celestial, draconic, gnoll, gnome, goblin, orc, sylvan]
+  - id: gnome
+    name: Gnome
+    effects:
+      - { kind: ability-adjustment, ability: con, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+      - { kind: ability-adjustment, ability: str, value: -2 }
+      - { kind: stat-modifier, stat: ac, value: 1 }
+      - { kind: skill-modifier, skill: perception, value: 2 }
+      - { kind: skill-modifier, skill: stealth, value: 4 }
+    features: [Small, Low-light vision, Defensive training, Gnome magic, Hatred, Illusion resistance, Keen senses, Obsessive, Weapon familiarity]
+    situational:
+      - 'Small size; speed 20 feet. Small size grants +1 size AC and attack rolls, −1 CMB and CMD, and +4 Stealth.'
+      - 'Low-light vision sees twice as far as humans in dim light.'
+      - '+4 dodge AC against giants; +1 attack against kobolds and goblinoids.'
+      - 'Gnome magic grants DC +1 to illusion spells cast and one daily use each of dancing lights, ghost sound, prestidigitation, and speak with animals on burrowing mammals.'
+      - '+2 saves against illusions.'
+      - 'Obsessive grants +2 to one chosen Craft or Profession skill; represented as a choice.'
+      - 'Weapon familiarity grants gnome hooked hammer proficiency; gnome weapons count as martial.'
+    languages: [common, gnome, sylvan]
+    bonusLanguages: [draconic, dwarven, elven, giant, goblin, orc]
+  - id: half-elf
+    name: Half-Elf
+    effects:
+      - { kind: ability-adjustment, ability: chosen, value: 2 }
+      - { kind: skill-modifier, skill: perception, value: 2 }
+    features: [Low-light vision, Adaptability, Elf blood, Elven immunities, Keen senses, Multitalented]
+    situational:
+      - 'Speed 30 feet; low-light vision sees twice as far as humans in dim light.'
+      - 'Adaptability grants Skill Focus in one chosen skill; represented as a choice.'
+      - 'Elf blood counts as elf for effects, items, and prerequisites; immune to magic sleep effects and gains +2 saves against enchantment spells and effects.'
+      - 'Multitalented treats both favored classes as favored classes.'
+    languages: [common, elven]
+    openBonusLanguages: true
+    bonusLanguages: []
+  - id: half-orc
+    name: Half-Orc
+    effects:
+      - { kind: ability-adjustment, ability: chosen, value: 2 }
+      - { kind: skill-modifier, skill: intimidate, value: 2 }
+    features: [Darkvision, Intimidating, Orc blood, Orc ferocity, Weapon familiarity]
+    situational:
+      - 'Speed 30 feet; darkvision reaches 60 feet.'
+      - 'Intimidating grants +2 Intimidate.'
+      - 'Orc blood counts as orc for effects, items, and prerequisites.'
+      - 'Orc ferocity allows the half-orc to keep fighting for one round while below 0 hit points before falling unconscious or dying.'
+      - 'Weapon familiarity grants greataxe and falchion proficiency; orc weapons count as martial.'
+    languages: [common, orc]
+    bonusLanguages: [abyssal, draconic, giant, gnoll, goblin]
+  - id: halfling
+    name: Halfling
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+      - { kind: ability-adjustment, ability: str, value: -2 }
+      - { kind: stat-modifier, stat: ac, value: 1 }
+      - { kind: stat-modifier, stat: fort, value: 1 }
+      - { kind: stat-modifier, stat: ref, value: 1 }
+      - { kind: stat-modifier, stat: will, value: 1 }
+      - { kind: skill-modifier, skill: stealth, value: 6 }
+      - { kind: skill-modifier, skill: acrobatics, value: 2 }
+      - { kind: skill-modifier, skill: climb, value: 2 }
+    features: [Small, Fearless, Halfling luck, Keen senses, Sure-footed]
+    situational:
+      - 'Small size; speed 20 feet. Small size grants +1 size AC and attack rolls, −1 CMB and CMD, and +4 Stealth.'
+      - 'Fearless grants +2 saves against fear.'
+      - 'Halfling luck grants +1 on all saving throws.'
+      - 'Sure-footed grants +2 Acrobatics and Climb and does not reduce speed when moving through difficult terrain.'
+    languages: [common, halfling]
+    bonusLanguages: [dwarven, elven, gnome, goblin]

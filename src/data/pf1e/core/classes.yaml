@@ -1,5 +1,1474 @@
 kind: classes
 entries:
+  - id: barbarian
+    name: Barbarian
+    hitDie: 12
+    skillRanks: 4
+    bab: 1
+    fort: 2
+    ref: 0
+    will: 0
+    classSkills:
+      - acrobatics
+      - climb
+      - craft-alchemy
+      - craft-armor
+      - craft-bows
+      - craft-clothing
+      - craft-jewelry
+      - craft-leather
+      - craft-stone
+      - craft-traps
+      - craft-weapons
+      - craft-wood
+      - handle-animal
+      - intimidate
+      - knowledge-nature
+      - perception
+      - ride
+      - survival
+      - swim
+    effects: []
+    features:
+      - Fast movement
+      - rage
+      - Weapon and armor proficiency
+    situational:
+      - Rage modifies Strength, Constitution, Will saves and AC while active. See the class feature for
+        duration and restrictions.
+    proficiencies:
+      - simple-weapons
+      - martial-weapons
+      - light-armor
+      - medium-armor
+      - shields
+    progression:
+      bab: fast
+      goodSaves:
+        - fort
+      alignment: nonlawful
+      levels:
+        - level: 1
+          features:
+            - Fast movement
+            - rage
+          featureIds:
+            - fast-movement
+            - rage
+        - level: 2
+          features:
+            - Rage power
+            - uncanny dodge
+          featureIds:
+            - rage-powers
+            - uncanny-dodge-barbarian
+        - level: 3
+          features:
+            - Trap sense +1
+          featureIds:
+            - trap-sense-barbarian
+        - level: 4
+          features:
+            - Rage power
+          featureIds:
+            - rage-powers
+        - level: 5
+          features:
+            - Improved uncanny dodge
+          featureIds:
+            - improved-uncanny-dodge-barbarian
+        - level: 6
+          features:
+            - Rage power
+            - Trap sense +2
+          featureIds:
+            - rage-powers
+            - trap-sense-barbarian
+        - level: 7
+          features:
+            - Damage reduction 1/—
+          featureIds:
+            - damage-reduction-barbarian
+        - level: 8
+          features:
+            - Rage power
+          featureIds:
+            - rage-powers
+        - level: 9
+          features:
+            - Trap sense +3
+          featureIds:
+            - trap-sense-barbarian
+        - level: 10
+          features:
+            - Damage reduction 2/—
+            - Rage power
+          featureIds:
+            - damage-reduction-barbarian
+            - rage-powers
+        - level: 11
+          features:
+            - Greater rage
+          featureIds:
+            - greater-rage
+        - level: 12
+          features:
+            - Rage power
+            - Trap sense +4
+          featureIds:
+            - rage-powers
+            - trap-sense-barbarian
+        - level: 13
+          features:
+            - Damage reduction 3/—
+          featureIds:
+            - damage-reduction-barbarian
+        - level: 14
+          features:
+            - Indomitable will
+            - Rage power
+          featureIds:
+            - indomitable-will
+            - rage-powers
+        - level: 15
+          features:
+            - Trap sense +5
+          featureIds:
+            - trap-sense-barbarian
+        - level: 16
+          features:
+            - Damage reduction 4/—
+            - Rage power
+          featureIds:
+            - damage-reduction-barbarian
+            - rage-powers
+        - level: 17
+          features:
+            - Tireless rage
+          featureIds:
+            - tireless-rage
+        - level: 18
+          features:
+            - Rage power
+            - Trap sense +6
+          featureIds:
+            - rage-powers
+            - trap-sense-barbarian
+        - level: 19
+          features:
+            - Damage reduction 5/—
+          featureIds:
+            - damage-reduction-barbarian
+        - level: 20
+          features:
+            - Mighty rage
+            - Rage power
+          featureIds:
+            - mighty-rage
+            - rage-powers
+  - id: bard
+    name: Bard
+    hitDie: 8
+    skillRanks: 6
+    bab: 0
+    fort: 0
+    ref: 2
+    will: 2
+    classSkills:
+      - acrobatics
+      - appraise
+      - bluff
+      - climb
+      - craft-alchemy
+      - craft-armor
+      - craft-bows
+      - craft-clothing
+      - craft-jewelry
+      - craft-leather
+      - craft-stone
+      - craft-traps
+      - craft-weapons
+      - craft-wood
+      - diplomacy
+      - disguise
+      - escape-artist
+      - intimidate
+      - knowledge-arcana
+      - knowledge-dungeoneering
+      - knowledge-engineering
+      - knowledge-geography
+      - knowledge-history
+      - knowledge-local
+      - knowledge-nature
+      - knowledge-nobility
+      - knowledge-planes
+      - knowledge-religion
+      - linguistics
+      - perception
+      - perform-act
+      - perform-comedy
+      - perform-dance
+      - perform-keyboard-instruments
+      - perform-oratory
+      - perform-percussion-instruments
+      - perform-sing
+      - perform-string-instruments
+      - perform-wind-instruments
+      - profession-farmer
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-merchant
+      - profession-soldier
+      - profession-warden
+      - sense-motive
+      - sleight-of-hand
+      - spellcraft
+      - stealth
+      - use-magic-device
+    effects: []
+    features:
+      - Bardic knowledge
+      - bardic performance
+      - cantrips
+      - countersong
+      - distraction
+      - fascinate
+      - inspire courage +1
+      - Weapon and armor proficiency
+    situational:
+      - Bardic performances require their specified components and stop as the performance rules describe.
+    proficiencies:
+      - simple-weapons
+      - longsword
+      - rapier
+      - sap
+      - short-sword
+      - shortbow
+      - whip
+      - light-armor
+      - shields
+    progression:
+      bab: medium
+      goodSaves:
+        - ref
+        - will
+      levels:
+        - level: 1
+          features:
+            - Bardic knowledge
+            - bardic performance
+            - cantrips
+            - countersong
+            - distraction
+            - fascinate
+            - inspire courage +1
+          featureIds:
+            - bardic-knowledge
+            - bardic-performance
+            - cantrips-bard
+            - countersong
+            - distraction
+            - fascinate
+            - inspire-courage
+          slots:
+            - null
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 4
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 2
+          features:
+            - Versatile performance
+            - well-versed
+          featureIds:
+            - versatile-performance
+            - well-versed
+          slots:
+            - null
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 5
+            - 3
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 3
+          features:
+            - Inspire competence +2
+          featureIds:
+            - inspire-competence
+          slots:
+            - null
+            - 3
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 4
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 4
+          features: []
+          featureIds: []
+          slots:
+            - null
+            - 3
+            - 1
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 4
+            - 2
+            - null
+            - null
+            - null
+            - null
+        - level: 5
+          features:
+            - inspire courage +2
+            - lore master 1/day
+          featureIds:
+            - inspire-courage
+            - lore-master
+          slots:
+            - null
+            - 4
+            - 2
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 4
+            - 3
+            - null
+            - null
+            - null
+            - null
+        - level: 6
+          features:
+            - Suggestion
+            - Versatile performance
+          featureIds:
+            - suggestion
+            - versatile-performance
+          slots:
+            - null
+            - 4
+            - 3
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 4
+            - 4
+            - null
+            - null
+            - null
+            - null
+        - level: 7
+          features:
+            - Inspire competence +3
+          featureIds:
+            - inspire-competence
+          slots:
+            - null
+            - 4
+            - 3
+            - 1
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 5
+            - 4
+            - 2
+            - null
+            - null
+            - null
+        - level: 8
+          features:
+            - Dirge of doom
+          featureIds:
+            - dirge-of-doom
+          slots:
+            - null
+            - 4
+            - 4
+            - 2
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 5
+            - 4
+            - 3
+            - null
+            - null
+            - null
+        - level: 9
+          features:
+            - Inspire greatness
+          featureIds:
+            - inspire-greatness
+          slots:
+            - null
+            - 5
+            - 4
+            - 3
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 5
+            - 4
+            - 4
+            - null
+            - null
+            - null
+        - level: 10
+          features:
+            - Jack-of-all-trades
+            - Versatile performance
+          featureIds:
+            - jack-of-all-trades
+            - versatile-performance
+          slots:
+            - null
+            - 5
+            - 4
+            - 3
+            - 1
+            - null
+            - null
+          known:
+            - 6
+            - 5
+            - 5
+            - 4
+            - 2
+            - null
+            - null
+        - level: 11
+          features:
+            - Inspire competence +4
+            - inspire courage +3
+            - lore master 2/day
+          featureIds:
+            - inspire-competence
+            - inspire-courage
+            - lore-master
+          slots:
+            - null
+            - 5
+            - 4
+            - 4
+            - 2
+            - null
+            - null
+          known:
+            - 6
+            - 6
+            - 5
+            - 4
+            - 3
+            - null
+            - null
+        - level: 12
+          features:
+            - Soothing performance
+          featureIds:
+            - soothing-performance
+          slots:
+            - null
+            - 5
+            - 5
+            - 4
+            - 3
+            - null
+            - null
+          known:
+            - 6
+            - 6
+            - 5
+            - 4
+            - 4
+            - null
+            - null
+        - level: 13
+          features: []
+          featureIds: []
+          slots:
+            - null
+            - 5
+            - 5
+            - 4
+            - 3
+            - 1
+            - null
+          known:
+            - 6
+            - 6
+            - 5
+            - 5
+            - 4
+            - 2
+            - null
+        - level: 14
+          features:
+            - Frightening tune
+            - Versatile performance
+          featureIds:
+            - frightening-tune
+            - versatile-performance
+          slots:
+            - null
+            - 5
+            - 5
+            - 4
+            - 4
+            - 2
+            - null
+          known:
+            - 6
+            - 6
+            - 6
+            - 5
+            - 4
+            - 3
+            - null
+        - level: 15
+          features:
+            - Inspire competence +5
+            - inspire heroics
+          featureIds:
+            - inspire-competence
+            - inspire-heroics
+          slots:
+            - null
+            - 5
+            - 5
+            - 5
+            - 4
+            - 3
+            - null
+          known:
+            - 6
+            - 6
+            - 6
+            - 5
+            - 4
+            - 4
+            - null
+        - level: 16
+          features: []
+          featureIds: []
+          slots:
+            - null
+            - 5
+            - 5
+            - 5
+            - 4
+            - 3
+            - 1
+          known:
+            - 6
+            - 6
+            - 6
+            - 5
+            - 5
+            - 4
+            - 2
+        - level: 17
+          features:
+            - inspire courage +4
+            - lore master 3/day
+          featureIds:
+            - inspire-courage
+            - lore-master
+          slots:
+            - null
+            - 5
+            - 5
+            - 5
+            - 4
+            - 4
+            - 2
+          known:
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 4
+            - 3
+        - level: 18
+          features:
+            - Mass suggestion
+            - Versatile performance
+          featureIds:
+            - mass-suggestion-bardic-music
+            - versatile-performance
+          slots:
+            - null
+            - 5
+            - 5
+            - 5
+            - 5
+            - 4
+            - 3
+          known:
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 4
+            - 4
+        - level: 19
+          features:
+            - Inspire competence +6
+          featureIds:
+            - inspire-competence
+          slots:
+            - null
+            - 5
+            - 5
+            - 5
+            - 5
+            - 5
+            - 4
+          known:
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 5
+            - 4
+        - level: 20
+          features:
+            - Deadly performance
+          featureIds:
+            - deadly-performance
+          slots:
+            - null
+            - 5
+            - 5
+            - 5
+            - 5
+            - 5
+            - 5
+          known:
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 5
+      casting:
+        ability: cha
+        mode: known
+        firstLevel: 1
+        casterLevelOffset: 0
+        atWill: true
+  - id: cleric
+    name: Cleric
+    hitDie: 8
+    skillRanks: 2
+    bab: 0
+    fort: 2
+    ref: 0
+    will: 2
+    classSkills:
+      - appraise
+      - craft-alchemy
+      - craft-armor
+      - craft-bows
+      - craft-clothing
+      - craft-jewelry
+      - craft-leather
+      - craft-stone
+      - craft-traps
+      - craft-weapons
+      - craft-wood
+      - diplomacy
+      - heal
+      - knowledge-arcana
+      - knowledge-history
+      - knowledge-nobility
+      - knowledge-planes
+      - knowledge-religion
+      - linguistics
+      - profession-farmer
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-merchant
+      - profession-soldier
+      - profession-warden
+      - sense-motive
+      - spellcraft
+    effects: []
+    features:
+      - Aura
+      - channel energy 1d6
+      - domains
+      - orisons
+      - Weapon and armor proficiency
+    situational:
+      - A deity can also grant proficiency in its favored weapon. Channel energy has a specified energy type
+        and can affect living creatures or undead.
+    proficiencies:
+      - simple-weapons
+      - light-armor
+      - medium-armor
+      - shields
+    progression:
+      bab: medium
+      goodSaves:
+        - fort
+        - will
+      alignment: cleric
+      levels:
+        - level: 1
+          features:
+            - Aura
+            - channel energy 1d6
+            - domains
+            - orisons
+          featureIds:
+            - aura-cleric
+            - channel-energy-cleric
+            - domains
+            - orisons-cleric
+          slots:
+            - 3
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 2
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 3
+          features:
+            - Channel energy 2d6
+          featureIds:
+            - channel-energy-cleric
+          slots:
+            - 4
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 4
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 5
+          features:
+            - Channel energy 3d6
+          featureIds:
+            - channel-energy-cleric
+          slots:
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 6
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 7
+          features:
+            - Channel energy 4d6
+          featureIds:
+            - channel-energy-cleric
+          slots:
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 8
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 9
+          features:
+            - Channel energy 5d6
+          featureIds:
+            - channel-energy-cleric
+          slots:
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+        - level: 10
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+        - level: 11
+          features:
+            - Channel energy 6d6
+          featureIds:
+            - channel-energy-cleric
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+        - level: 12
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+            - null
+        - level: 13
+          features:
+            - Channel energy 7d6
+          featureIds:
+            - channel-energy-cleric
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+        - level: 14
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+        - level: 15
+          features:
+            - Channel energy 8d6
+          featureIds:
+            - channel-energy-cleric
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+        - level: 16
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+        - level: 17
+          features:
+            - Channel energy 9d6
+          featureIds:
+            - channel-energy-cleric
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+        - level: 18
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+        - level: 19
+          features:
+            - Channel energy 10d6
+          featureIds:
+            - channel-energy-cleric
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+        - level: 20
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+      casting:
+        ability: wis
+        mode: list
+        firstLevel: 1
+        casterLevelOffset: 0
+        atWill: true
+  - id: druid
+    name: Druid
+    hitDie: 8
+    skillRanks: 4
+    bab: 0
+    fort: 2
+    ref: 0
+    will: 2
+    classSkills:
+      - climb
+      - craft-alchemy
+      - craft-armor
+      - craft-bows
+      - craft-clothing
+      - craft-jewelry
+      - craft-leather
+      - craft-stone
+      - craft-traps
+      - craft-weapons
+      - craft-wood
+      - fly
+      - handle-animal
+      - heal
+      - knowledge-geography
+      - knowledge-nature
+      - perception
+      - profession-farmer
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-merchant
+      - profession-soldier
+      - profession-warden
+      - ride
+      - spellcraft
+      - survival
+      - swim
+    effects: []
+    features:
+      - Nature bond
+      - nature sense
+      - orisons
+      - wild empathy
+      - Weapon and armor proficiency
+    situational:
+      - Metal armor and shields are prohibited. Nature bond grants either a companion or a nature domain. Wild
+        shape is resolved separately from the unequipped sheet.
+    proficiencies:
+      - club
+      - dagger
+      - dart
+      - quarterstaff
+      - scimitar
+      - scythe
+      - sickle
+      - short-spear
+      - sling
+      - spear
+      - light-armor
+      - medium-armor
+      - shields
+    progression:
+      bab: medium
+      goodSaves:
+        - fort
+        - will
+      alignment: neutral-axis
+      levels:
+        - level: 1
+          features:
+            - Nature bond
+            - nature sense
+            - orisons
+            - wild empathy
+          featureIds:
+            - nature-bond
+            - nature-sense
+            - orisons-druid
+            - wild-empathy-druid
+          slots:
+            - 3
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 2
+          features:
+            - Woodland stride
+          featureIds:
+            - woodland-stride-druid
+          slots:
+            - 4
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 3
+          features:
+            - Trackless step
+          featureIds:
+            - trackless-step
+          slots:
+            - 4
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 4
+          features:
+            - Resist nature's lure
+            - Wild shape (1/day)
+          featureIds:
+            - resist-nature-s-lure
+            - wild-shape
+          slots:
+            - 4
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 5
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 6
+          features:
+            - Wild shape (2/day)
+          featureIds:
+            - wild-shape
+          slots:
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 7
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 8
+          features:
+            - Wild shape (3/day)
+          featureIds:
+            - wild-shape
+          slots:
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 9
+          features:
+            - Venom immunity
+          featureIds:
+            - venom-immunity
+          slots:
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+        - level: 10
+          features:
+            - Wild shape (4/day)
+          featureIds:
+            - wild-shape
+          slots:
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+        - level: 11
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+        - level: 12
+          features:
+            - Wild shape (5/day)
+          featureIds:
+            - wild-shape
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+            - null
+        - level: 13
+          features:
+            - A thousand faces
+          featureIds:
+            - a-thousand-faces
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+        - level: 14
+          features:
+            - Wild shape (6/day)
+          featureIds:
+            - wild-shape
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+        - level: 15
+          features:
+            - Timeless body
+          featureIds:
+            - timeless-body
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+        - level: 16
+          features:
+            - Wild shape (7/day)
+          featureIds:
+            - wild-shape
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+        - level: 17
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+        - level: 18
+          features:
+            - Wild shape (8/day)
+          featureIds:
+            - wild-shape
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+        - level: 19
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+        - level: 20
+          features:
+            - Wild shape (at will)
+          featureIds:
+            - wild-shape
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+      casting:
+        ability: wis
+        mode: list
+        firstLevel: 1
+        casterLevelOffset: 0
+        atWill: true
   - id: fighter
     name: Fighter
     hitDie: 10
@@ -8,11 +1477,1078 @@ entries:
     fort: 2
     ref: 0
     will: 0
-    classSkills: [climb, handle-animal, intimidate, ride, survival, swim]
+    classSkills:
+      - climb
+      - craft-alchemy
+      - craft-armor
+      - craft-bows
+      - craft-clothing
+      - craft-jewelry
+      - craft-leather
+      - craft-stone
+      - craft-traps
+      - craft-weapons
+      - craft-wood
+      - handle-animal
+      - intimidate
+      - knowledge-dungeoneering
+      - knowledge-engineering
+      - profession-farmer
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-merchant
+      - profession-soldier
+      - profession-warden
+      - ride
+      - survival
+      - swim
     effects:
-      - { kind: extra-feat, id: fighter-bonus, category: combat, count: 1 }
-    features: [Bonus combat feat, Weapon and armor proficiency]
-    situational: ['Proficient with simple and martial weapons, all armor, and shields including tower shields.']
+      - kind: extra-feat
+        id: fighter-bonus
+        category: combat
+        count: 1
+    features:
+      - Bonus combat feat
+      - Weapon and armor proficiency
+    situational:
+      - Proficient with simple and martial weapons, all armor, and shields including tower shields.
+    proficiencies:
+      - simple-weapons
+      - martial-weapons
+      - light-armor
+      - medium-armor
+      - heavy-armor
+      - shields
+      - tower-shields
+    progression:
+      bab: fast
+      goodSaves:
+        - fort
+      levels:
+        - level: 1
+          features:
+            - Bonus feat
+          featureIds:
+            - bonus-feats-fighter
+        - level: 2
+          features:
+            - Bonus feat
+            - bravery +1
+          featureIds:
+            - bonus-feats-fighter
+            - bravery
+        - level: 3
+          features:
+            - Armor training 1
+          featureIds:
+            - armor-training
+        - level: 4
+          features:
+            - Bonus feat
+          featureIds:
+            - bonus-feats-fighter
+        - level: 5
+          features:
+            - Weapon training 1
+          featureIds:
+            - weapon-training
+        - level: 6
+          features:
+            - Bonus feat
+            - bravery +2
+          featureIds:
+            - bonus-feats-fighter
+            - bravery
+        - level: 7
+          features:
+            - Armor training 2
+          featureIds:
+            - armor-training
+        - level: 8
+          features:
+            - Bonus feat
+          featureIds:
+            - bonus-feats-fighter
+        - level: 9
+          features:
+            - Weapon training 2
+          featureIds:
+            - weapon-training
+        - level: 10
+          features:
+            - Bonus feat
+            - bravery +3
+          featureIds:
+            - bonus-feats-fighter
+            - bravery
+        - level: 11
+          features:
+            - Armor training 3
+          featureIds:
+            - armor-training
+        - level: 12
+          features:
+            - Bonus feat
+          featureIds:
+            - bonus-feats-fighter
+        - level: 13
+          features:
+            - Weapon training 3
+          featureIds:
+            - weapon-training
+        - level: 14
+          features:
+            - Bonus feat
+            - bravery +4
+          featureIds:
+            - bonus-feats-fighter
+            - bravery
+        - level: 15
+          features:
+            - Armor training 4
+          featureIds:
+            - armor-training
+        - level: 16
+          features:
+            - Bonus feat
+          featureIds:
+            - bonus-feats-fighter
+        - level: 17
+          features:
+            - Weapon training 4
+          featureIds:
+            - weapon-training
+        - level: 18
+          features:
+            - Bonus feat
+            - bravery +5
+          featureIds:
+            - bonus-feats-fighter
+            - bravery
+        - level: 19
+          features:
+            - Armor mastery
+          featureIds:
+            - armor-mastery
+        - level: 20
+          features:
+            - Bonus feat
+            - weapon mastery
+          featureIds:
+            - bonus-feats-fighter
+            - weapon-mastery
+  - id: monk
+    name: Monk
+    hitDie: 8
+    skillRanks: 4
+    bab: 0
+    fort: 2
+    ref: 2
+    will: 2
+    classSkills:
+      - acrobatics
+      - climb
+      - craft-alchemy
+      - craft-armor
+      - craft-bows
+      - craft-clothing
+      - craft-jewelry
+      - craft-leather
+      - craft-stone
+      - craft-traps
+      - craft-weapons
+      - craft-wood
+      - escape-artist
+      - intimidate
+      - knowledge-history
+      - knowledge-religion
+      - perception
+      - perform-act
+      - perform-comedy
+      - perform-dance
+      - perform-keyboard-instruments
+      - perform-oratory
+      - perform-percussion-instruments
+      - perform-sing
+      - perform-string-instruments
+      - perform-wind-instruments
+      - profession-farmer
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-merchant
+      - profession-soldier
+      - profession-warden
+      - ride
+      - sense-motive
+      - stealth
+      - swim
+    effects: []
+    features:
+      - Bonus feat
+      - flurry of blows
+      - stunning fist
+      - unarmed strike
+      - Weapon and armor proficiency
+    situational:
+      - Monk AC, movement and flurry have equipment and encumbrance conditions. Monk unarmed damage in the
+        progression table is for Medium creatures.
+    proficiencies:
+      - club
+      - light-crossbow
+      - heavy-crossbow
+      - dagger
+      - handaxe
+      - javelin
+      - kama
+      - nunchaku
+      - quarterstaff
+      - sai
+      - short-spear
+      - shuriken
+      - siangham
+      - sling
+      - spear
+      - unarmed-strike
+    progression:
+      bab: medium
+      goodSaves:
+        - fort
+        - ref
+        - will
+      alignment: lawful
+      levels:
+        - level: 1
+          features:
+            - Bonus feat
+            - flurry of blows
+            - stunning fist
+            - unarmed strike
+          featureIds:
+            - bonus-feat-monk
+            - flurry-of-blows
+            - stunning-fist
+            - unarmed-strike
+          details:
+            Flurry of blows: -1/-1
+            Unarmed damage (Medium): 1d6
+            AC bonus: "+0"
+            Movement: +0 ft.
+        - level: 2
+          features:
+            - Bonus feat
+            - evasion
+          featureIds:
+            - bonus-feat-monk
+            - evasion-monk
+          details:
+            Flurry of blows: +0/+0
+            Unarmed damage (Medium): 1d6
+            AC bonus: "+0"
+            Movement: +0 ft.
+        - level: 3
+          features:
+            - Fast movement
+            - maneuver training
+            - still mind
+          featureIds:
+            - fast-movement-monk
+            - maneuver-training
+            - still-mind
+          details:
+            Flurry of blows: +1/+1
+            Unarmed damage (Medium): 1d6
+            AC bonus: "+0"
+            Movement: +10 ft.
+        - level: 4
+          features:
+            - Ki pool (magic)
+            - slow fall 20 ft.
+          featureIds:
+            - ki-pool
+            - slow-fall
+          details:
+            Flurry of blows: +2/+2
+            Unarmed damage (Medium): 1d8
+            AC bonus: "+1"
+            Movement: +10 ft.
+        - level: 5
+          features:
+            - High jump
+            - purity of body
+          featureIds:
+            - high-jump
+            - purity-of-body
+          details:
+            Flurry of blows: +3/+3
+            Unarmed damage (Medium): 1d8
+            AC bonus: "+1"
+            Movement: +10 ft.
+        - level: 6
+          features:
+            - Bonus feat
+            - slow fall 30 ft.
+          featureIds:
+            - bonus-feat-monk
+            - slow-fall
+          details:
+            Flurry of blows: +4/+4/-1
+            Unarmed damage (Medium): 1d8
+            AC bonus: "+1"
+            Movement: +20 ft.
+        - level: 7
+          features:
+            - Ki pool (cold iron/silver)
+            - wholeness of body
+          featureIds:
+            - wholeness-of-body
+          details:
+            Flurry of blows: +5/+5/+0
+            Unarmed damage (Medium): 1d8
+            AC bonus: "+1"
+            Movement: +20 ft.
+        - level: 8
+          features:
+            - Slow fall 40 ft.
+          featureIds:
+            - slow-fall
+          details:
+            Flurry of blows: +6/+6/+1/+1
+            Unarmed damage (Medium): 1d10
+            AC bonus: "+2"
+            Movement: +20 ft.
+        - level: 9
+          features:
+            - Improved evasion
+          featureIds:
+            - improved-evasion-monk
+          details:
+            Flurry of blows: +7/+7/+2/+2
+            Unarmed damage (Medium): 1d10
+            AC bonus: "+2"
+            Movement: +30 ft.
+        - level: 10
+          features:
+            - Bonus feat
+            - ki pool (lawful)
+            - slow fall 50 ft.
+          featureIds:
+            - bonus-feat-monk
+            - ki-pool
+            - slow-fall
+          details:
+            Flurry of blows: +8/+8/+3/+3
+            Unarmed damage (Medium): 1d10
+            AC bonus: "+2"
+            Movement: +30 ft.
+        - level: 11
+          features:
+            - Diamond body
+          featureIds:
+            - diamond-body
+          details:
+            Flurry of blows: +9/+9/+4/+4/-1
+            Unarmed damage (Medium): 1d10
+            AC bonus: "+2"
+            Movement: +30 ft.
+        - level: 12
+          features:
+            - Abundant step
+            - slow fall 60 ft.
+          featureIds:
+            - abundant-step
+            - slow-fall
+          details:
+            Flurry of blows: +10/+10/+5/+5/+0
+            Unarmed damage (Medium): 2d6
+            AC bonus: "+3"
+            Movement: +40 ft.
+        - level: 13
+          features:
+            - Diamond soul
+          featureIds:
+            - diamond-soul
+          details:
+            Flurry of blows: +11/+11/+6/+6/+1
+            Unarmed damage (Medium): 2d6
+            AC bonus: "+3"
+            Movement: +40 ft.
+        - level: 14
+          features:
+            - Bonus feat
+            - slow fall 70 ft.
+          featureIds:
+            - bonus-feat-monk
+            - slow-fall
+          details:
+            Flurry of blows: +12/+12/+7/+7/+2
+            Unarmed damage (Medium): 2d6
+            AC bonus: "+3"
+            Movement: +40 ft.
+        - level: 15
+          features:
+            - Quivering palm
+          featureIds:
+            - quivering-palm
+          details:
+            Flurry of blows: +13/+13/+8/+8/+3/+3
+            Unarmed damage (Medium): 2d6
+            AC bonus: "+3"
+            Movement: +50 ft.
+        - level: 16
+          features:
+            - Ki pool (adamantine)
+            - slow fall 80 ft.
+          featureIds:
+            - ki-pool
+            - slow-fall
+          details:
+            Flurry of blows: +14/+14/+9/+9/+4/+4/-1
+            Unarmed damage (Medium): 2d8
+            AC bonus: "+4"
+            Movement: +50 ft.
+        - level: 17
+          features:
+            - Timeless body
+            - tongue of the sun and moon
+          featureIds:
+            - timeless-body-monk
+            - tongue-of-the-sun-and-moon
+          details:
+            Flurry of blows: +15/+15/+10/+10/+5/+5/+0
+            Unarmed damage (Medium): 2d8
+            AC bonus: "+4"
+            Movement: +50 ft.
+        - level: 18
+          features:
+            - Bonus feat
+            - slow fall 90 ft.
+          featureIds:
+            - bonus-feat-monk
+            - slow-fall
+          details:
+            Flurry of blows: +16/+16/+11/+11/+6/+6/+1
+            Unarmed damage (Medium): 2d8
+            AC bonus: "+4"
+            Movement: +60 ft.
+        - level: 19
+          features:
+            - Empty body
+          featureIds:
+            - empty-body
+          details:
+            Flurry of blows: +17/+17/+12/+12/+7/+7/+2
+            Unarmed damage (Medium): 2d8
+            AC bonus: "+4"
+            Movement: +60 ft.
+        - level: 20
+          features:
+            - Perfect self
+            - slow fall any distance
+          featureIds:
+            - perfect-self
+            - slow-fall
+          details:
+            Flurry of blows: +18/+18/+13/+13/+8/+8/+3
+            Unarmed damage (Medium): 2d10
+            AC bonus: "+5"
+            Movement: +60 ft.
+  - id: paladin
+    name: Paladin
+    hitDie: 10
+    skillRanks: 2
+    bab: 1
+    fort: 2
+    ref: 0
+    will: 2
+    classSkills:
+      - craft-alchemy
+      - craft-armor
+      - craft-bows
+      - craft-clothing
+      - craft-jewelry
+      - craft-leather
+      - craft-stone
+      - craft-traps
+      - craft-weapons
+      - craft-wood
+      - diplomacy
+      - handle-animal
+      - heal
+      - knowledge-nobility
+      - knowledge-religion
+      - profession-farmer
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-merchant
+      - profession-soldier
+      - profession-warden
+      - ride
+      - sense-motive
+      - spellcraft
+    effects: []
+    features:
+      - Aura of good
+      - detect evil
+      - smite evil 1/day
+      - Weapon and armor proficiency
+    situational:
+      - Divine grace applies Charisma bonus to saving throws. Smite, auras, mercies and divine bond have their
+        own conditions.
+    proficiencies:
+      - simple-weapons
+      - martial-weapons
+      - light-armor
+      - medium-armor
+      - heavy-armor
+      - shields
+    progression:
+      bab: fast
+      goodSaves:
+        - fort
+        - will
+      alignment: lawful-good
+      levels:
+        - level: 1
+          features:
+            - Aura of good
+            - detect evil
+            - smite evil 1/day
+          featureIds:
+            - aura-of-good
+            - detect-evil
+            - smite-evil
+          slots:
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 2
+          features:
+            - Divine grace
+            - lay on hands
+          featureIds:
+            - divine-grace
+            - lay-on-hands
+          slots:
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 3
+          features:
+            - Aura of courage
+            - divine health
+            - mercy
+          featureIds:
+            - aura-of-courage
+            - divine-health
+            - mercy
+          slots:
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 4
+          features:
+            - Channel positive energy
+            - smite evil 2/day
+          featureIds:
+            - channel-positive-energy-paladin
+            - smite-evil
+          slots:
+            - null
+            - 0
+            - null
+            - null
+            - null
+        - level: 5
+          features:
+            - Divine bond
+          featureIds:
+            - divine-bond
+          slots:
+            - null
+            - 1
+            - null
+            - null
+            - null
+        - level: 6
+          features:
+            - Mercy
+          featureIds:
+            - mercy
+          slots:
+            - null
+            - 1
+            - null
+            - null
+            - null
+        - level: 7
+          features:
+            - Smite evil 3/day
+          featureIds:
+            - smite-evil
+          slots:
+            - null
+            - 1
+            - 0
+            - null
+            - null
+        - level: 8
+          features:
+            - Aura of resolve
+          featureIds:
+            - aura-of-resolve
+          slots:
+            - null
+            - 1
+            - 1
+            - null
+            - null
+        - level: 9
+          features:
+            - Mercy
+          featureIds:
+            - mercy
+          slots:
+            - null
+            - 2
+            - 1
+            - null
+            - null
+        - level: 10
+          features:
+            - Smite evil 4/day
+          featureIds:
+            - smite-evil
+          slots:
+            - null
+            - 2
+            - 1
+            - 0
+            - null
+        - level: 11
+          features:
+            - Aura of justice
+          featureIds:
+            - aura-of-justice
+          slots:
+            - null
+            - 2
+            - 1
+            - 1
+            - null
+        - level: 12
+          features:
+            - Mercy
+          featureIds:
+            - mercy
+          slots:
+            - null
+            - 2
+            - 2
+            - 1
+            - null
+        - level: 13
+          features:
+            - Smite evil 5/day
+          featureIds:
+            - smite-evil
+          slots:
+            - null
+            - 3
+            - 2
+            - 1
+            - 0
+        - level: 14
+          features:
+            - Aura of faith
+          featureIds:
+            - aura-of-faith-21
+          slots:
+            - null
+            - 3
+            - 2
+            - 1
+            - 1
+        - level: 15
+          features:
+            - Mercy
+          featureIds:
+            - mercy
+          slots:
+            - null
+            - 3
+            - 2
+            - 2
+            - 1
+        - level: 16
+          features:
+            - Smite evil 6/day
+          featureIds:
+            - smite-evil
+          slots:
+            - null
+            - 3
+            - 3
+            - 2
+            - 1
+        - level: 17
+          features:
+            - Aura of righteousness
+          featureIds:
+            - aura-of-righteousness
+          slots:
+            - null
+            - 4
+            - 3
+            - 2
+            - 1
+        - level: 18
+          features:
+            - Mercy
+          featureIds:
+            - mercy
+          slots:
+            - null
+            - 4
+            - 3
+            - 2
+            - 2
+        - level: 19
+          features:
+            - Smite evil 7/day
+          featureIds:
+            - smite-evil
+          slots:
+            - null
+            - 4
+            - 3
+            - 3
+            - 2
+        - level: 20
+          features:
+            - Holy champion
+          featureIds:
+            - holy-champion
+          slots:
+            - null
+            - 4
+            - 4
+            - 3
+            - 3
+      casting:
+        ability: cha
+        mode: list
+        firstLevel: 4
+        casterLevelOffset: 3
+        atWill: false
+  - id: ranger
+    name: Ranger
+    hitDie: 10
+    skillRanks: 6
+    bab: 1
+    fort: 2
+    ref: 2
+    will: 0
+    classSkills:
+      - climb
+      - craft-alchemy
+      - craft-armor
+      - craft-bows
+      - craft-clothing
+      - craft-jewelry
+      - craft-leather
+      - craft-stone
+      - craft-traps
+      - craft-weapons
+      - craft-wood
+      - handle-animal
+      - heal
+      - intimidate
+      - knowledge-dungeoneering
+      - knowledge-geography
+      - knowledge-nature
+      - perception
+      - profession-farmer
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-merchant
+      - profession-soldier
+      - profession-warden
+      - ride
+      - spellcraft
+      - stealth
+      - survival
+      - swim
+    effects: []
+    features:
+      - 1st favored enemy
+      - track
+      - wild empathy
+      - Weapon and armor proficiency
+    situational:
+      - Favored enemy and favored terrain modifiers apply in their stated contexts. Combat style bonus feats
+        ignore prerequisites and require light, medium or no armor.
+    proficiencies:
+      - simple-weapons
+      - martial-weapons
+      - light-armor
+      - medium-armor
+      - shields
+    progression:
+      bab: fast
+      goodSaves:
+        - fort
+        - ref
+      levels:
+        - level: 1
+          features:
+            - 1st favored enemy
+            - track
+            - wild empathy
+          featureIds:
+            - favored-enemy
+            - track
+            - wild-empathy-ranger
+          slots:
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 2
+          features:
+            - Combat style feat
+          featureIds:
+            - combat-style-feat
+          slots:
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 3
+          features:
+            - Endurance
+            - 1st favored terrain
+          featureIds:
+            - endurance
+            - favored-terrain
+          slots:
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 4
+          features:
+            - Hunter's bond
+          featureIds:
+            - hunter-s-bond
+          slots:
+            - null
+            - 0
+            - null
+            - null
+            - null
+        - level: 5
+          features:
+            - 2nd favored enemy
+          featureIds:
+            - favored-enemy
+          slots:
+            - null
+            - 1
+            - null
+            - null
+            - null
+        - level: 6
+          features:
+            - Combat style feat
+          featureIds:
+            - combat-style-feat
+          slots:
+            - null
+            - 1
+            - null
+            - null
+            - null
+        - level: 7
+          features:
+            - Woodland stride
+          featureIds:
+            - woodland-stride-ranger
+          slots:
+            - null
+            - 1
+            - 0
+            - null
+            - null
+        - level: 8
+          features:
+            - Swift tracker
+            - 2nd favored terrain
+          featureIds:
+            - swift-tracker
+            - favored-terrain
+          slots:
+            - null
+            - 1
+            - 1
+            - null
+            - null
+        - level: 9
+          features:
+            - Evasion
+          featureIds:
+            - evasion-ranger
+          slots:
+            - null
+            - 2
+            - 1
+            - null
+            - null
+        - level: 10
+          features:
+            - 3rd favored enemy
+            - combat style feat
+          featureIds:
+            - favored-enemy
+            - combat-style-feat
+          slots:
+            - null
+            - 2
+            - 1
+            - 0
+            - null
+        - level: 11
+          features:
+            - Quarry
+          featureIds:
+            - quarry
+          slots:
+            - null
+            - 2
+            - 1
+            - 1
+            - null
+        - level: 12
+          features:
+            - Camouflage
+          featureIds:
+            - camouflage
+          slots:
+            - null
+            - 2
+            - 2
+            - 1
+            - null
+        - level: 13
+          features:
+            - 3rd favored terrain
+          featureIds:
+            - favored-terrain
+          slots:
+            - null
+            - 3
+            - 2
+            - 1
+            - 0
+        - level: 14
+          features:
+            - Combat style feat
+          featureIds:
+            - combat-style-feat
+          slots:
+            - null
+            - 3
+            - 2
+            - 1
+            - 1
+        - level: 15
+          features:
+            - 4th favored enemy
+          featureIds:
+            - favored-enemy
+          slots:
+            - null
+            - 3
+            - 2
+            - 2
+            - 1
+        - level: 16
+          features:
+            - Improved evasion
+          featureIds:
+            - improved-evasion-ranger
+          slots:
+            - null
+            - 3
+            - 3
+            - 2
+            - 1
+        - level: 17
+          features:
+            - Hide in plain sight
+          featureIds:
+            - hide-in-plain-sight-ranger
+          slots:
+            - null
+            - 4
+            - 3
+            - 2
+            - 1
+        - level: 18
+          features:
+            - 4th favored terrain
+            - combat style feat
+          featureIds:
+            - favored-terrain
+            - combat-style-feat
+          slots:
+            - null
+            - 4
+            - 3
+            - 2
+            - 2
+        - level: 19
+          features:
+            - Improved quarry
+          featureIds:
+            - improved-quarry
+          slots:
+            - null
+            - 4
+            - 3
+            - 3
+            - 2
+        - level: 20
+          features:
+            - 5th favored enemy
+            - master hunter
+          featureIds:
+            - favored-enemy
+            - master-hunter
+          slots:
+            - null
+            - 4
+            - 4
+            - 3
+            - 3
+      casting:
+        ability: wis
+        mode: list
+        firstLevel: 4
+        casterLevelOffset: 3
+        atWill: false
   - id: rogue
     name: Rogue
     hitDie: 8
@@ -21,10 +2557,1145 @@ entries:
     fort: 0
     ref: 2
     will: 0
-    classSkills: [acrobatics, bluff, climb, diplomacy, disguise, escape-artist, intimidate, perception, sense-motive, stealth, swim, use-magic-device]
+    classSkills:
+      - acrobatics
+      - appraise
+      - bluff
+      - climb
+      - craft-alchemy
+      - craft-armor
+      - craft-bows
+      - craft-clothing
+      - craft-jewelry
+      - craft-leather
+      - craft-stone
+      - craft-traps
+      - craft-weapons
+      - craft-wood
+      - diplomacy
+      - disable-device
+      - disguise
+      - escape-artist
+      - intimidate
+      - knowledge-dungeoneering
+      - knowledge-local
+      - linguistics
+      - perception
+      - perform-act
+      - perform-comedy
+      - perform-dance
+      - perform-keyboard-instruments
+      - perform-oratory
+      - perform-percussion-instruments
+      - perform-sing
+      - perform-string-instruments
+      - perform-wind-instruments
+      - profession-farmer
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-merchant
+      - profession-soldier
+      - profession-warden
+      - sense-motive
+      - sleight-of-hand
+      - stealth
+      - swim
+      - use-magic-device
     effects: []
-    features: [Sneak attack, Trapfinding, Weapon and armor proficiency]
+    features:
+      - Sneak attack
+      - Trapfinding
+      - Weapon and armor proficiency
     situational:
-      - 'Sneak attack adds 1d6 against a flanked target or one denied its Dexterity bonus to AC. Ranged attacks must be within 30 feet.'
-      - 'Trapfinding adds +1 Perception to locate traps and +1 Disable Device at level 1. Magical traps can be disarmed.'
-      - 'Proficient with simple weapons, hand crossbow, rapier, sap, shortbow, short sword, and light armor.'
+      - Sneak attack adds 1d6 against a flanked target or one denied its Dexterity bonus to AC. Ranged attacks
+        must be within 30 feet.
+      - Trapfinding adds +1 Perception to locate traps and +1 Disable Device at level 1. Magical traps can be
+        disarmed.
+      - Proficient with simple weapons, hand crossbow, rapier, sap, shortbow, short sword, and light armor.
+    proficiencies:
+      - simple-weapons
+      - hand-crossbow
+      - rapier
+      - sap
+      - shortbow
+      - short-sword
+      - light-armor
+    progression:
+      bab: medium
+      goodSaves:
+        - ref
+      levels:
+        - level: 1
+          features:
+            - Sneak attack +1d6
+            - trapfinding
+          featureIds:
+            - sneak-attack
+            - trapfinding
+        - level: 2
+          features:
+            - Evasion
+            - rogue talent
+          featureIds:
+            - evasion-rogue
+            - rogue-talents
+        - level: 3
+          features:
+            - Sneak attack +2d6
+            - trap sense +1
+          featureIds:
+            - sneak-attack
+            - trap-sense-rogue
+        - level: 4
+          features:
+            - Rogue talent
+            - uncanny dodge
+          featureIds:
+            - rogue-talents
+            - uncanny-dodge-rogue
+        - level: 5
+          features:
+            - Sneak attack +3d6
+          featureIds:
+            - sneak-attack
+        - level: 6
+          features:
+            - Rogue talent
+            - trap sense +2
+          featureIds:
+            - rogue-talents
+            - trap-sense-rogue
+        - level: 7
+          features:
+            - Sneak attack +4d6
+          featureIds:
+            - sneak-attack
+        - level: 8
+          features:
+            - Improved uncanny dodge
+            - rogue talent
+          featureIds:
+            - improved-uncanny-dodge-rogue
+            - rogue-talents
+        - level: 9
+          features:
+            - Sneak attack +5d6
+            - trap sense +3
+          featureIds:
+            - sneak-attack
+            - trap-sense-rogue
+        - level: 10
+          features:
+            - Advanced talents
+            - rogue talent
+          featureIds:
+            - advanced-talents
+            - rogue-talents
+        - level: 11
+          features:
+            - Sneak attack +6d6
+          featureIds:
+            - sneak-attack
+        - level: 12
+          features:
+            - Rogue talent
+            - trap sense +4
+          featureIds:
+            - rogue-talents
+            - trap-sense-rogue
+        - level: 13
+          features:
+            - Sneak attack +7d6
+          featureIds:
+            - sneak-attack
+        - level: 14
+          features:
+            - Rogue talent
+          featureIds:
+            - rogue-talents
+        - level: 15
+          features:
+            - Sneak attack +8d6
+            - trap sense +5
+          featureIds:
+            - sneak-attack
+            - trap-sense-rogue
+        - level: 16
+          features:
+            - Rogue talent
+          featureIds:
+            - rogue-talents
+        - level: 17
+          features:
+            - Sneak attack +9d6
+          featureIds:
+            - sneak-attack
+        - level: 18
+          features:
+            - Rogue talent
+            - trap sense +6
+          featureIds:
+            - rogue-talents
+            - trap-sense-rogue
+        - level: 19
+          features:
+            - Sneak attack +10d6
+          featureIds:
+            - sneak-attack
+        - level: 20
+          features:
+            - Master strike
+            - rogue talent
+          featureIds:
+            - master-strike
+            - rogue-talents
+  - id: sorcerer
+    name: Sorcerer
+    hitDie: 6
+    skillRanks: 2
+    bab: 0
+    fort: 0
+    ref: 0
+    will: 2
+    classSkills:
+      - appraise
+      - bluff
+      - craft-alchemy
+      - craft-armor
+      - craft-bows
+      - craft-clothing
+      - craft-jewelry
+      - craft-leather
+      - craft-stone
+      - craft-traps
+      - craft-weapons
+      - craft-wood
+      - fly
+      - intimidate
+      - knowledge-arcana
+      - profession-farmer
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-merchant
+      - profession-soldier
+      - profession-warden
+      - spellcraft
+      - use-magic-device
+    effects: []
+    features:
+      - Bloodline power
+      - cantrips
+      - eschew materials
+      - Weapon and armor proficiency
+    situational:
+      - Bloodlines add class features, an additional class skill, bonus spells and designated feats.
+    proficiencies:
+      - simple-weapons
+    progression:
+      bab: slow
+      goodSaves:
+        - will
+      levels:
+        - level: 1
+          features:
+            - Bloodline power
+            - cantrips
+            - eschew materials
+          featureIds:
+            - bloodline
+            - cantrips-sorcerer
+            - eschew-materials
+          slots:
+            - null
+            - 3
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 4
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 2
+          features: []
+          featureIds: []
+          slots:
+            - null
+            - 4
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 5
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 3
+          features:
+            - Bloodline power
+            - bloodline spell
+          featureIds:
+            - bloodline
+          slots:
+            - null
+            - 5
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 5
+            - 3
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 4
+          features: []
+          featureIds: []
+          slots:
+            - null
+            - 6
+            - 3
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 3
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 5
+          features:
+            - Bloodline spell
+          featureIds:
+            - bloodline
+          slots:
+            - null
+            - 6
+            - 4
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 4
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 6
+          features: []
+          featureIds: []
+          slots:
+            - null
+            - 6
+            - 5
+            - 3
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 7
+            - 4
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 7
+          features:
+            - Bloodline feat
+            - bloodline spell
+          featureIds:
+            - bloodline
+          slots:
+            - null
+            - 6
+            - 6
+            - 4
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 7
+            - 5
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 8
+          features: []
+          featureIds: []
+          slots:
+            - null
+            - 6
+            - 6
+            - 5
+            - 3
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 8
+            - 5
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 9
+          features:
+            - Bloodline power
+            - bloodline spell
+          featureIds:
+            - bloodline
+          slots:
+            - null
+            - 6
+            - 6
+            - 6
+            - 4
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 8
+            - 5
+            - 4
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 10
+          features: []
+          featureIds: []
+          slots:
+            - null
+            - 6
+            - 6
+            - 6
+            - 5
+            - 3
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 9
+            - 5
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+        - level: 11
+          features:
+            - Bloodline spell
+          featureIds:
+            - bloodline
+          slots:
+            - null
+            - 6
+            - 6
+            - 6
+            - 6
+            - 4
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+        - level: 12
+          features: []
+          featureIds: []
+          slots:
+            - null
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 3
+            - null
+            - null
+            - null
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+        - level: 13
+          features:
+            - Bloodline feat
+            - bloodline spell
+          featureIds:
+            - bloodline
+          slots:
+            - null
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 4
+            - null
+            - null
+            - null
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 3
+            - 2
+            - null
+            - null
+            - null
+        - level: 14
+          features: []
+          featureIds: []
+          slots:
+            - null
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 3
+            - null
+            - null
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+        - level: 15
+          features:
+            - Bloodline power
+            - bloodline spell
+          featureIds:
+            - bloodline
+          slots:
+            - null
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 4
+            - null
+            - null
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - null
+            - null
+        - level: 16
+          features: []
+          featureIds: []
+          slots:
+            - null
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 3
+            - null
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+        - level: 17
+          features:
+            - Bloodline spell
+          featureIds:
+            - bloodline
+          slots:
+            - null
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 4
+            - null
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+        - level: 18
+          features: []
+          featureIds: []
+          slots:
+            - null
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 3
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - 1
+        - level: 19
+          features:
+            - Bloodline feat
+            - bloodline spell
+          featureIds:
+            - bloodline
+          slots:
+            - null
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 4
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 3
+            - 2
+        - level: 20
+          features:
+            - Bloodline power
+          featureIds:
+            - bloodline
+          slots:
+            - null
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 3
+            - 3
+      casting:
+        ability: cha
+        mode: known
+        firstLevel: 1
+        casterLevelOffset: 0
+        atWill: true
+  - id: wizard
+    name: Wizard
+    hitDie: 6
+    skillRanks: 2
+    bab: 0
+    fort: 0
+    ref: 0
+    will: 2
+    classSkills:
+      - appraise
+      - craft-alchemy
+      - craft-armor
+      - craft-bows
+      - craft-clothing
+      - craft-jewelry
+      - craft-leather
+      - craft-stone
+      - craft-traps
+      - craft-weapons
+      - craft-wood
+      - fly
+      - knowledge-arcana
+      - knowledge-dungeoneering
+      - knowledge-engineering
+      - knowledge-geography
+      - knowledge-history
+      - knowledge-local
+      - knowledge-nature
+      - knowledge-nobility
+      - knowledge-planes
+      - knowledge-religion
+      - linguistics
+      - profession-farmer
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-merchant
+      - profession-soldier
+      - profession-warden
+      - spellcraft
+    effects: []
+    features:
+      - Arcane bond
+      - arcane school
+      - cantrips
+      - Scribe Scroll
+      - Weapon and armor proficiency
+    situational:
+      - Specialists prepare additional school spells and use two preparation slots for opposition-school
+        spells.
+    proficiencies:
+      - club
+      - dagger
+      - heavy-crossbow
+      - light-crossbow
+      - quarterstaff
+    progression:
+      bab: slow
+      goodSaves:
+        - will
+      levels:
+        - level: 1
+          features:
+            - Arcane bond
+            - arcane school
+            - cantrips
+            - Scribe Scroll
+          featureIds:
+            - arcane-bond
+            - arcane-school
+            - cantrips-wizard
+            - scribe-scroll
+          slots:
+            - 3
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 2
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 3
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 4
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 5
+          features:
+            - Bonus feat
+          featureIds:
+            - bonus-feats-wizard
+          slots:
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 6
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 7
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 8
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 9
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+            - null
+        - level: 10
+          features:
+            - Bonus feat
+          featureIds:
+            - bonus-feats-wizard
+          slots:
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+            - null
+            - null
+        - level: 11
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+            - null
+        - level: 12
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+            - null
+        - level: 13
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+            - null
+        - level: 14
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+            - null
+        - level: 15
+          features:
+            - Bonus feat
+          featureIds:
+            - bonus-feats-wizard
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+            - null
+        - level: 16
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - null
+        - level: 17
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+        - level: 18
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+        - level: 19
+          features: []
+          featureIds: []
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+        - level: 20
+          features:
+            - Bonus feat
+          featureIds:
+            - bonus-feats-wizard
+          slots:
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+            - 4
+      casting:
+        ability: int
+        mode: spellbook
+        firstLevel: 1
+        casterLevelOffset: 0
+        atWill: true

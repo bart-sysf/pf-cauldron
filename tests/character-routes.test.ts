@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { characterSteps } from '../src/engine/character';
-import { characterHref, characterRoute, type CharacterView } from '../src/engine/character-sections';
+import { characterHref, characterRoute, sectionForField, type CharacterView } from '../src/engine/character-sections';
 
 const origin = 'https://featforge.test';
 const id = 'id /+&?=💠 %2F';
@@ -8,6 +8,7 @@ const id = 'id /+&?=💠 %2F';
 describe('character page URLs', () => {
   const views: CharacterView[] = [
     { mode: 'dashboard' },
+    { mode: 'level-up' },
     ...characterSteps.flatMap((section): CharacterView[] => [
       { mode: 'create', section }, { mode: 'edit', section },
     ]),
@@ -16,7 +17,11 @@ describe('character page URLs', () => {
   it.each(views)('round trips %j without changing an opaque ID', (view) => {
     const href = characterHref(view, id);
     expect(characterRoute(new URL(href, origin))).toEqual({ kind: 'character', view, id, field: undefined });
-    expect(href.split('?')[0]).toBe(view.mode === 'dashboard' ? '/dashboard/' : `/${view.mode}/${view.section}/`);
+    expect(href.split('?')[0]).toBe('section' in view ? `/${view.mode}/${view.section}/` : `/${view.mode}/`);
+  });
+
+  it('requires a single saved character ID for a direct advancement link', () => {
+    expect(characterRoute(new URL('/level-up/?character=', origin))).toEqual({ kind: 'choose', view: { mode: 'level-up' } });
   });
 
   it('keeps a valid destination for omitted, blank and repeated IDs', () => {
@@ -32,6 +37,11 @@ describe('character page URLs', () => {
     expect(characterRoute(new URL('/edit/typo/', origin))).toEqual({ kind: 'unknown' });
     expect(characterRoute(new URL('/sources/', origin))).toEqual({ kind: 'unknown' });
   });
+
+  it.each(['gender', 'handedness', 'region', 'bio', 'age', 'hair', 'height', 'eyes', 'weight'])(
+    'resolves a direct profile correction for %s',
+    (field) => expect(sectionForField(field, [])).toBe('information'),
+  );
 
   it('preserves precise correction targets on direct editor links', () => {
     const view = { mode: 'edit', section: 'skills' } as const;

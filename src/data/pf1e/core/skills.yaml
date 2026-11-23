@@ -1,17 +1,59 @@
 kind: skills
 entries:
   - { id: acrobatics, name: Acrobatics, ability: dex, trainedOnly: false }
+  - { id: appraise, name: Appraise, ability: int, trainedOnly: false }
   - { id: bluff, name: Bluff, ability: cha, trainedOnly: false }
   - { id: climb, name: Climb, ability: str, trainedOnly: false }
+  - { id: craft-alchemy, name: Craft (alchemy), ability: int, trainedOnly: false }
+  - { id: craft-armor, name: Craft (armor), ability: int, trainedOnly: false }
+  - { id: craft-bows, name: Craft (bows), ability: int, trainedOnly: false }
+  - { id: craft-clothing, name: Craft (clothing), ability: int, trainedOnly: false }
+  - { id: craft-jewelry, name: Craft (jewelry), ability: int, trainedOnly: false }
+  - { id: craft-leather, name: Craft (leather), ability: int, trainedOnly: false }
+  - { id: craft-stone, name: Craft (stone), ability: int, trainedOnly: false }
+  - { id: craft-traps, name: Craft (traps), ability: int, trainedOnly: false }
+  - { id: craft-weapons, name: Craft (weapons), ability: int, trainedOnly: false }
+  - { id: craft-wood, name: Craft (wood), ability: int, trainedOnly: false }
   - { id: diplomacy, name: Diplomacy, ability: cha, trainedOnly: false }
+  - { id: disable-device, name: Disable Device, ability: dex, trainedOnly: true }
   - { id: disguise, name: Disguise, ability: cha, trainedOnly: false }
   - { id: escape-artist, name: Escape Artist, ability: dex, trainedOnly: false }
+  - { id: fly, name: Fly, ability: dex, trainedOnly: false }
   - { id: handle-animal, name: Handle Animal, ability: cha, trainedOnly: true }
   - { id: heal, name: Heal, ability: wis, trainedOnly: false }
   - { id: intimidate, name: Intimidate, ability: cha, trainedOnly: false }
+  - { id: knowledge-arcana, name: Knowledge (arcana), ability: int, trainedOnly: true }
+  - { id: knowledge-dungeoneering, name: Knowledge (dungeoneering), ability: int, trainedOnly: true }
+  - { id: knowledge-engineering, name: Knowledge (engineering), ability: int, trainedOnly: true }
+  - { id: knowledge-geography, name: Knowledge (geography), ability: int, trainedOnly: true }
+  - { id: knowledge-history, name: Knowledge (history), ability: int, trainedOnly: true }
+  - { id: knowledge-local, name: Knowledge (local), ability: int, trainedOnly: true }
+  - { id: knowledge-nature, name: Knowledge (nature), ability: int, trainedOnly: true }
+  - { id: knowledge-nobility, name: Knowledge (nobility), ability: int, trainedOnly: true }
+  - { id: knowledge-planes, name: Knowledge (planes), ability: int, trainedOnly: true }
+  - { id: knowledge-religion, name: Knowledge (religion), ability: int, trainedOnly: true }
+  - { id: linguistics, name: Linguistics, ability: int, trainedOnly: true }
   - { id: perception, name: Perception, ability: wis, trainedOnly: false }
+  - { id: perform-act, name: Perform (act), ability: cha, trainedOnly: false }
+  - { id: perform-comedy, name: Perform (comedy), ability: cha, trainedOnly: false }
+  - { id: perform-dance, name: Perform (dance), ability: cha, trainedOnly: false }
+  - { id: perform-keyboard-instruments, name: Perform (keyboard instruments), ability: cha, trainedOnly: false }
+  - { id: perform-oratory, name: Perform (oratory), ability: cha, trainedOnly: false }
+  - { id: perform-percussion-instruments, name: Perform (percussion instruments), ability: cha, trainedOnly: false }
+  - { id: perform-sing, name: Perform (sing), ability: cha, trainedOnly: false }
+  - { id: perform-string-instruments, name: Perform (string instruments), ability: cha, trainedOnly: false }
+  - { id: perform-wind-instruments, name: Perform (wind instruments), ability: cha, trainedOnly: false }
+  - { id: profession-farmer, name: Profession (farmer), ability: wis, trainedOnly: true }
+  - { id: profession-gardener, name: Profession (gardener), ability: wis, trainedOnly: true }
+  - { id: profession-herbalist, name: Profession (herbalist), ability: wis, trainedOnly: true }
+  - { id: profession-hunter, name: Profession (hunter), ability: wis, trainedOnly: true }
+  - { id: profession-merchant, name: Profession (merchant), ability: wis, trainedOnly: true }
+  - { id: profession-soldier, name: Profession (soldier), ability: wis, trainedOnly: true }
+  - { id: profession-warden, name: Profession (warden), ability: wis, trainedOnly: true }
   - { id: ride, name: Ride, ability: dex, trainedOnly: false }
   - { id: sense-motive, name: Sense Motive, ability: wis, trainedOnly: false }
+  - { id: sleight-of-hand, name: Sleight of Hand, ability: dex, trainedOnly: true }
+  - { id: spellcraft, name: Spellcraft, ability: int, trainedOnly: true }
   - { id: stealth, name: Stealth, ability: dex, trainedOnly: false }
   - { id: survival, name: Survival, ability: wis, trainedOnly: false }
   - { id: swim, name: Swim, ability: str, trainedOnly: false }

@@ -8,6 +8,8 @@ function humanFighter(): CharacterChoices {
     ...createCharacter(),
     generation: { method: 'manual' as const },
     name: 'Aster Vale',
+    gender: 'Woman',
+    handedness: 'right',
     raceId: 'human',
     classId: 'fighter',
     baseScores: { str: 14, dex: 13, con: 12, int: 14, wis: 10, cha: 8 },
@@ -62,7 +64,8 @@ describe('automatic feat slots', () => {
     choices.picks['level-one'] = ['toughness'];
     choices.picks['human-bonus'] = ['iron-will'];
     const options = featChoices(evaluateCharacter(coreCatalog, choices).choiceGroups.flatMap(({ slots }) => slots));
-    expect(options.filter(({ target }) => target).map(({ id }) => id)).toEqual(['improved-initiative']);
+    expect(options.find(({ id }) => id === 'improved-initiative')?.target?.id).toBe('fighter-bonus');
+    expect(options.find(({ id }) => id === 'great-fortitude')?.target).toBeUndefined();
     expect(options.find(({ id }) => id === 'dodge')?.reason).toMatch(/Dexterity 13/);
   });
 });
@@ -72,20 +75,33 @@ describe('deity alignment', () => {
     const choices = { ...completeFighter(), deityId: 'erastil', alignment: 'Chaotic Good' };
     const result = evaluateCharacter(coreCatalog, choices);
     expect(result.deity?.name).toBe('Erastil');
-    expect(result.issues).toEqual([{ field: 'alignment', message: expect.stringContaining('Erastil') }]);
+    expect(result.issues).toEqual([]);
+    expect(result.optionalConflicts).toEqual([{ field: 'alignment', message: expect.stringContaining('Erastil') }]);
     expect(result.alignmentOptions.find(({ alignment }) => alignment === 'Chaotic Good')?.reason).toBeTruthy();
     expect(result.alignmentOptions.find(({ alignment }) => alignment === 'Neutral Good')?.reason).toBeUndefined();
     expect(choices.alignment).toBe('Chaotic Good');
     expect(evaluateCharacter(coreCatalog, { ...choices, alignment: 'Neutral Good' }).complete).toBe(true);
   });
 
-  it('requires an eligible alignment only when a deity is selected', () => {
+  it('keeps faith details optional and reports only actual conflicts', () => {
     const choices = completeFighter();
-    expect(evaluateCharacter(coreCatalog, choices).complete).toBe(true);
-    expect(evaluateCharacter(coreCatalog, { ...choices, deityId: 'erastil' }).issues)
-      .toEqual([{ field: 'alignment', message: expect.any(String) }]);
-    expect(evaluateCharacter(coreCatalog, { ...choices, deityId: 'unknown-deity' }).issues)
-      .toEqual([{ field: 'deity', message: expect.any(String) }]);
+    const withDeity = evaluateCharacter(coreCatalog, { ...choices, deityId: 'erastil' });
+    expect(withDeity.complete).toBe(true);
+    expect(withDeity.optionalConflicts).toEqual([]);
+    expect(withDeity.optionalDetails).toContainEqual({ field: 'alignment', message: expect.any(String) });
+    const unknown = evaluateCharacter(coreCatalog, { ...choices, deityId: 'unknown-deity' });
+    expect(unknown.optionalConflicts).toEqual([{ field: 'deity', message: expect.any(String) }]);
+  });
+
+  it('tracks clearing profile reminders separately from mechanical issues and optional details', () => {
+    const choices = { ...completeFighter(), name: '  ', gender: '\t', handedness: '' as const, bio: 'First line\nSecond line' };
+    const result = evaluateCharacter(coreCatalog, choices);
+    expect(result.profileReminders.map(({ field }) => field)).toEqual(['name', 'gender', 'handedness']);
+    expect(result.mechanicalIssues).toEqual([]);
+    expect(result.optionalDetails.map(({ field }) => field)).toEqual([
+      'deity', 'alignment', 'region', 'age', 'hair', 'height', 'eyes', 'weight',
+    ]);
+    expect(result.issues).toEqual(result.profileReminders);
   });
 });
 
@@ -218,14 +234,16 @@ describe('rule-aware choice categories', () => {
     const blank = evaluateCharacter(coreCatalog, createCharacter());
     const active = evaluateCharacter(coreCatalog, humanFighter());
     const dwarfRogue = evaluateCharacter(coreCatalog, { ...createCharacter(), raceId: 'dwarf', classId: 'rogue' });
-    const ids = ['level-feat', 'racial-bonus-feats', 'class-bonus-feats', 'favored-benefit', 'racial-adjustment', 'bonus-languages'];
+    const ids = ['level-feat', 'racial-bonus-feats', 'class-bonus-feats', 'class-features', 'favored-benefit',
+      'racial-adjustment', 'bonus-languages', 'gnome-obsessive', 'half-elf-adaptability'];
     expect(blank.choiceGroups.map(({ id }) => id)).toEqual(ids);
     expect(active.choiceGroups.map(({ id }) => id)).toEqual(ids);
     expect(dwarfRogue.choiceGroups.map(({ id }) => id)).toEqual(ids);
-    expect(blank.choiceGroups.map(({ allowed }) => allowed)).toEqual([1, 0, 0, 0, 0, 0]);
-    expect(blank.choiceGroups[3].slots[0].options.map(({ id }) => id)).toEqual(['favored-hp', 'favored-skill']);
-    expect(blank.choiceGroups[4].slots[0].options).toHaveLength(6);
-    expect(blank.choiceGroups[5].slots[0].options).toHaveLength(8);
+    expect(blank.choiceGroups.map(({ allowed }) => allowed)).toEqual([1, 0, 0, 0, 0, 0, 0, 0, 0]);
+    const group = (id: string) => blank.choiceGroups.find((group) => group.id === id)!;
+    expect(group('favored-benefit').slots[0].options.map(({ id }) => id)).toEqual(['favored-hp', 'favored-skill']);
+    expect(group('racial-adjustment').slots.find(({ id }) => id === 'human-adjustment')?.options).toHaveLength(6);
+    expect(group('bonus-languages').slots[0].options).toHaveLength(coreCatalog.languages.length);
   });
 
   it('retains but deactivates the Fighter slot on Rogue and restores it on Fighter', () => {
@@ -252,6 +270,7 @@ it('enforces replacements, zero-grant commands and a shrinking language allowanc
   choices.baseScores.dex = 12;
   const result = () => evaluateCharacter(coreCatalog, choices);
   const pick = (slotId: string, optionId: string) => applyChoice(choices, result(), { slotId, optionId });
+  const group = (id: string) => result().choiceGroups.find((entry) => entry.id === id)!;
   expect(pick('fighter-bonus', 'dodge')).toBeUndefined();
   expect(result().stats.initiative).toBe(5);
 
@@ -261,7 +280,7 @@ it('enforces replacements, zero-grant commands and a shrinking language allowanc
   expect(pick('bonus-languages', 'giant')).toBeUndefined();
   choices.baseScores.int = 12;
   expect(result().languages.validChoices).toEqual([]);
-  expect(result().choiceGroups[5].slots[0].selected.every(({ reason }) => reason?.includes('allowance'))).toBe(true);
+  expect(group('bonus-languages').slots[0].selected.every(({ reason }) => reason?.includes('allowance'))).toBe(true);
   choices.picks = applyChoice(choices, result(), { slotId: 'bonus-languages', index: 1 })!;
   expect(result().languages.validChoices).toEqual(['dwarven']);
 
@@ -270,8 +289,8 @@ it('enforces replacements, zero-grant commands and a shrinking language allowanc
   expect(result().languages.automatic).toEqual(['common', 'dwarven']);
   expect(result().languages.validChoices).toEqual([]);
   expect(result().choiceGroups[1].slots[0].selected[0]).toMatchObject({ id: 'iron-will', effective: false });
-  expect(result().choiceGroups[4].granted.map(({ name }) => name)).toEqual(['+2 Constitution', '+2 Wisdom', '-2 Charisma']);
-  expect(result().choiceGroups[5].slots[0].selected[0]).toMatchObject({ id: 'dwarven', effective: false });
+  expect(group('racial-adjustment').granted.map(({ name }) => name)).toEqual(['+2 Constitution', '+2 Wisdom', '-2 Charisma']);
+  expect(group('bonus-languages').slots[0].selected[0]).toMatchObject({ id: 'dwarven', effective: false });
   choices.raceId = 'human';
   expect(result().abilities.str.adjustment).toBe(2);
   expect(result().choiceGroups[1].slots[0].selected[0].effective).toBe(true);

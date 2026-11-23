@@ -1,0 +1,3352 @@
+kind: choice-options
+entries:
+  - id: barbarian-rage-power-animal-fury
+    name: "Animal Fury"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "While raging, add a bite to a full attack or use it during a grapple."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-clear-mind
+    name: "Clear Mind"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Once per rage, reroll a Will save before learning the result and keep the new roll."
+    prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 8 }]
+    effects: []
+  - id: barbarian-rage-power-fearless-rage
+    name: "Fearless Rage"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Ignore the shaken and frightened conditions while raging."
+    prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 12 }]
+    effects: []
+  - id: barbarian-rage-power-guarded-stance
+    name: "Guarded Stance"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Spend a move action while raging to gain a scaling dodge bonus against melee attacks."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-increased-damage-reduction
+    name: "Increased Damage Reduction I"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Increase damage reduction by 1 while raging. The selections stack."
+    prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 8 }]
+    effects: []
+  - id: barbarian-rage-power-increased-damage-reduction-2
+    name: "Increased Damage Reduction II"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Increase damage reduction by 1 while raging. The selections stack."
+    prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 8 }, { kind: class-feature, id: barbarian-rage-power-increased-damage-reduction }]
+    effects: []
+  - id: barbarian-rage-power-increased-damage-reduction-3
+    name: "Increased Damage Reduction III"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Increase damage reduction by 1 while raging. The selections stack."
+    prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 8 }, { kind: class-feature, id: barbarian-rage-power-increased-damage-reduction-2 }]
+    effects: []
+  - id: barbarian-rage-power-internal-fortitude
+    name: "Internal Fortitude"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Ignore the sickened and nauseated conditions while raging."
+    prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 8 }]
+    effects: []
+  - id: barbarian-rage-power-intimidating-glare
+    name: "Intimidating Glare"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Demoralize an adjacent enemy with a move action while raging."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-knockback
+    name: "Knockback"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Once each round while raging, trade a melee attack for a bull rush that also deals Strength-based damage."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-low-light-vision
+    name: "Low-Light Vision"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Gain low-light vision while raging."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-mighty-swing
+    name: "Mighty Swing"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Once per rage, use an immediate action to confirm a threatened critical hit."
+    prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 12 }]
+    effects: []
+  - id: barbarian-rage-power-moment-of-clarity
+    name: "Moment of Clarity"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "As a swift action once per rage, suspend rage modifiers and restrictions for one round."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-night-vision
+    name: "Night Vision"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Gain darkvision out to 60 feet while raging. This requires low-light vision from race or a rage power."
+    prerequisites: [{ kind: class-feature, id: low-light-vision }]
+    effects: []
+  - id: barbarian-rage-power-no-escape
+    name: "No Escape"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Once per rage, follow an adjacent enemy that withdraws, moving up to twice your speed."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-powerful-blow
+    name: "Powerful Blow"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Once per rage, declare a scaling melee damage bonus as a swift action before rolling the attack."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-quick-reflexes
+    name: "Quick Reflexes"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Gain one extra attack of opportunity each round while raging."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-raging-climber
+    name: "Raging Climber"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Add your barbarian level as an enhancement bonus to Climb checks while raging."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-raging-leaper
+    name: "Raging Leaper"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Add your barbarian level to jump checks and count as having a running start while raging."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-raging-swimmer
+    name: "Raging Swimmer"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Add your barbarian level as an enhancement bonus to Swim checks while raging."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-renewed-vigor
+    name: "Renewed Vigor"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "While raging, spend a standard action once per day to heal scaling dice plus Constitution modifier."
+    prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 4 }]
+    effects: []
+  - id: barbarian-rage-power-rolling-dodge
+    name: "Rolling Dodge"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Spend a move action while raging to gain a scaling dodge bonus against ranged attacks."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-roused-anger
+    name: "Roused Anger"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Enter rage while fatigued. This rage suspends fatigue and ends in exhaustion."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-scent
+    name: "Scent"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Gain scent while raging."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-strength-surge
+    name: "Strength Surge"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Once per rage, add your barbarian level to one Strength check, CMB check, or CMD defense."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-superstition
+    name: "Superstition"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Gain scaling morale bonuses on saves against magic while raging, and attempt saves even against allied spells."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-surprise-accuracy
+    name: "Surprise Accuracy"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Once per rage, spend a swift action before an attack to grant it a scaling morale bonus."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-swift-foot
+    name: "Swift Foot I"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Gain a stacking 5-foot enhancement bonus to speed while raging."
+    prerequisites: []
+    effects: []
+  - id: barbarian-rage-power-swift-foot-2
+    name: "Swift Foot II"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Gain a stacking 5-foot enhancement bonus to speed while raging."
+    prerequisites: [{ kind: class-feature, id: barbarian-rage-power-swift-foot }]
+    effects: []
+  - id: barbarian-rage-power-swift-foot-3
+    name: "Swift Foot III"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Gain a stacking 5-foot enhancement bonus to speed while raging."
+    prerequisites: [{ kind: class-feature, id: barbarian-rage-power-swift-foot-2 }]
+    effects: []
+  - id: barbarian-rage-power-terrifying-howl
+    name: "Terrifying Howl"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "While raging, make nearby shaken enemies save against becoming panicked."
+    prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 8 }, { kind: class-feature, id: barbarian-rage-power-intimidating-glare }]
+    effects: []
+  - id: barbarian-rage-power-unexpected-strike
+    name: "Unexpected Strike"
+    groupId: class-features
+    grantId: barbarian-rage-power
+    note: "Once per rage, make an attack of opportunity when a foe enters a threatened space."
+    prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 8 }]
+    effects: []
+  - id: bard-versatile-performance-act
+    name: "Act"
+    groupId: class-features
+    grantId: bard-versatile-performance
+    note: "Use this Perform specialty’s total modifier in place of the modifier for Bluff or Disguise."
+    prerequisites: []
+    effects: []
+  - id: bard-versatile-performance-comedy
+    name: "Comedy"
+    groupId: class-features
+    grantId: bard-versatile-performance
+    note: "Use this Perform specialty’s total modifier in place of the modifier for Bluff or Intimidate."
+    prerequisites: []
+    effects: []
+  - id: bard-versatile-performance-dance
+    name: "Dance"
+    groupId: class-features
+    grantId: bard-versatile-performance
+    note: "Use this Perform specialty’s total modifier in place of the modifier for Acrobatics or Fly."
+    prerequisites: []
+    effects: []
+  - id: bard-versatile-performance-keyboard-instruments
+    name: "Keyboard Instruments"
+    groupId: class-features
+    grantId: bard-versatile-performance
+    note: "Use this Perform specialty’s total modifier in place of the modifier for Diplomacy or Intimidate."
+    prerequisites: []
+    effects: []
+  - id: bard-versatile-performance-oratory
+    name: "Oratory"
+    groupId: class-features
+    grantId: bard-versatile-performance
+    note: "Use this Perform specialty’s total modifier in place of the modifier for Diplomacy or Sense Motive."
+    prerequisites: []
+    effects: []
+  - id: bard-versatile-performance-percussion
+    name: "Percussion"
+    groupId: class-features
+    grantId: bard-versatile-performance
+    note: "Use this Perform specialty’s total modifier in place of the modifier for Handle Animal or Intimidate."
+    prerequisites: []
+    effects: []
+  - id: bard-versatile-performance-sing
+    name: "Sing"
+    groupId: class-features
+    grantId: bard-versatile-performance
+    note: "Use this Perform specialty’s total modifier in place of the modifier for Bluff or Sense Motive."
+    prerequisites: []
+    effects: []
+  - id: bard-versatile-performance-string
+    name: "String"
+    groupId: class-features
+    grantId: bard-versatile-performance
+    note: "Use this Perform specialty’s total modifier in place of the modifier for Bluff or Diplomacy."
+    prerequisites: []
+    effects: []
+  - id: bard-versatile-performance-wind
+    name: "Wind"
+    groupId: class-features
+    grantId: bard-versatile-performance
+    note: "Use this Perform specialty’s total modifier in place of the modifier for Diplomacy or Handle Animal."
+    prerequisites: []
+    effects: []
+  - id: cleric-channel-negative
+    name: "Negative energy"
+    groupId: class-features
+    grantId: cleric-channel
+    note: "Damage living creatures or heal undead. This also establishes spontaneous inflict casting."
+    prerequisites: []
+    effects: []
+  - id: cleric-channel-positive
+    name: "Positive energy"
+    groupId: class-features
+    grantId: cleric-channel
+    note: "Heal living creatures or damage undead. This also establishes spontaneous cure casting."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-air
+    name: "Air"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-animal
+    name: "Animal"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-artifice
+    name: "Artifice"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-chaos
+    name: "Chaos"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-charm
+    name: "Charm"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-community
+    name: "Community"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-darkness
+    name: "Darkness"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-death
+    name: "Death"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-destruction
+    name: "Destruction"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-earth
+    name: "Earth"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-evil
+    name: "Evil"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-fire
+    name: "Fire"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-glory
+    name: "Glory"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-good
+    name: "Good"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-healing
+    name: "Healing"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-knowledge
+    name: "Knowledge"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-law
+    name: "Law"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-liberation
+    name: "Liberation"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-luck
+    name: "Luck"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-madness
+    name: "Madness"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-magic
+    name: "Magic"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-nobility
+    name: "Nobility"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-plant
+    name: "Plant"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-protection
+    name: "Protection"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-repose
+    name: "Repose"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-rune
+    name: "Rune"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-strength
+    name: "Strength"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-sun
+    name: "Sun"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-travel
+    name: "Travel"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-trickery
+    name: "Trickery"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-war
+    name: "War"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-water
+    name: "Water"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: cleric-domain-weather
+    name: "Weather"
+    groupId: class-features
+    grantId: cleric-domain
+    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
+    prerequisites: []
+    effects: []
+  - id: druid-bond-air
+    name: "Air domain"
+    groupId: class-features
+    grantId: druid-bond
+    note: "Gain this domain’s spells and powers using your druid level."
+    prerequisites: []
+    effects: []
+  - id: druid-bond-animal
+    name: "Animal domain"
+    groupId: class-features
+    grantId: druid-bond
+    note: "Gain this domain’s spells and powers using your druid level."
+    prerequisites: []
+    effects: []
+  - id: druid-bond-companion
+    name: "Animal companion"
+    groupId: class-features
+    grantId: druid-bond
+    note: "Choose a loyal companion that advances with your druid level."
+    prerequisites: []
+    effects: []
+  - id: druid-bond-earth
+    name: "Earth domain"
+    groupId: class-features
+    grantId: druid-bond
+    note: "Gain this domain’s spells and powers using your druid level."
+    prerequisites: []
+    effects: []
+  - id: druid-bond-fire
+    name: "Fire domain"
+    groupId: class-features
+    grantId: druid-bond
+    note: "Gain this domain’s spells and powers using your druid level."
+    prerequisites: []
+    effects: []
+  - id: druid-bond-plant
+    name: "Plant domain"
+    groupId: class-features
+    grantId: druid-bond
+    note: "Gain this domain’s spells and powers using your druid level."
+    prerequisites: []
+    effects: []
+  - id: druid-bond-water
+    name: "Water domain"
+    groupId: class-features
+    grantId: druid-bond
+    note: "Gain this domain’s spells and powers using your druid level."
+    prerequisites: []
+    effects: []
+  - id: druid-bond-weather
+    name: "Weather domain"
+    groupId: class-features
+    grantId: druid-bond
+    note: "Gain this domain’s spells and powers using your druid level."
+    prerequisites: []
+    effects: []
+  - id: druid-companion-ape
+    name: "Ape"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-badger-wolverine
+    name: "Badger (Wolverine)"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-bear
+    name: "Bear"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-bird-eagle-hawk-or-owl
+    name: "Bird (Eagle, Hawk, or Owl)"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-boar
+    name: "Boar"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-camel
+    name: "Camel"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-cat-big-lion-or-tiger
+    name: "Cat, Big (Lion or Tiger)"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-cat-small-cheetah-or-leopard
+    name: "Cat, Small (Cheetah or Leopard)"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-crocodile-alligator
+    name: "Crocodile (Alligator)"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-dinosaur-deinonychus-or-velociraptor
+    name: "Dinosaur (Deinonychus or Velociraptor)"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-dog
+    name: "Dog"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-horse
+    name: "Horse"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-pony
+    name: "Pony"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-shark
+    name: "Shark"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-snake-constrictor
+    name: "Snake, Constrictor"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-snake-viper
+    name: "Snake, Viper"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: druid-companion-wolf
+    name: "Wolf"
+    groupId: class-features
+    grantId: druid-companion
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-axes
+    name: "Axes"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-bows
+    name: "Bows"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-close
+    name: "Close"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-crossbows
+    name: "Crossbows"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-double
+    name: "Double"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-flails
+    name: "Flails"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-hammers
+    name: "Hammers"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-heavy-blades
+    name: "Heavy Blades"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-light-blades
+    name: "Light Blades"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-monk
+    name: "Monk"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-natural
+    name: "Natural"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-pole-arms
+    name: "Pole Arms"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-spears
+    name: "Spears"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: fighter-weapon-training-thrown
+    name: "Thrown"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects: []
+  - id: monk-bonus-feat-catch-off-guard
+    name: "Catch Off-Guard"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 1 }]
+    effects: [{ kind: grant-feat, id: catch-off-guard }]
+  - id: monk-bonus-feat-combat-reflexes
+    name: "Combat Reflexes"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 1 }]
+    effects: [{ kind: grant-feat, id: combat-reflexes }]
+  - id: monk-bonus-feat-deflect-arrows
+    name: "Deflect Arrows"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 1 }]
+    effects: [{ kind: grant-feat, id: deflect-arrows }]
+  - id: monk-bonus-feat-dodge
+    name: "Dodge"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 1 }]
+    effects: [{ kind: grant-feat, id: dodge }]
+  - id: monk-bonus-feat-gorgons-fist
+    name: "Gorgon’s Fist"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 6 }]
+    effects: [{ kind: grant-feat, id: gorgon-s-fist }]
+  - id: monk-bonus-feat-improved-bull-rush
+    name: "Improved Bull Rush"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 6 }]
+    effects: [{ kind: grant-feat, id: improved-bull-rush }]
+  - id: monk-bonus-feat-improved-critical
+    name: "Improved Critical"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 10 }]
+    effects: [{ kind: grant-feat, id: improved-critical }]
+  - id: monk-bonus-feat-improved-disarm
+    name: "Improved Disarm"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 6 }]
+    effects: [{ kind: grant-feat, id: improved-disarm }]
+  - id: monk-bonus-feat-improved-feint
+    name: "Improved Feint"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 6 }]
+    effects: [{ kind: grant-feat, id: improved-feint }]
+  - id: monk-bonus-feat-improved-grapple
+    name: "Improved Grapple"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 1 }]
+    effects: [{ kind: grant-feat, id: improved-grapple }]
+  - id: monk-bonus-feat-improved-trip
+    name: "Improved Trip"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 6 }]
+    effects: [{ kind: grant-feat, id: improved-trip }]
+  - id: monk-bonus-feat-medusas-wrath
+    name: "Medusa’s Wrath"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 10 }]
+    effects: [{ kind: grant-feat, id: medusa-s-wrath }]
+  - id: monk-bonus-feat-mobility
+    name: "Mobility"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 6 }]
+    effects: [{ kind: grant-feat, id: mobility }]
+  - id: monk-bonus-feat-scorpion-style
+    name: "Scorpion Style"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 1 }]
+    effects: [{ kind: grant-feat, id: scorpion-style }]
+  - id: monk-bonus-feat-snatch-arrows
+    name: "Snatch Arrows"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 10 }]
+    effects: [{ kind: grant-feat, id: snatch-arrows }]
+  - id: monk-bonus-feat-spring-attack
+    name: "Spring Attack"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 10 }]
+    effects: [{ kind: grant-feat, id: spring-attack }]
+  - id: monk-bonus-feat-throw-anything
+    name: "Throw Anything"
+    groupId: class-features
+    grantId: monk-bonus-feat
+    prerequisites: [{ kind: minimum-class-level, id: monk, value: 1 }]
+    effects: [{ kind: grant-feat, id: throw-anything }]
+  - id: paladin-bond-mount
+    name: "Bonded mount"
+    groupId: class-features
+    grantId: paladin-bond
+    note: "Use paladin level as effective druid level. The mount has at least 6 Intelligence."
+    prerequisites: []
+    effects: []
+  - id: paladin-bond-weapon
+    name: "Celestial weapon spirit"
+    groupId: class-features
+    grantId: paladin-bond
+    note: "Spend a standard action to enhance a held weapon for 1 minute per paladin level."
+    prerequisites: []
+    effects: []
+  - id: paladin-mercy-blinded
+    name: "Blinded"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Remove blindness."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 12 }]
+    effects: []
+  - id: paladin-mercy-cursed
+    name: "Cursed"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Also apply remove curse with caster level equal to paladin level."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 9 }]
+    effects: []
+  - id: paladin-mercy-dazed
+    name: "Dazed"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Remove the dazed condition."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 6 }]
+    effects: []
+  - id: paladin-mercy-deafened
+    name: "Deafened"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Remove deafness."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 12 }]
+    effects: []
+  - id: paladin-mercy-diseased
+    name: "Diseased"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Also apply remove disease with caster level equal to paladin level."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 6 }]
+    effects: []
+  - id: paladin-mercy-exhausted
+    name: "Exhausted"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Remove exhaustion."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 9 }, { kind: class-feature, id: paladin-mercy-fatigued }]
+    effects: []
+  - id: paladin-mercy-fatigued
+    name: "Fatigued"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Remove fatigue."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 3 }]
+    effects: []
+  - id: paladin-mercy-frightened
+    name: "Frightened"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Remove the frightened condition."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 9 }, { kind: class-feature, id: paladin-mercy-shaken }]
+    effects: []
+  - id: paladin-mercy-nauseated
+    name: "Nauseated"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Remove the nauseated condition."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 9 }, { kind: class-feature, id: paladin-mercy-sickened }]
+    effects: []
+  - id: paladin-mercy-paralyzed
+    name: "Paralyzed"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Remove paralysis."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 12 }]
+    effects: []
+  - id: paladin-mercy-poisoned
+    name: "Poisoned"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Also apply neutralize poison with caster level equal to paladin level."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 9 }]
+    effects: []
+  - id: paladin-mercy-shaken
+    name: "Shaken"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Remove the shaken condition."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 3 }]
+    effects: []
+  - id: paladin-mercy-sickened
+    name: "Sickened"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Remove the sickened condition."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 3 }]
+    effects: []
+  - id: paladin-mercy-staggered
+    name: "Staggered"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Remove the staggered condition unless the target has exactly 0 hit points."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 6 }]
+    effects: []
+  - id: paladin-mercy-stunned
+    name: "Stunned"
+    groupId: class-features
+    grantId: paladin-mercy
+    note: "When using lay on hands for healing, also apply this mercy. Remove the stunned condition."
+    prerequisites: [{ kind: minimum-class-level, id: paladin, value: 12 }]
+    effects: []
+  - id: paladin-mount-boar
+    name: "Boar"
+    groupId: class-features
+    grantId: paladin-mount
+    prerequisites: []
+    effects: []
+  - id: paladin-mount-camel
+    name: "Camel"
+    groupId: class-features
+    grantId: paladin-mount
+    prerequisites: []
+    effects: []
+  - id: paladin-mount-dog
+    name: "Dog"
+    groupId: class-features
+    grantId: paladin-mount
+    prerequisites: []
+    effects: []
+  - id: paladin-mount-heavy-horse
+    name: "Heavy Horse"
+    groupId: class-features
+    grantId: paladin-mount
+    prerequisites: []
+    effects: []
+  - id: paladin-mount-pony
+    name: "Pony"
+    groupId: class-features
+    grantId: paladin-mount
+    prerequisites: []
+    effects: []
+  - id: ranger-bond-animal
+    name: "Animal companion"
+    groupId: class-features
+    grantId: ranger-bond
+    note: "Use ranger level minus 3 as effective druid level. The animal shares favored enemy and terrain bonuses."
+    prerequisites: []
+    effects: []
+  - id: ranger-bond-companions
+    name: "Companions"
+    groupId: class-features
+    grantId: ranger-bond
+    note: "As a move action, briefly share half of your favored enemy bonus against one target with nearby allies."
+    prerequisites: []
+    effects: []
+  - id: ranger-combat-style-archery
+    name: "Archery"
+    groupId: class-features
+    grantId: ranger-combat-style
+    note: "Unlock archery bonus feats while wearing light, medium, or no armor."
+    prerequisites: []
+    effects: []
+  - id: ranger-combat-style-two-weapon-combat
+    name: "Two-Weapon Combat"
+    groupId: class-features
+    grantId: ranger-combat-style
+    note: "Unlock two-weapon combat bonus feats while wearing light, medium, or no armor."
+    prerequisites: []
+    effects: []
+  - id: ranger-companion-badger
+    name: "Badger"
+    groupId: class-features
+    grantId: ranger-companion
+    prerequisites: []
+    effects: []
+  - id: ranger-companion-bird
+    name: "Bird"
+    groupId: class-features
+    grantId: ranger-companion
+    prerequisites: []
+    effects: []
+  - id: ranger-companion-camel
+    name: "Camel"
+    groupId: class-features
+    grantId: ranger-companion
+    prerequisites: []
+    effects: []
+  - id: ranger-companion-cat-small
+    name: "Cat, Small"
+    groupId: class-features
+    grantId: ranger-companion
+    prerequisites: []
+    effects: []
+  - id: ranger-companion-dire-rat
+    name: "Dire Rat"
+    groupId: class-features
+    grantId: ranger-companion
+    prerequisites: []
+    effects: []
+  - id: ranger-companion-dog
+    name: "Dog"
+    groupId: class-features
+    grantId: ranger-companion
+    prerequisites: []
+    effects: []
+  - id: ranger-companion-horse
+    name: "Horse"
+    groupId: class-features
+    grantId: ranger-companion
+    prerequisites: []
+    effects: []
+  - id: ranger-companion-pony
+    name: "Pony"
+    groupId: class-features
+    grantId: ranger-companion
+    prerequisites: []
+    effects: []
+  - id: ranger-companion-shark
+    name: "Shark"
+    groupId: class-features
+    grantId: ranger-companion
+    note: "Choose a shark in a campaign that takes place at least partly in an aquatic environment."
+    prerequisites: []
+    effects: []
+  - id: ranger-companion-snake-constrictor
+    name: "Snake, Constrictor"
+    groupId: class-features
+    grantId: ranger-companion
+    prerequisites: []
+    effects: []
+  - id: ranger-companion-snake-viper
+    name: "Snake, Viper"
+    groupId: class-features
+    grantId: ranger-companion
+    prerequisites: []
+    effects: []
+  - id: ranger-companion-wolf
+    name: "Wolf"
+    groupId: class-features
+    grantId: ranger-companion
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-aberration
+    name: "Aberration"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-animal
+    name: "Animal"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-construct
+    name: "Construct"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-dragon
+    name: "Dragon"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-fey
+    name: "Fey"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-humanoid-aquatic
+    name: "Humanoid (aquatic)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-humanoid-dwarf
+    name: "Humanoid (dwarf)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-humanoid-elf
+    name: "Humanoid (elf)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-humanoid-giant
+    name: "Humanoid (giant)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-humanoid-gnoll
+    name: "Humanoid (gnoll)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-humanoid-gnome
+    name: "Humanoid (gnome)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-humanoid-goblinoid
+    name: "Humanoid (goblinoid)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-humanoid-halfling
+    name: "Humanoid (halfling)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-humanoid-human
+    name: "Humanoid (human)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-humanoid-orc
+    name: "Humanoid (orc)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-humanoid-other-subtype
+    name: "Humanoid (other subtype)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-humanoid-reptilian
+    name: "Humanoid (reptilian)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-increase-aberration
+    name: "Aberration"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-aberration }]
+    effects: []
+  - id: ranger-favored-enemy-increase-animal
+    name: "Animal"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-animal }]
+    effects: []
+  - id: ranger-favored-enemy-increase-construct
+    name: "Construct"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-construct }]
+    effects: []
+  - id: ranger-favored-enemy-increase-dragon
+    name: "Dragon"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-dragon }]
+    effects: []
+  - id: ranger-favored-enemy-increase-fey
+    name: "Fey"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-fey }]
+    effects: []
+  - id: ranger-favored-enemy-increase-humanoid-aquatic
+    name: "Humanoid (aquatic)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-aquatic }]
+    effects: []
+  - id: ranger-favored-enemy-increase-humanoid-dwarf
+    name: "Humanoid (dwarf)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-dwarf }]
+    effects: []
+  - id: ranger-favored-enemy-increase-humanoid-elf
+    name: "Humanoid (elf)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-elf }]
+    effects: []
+  - id: ranger-favored-enemy-increase-humanoid-giant
+    name: "Humanoid (giant)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-giant }]
+    effects: []
+  - id: ranger-favored-enemy-increase-humanoid-gnoll
+    name: "Humanoid (gnoll)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-gnoll }]
+    effects: []
+  - id: ranger-favored-enemy-increase-humanoid-gnome
+    name: "Humanoid (gnome)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-gnome }]
+    effects: []
+  - id: ranger-favored-enemy-increase-humanoid-goblinoid
+    name: "Humanoid (goblinoid)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-goblinoid }]
+    effects: []
+  - id: ranger-favored-enemy-increase-humanoid-halfling
+    name: "Humanoid (halfling)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-halfling }]
+    effects: []
+  - id: ranger-favored-enemy-increase-humanoid-human
+    name: "Humanoid (human)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-human }]
+    effects: []
+  - id: ranger-favored-enemy-increase-humanoid-orc
+    name: "Humanoid (orc)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-orc }]
+    effects: []
+  - id: ranger-favored-enemy-increase-humanoid-other-subtype
+    name: "Humanoid (other subtype)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-other-subtype }]
+    effects: []
+  - id: ranger-favored-enemy-increase-humanoid-reptilian
+    name: "Humanoid (reptilian)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-reptilian }]
+    effects: []
+  - id: ranger-favored-enemy-increase-magical-beast
+    name: "Magical Beast"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-magical-beast }]
+    effects: []
+  - id: ranger-favored-enemy-increase-monstrous-humanoid
+    name: "Monstrous Humanoid"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-monstrous-humanoid }]
+    effects: []
+  - id: ranger-favored-enemy-increase-ooze
+    name: "Ooze"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-ooze }]
+    effects: []
+  - id: ranger-favored-enemy-increase-outsider-air
+    name: "Outsider (air)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-air }]
+    effects: []
+  - id: ranger-favored-enemy-increase-outsider-chaotic
+    name: "Outsider (chaotic)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-chaotic }]
+    effects: []
+  - id: ranger-favored-enemy-increase-outsider-earth
+    name: "Outsider (earth)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-earth }]
+    effects: []
+  - id: ranger-favored-enemy-increase-outsider-evil
+    name: "Outsider (evil)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-evil }]
+    effects: []
+  - id: ranger-favored-enemy-increase-outsider-fire
+    name: "Outsider (fire)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-fire }]
+    effects: []
+  - id: ranger-favored-enemy-increase-outsider-good
+    name: "Outsider (good)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-good }]
+    effects: []
+  - id: ranger-favored-enemy-increase-outsider-lawful
+    name: "Outsider (lawful)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-lawful }]
+    effects: []
+  - id: ranger-favored-enemy-increase-outsider-native
+    name: "Outsider (native)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-native }]
+    effects: []
+  - id: ranger-favored-enemy-increase-outsider-water
+    name: "Outsider (water)"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-water }]
+    effects: []
+  - id: ranger-favored-enemy-increase-plant
+    name: "Plant"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-plant }]
+    effects: []
+  - id: ranger-favored-enemy-increase-undead
+    name: "Undead"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-undead }]
+    effects: []
+  - id: ranger-favored-enemy-increase-vermin
+    name: "Vermin"
+    groupId: class-features
+    grantId: ranger-favored-enemy-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-vermin }]
+    effects: []
+  - id: ranger-favored-enemy-magical-beast
+    name: "Magical Beast"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-monstrous-humanoid
+    name: "Monstrous Humanoid"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-ooze
+    name: "Ooze"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-outsider-air
+    name: "Outsider (air)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-outsider-chaotic
+    name: "Outsider (chaotic)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-outsider-earth
+    name: "Outsider (earth)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-outsider-evil
+    name: "Outsider (evil)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-outsider-fire
+    name: "Outsider (fire)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-outsider-good
+    name: "Outsider (good)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-outsider-lawful
+    name: "Outsider (lawful)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-outsider-native
+    name: "Outsider (native)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-outsider-water
+    name: "Outsider (water)"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-plant
+    name: "Plant"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-undead
+    name: "Undead"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-enemy-vermin
+    name: "Vermin"
+    groupId: class-features
+    grantId: ranger-favored-enemy
+    note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-cold
+    name: "Cold"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-desert
+    name: "Desert"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-forest
+    name: "Forest"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-increase-cold
+    name: "Cold"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-cold }]
+    effects: []
+  - id: ranger-favored-terrain-increase-desert
+    name: "Desert"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-desert }]
+    effects: []
+  - id: ranger-favored-terrain-increase-forest
+    name: "Forest"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-forest }]
+    effects: []
+  - id: ranger-favored-terrain-increase-jungle
+    name: "Jungle"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-jungle }]
+    effects: []
+  - id: ranger-favored-terrain-increase-mountain
+    name: "Mountain"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-mountain }]
+    effects: []
+  - id: ranger-favored-terrain-increase-plains
+    name: "Plains"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-plains }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-abaddon
+    name: "Planes (Abaddon)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-abaddon }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-abyss
+    name: "Planes (Abyss)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-abyss }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-air
+    name: "Planes (Air)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-air }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-astral
+    name: "Planes (Astral)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-astral }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-axis
+    name: "Planes (Axis)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-axis }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-boneyard
+    name: "Planes (Boneyard)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-boneyard }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-earth
+    name: "Planes (Earth)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-earth }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-elysium
+    name: "Planes (Elysium)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-elysium }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-ethereal
+    name: "Planes (Ethereal)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-ethereal }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-fire
+    name: "Planes (Fire)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-fire }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-heaven
+    name: "Planes (Heaven)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-heaven }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-hell
+    name: "Planes (Hell)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-hell }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-maelstrom
+    name: "Planes (Maelstrom)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-maelstrom }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-negative-energy
+    name: "Planes (Negative Energy)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-negative-energy }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-nirvana
+    name: "Planes (Nirvana)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-nirvana }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-positive-energy
+    name: "Planes (Positive Energy)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-positive-energy }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-shadow
+    name: "Planes (Shadow)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-shadow }]
+    effects: []
+  - id: ranger-favored-terrain-increase-planes-water
+    name: "Planes (Water)"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-water }]
+    effects: []
+  - id: ranger-favored-terrain-increase-swamp
+    name: "Swamp"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-swamp }]
+    effects: []
+  - id: ranger-favored-terrain-increase-underground
+    name: "Underground"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-underground }]
+    effects: []
+  - id: ranger-favored-terrain-increase-urban
+    name: "Urban"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-urban }]
+    effects: []
+  - id: ranger-favored-terrain-increase-water
+    name: "Water"
+    groupId: class-features
+    grantId: ranger-favored-terrain-increase
+    note: "Raise the selected target’s existing bonus by +2."
+    prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-water }]
+    effects: []
+  - id: ranger-favored-terrain-jungle
+    name: "Jungle"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-mountain
+    name: "Mountain"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-plains
+    name: "Plains"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-abaddon
+    name: "Planes (Abaddon)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-abyss
+    name: "Planes (Abyss)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-air
+    name: "Planes (Air)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-astral
+    name: "Planes (Astral)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-axis
+    name: "Planes (Axis)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-boneyard
+    name: "Planes (Boneyard)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-earth
+    name: "Planes (Earth)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-elysium
+    name: "Planes (Elysium)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-ethereal
+    name: "Planes (Ethereal)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-fire
+    name: "Planes (Fire)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-heaven
+    name: "Planes (Heaven)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-hell
+    name: "Planes (Hell)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-maelstrom
+    name: "Planes (Maelstrom)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-negative-energy
+    name: "Planes (Negative Energy)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-nirvana
+    name: "Planes (Nirvana)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-positive-energy
+    name: "Planes (Positive Energy)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-shadow
+    name: "Planes (Shadow)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-planes-water
+    name: "Planes (Water)"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-swamp
+    name: "Swamp"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-underground
+    name: "Underground"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-urban
+    name: "Urban"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-favored-terrain-water
+    name: "Water"
+    groupId: class-features
+    grantId: ranger-favored-terrain
+    note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
+    prerequisites: []
+    effects: []
+  - id: ranger-style-feat-double-slice
+    name: "Double Slice"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 2 }, { kind: class-feature, id: ranger-combat-style-two-weapon-combat }]
+    effects: [{ kind: grant-feat, id: double-slice }]
+  - id: ranger-style-feat-far-shot
+    name: "Far Shot"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 2 }, { kind: class-feature, id: ranger-combat-style-archery }]
+    effects: [{ kind: grant-feat, id: far-shot }]
+  - id: ranger-style-feat-greater-two-weapon-fighting
+    name: "Greater Two-Weapon Fighting"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 10 }, { kind: class-feature, id: ranger-combat-style-two-weapon-combat }]
+    effects: [{ kind: grant-feat, id: greater-two-weapon-fighting }]
+  - id: ranger-style-feat-improved-precise-shot
+    name: "Improved Precise Shot"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 6 }, { kind: class-feature, id: ranger-combat-style-archery }]
+    effects: [{ kind: grant-feat, id: improved-precise-shot }]
+  - id: ranger-style-feat-improved-shield-bash
+    name: "Improved Shield Bash"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 2 }, { kind: class-feature, id: ranger-combat-style-two-weapon-combat }]
+    effects: [{ kind: grant-feat, id: improved-shield-bash }]
+  - id: ranger-style-feat-improved-two-weapon-fighting
+    name: "Improved Two-Weapon Fighting"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 6 }, { kind: class-feature, id: ranger-combat-style-two-weapon-combat }]
+    effects: [{ kind: grant-feat, id: improved-two-weapon-fighting }]
+  - id: ranger-style-feat-manyshot
+    name: "Manyshot"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 6 }, { kind: class-feature, id: ranger-combat-style-archery }]
+    effects: [{ kind: grant-feat, id: manyshot }]
+  - id: ranger-style-feat-pinpoint-targeting
+    name: "Pinpoint Targeting"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 10 }, { kind: class-feature, id: ranger-combat-style-archery }]
+    effects: [{ kind: grant-feat, id: pinpoint-targeting }]
+  - id: ranger-style-feat-point-blank-shot
+    name: "Point Blank Shot"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 2 }, { kind: class-feature, id: ranger-combat-style-archery }]
+    effects: [{ kind: grant-feat, id: point-blank-shot }]
+  - id: ranger-style-feat-precise-shot
+    name: "Precise Shot"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 2 }, { kind: class-feature, id: ranger-combat-style-archery }]
+    effects: [{ kind: grant-feat, id: precise-shot }]
+  - id: ranger-style-feat-quick-draw
+    name: "Quick Draw"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 2 }, { kind: class-feature, id: ranger-combat-style-two-weapon-combat }]
+    effects: [{ kind: grant-feat, id: quick-draw }]
+  - id: ranger-style-feat-rapid-shot
+    name: "Rapid Shot"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 2 }, { kind: class-feature, id: ranger-combat-style-archery }]
+    effects: [{ kind: grant-feat, id: rapid-shot }]
+  - id: ranger-style-feat-shot-on-the-run
+    name: "Shot on the Run"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 10 }, { kind: class-feature, id: ranger-combat-style-archery }]
+    effects: [{ kind: grant-feat, id: shot-on-the-run }]
+  - id: ranger-style-feat-two-weapon-defense
+    name: "Two-Weapon Defense"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 6 }, { kind: class-feature, id: ranger-combat-style-two-weapon-combat }]
+    effects: [{ kind: grant-feat, id: two-weapon-defense }]
+  - id: ranger-style-feat-two-weapon-fighting
+    name: "Two-Weapon Fighting"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 2 }, { kind: class-feature, id: ranger-combat-style-two-weapon-combat }]
+    effects: [{ kind: grant-feat, id: two-weapon-fighting }]
+  - id: ranger-style-feat-two-weapon-rend
+    name: "Two-Weapon Rend"
+    groupId: class-features
+    grantId: ranger-style-feat
+    note: "This style feat applies while wearing light, medium, or no armor."
+    prerequisites: [{ kind: minimum-class-level, id: ranger, value: 10 }, { kind: class-feature, id: ranger-combat-style-two-weapon-combat }]
+    effects: [{ kind: grant-feat, id: two-weapon-rend }]
+  - id: rogue-talent-bleeding-attack
+    name: "Bleeding Attack"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "A sneak attack against a living target can apply bleed based on your sneak attack dice."
+    prerequisites: []
+    effects: []
+  - id: rogue-talent-combat-trick
+    name: "Combat Trick"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Select a bonus combat feat."
+    prerequisites: []
+    effects: []
+  - id: rogue-talent-crippling-strike
+    name: "Crippling Strike"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "A target damaged by your sneak attack also takes 2 Strength damage."
+    prerequisites: [{ kind: minimum-class-level, id: rogue, value: 10 }]
+    effects: []
+  - id: rogue-talent-defensive-roll
+    name: "Defensive Roll"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Once per day, when an eligible attack would reduce you to 0 HP or lower, roll a Reflex save to take half the damage."
+    prerequisites: [{ kind: minimum-class-level, id: rogue, value: 10 }]
+    effects: []
+  - id: rogue-talent-dispelling-attack
+    name: "Dispelling Attack"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "A sneak attack can attempt to dispel the target’s lowest-level active spell effect."
+    prerequisites: [{ kind: minimum-class-level, id: rogue, value: 10 }, { kind: class-feature, id: rogue-talent-major-magic }]
+    effects: []
+  - id: rogue-talent-fast-stealth
+    name: "Fast Stealth"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Move at full speed while using Stealth without a movement penalty."
+    prerequisites: []
+    effects: []
+  - id: rogue-talent-feat
+    name: "Feat"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Choose a feat whose prerequisites you meet."
+    prerequisites: [{ kind: minimum-class-level, id: rogue, value: 10 }]
+    effects: []
+  - id: rogue-talent-finesse-rogue
+    name: "Finesse Rogue"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Gain Weapon Finesse as a bonus feat."
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: weapon-finesse }]
+  - id: rogue-talent-improved-evasion
+    name: "Improved Evasion"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "While able to evade, take half damage on a failed Reflex save that normally halves damage."
+    prerequisites: [{ kind: minimum-class-level, id: rogue, value: 10 }]
+    effects: []
+  - id: rogue-talent-ledge-walker
+    name: "Ledge Walker"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Move at full speed while balancing on narrow surfaces and retain your Dexterity bonus against attacks."
+    prerequisites: []
+    effects: []
+  - id: rogue-talent-major-magic
+    name: "Major Magic"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Choose a 1st-level Sorcerer/Wizard spell usable twice per day as a spell-like ability."
+    prerequisites: [{ kind: minimum-ability, ability: int, value: 11 }, { kind: class-feature, id: rogue-talent-minor-magic }]
+    effects: []
+  - id: rogue-talent-minor-magic
+    name: "Minor Magic"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Choose a Sorcerer/Wizard cantrip usable three times per day as a spell-like ability."
+    prerequisites: [{ kind: minimum-ability, ability: int, value: 10 }]
+    effects: []
+  - id: rogue-talent-opportunist
+    name: "Opportunist"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Once per round, use an attack of opportunity when an ally deals melee damage to a foe."
+    prerequisites: [{ kind: minimum-class-level, id: rogue, value: 10 }]
+    effects: []
+  - id: rogue-talent-quick-disable
+    name: "Quick Disable"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Disable traps in half the usual time, to a minimum of one round."
+    prerequisites: []
+    effects: []
+  - id: rogue-talent-resiliency
+    name: "Resiliency"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Once per day when reduced below 0 HP, gain temporary HP equal to your rogue level for one minute."
+    prerequisites: []
+    effects: []
+  - id: rogue-talent-rogue-crawl
+    name: "Rogue Crawl"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Crawl at half speed while prone and take a five-foot step while crawling."
+    prerequisites: []
+    effects: []
+  - id: rogue-talent-skill-mastery
+    name: "Skill Mastery"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Choose 3 + Intelligence modifier skills. Take 10 on them even under pressure. You may select additional skills at later levels."
+    prerequisites: [{ kind: minimum-class-level, id: rogue, value: 10 }]
+    effects: []
+  - id: rogue-talent-slippery-mind
+    name: "Slippery Mind"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Retry a failed save against an enchantment one round later."
+    prerequisites: [{ kind: minimum-class-level, id: rogue, value: 10 }]
+    effects: []
+  - id: rogue-talent-slow-reactions
+    name: "Slow Reactions"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "A target damaged by your sneak attack cannot make attacks of opportunity for one round."
+    prerequisites: []
+    effects: []
+  - id: rogue-talent-stand-up
+    name: "Stand Up"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Stand from prone as a free action. The movement still provokes when threatened."
+    prerequisites: []
+    effects: []
+  - id: rogue-talent-surprise-attack
+    name: "Surprise Attack"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Treat enemies as flat-footed during a surprise round even after they act."
+    prerequisites: []
+    effects: []
+  - id: rogue-talent-trap-spotter
+    name: "Trap Spotter"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "The GM checks Perception for you when you pass within 10 feet of a trap."
+    prerequisites: []
+    effects: []
+  - id: rogue-talent-weapon-training
+    name: "Weapon Training"
+    groupId: class-features
+    grantId: rogue-talent
+    note: "Gain Weapon Focus for one weapon."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-arcane-class-skill-arcana
+    name: "Knowledge (arcana)"
+    groupId: class-features
+    grantId: sorcerer-arcane-class-skill
+    note: "Treat this Knowledge specialty as a class skill."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-arcane-class-skill-dungeoneering
+    name: "Knowledge (dungeoneering)"
+    groupId: class-features
+    grantId: sorcerer-arcane-class-skill
+    note: "Treat this Knowledge specialty as a class skill."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-arcane-class-skill-engineering
+    name: "Knowledge (engineering)"
+    groupId: class-features
+    grantId: sorcerer-arcane-class-skill
+    note: "Treat this Knowledge specialty as a class skill."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-arcane-class-skill-geography
+    name: "Knowledge (geography)"
+    groupId: class-features
+    grantId: sorcerer-arcane-class-skill
+    note: "Treat this Knowledge specialty as a class skill."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-arcane-class-skill-history
+    name: "Knowledge (history)"
+    groupId: class-features
+    grantId: sorcerer-arcane-class-skill
+    note: "Treat this Knowledge specialty as a class skill."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-arcane-class-skill-local
+    name: "Knowledge (local)"
+    groupId: class-features
+    grantId: sorcerer-arcane-class-skill
+    note: "Treat this Knowledge specialty as a class skill."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-arcane-class-skill-nature
+    name: "Knowledge (nature)"
+    groupId: class-features
+    grantId: sorcerer-arcane-class-skill
+    note: "Treat this Knowledge specialty as a class skill."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-arcane-class-skill-nobility
+    name: "Knowledge (nobility)"
+    groupId: class-features
+    grantId: sorcerer-arcane-class-skill
+    note: "Treat this Knowledge specialty as a class skill."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-arcane-class-skill-planes
+    name: "Knowledge (planes)"
+    groupId: class-features
+    grantId: sorcerer-arcane-class-skill
+    note: "Treat this Knowledge specialty as a class skill."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-arcane-class-skill-religion
+    name: "Knowledge (religion)"
+    groupId: class-features
+    grantId: sorcerer-arcane-class-skill
+    note: "Treat this Knowledge specialty as a class skill."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bloodline-aberrant
+    name: "Aberrant"
+    groupId: class-features
+    grantId: sorcerer-bloodline
+    note: "Use Knowledge (dungeoneering) as a class skill. The arcana extends polymorph durations."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bloodline-abyssal
+    name: "Abyssal"
+    groupId: class-features
+    grantId: sorcerer-bloodline
+    note: "Use Knowledge (planes) as a class skill. Creatures you summon with damage reduction gain DR/good."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bloodline-arcane
+    name: "Arcane"
+    groupId: class-features
+    grantId: sorcerer-bloodline
+    note: "Choose a Knowledge specialty as a class skill. Metamagic that raises a spell level can raise its save DC."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bloodline-celestial
+    name: "Celestial"
+    groupId: class-features
+    grantId: sorcerer-bloodline
+    note: "Use Heal as a class skill. Summoned creatures gain damage reduction that improves with sorcerer level."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bloodline-destined
+    name: "Destined"
+    groupId: class-features
+    grantId: sorcerer-bloodline
+    note: "Use Knowledge (history) as a class skill. Personal spells can grant a short luck bonus on saves."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bloodline-draconic
+    name: "Draconic"
+    groupId: class-features
+    grantId: sorcerer-bloodline
+    note: "Use Perception as a class skill. Choose a dragon ancestry, with extra damage on spells matching its energy."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bloodline-elemental
+    name: "Elemental"
+    groupId: class-features
+    grantId: sorcerer-bloodline
+    note: "Use Knowledge (planes) as a class skill. Choose an element and optionally convert spell energy to match."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bloodline-feat-aberrant-combat-casting
+    name: "Combat Casting"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-aberrant }]
+    effects: [{ kind: grant-feat, id: combat-casting }]
+  - id: sorcerer-bloodline-feat-aberrant-improved-disarm
+    name: "Improved Disarm"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-aberrant }]
+    effects: [{ kind: grant-feat, id: improved-disarm }]
+  - id: sorcerer-bloodline-feat-aberrant-improved-grapple
+    name: "Improved Grapple"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-aberrant }]
+    effects: [{ kind: grant-feat, id: improved-grapple }]
+  - id: sorcerer-bloodline-feat-aberrant-improved-initiative
+    name: "Improved Initiative"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-aberrant }]
+    effects: [{ kind: grant-feat, id: improved-initiative }]
+  - id: sorcerer-bloodline-feat-aberrant-improved-unarmed-strike
+    name: "Improved Unarmed Strike"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-aberrant }]
+    effects: [{ kind: grant-feat, id: improved-unarmed-strike }]
+  - id: sorcerer-bloodline-feat-aberrant-iron-will
+    name: "Iron Will"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-aberrant }]
+    effects: [{ kind: grant-feat, id: iron-will }]
+  - id: sorcerer-bloodline-feat-aberrant-silent-spell
+    name: "Silent Spell"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-aberrant }]
+    effects: [{ kind: grant-feat, id: silent-spell }]
+  - id: sorcerer-bloodline-feat-aberrant-skill-focus-knowledge-dungeoneering
+    name: "Skill Focus (Knowledge [dungeoneering])"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-aberrant }]
+    effects: [{ kind: grant-feat, id: skill-focus-knowledge-dungeoneering }]
+  - id: sorcerer-bloodline-feat-abyssal-augment-summoning
+    name: "Augment Summoning"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-abyssal }]
+    effects: [{ kind: grant-feat, id: augment-summoning }]
+  - id: sorcerer-bloodline-feat-abyssal-cleave
+    name: "Cleave"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-abyssal }]
+    effects: [{ kind: grant-feat, id: cleave }]
+  - id: sorcerer-bloodline-feat-abyssal-empower-spell
+    name: "Empower Spell"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-abyssal }]
+    effects: [{ kind: grant-feat, id: empower-spell }]
+  - id: sorcerer-bloodline-feat-abyssal-great-fortitude
+    name: "Great Fortitude"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-abyssal }]
+    effects: [{ kind: grant-feat, id: great-fortitude }]
+  - id: sorcerer-bloodline-feat-abyssal-improved-bull-rush
+    name: "Improved Bull Rush"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-abyssal }]
+    effects: [{ kind: grant-feat, id: improved-bull-rush }]
+  - id: sorcerer-bloodline-feat-abyssal-improved-sunder
+    name: "Improved Sunder"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-abyssal }]
+    effects: [{ kind: grant-feat, id: improved-sunder }]
+  - id: sorcerer-bloodline-feat-abyssal-power-attack
+    name: "Power Attack"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-abyssal }]
+    effects: [{ kind: grant-feat, id: power-attack }]
+  - id: sorcerer-bloodline-feat-abyssal-skill-focus-knowledge-planes
+    name: "Skill Focus (Knowledge [planes])"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-abyssal }]
+    effects: [{ kind: grant-feat, id: skill-focus-knowledge-planes }]
+  - id: sorcerer-bloodline-feat-arcane-combat-casting
+    name: "Combat Casting"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-arcane }]
+    effects: [{ kind: grant-feat, id: combat-casting }]
+  - id: sorcerer-bloodline-feat-arcane-improved-counterspell
+    name: "Improved Counterspell"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-arcane }]
+    effects: [{ kind: grant-feat, id: improved-counterspell }]
+  - id: sorcerer-bloodline-feat-arcane-improved-initiative
+    name: "Improved Initiative"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-arcane }]
+    effects: [{ kind: grant-feat, id: improved-initiative }]
+  - id: sorcerer-bloodline-feat-arcane-iron-will
+    name: "Iron Will"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-arcane }]
+    effects: [{ kind: grant-feat, id: iron-will }]
+  - id: sorcerer-bloodline-feat-arcane-scribe-scroll
+    name: "Scribe Scroll"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-arcane }]
+    effects: [{ kind: grant-feat, id: scribe-scroll }]
+  - id: sorcerer-bloodline-feat-arcane-skill-focus-knowledge-arcana
+    name: "Skill Focus (Knowledge [arcana])"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-arcane }]
+    effects: [{ kind: grant-feat, id: skill-focus-knowledge-arcana }]
+  - id: sorcerer-bloodline-feat-arcane-spell-focus
+    name: "Spell Focus"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-arcane }]
+    effects: [{ kind: grant-feat, id: spell-focus }]
+  - id: sorcerer-bloodline-feat-arcane-still-spell
+    name: "Still Spell"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-arcane }]
+    effects: [{ kind: grant-feat, id: still-spell }]
+  - id: sorcerer-bloodline-feat-celestial-dodge
+    name: "Dodge"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-celestial }]
+    effects: [{ kind: grant-feat, id: dodge }]
+  - id: sorcerer-bloodline-feat-celestial-extend-spell
+    name: "Extend Spell"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-celestial }]
+    effects: [{ kind: grant-feat, id: extend-spell }]
+  - id: sorcerer-bloodline-feat-celestial-iron-will
+    name: "Iron Will"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-celestial }]
+    effects: [{ kind: grant-feat, id: iron-will }]
+  - id: sorcerer-bloodline-feat-celestial-mobility
+    name: "Mobility"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-celestial }]
+    effects: [{ kind: grant-feat, id: mobility }]
+  - id: sorcerer-bloodline-feat-celestial-mounted-combat
+    name: "Mounted Combat"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-celestial }]
+    effects: [{ kind: grant-feat, id: mounted-combat }]
+  - id: sorcerer-bloodline-feat-celestial-ride-by-attack
+    name: "Ride-By Attack"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-celestial }]
+    effects: [{ kind: grant-feat, id: ride-by-attack }]
+  - id: sorcerer-bloodline-feat-celestial-skill-focus-knowledge-religion
+    name: "Skill Focus (Knowledge [religion])"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-celestial }]
+    effects: [{ kind: grant-feat, id: skill-focus-knowledge-religion }]
+  - id: sorcerer-bloodline-feat-celestial-weapon-finesse
+    name: "Weapon Finesse"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-celestial }]
+    effects: [{ kind: grant-feat, id: weapon-finesse }]
+  - id: sorcerer-bloodline-feat-destined-arcane-strike
+    name: "Arcane Strike"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-destined }]
+    effects: [{ kind: grant-feat, id: arcane-strike }]
+  - id: sorcerer-bloodline-feat-destined-diehard
+    name: "Diehard"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-destined }]
+    effects: [{ kind: grant-feat, id: diehard }]
+  - id: sorcerer-bloodline-feat-destined-endurance
+    name: "Endurance"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-destined }]
+    effects: [{ kind: grant-feat, id: endurance }]
+  - id: sorcerer-bloodline-feat-destined-leadership
+    name: "Leadership"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-destined }]
+    effects: [{ kind: grant-feat, id: leadership }]
+  - id: sorcerer-bloodline-feat-destined-lightning-reflexes
+    name: "Lightning Reflexes"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-destined }]
+    effects: [{ kind: grant-feat, id: lightning-reflexes }]
+  - id: sorcerer-bloodline-feat-destined-maximize-spell
+    name: "Maximize Spell"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-destined }]
+    effects: [{ kind: grant-feat, id: maximize-spell }]
+  - id: sorcerer-bloodline-feat-destined-skill-focus-knowledge-history
+    name: "Skill Focus (Knowledge [history])"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-destined }]
+    effects: [{ kind: grant-feat, id: skill-focus-knowledge-history }]
+  - id: sorcerer-bloodline-feat-destined-weapon-focus
+    name: "Weapon Focus"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-destined }]
+    effects: [{ kind: grant-feat, id: weapon-focus }]
+  - id: sorcerer-bloodline-feat-draconic-blind-fight
+    name: "Blind-Fight"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-draconic }]
+    effects: [{ kind: grant-feat, id: blind-fight }]
+  - id: sorcerer-bloodline-feat-draconic-great-fortitude
+    name: "Great Fortitude"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-draconic }]
+    effects: [{ kind: grant-feat, id: great-fortitude }]
+  - id: sorcerer-bloodline-feat-draconic-improved-initiative
+    name: "Improved Initiative"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-draconic }]
+    effects: [{ kind: grant-feat, id: improved-initiative }]
+  - id: sorcerer-bloodline-feat-draconic-power-attack
+    name: "Power Attack"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-draconic }]
+    effects: [{ kind: grant-feat, id: power-attack }]
+  - id: sorcerer-bloodline-feat-draconic-quicken-spell
+    name: "Quicken Spell"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-draconic }]
+    effects: [{ kind: grant-feat, id: quicken-spell }]
+  - id: sorcerer-bloodline-feat-draconic-skill-focus-fly
+    name: "Skill Focus (Fly)"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-draconic }]
+    effects: [{ kind: grant-feat, id: skill-focus-fly }]
+  - id: sorcerer-bloodline-feat-draconic-skill-focus-knowledge-arcana
+    name: "Skill Focus (Knowledge [arcana])"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-draconic }]
+    effects: [{ kind: grant-feat, id: skill-focus-knowledge-arcana }]
+  - id: sorcerer-bloodline-feat-draconic-toughness
+    name: "Toughness"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-draconic }]
+    effects: [{ kind: grant-feat, id: toughness }]
+  - id: sorcerer-bloodline-feat-elemental-dodge
+    name: "Dodge"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-elemental }]
+    effects: [{ kind: grant-feat, id: dodge }]
+  - id: sorcerer-bloodline-feat-elemental-empower-spell
+    name: "Empower Spell"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-elemental }]
+    effects: [{ kind: grant-feat, id: empower-spell }]
+  - id: sorcerer-bloodline-feat-elemental-great-fortitude
+    name: "Great Fortitude"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-elemental }]
+    effects: [{ kind: grant-feat, id: great-fortitude }]
+  - id: sorcerer-bloodline-feat-elemental-improved-initiative
+    name: "Improved Initiative"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-elemental }]
+    effects: [{ kind: grant-feat, id: improved-initiative }]
+  - id: sorcerer-bloodline-feat-elemental-lightning-reflexes
+    name: "Lightning Reflexes"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-elemental }]
+    effects: [{ kind: grant-feat, id: lightning-reflexes }]
+  - id: sorcerer-bloodline-feat-elemental-power-attack
+    name: "Power Attack"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-elemental }]
+    effects: [{ kind: grant-feat, id: power-attack }]
+  - id: sorcerer-bloodline-feat-elemental-skill-focus-knowledge-planes
+    name: "Skill Focus (Knowledge [planes])"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-elemental }]
+    effects: [{ kind: grant-feat, id: skill-focus-knowledge-planes }]
+  - id: sorcerer-bloodline-feat-elemental-weapon-finesse
+    name: "Weapon Finesse"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-elemental }]
+    effects: [{ kind: grant-feat, id: weapon-finesse }]
+  - id: sorcerer-bloodline-feat-fey-dodge
+    name: "Dodge"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-fey }]
+    effects: [{ kind: grant-feat, id: dodge }]
+  - id: sorcerer-bloodline-feat-fey-improved-initiative
+    name: "Improved Initiative"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-fey }]
+    effects: [{ kind: grant-feat, id: improved-initiative }]
+  - id: sorcerer-bloodline-feat-fey-lightning-reflexes
+    name: "Lightning Reflexes"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-fey }]
+    effects: [{ kind: grant-feat, id: lightning-reflexes }]
+  - id: sorcerer-bloodline-feat-fey-mobility
+    name: "Mobility"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-fey }]
+    effects: [{ kind: grant-feat, id: mobility }]
+  - id: sorcerer-bloodline-feat-fey-point-blank-shot
+    name: "Point Blank Shot"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-fey }]
+    effects: [{ kind: grant-feat, id: point-blank-shot }]
+  - id: sorcerer-bloodline-feat-fey-precise-shot
+    name: "Precise Shot"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-fey }]
+    effects: [{ kind: grant-feat, id: precise-shot }]
+  - id: sorcerer-bloodline-feat-fey-quicken-spell
+    name: "Quicken Spell"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-fey }]
+    effects: [{ kind: grant-feat, id: quicken-spell }]
+  - id: sorcerer-bloodline-feat-fey-skill-focus-knowledge-nature
+    name: "Skill Focus (Knowledge [nature])"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-fey }]
+    effects: [{ kind: grant-feat, id: skill-focus-knowledge-nature }]
+  - id: sorcerer-bloodline-feat-infernal-blind-fight
+    name: "Blind-Fight"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-infernal }]
+    effects: [{ kind: grant-feat, id: blind-fight }]
+  - id: sorcerer-bloodline-feat-infernal-combat-expertise
+    name: "Combat Expertise"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-infernal }]
+    effects: [{ kind: grant-feat, id: combat-expertise }]
+  - id: sorcerer-bloodline-feat-infernal-deceitful
+    name: "Deceitful"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-infernal }]
+    effects: [{ kind: grant-feat, id: deceitful }]
+  - id: sorcerer-bloodline-feat-infernal-extend-spell
+    name: "Extend Spell"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-infernal }]
+    effects: [{ kind: grant-feat, id: extend-spell }]
+  - id: sorcerer-bloodline-feat-infernal-improved-disarm
+    name: "Improved Disarm"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-infernal }]
+    effects: [{ kind: grant-feat, id: improved-disarm }]
+  - id: sorcerer-bloodline-feat-infernal-iron-will
+    name: "Iron Will"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-infernal }]
+    effects: [{ kind: grant-feat, id: iron-will }]
+  - id: sorcerer-bloodline-feat-infernal-skill-focus-knowledge-planes
+    name: "Skill Focus (Knowledge [planes])"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-infernal }]
+    effects: [{ kind: grant-feat, id: skill-focus-knowledge-planes }]
+  - id: sorcerer-bloodline-feat-infernal-spell-penetration
+    name: "Spell Penetration"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-infernal }]
+    effects: [{ kind: grant-feat, id: spell-penetration }]
+  - id: sorcerer-bloodline-feat-undead-combat-casting
+    name: "Combat Casting"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-undead }]
+    effects: [{ kind: grant-feat, id: combat-casting }]
+  - id: sorcerer-bloodline-feat-undead-diehard
+    name: "Diehard"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-undead }]
+    effects: [{ kind: grant-feat, id: diehard }]
+  - id: sorcerer-bloodline-feat-undead-endurance
+    name: "Endurance"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-undead }]
+    effects: [{ kind: grant-feat, id: endurance }]
+  - id: sorcerer-bloodline-feat-undead-iron-will
+    name: "Iron Will"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-undead }]
+    effects: [{ kind: grant-feat, id: iron-will }]
+  - id: sorcerer-bloodline-feat-undead-skill-focus-knowledge-religion
+    name: "Skill Focus (Knowledge [religion])"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-undead }]
+    effects: [{ kind: grant-feat, id: skill-focus-knowledge-religion }]
+  - id: sorcerer-bloodline-feat-undead-spell-focus
+    name: "Spell Focus"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-undead }]
+    effects: [{ kind: grant-feat, id: spell-focus }]
+  - id: sorcerer-bloodline-feat-undead-still-spell
+    name: "Still Spell"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-undead }]
+    effects: [{ kind: grant-feat, id: still-spell }]
+  - id: sorcerer-bloodline-feat-undead-toughness
+    name: "Toughness"
+    groupId: class-features
+    grantId: sorcerer-bloodline-feat
+    note: "You must meet this feat’s prerequisites."
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-undead }]
+    effects: [{ kind: grant-feat, id: toughness }]
+  - id: sorcerer-bloodline-fey
+    name: "Fey"
+    groupId: class-features
+    grantId: sorcerer-bloodline
+    note: "Use Knowledge (nature) as a class skill. Increase save DCs for compulsion spells."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bloodline-infernal
+    name: "Infernal"
+    groupId: class-features
+    grantId: sorcerer-bloodline
+    note: "Use Diplomacy as a class skill. Increase save DCs for charm spells."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bloodline-undead
+    name: "Undead"
+    groupId: class-features
+    grantId: sorcerer-bloodline
+    note: "Use Knowledge (religion) as a class skill. Some humanoid undead can be affected by your mind-affecting spells."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-dragon-ancestry-black
+    name: "Black"
+    groupId: class-features
+    grantId: sorcerer-dragon-ancestry
+    note: "Your bloodline abilities use acid."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-dragon-ancestry-blue
+    name: "Blue"
+    groupId: class-features
+    grantId: sorcerer-dragon-ancestry
+    note: "Your bloodline abilities use electricity."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-dragon-ancestry-brass
+    name: "Brass"
+    groupId: class-features
+    grantId: sorcerer-dragon-ancestry
+    note: "Your bloodline abilities use fire."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-dragon-ancestry-bronze
+    name: "Bronze"
+    groupId: class-features
+    grantId: sorcerer-dragon-ancestry
+    note: "Your bloodline abilities use electricity."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-dragon-ancestry-copper
+    name: "Copper"
+    groupId: class-features
+    grantId: sorcerer-dragon-ancestry
+    note: "Your bloodline abilities use acid."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-dragon-ancestry-gold
+    name: "Gold"
+    groupId: class-features
+    grantId: sorcerer-dragon-ancestry
+    note: "Your bloodline abilities use fire."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-dragon-ancestry-green
+    name: "Green"
+    groupId: class-features
+    grantId: sorcerer-dragon-ancestry
+    note: "Your bloodline abilities use acid."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-dragon-ancestry-red
+    name: "Red"
+    groupId: class-features
+    grantId: sorcerer-dragon-ancestry
+    note: "Your bloodline abilities use fire."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-dragon-ancestry-silver
+    name: "Silver"
+    groupId: class-features
+    grantId: sorcerer-dragon-ancestry
+    note: "Your bloodline abilities use cold."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-dragon-ancestry-white
+    name: "White"
+    groupId: class-features
+    grantId: sorcerer-dragon-ancestry
+    note: "Your bloodline abilities use cold."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-element-air
+    name: "Air"
+    groupId: class-features
+    grantId: sorcerer-element
+    note: "Your bloodline abilities use electricity."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-element-earth
+    name: "Earth"
+    groupId: class-features
+    grantId: sorcerer-element
+    note: "Your bloodline abilities use acid."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-element-fire
+    name: "Fire"
+    groupId: class-features
+    grantId: sorcerer-element
+    note: "Your bloodline abilities use fire."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-element-water
+    name: "Water"
+    groupId: class-features
+    grantId: sorcerer-element
+    note: "Your bloodline abilities use cold."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-school-power-abjuration
+    name: "Abjuration"
+    groupId: class-features
+    grantId: sorcerer-school-power
+    note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-school-power-conjuration
+    name: "Conjuration"
+    groupId: class-features
+    grantId: sorcerer-school-power
+    note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-school-power-divination
+    name: "Divination"
+    groupId: class-features
+    grantId: sorcerer-school-power
+    note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-school-power-enchantment
+    name: "Enchantment"
+    groupId: class-features
+    grantId: sorcerer-school-power
+    note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-school-power-evocation
+    name: "Evocation"
+    groupId: class-features
+    grantId: sorcerer-school-power
+    note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-school-power-illusion
+    name: "Illusion"
+    groupId: class-features
+    grantId: sorcerer-school-power
+    note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-school-power-necromancy
+    name: "Necromancy"
+    groupId: class-features
+    grantId: sorcerer-school-power
+    note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-school-power-transmutation
+    name: "Transmutation"
+    groupId: class-features
+    grantId: sorcerer-school-power
+    note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
+    prerequisites: []
+    effects: []
+  - id: wizard-bond-familiar
+    name: "Familiar"
+    groupId: class-features
+    grantId: wizard-bond
+    note: "Choose a familiar that grants the listed benefit and advances with your wizard level."
+    prerequisites: []
+    effects: []
+  - id: wizard-bond-object
+    name: "Bonded object"
+    groupId: class-features
+    grantId: wizard-bond
+    note: "While wielding or wearing it, cast one additional spell from your spellbook per day."
+    prerequisites: []
+    effects: []
+  - id: wizard-bonded-object-amulet
+    name: "Amulet"
+    groupId: class-features
+    grantId: wizard-bonded-object
+    prerequisites: []
+    effects: []
+  - id: wizard-bonded-object-ring
+    name: "Ring"
+    groupId: class-features
+    grantId: wizard-bonded-object
+    prerequisites: []
+    effects: []
+  - id: wizard-bonded-object-staff
+    name: "Staff"
+    groupId: class-features
+    grantId: wizard-bonded-object
+    prerequisites: []
+    effects: []
+  - id: wizard-bonded-object-wand
+    name: "Wand"
+    groupId: class-features
+    grantId: wizard-bonded-object
+    prerequisites: []
+    effects: []
+  - id: wizard-bonded-object-weapon
+    name: "Weapon"
+    groupId: class-features
+    grantId: wizard-bonded-object
+    prerequisites: []
+    effects: []
+  - id: wizard-familiar-bat
+    name: "Bat"
+    groupId: class-features
+    grantId: wizard-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: fly, value: 3 }]
+  - id: wizard-familiar-cat
+    name: "Cat"
+    groupId: class-features
+    grantId: wizard-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: stealth, value: 3 }]
+  - id: wizard-familiar-hawk
+    name: "Hawk"
+    groupId: class-features
+    grantId: wizard-familiar
+    note: "Gain +3 on sight-based and opposed Perception checks in bright light."
+    prerequisites: []
+    effects: []
+  - id: wizard-familiar-lizard
+    name: "Lizard"
+    groupId: class-features
+    grantId: wizard-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: climb, value: 3 }]
+  - id: wizard-familiar-monkey
+    name: "Monkey"
+    groupId: class-features
+    grantId: wizard-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: acrobatics, value: 3 }]
+  - id: wizard-familiar-owl
+    name: "Owl"
+    groupId: class-features
+    grantId: wizard-familiar
+    note: "Gain +3 on sight-based and opposed Perception checks in shadows or darkness."
+    prerequisites: []
+    effects: []
+  - id: wizard-familiar-rat
+    name: "Rat"
+    groupId: class-features
+    grantId: wizard-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: fort, value: 2 }]
+  - id: wizard-familiar-raven
+    name: "Raven"
+    groupId: class-features
+    grantId: wizard-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: appraise, value: 3 }]
+  - id: wizard-familiar-toad
+    name: "Toad"
+    groupId: class-features
+    grantId: wizard-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: hp, value: 3 }]
+  - id: wizard-familiar-viper
+    name: "Viper"
+    groupId: class-features
+    grantId: wizard-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: bluff, value: 3 }]
+  - id: wizard-familiar-weasel
+    name: "Weasel"
+    groupId: class-features
+    grantId: wizard-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: ref, value: 2 }]
+  - id: wizard-opposition-abjuration
+    name: "Abjuration"
+    groupId: class-features
+    grantId: wizard-opposition
+    note: "Learning remains available. Preparing an opposition spell costs two slots of its level."
+    prerequisites: []
+    effects: []
+  - id: wizard-opposition-conjuration
+    name: "Conjuration"
+    groupId: class-features
+    grantId: wizard-opposition
+    note: "Learning remains available. Preparing an opposition spell costs two slots of its level."
+    prerequisites: []
+    effects: []
+  - id: wizard-opposition-divination
+    name: "Divination"
+    groupId: class-features
+    grantId: wizard-opposition
+    note: "Learning remains available. Preparing an opposition spell costs two slots of its level."
+    prerequisites: []
+    effects: []
+  - id: wizard-opposition-enchantment
+    name: "Enchantment"
+    groupId: class-features
+    grantId: wizard-opposition
+    note: "Learning remains available. Preparing an opposition spell costs two slots of its level."
+    prerequisites: []
+    effects: []
+  - id: wizard-opposition-evocation
+    name: "Evocation"
+    groupId: class-features
+    grantId: wizard-opposition
+    note: "Learning remains available. Preparing an opposition spell costs two slots of its level."
+    prerequisites: []
+    effects: []
+  - id: wizard-opposition-illusion
+    name: "Illusion"
+    groupId: class-features
+    grantId: wizard-opposition
+    note: "Learning remains available. Preparing an opposition spell costs two slots of its level."
+    prerequisites: []
+    effects: []
+  - id: wizard-opposition-necromancy
+    name: "Necromancy"
+    groupId: class-features
+    grantId: wizard-opposition
+    note: "Learning remains available. Preparing an opposition spell costs two slots of its level."
+    prerequisites: []
+    effects: []
+  - id: wizard-opposition-transmutation
+    name: "Transmutation"
+    groupId: class-features
+    grantId: wizard-opposition
+    note: "Learning remains available. Preparing an opposition spell costs two slots of its level."
+    prerequisites: []
+    effects: []
+  - id: wizard-school-abjuration
+    name: "Abjuration"
+    groupId: class-features
+    grantId: wizard-school
+    note: "Gain resistance and warding powers, followed by energy absorption."
+    prerequisites: []
+    effects: []
+  - id: wizard-school-conjuration
+    name: "Conjuration"
+    groupId: class-features
+    grantId: wizard-school
+    note: "Enhance summon durations, gain Acid Dart, and later use Dimensional Steps."
+    prerequisites: []
+    effects: []
+  - id: wizard-school-divination
+    name: "Divination"
+    groupId: class-features
+    grantId: wizard-school
+    note: "Gain Forewarned and Diviner’s Fortune, followed by Scrying Adept."
+    prerequisites: []
+    effects: []
+  - id: wizard-school-enchantment
+    name: "Enchantment"
+    groupId: class-features
+    grantId: wizard-school
+    note: "Gain Enchanting Smile and Dazing Touch, followed by Aura of Despair."
+    prerequisites: []
+    effects: []
+  - id: wizard-school-evocation
+    name: "Evocation"
+    groupId: class-features
+    grantId: wizard-school
+    note: "Gain Intense Spells and Force Missile, followed by Elemental Wall."
+    prerequisites: []
+    effects: []
+  - id: wizard-school-illusion
+    name: "Illusion"
+    groupId: class-features
+    grantId: wizard-school
+    note: "Extend concentration-based illusions and gain Blinding Ray, followed by Invisibility Field."
+    prerequisites: []
+    effects: []
+  - id: wizard-school-necromancy
+    name: "Necromancy"
+    groupId: class-features
+    grantId: wizard-school
+    note: "Gain Power over Undead and Grave Touch, followed by Life Sight."
+    prerequisites: []
+    effects: []
+  - id: wizard-school-transmutation
+    name: "Transmutation"
+    groupId: class-features
+    grantId: wizard-school
+    note: "Gain Physical Enhancement and Telekinetic Fist, followed by Change Shape."
+    prerequisites: []
+    effects: []
+  - id: wizard-school-universalist
+    name: "Universalist"
+    groupId: class-features
+    grantId: wizard-school
+    note: "Gain Hand of the Apprentice and later Metamagic Mastery. Universalists have no opposition schools."
+    prerequisites: []
+    effects: []
+  - id: wizard-undead-control-command-undead
+    name: "Command Undead"
+    groupId: class-features
+    grantId: wizard-undead-control
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: command-undead }]
+  - id: wizard-undead-control-turn-undead
+    name: "Turn Undead"
+    groupId: class-features
+    grantId: wizard-undead-control
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: turn-undead }]

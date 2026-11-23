@@ -2,7 +2,7 @@ import { parseDocument } from 'yaml';
 import { documentSchema } from './schema';
 import {
   abilityNames, standardGroups, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
-  type Entity, type GrantOwner, type Manifest, type Prerequisite,
+  type Entity, type Effect, type GrantOwner, type Manifest, type Prerequisite,
 } from './types';
 
 function fail(location: string, message: string): never {
@@ -56,24 +56,32 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     else documents.set(key, [file]);
   }
   const manifests: Manifest[] = [];
-  const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById'> = {
-    races: [], classes: [], skills: [], feats: [], deities: [], languages: [],
+  const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind'> = {
+    races: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
+    spellGrants: { domains: {}, bloodlines: {} },
     choiceGroups: [], choiceGrants: [], choiceOptions: [],
   };
   const entities = new Map<string, string>();
   const groupLocations = new Map<string, string>();
   const grantLocations = new Map<string, string>();
   const sourceById = new Map<string, string>();
-  function addEntity(entry: Entity, location: string, source: string) {
-    register(entities, entry.id, location, 'ID');
-    sourceById.set(entry.id, source);
+  const typedSources = new Map<string, Map<string, string>>();
+  const spellGrantLocations = { domains: new Map<string, string>(), bloodlines: new Map<string, string>() };
+  function addEntity(kind: string, entry: Entity, location: string, source: string) {
+    const byKind = typedSources.get(kind) ?? new Map<string, string>();
+    const key = `${kind}:${entry.id}`;
+    if (entities.has(key)) fail(location, `duplicate ID ${entry.id}; first declared at ${entities.get(key)}`);
+    entities.set(key, location);
+    byKind.set(entry.id, source);
+    typedSources.set(kind, byKind);
+    if (!sourceById.has(entry.id)) sourceById.set(entry.id, source);
   }
   function addGrant(grant: ChoiceGrant, location: string) {
     register(grantLocations, grant.id, location, 'slot ID');
     catalog.choiceGrants.push(grant);
   }
   function addOption(option: ChoiceOption, location: string) {
-    addEntity(option, location, option.source);
+    addEntity('choice-options', option, location, option.source);
     catalog.choiceOptions.push(option);
   }
 
@@ -87,11 +95,20 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (manifestFile.document.kind !== 'manifest') continue;
     const { kind: _kind, ...manifest } = manifestFile.document;
     const source = manifest.book ?? manifest.name;
-    addEntity(manifest, `${manifestFile.path}: id`, source);
+    addEntity('manifest', manifest, `${manifestFile.path}: id`, source);
     manifests.push(manifest);
 
     for (const { path: file, document } of sourceFiles) {
       if (document.kind === 'manifest') continue;
+      if (document.kind === 'spell-grants') {
+        for (const key of ['domains', 'bloodlines'] as const) {
+          for (const [id, rows] of Object.entries(document[key])) {
+            register(spellGrantLocations[key], id, `${file}: ${key}.${id}`, 'spell grant');
+            catalog.spellGrants[key][id] = rows;
+          }
+        }
+        continue;
+      }
       for (const [index, entry] of document.entries.entries()) {
         const location = `${file}: entries.${index}`;
         if (document.kind === 'choice-groups') {
@@ -101,7 +118,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         } else if (document.kind === 'choice-options') {
           addOption({ ...document.entries[index], source }, `${location}.id`);
         } else {
-          addEntity(entry, `${location}.id`, source);
+          addEntity(document.kind, entry, `${location}.id`, source);
         }
         if (document.kind !== 'races' && document.kind !== 'classes') continue;
         const owner: GrantOwner = { kind: document.kind === 'races' ? 'race' : 'class', id: entry.id };
@@ -138,6 +155,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         case 'classes': catalog.classes.push(...document.entries); break;
         case 'skills': catalog.skills.push(...document.entries); break;
         case 'feats': catalog.feats.push(...document.entries); break;
+        case 'spells': catalog.spells.push(...document.entries); break;
         case 'deities': catalog.deities.push(...document.entries); break;
         case 'languages': catalog.languages.push(...document.entries); break;
         case 'choice-groups': catalog.choiceGroups.push(...document.entries); break;
@@ -152,17 +170,54 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   function checkOwner(location: string, predicate: GrantOwner | Prerequisite) {
     if (predicate.kind === 'race') references(location, [predicate.id], races);
-    if (predicate.kind === 'class') references(location, [predicate.id], classes);
+    if (predicate.kind === 'class' || predicate.kind === 'minimum-class-level') references(location, [predicate.id], classes);
+    if (predicate.kind === 'skill-ranks') references(location, [predicate.id], skills);
+    if (predicate.kind === 'feat') references(location, [predicate.id], feats);
   }
 
   const races = new Set(catalog.races.map(({ id }) => id));
   const classes = new Set(catalog.classes.map(({ id }) => id));
+  const feats = new Set(catalog.feats.map(({ id, parameter }) => parameter?.baseId ?? id).concat(catalog.feats.map(({ id }) => id)));
   const skills = new Set(catalog.skills.map(({ id }) => id));
   const languages = new Set(catalog.languages.map(({ id }) => id));
-  const entryLocation = (id: string) => entities.get(id)!.replace(/\.id$/, '');
-  for (const entry of catalog.classes) references(`${entryLocation(entry.id)}.classSkills`, entry.classSkills, skills);
+  const entryLocation = (kind: string, id: string) => entities.get(`${kind}:${id}`)!.replace(/\.id$/, '');
+  function checkEffects(location: string, effects: Effect[]) {
+    effects.forEach((effect, index) => {
+      if (effect.kind === 'grant-feat') references(`${location}.${index}.id`, [effect.id], feats);
+      if ('skill' in effect) references(`${location}.${index}.skill`, [effect.skill], skills);
+    });
+  }
+  for (const entry of catalog.classes) {
+    const location = entryLocation('classes', entry.id);
+    references(`${location}.classSkills`, entry.classSkills, skills);
+    const progression = entry.progression;
+    if (!progression) continue;
+    const first = progression.levels[0];
+    const firstBab = progression.bab === 'fast' ? 1 : 0;
+    if (entry.bab !== firstBab || (['fort', 'ref', 'will'] as const).some((save) =>
+      entry[save] !== (progression.goodSaves.includes(save) ? 2 : 0))) fail(location, 'first class level disagrees with progression');
+    for (const row of progression.levels) {
+      if (row.slots?.some((slot) => slot !== null) && (!progression.casting || row.level < progression.casting.firstLevel)) {
+        fail(`${location}.progression.levels.${row.level - 1}.slots`, 'slots granted before casting begins');
+      }
+      if (row.known && progression.casting?.mode !== 'known') fail(location, 'spells known require a known caster');
+    }
+    if (!first) fail(location, 'first class level is missing');
+  }
+  const spellIds = new Set(catalog.spells.map(({ id }) => id));
+  for (const spell of catalog.spells) references(`${entryLocation('spells', spell.id)}.levels`, Object.keys(spell.levels), classes);
+  for (const key of ['domains', 'bloodlines'] as const) {
+    for (const [id, rows] of Object.entries(catalog.spellGrants[key])) {
+      const location = spellGrantLocations[key].get(id)!;
+      for (const [level, spellId] of Object.entries(rows)) {
+        if (Number(level) > (key === 'domains' ? 9 : 20)) fail(`${location}.${level}`, 'invalid grant level');
+        references(`${location}.${level}`, [spellId], spellIds);
+      }
+    }
+  }
   for (const race of catalog.races) {
-    const location = entryLocation(race.id);
+    const location = entryLocation('races', race.id);
+    checkEffects(`${location}.effects`, race.effects);
     references(`${location}.languages`, race.languages, languages);
     references(`${location}.bonusLanguages`, race.bonusLanguages, languages);
     if (race.bonusLanguages.some((id) => race.languages.includes(id))) {
@@ -170,13 +225,24 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     }
   }
   for (const feat of catalog.feats) {
-    feat.prerequisites.forEach((predicate, index) => checkOwner(`${entryLocation(feat.id)}.prerequisites.${index}`, predicate));
+    const location = entryLocation('feats', feat.id);
+    checkEffects(`${location}.effects`, feat.effects);
+    if (feat.parameter?.kind === 'skill') references(`${location}.parameter.target`, [feat.parameter.target], skills);
+    feat.prerequisites.forEach((predicate, index) => checkOwner(`${entryLocation('feats', feat.id)}.prerequisites.${index}`, predicate));
   }
 
   for (const grant of catalog.choiceGrants) {
     const location = grantLocations.get(grant.id)!;
     if (!groupLocations.has(grant.groupId)) fail(location, `unknown group ${grant.groupId}`);
     if (grant.owner) checkOwner(`${location}.owner`, grant.owner);
+    grant.prerequisites?.forEach((predicate, index) => checkOwner(`${location}.prerequisites.${index}`, predicate));
+    if (grant.trigger?.kind === 'class-level') {
+      const trigger = grant.trigger;
+      references(`${location}.trigger.classId`, [trigger.classId], classes);
+      const progression = catalog.classes.find(({ id }) => id === trigger.classId)?.progression;
+      const max = progression?.levels.length ?? 1;
+      if (trigger.levels.some((level) => level > max)) fail(location, 'trigger references an unavailable class level');
+    }
     if ((grant.pool.kind === 'languages') !== (grant.allowance.kind === 'intelligence')) {
       fail(location, 'language pools require an Intelligence allowance; other pools require a fixed count');
     }
@@ -186,7 +252,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
 
   for (const option of catalog.choiceOptions) {
-    const location = entryLocation(option.id);
+    const location = entryLocation('choice-options', option.id);
     if (!groupLocations.has(option.groupId)) fail(`${location}.groupId`, `unknown group ${option.groupId}`);
     const targets = catalog.choiceGrants.filter((grant) => grant.groupId === option.groupId
       && (!option.grantId || grant.id === option.grantId)
@@ -201,10 +267,13 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (!adjustment && option.effects.some(({ kind }) => kind === 'ability-adjustment')) {
       fail(location, 'an ability adjustment effect requires an ability adjustment pool');
     }
+    checkEffects(`${location}.effects`, option.effects);
     option.prerequisites.forEach((predicate, index) => checkOwner(`${location}.prerequisites.${index}`, predicate));
   }
 
   catalog.choiceGroups.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
   catalog.choiceGrants.sort((a, b) => a.id.localeCompare(b.id));
-  return { manifest, manifests, ...catalog, sourceById: Object.fromEntries(sourceById) };
+  return { manifest, manifests, ...catalog, sourceById: Object.fromEntries(sourceById),
+    sourceByKind: Object.fromEntries([...typedSources].map(([kind, sources]) => [kind, Object.fromEntries(sources)])),
+  };
 }

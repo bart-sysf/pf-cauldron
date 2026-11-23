@@ -1,0 +1,5 @@
+kind: choice-groups
+entries:
+  - id: class-features
+    name: "Class choices"
+    order: 35

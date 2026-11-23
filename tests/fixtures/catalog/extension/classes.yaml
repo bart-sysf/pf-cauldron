@@ -1,0 +1,21 @@
+kind: classes
+entries:
+  - id: test-savant
+    name: Test Savant
+    hitDie: 6
+    skillRanks: 2
+    bab: 0
+    fort: 0
+    ref: 0
+    will: 2
+    classSkills: [climb, ride]
+    effects: []
+    features: [Study]
+    situational: []
+    progression:
+      bab: slow
+      goodSaves: [will]
+      levels:
+        - { level: 1, features: [Study] }
+        - { level: 2, features: [Initiation] }
+        - { level: 3, features: [] }

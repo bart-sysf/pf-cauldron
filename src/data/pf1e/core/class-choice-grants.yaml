@@ -1,0 +1,274 @@
+kind: choice-grants
+entries:
+  - id: barbarian-rage-power
+    name: "Rage power"
+    groupId: class-features
+    owner: { kind: class, id: barbarian }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: barbarian, levels: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20] }
+  - id: bard-versatile-performance
+    name: "Versatile performance"
+    groupId: class-features
+    owner: { kind: class, id: bard }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: bard, levels: [2, 6, 10, 14, 18] }
+  - id: cleric-channel
+    name: "Channeled energy"
+    groupId: class-features
+    owner: { kind: class, id: cleric }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: cleric, levels: [1] }
+  - id: cleric-domain
+    name: "Cleric domains"
+    groupId: class-features
+    owner: { kind: class, id: cleric }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: cleric, levels: [1] }
+  - id: druid-bond
+    name: "Nature bond"
+    groupId: class-features
+    owner: { kind: class, id: druid }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: druid, levels: [1] }
+  - id: druid-companion
+    name: "Druid animal companion"
+    groupId: class-features
+    owner: { kind: class, id: druid }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: druid, levels: [1] }
+    prerequisites: [{ kind: class-feature, id: druid-bond-companion }]
+  - id: fighter-weapon-training
+    name: "Weapon training group"
+    groupId: class-features
+    owner: { kind: class, id: fighter }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: fighter, levels: [5, 9, 13, 17] }
+  - id: monk-bonus-feat
+    name: "Monk bonus feat"
+    groupId: class-features
+    owner: { kind: class, id: monk }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: monk, levels: [1, 2, 6, 10, 14, 18] }
+    ignorePrerequisites: true
+  - id: paladin-bond
+    name: "Divine bond"
+    groupId: class-features
+    owner: { kind: class, id: paladin }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: paladin, levels: [5] }
+  - id: paladin-mercy
+    name: "Lay on hands mercy"
+    groupId: class-features
+    owner: { kind: class, id: paladin }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: paladin, levels: [3, 6, 9, 12, 15, 18] }
+  - id: paladin-mount
+    name: "Divine bond mount"
+    groupId: class-features
+    owner: { kind: class, id: paladin }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: paladin, levels: [5] }
+    prerequisites: [{ kind: class-feature, id: paladin-bond-mount }]
+  - id: ranger-bond
+    name: "Hunter’s bond"
+    groupId: class-features
+    owner: { kind: class, id: ranger }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: ranger, levels: [4] }
+  - id: ranger-combat-style
+    name: "Ranger combat style"
+    groupId: class-features
+    owner: { kind: class, id: ranger }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: ranger, levels: [2] }
+  - id: ranger-companion
+    name: "Ranger animal companion"
+    groupId: class-features
+    owner: { kind: class, id: ranger }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: ranger, levels: [4] }
+    prerequisites: [{ kind: class-feature, id: ranger-bond-animal }]
+  - id: ranger-favored-enemy
+    name: "Favored enemy"
+    groupId: class-features
+    owner: { kind: class, id: ranger }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: ranger, levels: [1, 5, 10, 15, 20] }
+  - id: ranger-favored-enemy-increase
+    name: "Favored enemy bonus increase"
+    groupId: class-features
+    owner: { kind: class, id: ranger }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: ranger, levels: [5, 10, 15, 20] }
+    allowRepeat: true
+  - id: ranger-favored-terrain
+    name: "Favored terrain"
+    groupId: class-features
+    owner: { kind: class, id: ranger }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: ranger, levels: [3, 8, 13, 18] }
+  - id: ranger-favored-terrain-increase
+    name: "Favored terrain bonus increase"
+    groupId: class-features
+    owner: { kind: class, id: ranger }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: ranger, levels: [8, 13, 18] }
+    allowRepeat: true
+  - id: ranger-style-feat
+    name: "Ranger combat style feat"
+    groupId: class-features
+    owner: { kind: class, id: ranger }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: ranger, levels: [2, 6, 10, 14, 18] }
+    ignorePrerequisites: true
+  - id: rogue-talent
+    name: "Rogue talent"
+    groupId: class-features
+    owner: { kind: class, id: rogue }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: rogue, levels: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20] }
+  - id: sorcerer-arcane-class-skill
+    name: "Arcane bloodline class skill"
+    groupId: class-features
+    owner: { kind: class, id: sorcerer }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: sorcerer, levels: [1] }
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-arcane }]
+  - id: sorcerer-bloodline
+    name: "Sorcerer bloodline"
+    groupId: class-features
+    owner: { kind: class, id: sorcerer }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: sorcerer, levels: [1] }
+  - id: sorcerer-bloodline-feat
+    name: "Bloodline bonus feat"
+    groupId: class-features
+    owner: { kind: class, id: sorcerer }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: sorcerer, levels: [7, 13, 19] }
+  - id: sorcerer-dragon-ancestry
+    name: "Draconic ancestry"
+    groupId: class-features
+    owner: { kind: class, id: sorcerer }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: sorcerer, levels: [1] }
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-draconic }]
+  - id: sorcerer-element
+    name: "Elemental ancestry"
+    groupId: class-features
+    owner: { kind: class, id: sorcerer }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: sorcerer, levels: [1] }
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-elemental }]
+  - id: sorcerer-school-power
+    name: "Arcane bloodline school power"
+    groupId: class-features
+    owner: { kind: class, id: sorcerer }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: sorcerer, levels: [15] }
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-arcane }]
+  - id: wizard-bond
+    name: "Arcane bond"
+    groupId: class-features
+    owner: { kind: class, id: wizard }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: wizard, levels: [1] }
+  - id: wizard-bonded-object
+    name: "Arcane bond object"
+    groupId: class-features
+    owner: { kind: class, id: wizard }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: wizard, levels: [1] }
+    prerequisites: [{ kind: class-feature, id: wizard-bond-object }]
+  - id: wizard-familiar
+    name: "Arcane bond familiar"
+    groupId: class-features
+    owner: { kind: class, id: wizard }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: wizard, levels: [1] }
+    prerequisites: [{ kind: class-feature, id: wizard-bond-familiar }]
+  - id: wizard-opposition
+    name: "Opposition schools"
+    groupId: class-features
+    owner: { kind: class, id: wizard }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: wizard, levels: [1] }
+    prerequisites: [{ kind: class-feature, id: wizard-specialist }]
+  - id: wizard-school
+    name: "Arcane school"
+    groupId: class-features
+    owner: { kind: class, id: wizard }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: wizard, levels: [1] }
+  - id: wizard-undead-control
+    name: "Power over Undead feat"
+    groupId: class-features
+    owner: { kind: class, id: wizard }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: wizard, levels: [1] }
+    prerequisites: [{ kind: class-feature, id: wizard-school-necromancy }]
+    ignorePrerequisites: true

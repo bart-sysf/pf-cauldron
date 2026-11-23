@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SearchableSelect from './SearchableSelect.vue';
 import { nextTick, ref, toRaw } from 'vue';
 import type { AbilityId } from '../catalog/types';
 import {
@@ -138,12 +139,12 @@ function signed(value: number | null) {
             <th scope="row">
               <label v-if="choices.generation.method !== 'point-buy'" :for="`ability:${ability}`">{{ abilityNames[ability] }}</label>
               <span v-else :id="`label-${ability}`">{{ abilityNames[ability] }}</span>
-              <select v-if="choices.generation.method === 'roll'" :id="`ability:${ability}`" class="roll-assignment"
-                :value="choices.generation.assignments[ability] ?? ''" :aria-describedby="issue(`ability:${ability}`) ? `score-error-${ability}` : undefined"
-                @change="update(assignRoll(toRaw(choices), ability, ($event.target as HTMLSelectElement).value || null))">
-                <option value="">Unassigned</option>
-                <option v-for="(roll, index) in choices.generation.rolls" :key="roll.id" :value="roll.id">Roll {{ index + 1 }} ({{ roll.total }})</option>
-              </select>
+              <SearchableSelect v-if="choices.generation.method === 'roll'" :id="`ability:${ability}`" class="roll-assignment"
+                :model-value="choices.generation.assignments[ability] ?? ''" :search-label="`Search ${abilityNames[ability]} rolls`"
+                :aria-describedby="issue(`ability:${ability}`) ? `score-error-${ability}` : undefined"
+                placeholder="Unassigned" :options="choices.generation.rolls.map((roll, index) => ({
+                  value: roll.id, label: `Roll ${index + 1} (${roll.total})`,
+                }))" @update:model-value="update(assignRoll(toRaw(choices), ability, $event || null))" />
             </th>
             <td>
               <div v-if="choices.generation.method === 'point-buy'" :id="`ability:${ability}`" class="score-stepper" tabindex="-1" role="group" :aria-labelledby="`label-${ability}`"

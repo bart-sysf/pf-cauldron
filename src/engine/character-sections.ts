@@ -11,7 +11,7 @@ export const sectionLabels: Record<CharacterStep, string> = {
   feats: 'Feats and other choices',
 };
 
-export type CharacterView = { mode: 'dashboard' } | { mode: 'create' | 'edit'; section: CharacterStep };
+export type CharacterView = { mode: 'dashboard' | 'level-up' } | { mode: 'create' | 'edit'; section: CharacterStep };
 
 export type CharacterRoute =
   | { kind: 'roster' | 'unknown' }
@@ -30,7 +30,9 @@ export function characterRoute(url: URL): CharacterRoute {
     const view = sectionView(url.hash.slice(1));
     return view ? { kind: 'legacy', view } : { kind: 'roster' };
   }
-  const view = /^\/dashboard\/?$/.test(url.pathname) ? { mode: 'dashboard' } as const : sectionView(url.pathname);
+  const standalone = /^\/(dashboard|level-up)\/?$/.exec(url.pathname);
+  const mode = standalone?.[1];
+  const view: CharacterView | undefined = mode === 'dashboard' || mode === 'level-up' ? { mode } : sectionView(url.pathname);
   if (!view) return { kind: 'unknown' };
   const [id, ...duplicates] = url.searchParams.getAll('character');
   if (!id?.trim() || duplicates.length) return { kind: 'choose', view };
@@ -40,7 +42,7 @@ export function characterRoute(url: URL): CharacterRoute {
 export function characterHref(view: CharacterView, id: string, field?: string) {
   const query = new URLSearchParams({ character: id });
   if (field) query.set('focus', field);
-  const path = view.mode === 'dashboard' ? '/dashboard/' : `/${view.mode}/${view.section}/`;
+  const path = 'section' in view ? `/${view.mode}/${view.section}/` : `/${view.mode}/`;
   return `${path}?${query}`;
 }
 
@@ -52,7 +54,7 @@ type ChoiceSection = Extract<CharacterStep, 'abilities' | 'class' | 'languages' 
 
 function groupSection(id: string): ChoiceSection {
   if (id === standardGroups.ability) return 'abilities';
-  if (id === standardGroups.favored) return 'class';
+  if (id === standardGroups.favored || id === 'class-features') return 'class';
   if (id === standardGroups.languages) return 'languages';
   return 'feats';
 }
@@ -60,7 +62,7 @@ function groupSection(id: string): ChoiceSection {
 function slotSection(id: string, { poolKind }: EvaluatedChoiceSlot): ChoiceSection {
   if (poolKind === 'ability-adjustments') return 'abilities';
   if (poolKind === 'languages') return 'languages';
-  if (poolKind === 'options' && id === standardGroups.favored) return 'class';
+  if (poolKind === 'options' && (id === standardGroups.favored || id === 'class-features')) return 'class';
   return 'feats';
 }
 
@@ -68,6 +70,7 @@ export function choiceGroupsForSection(groups: EvaluatedChoiceGroup[], section: 
   return groups.flatMap((group) => {
     const slots = group.slots.filter((slot) => slotSection(group.id, slot) === section);
     const primary = groupSection(group.id) === section;
+    if (group.id === 'class-features' && !slots.length) return [];
     const granted = primary ? group.granted : [];
     if (!slots.length && !granted.length && !(primary && !group.slots.length)) return [];
     return [{
@@ -80,8 +83,8 @@ export function choiceGroupsForSection(groups: EvaluatedChoiceGroup[], section: 
 }
 
 export function sectionForField(field: string, groups: EvaluatedChoiceGroup[]): CharacterStep {
-  if (['name', 'race', 'deity', 'alignment'].includes(field)) return 'information';
-  if (field === 'class') return 'class';
+  if (['name', 'race', 'gender', 'handedness', 'deity', 'alignment', 'divine-concept', 'region', 'bio', 'age', 'hair', 'height', 'eyes', 'weight'].includes(field)) return 'information';
+  if (field === 'class' || field === 'favored-classes') return 'class';
   if (field === 'ability-method' || field.startsWith('ability:')) return 'abilities';
   if (field === 'skills' || field.startsWith('skill:')) return 'skills';
   for (const group of groups) {

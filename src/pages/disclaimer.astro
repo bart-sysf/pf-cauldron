@@ -1,0 +1,25 @@
+---
+import '@fontsource-variable/bitter';
+import '../styles/builder.css';
+import SiteFooter from '../components/SiteFooter.astro';
+import RulesDisclaimer from '../components/RulesDisclaimer.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rules disclaimer · FeatForge</title>
+  </head>
+  <body class="site-frame">
+    <header class="app-header">
+      <div class="app-shell app-header-inner"><a class="wordmark" href="/">FeatForge</a></div>
+    </header>
+    <main class="app-shell sources-page">
+      <h1>Rules disclaimer</h1>
+      <RulesDisclaimer />
+      <p><a href="/sources/">Rules sources and license</a></p>
+    </main>
+    <SiteFooter />
+  </body>
+</html>
