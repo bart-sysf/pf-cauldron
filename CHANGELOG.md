@@ -1,3 +1,11 @@
+# [1.2.0](https://github.com/bart-sysf/pf-featforge/compare/v1.1.0...v1.2.0) (2026-11-23)
+
+
+### Features
+
+* add Core character advancement and character sheets ([e4e7895](https://github.com/bart-sysf/pf-featforge/commit/e4e7895cb6f9d0c87bbf65ff27e188f657cf5377))
+* add searchable dropdowns and rules disclaimer ([6bb1480](https://github.com/bart-sysf/pf-featforge/commit/6bb148058ed5420760c5538a647a24e3ca6c6e77))
+
 # [1.1.0](https://github.com/bart-sysf/pf-featforge/compare/v1.0.0...v1.1.0) (2026-11-22)
 
 
