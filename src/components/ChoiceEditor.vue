@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SearchableSelect from './SearchableSelect.vue';
 import { computed, nextTick, ref, watch } from 'vue';
 import type { EvaluatedChoiceGroup } from '../engine/character';
 import { featChoices, type EvaluatedChoiceSlot } from '../engine/choices';
@@ -187,9 +188,10 @@ defineExpose({ focusField });
       <template v-else-if="slot">
         <div v-if="group.slots.length > 1" class="field choice-target">
           <label for="choice-target">Choose a target</label>
-          <select id="choice-target" :value="slot.id" @change="targetId = ($event.target as HTMLSelectElement).value">
-            <option v-for="target in group.slots" :key="target.id" :value="target.id">{{ target.name }} · {{ target.used }} / {{ target.allowed }}</option>
-          </select>
+          <SearchableSelect id="choice-target" :model-value="slot.id" search-label="Search choice targets"
+            @update:model-value="targetId = $event" :options="group.slots.map((target) => ({
+              value: target.id, label: `${target.name} · ${target.used} / ${target.allowed}`,
+            }))" />
         </div>
         <h4 v-if="slot.name !== group.name">{{ slot.name }}</h4>
         <p class="section-note"><span v-if="slot.owner">Granted by {{ slot.owner }} · </span>Source: {{ slot.source }}<span v-if="group.slots.length > 1"> · {{ slot.used }} / {{ slot.allowed }} used</span></p>

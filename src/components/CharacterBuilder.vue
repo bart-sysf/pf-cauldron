@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SearchableSelect from './SearchableSelect.vue';
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import type { Catalog } from '../catalog/types';
 import {
@@ -371,6 +372,11 @@ function jumpBack() {
   if (jumpReturn.value?.isConnected) jumpReturn.value.focus();
   else focusHeading();
 }
+function catalogOptions(entries: { id: string; name: string }[], selected: string) {
+  const options = entries.map(({ id, name }) => ({ value: id, label: name }));
+  if (selected && !entries.some(({ id }) => id === selected)) options.unshift({ value: selected, label: `${selected} (unavailable)` });
+  return options;
+}
 </script>
 
 <template>
@@ -494,11 +500,9 @@ function jumpBack() {
               </div>
               <div class="field">
                 <label for="character-race">Race</label>
-                <select id="character-race" v-model="choices.raceId" :disabled="committed" :aria-describedby="issue('race') ? 'race-error' : undefined">
-                  <option value="">Select a race</option>
-                  <option v-if="choices.raceId && !current.race" :value="choices.raceId">{{ choices.raceId }} (unavailable)</option>
-                  <option v-for="race in catalog.races" :key="race.id" :value="race.id">{{ race.name }}</option>
-                </select>
+                <SearchableSelect id="character-race" v-model="choices.raceId" search-label="Search races"
+                  placeholder="Select a race" :disabled="committed" :aria-describedby="issue('race') ? 'race-error' : undefined"
+                  :options="catalogOptions(catalog.races, choices.raceId)" />
                 <p v-if="committed" class="section-note">The starting race was committed at advancement.</p>
                 <p v-else-if="issue('race')" id="race-error" class="section-note">{{ issue('race') }}</p>
               </div>
@@ -519,12 +523,10 @@ function jumpBack() {
             <div class="detail-grid faith-fields">
               <div class="field">
                 <label for="character-deity">Deity <span class="section-note">Optional</span></label>
-                <select id="character-deity" v-model="deityId" :aria-invalid="issue('deity') ? true : undefined"
-                  :aria-describedby="issue('deity') ? 'deity-error' : current.deity ? 'deity-details' : undefined">
-                  <option value="">No deity</option>
-                  <option v-if="choices.deityId && !current.deity" :value="choices.deityId">{{ choices.deityId }} (unavailable)</option>
-                  <option v-for="deity in catalog.deities" :key="deity.id" :value="deity.id">{{ deity.name }}</option>
-                </select>
+                <SearchableSelect id="character-deity" v-model="deityId" search-label="Search deities"
+                  placeholder="No deity" :aria-invalid="issue('deity') ? true : undefined"
+                  :aria-describedby="issue('deity') ? 'deity-error' : current.deity ? 'deity-details' : undefined"
+                  :options="catalogOptions(catalog.deities, deityId)" />
                 <div v-if="current.deity" id="deity-details" class="deity-details">
                   <strong>{{ current.deity.alignment }}</strong>
                   <p>{{ current.deity.description }}</p>
@@ -533,11 +535,12 @@ function jumpBack() {
               </div>
               <div class="field">
                 <label for="character-alignment">Alignment</label>
-                <select id="character-alignment" v-model="choices.alignment" :aria-invalid="issue('alignment') ? true : undefined"
-                  :aria-describedby="current.alignmentRestriction ? (issue('alignment') ? 'alignment-note alignment-error' : 'alignment-note') : undefined">
-                  <option v-for="{ alignment, reason } in current.alignmentOptions" :key="alignment" :value="alignment"
-                    :disabled="Boolean(reason)" :title="reason">{{ alignment || 'Unset' }}{{ reason ? ' (restricted)' : '' }}</option>
-                </select>
+                <SearchableSelect id="character-alignment" v-model="choices.alignment" search-label="Search alignments"
+                  :aria-invalid="issue('alignment') ? true : undefined"
+                  :aria-describedby="current.alignmentRestriction ? (issue('alignment') ? 'alignment-note alignment-error' : 'alignment-note') : undefined"
+                  :options="current.alignmentOptions.map(({ alignment, reason }) => ({
+                    value: alignment, label: (alignment || 'Unset') + (reason ? ' (restricted)' : ''), disabled: !!reason, title: reason,
+                  }))" />
                 <p v-if="current.alignmentRestriction" id="alignment-note" class="section-note">{{ current.alignmentRestriction }}</p>
                 <p v-if="issue('alignment')" id="alignment-error" class="error">
                   {{ issue('alignment') }}
@@ -577,11 +580,9 @@ function jumpBack() {
           <section v-else-if="section === 'class'" class="form-section" aria-label="Character class">
             <div class="field class-field">
               <label for="character-class">Class</label>
-              <select id="character-class" v-model="choices.classId" :aria-describedby="issue('class') ? 'class-error' : undefined">
-                <option value="">Select a class</option>
-                <option v-if="choices.classId && !current.characterClass" :value="choices.classId">{{ choices.classId }} (unavailable)</option>
-                <option v-for="entry in catalog.classes" :key="entry.id" :value="entry.id">{{ entry.name }}</option>
-              </select>
+              <SearchableSelect id="character-class" v-model="choices.classId" search-label="Search classes"
+                placeholder="Select a class" :aria-describedby="issue('class') ? 'class-error' : undefined"
+                :options="catalogOptions(catalog.classes, choices.classId)" />
               <p v-if="issue('class')" id="class-error" class="section-note">{{ issue('class') }}</p>
             </div>
             <p v-for="field in ['alignment', 'deity', 'divine-concept']" :key="field" class="section-note">
@@ -592,12 +593,12 @@ function jumpBack() {
             <div v-if="current.characterClass" class="detail-grid">
               <div v-for="index in favoredCount" :key="index" class="field">
                 <label :for="`character-favored-${index}`">Favored class{{ favoredCount > 1 ? ' ' + index : '' }}</label>
-                <select :id="`character-favored-${index}`" :value="choices.favoredClassIds[index - 1] ?? ''"
-                  @change="chooseFavored(index - 1, ($event.target as HTMLSelectElement).value)">
-                  <option value="">Choose a favored class</option>
-                  <option v-for="entry in catalog.classes" :key="entry.id" :value="entry.id"
-                    :disabled="choices.favoredClassIds.some((id, selected) => id === entry.id && selected !== index - 1)">{{ entry.name }}</option>
-                </select>
+                <SearchableSelect :id="`character-favored-${index}`" :model-value="choices.favoredClassIds[index - 1] ?? ''"
+                  :search-label="favoredCount > 1 ? `Search favored class ${index}` : 'Search favored classes'"
+                  placeholder="Choose a favored class" @update:model-value="chooseFavored(index - 1, $event)"
+                  :options="catalog.classes.map(({ id, name }) => ({
+                    value: id, label: name, disabled: choices.favoredClassIds.some((chosen, position) => chosen === id && position !== index - 1),
+                  }))" />
               </div>
               <p v-if="issue('favored-classes')" class="section-note">{{ issue('favored-classes') }}</p>
             </div>

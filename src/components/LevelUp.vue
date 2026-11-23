@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SearchableSelect from './SearchableSelect.vue';
 import { computed, nextTick, ref } from 'vue';
 import type { AbilityId, Catalog } from '../catalog/types';
 import { abilities, abilityNames, evaluateCharacter, type AdvancementEntry, type CharacterChoices } from '../engine/character';
@@ -141,10 +142,8 @@ async function apply() {
         <div class="detail-grid">
           <div class="field">
             <label for="advance-class">Class to advance</label>
-            <select id="advance-class" :value="draft.classId" @change="changeClass(($event.target as HTMLSelectElement).value)">
-              <option value="">Select a class</option>
-              <option v-for="entry in classOptions" :key="entry.id" :value="entry.id">{{ entry.title }}</option>
-            </select>
+            <SearchableSelect id="advance-class" :model-value="draft.classId" search-label="Search classes" placeholder="Select a class"
+              :options="classOptions.map(({ id, title }) => ({ value: id, label: title }))" @update:model-value="changeClass" />
           </div>
           <div v-if="evaluation.entry" class="field">
             <label for="hit-die-result">Hit Die result</label>
@@ -176,10 +175,11 @@ async function apply() {
         <div class="detail-grid">
           <div v-if="evaluation.abilityDue" class="field">
             <label for="ability-increase">Ability increase</label>
-            <select id="ability-increase" v-model="draft.abilityIncrease">
-              <option :value="undefined">Choose an ability</option>
-              <option v-for="id in abilities" :key="id" :value="id">{{ abilityNames[id] }} ({{ result.abilities[id].score }} → {{ ability(id) === result.abilities[id].score ? (ability(id) ?? 0) + 1 : ability(id) }})</option>
-            </select>
+            <SearchableSelect id="ability-increase" :model-value="draft.abilityIncrease ?? ''" search-label="Search abilities"
+              placeholder="Choose an ability" @update:model-value="draft.abilityIncrease = ($event || undefined) as AbilityId | undefined"
+              :options="abilities.map((id) => ({
+                value: id, label: `${abilityNames[id]} (${result.abilities[id].score} → ${ability(id) === result.abilities[id].score ? (ability(id) ?? 0) + 1 : ability(id)})`,
+              }))" />
           </div>
           <div v-if="evaluation.favoredDue" class="field">
             <label for="advance-favored">Favored class benefit</label>
@@ -220,21 +220,20 @@ async function apply() {
         <div v-for="record in replacementTargets" :key="record.grantId" class="detail-grid">
           <div class="field">
             <label :for="record.grantId">Replace a {{ record.kind }}</label>
-            <select :id="record.grantId" :value="operation(record.grantId)?.previousId ?? ''"
-              @change="changeReplacement(record.grantId, ($event.target as HTMLSelectElement).value)">
-              <option value="">Keep current choices</option>
-              <option v-for="item in evaluation.replacementChoices.filter(({ grantId }) => grantId === record.grantId)"
-                :key="item.previousId" :value="item.previousId">{{ replacementName(item.previousId) }}</option>
-            </select>
+            <SearchableSelect :id="record.grantId" :model-value="operation(record.grantId)?.previousId ?? ''"
+              :search-label="`Search current ${record.kind}s`" placeholder="Keep current choices"
+              @update:model-value="changeReplacement(record.grantId, $event)"
+              :options="evaluation.replacementChoices.filter(({ grantId }) => grantId === record.grantId)
+                .map(({ previousId }) => ({ value: previousId, label: replacementName(previousId) }))" />
           </div>
           <div v-if="operation(record.grantId)" class="field">
             <label :for="`new-${record.grantId}`">New {{ record.kind }}</label>
-            <select :id="`new-${record.grantId}`" :value="operation(record.grantId)?.optionId"
-              @change="changeReplacement(record.grantId, operation(record.grantId)!.previousId, ($event.target as HTMLSelectElement).value)">
-              <option value="">Choose a replacement</option>
-              <option v-for="id in evaluation.replacementChoices.find((item) => item.grantId === record.grantId
-                && item.previousId === operation(record.grantId)?.previousId)?.options" :key="id" :value="id">{{ replacementName(id) }}</option>
-            </select>
+            <SearchableSelect :id="`new-${record.grantId}`" :model-value="operation(record.grantId)?.optionId ?? ''"
+              :search-label="`Search replacement ${record.kind}s`" placeholder="Choose a replacement"
+              @update:model-value="changeReplacement(record.grantId, operation(record.grantId)!.previousId, $event)"
+              :options="(evaluation.replacementChoices.find((item) => item.grantId === record.grantId
+                && item.previousId === operation(record.grantId)?.previousId)?.options ?? [])
+                .map((id) => ({ value: id, label: replacementName(id) }))" />
           </div>
         </div>
       </section>

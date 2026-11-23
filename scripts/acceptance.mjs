@@ -345,6 +345,15 @@ await withFirefox(async browser => {
     const first = await startCharacter(name);
     assert.equal(await active(), 'character-view-heading');
     await assertActionOrder();
+    const deitySearch = id('character-deity-search');
+    await wait(`!!${deitySearch}`, 'Deity dropdown does not offer a search field');
+    assert(await evaluate(`!${id('character-handedness-search')}`), 'Short dropdown offers a search field');
+    await set('character-deity-search', 'sare');
+    assert.deepEqual(JSON.parse(await evaluate(`JSON.stringify([...(${id('character-deity')}).options].map(option => option.value))`)), ['', 'sarenrae']);
+    await set('character-deity', 'sarenrae');
+    await set('character-deity-search', 'no matching deity');
+    assert.equal(await evaluate(`${id('character-deity')}.value`), 'sarenrae', 'Filtering cleared the selected deity');
+    await set('character-deity', '');
     await set('character-race', 'human');
     await set('character-alignment', 'Lawful Good');
     await activate(link('Next'));
@@ -737,6 +746,10 @@ await withFirefox(async browser => {
     await browser.resize(390, 844);
     await assertNoOverflow();
     await browser.screenshot(join(output, 'phone-populated-dashboard.png'));
+    await activate(link('Rules disclaimer'));
+    await at('/disclaimer/');
+    assert.equal(await text(query('main h1')), 'Rules disclaimer');
+    assert.match(await text(query('main')), /Check unusual cases with your GM/);
     await activate(link('Privacy Policy'));
     await at('/privacy/');
     assert.match(await text(query('main h1')), /Privacy Policy/);
