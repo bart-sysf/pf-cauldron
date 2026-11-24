@@ -8,7 +8,8 @@ const props = defineProps<{ catalog: Catalog; result: ReturnType<typeof evaluate
 
 const humanize = (id: string) => id.replaceAll('-', ' ').replace(/^./, (char) => char.toUpperCase());
 const raceAdjustments = computed(() => props.result.race?.effects.flatMap((effect) =>
-  effect.kind === 'ability-adjustment' ? [`${effect.value >= 0 ? '+' : ''}${effect.value} ${abilityNames[effect.ability]}`] : []) ?? []);
+  effect.kind === 'ability-adjustment'
+    ? [`${effect.value >= 0 ? '+' : ''}${effect.value} ${effect.ability === 'chosen' ? 'to one ability score' : abilityNames[effect.ability]}`] : []) ?? []);
 const raceFeatures = computed(() => props.catalog.features.filter(({ source }) => source.kind === 'race' && source.raceId === props.result.race?.id));
 const raceLanguages = computed(() => props.result.race?.languages.map(humanize) ?? []);
 const deityDomains = computed(() => props.result.deity?.domains?.map((id) =>

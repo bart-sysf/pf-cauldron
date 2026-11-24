@@ -1,0 +1,232 @@
+kind: features
+entries:
+  # Abjuration
+  - id: school-abjuration-resistance
+    name: Resistance
+    source: { kind: option, optionIds: [wizard-school-abjuration], levelOf: [wizard] }
+    type: Ex
+    summary: "Each day, pick one energy type to resist."
+    values:
+      - { label: Resistance, table: [[1, "5"], [11, "10"], [20, Immune]] }
+    effects: []
+  - id: school-abjuration-protective-ward
+    name: "Protective ward"
+    source: { kind: option, optionIds: [wizard-school-abjuration], levelOf: [wizard] }
+    type: Su
+    summary: "Create a 10-foot field that gives you and your allies a deflection bonus to AC."
+    uses: { amount: { base: 3, ability: int }, per: day }
+    values:
+      - { label: "Deflection bonus", amount: { base: 1, level: { divisor: 5 } }, format: bonus }
+      - { label: Duration, amount: { ability: int }, text: rounds }
+    effects: []
+  - id: school-abjuration-energy-absorption
+    name: "Energy absorption"
+    source: { kind: option, optionIds: [wizard-school-abjuration], levelOf: [wizard] }
+    minLevel: 6
+    type: Su
+    summary: "Absorb energy damage dealt to you, up to a daily total."
+    uses: { amount: { level: { multiplier: 3 } }, per: points }
+    effects: []
+  # Conjuration
+  - id: school-conjuration-summoners-charm
+    name: "Summoner's charm"
+    source: { kind: option, optionIds: [wizard-school-conjuration], levelOf: [wizard] }
+    type: Su
+    summary: "Your summoning spells last longer."
+    values:
+      - { label: "Extra duration", amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    effects: []
+  - id: school-conjuration-acid-dart
+    name: "Acid dart"
+    source: { kind: option, optionIds: [wizard-school-conjuration], levelOf: [wizard] }
+    type: Sp
+    summary: "Hurl a dart of acid as a ranged touch attack against a foe within 30 feet."
+    uses: { amount: { base: 3, ability: int }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: acid }
+    effects: []
+  - id: school-conjuration-dimensional-steps
+    name: "Dimensional steps"
+    source: { kind: option, optionIds: [wizard-school-conjuration], levelOf: [wizard] }
+    minLevel: 8
+    type: Sp
+    summary: "Teleport short distances, in 5-foot steps, up to a daily total."
+    uses: { amount: { level: { multiplier: 30 } }, per: feet }
+    effects: []
+  # Divination
+  - id: school-divination-forewarned
+    name: Forewarned
+    source: { kind: option, optionIds: [wizard-school-divination], levelOf: [wizard] }
+    type: Su
+    summary: "Add a bonus to initiative checks, and always act in a surprise round."
+    values:
+      - { label: "Initiative bonus", amount: { level: { divisor: 2 }, min: 1 }, format: bonus }
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: { level: { divisor: 2 }, min: 1 } }
+  - id: school-divination-diviners-fortune
+    name: "Diviner's fortune"
+    source: { kind: option, optionIds: [wizard-school-divination], levelOf: [wizard] }
+    type: Sp
+    summary: "Touch a creature to give it a bonus on attacks, checks and saves for 1 round."
+    uses: { amount: { base: 3, ability: int }, per: day }
+    values:
+      - { label: Bonus, amount: { level: { divisor: 2 }, min: 1 }, format: bonus, text: insight }
+    effects: []
+  - id: school-divination-scrying-adept
+    name: "Scrying adept"
+    source: { kind: option, optionIds: [wizard-school-divination], levelOf: [wizard] }
+    minLevel: 8
+    type: Su
+    summary: "Your scrying spells work at all times and let you see invisible creatures."
+    effects: []
+  # Enchantment
+  - id: school-enchantment-enchanting-smile
+    name: "Enchanting smile"
+    source: { kind: option, optionIds: [wizard-school-enchantment], levelOf: [wizard] }
+    type: Su
+    summary: "Gain an enhancement bonus on Bluff, Diplomacy and Intimidate checks."
+    values:
+      - { label: "Skill bonus", amount: { base: 2, level: { divisor: 5 } }, format: bonus }
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: { base: 2, level: { divisor: 5 } }, bonusType: enhancement }
+      - { kind: skill-modifier, skill: diplomacy, value: { base: 2, level: { divisor: 5 } }, bonusType: enhancement }
+      - { kind: skill-modifier, skill: intimidate, value: { base: 2, level: { divisor: 5 } }, bonusType: enhancement }
+  - id: school-enchantment-dazing-touch
+    name: "Dazing touch"
+    source: { kind: option, optionIds: [wizard-school-enchantment], levelOf: [wizard] }
+    type: Sp
+    summary: "Touch a living creature of low Hit Dice to daze it for 1 round."
+    uses: { amount: { base: 3, ability: int }, per: day }
+    values:
+      - { label: "Maximum Hit Dice", amount: { level: {} } }
+    effects: []
+  - id: school-enchantment-aura-of-despair
+    name: "Aura of despair"
+    source: { kind: option, optionIds: [wizard-school-enchantment], levelOf: [wizard] }
+    minLevel: 8
+    type: Su
+    summary: "Enemies within 30 feet take a penalty on ability checks, attacks, saves and skill checks."
+    uses: { amount: { level: {} }, per: rounds }
+    values:
+      - { label: Penalty, text: "-2" }
+    effects: []
+  # Evocation
+  - id: school-evocation-intense-spells
+    name: "Intense spells"
+    source: { kind: option, optionIds: [wizard-school-evocation], levelOf: [wizard] }
+    type: Su
+    summary: "Your evocation spells that deal damage deal extra damage."
+    values:
+      - { label: "Damage bonus", amount: { level: { divisor: 2 }, min: 1 }, format: bonus }
+    effects: []
+  - id: school-evocation-force-missile
+    name: "Force missile"
+    source: { kind: option, optionIds: [wizard-school-evocation], levelOf: [wizard] }
+    type: Sp
+    summary: "Fire a missile of force that hits automatically."
+    uses: { amount: { base: 3, ability: int }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 4, bonus: { level: { divisor: 2 }, min: 1 } }, text: force }
+    effects: []
+  - id: school-evocation-elemental-wall
+    name: "Elemental wall"
+    source: { kind: option, optionIds: [wizard-school-evocation], levelOf: [wizard] }
+    minLevel: 8
+    type: Sp
+    summary: "Create a wall of fire or cold for a number of rounds each day."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  # Illusion
+  - id: school-illusion-extended-illusions
+    name: "Extended illusions"
+    source: { kind: option, optionIds: [wizard-school-illusion], levelOf: [wizard] }
+    type: Su
+    summary: "Your illusion spells last longer after you stop concentrating."
+    values:
+      - { label: "Extra duration", amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    effects: []
+  - id: school-illusion-blinding-ray
+    name: "Blinding ray"
+    source: { kind: option, optionIds: [wizard-school-illusion], levelOf: [wizard] }
+    type: Sp
+    summary: "Fire a ray as a ranged touch attack that blinds or dazzles a foe within 30 feet."
+    uses: { amount: { base: 3, ability: int }, per: day }
+    effects: []
+  - id: school-illusion-invisibility-field
+    name: "Invisibility field"
+    source: { kind: option, optionIds: [wizard-school-illusion], levelOf: [wizard] }
+    minLevel: 8
+    type: Sp
+    summary: "Turn invisible, as greater invisibility, for a number of rounds each day."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  # Necromancy
+  - id: school-necromancy-power-over-undead
+    name: "Power over undead"
+    source: { kind: option, optionIds: [wizard-school-necromancy], levelOf: [wizard] }
+    type: Su
+    summary: "Command undead, or channel energy to harm or control them."
+    uses: { amount: { base: 3, ability: cha }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    effects: []
+  - id: school-necromancy-grave-touch
+    name: "Grave touch"
+    source: { kind: option, optionIds: [wizard-school-necromancy], levelOf: [wizard] }
+    type: Sp
+    summary: "Touch a creature to make it shaken, or frightened if it is already shaken."
+    uses: { amount: { base: 3, ability: int }, per: day }
+    values:
+      - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    effects: []
+  - id: school-necromancy-life-sight
+    name: "Life sight"
+    source: { kind: option, optionIds: [wizard-school-necromancy], levelOf: [wizard] }
+    minLevel: 8
+    type: Su
+    summary: "Sense living creatures and undead around you for a number of rounds each day."
+    uses: { amount: { level: {} }, per: rounds }
+    values:
+      - { label: Blindsight, table: [[8, "10 ft"], [12, "20 ft"], [16, "30 ft"], [20, "40 ft"]] }
+    effects: []
+  # Transmutation
+  - id: school-transmutation-physical-enhancement
+    name: "Physical enhancement"
+    source: { kind: option, optionIds: [wizard-school-transmutation], levelOf: [wizard] }
+    type: Su
+    summary: "Each day, pick a physical ability score to enhance. At 20th level, you pick two."
+    values:
+      - { label: "Enhancement bonus", amount: { base: 1, level: { divisor: 5 } }, format: bonus }
+    effects: []
+  - id: school-transmutation-telekinetic-fist
+    name: "Telekinetic fist"
+    source: { kind: option, optionIds: [wizard-school-transmutation], levelOf: [wizard] }
+    type: Sp
+    summary: "Hurl a blast of force as a ranged touch attack against a foe within 30 feet."
+    uses: { amount: { base: 3, ability: int }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 4, bonus: { level: { divisor: 2 } } }, text: bludgeoning }
+    effects: []
+  - id: school-transmutation-change-shape
+    name: "Change shape"
+    source: { kind: option, optionIds: [wizard-school-transmutation], levelOf: [wizard] }
+    minLevel: 8
+    type: Sp
+    summary: "Take the shape of a beast or an elemental for a number of rounds each day."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  # Universalist
+  - id: school-universalist-hand-of-the-apprentice
+    name: "Hand of the apprentice"
+    source: { kind: option, optionIds: [wizard-school-universalist], levelOf: [wizard] }
+    type: Su
+    summary: "Throw a melee weapon up to 30 feet, using your Intelligence modifier on the attack roll."
+    uses: { amount: { base: 3, ability: int }, per: day }
+    effects: []
+  - id: school-universalist-metamagic-mastery
+    name: "Metamagic mastery"
+    source: { kind: option, optionIds: [wizard-school-universalist], levelOf: [wizard] }
+    minLevel: 8
+    type: Su
+    summary: "Apply a metamagic feat you know to a spell without preparing it that way."
+    uses: { amount: { base: 1, level: { offset: -8, divisor: 2 } }, per: day }
+    effects: []

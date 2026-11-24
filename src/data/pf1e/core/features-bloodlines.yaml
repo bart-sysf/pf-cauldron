@@ -1,0 +1,515 @@
+kind: features
+entries:
+  # Aberrant
+  - id: bloodline-aberrant-arcana
+    name: "Bloodline arcana"
+    source: { kind: option, optionIds: [sorcerer-bloodline-aberrant], levelOf: [sorcerer] }
+    summary: "Your polymorph spells last 50% longer."
+    effects: []
+  - id: bloodline-aberrant-acidic-ray
+    name: "Acidic ray"
+    source: { kind: option, optionIds: [sorcerer-bloodline-aberrant], levelOf: [sorcerer] }
+    type: Sp
+    summary: "Fire a ray of acid as a ranged touch attack against a foe within 30 feet."
+    uses: { amount: { base: 3, ability: cha }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: acid }
+    effects: []
+  - id: bloodline-aberrant-long-limbs
+    name: "Long limbs"
+    source: { kind: option, optionIds: [sorcerer-bloodline-aberrant], levelOf: [sorcerer] }
+    minLevel: 3
+    type: Ex
+    summary: "Your reach with melee touch attacks grows."
+    values:
+      - { label: "Extra reach", amount: { table: [[3, 5], [11, 10], [17, 15]] }, format: feet }
+    effects: []
+  - id: bloodline-aberrant-unusual-anatomy
+    name: "Unusual anatomy"
+    source: { kind: option, optionIds: [sorcerer-bloodline-aberrant], levelOf: [sorcerer] }
+    minLevel: 9
+    type: Ex
+    summary: "You may ignore critical hits and sneak attacks."
+    values:
+      - { label: "Chance to ignore", table: [[9, "25%"], [13, "50%"]] }
+    effects: []
+  - id: bloodline-aberrant-alien-resistance
+    name: "Alien resistance"
+    source: { kind: option, optionIds: [sorcerer-bloodline-aberrant], levelOf: [sorcerer] }
+    minLevel: 15
+    type: Su
+    summary: "You gain spell resistance."
+    effects:
+      - { kind: defense, defense: sr, label: "spell resistance", value: { base: 10, level: {} } }
+  - id: bloodline-aberrant-aberrant-form
+    name: "Aberrant form"
+    source: { kind: option, optionIds: [sorcerer-bloodline-aberrant], levelOf: [sorcerer] }
+    minLevel: 20
+    type: Ex
+    summary: "You cannot be critically hit or sneak attacked, you have blindsight and you gain damage reduction."
+    effects:
+      - { kind: defense, defense: immunity, label: "critical hits" }
+      - { kind: defense, defense: immunity, label: "sneak attacks" }
+      - { kind: defense, defense: sense, label: Blindsight, value: 60 }
+      - { kind: defense, defense: dr, label: "—", value: 5 }
+  # Abyssal
+  - id: bloodline-abyssal-arcana
+    name: "Bloodline arcana"
+    source: { kind: option, optionIds: [sorcerer-bloodline-abyssal], levelOf: [sorcerer] }
+    summary: "Creatures you summon gain damage reduction against good attacks equal to half your sorcerer level."
+    effects: []
+  - id: bloodline-abyssal-claws
+    name: Claws
+    source: { kind: option, optionIds: [sorcerer-bloodline-abyssal], levelOf: [sorcerer] }
+    type: Su
+    summary: "Grow claws for a number of rounds each day. They count as magic weapons and gain fire damage at higher levels."
+    uses: { amount: { base: 3, ability: cha }, per: rounds }
+    values:
+      - { label: "Claw damage", bySize: { small: [[1, "1d3"], [7, "1d4"]], medium: [[1, "1d4"], [7, "1d6"]] } }
+      - { label: Special, table: [[5, Magic], [11, "Magic, +1d6 fire"]] }
+    effects: []
+  - id: bloodline-abyssal-demon-resistances
+    name: "Demon resistances"
+    source: { kind: option, optionIds: [sorcerer-bloodline-abyssal], levelOf: [sorcerer] }
+    minLevel: 3
+    type: Ex
+    summary: "Resist electricity and gain a bonus on saves against poison."
+    effects:
+      - { kind: defense, defense: resist, label: electricity, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: stat-modifier, stat: saves, value: { table: [[3, 2], [9, 4]] }, vs: poison, maxLevel: 19 }
+  - id: bloodline-abyssal-strength-of-the-abyss
+    name: "Strength of the abyss"
+    source: { kind: option, optionIds: [sorcerer-bloodline-abyssal], levelOf: [sorcerer] }
+    minLevel: 9
+    type: Ex
+    summary: "You gain a bonus to Strength."
+    effects:
+      - { kind: ability-bonus, ability: str, value: { table: [[9, 2], [13, 4], [17, 6]] }, bonusType: inherent }
+  - id: bloodline-abyssal-added-summonings
+    name: "Added summonings"
+    source: { kind: option, optionIds: [sorcerer-bloodline-abyssal], levelOf: [sorcerer] }
+    minLevel: 15
+    type: Su
+    summary: "Summon a fiendish creature along with a spell that summons creatures."
+    effects: []
+  - id: bloodline-abyssal-demonic-might
+    name: "Demonic might"
+    source: { kind: option, optionIds: [sorcerer-bloodline-abyssal], levelOf: [sorcerer] }
+    minLevel: 20
+    type: Su
+    summary: "You are immune to electricity and poison, resist acid, cold and fire, and can speak telepathically."
+    effects:
+      - { kind: defense, defense: immunity, label: electricity }
+      - { kind: defense, defense: immunity, label: poison }
+      - { kind: defense, defense: resist, label: acid, value: { table: [[20, 10]] } }
+      - { kind: defense, defense: resist, label: cold, value: { table: [[20, 10]] } }
+      - { kind: defense, defense: resist, label: fire, value: { table: [[20, 10]] } }
+      - { kind: defense, defense: sense, label: Telepathy, value: 60 }
+  # Arcane
+  - id: bloodline-arcane-arcana
+    name: "Bloodline arcana"
+    source: { kind: option, optionIds: [sorcerer-bloodline-arcane], levelOf: [sorcerer] }
+    summary: "Add 1 to the DC of metamagic spells that raise the spell level."
+    effects: []
+  - id: bloodline-arcane-arcane-bond
+    name: "Arcane bond"
+    source: { kind: option, optionIds: [sorcerer-bloodline-arcane], levelOf: [sorcerer] }
+    type: Su
+    summary: "You gain a bonded item or familiar, as a wizard of your sorcerer level."
+    effects: []
+  - id: bloodline-arcane-metamagic-adept
+    name: "Metamagic adept"
+    source: { kind: option, optionIds: [sorcerer-bloodline-arcane], levelOf: [sorcerer] }
+    minLevel: 3
+    type: Ex
+    summary: "Apply a metamagic feat you know to a spell without raising its casting time."
+    uses: { amount: { base: 1, level: { offset: -3, divisor: 4 } }, per: day }
+    effects: []
+  - id: bloodline-arcane-new-arcana
+    name: "New arcana"
+    source: { kind: option, optionIds: [sorcerer-bloodline-arcane], levelOf: [sorcerer] }
+    minLevel: 9
+    type: Ex
+    summary: "Learn an extra spell of a new level from any arcane list as you gain new spell levels."
+    effects: []
+  - id: bloodline-arcane-school-power
+    name: "School power"
+    source: { kind: option, optionIds: [sorcerer-bloodline-arcane], levelOf: [sorcerer] }
+    minLevel: 15
+    type: Ex
+    summary: "Choose a school of magic. Spells of that school are harder to resist."
+    effects: []
+  - id: bloodline-arcane-arcane-apotheosis
+    name: "Arcane apotheosis"
+    source: { kind: option, optionIds: [sorcerer-bloodline-arcane], levelOf: [sorcerer] }
+    minLevel: 20
+    type: Ex
+    summary: "Wands cost you no charges, and you can add metamagic to spells without raising their level."
+    effects: []
+  # Celestial
+  - id: bloodline-celestial-arcana
+    name: "Bloodline arcana"
+    source: { kind: option, optionIds: [sorcerer-bloodline-celestial], levelOf: [sorcerer] }
+    summary: "Creatures you summon gain damage reduction against evil attacks equal to half your sorcerer level."
+    effects: []
+  - id: bloodline-celestial-heavenly-fire
+    name: "Heavenly fire"
+    source: { kind: option, optionIds: [sorcerer-bloodline-celestial], levelOf: [sorcerer] }
+    type: Sp
+    summary: "Fire a ray of divine fire as a ranged touch attack. It harms evil creatures and heals good ones."
+    uses: { amount: { base: 3, ability: cha }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 4, bonus: { level: { divisor: 2 } } }, text: divine }
+    effects: []
+  - id: bloodline-celestial-celestial-resistances
+    name: "Celestial resistances"
+    source: { kind: option, optionIds: [sorcerer-bloodline-celestial], levelOf: [sorcerer] }
+    minLevel: 3
+    type: Ex
+    summary: "Resist acid and cold."
+    effects:
+      - { kind: defense, defense: resist, label: acid, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: defense, defense: resist, label: cold, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+  - id: bloodline-celestial-wings-of-heaven
+    name: "Wings of heaven"
+    source: { kind: option, optionIds: [sorcerer-bloodline-celestial], levelOf: [sorcerer] }
+    minLevel: 9
+    type: Su
+    summary: "Sprout feathery wings that let you fly."
+    uses: { amount: { level: {} }, per: minutes }
+    values:
+      - { label: "Fly speed", text: "60 ft (good)" }
+    effects: []
+  - id: bloodline-celestial-conviction
+    name: Conviction
+    source: { kind: option, optionIds: [sorcerer-bloodline-celestial], levelOf: [sorcerer] }
+    minLevel: 15
+    type: Su
+    summary: "Reroll a saving throw, attack roll, ability check or skill check."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: bloodline-celestial-ascension
+    name: Ascension
+    source: { kind: option, optionIds: [sorcerer-bloodline-celestial], levelOf: [sorcerer] }
+    minLevel: 20
+    type: Su
+    summary: "You are immune to acid, cold and petrification, resist electricity and fire, and gain a bonus on saves against poison."
+    effects:
+      - { kind: defense, defense: immunity, label: acid }
+      - { kind: defense, defense: immunity, label: cold }
+      - { kind: defense, defense: immunity, label: petrification }
+      - { kind: defense, defense: resist, label: electricity, value: { table: [[20, 10]] } }
+      - { kind: defense, defense: resist, label: fire, value: { table: [[20, 10]] } }
+      - { kind: stat-modifier, stat: saves, value: 4, bonusType: racial, vs: poison }
+  # Destined
+  - id: bloodline-destined-arcana
+    name: "Bloodline arcana"
+    source: { kind: option, optionIds: [sorcerer-bloodline-destined], levelOf: [sorcerer] }
+    summary: "Your personal spells give you a luck bonus on saves for 1 round equal to the spell level."
+    effects: []
+  - id: bloodline-destined-touch-of-destiny
+    name: "Touch of destiny"
+    source: { kind: option, optionIds: [sorcerer-bloodline-destined], levelOf: [sorcerer] }
+    type: Sp
+    summary: "Touch a creature to give it a bonus on attacks, checks and saves for 1 round."
+    uses: { amount: { base: 3, ability: cha }, per: day }
+    values:
+      - { label: Bonus, amount: { level: { divisor: 2 }, min: 1 }, format: bonus, text: insight }
+    effects: []
+  - id: bloodline-destined-fated
+    name: Fated
+    source: { kind: option, optionIds: [sorcerer-bloodline-destined], levelOf: [sorcerer] }
+    minLevel: 3
+    type: Su
+    summary: "Gain a luck bonus on saves and AC during a surprise round or when you are unaware of an attack."
+    values:
+      - { label: "Luck bonus", amount: { table: [[3, 1], [7, 2], [11, 3], [15, 4], [19, 5]] }, format: bonus }
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { table: [[3, 1], [7, 2], [11, 3], [15, 4], [19, 5]] }, bonusType: luck, vs: "during surprise rounds and when unaware" }
+      - { kind: stat-modifier, stat: ac, value: { table: [[3, 1], [7, 2], [11, 3], [15, 4], [19, 5]] }, bonusType: luck, vs: "during surprise rounds and when unaware" }
+  - id: bloodline-destined-it-was-meant-to-be
+    name: "It was meant to be"
+    source: { kind: option, optionIds: [sorcerer-bloodline-destined], levelOf: [sorcerer] }
+    minLevel: 9
+    type: Su
+    summary: "Reroll an attack roll, critical hit confirmation or caster level check and take the better result."
+    uses: { amount: { table: [[9, 1], [17, 2]] }, per: day }
+    effects: []
+  - id: bloodline-destined-within-reach
+    name: "Within reach"
+    source: { kind: option, optionIds: [sorcerer-bloodline-destined], levelOf: [sorcerer] }
+    minLevel: 15
+    type: Su
+    summary: "Once a day, a Will save can keep you alive at -1 hit points after a lethal blow."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: bloodline-destined-destiny-realized
+    name: "Destiny realized"
+    source: { kind: option, optionIds: [sorcerer-bloodline-destined], levelOf: [sorcerer] }
+    minLevel: 20
+    type: Su
+    summary: "Your critical threats are confirmed automatically, and enemies cannot confirm critical hits against you."
+    effects: []
+  # Draconic
+  - id: bloodline-draconic-arcana
+    name: "Bloodline arcana"
+    source: { kind: option, optionIds: [sorcerer-bloodline-draconic], levelOf: [sorcerer] }
+    summary: "Spells that deal damage of your dragon energy type deal 1 extra damage per die."
+    effects: []
+  - id: bloodline-draconic-claws
+    name: Claws
+    source: { kind: option, optionIds: [sorcerer-bloodline-draconic], levelOf: [sorcerer] }
+    type: Su
+    summary: "Grow claws for a number of rounds each day. They count as magic weapons and gain energy damage at higher levels."
+    uses: { amount: { base: 3, ability: cha }, per: rounds }
+    values:
+      - { label: "Claw damage", bySize: { small: [[1, "1d3"], [7, "1d4"]], medium: [[1, "1d4"], [7, "1d6"]] } }
+      - { label: Special, table: [[5, Magic], [11, "Magic, +1d6 of your energy"]] }
+    effects: []
+  - id: bloodline-draconic-dragon-resistances
+    name: "Dragon resistances"
+    source: { kind: option, optionIds: [sorcerer-bloodline-draconic], levelOf: [sorcerer] }
+    minLevel: 3
+    type: Ex
+    summary: "Your scales harden your hide, and you resist your dragon energy type."
+    values:
+      - { label: "Natural armor", amount: { table: [[3, 1], [9, 2], [15, 4]] }, format: bonus }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: { table: [[3, 1], [9, 2], [15, 4]] }, bonusType: natural }
+  - id: bloodline-draconic-breath-weapon
+    name: "Breath weapon"
+    source: { kind: option, optionIds: [sorcerer-bloodline-draconic], levelOf: [sorcerer] }
+    minLevel: 9
+    type: Su
+    summary: "Breathe energy in a line or cone, depending on your dragon type."
+    uses: { amount: { table: [[9, 1], [17, 2], [20, 3]] }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    values:
+      - { label: Damage, dice: { count: { level: {} }, sides: 6 }, text: "of your energy" }
+    effects: []
+  - id: bloodline-draconic-wings
+    name: Wings
+    source: { kind: option, optionIds: [sorcerer-bloodline-draconic], levelOf: [sorcerer] }
+    minLevel: 15
+    type: Su
+    summary: "Sprout dragon wings that let you fly."
+    values:
+      - { label: "Fly speed", text: "60 ft (average)" }
+    effects: []
+  - id: bloodline-draconic-power-of-wyrms
+    name: "Power of wyrms"
+    source: { kind: option, optionIds: [sorcerer-bloodline-draconic], levelOf: [sorcerer] }
+    minLevel: 20
+    type: Su
+    summary: "You are immune to paralysis, sleep and your dragon energy type, and have blindsense."
+    effects:
+      - { kind: defense, defense: immunity, label: paralysis }
+      - { kind: defense, defense: immunity, label: sleep }
+      - { kind: defense, defense: sense, label: Blindsense, value: 60 }
+  # Elemental
+  - id: bloodline-elemental-arcana
+    name: "Bloodline arcana"
+    source: { kind: option, optionIds: [sorcerer-bloodline-elemental], levelOf: [sorcerer] }
+    summary: "When you cast a spell that deals energy damage, you can change it to your element."
+    effects: []
+  - id: bloodline-elemental-elemental-ray
+    name: "Elemental ray"
+    source: { kind: option, optionIds: [sorcerer-bloodline-elemental], levelOf: [sorcerer] }
+    type: Sp
+    summary: "Fire a ray of your element as a ranged touch attack against a foe within 30 feet."
+    uses: { amount: { base: 3, ability: cha }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: "of your energy" }
+    effects: []
+  - id: bloodline-elemental-elemental-resistance
+    name: "Elemental resistance"
+    source: { kind: option, optionIds: [sorcerer-bloodline-elemental], levelOf: [sorcerer] }
+    minLevel: 3
+    type: Ex
+    summary: "You resist your element."
+    effects: []
+  - id: bloodline-elemental-elemental-blast
+    name: "Elemental blast"
+    source: { kind: option, optionIds: [sorcerer-bloodline-elemental], levelOf: [sorcerer] }
+    minLevel: 9
+    type: Sp
+    summary: "Unleash a 20-foot burst of your element."
+    uses: { amount: { table: [[9, 1], [17, 2], [20, 3]] }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    values:
+      - { label: Damage, dice: { count: { level: {} }, sides: 6 }, text: "of your energy" }
+    effects: []
+  - id: bloodline-elemental-elemental-movement
+    name: "Elemental movement"
+    source: { kind: option, optionIds: [sorcerer-bloodline-elemental], levelOf: [sorcerer] }
+    minLevel: 15
+    type: Su
+    summary: "Gain a movement ability linked to your element."
+    effects: []
+  - id: bloodline-elemental-elemental-body
+    name: "Elemental body"
+    source: { kind: option, optionIds: [sorcerer-bloodline-elemental], levelOf: [sorcerer] }
+    minLevel: 20
+    type: Ex
+    summary: "You cannot be sneak attacked or critically hit, and you are immune to your element."
+    effects:
+      - { kind: defense, defense: immunity, label: "sneak attacks" }
+      - { kind: defense, defense: immunity, label: "critical hits" }
+  # Fey
+  - id: bloodline-fey-arcana
+    name: "Bloodline arcana"
+    source: { kind: option, optionIds: [sorcerer-bloodline-fey], levelOf: [sorcerer] }
+    summary: "Add 2 to the DC of your compulsion spells."
+    effects: []
+  - id: bloodline-fey-laughing-touch
+    name: "Laughing touch"
+    source: { kind: option, optionIds: [sorcerer-bloodline-fey], levelOf: [sorcerer] }
+    type: Sp
+    summary: "Touch a creature so it can only take move actions for 1 round."
+    uses: { amount: { base: 3, ability: cha }, per: day }
+    effects: []
+  - id: bloodline-fey-woodland-stride
+    name: "Woodland stride"
+    source: { kind: option, optionIds: [sorcerer-bloodline-fey], levelOf: [sorcerer] }
+    minLevel: 3
+    type: Ex
+    summary: "Move through undergrowth and overgrown areas at normal speed without taking damage."
+    effects: []
+  - id: bloodline-fey-fleeting-glance
+    name: "Fleeting glance"
+    source: { kind: option, optionIds: [sorcerer-bloodline-fey], levelOf: [sorcerer] }
+    minLevel: 9
+    type: Sp
+    summary: "Turn invisible, as greater invisibility, for a number of rounds each day."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  - id: bloodline-fey-fey-magic
+    name: "Fey magic"
+    source: { kind: option, optionIds: [sorcerer-bloodline-fey], levelOf: [sorcerer] }
+    minLevel: 15
+    type: Su
+    summary: "Reroll any caster level check to overcome spell resistance."
+    effects: []
+  - id: bloodline-fey-soul-of-the-fey
+    name: "Soul of the fey"
+    source: { kind: option, optionIds: [sorcerer-bloodline-fey], levelOf: [sorcerer] }
+    minLevel: 20
+    type: Su
+    summary: "You are immune to poison, gain damage reduction, and can shadow walk once a day."
+    effects:
+      - { kind: defense, defense: immunity, label: poison }
+      - { kind: defense, defense: dr, label: "cold iron", value: 10 }
+  # Infernal
+  - id: bloodline-infernal-arcana
+    name: "Bloodline arcana"
+    source: { kind: option, optionIds: [sorcerer-bloodline-infernal], levelOf: [sorcerer] }
+    summary: "Add 2 to the DC of your charm spells."
+    effects: []
+  - id: bloodline-infernal-corrupting-touch
+    name: "Corrupting touch"
+    source: { kind: option, optionIds: [sorcerer-bloodline-infernal], levelOf: [sorcerer] }
+    type: Sp
+    summary: "Touch a creature to make it shaken."
+    uses: { amount: { base: 3, ability: cha }, per: day }
+    values:
+      - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    effects: []
+  - id: bloodline-infernal-infernal-resistances
+    name: "Infernal resistances"
+    source: { kind: option, optionIds: [sorcerer-bloodline-infernal], levelOf: [sorcerer] }
+    minLevel: 3
+    type: Ex
+    summary: "Resist fire and gain a bonus on saves against poison."
+    effects:
+      - { kind: defense, defense: resist, label: fire, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: stat-modifier, stat: saves, value: { table: [[3, 2], [9, 4]] }, vs: poison, maxLevel: 19 }
+  - id: bloodline-infernal-hellfire
+    name: Hellfire
+    source: { kind: option, optionIds: [sorcerer-bloodline-infernal], levelOf: [sorcerer] }
+    minLevel: 9
+    type: Sp
+    summary: "Call down a 10-foot burst of fire that also burns the unholy."
+    uses: { amount: { table: [[9, 1], [17, 2], [20, 3]] }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    values:
+      - { label: Damage, dice: { count: { level: {} }, sides: 6 }, text: fire }
+    effects: []
+  - id: bloodline-infernal-on-dark-wings
+    name: "On dark wings"
+    source: { kind: option, optionIds: [sorcerer-bloodline-infernal], levelOf: [sorcerer] }
+    minLevel: 15
+    type: Su
+    summary: "Sprout leathery wings that let you fly."
+    values:
+      - { label: "Fly speed", text: "60 ft (average)" }
+    effects: []
+  - id: bloodline-infernal-power-of-the-pit
+    name: "Power of the pit"
+    source: { kind: option, optionIds: [sorcerer-bloodline-infernal], levelOf: [sorcerer] }
+    minLevel: 20
+    type: Su
+    summary: "You are immune to fire and poison, resist acid and cold, and can see in the dark."
+    effects:
+      - { kind: defense, defense: immunity, label: fire }
+      - { kind: defense, defense: immunity, label: poison }
+      - { kind: defense, defense: resist, label: acid, value: { table: [[20, 10]] } }
+      - { kind: defense, defense: resist, label: cold, value: { table: [[20, 10]] } }
+      - { kind: defense, defense: sense, label: Darkvision, value: 60 }
+  # Undead
+  - id: bloodline-undead-arcana
+    name: "Bloodline arcana"
+    source: { kind: option, optionIds: [sorcerer-bloodline-undead], levelOf: [sorcerer] }
+    summary: "Corporeal undead that were once humanoids count as humanoids for your spells."
+    effects: []
+  - id: bloodline-undead-grave-touch
+    name: "Grave touch"
+    source: { kind: option, optionIds: [sorcerer-bloodline-undead], levelOf: [sorcerer] }
+    type: Sp
+    summary: "Touch a creature to make it shaken, or frightened if it is already shaken."
+    uses: { amount: { base: 3, ability: cha }, per: day }
+    values:
+      - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    effects: []
+  - id: bloodline-undead-deaths-gift
+    name: "Death's gift"
+    source: { kind: option, optionIds: [sorcerer-bloodline-undead], levelOf: [sorcerer] }
+    minLevel: 3
+    type: Ex
+    summary: "Resist cold and ignore nonlethal damage."
+    effects:
+      - { kind: defense, defense: resist, label: cold, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: defense, defense: dr, label: "— (nonlethal damage only)", value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+  - id: bloodline-undead-grasp-of-the-dead
+    name: "Grasp of the dead"
+    source: { kind: option, optionIds: [sorcerer-bloodline-undead], levelOf: [sorcerer] }
+    minLevel: 9
+    type: Sp
+    summary: "Raise skeletal hands in a 20-foot burst that slash and hold your foes."
+    uses: { amount: { table: [[9, 1], [17, 2], [20, 3]] }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    values:
+      - { label: Damage, dice: { count: { level: {} }, sides: 6 }, text: slashing }
+    effects: []
+  - id: bloodline-undead-incorporeal-form
+    name: "Incorporeal form"
+    source: { kind: option, optionIds: [sorcerer-bloodline-undead], levelOf: [sorcerer] }
+    minLevel: 15
+    type: Sp
+    summary: "Become incorporeal for a number of rounds."
+    uses: { amount: 1, per: day }
+    values:
+      - { label: Duration, amount: { level: {} }, text: rounds }
+    effects: []
+  - id: bloodline-undead-one-of-us
+    name: "One of us"
+    source: { kind: option, optionIds: [sorcerer-bloodline-undead], levelOf: [sorcerer] }
+    minLevel: 20
+    type: Ex
+    summary: "Undead mistake you for one of their own, and you shrug off many harmful effects."
+    effects:
+      - { kind: defense, defense: immunity, label: cold }
+      - { kind: defense, defense: immunity, label: "nonlethal damage" }
+      - { kind: defense, defense: immunity, label: paralysis }
+      - { kind: defense, defense: immunity, label: sleep }
+      - { kind: defense, defense: dr, label: "—", value: 5 }
+      - { kind: stat-modifier, stat: saves, value: 4, bonusType: morale, vs: "spells and spell-like abilities of undead" }
