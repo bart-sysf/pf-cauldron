@@ -1,3 +1,18 @@
+# [1.4.0](https://github.com/bart-sysf/pf-featforge/compare/v1.3.1...v1.4.0) (2026-11-24)
+
+
+### Bug Fixes
+
+* bound inventory numbers, restore undone sales as carried, show shield-only armor line ([b7f23ed](https://github.com/bart-sysf/pf-featforge/commit/b7f23edda7fe17671af17ec276410cd1fa4ce5bd))
+
+
+### Features
+
+* add equipment catalog contract and Core item data ([7e2b70b](https://github.com/bart-sysf/pf-featforge/commit/7e2b70bd572e1aca5ef057cf955f795db26fe3f9))
+* add the equipment page and equipment statistics on the dashboard ([e13b3c5](https://github.com/bart-sysf/pf-featforge/commit/e13b3c552d03dbf02dbdec28c6d88e6c564fb8b1))
+* evaluate armor, load, speed and weapon lines from an inventory ([e103714](https://github.com/bart-sysf/pf-featforge/commit/e103714c33ddb20fe1a3c79057dfd183f8685002))
+* store the inventory and route the equipment page ([2fd8c81](https://github.com/bart-sysf/pf-featforge/commit/2fd8c81c9d12b842cd5007f672009b97490ffd8c))
+
 ## [1.3.1](https://github.com/bart-sysf/pf-featforge/compare/v1.3.0...v1.3.1) (2026-11-24)
 
 
