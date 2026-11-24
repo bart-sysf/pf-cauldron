@@ -1,3 +1,11 @@
+## [1.3.1](https://github.com/bart-sysf/pf-featforge/compare/v1.3.0...v1.3.1) (2026-11-24)
+
+
+### Bug Fixes
+
+* always show the used count of a choice slot ([17dc019](https://github.com/bart-sysf/pf-featforge/commit/17dc019bb906ac3e4b3a51e1ee6e0de17e07ec51))
+* hide choice slots of other races and classes ([a14df28](https://github.com/bart-sysf/pf-featforge/commit/a14df28916f30272fe2d557b74ab3327a6a7eced))
+
 # [1.3.0](https://github.com/bart-sysf/pf-featforge/compare/v1.2.0...v1.3.0) (2026-11-24)
 
 
