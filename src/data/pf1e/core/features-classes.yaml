@@ -882,7 +882,7 @@ entries:
     summary: "As a standard action while raging, heal hit points."
     uses: { amount: 1, per: day }
     values:
-      - { label: Damage, dice: { count: { level: { divisor: 4 } }, sides: 8, bonus: { ability: con } }, text: healing }
+      - { label: Healing, dice: { count: { level: { divisor: 4 } }, sides: 8, bonus: { ability: con } }, text: healing }
     effects: []
   - id: barbarian-rage-power-rolling-dodge
     name: "Rolling dodge"

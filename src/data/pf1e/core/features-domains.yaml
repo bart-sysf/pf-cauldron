@@ -109,7 +109,7 @@ entries:
     summary: "Heal nonlethal damage with a touch and remove the fatigued, shaken or sickened condition."
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
-      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: {} } }, text: nonlethal }
+      - { label: Healing, dice: { count: 1, sides: 6, bonus: { level: {} } }, text: nonlethal }
     effects: []
   - id: domain-community-unity
     name: Unity
@@ -291,7 +291,7 @@ entries:
     summary: "Touch a creature below 0 hit points to heal it and bring it back to consciousness."
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
-      - { label: Damage, dice: { count: 1, sides: 4, bonus: { level: { divisor: 2 } } }, text: healing }
+      - { label: Healing, dice: { count: 1, sides: 4, bonus: { level: { divisor: 2 } } }, text: healing }
     effects: []
   - id: domain-healing-healers-blessing
     name: "Healer's blessing"
