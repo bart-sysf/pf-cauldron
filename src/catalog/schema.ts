@@ -52,6 +52,8 @@ const prerequisite = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('skill-ranks'), id, value: level }),
   ...(['feat', 'class-feature', 'proficiency'] as const)
     .map((kind) => z.strictObject({ kind: z.literal(kind), id })),
+  z.strictObject({ kind: z.literal('deity-domain'), id }),
+  z.strictObject({ kind: z.literal('alignment-domain'), component: z.enum(['Lawful', 'Chaotic', 'Good', 'Evil']) }),
   z.strictObject({ kind: z.literal('special'), note: z.string().trim().min(1) }),
 ]);
 const triggerLevels = z.array(level).min(1)

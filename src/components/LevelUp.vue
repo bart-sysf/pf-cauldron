@@ -7,6 +7,7 @@ import { changePicks, type ChoiceCommand } from '../engine/choices';
 import { evaluateAdvancement, rollHitDie } from '../engine/progression';
 import type { DraftSession } from '../storage/draft-session';
 import ChoiceEditor from './ChoiceEditor.vue';
+import { fuzzyMatch, highlightParts } from '../engine/fuzzy';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -35,9 +36,14 @@ const classOptions = computed(() => classes.value.map((entry) => {
   const level = props.result.classBreakdown.find(({ id }) => id === entry.id)?.level ?? 0;
   return { ...entry, title: level ? `${entry.name} ${level} → ${level + 1}` : `${entry.name} 1` };
 }));
+const characterName = computed(() => props.choices.name.trim() || 'Unnamed character');
+const pendingIssues = computed(() => evaluation.value.issues.filter(({ field }) => field !== 'hit-die'));
 const visibleSkills = computed(() => {
-  const search = skillSearch.value.trim().toLowerCase();
-  return props.result.skills.filter((skill) => !search || skill.name.toLowerCase().includes(search) || draft.value.skillRanks[skill.id]);
+  return props.result.skills.flatMap((skill) => {
+    const match = fuzzyMatch(skillSearch.value, skill.name);
+    return match || draft.value.skillRanks[skill.id]
+      ? [{ ...skill, parts: highlightParts(skill.name, match?.indices ?? []) }] : [];
+  });
 });
 const rankCount = computed(() => Object.values(draft.value.skillRanks).reduce((sum, count) => sum + count, 0));
 const replacementTargets = computed(() => evaluation.value.replacementChoices.filter(({ grantId }, index, grants) =>
@@ -112,20 +118,25 @@ async function apply() {
 </script>
 
 <template>
+  <nav class="sheet-bar" aria-label="Level up">
+    <div class="app-shell sheet-bar-inner">
+      <a class="sheet-back" :href="dashboardHref" :aria-label="`Cancel level up and return to the character sheet for ${characterName}`">← {{ characterName }}</a>
+      <span class="sheet-location">Level up · Level {{ result.totalLevel }}<template v-if="!block"> → {{ result.totalLevel + 1 }}</template></span>
+      <div class="sheet-end">
+        <span v-if="!block" class="sheet-status" :data-tone="evaluation.commit ? 'ok' : 'busy'" role="status">{{ evaluation.commit ? 'Ready to apply' : `${pendingIssues.length || 'Some'} ${pendingIssues.length === 1 ? 'choice' : 'choices'} needed` }}</span>
+        <button v-if="session.status === 'conflict'" type="button" class="button button-secondary sheet-action" @click="emit('reload')">Reload saved character</button>
+        <button v-else-if="!block" type="submit" form="level-up-form" class="button button-primary sheet-apply" :disabled="!evaluation.commit || saving">
+          {{ saving ? 'Applying level…' : 'Apply level' }}
+        </button>
+      </div>
+    </div>
+  </nav>
+  <p v-if="message" class="error sheet-error" role="alert">{{ message }}</p>
   <div class="editor-heading">
     <div>
       <h1 id="character-view-heading" tabindex="-1">Level up</h1>
-      <p class="step-indicator">{{ choices.name.trim() || 'Unnamed character' }} · Level {{ result.totalLevel }}<template v-if="!block"> → {{ result.totalLevel + 1 }}</template></p>
     </div>
   </div>
-  <section class="editor-action-area" aria-label="Level up actions">
-    <a :href="dashboardHref" class="action-text">Cancel</a>
-    <button v-if="session.status === 'conflict'" type="button" class="button button-secondary" @click="emit('reload')">Reload saved character</button>
-    <button v-else type="submit" form="level-up-form" class="button button-primary" :disabled="!!block || !evaluation.commit || saving">
-      {{ saving ? 'Applying level…' : 'Apply level' }}
-    </button>
-    <p v-if="message" class="error" role="alert">{{ message }}</p>
-  </section>
   <div v-if="block" class="form-section">
     <p role="status">{{ block }}</p>
     <ul v-if="result.mechanicalIssues.length">
@@ -135,7 +146,8 @@ async function apply() {
     </ul>
     <a v-if="Object.keys(session.pendingRanks).length" :href="editHref('skills')">Review pending skill ranks</a>
   </div>
-  <form v-else id="level-up-form" class="builder-form advancement-form" @submit.prevent="apply">
+  <div v-else class="character-workspace">
+  <form id="level-up-form" class="builder-form advancement-form" @submit.prevent="apply">
     <fieldset :disabled="saving">
       <section class="form-section" aria-labelledby="advance-class-heading">
         <h2 id="advance-class-heading">Class and hit points</h2>
@@ -183,11 +195,9 @@ async function apply() {
           </div>
           <div v-if="evaluation.favoredDue" class="field">
             <label for="advance-favored">Favored class benefit</label>
-            <select id="advance-favored" v-model="draft.favoredBenefit">
-              <option :value="undefined">Choose a benefit</option>
-              <option value="hp">+1 maximum HP</option>
-              <option value="skill">+1 skill rank</option>
-            </select>
+            <SearchableSelect id="advance-favored" :model-value="draft.favoredBenefit ?? ''" search-label="Search benefits"
+              placeholder="Choose a benefit" :options="[{ value: 'hp', label: '+1 maximum HP' }, { value: 'skill', label: '+1 skill rank' }]"
+              @update:model-value="draft.favoredBenefit = ($event || undefined) as typeof draft.favoredBenefit" />
           </div>
         </div>
       </section>
@@ -204,7 +214,7 @@ async function apply() {
           <table class="builder-table">
             <thead><tr><th scope="col">Skill</th><th scope="col">Current ranks</th><th scope="col">Add ranks</th></tr></thead>
             <tbody><tr v-for="skill in visibleSkills" :key="skill.id">
-              <th scope="row">{{ skill.name }}</th><td>{{ skill.rank }}</td>
+              <th scope="row"><template v-for="(part, partIndex) in skill.parts" :key="partIndex"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></th><td>{{ skill.rank }}</td>
               <td><input type="number" min="0" :max="evaluation.totalLevel - skill.rank" step="1" :aria-label="`Add ranks to ${skill.name}`"
                 :value="draft.skillRanks[skill.id] || ''" @input="updateRanks(skill.id, ($event.target as HTMLInputElement).value)" /></td>
             </tr></tbody>
@@ -214,7 +224,6 @@ async function apply() {
 
       <ChoiceEditor v-if="evaluation.groups.length" ref="choiceEditor" v-model:active-group="activeGroup" :groups="evaluation.groups"
         :inspector-target="inspector" @select="changeChoice" />
-      <div ref="inspector" class="advancement-inspector"></div>
       <section v-if="replacementTargets.length" class="form-section">
         <h2>Optional replacements</h2>
         <div v-for="record in replacementTargets" :key="record.grantId" class="detail-grid">
@@ -238,23 +247,33 @@ async function apply() {
         </div>
       </section>
 
-      <section v-if="evaluation.entry" class="form-section advancement-preview" aria-labelledby="level-preview-heading">
-        <h2 id="level-preview-heading">Level preview</h2>
-        <p>{{ evaluation.preview.classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / ') }}</p>
-        <dl class="detail-grid">
-          <div><dt>Maximum HP</dt><dd>{{ result.stats.hp ?? '—' }} → {{ evaluation.preview.stats.hp ?? '—' }}</dd></div>
-          <div><dt>Base attack bonus</dt><dd>{{ signed(result.stats.bab) }} → {{ signed(evaluation.preview.stats.bab) }}</dd></div>
-          <div><dt>Fortitude</dt><dd>{{ signed(result.stats.fort) }} → {{ signed(evaluation.preview.stats.fort) }}</dd></div>
-          <div><dt>Reflex</dt><dd>{{ signed(result.stats.ref) }} → {{ signed(evaluation.preview.stats.ref) }}</dd></div>
-          <div><dt>Will</dt><dd>{{ signed(result.stats.will) }} → {{ signed(evaluation.preview.stats.will) }}</dd></div>
-        </dl>
-        <details v-if="evaluation.issues.filter(({ field }) => field !== 'hit-die').length" class="dashboard-details">
-          <summary>Choices still needed</summary>
-          <ul><li v-for="issue in evaluation.issues.filter(({ field }) => field !== 'hit-die')" :key="`${issue.field}:${issue.message}`">{{ issue.message }}</li></ul>
-        </details>
-      </section>
     </fieldset>
+    <nav class="form-end step-actions" aria-label="Level up actions">
+      <a :href="dashboardHref" class="action-text">Cancel</a>
+      <button v-if="session.status === 'conflict'" type="button" class="button button-secondary step-next" @click="emit('reload')">Reload saved character</button>
+      <button v-else type="submit" class="button button-primary step-next" :disabled="!evaluation.commit || saving">{{ saving ? 'Applying level…' : 'Apply level' }}</button>
+    </nav>
   </form>
+  <aside class="editor-context" aria-label="What this level does">
+    <section v-if="evaluation.entry" class="context-card" aria-labelledby="level-preview-heading">
+      <h3 id="level-preview-heading">At level {{ result.totalLevel + 1 }}</h3>
+      <p>{{ evaluation.preview.classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / ') }}</p>
+      <dl class="level-preview">
+        <div><dt>Maximum HP</dt><dd>{{ result.stats.hp ?? '—' }} → {{ evaluation.preview.stats.hp ?? '—' }}</dd></div>
+        <div><dt>Base attack bonus</dt><dd>{{ signed(result.stats.bab) }} → {{ signed(evaluation.preview.stats.bab) }}</dd></div>
+        <div><dt>Fortitude</dt><dd>{{ signed(result.stats.fort) }} → {{ signed(evaluation.preview.stats.fort) }}</dd></div>
+        <div><dt>Reflex</dt><dd>{{ signed(result.stats.ref) }} → {{ signed(evaluation.preview.stats.ref) }}</dd></div>
+        <div><dt>Will</dt><dd>{{ signed(result.stats.will) }} → {{ signed(evaluation.preview.stats.will) }}</dd></div>
+      </dl>
+      <details v-if="pendingIssues.length" class="dashboard-details">
+        <summary>Choices still needed ({{ pendingIssues.length }})</summary>
+        <ul><li v-for="issue in pendingIssues" :key="`${issue.field}:${issue.message}`">{{ issue.message }}</li></ul>
+      </details>
+    </section>
+    <p v-else class="context-card section-note">Choose a class to advance to see what the level adds.</p>
+    <div ref="inspector" class="advancement-inspector"></div>
+  </aside>
+  </div>
 </template>
 
 <style scoped>
@@ -266,6 +285,8 @@ async function apply() {
 .hp-preview { margin-block-end: 0; }
 .advancement-form td input { inline-size: 4rem; }
 .advancement-inspector:empty { display: none; }
-.advancement-preview dd { margin-inline-start: 0; font-variant-numeric: tabular-nums; }
-.advancement-preview dt { color: var(--muted); }
+.level-preview { display: grid; gap: .25rem; margin: .5rem 0 0; }
+.level-preview > div { display: flex; justify-content: space-between; gap: .75rem; }
+.level-preview dd { margin-inline-start: 0; font-variant-numeric: tabular-nums; font-weight: 650; }
+.level-preview dt { color: var(--muted); }
 </style>

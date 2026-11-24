@@ -1,0 +1,75 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import { abilityNames, type Alignment, type Catalog } from '../catalog/types';
+import type { CharacterChoices, evaluateCharacter } from '../engine/character';
+import { alignmentNotes } from '../engine/alignment-notes';
+
+const props = defineProps<{ catalog: Catalog; result: ReturnType<typeof evaluateCharacter>; choices: CharacterChoices; section: string }>();
+
+const humanize = (id: string) => id.replaceAll('-', ' ').replace(/^./, (char) => char.toUpperCase());
+const raceAdjustments = computed(() => props.result.race?.effects.flatMap((effect) =>
+  effect.kind === 'ability-adjustment' ? [`${effect.value >= 0 ? '+' : ''}${effect.value} ${abilityNames[effect.ability]}`] : []) ?? []);
+const raceLanguages = computed(() => props.result.race?.languages.map(humanize) ?? []);
+const deityDomains = computed(() => props.result.deity?.domains?.map((id) =>
+  props.catalog.choiceOptions.find((option) => option.id === `cleric-domain-${id}`)?.name ?? humanize(id)) ?? []);
+const alignment = computed(() => alignmentNotes[props.choices.alignment as Alignment]);
+const skillNames = computed(() => props.result.characterClass?.classSkills.map((id) =>
+  props.catalog.skills.find((skill) => skill.id === id)?.name ?? humanize(id)) ?? []);
+const attackBonus = computed(() => ({ fast: 'Full', medium: 'Three-quarters', slow: 'Half' })[props.result.characterClass?.progression?.bab ?? 'slow']);
+const goodSaves = computed(() => (props.result.characterClass?.progression?.goodSaves ?? [])
+  .map((save) => ({ fort: 'Fortitude', ref: 'Reflex', will: 'Will' })[save]).join(', ') || 'None');
+const showProfile = computed(() => props.section === 'information');
+const showClass = computed(() => props.section === 'class');
+</script>
+
+<template>
+  <div class="profile-context">
+    <template v-if="showProfile">
+      <section class="context-card" aria-labelledby="context-race">
+        <h3 id="context-race">{{ result.race?.name ?? 'Race' }}</h3>
+        <template v-if="result.race">
+          <p v-if="raceAdjustments.length"><strong>Ability adjustments</strong> {{ raceAdjustments.join(', ') }}</p>
+          <p v-else-if="result.race.id === 'human'"><strong>Ability adjustments</strong> +2 to one ability of your choice</p>
+          <p v-if="result.race.features.length"><strong>Traits</strong> {{ result.race.features.join(', ') }}</p>
+          <ul v-if="result.race.situational.length">
+            <li v-for="note in result.race.situational" :key="note">{{ note }}</li>
+          </ul>
+          <p v-if="raceLanguages.length"><strong>Languages</strong> {{ raceLanguages.join(', ') }}</p>
+        </template>
+        <p v-else class="section-note">Choose a race to see its traits and adjustments.</p>
+      </section>
+      <section class="context-card" aria-labelledby="context-deity">
+        <h3 id="context-deity">{{ result.deity?.name ?? 'Deity' }}</h3>
+        <template v-if="result.deity">
+          <p>{{ result.deity.description }}</p>
+          <p><strong>Alignment</strong> {{ result.deity.alignment }}</p>
+          <p v-if="deityDomains.length"><strong>Domains</strong> {{ deityDomains.join(', ') }}</p>
+          <p v-if="result.deity.favoredWeapon"><strong>Favored weapon</strong> {{ humanize(result.deity.favoredWeapon) }}</p>
+          <p><strong>Followers may be</strong> {{ result.deity.allowedAlignments.join(', ') }}</p>
+        </template>
+        <p v-else class="section-note">A deity is optional. Clerics who choose one pick their domains from its list.</p>
+      </section>
+      <section class="context-card" aria-labelledby="context-alignment">
+        <h3 id="context-alignment">{{ choices.alignment ? `${choices.alignment} · ${alignment?.title}` : 'Alignment' }}</h3>
+        <p v-if="alignment">{{ alignment.text }}</p>
+        <p v-else class="section-note">Choose an alignment to see how that character is expected to act.</p>
+      </section>
+    </template>
+    <section v-else-if="showClass" class="context-card" aria-labelledby="context-class">
+      <h3 id="context-class">{{ result.characterClass?.name ?? 'Class' }}</h3>
+      <template v-if="result.characterClass">
+        <p><strong>Hit die</strong> d{{ result.characterClass.hitDie }} · <strong>Skill ranks</strong> {{ result.characterClass.skillRanks }} + Int per level</p>
+        <p><strong>Base attack</strong> {{ attackBonus }} · <strong>Good saves</strong> {{ goodSaves }}</p>
+        <p v-if="result.characterClass.features.length"><strong>Features</strong> {{ result.characterClass.features.join(', ') }}</p>
+        <details v-if="skillNames.length" class="context-skills">
+          <summary><strong>Class skills</strong> ({{ skillNames.length }})</summary>
+          <p>{{ skillNames.join(', ') }}</p>
+        </details>
+        <ul v-if="result.characterClass.situational.length">
+          <li v-for="note in result.characterClass.situational" :key="note">{{ note }}</li>
+        </ul>
+      </template>
+      <p v-else class="section-note">Choose a class to see its role and features.</p>
+    </section>
+  </div>
+</template>

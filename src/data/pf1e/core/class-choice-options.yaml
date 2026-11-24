@@ -305,232 +305,232 @@ entries:
     name: "Air"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: air }]
     effects: []
   - id: cleric-domain-animal
     name: "Animal"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: animal }]
     effects: []
   - id: cleric-domain-artifice
     name: "Artifice"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: artifice }]
     effects: []
   - id: cleric-domain-chaos
     name: "Chaos"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: chaos }, { kind: alignment-domain, component: Chaotic }]
     effects: []
   - id: cleric-domain-charm
     name: "Charm"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: charm }]
     effects: []
   - id: cleric-domain-community
     name: "Community"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: community }]
     effects: []
   - id: cleric-domain-darkness
     name: "Darkness"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: darkness }]
     effects: []
   - id: cleric-domain-death
     name: "Death"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: death }]
     effects: []
   - id: cleric-domain-destruction
     name: "Destruction"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: destruction }]
     effects: []
   - id: cleric-domain-earth
     name: "Earth"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: earth }]
     effects: []
   - id: cleric-domain-evil
     name: "Evil"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: evil }, { kind: alignment-domain, component: Evil }]
     effects: []
   - id: cleric-domain-fire
     name: "Fire"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: fire }]
     effects: []
   - id: cleric-domain-glory
     name: "Glory"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: glory }]
     effects: []
   - id: cleric-domain-good
     name: "Good"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: good }, { kind: alignment-domain, component: Good }]
     effects: []
   - id: cleric-domain-healing
     name: "Healing"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: healing }]
     effects: []
   - id: cleric-domain-knowledge
     name: "Knowledge"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: knowledge }]
     effects: []
   - id: cleric-domain-law
     name: "Law"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: law }, { kind: alignment-domain, component: Lawful }]
     effects: []
   - id: cleric-domain-liberation
     name: "Liberation"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: liberation }]
     effects: []
   - id: cleric-domain-luck
     name: "Luck"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: luck }]
     effects: []
   - id: cleric-domain-madness
     name: "Madness"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: madness }]
     effects: []
   - id: cleric-domain-magic
     name: "Magic"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: magic }]
     effects: []
   - id: cleric-domain-nobility
     name: "Nobility"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: nobility }]
     effects: []
   - id: cleric-domain-plant
     name: "Plant"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: plant }]
     effects: []
   - id: cleric-domain-protection
     name: "Protection"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: protection }]
     effects: []
   - id: cleric-domain-repose
     name: "Repose"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: repose }]
     effects: []
   - id: cleric-domain-rune
     name: "Rune"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: rune }]
     effects: []
   - id: cleric-domain-strength
     name: "Strength"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: strength }]
     effects: []
   - id: cleric-domain-sun
     name: "Sun"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: sun }]
     effects: []
   - id: cleric-domain-travel
     name: "Travel"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: travel }]
     effects: []
   - id: cleric-domain-trickery
     name: "Trickery"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: trickery }]
     effects: []
   - id: cleric-domain-war
     name: "War"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: war }]
     effects: []
   - id: cleric-domain-water
     name: "Water"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: water }]
     effects: []
   - id: cleric-domain-weather
     name: "Weather"
     groupId: class-features
     grantId: cleric-domain
-    note: "Gain the domain’s powers and spells. A selected deity must offer this domain."
-    prerequisites: []
+    note: "Gain the domain’s powers and spells."
+    prerequisites: [{ kind: deity-domain, id: weather }]
     effects: []
   - id: druid-bond-air
     name: "Air domain"
