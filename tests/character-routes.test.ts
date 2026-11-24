@@ -9,6 +9,7 @@ describe('character page URLs', () => {
   const views: CharacterView[] = [
     { mode: 'dashboard' },
     { mode: 'level-up' },
+    { mode: 'equipment' },
     ...characterSteps.flatMap((section): CharacterView[] => [
       { mode: 'create', section }, { mode: 'edit', section },
     ]),
@@ -18,6 +19,10 @@ describe('character page URLs', () => {
     const href = characterHref(view, id);
     expect(characterRoute(new URL(href, origin))).toEqual({ kind: 'character', view, id, field: undefined });
     expect(href.split('?')[0]).toBe('section' in view ? `/${view.mode}/${view.section}/` : `/${view.mode}/`);
+  });
+
+  it('links the equipment page by character ID', () => {
+    expect(characterHref({ mode: 'equipment' }, 'abc')).toBe('/equipment/?character=abc');
   });
 
   it('requires a single saved character ID for a direct advancement link', () => {
