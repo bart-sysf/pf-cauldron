@@ -138,6 +138,7 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
     level: [...classes.values()].reduce((sum, level) => sum + level, 0), skillRanks: ranks,
     bab: baseTotals(catalog, classes).bab, casterLevel: maxCasterLevel(catalog, classes),
     features, feats, proficiencies,
+    deityId: choices.deityId || undefined, alignment: choices.alignment || undefined,
   };
 }
 

@@ -12,9 +12,16 @@ export interface RuleContext {
   feats?: ReadonlySet<string>;
   features?: ReadonlySet<string>;
   proficiencies?: ReadonlySet<string>;
+  deityId?: string;
+  alignment?: string;
 }
 
 export const ruleId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function domainName(catalog: Catalog, id: string) {
+  return catalog.choiceOptions.find((option) => option.id === `cleric-domain-${id}`)?.name
+    ?? id.replaceAll('-', ' ').replace(/^./, (char) => char.toUpperCase());
+}
 
 export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context: RuleContext): string | undefined {
   switch (rule.kind) {
@@ -72,6 +79,17 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
         && catalog.feats.some(({ id }) => id === `weapon-focus-${rule.id}`)) break;
       return `Requires proficiency with ${rule.id.replaceAll('-', ' ')}.`;
     }
+    case 'deity-domain': {
+      const deity = catalog.deities.find(({ id }) => id === context.deityId);
+      if (deity && !(deity.domains ?? []).includes(rule.id)) return `${deity.name} doesn't grant the ${domainName(catalog, rule.id)} domain.`;
+      break;
+    }
+    case 'alignment-domain':
+      if (!(context.alignment ?? '').split(' ').includes(rule.component)) {
+        const id = { Lawful: 'law', Chaotic: 'chaos', Good: 'good', Evil: 'evil' }[rule.component];
+        return `The ${domainName(catalog, id)} domain requires ${rule.component === 'Evil' ? 'an' : 'a'} ${rule.component.toLowerCase()} alignment.`;
+      }
+      break;
     case 'special':
       return rule.note;
   }

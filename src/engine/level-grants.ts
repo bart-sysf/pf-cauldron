@@ -45,12 +45,6 @@ export function featPool(catalog: Catalog, category: 'general' | 'combat') {
 
 function classRestriction(catalog: Catalog, choices: CharacterChoices, optionId: string, context: RuleContext) {
   const deity = catalog.deities.find(({ id }) => id === choices.deityId);
-  if (optionId.startsWith('cleric-domain-')) {
-    const domain = optionId.slice('cleric-domain-'.length);
-    if (deity?.domains && !deity.domains.includes(domain)) return `${deity.name} does not grant this domain.`;
-    const alignments: Record<string, string> = { chaos: 'Chaotic', evil: 'Evil', good: 'Good', law: 'Lawful' };
-    if (alignments[domain] && !choices.alignment.includes(alignments[domain])) return `Requires a ${alignments[domain].toLowerCase()} alignment.`;
-  }
   if (optionId.startsWith('cleric-channel-')) {
     const alignment = `${choices.alignment} ${deity?.alignment ?? ''}`;
     if (alignment.includes('Good') && optionId !== 'cleric-channel-positive') return 'Good clerics and clerics of good deities channel positive energy.';

@@ -38,6 +38,8 @@ export type Prerequisite =
   | { kind: 'minimum-class-level'; id: string; value: number }
   | { kind: 'skill-ranks'; id: string; value: number }
   | { kind: 'feat' | 'class-feature' | 'proficiency'; id: string }
+  | { kind: 'deity-domain'; id: string }
+  | { kind: 'alignment-domain'; component: 'Lawful' | 'Chaotic' | 'Good' | 'Evil' }
   | { kind: 'special'; note: string };
 
 export interface Entity {
