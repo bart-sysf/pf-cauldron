@@ -28,6 +28,37 @@ export interface AdvancementEntry {
   replacements: { grantId: string; previousId: string; optionId: string }[];
 }
 
+export interface InventoryEntry {
+  /** Unique within the inventory. */
+  key: string;
+  itemId: string;
+  /** Integer of at least 1. */
+  quantity: number;
+  location: 'equipped' | 'carried' | 'stored';
+  /** Weapons with location `equipped` only. */
+  grip?: 'main' | 'off' | 'two-handed';
+  /** Character size when acquired. */
+  size: 'small' | 'medium';
+  /** Composite bows, 0 to 5. */
+  strengthRating?: number;
+}
+export interface InventoryTransaction {
+  id: string;
+  /** ISO timestamp. */
+  at: string;
+  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard';
+  label: string;
+  /** Signed change to the balance in copper pieces. */
+  cp: number;
+  key?: string;
+  itemId?: string;
+  quantity?: number;
+  /** Sell and discard: the removed units, for undo. */
+  entry?: InventoryEntry;
+  undone?: boolean;
+}
+export interface Inventory { coins: number; entries: InventoryEntry[]; log: InventoryTransaction[] }
+
 export interface CharacterChoices {
   name: string;
   gender: string;
@@ -53,6 +84,8 @@ export interface CharacterChoices {
   picks: Record<string, string[]>;
   /** IDs of toggled states (for example `rage`). Optional so older saved records load unchanged. */
   activeStates?: string[];
+  /** Gold and gear. Optional so records saved before the equipment page load unchanged. */
+  inventory?: Inventory;
 }
 
 export function createCharacter(): CharacterChoices {
@@ -220,6 +253,8 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     alignmentRestriction,
     abilities: progression.state.scores,
     currentAbilities: progression.currentAbilities,
+    equipment: progression.equipment,
+    proficiencies: progression.proficiencies,
     stats: progression.stats,
     conditionals: progression.conditionals,
     defenses: progression.defenses,

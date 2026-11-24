@@ -1,6 +1,8 @@
-import type {
-  AbilityId, BonusType, Catalog, Effect, Feature, FeatureValue, Race, Skill,
-} from '../catalog/types';
+import { weaponGroupNames, type AbilityId, type BonusType, type Catalog, type Effect, type Feature, type FeatureValue, type Race, type Skill } from '../catalog/types';
+import type { Inventory } from './character';
+import {
+  buildWeaponLines, equippedGear, evaluateLoad, itemName, loadCheckPenalty, loadMaxDex, type WeaponEffect, type WeaponLine,
+} from './equipment';
 import { stack, type TypedValue } from './modifiers';
 import { evaluateScale } from './scale';
 
@@ -8,6 +10,7 @@ const abilityIds = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
 type Modifiers = Record<AbilityId, number | null>;
 type Scores = Record<AbilityId, { score: number | null; modifier: number | null }>;
 
+export type { WeaponLine };
 export interface SourcedEffect {
   effect: Effect;
   /** Display name of the option, feat or race that supplied the effect. */
@@ -106,6 +109,8 @@ export interface SheetInput {
   classSkills: ReadonlySet<string>;
   /** BAB a class contributes on its own at its current level. */
   classBab: (classId: string) => number;
+  /** Gold and gear; without an inventory the equipment states are on and no armor or load applies. */
+  equipment?: { inventory?: Inventory; proficiencies: ReadonlySet<string>; iterativeAttacks: number[] };
 }
 
 interface Entry { effect: Effect; source: string; level: number; pickLevel?: number }
@@ -120,7 +125,14 @@ function pickRow<T>(table: readonly [number, T][], level: number) {
 }
 
 function matchesSkill(target: string, skill: string) {
-  return target === skill || target === 'all' || (target === 'knowledge' && skill.startsWith('knowledge-'));
+  return target === skill || target === 'all'
+    || ((target === 'knowledge' || target === 'craft' || target === 'perform') && skill.startsWith(`${target}-`));
+}
+
+const vsPrefixes = ['with ', 'in ', 'to ', 'for '];
+/** Conditional wording: "vs evil outsiders" but "with Axes weapons". */
+export function vsText(vs: string) {
+  return vsPrefixes.some((prefix) => vs.startsWith(prefix)) ? vs : `vs ${vs}`;
 }
 
 function unique(values: string[]) {
@@ -192,16 +204,17 @@ export function evaluateSheet(input: SheetInput) {
     ...active.flatMap(({ feature, level }) => feature.effects.map((effect) => ({ effect, source: feature.name, level }))),
     ...input.sourcedEffects.map(({ effect, source, classId, pickLevel }) => ({ effect, source, level: levelOf(classId), pickLevel })),
   ];
-  const gates = (entry: Entry) => {
+  const gatesFor = (states: ReadonlySet<string>) => (entry: Entry) => {
     const effect = entry.effect as { when?: string; minLevel?: number; maxLevel?: number };
     return !(effect.minLevel !== undefined && entry.level < effect.minLevel)
       && !(effect.maxLevel !== undefined && entry.level > effect.maxLevel)
-      && !(effect.when !== undefined && !activeStates.has(effect.when));
+      && !(effect.when !== undefined && !states.has(effect.when));
   };
-  const entries = raw.filter(gates);
+  // Ability bonuses never depend on equipment, so they settle the scores the load needs.
+  const abilityEntries = raw.filter(gatesFor(activeStates));
 
   const abilityBonuses = new Map<AbilityId, TypedValue[]>();
-  for (const { effect, level, pickLevel } of entries) {
+  for (const { effect, level, pickLevel } of abilityEntries) {
     if (effect.kind !== 'ability-bonus') continue;
     const value = evaluateScale(effect.value, { level, pickLevel, modifiers: baseModifiers });
     if (value) abilityBonuses.set(effect.ability, [...abilityBonuses.get(effect.ability) ?? [], { value, bonusType: effect.bonusType }]);
@@ -213,6 +226,20 @@ export function evaluateSheet(input: SheetInput) {
   }
   const modifiers = Object.fromEntries(abilityIds.map((id) => [id, current[id].modifier])) as Modifiers;
 
+  const equipment = input.equipment;
+  const inventory = equipment?.inventory;
+  const gear = equippedGear(inventory, catalog);
+  const load = evaluateLoad(inventory, catalog, current.str.score, size);
+  const equipmentStates = [
+    ...(!gear.armor && !gear.shield && load.category === 'light' ? ['equipment-unarmored'] : []),
+    ...(gear.armor?.category !== 'heavy' && (load.category === 'light' || load.category === 'medium') ? ['equipment-not-heavy'] : []),
+  ];
+  const itemEntries: Entry[] = (inventory?.entries ?? []).flatMap((entry) => {
+    const item = entry.location === 'stored' ? undefined : catalog.items.find(({ id }) => id === entry.itemId);
+    return (item?.effects ?? []).map((effect) => ({ effect: effect as Effect, source: item!.name, level: totalLevel }));
+  });
+  const entries = [...raw, ...itemEntries].filter(gatesFor(new Set([...activeStates, ...equipmentStates])));
+
   interface Modifier extends TypedValue { source: string }
   const byStat = new Map<string, Modifier[]>();
   const bySkill = new Map<string, Modifier[]>();
@@ -223,11 +250,22 @@ export function evaluateSheet(input: SheetInput) {
     group.items.push(item);
     conditionalGroups.set(key, group);
   };
+  const weaponEffects: WeaponEffect[] = [];
   for (const { effect, level, pickLevel, source } of entries) {
     if (effect.kind !== 'stat-modifier' && effect.kind !== 'skill-modifier') continue;
     const value = evaluateScale(effect.value, { level, pickLevel, modifiers });
     if (!value) continue;
     const item = { value, bonusType: effect.bonusType, source };
+    if (effect.kind === 'stat-modifier' && (effect.weapon || effect.weaponGroup)) {
+      // Weapon-bound bonuses never join the general totals; weapon lines apply them.
+      const label = effect.weapon ? `with ${itemName(catalog, effect.weapon) ?? effect.weapon}`
+        : `with ${weaponGroupNames[effect.weaponGroup!]} weapons`;
+      addConditional(effect.stat, effect.vs ?? label, item);
+      if (effect.stat === 'attack' || effect.stat === 'damage') {
+        weaponEffects.push({ stat: effect.stat, value, bonusType: effect.bonusType, weapon: effect.weapon, group: effect.weaponGroup });
+      }
+      continue;
+    }
     const vs = effect.vs ?? (effect.kind === 'stat-modifier' && effect.stat === 'damage' ? 'always' : undefined);
     if (effect.kind === 'stat-modifier') {
       if (vs) addConditional(effect.stat, vs, item);
@@ -238,6 +276,8 @@ export function evaluateSheet(input: SheetInput) {
       bySkill.set(effect.skill, [...bySkill.get(effect.skill) ?? [], item]);
     }
   }
+  if (gear.armor) byStat.set('ac', [...byStat.get('ac') ?? [], { value: gear.armor.bonus, bonusType: 'armor', source: gear.armor.name }]);
+  if (gear.shield) byStat.set('ac', [...byStat.get('ac') ?? [], { value: gear.shield.bonus, bonusType: 'shield', source: gear.shield.name }]);
   const stat = (...targets: string[]) => stack(targets.flatMap((target) => byStat.get(target) ?? []));
   const flatFootedKept = entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'uncanny-dodge');
   const acModifiers = byStat.get('ac') ?? [];
@@ -251,17 +291,34 @@ export function evaluateSheet(input: SheetInput) {
   const bab = input.hasClass ? input.base.bab : null;
   const cmbAdjustment = Math.max(0, ...entries.flatMap(({ effect }) =>
     effect.kind === 'cmb-class-level' ? [(classLevels.get(effect.classId) ?? 0) - input.classBab(effect.classId)] : []));
-  const ac = dex === null ? null : 10 + dex + sizeModifier + stat('ac');
+  const armorBonus = stack(acModifiers.filter(({ bonusType }) => bonusType === 'armor'));
+  const shieldBonus = stack(acModifiers.filter(({ bonusType }) => bonusType === 'shield'));
+  const maxDexCaps = [gear.armor?.maxDex, gear.shield?.maxDex, loadMaxDex(load.category)].filter((value) => value !== undefined);
+  const maxDex = maxDexCaps.length ? Math.min(...maxDexCaps) : undefined;
+  const dexToAc = dex === null ? null : maxDex === undefined ? dex : Math.min(dex, maxDex);
+  const armorCheck = (gear.armor?.checkPenalty ?? 0) + (gear.shield?.checkPenalty ?? 0);
+  const checkPenalty = Math.min(armorCheck, loadCheckPenalty(load.category));
+  const proficient = equipment?.proficiencies;
+  const attackPenalty = proficient
+    ? (gear.armor && !proficient.has(gear.armor.proficiency) ? gear.armor.checkPenalty : 0)
+      + (gear.shield && !proficient.has(gear.shield.proficiency) ? gear.shield.checkPenalty : 0) + (gear.shield?.attackPenalty ?? 0)
+    : 0;
+  const ac = dexToAc === null ? null : 10 + dexToAc + sizeModifier + stat('ac');
   const dodge = stack(acModifiers.filter(({ bonusType }) => bonusType === 'dodge'));
   const natural = stack(acModifiers.filter(({ bonusType }) => bonusType === 'natural'));
   const hp = con === null || !input.hasClass ? null
     : input.hitDice.reduce((sum, die) => sum + Math.max(1, die + con), 0) + input.favoredHp + stat('hp');
+  const baseSpeed = race ? race.speed + stat('speed') : null;
+  const steady = entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'steady-speed');
+  const slowed = gear.armor?.category === 'medium' || gear.armor?.category === 'heavy'
+    || load.category !== 'light';
+  const speed = baseSpeed !== null && slowed && !steady ? Math.ceil(baseSpeed * 2 / 3 / 5) * 5 : baseSpeed;
   const stats = {
     hp,
     initiative: dex === null ? null : dex + stat('initiative'),
     ac,
-    touchAc: ac === null ? null : ac - natural,
-    flatFootedAc: ac === null || dex === null ? null : flatFootedKept ? ac : ac - Math.max(0, dex) - dodge,
+    touchAc: ac === null ? null : ac - natural - armorBonus - shieldBonus,
+    flatFootedAc: ac === null || dexToAc === null ? null : flatFootedKept ? ac : ac - Math.max(0, dexToAc) - dodge,
     bab,
     fort: input.hasClass && con !== null ? input.base.fort + con + stat('fort', 'saves') : null,
     ref: input.hasClass && dex !== null ? input.base.ref + dex + stat('ref', 'saves') : null,
@@ -270,9 +327,10 @@ export function evaluateSheet(input: SheetInput) {
     cmd: bab === null || str === null || dex === null ? null
       : 10 + bab + str + dex + specialSize
         + stack(acModifiers.filter(({ bonusType = 'untyped', value }) => value < 0 || acCmdTypes.has(bonusType))) + stat('cmd'),
-    melee: bab === null || str === null ? null : bab + str + sizeModifier + stat('attack', 'melee'),
-    ranged: bab === null || dex === null ? null : bab + dex + sizeModifier + stat('attack', 'ranged'),
-    speed: race ? race.speed + stat('speed') : null,
+    melee: bab === null || str === null ? null : bab + str + sizeModifier + stat('attack', 'melee') + attackPenalty,
+    ranged: bab === null || dex === null ? null : bab + dex + sizeModifier + stat('attack', 'ranged') + attackPenalty,
+    speed,
+    spellFailure: (gear.armor?.spellFailure ?? 0) + (gear.shield?.spellFailure ?? 0),
     size,
   };
 
@@ -287,8 +345,9 @@ export function evaluateSheet(input: SheetInput) {
     const passive = stack([...bySkill].filter(([target]) => matchesSkill(target, skill.id)).flatMap(([, list]) => list));
     const focus = entries.some(({ effect }) => effect.kind === 'skill-focus' && effect.skill === skill.id) ? (rank >= 10 ? 6 : 3) : 0;
     const sizeBonus = small ? ({ stealth: 4, fly: 2 } as Record<string, number>)[skill.id] ?? 0 : 0;
+    const penalty = skill.ability === 'str' || skill.ability === 'dex' ? checkPenalty : 0;
     const total = ability === null || unavailable ? null
-      : ability + rank + (classSkill && rank ? 3 : 0) + passive + focus + sizeBonus;
+      : ability + rank + (classSkill && rank ? 3 : 0) + passive + focus + sizeBonus + penalty;
     const block = blocks.find((effect) => effect.abilities.includes(skill.ability) && !effect.except.includes(skill.id));
     return {
       ...skill, rank, classSkill, unavailable, total,
@@ -299,6 +358,25 @@ export function evaluateSheet(input: SheetInput) {
   const conditionals: Conditional[] = [...conditionalGroups.values()].map(({ target, vs, items }) => ({
     target, vs, value: stack(items), sources: unique(items.map(({ source }) => source)),
   })).filter(({ value }) => value !== 0);
+  const always = conditionalGroups.get('damage\u0000always');
+  const unarmedFeature = active.find(({ feature }) => feature.id === 'monk-unarmed-strike');
+  const unarmedRows = unarmedFeature?.feature.values?.find((value) => value.bySize)?.bySize?.[size];
+  const weapons = equipment ? buildWeaponLines({
+    catalog, inventory, size, strength: str, dexterity: dex, melee: stats.melee, ranged: stats.ranged, shield: gear.shield,
+    iterativeAttacks: equipment.iterativeAttacks, effects: weaponEffects, alwaysDamage: always ? stack(always.items) : 0,
+    criticalWeapons: new Set(entries.flatMap(({ effect }) => effect.kind === 'weapon-critical' ? [effect.weapon] : [])),
+    finesse: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'weapon-finesse'),
+    proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies },
+    unarmed: input.feats.has('improved-unarmed-strike')
+      ? { damage: unarmedFeature && unarmedRows ? pickRow(unarmedRows, unarmedFeature.level) : undefined } : undefined,
+  }) : [];
+  const equipmentView = {
+    load,
+    armor: gear.armor ? { name: gear.armor.name, checkPenalty, maxDex } : undefined,
+    shield: gear.shield ? { name: gear.shield.name } : undefined,
+    bardSpellFailure: gear.armor?.category === 'light' && classLevels.has('bard') ? gear.shield?.spellFailure ?? 0 : undefined,
+    weapons,
+  };
   const skills = skillTotals.map((skill) => ({
     ...skill,
     alternatives: substitutes.flatMap(({ from, skills: targets }) => {
@@ -367,5 +445,5 @@ export function evaluateSheet(input: SheetInput) {
   const states: StateView[] = active.flatMap(({ feature }) =>
     feature.state ? [{ ...feature.state, active: activeStates.has(feature.state.id) }] : []);
 
-  return { stats, scores: current, skills, conditionals, defenses, features, states, active };
+  return { stats, scores: current, skills, conditionals, defenses, features, states, active, equipment: equipmentView };
 }

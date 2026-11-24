@@ -1,0 +1,226 @@
+import type { Catalog, Item, Weapon } from '../catalog/types';
+import type { Inventory, InventoryEntry, InventoryTransaction } from './character';
+import { formatCoins } from './coins';
+
+export type Outcome<T = object> = ({ ok: true; inventory: Inventory } & T) | { ok: false; message: string };
+/** Values the caller supplies so the functions stay pure and tests stay deterministic. */
+export interface Ids { key: string; id: string; at: string }
+type Grip = NonNullable<InventoryEntry['grip']>;
+
+const refuse = (message: string): { ok: false; message: string } => ({ ok: false, message });
+const find = (catalog: Catalog, id: string): Item | undefined => catalog.items.find((item) => item.id === id);
+
+export function unitPrice(item: Item, strengthRating = 0) {
+  if (item.id === 'composite-longbow') return item.price + strengthRating * 10000;
+  if (item.id === 'composite-shortbow') return item.price + strengthRating * 7500;
+  return item.price;
+}
+
+export function unitWeight(item: Item, size: 'small' | 'medium') {
+  if (size === 'medium') return item.weight;
+  if (item.type === 'gear') return item.smallWeight === 'quarter' ? item.weight / 4 : item.weight;
+  return item.weight / 2;
+}
+
+export function allowedGrips(item: Weapon): Grip[] {
+  if (item.category === 'two-handed') return ['two-handed'];
+  if (item.category === 'one-handed') return ['main', 'off', 'two-handed'];
+  if (item.category === 'ranged') return item.hands === 2 ? ['two-handed'] : ['main', 'off'];
+  return ['main', 'off'];
+}
+
+const log = (inventory: Inventory, transaction: InventoryTransaction): Inventory =>
+  ({ ...inventory, log: [...inventory.log, transaction] });
+const withLog = (entries: InventoryEntry[], inventory: Inventory) => ({ ...inventory, entries });
+
+export function startInventory(cp: number, label: string, ids: Ids): Outcome {
+  if (!Number.isInteger(cp) || cp < 0) return refuse('Starting gold must be zero or more.');
+  return { ok: true, inventory: { coins: cp, entries: [], log: [{ id: ids.id, at: ids.at, kind: 'start', label, cp }] } };
+}
+
+export function adjustGold(inventory: Inventory, cp: number, ids: Ids): Outcome {
+  if (!Number.isInteger(cp) || cp === 0) return refuse('Enter an amount, for example 25 or 12 gp 5 sp.');
+  if (inventory.coins + cp < 0) return refuse(`You have ${formatCoins(inventory.coins)}; you can't spend ${formatCoins(-cp)}.`);
+  const label = cp > 0 ? `Added ${formatCoins(cp)}` : `Spent ${formatCoins(-cp)}`;
+  return {
+    ok: true,
+    inventory: log({ ...inventory, coins: inventory.coins + cp }, { id: ids.id, at: ids.at, kind: 'gold', label, cp }),
+  };
+}
+
+const sameStack = (entry: InventoryEntry, other: InventoryEntry) => entry.itemId === other.itemId && entry.size === other.size
+  && entry.strengthRating === other.strengthRating && entry.location === other.location && !entry.grip && !other.grip;
+
+function merge(entries: InventoryEntry[], added: InventoryEntry): InventoryEntry[] {
+  const index = entries.findIndex((entry) => sameStack(entry, added));
+  if (index < 0) return [...entries, added];
+  return entries.map((entry, at) => at === index ? { ...entry, quantity: entry.quantity + added.quantity } : entry);
+}
+
+export interface Purchase { itemId: string; quantity: number; size: 'small' | 'medium'; strengthRating?: number; free?: boolean }
+
+export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purchase, ids: Ids): Outcome {
+  const item = find(catalog, purchase.itemId);
+  if (!item) return refuse('That item is not in the catalog.');
+  if (!Number.isInteger(purchase.quantity) || purchase.quantity < 1) return refuse('Enter a quantity of at least 1.');
+  const rated = item.id === 'composite-longbow' || item.id === 'composite-shortbow';
+  const strengthRating = rated ? purchase.strengthRating ?? 0 : undefined;
+  const cost = purchase.free ? 0 : unitPrice(item, strengthRating) * purchase.quantity;
+  if (cost > inventory.coins) return refuse(`Costs ${formatCoins(cost)}; you have ${formatCoins(inventory.coins)}.`);
+  const added: InventoryEntry = {
+    key: ids.key, itemId: item.id, quantity: purchase.quantity, location: 'carried', size: purchase.size,
+    ...(strengthRating === undefined ? {} : { strengthRating }),
+  };
+  const entries = merge(inventory.entries, added);
+  const target = entries.find((entry) => sameStack(entry, added))!;
+  const verb = purchase.free ? 'Looted' : 'Bought';
+  const label = `${verb} ${purchase.quantity > 1 ? `${purchase.quantity} ` : ''}${item.name}`;
+  return {
+    ok: true,
+    inventory: log(withLog(entries, { ...inventory, coins: inventory.coins - cost }), {
+      id: ids.id, at: ids.at, kind: purchase.free ? 'loot' : 'buy', label, cp: -cost,
+      key: target.key, itemId: item.id, quantity: purchase.quantity,
+    }),
+  };
+}
+
+function remove(inventory: Inventory, catalog: Catalog, key: string, quantity: number, kind: 'sell' | 'discard', ids: Ids): Outcome {
+  const entry = inventory.entries.find((candidate) => candidate.key === key);
+  const item = entry && find(catalog, entry.itemId);
+  if (!entry || !item) return refuse('That item is no longer in your inventory.');
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > entry.quantity) return refuse(`Choose a quantity from 1 to ${entry.quantity}.`);
+  const value = Math.floor(unitPrice(item, entry.strengthRating) * quantity / 2);
+  const entries = quantity === entry.quantity
+    ? inventory.entries.filter((candidate) => candidate.key !== key)
+    : inventory.entries.map((candidate) => candidate.key === key ? { ...candidate, quantity: candidate.quantity - quantity } : candidate);
+  const name = `${quantity > 1 ? `${quantity} ` : ''}${item.name}`;
+  const gained = kind === 'sell' ? value : 0;
+  return {
+    ok: true,
+    inventory: log(withLog(entries, { ...inventory, coins: inventory.coins + gained }), {
+      id: ids.id, at: ids.at, kind, cp: gained, key, itemId: item.id, quantity,
+      label: kind === 'sell' ? `Sold ${name} for ${formatCoins(value)}` : `Discarded ${name}`,
+      entry: { ...entry, quantity },
+    }),
+  };
+}
+export const sell = (inventory: Inventory, catalog: Catalog, key: string, quantity: number, ids: Ids) =>
+  remove(inventory, catalog, key, quantity, 'sell', ids);
+export const discard = (inventory: Inventory, catalog: Catalog, key: string, quantity: number, ids: Ids) =>
+  remove(inventory, catalog, key, quantity, 'discard', ids);
+
+const handsUsed = (entry: InventoryEntry, item: Item | undefined) => {
+  if (!item || entry.location !== 'equipped') return { main: false, off: false };
+  if (item.type === 'weapon') {
+    return entry.grip === 'two-handed' ? { main: true, off: true } : { main: entry.grip === 'main', off: entry.grip === 'off' };
+  }
+  if (item.type === 'shield' && !item.handsFree) return { main: false, off: true };
+  return { main: false, off: false };
+};
+
+function takeOne(entries: InventoryEntry[], key: string, existingKeys: Set<string>) {
+  const entry = entries.find((candidate) => candidate.key === key)!;
+  if (entry.quantity === 1) return { entries, target: entry };
+  let counter = 1;
+  while (existingKeys.has(`${key}~${counter}`)) counter += 1;
+  const split: InventoryEntry = { ...entry, key: `${key}~${counter}`, quantity: 1 };
+  return {
+    entries: [...entries.map((candidate) => candidate.key === key ? { ...candidate, quantity: candidate.quantity - 1 } : candidate), split],
+    target: split,
+  };
+}
+
+/** Puts armor, a shield or a weapon in use, moving anything it conflicts with back to carried. */
+export function equip(inventory: Inventory, catalog: Catalog, key: string, grip?: Grip): Outcome<{ moved: string[] }> {
+  const entry = inventory.entries.find((candidate) => candidate.key === key);
+  const item = entry && find(catalog, entry.itemId);
+  if (!entry || !item) return refuse('That item is no longer in your inventory.');
+  if (item.type !== 'weapon' && item.type !== 'armor' && item.type !== 'shield') return refuse(`${item.name} can't be equipped.`);
+  if (item.type === 'weapon') {
+    if (!grip || !allowedGrips(item).includes(grip)) return refuse(`${item.name} can't be held that way.`);
+  }
+  const { entries: split, target } = takeOne(inventory.entries, key, new Set(inventory.entries.map((candidate) => candidate.key)));
+  const wanted = handsUsed({ ...target, location: 'equipped', grip }, item);
+  const moved: string[] = [];
+  const entries = split.map((candidate) => {
+    if (candidate.key === target.key) return { ...candidate, location: 'equipped' as const, ...(item.type === 'weapon' ? { grip } : {}) };
+    if (candidate.location !== 'equipped') return candidate;
+    const other = find(catalog, candidate.itemId);
+    const hands = handsUsed(candidate, other);
+    const conflict = (item.type === 'armor' && other?.type === 'armor')
+      || (item.type === 'shield' && other?.type === 'shield')
+      || (wanted.main && hands.main) || (wanted.off && hands.off);
+    if (!conflict) return candidate;
+    moved.push(other!.name);
+    const { grip: _grip, ...rest } = candidate;
+    return { ...rest, location: 'carried' as const };
+  });
+  // Moved items merge back into matching carried stacks.
+  const merged = entries.reduce<InventoryEntry[]>((all, candidate) => candidate.location === 'carried' && !candidate.grip
+    ? merge(all, candidate) : [...all, candidate], []);
+  return { ok: true, inventory: { ...inventory, entries: merged }, moved };
+}
+
+export function setLocation(inventory: Inventory, key: string, location: 'carried' | 'stored'): Outcome {
+  const entry = inventory.entries.find((candidate) => candidate.key === key);
+  if (!entry) return refuse('That item is no longer in your inventory.');
+  const { grip: _grip, ...rest } = entry;
+  const moved: InventoryEntry = { ...rest, location };
+  const twin = inventory.entries.find((candidate) => candidate.key !== key && sameStack(candidate, moved));
+  const entries = twin
+    ? inventory.entries.filter((candidate) => candidate.key !== key)
+      .map((candidate) => candidate === twin ? { ...candidate, quantity: candidate.quantity + moved.quantity } : candidate)
+    : inventory.entries.map((candidate) => candidate.key === key ? moved : candidate);
+  return { ok: true, inventory: { ...inventory, entries } };
+}
+
+export const unequip = (inventory: Inventory, key: string) => setLocation(inventory, key, 'carried');
+
+/** The log is stored oldest first. Reverses the newest transaction that is not already undone. */
+export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
+  const index = inventory.log.findLastIndex((transaction) => !transaction.undone);
+  if (index < 0) return refuse('There is nothing to undo.');
+  const transaction = inventory.log[index];
+  if (transaction.kind === 'start') return refuse("Starting gold can't be undone. Use the gold field to correct it.");
+  const coins = inventory.coins - transaction.cp;
+  if (coins < 0) return refuse(`Undoing this would leave you with ${formatCoins(coins)}.`);
+  let entries = inventory.entries;
+  if (transaction.kind === 'buy' || transaction.kind === 'loot') {
+    const entry = entries.find((candidate) => candidate.key === transaction.key);
+    const quantity = transaction.quantity ?? 0;
+    if (!entry || entry.quantity < quantity) return refuse('The purchased items are no longer in your inventory.');
+    entries = entry.quantity === quantity
+      ? entries.filter((candidate) => candidate !== entry)
+      : entries.map((candidate) => candidate === entry ? { ...candidate, quantity: candidate.quantity - quantity } : candidate);
+  } else if (transaction.kind === 'sell' || transaction.kind === 'discard') {
+    const restored = transaction.entry;
+    if (!restored) return refuse('This entry can no longer be undone.');
+    const existing = entries.find((candidate) => candidate.key === restored.key);
+    entries = existing
+      ? entries.map((candidate) => candidate === existing ? { ...candidate, quantity: candidate.quantity + restored.quantity } : candidate)
+      : [...entries, restored];
+  }
+  const marked = inventory.log.map((entry, at) => at === index ? { ...entry, undone: true } : entry);
+  return { ok: true, inventory: { coins, entries, log: marked } };
+}
+
+export const startingWealth: Record<string, number> = {
+  barbarian: 3, bard: 3, cleric: 4, druid: 2, fighter: 5, monk: 1, paladin: 5, ranger: 5, rogue: 4, sorcerer: 2, wizard: 2,
+};
+export function startingGold(catalog: Catalog, classId: string) {
+  const dice = startingWealth[classId];
+  if (dice === undefined || !catalog.classes.some(({ id }) => id === classId)) return undefined;
+  return { dice, averageCp: Math.round(dice * 3.5 * 10) * 100 };
+}
+export function rollStartingGold(dice: number, random: () => number = Math.random) {
+  let total = 0;
+  for (let index = 0; index < dice; index += 1) total += Math.floor(random() * 6) + 1;
+  return total * 10 * 100;
+}
+
+const levelWealth = [0, 0, 1000, 3000, 6000, 10500, 16000, 23500, 33000, 46000, 62000, 82000, 108000, 140000, 185000, 240000,
+  315000, 410000, 530000, 685000, 880000];
+/** Reference wealth for a character level in copper pieces; level 1 has no table value. */
+export function wealthByLevel(level: number) {
+  return (levelWealth[Math.min(20, Math.max(1, level))] ?? 0) * 100;
+}
