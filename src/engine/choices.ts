@@ -141,6 +141,13 @@ function firstBlocked(catalog: Catalog, conditions: Prerequisite[], context: Con
   });
 }
 
+/** A grant of another race or class is hidden; it shows only while it still holds a pick, so the pick can be cleared. */
+function foreignOwner(owner: GrantOwner | undefined, context: Context) {
+  if (owner?.kind === 'race') return context.race?.id !== owner.id;
+  if (owner?.kind === 'class') return context.characterClass?.id !== owner.id;
+  return false;
+}
+
 function getPicks(picks: Picks, id: string) {
   return Object.hasOwn(picks, id) ? picks[id] : [];
 }
@@ -148,6 +155,9 @@ function getPicks(picks: Picks, id: string) {
 function slotDefinitions(catalog: Catalog, picks: Picks, context: Context) {
   return catalog.choiceGrants.flatMap((grant): SlotDefinition[] => {
     if (grant.trigger) return [];
+    if (foreignOwner(grant.owner, context) && !Object.keys(picks).some((id) => (id === grant.id || id.startsWith(`${grant.id}:`)) && picks[id].length)) {
+      return [];
+    }
     const owner = ownerName(catalog, grant.owner, context);
     let reason = grant.owner && conditionReason(catalog, grant.owner, context);
     if (grant.id === 'favored-benefit' && context.favoredAtStart === false && context.characterClass) {
@@ -337,10 +347,11 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, identity: Id
         const groupSlots = slots.filter(({ groupId }) => groupId === group.id).map(({ slot }) => slot);
         const used = groupSlots.reduce((sum, slot) => sum + slot.used, 0);
         const allowed = groupSlots.reduce((sum, slot) => sum + slot.allowed, 0);
+        const granted = automatic[group.id] ?? [];
         return {
-          ...group, slots: groupSlots, used, allowed, granted: automatic[group.id] ?? [],
+          ...group, slots: groupSlots, used, allowed, granted,
           reason: groupSlots.length === 1 ? groupSlots[0].reason
-            : !allowed && !groupSlots.length ? 'This category has no choice grants in the current catalog.' : undefined,
+            : !groupSlots.length && !granted.length ? 'This category has no choice grants in the current catalog.' : undefined,
         };
       });
       const languageSlots = definitions.filter(({ grant }) => grant.pool.kind === 'languages');

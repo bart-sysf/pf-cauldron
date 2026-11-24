@@ -276,7 +276,7 @@ defineExpose({ focusField });
             }))" />
         </div>
         <h4 v-if="slot.name !== group.name">{{ slot.name }}</h4>
-        <p class="section-note"><span v-if="slot.owner">Granted by {{ slot.owner }} · </span>Source: {{ slot.source }}<span v-if="group.slots.length > 1"> · {{ slot.used }} / {{ slot.allowed }} used</span></p>
+        <p class="section-note"><span v-if="slot.owner">Granted by {{ slot.owner }} · </span>Source: {{ slot.source }} · {{ slot.used }} / {{ slot.allowed }} used</p>
         <p v-if="slot.rule" class="section-note">{{ slot.rule }}</p>
         <p v-if="slot.reason && slot.reason !== group.reason" id="choice-slot-reason" class="section-note">{{ slot.reason }}</p>
       </template>
