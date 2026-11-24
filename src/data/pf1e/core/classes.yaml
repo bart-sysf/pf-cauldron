@@ -33,7 +33,6 @@ entries:
       - Fast movement
       - rage
       - Weapon and armor proficiency
-        duration and restrictions.
     proficiencies:
       - simple-weapons
       - martial-weapons
@@ -746,7 +745,6 @@ entries:
       - domains
       - orisons
       - Weapon and armor proficiency
-        and can affect living creatures or undead.
     proficiencies:
       - simple-weapons
       - light-armor
@@ -1115,7 +1113,6 @@ entries:
       - orisons
       - wild empathy
       - Weapon and armor proficiency
-        shape is resolved separately from the unequipped sheet.
     proficiencies:
       - club
       - dagger
@@ -1681,7 +1678,6 @@ entries:
       - stunning fist
       - unarmed strike
       - Weapon and armor proficiency
-        progression table is for Medium creatures.
     proficiencies:
       - club
       - light-crossbow
@@ -1982,7 +1978,6 @@ entries:
       - detect evil
       - smite evil 1/day
       - Weapon and armor proficiency
-        own conditions.
     proficiencies:
       - simple-weapons
       - martial-weapons
@@ -2280,7 +2275,6 @@ entries:
       - track
       - wild empathy
       - Weapon and armor proficiency
-        ignore prerequisites and require light, medium or no armor.
     proficiencies:
       - simple-weapons
       - martial-weapons
@@ -2591,10 +2585,6 @@ entries:
       - Sneak attack
       - Trapfinding
       - Weapon and armor proficiency
-        must be within 30 feet.
-      - Trapfinding adds +1 Perception to locate traps and +1 Disable Device at level 1. Magical traps can be
-        disarmed.
-      - Proficient with simple weapons, hand crossbow, rapier, sap, shortbow, short sword, and light armor.
     proficiencies:
       - simple-weapons
       - hand-crossbow
@@ -3363,7 +3353,6 @@ entries:
       - cantrips
       - Scribe Scroll
       - Weapon and armor proficiency
-        spells.
     proficiencies:
       - club
       - dagger

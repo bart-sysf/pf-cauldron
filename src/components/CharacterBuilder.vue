@@ -62,7 +62,7 @@ const deleteError = ref('');
 const issue = (field: string) => [...current.value.issues, ...current.value.optionalConflicts].find((entry) => entry.field === field)?.message;
 const committed = computed(() => choices.value.advancement.length > 0);
 const lockedSection = computed(() => committed.value && section.value && section.value !== 'information');
-const favoredCount = computed(() => choices.value.raceId === 'half-elf' ? 2 : 1);
+const favoredCount = computed(() => catalog.races.find(({ id }) => id === choices.value.raceId)?.favoredClassCount ?? 1);
 const dashboardHref = computed(() => characterHref({ mode: 'dashboard' }, activeId.value));
 const resumeHref = computed(() => {
   const unresolved = current.value.mechanicalIssues.map(({ field }) => sectionForField(field, current.value.choiceGroups));

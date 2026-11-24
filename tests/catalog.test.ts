@@ -31,6 +31,11 @@ describe('catalog', () => {
     expect(coreCatalog).toEqual(catalog);
     expect(JSON.parse(JSON.stringify(catalog))).toEqual(catalog);
   });
+  it('keeps class feature names free of leftover sentences', () => {
+    for (const entry of loadCatalog(files()).classes) {
+      expect(entry.features.filter((name) => name.includes('\n') || name.endsWith('.')), entry.id).toEqual([]);
+    }
+  });
   it('rejects duplicate IDs with file and field', () => {
     expect(() => loadCatalog({...files(), 'z-duplicate.yaml': 'kind: languages\nentries:\n  - id: common\n    name: Duplicate\n'})).toThrow(/z-duplicate.yaml.*entries.0.id.*duplicate.*languages.yaml/i);
   });
