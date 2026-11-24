@@ -1,3 +1,4 @@
+import { isWeaponProficient } from './proficiency';
 import { abilityNames, type AbilityId, type Catalog, type CharacterClass, type Prerequisite } from '../catalog/types';
 
 export interface RuleContext {
@@ -62,23 +63,10 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
     case 'class-feature':
       if (!context.features?.has(rule.id)) return `Requires ${catalog.choiceOptions.find(({ id }) => id === rule.id)?.name ?? rule.id.replaceAll('-', ' ')}.`;
       break;
-    case 'proficiency': {
-      const proficiency = context.proficiencies;
-      if (rule.id === 'ray' || rule.id === 'grapple' || rule.id === 'unarmed-strike' || proficiency?.has(rule.id)) break;
-      const martial = catalog.feats.some(({ id }) => id === `martial-weapon-proficiency-${rule.id}`);
-      const exotic = catalog.feats.some(({ id }) => id === `exotic-weapon-proficiency-${rule.id}`);
-      if (martial && proficiency?.has('martial-weapons')) break;
-      if (exotic && proficiency?.has('martial-weapons') && (
-        context.raceId === 'dwarf' && rule.id.includes('dwarven')
-        || context.raceId === 'elf' && rule.id.includes('elven')
-        || context.raceId === 'gnome' && rule.id.includes('gnome')
-        || context.raceId === 'half-orc' && rule.id.includes('orc')
-        || context.raceId === 'halfling' && rule.id.includes('halfling')
-      )) break;
-      if (!martial && !exotic && proficiency?.has('simple-weapons')
-        && catalog.feats.some(({ id }) => id === `weapon-focus-${rule.id}`)) break;
+    case 'proficiency':
+      if (rule.id === 'ray' || rule.id === 'grapple' || rule.id === 'unarmed-strike'
+        || isWeaponProficient(catalog, rule.id, context)) break;
       return `Requires proficiency with ${rule.id.replaceAll('-', ' ')}.`;
-    }
     case 'deity-domain': {
       const deity = catalog.deities.find(({ id }) => id === context.deityId);
       if (deity && !(deity.domains ?? []).includes(rule.id)) return `${deity.name} doesn't grant the ${domainName(catalog, rule.id)} domain.`;

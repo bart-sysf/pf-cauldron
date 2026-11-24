@@ -106,11 +106,36 @@ function isAdvancement(value: unknown): boolean {
     ),
   );
 }
+const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard'];
+function isInventoryEntry(value: unknown): boolean {
+  return object(value) && typeof value.key === 'string' && value.key.length > 0 && typeof value.itemId === 'string'
+    && Number.isSafeInteger(value.quantity) && (value.quantity as number) >= 1
+    && ['equipped', 'carried', 'stored'].includes(value.location as string)
+    && (value.grip === undefined || ['main', 'off', 'two-handed'].includes(value.grip as string))
+    && (value.size === 'small' || value.size === 'medium')
+    && (value.strengthRating === undefined
+      || (Number.isInteger(value.strengthRating) && (value.strengthRating as number) >= 0 && (value.strengthRating as number) <= 5));
+}
+function isInventory(value: unknown): boolean {
+  if (!object(value) || !Number.isSafeInteger(value.coins) || (value.coins as number) < 0
+    || !Array.isArray(value.entries) || !Array.isArray(value.log)) return false;
+  if (!value.entries.every(isInventoryEntry)) return false;
+  const keys = (value.entries as { key: string }[]).map(({ key }) => key);
+  return new Set(keys).size === keys.length && value.log.every((entry) => object(entry)
+    && typeof entry.id === 'string' && typeof entry.at === 'string' && typeof entry.label === 'string'
+    && transactionKinds.includes(entry.kind as string) && Number.isSafeInteger(entry.cp)
+    && (entry.key === undefined || typeof entry.key === 'string')
+    && (entry.itemId === undefined || typeof entry.itemId === 'string')
+    && (entry.quantity === undefined || Number.isSafeInteger(entry.quantity))
+    && (entry.entry === undefined || isInventoryEntry(entry.entry))
+    && (entry.undone === undefined || typeof entry.undone === 'boolean'));
+}
 function isChoices(value: unknown): value is CharacterChoices {
   return isV3Choices(value) && ['gender', 'region', 'bio'].every((key) => typeof value[key] === 'string')
     && handednessOptions.some((option) => option === value.handedness)
     && stringList(value.favoredClassIds) && isAdvancement(value.advancement)
-    && (value.activeStates === undefined || stringList(value.activeStates));
+    && (value.activeStates === undefined || stringList(value.activeStates))
+    && (value.inventory === undefined || isInventory(value.inventory));
 }
 // Stays in code: migration defaults for records saved before these fields existed.
 function addProfileAndHistory(choices: Record<string, unknown>): CharacterChoices {

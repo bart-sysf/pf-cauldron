@@ -11,7 +11,8 @@ export type StatTarget = StatId | 'saves' | 'attack' | 'melee' | 'ranged' | 'dam
 export type SkillTarget = string;
 
 export type BonusType = 'untyped' | 'dodge' | 'morale' | 'enhancement' | 'deflection' | 'natural' | 'racial'
-  | 'insight' | 'luck' | 'sacred' | 'profane' | 'competence' | 'resistance' | 'inherent' | 'circumstance' | 'size';
+  | 'insight' | 'luck' | 'sacred' | 'profane' | 'competence' | 'resistance' | 'inherent' | 'circumstance' | 'size'
+  | 'armor' | 'shield';
 export interface Scale {
   base?: number;
   level?: { multiplier?: number; divisor?: number; offset?: number };
@@ -24,9 +25,19 @@ export interface Scale {
 }
 export type Amount = number | Scale;
 
+export type WeaponGroup = 'axes' | 'heavy-blades' | 'light-blades' | 'bows' | 'close' | 'crossbows' | 'double' | 'flails'
+  | 'hammers' | 'monk' | 'natural' | 'pole-arms' | 'spears' | 'thrown';
+export const weaponGroupNames: Record<WeaponGroup, string> = {
+  axes: 'Axes', 'heavy-blades': 'Heavy Blades', 'light-blades': 'Light Blades', bows: 'Bows', close: 'Close',
+  crossbows: 'Crossbows', double: 'Double', flails: 'Flails', hammers: 'Hammers', monk: 'Monk', natural: 'Natural',
+  'pole-arms': 'Pole Arms', spears: 'Spears', thrown: 'Thrown',
+};
+
 interface Qualifiers {
   bonusType?: BonusType;
   vs?: string;
+  weapon?: string;
+  weaponGroup?: WeaponGroup;
   when?: string;
   minLevel?: number;
   maxLevel?: number;
@@ -51,7 +62,8 @@ export type Effect =
   | { kind: 'rule-feature'; id: string }
   | { kind: 'language'; id: string }
   | { kind: 'cmb-class-level'; classId: string }
-  | { kind: 'flag'; flag: 'uncanny-dodge' };
+  | { kind: 'weapon-critical'; weapon: string }
+  | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' };
 
 export const abilityNames: Record<AbilityId, string> = {
   str: 'Strength',
@@ -65,8 +77,9 @@ export const abilityNames: Record<AbilityId, string> = {
 export type ChoiceEffect =
   | { kind: 'ability-adjustment'; ability: AbilityId; value: number }
   | Extract<Effect, { kind: 'skill-ranks' | 'stat-modifier' | 'skill-modifier' | 'skill-focus' | 'grant-feat' | 'proficiency'
-    | 'ability-bonus' | 'class-skill' | 'untrained-skill' | 'skill-substitute' | 'defense' | 'rule-feature' | 'language' }>;
-export type FeatEffect = Extract<Effect, { kind: 'stat-modifier' | 'skill-modifier' | 'skill-focus' | 'proficiency' }>;
+    | 'ability-bonus' | 'class-skill' | 'untrained-skill' | 'skill-substitute' | 'defense' | 'rule-feature' | 'language'
+    | 'weapon-critical' | 'flag' }>;
+export type FeatEffect = Extract<Effect, { kind: 'stat-modifier' | 'skill-modifier' | 'skill-focus' | 'proficiency' | 'weapon-critical' | 'flag' }>;
 
 export type Prerequisite =
   | { kind: 'minimum-ability'; ability: AbilityId; value: number }
@@ -243,6 +256,45 @@ export const standardGroups = {
   languages: 'bonus-languages',
 };
 
+interface ItemBase extends Entity {
+  /** Copper pieces per unit, Medium (Small costs the same). */
+  price: number;
+  /** Pounds per unit, Medium. */
+  weight: number;
+  smallWeight?: 'half' | 'quarter';
+  bundle?: number;
+  note?: string;
+  effects?: ItemEffect[];
+}
+export type ItemEffect = Extract<Effect, { kind: 'skill-modifier' | 'stat-modifier' }>;
+export interface Weapon extends ItemBase {
+  type: 'weapon';
+  proficiency: 'simple' | 'martial' | 'exotic';
+  category: 'unarmed' | 'light' | 'one-handed' | 'two-handed' | 'ranged';
+  damage: { small: string; medium: string } | null;
+  secondDamage?: { small: string; medium: string };
+  critical: { threat: 18 | 19 | 20; multiplier: 2 | 3 | 4; secondMultiplier?: 2 | 3 | 4 } | null;
+  range?: number;
+  damageType: string;
+  special: string[];
+  hands: 1 | 2;
+  strength: 'full' | 'penalty' | 'composite' | 'none';
+  ammo?: string;
+  groups: WeaponGroup[];
+  finesse?: boolean;
+}
+export interface Ammunition extends ItemBase { type: 'ammunition'; bundle: number }
+export interface Armor extends ItemBase {
+  type: 'armor'; category: 'light' | 'medium' | 'heavy'; bonus: number; maxDex: number; checkPenalty: number;
+  spellFailure: number; proficiency: 'light-armor' | 'medium-armor' | 'heavy-armor'; material: 'steel' | 'wood' | 'leather' | 'cloth';
+}
+export interface Shield extends ItemBase {
+  type: 'shield'; bonus: number; maxDex?: number; checkPenalty: number; spellFailure: number;
+  proficiency: 'shields' | 'tower-shields'; attackPenalty?: number; handsFree?: boolean; material: 'steel' | 'wood';
+}
+export interface Gear extends ItemBase { type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' }
+export type Item = Weapon | Ammunition | Armor | Shield | Gear;
+
 export interface Catalog {
   manifest: Manifest;
   manifests: Manifest[];
@@ -260,4 +312,5 @@ export interface Catalog {
   spells: Spell[];
   spellGrants: { domains: SpellGrantMap; bloodlines: SpellGrantMap };
   languages: (Entity & { secret?: boolean })[];
+  items: Item[];
 }

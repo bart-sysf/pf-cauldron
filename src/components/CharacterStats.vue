@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { evaluateCharacter } from '../engine/character';
+import { vsText } from '../engine/features';
 
 type Result = ReturnType<typeof evaluateCharacter>;
 const props = defineProps<{
@@ -9,6 +10,8 @@ const props = defineProps<{
   conditionals: Result['conditionals'];
   defenses: Result['defenses'];
   states: Result['states'];
+  spellFailure?: number;
+  equipment?: Result['equipment'];
 }>();
 defineEmits<{ toggleState: [id: string] }>();
 
@@ -21,7 +24,7 @@ const targetLabels: Record<string, string> = {
   ranged: 'Ranged attack', damage: 'Damage', cmb: 'CMB', cmd: 'CMD', speed: 'Speed', initiative: 'Initiative', hp: 'HP',
 };
 const lines = computed(() => props.conditionals.filter(({ target }) => !target.startsWith('skill:')).map(({ target, value, vs, sources }) =>
-  `${targetLabels[target] ?? target} ${signed(value)}${vs === 'always' ? '' : ` vs ${vs}`} (${sources.join(', ')})`));
+  `${targetLabels[target] ?? target} ${signed(value)}${vs === 'always' ? '' : ` ${vsText(vs)}`} (${sources.join(', ')})`));
 const cells = computed(() => [
   ['Max HP', props.stats.hp ?? '—'],
   ['AC', props.stats.ac ?? '—'],
@@ -38,7 +41,22 @@ const cells = computed(() => [
   ['Will', signed(props.stats.will)],
   ['Speed', props.stats.speed === null ? '—' : `${props.stats.speed} ft`],
   ['Size', props.stats.size === 'small' ? 'Small' : 'Medium'],
+  ...(props.spellFailure ? [['Arcane spell failure', `${props.spellFailure}%`]] as const : []),
 ] as const);
+
+const attackText = (attacks: number[]) => attacks.map(signed).join('/');
+const armorLine = computed(() => {
+  const worn = props.equipment?.worn;
+  if (!worn) return '';
+  const names = [props.equipment?.armor?.name, props.equipment?.shield?.name].filter(Boolean).join(', ');
+  return `${names} · check penalty ${worn.checkPenalty < 0 ? `−${-worn.checkPenalty}` : 0}${worn.maxDex === undefined ? '' : ` · max Dex +${worn.maxDex}`}`;
+});
+const loadLine = computed(() => {
+  const load = props.equipment?.load;
+  if (!load || !(load.weight || load.limits.light)) return '';
+  if (load.category === 'over') return `Load: Over the heavy load limit (${load.limit} lb)`;
+  return `Load: ${load.category[0].toUpperCase()}${load.category.slice(1)} · ${load.weight} of ${load.limit} lb`;
+});
 </script>
 
 <template>
@@ -52,6 +70,18 @@ const cells = computed(() => [
     <dl class="stat-grid">
       <div v-for="[label, value] in cells" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
     </dl>
+    <p v-if="equipment?.bardSpellFailure !== undefined" class="defense-line">Bard spells: {{ equipment.bardSpellFailure }}% (light armor ignored)</p>
+    <p v-if="armorLine" class="defense-line"><strong>Armor:</strong> {{ armorLine }}</p>
+    <p v-if="loadLine" class="defense-line">{{ loadLine }}</p>
+    <div v-if="equipment?.weapons.length" class="weapon-lines">
+      <h3>Weapons</h3>
+      <ul class="conditional-list weapon-list">
+        <li v-for="line in equipment.weapons" :key="line.key">
+          {{ line.name }} {{ attackText(line.attacks) }} ({{ line.damage }}, {{ line.critical }})
+          <span v-if="line.notes.length" class="weapon-notes">{{ line.notes.join(' · ') }}</span>
+        </li>
+      </ul>
+    </div>
     <ul v-if="lines.length" class="conditional-list">
       <li v-for="line in lines" :key="line">{{ line }}</li>
     </ul>

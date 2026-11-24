@@ -11,7 +11,7 @@ export const sectionLabels: Record<CharacterStep, string> = {
   feats: 'Feats and other choices',
 };
 
-export type CharacterView = { mode: 'dashboard' | 'level-up' } | { mode: 'create' | 'edit'; section: CharacterStep };
+export type CharacterView = { mode: 'dashboard' | 'level-up' | 'equipment' } | { mode: 'create' | 'edit'; section: CharacterStep };
 
 export type CharacterRoute =
   | { kind: 'roster' | 'unknown' }
@@ -30,9 +30,9 @@ export function characterRoute(url: URL): CharacterRoute {
     const view = sectionView(url.hash.slice(1));
     return view ? { kind: 'legacy', view } : { kind: 'roster' };
   }
-  const standalone = /^\/(dashboard|level-up)\/?$/.exec(url.pathname);
+  const standalone = /^\/(dashboard|level-up|equipment)\/?$/.exec(url.pathname);
   const mode = standalone?.[1];
-  const view: CharacterView | undefined = mode === 'dashboard' || mode === 'level-up' ? { mode } : sectionView(url.pathname);
+  const view: CharacterView | undefined = mode === 'dashboard' || mode === 'level-up' || mode === 'equipment' ? { mode } : sectionView(url.pathname);
   if (!view) return { kind: 'unknown' };
   const [id, ...duplicates] = url.searchParams.getAll('character');
   if (!id?.trim() || duplicates.length) return { kind: 'choose', view };

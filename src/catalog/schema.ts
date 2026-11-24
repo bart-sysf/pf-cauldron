@@ -9,7 +9,7 @@ const entity = { id, name: z.string().trim().min(1) };
 const descriptions = { features: z.array(z.string().min(1)), situational: z.array(z.string().min(1)).optional() };
 const bonusType = z.enum([
   'untyped', 'dodge', 'morale', 'enhancement', 'deflection', 'natural', 'racial', 'insight', 'luck', 'sacred',
-  'profane', 'competence', 'resistance', 'inherent', 'circumstance', 'size',
+  'profane', 'competence', 'resistance', 'inherent', 'circumstance', 'size', 'armor', 'shield',
 ]);
 const scaleNumber = z.number().int().min(-1000).max(1000);
 const scale = z.strictObject({
@@ -28,6 +28,10 @@ const scale = z.strictObject({
 });
 const amount = z.union([scaleNumber, scale]);
 const effectLevel = z.number().int().min(1).max(20);
+const weaponGroup = z.enum([
+  'axes', 'heavy-blades', 'light-blades', 'bows', 'close', 'crossbows', 'double', 'flails', 'hammers', 'monk', 'natural',
+  'pole-arms', 'spears', 'thrown',
+]);
 const qualifiers = {
   bonusType: bonusType.optional(), vs: z.string().trim().min(1).optional(), when: id.optional(),
   minLevel: effectLevel.optional(), maxLevel: effectLevel.optional(),
@@ -57,6 +61,8 @@ const statModifier = z.strictObject({
   kind: z.literal('stat-modifier'),
   stat: z.enum(['hp', 'initiative', 'ac', 'fort', 'ref', 'will', 'saves', 'attack', 'melee', 'ranged', 'damage', 'cmb', 'cmd', 'speed']),
   value: amount,
+  weapon: id.optional(),
+  weaponGroup: weaponGroup.optional(),
   ...qualifiers,
 });
 const abilityBonus = z.strictObject({
@@ -80,7 +86,8 @@ const defense = z.strictObject({
 const ruleFeature = z.strictObject({ kind: z.literal('rule-feature'), id });
 const languageEffect = z.strictObject({ kind: z.literal('language'), id });
 const cmbClassLevel = z.strictObject({ kind: z.literal('cmb-class-level'), classId: id });
-const flag = z.strictObject({ kind: z.literal('flag'), flag: z.literal('uncanny-dodge') });
+const flag = z.strictObject({ kind: z.literal('flag'), flag: z.enum(['uncanny-dodge', 'weapon-finesse', 'steady-speed']) });
+const weaponCritical = z.strictObject({ kind: z.literal('weapon-critical'), weapon: id });
 const minimumAbility = z.strictObject({
   kind: z.literal('minimum-ability'),
   ability,
@@ -199,7 +206,7 @@ const feat = z.strictObject({
   note: z.string().trim().min(1).optional(),
   category,
   prerequisites: z.array(prerequisite),
-  effects: z.array(z.discriminatedUnion('kind', [statModifier, skillModifier, skillFocus, proficiency])),
+  effects: z.array(z.discriminatedUnion('kind', [statModifier, skillModifier, skillFocus, proficiency, weaponCritical, flag])),
   parameter: z.strictObject({ kind: z.enum(['skill', 'weapon', 'school']), baseId: id, target: id }).optional(),
 });
 const featureValue = z.strictObject({
@@ -238,9 +245,66 @@ const feature = z.strictObject({
   state: z.strictObject({ id, name: z.string().trim().min(1) }).optional(),
   effects: z.array(z.discriminatedUnion('kind', [
     skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
-    skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag,
+    skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, weaponCritical,
   ])),
 });
+const itemBase = {
+  ...entity,
+  price: z.number().int().min(0).max(100_000_000),
+  weight: z.number().min(0).max(10_000),
+  smallWeight: z.enum(['half', 'quarter']).optional(),
+  bundle: z.number().int().min(1).max(1000).optional(),
+  note: z.string().trim().min(1).optional(),
+  effects: z.array(z.discriminatedUnion('kind', [statModifier, skillModifier])).optional(),
+};
+const diceText = z.string().regex(/^\d+(?:d\d+)?$/);
+const dicePair = z.strictObject({ small: diceText, medium: diceText });
+const multiplier = z.union([z.literal(2), z.literal(3), z.literal(4)]);
+const weapon = z.strictObject({
+  ...itemBase,
+  type: z.literal('weapon'),
+  proficiency: z.enum(['simple', 'martial', 'exotic']),
+  category: z.enum(['unarmed', 'light', 'one-handed', 'two-handed', 'ranged']),
+  damage: dicePair.nullable(),
+  secondDamage: dicePair.optional(),
+  critical: z.strictObject({
+    threat: z.union([z.literal(18), z.literal(19), z.literal(20)]), multiplier, secondMultiplier: multiplier.optional(),
+  }).nullable(),
+  range: z.number().int().min(5).max(1000).optional(),
+  damageType: z.string().trim().min(1),
+  special: z.array(z.string().trim().min(1)),
+  hands: z.union([z.literal(1), z.literal(2)]),
+  strength: z.enum(['full', 'penalty', 'composite', 'none']),
+  ammo: id.optional(),
+  groups: z.array(weaponGroup),
+  finesse: z.boolean().optional(),
+});
+const ammunition = z.strictObject({ ...itemBase, type: z.literal('ammunition'), bundle: z.number().int().min(1).max(1000) });
+const armor = z.strictObject({
+  ...itemBase,
+  type: z.literal('armor'),
+  category: z.enum(['light', 'medium', 'heavy']),
+  bonus: z.number().int().min(0).max(20),
+  maxDex: z.number().int().min(0).max(20),
+  checkPenalty: z.number().int().min(-20).max(0),
+  spellFailure: z.number().int().min(0).max(100),
+  proficiency: z.enum(['light-armor', 'medium-armor', 'heavy-armor']),
+  material: z.enum(['steel', 'wood', 'leather', 'cloth']),
+});
+const shield = z.strictObject({
+  ...itemBase,
+  type: z.literal('shield'),
+  bonus: z.number().int().min(0).max(20),
+  maxDex: z.number().int().min(0).max(20).optional(),
+  checkPenalty: z.number().int().min(-20).max(0),
+  spellFailure: z.number().int().min(0).max(100),
+  proficiency: z.enum(['shields', 'tower-shields']),
+  attackPenalty: z.number().int().min(-20).max(0).optional(),
+  handsFree: z.boolean().optional(),
+  material: z.enum(['steel', 'wood']),
+});
+const gear = z.strictObject({ ...itemBase, type: z.literal('gear'), section: z.enum(['adventuring', 'substance', 'tool', 'clothing']) });
+const item = z.discriminatedUnion('type', [weapon, ammunition, armor, shield, gear]);
 const spell = z.strictObject({
   ...entity,
   school: z.string().trim().min(1),
@@ -282,5 +346,6 @@ export const documentSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('deities'), entries: z.array(deity) }),
   z.strictObject({ kind: z.literal('languages'), entries: z.array(language) }),
   z.strictObject({ kind: z.literal('spells'), entries: z.array(spell) }),
+  z.strictObject({ kind: z.literal('items'), entries: z.array(item) }),
   z.strictObject({ kind: z.literal('spell-grants'), domains: spellGrantMap, bloodlines: spellGrantMap }),
 ]);

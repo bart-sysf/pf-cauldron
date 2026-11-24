@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import { coreCatalog } from '../src/catalog/core';
+import { loadCatalog } from '../src/catalog/load';
+
+describe('equipment catalog', () => {
+  const count = (predicate: (item: typeof coreCatalog.items[number]) => boolean) => coreCatalog.items.filter(predicate).length;
+  it('has the Core goods', () => {
+    expect(count(({ type }) => type === 'weapon')).toBe(71);
+    expect(count(({ type }) => type === 'ammunition')).toBe(6);
+    expect(count(({ type }) => type === 'armor')).toBe(12);
+    expect(count(({ type }) => type === 'shield')).toBe(6);
+    expect(count((item) => item.type === 'gear' && item.section === 'adventuring')).toBe(68);
+    expect(count((item) => item.type === 'gear' && item.section === 'substance')).toBe(10);
+    expect(count((item) => item.type === 'gear' && item.section === 'tool')).toBe(18);
+    expect(count((item) => item.type === 'gear' && item.section === 'clothing')).toBe(12);
+  });
+
+  it('has a weapon item for every Weapon Focus target', () => {
+    const skipped = new Set(['ray', 'grapple', 'unarmed-strike', 'light-shield', 'heavy-shield', 'light-spiked-shield', 'heavy-spiked-shield', 'spiked-armor']);
+    const weapons = new Set(coreCatalog.items.filter(({ type }) => type === 'weapon').map(({ id }) => id));
+    const targets = coreCatalog.feats.flatMap(({ parameter }) => parameter?.baseId === 'weapon-focus' ? [parameter.target] : []);
+    expect(targets.length).toBeGreaterThan(70);
+    for (const target of targets) if (!skipped.has(target)) expect(weapons.has(target), target).toBe(true);
+  });
+});
+
+describe('item loading', () => {
+  const files = () => import.meta.glob<string>('../src/data/pf1e/*/*.yaml', { query: '?raw', import: 'default', eager: true });
+  it('rejects an unknown ammunition reference', () => {
+    const input = { ...files() };
+    const key = Object.keys(input).find((path) => path.endsWith('items-weapons.yaml'))!;
+    input[key] = input[key].replace('ammo: arrows', 'ammo: longsword');
+    expect(() => loadCatalog(input)).toThrow(/ammo.*unknown reference longsword/);
+  });
+  it('rejects an unknown weapon group', () => {
+    const input = { ...files() };
+    const key = Object.keys(input).find((path) => path.endsWith('items-weapons.yaml'))!;
+    input[key] = input[key].replace('groups: [heavy-blades]', 'groups: [swords]');
+    expect(() => loadCatalog(input)).toThrow(/items-weapons.yaml/);
+  });
+  it('rejects ability bonuses that depend on equipment', () => {
+    const input = { ...files() };
+    const key = Object.keys(input).find((path) => path.endsWith('features-classes.yaml'))!;
+    input[key] = input[key].replace('{ kind: ability-bonus, ability: str, value: 4, bonusType: morale, when: rage }',
+      '{ kind: ability-bonus, ability: str, value: 4, bonusType: morale, when: equipment-unarmored }');
+    expect(() => loadCatalog(input)).toThrow(/ability bonuses cannot depend on equipment states/);
+  });
+});

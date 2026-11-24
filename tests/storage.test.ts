@@ -496,4 +496,44 @@ describe('versioned character roster', () => {
       expect(await make().load('toggle')).toMatchObject({ status: 'restored', record: { choices: { activeStates: ['rage'] } } });
     });
   });
+
+  describe('inventory', () => {
+    const inventory = () => ({
+      coins: 8390,
+      entries: [{ key: 'a', itemId: 'longsword', quantity: 1, location: 'equipped', grip: 'main', size: 'medium' },
+        { key: 'b', itemId: 'composite-longbow', quantity: 1, location: 'carried', size: 'medium', strengthRating: 2 }],
+      log: [{ id: 't1', at: '2026-01-01T00:00:00Z', kind: 'start', label: 'Starting gold: 175 gp', cp: 17500 }],
+    });
+
+    it('loads records without an inventory', async () => {
+      const { make } = setup();
+      expect(await make().create('plain', draft())).toMatchObject({ ok: true });
+      const loaded = await make().load('plain');
+      expect(loaded.status === 'restored' && loaded.record.choices.inventory).toBeUndefined();
+    });
+
+    it('round-trips a valid inventory', async () => {
+      const { make } = setup();
+      const choices = { ...draft(), inventory: inventory() } as unknown as CharacterChoices;
+      expect(await make().create('rich', choices)).toMatchObject({ ok: true });
+      const loaded = await make().load('rich');
+      expect(loaded.status === 'restored' && loaded.record.choices.inventory).toEqual(inventory());
+    });
+
+    it.each([
+      ['a fractional balance', { ...inventory(), coins: 1.5 }],
+      ['a negative balance', { ...inventory(), coins: -1 }],
+      ['a duplicate key', { ...inventory(), entries: [...inventory().entries, { ...inventory().entries[0] }] }],
+      ['a zero quantity', { ...inventory(), entries: [{ ...inventory().entries[0], quantity: 0 }] }],
+      ['an unknown location', { ...inventory(), entries: [{ ...inventory().entries[0], location: 'worn' }] }],
+      ['a strength rating above 5', { ...inventory(), entries: [{ ...inventory().entries[1], strengthRating: 6 }] }],
+      ['an unknown transaction kind', { ...inventory(), log: [{ ...inventory().log[0], kind: 'steal' }] }],
+    ])('keeps a record with %s for recovery', async (_name, broken) => {
+      const { make, indexedDB } = setup();
+      const record = { schemaVersion: 4, id: 'broken', ...versions, choices: { ...draft(), inventory: broken } };
+      await seed(indexedDB, record);
+      expect((await make().load('broken')).status).toBe('recovery');
+      expect(await readRaw(indexedDB)).toEqual(record);
+    });
+  });
 });

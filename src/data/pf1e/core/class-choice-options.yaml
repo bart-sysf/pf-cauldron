@@ -713,9 +713,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Axes weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Axes weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Axes weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: axes, vs: "with Axes weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: axes, vs: "with Axes weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: axes, vs: "with Axes weapons" }
   - id: fighter-weapon-training-bows
     name: "Bows"
     groupId: class-features
@@ -723,9 +723,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Bows weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Bows weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Bows weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: bows, vs: "with Bows weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: bows, vs: "with Bows weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: bows, vs: "with Bows weapons" }
   - id: fighter-weapon-training-close
     name: "Close"
     groupId: class-features
@@ -733,9 +733,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Close weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Close weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Close weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: close, vs: "with Close weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: close, vs: "with Close weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: close, vs: "with Close weapons" }
   - id: fighter-weapon-training-crossbows
     name: "Crossbows"
     groupId: class-features
@@ -743,9 +743,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Crossbows weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Crossbows weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Crossbows weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: crossbows, vs: "with Crossbows weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: crossbows, vs: "with Crossbows weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: crossbows, vs: "with Crossbows weapons" }
   - id: fighter-weapon-training-double
     name: "Double"
     groupId: class-features
@@ -753,9 +753,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Double weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Double weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Double weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: double, vs: "with Double weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: double, vs: "with Double weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: double, vs: "with Double weapons" }
   - id: fighter-weapon-training-flails
     name: "Flails"
     groupId: class-features
@@ -763,9 +763,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Flails weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Flails weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Flails weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: flails, vs: "with Flails weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: flails, vs: "with Flails weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: flails, vs: "with Flails weapons" }
   - id: fighter-weapon-training-hammers
     name: "Hammers"
     groupId: class-features
@@ -773,9 +773,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Hammers weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Hammers weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Hammers weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: hammers, vs: "with Hammers weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: hammers, vs: "with Hammers weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: hammers, vs: "with Hammers weapons" }
   - id: fighter-weapon-training-heavy-blades
     name: "Heavy Blades"
     groupId: class-features
@@ -783,9 +783,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Heavy Blades weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Heavy Blades weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Heavy Blades weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: heavy-blades, vs: "with Heavy Blades weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: heavy-blades, vs: "with Heavy Blades weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: heavy-blades, vs: "with Heavy Blades weapons" }
   - id: fighter-weapon-training-light-blades
     name: "Light Blades"
     groupId: class-features
@@ -793,9 +793,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Light Blades weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Light Blades weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Light Blades weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: light-blades, vs: "with Light Blades weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: light-blades, vs: "with Light Blades weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: light-blades, vs: "with Light Blades weapons" }
   - id: fighter-weapon-training-monk
     name: "Monk"
     groupId: class-features
@@ -803,9 +803,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Monk weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Monk weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Monk weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: monk, vs: "with Monk weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: monk, vs: "with Monk weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: monk, vs: "with Monk weapons" }
   - id: fighter-weapon-training-natural
     name: "Natural"
     groupId: class-features
@@ -813,9 +813,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Natural weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Natural weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Natural weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: natural, vs: "with Natural weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: natural, vs: "with Natural weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: natural, vs: "with Natural weapons" }
   - id: fighter-weapon-training-pole-arms
     name: "Pole Arms"
     groupId: class-features
@@ -823,9 +823,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Pole Arms weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Pole Arms weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Pole Arms weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: pole-arms, vs: "with Pole Arms weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: pole-arms, vs: "with Pole Arms weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: pole-arms, vs: "with Pole Arms weapons" }
   - id: fighter-weapon-training-spears
     name: "Spears"
     groupId: class-features
@@ -833,9 +833,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Spears weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Spears weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Spears weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: spears, vs: "with Spears weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: spears, vs: "with Spears weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: spears, vs: "with Spears weapons" }
   - id: fighter-weapon-training-thrown
     name: "Thrown"
     groupId: class-features
@@ -843,9 +843,9 @@ entries:
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Thrown weapons" }
-      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Thrown weapons" }
-      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Thrown weapons" }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: thrown, vs: "with Thrown weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: thrown, vs: "with Thrown weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: thrown, vs: "with Thrown weapons" }
   - id: monk-bonus-feat-catch-off-guard
     name: "Catch Off-Guard"
     groupId: class-features

@@ -1,0 +1,209 @@
+kind: items
+entries:
+  - id: padded
+    name: "Padded"
+    type: armor
+    price: 500
+    weight: 10
+    category: light
+    bonus: 1
+    maxDex: 8
+    checkPenalty: 0
+    spellFailure: 5
+    proficiency: light-armor
+    material: cloth
+  - id: leather
+    name: "Leather"
+    type: armor
+    price: 1000
+    weight: 15
+    category: light
+    bonus: 2
+    maxDex: 6
+    checkPenalty: 0
+    spellFailure: 10
+    proficiency: light-armor
+    material: leather
+  - id: studded-leather
+    name: "Studded leather"
+    type: armor
+    price: 2500
+    weight: 20
+    category: light
+    bonus: 3
+    maxDex: 5
+    checkPenalty: -1
+    spellFailure: 15
+    proficiency: light-armor
+    material: leather
+  - id: chain-shirt
+    name: "Chain shirt"
+    type: armor
+    price: 10000
+    weight: 25
+    category: light
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -2
+    spellFailure: 20
+    proficiency: light-armor
+    material: steel
+  - id: hide
+    name: "Hide"
+    type: armor
+    price: 1500
+    weight: 25
+    category: medium
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -3
+    spellFailure: 20
+    proficiency: medium-armor
+    material: leather
+  - id: scale-mail
+    name: "Scale mail"
+    type: armor
+    price: 5000
+    weight: 30
+    category: medium
+    bonus: 5
+    maxDex: 3
+    checkPenalty: -4
+    spellFailure: 25
+    proficiency: medium-armor
+    material: steel
+  - id: chainmail
+    name: "Chainmail"
+    type: armor
+    price: 15000
+    weight: 40
+    category: medium
+    bonus: 6
+    maxDex: 2
+    checkPenalty: -5
+    spellFailure: 30
+    proficiency: medium-armor
+    material: steel
+  - id: breastplate
+    name: "Breastplate"
+    type: armor
+    price: 20000
+    weight: 30
+    category: medium
+    bonus: 6
+    maxDex: 3
+    checkPenalty: -4
+    spellFailure: 25
+    proficiency: medium-armor
+    material: steel
+  - id: splint-mail
+    name: "Splint mail"
+    type: armor
+    price: 20000
+    weight: 45
+    category: heavy
+    bonus: 7
+    maxDex: 0
+    checkPenalty: -7
+    spellFailure: 40
+    proficiency: heavy-armor
+    material: steel
+  - id: banded-mail
+    name: "Banded mail"
+    type: armor
+    price: 25000
+    weight: 35
+    category: heavy
+    bonus: 7
+    maxDex: 1
+    checkPenalty: -6
+    spellFailure: 35
+    proficiency: heavy-armor
+    material: steel
+  - id: half-plate
+    name: "Half-plate"
+    type: armor
+    price: 60000
+    weight: 50
+    category: heavy
+    bonus: 8
+    maxDex: 0
+    checkPenalty: -7
+    spellFailure: 40
+    proficiency: heavy-armor
+    material: steel
+  - id: full-plate
+    name: "Full plate"
+    type: armor
+    price: 150000
+    weight: 50
+    category: heavy
+    bonus: 9
+    maxDex: 1
+    checkPenalty: -6
+    spellFailure: 35
+    proficiency: heavy-armor
+    material: steel
+  - id: buckler
+    name: "Buckler"
+    type: shield
+    price: 500
+    weight: 5
+    bonus: 1
+    checkPenalty: -1
+    spellFailure: 5
+    proficiency: shields
+    material: steel
+    handsFree: true
+  - id: light-wooden-shield
+    name: "Light wooden shield"
+    type: shield
+    price: 300
+    weight: 5
+    bonus: 1
+    checkPenalty: -1
+    spellFailure: 5
+    proficiency: shields
+    material: wood
+  - id: light-steel-shield
+    name: "Light steel shield"
+    type: shield
+    price: 900
+    weight: 6
+    bonus: 1
+    checkPenalty: -1
+    spellFailure: 5
+    proficiency: shields
+    material: steel
+  - id: heavy-wooden-shield
+    name: "Heavy wooden shield"
+    type: shield
+    price: 700
+    weight: 10
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    material: wood
+  - id: heavy-steel-shield
+    name: "Heavy steel shield"
+    type: shield
+    price: 2000
+    weight: 15
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    material: steel
+  - id: tower-shield
+    name: "Tower shield"
+    type: shield
+    price: 3000
+    weight: 45
+    bonus: 4
+    maxDex: 2
+    checkPenalty: -10
+    spellFailure: 50
+    proficiency: tower-shields
+    material: wood
+    attackPenalty: -2

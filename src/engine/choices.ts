@@ -89,14 +89,15 @@ const stats: Record<StatTarget, string> = {
   ranged: 'ranged attack rolls', damage: 'damage', cmb: 'CMB', cmd: 'CMD', speed: 'speed',
 };
 
-const quietEffects = new Set<ChoiceEffect['kind']>(['rule-feature', 'skill-substitute', 'class-skill', 'defense', 'language']);
+const quietEffects = new Set<ChoiceEffect['kind']>(['rule-feature', 'skill-substitute', 'class-skill', 'defense', 'language', 'weapon-critical', 'flag']);
 
 function amountText(value: number | object) {
   return typeof value === 'number' ? `${value >= 0 ? '+' : ''}${value}` : 'A scaling bonus to';
 }
 
 export function effectDescription(effect: ChoiceEffect, skillName?: string) {
-  const vs = 'vs' in effect && effect.vs ? ` ${effect.vs}` : '';
+  const bound = 'weapon' in effect && effect.weapon ? ` with ${effect.weapon.replaceAll('-', ' ')}` : '';
+  const vs = 'vs' in effect && effect.vs ? ` ${effect.vs}` : bound;
   switch (effect.kind) {
     case 'proficiency': return `Proficiency with ${effect.id.replaceAll('-', ' ')}`;
     case 'grant-feat': return `Grants the ${skillName ?? effect.id} feat`;
@@ -112,6 +113,9 @@ export function effectDescription(effect: ChoiceEffect, skillName?: string) {
     case 'defense': return effect.label;
     case 'rule-feature': return `Counts as ${effect.id.replaceAll('-', ' ')}`;
     case 'language': return `Speak ${effect.id}`;
+    case 'weapon-critical': return `Doubles the threat range of ${effect.weapon.replaceAll('-', ' ')}`;
+    case 'flag': return effect.flag === 'weapon-finesse' ? 'Use Dexterity for attacks with light weapons'
+      : effect.flag === 'steady-speed' ? 'Armor and load do not slow you' : 'Keeps Dexterity bonus when flat-footed';
   }
 }
 

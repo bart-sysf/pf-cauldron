@@ -516,6 +516,8 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     const cls = catalog.classes.find(({ id }) => id === entry.classId);
     return cls && Number.isInteger(entry.hitDieResult) && entry.hitDieResult >= 1 && entry.hitDieResult <= cls.hitDie ? [entry.hitDieResult] : [];
   })] : [];
+  const iterativeAttacks = startingEntry ? [basis.bab] : [];
+  for (let attack = basis.bab - 5; attack > 0; attack -= 5) iterativeAttacks.push(attack);
   const sheet = evaluateSheet({
     catalog, race: catalog.races.find(({ id }) => id === choices.raceId), classLevels: state.classes, totalLevel,
     selected: state.selected, feats: context.feats ?? new Set(), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
@@ -527,6 +529,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
       const entry = catalog.classes.find(({ id }) => id === classId);
       return entry ? baseProgression(entry, state.classes.get(classId) ?? 0).bab : 0;
     },
+    equipment: { inventory: choices.inventory, proficiencies: context.proficiencies ?? new Set(), iterativeAttacks },
   });
   const { stats, skills } = sheet;
   const selectedFeatures = [...state.selected].flatMap((id) => {
@@ -543,15 +546,14 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     return skill ? [{ id, name: skill.name, note: 'Skill Mastery', source: catalog.sourceByKind.skills[skill.id] }] : [];
   });
   const feats = catalog.feats.filter(({ id }) => context.feats?.has(id));
-  const iterativeAttacks = startingEntry ? [basis.bab] : [];
-  for (let attack = basis.bab - 5; attack > 0; attack -= 5) iterativeAttacks.push(attack);
   const classSkillBudget = futureRankBudget(catalog, choices, state, choices.advancement);
   const automaticLanguages = sheet.active.flatMap(({ feature }) =>
     feature.effects.flatMap((effect) => effect.kind === 'language' ? [effect.id] : []));
   return {
     totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures,
     conditionals: sheet.conditionals, defenses: sheet.defenses, features: sheet.features, states: sheet.states,
-    currentAbilities: sheet.scores, automaticLanguages,
+    currentAbilities: sheet.scores, automaticLanguages, equipment: sheet.equipment,
+    proficiencies: context.proficiencies ?? new Set<string>(),
     skillBudget: classSkillBudget, spentRanks: Object.values(state.ranks).reduce((sum, rank) => sum + rank, 0),
   };
 }
