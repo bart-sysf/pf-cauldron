@@ -512,6 +512,17 @@ describe('versioned character roster', () => {
       expect(loaded.status === 'restored' && loaded.record.choices.inventory).toBeUndefined();
     });
 
+    it('round-trips an inventory with customized entries', async () => {
+      const custom = inventory();
+      custom.entries[0] = { ...custom.entries[0], masterwork: true, material: 'cold-iron', enhancement: 2, abilities: ['bane'],
+        choices: { bane: 'undead' }, second: { enhancement: 1, abilities: ['flaming'] }, spikes: true } as typeof custom.entries[0];
+      custom.log = [...custom.log, { ...custom.log[0], id: 'u1', kind: 'upgrade' }] as typeof custom.log;
+      const choices = { ...draft(), inventory: custom } as unknown as CharacterChoices;
+      const { make } = setup();
+      expect(await make().create('custom', choices)).toMatchObject({ ok: true });
+      const loaded = await make().load('custom');
+      expect(loaded.status === 'restored' && loaded.record.choices.inventory).toEqual(custom);
+    });
     it('round-trips a valid inventory', async () => {
       const { make } = setup();
       const choices = { ...draft(), inventory: inventory() } as unknown as CharacterChoices;
@@ -528,6 +539,10 @@ describe('versioned character roster', () => {
       ['an unknown location', { ...inventory(), entries: [{ ...inventory().entries[0], location: 'worn' }] }],
       ['a strength rating above 5', { ...inventory(), entries: [{ ...inventory().entries[1], strengthRating: 6 }] }],
       ['an unknown transaction kind', { ...inventory(), log: [{ ...inventory().log[0], kind: 'steal' }] }],
+      ['an enhancement above 5', { ...inventory(), entries: [{ ...inventory().entries[0], enhancement: 6 }] }],
+      ['an unknown material', { ...inventory(), entries: [{ ...inventory().entries[0], material: 'unobtanium' }] }],
+      ['abilities that are not a list', { ...inventory(), entries: [{ ...inventory().entries[0], abilities: 'flaming' }] }],
+      ['a second end with a bad enhancement', { ...inventory(), entries: [{ ...inventory().entries[0], second: { enhancement: 0.5 } }] }],
     ])('keeps a record with %s for recovery', async (_name, broken) => {
       const { make, indexedDB } = setup();
       const record = { schemaVersion: 4, id: 'broken', ...versions, choices: { ...draft(), inventory: broken } };
