@@ -88,6 +88,14 @@ describe('favored enemy (Requirement 6)', () => {
   });
 });
 
+describe('favored terrain', () => {
+  it('names the terrain in lowercase on the conditional line', () => {
+    const ranger = sheet('ranger', 3, { 3: { 'ranger-favored-terrain:ranger:3': ['ranger-favored-terrain-cold'] } });
+    expect(conditional(ranger, 'initiative', 'in cold terrain')?.value).toBe(2);
+    expect(conditional(ranger, 'skill:stealth', 'in cold terrain')?.value).toBe(2);
+  });
+});
+
 describe('rage powers (Requirements 7 and 8)', () => {
   const rage = { activeStates: ['rage'] };
   const climber = { 6: { 'barbarian-rage-power:barbarian:6': ['barbarian-rage-power-raging-climber'] } };

@@ -2101,11 +2101,11 @@ entries:
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Cold" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Cold" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Cold" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Cold" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Cold" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in cold terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in cold terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in cold terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in cold terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in cold terrain" }
   - id: ranger-favored-terrain-desert
     name: "Desert"
     groupId: class-features
@@ -2113,11 +2113,11 @@ entries:
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Desert" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Desert" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Desert" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Desert" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Desert" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in desert terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in desert terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in desert terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in desert terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in desert terrain" }
   - id: ranger-favored-terrain-forest
     name: "Forest"
     groupId: class-features
@@ -2125,11 +2125,11 @@ entries:
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Forest" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Forest" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Forest" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Forest" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Forest" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in forest terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in forest terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in forest terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in forest terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in forest terrain" }
   - id: ranger-favored-terrain-increase-cold
     name: "Cold"
     groupId: class-features
@@ -2137,11 +2137,11 @@ entries:
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-cold }]
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Cold" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Cold" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Cold" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Cold" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Cold" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in cold terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in cold terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in cold terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in cold terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in cold terrain" }
   - id: ranger-favored-terrain-increase-desert
     name: "Desert"
     groupId: class-features
@@ -2149,11 +2149,11 @@ entries:
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-desert }]
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Desert" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Desert" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Desert" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Desert" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Desert" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in desert terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in desert terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in desert terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in desert terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in desert terrain" }
   - id: ranger-favored-terrain-increase-forest
     name: "Forest"
     groupId: class-features
@@ -2161,11 +2161,11 @@ entries:
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-forest }]
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Forest" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Forest" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Forest" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Forest" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Forest" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in forest terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in forest terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in forest terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in forest terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in forest terrain" }
   - id: ranger-favored-terrain-increase-jungle
     name: "Jungle"
     groupId: class-features
@@ -2173,11 +2173,11 @@ entries:
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-jungle }]
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Jungle" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Jungle" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Jungle" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Jungle" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Jungle" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in jungle terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in jungle terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in jungle terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in jungle terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in jungle terrain" }
   - id: ranger-favored-terrain-increase-mountain
     name: "Mountain"
     groupId: class-features
@@ -2185,11 +2185,11 @@ entries:
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-mountain }]
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Mountain" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Mountain" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Mountain" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Mountain" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Mountain" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in mountain terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in mountain terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in mountain terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in mountain terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in mountain terrain" }
   - id: ranger-favored-terrain-increase-plains
     name: "Plains"
     groupId: class-features
@@ -2197,11 +2197,11 @@ entries:
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-plains }]
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Plains" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Plains" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Plains" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Plains" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Plains" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in plains terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in plains terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in plains terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in plains terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in plains terrain" }
   - id: ranger-favored-terrain-increase-planes-abaddon
     name: "Planes (Abaddon)"
     groupId: class-features
@@ -2425,11 +2425,11 @@ entries:
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-swamp }]
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Swamp" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Swamp" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Swamp" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Swamp" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Swamp" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in swamp terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in swamp terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in swamp terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in swamp terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in swamp terrain" }
   - id: ranger-favored-terrain-increase-underground
     name: "Underground"
     groupId: class-features
@@ -2437,11 +2437,11 @@ entries:
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-underground }]
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Underground" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Underground" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Underground" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Underground" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Underground" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in underground terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in underground terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in underground terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in underground terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in underground terrain" }
   - id: ranger-favored-terrain-increase-urban
     name: "Urban"
     groupId: class-features
@@ -2449,11 +2449,11 @@ entries:
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-urban }]
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Urban" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Urban" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Urban" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Urban" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Urban" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in urban terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in urban terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in urban terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in urban terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in urban terrain" }
   - id: ranger-favored-terrain-increase-water
     name: "Water"
     groupId: class-features
@@ -2461,11 +2461,11 @@ entries:
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-water }]
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Water" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Water" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Water" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Water" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Water" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in water terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in water terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in water terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in water terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in water terrain" }
   - id: ranger-favored-terrain-jungle
     name: "Jungle"
     groupId: class-features
@@ -2473,11 +2473,11 @@ entries:
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Jungle" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Jungle" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Jungle" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Jungle" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Jungle" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in jungle terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in jungle terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in jungle terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in jungle terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in jungle terrain" }
   - id: ranger-favored-terrain-mountain
     name: "Mountain"
     groupId: class-features
@@ -2485,11 +2485,11 @@ entries:
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Mountain" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Mountain" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Mountain" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Mountain" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Mountain" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in mountain terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in mountain terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in mountain terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in mountain terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in mountain terrain" }
   - id: ranger-favored-terrain-plains
     name: "Plains"
     groupId: class-features
@@ -2497,11 +2497,11 @@ entries:
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Plains" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Plains" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Plains" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Plains" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Plains" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in plains terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in plains terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in plains terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in plains terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in plains terrain" }
   - id: ranger-favored-terrain-planes-abaddon
     name: "Planes (Abaddon)"
     groupId: class-features
@@ -2725,11 +2725,11 @@ entries:
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Swamp" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Swamp" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Swamp" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Swamp" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Swamp" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in swamp terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in swamp terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in swamp terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in swamp terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in swamp terrain" }
   - id: ranger-favored-terrain-underground
     name: "Underground"
     groupId: class-features
@@ -2737,11 +2737,11 @@ entries:
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Underground" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Underground" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Underground" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Underground" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Underground" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in underground terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in underground terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in underground terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in underground terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in underground terrain" }
   - id: ranger-favored-terrain-urban
     name: "Urban"
     groupId: class-features
@@ -2749,11 +2749,11 @@ entries:
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Urban" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Urban" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Urban" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Urban" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Urban" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in urban terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in urban terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in urban terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in urban terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in urban terrain" }
   - id: ranger-favored-terrain-water
     name: "Water"
     groupId: class-features
@@ -2761,11 +2761,11 @@ entries:
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
     effects:
-      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Water" }
-      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Water" }
-      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Water" }
-      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Water" }
-      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Water" }
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in water terrain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in water terrain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in water terrain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in water terrain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in water terrain" }
   - id: ranger-style-feat-double-slice
     name: "Double Slice"
     groupId: class-features
