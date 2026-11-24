@@ -20,7 +20,9 @@ entries:
     grantId: barbarian-rage-power
     note: "Ignore the shaken and frightened conditions while raging."
     prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 12 }]
-    effects: []
+    effects:
+      - { kind: defense, defense: immunity, label: shaken, when: rage }
+      - { kind: defense, defense: immunity, label: frightened, when: rage }
   - id: barbarian-rage-power-guarded-stance
     name: "Guarded Stance"
     groupId: class-features
@@ -34,28 +36,33 @@ entries:
     grantId: barbarian-rage-power
     note: "Increase damage reduction by 1 while raging. The selections stack."
     prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 8 }]
-    effects: []
+    effects:
+      - { kind: defense, defense: dr, label: "—", value: 1, stacks: true, when: rage }
   - id: barbarian-rage-power-increased-damage-reduction-2
     name: "Increased Damage Reduction II"
     groupId: class-features
     grantId: barbarian-rage-power
     note: "Increase damage reduction by 1 while raging. The selections stack."
     prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 8 }, { kind: class-feature, id: barbarian-rage-power-increased-damage-reduction }]
-    effects: []
+    effects:
+      - { kind: defense, defense: dr, label: "—", value: 1, stacks: true, when: rage }
   - id: barbarian-rage-power-increased-damage-reduction-3
     name: "Increased Damage Reduction III"
     groupId: class-features
     grantId: barbarian-rage-power
     note: "Increase damage reduction by 1 while raging. The selections stack."
     prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 8 }, { kind: class-feature, id: barbarian-rage-power-increased-damage-reduction-2 }]
-    effects: []
+    effects:
+      - { kind: defense, defense: dr, label: "—", value: 1, stacks: true, when: rage }
   - id: barbarian-rage-power-internal-fortitude
     name: "Internal Fortitude"
     groupId: class-features
     grantId: barbarian-rage-power
     note: "Ignore the sickened and nauseated conditions while raging."
     prerequisites: [{ kind: minimum-class-level, id: barbarian, value: 8 }]
-    effects: []
+    effects:
+      - { kind: defense, defense: immunity, label: sickened, when: rage }
+      - { kind: defense, defense: immunity, label: nauseated, when: rage }
   - id: barbarian-rage-power-intimidating-glare
     name: "Intimidating Glare"
     groupId: class-features
@@ -97,7 +104,8 @@ entries:
     grantId: barbarian-rage-power
     note: "Gain darkvision out to 60 feet while raging. This requires low-light vision from race or a rage power."
     prerequisites: [{ kind: class-feature, id: low-light-vision }]
-    effects: []
+    effects:
+      - { kind: defense, defense: sense, label: Darkvision, value: 60, when: rage }
   - id: barbarian-rage-power-no-escape
     name: "No Escape"
     groupId: class-features
@@ -125,21 +133,24 @@ entries:
     grantId: barbarian-rage-power
     note: "Add your barbarian level as an enhancement bonus to Climb checks while raging."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: climb, value: { level: {} }, bonusType: enhancement, when: rage }
   - id: barbarian-rage-power-raging-leaper
     name: "Raging Leaper"
     groupId: class-features
     grantId: barbarian-rage-power
-    note: "Add your barbarian level to jump checks and count as having a running start while raging."
+    note: "While raging, add your barbarian level to Acrobatics checks made to jump, and you always count as having a running start."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: { level: {} }, bonusType: enhancement, vs: jumping, when: rage }
   - id: barbarian-rage-power-raging-swimmer
     name: "Raging Swimmer"
     groupId: class-features
     grantId: barbarian-rage-power
     note: "Add your barbarian level as an enhancement bonus to Swim checks while raging."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: swim, value: { level: {} }, bonusType: enhancement, when: rage }
   - id: barbarian-rage-power-renewed-vigor
     name: "Renewed Vigor"
     groupId: class-features
@@ -167,7 +178,8 @@ entries:
     grantId: barbarian-rage-power
     note: "Gain scent while raging."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: sense, label: Scent, when: rage }
   - id: barbarian-rage-power-strength-surge
     name: "Strength Surge"
     groupId: class-features
@@ -181,7 +193,8 @@ entries:
     grantId: barbarian-rage-power
     note: "Gain scaling morale bonuses on saves against magic while raging, and attempt saves even against allied spells."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { base: 2, level: { divisor: 4 } }, bonusType: morale, vs: "spells, spell-like and supernatural abilities", when: rage }
   - id: barbarian-rage-power-surprise-accuracy
     name: "Surprise Accuracy"
     groupId: class-features
@@ -195,21 +208,24 @@ entries:
     grantId: barbarian-rage-power
     note: "Gain a stacking 5-foot enhancement bonus to speed while raging."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: speed, value: 5, when: rage }
   - id: barbarian-rage-power-swift-foot-2
     name: "Swift Foot II"
     groupId: class-features
     grantId: barbarian-rage-power
     note: "Gain a stacking 5-foot enhancement bonus to speed while raging."
     prerequisites: [{ kind: class-feature, id: barbarian-rage-power-swift-foot }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: speed, value: 5, when: rage }
   - id: barbarian-rage-power-swift-foot-3
     name: "Swift Foot III"
     groupId: class-features
     grantId: barbarian-rage-power
     note: "Gain a stacking 5-foot enhancement bonus to speed while raging."
     prerequisites: [{ kind: class-feature, id: barbarian-rage-power-swift-foot-2 }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: speed, value: 5, when: rage }
   - id: barbarian-rage-power-terrifying-howl
     name: "Terrifying Howl"
     groupId: class-features
@@ -696,98 +712,140 @@ entries:
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Axes weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Axes weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Axes weapons" }
   - id: fighter-weapon-training-bows
     name: "Bows"
     groupId: class-features
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Bows weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Bows weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Bows weapons" }
   - id: fighter-weapon-training-close
     name: "Close"
     groupId: class-features
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Close weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Close weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Close weapons" }
   - id: fighter-weapon-training-crossbows
     name: "Crossbows"
     groupId: class-features
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Crossbows weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Crossbows weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Crossbows weapons" }
   - id: fighter-weapon-training-double
     name: "Double"
     groupId: class-features
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Double weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Double weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Double weapons" }
   - id: fighter-weapon-training-flails
     name: "Flails"
     groupId: class-features
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Flails weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Flails weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Flails weapons" }
   - id: fighter-weapon-training-hammers
     name: "Hammers"
     groupId: class-features
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Hammers weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Hammers weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Hammers weapons" }
   - id: fighter-weapon-training-heavy-blades
     name: "Heavy Blades"
     groupId: class-features
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Heavy Blades weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Heavy Blades weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Heavy Blades weapons" }
   - id: fighter-weapon-training-light-blades
     name: "Light Blades"
     groupId: class-features
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Light Blades weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Light Blades weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Light Blades weapons" }
   - id: fighter-weapon-training-monk
     name: "Monk"
     groupId: class-features
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Monk weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Monk weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Monk weapons" }
   - id: fighter-weapon-training-natural
     name: "Natural"
     groupId: class-features
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Natural weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Natural weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Natural weapons" }
   - id: fighter-weapon-training-pole-arms
     name: "Pole Arms"
     groupId: class-features
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Pole Arms weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Pole Arms weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Pole Arms weapons" }
   - id: fighter-weapon-training-spears
     name: "Spears"
     groupId: class-features
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Spears weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Spears weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Spears weapons" }
   - id: fighter-weapon-training-thrown
     name: "Thrown"
     groupId: class-features
     grantId: fighter-weapon-training
     note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Thrown weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Thrown weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, vs: "with Thrown weapons" }
   - id: monk-bonus-feat-catch-off-guard
     name: "Catch Off-Guard"
     groupId: class-features
@@ -1146,840 +1204,1568 @@ entries:
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Aberration }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Aberration }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Aberration }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Aberration }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Aberration }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Aberration }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Aberration }
   - id: ranger-favored-enemy-animal
     name: "Animal"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Animal }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Animal }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Animal }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Animal }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Animal }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Animal }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Animal }
   - id: ranger-favored-enemy-construct
     name: "Construct"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Construct }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Construct }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Construct }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Construct }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Construct }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Construct }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Construct }
   - id: ranger-favored-enemy-dragon
     name: "Dragon"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Dragon }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Dragon }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Dragon }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Dragon }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Dragon }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Dragon }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Dragon }
   - id: ranger-favored-enemy-fey
     name: "Fey"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Fey }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Fey }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Fey }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Fey }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Fey }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Fey }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Fey }
   - id: ranger-favored-enemy-humanoid-aquatic
     name: "Humanoid (aquatic)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (aquatic)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (aquatic)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (aquatic)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (aquatic)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (aquatic)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (aquatic)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (aquatic)" }
   - id: ranger-favored-enemy-humanoid-dwarf
     name: "Humanoid (dwarf)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (dwarf)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (dwarf)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (dwarf)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (dwarf)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (dwarf)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (dwarf)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (dwarf)" }
   - id: ranger-favored-enemy-humanoid-elf
     name: "Humanoid (elf)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (elf)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (elf)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (elf)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (elf)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (elf)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (elf)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (elf)" }
   - id: ranger-favored-enemy-humanoid-giant
     name: "Humanoid (giant)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (giant)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (giant)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (giant)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (giant)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (giant)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (giant)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (giant)" }
   - id: ranger-favored-enemy-humanoid-gnoll
     name: "Humanoid (gnoll)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (gnoll)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (gnoll)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (gnoll)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (gnoll)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (gnoll)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (gnoll)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (gnoll)" }
   - id: ranger-favored-enemy-humanoid-gnome
     name: "Humanoid (gnome)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (gnome)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (gnome)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (gnome)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (gnome)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (gnome)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (gnome)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (gnome)" }
   - id: ranger-favored-enemy-humanoid-goblinoid
     name: "Humanoid (goblinoid)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (goblinoid)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (goblinoid)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (goblinoid)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (goblinoid)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (goblinoid)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (goblinoid)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (goblinoid)" }
   - id: ranger-favored-enemy-humanoid-halfling
     name: "Humanoid (halfling)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (halfling)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (halfling)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (halfling)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (halfling)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (halfling)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (halfling)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (halfling)" }
   - id: ranger-favored-enemy-humanoid-human
     name: "Humanoid (human)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (human)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (human)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (human)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (human)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (human)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (human)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (human)" }
   - id: ranger-favored-enemy-humanoid-orc
     name: "Humanoid (orc)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (orc)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (orc)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (orc)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (orc)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (orc)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (orc)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (orc)" }
   - id: ranger-favored-enemy-humanoid-other-subtype
     name: "Humanoid (other subtype)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (other subtype)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (other subtype)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (other subtype)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (other subtype)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (other subtype)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (other subtype)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (other subtype)" }
   - id: ranger-favored-enemy-humanoid-reptilian
     name: "Humanoid (reptilian)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (reptilian)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (reptilian)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (reptilian)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (reptilian)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (reptilian)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (reptilian)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (reptilian)" }
   - id: ranger-favored-enemy-increase-aberration
     name: "Aberration"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-aberration }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Aberration }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Aberration }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Aberration }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Aberration }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Aberration }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Aberration }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Aberration }
   - id: ranger-favored-enemy-increase-animal
     name: "Animal"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-animal }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Animal }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Animal }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Animal }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Animal }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Animal }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Animal }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Animal }
   - id: ranger-favored-enemy-increase-construct
     name: "Construct"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-construct }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Construct }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Construct }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Construct }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Construct }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Construct }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Construct }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Construct }
   - id: ranger-favored-enemy-increase-dragon
     name: "Dragon"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-dragon }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Dragon }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Dragon }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Dragon }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Dragon }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Dragon }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Dragon }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Dragon }
   - id: ranger-favored-enemy-increase-fey
     name: "Fey"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-fey }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Fey }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Fey }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Fey }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Fey }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Fey }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Fey }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Fey }
   - id: ranger-favored-enemy-increase-humanoid-aquatic
     name: "Humanoid (aquatic)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-aquatic }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (aquatic)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (aquatic)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (aquatic)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (aquatic)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (aquatic)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (aquatic)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (aquatic)" }
   - id: ranger-favored-enemy-increase-humanoid-dwarf
     name: "Humanoid (dwarf)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-dwarf }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (dwarf)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (dwarf)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (dwarf)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (dwarf)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (dwarf)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (dwarf)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (dwarf)" }
   - id: ranger-favored-enemy-increase-humanoid-elf
     name: "Humanoid (elf)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-elf }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (elf)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (elf)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (elf)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (elf)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (elf)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (elf)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (elf)" }
   - id: ranger-favored-enemy-increase-humanoid-giant
     name: "Humanoid (giant)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-giant }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (giant)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (giant)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (giant)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (giant)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (giant)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (giant)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (giant)" }
   - id: ranger-favored-enemy-increase-humanoid-gnoll
     name: "Humanoid (gnoll)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-gnoll }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (gnoll)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (gnoll)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (gnoll)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (gnoll)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (gnoll)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (gnoll)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (gnoll)" }
   - id: ranger-favored-enemy-increase-humanoid-gnome
     name: "Humanoid (gnome)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-gnome }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (gnome)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (gnome)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (gnome)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (gnome)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (gnome)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (gnome)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (gnome)" }
   - id: ranger-favored-enemy-increase-humanoid-goblinoid
     name: "Humanoid (goblinoid)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-goblinoid }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (goblinoid)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (goblinoid)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (goblinoid)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (goblinoid)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (goblinoid)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (goblinoid)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (goblinoid)" }
   - id: ranger-favored-enemy-increase-humanoid-halfling
     name: "Humanoid (halfling)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-halfling }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (halfling)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (halfling)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (halfling)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (halfling)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (halfling)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (halfling)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (halfling)" }
   - id: ranger-favored-enemy-increase-humanoid-human
     name: "Humanoid (human)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-human }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (human)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (human)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (human)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (human)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (human)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (human)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (human)" }
   - id: ranger-favored-enemy-increase-humanoid-orc
     name: "Humanoid (orc)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-orc }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (orc)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (orc)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (orc)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (orc)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (orc)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (orc)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (orc)" }
   - id: ranger-favored-enemy-increase-humanoid-other-subtype
     name: "Humanoid (other subtype)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-other-subtype }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (other subtype)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (other subtype)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (other subtype)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (other subtype)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (other subtype)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (other subtype)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (other subtype)" }
   - id: ranger-favored-enemy-increase-humanoid-reptilian
     name: "Humanoid (reptilian)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-humanoid-reptilian }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Humanoid (reptilian)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Humanoid (reptilian)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Humanoid (reptilian)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Humanoid (reptilian)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Humanoid (reptilian)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Humanoid (reptilian)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Humanoid (reptilian)" }
   - id: ranger-favored-enemy-increase-magical-beast
     name: "Magical Beast"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-magical-beast }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Magical Beast" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Magical Beast" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Magical Beast" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Magical Beast" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Magical Beast" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Magical Beast" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Magical Beast" }
   - id: ranger-favored-enemy-increase-monstrous-humanoid
     name: "Monstrous Humanoid"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-monstrous-humanoid }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Monstrous Humanoid" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Monstrous Humanoid" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Monstrous Humanoid" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Monstrous Humanoid" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Monstrous Humanoid" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Monstrous Humanoid" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Monstrous Humanoid" }
   - id: ranger-favored-enemy-increase-ooze
     name: "Ooze"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-ooze }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Ooze }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Ooze }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Ooze }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Ooze }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Ooze }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Ooze }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Ooze }
   - id: ranger-favored-enemy-increase-outsider-air
     name: "Outsider (air)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-air }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (air)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (air)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (air)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (air)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (air)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (air)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (air)" }
   - id: ranger-favored-enemy-increase-outsider-chaotic
     name: "Outsider (chaotic)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-chaotic }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (chaotic)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (chaotic)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (chaotic)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (chaotic)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (chaotic)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (chaotic)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (chaotic)" }
   - id: ranger-favored-enemy-increase-outsider-earth
     name: "Outsider (earth)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-earth }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (earth)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (earth)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (earth)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (earth)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (earth)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (earth)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (earth)" }
   - id: ranger-favored-enemy-increase-outsider-evil
     name: "Outsider (evil)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-evil }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (evil)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (evil)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (evil)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (evil)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (evil)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (evil)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (evil)" }
   - id: ranger-favored-enemy-increase-outsider-fire
     name: "Outsider (fire)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-fire }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (fire)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (fire)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (fire)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (fire)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (fire)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (fire)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (fire)" }
   - id: ranger-favored-enemy-increase-outsider-good
     name: "Outsider (good)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-good }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (good)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (good)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (good)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (good)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (good)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (good)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (good)" }
   - id: ranger-favored-enemy-increase-outsider-lawful
     name: "Outsider (lawful)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-lawful }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (lawful)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (lawful)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (lawful)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (lawful)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (lawful)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (lawful)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (lawful)" }
   - id: ranger-favored-enemy-increase-outsider-native
     name: "Outsider (native)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-native }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (native)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (native)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (native)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (native)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (native)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (native)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (native)" }
   - id: ranger-favored-enemy-increase-outsider-water
     name: "Outsider (water)"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-outsider-water }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (water)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (water)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (water)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (water)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (water)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (water)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (water)" }
   - id: ranger-favored-enemy-increase-plant
     name: "Plant"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-plant }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Plant }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Plant }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Plant }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Plant }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Plant }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Plant }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Plant }
   - id: ranger-favored-enemy-increase-undead
     name: "Undead"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-undead }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Undead }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Undead }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Undead }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Undead }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Undead }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Undead }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Undead }
   - id: ranger-favored-enemy-increase-vermin
     name: "Vermin"
     groupId: class-features
     grantId: ranger-favored-enemy-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-enemy-vermin }]
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Vermin }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Vermin }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Vermin }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Vermin }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Vermin }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Vermin }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Vermin }
   - id: ranger-favored-enemy-magical-beast
     name: "Magical Beast"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Magical Beast" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Magical Beast" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Magical Beast" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Magical Beast" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Magical Beast" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Magical Beast" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Magical Beast" }
   - id: ranger-favored-enemy-monstrous-humanoid
     name: "Monstrous Humanoid"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Monstrous Humanoid" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Monstrous Humanoid" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Monstrous Humanoid" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Monstrous Humanoid" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Monstrous Humanoid" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Monstrous Humanoid" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Monstrous Humanoid" }
   - id: ranger-favored-enemy-ooze
     name: "Ooze"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Ooze }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Ooze }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Ooze }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Ooze }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Ooze }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Ooze }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Ooze }
   - id: ranger-favored-enemy-outsider-air
     name: "Outsider (air)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (air)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (air)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (air)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (air)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (air)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (air)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (air)" }
   - id: ranger-favored-enemy-outsider-chaotic
     name: "Outsider (chaotic)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (chaotic)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (chaotic)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (chaotic)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (chaotic)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (chaotic)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (chaotic)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (chaotic)" }
   - id: ranger-favored-enemy-outsider-earth
     name: "Outsider (earth)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (earth)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (earth)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (earth)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (earth)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (earth)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (earth)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (earth)" }
   - id: ranger-favored-enemy-outsider-evil
     name: "Outsider (evil)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (evil)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (evil)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (evil)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (evil)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (evil)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (evil)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (evil)" }
   - id: ranger-favored-enemy-outsider-fire
     name: "Outsider (fire)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (fire)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (fire)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (fire)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (fire)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (fire)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (fire)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (fire)" }
   - id: ranger-favored-enemy-outsider-good
     name: "Outsider (good)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (good)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (good)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (good)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (good)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (good)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (good)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (good)" }
   - id: ranger-favored-enemy-outsider-lawful
     name: "Outsider (lawful)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (lawful)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (lawful)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (lawful)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (lawful)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (lawful)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (lawful)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (lawful)" }
   - id: ranger-favored-enemy-outsider-native
     name: "Outsider (native)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (native)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (native)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (native)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (native)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (native)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (native)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (native)" }
   - id: ranger-favored-enemy-outsider-water
     name: "Outsider (water)"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "Outsider (water)" }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: "Outsider (water)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "Outsider (water)" }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: "Outsider (water)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "Outsider (water)" }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "Outsider (water)" }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "Outsider (water)" }
   - id: ranger-favored-enemy-plant
     name: "Plant"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Plant }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Plant }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Plant }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Plant }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Plant }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Plant }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Plant }
   - id: ranger-favored-enemy-undead
     name: "Undead"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Undead }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Undead }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Undead }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Undead }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Undead }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Undead }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Undead }
   - id: ranger-favored-enemy-vermin
     name: "Vermin"
     groupId: class-features
     grantId: ranger-favored-enemy
     note: "Gain +2 on specified skill checks, weapon attack rolls, and damage rolls against this creature type."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: Vermin }
+      - { kind: skill-modifier, skill: knowledge, value: 2, vs: Vermin }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: Vermin }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: Vermin }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: Vermin }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: Vermin }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: Vermin }
   - id: ranger-favored-terrain-cold
     name: "Cold"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Cold" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Cold" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Cold" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Cold" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Cold" }
   - id: ranger-favored-terrain-desert
     name: "Desert"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Desert" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Desert" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Desert" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Desert" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Desert" }
   - id: ranger-favored-terrain-forest
     name: "Forest"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Forest" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Forest" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Forest" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Forest" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Forest" }
   - id: ranger-favored-terrain-increase-cold
     name: "Cold"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-cold }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Cold" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Cold" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Cold" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Cold" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Cold" }
   - id: ranger-favored-terrain-increase-desert
     name: "Desert"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-desert }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Desert" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Desert" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Desert" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Desert" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Desert" }
   - id: ranger-favored-terrain-increase-forest
     name: "Forest"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-forest }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Forest" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Forest" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Forest" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Forest" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Forest" }
   - id: ranger-favored-terrain-increase-jungle
     name: "Jungle"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-jungle }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Jungle" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Jungle" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Jungle" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Jungle" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Jungle" }
   - id: ranger-favored-terrain-increase-mountain
     name: "Mountain"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-mountain }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Mountain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Mountain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Mountain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Mountain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Mountain" }
   - id: ranger-favored-terrain-increase-plains
     name: "Plains"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-plains }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Plains" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Plains" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Plains" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Plains" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Plains" }
   - id: ranger-favored-terrain-increase-planes-abaddon
     name: "Planes (Abaddon)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-abaddon }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Abaddon)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Abaddon)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Abaddon)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Abaddon)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Abaddon)" }
   - id: ranger-favored-terrain-increase-planes-abyss
     name: "Planes (Abyss)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-abyss }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Abyss)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Abyss)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Abyss)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Abyss)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Abyss)" }
   - id: ranger-favored-terrain-increase-planes-air
     name: "Planes (Air)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-air }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Air)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Air)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Air)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Air)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Air)" }
   - id: ranger-favored-terrain-increase-planes-astral
     name: "Planes (Astral)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-astral }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Astral)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Astral)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Astral)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Astral)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Astral)" }
   - id: ranger-favored-terrain-increase-planes-axis
     name: "Planes (Axis)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-axis }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Axis)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Axis)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Axis)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Axis)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Axis)" }
   - id: ranger-favored-terrain-increase-planes-boneyard
     name: "Planes (Boneyard)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-boneyard }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Boneyard)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Boneyard)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Boneyard)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Boneyard)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Boneyard)" }
   - id: ranger-favored-terrain-increase-planes-earth
     name: "Planes (Earth)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-earth }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Earth)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Earth)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Earth)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Earth)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Earth)" }
   - id: ranger-favored-terrain-increase-planes-elysium
     name: "Planes (Elysium)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-elysium }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Elysium)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Elysium)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Elysium)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Elysium)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Elysium)" }
   - id: ranger-favored-terrain-increase-planes-ethereal
     name: "Planes (Ethereal)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-ethereal }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Ethereal)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Ethereal)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Ethereal)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Ethereal)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Ethereal)" }
   - id: ranger-favored-terrain-increase-planes-fire
     name: "Planes (Fire)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-fire }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Fire)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Fire)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Fire)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Fire)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Fire)" }
   - id: ranger-favored-terrain-increase-planes-heaven
     name: "Planes (Heaven)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-heaven }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Heaven)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Heaven)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Heaven)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Heaven)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Heaven)" }
   - id: ranger-favored-terrain-increase-planes-hell
     name: "Planes (Hell)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-hell }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Hell)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Hell)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Hell)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Hell)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Hell)" }
   - id: ranger-favored-terrain-increase-planes-maelstrom
     name: "Planes (Maelstrom)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-maelstrom }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Maelstrom)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Maelstrom)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Maelstrom)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Maelstrom)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Maelstrom)" }
   - id: ranger-favored-terrain-increase-planes-negative-energy
     name: "Planes (Negative Energy)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-negative-energy }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Negative Energy)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Negative Energy)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Negative Energy)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Negative Energy)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Negative Energy)" }
   - id: ranger-favored-terrain-increase-planes-nirvana
     name: "Planes (Nirvana)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-nirvana }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Nirvana)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Nirvana)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Nirvana)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Nirvana)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Nirvana)" }
   - id: ranger-favored-terrain-increase-planes-positive-energy
     name: "Planes (Positive Energy)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-positive-energy }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Positive Energy)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Positive Energy)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Positive Energy)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Positive Energy)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Positive Energy)" }
   - id: ranger-favored-terrain-increase-planes-shadow
     name: "Planes (Shadow)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-shadow }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Shadow)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Shadow)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Shadow)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Shadow)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Shadow)" }
   - id: ranger-favored-terrain-increase-planes-water
     name: "Planes (Water)"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-planes-water }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Water)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Water)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Water)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Water)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Water)" }
   - id: ranger-favored-terrain-increase-swamp
     name: "Swamp"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-swamp }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Swamp" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Swamp" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Swamp" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Swamp" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Swamp" }
   - id: ranger-favored-terrain-increase-underground
     name: "Underground"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-underground }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Underground" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Underground" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Underground" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Underground" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Underground" }
   - id: ranger-favored-terrain-increase-urban
     name: "Urban"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-urban }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Urban" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Urban" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Urban" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Urban" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Urban" }
   - id: ranger-favored-terrain-increase-water
     name: "Water"
     groupId: class-features
     grantId: ranger-favored-terrain-increase
     note: "Raise the selected target’s existing bonus by +2."
     prerequisites: [{ kind: class-feature, id: ranger-favored-terrain-water }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Water" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Water" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Water" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Water" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Water" }
   - id: ranger-favored-terrain-jungle
     name: "Jungle"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Jungle" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Jungle" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Jungle" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Jungle" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Jungle" }
   - id: ranger-favored-terrain-mountain
     name: "Mountain"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Mountain" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Mountain" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Mountain" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Mountain" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Mountain" }
   - id: ranger-favored-terrain-plains
     name: "Plains"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Plains" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Plains" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Plains" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Plains" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Plains" }
   - id: ranger-favored-terrain-planes-abaddon
     name: "Planes (Abaddon)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Abaddon)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Abaddon)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Abaddon)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Abaddon)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Abaddon)" }
   - id: ranger-favored-terrain-planes-abyss
     name: "Planes (Abyss)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Abyss)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Abyss)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Abyss)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Abyss)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Abyss)" }
   - id: ranger-favored-terrain-planes-air
     name: "Planes (Air)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Air)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Air)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Air)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Air)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Air)" }
   - id: ranger-favored-terrain-planes-astral
     name: "Planes (Astral)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Astral)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Astral)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Astral)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Astral)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Astral)" }
   - id: ranger-favored-terrain-planes-axis
     name: "Planes (Axis)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Axis)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Axis)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Axis)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Axis)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Axis)" }
   - id: ranger-favored-terrain-planes-boneyard
     name: "Planes (Boneyard)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Boneyard)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Boneyard)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Boneyard)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Boneyard)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Boneyard)" }
   - id: ranger-favored-terrain-planes-earth
     name: "Planes (Earth)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Earth)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Earth)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Earth)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Earth)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Earth)" }
   - id: ranger-favored-terrain-planes-elysium
     name: "Planes (Elysium)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Elysium)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Elysium)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Elysium)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Elysium)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Elysium)" }
   - id: ranger-favored-terrain-planes-ethereal
     name: "Planes (Ethereal)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Ethereal)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Ethereal)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Ethereal)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Ethereal)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Ethereal)" }
   - id: ranger-favored-terrain-planes-fire
     name: "Planes (Fire)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Fire)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Fire)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Fire)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Fire)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Fire)" }
   - id: ranger-favored-terrain-planes-heaven
     name: "Planes (Heaven)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Heaven)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Heaven)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Heaven)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Heaven)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Heaven)" }
   - id: ranger-favored-terrain-planes-hell
     name: "Planes (Hell)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Hell)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Hell)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Hell)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Hell)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Hell)" }
   - id: ranger-favored-terrain-planes-maelstrom
     name: "Planes (Maelstrom)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Maelstrom)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Maelstrom)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Maelstrom)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Maelstrom)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Maelstrom)" }
   - id: ranger-favored-terrain-planes-negative-energy
     name: "Planes (Negative Energy)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Negative Energy)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Negative Energy)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Negative Energy)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Negative Energy)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Negative Energy)" }
   - id: ranger-favored-terrain-planes-nirvana
     name: "Planes (Nirvana)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Nirvana)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Nirvana)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Nirvana)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Nirvana)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Nirvana)" }
   - id: ranger-favored-terrain-planes-positive-energy
     name: "Planes (Positive Energy)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Positive Energy)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Positive Energy)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Positive Energy)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Positive Energy)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Positive Energy)" }
   - id: ranger-favored-terrain-planes-shadow
     name: "Planes (Shadow)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Shadow)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Shadow)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Shadow)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Shadow)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Shadow)" }
   - id: ranger-favored-terrain-planes-water
     name: "Planes (Water)"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Planes (Water)" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Planes (Water)" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Planes (Water)" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Planes (Water)" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Planes (Water)" }
   - id: ranger-favored-terrain-swamp
     name: "Swamp"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Swamp" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Swamp" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Swamp" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Swamp" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Swamp" }
   - id: ranger-favored-terrain-underground
     name: "Underground"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Underground" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Underground" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Underground" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Underground" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Underground" }
   - id: ranger-favored-terrain-urban
     name: "Urban"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Urban" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Urban" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Urban" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Urban" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Urban" }
   - id: ranger-favored-terrain-water
     name: "Water"
     groupId: class-features
     grantId: ranger-favored-terrain
     note: "Gain +2 on initiative and specified skill checks in this terrain. You may travel without leaving a trail."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, vs: "in Water" }
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, vs: "in Water" }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: "in Water" }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: "in Water" }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: "in Water" }
   - id: ranger-style-feat-double-slice
     name: "Double Slice"
     groupId: class-features

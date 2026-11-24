@@ -848,3 +848,123 @@ entries:
     summary: "You gain Scribe Scroll as a bonus feat."
     effects:
       - { kind: grant-feat, id: scribe-scroll }
+  # Barbarian rage powers with numbers
+  - id: barbarian-rage-power-animal-fury
+    name: "Animal fury"
+    source: { kind: option, optionIds: [barbarian-rage-power-animal-fury], levelOf: [barbarian] }
+    type: Ex
+    summary: "While raging, bite as part of a full attack for extra damage."
+    values:
+      - { label: "Bite damage", bySize: { small: [[1, "1d3 + half Str"]], medium: [[1, "1d4 + half Str"]] } }
+    effects: []
+  - id: barbarian-rage-power-guarded-stance
+    name: "Guarded stance"
+    source: { kind: option, optionIds: [barbarian-rage-power-guarded-stance], levelOf: [barbarian] }
+    type: Ex
+    summary: "As a move action while raging, gain a dodge bonus to AC against melee attacks."
+    values:
+      - { label: "Dodge bonus", amount: { base: 1, level: { divisor: 6 } }, format: bonus }
+      - { label: Duration, amount: { ability: con }, text: rounds }
+    effects: []
+  - id: barbarian-rage-power-powerful-blow
+    name: "Powerful blow"
+    source: { kind: option, optionIds: [barbarian-rage-power-powerful-blow], levelOf: [barbarian] }
+    type: Ex
+    summary: "Once per rage, add bonus damage to a single attack."
+    values:
+      - { label: "Damage bonus", amount: { base: 1, level: { divisor: 4 } }, format: bonus }
+    effects: []
+  - id: barbarian-rage-power-renewed-vigor
+    name: "Renewed vigor"
+    source: { kind: option, optionIds: [barbarian-rage-power-renewed-vigor], levelOf: [barbarian] }
+    minLevel: 4
+    type: Ex
+    summary: "As a standard action while raging, heal hit points."
+    uses: { amount: 1, per: day }
+    values:
+      - { label: Damage, dice: { count: { level: { divisor: 4 } }, sides: 8, bonus: { ability: con } }, text: healing }
+    effects: []
+  - id: barbarian-rage-power-rolling-dodge
+    name: "Rolling dodge"
+    source: { kind: option, optionIds: [barbarian-rage-power-rolling-dodge], levelOf: [barbarian] }
+    type: Ex
+    summary: "As a move action while raging, gain a dodge bonus to AC against ranged attacks."
+    values:
+      - { label: "Dodge bonus", amount: { base: 1, level: { divisor: 6 } }, format: bonus }
+      - { label: Duration, amount: { ability: con }, text: rounds }
+    effects: []
+  - id: barbarian-rage-power-strength-surge
+    name: "Strength surge"
+    source: { kind: option, optionIds: [barbarian-rage-power-strength-surge], levelOf: [barbarian] }
+    type: Ex
+    summary: "Once per rage, add a bonus to a Strength check, a combat maneuver check or your CMD against one maneuver."
+    values:
+      - { label: Bonus, amount: { level: {} }, format: bonus }
+    effects: []
+  - id: barbarian-rage-power-surprise-accuracy
+    name: "Surprise accuracy"
+    source: { kind: option, optionIds: [barbarian-rage-power-surprise-accuracy], levelOf: [barbarian] }
+    type: Ex
+    summary: "Once per rage, add a morale bonus to one attack roll."
+    values:
+      - { label: "Attack bonus", amount: { base: 1, level: { divisor: 4 } }, format: bonus, text: morale }
+    effects: []
+  - id: barbarian-rage-power-terrifying-howl
+    name: "Terrifying howl"
+    source: { kind: option, optionIds: [barbarian-rage-power-terrifying-howl], levelOf: [barbarian] }
+    minLevel: 8
+    type: Ex
+    summary: "As a standard action while raging, panic shaken foes within 30 feet."
+    dc: { base: 10, level: { divisor: 2 }, ability: str }
+    effects: []
+  # Rogue talents with numbers
+  - id: rogue-talent-bleeding-attack
+    name: "Bleeding attack"
+    source: { kind: option, optionIds: [rogue-talent-bleeding-attack], levelOf: [rogue] }
+    type: Ex
+    summary: "A sneak attack also makes the target bleed each round."
+    values:
+      - { label: Damage, dice: { count: { level: { offset: 1, divisor: 2 } }, sides: 6 }, text: "bleed per round" }
+    effects: []
+  - id: rogue-talent-minor-magic
+    name: "Minor magic"
+    source: { kind: option, optionIds: [rogue-talent-minor-magic], levelOf: [rogue] }
+    type: Sp
+    summary: "Cast a 0-level spell from the wizard list as a spell-like ability."
+    uses: { amount: 3, per: day }
+    dc: { base: 10, ability: int }
+    effects: []
+  - id: rogue-talent-major-magic
+    name: "Major magic"
+    source: { kind: option, optionIds: [rogue-talent-major-magic], levelOf: [rogue] }
+    type: Sp
+    summary: "Cast a 1st-level spell from the wizard list as a spell-like ability."
+    uses: { amount: 2, per: day }
+    dc: { base: 11, ability: int }
+    effects: []
+  - id: rogue-talent-resiliency
+    name: Resiliency
+    source: { kind: option, optionIds: [rogue-talent-resiliency], levelOf: [rogue] }
+    type: Ex
+    summary: "When brought below 0 hit points, gain temporary hit points and stay on your feet."
+    uses: { amount: 1, per: day }
+    values:
+      - { label: "Temporary hit points", amount: { level: {} } }
+    effects: []
+  - id: rogue-talent-defensive-roll
+    name: "Defensive roll"
+    source: { kind: option, optionIds: [rogue-talent-defensive-roll], levelOf: [rogue] }
+    minLevel: 10
+    type: Ex
+    summary: "Roll with a blow that would drop you to reduce its damage."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: rogue-talent-skill-mastery
+    name: "Skill mastery"
+    source: { kind: option, optionIds: [rogue-talent-skill-mastery], levelOf: [rogue] }
+    minLevel: 10
+    type: Ex
+    summary: "Take 10 on several skills even when distracted or threatened."
+    values:
+      - { label: Skills, amount: { base: 3, ability: int } }
+    effects: []
