@@ -1,3 +1,31 @@
+# [1.3.0](https://github.com/bart-sysf/pf-featforge/compare/v1.2.0...v1.3.0) (2026-11-24)
+
+
+### Bug Fixes
+
+* name favored terrains in lowercase on conditional lines ([af65b95](https://github.com/bart-sysf/pf-featforge/commit/af65b953de15baf5a703bd449b5fc33373eb2828))
+* remove orphaned situational lines from class features and read the favored class count from the race ([d47d628](https://github.com/bart-sysf/pf-featforge/commit/d47d628b830a4dd57168cca21c762cf331a69398))
+* satisfy strict null checks in class power tests ([4fcafb1](https://github.com/bart-sysf/pf-featforge/commit/4fcafb1b4b4483446c947a38a3ef10bf396d2f30))
+* show chosen racial ability adjustments without a type error ([474f75a](https://github.com/bart-sysf/pf-featforge/commit/474f75a36c23bf3656d3aa07b13442ba0b5c883d))
+
+
+### Features
+
+* add bloodline and school powers and dragon and element effects ([48fc2fd](https://github.com/bart-sysf/pf-featforge/commit/48fc2fd71922f297fb6d3554004bfbfb03f9251b))
+* add domain powers for all cleric domains and druid nature bonds ([b949426](https://github.com/bart-sysf/pf-featforge/commit/b949426e81315e643cdbdb4c57c6f33190447719))
+* add effects for rage powers, weapon training, favored enemies and terrains ([2688622](https://github.com/bart-sysf/pf-featforge/commit/26886220e14fb90618a6ecb8a48c82be2b0ecb49))
+* add failing tests for domain powers, weapon training, favored enemy and rage powers ([ba478aa](https://github.com/bart-sysf/pf-featforge/commit/ba478aa4a754feadb4e68f340fbb9d2fa098c361))
+* add fuzzy matcher and choice tile helpers ([d86b5e6](https://github.com/bart-sysf/pf-featforge/commit/d86b5e659cb63622158c00eb26246fb264ffd0ea))
+* add sticky sheet bar and form-end step navigation ([a2f36f4](https://github.com/bart-sysf/pf-featforge/commit/a2f36f4e0fc59302a8532ff9d8934e3049e47044))
+* add table-driven tests for domain, bloodline and school powers ([5d90e6b](https://github.com/bart-sysf/pf-featforge/commit/5d90e6bd41c22a123e8f7de9f159431286d57094))
+* add the feature catalog, effect model and derived sheet statistics ([4490d6d](https://github.com/bart-sysf/pf-featforge/commit/4490d6d657b7af451433ba0b19a5111463a4199b))
+* enforce cleric domain deity and alignment rules ([3a8e599](https://github.com/bart-sysf/pf-featforge/commit/3a8e5993e3739e808ba43e0a6ea0854180f49588))
+* fuzzy list search and stacked class choices ([cf67f2a](https://github.com/bart-sysf/pf-featforge/commit/cf67f2aee55ba0ed4c88735d6fa766687fc682de))
+* level up uses the sheet bar and a right-hand preview column ([d5563de](https://github.com/bart-sysf/pf-featforge/commit/d5563def2b84c7c4efd8c861395c197a02be7d56))
+* replace select with fuzzy combobox ([22e4f4c](https://github.com/bart-sysf/pf-featforge/commit/22e4f4c1294b7efe8f16faa8177d4416ed4c3a71))
+* show derived statistics, features and the rage toggle on the dashboard ([a5c78ed](https://github.com/bart-sysf/pf-featforge/commit/a5c78ed127947a27a92d36365eabd1c5c85a54f4))
+* show race, deity, alignment and class context beside section editors ([e41fb8d](https://github.com/bart-sysf/pf-featforge/commit/e41fb8d69cc991b22f7d5d459f5576c89880fa70))
+
 # [1.2.0](https://github.com/bart-sysf/pf-featforge/compare/v1.1.0...v1.2.0) (2026-11-23)
 
 
