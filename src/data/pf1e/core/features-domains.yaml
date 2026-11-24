@@ -1,0 +1,658 @@
+kind: features
+entries:
+  # Air
+  - id: domain-air-lightning-arc
+    name: "Lightning arc"
+    source: { kind: option, optionIds: [cleric-domain-air, druid-bond-air], levelOf: [cleric, druid] }
+    type: Sp
+    summary: "Hurl an arc of lightning as a ranged touch attack against a foe within 30 feet."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: electricity }
+    effects: []
+  - id: domain-air-electricity-resistance
+    name: "Electricity resistance"
+    source: { kind: option, optionIds: [cleric-domain-air, druid-bond-air], levelOf: [cleric, druid] }
+    minLevel: 6
+    type: Ex
+    summary: "Resist electricity damage, and become immune to it at 20th level."
+    effects:
+      - { kind: defense, defense: resist, label: electricity, value: { table: [[6, 10], [12, 20]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: electricity, minLevel: 20 }
+  # Animal
+  - id: domain-animal-class-skill
+    name: "Nature knowledge"
+    source: { kind: option, optionIds: [cleric-domain-animal, druid-bond-animal], levelOf: [cleric, druid] }
+    summary: "Knowledge (nature) is always a class skill for you."
+    effects:
+      - { kind: class-skill, skill: knowledge-nature }
+  - id: domain-animal-speak-with-animals
+    name: "Speak with animals"
+    source: { kind: option, optionIds: [cleric-domain-animal, druid-bond-animal], levelOf: [cleric, druid] }
+    type: Sp
+    summary: "Speak with animals for a number of rounds each day."
+    uses: { amount: { base: 3, level: {} }, per: rounds }
+    effects: []
+  - id: domain-animal-animal-companion
+    name: "Animal companion"
+    source: { kind: option, optionIds: [cleric-domain-animal, druid-bond-animal], levelOf: [cleric, druid] }
+    minLevel: 4
+    type: Ex
+    summary: "Gain an animal companion as a druid of three levels lower than your cleric level."
+    values:
+      - { label: "Effective druid level", amount: { level: { offset: -3 } } }
+    effects: []
+  # Artifice
+  - id: domain-artifice-artificers-touch
+    name: "Artificer's touch"
+    source: { kind: option, optionIds: [cleric-domain-artifice], levelOf: [cleric] }
+    type: Sp
+    summary: "Cast mending at will, or touch an object or construct to damage it, ignoring hardness and damage reduction up to your level."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: "to objects and constructs" }
+    effects: []
+  - id: domain-artifice-dancing-weapons
+    name: "Dancing weapons"
+    source: { kind: option, optionIds: [cleric-domain-artifice], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Make a weapon you touch dance on its own for 4 rounds."
+    uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
+    values:
+      - { label: Duration, text: "4 rounds" }
+    effects: []
+  # Chaos
+  - id: domain-chaos-touch-of-chaos
+    name: "Touch of chaos"
+    source: { kind: option, optionIds: [cleric-domain-chaos], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a creature so it rolls two d20s on its next roll and takes the worse result."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Duration, text: "1 round" }
+    effects: []
+  - id: domain-chaos-chaos-blade
+    name: "Chaos blade"
+    source: { kind: option, optionIds: [cleric-domain-chaos], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Give a weapon the anarchic property for a number of rounds."
+    uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
+    values:
+      - { label: Duration, amount: { level: { divisor: 2 } }, text: rounds }
+    effects: []
+  # Charm
+  - id: domain-charm-dazing-touch
+    name: "Dazing touch"
+    source: { kind: option, optionIds: [cleric-domain-charm], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a living creature of low Hit Dice to daze it for 1 round."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: "Maximum Hit Dice", amount: { level: {} } }
+    effects: []
+  - id: domain-charm-charming-smile
+    name: "Charming smile"
+    source: { kind: option, optionIds: [cleric-domain-charm], levelOf: [cleric] }
+    minLevel: 8
+    type: Sp
+    summary: "Cast charm person as a swift action for a number of rounds each day."
+    uses: { amount: { level: {} }, per: rounds }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  # Community
+  - id: domain-community-calming-touch
+    name: "Calming touch"
+    source: { kind: option, optionIds: [cleric-domain-community], levelOf: [cleric] }
+    type: Sp
+    summary: "Heal nonlethal damage with a touch and remove the fatigued, shaken or sickened condition."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: {} } }, text: nonlethal }
+    effects: []
+  - id: domain-community-unity
+    name: Unity
+    source: { kind: option, optionIds: [cleric-domain-community], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Allies within 30 feet can use your saving throw instead of their own."
+    uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
+    effects: []
+  # Darkness
+  - id: domain-darkness-blind-fight
+    name: Blind-Fight
+    source: { kind: option, optionIds: [cleric-domain-darkness], levelOf: [cleric] }
+    summary: "You gain Blind-Fight as a bonus feat."
+    effects:
+      - { kind: grant-feat, id: blind-fight }
+  - id: domain-darkness-touch-of-darkness
+    name: "Touch of darkness"
+    source: { kind: option, optionIds: [cleric-domain-darkness], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a creature so it treats all others as having concealment."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    effects: []
+  - id: domain-darkness-eyes-of-darkness
+    name: "Eyes of darkness"
+    source: { kind: option, optionIds: [cleric-domain-darkness], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "See normally in any darkness, even magical darkness, for a number of rounds each day."
+    uses: { amount: { level: { divisor: 2 } }, per: rounds }
+    effects: []
+  # Death
+  - id: domain-death-bleeding-touch
+    name: "Bleeding touch"
+    source: { kind: option, optionIds: [cleric-domain-death], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a living creature to make it bleed for 1d6 damage each round."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Bleed, text: "1d6 per round" }
+      - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    effects: []
+  - id: domain-death-deaths-embrace
+    name: "Death's embrace"
+    source: { kind: option, optionIds: [cleric-domain-death], levelOf: [cleric] }
+    minLevel: 8
+    type: Ex
+    summary: "Negative energy you channel heals you instead of harming you."
+    effects: []
+  # Destruction
+  - id: domain-destruction-destructive-smite
+    name: "Destructive smite"
+    source: { kind: option, optionIds: [cleric-domain-destruction], levelOf: [cleric] }
+    type: Su
+    summary: "Add bonus damage to one melee attack."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: "Damage bonus", amount: { level: { divisor: 2 }, min: 1 }, format: bonus, text: morale }
+    effects: []
+  - id: domain-destruction-destructive-aura
+    name: "Destructive aura"
+    source: { kind: option, optionIds: [cleric-domain-destruction], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Surround yourself with a 30-foot aura that adds damage to attacks and confirms critical threats automatically."
+    uses: { amount: { level: {} }, per: rounds }
+    values:
+      - { label: "Damage bonus", amount: { level: { divisor: 2 } }, format: bonus }
+    effects: []
+  # Earth
+  - id: domain-earth-acid-dart
+    name: "Acid dart"
+    source: { kind: option, optionIds: [cleric-domain-earth, druid-bond-earth], levelOf: [cleric, druid] }
+    type: Sp
+    summary: "Hurl a dart of acid as a ranged touch attack against a foe within 30 feet."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: acid }
+    effects: []
+  - id: domain-earth-acid-resistance
+    name: "Acid resistance"
+    source: { kind: option, optionIds: [cleric-domain-earth, druid-bond-earth], levelOf: [cleric, druid] }
+    minLevel: 6
+    type: Ex
+    summary: "Resist acid damage, and become immune to it at 20th level."
+    effects:
+      - { kind: defense, defense: resist, label: acid, value: { table: [[6, 10], [12, 20]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: acid, minLevel: 20 }
+  # Evil
+  - id: domain-evil-touch-of-evil
+    name: "Touch of evil"
+    source: { kind: option, optionIds: [cleric-domain-evil], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a creature to make it sickened."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    effects: []
+  - id: domain-evil-scythe-of-evil
+    name: "Scythe of evil"
+    source: { kind: option, optionIds: [cleric-domain-evil], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Give a weapon the unholy property for a number of rounds."
+    uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
+    values:
+      - { label: Duration, amount: { level: { divisor: 2 } }, text: rounds }
+    effects: []
+  # Fire
+  - id: domain-fire-fire-bolt
+    name: "Fire bolt"
+    source: { kind: option, optionIds: [cleric-domain-fire, druid-bond-fire], levelOf: [cleric, druid] }
+    type: Sp
+    summary: "Hurl a bolt of fire as a ranged touch attack against a foe within 30 feet."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: fire }
+    effects: []
+  - id: domain-fire-fire-resistance
+    name: "Fire resistance"
+    source: { kind: option, optionIds: [cleric-domain-fire, druid-bond-fire], levelOf: [cleric, druid] }
+    minLevel: 6
+    type: Ex
+    summary: "Resist fire damage, and become immune to it at 20th level."
+    effects:
+      - { kind: defense, defense: resist, label: fire, value: { table: [[6, 10], [12, 20]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: fire, minLevel: 20 }
+  # Glory
+  - id: domain-glory-channel-bonus
+    name: "Glory channeling"
+    source: { kind: option, optionIds: [cleric-domain-glory], levelOf: [cleric] }
+    summary: "Add +2 to the DC to save against positive energy you channel to harm undead."
+    effects: []
+  - id: domain-glory-touch-of-glory
+    name: "Touch of glory"
+    source: { kind: option, optionIds: [cleric-domain-glory], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a creature to give it a bonus on one Charisma-based check within the next hour."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Bonus, amount: { level: {} }, format: bonus }
+    effects: []
+  - id: domain-glory-divine-presence
+    name: "Divine presence"
+    source: { kind: option, optionIds: [cleric-domain-glory], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Surround yourself with a 30-foot aura of sanctuary that protects you and your allies."
+    uses: { amount: { level: {} }, per: rounds }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  # Good
+  - id: domain-good-touch-of-good
+    name: "Touch of good"
+    source: { kind: option, optionIds: [cleric-domain-good], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a creature to give it a sacred bonus on attacks, checks and saves for 1 round."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Bonus, amount: { level: { divisor: 2 }, min: 1 }, format: bonus, text: sacred }
+    effects: []
+  - id: domain-good-holy-lance
+    name: "Holy lance"
+    source: { kind: option, optionIds: [cleric-domain-good], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Give a weapon the holy property for a number of rounds."
+    uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
+    values:
+      - { label: Duration, amount: { level: { divisor: 2 } }, text: rounds }
+    effects: []
+  # Healing
+  - id: domain-healing-rebuke-death
+    name: "Rebuke death"
+    source: { kind: option, optionIds: [cleric-domain-healing], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a creature below 0 hit points to heal it and bring it back to consciousness."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 4, bonus: { level: { divisor: 2 } } }, text: healing }
+    effects: []
+  - id: domain-healing-healers-blessing
+    name: "Healer's blessing"
+    source: { kind: option, optionIds: [cleric-domain-healing], levelOf: [cleric] }
+    minLevel: 6
+    type: Su
+    summary: "Your cure spells heal 50% more damage."
+    effects: []
+  # Knowledge
+  - id: domain-knowledge-class-skills
+    name: "Knowledge skills"
+    source: { kind: option, optionIds: [cleric-domain-knowledge], levelOf: [cleric] }
+    summary: "All Knowledge skills are class skills for you."
+    effects:
+      - { kind: class-skill, skill: knowledge }
+  - id: domain-knowledge-lore-keeper
+    name: "Lore keeper"
+    source: { kind: option, optionIds: [cleric-domain-knowledge], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a creature to identify it, as a Knowledge check with a fixed bonus."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: "Knowledge check", amount: { base: 15, level: {}, ability: wis } }
+    effects: []
+  - id: domain-knowledge-remote-viewing
+    name: "Remote viewing"
+    source: { kind: option, optionIds: [cleric-domain-knowledge], levelOf: [cleric] }
+    minLevel: 6
+    type: Sp
+    summary: "Cast clairaudience/clairvoyance for a number of rounds each day."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  # Law
+  - id: domain-law-touch-of-law
+    name: "Touch of law"
+    source: { kind: option, optionIds: [cleric-domain-law], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a willing creature so it treats its next d20 roll as an 11."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Duration, text: "1 round" }
+    effects: []
+  - id: domain-law-staff-of-order
+    name: "Staff of order"
+    source: { kind: option, optionIds: [cleric-domain-law], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Give a weapon the axiomatic property for a number of rounds."
+    uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
+    values:
+      - { label: Duration, amount: { level: { divisor: 2 } }, text: rounds }
+    effects: []
+  # Liberation
+  - id: domain-liberation-liberation
+    name: Liberation
+    source: { kind: option, optionIds: [cleric-domain-liberation], levelOf: [cleric] }
+    type: Su
+    summary: "Move as if under freedom of movement for a number of rounds each day."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  - id: domain-liberation-freedoms-call
+    name: "Freedom's call"
+    source: { kind: option, optionIds: [cleric-domain-liberation], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Surround yourself with a 30-foot aura that lets allies ignore confusion, grappling and similar effects."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  # Luck
+  - id: domain-luck-bit-of-luck
+    name: "Bit of luck"
+    source: { kind: option, optionIds: [cleric-domain-luck], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a creature so it rolls two d20s on its next roll and takes the better result."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Duration, text: "1 round" }
+    effects: []
+  - id: domain-luck-good-fortune
+    name: "Good fortune"
+    source: { kind: option, optionIds: [cleric-domain-luck], levelOf: [cleric] }
+    minLevel: 6
+    type: Ex
+    summary: "Reroll any d20 roll and take the better result."
+    uses: { amount: { table: [[6, 1], [12, 2], [18, 3]] }, per: day }
+    effects: []
+  # Madness
+  - id: domain-madness-vision-of-madness
+    name: "Vision of madness"
+    source: { kind: option, optionIds: [cleric-domain-madness], levelOf: [cleric] }
+    type: Sp
+    summary: "Grant a bonus to one of attacks, saves or skill checks, and a penalty to the other two."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: "Bonus and penalty", amount: { level: { divisor: 2 }, min: 1 }, format: bonus }
+      - { label: Duration, text: "3 rounds" }
+    effects: []
+  - id: domain-madness-aura-of-madness
+    name: "Aura of madness"
+    source: { kind: option, optionIds: [cleric-domain-madness], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Surround yourself with a 30-foot aura that confuses your foes."
+    uses: { amount: { level: {} }, per: rounds }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  # Magic
+  - id: domain-magic-hand-of-the-acolyte
+    name: "Hand of the acolyte"
+    source: { kind: option, optionIds: [cleric-domain-magic], levelOf: [cleric] }
+    type: Su
+    summary: "Throw a melee weapon up to 30 feet, using your Wisdom modifier on the attack roll."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    effects: []
+  - id: domain-magic-dispelling-touch
+    name: "Dispelling touch"
+    source: { kind: option, optionIds: [cleric-domain-magic], levelOf: [cleric] }
+    minLevel: 8
+    type: Sp
+    summary: "Touch a creature or object to cast a targeted dispel magic."
+    uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
+    effects: []
+  # Nobility
+  - id: domain-nobility-inspiring-word
+    name: "Inspiring word"
+    source: { kind: option, optionIds: [cleric-domain-nobility], levelOf: [cleric] }
+    type: Sp
+    summary: "Inspire an ally within 30 feet with a +2 morale bonus on attacks, checks and saves."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    effects: []
+  # Plant
+  - id: domain-plant-wooden-fist
+    name: "Wooden fist"
+    source: { kind: option, optionIds: [cleric-domain-plant, druid-bond-plant], levelOf: [cleric, druid] }
+    type: Su
+    summary: "Your unarmed strikes deal lethal damage, add bonus damage and do not provoke attacks of opportunity."
+    uses: { amount: { base: 3, ability: wis }, per: rounds }
+    values:
+      - { label: "Damage bonus", amount: { level: { divisor: 2 }, min: 1 }, format: bonus }
+    effects: []
+  - id: domain-plant-bramble-armor
+    name: "Bramble armor"
+    source: { kind: option, optionIds: [cleric-domain-plant, druid-bond-plant], levelOf: [cleric, druid] }
+    minLevel: 6
+    type: Su
+    summary: "Thorns hurt each creature that hits you in melee."
+    uses: { amount: { level: {} }, per: rounds }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: piercing }
+    effects: []
+  # Protection
+  - id: domain-protection-resistance
+    name: Protection
+    source: { kind: option, optionIds: [cleric-domain-protection], levelOf: [cleric] }
+    summary: "You gain a resistance bonus on all saving throws."
+    values:
+      - { label: "Resistance bonus", amount: { base: 1, level: { divisor: 5 } }, format: bonus }
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { base: 1, level: { divisor: 5 } }, bonusType: resistance }
+  - id: domain-protection-resistant-touch
+    name: "Resistant touch"
+    source: { kind: option, optionIds: [cleric-domain-protection], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch an ally to share your resistance bonus with them for 1 minute."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    effects: []
+  - id: domain-protection-aura-of-protection
+    name: "Aura of protection"
+    source: { kind: option, optionIds: [cleric-domain-protection], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Surround yourself with a 30-foot aura of deflection and energy resistance."
+    uses: { amount: { level: {} }, per: rounds }
+    values:
+      - { label: "Deflection bonus", amount: { base: 1, level: { offset: -8, divisor: 4 } }, format: bonus }
+      - { label: "Energy resistance", table: [[8, "5"], [14, "10"]] }
+      - { label: Energies, text: "acid, cold, electricity, fire, sonic" }
+    effects: []
+  # Repose
+  - id: domain-repose-gentle-rest
+    name: "Gentle rest"
+    source: { kind: option, optionIds: [cleric-domain-repose], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a creature to stagger it for 1 round. A staggered creature falls asleep instead, and undead stay staggered longer."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    effects: []
+  - id: domain-repose-ward-against-death
+    name: "Ward against death"
+    source: { kind: option, optionIds: [cleric-domain-repose], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Surround yourself with a 30-foot aura that blocks death effects, energy drain and negative levels."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  # Rune
+  - id: domain-rune-scribe-scroll
+    name: "Scribe Scroll"
+    source: { kind: option, optionIds: [cleric-domain-rune], levelOf: [cleric] }
+    summary: "You gain Scribe Scroll as a bonus feat."
+    effects:
+      - { kind: grant-feat, id: scribe-scroll }
+  - id: domain-rune-blast-rune
+    name: "Blast rune"
+    source: { kind: option, optionIds: [cleric-domain-rune], levelOf: [cleric] }
+    type: Sp
+    summary: "Create a rune that deals energy damage to the first creature that enters its square."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: "of your chosen energy" }
+      - { label: Duration, amount: { level: {} }, text: rounds }
+    effects: []
+  - id: domain-rune-spell-rune
+    name: "Spell rune"
+    source: { kind: option, optionIds: [cleric-domain-rune], levelOf: [cleric] }
+    minLevel: 8
+    type: Sp
+    summary: "Attach a spell you know to a blast rune."
+    effects: []
+  # Strength
+  - id: domain-strength-strength-surge
+    name: "Strength surge"
+    source: { kind: option, optionIds: [cleric-domain-strength], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a creature to give it a bonus on melee attacks, Strength checks and Strength-based skills for 1 round."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Bonus, amount: { level: { divisor: 2 }, min: 1 }, format: bonus, text: enhancement }
+    effects: []
+  - id: domain-strength-might-of-the-gods
+    name: "Might of the gods"
+    source: { kind: option, optionIds: [cleric-domain-strength], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Gain a bonus to Strength-based checks and skills for a number of rounds each day."
+    uses: { amount: { level: {} }, per: rounds }
+    values:
+      - { label: Bonus, amount: { level: {} }, format: bonus, text: enhancement }
+    effects: []
+  # Sun
+  - id: domain-sun-suns-blessing
+    name: "Sun's blessing"
+    source: { kind: option, optionIds: [cleric-domain-sun], levelOf: [cleric] }
+    type: Su
+    summary: "Positive energy you channel to harm undead deals extra damage, and undead get no channel resistance."
+    values:
+      - { label: "Channel damage bonus", amount: { level: {} }, format: bonus }
+    effects: []
+  - id: domain-sun-nimbus-of-light
+    name: "Nimbus of light"
+    source: { kind: option, optionIds: [cleric-domain-sun], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Glow with a 30-foot light that hurts undead every round."
+    uses: { amount: { level: {} }, per: rounds }
+    values:
+      - { label: "Damage to undead", amount: { level: {} } }
+    effects: []
+  # Travel
+  - id: domain-travel-speed
+    name: Travel
+    source: { kind: option, optionIds: [cleric-domain-travel], levelOf: [cleric] }
+    summary: "Your land speed increases by 10 feet."
+    effects:
+      - { kind: stat-modifier, stat: speed, value: 10 }
+  - id: domain-travel-agile-feet
+    name: "Agile feet"
+    source: { kind: option, optionIds: [cleric-domain-travel], levelOf: [cleric] }
+    type: Su
+    summary: "Ignore difficult terrain for 1 round as a free action."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    effects: []
+  - id: domain-travel-dimensional-hop
+    name: "Dimensional hop"
+    source: { kind: option, optionIds: [cleric-domain-travel], levelOf: [cleric] }
+    minLevel: 8
+    type: Sp
+    summary: "Teleport short distances, in 5-foot steps, up to a daily total."
+    uses: { amount: { level: { multiplier: 10 } }, per: feet }
+    effects: []
+  # Trickery
+  - id: domain-trickery-class-skills
+    name: "Trickster skills"
+    source: { kind: option, optionIds: [cleric-domain-trickery], levelOf: [cleric] }
+    summary: "Bluff, Disguise and Stealth are class skills for you."
+    effects:
+      - { kind: class-skill, skill: bluff }
+      - { kind: class-skill, skill: disguise }
+      - { kind: class-skill, skill: stealth }
+  - id: domain-trickery-copycat
+    name: Copycat
+    source: { kind: option, optionIds: [cleric-domain-trickery], levelOf: [cleric] }
+    type: Sp
+    summary: "Create an illusory double of yourself as a move action."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Duration, amount: { level: {} }, text: rounds }
+    effects: []
+  - id: domain-trickery-masters-illusion
+    name: "Master's illusion"
+    source: { kind: option, optionIds: [cleric-domain-trickery], levelOf: [cleric] }
+    minLevel: 8
+    type: Sp
+    summary: "Cast a 30-foot veil that makes you and others look like something else."
+    uses: { amount: { level: {} }, per: rounds }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  # War
+  - id: domain-war-battle-rage
+    name: "Battle rage"
+    source: { kind: option, optionIds: [cleric-domain-war], levelOf: [cleric] }
+    type: Sp
+    summary: "Touch a creature to give it a bonus on melee damage for 1 round."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: "Damage bonus", amount: { level: { divisor: 2 }, min: 1 }, format: bonus }
+    effects: []
+  - id: domain-war-weapon-master
+    name: "Weapon master"
+    source: { kind: option, optionIds: [cleric-domain-war], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "Use a combat feat you qualify for, without having to take it."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  # Water
+  - id: domain-water-icicle
+    name: Icicle
+    source: { kind: option, optionIds: [cleric-domain-water, druid-bond-water], levelOf: [cleric, druid] }
+    type: Sp
+    summary: "Hurl an icicle as a ranged touch attack against a foe within 30 feet."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: cold }
+    effects: []
+  - id: domain-water-cold-resistance
+    name: "Cold resistance"
+    source: { kind: option, optionIds: [cleric-domain-water, druid-bond-water], levelOf: [cleric, druid] }
+    minLevel: 6
+    type: Ex
+    summary: "Resist cold damage, and become immune to it at 20th level."
+    effects:
+      - { kind: defense, defense: resist, label: cold, value: { table: [[6, 10], [12, 20]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: cold, minLevel: 20 }
+  # Weather
+  - id: domain-weather-storm-burst
+    name: "Storm burst"
+    source: { kind: option, optionIds: [cleric-domain-weather, druid-bond-weather], levelOf: [cleric, druid] }
+    type: Sp
+    summary: "Hurl a storm cloud as a ranged touch attack. It deals nonlethal damage and gives the target a penalty on attacks for 1 round."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: nonlethal }
+      - { label: Penalty, text: "-2 on attacks" }
+    effects: []
+  - id: domain-weather-lightning-lord
+    name: "Lightning lord"
+    source: { kind: option, optionIds: [cleric-domain-weather, druid-bond-weather], levelOf: [cleric, druid] }
+    minLevel: 8
+    type: Sp
+    summary: "Call down bolts of lightning, as call lightning, a number of times each day."
+    uses: { amount: { level: {} }, per: day }
+    effects: []
