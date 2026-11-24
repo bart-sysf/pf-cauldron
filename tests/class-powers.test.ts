@@ -374,8 +374,9 @@ describe('applied numbers', () => {
 
   it('adds the abyssal inherent Strength bonus', () => {
     const abyssal = (level: number) => sheet('sorcerer', level, { 1: { 'sorcerer-bloodline:sorcerer:1': ['sorcerer-bloodline-abyssal'] } });
-    expect(abyssal(9).currentAbilities.str.score - abyssal(9).abilities.str.score).toBe(2);
-    expect(abyssal(17).currentAbilities.str.score - abyssal(17).abilities.str.score).toBe(6);
+    const gain = (level: number) => abyssal(level).currentAbilities.str.score! - abyssal(level).abilities.str.score!;
+    expect(gain(9)).toBe(2);
+    expect(gain(17)).toBe(6);
     expect(abyssal(8).currentAbilities.str.score).toBe(abyssal(8).abilities.str.score);
   });
 
