@@ -12,6 +12,7 @@
   --field-line: #849b8e;
   --error: #8b3528;
   --error-ground: #fbefe8;
+  --mark: #f3e3a0;
   --display: "Bitter Variable", Georgia, serif;
   --sans: system-ui, sans-serif;
   font-family: var(--sans);
@@ -334,7 +335,8 @@ input[type="checkbox"]:disabled { cursor: default; }
 .roll-results li { display: grid; padding: .5rem .65rem; border-radius: .375rem; background: var(--ground); }
 .roll-results li strong { font-variant-numeric: tabular-nums; font-size: 1.2rem; }
 .roll-results li span { font-size: .8125rem; color: var(--muted); }
-.roll-assignment { display: block; margin-block-start: .25rem; min-height: 2.25rem; max-width: 100%; padding: .3rem .25rem; border: 1px solid var(--field-line); border-radius: .375rem; background: #fff; color: var(--ink); font: inherit; }
+.roll-assignment { display: block; margin-block-start: .25rem; max-width: 100%; }
+.combo.roll-assignment .combo-trigger { min-height: 2.25rem; padding: .3rem .25rem; }
 .score-stepper { display: inline-grid; grid-template-columns: auto minmax(1.25rem, auto) auto; align-items: center; text-align: center; }
 .score-stepper .button { min-height: 2rem; min-width: 2rem; padding: .3rem; }
 .score-stepper small { grid-column: 1 / -1; font-size: .75rem; }
