@@ -7,6 +7,7 @@ export type Outcome<T = object> = ({ ok: true; inventory: Inventory } & T) | { o
 export interface Ids { key: string; id: string; at: string }
 type Grip = NonNullable<InventoryEntry['grip']>;
 
+const safe = (value: number) => Number.isSafeInteger(value) && value <= 1e12;
 const refuse = (message: string): { ok: false; message: string } => ({ ok: false, message });
 const find = (catalog: Catalog, id: string): Item | undefined => catalog.items.find((item) => item.id === id);
 
@@ -40,6 +41,7 @@ export function startInventory(cp: number, label: string, ids: Ids): Outcome {
 
 export function adjustGold(inventory: Inventory, cp: number, ids: Ids): Outcome {
   if (!Number.isInteger(cp) || cp === 0) return refuse('Enter an amount, for example 25 or 12 gp 5 sp.');
+  if (!safe(Math.abs(cp)) || !safe(inventory.coins + cp)) return refuse('That amount is too large.');
   if (inventory.coins + cp < 0) return refuse(`You have ${formatCoins(inventory.coins)}; you can't spend ${formatCoins(-cp)}.`);
   const label = cp > 0 ? `Added ${formatCoins(cp)}` : `Spent ${formatCoins(-cp)}`;
   return {
@@ -66,6 +68,8 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   const rated = item.id === 'composite-longbow' || item.id === 'composite-shortbow';
   const strengthRating = rated ? purchase.strengthRating ?? 0 : undefined;
   const cost = purchase.free ? 0 : unitPrice(item, strengthRating) * purchase.quantity;
+  const held = inventory.entries.filter((entry) => entry.itemId === item.id).reduce((sum, entry) => sum + entry.quantity, 0);
+  if (!safe(purchase.quantity + held) || !safe(cost)) return refuse('That quantity is too large.');
   if (cost > inventory.coins) return refuse(`Costs ${formatCoins(cost)}; you have ${formatCoins(inventory.coins)}.`);
   const added: InventoryEntry = {
     key: ids.key, itemId: item.id, quantity: purchase.quantity, location: 'carried', size: purchase.size,
@@ -199,6 +203,14 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
     entries = existing
       ? entries.map((candidate) => candidate === existing ? { ...candidate, quantity: candidate.quantity + restored.quantity } : candidate)
       : [...entries, restored];
+    if (!existing) {
+      const { grip: _grip, ...rest } = restored;
+      entries = merge(entries.slice(0, -1), { ...rest, location: 'carried' });
+    } else if (existing.location === 'equipped' || restored.location === 'equipped') {
+      entries = entries.map((candidate) => candidate === existing ? { ...candidate, quantity: candidate.quantity - restored.quantity } : candidate);
+      const { grip: _grip, ...rest } = restored;
+      entries = merge(entries, { ...rest, location: 'carried' });
+    }
   }
   const marked = inventory.log.map((entry, at) => at === index ? { ...entry, undone: true } : entry);
   return { ok: true, inventory: { coins, entries, log: marked } };

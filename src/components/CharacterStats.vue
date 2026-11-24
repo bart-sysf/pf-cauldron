@@ -46,12 +46,10 @@ const cells = computed(() => [
 
 const attackText = (attacks: number[]) => attacks.map(signed).join('/');
 const armorLine = computed(() => {
-  const armor = props.equipment?.armor;
-  const shield = props.equipment?.shield;
-  if (!armor && !shield) return '';
-  const names = [armor?.name, shield?.name].filter(Boolean).join(', ');
-  const penalty = armor ? ` · check penalty ${armor.checkPenalty < 0 ? `−${-armor.checkPenalty}` : 0}${armor.maxDex === undefined ? '' : ` · max Dex +${armor.maxDex}`}` : '';
-  return `${names}${penalty}`;
+  const worn = props.equipment?.worn;
+  if (!worn) return '';
+  const names = [props.equipment?.armor?.name, props.equipment?.shield?.name].filter(Boolean).join(', ');
+  return `${names} · check penalty ${worn.checkPenalty < 0 ? `−${-worn.checkPenalty}` : 0}${worn.maxDex === undefined ? '' : ` · max Dex +${worn.maxDex}`}`;
 });
 const loadLine = computed(() => {
   const load = props.equipment?.load;

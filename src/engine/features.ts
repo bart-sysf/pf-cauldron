@@ -373,6 +373,7 @@ export function evaluateSheet(input: SheetInput) {
   const equipmentView = {
     load,
     armor: gear.armor ? { name: gear.armor.name, checkPenalty, maxDex } : undefined,
+    worn: gear.armor || gear.shield ? { checkPenalty, maxDex } : undefined,
     shield: gear.shield ? { name: gear.shield.name } : undefined,
     bardSpellFailure: gear.armor?.category === 'light' && classLevels.has('bard') ? gear.shield?.spellFailure ?? 0 : undefined,
     weapons,

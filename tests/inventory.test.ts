@@ -185,3 +185,19 @@ describe('prices and weights', () => {
     expect(wealthByLevel(5)).toBe(1_050_000);
   });
 });
+
+describe('limits and undo of equipped sales', () => {
+  it('refuses quantities and gold beyond safe integers', () => {
+    const start = ok(startInventory(1000, 'Starting gold', ids())).inventory;
+    expect(acquire(start, coreCatalog, { itemId: 'arrows', quantity: 1e16, size: 'medium', free: true }, ids()).ok).toBe(false);
+    expect(adjustGold(start, 9e15, ids()).ok).toBe(false);
+  });
+  it('restores a sold equipped item as carried', () => {
+    const start = ok(startInventory(100000, 'Starting gold', ids())).inventory;
+    const bought = buy(start, 'scale-mail');
+    const worn = ok(equip(bought, coreCatalog, bought.entries[0].key)).inventory;
+    const sold = ok(sell(worn, coreCatalog, worn.entries[0].key, 1, ids())).inventory;
+    const back = ok(undoLast(sold, coreCatalog)).inventory;
+    expect(back.entries[0].location).toBe('carried');
+  });
+});

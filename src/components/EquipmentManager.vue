@@ -104,7 +104,7 @@ const quantityOf = (item: Item) => quantities[item.id] ?? item.bundle ?? 1;
 const ratingOf = (item: Item) => ratings[item.id] ?? 0;
 const rated = (item: Item) => item.id === 'composite-longbow' || item.id === 'composite-shortbow';
 const priceOf = (item: Item) => unitPrice(item, rated(item) ? ratingOf(item) : undefined);
-const costOf = (item: Item) => priceOf(item) * Math.max(1, quantityOf(item));
+const costOf = (item: Item) => priceOf(item) * Math.max(1, Math.floor(quantityOf(item)));
 const balance = computed(() => inventory.value?.coins ?? 0);
 const proficiency = computed(() => ({ raceId: props.choices.raceId, proficiencies: props.result.proficiencies }));
 function notProficient(item: Item) {
@@ -244,9 +244,15 @@ const loadText = computed(() => load.value.category === 'over'
         <h2 id="equipped-heading">Equipped</h2>
         <p v-if="!equippedRows.length" class="section-note">Nothing equipped.</p>
         <ul v-else class="equipment-list">
-          <li v-for="{ entry, item } in equippedRows" :key="entry.key">
-            <span class="equipment-name"><strong>{{ displayName(entry, item) }}</strong> <span class="section-note">{{ slotLabel(entry, item) }}</span></span>
-            <button type="button" class="button button-secondary" @click="relocate(entry, 'carried')">Unequip</button>
+          <li v-for="{ entry, item } in equippedRows" :key="entry.key" class="inventory-row">
+            <span class="equipment-name"><strong>{{ displayName(entry, item) }}</strong>
+              <span class="section-note">× {{ entry.quantity }} · {{ entryWeight(entry, item) }} lb · {{ formatCoins(entryValue(entry, item)) }} · {{ slotLabel(entry, item) }}</span></span>
+            <div class="equipment-actions">
+              <button type="button" class="button button-secondary" @click="relocate(entry, 'carried')">Unequip</button>
+              <button type="button" class="button button-secondary" @click="relocate(entry, 'stored')">Store</button>
+              <button type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>
+              <button type="button" class="button button-secondary" @click="remove('discard', entry)">Discard</button>
+            </div>
           </li>
         </ul>
       </section>
