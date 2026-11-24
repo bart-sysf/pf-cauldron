@@ -1,3 +1,17 @@
+# [1.5.0](https://github.com/bart-sysf/pf-featforge/compare/v1.4.0...v1.5.0) (2026-11-24)
+
+
+### Bug Fixes
+
+* type the customized storage test and drop an unused parameter ([920a9fe](https://github.com/bart-sysf/pf-featforge/commit/920a9fe837c8efd82ff11078979639d3d4f0ac17))
+
+
+### Features
+
+* add item customization, materials, special abilities and static-bonus magic items ([0b92bd3](https://github.com/bart-sysf/pf-featforge/commit/0b92bd32fb4a0feb9eb036a2c3214a029c4a7396))
+* add the item customizer and the magic items shop ([fed563f](https://github.com/bart-sysf/pf-featforge/commit/fed563f84f5098cd032b99d32467c6c20078cd81))
+* cover customized inventory entries in storage tests ([d576a25](https://github.com/bart-sysf/pf-featforge/commit/d576a2561d84d689fe946a77c48702d40f1c3db8))
+
 # [1.4.0](https://github.com/bart-sysf/pf-featforge/compare/v1.3.1...v1.4.0) (2026-11-24)
 
 
