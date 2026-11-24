@@ -12,7 +12,7 @@ export type SkillTarget = string;
 
 export type BonusType = 'untyped' | 'dodge' | 'morale' | 'enhancement' | 'deflection' | 'natural' | 'racial'
   | 'insight' | 'luck' | 'sacred' | 'profane' | 'competence' | 'resistance' | 'inherent' | 'circumstance' | 'size'
-  | 'armor' | 'shield';
+  | 'armor' | 'shield' | 'natural-enhancement';
 export interface Scale {
   base?: number;
   level?: { multiplier?: number; divisor?: number; offset?: number };
@@ -267,6 +267,7 @@ interface ItemBase extends Entity {
   effects?: ItemEffect[];
 }
 export type ItemEffect = Extract<Effect, { kind: 'skill-modifier' | 'stat-modifier' }>;
+export type AbilityEffect = ItemEffect | Extract<Effect, { kind: 'defense' }>;
 export interface Weapon extends ItemBase {
   type: 'weapon';
   proficiency: 'simple' | 'martial' | 'exotic';
@@ -293,7 +294,36 @@ export interface Shield extends ItemBase {
   proficiency: 'shields' | 'tower-shields'; attackPenalty?: number; handsFree?: boolean; material: 'steel' | 'wood';
 }
 export interface Gear extends ItemBase { type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' }
-export type Item = Weapon | Ammunition | Armor | Shield | Gear;
+export type Slot = 'belt' | 'body' | 'chest' | 'eyes' | 'feet' | 'hands' | 'head' | 'headband' | 'neck' | 'ring' | 'shoulders' | 'wrists';
+export interface Wondrous extends Omit<ItemBase, 'effects'> {
+  type: 'wondrous';
+  slot: Slot;
+  effects: (ItemEffect | Extract<Effect, { kind: 'ability-bonus' }>)[];
+  /** Belts of physical might and headbands of mental prowess: the owner picks `count` of `from`. */
+  abilityChoice?: { count: 2; from: AbilityId[]; value: number };
+}
+export type Item = Weapon | Ammunition | Armor | Shield | Gear | Wondrous;
+
+export type MaterialId = 'adamantine' | 'darkwood' | 'dragonhide' | 'cold-iron' | 'mithral' | 'alchemical-silver';
+export interface Material extends Entity {
+  id: MaterialId;
+  /** The item is always masterwork. */
+  automaticMasterwork: boolean;
+  /** The material cost already includes the masterwork price. */
+  masterworkPriceIncluded: boolean;
+}
+
+export interface ItemAbility extends Entity {
+  /** `melee` is every melee weapon, `ranged` every ranged weapon and ammunition. */
+  appliesTo: ('armor' | 'shield' | 'melee' | 'ranged')[];
+  price: { bonus: number } | { gp: number };
+  requires?: { damageTypes?: ('P' | 'S' | 'B')[]; thrown?: boolean; noRange?: boolean; notTower?: boolean; shieldsOnly?: ('light' | 'heavy')[] };
+  choice?: 'creature-type' | 'energy';
+  excludes?: string[];
+  note: string;
+  effects?: AbilityEffect[];
+  weapon?: { damage?: string; critical?: string; keen?: true; speed?: true; throwing?: true; tag?: string };
+}
 
 export interface Catalog {
   manifest: Manifest;
@@ -313,4 +343,6 @@ export interface Catalog {
   spellGrants: { domains: SpellGrantMap; bloodlines: SpellGrantMap };
   languages: (Entity & { secret?: boolean })[];
   items: Item[];
+  materials: Material[];
+  itemAbilities: ItemAbility[];
 }

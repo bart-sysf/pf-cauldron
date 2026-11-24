@@ -106,7 +106,20 @@ function isAdvancement(value: unknown): boolean {
     ),
   );
 }
-const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard'];
+const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade'];
+const materialIds = ['adamantine', 'darkwood', 'dragonhide', 'cold-iron', 'mithral', 'alchemical-silver'];
+const enhancementValue = (value: unknown) => Number.isInteger(value) && (value as number) >= 1 && (value as number) <= 5;
+function isCustomization(value: Record<string, unknown>): boolean {
+  const second = value.second;
+  return (value.masterwork === undefined || typeof value.masterwork === 'boolean')
+    && (value.material === undefined || materialIds.includes(value.material as string))
+    && (value.enhancement === undefined || enhancementValue(value.enhancement))
+    && (value.abilities === undefined || (stringList(value.abilities) && (value.abilities as string[]).length <= 12))
+    && (value.choices === undefined || (object(value.choices) && Object.values(value.choices).every((entry) => typeof entry === 'string')))
+    && (second === undefined || (object(second) && (second.enhancement === undefined || enhancementValue(second.enhancement))
+      && (second.abilities === undefined || (stringList(second.abilities) && (second.abilities as string[]).length <= 12))))
+    && (value.spikes === undefined || typeof value.spikes === 'boolean');
+}
 function isInventoryEntry(value: unknown): boolean {
   return object(value) && typeof value.key === 'string' && value.key.length > 0 && typeof value.itemId === 'string'
     && Number.isSafeInteger(value.quantity) && (value.quantity as number) >= 1
@@ -114,7 +127,8 @@ function isInventoryEntry(value: unknown): boolean {
     && (value.grip === undefined || ['main', 'off', 'two-handed'].includes(value.grip as string))
     && (value.size === 'small' || value.size === 'medium')
     && (value.strengthRating === undefined
-      || (Number.isInteger(value.strengthRating) && (value.strengthRating as number) >= 0 && (value.strengthRating as number) <= 5));
+      || (Number.isInteger(value.strengthRating) && (value.strengthRating as number) >= 0 && (value.strengthRating as number) <= 5))
+    && isCustomization(value);
 }
 function isInventory(value: unknown): boolean {
   if (!object(value) || !Number.isSafeInteger(value.coins) || (value.coins as number) < 0

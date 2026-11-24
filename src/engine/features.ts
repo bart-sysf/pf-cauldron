@@ -1,7 +1,7 @@
 import { weaponGroupNames, type AbilityId, type BonusType, type Catalog, type Effect, type Feature, type FeatureValue, type Race, type Skill } from '../catalog/types';
 import type { Inventory } from './character';
 import {
-  buildWeaponLines, equippedGear, evaluateLoad, itemName, loadCheckPenalty, loadMaxDex, type WeaponEffect, type WeaponLine,
+  buildWeaponLines, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, type WeaponEffect, type WeaponLine,
 } from './equipment';
 import { stack, type TypedValue } from './modifiers';
 import { evaluateScale } from './scale';
@@ -210,8 +210,11 @@ export function evaluateSheet(input: SheetInput) {
       && !(effect.maxLevel !== undefined && entry.level > effect.maxLevel)
       && !(effect.when !== undefined && !states.has(effect.when));
   };
+  const equipment = input.equipment;
+  const inventory = equipment?.inventory;
+  const itemEffects: Entry[] = inventoryEffects(inventory, catalog).map(({ effect, source }) => ({ effect, source, level: totalLevel }));
   // Ability bonuses never depend on equipment, so they settle the scores the load needs.
-  const abilityEntries = raw.filter(gatesFor(activeStates));
+  const abilityEntries = [...raw.filter(gatesFor(activeStates)), ...itemEffects.filter(({ effect }) => effect.kind === 'ability-bonus')];
 
   const abilityBonuses = new Map<AbilityId, TypedValue[]>();
   for (const { effect, level, pickLevel } of abilityEntries) {
@@ -226,18 +229,13 @@ export function evaluateSheet(input: SheetInput) {
   }
   const modifiers = Object.fromEntries(abilityIds.map((id) => [id, current[id].modifier])) as Modifiers;
 
-  const equipment = input.equipment;
-  const inventory = equipment?.inventory;
   const gear = equippedGear(inventory, catalog);
   const load = evaluateLoad(inventory, catalog, current.str.score, size);
   const equipmentStates = [
     ...(!gear.armor && !gear.shield && load.category === 'light' ? ['equipment-unarmored'] : []),
     ...(gear.armor?.category !== 'heavy' && (load.category === 'light' || load.category === 'medium') ? ['equipment-not-heavy'] : []),
   ];
-  const itemEntries: Entry[] = (inventory?.entries ?? []).flatMap((entry) => {
-    const item = entry.location === 'stored' ? undefined : catalog.items.find(({ id }) => id === entry.itemId);
-    return (item?.effects ?? []).map((effect) => ({ effect: effect as Effect, source: item!.name, level: totalLevel }));
-  });
+  const itemEntries = itemEffects.filter(({ effect }) => effect.kind !== 'ability-bonus');
   const entries = [...raw, ...itemEntries].filter(gatesFor(new Set([...activeStates, ...equipmentStates])));
 
   interface Modifier extends TypedValue { source: string }
@@ -305,7 +303,7 @@ export function evaluateSheet(input: SheetInput) {
     : 0;
   const ac = dexToAc === null ? null : 10 + dexToAc + sizeModifier + stat('ac');
   const dodge = stack(acModifiers.filter(({ bonusType }) => bonusType === 'dodge'));
-  const natural = stack(acModifiers.filter(({ bonusType }) => bonusType === 'natural'));
+  const natural = stack(acModifiers.filter(({ bonusType }) => bonusType === 'natural' || bonusType === 'natural-enhancement'));
   const hp = con === null || !input.hasClass ? null
     : input.hitDice.reduce((sum, die) => sum + Math.max(1, die + con), 0) + input.favoredHp + stat('hp');
   const baseSpeed = race ? race.speed + stat('speed') : null;

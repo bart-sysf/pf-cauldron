@@ -4,6 +4,7 @@ import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from '.
 import { characterProgression, favoredClasses, oldLevelPicks, startingLevelGrants, startingRuleContext, type StartingState } from './progression';
 import { classEligibility } from './prerequisites';
 import type { SourcedEffect } from './features';
+import type { Customization } from './customization';
 
 export { abilityNames };
 export const alignments = ['', ...alignmentNames] as const;
@@ -28,7 +29,7 @@ export interface AdvancementEntry {
   replacements: { grantId: string; previousId: string; optionId: string }[];
 }
 
-export interface InventoryEntry {
+export interface InventoryEntry extends Customization {
   /** Unique within the inventory. */
   key: string;
   itemId: string;
@@ -46,14 +47,14 @@ export interface InventoryTransaction {
   id: string;
   /** ISO timestamp. */
   at: string;
-  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard';
+  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade';
   label: string;
   /** Signed change to the balance in copper pieces. */
   cp: number;
   key?: string;
   itemId?: string;
   quantity?: number;
-  /** Sell and discard: the removed units, for undo. */
+  /** Sell and discard: the removed units, for undo. Upgrade: the units before the change. */
   entry?: InventoryEntry;
   undone?: boolean;
 }

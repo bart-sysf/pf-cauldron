@@ -59,7 +59,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
     spellGrants: { domains: {}, bloodlines: {} },
-    choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [],
+    choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [], materials: [], itemAbilities: [],
   };
   const entities = new Map<string, string>();
   const groupLocations = new Map<string, string>();
@@ -158,6 +158,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         case 'feats': catalog.feats.push(...document.entries); break;
         case 'spells': catalog.spells.push(...document.entries); break;
         case 'items': catalog.items.push(...document.entries); break;
+        case 'item-materials': catalog.materials.push(...document.entries); break;
+        case 'item-abilities': catalog.itemAbilities.push(...document.entries); break;
         case 'deities': catalog.deities.push(...document.entries); break;
         case 'languages': catalog.languages.push(...document.entries); break;
         case 'choice-groups': catalog.choiceGroups.push(...document.entries); break;
@@ -244,6 +246,13 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       references(`${location}.groups`, entry.groups, groupIds);
     }
     if (entry.effects) checkEffects(`${location}.effects`, entry.effects);
+  }
+  const abilityIds = new Set(catalog.itemAbilities.map(({ id }) => id));
+  for (const ability of catalog.itemAbilities) {
+    const location = entryLocation('item-abilities', ability.id);
+    references(`${location}.excludes`, ability.excludes ?? [], abilityIds);
+    if (ability.excludes?.includes(ability.id)) fail(`${location}.excludes`, 'an ability cannot exclude itself');
+    if (ability.effects) checkEffects(`${location}.effects`, ability.effects);
   }
   const spellIds = new Set(catalog.spells.map(({ id }) => id));
   for (const spell of catalog.spells) references(`${entryLocation('spells', spell.id)}.levels`, Object.keys(spell.levels), classes);

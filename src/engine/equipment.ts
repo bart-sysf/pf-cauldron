@@ -1,6 +1,6 @@
-import { weaponGroupNames, type Armor, type Catalog, type Item, type Shield, type Weapon, type WeaponGroup } from '../catalog/types';
+import { weaponGroupNames, type Armor, type Catalog, type Effect, type Item, type Shield, type Weapon, type WeaponGroup } from '../catalog/types';
 import type { Inventory, InventoryEntry } from './character';
-import { unitWeight } from './inventory';
+import { customName, effectiveGear, entryWeight, gearEffects, weaponCustom, type CustomEntry } from './customization';
 import { stack, type TypedValue } from './modifiers';
 import { isWeaponProficient, type ProficiencyContext } from './proficiency';
 
@@ -35,23 +35,48 @@ export function carryLimits(strength: number, size: 'small' | 'medium') {
 
 export interface Gear { armor?: Armor; shield?: Shield }
 
+/** Worn armor and shield with enhancement, masterwork and materials already applied. */
 export function equippedGear(inventory: Inventory | undefined, catalog: Catalog): Gear {
   const gear: Gear = {};
   for (const entry of inventory?.entries ?? []) {
     if (entry.location !== 'equipped') continue;
     const item = catalog.items.find(({ id }) => id === entry.itemId);
-    if (item?.type === 'armor') gear.armor = item;
-    if (item?.type === 'shield') gear.shield = item;
+    if (item?.type === 'armor') gear.armor = effectiveGear(catalog, item, entry);
+    if (item?.type === 'shield') gear.shield = effectiveGear(catalog, item, entry);
   }
   return gear;
+}
+
+export interface InventoryEffect { effect: Effect; source: string }
+
+/** Effects of gear that is carried or worn, armor and shield abilities, and worn magic items. */
+export function inventoryEffects(inventory: Inventory | undefined, catalog: Catalog): InventoryEffect[] {
+  return (inventory?.entries ?? []).flatMap((entry): InventoryEffect[] => {
+    if (entry.location === 'stored') return [];
+    const item = catalog.items.find(({ id }) => id === entry.itemId);
+    if (!item) return [];
+    const equipped = entry.location === 'equipped';
+    if (item.type === 'wondrous') {
+      if (!equipped) return [];
+      const picks = (entry.choices?.abilities ?? '').split(',').filter(Boolean);
+      const chosen: Effect[] = item.abilityChoice
+        ? picks.filter((pick) => item.abilityChoice!.from.includes(pick as never)).map((pick) => ({
+          kind: 'ability-bonus', ability: pick as never, value: item.abilityChoice!.value, bonusType: 'enhancement' }))
+        : [];
+      return [...item.effects, ...chosen].map((effect) => ({ effect, source: item.name }));
+    }
+    if ((item.type === 'armor' || item.type === 'shield') && equipped) {
+      return gearEffects(catalog, item, entry).map((effect) => ({ effect, source: customName(catalog, entry) }));
+    }
+    return (item.effects ?? []).map((effect) => ({ effect: effect as Effect, source: item.name }));
+  });
 }
 
 export function evaluateLoad(inventory: Inventory | undefined, catalog: Catalog, strength: number | null, size: 'small' | 'medium'): Load {
   let weight = 0;
   for (const entry of inventory?.entries ?? []) {
     if (entry.location === 'stored') continue;
-    const item = catalog.items.find(({ id }) => id === entry.itemId);
-    if (item) weight += unitWeight(item, entry.size) * entry.quantity;
+    weight += entryWeight(catalog, entry) * entry.quantity;
   }
   weight = Math.round(weight * 100) / 100;
   const limits = carryLimits(strength ?? 10, size);
@@ -140,15 +165,18 @@ export function buildWeaponLines(input: WeaponLineInput): WeaponLine[] {
     const groups = weapon.groups.map((group) => stack(input.effects.filter((effect) => effect.stat === stat && effect.group === group)));
     return own + Math.max(0, ...groups);
   };
-  const add = (key: string, weapon: Weapon, entry: Pick<InventoryEntry, 'size' | 'strengthRating'>,
+  const add = (key: string, weapon: Weapon, entry: Pick<InventoryEntry, 'size' | 'strengthRating'> & Partial<CustomEntry>,
     grip: NonNullable<InventoryEntry['grip']>, mode: 'melee' | 'thrown' | 'ranged', unarmed?: { damage?: string }) => {
     const notes: string[] = [];
+    const custom = unarmed ? undefined : weaponCustom(catalog, weapon, { ...entry, itemId: weapon.id });
+    // Enhancement and masterwork attack bonuses do not stack; the higher applies.
+    const endBonus = (enhancement: number) => Math.max(enhancement, custom?.masterwork ? 1 : 0);
     let base = mode === 'melee' ? input.melee! : input.ranged!;
     const eligible = weapon.category === 'light' || weapon.category === 'unarmed' || weapon.finesse;
     if (mode === 'melee' && input.finesse && eligible && entry.size === size) {
       base = base - strength + Math.max(strength, dexterity) + (input.shield?.checkPenalty ?? 0);
     }
-    let total = base + effectTotal(weapon, 'attack');
+    let total = base + effectTotal(weapon, 'attack') + endBonus(custom?.enhancement[0] ?? 0);
     if (!unarmed && !isWeaponProficient(catalog, weapon.id, input.proficiency)) {
       total -= 4;
       notes.push('Not proficient');
@@ -162,15 +190,30 @@ export function buildWeaponLines(input: WeaponLineInput): WeaponLine[] {
       notes.push('Strength below bow rating (−2)');
     }
     if (weapon.special.includes('nonlethal') && !unarmed) notes.push('Nonlethal');
-    const bonus = strengthDamage(weapon, mode, grip, strength, entry.strengthRating) + effectTotal(weapon, 'damage') + input.alwaysDamage;
+    const second = custom?.enhancement[1];
+    if (second !== undefined && endBonus(second) !== endBonus(custom!.enhancement[0])) {
+      notes.push(`Other end: ${signed(total + endBonus(second) - endBonus(custom!.enhancement[0]))}`);
+    }
+    for (const tag of custom?.tags ?? []) notes.push(tag);
+    if (custom?.silver) notes.push('silver: −1 damage, minimum 1');
+    for (const text of custom?.critical ?? []) notes.push(text);
+    const strengthBonus = strengthDamage(weapon, mode, grip, strength, entry.strengthRating) + effectTotal(weapon, 'damage')
+      + input.alwaysDamage + (custom?.silver ? -1 : 0);
     const dice = unarmed?.damage ?? weapon.damage?.[entry.size];
-    const second = weapon.secondDamage?.[entry.size];
-    const text = (die: string) => bonus ? `${die}${signed(bonus)}` : die;
+    const secondDice = weapon.secondDamage?.[entry.size];
+    const text = (die: string, enhancement: number, extra: string[]) => {
+      const bonus = strengthBonus + enhancement;
+      return `${bonus ? `${die}${signed(bonus)}` : die}${extra.map((part) => ` plus ${part}`).join('')}`;
+    };
+    const attacks = iterativeAttacks.map((value) => total - iterativeAttacks[0] + value);
     lines.push({
-      key, name: key.endsWith(':thrown') ? `${weapon.name} (thrown)` : weapon.name,
-      attacks: iterativeAttacks.map((value) => total - iterativeAttacks[0] + value),
-      damage: dice === undefined ? '—' : second ? `${text(dice)}/${text(second)}` : text(dice),
-      critical: criticalText(weapon, input.criticalWeapons.has(weapon.id)),
+      key, name: key.endsWith(':thrown') ? `${customName(catalog, { ...entry, itemId: weapon.id })} (thrown)`
+        : custom ? customName(catalog, { ...entry, itemId: weapon.id }) : weapon.name,
+      attacks: custom?.speed ? [attacks[0], ...attacks] : attacks,
+      damage: dice === undefined ? '—' : secondDice
+        ? `${text(dice, custom?.enhancement[0] ?? 0, custom?.damage[0] ?? [])}/${text(secondDice, custom?.enhancement[1] ?? 0, custom?.damage[1] ?? [])}`
+        : text(dice, custom?.enhancement[0] ?? 0, custom?.damage[0] ?? []),
+      critical: criticalText(weapon, input.criticalWeapons.has(weapon.id) || Boolean(custom?.keen)),
       notes,
     });
   };
@@ -179,7 +222,8 @@ export function buildWeaponLines(input: WeaponLineInput): WeaponLine[] {
     const item = catalog.items.find(({ id }) => id === entry.itemId);
     if (item?.type !== 'weapon') continue;
     add(entry.key, item, entry, entry.grip, item.category === 'ranged' ? 'ranged' : 'melee');
-    if (item.category !== 'ranged' && item.range) add(`${entry.key}:thrown`, item, entry, 'main', 'thrown');
+    const throwing = item.category !== 'ranged' && (item.range || weaponCustom(catalog, item, entry).throwing);
+    if (throwing) add(`${entry.key}:thrown`, item, entry, 'main', 'thrown');
   }
   if (input.unarmed) add('unarmed-strike', unarmedStrike, { size, strengthRating: undefined }, 'main', 'melee', input.unarmed);
   return lines;
