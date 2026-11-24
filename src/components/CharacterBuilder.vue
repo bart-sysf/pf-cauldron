@@ -18,6 +18,7 @@ import AbilityEditor from './AbilityEditor.vue';
 import CharacterActions from './CharacterActions.vue';
 import CharacterReview from './CharacterReview.vue';
 import ChoiceEditor from './ChoiceEditor.vue';
+import ProfileContext from './ProfileContext.vue';
 import SkillsEditor from './SkillsEditor.vue';
 import LevelUp from './LevelUp.vue';
 
@@ -628,7 +629,6 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
           <ChoiceEditor v-if="sectionGroups.length" ref="choiceEditor" v-model:active-group="activeGroup"
             :groups="sectionGroups" :inspector-target="inspectorTarget" @select="selectChoice" />
         </div>
-        <div ref="inspectorTarget"></div>
         <nav v-if="section && view.mode === 'create'" class="form-end step-actions" aria-label="Creation steps">
           <a v-if="stepIndex > 0" class="action-text" :href="stepHref(characterSteps[stepIndex - 1])" data-journey="checkpoint">Previous</a>
           <a v-if="stepIndex < characterSteps.length - 1" class="button step-next"
@@ -637,6 +637,10 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
           <a v-else class="button button-primary step-next" :href="dashboardHref" data-journey="finish">Finish creation</a>
         </nav>
       </div>
+      <aside v-if="section && !lockedSection" class="editor-context" aria-label="What your choices do">
+        <ProfileContext :catalog="catalog" :result="current" :choices="choices" :section="section" />
+        <div ref="inspectorTarget"></div>
+      </aside>
       <aside v-if="!section" id="character-actions" class="character-actions" tabindex="-1" aria-labelledby="character-actions-heading">
         <h2 id="character-actions-heading">Character actions</h2>
         <a v-if="resumeHref && !committed" :href="resumeHref" class="button button-primary resume-action" data-journey="checkpoint">Resume creation</a>
