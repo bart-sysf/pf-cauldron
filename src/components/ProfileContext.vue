@@ -9,6 +9,7 @@ const props = defineProps<{ catalog: Catalog; result: ReturnType<typeof evaluate
 const humanize = (id: string) => id.replaceAll('-', ' ').replace(/^./, (char) => char.toUpperCase());
 const raceAdjustments = computed(() => props.result.race?.effects.flatMap((effect) =>
   effect.kind === 'ability-adjustment' ? [`${effect.value >= 0 ? '+' : ''}${effect.value} ${abilityNames[effect.ability]}`] : []) ?? []);
+const raceFeatures = computed(() => props.catalog.features.filter(({ source }) => source.kind === 'race' && source.raceId === props.result.race?.id));
 const raceLanguages = computed(() => props.result.race?.languages.map(humanize) ?? []);
 const deityDomains = computed(() => props.result.deity?.domains?.map((id) =>
   props.catalog.choiceOptions.find((option) => option.id === `cleric-domain-${id}`)?.name ?? humanize(id)) ?? []);
@@ -31,8 +32,8 @@ const showClass = computed(() => props.section === 'class');
           <p v-if="raceAdjustments.length"><strong>Ability adjustments</strong> {{ raceAdjustments.join(', ') }}</p>
           <p v-else-if="result.race.id === 'human'"><strong>Ability adjustments</strong> +2 to one ability of your choice</p>
           <p v-if="result.race.features.length"><strong>Traits</strong> {{ result.race.features.join(', ') }}</p>
-          <ul v-if="result.race.situational.length">
-            <li v-for="note in result.race.situational" :key="note">{{ note }}</li>
+          <ul v-if="raceFeatures.length">
+            <li v-for="feature in raceFeatures" :key="feature.id"><strong>{{ feature.name }}</strong> {{ feature.summary }}</li>
           </ul>
           <p v-if="raceLanguages.length"><strong>Languages</strong> {{ raceLanguages.join(', ') }}</p>
         </template>
@@ -65,9 +66,6 @@ const showClass = computed(() => props.section === 'class');
           <summary><strong>Class skills</strong> ({{ skillNames.length }})</summary>
           <p>{{ skillNames.join(', ') }}</p>
         </details>
-        <ul v-if="result.characterClass.situational.length">
-          <li v-for="note in result.characterClass.situational" :key="note">{{ note }}</li>
-        </ul>
       </template>
       <p v-else class="section-note">Choose a class to see its role and features.</p>
     </section>

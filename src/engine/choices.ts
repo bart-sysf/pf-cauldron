@@ -1,7 +1,8 @@
 import {
   abilityNames, standardGroups, type AbilityId, type Catalog, type CharacterClass, type ChoiceEffect,
-  type ChoiceGrant, type ChoicePool, type GrantOwner, type Prerequisite, type Race, type StatId,
+  type ChoiceGrant, type ChoicePool, type GrantOwner, type Prerequisite, type Race, type StatTarget,
 } from '../catalog/types';
+import type { SourcedEffect } from './features';
 import { firstPrerequisite, type RuleContext } from './prerequisites';
 
 export interface EvaluatedChoiceOption {
@@ -82,20 +83,36 @@ interface SlotDefinition {
   picks: string[];
 }
 
-const stats: Record<StatId, string> = {
+const stats: Record<StatTarget, string> = {
   hp: 'maximum HP', initiative: 'initiative', ac: 'AC', fort: 'Fortitude save',
-  ref: 'Reflex save', will: 'Will save',
+  ref: 'Reflex save', will: 'Will save', saves: 'saves', attack: 'attack rolls', melee: 'melee attack rolls',
+  ranged: 'ranged attack rolls', damage: 'damage', cmb: 'CMB', cmd: 'CMD', speed: 'speed',
 };
 
+const quietEffects = new Set<ChoiceEffect['kind']>(['rule-feature', 'skill-substitute', 'class-skill', 'defense', 'language']);
+
+function amountText(value: number | object) {
+  return typeof value === 'number' ? `${value >= 0 ? '+' : ''}${value}` : 'A scaling bonus to';
+}
+
 export function effectDescription(effect: ChoiceEffect, skillName?: string) {
-  if (effect.kind === 'proficiency') return `Proficiency with ${effect.id.replaceAll('-', ' ')}`;
-  if (effect.kind === 'grant-feat') return `Grants the ${skillName ?? effect.id} feat`;
-  if (effect.kind === 'skill-focus') return `+3 ${skillName ?? effect.skill} (+6 at 10 ranks)`;
-  const sign = effect.value >= 0 ? '+' : '';
-  if (effect.kind === 'skill-modifier') return `${sign}${effect.value} ${skillName ?? effect.skill}`;
-  if (effect.kind === 'stat-modifier') return `${sign}${effect.value} ${stats[effect.stat]}`;
-  if (effect.kind === 'skill-ranks') return `${sign}${effect.value} skill ${effect.value === 1 ? 'rank' : 'ranks'}`;
-  return `${sign}${effect.value} ${abilityNames[effect.ability]}`;
+  const vs = 'vs' in effect && effect.vs ? ` ${effect.vs}` : '';
+  switch (effect.kind) {
+    case 'proficiency': return `Proficiency with ${effect.id.replaceAll('-', ' ')}`;
+    case 'grant-feat': return `Grants the ${skillName ?? effect.id} feat`;
+    case 'skill-focus': return `+3 ${skillName ?? effect.skill} (+6 at 10 ranks)`;
+    case 'skill-modifier': return `${amountText(effect.value)} ${skillName ?? effect.skill}${vs}`;
+    case 'stat-modifier': return `${amountText(effect.value)} ${stats[effect.stat]}${vs}`;
+    case 'skill-ranks': return `+${effect.value} skill ${effect.value === 1 ? 'rank' : 'ranks'}`;
+    case 'ability-adjustment': return `${effect.value >= 0 ? '+' : ''}${effect.value} ${abilityNames[effect.ability]}`;
+    case 'ability-bonus': return `${amountText(effect.value)} ${abilityNames[effect.ability]}`;
+    case 'class-skill': return `${skillName ?? effect.skill} is a class skill`;
+    case 'untrained-skill': return `${skillName ?? effect.skill} can be used untrained`;
+    case 'skill-substitute': return `Can use this skill in place of other skills`;
+    case 'defense': return effect.label;
+    case 'rule-feature': return `Counts as ${effect.id.replaceAll('-', ' ')}`;
+    case 'language': return `Speak ${effect.id}`;
+  }
 }
 
 function ownerName(catalog: Catalog, owner: GrantOwner | undefined, context: Identity) {
@@ -189,7 +206,7 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
     && (!option.grantId || option.grantId === grant.id)).map((option) => ({
     id: option.id, name: option.name, source: option.source,
     effects: option.effects,
-    detail: [...option.effects.map((effect) => effectDescription(effect, 'skill' in effect
+    detail: [...option.effects.filter(({ kind }) => !quietEffects.has(kind)).map((effect) => effectDescription(effect, 'skill' in effect
       ? catalog.skills.find(({ id }) => id === effect.skill)?.name : undefined)).filter((detail) => detail !== option.name), ...(option.note ? [option.note] : [])],
     blocked: firstBlocked(catalog, option.prerequisites, context),
   }));
@@ -206,7 +223,7 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
   const overage = allowance > 0 && picks.length > allowance;
   const overageReason = overage ? `Clear ${picks.length - allowance} to bring this choice within its allowance.` : undefined;
   const issues: CharacterIssue[] = [];
-  const effects: ChoiceEffect[] = [];
+  const effects: SourcedEffect[] = [];
   const addIssue = (target: string, message: string) => issues.push({ field: target, message, groupId: grant.groupId });
   function duplicate(optionId: string) {
     if (picks.indexOf(optionId) !== picks.lastIndexOf(optionId)) return 'Choose each option only once in this slot.';
@@ -226,7 +243,7 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
         : definition.reason ?? overageReason ?? option.blocked ?? duplicate(optionId);
     const target = `${field}:${index}`;
     if (reason) addIssue(target, reason);
-    else if (option) effects.push(...option.effects);
+    else if (option) effects.push(...option.effects.map((effect) => ({ effect, source: option.name })));
     return {
       id: optionId, name: option?.name ?? optionId, source: option?.source, detail: option?.detail ?? [],
       field: target, reason, effective: !reason, index,
@@ -274,7 +291,7 @@ function unavailableSlot(catalog: Catalog, id: string, picks: string[]) {
     allowed: 0, replaceable: false, reason, selected, options: [],
   };
   return {
-    groupId, slot, effects: [] as ChoiceEffect[],
+    groupId, slot, effects: [] as SourcedEffect[],
     issues: selected.map((pick) => ({ field: pick.field, groupId, message: reason })),
   };
 }
@@ -287,7 +304,7 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, identity: Id
     .map((slot) => evaluate(slot, identity));
 
   return {
-    adjustments: adjustments.flatMap(({ effects }) => effects),
+    adjustments: adjustments.flatMap(({ effects }) => effects.map(({ effect }) => effect)),
     finish(scores: FinalScores, rules?: RuleContext) {
       const feats = new Set(rules?.feats);
       const proficiencies = new Set(rules?.proficiencies);
@@ -332,7 +349,7 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, identity: Id
         .flatMap(({ slot }) => slot.selected.filter(({ effective }) => effective).map(({ id }) => id));
       return {
         choiceGroups, issues: slots.flatMap(({ issues }) => issues),
-        effects: slots.flatMap(({ effects }) => effects).filter((effect) => effect.kind !== 'ability-adjustment'),
+        effects: slots.flatMap(({ effects }) => effects).filter(({ effect }) => effect.kind !== 'ability-adjustment'),
         languages: {
           automatic: identity.race?.languages ?? [],
           budget: identity.race && scores.int.modifier !== null ? languageSlots.reduce((sum, slot) => sum + slot.allowance, 0) : null,

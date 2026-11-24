@@ -126,4 +126,42 @@ describe('bundled catalog extension', () => {
     expect(result().stats).toMatchObject({ ac: 12, fort: 4 });
     expect(result().skillBudget).toBe(4);
   });
+
+  describe('catalog features', () => {
+    const savant = (picks: string[]) => {
+      const choices = dwarfFighter();
+      choices.creationStep = null;
+      choices.classId = 'test-savant';
+      choices.favoredClassIds = ['test-savant'];
+      delete choices.picks['fighter-bonus'];
+      const entry = (classId: string, extra = {}) => ({
+        classId, hitDieResult: 3, favoredBenefit: 'hp' as const, skillRanks: {}, picks: {}, replacements: [], ...extra,
+      });
+      choices.advancement = [entry('test-savant', { picks: { 'test-initiation:test-savant:2': picks } })];
+      return { choices, entry };
+    };
+
+    it('shows a scaled use count and recomputes while its state is active', () => {
+      const { choices } = savant(['test-take-cover']);
+      const calm = evaluateCharacter(catalog, choices);
+      expect(calm.features.find(({ id }) => id === 'test-savant-focus')).toMatchObject({ group: 'Test Savant', uses: '3/day' });
+      expect(calm.states).toEqual([{ id: 'focused', name: 'Focused', active: false }]);
+      const focused = evaluateCharacter(catalog, { ...choices, activeStates: ['focused'] });
+      expect(focused.stats.will).toBe(calm.stats.will! + 2);
+      expect(focused.states[0].active).toBe(true);
+    });
+
+    it('counts option effect levels since the pick', () => {
+      const { choices, entry } = savant(['test-slow-burn']);
+      const control = savant(['test-take-cover']).choices;
+      const reflexGain = (source: typeof choices, control: typeof choices) =>
+        evaluateCharacter(catalog, source).stats.ref! - evaluateCharacter(catalog, control).stats.ref!;
+      // Picked at savant level 2 and still level 2: no levels since the pick.
+      expect(reflexGain(choices, control)).toBe(0);
+      choices.advancement.push(entry('test-savant'));
+      control.advancement.push(entry('test-savant'));
+      // Now at savant level 3: one level since the pick.
+      expect(reflexGain(choices, control)).toBe(1);
+    });
+  });
 });

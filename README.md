@@ -101,4 +101,35 @@ A `choice-options` entry can join an existing group or target one grant using `g
 
 The test-only Training source adds [Stone hall practice and Drill routine](tests/fixtures/catalog/extension/grants.yaml) for Dwarves and Fighters. Its [options](tests/fixtures/catalog/extension/options.yaml) also add Extra Training to Core's favored class benefit category. A grant points to the race or class that provides the allowance. The manifest identifies the source book for each option.
 
+### Add a class, race or feat feature
+
+A `features` document describes what a feature does on the sheet. Put it in a file such as `features-classes.yaml`. Each entry needs a `source` (a class `featureId` from the progression table, a class `level`, a `race`, a `feat`, or selected `option` IDs), a plain-words `summary`, and a list of `effects`. A feature is active while its source is present and the owner's level reaches `minLevel`. Inactive features never appear on the sheet.
+
+Any number can be a plain value or a `Scale`. A Scale adds an optional `base`, a `level` term (`multiplier`, `divisor` and `offset`, rounded down), a `table` of `[level, value]` rows (the highest row at or below the level applies), an `ability` modifier (`abilityPositive` ignores penalties) and a `min` and `max`. Rage rounds per day are `{ base: 2, level: { multiplier: 2 }, ability: con }`. Use `uses`, `dc` and `values` to show these numbers on the sheet, and `effects` to change statistics, skills, defenses and senses. Bonuses carry a `bonusType`. Same-type bonuses take the highest, except `untyped` and `dodge` bonuses, which sum. Penalties always sum.
+
+An effect with `vs` never changes a total. It appears as its own line, such as `Will +1 vs fear (Bravery)`. A feature with `state` becomes a toggle on the dashboard, and an effect with `when` applies only while that state is on. The toggle is saved with the character in `activeStates`.
+
+```yaml
+kind: features
+entries:
+  - id: barbarian-rage
+    name: Rage
+    source: { kind: class, classId: barbarian, featureId: rage }
+    type: Ex
+    summary: "Enter a fury that boosts Strength, Constitution and Will at the cost of AC."
+    uses: { amount: { base: 2, level: { multiplier: 2 }, ability: con }, per: rounds }
+    state: { id: rage, name: Raging }
+    effects:
+      - { kind: ability-bonus, ability: str, value: 4, bonusType: morale, when: rage }
+      - { kind: stat-modifier, stat: ac, value: -2, when: rage }
+  - id: fighter-bravery
+    name: Bravery
+    source: { kind: class, classId: fighter, featureId: bravery }
+    summary: "A bonus on Will saves against fear."
+    effects:
+      - { kind: stat-modifier, stat: will, value: { table: [[2, 1], [6, 2], [10, 3]] }, vs: fear }
+```
+
+The loader rejects an unknown class, race, feat, option, `featureId`, granted feat, language or skill, a `when` that names no state, a duplicate state ID, and a `minLevel` above 20. The test-only Training source adds a [feature with a scaled use count and a state](tests/fixtures/catalog/extension/features.yaml).
+
 Choice workspaces route by stable standard group IDs and typed grant pools. Ability adjustments appear in Ability scores, the favored benefit in Class, and language grants in Languages. Feats and other choices holds the remaining grants. Unknown or inactive saved slots remain reachable for correction.

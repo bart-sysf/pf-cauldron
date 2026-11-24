@@ -33,9 +33,6 @@ entries:
       - Fast movement
       - rage
       - Weapon and armor proficiency
-    situational:
-      - Rage modifies Strength, Constitution, Will saves and AC while active. See the class feature for
-        duration and restrictions.
     proficiencies:
       - simple-weapons
       - martial-weapons
@@ -236,8 +233,6 @@ entries:
       - fascinate
       - inspire courage +1
       - Weapon and armor proficiency
-    situational:
-      - Bardic performances require their specified components and stop as the performance rules describe.
     proficiencies:
       - simple-weapons
       - longsword
@@ -750,9 +745,6 @@ entries:
       - domains
       - orisons
       - Weapon and armor proficiency
-    situational:
-      - A deity can also grant proficiency in its favored weapon. Channel energy has a specified energy type
-        and can affect living creatures or undead.
     proficiencies:
       - simple-weapons
       - light-armor
@@ -1121,9 +1113,6 @@ entries:
       - orisons
       - wild empathy
       - Weapon and armor proficiency
-    situational:
-      - Metal armor and shields are prohibited. Nature bond grants either a companion or a nature domain. Wild
-        shape is resolved separately from the unequipped sheet.
     proficiencies:
       - club
       - dagger
@@ -1511,8 +1500,6 @@ entries:
     features:
       - Bonus combat feat
       - Weapon and armor proficiency
-    situational:
-      - Proficient with simple and martial weapons, all armor, and shields including tower shields.
     proficiencies:
       - simple-weapons
       - martial-weapons
@@ -1691,9 +1678,6 @@ entries:
       - stunning fist
       - unarmed strike
       - Weapon and armor proficiency
-    situational:
-      - Monk AC, movement and flurry have equipment and encumbrance conditions. Monk unarmed damage in the
-        progression table is for Medium creatures.
     proficiencies:
       - club
       - light-crossbow
@@ -1994,9 +1978,6 @@ entries:
       - detect evil
       - smite evil 1/day
       - Weapon and armor proficiency
-    situational:
-      - Divine grace applies Charisma bonus to saving throws. Smite, auras, mercies and divine bond have their
-        own conditions.
     proficiencies:
       - simple-weapons
       - martial-weapons
@@ -2294,9 +2275,6 @@ entries:
       - track
       - wild empathy
       - Weapon and armor proficiency
-    situational:
-      - Favored enemy and favored terrain modifiers apply in their stated contexts. Combat style bonus feats
-        ignore prerequisites and require light, medium or no armor.
     proficiencies:
       - simple-weapons
       - martial-weapons
@@ -2607,12 +2585,6 @@ entries:
       - Sneak attack
       - Trapfinding
       - Weapon and armor proficiency
-    situational:
-      - Sneak attack adds 1d6 against a flanked target or one denied its Dexterity bonus to AC. Ranged attacks
-        must be within 30 feet.
-      - Trapfinding adds +1 Perception to locate traps and +1 Disable Device at level 1. Magical traps can be
-        disarmed.
-      - Proficient with simple weapons, hand crossbow, rapier, sap, shortbow, short sword, and light armor.
     proficiencies:
       - simple-weapons
       - hand-crossbow
@@ -2789,8 +2761,6 @@ entries:
       - cantrips
       - eschew materials
       - Weapon and armor proficiency
-    situational:
-      - Bloodlines add class features, an additional class skill, bonus spells and designated feats.
     proficiencies:
       - simple-weapons
     progression:
@@ -3383,9 +3353,6 @@ entries:
       - cantrips
       - Scribe Scroll
       - Weapon and armor proficiency
-    situational:
-      - Specialists prepare additional school spells and use two preparation slots for opposition-school
-        spells.
     proficiencies:
       - club
       - dagger

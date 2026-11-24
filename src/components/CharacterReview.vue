@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { abilities, abilityNames, type CharacterChoices, type CharacterStep, type evaluateCharacter } from '../engine/character';
 import { choiceGroupsForSection, sectionHref, sectionLabels } from '../engine/character-sections';
+import CharacterFeatures from './CharacterFeatures.vue';
 import CharacterStats from './CharacterStats.vue';
 
 const props = defineProps<{
@@ -11,6 +12,7 @@ const props = defineProps<{
   editHref: (field: string) => string;
   only?: CharacterStep;
 }>();
+defineEmits<{ toggleState: [id: string] }>();
 
 const identity = computed(() => [
   ['Gender', props.choices.gender.trim()],
@@ -33,6 +35,11 @@ function signed(value: number | null) {
   return value === null ? '—' : value >= 0 ? `+${value}` : String(value);
 }
 
+function skillLines(id: string) {
+  return props.result.conditionals.filter(({ target }) => target === `skill:${id}`)
+    .map(({ value, vs, sources }) => `${signed(value)} ${vs} (${sources.join(', ')})`);
+}
+
 function editLink(section: CharacterStep) {
   return sectionHref('edit', section, props.characterId);
 }
@@ -47,8 +54,10 @@ function editLink(section: CharacterStep) {
     <div class="review-body">
       <section v-if="!only" class="review-section" aria-labelledby="statistics-heading">
         <h2 id="statistics-heading">Unequipped statistics</h2>
-        <CharacterStats :stats="result.stats" :iterative-attacks="result.progression.iterativeAttacks" />
+        <CharacterStats :stats="result.stats" :iterative-attacks="result.progression.iterativeAttacks"
+          :conditionals="result.conditionals" :defenses="result.defenses" :states="result.states" @toggle-state="$emit('toggleState', $event)" />
       </section>
+      <CharacterFeatures v-if="!only" :features="result.features" />
       <section v-if="!only" class="review-section" aria-labelledby="information-review-heading">
         <div class="review-section-heading">
           <h2 id="information-review-heading">Character information</h2>
@@ -105,9 +114,6 @@ function editLink(section: CharacterStep) {
             <div v-if="result.race" class="feature-group">
               <h3>{{ result.race.name }}</h3>
               <p>{{ result.race.features.join(', ') }}</p>
-              <ul v-if="result.race.situational.length" class="situational-list">
-                <li v-for="detail in result.race.situational" :key="detail">{{ detail }}</li>
-              </ul>
             </div>
             <div v-for="entry in result.progression.classHistory" :key="entry.id" class="feature-group">
               <h3>{{ entry.name }} {{ entry.level }}</h3>
@@ -118,9 +124,6 @@ function editLink(section: CharacterStep) {
               <dl v-if="entry.detail" class="identity-grid">
                 <div v-for="(value, label) in entry.detail" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
               </dl>
-              <ul v-if="entry.id === result.characterClass?.id && result.characterClass.situational.length" class="situational-list">
-                <li v-for="detail in result.characterClass.situational" :key="detail">{{ detail }}</li>
-              </ul>
             </div>
           </details>
           <details v-if="result.progression.selectedFeatures.length" class="dashboard-details">
@@ -159,10 +162,11 @@ function editLink(section: CharacterStep) {
                   <th scope="row">{{ skill.name }} <span class="skill-ability">{{ skill.ability.toUpperCase() }}</span></th>
                   <td>{{ result.characterClass ? skill.classSkill ? 'Yes' : 'No' : '—' }}</td>
                   <td>{{ skill.rank }}</td>
-                  <td :class="{ emphasis: !skill.unavailable }">{{ skill.unavailable ? 'Untrained' : signed(skill.total) }}
+                  <td :class="{ emphasis: !skill.unavailable && !skill.blocked }">{{ skill.blocked ?? (skill.unavailable ? 'Untrained' : signed(skill.total)) }}
                     <small v-for="alternative in skill.alternatives" :key="alternative.name" class="section-note">
                       {{ signed(alternative.total) }} via {{ alternative.name }}
                     </small>
+                    <small v-for="line in skillLines(skill.id)" :key="line" class="section-note">{{ line }}</small>
                   </td>
                 </tr>
               </tbody>

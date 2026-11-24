@@ -6,16 +6,52 @@ export const alignmentNames = [
 export type Alignment = typeof alignmentNames[number];
 
 export type StatId = 'hp' | 'initiative' | 'ac' | 'fort' | 'ref' | 'will';
+export type StatTarget = StatId | 'saves' | 'attack' | 'melee' | 'ranged' | 'damage' | 'cmb' | 'cmd' | 'speed';
+/** A skill ID, `knowledge` (every Knowledge skill) or `all`. */
+export type SkillTarget = string;
+
+export type BonusType = 'untyped' | 'dodge' | 'morale' | 'enhancement' | 'deflection' | 'natural' | 'racial'
+  | 'insight' | 'luck' | 'sacred' | 'profane' | 'competence' | 'resistance' | 'inherent' | 'circumstance' | 'size';
+export interface Scale {
+  base?: number;
+  level?: { multiplier?: number; divisor?: number; offset?: number };
+  table?: [number, number][];
+  ability?: AbilityId;
+  abilityPositive?: boolean;
+  min?: number;
+  max?: number;
+  levelBasis?: 'owner' | 'since-pick';
+}
+export type Amount = number | Scale;
+
+interface Qualifiers {
+  bonusType?: BonusType;
+  vs?: string;
+  when?: string;
+  minLevel?: number;
+  maxLevel?: number;
+}
+export type DefenseKind = 'dr' | 'resist' | 'immunity' | 'sr' | 'sense' | 'movement';
 
 export type Effect =
   | { kind: 'ability-adjustment'; ability: AbilityId | 'chosen'; value: number }
   | { kind: 'extra-feat'; id: string; category: 'general' | 'combat'; count: number }
-  | { kind: 'skill-ranks'; value: number }
-  | { kind: 'skill-modifier'; skill: string; value: number }
+  | { kind: 'skill-ranks'; value: number; perLevel?: boolean }
+  | ({ kind: 'skill-modifier'; skill: SkillTarget; value: Amount } & Qualifiers)
   | { kind: 'skill-focus'; skill: string }
   | { kind: 'grant-feat'; id: string }
   | { kind: 'proficiency'; id: string }
-  | { kind: 'stat-modifier'; stat: StatId; value: number };
+  | ({ kind: 'stat-modifier'; stat: StatTarget; value: Amount } & Qualifiers)
+  | { kind: 'ability-bonus'; ability: AbilityId; value: Amount; bonusType: BonusType; when?: string; minLevel?: number; maxLevel?: number }
+  | { kind: 'class-skill'; skill: SkillTarget; minLevel?: number }
+  | { kind: 'untrained-skill'; skill: SkillTarget; minLevel?: number }
+  | { kind: 'skill-unavailable'; abilities: AbilityId[]; except: string[]; when: string }
+  | { kind: 'skill-substitute'; from: string; skills: string[] }
+  | { kind: 'defense'; defense: DefenseKind; label: string; value?: Amount; stacks?: boolean; when?: string; minLevel?: number; maxLevel?: number }
+  | { kind: 'rule-feature'; id: string }
+  | { kind: 'language'; id: string }
+  | { kind: 'cmb-class-level'; classId: string }
+  | { kind: 'flag'; flag: 'uncanny-dodge' };
 
 export const abilityNames: Record<AbilityId, string> = {
   str: 'Strength',
@@ -28,7 +64,9 @@ export const abilityNames: Record<AbilityId, string> = {
 
 export type ChoiceEffect =
   | { kind: 'ability-adjustment'; ability: AbilityId; value: number }
-  | Extract<Effect, { kind: 'skill-ranks' | 'stat-modifier' | 'skill-modifier' | 'skill-focus' | 'grant-feat' | 'proficiency' }>;
+  | Extract<Effect, { kind: 'skill-ranks' | 'stat-modifier' | 'skill-modifier' | 'skill-focus' | 'grant-feat' | 'proficiency'
+    | 'ability-bonus' | 'class-skill' | 'untrained-skill' | 'skill-substitute' | 'defense' | 'rule-feature' | 'language' }>;
+export type FeatEffect = Extract<Effect, { kind: 'stat-modifier' | 'skill-modifier' | 'skill-focus' | 'proficiency' }>;
 
 export type Prerequisite =
   | { kind: 'minimum-ability'; ability: AbilityId; value: number }
@@ -48,9 +86,12 @@ export interface Entity {
 }
 
 export interface Race extends Entity {
+  size: 'small' | 'medium';
+  speed: number;
+  favoredClassCount?: number;
   effects: Effect[];
   features: string[];
-  situational: string[];
+  situational?: string[];
   languages: string[];
   bonusLanguages: string[];
   openBonusLanguages?: boolean;
@@ -100,7 +141,7 @@ export interface CharacterClass extends Entity {
   proficiencies?: string[];
   effects: Effect[];
   features: string[];
-  situational: string[];
+  situational?: string[];
 }
 
 export interface Skill extends Entity {
@@ -112,9 +153,36 @@ export interface Feat extends Entity {
   note?: string;
   category: 'general' | 'combat';
   prerequisites: Prerequisite[];
-  effects: Extract<Effect, { kind: 'stat-modifier' | 'skill-modifier' | 'skill-focus' | 'proficiency' }>[];
+  effects: FeatEffect[];
   parameter?: { kind: 'skill' | 'weapon' | 'school'; baseId: string; target: string };
 
+}
+
+export type FeatureSource =
+  | { kind: 'class'; classId: string; featureId: string }
+  | { kind: 'class'; classId: string; level: number }
+  | { kind: 'race'; raceId: string }
+  | { kind: 'feat'; featId: string }
+  | { kind: 'option'; optionIds: string[]; levelOf: string[] };
+export interface FeatureValue {
+  label: string;
+  amount?: Amount;
+  format?: 'number' | 'bonus' | 'feet';
+  dice?: { count: Amount; sides: 3 | 4 | 6 | 8 | 10 | 12; bonus?: Amount };
+  text?: string;
+  table?: [number, string][];
+  bySize?: { small: [number, string][]; medium: [number, string][] };
+}
+export interface Feature extends Entity {
+  source: FeatureSource;
+  minLevel?: number;
+  type?: 'Ex' | 'Su' | 'Sp';
+  summary: string;
+  uses?: { amount: Amount; per: 'day' | 'rounds' | 'minutes' | 'feet' | 'points'; atWillFrom?: number };
+  dc?: Amount;
+  values?: FeatureValue[];
+  state?: { id: string; name: string };
+  effects: Effect[];
 }
 
 export interface Deity extends Entity {
@@ -184,6 +252,7 @@ export interface Catalog {
   choiceGrants: ChoiceGrant[];
   choiceOptions: ChoiceOption[];
   races: Race[];
+  features: Feature[];
   classes: CharacterClass[];
   skills: Skill[];
   feats: Feat[];

@@ -1,0 +1,371 @@
+import type {
+  AbilityId, BonusType, Catalog, Effect, Feature, FeatureValue, Race, Skill,
+} from '../catalog/types';
+import { stack, type TypedValue } from './modifiers';
+import { evaluateScale } from './scale';
+
+const abilityIds = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
+type Modifiers = Record<AbilityId, number | null>;
+type Scores = Record<AbilityId, { score: number | null; modifier: number | null }>;
+
+export interface SourcedEffect {
+  effect: Effect;
+  /** Display name of the option, feat or race that supplied the effect. */
+  source: string;
+  /** Class whose level gates the effect; the character level applies when absent. */
+  classId?: string;
+  /** Level in `classId` at which the option was picked. */
+  pickLevel?: number;
+}
+
+export interface ActiveFeature { feature: Feature; level: number }
+export interface FeatureView {
+  id: string;
+  name: string;
+  group: string;
+  type?: 'Ex' | 'Su' | 'Sp';
+  uses?: string;
+  dc?: number | null;
+  values: { label: string; text: string }[];
+  summary: string;
+  state?: { id: string; name: string; active: boolean };
+}
+export interface StateView { id: string; name: string; active: boolean }
+export interface Conditional { target: string; value: number; vs: string; sources: string[] }
+export interface DefenseView { label: string; sources: string[] }
+
+const rowLevels = new WeakMap<Catalog, Map<string, number>>();
+function featureRow(catalog: Catalog, classId: string, featureId: string) {
+  let cache = rowLevels.get(catalog);
+  if (!cache) {
+    cache = new Map();
+    for (const entry of catalog.classes) {
+      for (const row of entry.progression?.levels ?? []) {
+        for (const id of row.featureIds ?? []) if (!cache.has(`${entry.id}:${id}`)) cache.set(`${entry.id}:${id}`, row.level);
+      }
+    }
+    rowLevels.set(catalog, cache);
+  }
+  return cache.get(`${classId}:${featureId}`);
+}
+
+interface ActivationInput {
+  raceId: string;
+  classLevels: ReadonlyMap<string, number>;
+  totalLevel: number;
+  selected: ReadonlySet<string>;
+  feats: ReadonlySet<string>;
+}
+
+/** Features whose source is present and whose level basis reaches `minLevel`. */
+export function activeFeatures(catalog: Catalog, input: ActivationInput): ActiveFeature[] {
+  const result: ActiveFeature[] = [];
+  for (const feature of catalog.features) {
+    const { source } = feature;
+    let level: number | undefined;
+    if (source.kind === 'class') {
+      const classLevel = input.classLevels.get(source.classId);
+      if (classLevel === undefined) continue;
+      const unlock = 'featureId' in source ? featureRow(catalog, source.classId, source.featureId) : source.level;
+      if (unlock === undefined || classLevel < unlock) continue;
+      level = classLevel;
+    } else if (source.kind === 'race') {
+      if (source.raceId === input.raceId) level = input.totalLevel;
+    } else if (source.kind === 'feat') {
+      if (input.feats.has(source.featId)) level = input.totalLevel;
+    } else if (source.optionIds.some((id) => input.selected.has(id))) {
+      level = source.levelOf.length ? Math.max(...source.levelOf.map((id) => input.classLevels.get(id) ?? 0)) : input.totalLevel;
+    }
+    if (level !== undefined && level >= (feature.minLevel ?? 1)) result.push({ feature, level });
+  }
+  return result;
+}
+
+export function grantedFeatIds(active: readonly ActiveFeature[]) {
+  return active.flatMap(({ feature }) => feature.effects.flatMap((effect) => effect.kind === 'grant-feat' ? [effect.id] : []));
+}
+
+export interface SheetInput {
+  catalog: Catalog;
+  race?: Race;
+  classLevels: ReadonlyMap<string, number>;
+  totalLevel: number;
+  selected: ReadonlySet<string>;
+  feats: ReadonlySet<string>;
+  /** Feats taken through a slot; their effects arrive in `sourcedEffects`. Feats granted by features are added here. */
+  purchasedFeats: ReadonlySet<string>;
+  scores: Scores;
+  activeStates: readonly string[];
+  sourcedEffects: readonly SourcedEffect[];
+  base: { bab: number; fort: number; ref: number; will: number };
+  hasClass: boolean;
+  /** Hit Die result of every level in order, or null when unresolved. */
+  hitDice: number[];
+  favoredHp: number;
+  ranks: Readonly<Record<string, number>>;
+  classSkills: ReadonlySet<string>;
+  /** BAB a class contributes on its own at its current level. */
+  classBab: (classId: string) => number;
+}
+
+interface Entry { effect: Effect; source: string; level: number; pickLevel?: number }
+const acCmdTypes = new Set<BonusType>(['circumstance', 'deflection', 'dodge', 'insight', 'luck', 'morale', 'profane', 'sacred']);
+const signed = (value: number) => value >= 0 ? `+${value}` : String(value);
+const modifierOf = (score: number | null) => score === null ? null : Math.floor((score - 10) / 2);
+
+function pickRow<T>(table: readonly [number, T][], level: number) {
+  let best: [number, T] | undefined;
+  for (const row of table) if (row[0] <= level && (!best || row[0] > best[0])) best = row;
+  return best?.[1];
+}
+
+function matchesSkill(target: string, skill: string) {
+  return target === skill || target === 'all' || (target === 'knowledge' && skill.startsWith('knowledge-'));
+}
+
+function unique(values: string[]) {
+  return [...new Set(values)];
+}
+
+function renderValue(value: FeatureValue, level: number, modifiers: Modifiers, size: 'small' | 'medium') {
+  const suffix = value.text && (value.amount !== undefined || value.dice) ? ` ${value.text}` : '';
+  if (value.table || value.bySize) {
+    const text = pickRow(value.table ?? value.bySize![size], level);
+    return text === undefined ? undefined : { label: value.label, text };
+  }
+  if (value.dice) {
+    const count = evaluateScale(value.dice.count, { level, modifiers });
+    const bonus = value.dice.bonus === undefined ? 0 : evaluateScale(value.dice.bonus, { level, modifiers });
+    if (count === null || bonus === null) return { label: value.label, text: '—' };
+    if (count === 0) return undefined;
+    return { label: value.label, text: `${count}d${value.dice.sides}${bonus ? signed(bonus) : ''}${suffix}` };
+  }
+  if (value.amount !== undefined) {
+    const amount = evaluateScale(value.amount, { level, modifiers });
+    if (amount === null) return { label: value.label, text: '—' };
+    const text = value.format === 'bonus' ? signed(amount) : value.format === 'feet' ? `${amount} ft` : String(amount);
+    return { label: value.label, text: text + suffix };
+  }
+  return value.text === undefined ? undefined : { label: value.label, text: value.text };
+}
+
+function renderUses(feature: Feature, level: number, modifiers: Modifiers) {
+  const { uses } = feature;
+  if (!uses) return undefined;
+  if (uses.atWillFrom !== undefined && level >= uses.atWillFrom) return 'At will';
+  const amount = evaluateScale(uses.amount, { level, modifiers });
+  if (amount === null) return '—';
+  switch (uses.per) {
+    case 'day': return `${amount}/day`;
+    case 'rounds': return `${amount} rounds/day`;
+    case 'minutes': return `${amount} minutes/day`;
+    case 'feet': return `${amount} ft/day`;
+    default: return `${amount} points`;
+  }
+}
+
+function defenseText(kind: string, label: string, value: number | undefined) {
+  if (kind === 'dr') return `DR ${value}/${label}`;
+  if (kind === 'resist') return `Resist ${label} ${value}`;
+  if (kind === 'immunity') return `Immune: ${label}`;
+  if (kind === 'sr') return `SR ${value}`;
+  if (value === undefined) return label;
+  const [, head, tail = ''] = /^(.*?)( \(.*\))?$/.exec(label) ?? [];
+  return `${head} ${value} ft${tail}`;
+}
+
+export function evaluateSheet(input: SheetInput) {
+  const { catalog, race, classLevels, totalLevel } = input;
+  const size = race?.size ?? 'medium';
+  const small = size === 'small';
+  const active = activeFeatures(catalog, {
+    raceId: race?.id ?? '', classLevels, totalLevel, selected: input.selected, feats: input.feats,
+  });
+  const stateNames = new Map(active.flatMap(({ feature }) => feature.state ? [[feature.state.id, feature.state.name] as const] : []));
+  const activeStates = new Set(input.activeStates.filter((id) => stateNames.has(id)));
+  const baseModifiers = Object.fromEntries(abilityIds.map((id) => [id, input.scores[id].modifier])) as Modifiers;
+
+  const levelOf = (classId?: string) => classId === undefined ? totalLevel : classLevels.get(classId) ?? totalLevel;
+  const grantedFeats = catalog.feats.filter(({ id }) => grantedFeatIds(active).includes(id) && !input.purchasedFeats.has(id));
+  const raw: Entry[] = [
+    ...grantedFeats.flatMap((feat) => feat.effects.map((effect) => ({ effect, source: feat.name, level: totalLevel }))),
+    ...active.flatMap(({ feature, level }) => feature.effects.map((effect) => ({ effect, source: feature.name, level }))),
+    ...input.sourcedEffects.map(({ effect, source, classId, pickLevel }) => ({ effect, source, level: levelOf(classId), pickLevel })),
+  ];
+  const gates = (entry: Entry) => {
+    const effect = entry.effect as { when?: string; minLevel?: number; maxLevel?: number };
+    return !(effect.minLevel !== undefined && entry.level < effect.minLevel)
+      && !(effect.maxLevel !== undefined && entry.level > effect.maxLevel)
+      && !(effect.when !== undefined && !activeStates.has(effect.when));
+  };
+  const entries = raw.filter(gates);
+
+  const abilityBonuses = new Map<AbilityId, TypedValue[]>();
+  for (const { effect, level, pickLevel } of entries) {
+    if (effect.kind !== 'ability-bonus') continue;
+    const value = evaluateScale(effect.value, { level, pickLevel, modifiers: baseModifiers });
+    if (value) abilityBonuses.set(effect.ability, [...abilityBonuses.get(effect.ability) ?? [], { value, bonusType: effect.bonusType }]);
+  }
+  const current = {} as Scores;
+  for (const id of abilityIds) {
+    const score = input.scores[id].score === null ? null : input.scores[id].score! + stack(abilityBonuses.get(id) ?? []);
+    current[id] = { score, modifier: modifierOf(score) };
+  }
+  const modifiers = Object.fromEntries(abilityIds.map((id) => [id, current[id].modifier])) as Modifiers;
+
+  interface Modifier extends TypedValue { source: string }
+  const byStat = new Map<string, Modifier[]>();
+  const bySkill = new Map<string, Modifier[]>();
+  const conditionalGroups = new Map<string, { target: string; vs: string; items: Modifier[] }>();
+  const addConditional = (target: string, vs: string, item: Modifier) => {
+    const key = `${target}\u0000${vs}`;
+    const group = conditionalGroups.get(key) ?? { target, vs, items: [] };
+    group.items.push(item);
+    conditionalGroups.set(key, group);
+  };
+  for (const { effect, level, pickLevel, source } of entries) {
+    if (effect.kind !== 'stat-modifier' && effect.kind !== 'skill-modifier') continue;
+    const value = evaluateScale(effect.value, { level, pickLevel, modifiers });
+    if (!value) continue;
+    const item = { value, bonusType: effect.bonusType, source };
+    const vs = effect.vs ?? (effect.kind === 'stat-modifier' && effect.stat === 'damage' ? 'always' : undefined);
+    if (effect.kind === 'stat-modifier') {
+      if (vs) addConditional(effect.stat, vs, item);
+      else byStat.set(effect.stat, [...byStat.get(effect.stat) ?? [], item]);
+    } else if (vs) {
+      for (const skill of catalog.skills) if (matchesSkill(effect.skill, skill.id)) addConditional(`skill:${skill.id}`, vs, item);
+    } else {
+      bySkill.set(effect.skill, [...bySkill.get(effect.skill) ?? [], item]);
+    }
+  }
+  const stat = (...targets: string[]) => stack(targets.flatMap((target) => byStat.get(target) ?? []));
+  const flatFootedKept = entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'uncanny-dodge');
+  const acModifiers = byStat.get('ac') ?? [];
+
+  const str = current.str.modifier;
+  const dex = current.dex.modifier;
+  const con = current.con.modifier;
+  const wis = current.wis.modifier;
+  const sizeModifier = small ? 1 : 0;
+  const specialSize = small ? -1 : 0;
+  const bab = input.hasClass ? input.base.bab : null;
+  const cmbAdjustment = Math.max(0, ...entries.flatMap(({ effect }) =>
+    effect.kind === 'cmb-class-level' ? [(classLevels.get(effect.classId) ?? 0) - input.classBab(effect.classId)] : []));
+  const ac = dex === null ? null : 10 + dex + sizeModifier + stat('ac');
+  const dodge = stack(acModifiers.filter(({ bonusType }) => bonusType === 'dodge'));
+  const natural = stack(acModifiers.filter(({ bonusType }) => bonusType === 'natural'));
+  const hp = con === null || !input.hasClass ? null
+    : input.hitDice.reduce((sum, die) => sum + Math.max(1, die + con), 0) + input.favoredHp + stat('hp');
+  const stats = {
+    hp,
+    initiative: dex === null ? null : dex + stat('initiative'),
+    ac,
+    touchAc: ac === null ? null : ac - natural,
+    flatFootedAc: ac === null || dex === null ? null : flatFootedKept ? ac : ac - Math.max(0, dex) - dodge,
+    bab,
+    fort: input.hasClass && con !== null ? input.base.fort + con + stat('fort', 'saves') : null,
+    ref: input.hasClass && dex !== null ? input.base.ref + dex + stat('ref', 'saves') : null,
+    will: input.hasClass && wis !== null ? input.base.will + wis + stat('will', 'saves') : null,
+    cmb: bab === null || str === null ? null : bab + cmbAdjustment + str + specialSize + stat('cmb'),
+    cmd: bab === null || str === null || dex === null ? null
+      : 10 + bab + str + dex + specialSize
+        + stack(acModifiers.filter(({ bonusType = 'untyped', value }) => value < 0 || acCmdTypes.has(bonusType))) + stat('cmd'),
+    melee: bab === null || str === null ? null : bab + str + sizeModifier + stat('attack', 'melee'),
+    ranged: bab === null || dex === null ? null : bab + dex + sizeModifier + stat('attack', 'ranged'),
+    speed: race ? race.speed + stat('speed') : null,
+    size,
+  };
+
+  const found = (kind: 'class-skill' | 'untrained-skill', skill: string) =>
+    entries.some(({ effect }) => effect.kind === kind && matchesSkill(effect.skill, skill));
+  const blocks = entries.flatMap(({ effect }) => effect.kind === 'skill-unavailable' ? [effect] : []);
+  const skillTotals = catalog.skills.map((skill: Skill) => {
+    const rank = Object.hasOwn(input.ranks, skill.id) ? input.ranks[skill.id] : 0;
+    const classSkill = input.classSkills.has(skill.id) || found('class-skill', skill.id);
+    const ability = current[skill.ability].modifier;
+    const unavailable = skill.trainedOnly && !rank && !found('untrained-skill', skill.id);
+    const passive = stack([...bySkill].filter(([target]) => matchesSkill(target, skill.id)).flatMap(([, list]) => list));
+    const focus = entries.some(({ effect }) => effect.kind === 'skill-focus' && effect.skill === skill.id) ? (rank >= 10 ? 6 : 3) : 0;
+    const sizeBonus = small ? ({ stealth: 4, fly: 2 } as Record<string, number>)[skill.id] ?? 0 : 0;
+    const total = ability === null || unavailable ? null
+      : ability + rank + (classSkill && rank ? 3 : 0) + passive + focus + sizeBonus;
+    const block = blocks.find((effect) => effect.abilities.includes(skill.ability) && !effect.except.includes(skill.id));
+    return {
+      ...skill, rank, classSkill, unavailable, total,
+      blocked: block ? `Unavailable while ${stateNames.get(block.when)}` : undefined,
+    };
+  });
+  const substitutes = entries.flatMap(({ effect }) => effect.kind === 'skill-substitute' ? [effect] : []);
+  const conditionals: Conditional[] = [...conditionalGroups.values()].map(({ target, vs, items }) => ({
+    target, vs, value: stack(items), sources: unique(items.map(({ source }) => source)),
+  })).filter(({ value }) => value !== 0);
+  const skills = skillTotals.map((skill) => ({
+    ...skill,
+    alternatives: substitutes.flatMap(({ from, skills: targets }) => {
+      const source = skillTotals.find(({ id }) => id === from);
+      return source && source.total !== null && targets.includes(skill.id) ? [{ name: source.name, total: source.total }] : [];
+    }),
+  }));
+
+  interface Defense { kind: string; label: string; value?: number; stacks: boolean; source: string }
+  const defenseEntries: Defense[] = entries.flatMap(({ effect, level, pickLevel, source }) => {
+    if (effect.kind !== 'defense') return [];
+    const value = effect.value === undefined ? undefined : evaluateScale(effect.value, { level, pickLevel, modifiers });
+    if (value === null || (value === 0 && effect.defense !== 'sense')) return [];
+    return [{ kind: effect.defense, label: effect.label, value, stacks: Boolean(effect.stacks), source }];
+  });
+  const defenseGroups = new Map<string, Defense[]>();
+  for (const item of defenseEntries) {
+    const key = item.kind === 'sr' ? 'sr' : `${item.kind}:${item.label}`;
+    defenseGroups.set(key, [...defenseGroups.get(key) ?? [], item]);
+  }
+  const defenseOrder = ['dr', 'resist', 'immunity', 'sr', 'sense', 'movement'];
+  const defenses: DefenseView[] = [...defenseGroups.values()]
+    .sort((a, b) => defenseOrder.indexOf(a[0].kind) - defenseOrder.indexOf(b[0].kind))
+    .map((group) => {
+      const summed = group.filter(({ stacks }) => stacks).reduce((sum, { value = 0 }) => sum + value, 0);
+      const highest = Math.max(0, ...group.filter(({ stacks }) => !stacks).map(({ value = 0 }) => value));
+      const known = group.some(({ value }) => value !== undefined);
+      return {
+        label: defenseText(group[0].kind, group[0].label, known ? summed + highest : undefined),
+        sources: unique(group.map(({ source }) => source)),
+      };
+    });
+
+  const classOrder = [...classLevels.keys()];
+  const optionName = (ids: string[]) => {
+    const id = ids.find((candidate) => input.selected.has(candidate));
+    return catalog.choiceOptions.find((option) => option.id === id)?.name;
+  };
+  const views = active.map(({ feature, level }) => {
+    const { source } = feature;
+    const [rank, group, unlock] = source.kind === 'race'
+      ? [0, race?.name ?? source.raceId, 0]
+      : source.kind === 'class'
+        ? [1 + classOrder.indexOf(source.classId), catalog.classes.find(({ id }) => id === source.classId)?.name ?? source.classId,
+          'featureId' in source ? featureRow(catalog, source.classId, source.featureId) ?? 1 : source.level]
+        : source.kind === 'feat'
+          ? [1000, catalog.feats.find(({ id }) => id === source.featId)?.name ?? source.featId, 0]
+          : [2000, optionName(source.optionIds) ?? feature.name, feature.minLevel ?? 0];
+    const dc = feature.dc === undefined ? undefined : evaluateScale(feature.dc, { level, modifiers: baseModifiers });
+    const view: FeatureView = {
+      id: feature.id, name: feature.name, group, type: feature.type,
+      uses: renderUses(feature, level, baseModifiers),
+      values: (feature.values ?? []).flatMap((value) => renderValue(value, level, baseModifiers, size) ?? []),
+      summary: feature.summary,
+      state: feature.state ? { ...feature.state, active: activeStates.has(feature.state.id) } : undefined,
+    };
+    if (dc !== undefined) view.dc = dc;
+    return { view, rank, group, unlock: Math.max(unlock, feature.minLevel ?? 0) };
+  });
+  const groupRank = new Map<string, number>();
+  for (const { rank, group } of views) groupRank.set(group, Math.min(groupRank.get(group) ?? rank, rank));
+  const features = views
+    .map((item, index) => ({ ...item, index }))
+    .sort((a, b) => groupRank.get(a.group)! - groupRank.get(b.group)! || a.group.localeCompare(b.group) || a.unlock - b.unlock || a.index - b.index)
+    .map(({ view }) => view);
+  const states: StateView[] = active.flatMap(({ feature }) =>
+    feature.state ? [{ ...feature.state, active: activeStates.has(feature.state.id) }] : []);
+
+  return { stats, scores: current, skills, conditionals, defenses, features, states, active };
+}

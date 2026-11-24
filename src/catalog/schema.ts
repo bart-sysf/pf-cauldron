@@ -6,7 +6,32 @@ const ability = z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha']);
 const category = z.enum(['general', 'combat']);
 const integer = z.number().int().min(-100).max(100);
 const entity = { id, name: z.string().trim().min(1) };
-const descriptions = { features: z.array(z.string().min(1)), situational: z.array(z.string().min(1)) };
+const descriptions = { features: z.array(z.string().min(1)), situational: z.array(z.string().min(1)).optional() };
+const bonusType = z.enum([
+  'untyped', 'dodge', 'morale', 'enhancement', 'deflection', 'natural', 'racial', 'insight', 'luck', 'sacred',
+  'profane', 'competence', 'resistance', 'inherent', 'circumstance', 'size',
+]);
+const scaleNumber = z.number().int().min(-1000).max(1000);
+const scale = z.strictObject({
+  base: scaleNumber.optional(),
+  level: z.strictObject({
+    multiplier: scaleNumber.optional(),
+    divisor: z.number().int().min(1).max(100).optional(),
+    offset: scaleNumber.optional(),
+  }).optional(),
+  table: z.array(z.tuple([z.number().int().min(0).max(20), scaleNumber])).min(1).optional(),
+  ability: ability.optional(),
+  abilityPositive: z.boolean().optional(),
+  min: scaleNumber.optional(),
+  max: scaleNumber.optional(),
+  levelBasis: z.enum(['owner', 'since-pick']).optional(),
+});
+const amount = z.union([scaleNumber, scale]);
+const effectLevel = z.number().int().min(1).max(20);
+const qualifiers = {
+  bonusType: bonusType.optional(), vs: z.string().trim().min(1).optional(), when: id.optional(),
+  minLevel: effectLevel.optional(), maxLevel: effectLevel.optional(),
+};
 
 const extraFeat = z.strictObject({
   kind: z.literal('extra-feat'),
@@ -17,8 +42,9 @@ const extraFeat = z.strictObject({
 const skillRanks = z.strictObject({
   kind: z.literal('skill-ranks'),
   value: z.number().int().min(1).max(100),
+  perLevel: z.boolean().optional(),
 });
-const skillModifier = z.strictObject({ kind: z.literal('skill-modifier'), skill: id, value: integer });
+const skillModifier = z.strictObject({ kind: z.literal('skill-modifier'), skill: id, value: amount, ...qualifiers });
 const skillFocus = z.strictObject({ kind: z.literal('skill-focus'), skill: id });
 const proficiency = z.strictObject({ kind: z.literal('proficiency'), id });
 const grantFeat = z.strictObject({ kind: z.literal('grant-feat'), id });
@@ -29,9 +55,32 @@ const abilityAdjustment = z.strictObject({
 });
 const statModifier = z.strictObject({
   kind: z.literal('stat-modifier'),
-  stat: z.enum(['hp', 'initiative', 'ac', 'fort', 'ref', 'will']),
-  value: integer,
+  stat: z.enum(['hp', 'initiative', 'ac', 'fort', 'ref', 'will', 'saves', 'attack', 'melee', 'ranged', 'damage', 'cmb', 'cmd', 'speed']),
+  value: amount,
+  ...qualifiers,
 });
+const abilityBonus = z.strictObject({
+  kind: z.literal('ability-bonus'), ability, value: amount, bonusType,
+  when: id.optional(), minLevel: effectLevel.optional(), maxLevel: effectLevel.optional(),
+});
+const classSkill = z.strictObject({ kind: z.literal('class-skill'), skill: id, minLevel: effectLevel.optional() });
+const untrainedSkill = z.strictObject({ kind: z.literal('untrained-skill'), skill: id, minLevel: effectLevel.optional() });
+const skillUnavailable = z.strictObject({
+  kind: z.literal('skill-unavailable'), abilities: z.array(ability), except: z.array(id), when: id,
+});
+const skillSubstitute = z.strictObject({ kind: z.literal('skill-substitute'), from: id, skills: z.array(id).min(1) });
+const defense = z.strictObject({
+  kind: z.literal('defense'),
+  defense: z.enum(['dr', 'resist', 'immunity', 'sr', 'sense', 'movement']),
+  label: z.string().trim().min(1),
+  value: amount.optional(),
+  stacks: z.boolean().optional(),
+  when: id.optional(), minLevel: effectLevel.optional(), maxLevel: effectLevel.optional(),
+});
+const ruleFeature = z.strictObject({ kind: z.literal('rule-feature'), id });
+const languageEffect = z.strictObject({ kind: z.literal('language'), id });
+const cmbClassLevel = z.strictObject({ kind: z.literal('cmb-class-level'), classId: id });
+const flag = z.strictObject({ kind: z.literal('flag'), flag: z.literal('uncanny-dodge') });
 const minimumAbility = z.strictObject({
   kind: z.literal('minimum-ability'),
   ability,
@@ -90,13 +139,19 @@ const choiceOption = z.strictObject({
   grantId: id.optional(),
   note: z.string().trim().min(1).optional(),
   prerequisites: z.array(prerequisite),
-  effects: z.array(z.discriminatedUnion('kind', [abilityAdjustment.extend({ ability }), skillRanks, statModifier, skillModifier, skillFocus, grantFeat, proficiency])),
+  effects: z.array(z.discriminatedUnion('kind', [
+    abilityAdjustment.extend({ ability }), skillRanks, statModifier, skillModifier, skillFocus, grantFeat, proficiency,
+    abilityBonus, classSkill, untrainedSkill, skillSubstitute, defense, ruleFeature, languageEffect,
+  ])),
 });
 
 const race = z.strictObject({
   ...entity,
   ...descriptions,
-  effects: z.array(z.discriminatedUnion('kind', [abilityAdjustment, extraFeat, skillRanks, statModifier, skillModifier, skillFocus, proficiency])),
+  size: z.enum(['small', 'medium']),
+  speed: z.number().int().min(5).max(120),
+  favoredClassCount: z.number().int().min(1).max(3).optional(),
+  effects: z.array(z.discriminatedUnion('kind', [abilityAdjustment, extraFeat, skillRanks])),
   languages: z.array(id),
   bonusLanguages: z.array(id),
   openBonusLanguages: z.boolean().optional(),
@@ -147,6 +202,45 @@ const feat = z.strictObject({
   effects: z.array(z.discriminatedUnion('kind', [statModifier, skillModifier, skillFocus, proficiency])),
   parameter: z.strictObject({ kind: z.enum(['skill', 'weapon', 'school']), baseId: id, target: id }).optional(),
 });
+const featureValue = z.strictObject({
+  label: z.string().trim().min(1),
+  amount: amount.optional(),
+  format: z.enum(['number', 'bonus', 'feet']).optional(),
+  dice: z.strictObject({
+    count: amount, sides: z.union([z.literal(3), z.literal(4), z.literal(6), z.literal(8), z.literal(10), z.literal(12)]),
+    bonus: amount.optional(),
+  }).optional(),
+  text: z.string().trim().min(1).optional(),
+  table: z.array(z.tuple([z.number().int().min(0).max(20), z.string()])).min(1).optional(),
+  bySize: z.strictObject({
+    small: z.array(z.tuple([z.number().int().min(0).max(20), z.string()])),
+    medium: z.array(z.tuple([z.number().int().min(0).max(20), z.string()])),
+  }).optional(),
+});
+const featureSource = z.union([
+  z.strictObject({ kind: z.literal('class'), classId: id, featureId: id }),
+  z.strictObject({ kind: z.literal('class'), classId: id, level }),
+  z.strictObject({ kind: z.literal('race'), raceId: id }),
+  z.strictObject({ kind: z.literal('feat'), featId: id }),
+  z.strictObject({ kind: z.literal('option'), optionIds: z.array(id).min(1), levelOf: z.array(id) }),
+]);
+const feature = z.strictObject({
+  ...entity,
+  source: featureSource,
+  minLevel: effectLevel.optional(),
+  type: z.enum(['Ex', 'Su', 'Sp']).optional(),
+  summary: z.string().trim().min(1),
+  uses: z.strictObject({
+    amount, per: z.enum(['day', 'rounds', 'minutes', 'feet', 'points']), atWillFrom: effectLevel.optional(),
+  }).optional(),
+  dc: amount.optional(),
+  values: z.array(featureValue).optional(),
+  state: z.strictObject({ id, name: z.string().trim().min(1) }).optional(),
+  effects: z.array(z.discriminatedUnion('kind', [
+    skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
+    skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag,
+  ])),
+});
 const spell = z.strictObject({
   ...entity,
   school: z.string().trim().min(1),
@@ -181,6 +275,7 @@ export const documentSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('choice-grants'), entries: z.array(choiceGrant) }),
   z.strictObject({ kind: z.literal('choice-options'), entries: z.array(choiceOption) }),
   z.strictObject({ kind: z.literal('races'), entries: z.array(race) }),
+  z.strictObject({ kind: z.literal('features'), entries: z.array(feature) }),
   z.strictObject({ kind: z.literal('classes'), entries: z.array(characterClass) }),
   z.strictObject({ kind: z.literal('skills'), entries: z.array(skill) }),
   z.strictObject({ kind: z.literal('feats'), entries: z.array(feat) }),

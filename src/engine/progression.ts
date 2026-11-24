@@ -1,8 +1,7 @@
-import {
-  type AbilityId, type Catalog, type CharacterClass, type Effect, type StatId,
-} from '../catalog/types';
+import { type AbilityId, type Catalog, type CharacterClass } from '../catalog/types';
 import type { AdvancementEntry, CharacterChoices } from './character';
 import type { CharacterIssue, EvaluatedChoiceGroup } from './choices';
+import { activeFeatures, evaluateSheet, grantedFeatIds, type SourcedEffect } from './features';
 import { evaluateGrants, featPool, levelGrants, type LevelGrant } from './level-grants';
 import { classEligibility, firstPrerequisite, ruleId, type RuleContext } from './prerequisites';
 import { classCasting, spellChoices, spellReplacement } from './spell-progression';
@@ -21,7 +20,7 @@ interface OwnedFeat {
 }
 export interface StartingState {
   abilities: AbilityScores;
-  effects: Effect[];
+  effects: SourcedEffect[];
   skillRanks: Record<string, number>;
   featSlots: { id: string; grantId: string }[];
 }
@@ -73,19 +72,6 @@ function classFeatures(catalog: Catalog, classes: ReadonlyMap<string, number>, p
   return features;
 }
 
-function automaticFeats(classes: ReadonlyMap<string, number>, features: ReadonlySet<string>) {
-  const feats = new Set<string>();
-  if (classes.has('monk')) {
-    feats.add('improved-unarmed-strike');
-    feats.add('stunning-fist');
-  }
-  if ((classes.get('ranger') ?? 0) >= 3) feats.add('endurance');
-  if (classes.has('sorcerer')) feats.add('eschew-materials');
-  if (classes.has('wizard')) feats.add('scribe-scroll');
-  if (features.has('cleric-domain-nobility') && (classes.get('cleric') ?? 0) >= 8) feats.add('leadership');
-  return feats;
-}
-
 function baseTotals(catalog: Catalog, classes: ReadonlyMap<string, number>) {
   const totals = { bab: 0, fort: 0, ref: 0, will: 0 };
   for (const [id, level] of classes) {
@@ -112,30 +98,49 @@ export function startingRuleContext(catalog: Catalog, choices: CharacterChoices,
   return makeRuleContext(catalog, choices, classes, scores, choices.skillRanks, new Set(), featIds);
 }
 
+const optionIndex = new WeakMap<Catalog, Map<string, Catalog['choiceOptions'][number]>>();
+function optionEffects(catalog: Catalog, id: string) {
+  let index = optionIndex.get(catalog);
+  if (!index) {
+    index = new Map(catalog.choiceOptions.map((option) => [option.id, option]));
+    optionIndex.set(catalog, index);
+  }
+  return index.get(id)?.effects ?? [];
+}
+
 function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: Map<string, number>,
   scores: AbilityScores, ranks: Record<string, number>, selected: ReadonlySet<string>, featIds: string[]): RuleContext {
   const features = classFeatures(catalog, classes, selected);
-  if (['elf', 'gnome', 'half-elf'].includes(choices.raceId) || features.has('barbarian-rage-power-low-light-vision')) features.add('low-light-vision');
-  const feats = automaticFeats(classes, features);
-  for (const id of featIds) {
+  const level = [...classes.values()].reduce((sum, value) => sum + value, 0);
+  const feats = new Set<string>();
+  const addFeat = (id: string) => {
     feats.add(id);
     const parameter = catalog.feats.find((entry) => entry.id === id)?.parameter;
     if (parameter) feats.add(parameter.baseId);
-  }
-  if (features.has('wizard-school-necromancy') || features.has('cleric-channel-positive') || features.has('cleric-channel-negative')) {
-    features.add('channel-energy');
+  };
+  for (const id of featIds) addFeat(id);
+  let active = activeFeatures(catalog, { raceId: choices.raceId, classLevels: classes, totalLevel: level, selected, feats });
+  // Granted feats can unlock feat-sourced features, which can grant more feats.
+  for (let size = -1; size !== feats.size;) {
+    size = feats.size;
+    active = activeFeatures(catalog, { raceId: choices.raceId, classLevels: classes, totalLevel: level, selected, feats });
+    for (const id of grantedFeatIds(active)) addFeat(id);
   }
   const proficiencies = new Set(catalog.classes.filter(({ id }) => classes.has(id)).flatMap(({ proficiencies }) => proficiencies ?? []));
+  const effects = [...active.flatMap(({ feature }) => feature.effects), ...[...selected].flatMap((id) => optionEffects(catalog, id))];
+  for (const effect of effects) {
+    if (effect.kind === 'rule-feature') features.add(effect.id);
+    if (effect.kind === 'proficiency') proficiencies.add(effect.id);
+  }
   for (const feat of catalog.feats) {
     if (feats.has(feat.id)) for (const effect of feat.effects) if (effect.kind === 'proficiency') proficiencies.add(effect.id);
   }
   const deity = catalog.deities.find(({ id }) => id === choices.deityId);
+  // Stays in code: the favored weapon comes from the chosen deity, not from catalog features.
   if (classes.has('cleric') && deity?.favoredWeapon) proficiencies.add(deity.favoredWeapon);
-  if (choices.raceId === 'elf') for (const id of ['longsword', 'rapier', 'longbow', 'shortbow']) proficiencies.add(id);
-  if (choices.raceId === 'dwarf') for (const id of ['battleaxe', 'heavy-pick', 'warhammer']) proficiencies.add(id);
   return {
     raceId: choices.raceId, classId: choices.classId, classLevels: classes, abilities: scores,
-    level: [...classes.values()].reduce((sum, level) => sum + level, 0), skillRanks: ranks,
+    level, skillRanks: ranks,
     bab: baseTotals(catalog, classes).bab, casterLevel: maxCasterLevel(catalog, classes),
     features, feats, proficiencies,
     deityId: choices.deityId || undefined, alignment: choices.alignment || undefined,
@@ -161,6 +166,7 @@ function spellLevelGrants(catalog: Catalog, entry: CharacterClass, level: number
     }));
 }
 
+// Stays in code: this generates extra choices (spells, talents, feats); it applies no mechanics.
 function secondaryChoices(catalog: Catalog, entry: CharacterClass, classLevel: number,
   selected: ReturnType<typeof evaluateGrants>['selected'], scores: AbilityScores): LevelGrant[] {
   const granted = (id: string) => selected.some(({ option }) => option.id === id);
@@ -248,7 +254,7 @@ export function favoredClasses(choices: CharacterChoices) {
 interface ProgressState {
   scores: AbilityScores;
   ranks: Record<string, number>;
-  effects: Effect[];
+  effects: SourcedEffect[];
   classes: Map<string, number>;
   purchasedFeats: OwnedFeat[];
   selected: Set<string>;
@@ -278,8 +284,10 @@ function startingState(choices: CharacterChoices, starting: StartingState,
     if (grant.id.startsWith('spells:')) learned.add(option.id);
     else selected.add(option.id);
     if (option.featId) purchasedFeats.push({ id: option.featId, grantId: grant.id, totalLevel: 1, classLevel: 1 });
-    effects.push(...option.effects);
+    effects.push(...option.effects.map((effect): SourcedEffect => option.featId
+      ? { effect, source: option.name } : { effect, source: option.name, classId: choices.classId || undefined, pickLevel: 1 }));
   }
+  // Stays in code: wizard-specialist marks a spellcasting rule, not a sheet effect.
   if (grants.features.has('wizard-specialist')) selected.add('wizard-specialist');
   return {
     scores: starting.abilities, ranks: starting.skillRanks, effects, purchasedFeats, selected,
@@ -296,11 +304,12 @@ function futureRankBudget(catalog: Catalog, choices: CharacterChoices, state: Pr
     return entry ? sum + level * Math.max(1, entry.skillRanks + modifier) : sum;
   }, 0);
   if (!startingClass(catalog, choices)) return null;
-  const additional = state.effects.reduce((sum, effect) => effect.kind === 'skill-ranks' ? sum + effect.value : sum, 0);
-  const humanAdditional = choices.raceId === 'human' ? history.length : 0;
+  const levels = history.length + 1;
+  const additional = state.effects.reduce((sum, { effect }) =>
+    effect.kind === 'skill-ranks' ? sum + effect.value * (effect.perLevel ? levels : 1) : sum, 0);
   const favored = favoredClasses(choices);
   const rewards = history.filter(({ classId, favoredBenefit }) => favoredBenefit === 'skill' && favored.includes(classId)).length;
-  return classRanks + additional + humanAdditional + rewards;
+  return classRanks + additional + rewards;
 }
 
 function updateAbility(state: ProgressState, ability: AbilityId) {
@@ -334,7 +343,8 @@ function addFeatureChoices(state: ProgressState, entry: CharacterClass, totalLev
     if (option.featId) state.purchasedFeats.push({
       id: option.featId, grantId: grant.id, totalLevel, classLevel,
     });
-    state.effects.push(...option.effects);
+    state.effects.push(...option.effects.map((effect): SourcedEffect => option.featId
+      ? { effect, source: option.name } : { effect, source: option.name, classId: entry.id, pickLevel: classLevel }));
   }
   if (evaluated.features.has('wizard-specialist')) state.selected.add('wizard-specialist');
 }
@@ -442,7 +452,10 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
       continue;
     }
     next.purchasedFeats = updated;
-    next.effects = [...next.effects.filter((effect) => !oldFeat.effects.some((previous) => previous === effect)), ...newFeat.effects];
+    next.effects = [
+      ...next.effects.filter(({ effect }) => !oldFeat.effects.some((previous) => previous === effect)),
+      ...newFeat.effects.map((effect): SourcedEffect => ({ effect, source: newFeat.name })),
+    ];
   }
   return { next, issues, entry, classLevel, totalLevel, abilityDue, favoredDue, hpGain, rankBudget, groups: evaluated.groups, replacementChoices: replacements };
 }
@@ -478,23 +491,13 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     id, name: catalog.classes.find((entry) => entry.id === id)?.name ?? id, level,
   }));
   const classSkills = new Set(catalog.classes.filter(({ id }) => classes.has(id)).flatMap(({ classSkills }) => classSkills));
-  const bloodlineSkills: Record<string, string> = {
-    aberrant: 'knowledge-dungeoneering', abyssal: 'knowledge-planes', celestial: 'heal',
-    destined: 'knowledge-history', draconic: 'perception', elemental: 'knowledge-planes',
-    fey: 'knowledge-nature', infernal: 'diplomacy', undead: 'knowledge-religion',
-  };
-  for (const feature of state.selected) {
-    const specialty = feature.match(/^sorcerer-arcane-class-skill-(.+)$/)?.[1];
-    const bloodline = feature.match(/^sorcerer-bloodline-(.+)$/)?.[1];
-    if (specialty) classSkills.add(`knowledge-${specialty}`);
-    if (bloodline && bloodlineSkills[bloodline]) classSkills.add(bloodlineSkills[bloodline]);
-  }
   const classHistory = classBreakdown.flatMap(({ id, name, level }) => {
     const entry = catalog.classes.find((candidate) => candidate.id === id);
     if (!entry) return [];
     const casting = entry.progression?.casting;
     const detail = entry.progression?.levels[level - 1]?.details;
     const otherBab = basis.bab - baseProgression(entry, level).bab;
+    // Stays in code: the flurry of blows adjustment moves to the combat screen later.
     const flurry = detail?.['Flurry of blows'];
     const adjustedFlurry = flurry?.split('/').map((value) => {
       const modifier = Number(value) + otherBab;
@@ -509,65 +512,23 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     }];
   });
   const favored = favoredClasses(choices);
-  const modifier = state.scores.con.modifier;
-  const hp = modifier === null || !startingEntry ? null : [startingEntry.hitDie, ...choices.advancement.flatMap((entry) => {
+  const hitDice = startingEntry ? [startingEntry.hitDie, ...choices.advancement.flatMap((entry) => {
     const cls = catalog.classes.find(({ id }) => id === entry.classId);
     return cls && Number.isInteger(entry.hitDieResult) && entry.hitDieResult >= 1 && entry.hitDieResult <= cls.hitDie ? [entry.hitDieResult] : [];
-  })].reduce((sum, die) => sum + hitPointsGained(die, modifier), 0)
-    + choices.advancement.filter(({ classId, favoredBenefit }) => favoredBenefit === 'hp' && favored.includes(classId)).length;
-  const modifiers: Record<StatId, number> = { hp: 0, initiative: 0, ac: 0, fort: 0, ref: 0, will: 0 };
-  for (const effect of state.effects) if (effect.kind === 'stat-modifier') modifiers[effect.stat] += effect.value;
-  if (context.feats?.has('toughness')) modifiers.hp += Math.max(0, totalLevel - 3);
-  if ((classes.get('paladin') ?? 0) >= 2) {
-    for (const save of saves) modifiers[save] += Math.max(0, state.scores.cha.modifier ?? 0);
-  }
-  const monkLevel = classes.get('monk');
-  if (monkLevel) modifiers.ac += Math.max(0, state.scores.wis.modifier ?? 0) + Math.floor(monkLevel / 5);
-  const dexterity = state.scores.dex.modifier;
-  const wisdom = state.scores.wis.modifier;
-  const skillTotals = catalog.skills.map((skill) => {
-    const rank = Object.hasOwn(state.ranks, skill.id) ? state.ranks[skill.id] : 0;
-    const classSkill = classSkills.has(skill.id);
-    const ability = state.scores[skill.ability].modifier;
-    const bard = classes.get('bard');
-    const druid = classes.get('druid');
-    const rogue = classes.get('rogue');
-    const bardicKnowledge = bard && skill.id.startsWith('knowledge-') ? Math.max(1, Math.floor(bard / 2)) : 0;
-    const unavailable = skill.trainedOnly && !rank && !bardicKnowledge;
-    const passive = state.effects.reduce((sum, effect) =>
-      effect.kind === 'skill-modifier' && effect.skill === skill.id ? sum + effect.value : sum, 0);
-    const focus = state.effects.some((effect) => effect.kind === 'skill-focus' && effect.skill === skill.id) ? (rank >= 10 ? 6 : 3) : 0;
-    const natureSense = druid && ['knowledge-nature', 'survival'].includes(skill.id) ? 2 : 0;
-    const trapfinding = rogue && skill.id === 'disable-device' ? Math.max(1, Math.floor(rogue / 2)) : 0;
-    const total = ability === null || unavailable ? null
-      : ability + rank + (classSkill && rank ? 3 : 0) + passive + focus + natureSense + trapfinding + bardicKnowledge;
-    return { ...skill, rank, classSkill, unavailable, total };
+  })] : [];
+  const sheet = evaluateSheet({
+    catalog, race: catalog.races.find(({ id }) => id === choices.raceId), classLevels: state.classes, totalLevel,
+    selected: state.selected, feats: context.feats ?? new Set(), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
+    scores: state.scores, activeStates: choices.activeStates ?? [], sourcedEffects: state.effects, base: basis,
+    hasClass: Boolean(startingEntry), hitDice,
+    favoredHp: choices.advancement.filter(({ classId, favoredBenefit }) => favoredBenefit === 'hp' && favored.includes(classId)).length,
+    ranks: state.ranks, classSkills,
+    classBab: (classId) => {
+      const entry = catalog.classes.find(({ id }) => id === classId);
+      return entry ? baseProgression(entry, state.classes.get(classId) ?? 0).bab : 0;
+    },
   });
-  const performance: Record<string, [string, string]> = {
-    act: ['bluff', 'disguise'], comedy: ['bluff', 'intimidate'], dance: ['acrobatics', 'fly'],
-    'keyboard-instruments': ['diplomacy', 'intimidate'], oratory: ['diplomacy', 'sense-motive'],
-    'percussion-instruments': ['handle-animal', 'intimidate'], sing: ['bluff', 'sense-motive'],
-    'string-instruments': ['bluff', 'diplomacy'], 'wind-instruments': ['diplomacy', 'handle-animal'],
-  };
-  const performanceAliases: Record<string, string> = { percussion: 'percussion-instruments', string: 'string-instruments', wind: 'wind-instruments' };
-  const alternatives = [...state.selected].flatMap((id) => {
-    const option = id.match(/^bard-versatile-performance-(.+)$/)?.[1];
-    const specialty = option && (performanceAliases[option] ?? option);
-    const entry = specialty && skillTotals.find(({ id }) => id === `perform-${specialty}`);
-    return entry && entry.total !== null && performance[specialty] ? [{ name: entry.name, total: entry.total, target: performance[specialty] }] : [];
-  });
-  const skills = skillTotals.map((skill) => ({
-    ...skill, alternatives: alternatives.filter(({ target }) => target.includes(skill.id)),
-  }));
-  const stats = {
-    hp: hp === null ? null : hp + modifiers.hp,
-    initiative: dexterity === null ? null : dexterity + modifiers.initiative,
-    ac: dexterity === null ? null : 10 + dexterity + modifiers.ac,
-    bab: startingEntry ? basis.bab : null,
-    fort: startingEntry && modifier !== null ? basis.fort + modifier + modifiers.fort : null,
-    ref: startingEntry && dexterity !== null ? basis.ref + dexterity + modifiers.ref : null,
-    will: startingEntry && wisdom !== null ? basis.will + wisdom + modifiers.will : null,
-  };
+  const { stats, skills } = sheet;
   const selectedFeatures = [...state.selected].flatMap((id) => {
     const option = catalog.choiceOptions.find((option) => id === option.id || id.startsWith(option.id + ':'));
     if (option) return [{ id, name: option.name, note: option.note, source: option.source }];
@@ -585,8 +546,12 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const iterativeAttacks = startingEntry ? [basis.bab] : [];
   for (let attack = basis.bab - 5; attack > 0; attack -= 5) iterativeAttacks.push(attack);
   const classSkillBudget = futureRankBudget(catalog, choices, state, choices.advancement);
+  const automaticLanguages = sheet.active.flatMap(({ feature }) =>
+    feature.effects.flatMap((effect) => effect.kind === 'language' ? [effect.id] : []));
   return {
     totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures,
+    conditionals: sheet.conditionals, defenses: sheet.defenses, features: sheet.features, states: sheet.states,
+    currentAbilities: sheet.scores, automaticLanguages,
     skillBudget: classSkillBudget, spentRanks: Object.values(state.ranks).reduce((sum, rank) => sum + rank, 0),
   };
 }

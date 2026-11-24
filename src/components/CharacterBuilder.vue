@@ -62,7 +62,7 @@ const deleteError = ref('');
 const issue = (field: string) => [...current.value.issues, ...current.value.optionalConflicts].find((entry) => entry.field === field)?.message;
 const committed = computed(() => choices.value.advancement.length > 0);
 const lockedSection = computed(() => committed.value && section.value && section.value !== 'information');
-const favoredCount = computed(() => choices.value.raceId === 'half-elf' ? 2 : 1);
+const favoredCount = computed(() => catalog.races.find(({ id }) => id === choices.value.raceId)?.favoredClassCount ?? 1);
 const dashboardHref = computed(() => characterHref({ mode: 'dashboard' }, activeId.value));
 const resumeHref = computed(() => {
   const unresolved = current.value.mechanicalIssues.map(({ field }) => sectionForField(field, current.value.choiceGroups));
@@ -358,6 +358,14 @@ function save({ ranksOnly = false } = {}) {
   void session.flush();
 }
 
+function toggleState(id: string) {
+  const session = active.value;
+  if (!session || session.status === 'conflict') return;
+  const states = session.choices.activeStates ?? [];
+  session.choices.activeStates = states.includes(id) ? states.filter((state) => state !== id) : [...states, id];
+  void session.flush();
+}
+
 function openDelete() {
   deleteError.value = '';
   deleteDialog.value?.showModal();
@@ -503,7 +511,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
     </section>
     <div class="character-workspace">
       <div class="character-content" @focusin="rememberContentFocus">
-        <CharacterReview v-if="!section" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" />
+        <CharacterReview v-if="!section" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" @toggle-state="toggleState" />
         <div v-else-if="lockedSection" class="builder-form">
           <section class="form-section">
             <p>These starting choices were committed when this character advanced. The character sheet shows the current totals and details.</p>

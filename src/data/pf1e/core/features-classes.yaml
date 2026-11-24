@@ -1,0 +1,850 @@
+kind: features
+entries:
+  # Barbarian
+  - id: barbarian-fast-movement
+    name: Fast movement
+    source: { kind: class, classId: barbarian, featureId: fast-movement }
+    type: Ex
+    summary: "Move faster than most characters, as long as you wear no heavier than medium armor and carry no heavy load."
+    effects:
+      - { kind: stat-modifier, stat: speed, value: 10 }
+  - id: barbarian-rage
+    name: Rage
+    source: { kind: class, classId: barbarian, featureId: rage }
+    type: Ex
+    summary: "Enter a fury that boosts Strength, Constitution and Will at the cost of AC; afterward you are fatigued for twice the rounds spent raging."
+    uses: { amount: { base: 2, level: { multiplier: 2 }, ability: con }, per: rounds }
+    state: { id: rage, name: Raging }
+    effects:
+      - { kind: ability-bonus, ability: str, value: 4, bonusType: morale, when: rage }
+      - { kind: ability-bonus, ability: con, value: 4, bonusType: morale, when: rage }
+      - { kind: stat-modifier, stat: will, value: 2, bonusType: morale, when: rage }
+      - { kind: stat-modifier, stat: ac, value: -2, when: rage }
+      - { kind: skill-unavailable, abilities: [cha, dex, int], except: [acrobatics, fly, intimidate, ride], when: rage }
+  - id: barbarian-rage-powers
+    name: Rage powers
+    source: { kind: class, classId: barbarian, featureId: rage-powers }
+    summary: "Choose a rage power at 2nd level and every two levels after. You can only use them while raging."
+    effects: []
+  - id: barbarian-uncanny-dodge
+    name: Uncanny dodge
+    source: { kind: class, classId: barbarian, featureId: uncanny-dodge-barbarian }
+    type: Ex
+    summary: "You keep your Dexterity bonus to AC when caught flat-footed or attacked by an unseen foe."
+    effects:
+      - { kind: flag, flag: uncanny-dodge }
+  - id: barbarian-trap-sense
+    name: Trap sense
+    source: { kind: class, classId: barbarian, featureId: trap-sense-barbarian }
+    type: Ex
+    summary: "Bonus on Reflex saves and a dodge bonus to AC against traps. Stacks with rogue trap sense."
+    effects:
+      - { kind: stat-modifier, stat: ref, value: { level: { divisor: 3 } }, vs: traps }
+      - { kind: stat-modifier, stat: ac, value: { level: { divisor: 3 } }, bonusType: dodge, vs: attacks made by traps }
+  - id: barbarian-improved-uncanny-dodge
+    name: Improved uncanny dodge
+    source: { kind: class, classId: barbarian, featureId: improved-uncanny-dodge-barbarian }
+    type: Ex
+    summary: "You cannot be flanked unless the attacker has at least four more rogue levels than your barbarian levels."
+    effects: []
+  - id: barbarian-damage-reduction
+    name: Damage reduction
+    source: { kind: class, classId: barbarian, featureId: damage-reduction-barbarian }
+    type: Ex
+    summary: "Reduce damage from most attacks."
+    effects:
+      - { kind: defense, defense: dr, label: "—", value: { table: [[7, 1], [10, 2], [13, 3], [16, 4], [19, 5]] }, stacks: true }
+  - id: barbarian-greater-rage
+    name: Greater rage
+    source: { kind: class, classId: barbarian, featureId: greater-rage }
+    type: Ex
+    summary: "Your rage bonuses to Strength, Constitution and Will grow."
+    effects:
+      - { kind: ability-bonus, ability: str, value: 6, bonusType: morale, when: rage }
+      - { kind: ability-bonus, ability: con, value: 6, bonusType: morale, when: rage }
+      - { kind: stat-modifier, stat: will, value: 3, bonusType: morale, when: rage }
+  - id: barbarian-indomitable-will
+    name: Indomitable will
+    source: { kind: class, classId: barbarian, featureId: indomitable-will }
+    type: Ex
+    summary: "While raging, you gain a bonus on Will saves against enchantment spells."
+    effects:
+      - { kind: stat-modifier, stat: will, value: 4, vs: enchantment spells, when: rage }
+  - id: barbarian-tireless-rage
+    name: Tireless rage
+    source: { kind: class, classId: barbarian, featureId: tireless-rage }
+    type: Ex
+    summary: "You are no longer fatigued after your rage ends."
+    effects: []
+  - id: barbarian-mighty-rage
+    name: Mighty rage
+    source: { kind: class, classId: barbarian, featureId: mighty-rage }
+    type: Ex
+    summary: "Your rage bonuses to Strength, Constitution and Will reach their peak."
+    effects:
+      - { kind: ability-bonus, ability: str, value: 8, bonusType: morale, when: rage }
+      - { kind: ability-bonus, ability: con, value: 8, bonusType: morale, when: rage }
+      - { kind: stat-modifier, stat: will, value: 4, bonusType: morale, when: rage }
+  # Bard
+  - id: bard-bardic-knowledge
+    name: Bardic knowledge
+    source: { kind: class, classId: bard, featureId: bardic-knowledge }
+    type: Ex
+    summary: "Add half your bard level (minimum 1) to all Knowledge checks, and use any Knowledge skill untrained."
+    effects:
+      - { kind: skill-modifier, skill: knowledge, value: { level: { divisor: 2 }, min: 1 } }
+      - { kind: untrained-skill, skill: knowledge }
+  - id: bard-bardic-performance
+    name: Bardic performance
+    source: { kind: class, classId: bard, featureId: bardic-performance }
+    type: Su
+    summary: "Use your art to produce magical effects. Each performance effect you know uses rounds from this pool."
+    uses: { amount: { base: 2, level: { multiplier: 2 }, ability: cha }, per: rounds }
+    values:
+      - { label: Start action, table: [[1, Standard], [7, Move], [13, Swift]] }
+    effects: []
+  - id: bard-countersong
+    name: Countersong
+    source: { kind: class, classId: bard, featureId: countersong }
+    type: Su
+    summary: "Use a performance to counter sonic and language-dependent magic against allies within 30 feet."
+    effects: []
+  - id: bard-distraction
+    name: Distraction
+    source: { kind: class, classId: bard, featureId: distraction }
+    type: Su
+    summary: "Use a performance to counter illusion effects against allies within 30 feet."
+    effects: []
+  - id: bard-fascinate
+    name: Fascinate
+    source: { kind: class, classId: bard, featureId: fascinate }
+    type: Su
+    summary: "Use a performance to hold creatures spellbound."
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    values:
+      - { label: Targets, amount: { base: 1, level: { offset: -1, divisor: 3 } } }
+    effects: []
+  - id: bard-inspire-courage
+    name: Inspire courage
+    source: { kind: class, classId: bard, featureId: inspire-courage }
+    type: Su
+    summary: "Allies who hear you gain a bonus on saves against charm and fear, and on attack and weapon damage rolls."
+    values:
+      - { label: Bonus, amount: { table: [[1, 1], [5, 2], [11, 3], [17, 4]] }, format: bonus }
+    effects: []
+  - id: bard-versatile-performance
+    name: Versatile performance
+    source: { kind: class, classId: bard, featureId: versatile-performance }
+    type: Ex
+    summary: "Use a Perform skill in place of certain other skills."
+    effects: []
+  - id: bard-well-versed
+    name: Well-versed
+    source: { kind: class, classId: bard, featureId: well-versed }
+    type: Ex
+    summary: "+4 on saves against bardic performance, sonic effects and language-dependent effects."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 4, vs: bardic performance and sonic or language-dependent effects }
+  - id: bard-inspire-competence
+    name: Inspire competence
+    source: { kind: class, classId: bard, featureId: inspire-competence }
+    type: Su
+    summary: "An ally who hears you gains a competence bonus on skill checks."
+    values:
+      - { label: Bonus, amount: { table: [[3, 2], [7, 3], [11, 4], [15, 5], [19, 6]] }, format: bonus }
+    effects: []
+  - id: bard-lore-master
+    name: Lore master
+    source: { kind: class, classId: bard, featureId: lore-master }
+    type: Ex
+    summary: "Take 10 on any trained Knowledge check. Use this ability to take 20 a limited number of times per day."
+    uses: { amount: { table: [[5, 1], [11, 2], [17, 3]] }, per: day }
+    effects: []
+  - id: bard-suggestion
+    name: Suggestion
+    source: { kind: class, classId: bard, featureId: suggestion }
+    type: Sp
+    summary: "Use a performance to make a fascinated target follow a suggestion."
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    effects: []
+  - id: bard-dirge-of-doom
+    name: Dirge of doom
+    source: { kind: class, classId: bard, featureId: dirge-of-doom }
+    type: Su
+    summary: "Foes within 30 feet that see and hear your performance are shaken."
+    effects: []
+  - id: bard-inspire-greatness
+    name: Inspire greatness
+    source: { kind: class, classId: bard, featureId: inspire-greatness }
+    type: Su
+    summary: "Chosen allies gain bonus hit dice, an attack bonus and a Fortitude bonus."
+    values:
+      - { label: Targets, amount: { base: 1, level: { offset: -9, divisor: 3 } } }
+    effects: []
+  - id: bard-jack-of-all-trades
+    name: Jack-of-all-trades
+    source: { kind: class, classId: bard, featureId: jack-of-all-trades }
+    type: Ex
+    summary: "Use any skill untrained. At 16th level every skill is a class skill, and at 19th you can take 10 on any skill."
+    effects:
+      - { kind: untrained-skill, skill: all }
+      - { kind: class-skill, skill: all, minLevel: 16 }
+  - id: bard-soothing-performance
+    name: Soothing performance
+    source: { kind: class, classId: bard, featureId: soothing-performance }
+    type: Su
+    summary: "Use a performance to heal allies."
+    effects: []
+  - id: bard-frightening-tune
+    name: Frightening tune
+    source: { kind: class, classId: bard, featureId: frightening-tune }
+    type: Sp
+    summary: "Use a performance to make foes flee in fear."
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    effects: []
+  - id: bard-inspire-heroics
+    name: Inspire heroics
+    source: { kind: class, classId: bard, featureId: inspire-heroics }
+    type: Su
+    summary: "Chosen allies gain a morale bonus on saves and a dodge bonus to AC."
+    values:
+      - { label: Targets, amount: { base: 1, level: { offset: -15, divisor: 3 } } }
+      - { label: Bonus, text: "+4 morale on saves, +4 dodge AC" }
+    effects: []
+  - id: bard-mass-suggestion
+    name: Mass suggestion
+    source: { kind: class, classId: bard, featureId: mass-suggestion-bardic-music }
+    type: Sp
+    summary: "Your suggestion performance can affect several fascinated targets at once."
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    effects: []
+  - id: bard-deadly-performance
+    name: Deadly performance
+    source: { kind: class, classId: bard, featureId: deadly-performance }
+    type: Su
+    summary: "Use a performance to kill a fascinated target."
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    effects: []
+  # Cleric
+  - id: cleric-aura
+    name: Aura
+    source: { kind: class, classId: cleric, featureId: aura-cleric }
+    type: Ex
+    summary: "You radiate an aura that matches your deity's alignment."
+    effects: []
+  - id: cleric-channel-energy
+    name: Channel energy
+    source: { kind: class, classId: cleric, featureId: channel-energy-cleric }
+    type: Su
+    summary: "Release a 30-foot burst of positive or negative energy that heals or harms."
+    uses: { amount: { base: 3, ability: cha }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    values:
+      - { label: Damage or healing, dice: { count: { level: { offset: 1, divisor: 2 } }, sides: 6 } }
+    effects: []
+  - id: cleric-domains
+    name: Domains
+    source: { kind: class, classId: cleric, featureId: domains }
+    summary: "Choose two domains from your deity's list. Each grants spells and special powers."
+    effects: []
+  - id: domain-nobility-leadership
+    name: Leadership
+    source: { kind: option, optionIds: [cleric-domain-nobility], levelOf: [cleric] }
+    minLevel: 8
+    type: Ex
+    summary: "The Nobility domain grants Leadership as a bonus feat, with +2 to your leadership score."
+    effects:
+      - { kind: grant-feat, id: leadership }
+  # Druid
+  - id: druid-druidic
+    name: Druidic language
+    source: { kind: class, classId: druid, level: 1 }
+    summary: "You know Druidic, the secret language of druids."
+    effects:
+      - { kind: language, id: druidic }
+  - id: druid-nature-bond
+    name: Nature bond
+    source: { kind: class, classId: druid, featureId: nature-bond }
+    type: Ex
+    summary: "Gain an animal companion or a cleric domain."
+    effects: []
+  - id: druid-nature-sense
+    name: Nature sense
+    source: { kind: class, classId: druid, featureId: nature-sense }
+    type: Ex
+    summary: "Better at Knowledge (nature) and Survival."
+    effects:
+      - { kind: skill-modifier, skill: knowledge-nature, value: 2 }
+      - { kind: skill-modifier, skill: survival, value: 2 }
+  - id: druid-wild-empathy
+    name: Wild empathy
+    source: { kind: class, classId: druid, featureId: wild-empathy-druid }
+    type: Ex
+    summary: "Improve the attitude of an animal. Magical beasts with Intelligence 1 or 2 are harder to sway (−4)."
+    values:
+      - { label: Check, amount: { level: {}, ability: cha }, format: bonus }
+    effects: []
+  - id: druid-woodland-stride
+    name: Woodland stride
+    source: { kind: class, classId: druid, featureId: woodland-stride-druid }
+    type: Ex
+    summary: "Move through natural undergrowth at full speed without damage or impairment."
+    effects: []
+  - id: druid-trackless-step
+    name: Trackless step
+    source: { kind: class, classId: druid, featureId: trackless-step }
+    type: Ex
+    summary: "You leave no trail in natural surroundings and cannot be tracked."
+    effects: []
+  - id: druid-resist-natures-lure
+    name: Resist nature's lure
+    source: { kind: class, classId: druid, featureId: resist-nature-s-lure }
+    type: Ex
+    summary: "+4 on saves against the spell-like and supernatural abilities of fey, and effects that use or target plants."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 4, vs: spell-like and supernatural abilities of fey and effects that use or target plants }
+  - id: druid-wild-shape
+    name: Wild shape
+    source: { kind: class, classId: druid, featureId: wild-shape }
+    type: Su
+    summary: "Turn into a small or medium animal and back again. Larger animals, elementals and plants unlock with level."
+    uses: { amount: { table: [[4, 1], [6, 2], [8, 3], [10, 4], [12, 5], [14, 6], [16, 7], [18, 8]] }, per: day, atWillFrom: 20 }
+    values:
+      - { label: Duration, amount: { level: {} }, text: hours }
+      - label: Forms
+        table:
+          - [4, "Small or Medium animal"]
+          - [6, "Large or Tiny animal, Small elemental"]
+          - [8, "Huge or Diminutive animal, Medium elemental, Small or Medium plant"]
+          - [10, "Large elemental, Large plant"]
+          - [12, "Huge elemental, Huge plant"]
+    effects: []
+  - id: druid-venom-immunity
+    name: Venom immunity
+    source: { kind: class, classId: druid, featureId: venom-immunity }
+    type: Ex
+    summary: "You are immune to poison."
+    effects:
+      - { kind: defense, defense: immunity, label: poison }
+  - id: druid-a-thousand-faces
+    name: A thousand faces
+    source: { kind: class, classId: druid, featureId: a-thousand-faces }
+    type: Su
+    summary: "Change your appearance at will, as the alter self spell."
+    uses: { amount: 1, per: day, atWillFrom: 1 }
+    effects: []
+  - id: druid-timeless-body
+    name: Timeless body
+    source: { kind: class, classId: druid, featureId: timeless-body }
+    type: Ex
+    summary: "You no longer take ability penalties from aging, and cannot be magically aged."
+    effects: []
+  # Fighter
+  - id: fighter-bravery
+    name: Bravery
+    source: { kind: class, classId: fighter, featureId: bravery }
+    type: Ex
+    summary: "A bonus on Will saves against fear."
+    effects:
+      - { kind: stat-modifier, stat: will, value: { table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]] }, vs: fear }
+  - id: fighter-armor-training
+    name: Armor training
+    source: { kind: class, classId: fighter, featureId: armor-training }
+    type: Ex
+    summary: "Reduce the armor check penalty and raise the maximum Dexterity bonus of armor you wear."
+    values:
+      - { label: Adjustment, amount: { table: [[3, 1], [7, 2], [11, 3], [15, 4]] } }
+    effects: []
+  - id: fighter-weapon-training
+    name: Weapon training
+    source: { kind: class, classId: fighter, featureId: weapon-training }
+    type: Ex
+    summary: "Choose a weapon group for bonuses on attack and damage rolls."
+    effects: []
+  - id: fighter-armor-mastery
+    name: Armor mastery
+    source: { kind: class, classId: fighter, featureId: armor-mastery }
+    type: Ex
+    summary: "While wearing armor or carrying a shield you gain DR 5/—."
+    effects: []
+  - id: fighter-weapon-mastery
+    name: Weapon mastery
+    source: { kind: class, classId: fighter, featureId: weapon-mastery }
+    type: Ex
+    summary: "Choose a weapon. Its critical threats confirm automatically and its multiplier increases by one."
+    effects: []
+  # Monk
+  - id: monk-ac-bonus
+    name: AC bonus
+    source: { kind: class, classId: monk, level: 1 }
+    type: Ex
+    summary: "Add your Wisdom bonus and a growing monk bonus to AC and CMD while unarmored."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: { ability: wis, abilityPositive: true } }
+      - { kind: stat-modifier, stat: cmd, value: { ability: wis, abilityPositive: true } }
+      - { kind: stat-modifier, stat: ac, value: { level: { divisor: 4 } } }
+      - { kind: stat-modifier, stat: cmd, value: { level: { divisor: 4 } } }
+  - id: monk-unarmed-strike
+    name: Unarmed strike
+    source: { kind: class, classId: monk, featureId: unarmed-strike }
+    summary: "You are trained in fighting unarmed and gain Improved Unarmed Strike. Your unarmed damage grows with level."
+    values:
+      - label: Unarmed damage
+        bySize:
+          small: [[1, 1d4], [4, 1d6], [8, 1d8], [12, 1d10], [16, 2d6], [20, 2d8]]
+          medium: [[1, 1d6], [4, 1d8], [8, 1d10], [12, 2d6], [16, 2d8], [20, 2d10]]
+    effects:
+      - { kind: grant-feat, id: improved-unarmed-strike }
+  - id: monk-stunning-fist
+    name: Stunning fist
+    source: { kind: class, classId: monk, featureId: stunning-fist }
+    type: Ex
+    summary: "Declare a stunning attack before you roll. A hit may stun the target, with extra conditions as you level."
+    uses: { amount: { level: {} }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    values:
+      - label: Extra conditions
+        table:
+          - [4, "fatigued"]
+          - [8, "fatigued, sickened"]
+          - [12, "fatigued, sickened, staggered"]
+          - [16, "fatigued, sickened, staggered, blind or deaf"]
+          - [20, "fatigued, sickened, staggered, blind or deaf, paralyzed"]
+    effects:
+      - { kind: grant-feat, id: stunning-fist }
+  - id: monk-flurry-of-blows
+    name: Flurry of blows
+    source: { kind: class, classId: monk, featureId: flurry-of-blows }
+    type: Ex
+    summary: "Make extra unarmed attacks when you take a full attack action. The class table shows the attack values."
+    effects: []
+  - id: monk-evasion
+    name: Evasion
+    source: { kind: class, classId: monk, featureId: evasion-monk }
+    type: Ex
+    summary: "Take no damage from a successful Reflex save against effects that normally deal half damage."
+    effects: []
+  - id: monk-fast-movement
+    name: Fast movement
+    source: { kind: class, classId: monk, featureId: fast-movement-monk }
+    type: Ex
+    summary: "A speed bonus while unarmored and carrying a light load."
+    effects:
+      - { kind: stat-modifier, stat: speed, value: { table: [[3, 10], [6, 20], [9, 30], [12, 40], [15, 50], [18, 60]] }, bonusType: enhancement }
+  - id: monk-maneuver-training
+    name: Maneuver training
+    source: { kind: class, classId: monk, featureId: maneuver-training }
+    type: Ex
+    summary: "Use your monk level in place of your base attack bonus when you figure your combat maneuver bonus."
+    effects:
+      - { kind: cmb-class-level, classId: monk }
+  - id: monk-still-mind
+    name: Still mind
+    source: { kind: class, classId: monk, featureId: still-mind }
+    type: Ex
+    summary: "+2 on saves against enchantment spells and effects."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, vs: enchantment spells and effects }
+  - id: monk-ki-pool
+    name: Ki pool
+    source: { kind: class, classId: monk, featureId: ki-pool }
+    type: Su
+    summary: "Spend ki points for extra attacks, speed and defense. Your unarmed strikes count as magic and other materials as you level."
+    uses: { amount: { level: { divisor: 2 }, ability: wis }, per: points }
+    values:
+      - label: Ki strike
+        table:
+          - [4, "magic"]
+          - [7, "magic, cold iron, silver"]
+          - [10, "magic, cold iron, silver, lawful"]
+          - [16, "magic, cold iron, silver, lawful, adamantine"]
+    effects: []
+  - id: monk-slow-fall
+    name: Slow fall
+    source: { kind: class, classId: monk, featureId: slow-fall }
+    type: Ex
+    summary: "Treat a fall as shorter when you are within arm's reach of a wall."
+    values:
+      - label: Reduced fall
+        table:
+          - [4, "20 ft"]
+          - [6, "30 ft"]
+          - [8, "40 ft"]
+          - [10, "50 ft"]
+          - [12, "60 ft"]
+          - [14, "70 ft"]
+          - [16, "80 ft"]
+          - [18, "90 ft"]
+          - [20, "any distance"]
+    effects: []
+  - id: monk-high-jump
+    name: High jump
+    source: { kind: class, classId: monk, featureId: high-jump }
+    type: Ex
+    summary: "Add your monk level to Acrobatics checks made to jump."
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: { level: {} }, vs: jumping }
+  - id: monk-purity-of-body
+    name: Purity of body
+    source: { kind: class, classId: monk, featureId: purity-of-body }
+    type: Ex
+    summary: "You are immune to all diseases except magical diseases."
+    effects:
+      - { kind: defense, defense: immunity, label: disease }
+  - id: monk-wholeness-of-body
+    name: Wholeness of body
+    source: { kind: class, classId: monk, featureId: wholeness-of-body }
+    type: Su
+    summary: "Spend 2 ki points to heal your own wounds."
+    values:
+      - { label: Healing, amount: { level: {} }, text: hit points }
+    effects: []
+  - id: monk-improved-evasion
+    name: Improved evasion
+    source: { kind: class, classId: monk, featureId: improved-evasion-monk }
+    type: Ex
+    summary: "Take half damage on a failed Reflex save and none on a success against evasion-eligible effects."
+    effects: []
+  - id: monk-diamond-body
+    name: Diamond body
+    source: { kind: class, classId: monk, featureId: diamond-body }
+    type: Su
+    summary: "You are immune to poison."
+    effects:
+      - { kind: defense, defense: immunity, label: poison }
+  - id: monk-abundant-step
+    name: Abundant step
+    source: { kind: class, classId: monk, featureId: abundant-step }
+    type: Su
+    summary: "Spend 2 ki points to slip magically between spaces, as the dimension door spell."
+    effects: []
+  - id: monk-diamond-soul
+    name: Diamond soul
+    source: { kind: class, classId: monk, featureId: diamond-soul }
+    type: Ex
+    summary: "You gain spell resistance."
+    effects:
+      - { kind: defense, defense: sr, label: SR, value: { base: 10, level: {} } }
+  - id: monk-quivering-palm
+    name: Quivering palm
+    source: { kind: class, classId: monk, featureId: quivering-palm }
+    type: Su
+    summary: "Set up lethal vibrations in a creature you hit, then slay it at will within a number of days."
+    uses: { amount: 1, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: monk-timeless-body
+    name: Timeless body
+    source: { kind: class, classId: monk, featureId: timeless-body-monk }
+    type: Ex
+    summary: "You no longer take ability penalties from aging, and cannot be magically aged."
+    effects: []
+  - id: monk-tongue-of-the-sun-and-moon
+    name: Tongue of the sun and moon
+    source: { kind: class, classId: monk, featureId: tongue-of-the-sun-and-moon }
+    type: Ex
+    summary: "You can speak with any living creature."
+    effects: []
+  - id: monk-empty-body
+    name: Empty body
+    source: { kind: class, classId: monk, featureId: empty-body }
+    type: Su
+    summary: "Spend 3 ki points to become ethereal for 1 minute."
+    effects: []
+  - id: monk-perfect-self
+    name: Perfect self
+    source: { kind: class, classId: monk, featureId: perfect-self }
+    summary: "You are treated as an outsider and gain damage reduction."
+    effects:
+      - { kind: defense, defense: dr, label: chaotic, value: 10 }
+  # Paladin
+  - id: paladin-aura-of-good
+    name: Aura of good
+    source: { kind: class, classId: paladin, featureId: aura-of-good }
+    type: Ex
+    summary: "Your aura of good has a power equal to your paladin level."
+    effects: []
+  - id: paladin-detect-evil
+    name: Detect evil
+    source: { kind: class, classId: paladin, featureId: detect-evil }
+    type: Sp
+    summary: "Detect evil at will, as the spell."
+    uses: { amount: 1, per: day, atWillFrom: 1 }
+    effects: []
+  - id: paladin-smite-evil
+    name: Smite evil
+    source: { kind: class, classId: paladin, featureId: smite-evil }
+    type: Su
+    summary: "Call down the wrath of your god on an evil foe. Adds your Charisma to attack, your paladin level to damage, and your Charisma to AC against that foe."
+    uses: { amount: { level: { offset: 2, divisor: 3 } }, per: day }
+    values:
+      - { label: Attack bonus, amount: { ability: cha, abilityPositive: true }, format: bonus }
+      - { label: Damage bonus, amount: { level: {} }, format: bonus }
+    effects: []
+  - id: paladin-divine-grace
+    name: Divine grace
+    source: { kind: class, classId: paladin, featureId: divine-grace }
+    type: Su
+    summary: "Add your Charisma bonus, if any, to all saving throws."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { ability: cha, abilityPositive: true } }
+  - id: paladin-lay-on-hands
+    name: Lay on hands
+    source: { kind: class, classId: paladin, featureId: lay-on-hands }
+    type: Su
+    summary: "Heal yourself or a touched creature, or harm undead."
+    uses: { amount: { level: { divisor: 2 }, ability: cha, min: 0 }, per: day }
+    values:
+      - { label: Healing, dice: { count: { level: { divisor: 2 } }, sides: 6 } }
+    effects: []
+  - id: paladin-aura-of-courage
+    name: Aura of courage
+    source: { kind: class, classId: paladin, featureId: aura-of-courage }
+    type: Su
+    summary: "You are immune to fear, and allies within 10 feet gain +4 morale on saves against fear."
+    effects:
+      - { kind: defense, defense: immunity, label: fear }
+  - id: paladin-divine-health
+    name: Divine health
+    source: { kind: class, classId: paladin, featureId: divine-health }
+    type: Ex
+    summary: "You are immune to all diseases, including magical ones."
+    effects:
+      - { kind: defense, defense: immunity, label: disease }
+  - id: paladin-mercy
+    name: Mercy
+    source: { kind: class, classId: paladin, featureId: mercy }
+    type: Su
+    summary: "Add a mercy to your lay on hands to cure a condition as you heal."
+    effects: []
+  - id: paladin-channel-positive-energy
+    name: Channel positive energy
+    source: { kind: class, classId: paladin, featureId: channel-positive-energy-paladin }
+    type: Su
+    summary: "Spend two uses of lay on hands to release a 30-foot burst of positive energy, as a cleric of your paladin level."
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    values:
+      - { label: Damage or healing, dice: { count: { level: { offset: 1, divisor: 2 } }, sides: 6 } }
+    effects: []
+  - id: paladin-divine-bond
+    name: Divine bond
+    source: { kind: class, classId: paladin, featureId: divine-bond }
+    type: Sp
+    summary: "Bond with a weapon (or a mount) to gain bonuses against evil."
+    uses: { amount: { table: [[5, 1], [9, 2], [13, 3], [17, 4]] }, per: day }
+    values:
+      - { label: Weapon bonus, amount: { table: [[5, 1], [8, 2], [11, 3], [14, 4], [17, 5], [20, 6]] }, format: bonus }
+    effects: []
+  - id: paladin-aura-of-resolve
+    name: Aura of resolve
+    source: { kind: class, classId: paladin, featureId: aura-of-resolve }
+    type: Su
+    summary: "You are immune to charm, and allies within 10 feet gain +4 morale on saves against charm."
+    effects:
+      - { kind: defense, defense: immunity, label: charm }
+  - id: paladin-aura-of-justice
+    name: Aura of justice
+    source: { kind: class, classId: paladin, featureId: aura-of-justice }
+    type: Su
+    summary: "Spend two uses of smite evil to grant it to allies within 10 feet."
+    effects: []
+  - id: paladin-aura-of-faith
+    name: Aura of faith
+    source: { kind: class, classId: paladin, featureId: aura-of-faith-21 }
+    type: Su
+    summary: "Your weapons count as good for overcoming damage reduction."
+    effects: []
+  - id: paladin-aura-of-righteousness
+    name: Aura of righteousness
+    source: { kind: class, classId: paladin, featureId: aura-of-righteousness }
+    type: Su
+    summary: "You gain damage reduction against evil attackers and immunity to compulsion."
+    effects:
+      - { kind: defense, defense: dr, label: evil, value: 5 }
+      - { kind: defense, defense: immunity, label: compulsion }
+  - id: paladin-holy-champion
+    name: Holy champion
+    source: { kind: class, classId: paladin, featureId: holy-champion }
+    type: Su
+    summary: "You become a conduit of divine power. Damage reduction against evil rises and your smite evil is at its peak."
+    effects:
+      - { kind: defense, defense: dr, label: evil, value: 10 }
+  # Ranger
+  - id: ranger-favored-enemy
+    name: Favored enemy
+    source: { kind: class, classId: ranger, featureId: favored-enemy }
+    type: Ex
+    summary: "Choose a type of creature. You gain bonuses against it on several checks and on attack and damage rolls."
+    effects: []
+  - id: ranger-track
+    name: Track
+    source: { kind: class, classId: ranger, featureId: track }
+    type: Ex
+    summary: "Add half your ranger level (minimum 1) to Survival checks made to follow tracks."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: { level: { divisor: 2 }, min: 1 }, vs: following tracks }
+  - id: ranger-wild-empathy
+    name: Wild empathy
+    source: { kind: class, classId: ranger, featureId: wild-empathy-ranger }
+    type: Ex
+    summary: "Improve the attitude of an animal. Magical beasts with Intelligence 1 or 2 are harder to sway (−4)."
+    values:
+      - { label: Check, amount: { level: {}, ability: cha }, format: bonus }
+    effects: []
+  - id: ranger-combat-style
+    name: Combat style
+    source: { kind: class, classId: ranger, featureId: combat-style-feat }
+    type: Ex
+    summary: "Choose a combat style that grants bonus feats."
+    effects: []
+  - id: ranger-endurance
+    name: Endurance
+    source: { kind: class, classId: ranger, featureId: endurance }
+    summary: "You gain Endurance as a bonus feat."
+    effects:
+      - { kind: grant-feat, id: endurance }
+  - id: ranger-favored-terrain
+    name: Favored terrain
+    source: { kind: class, classId: ranger, featureId: favored-terrain }
+    type: Ex
+    summary: "Choose a terrain. You gain bonuses on initiative and several skills while in it."
+    effects: []
+  - id: ranger-hunters-bond
+    name: Hunter's bond
+    source: { kind: class, classId: ranger, featureId: hunter-s-bond }
+    type: Ex
+    summary: "Bond with your hunting companions or an animal companion."
+    effects: []
+  - id: ranger-woodland-stride
+    name: Woodland stride
+    source: { kind: class, classId: ranger, featureId: woodland-stride-ranger }
+    type: Ex
+    summary: "Move through natural undergrowth at full speed without damage or impairment."
+    effects: []
+  - id: ranger-swift-tracker
+    name: Swift tracker
+    source: { kind: class, classId: ranger, featureId: swift-tracker }
+    type: Ex
+    summary: "Track at normal speed with no penalty."
+    effects: []
+  - id: ranger-evasion
+    name: Evasion
+    source: { kind: class, classId: ranger, featureId: evasion-ranger }
+    type: Ex
+    summary: "Take no damage from a successful Reflex save against effects that normally deal half damage."
+    effects: []
+  - id: ranger-quarry
+    name: Quarry
+    source: { kind: class, classId: ranger, featureId: quarry }
+    type: Ex
+    summary: "Mark a foe as your quarry to get an insight bonus on attacks and automatic critical confirmation."
+    values:
+      - { label: Attack bonus, amount: 2, format: bonus }
+    effects: []
+  - id: ranger-camouflage
+    name: Camouflage
+    source: { kind: class, classId: ranger, featureId: camouflage }
+    type: Ex
+    summary: "Use Stealth in any of your favored terrains even without cover or concealment."
+    effects: []
+  - id: ranger-improved-evasion
+    name: Improved evasion
+    source: { kind: class, classId: ranger, featureId: improved-evasion-ranger }
+    type: Ex
+    summary: "Take half damage on a failed Reflex save and none on a success against evasion-eligible effects."
+    effects: []
+  - id: ranger-hide-in-plain-sight
+    name: Hide in plain sight
+    source: { kind: class, classId: ranger, featureId: hide-in-plain-sight-ranger }
+    type: Ex
+    summary: "Use Stealth in favored terrain even while observed."
+    effects: []
+  - id: ranger-improved-quarry
+    name: Improved quarry
+    source: { kind: class, classId: ranger, featureId: improved-quarry }
+    type: Ex
+    summary: "Your quarry bonus grows and works faster."
+    values:
+      - { label: Attack bonus, amount: 4, format: bonus }
+    effects: []
+  - id: ranger-master-hunter
+    name: Master hunter
+    source: { kind: class, classId: ranger, featureId: master-hunter }
+    type: Ex
+    summary: "Slay a favored enemy with a single attack, or force it to save against a heavy blow."
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  # Rogue
+  - id: rogue-sneak-attack
+    name: Sneak attack
+    source: { kind: class, classId: rogue, featureId: sneak-attack }
+    type: Ex
+    summary: "Deal extra damage to a foe that cannot defend itself well."
+    values:
+      - { label: Extra damage, dice: { count: { level: { offset: 1, divisor: 2 } }, sides: 6 } }
+    effects: []
+  - id: rogue-trapfinding
+    name: Trapfinding
+    source: { kind: class, classId: rogue, featureId: trapfinding }
+    type: Ex
+    summary: "Add half your rogue level (minimum 1) to Disable Device, and to Perception checks made to find traps."
+    effects:
+      - { kind: skill-modifier, skill: disable-device, value: { level: { divisor: 2 }, min: 1 } }
+      - { kind: skill-modifier, skill: perception, value: { level: { divisor: 2 }, min: 1 }, vs: to find traps }
+  - id: rogue-evasion
+    name: Evasion
+    source: { kind: class, classId: rogue, featureId: evasion-rogue }
+    type: Ex
+    summary: "Take no damage from a successful Reflex save against effects that normally deal half damage."
+    effects: []
+  - id: rogue-talents
+    name: Rogue talents
+    source: { kind: class, classId: rogue, featureId: rogue-talents }
+    summary: "Choose a rogue talent at 2nd level and every two levels after."
+    effects: []
+  - id: rogue-trap-sense
+    name: Trap sense
+    source: { kind: class, classId: rogue, featureId: trap-sense-rogue }
+    type: Ex
+    summary: "Bonus on Reflex saves and a dodge bonus to AC against traps. Stacks with barbarian trap sense."
+    effects:
+      - { kind: stat-modifier, stat: ref, value: { level: { divisor: 3 } }, vs: traps }
+      - { kind: stat-modifier, stat: ac, value: { level: { divisor: 3 } }, bonusType: dodge, vs: attacks made by traps }
+  - id: rogue-uncanny-dodge
+    name: Uncanny dodge
+    source: { kind: class, classId: rogue, featureId: uncanny-dodge-rogue }
+    type: Ex
+    summary: "You keep your Dexterity bonus to AC when caught flat-footed or attacked by an unseen foe."
+    effects:
+      - { kind: flag, flag: uncanny-dodge }
+  - id: rogue-improved-uncanny-dodge
+    name: Improved uncanny dodge
+    source: { kind: class, classId: rogue, featureId: improved-uncanny-dodge-rogue }
+    type: Ex
+    summary: "You cannot be flanked unless the attacker has at least four more rogue levels than you."
+    effects: []
+  - id: rogue-advanced-talents
+    name: Advanced talents
+    source: { kind: class, classId: rogue, featureId: advanced-talents }
+    summary: "Choose an advanced rogue talent in place of a normal one."
+    effects: []
+  - id: rogue-master-strike
+    name: Master strike
+    source: { kind: class, classId: rogue, featureId: master-strike }
+    type: Ex
+    summary: "A sneak attack can slay, paralyze or put a foe to sleep unless it saves."
+    dc: { base: 10, level: { divisor: 2 }, ability: int }
+    effects: []
+  # Sorcerer and wizard
+  - id: sorcerer-eschew-materials
+    name: Eschew Materials
+    source: { kind: class, classId: sorcerer, level: 1 }
+    summary: "You gain Eschew Materials as a bonus feat."
+    effects:
+      - { kind: grant-feat, id: eschew-materials }
+  - id: wizard-scribe-scroll
+    name: Scribe Scroll
+    source: { kind: class, classId: wizard, level: 1 }
+    summary: "You gain Scribe Scroll as a bonus feat."
+    effects:
+      - { kind: grant-feat, id: scribe-scroll }
