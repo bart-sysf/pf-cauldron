@@ -242,7 +242,9 @@ describe('rule-aware choice categories', () => {
     expect(blank.choiceGroups.map(({ allowed }) => allowed)).toEqual([1, 0, 0, 0, 0, 0, 0, 0, 0]);
     const group = (id: string) => blank.choiceGroups.find((group) => group.id === id)!;
     expect(group('favored-benefit').slots[0].options.map(({ id }) => id)).toEqual(['favored-hp', 'favored-skill']);
-    expect(group('racial-adjustment').slots.find(({ id }) => id === 'human-adjustment')?.options).toHaveLength(6);
+    expect(group('racial-adjustment').slots).toEqual([]);
+    expect(active.choiceGroups.find(({ id }) => id === 'racial-adjustment')?.slots.map(({ id, options }) => [id, options.length]))
+      .toEqual([['human-adjustment', 6]]);
     expect(group('bonus-languages').slots[0].options).toHaveLength(coreCatalog.languages.length);
   });
 
