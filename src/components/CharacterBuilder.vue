@@ -86,6 +86,31 @@ const destinationTitle = computed(() => destination.value.mode === 'dashboard' ?
 const saveLabel = computed(() => ({
   saved: 'Saved on this browser', saving: 'Saving…', unsaved: 'Changes unsaved', conflict: 'Save conflict',
 })[active.value?.status ?? 'unsaved']);
+const saveState = computed<{ label: string; tone: 'ok' | 'busy' | 'error'; action?: 'retry' | 'reload' }>(() => {
+  const session = active.value;
+  if (session?.status === 'saved') return { label: 'Saved', tone: 'ok' };
+  if (session?.status === 'conflict') return { label: 'Save conflict', tone: 'error', action: 'reload' };
+  if (session?.status === 'unsaved' && session.message) return { label: 'Not saved', tone: 'error', action: 'retry' };
+  return { label: 'Saving…', tone: 'busy' };
+});
+const sheetMenu = ref<HTMLDetailsElement>();
+function closeMenu(restoreFocus = false) {
+  if (!sheetMenu.value?.open) return;
+  sheetMenu.value.open = false;
+  if (restoreFocus) sheetMenu.value.querySelector('summary')?.focus();
+}
+function onMenuOutside(event: Event) {
+  if (!sheetMenu.value?.contains(event.target as Node)) closeMenu();
+}
+function onMenuToggle() {
+  if (sheetMenu.value?.open) document.addEventListener('pointerdown', onMenuOutside);
+  else document.removeEventListener('pointerdown', onMenuOutside);
+}
+function onMenuFocusOut(event: FocusEvent) {
+  const next = event.relatedTarget as Node | null;
+  if (next && !sheetMenu.value?.contains(next)) closeMenu();
+}
+onUnmounted(() => document.removeEventListener('pointerdown', onMenuOutside));
 const appearance = [
   { key: 'hair', label: 'Hair' }, { key: 'height', label: 'Height' }, { key: 'age', label: 'Age' },
   { key: 'eyes', label: 'Eyes' }, { key: 'weight', label: 'Weight' },
@@ -438,27 +463,33 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
       :dashboard-href="dashboardHref" :edit-href="editHref" @reload="showLocation({ reload: true })" @applied="levelApplied" />
   </main>
 
-  <main v-else-if="active" class="app-shell editor">
+  <main v-else-if="active" class="editor" :class="section ? 'editor-sheet' : 'app-shell'">
+    <nav v-if="section" class="sheet-bar" aria-label="Character editor">
+      <div class="app-shell sheet-bar-inner">
+        <a class="sheet-back" :href="dashboardHref" :aria-label="`Return to the character sheet for ${characterName(choices.name)}`">← {{ characterName(choices.name) }}</a>
+        <span class="sheet-location">{{ sectionLabels[section] }}<template v-if="view.mode === 'create'"> · Step {{ stepIndex + 1 }} of {{ characterSteps.length }}</template></span>
+        <div class="sheet-end">
+          <span class="sheet-status" :data-status="active.status" :data-tone="saveState.tone" role="status">{{ saveState.label }}</span>
+          <button v-if="saveState.action === 'retry'" type="button" class="button button-quiet sheet-action" @click="save()">Retry</button>
+          <button v-else-if="saveState.action === 'reload'" type="button" class="button button-quiet sheet-action" @click="showLocation({ reload: true })">Reload saved character</button>
+          <details ref="sheetMenu" class="sheet-menu" @toggle="onMenuToggle" @keydown.esc="closeMenu(true)" @focusout="onMenuFocusOut">
+            <summary aria-label="More actions">⋯</summary>
+            <div class="sheet-menu-panel">
+              <a class="delete-link" href="#delete-character" aria-haspopup="dialog" @click.prevent="closeMenu(); openDelete()">Delete this character</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </nav>
+    <p v-if="section && active.message" class="error sheet-error" role="alert">{{ active.message }}</p>
     <div v-if="section" class="editor-heading">
       <div>
         <h1 id="character-view-heading" tabindex="-1">{{ sectionLabels[section] }}</h1>
-        <p v-if="view.mode === 'create'" class="step-indicator">Step {{ stepIndex + 1 }} of {{ characterSteps.length }}</p>
       </div>
     </div>
     <a v-else class="action-jump sheet-action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to character actions</a>
-    <section v-if="section" class="editor-action-area" aria-label="Editor actions">
-      <nav v-if="view.mode === 'create'" class="step-actions" aria-label="Creation steps">
-        <a v-if="stepIndex > 0" class="action-text" :href="stepHref(characterSteps[stepIndex - 1])" data-journey="checkpoint">Previous</a>
-        <a v-if="stepIndex < characterSteps.length - 1" class="button step-next"
-          :class="section === 'skills' && pendingSkills ? 'button-secondary' : 'button-primary'"
-          :href="stepHref(characterSteps[stepIndex + 1])" data-journey="checkpoint">Next</a>
-        <a v-else class="button button-primary step-next" :href="dashboardHref" data-journey="finish">Finish creation</a>
-        <a class="action-text" :href="dashboardHref">Return to character</a>
-      </nav>
-      <nav v-else class="step-actions" aria-label="Character navigation">
-        <a class="button button-secondary" :href="dashboardHref">Return to character</a>
-      </nav>
-      <div v-if="pendingSkills" class="rank-actions">
+    <section v-if="section && pendingSkills" class="rank-panel" aria-label="Pending skill ranks">
+      <div class="rank-actions">
         <p v-if="active.skillMessage" class="error" role="alert">{{ active.skillMessage }}</p>
         <template v-if="section === 'skills'">
           <div class="actions">
@@ -468,18 +499,6 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
         </template>
         <a v-else :href="sectionHref('edit', 'skills', activeId)">Review pending skill ranks</a>
       </div>
-      <div class="save-controls">
-        <div class="save-row">
-          <button v-if="active.status === 'conflict'" type="button" class="button button-secondary" @click="showLocation({ reload: true })">Reload saved character</button>
-          <button v-else class="button button-secondary" type="button" @click="save()">{{ active.message ? 'Retry saving' : 'Save' }}</button>
-          <span class="save-status" :data-status="active.status" role="status">{{ saveLabel }}</span>
-        </div>
-        <p v-if="active.message" class="error" role="alert">{{ active.message }}</p>
-      </div>
-      <details class="delete-disclosure">
-        <summary>More actions</summary>
-        <a class="delete-link" href="#delete-character" aria-haspopup="dialog" @click.prevent="openDelete">Delete this character</a>
-      </details>
     </section>
     <div class="character-workspace">
       <div class="character-content" @focusin="rememberContentFocus">
@@ -610,6 +629,13 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
             :groups="sectionGroups" :inspector-target="inspectorTarget" @select="selectChoice" />
         </div>
         <div ref="inspectorTarget"></div>
+        <nav v-if="section && view.mode === 'create'" class="form-end step-actions" aria-label="Creation steps">
+          <a v-if="stepIndex > 0" class="action-text" :href="stepHref(characterSteps[stepIndex - 1])" data-journey="checkpoint">Previous</a>
+          <a v-if="stepIndex < characterSteps.length - 1" class="button step-next"
+            :class="section === 'skills' && pendingSkills ? 'button-secondary' : 'button-primary'"
+            :href="stepHref(characterSteps[stepIndex + 1])" data-journey="checkpoint">Next: {{ sectionLabels[characterSteps[stepIndex + 1]] }}</a>
+          <a v-else class="button button-primary step-next" :href="dashboardHref" data-journey="finish">Finish creation</a>
+        </nav>
       </div>
       <aside v-if="!section" id="character-actions" class="character-actions" tabindex="-1" aria-labelledby="character-actions-heading">
         <h2 id="character-actions-heading">Character actions</h2>
