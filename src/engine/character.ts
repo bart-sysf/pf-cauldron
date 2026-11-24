@@ -3,6 +3,7 @@ import { changePicks, makeChoiceEvaluator, type CharacterIssue, type ChoiceComma
 import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from './ability-generation';
 import { characterProgression, favoredClasses, oldLevelPicks, startingLevelGrants, startingRuleContext, type StartingState } from './progression';
 import { classEligibility } from './prerequisites';
+import type { SourcedEffect } from './features';
 
 export { abilityNames };
 export const alignments = ['', ...alignmentNames] as const;
@@ -50,6 +51,8 @@ export interface CharacterChoices {
   baseScores: Record<AbilityId, number | null>;
   skillRanks: Record<string, number>;
   picks: Record<string, string[]>;
+  /** IDs of toggled states (for example `rage`). Optional so older saved records load unchanged. */
+  activeStates?: string[];
 }
 
 export function createCharacter(): CharacterChoices {
@@ -76,6 +79,7 @@ export function createCharacter(): CharacterChoices {
     baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
     skillRanks: {},
     picks: {},
+    activeStates: [],
   };
 }
 
@@ -125,7 +129,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   if (!characterClass) issue('class', choices.classId ? 'Choose a class from the current catalog.' : 'Choose a class.');
 
   const favored = favoredClasses(choices);
-  const favoredLimit = race?.id === 'half-elf' ? 2 : 1;
+  const favoredLimit = race?.favoredClassCount ?? 1;
   const namedFavored = favored.filter((id) => catalog.classes.some((entry) => entry.id === id));
   if (characterClass && (namedFavored.length !== favoredLimit || new Set(namedFavored).size !== favoredLimit)) {
     issue('favored-classes', `Choose ${favoredLimit === 1 ? 'a favored class' : 'two different favored classes'}.`);
@@ -137,8 +141,11 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   const choiceEvaluator = makeChoiceEvaluator(catalog, oldLevelPicks(choices), {
     race, characterClass, favoredAtStart: Boolean(characterClass && favored.includes(characterClass.id)),
   });
-  const automaticEffects = [...(race?.effects ?? []), ...(characterClass?.effects ?? [])];
-  const adjustments = [...automaticEffects, ...choiceEvaluator.adjustments].filter(
+  const automaticEffects: SourcedEffect[] = [
+    ...(race?.effects ?? []).map((effect) => ({ effect, source: race!.name })),
+    ...(characterClass?.effects ?? []).map((effect) => ({ effect, source: characterClass!.name })),
+  ];
+  const adjustments = [...automaticEffects.map(({ effect }) => effect), ...choiceEvaluator.adjustments].filter(
     (effect) => effect.kind === 'ability-adjustment',
   );
   const scores = {} as Record<AbilityId, AbilityResult>;
@@ -153,7 +160,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   const effects = [...automaticEffects, ...evaluated.effects];
   const intelligence = scores.int.modifier;
   const skillBudget = characterClass && intelligence !== null
-    ? Math.max(1, characterClass.skillRanks + intelligence) + effects.reduce((sum, effect) => effect.kind === 'skill-ranks' ? sum + effect.value : sum, 0)
+    ? Math.max(1, characterClass.skillRanks + intelligence) + effects.reduce((sum, { effect }) => effect.kind === 'skill-ranks' ? sum + effect.value : sum, 0)
     : null;
   const spentRanks = Object.values(choices.skillRanks).reduce(
     (sum, rank) => sum + (Number.isInteger(rank) && rank > 0 ? rank : 0), 0,
@@ -193,8 +200,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   }));
   const languages = {
     ...evaluated.languages,
-    automatic: progression.classBreakdown.some(({ id }) => id === 'druid')
-      ? [...evaluated.languages.automatic, 'druidic'] : evaluated.languages.automatic,
+    automatic: [...new Set([...evaluated.languages.automatic, ...progression.automaticLanguages])],
   };
   return {
     complete: mechanicalIssues.length === 0,
@@ -213,7 +219,12 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     alignmentOptions,
     alignmentRestriction,
     abilities: progression.state.scores,
+    currentAbilities: progression.currentAbilities,
     stats: progression.stats,
+    conditionals: progression.conditionals,
+    defenses: progression.defenses,
+    features: progression.features,
+    states: progression.states,
     skillBudget: progression.skillBudget,
     spentRanks: choices.advancement.length ? progression.spentRanks : spentRanks,
     skills,

@@ -57,7 +57,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   const manifests: Manifest[] = [];
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind'> = {
-    races: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
+    races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
     spellGrants: { domains: {}, bloodlines: {} },
     choiceGroups: [], choiceGrants: [], choiceOptions: [],
   };
@@ -152,6 +152,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
 
       switch (document.kind) {
         case 'races': catalog.races.push(...document.entries); break;
+        case 'features': catalog.features.push(...document.entries); break;
         case 'classes': catalog.classes.push(...document.entries); break;
         case 'skills': catalog.skills.push(...document.entries); break;
         case 'feats': catalog.feats.push(...document.entries); break;
@@ -181,10 +182,27 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const skills = new Set(catalog.skills.map(({ id }) => id));
   const languages = new Set(catalog.languages.map(({ id }) => id));
   const entryLocation = (kind: string, id: string) => entities.get(`${kind}:${id}`)!.replace(/\.id$/, '');
+  const optionIds = new Set(catalog.choiceOptions.map(({ id }) => id));
+  const stateLocations = new Map<string, string>();
+  for (const feature of catalog.features) {
+    if (!feature.state) continue;
+    const location = `${entryLocation('features', feature.id)}.state.id`;
+    register(stateLocations, feature.state.id, location, 'state ID');
+  }
+  const skillTargets = new Set([...skills, 'knowledge', 'all']);
   function checkEffects(location: string, effects: Effect[]) {
     effects.forEach((effect, index) => {
-      if (effect.kind === 'grant-feat') references(`${location}.${index}.id`, [effect.id], feats);
-      if ('skill' in effect) references(`${location}.${index}.skill`, [effect.skill], skills);
+      const at = `${location}.${index}`;
+      if (effect.kind === 'grant-feat') references(`${at}.id`, [effect.id], feats);
+      if (effect.kind === 'language') references(`${at}.id`, [effect.id], languages);
+      if (effect.kind === 'cmb-class-level') references(`${at}.classId`, [effect.classId], classes);
+      if (effect.kind === 'skill-substitute') {
+        references(`${at}.from`, [effect.from], skills);
+        references(`${at}.skills`, effect.skills, skills);
+      }
+      if (effect.kind === 'skill-unavailable') references(`${at}.except`, effect.except, skills);
+      else if ('skill' in effect) references(`${at}.skill`, [effect.skill], effect.kind === 'skill-focus' ? skills : skillTargets);
+      if ('when' in effect && effect.when && !stateLocations.has(effect.when)) fail(`${at}.when`, `unknown state ${effect.when}`);
     });
   }
   for (const entry of catalog.classes) {
@@ -223,6 +241,26 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (race.bonusLanguages.some((id) => race.languages.includes(id))) {
       fail(`${location}.bonusLanguages`, 'automatic language cannot also be a bonus option');
     }
+  }
+  for (const feature of catalog.features) {
+    const location = entryLocation('features', feature.id);
+    const { source } = feature;
+    if (source.kind === 'class') {
+      references(`${location}.source.classId`, [source.classId], classes);
+      if ('featureId' in source) {
+        const rows = catalog.classes.find(({ id }) => id === source.classId)?.progression?.levels ?? [];
+        if (!rows.some((row) => row.featureIds?.includes(source.featureId))) {
+          fail(`${location}.source.featureId`, `unknown reference ${source.featureId}`);
+        }
+      }
+    }
+    if (source.kind === 'race') references(`${location}.source.raceId`, [source.raceId], races);
+    if (source.kind === 'feat') references(`${location}.source.featId`, [source.featId], feats);
+    if (source.kind === 'option') {
+      references(`${location}.source.optionIds`, source.optionIds, optionIds);
+      references(`${location}.source.levelOf`, source.levelOf, classes);
+    }
+    checkEffects(`${location}.effects`, feature.effects);
   }
   for (const feat of catalog.feats) {
     const location = entryLocation('feats', feat.id);

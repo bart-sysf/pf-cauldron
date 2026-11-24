@@ -146,8 +146,7 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
       selected.set(id, { grant, option });
       features.add(key);
       for (const effect of option.effects) if (effect.kind === 'proficiency') proficiencies.add(effect.id);
-      if (key === 'barbarian-rage-power-low-light-vision') features.add('low-light-vision');
-      if (key === 'wizard-school-necromancy' || key.startsWith('cleric-channel-')) features.add('channel-energy');
+      for (const effect of option.effects) if (effect.kind === 'rule-feature') features.add(effect.id);
       if (key.startsWith('wizard-school-') && key !== 'wizard-school-universalist') features.add('wizard-specialist');
       if (option.featId) {
         feats.add(option.featId);

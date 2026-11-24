@@ -20,6 +20,7 @@ function snapshot(draft: CharacterChoices): CharacterChoices {
     skillRanks: { ...draft.skillRanks },
     picks: Object.fromEntries(Object.entries(draft.picks).map(([id, picks]) => [id, [...picks]])),
     favoredClassIds: [...draft.favoredClassIds],
+    ...(draft.activeStates ? { activeStates: [...draft.activeStates] } : {}),
     advancement: draft.advancement.map((entry) => ({
       ...entry, skillRanks: { ...entry.skillRanks },
       picks: Object.fromEntries(Object.entries(entry.picks).map(([id, picks]) => [id, [...picks]])),

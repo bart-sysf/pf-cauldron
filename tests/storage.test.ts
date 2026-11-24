@@ -457,4 +457,43 @@ describe('versioned character roster', () => {
     expect(await store.create('hero', choices)).toMatchObject({ ok: false, reason: 'error' });
     expect(await store.load('hero')).toEqual({ status: 'missing' });
   });
+
+  describe('active states', () => {
+    it('loads and lists a v4 record that has no activeStates field', async () => {
+      const { make } = setup();
+      const store = make();
+      const { activeStates: _unused, ...legacy } = draft();
+      expect(await store.create('older', legacy as CharacterChoices)).toMatchObject({ ok: true });
+      const loaded = await make().load('older');
+      expect(loaded).toMatchObject({ status: 'restored', record: { choices: { name: 'Draft' } } });
+      expect(loaded.status === 'restored' && 'activeStates' in loaded.record.choices).toBe(false);
+      expect(await make().list()).toMatchObject({ status: 'listed', characters: [{ id: 'older' }] });
+    });
+
+    it('round-trips saved state IDs, including one that no feature owns', async () => {
+      const { make } = setup();
+      const choices = { ...draft(), activeStates: ['rage', 'unknown-state'] };
+      expect(await make().create('raging', choices)).toMatchObject({ ok: true });
+      const loaded = await make().load('raging');
+      expect(loaded.status === 'restored' && loaded.record.choices.activeStates).toEqual(['rage', 'unknown-state']);
+    });
+
+    it('keeps a record whose activeStates is not a string array for recovery', async () => {
+      const { make, indexedDB } = setup();
+      const record = { schemaVersion: 4, id: 'broken', ...versions, choices: { ...draft(), activeStates: [1] } };
+      await seed(indexedDB, record);
+      expect((await make().load('broken')).status).toBe('recovery');
+      expect(await readRaw(indexedDB)).toEqual(record);
+    });
+
+    it('copies activeStates when a draft session saves', async () => {
+      const { make } = setup();
+      const store = make();
+      await store.create('toggle', draft());
+      const session = createDraftSession(store, 'toggle', draft(), 1);
+      session.choices.activeStates = ['rage'];
+      await session.flush();
+      expect(await make().load('toggle')).toMatchObject({ status: 'restored', record: { choices: { activeStates: ['rage'] } } });
+    });
+  });
 });

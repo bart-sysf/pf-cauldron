@@ -1,0 +1,235 @@
+kind: features
+entries:
+  # Dwarf
+  - id: dwarf-slow-and-steady
+    name: Slow and steady
+    source: { kind: race, raceId: dwarf }
+    summary: "Speed is never reduced by armor or encumbrance."
+    effects: []
+  - id: dwarf-darkvision
+    name: Darkvision
+    source: { kind: race, raceId: dwarf }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - { kind: defense, defense: sense, label: Darkvision, value: 60 }
+  - id: dwarf-defensive-training
+    name: Defensive training
+    source: { kind: race, raceId: dwarf }
+    summary: "Dodge giants more easily."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 4, bonusType: dodge, vs: monsters of the giant subtype }
+  - id: dwarf-greed
+    name: Greed
+    source: { kind: race, raceId: dwarf }
+    summary: "Sharper eye for the value of precious metals and gems."
+    effects:
+      - { kind: skill-modifier, skill: appraise, value: 2, bonusType: racial, vs: to price nonmagical goods containing precious metals or gemstones }
+  - id: dwarf-hatred
+    name: Hatred
+    source: { kind: race, raceId: dwarf }
+    summary: "Hit orcs and goblinoids more reliably."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, vs: humanoids of the orc and goblinoid subtypes }
+  - id: dwarf-hardy
+    name: Hardy
+    source: { kind: race, raceId: dwarf }
+    summary: "Dwarves resist poison and magic."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: "poison, spells and spell-like abilities" }
+  - id: dwarf-stability
+    name: Stability
+    source: { kind: race, raceId: dwarf }
+    summary: "Hard to knock down while standing on the ground."
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 4, bonusType: racial, vs: against bull rush or trip while standing on the ground }
+  - id: dwarf-stonecunning
+    name: Stonecunning
+    source: { kind: race, raceId: dwarf }
+    summary: "Notice unusual stonework, with a free check when passing within 10 feet."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial, vs: to notice unusual stonework }
+  - id: dwarf-weapon-familiarity
+    name: Weapon familiarity
+    source: { kind: race, raceId: dwarf }
+    summary: "Proficient with battleaxes, heavy picks and warhammers, and treats dwarven weapons as martial."
+    effects:
+      - { kind: proficiency, id: battleaxe }
+      - { kind: proficiency, id: heavy-pick }
+      - { kind: proficiency, id: warhammer }
+  # Elf
+  - id: elf-low-light-vision
+    name: Low-light vision
+    source: { kind: race, raceId: elf }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - { kind: rule-feature, id: low-light-vision }
+      - { kind: defense, defense: sense, label: Low-light vision }
+  - id: elf-elven-immunities
+    name: Elven immunities
+    source: { kind: race, raceId: elf }
+    summary: "Immune to magic sleep and resistant to enchantments."
+    effects:
+      - { kind: defense, defense: immunity, label: magic sleep effects }
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: enchantment spells and effects }
+  - id: elf-elven-magic
+    name: Elven magic
+    source: { kind: race, raceId: elf }
+    summary: "+2 on caster level checks to overcome spell resistance, and a bonus to identify magic item properties."
+    effects:
+      - { kind: skill-modifier, skill: spellcraft, value: 2, bonusType: racial, vs: to identify magic item properties }
+  - id: elf-keen-senses
+    name: Keen senses
+    source: { kind: race, raceId: elf }
+    summary: "Sharper eyes and ears."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial }
+  - id: elf-weapon-familiarity
+    name: Weapon familiarity
+    source: { kind: race, raceId: elf }
+    summary: "Proficient with longbows, longswords, rapiers and shortbows, and treats elven weapons as martial."
+    effects:
+      - { kind: proficiency, id: longbow }
+      - { kind: proficiency, id: composite-longbow }
+      - { kind: proficiency, id: longsword }
+      - { kind: proficiency, id: rapier }
+      - { kind: proficiency, id: shortbow }
+      - { kind: proficiency, id: composite-shortbow }
+  # Gnome
+  - id: gnome-low-light-vision
+    name: Low-light vision
+    source: { kind: race, raceId: gnome }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - { kind: rule-feature, id: low-light-vision }
+      - { kind: defense, defense: sense, label: Low-light vision }
+  - id: gnome-defensive-training
+    name: Defensive training
+    source: { kind: race, raceId: gnome }
+    summary: "Dodge giants more easily."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 4, bonusType: dodge, vs: monsters of the giant subtype }
+  - id: gnome-gnome-magic
+    name: Gnome magic
+    source: { kind: race, raceId: gnome }
+    type: Sp
+    summary: "Illusion spells you cast are harder to resist (+1 DC). With Charisma 11 or more, cast dancing lights, ghost sound, prestidigitation and speak with animals once per day each."
+    effects: []
+  - id: gnome-hatred
+    name: Hatred
+    source: { kind: race, raceId: gnome }
+    summary: "Hit reptilian humanoids and goblinoids more reliably."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, vs: humanoids of the reptilian and goblinoid subtypes }
+  - id: gnome-illusion-resistance
+    name: Illusion resistance
+    source: { kind: race, raceId: gnome }
+    summary: "Resist illusions."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: illusion spells and effects }
+  - id: gnome-keen-senses
+    name: Keen senses
+    source: { kind: race, raceId: gnome }
+    summary: "Sharper eyes and ears."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial }
+  - id: gnome-weapon-familiarity
+    name: Weapon familiarity
+    source: { kind: race, raceId: gnome }
+    summary: "Proficient with the gnome hooked hammer, and treats gnome weapons as martial."
+    effects:
+      - { kind: proficiency, id: gnome-hooked-hammer }
+  # Half-elf
+  - id: half-elf-low-light-vision
+    name: Low-light vision
+    source: { kind: race, raceId: half-elf }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - { kind: rule-feature, id: low-light-vision }
+      - { kind: defense, defense: sense, label: Low-light vision }
+  - id: half-elf-elf-blood
+    name: Elf blood
+    source: { kind: race, raceId: half-elf }
+    summary: "Counts as both an elf and a human for effects, items and prerequisites."
+    effects: []
+  - id: half-elf-elven-immunities
+    name: Elven immunities
+    source: { kind: race, raceId: half-elf }
+    summary: "Immune to magic sleep and resistant to enchantments."
+    effects:
+      - { kind: defense, defense: immunity, label: magic sleep effects }
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: enchantment spells and effects }
+  - id: half-elf-keen-senses
+    name: Keen senses
+    source: { kind: race, raceId: half-elf }
+    summary: "Sharper eyes and ears."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial }
+  - id: half-elf-multitalented
+    name: Multitalented
+    source: { kind: race, raceId: half-elf }
+    summary: "Two favored classes instead of one."
+    effects: []
+  # Half-orc
+  - id: half-orc-darkvision
+    name: Darkvision
+    source: { kind: race, raceId: half-orc }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - { kind: defense, defense: sense, label: Darkvision, value: 60 }
+  - id: half-orc-intimidating
+    name: Intimidating
+    source: { kind: race, raceId: half-orc }
+    summary: "A fearsome presence."
+    effects:
+      - { kind: skill-modifier, skill: intimidate, value: 2, bonusType: racial }
+  - id: half-orc-orc-blood
+    name: Orc blood
+    source: { kind: race, raceId: half-orc }
+    summary: "Counts as both an orc and a human for effects, items and prerequisites."
+    effects: []
+  - id: half-orc-orc-ferocity
+    name: Orc ferocity
+    source: { kind: race, raceId: half-orc }
+    type: Ex
+    summary: "Once per day, keep fighting for one more round after being brought below 0 hit points."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: half-orc-weapon-familiarity
+    name: Weapon familiarity
+    source: { kind: race, raceId: half-orc }
+    summary: "Proficient with greataxes and falchions, and treats orc weapons as martial."
+    effects:
+      - { kind: proficiency, id: greataxe }
+      - { kind: proficiency, id: falchion }
+  # Halfling
+  - id: halfling-fearless
+    name: Fearless
+    source: { kind: race, raceId: halfling }
+    summary: "Resist fear. This stacks with halfling luck."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, vs: fear }
+  - id: halfling-halfling-luck
+    name: Halfling luck
+    source: { kind: race, raceId: halfling }
+    summary: "A bonus on every saving throw."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 1, bonusType: racial }
+  - id: halfling-keen-senses
+    name: Keen senses
+    source: { kind: race, raceId: halfling }
+    summary: "Sharper eyes and ears."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial }
+  - id: halfling-sure-footed
+    name: Sure-footed
+    source: { kind: race, raceId: halfling }
+    summary: "Better at climbing and balancing. Difficult terrain does not slow your movement."
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 2, bonusType: racial }
+      - { kind: skill-modifier, skill: climb, value: 2, bonusType: racial }
+  - id: halfling-weapon-familiarity
+    name: Weapon familiarity
+    source: { kind: race, raceId: halfling }
+    summary: "Proficient with slings, and treats halfling weapons as martial."
+    effects:
+      - { kind: proficiency, id: sling }

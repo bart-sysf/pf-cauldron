@@ -50,7 +50,9 @@ describe('Core races', () => {
 
     const halfling = evaluateCharacter(coreCatalog, character('halfling'));
     expect(halfling.stats).toMatchObject({ ac: 12, fort: 3, ref: 2, will: 1 });
-    expect(halfling.skills.find(({ id }) => id === 'stealth')?.total).toBe(7);
+    // Small size grants +4 Stealth (the data used to give +6) and Keen senses grants +2 Perception.
+    expect(halfling.skills.find(({ id }) => id === 'stealth')?.total).toBe(5);
+    expect(halfling.skills.find(({ id }) => id === 'perception')?.total).toBe(2);
     expect(halfling.skills.find(({ id }) => id === 'acrobatics')?.total).toBe(3);
     expect(halfling.skills.find(({ id }) => id === 'climb')?.total).toBe(1);
 

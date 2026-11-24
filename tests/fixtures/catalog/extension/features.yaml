@@ -1,0 +1,12 @@
+kind: features
+entries:
+  - id: test-savant-focus
+    name: Focus
+    source: { kind: class, classId: test-savant, level: 2 }
+    minLevel: 2
+    type: Ex
+    summary: "A test feature with a scaled use count and a toggled state."
+    uses: { amount: { base: 1, level: { divisor: 2 }, ability: wis }, per: day }
+    state: { id: focused, name: Focused }
+    effects:
+      - { kind: stat-modifier, stat: will, value: 2, bonusType: morale, when: focused }

@@ -29,3 +29,9 @@ entries:
     grantId: test-initiation
     prerequisites: []
     effects: [{ kind: stat-modifier, stat: ac, value: 1 }]
+  - id: test-slow-burn
+    name: Slow burn
+    groupId: test-class-training
+    grantId: test-initiation
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: ref, value: { level: {}, levelBasis: since-pick } }]

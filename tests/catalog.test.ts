@@ -107,4 +107,50 @@ describe('choice catalog validation', () => {
     expect(() => loadCatalog({ ...input, 'extension/options.yaml': options.replace('groupId: test-racial-training', 'groupId: missing-group') }))
       .toThrow(/extension\/options.yaml.*groupId.*missing-group/);
   });
+
+  describe('features', () => {
+    const feature = (extra: string) => `kind: features
+entries:
+  - id: test-feature
+    name: Test feature
+    summary: A test feature.
+    source: { kind: race, raceId: dwarf }
+    effects: []
+${extra}`;
+    const load = (text: string) => () => loadCatalog({ ...files(), 'z-features.yaml': text });
+    const replace = (from: string, to: string) => feature('').replace(from, to);
+
+    it('loads a valid feature with its state', () => {
+      const catalog = loadCatalog({
+        ...files(),
+        'z-features.yaml': replace('effects: []', 'state: { id: test-state, name: Testing }\n    effects:\n      - { kind: stat-modifier, stat: ac, value: 1, when: test-state }'),
+      });
+      expect(catalog.features.find(({ id }) => id === 'test-feature')?.state).toEqual({ id: 'test-state', name: 'Testing' });
+      expect(catalog.features.find(({ id }) => id === 'barbarian-rage')?.state).toEqual({ id: 'rage', name: 'Raging' });
+    });
+
+    it.each([
+      ['an unknown class', replace('{ kind: race, raceId: dwarf }', '{ kind: class, classId: nope, level: 1 }'), /z-features.yaml: entries.0.source.classId.*unknown reference nope/],
+      ['an unknown race', replace('raceId: dwarf', 'raceId: nope'), /entries.0.source.raceId.*unknown reference nope/],
+      ['an unknown feat', replace('{ kind: race, raceId: dwarf }', '{ kind: feat, featId: nope }'), /entries.0.source.featId.*unknown reference nope/],
+      ['an unknown option', replace('{ kind: race, raceId: dwarf }', '{ kind: option, optionIds: [nope], levelOf: [] }'), /entries.0.source.optionIds.0.*unknown reference nope/],
+      ['an unknown featureId', replace('{ kind: race, raceId: dwarf }', '{ kind: class, classId: barbarian, featureId: nope }'), /entries.0.source.featureId.*unknown reference nope/],
+      ['an unknown granted feat', replace('effects: []', 'effects: [{ kind: grant-feat, id: nope }]'), /entries.0.effects.0.id.*unknown reference nope/],
+      ['an unknown language', replace('effects: []', 'effects: [{ kind: language, id: nope }]'), /entries.0.effects.0.id.*unknown reference nope/],
+      ['an unknown skill', replace('effects: []', 'effects: [{ kind: skill-modifier, skill: nope, value: 1 }]'), /entries.0.effects.0.skill.*unknown reference nope/],
+      ['an unknown state', replace('effects: []', 'effects: [{ kind: stat-modifier, stat: ac, value: 1, when: nope }]'), /entries.0.effects.0.when.*unknown state nope/],
+      ['a level above 20', replace('summary:', 'minLevel: 21\n    summary:'), /entries.0.minLevel/],
+    ])('rejects %s', (_name, text, message) => {
+      expect(load(text)).toThrow(message);
+    });
+
+    it('rejects a duplicate state ID', () => {
+      const text = `kind: features
+entries:
+  - { id: first, name: First, summary: One, source: { kind: race, raceId: dwarf }, state: { id: dup, name: Dup }, effects: [] }
+  - { id: second, name: Second, summary: Two, source: { kind: race, raceId: elf }, state: { id: dup, name: Dup }, effects: [] }
+`;
+      expect(load(text)).toThrow(/entries.1.state.id.*duplicate state ID dup/);
+    });
+  });
 });

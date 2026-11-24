@@ -76,7 +76,7 @@ entries:
     grantId: barbarian-rage-power
     note: "Gain low-light vision while raging."
     prerequisites: []
-    effects: []
+    effects: [{ kind: rule-feature, id: low-light-vision }, { kind: defense, defense: sense, label: Low-light vision, when: rage }]
   - id: barbarian-rage-power-mighty-swing
     name: "Mighty Swing"
     groupId: class-features
@@ -230,77 +230,77 @@ entries:
     grantId: bard-versatile-performance
     note: "Use this Perform specialty’s total modifier in place of the modifier for Bluff or Disguise."
     prerequisites: []
-    effects: []
+    effects: [{ kind: skill-substitute, from: perform-act, skills: [bluff, disguise] }]
   - id: bard-versatile-performance-comedy
     name: "Comedy"
     groupId: class-features
     grantId: bard-versatile-performance
     note: "Use this Perform specialty’s total modifier in place of the modifier for Bluff or Intimidate."
     prerequisites: []
-    effects: []
+    effects: [{ kind: skill-substitute, from: perform-comedy, skills: [bluff, intimidate] }]
   - id: bard-versatile-performance-dance
     name: "Dance"
     groupId: class-features
     grantId: bard-versatile-performance
     note: "Use this Perform specialty’s total modifier in place of the modifier for Acrobatics or Fly."
     prerequisites: []
-    effects: []
+    effects: [{ kind: skill-substitute, from: perform-dance, skills: [acrobatics, fly] }]
   - id: bard-versatile-performance-keyboard-instruments
     name: "Keyboard Instruments"
     groupId: class-features
     grantId: bard-versatile-performance
     note: "Use this Perform specialty’s total modifier in place of the modifier for Diplomacy or Intimidate."
     prerequisites: []
-    effects: []
+    effects: [{ kind: skill-substitute, from: perform-keyboard-instruments, skills: [diplomacy, intimidate] }]
   - id: bard-versatile-performance-oratory
     name: "Oratory"
     groupId: class-features
     grantId: bard-versatile-performance
     note: "Use this Perform specialty’s total modifier in place of the modifier for Diplomacy or Sense Motive."
     prerequisites: []
-    effects: []
+    effects: [{ kind: skill-substitute, from: perform-oratory, skills: [diplomacy, sense-motive] }]
   - id: bard-versatile-performance-percussion
     name: "Percussion"
     groupId: class-features
     grantId: bard-versatile-performance
     note: "Use this Perform specialty’s total modifier in place of the modifier for Handle Animal or Intimidate."
     prerequisites: []
-    effects: []
+    effects: [{ kind: skill-substitute, from: perform-percussion-instruments, skills: [handle-animal, intimidate] }]
   - id: bard-versatile-performance-sing
     name: "Sing"
     groupId: class-features
     grantId: bard-versatile-performance
     note: "Use this Perform specialty’s total modifier in place of the modifier for Bluff or Sense Motive."
     prerequisites: []
-    effects: []
+    effects: [{ kind: skill-substitute, from: perform-sing, skills: [bluff, sense-motive] }]
   - id: bard-versatile-performance-string
     name: "String"
     groupId: class-features
     grantId: bard-versatile-performance
     note: "Use this Perform specialty’s total modifier in place of the modifier for Bluff or Diplomacy."
     prerequisites: []
-    effects: []
+    effects: [{ kind: skill-substitute, from: perform-string-instruments, skills: [bluff, diplomacy] }]
   - id: bard-versatile-performance-wind
     name: "Wind"
     groupId: class-features
     grantId: bard-versatile-performance
     note: "Use this Perform specialty’s total modifier in place of the modifier for Diplomacy or Handle Animal."
     prerequisites: []
-    effects: []
+    effects: [{ kind: skill-substitute, from: perform-wind-instruments, skills: [diplomacy, handle-animal] }]
   - id: cleric-channel-negative
     name: "Negative energy"
     groupId: class-features
     grantId: cleric-channel
     note: "Damage living creatures or heal undead. This also establishes spontaneous inflict casting."
     prerequisites: []
-    effects: []
+    effects: [{ kind: rule-feature, id: channel-energy }]
   - id: cleric-channel-positive
     name: "Positive energy"
     groupId: class-features
     grantId: cleric-channel
     note: "Heal living creatures or damage undead. This also establishes spontaneous cure casting."
     prerequisites: []
-    effects: []
+    effects: [{ kind: rule-feature, id: channel-energy }]
   - id: cleric-domain-air
     name: "Air"
     groupId: class-features
@@ -2259,84 +2259,84 @@ entries:
     grantId: sorcerer-arcane-class-skill
     note: "Treat this Knowledge specialty as a class skill."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-arcana }]
   - id: sorcerer-arcane-class-skill-dungeoneering
     name: "Knowledge (dungeoneering)"
     groupId: class-features
     grantId: sorcerer-arcane-class-skill
     note: "Treat this Knowledge specialty as a class skill."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-dungeoneering }]
   - id: sorcerer-arcane-class-skill-engineering
     name: "Knowledge (engineering)"
     groupId: class-features
     grantId: sorcerer-arcane-class-skill
     note: "Treat this Knowledge specialty as a class skill."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-engineering }]
   - id: sorcerer-arcane-class-skill-geography
     name: "Knowledge (geography)"
     groupId: class-features
     grantId: sorcerer-arcane-class-skill
     note: "Treat this Knowledge specialty as a class skill."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-geography }]
   - id: sorcerer-arcane-class-skill-history
     name: "Knowledge (history)"
     groupId: class-features
     grantId: sorcerer-arcane-class-skill
     note: "Treat this Knowledge specialty as a class skill."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-history }]
   - id: sorcerer-arcane-class-skill-local
     name: "Knowledge (local)"
     groupId: class-features
     grantId: sorcerer-arcane-class-skill
     note: "Treat this Knowledge specialty as a class skill."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-local }]
   - id: sorcerer-arcane-class-skill-nature
     name: "Knowledge (nature)"
     groupId: class-features
     grantId: sorcerer-arcane-class-skill
     note: "Treat this Knowledge specialty as a class skill."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-nature }]
   - id: sorcerer-arcane-class-skill-nobility
     name: "Knowledge (nobility)"
     groupId: class-features
     grantId: sorcerer-arcane-class-skill
     note: "Treat this Knowledge specialty as a class skill."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-nobility }]
   - id: sorcerer-arcane-class-skill-planes
     name: "Knowledge (planes)"
     groupId: class-features
     grantId: sorcerer-arcane-class-skill
     note: "Treat this Knowledge specialty as a class skill."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-planes }]
   - id: sorcerer-arcane-class-skill-religion
     name: "Knowledge (religion)"
     groupId: class-features
     grantId: sorcerer-arcane-class-skill
     note: "Treat this Knowledge specialty as a class skill."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-religion }]
   - id: sorcerer-bloodline-aberrant
     name: "Aberrant"
     groupId: class-features
     grantId: sorcerer-bloodline
     note: "Use Knowledge (dungeoneering) as a class skill. The arcana extends polymorph durations."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-dungeoneering }]
   - id: sorcerer-bloodline-abyssal
     name: "Abyssal"
     groupId: class-features
     grantId: sorcerer-bloodline
     note: "Use Knowledge (planes) as a class skill. Creatures you summon with damage reduction gain DR/good."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-planes }]
   - id: sorcerer-bloodline-arcane
     name: "Arcane"
     groupId: class-features
@@ -2350,28 +2350,28 @@ entries:
     grantId: sorcerer-bloodline
     note: "Use Heal as a class skill. Summoned creatures gain damage reduction that improves with sorcerer level."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: heal }]
   - id: sorcerer-bloodline-destined
     name: "Destined"
     groupId: class-features
     grantId: sorcerer-bloodline
     note: "Use Knowledge (history) as a class skill. Personal spells can grant a short luck bonus on saves."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-history }]
   - id: sorcerer-bloodline-draconic
     name: "Draconic"
     groupId: class-features
     grantId: sorcerer-bloodline
     note: "Use Perception as a class skill. Choose a dragon ancestry, with extra damage on spells matching its energy."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: perception }]
   - id: sorcerer-bloodline-elemental
     name: "Elemental"
     groupId: class-features
     grantId: sorcerer-bloodline
     note: "Use Knowledge (planes) as a class skill. Choose an element and optionally convert spell energy to match."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-planes }]
   - id: sorcerer-bloodline-feat-aberrant-combat-casting
     name: "Combat Casting"
     groupId: class-features
@@ -2938,21 +2938,21 @@ entries:
     grantId: sorcerer-bloodline
     note: "Use Knowledge (nature) as a class skill. Increase save DCs for compulsion spells."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-nature }]
   - id: sorcerer-bloodline-infernal
     name: "Infernal"
     groupId: class-features
     grantId: sorcerer-bloodline
     note: "Use Diplomacy as a class skill. Increase save DCs for charm spells."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: diplomacy }]
   - id: sorcerer-bloodline-undead
     name: "Undead"
     groupId: class-features
     grantId: sorcerer-bloodline
     note: "Use Knowledge (religion) as a class skill. Some humanoid undead can be affected by your mind-affecting spells."
     prerequisites: []
-    effects: []
+    effects: [{ kind: class-skill, skill: knowledge-religion }]
   - id: sorcerer-dragon-ancestry-black
     name: "Black"
     groupId: class-features
@@ -3323,7 +3323,7 @@ entries:
     grantId: wizard-school
     note: "Gain Power over Undead and Grave Touch, followed by Life Sight."
     prerequisites: []
-    effects: []
+    effects: [{ kind: rule-feature, id: channel-energy }]
   - id: wizard-school-transmutation
     name: "Transmutation"
     groupId: class-features

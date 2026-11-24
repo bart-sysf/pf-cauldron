@@ -109,8 +109,10 @@ function isAdvancement(value: unknown): boolean {
 function isChoices(value: unknown): value is CharacterChoices {
   return isV3Choices(value) && ['gender', 'region', 'bio'].every((key) => typeof value[key] === 'string')
     && handednessOptions.some((option) => option === value.handedness)
-    && stringList(value.favoredClassIds) && isAdvancement(value.advancement);
+    && stringList(value.favoredClassIds) && isAdvancement(value.advancement)
+    && (value.activeStates === undefined || stringList(value.activeStates));
 }
+// Stays in code: migration defaults for records saved before these fields existed.
 function addProfileAndHistory(choices: Record<string, unknown>): CharacterChoices {
   return {
     ...choices,
