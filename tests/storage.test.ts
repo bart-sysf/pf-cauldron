@@ -515,8 +515,8 @@ describe('versioned character roster', () => {
     it('round-trips an inventory with customized entries', async () => {
       const custom = inventory();
       custom.entries[0] = { ...custom.entries[0], masterwork: true, material: 'cold-iron', enhancement: 2, abilities: ['bane'],
-        choices: { bane: 'undead' }, second: { enhancement: 1, abilities: ['flaming'] }, spikes: true } as typeof custom.entries[0];
-      custom.log = [...custom.log, { ...custom.log[0], id: 'u1', kind: 'upgrade' }] as typeof custom.log;
+        choices: { bane: 'undead' }, second: { enhancement: 1, abilities: ['flaming'] }, spikes: true } as unknown as typeof custom.entries[0];
+      custom.log = [...custom.log, { ...custom.log[0], id: 'u1', kind: 'upgrade' }] as unknown as typeof custom.log;
       const choices = { ...draft(), inventory: custom } as unknown as CharacterChoices;
       const { make } = setup();
       expect(await make().create('custom', choices)).toMatchObject({ ok: true });

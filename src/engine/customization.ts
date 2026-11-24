@@ -297,7 +297,7 @@ export function entryWeight(catalog: Catalog, entry: CustomEntry): number {
   return weight;
 }
 
-const abilityLabel = (catalog: Catalog, ability: ItemAbility, choices: Record<string, string> | undefined) => {
+const abilityLabel = (ability: ItemAbility, choices: Record<string, string> | undefined) => {
   const choice = choices?.[ability.id];
   const name = ability.name.toLowerCase();
   if (!choice) return name;
@@ -319,7 +319,7 @@ export function customName(catalog: Catalog, entry: CustomEntry): string {
   const enhanced = first >= 1 || other >= 1;
   const material = materialOf(catalog, entry.material);
   const ids = [...new Set([...(entry.abilities ?? []), ...(entry.second?.abilities ?? [])])];
-  const abilities = catalog.itemAbilities.filter(({ id }) => ids.includes(id)).map((ability) => abilityLabel(catalog, ability, entry.choices));
+  const abilities = catalog.itemAbilities.filter(({ id }) => ids.includes(id)).map((ability) => abilityLabel(ability, entry.choices));
   const words = [
     ...(enhanced ? [differs ? `+${first}/+${other}` : `+${Math.max(first, other)}`]
       : entry.masterwork && !material?.automaticMasterwork ? ['masterwork'] : []),
