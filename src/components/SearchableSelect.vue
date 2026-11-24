@@ -223,5 +223,4 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
 .combo-option[aria-disabled="true"] { color: var(--muted); cursor: not-allowed; opacity: .7; }
 .combo-check { flex-shrink: 0; color: var(--green); }
 .combo-status { margin: 0; padding: .125rem .625rem; color: var(--muted); font-size: .875rem; }
-.combo mark { background: var(--mark); color: inherit; font-weight: 700; border-radius: .125rem; }
 </style>

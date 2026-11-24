@@ -308,6 +308,42 @@ input[type="checkbox"]:disabled { cursor: default; }
 .review-choice-group { margin-block-start: 1rem; }
 .review-pick { margin-block-start: .5rem; overflow-wrap: anywhere; }
 .review-pick .issue-link { color: var(--green); }
+/* Class choices: stacked targets with visible option tiles. */
+mark { background: var(--mark); color: inherit; font-weight: 700; border-radius: .125rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.choice-targets { display: grid; gap: .5rem; margin-block: 1rem; }
+.choice-target-heading { margin: 0; font: inherit; }
+.choice-target-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .125rem .75rem; width: 100%; min-height: 2.75rem; padding: .6rem .75rem; text-align: start; font: 650 .9375rem/1.4 var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: .375rem; cursor: pointer; }
+.choice-target-header:hover { border-color: var(--green); }
+.choice-target-header.is-open, .choice-target-header[aria-expanded="true"] { background: var(--selected); border-color: var(--green); }
+.choice-target-name { overflow-wrap: anywhere; }
+.choice-count-pill { justify-self: end; padding: .125rem .6rem; border: 1px solid var(--field-line); border-radius: 999px; font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); background: #fff; }
+.choice-count-pill.is-full { background: var(--green); border-color: var(--green); color: #fff; }
+.choice-target-sub { grid-column: 1 / -1; font-weight: 400; overflow-wrap: anywhere; }
+.choice-target-sub:empty { display: none; }
+.choice-target-body { display: grid; gap: .75rem; padding: .75rem .25rem 1rem; }
+.choice-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; }
+.choice-tile-wrap { position: relative; display: flex; min-width: 0; }
+.choice-tile { display: flex; align-items: center; gap: .5rem; flex: 1; min-width: 0; min-height: 2.75rem; padding: .5rem 2.5rem .5rem .6rem; text-align: start; font: 600 .875rem/1.35 var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--field-line); border-radius: .375rem; cursor: pointer; overflow-wrap: anywhere; }
+.choice-tile:hover { border-color: var(--green); }
+.choice-tile-box { flex-shrink: 0; position: relative; width: .9rem; height: .9rem; border: 2px solid var(--field-line); border-radius: .2rem; background: #fff; }
+.choice-tile.is-radio .choice-tile-box { border-radius: 50%; }
+.choice-tile[aria-checked="true"] { background: var(--selected); border-color: var(--green); }
+.choice-tile[aria-checked="true"] .choice-tile-box { background: var(--green); border-color: var(--green); box-shadow: inset 0 0 0 .125rem #fff; }
+.choice-tile[data-effective="false"] { border-color: var(--error); background: var(--error-ground); }
+.choice-tile[data-effective="false"] .choice-tile-box { background: var(--error); border-color: var(--error); }
+.choice-tile[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.choice-tile[aria-disabled="true"][aria-checked="true"] { opacity: .85; }
+.choice-tile-text { display: grid; min-width: 0; }
+.choice-tile-sub { font-size: .75rem; font-weight: 400; color: var(--muted); }
+.choice-tile-info { position: absolute; inset-block-start: 50%; inset-inline-end: .35rem; translate: 0 -50%; width: 1.75rem; height: 1.75rem; padding: 0; font: italic 700 .8125rem/1 var(--display); color: var(--spruce); background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
+.choice-tile-info:hover { background: var(--selected); border-color: var(--green); }
+.choice-unavailable-toggle { justify-self: start; }
+.choice-tile-search { max-width: 22rem; }
+@media (max-width: 42rem) {
+  .choice-tiles { grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); }
+}
+
 #inspected-choice-heading:focus, #selected-choices-heading:focus { outline: 3px solid var(--green); outline-offset: 4px; }
 @media (max-width: 24rem) {
   .choice-toolbar { flex-wrap: wrap; }

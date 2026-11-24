@@ -7,6 +7,7 @@ import { changePicks, type ChoiceCommand } from '../engine/choices';
 import { evaluateAdvancement, rollHitDie } from '../engine/progression';
 import type { DraftSession } from '../storage/draft-session';
 import ChoiceEditor from './ChoiceEditor.vue';
+import { fuzzyMatch, highlightParts } from '../engine/fuzzy';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -36,8 +37,11 @@ const classOptions = computed(() => classes.value.map((entry) => {
   return { ...entry, title: level ? `${entry.name} ${level} → ${level + 1}` : `${entry.name} 1` };
 }));
 const visibleSkills = computed(() => {
-  const search = skillSearch.value.trim().toLowerCase();
-  return props.result.skills.filter((skill) => !search || skill.name.toLowerCase().includes(search) || draft.value.skillRanks[skill.id]);
+  return props.result.skills.flatMap((skill) => {
+    const match = fuzzyMatch(skillSearch.value, skill.name);
+    return match || draft.value.skillRanks[skill.id]
+      ? [{ ...skill, parts: highlightParts(skill.name, match?.indices ?? []) }] : [];
+  });
 });
 const rankCount = computed(() => Object.values(draft.value.skillRanks).reduce((sum, count) => sum + count, 0));
 const replacementTargets = computed(() => evaluation.value.replacementChoices.filter(({ grantId }, index, grants) =>
@@ -204,7 +208,7 @@ async function apply() {
           <table class="builder-table">
             <thead><tr><th scope="col">Skill</th><th scope="col">Current ranks</th><th scope="col">Add ranks</th></tr></thead>
             <tbody><tr v-for="skill in visibleSkills" :key="skill.id">
-              <th scope="row">{{ skill.name }}</th><td>{{ skill.rank }}</td>
+              <th scope="row"><template v-for="(part, partIndex) in skill.parts" :key="partIndex"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></th><td>{{ skill.rank }}</td>
               <td><input type="number" min="0" :max="evaluation.totalLevel - skill.rank" step="1" :aria-label="`Add ranks to ${skill.name}`"
                 :value="draft.skillRanks[skill.id] || ''" @input="updateRanks(skill.id, ($event.target as HTMLInputElement).value)" /></td>
             </tr></tbody>
