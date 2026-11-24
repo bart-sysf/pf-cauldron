@@ -1,0 +1,719 @@
+kind: items
+entries:
+  - id: backpack
+    name: "Backpack (empty)"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 2
+    smallWeight: quarter
+  - id: barrel
+    name: "Barrel (empty)"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 30
+  - id: basket
+    name: "Basket (empty)"
+    type: gear
+    section: adventuring
+    price: 40
+    weight: 1
+  - id: bedroll
+    name: "Bedroll"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 5
+    smallWeight: quarter
+  - id: bell
+    name: "Bell"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0
+  - id: winter-blanket
+    name: "Blanket, winter"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 3
+    smallWeight: quarter
+  - id: block-and-tackle
+    name: "Block and tackle"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 5
+  - id: glass-bottle
+    name: "Bottle, glass"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 1
+  - id: bucket
+    name: "Bucket (empty)"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 2
+  - id: caltrops
+    name: "Caltrops"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 2
+  - id: candle
+    name: "Candle"
+    type: gear
+    section: adventuring
+    price: 1
+    weight: 0
+  - id: canvas
+    name: "Canvas (sq. yd.)"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 1
+  - id: map-case
+    name: "Case, map or scroll"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0.5
+  - id: chain
+    name: "Chain (10 ft.)"
+    type: gear
+    section: adventuring
+    price: 3000
+    weight: 2
+  - id: chalk
+    name: "Chalk, 1 piece"
+    type: gear
+    section: adventuring
+    price: 1
+    weight: 0
+  - id: chest
+    name: "Chest (empty)"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 25
+  - id: crowbar
+    name: "Crowbar"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 5
+  - id: firewood
+    name: "Firewood (per day)"
+    type: gear
+    section: adventuring
+    price: 1
+    weight: 20
+  - id: fishhook
+    name: "Fishhook"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 0
+  - id: fishing-net
+    name: "Fishing net, 25 sq. ft."
+    type: gear
+    section: adventuring
+    price: 400
+    weight: 5
+  - id: flask
+    name: "Flask (empty)"
+    type: gear
+    section: adventuring
+    price: 3
+    weight: 1.5
+  - id: flint-and-steel
+    name: "Flint and steel"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0
+  - id: grappling-hook
+    name: "Grappling hook"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 4
+  - id: hammer
+    name: "Hammer"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 2
+  - id: hourglass
+    name: "Hourglass"
+    type: gear
+    section: adventuring
+    price: 2500
+    weight: 1
+  - id: ink
+    name: "Ink (1 oz. vial)"
+    type: gear
+    section: adventuring
+    price: 800
+    weight: 0
+  - id: inkpen
+    name: "Inkpen"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 0
+  - id: clay-jug
+    name: "Jug, clay"
+    type: gear
+    section: adventuring
+    price: 3
+    weight: 9
+  - id: ladder
+    name: "Ladder, 10-foot"
+    type: gear
+    section: adventuring
+    price: 20
+    weight: 20
+  - id: common-lamp
+    name: "Lamp, common"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 1
+  - id: bullseye-lantern
+    name: "Lantern, bullseye"
+    type: gear
+    section: adventuring
+    price: 1200
+    weight: 3
+  - id: hooded-lantern
+    name: "Lantern, hooded"
+    type: gear
+    section: adventuring
+    price: 700
+    weight: 2
+  - id: simple-lock
+    name: "Lock (simple)"
+    type: gear
+    section: adventuring
+    price: 2000
+    weight: 1
+  - id: average-lock
+    name: "Lock (average)"
+    type: gear
+    section: adventuring
+    price: 4000
+    weight: 1
+  - id: good-lock
+    name: "Lock (good)"
+    type: gear
+    section: adventuring
+    price: 8000
+    weight: 1
+  - id: superior-lock
+    name: "Lock (superior)"
+    type: gear
+    section: adventuring
+    price: 15000
+    weight: 1
+  - id: manacles
+    name: "Manacles"
+    type: gear
+    section: adventuring
+    price: 1500
+    weight: 2
+  - id: masterwork-manacles
+    name: "Manacles, masterwork"
+    type: gear
+    section: adventuring
+    price: 5000
+    weight: 2
+  - id: steel-mirror
+    name: "Mirror, small steel"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 0.5
+  - id: clay-mug
+    name: "Mug/Tankard, clay"
+    type: gear
+    section: adventuring
+    price: 2
+    weight: 1
+  - id: oil
+    name: "Oil (1-pint flask)"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 1
+  - id: paper
+    name: "Paper (sheet)"
+    type: gear
+    section: adventuring
+    price: 40
+    weight: 0
+  - id: parchment
+    name: "Parchment (sheet)"
+    type: gear
+    section: adventuring
+    price: 20
+    weight: 0
+  - id: miners-pick
+    name: "Pick, miner's"
+    type: gear
+    section: adventuring
+    price: 300
+    weight: 10
+  - id: clay-pitcher
+    name: "Pitcher, clay"
+    type: gear
+    section: adventuring
+    price: 2
+    weight: 5
+  - id: piton
+    name: "Piton"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 0.5
+  - id: ten-foot-pole
+    name: "Pole, 10-foot"
+    type: gear
+    section: adventuring
+    price: 5
+    weight: 8
+  - id: iron-pot
+    name: "Pot, iron"
+    type: gear
+    section: adventuring
+    price: 80
+    weight: 4
+  - id: belt-pouch
+    name: "Pouch, belt (empty)"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0.5
+    smallWeight: quarter
+  - id: portable-ram
+    name: "Ram, portable"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 20
+  - id: trail-rations
+    name: "Rations, trail (per day)"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 1
+    smallWeight: quarter
+  - id: hemp-rope
+    name: "Rope, hemp (50 ft.)"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 10
+  - id: silk-rope
+    name: "Rope, silk (50 ft.)"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 5
+  - id: sack
+    name: "Sack (empty)"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 0.5
+    smallWeight: quarter
+  - id: sealing-wax
+    name: "Sealing wax"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 1
+  - id: sewing-needle
+    name: "Sewing needle"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 0
+  - id: shovel
+    name: "Shovel or spade"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 8
+  - id: signal-whistle
+    name: "Signal whistle"
+    type: gear
+    section: adventuring
+    price: 80
+    weight: 0
+  - id: signet-ring
+    name: "Signet ring"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 0
+  - id: sledge
+    name: "Sledge"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 10
+  - id: soap
+    name: "Soap (per lb.)"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 1
+  - id: spyglass
+    name: "Spyglass"
+    type: gear
+    section: adventuring
+    price: 100000
+    weight: 1
+  - id: tent
+    name: "Tent"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 20
+    smallWeight: quarter
+  - id: torch
+    name: "Torch"
+    type: gear
+    section: adventuring
+    price: 1
+    weight: 1
+  - id: vial
+    name: "Vial, ink or potion"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0
+  - id: water-clock
+    name: "Water clock"
+    type: gear
+    section: adventuring
+    price: 100000
+    weight: 200
+  - id: waterskin
+    name: "Waterskin"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 4
+    smallWeight: quarter
+  - id: whetstone
+    name: "Whetstone"
+    type: gear
+    section: adventuring
+    price: 2
+    weight: 1
+  - id: acid
+    name: "Acid (flask)"
+    type: gear
+    section: substance
+    price: 1000
+    weight: 1
+    note: "Splash weapon, ranged touch, 10 ft. increment: 1d6 acid on a direct hit, 1 acid splash within 5 ft."
+  - id: alchemists-fire
+    name: "Alchemist's fire (flask)"
+    type: gear
+    section: substance
+    price: 2000
+    weight: 1
+    note: "Splash weapon, ranged touch, 10 ft. increment: 1d6 fire, 1 fire splash; burns 1d6 more next round unless extinguished (DC 15 Reflex)."
+  - id: antitoxin
+    name: "Antitoxin (vial)"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 0
+    note: "Drink for a +5 alchemical bonus on Fortitude saves against poison for 1 hour."
+  - id: everburning-torch
+    name: "Everburning torch"
+    type: gear
+    section: substance
+    price: 11000
+    weight: 1
+    note: "Continual flame: torch light without heat."
+  - id: holy-water
+    name: "Holy water (flask)"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 1
+    note: "Splash weapon against undead and evil outsiders: 2d4 on a direct hit, 1 splash within 5 ft."
+  - id: smokestick
+    name: "Smokestick"
+    type: gear
+    section: substance
+    price: 2000
+    weight: 0.5
+    note: "Creates a 10-ft. cube of smoke (as fog cloud) for 1 minute."
+  - id: sunrod
+    name: "Sunrod"
+    type: gear
+    section: substance
+    price: 200
+    weight: 1
+    note: "Normal light in a 30-ft. radius, increased light 30 ft. beyond, for 6 hours."
+  - id: tanglefoot-bag
+    name: "Tanglefoot bag"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 4
+    note: "Ranged touch, 10 ft. increment: entangles (−2 attack, −4 Dex); DC 15 Reflex or stuck to the floor."
+  - id: thunderstone
+    name: "Thunderstone"
+    type: gear
+    section: substance
+    price: 3000
+    weight: 1
+    note: "Thrown, 20 ft. increment: DC 15 Fortitude or deafened for 1 hour in a 10-ft. radius."
+  - id: tindertwig
+    name: "Tindertwig"
+    type: gear
+    section: substance
+    price: 100
+    weight: 0
+    note: "Lights a fire with a strike; lighting a torch is a standard action."
+  - id: alchemists-lab
+    name: "Alchemist's lab"
+    type: gear
+    section: tool
+    price: 20000
+    weight: 40
+    note: "+2 circumstance bonus on Craft (alchemy) checks."
+    effects:
+      - { kind: skill-modifier, skill: craft-alchemy, value: 2, bonusType: circumstance }
+  - id: artisans-tools
+    name: "Artisan's tools"
+    type: gear
+    section: tool
+    price: 500
+    weight: 5
+    note: "Needed for Craft; improvised tools give a −2 penalty."
+  - id: masterwork-artisans-tools
+    name: "Artisan's tools, masterwork"
+    type: gear
+    section: tool
+    price: 5500
+    weight: 5
+    note: "+2 circumstance bonus on Craft checks made with these tools."
+    effects:
+      - { kind: skill-modifier, skill: craft, value: 2, bonusType: circumstance, vs: "with these tools" }
+  - id: climbers-kit
+    name: "Climber's kit"
+    type: gear
+    section: tool
+    price: 8000
+    weight: 5
+    smallWeight: quarter
+    note: "+2 circumstance bonus on Climb checks."
+    effects:
+      - { kind: skill-modifier, skill: climb, value: 2, bonusType: circumstance }
+  - id: disguise-kit
+    name: "Disguise kit"
+    type: gear
+    section: tool
+    price: 5000
+    weight: 8
+    smallWeight: quarter
+    note: "+2 circumstance bonus on Disguise checks; 10 uses."
+    effects:
+      - { kind: skill-modifier, skill: disguise, value: 2, bonusType: circumstance }
+  - id: healers-kit
+    name: "Healer's kit"
+    type: gear
+    section: tool
+    price: 5000
+    weight: 1
+    note: "+2 circumstance bonus on Heal checks; 10 uses."
+    effects:
+      - { kind: skill-modifier, skill: heal, value: 2, bonusType: circumstance }
+  - id: holly-and-mistletoe
+    name: "Holly and mistletoe"
+    type: gear
+    section: tool
+    price: 0
+    weight: 0
+    note: "Druid divine focus."
+  - id: wooden-holy-symbol
+    name: "Holy symbol, wooden"
+    type: gear
+    section: tool
+    price: 100
+    weight: 0
+    note: "Divine focus."
+  - id: silver-holy-symbol
+    name: "Holy symbol, silver"
+    type: gear
+    section: tool
+    price: 2500
+    weight: 1
+    note: "Divine focus."
+  - id: magnifying-glass
+    name: "Magnifying glass"
+    type: gear
+    section: tool
+    price: 10000
+    weight: 0
+    note: "+2 circumstance bonus on Appraise checks for small or highly detailed items."
+    effects:
+      - { kind: skill-modifier, skill: appraise, value: 2, bonusType: circumstance, vs: "for small or highly detailed items" }
+  - id: common-musical-instrument
+    name: "Musical instrument, common"
+    type: gear
+    section: tool
+    price: 500
+    weight: 3
+    smallWeight: quarter
+  - id: masterwork-musical-instrument
+    name: "Musical instrument, masterwork"
+    type: gear
+    section: tool
+    price: 10000
+    weight: 3
+    smallWeight: quarter
+    note: "+2 circumstance bonus on Perform checks made with this instrument."
+    effects:
+      - { kind: skill-modifier, skill: perform, value: 2, bonusType: circumstance, vs: "with this instrument" }
+  - id: merchants-scale
+    name: "Scale, merchant's"
+    type: gear
+    section: tool
+    price: 200
+    weight: 1
+    note: "+2 circumstance bonus on Appraise checks for items valued by weight."
+    effects:
+      - { kind: skill-modifier, skill: appraise, value: 2, bonusType: circumstance, vs: "for items valued by weight" }
+  - id: spell-component-pouch
+    name: "Spell component pouch"
+    type: gear
+    section: tool
+    price: 500
+    weight: 2
+    note: "Material components without a listed cost."
+  - id: blank-spellbook
+    name: "Spellbook, wizard's (blank)"
+    type: gear
+    section: tool
+    price: 1500
+    weight: 3
+    note: "100 pages."
+  - id: thieves-tools
+    name: "Thieves' tools"
+    type: gear
+    section: tool
+    price: 3000
+    weight: 1
+    note: "Without them, −2 on Disable Device."
+  - id: masterwork-thieves-tools
+    name: "Thieves' tools, masterwork"
+    type: gear
+    section: tool
+    price: 10000
+    weight: 2
+    note: "+2 circumstance bonus on Disable Device checks."
+    effects:
+      - { kind: skill-modifier, skill: disable-device, value: 2, bonusType: circumstance }
+  - id: masterwork-tool
+    name: "Tool, masterwork"
+    type: gear
+    section: tool
+    price: 5000
+    weight: 1
+    note: "+2 circumstance bonus on one related skill; bonuses do not stack."
+  - id: artisans-outfit
+    name: "Artisan's outfit"
+    type: gear
+    section: clothing
+    price: 100
+    weight: 4
+    smallWeight: quarter
+  - id: clerics-vestments
+    name: "Cleric's vestments"
+    type: gear
+    section: clothing
+    price: 500
+    weight: 6
+    smallWeight: quarter
+  - id: cold-weather-outfit
+    name: "Cold-weather outfit"
+    type: gear
+    section: clothing
+    price: 800
+    weight: 7
+    smallWeight: quarter
+  - id: courtiers-outfit
+    name: "Courtier's outfit"
+    type: gear
+    section: clothing
+    price: 3000
+    weight: 6
+    smallWeight: quarter
+  - id: entertainers-outfit
+    name: "Entertainer's outfit"
+    type: gear
+    section: clothing
+    price: 300
+    weight: 4
+    smallWeight: quarter
+  - id: explorers-outfit
+    name: "Explorer's outfit"
+    type: gear
+    section: clothing
+    price: 1000
+    weight: 8
+    smallWeight: quarter
+  - id: monks-outfit
+    name: "Monk's outfit"
+    type: gear
+    section: clothing
+    price: 500
+    weight: 2
+    smallWeight: quarter
+  - id: nobles-outfit
+    name: "Noble's outfit"
+    type: gear
+    section: clothing
+    price: 7500
+    weight: 10
+    smallWeight: quarter
+  - id: peasants-outfit
+    name: "Peasant's outfit"
+    type: gear
+    section: clothing
+    price: 10
+    weight: 2
+    smallWeight: quarter
+  - id: royal-outfit
+    name: "Royal outfit"
+    type: gear
+    section: clothing
+    price: 20000
+    weight: 15
+    smallWeight: quarter
+  - id: scholars-outfit
+    name: "Scholar's outfit"
+    type: gear
+    section: clothing
+    price: 500
+    weight: 6
+    smallWeight: quarter
+  - id: travelers-outfit
+    name: "Traveler's outfit"
+    type: gear
+    section: clothing
+    price: 100
+    weight: 5
+    smallWeight: quarter

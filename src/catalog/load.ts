@@ -1,7 +1,7 @@
 import { parseDocument } from 'yaml';
 import { documentSchema } from './schema';
 import {
-  abilityNames, standardGroups, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
+  abilityNames, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
   type Entity, type Effect, type GrantOwner, type Manifest, type Prerequisite,
 } from './types';
 
@@ -59,7 +59,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
     spellGrants: { domains: {}, bloodlines: {} },
-    choiceGroups: [], choiceGrants: [], choiceOptions: [],
+    choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [],
   };
   const entities = new Map<string, string>();
   const groupLocations = new Map<string, string>();
@@ -157,6 +157,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         case 'skills': catalog.skills.push(...document.entries); break;
         case 'feats': catalog.feats.push(...document.entries); break;
         case 'spells': catalog.spells.push(...document.entries); break;
+        case 'items': catalog.items.push(...document.entries); break;
         case 'deities': catalog.deities.push(...document.entries); break;
         case 'languages': catalog.languages.push(...document.entries); break;
         case 'choice-groups': catalog.choiceGroups.push(...document.entries); break;
@@ -189,7 +190,12 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     const location = `${entryLocation('features', feature.id)}.state.id`;
     register(stateLocations, feature.state.id, location, 'state ID');
   }
-  const skillTargets = new Set([...skills, 'knowledge', 'all']);
+  const skillTargets = new Set([...skills, 'knowledge', 'craft', 'perform', 'all']);
+  const equipmentStates = new Set(['equipment-unarmored', 'equipment-not-heavy']);
+  const weaponTargets = new Set([
+    ...catalog.items.filter(({ type }) => type === 'weapon').map(({ id }) => id),
+    ...catalog.feats.flatMap(({ parameter }) => parameter?.kind === 'weapon' ? [parameter.target] : []), 'unarmed-strike',
+  ]);
   function checkEffects(location: string, effects: Effect[]) {
     effects.forEach((effect, index) => {
       const at = `${location}.${index}`;
@@ -202,7 +208,14 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       }
       if (effect.kind === 'skill-unavailable') references(`${at}.except`, effect.except, skills);
       else if ('skill' in effect) references(`${at}.skill`, [effect.skill], effect.kind === 'skill-focus' ? skills : skillTargets);
-      if ('when' in effect && effect.when && !stateLocations.has(effect.when)) fail(`${at}.when`, `unknown state ${effect.when}`);
+      if ('when' in effect && effect.when && !stateLocations.has(effect.when) && !equipmentStates.has(effect.when)) {
+        fail(`${at}.when`, `unknown state ${effect.when}`);
+      }
+      if (effect.kind === 'ability-bonus' && effect.when?.startsWith('equipment-')) {
+        fail(`${at}.when`, 'ability bonuses cannot depend on equipment states');
+      }
+      if (effect.kind === 'weapon-critical') references(`${at}.weapon`, [effect.weapon], weaponTargets);
+      if (effect.kind === 'stat-modifier' && effect.weapon) references(`${at}.weapon`, [effect.weapon], weaponTargets);
     });
   }
   for (const entry of catalog.classes) {
@@ -221,6 +234,16 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (row.known && progression.casting?.mode !== 'known') fail(location, 'spells known require a known caster');
     }
     if (!first) fail(location, 'first class level is missing');
+  }
+  const itemIds = new Map(catalog.items.map((entry) => [entry.id, entry]));
+  const groupIds = new Set(Object.keys(weaponGroupNames));
+  for (const entry of catalog.items) {
+    const location = entryLocation('items', entry.id);
+    if (entry.type === 'weapon') {
+      if (entry.ammo && itemIds.get(entry.ammo)?.type !== 'ammunition') fail(`${location}.ammo`, `unknown reference ${entry.ammo}`);
+      references(`${location}.groups`, entry.groups, groupIds);
+    }
+    if (entry.effects) checkEffects(`${location}.effects`, entry.effects);
   }
   const spellIds = new Set(catalog.spells.map(({ id }) => id));
   for (const spell of catalog.spells) references(`${entryLocation('spells', spell.id)}.levels`, Object.keys(spell.levels), classes);

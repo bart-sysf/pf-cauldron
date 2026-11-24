@@ -1801,7 +1801,8 @@ entries:
     category: combat
     note: "Benefit: With a light weapon, rapier, whip, or spiked chain made for a creature of your size category, you may use your Dexterity modifier instead of your Strength modifier on attack rolls. If you carry a shield, its armor check penalty applies to your attack rolls. Special: Natural weapons are considered light weapons."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: flag, flag: weapon-finesse }
   - id: whirlwind-attack
     name: "Whirlwind Attack"
     category: combat
@@ -2318,7 +2319,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "gauntlet" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: gauntlet }
   - id: weapon-focus-unarmed-strike
     name: "Unarmed strike"
     category: combat
@@ -2327,7 +2329,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "unarmed-strike" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: unarmed-strike }
   - id: weapon-focus-dagger
     name: "Dagger"
     category: combat
@@ -2336,7 +2339,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "dagger" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dagger }
   - id: weapon-focus-punching-dagger
     name: "Dagger, punching"
     category: combat
@@ -2345,7 +2349,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "punching-dagger" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: punching-dagger }
   - id: weapon-focus-spiked-gauntlet
     name: "Gauntlet, spiked"
     category: combat
@@ -2354,7 +2359,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "spiked-gauntlet" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: spiked-gauntlet }
   - id: weapon-focus-light-mace
     name: "Mace, light"
     category: combat
@@ -2363,7 +2369,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-mace" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-mace }
   - id: weapon-focus-sickle
     name: "Sickle"
     category: combat
@@ -2372,7 +2379,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "sickle" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sickle }
   - id: weapon-focus-club
     name: "Club"
     category: combat
@@ -2381,7 +2389,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "club" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: club }
   - id: weapon-focus-heavy-mace
     name: "Mace, heavy"
     category: combat
@@ -2390,7 +2399,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-mace" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-mace }
   - id: weapon-focus-morningstar
     name: "Morningstar"
     category: combat
@@ -2399,7 +2409,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "morningstar" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: morningstar }
   - id: weapon-focus-short-spear
     name: "Shortspear"
     category: combat
@@ -2408,7 +2419,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "short-spear" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: short-spear }
   - id: weapon-focus-long-spear
     name: "Longspear"
     category: combat
@@ -2417,7 +2429,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "long-spear" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: long-spear }
   - id: weapon-focus-quarterstaff
     name: "Quarterstaff"
     category: combat
@@ -2426,7 +2439,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "quarterstaff" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: quarterstaff }
   - id: weapon-focus-spear
     name: "Spear"
     category: combat
@@ -2435,7 +2449,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "spear" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: spear }
   - id: weapon-focus-blowgun
     name: "Blowgun"
     category: combat
@@ -2444,7 +2459,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "blowgun" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: blowgun }
   - id: weapon-focus-heavy-crossbow
     name: "Crossbow, heavy"
     category: combat
@@ -2453,7 +2469,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-crossbow" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-crossbow }
   - id: weapon-focus-light-crossbow
     name: "Crossbow, light"
     category: combat
@@ -2462,7 +2479,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-crossbow" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-crossbow }
   - id: weapon-focus-dart
     name: "Dart"
     category: combat
@@ -2471,7 +2489,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "dart" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dart }
   - id: weapon-focus-javelin
     name: "Javelin"
     category: combat
@@ -2480,7 +2499,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "javelin" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: javelin }
   - id: weapon-focus-sling
     name: "Sling"
     category: combat
@@ -2489,7 +2509,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "sling" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sling }
   - id: weapon-focus-throwing-axe
     name: "Axe, throwing"
     category: combat
@@ -2498,7 +2519,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "throwing-axe" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: throwing-axe }
   - id: weapon-focus-light-hammer
     name: "Hammer, light"
     category: combat
@@ -2507,7 +2529,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-hammer" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-hammer }
   - id: weapon-focus-handaxe
     name: "Handaxe"
     category: combat
@@ -2516,7 +2539,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "handaxe" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: handaxe }
   - id: weapon-focus-kukri
     name: "Kukri"
     category: combat
@@ -2525,7 +2549,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "kukri" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: kukri }
   - id: weapon-focus-light-pick
     name: "Pick, light"
     category: combat
@@ -2534,7 +2559,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-pick" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-pick }
   - id: weapon-focus-sap
     name: "Sap"
     category: combat
@@ -2543,7 +2569,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "sap" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sap }
   - id: weapon-focus-light-shield
     name: "Shield, light"
     category: combat
@@ -2552,7 +2579,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-shield" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-shield }
   - id: weapon-focus-spiked-armor
     name: "Spiked armor"
     category: combat
@@ -2561,7 +2589,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "spiked-armor" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: spiked-armor }
   - id: weapon-focus-light-spiked-shield
     name: "Spiked shield, light"
     category: combat
@@ -2570,7 +2599,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-spiked-shield" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-spiked-shield }
   - id: weapon-focus-starknife
     name: "Starknife"
     category: combat
@@ -2579,7 +2609,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "starknife" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: starknife }
   - id: weapon-focus-short-sword
     name: "Sword, short"
     category: combat
@@ -2588,7 +2619,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "short-sword" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: short-sword }
   - id: weapon-focus-battleaxe
     name: "Battleaxe"
     category: combat
@@ -2597,7 +2629,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "battleaxe" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: battleaxe }
   - id: weapon-focus-flail
     name: "Flail"
     category: combat
@@ -2606,7 +2639,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "flail" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: flail }
   - id: weapon-focus-longsword
     name: "Longsword"
     category: combat
@@ -2615,7 +2649,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "longsword" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: longsword }
   - id: weapon-focus-heavy-pick
     name: "Pick, heavy"
     category: combat
@@ -2624,7 +2659,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-pick" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-pick }
   - id: weapon-focus-rapier
     name: "Rapier"
     category: combat
@@ -2633,7 +2669,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "rapier" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: rapier }
   - id: weapon-focus-scimitar
     name: "Scimitar"
     category: combat
@@ -2642,7 +2679,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "scimitar" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: scimitar }
   - id: weapon-focus-heavy-shield
     name: "Shield, heavy"
     category: combat
@@ -2651,7 +2689,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-shield" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-shield }
   - id: weapon-focus-heavy-spiked-shield
     name: "Spiked shield, heavy"
     category: combat
@@ -2660,7 +2699,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-spiked-shield" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-spiked-shield }
   - id: weapon-focus-trident
     name: "Trident"
     category: combat
@@ -2669,7 +2709,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "trident" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: trident }
   - id: weapon-focus-warhammer
     name: "Warhammer"
     category: combat
@@ -2678,7 +2719,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "warhammer" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: warhammer }
   - id: weapon-focus-falchion
     name: "Falchion"
     category: combat
@@ -2687,7 +2729,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "falchion" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: falchion }
   - id: weapon-focus-glaive
     name: "Glaive"
     category: combat
@@ -2696,7 +2739,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "glaive" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: glaive }
   - id: weapon-focus-greataxe
     name: "Greataxe"
     category: combat
@@ -2705,7 +2749,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "greataxe" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: greataxe }
   - id: weapon-focus-greatclub
     name: "Greatclub"
     category: combat
@@ -2714,7 +2759,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "greatclub" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: greatclub }
   - id: weapon-focus-heavy-flail
     name: "Flail, heavy"
     category: combat
@@ -2723,7 +2769,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-flail" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-flail }
   - id: weapon-focus-greatsword
     name: "Greatsword"
     category: combat
@@ -2732,7 +2779,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "greatsword" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: greatsword }
   - id: weapon-focus-guisarme
     name: "Guisarme"
     category: combat
@@ -2741,7 +2789,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "guisarme" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: guisarme }
   - id: weapon-focus-halberd
     name: "Halberd"
     category: combat
@@ -2750,7 +2799,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "halberd" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: halberd }
   - id: weapon-focus-lance
     name: "Lance"
     category: combat
@@ -2759,7 +2809,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "lance" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: lance }
   - id: weapon-focus-ranseur
     name: "Ranseur"
     category: combat
@@ -2768,7 +2819,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "ranseur" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: ranseur }
   - id: weapon-focus-scythe
     name: "Scythe"
     category: combat
@@ -2777,7 +2829,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "scythe" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: scythe }
   - id: weapon-focus-longbow
     name: "Longbow"
     category: combat
@@ -2786,7 +2839,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "longbow" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: longbow }
   - id: weapon-focus-composite-longbow
     name: "Longbow, composite"
     category: combat
@@ -2795,7 +2849,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "composite-longbow" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: composite-longbow }
   - id: weapon-focus-shortbow
     name: "Shortbow"
     category: combat
@@ -2804,7 +2859,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "shortbow" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: shortbow }
   - id: weapon-focus-composite-shortbow
     name: "Shortbow, composite"
     category: combat
@@ -2813,7 +2869,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "composite-shortbow" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: composite-shortbow }
   - id: weapon-focus-kama
     name: "Kama"
     category: combat
@@ -2822,7 +2879,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "kama" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: kama }
   - id: weapon-focus-nunchaku
     name: "Nunchaku"
     category: combat
@@ -2831,7 +2889,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "nunchaku" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: nunchaku }
   - id: weapon-focus-sai
     name: "Sai"
     category: combat
@@ -2840,7 +2899,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "sai" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sai }
   - id: weapon-focus-siangham
     name: "Siangham"
     category: combat
@@ -2849,7 +2909,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "siangham" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: siangham }
   - id: weapon-focus-bastard-sword
     name: "Sword, bastard"
     category: combat
@@ -2858,7 +2919,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "bastard-sword" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: bastard-sword }
   - id: weapon-focus-dwarven-waraxe
     name: "Waraxe, dwarven"
     category: combat
@@ -2867,7 +2929,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "dwarven-waraxe" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-waraxe }
   - id: weapon-focus-whip
     name: "Whip"
     category: combat
@@ -2876,7 +2939,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "whip" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: whip }
   - id: weapon-focus-orc-double-axe
     name: "Axe, orc double"
     category: combat
@@ -2885,7 +2949,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "orc-double-axe" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: orc-double-axe }
   - id: weapon-focus-spiked-chain
     name: "Chain, spiked"
     category: combat
@@ -2894,7 +2959,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "spiked-chain" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: spiked-chain }
   - id: weapon-focus-elven-curve-blade
     name: "Curve blade, elven"
     category: combat
@@ -2903,7 +2969,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "elven-curve-blade" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: elven-curve-blade }
   - id: weapon-focus-dire-flail
     name: "Flail, dire"
     category: combat
@@ -2912,7 +2979,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "dire-flail" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dire-flail }
   - id: weapon-focus-gnome-hooked-hammer
     name: "Hammer, gnome hooked"
     category: combat
@@ -2921,7 +2989,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "gnome-hooked-hammer" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: gnome-hooked-hammer }
   - id: weapon-focus-two-bladed-sword
     name: "Sword, two-bladed"
     category: combat
@@ -2930,7 +2999,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "two-bladed-sword" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: two-bladed-sword }
   - id: weapon-focus-dwarven-urgrosh
     name: "Urgrosh, dwarven"
     category: combat
@@ -2939,7 +3009,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "dwarven-urgrosh" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-urgrosh }
   - id: weapon-focus-bolas
     name: "Bolas"
     category: combat
@@ -2948,7 +3019,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "bolas" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: bolas }
   - id: weapon-focus-hand-crossbow
     name: "Crossbow, hand"
     category: combat
@@ -2957,7 +3029,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "hand-crossbow" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: hand-crossbow }
   - id: weapon-focus-heavy-repeating-crossbow
     name: "Crossbow, repeating heavy"
     category: combat
@@ -2966,7 +3039,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-repeating-crossbow" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-repeating-crossbow }
   - id: weapon-focus-light-repeating-crossbow
     name: "Crossbow, repeating light"
     category: combat
@@ -2975,7 +3049,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-repeating-crossbow" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-repeating-crossbow }
   - id: weapon-focus-net
     name: "Net"
     category: combat
@@ -2984,7 +3059,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "net" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: net }
   - id: weapon-focus-shuriken
     name: "Shuriken (5)"
     category: combat
@@ -2993,7 +3069,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "shuriken" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: shuriken }
   - id: weapon-focus-halfling-sling-staff
     name: "Sling staff, halfling"
     category: combat
@@ -3002,7 +3079,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "halfling-sling-staff" }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: halfling-sling-staff }
   - id: weapon-focus-grapple
     name: "Grapple"
     category: combat
@@ -3029,7 +3107,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-gauntlet" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: gauntlet }
   - id: greater-weapon-focus-unarmed-strike
     name: "Unarmed strike"
     category: combat
@@ -3040,7 +3119,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-unarmed-strike" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: unarmed-strike }
   - id: greater-weapon-focus-dagger
     name: "Dagger"
     category: combat
@@ -3051,7 +3131,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-dagger" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dagger }
   - id: greater-weapon-focus-punching-dagger
     name: "Dagger, punching"
     category: combat
@@ -3062,7 +3143,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-punching-dagger" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: punching-dagger }
   - id: greater-weapon-focus-spiked-gauntlet
     name: "Gauntlet, spiked"
     category: combat
@@ -3073,7 +3155,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-spiked-gauntlet" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: spiked-gauntlet }
   - id: greater-weapon-focus-light-mace
     name: "Mace, light"
     category: combat
@@ -3084,7 +3167,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-mace" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-mace }
   - id: greater-weapon-focus-sickle
     name: "Sickle"
     category: combat
@@ -3095,7 +3179,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-sickle" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sickle }
   - id: greater-weapon-focus-club
     name: "Club"
     category: combat
@@ -3106,7 +3191,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-club" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: club }
   - id: greater-weapon-focus-heavy-mace
     name: "Mace, heavy"
     category: combat
@@ -3117,7 +3203,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-mace" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-mace }
   - id: greater-weapon-focus-morningstar
     name: "Morningstar"
     category: combat
@@ -3128,7 +3215,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-morningstar" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: morningstar }
   - id: greater-weapon-focus-short-spear
     name: "Shortspear"
     category: combat
@@ -3139,7 +3227,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-short-spear" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: short-spear }
   - id: greater-weapon-focus-long-spear
     name: "Longspear"
     category: combat
@@ -3150,7 +3239,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-long-spear" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: long-spear }
   - id: greater-weapon-focus-quarterstaff
     name: "Quarterstaff"
     category: combat
@@ -3161,7 +3251,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-quarterstaff" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: quarterstaff }
   - id: greater-weapon-focus-spear
     name: "Spear"
     category: combat
@@ -3172,7 +3263,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-spear" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: spear }
   - id: greater-weapon-focus-blowgun
     name: "Blowgun"
     category: combat
@@ -3183,7 +3275,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-blowgun" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: blowgun }
   - id: greater-weapon-focus-heavy-crossbow
     name: "Crossbow, heavy"
     category: combat
@@ -3194,7 +3287,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-crossbow" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-crossbow }
   - id: greater-weapon-focus-light-crossbow
     name: "Crossbow, light"
     category: combat
@@ -3205,7 +3299,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-crossbow" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-crossbow }
   - id: greater-weapon-focus-dart
     name: "Dart"
     category: combat
@@ -3216,7 +3311,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-dart" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dart }
   - id: greater-weapon-focus-javelin
     name: "Javelin"
     category: combat
@@ -3227,7 +3323,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-javelin" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: javelin }
   - id: greater-weapon-focus-sling
     name: "Sling"
     category: combat
@@ -3238,7 +3335,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-sling" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sling }
   - id: greater-weapon-focus-throwing-axe
     name: "Axe, throwing"
     category: combat
@@ -3249,7 +3347,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-throwing-axe" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: throwing-axe }
   - id: greater-weapon-focus-light-hammer
     name: "Hammer, light"
     category: combat
@@ -3260,7 +3359,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-hammer" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-hammer }
   - id: greater-weapon-focus-handaxe
     name: "Handaxe"
     category: combat
@@ -3271,7 +3371,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-handaxe" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: handaxe }
   - id: greater-weapon-focus-kukri
     name: "Kukri"
     category: combat
@@ -3282,7 +3383,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-kukri" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: kukri }
   - id: greater-weapon-focus-light-pick
     name: "Pick, light"
     category: combat
@@ -3293,7 +3395,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-pick" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-pick }
   - id: greater-weapon-focus-sap
     name: "Sap"
     category: combat
@@ -3304,7 +3407,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-sap" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sap }
   - id: greater-weapon-focus-light-shield
     name: "Shield, light"
     category: combat
@@ -3315,7 +3419,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-shield" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-shield }
   - id: greater-weapon-focus-spiked-armor
     name: "Spiked armor"
     category: combat
@@ -3326,7 +3431,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-spiked-armor" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: spiked-armor }
   - id: greater-weapon-focus-light-spiked-shield
     name: "Spiked shield, light"
     category: combat
@@ -3337,7 +3443,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-spiked-shield" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-spiked-shield }
   - id: greater-weapon-focus-starknife
     name: "Starknife"
     category: combat
@@ -3348,7 +3455,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-starknife" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: starknife }
   - id: greater-weapon-focus-short-sword
     name: "Sword, short"
     category: combat
@@ -3359,7 +3467,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-short-sword" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: short-sword }
   - id: greater-weapon-focus-battleaxe
     name: "Battleaxe"
     category: combat
@@ -3370,7 +3479,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-battleaxe" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: battleaxe }
   - id: greater-weapon-focus-flail
     name: "Flail"
     category: combat
@@ -3381,7 +3491,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-flail" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: flail }
   - id: greater-weapon-focus-longsword
     name: "Longsword"
     category: combat
@@ -3392,7 +3503,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-longsword" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: longsword }
   - id: greater-weapon-focus-heavy-pick
     name: "Pick, heavy"
     category: combat
@@ -3403,7 +3515,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-pick" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-pick }
   - id: greater-weapon-focus-rapier
     name: "Rapier"
     category: combat
@@ -3414,7 +3527,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-rapier" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: rapier }
   - id: greater-weapon-focus-scimitar
     name: "Scimitar"
     category: combat
@@ -3425,7 +3539,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-scimitar" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: scimitar }
   - id: greater-weapon-focus-heavy-shield
     name: "Shield, heavy"
     category: combat
@@ -3436,7 +3551,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-shield" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-shield }
   - id: greater-weapon-focus-heavy-spiked-shield
     name: "Spiked shield, heavy"
     category: combat
@@ -3447,7 +3563,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-spiked-shield" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-spiked-shield }
   - id: greater-weapon-focus-trident
     name: "Trident"
     category: combat
@@ -3458,7 +3575,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-trident" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: trident }
   - id: greater-weapon-focus-warhammer
     name: "Warhammer"
     category: combat
@@ -3469,7 +3587,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-warhammer" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: warhammer }
   - id: greater-weapon-focus-falchion
     name: "Falchion"
     category: combat
@@ -3480,7 +3599,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-falchion" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: falchion }
   - id: greater-weapon-focus-glaive
     name: "Glaive"
     category: combat
@@ -3491,7 +3611,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-glaive" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: glaive }
   - id: greater-weapon-focus-greataxe
     name: "Greataxe"
     category: combat
@@ -3502,7 +3623,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-greataxe" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: greataxe }
   - id: greater-weapon-focus-greatclub
     name: "Greatclub"
     category: combat
@@ -3513,7 +3635,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-greatclub" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: greatclub }
   - id: greater-weapon-focus-heavy-flail
     name: "Flail, heavy"
     category: combat
@@ -3524,7 +3647,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-flail" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-flail }
   - id: greater-weapon-focus-greatsword
     name: "Greatsword"
     category: combat
@@ -3535,7 +3659,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-greatsword" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: greatsword }
   - id: greater-weapon-focus-guisarme
     name: "Guisarme"
     category: combat
@@ -3546,7 +3671,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-guisarme" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: guisarme }
   - id: greater-weapon-focus-halberd
     name: "Halberd"
     category: combat
@@ -3557,7 +3683,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-halberd" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: halberd }
   - id: greater-weapon-focus-lance
     name: "Lance"
     category: combat
@@ -3568,7 +3695,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-lance" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: lance }
   - id: greater-weapon-focus-ranseur
     name: "Ranseur"
     category: combat
@@ -3579,7 +3707,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-ranseur" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: ranseur }
   - id: greater-weapon-focus-scythe
     name: "Scythe"
     category: combat
@@ -3590,7 +3719,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-scythe" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: scythe }
   - id: greater-weapon-focus-longbow
     name: "Longbow"
     category: combat
@@ -3601,7 +3731,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-longbow" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: longbow }
   - id: greater-weapon-focus-composite-longbow
     name: "Longbow, composite"
     category: combat
@@ -3612,7 +3743,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-composite-longbow" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: composite-longbow }
   - id: greater-weapon-focus-shortbow
     name: "Shortbow"
     category: combat
@@ -3623,7 +3755,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-shortbow" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: shortbow }
   - id: greater-weapon-focus-composite-shortbow
     name: "Shortbow, composite"
     category: combat
@@ -3634,7 +3767,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-composite-shortbow" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: composite-shortbow }
   - id: greater-weapon-focus-kama
     name: "Kama"
     category: combat
@@ -3645,7 +3779,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-kama" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: kama }
   - id: greater-weapon-focus-nunchaku
     name: "Nunchaku"
     category: combat
@@ -3656,7 +3791,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-nunchaku" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: nunchaku }
   - id: greater-weapon-focus-sai
     name: "Sai"
     category: combat
@@ -3667,7 +3803,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-sai" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sai }
   - id: greater-weapon-focus-siangham
     name: "Siangham"
     category: combat
@@ -3678,7 +3815,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-siangham" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: siangham }
   - id: greater-weapon-focus-bastard-sword
     name: "Sword, bastard"
     category: combat
@@ -3689,7 +3827,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-bastard-sword" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: bastard-sword }
   - id: greater-weapon-focus-dwarven-waraxe
     name: "Waraxe, dwarven"
     category: combat
@@ -3700,7 +3839,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-dwarven-waraxe" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-waraxe }
   - id: greater-weapon-focus-whip
     name: "Whip"
     category: combat
@@ -3711,7 +3851,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-whip" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: whip }
   - id: greater-weapon-focus-orc-double-axe
     name: "Axe, orc double"
     category: combat
@@ -3722,7 +3863,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-orc-double-axe" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: orc-double-axe }
   - id: greater-weapon-focus-spiked-chain
     name: "Chain, spiked"
     category: combat
@@ -3733,7 +3875,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-spiked-chain" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: spiked-chain }
   - id: greater-weapon-focus-elven-curve-blade
     name: "Curve blade, elven"
     category: combat
@@ -3744,7 +3887,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-elven-curve-blade" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: elven-curve-blade }
   - id: greater-weapon-focus-dire-flail
     name: "Flail, dire"
     category: combat
@@ -3755,7 +3899,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-dire-flail" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dire-flail }
   - id: greater-weapon-focus-gnome-hooked-hammer
     name: "Hammer, gnome hooked"
     category: combat
@@ -3766,7 +3911,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-gnome-hooked-hammer" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: gnome-hooked-hammer }
   - id: greater-weapon-focus-two-bladed-sword
     name: "Sword, two-bladed"
     category: combat
@@ -3777,7 +3923,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-two-bladed-sword" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: two-bladed-sword }
   - id: greater-weapon-focus-dwarven-urgrosh
     name: "Urgrosh, dwarven"
     category: combat
@@ -3788,7 +3935,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-dwarven-urgrosh" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-urgrosh }
   - id: greater-weapon-focus-bolas
     name: "Bolas"
     category: combat
@@ -3799,7 +3947,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-bolas" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: bolas }
   - id: greater-weapon-focus-hand-crossbow
     name: "Crossbow, hand"
     category: combat
@@ -3810,7 +3959,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-hand-crossbow" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: hand-crossbow }
   - id: greater-weapon-focus-heavy-repeating-crossbow
     name: "Crossbow, repeating heavy"
     category: combat
@@ -3821,7 +3971,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-repeating-crossbow" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-repeating-crossbow }
   - id: greater-weapon-focus-light-repeating-crossbow
     name: "Crossbow, repeating light"
     category: combat
@@ -3832,7 +3983,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-repeating-crossbow" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: light-repeating-crossbow }
   - id: greater-weapon-focus-net
     name: "Net"
     category: combat
@@ -3843,7 +3995,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-net" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: net }
   - id: greater-weapon-focus-shuriken
     name: "Shuriken (5)"
     category: combat
@@ -3854,7 +4007,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-shuriken" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: shuriken }
   - id: greater-weapon-focus-halfling-sling-staff
     name: "Sling staff, halfling"
     category: combat
@@ -3865,7 +4019,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-halfling-sling-staff" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: halfling-sling-staff }
   - id: weapon-specialization-gauntlet
     name: "Gauntlet"
     category: combat
@@ -3875,7 +4030,8 @@ entries:
       - { kind: "proficiency", id: "gauntlet" }
       - { kind: "feat", id: "weapon-focus-gauntlet" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: gauntlet }
   - id: weapon-specialization-unarmed-strike
     name: "Unarmed strike"
     category: combat
@@ -3885,7 +4041,8 @@ entries:
       - { kind: "proficiency", id: "unarmed-strike" }
       - { kind: "feat", id: "weapon-focus-unarmed-strike" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: unarmed-strike }
   - id: weapon-specialization-dagger
     name: "Dagger"
     category: combat
@@ -3895,7 +4052,8 @@ entries:
       - { kind: "proficiency", id: "dagger" }
       - { kind: "feat", id: "weapon-focus-dagger" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dagger }
   - id: weapon-specialization-punching-dagger
     name: "Dagger, punching"
     category: combat
@@ -3905,7 +4063,8 @@ entries:
       - { kind: "proficiency", id: "punching-dagger" }
       - { kind: "feat", id: "weapon-focus-punching-dagger" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: punching-dagger }
   - id: weapon-specialization-spiked-gauntlet
     name: "Gauntlet, spiked"
     category: combat
@@ -3915,7 +4074,8 @@ entries:
       - { kind: "proficiency", id: "spiked-gauntlet" }
       - { kind: "feat", id: "weapon-focus-spiked-gauntlet" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: spiked-gauntlet }
   - id: weapon-specialization-light-mace
     name: "Mace, light"
     category: combat
@@ -3925,7 +4085,8 @@ entries:
       - { kind: "proficiency", id: "light-mace" }
       - { kind: "feat", id: "weapon-focus-light-mace" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-mace }
   - id: weapon-specialization-sickle
     name: "Sickle"
     category: combat
@@ -3935,7 +4096,8 @@ entries:
       - { kind: "proficiency", id: "sickle" }
       - { kind: "feat", id: "weapon-focus-sickle" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sickle }
   - id: weapon-specialization-club
     name: "Club"
     category: combat
@@ -3945,7 +4107,8 @@ entries:
       - { kind: "proficiency", id: "club" }
       - { kind: "feat", id: "weapon-focus-club" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: club }
   - id: weapon-specialization-heavy-mace
     name: "Mace, heavy"
     category: combat
@@ -3955,7 +4118,8 @@ entries:
       - { kind: "proficiency", id: "heavy-mace" }
       - { kind: "feat", id: "weapon-focus-heavy-mace" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-mace }
   - id: weapon-specialization-morningstar
     name: "Morningstar"
     category: combat
@@ -3965,7 +4129,8 @@ entries:
       - { kind: "proficiency", id: "morningstar" }
       - { kind: "feat", id: "weapon-focus-morningstar" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: morningstar }
   - id: weapon-specialization-short-spear
     name: "Shortspear"
     category: combat
@@ -3975,7 +4140,8 @@ entries:
       - { kind: "proficiency", id: "short-spear" }
       - { kind: "feat", id: "weapon-focus-short-spear" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: short-spear }
   - id: weapon-specialization-long-spear
     name: "Longspear"
     category: combat
@@ -3985,7 +4151,8 @@ entries:
       - { kind: "proficiency", id: "long-spear" }
       - { kind: "feat", id: "weapon-focus-long-spear" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: long-spear }
   - id: weapon-specialization-quarterstaff
     name: "Quarterstaff"
     category: combat
@@ -3995,7 +4162,8 @@ entries:
       - { kind: "proficiency", id: "quarterstaff" }
       - { kind: "feat", id: "weapon-focus-quarterstaff" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: quarterstaff }
   - id: weapon-specialization-spear
     name: "Spear"
     category: combat
@@ -4005,7 +4173,8 @@ entries:
       - { kind: "proficiency", id: "spear" }
       - { kind: "feat", id: "weapon-focus-spear" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: spear }
   - id: weapon-specialization-blowgun
     name: "Blowgun"
     category: combat
@@ -4015,7 +4184,8 @@ entries:
       - { kind: "proficiency", id: "blowgun" }
       - { kind: "feat", id: "weapon-focus-blowgun" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: blowgun }
   - id: weapon-specialization-heavy-crossbow
     name: "Crossbow, heavy"
     category: combat
@@ -4025,7 +4195,8 @@ entries:
       - { kind: "proficiency", id: "heavy-crossbow" }
       - { kind: "feat", id: "weapon-focus-heavy-crossbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-crossbow }
   - id: weapon-specialization-light-crossbow
     name: "Crossbow, light"
     category: combat
@@ -4035,7 +4206,8 @@ entries:
       - { kind: "proficiency", id: "light-crossbow" }
       - { kind: "feat", id: "weapon-focus-light-crossbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-crossbow }
   - id: weapon-specialization-dart
     name: "Dart"
     category: combat
@@ -4045,7 +4217,8 @@ entries:
       - { kind: "proficiency", id: "dart" }
       - { kind: "feat", id: "weapon-focus-dart" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dart }
   - id: weapon-specialization-javelin
     name: "Javelin"
     category: combat
@@ -4055,7 +4228,8 @@ entries:
       - { kind: "proficiency", id: "javelin" }
       - { kind: "feat", id: "weapon-focus-javelin" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: javelin }
   - id: weapon-specialization-sling
     name: "Sling"
     category: combat
@@ -4065,7 +4239,8 @@ entries:
       - { kind: "proficiency", id: "sling" }
       - { kind: "feat", id: "weapon-focus-sling" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sling }
   - id: weapon-specialization-throwing-axe
     name: "Axe, throwing"
     category: combat
@@ -4075,7 +4250,8 @@ entries:
       - { kind: "proficiency", id: "throwing-axe" }
       - { kind: "feat", id: "weapon-focus-throwing-axe" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: throwing-axe }
   - id: weapon-specialization-light-hammer
     name: "Hammer, light"
     category: combat
@@ -4085,7 +4261,8 @@ entries:
       - { kind: "proficiency", id: "light-hammer" }
       - { kind: "feat", id: "weapon-focus-light-hammer" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-hammer }
   - id: weapon-specialization-handaxe
     name: "Handaxe"
     category: combat
@@ -4095,7 +4272,8 @@ entries:
       - { kind: "proficiency", id: "handaxe" }
       - { kind: "feat", id: "weapon-focus-handaxe" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: handaxe }
   - id: weapon-specialization-kukri
     name: "Kukri"
     category: combat
@@ -4105,7 +4283,8 @@ entries:
       - { kind: "proficiency", id: "kukri" }
       - { kind: "feat", id: "weapon-focus-kukri" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: kukri }
   - id: weapon-specialization-light-pick
     name: "Pick, light"
     category: combat
@@ -4115,7 +4294,8 @@ entries:
       - { kind: "proficiency", id: "light-pick" }
       - { kind: "feat", id: "weapon-focus-light-pick" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-pick }
   - id: weapon-specialization-sap
     name: "Sap"
     category: combat
@@ -4125,7 +4305,8 @@ entries:
       - { kind: "proficiency", id: "sap" }
       - { kind: "feat", id: "weapon-focus-sap" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sap }
   - id: weapon-specialization-light-shield
     name: "Shield, light"
     category: combat
@@ -4135,7 +4316,8 @@ entries:
       - { kind: "proficiency", id: "light-shield" }
       - { kind: "feat", id: "weapon-focus-light-shield" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-shield }
   - id: weapon-specialization-spiked-armor
     name: "Spiked armor"
     category: combat
@@ -4145,7 +4327,8 @@ entries:
       - { kind: "proficiency", id: "spiked-armor" }
       - { kind: "feat", id: "weapon-focus-spiked-armor" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: spiked-armor }
   - id: weapon-specialization-light-spiked-shield
     name: "Spiked shield, light"
     category: combat
@@ -4155,7 +4338,8 @@ entries:
       - { kind: "proficiency", id: "light-spiked-shield" }
       - { kind: "feat", id: "weapon-focus-light-spiked-shield" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-spiked-shield }
   - id: weapon-specialization-starknife
     name: "Starknife"
     category: combat
@@ -4165,7 +4349,8 @@ entries:
       - { kind: "proficiency", id: "starknife" }
       - { kind: "feat", id: "weapon-focus-starknife" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: starknife }
   - id: weapon-specialization-short-sword
     name: "Sword, short"
     category: combat
@@ -4175,7 +4360,8 @@ entries:
       - { kind: "proficiency", id: "short-sword" }
       - { kind: "feat", id: "weapon-focus-short-sword" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: short-sword }
   - id: weapon-specialization-battleaxe
     name: "Battleaxe"
     category: combat
@@ -4185,7 +4371,8 @@ entries:
       - { kind: "proficiency", id: "battleaxe" }
       - { kind: "feat", id: "weapon-focus-battleaxe" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: battleaxe }
   - id: weapon-specialization-flail
     name: "Flail"
     category: combat
@@ -4195,7 +4382,8 @@ entries:
       - { kind: "proficiency", id: "flail" }
       - { kind: "feat", id: "weapon-focus-flail" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: flail }
   - id: weapon-specialization-longsword
     name: "Longsword"
     category: combat
@@ -4205,7 +4393,8 @@ entries:
       - { kind: "proficiency", id: "longsword" }
       - { kind: "feat", id: "weapon-focus-longsword" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: longsword }
   - id: weapon-specialization-heavy-pick
     name: "Pick, heavy"
     category: combat
@@ -4215,7 +4404,8 @@ entries:
       - { kind: "proficiency", id: "heavy-pick" }
       - { kind: "feat", id: "weapon-focus-heavy-pick" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-pick }
   - id: weapon-specialization-rapier
     name: "Rapier"
     category: combat
@@ -4225,7 +4415,8 @@ entries:
       - { kind: "proficiency", id: "rapier" }
       - { kind: "feat", id: "weapon-focus-rapier" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: rapier }
   - id: weapon-specialization-scimitar
     name: "Scimitar"
     category: combat
@@ -4235,7 +4426,8 @@ entries:
       - { kind: "proficiency", id: "scimitar" }
       - { kind: "feat", id: "weapon-focus-scimitar" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: scimitar }
   - id: weapon-specialization-heavy-shield
     name: "Shield, heavy"
     category: combat
@@ -4245,7 +4437,8 @@ entries:
       - { kind: "proficiency", id: "heavy-shield" }
       - { kind: "feat", id: "weapon-focus-heavy-shield" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-shield }
   - id: weapon-specialization-heavy-spiked-shield
     name: "Spiked shield, heavy"
     category: combat
@@ -4255,7 +4448,8 @@ entries:
       - { kind: "proficiency", id: "heavy-spiked-shield" }
       - { kind: "feat", id: "weapon-focus-heavy-spiked-shield" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-spiked-shield }
   - id: weapon-specialization-trident
     name: "Trident"
     category: combat
@@ -4265,7 +4459,8 @@ entries:
       - { kind: "proficiency", id: "trident" }
       - { kind: "feat", id: "weapon-focus-trident" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: trident }
   - id: weapon-specialization-warhammer
     name: "Warhammer"
     category: combat
@@ -4275,7 +4470,8 @@ entries:
       - { kind: "proficiency", id: "warhammer" }
       - { kind: "feat", id: "weapon-focus-warhammer" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: warhammer }
   - id: weapon-specialization-falchion
     name: "Falchion"
     category: combat
@@ -4285,7 +4481,8 @@ entries:
       - { kind: "proficiency", id: "falchion" }
       - { kind: "feat", id: "weapon-focus-falchion" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: falchion }
   - id: weapon-specialization-glaive
     name: "Glaive"
     category: combat
@@ -4295,7 +4492,8 @@ entries:
       - { kind: "proficiency", id: "glaive" }
       - { kind: "feat", id: "weapon-focus-glaive" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: glaive }
   - id: weapon-specialization-greataxe
     name: "Greataxe"
     category: combat
@@ -4305,7 +4503,8 @@ entries:
       - { kind: "proficiency", id: "greataxe" }
       - { kind: "feat", id: "weapon-focus-greataxe" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: greataxe }
   - id: weapon-specialization-greatclub
     name: "Greatclub"
     category: combat
@@ -4315,7 +4514,8 @@ entries:
       - { kind: "proficiency", id: "greatclub" }
       - { kind: "feat", id: "weapon-focus-greatclub" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: greatclub }
   - id: weapon-specialization-heavy-flail
     name: "Flail, heavy"
     category: combat
@@ -4325,7 +4525,8 @@ entries:
       - { kind: "proficiency", id: "heavy-flail" }
       - { kind: "feat", id: "weapon-focus-heavy-flail" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-flail }
   - id: weapon-specialization-greatsword
     name: "Greatsword"
     category: combat
@@ -4335,7 +4536,8 @@ entries:
       - { kind: "proficiency", id: "greatsword" }
       - { kind: "feat", id: "weapon-focus-greatsword" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: greatsword }
   - id: weapon-specialization-guisarme
     name: "Guisarme"
     category: combat
@@ -4345,7 +4547,8 @@ entries:
       - { kind: "proficiency", id: "guisarme" }
       - { kind: "feat", id: "weapon-focus-guisarme" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: guisarme }
   - id: weapon-specialization-halberd
     name: "Halberd"
     category: combat
@@ -4355,7 +4558,8 @@ entries:
       - { kind: "proficiency", id: "halberd" }
       - { kind: "feat", id: "weapon-focus-halberd" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: halberd }
   - id: weapon-specialization-lance
     name: "Lance"
     category: combat
@@ -4365,7 +4569,8 @@ entries:
       - { kind: "proficiency", id: "lance" }
       - { kind: "feat", id: "weapon-focus-lance" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: lance }
   - id: weapon-specialization-ranseur
     name: "Ranseur"
     category: combat
@@ -4375,7 +4580,8 @@ entries:
       - { kind: "proficiency", id: "ranseur" }
       - { kind: "feat", id: "weapon-focus-ranseur" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: ranseur }
   - id: weapon-specialization-scythe
     name: "Scythe"
     category: combat
@@ -4385,7 +4591,8 @@ entries:
       - { kind: "proficiency", id: "scythe" }
       - { kind: "feat", id: "weapon-focus-scythe" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: scythe }
   - id: weapon-specialization-longbow
     name: "Longbow"
     category: combat
@@ -4395,7 +4602,8 @@ entries:
       - { kind: "proficiency", id: "longbow" }
       - { kind: "feat", id: "weapon-focus-longbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: longbow }
   - id: weapon-specialization-composite-longbow
     name: "Longbow, composite"
     category: combat
@@ -4405,7 +4613,8 @@ entries:
       - { kind: "proficiency", id: "composite-longbow" }
       - { kind: "feat", id: "weapon-focus-composite-longbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: composite-longbow }
   - id: weapon-specialization-shortbow
     name: "Shortbow"
     category: combat
@@ -4415,7 +4624,8 @@ entries:
       - { kind: "proficiency", id: "shortbow" }
       - { kind: "feat", id: "weapon-focus-shortbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: shortbow }
   - id: weapon-specialization-composite-shortbow
     name: "Shortbow, composite"
     category: combat
@@ -4425,7 +4635,8 @@ entries:
       - { kind: "proficiency", id: "composite-shortbow" }
       - { kind: "feat", id: "weapon-focus-composite-shortbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: composite-shortbow }
   - id: weapon-specialization-kama
     name: "Kama"
     category: combat
@@ -4435,7 +4646,8 @@ entries:
       - { kind: "proficiency", id: "kama" }
       - { kind: "feat", id: "weapon-focus-kama" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: kama }
   - id: weapon-specialization-nunchaku
     name: "Nunchaku"
     category: combat
@@ -4445,7 +4657,8 @@ entries:
       - { kind: "proficiency", id: "nunchaku" }
       - { kind: "feat", id: "weapon-focus-nunchaku" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: nunchaku }
   - id: weapon-specialization-sai
     name: "Sai"
     category: combat
@@ -4455,7 +4668,8 @@ entries:
       - { kind: "proficiency", id: "sai" }
       - { kind: "feat", id: "weapon-focus-sai" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sai }
   - id: weapon-specialization-siangham
     name: "Siangham"
     category: combat
@@ -4465,7 +4679,8 @@ entries:
       - { kind: "proficiency", id: "siangham" }
       - { kind: "feat", id: "weapon-focus-siangham" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: siangham }
   - id: weapon-specialization-bastard-sword
     name: "Sword, bastard"
     category: combat
@@ -4475,7 +4690,8 @@ entries:
       - { kind: "proficiency", id: "bastard-sword" }
       - { kind: "feat", id: "weapon-focus-bastard-sword" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: bastard-sword }
   - id: weapon-specialization-dwarven-waraxe
     name: "Waraxe, dwarven"
     category: combat
@@ -4485,7 +4701,8 @@ entries:
       - { kind: "proficiency", id: "dwarven-waraxe" }
       - { kind: "feat", id: "weapon-focus-dwarven-waraxe" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-waraxe }
   - id: weapon-specialization-whip
     name: "Whip"
     category: combat
@@ -4495,7 +4712,8 @@ entries:
       - { kind: "proficiency", id: "whip" }
       - { kind: "feat", id: "weapon-focus-whip" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: whip }
   - id: weapon-specialization-orc-double-axe
     name: "Axe, orc double"
     category: combat
@@ -4505,7 +4723,8 @@ entries:
       - { kind: "proficiency", id: "orc-double-axe" }
       - { kind: "feat", id: "weapon-focus-orc-double-axe" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: orc-double-axe }
   - id: weapon-specialization-spiked-chain
     name: "Chain, spiked"
     category: combat
@@ -4515,7 +4734,8 @@ entries:
       - { kind: "proficiency", id: "spiked-chain" }
       - { kind: "feat", id: "weapon-focus-spiked-chain" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: spiked-chain }
   - id: weapon-specialization-elven-curve-blade
     name: "Curve blade, elven"
     category: combat
@@ -4525,7 +4745,8 @@ entries:
       - { kind: "proficiency", id: "elven-curve-blade" }
       - { kind: "feat", id: "weapon-focus-elven-curve-blade" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: elven-curve-blade }
   - id: weapon-specialization-dire-flail
     name: "Flail, dire"
     category: combat
@@ -4535,7 +4756,8 @@ entries:
       - { kind: "proficiency", id: "dire-flail" }
       - { kind: "feat", id: "weapon-focus-dire-flail" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dire-flail }
   - id: weapon-specialization-gnome-hooked-hammer
     name: "Hammer, gnome hooked"
     category: combat
@@ -4545,7 +4767,8 @@ entries:
       - { kind: "proficiency", id: "gnome-hooked-hammer" }
       - { kind: "feat", id: "weapon-focus-gnome-hooked-hammer" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: gnome-hooked-hammer }
   - id: weapon-specialization-two-bladed-sword
     name: "Sword, two-bladed"
     category: combat
@@ -4555,7 +4778,8 @@ entries:
       - { kind: "proficiency", id: "two-bladed-sword" }
       - { kind: "feat", id: "weapon-focus-two-bladed-sword" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: two-bladed-sword }
   - id: weapon-specialization-dwarven-urgrosh
     name: "Urgrosh, dwarven"
     category: combat
@@ -4565,7 +4789,8 @@ entries:
       - { kind: "proficiency", id: "dwarven-urgrosh" }
       - { kind: "feat", id: "weapon-focus-dwarven-urgrosh" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-urgrosh }
   - id: weapon-specialization-bolas
     name: "Bolas"
     category: combat
@@ -4575,7 +4800,8 @@ entries:
       - { kind: "proficiency", id: "bolas" }
       - { kind: "feat", id: "weapon-focus-bolas" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: bolas }
   - id: weapon-specialization-hand-crossbow
     name: "Crossbow, hand"
     category: combat
@@ -4585,7 +4811,8 @@ entries:
       - { kind: "proficiency", id: "hand-crossbow" }
       - { kind: "feat", id: "weapon-focus-hand-crossbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: hand-crossbow }
   - id: weapon-specialization-heavy-repeating-crossbow
     name: "Crossbow, repeating heavy"
     category: combat
@@ -4595,7 +4822,8 @@ entries:
       - { kind: "proficiency", id: "heavy-repeating-crossbow" }
       - { kind: "feat", id: "weapon-focus-heavy-repeating-crossbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-repeating-crossbow }
   - id: weapon-specialization-light-repeating-crossbow
     name: "Crossbow, repeating light"
     category: combat
@@ -4605,7 +4833,8 @@ entries:
       - { kind: "proficiency", id: "light-repeating-crossbow" }
       - { kind: "feat", id: "weapon-focus-light-repeating-crossbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-repeating-crossbow }
   - id: weapon-specialization-net
     name: "Net"
     category: combat
@@ -4615,7 +4844,8 @@ entries:
       - { kind: "proficiency", id: "net" }
       - { kind: "feat", id: "weapon-focus-net" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: net }
   - id: weapon-specialization-shuriken
     name: "Shuriken (5)"
     category: combat
@@ -4625,7 +4855,8 @@ entries:
       - { kind: "proficiency", id: "shuriken" }
       - { kind: "feat", id: "weapon-focus-shuriken" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: shuriken }
   - id: weapon-specialization-halfling-sling-staff
     name: "Sling staff, halfling"
     category: combat
@@ -4635,7 +4866,8 @@ entries:
       - { kind: "proficiency", id: "halfling-sling-staff" }
       - { kind: "feat", id: "weapon-focus-halfling-sling-staff" }
       - { kind: "minimum-class-level", id: "fighter", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: halfling-sling-staff }
   - id: greater-weapon-specialization-gauntlet
     name: "Gauntlet"
     category: combat
@@ -4647,7 +4879,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-gauntlet" }
       - { kind: "feat", id: "weapon-specialization-gauntlet" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: gauntlet }
   - id: greater-weapon-specialization-unarmed-strike
     name: "Unarmed strike"
     category: combat
@@ -4659,7 +4892,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-unarmed-strike" }
       - { kind: "feat", id: "weapon-specialization-unarmed-strike" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: unarmed-strike }
   - id: greater-weapon-specialization-dagger
     name: "Dagger"
     category: combat
@@ -4671,7 +4905,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-dagger" }
       - { kind: "feat", id: "weapon-specialization-dagger" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dagger }
   - id: greater-weapon-specialization-punching-dagger
     name: "Dagger, punching"
     category: combat
@@ -4683,7 +4918,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-punching-dagger" }
       - { kind: "feat", id: "weapon-specialization-punching-dagger" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: punching-dagger }
   - id: greater-weapon-specialization-spiked-gauntlet
     name: "Gauntlet, spiked"
     category: combat
@@ -4695,7 +4931,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-spiked-gauntlet" }
       - { kind: "feat", id: "weapon-specialization-spiked-gauntlet" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: spiked-gauntlet }
   - id: greater-weapon-specialization-light-mace
     name: "Mace, light"
     category: combat
@@ -4707,7 +4944,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-mace" }
       - { kind: "feat", id: "weapon-specialization-light-mace" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-mace }
   - id: greater-weapon-specialization-sickle
     name: "Sickle"
     category: combat
@@ -4719,7 +4957,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-sickle" }
       - { kind: "feat", id: "weapon-specialization-sickle" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sickle }
   - id: greater-weapon-specialization-club
     name: "Club"
     category: combat
@@ -4731,7 +4970,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-club" }
       - { kind: "feat", id: "weapon-specialization-club" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: club }
   - id: greater-weapon-specialization-heavy-mace
     name: "Mace, heavy"
     category: combat
@@ -4743,7 +4983,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-mace" }
       - { kind: "feat", id: "weapon-specialization-heavy-mace" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-mace }
   - id: greater-weapon-specialization-morningstar
     name: "Morningstar"
     category: combat
@@ -4755,7 +4996,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-morningstar" }
       - { kind: "feat", id: "weapon-specialization-morningstar" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: morningstar }
   - id: greater-weapon-specialization-short-spear
     name: "Shortspear"
     category: combat
@@ -4767,7 +5009,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-short-spear" }
       - { kind: "feat", id: "weapon-specialization-short-spear" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: short-spear }
   - id: greater-weapon-specialization-long-spear
     name: "Longspear"
     category: combat
@@ -4779,7 +5022,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-long-spear" }
       - { kind: "feat", id: "weapon-specialization-long-spear" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: long-spear }
   - id: greater-weapon-specialization-quarterstaff
     name: "Quarterstaff"
     category: combat
@@ -4791,7 +5035,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-quarterstaff" }
       - { kind: "feat", id: "weapon-specialization-quarterstaff" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: quarterstaff }
   - id: greater-weapon-specialization-spear
     name: "Spear"
     category: combat
@@ -4803,7 +5048,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-spear" }
       - { kind: "feat", id: "weapon-specialization-spear" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: spear }
   - id: greater-weapon-specialization-blowgun
     name: "Blowgun"
     category: combat
@@ -4815,7 +5061,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-blowgun" }
       - { kind: "feat", id: "weapon-specialization-blowgun" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: blowgun }
   - id: greater-weapon-specialization-heavy-crossbow
     name: "Crossbow, heavy"
     category: combat
@@ -4827,7 +5074,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-crossbow" }
       - { kind: "feat", id: "weapon-specialization-heavy-crossbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-crossbow }
   - id: greater-weapon-specialization-light-crossbow
     name: "Crossbow, light"
     category: combat
@@ -4839,7 +5087,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-crossbow" }
       - { kind: "feat", id: "weapon-specialization-light-crossbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-crossbow }
   - id: greater-weapon-specialization-dart
     name: "Dart"
     category: combat
@@ -4851,7 +5100,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-dart" }
       - { kind: "feat", id: "weapon-specialization-dart" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dart }
   - id: greater-weapon-specialization-javelin
     name: "Javelin"
     category: combat
@@ -4863,7 +5113,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-javelin" }
       - { kind: "feat", id: "weapon-specialization-javelin" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: javelin }
   - id: greater-weapon-specialization-sling
     name: "Sling"
     category: combat
@@ -4875,7 +5126,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-sling" }
       - { kind: "feat", id: "weapon-specialization-sling" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sling }
   - id: greater-weapon-specialization-throwing-axe
     name: "Axe, throwing"
     category: combat
@@ -4887,7 +5139,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-throwing-axe" }
       - { kind: "feat", id: "weapon-specialization-throwing-axe" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: throwing-axe }
   - id: greater-weapon-specialization-light-hammer
     name: "Hammer, light"
     category: combat
@@ -4899,7 +5152,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-hammer" }
       - { kind: "feat", id: "weapon-specialization-light-hammer" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-hammer }
   - id: greater-weapon-specialization-handaxe
     name: "Handaxe"
     category: combat
@@ -4911,7 +5165,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-handaxe" }
       - { kind: "feat", id: "weapon-specialization-handaxe" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: handaxe }
   - id: greater-weapon-specialization-kukri
     name: "Kukri"
     category: combat
@@ -4923,7 +5178,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-kukri" }
       - { kind: "feat", id: "weapon-specialization-kukri" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: kukri }
   - id: greater-weapon-specialization-light-pick
     name: "Pick, light"
     category: combat
@@ -4935,7 +5191,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-pick" }
       - { kind: "feat", id: "weapon-specialization-light-pick" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-pick }
   - id: greater-weapon-specialization-sap
     name: "Sap"
     category: combat
@@ -4947,7 +5204,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-sap" }
       - { kind: "feat", id: "weapon-specialization-sap" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sap }
   - id: greater-weapon-specialization-light-shield
     name: "Shield, light"
     category: combat
@@ -4959,7 +5217,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-shield" }
       - { kind: "feat", id: "weapon-specialization-light-shield" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-shield }
   - id: greater-weapon-specialization-spiked-armor
     name: "Spiked armor"
     category: combat
@@ -4971,7 +5230,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-spiked-armor" }
       - { kind: "feat", id: "weapon-specialization-spiked-armor" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: spiked-armor }
   - id: greater-weapon-specialization-light-spiked-shield
     name: "Spiked shield, light"
     category: combat
@@ -4983,7 +5243,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-spiked-shield" }
       - { kind: "feat", id: "weapon-specialization-light-spiked-shield" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-spiked-shield }
   - id: greater-weapon-specialization-starknife
     name: "Starknife"
     category: combat
@@ -4995,7 +5256,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-starknife" }
       - { kind: "feat", id: "weapon-specialization-starknife" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: starknife }
   - id: greater-weapon-specialization-short-sword
     name: "Sword, short"
     category: combat
@@ -5007,7 +5269,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-short-sword" }
       - { kind: "feat", id: "weapon-specialization-short-sword" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: short-sword }
   - id: greater-weapon-specialization-battleaxe
     name: "Battleaxe"
     category: combat
@@ -5019,7 +5282,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-battleaxe" }
       - { kind: "feat", id: "weapon-specialization-battleaxe" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: battleaxe }
   - id: greater-weapon-specialization-flail
     name: "Flail"
     category: combat
@@ -5031,7 +5295,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-flail" }
       - { kind: "feat", id: "weapon-specialization-flail" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: flail }
   - id: greater-weapon-specialization-longsword
     name: "Longsword"
     category: combat
@@ -5043,7 +5308,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-longsword" }
       - { kind: "feat", id: "weapon-specialization-longsword" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: longsword }
   - id: greater-weapon-specialization-heavy-pick
     name: "Pick, heavy"
     category: combat
@@ -5055,7 +5321,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-pick" }
       - { kind: "feat", id: "weapon-specialization-heavy-pick" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-pick }
   - id: greater-weapon-specialization-rapier
     name: "Rapier"
     category: combat
@@ -5067,7 +5334,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-rapier" }
       - { kind: "feat", id: "weapon-specialization-rapier" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: rapier }
   - id: greater-weapon-specialization-scimitar
     name: "Scimitar"
     category: combat
@@ -5079,7 +5347,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-scimitar" }
       - { kind: "feat", id: "weapon-specialization-scimitar" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: scimitar }
   - id: greater-weapon-specialization-heavy-shield
     name: "Shield, heavy"
     category: combat
@@ -5091,7 +5360,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-shield" }
       - { kind: "feat", id: "weapon-specialization-heavy-shield" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-shield }
   - id: greater-weapon-specialization-heavy-spiked-shield
     name: "Spiked shield, heavy"
     category: combat
@@ -5103,7 +5373,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-spiked-shield" }
       - { kind: "feat", id: "weapon-specialization-heavy-spiked-shield" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-spiked-shield }
   - id: greater-weapon-specialization-trident
     name: "Trident"
     category: combat
@@ -5115,7 +5386,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-trident" }
       - { kind: "feat", id: "weapon-specialization-trident" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: trident }
   - id: greater-weapon-specialization-warhammer
     name: "Warhammer"
     category: combat
@@ -5127,7 +5399,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-warhammer" }
       - { kind: "feat", id: "weapon-specialization-warhammer" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: warhammer }
   - id: greater-weapon-specialization-falchion
     name: "Falchion"
     category: combat
@@ -5139,7 +5412,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-falchion" }
       - { kind: "feat", id: "weapon-specialization-falchion" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: falchion }
   - id: greater-weapon-specialization-glaive
     name: "Glaive"
     category: combat
@@ -5151,7 +5425,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-glaive" }
       - { kind: "feat", id: "weapon-specialization-glaive" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: glaive }
   - id: greater-weapon-specialization-greataxe
     name: "Greataxe"
     category: combat
@@ -5163,7 +5438,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-greataxe" }
       - { kind: "feat", id: "weapon-specialization-greataxe" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: greataxe }
   - id: greater-weapon-specialization-greatclub
     name: "Greatclub"
     category: combat
@@ -5175,7 +5451,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-greatclub" }
       - { kind: "feat", id: "weapon-specialization-greatclub" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: greatclub }
   - id: greater-weapon-specialization-heavy-flail
     name: "Flail, heavy"
     category: combat
@@ -5187,7 +5464,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-flail" }
       - { kind: "feat", id: "weapon-specialization-heavy-flail" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-flail }
   - id: greater-weapon-specialization-greatsword
     name: "Greatsword"
     category: combat
@@ -5199,7 +5477,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-greatsword" }
       - { kind: "feat", id: "weapon-specialization-greatsword" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: greatsword }
   - id: greater-weapon-specialization-guisarme
     name: "Guisarme"
     category: combat
@@ -5211,7 +5490,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-guisarme" }
       - { kind: "feat", id: "weapon-specialization-guisarme" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: guisarme }
   - id: greater-weapon-specialization-halberd
     name: "Halberd"
     category: combat
@@ -5223,7 +5503,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-halberd" }
       - { kind: "feat", id: "weapon-specialization-halberd" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: halberd }
   - id: greater-weapon-specialization-lance
     name: "Lance"
     category: combat
@@ -5235,7 +5516,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-lance" }
       - { kind: "feat", id: "weapon-specialization-lance" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: lance }
   - id: greater-weapon-specialization-ranseur
     name: "Ranseur"
     category: combat
@@ -5247,7 +5529,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-ranseur" }
       - { kind: "feat", id: "weapon-specialization-ranseur" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: ranseur }
   - id: greater-weapon-specialization-scythe
     name: "Scythe"
     category: combat
@@ -5259,7 +5542,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-scythe" }
       - { kind: "feat", id: "weapon-specialization-scythe" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: scythe }
   - id: greater-weapon-specialization-longbow
     name: "Longbow"
     category: combat
@@ -5271,7 +5555,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-longbow" }
       - { kind: "feat", id: "weapon-specialization-longbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: longbow }
   - id: greater-weapon-specialization-composite-longbow
     name: "Longbow, composite"
     category: combat
@@ -5283,7 +5568,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-composite-longbow" }
       - { kind: "feat", id: "weapon-specialization-composite-longbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: composite-longbow }
   - id: greater-weapon-specialization-shortbow
     name: "Shortbow"
     category: combat
@@ -5295,7 +5581,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-shortbow" }
       - { kind: "feat", id: "weapon-specialization-shortbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: shortbow }
   - id: greater-weapon-specialization-composite-shortbow
     name: "Shortbow, composite"
     category: combat
@@ -5307,7 +5594,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-composite-shortbow" }
       - { kind: "feat", id: "weapon-specialization-composite-shortbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: composite-shortbow }
   - id: greater-weapon-specialization-kama
     name: "Kama"
     category: combat
@@ -5319,7 +5607,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-kama" }
       - { kind: "feat", id: "weapon-specialization-kama" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: kama }
   - id: greater-weapon-specialization-nunchaku
     name: "Nunchaku"
     category: combat
@@ -5331,7 +5620,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-nunchaku" }
       - { kind: "feat", id: "weapon-specialization-nunchaku" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: nunchaku }
   - id: greater-weapon-specialization-sai
     name: "Sai"
     category: combat
@@ -5343,7 +5633,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-sai" }
       - { kind: "feat", id: "weapon-specialization-sai" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sai }
   - id: greater-weapon-specialization-siangham
     name: "Siangham"
     category: combat
@@ -5355,7 +5646,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-siangham" }
       - { kind: "feat", id: "weapon-specialization-siangham" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: siangham }
   - id: greater-weapon-specialization-bastard-sword
     name: "Sword, bastard"
     category: combat
@@ -5367,7 +5659,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-bastard-sword" }
       - { kind: "feat", id: "weapon-specialization-bastard-sword" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: bastard-sword }
   - id: greater-weapon-specialization-dwarven-waraxe
     name: "Waraxe, dwarven"
     category: combat
@@ -5379,7 +5672,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-dwarven-waraxe" }
       - { kind: "feat", id: "weapon-specialization-dwarven-waraxe" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-waraxe }
   - id: greater-weapon-specialization-whip
     name: "Whip"
     category: combat
@@ -5391,7 +5685,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-whip" }
       - { kind: "feat", id: "weapon-specialization-whip" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: whip }
   - id: greater-weapon-specialization-orc-double-axe
     name: "Axe, orc double"
     category: combat
@@ -5403,7 +5698,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-orc-double-axe" }
       - { kind: "feat", id: "weapon-specialization-orc-double-axe" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: orc-double-axe }
   - id: greater-weapon-specialization-spiked-chain
     name: "Chain, spiked"
     category: combat
@@ -5415,7 +5711,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-spiked-chain" }
       - { kind: "feat", id: "weapon-specialization-spiked-chain" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: spiked-chain }
   - id: greater-weapon-specialization-elven-curve-blade
     name: "Curve blade, elven"
     category: combat
@@ -5427,7 +5724,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-elven-curve-blade" }
       - { kind: "feat", id: "weapon-specialization-elven-curve-blade" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: elven-curve-blade }
   - id: greater-weapon-specialization-dire-flail
     name: "Flail, dire"
     category: combat
@@ -5439,7 +5737,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-dire-flail" }
       - { kind: "feat", id: "weapon-specialization-dire-flail" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dire-flail }
   - id: greater-weapon-specialization-gnome-hooked-hammer
     name: "Hammer, gnome hooked"
     category: combat
@@ -5451,7 +5750,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-gnome-hooked-hammer" }
       - { kind: "feat", id: "weapon-specialization-gnome-hooked-hammer" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: gnome-hooked-hammer }
   - id: greater-weapon-specialization-two-bladed-sword
     name: "Sword, two-bladed"
     category: combat
@@ -5463,7 +5763,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-two-bladed-sword" }
       - { kind: "feat", id: "weapon-specialization-two-bladed-sword" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: two-bladed-sword }
   - id: greater-weapon-specialization-dwarven-urgrosh
     name: "Urgrosh, dwarven"
     category: combat
@@ -5475,7 +5776,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-dwarven-urgrosh" }
       - { kind: "feat", id: "weapon-specialization-dwarven-urgrosh" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-urgrosh }
   - id: greater-weapon-specialization-bolas
     name: "Bolas"
     category: combat
@@ -5487,7 +5789,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-bolas" }
       - { kind: "feat", id: "weapon-specialization-bolas" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: bolas }
   - id: greater-weapon-specialization-hand-crossbow
     name: "Crossbow, hand"
     category: combat
@@ -5499,7 +5802,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-hand-crossbow" }
       - { kind: "feat", id: "weapon-specialization-hand-crossbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: hand-crossbow }
   - id: greater-weapon-specialization-heavy-repeating-crossbow
     name: "Crossbow, repeating heavy"
     category: combat
@@ -5511,7 +5815,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-heavy-repeating-crossbow" }
       - { kind: "feat", id: "weapon-specialization-heavy-repeating-crossbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-repeating-crossbow }
   - id: greater-weapon-specialization-light-repeating-crossbow
     name: "Crossbow, repeating light"
     category: combat
@@ -5523,7 +5828,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-light-repeating-crossbow" }
       - { kind: "feat", id: "weapon-specialization-light-repeating-crossbow" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: light-repeating-crossbow }
   - id: greater-weapon-specialization-net
     name: "Net"
     category: combat
@@ -5535,7 +5841,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-net" }
       - { kind: "feat", id: "weapon-specialization-net" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: net }
   - id: greater-weapon-specialization-shuriken
     name: "Shuriken (5)"
     category: combat
@@ -5547,7 +5854,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-shuriken" }
       - { kind: "feat", id: "weapon-specialization-shuriken" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: shuriken }
   - id: greater-weapon-specialization-halfling-sling-staff
     name: "Sling staff, halfling"
     category: combat
@@ -5559,7 +5867,8 @@ entries:
       - { kind: "feat", id: "weapon-focus-halfling-sling-staff" }
       - { kind: "feat", id: "weapon-specialization-halfling-sling-staff" }
       - { kind: "minimum-class-level", id: "fighter", value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: halfling-sling-staff }
   - id: improved-critical-gauntlet
     name: "Gauntlet"
     category: combat
@@ -5568,7 +5877,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "gauntlet" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: gauntlet }
   - id: improved-critical-unarmed-strike
     name: "Unarmed strike"
     category: combat
@@ -5577,7 +5887,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "unarmed-strike" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: unarmed-strike }
   - id: improved-critical-dagger
     name: "Dagger"
     category: combat
@@ -5586,7 +5897,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "dagger" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: dagger }
   - id: improved-critical-punching-dagger
     name: "Dagger, punching"
     category: combat
@@ -5595,7 +5907,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "punching-dagger" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: punching-dagger }
   - id: improved-critical-spiked-gauntlet
     name: "Gauntlet, spiked"
     category: combat
@@ -5604,7 +5917,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "spiked-gauntlet" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: spiked-gauntlet }
   - id: improved-critical-light-mace
     name: "Mace, light"
     category: combat
@@ -5613,7 +5927,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-mace" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: light-mace }
   - id: improved-critical-sickle
     name: "Sickle"
     category: combat
@@ -5622,7 +5937,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "sickle" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: sickle }
   - id: improved-critical-club
     name: "Club"
     category: combat
@@ -5631,7 +5947,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "club" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: club }
   - id: improved-critical-heavy-mace
     name: "Mace, heavy"
     category: combat
@@ -5640,7 +5957,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-mace" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: heavy-mace }
   - id: improved-critical-morningstar
     name: "Morningstar"
     category: combat
@@ -5649,7 +5967,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "morningstar" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: morningstar }
   - id: improved-critical-short-spear
     name: "Shortspear"
     category: combat
@@ -5658,7 +5977,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "short-spear" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: short-spear }
   - id: improved-critical-long-spear
     name: "Longspear"
     category: combat
@@ -5667,7 +5987,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "long-spear" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: long-spear }
   - id: improved-critical-quarterstaff
     name: "Quarterstaff"
     category: combat
@@ -5676,7 +5997,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "quarterstaff" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: quarterstaff }
   - id: improved-critical-spear
     name: "Spear"
     category: combat
@@ -5685,7 +6007,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "spear" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: spear }
   - id: improved-critical-blowgun
     name: "Blowgun"
     category: combat
@@ -5694,7 +6017,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "blowgun" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: blowgun }
   - id: improved-critical-heavy-crossbow
     name: "Crossbow, heavy"
     category: combat
@@ -5703,7 +6027,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-crossbow" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: heavy-crossbow }
   - id: improved-critical-light-crossbow
     name: "Crossbow, light"
     category: combat
@@ -5712,7 +6037,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-crossbow" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: light-crossbow }
   - id: improved-critical-dart
     name: "Dart"
     category: combat
@@ -5721,7 +6047,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "dart" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: dart }
   - id: improved-critical-javelin
     name: "Javelin"
     category: combat
@@ -5730,7 +6057,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "javelin" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: javelin }
   - id: improved-critical-sling
     name: "Sling"
     category: combat
@@ -5739,7 +6067,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "sling" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: sling }
   - id: improved-critical-throwing-axe
     name: "Axe, throwing"
     category: combat
@@ -5748,7 +6077,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "throwing-axe" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: throwing-axe }
   - id: improved-critical-light-hammer
     name: "Hammer, light"
     category: combat
@@ -5757,7 +6087,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-hammer" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: light-hammer }
   - id: improved-critical-handaxe
     name: "Handaxe"
     category: combat
@@ -5766,7 +6097,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "handaxe" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: handaxe }
   - id: improved-critical-kukri
     name: "Kukri"
     category: combat
@@ -5775,7 +6107,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "kukri" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: kukri }
   - id: improved-critical-light-pick
     name: "Pick, light"
     category: combat
@@ -5784,7 +6117,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-pick" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: light-pick }
   - id: improved-critical-sap
     name: "Sap"
     category: combat
@@ -5793,7 +6127,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "sap" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: sap }
   - id: improved-critical-light-shield
     name: "Shield, light"
     category: combat
@@ -5802,7 +6137,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-shield" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: light-shield }
   - id: improved-critical-spiked-armor
     name: "Spiked armor"
     category: combat
@@ -5811,7 +6147,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "spiked-armor" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: spiked-armor }
   - id: improved-critical-light-spiked-shield
     name: "Spiked shield, light"
     category: combat
@@ -5820,7 +6157,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-spiked-shield" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: light-spiked-shield }
   - id: improved-critical-starknife
     name: "Starknife"
     category: combat
@@ -5829,7 +6167,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "starknife" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: starknife }
   - id: improved-critical-short-sword
     name: "Sword, short"
     category: combat
@@ -5838,7 +6177,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "short-sword" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: short-sword }
   - id: improved-critical-battleaxe
     name: "Battleaxe"
     category: combat
@@ -5847,7 +6187,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "battleaxe" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: battleaxe }
   - id: improved-critical-flail
     name: "Flail"
     category: combat
@@ -5856,7 +6197,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "flail" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: flail }
   - id: improved-critical-longsword
     name: "Longsword"
     category: combat
@@ -5865,7 +6207,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "longsword" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: longsword }
   - id: improved-critical-heavy-pick
     name: "Pick, heavy"
     category: combat
@@ -5874,7 +6217,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-pick" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: heavy-pick }
   - id: improved-critical-rapier
     name: "Rapier"
     category: combat
@@ -5883,7 +6227,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "rapier" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: rapier }
   - id: improved-critical-scimitar
     name: "Scimitar"
     category: combat
@@ -5892,7 +6237,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "scimitar" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: scimitar }
   - id: improved-critical-heavy-shield
     name: "Shield, heavy"
     category: combat
@@ -5901,7 +6247,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-shield" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: heavy-shield }
   - id: improved-critical-heavy-spiked-shield
     name: "Spiked shield, heavy"
     category: combat
@@ -5910,7 +6257,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-spiked-shield" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: heavy-spiked-shield }
   - id: improved-critical-trident
     name: "Trident"
     category: combat
@@ -5919,7 +6267,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "trident" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: trident }
   - id: improved-critical-warhammer
     name: "Warhammer"
     category: combat
@@ -5928,7 +6277,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "warhammer" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: warhammer }
   - id: improved-critical-falchion
     name: "Falchion"
     category: combat
@@ -5937,7 +6287,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "falchion" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: falchion }
   - id: improved-critical-glaive
     name: "Glaive"
     category: combat
@@ -5946,7 +6297,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "glaive" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: glaive }
   - id: improved-critical-greataxe
     name: "Greataxe"
     category: combat
@@ -5955,7 +6307,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "greataxe" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: greataxe }
   - id: improved-critical-greatclub
     name: "Greatclub"
     category: combat
@@ -5964,7 +6317,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "greatclub" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: greatclub }
   - id: improved-critical-heavy-flail
     name: "Flail, heavy"
     category: combat
@@ -5973,7 +6327,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-flail" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: heavy-flail }
   - id: improved-critical-greatsword
     name: "Greatsword"
     category: combat
@@ -5982,7 +6337,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "greatsword" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: greatsword }
   - id: improved-critical-guisarme
     name: "Guisarme"
     category: combat
@@ -5991,7 +6347,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "guisarme" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: guisarme }
   - id: improved-critical-halberd
     name: "Halberd"
     category: combat
@@ -6000,7 +6357,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "halberd" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: halberd }
   - id: improved-critical-lance
     name: "Lance"
     category: combat
@@ -6009,7 +6367,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "lance" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: lance }
   - id: improved-critical-ranseur
     name: "Ranseur"
     category: combat
@@ -6018,7 +6377,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "ranseur" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: ranseur }
   - id: improved-critical-scythe
     name: "Scythe"
     category: combat
@@ -6027,7 +6387,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "scythe" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: scythe }
   - id: improved-critical-longbow
     name: "Longbow"
     category: combat
@@ -6036,7 +6397,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "longbow" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: longbow }
   - id: improved-critical-composite-longbow
     name: "Longbow, composite"
     category: combat
@@ -6045,7 +6407,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "composite-longbow" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: composite-longbow }
   - id: improved-critical-shortbow
     name: "Shortbow"
     category: combat
@@ -6054,7 +6417,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "shortbow" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: shortbow }
   - id: improved-critical-composite-shortbow
     name: "Shortbow, composite"
     category: combat
@@ -6063,7 +6427,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "composite-shortbow" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: composite-shortbow }
   - id: improved-critical-kama
     name: "Kama"
     category: combat
@@ -6072,7 +6437,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "kama" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: kama }
   - id: improved-critical-nunchaku
     name: "Nunchaku"
     category: combat
@@ -6081,7 +6447,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "nunchaku" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: nunchaku }
   - id: improved-critical-sai
     name: "Sai"
     category: combat
@@ -6090,7 +6457,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "sai" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: sai }
   - id: improved-critical-siangham
     name: "Siangham"
     category: combat
@@ -6099,7 +6467,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "siangham" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: siangham }
   - id: improved-critical-bastard-sword
     name: "Sword, bastard"
     category: combat
@@ -6108,7 +6477,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "bastard-sword" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: bastard-sword }
   - id: improved-critical-dwarven-waraxe
     name: "Waraxe, dwarven"
     category: combat
@@ -6117,7 +6487,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "dwarven-waraxe" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: dwarven-waraxe }
   - id: improved-critical-whip
     name: "Whip"
     category: combat
@@ -6126,7 +6497,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "whip" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: whip }
   - id: improved-critical-orc-double-axe
     name: "Axe, orc double"
     category: combat
@@ -6135,7 +6507,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "orc-double-axe" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: orc-double-axe }
   - id: improved-critical-spiked-chain
     name: "Chain, spiked"
     category: combat
@@ -6144,7 +6517,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "spiked-chain" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: spiked-chain }
   - id: improved-critical-elven-curve-blade
     name: "Curve blade, elven"
     category: combat
@@ -6153,7 +6527,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "elven-curve-blade" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: elven-curve-blade }
   - id: improved-critical-dire-flail
     name: "Flail, dire"
     category: combat
@@ -6162,7 +6537,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "dire-flail" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: dire-flail }
   - id: improved-critical-gnome-hooked-hammer
     name: "Hammer, gnome hooked"
     category: combat
@@ -6171,7 +6547,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "gnome-hooked-hammer" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: gnome-hooked-hammer }
   - id: improved-critical-two-bladed-sword
     name: "Sword, two-bladed"
     category: combat
@@ -6180,7 +6557,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "two-bladed-sword" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: two-bladed-sword }
   - id: improved-critical-dwarven-urgrosh
     name: "Urgrosh, dwarven"
     category: combat
@@ -6189,7 +6567,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "dwarven-urgrosh" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: dwarven-urgrosh }
   - id: improved-critical-bolas
     name: "Bolas"
     category: combat
@@ -6198,7 +6577,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "bolas" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: bolas }
   - id: improved-critical-hand-crossbow
     name: "Crossbow, hand"
     category: combat
@@ -6207,7 +6587,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "hand-crossbow" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: hand-crossbow }
   - id: improved-critical-heavy-repeating-crossbow
     name: "Crossbow, repeating heavy"
     category: combat
@@ -6216,7 +6597,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "heavy-repeating-crossbow" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: heavy-repeating-crossbow }
   - id: improved-critical-light-repeating-crossbow
     name: "Crossbow, repeating light"
     category: combat
@@ -6225,7 +6607,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "light-repeating-crossbow" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: light-repeating-crossbow }
   - id: improved-critical-net
     name: "Net"
     category: combat
@@ -6234,7 +6617,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "net" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: net }
   - id: improved-critical-shuriken
     name: "Shuriken (5)"
     category: combat
@@ -6243,7 +6627,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "shuriken" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: shuriken }
   - id: improved-critical-halfling-sling-staff
     name: "Sling staff, halfling"
     category: combat
@@ -6252,7 +6637,8 @@ entries:
     prerequisites:
       - { kind: "proficiency", id: "halfling-sling-staff" }
       - { kind: "minimum-bab", value: 8 }
-    effects: []
+    effects:
+      - { kind: weapon-critical, weapon: halfling-sling-staff }
   - id: dazzling-display-gauntlet
     name: "Gauntlet"
     category: combat

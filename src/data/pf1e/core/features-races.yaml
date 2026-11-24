@@ -5,7 +5,8 @@ entries:
     name: Slow and steady
     source: { kind: race, raceId: dwarf }
     summary: "Speed is never reduced by armor or encumbrance."
-    effects: []
+    effects:
+      - { kind: flag, flag: steady-speed }
   - id: dwarf-darkvision
     name: Darkvision
     source: { kind: race, raceId: dwarf }

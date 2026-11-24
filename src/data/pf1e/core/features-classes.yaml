@@ -7,7 +7,7 @@ entries:
     type: Ex
     summary: "Move faster than most characters, as long as you wear no heavier than medium armor and carry no heavy load."
     effects:
-      - { kind: stat-modifier, stat: speed, value: 10 }
+      - { kind: stat-modifier, stat: speed, value: 10, when: equipment-not-heavy }
   - id: barbarian-rage
     name: Rage
     source: { kind: class, classId: barbarian, featureId: rage }
@@ -380,10 +380,10 @@ entries:
     type: Ex
     summary: "Add your Wisdom bonus and a growing monk bonus to AC and CMD while unarmored."
     effects:
-      - { kind: stat-modifier, stat: ac, value: { ability: wis, abilityPositive: true } }
-      - { kind: stat-modifier, stat: cmd, value: { ability: wis, abilityPositive: true } }
-      - { kind: stat-modifier, stat: ac, value: { level: { divisor: 4 } } }
-      - { kind: stat-modifier, stat: cmd, value: { level: { divisor: 4 } } }
+      - { kind: stat-modifier, stat: ac, value: { ability: wis, abilityPositive: true }, when: equipment-unarmored }
+      - { kind: stat-modifier, stat: cmd, value: { ability: wis, abilityPositive: true }, when: equipment-unarmored }
+      - { kind: stat-modifier, stat: ac, value: { level: { divisor: 4 } }, when: equipment-unarmored }
+      - { kind: stat-modifier, stat: cmd, value: { level: { divisor: 4 } }, when: equipment-unarmored }
   - id: monk-unarmed-strike
     name: Unarmed strike
     source: { kind: class, classId: monk, featureId: unarmed-strike }
@@ -430,7 +430,7 @@ entries:
     type: Ex
     summary: "A speed bonus while unarmored and carrying a light load."
     effects:
-      - { kind: stat-modifier, stat: speed, value: { table: [[3, 10], [6, 20], [9, 30], [12, 40], [15, 50], [18, 60]] }, bonusType: enhancement }
+      - { kind: stat-modifier, stat: speed, value: { table: [[3, 10], [6, 20], [9, 30], [12, 40], [15, 50], [18, 60]] }, bonusType: enhancement, when: equipment-unarmored }
   - id: monk-maneuver-training
     name: Maneuver training
     source: { kind: class, classId: monk, featureId: maneuver-training }

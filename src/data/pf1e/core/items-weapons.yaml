@@ -1,0 +1,1079 @@
+kind: items
+entries:
+  - id: gauntlet
+    name: "Gauntlet"
+    type: weapon
+    price: 200
+    weight: 1
+    proficiency: simple
+    category: unarmed
+    damage: { small: "1d2", medium: "1d3" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: []
+    hands: 1
+    strength: full
+    groups: [close]
+  - id: dagger
+    name: "Dagger"
+    type: weapon
+    price: 200
+    weight: 1
+    proficiency: simple
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 10
+    damageType: "P or S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [light-blades, thrown]
+  - id: punching-dagger
+    name: "Punching dagger"
+    type: weapon
+    price: 200
+    weight: 1
+    proficiency: simple
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [close]
+  - id: spiked-gauntlet
+    name: "Spiked gauntlet"
+    type: weapon
+    price: 500
+    weight: 1
+    proficiency: simple
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [close]
+  - id: light-mace
+    name: "Light mace"
+    type: weapon
+    price: 500
+    weight: 4
+    proficiency: simple
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: []
+    hands: 1
+    strength: full
+    groups: [hammers]
+  - id: sickle
+    name: "Sickle"
+    type: weapon
+    price: 600
+    weight: 2
+    proficiency: simple
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S"
+    special: [trip]
+    hands: 1
+    strength: full
+    groups: [light-blades]
+  - id: club
+    name: "Club"
+    type: weapon
+    price: 0
+    weight: 3
+    proficiency: simple
+    category: one-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "B"
+    special: []
+    hands: 1
+    strength: full
+    groups: [hammers, thrown]
+  - id: heavy-mace
+    name: "Heavy mace"
+    type: weapon
+    price: 1200
+    weight: 8
+    proficiency: simple
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: []
+    hands: 1
+    strength: full
+    groups: [hammers]
+  - id: morningstar
+    name: "Morningstar"
+    type: weapon
+    price: 800
+    weight: 6
+    proficiency: simple
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B and P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [flails]
+  - id: short-spear
+    name: "Shortspear"
+    type: weapon
+    price: 100
+    weight: 3
+    proficiency: simple
+    category: one-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 20
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [spears, thrown]
+  - id: long-spear
+    name: "Longspear"
+    type: weapon
+    price: 500
+    weight: 9
+    proficiency: simple
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P"
+    special: [brace, reach]
+    hands: 2
+    strength: full
+    groups: [spears]
+  - id: quarterstaff
+    name: "Quarterstaff"
+    type: weapon
+    price: 0
+    weight: 4
+    proficiency: simple
+    category: two-handed
+    damage: { small: "1d4", medium: "1d6" }
+    secondDamage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [double, monk]
+    hands: 2
+    strength: full
+    groups: [double, monk]
+  - id: spear
+    name: "Spear"
+    type: weapon
+    price: 200
+    weight: 6
+    proficiency: simple
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 20
+    damageType: "P"
+    special: [brace]
+    hands: 2
+    strength: full
+    groups: [spears, thrown]
+  - id: blowgun
+    name: "Blowgun"
+    type: weapon
+    price: 200
+    weight: 1
+    proficiency: simple
+    category: ranged
+    damage: { small: "1", medium: "1d2" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 20
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: blowgun-darts
+    groups: [thrown]
+  - id: heavy-crossbow
+    name: "Heavy crossbow"
+    type: weapon
+    price: 5000
+    weight: 8
+    proficiency: simple
+    category: ranged
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 120
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: crossbow-bolts
+    groups: [crossbows]
+  - id: light-crossbow
+    name: "Light crossbow"
+    type: weapon
+    price: 3500
+    weight: 4
+    proficiency: simple
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 80
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: crossbow-bolts
+    groups: [crossbows]
+  - id: dart
+    name: "Dart"
+    type: weapon
+    price: 50
+    weight: 0.5
+    proficiency: simple
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 20
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [thrown]
+  - id: javelin
+    name: "Javelin"
+    type: weapon
+    price: 100
+    weight: 2
+    proficiency: simple
+    category: ranged
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 30
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [spears, thrown]
+  - id: sling
+    name: "Sling"
+    type: weapon
+    price: 0
+    weight: 0
+    proficiency: simple
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 50
+    damageType: "B"
+    special: []
+    hands: 1
+    strength: full
+    ammo: sling-bullets
+    groups: [thrown]
+  - id: throwing-axe
+    name: "Throwing axe"
+    type: weapon
+    price: 800
+    weight: 2
+    proficiency: martial
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [axes, thrown]
+  - id: light-hammer
+    name: "Light hammer"
+    type: weapon
+    price: 100
+    weight: 2
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 20
+    damageType: "B"
+    special: []
+    hands: 1
+    strength: full
+    groups: [hammers, thrown]
+  - id: handaxe
+    name: "Handaxe"
+    type: weapon
+    price: 600
+    weight: 3
+    proficiency: martial
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [axes]
+  - id: kukri
+    name: "Kukri"
+    type: weapon
+    price: 800
+    weight: 2
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [light-blades]
+  - id: light-pick
+    name: "Light pick"
+    type: weapon
+    price: 400
+    weight: 3
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 4 }
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [axes]
+  - id: sap
+    name: "Sap"
+    type: weapon
+    price: 100
+    weight: 2
+    proficiency: martial
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [nonlethal]
+    hands: 1
+    strength: full
+    groups: [close]
+  - id: starknife
+    name: "Starknife"
+    type: weapon
+    price: 2400
+    weight: 3
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 20
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [light-blades, thrown]
+  - id: short-sword
+    name: "Short sword"
+    type: weapon
+    price: 1000
+    weight: 2
+    proficiency: martial
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [light-blades]
+  - id: battleaxe
+    name: "Battleaxe"
+    type: weapon
+    price: 1000
+    weight: 6
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [axes]
+  - id: flail
+    name: "Flail"
+    type: weapon
+    price: 800
+    weight: 5
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [disarm, trip]
+    hands: 1
+    strength: full
+    groups: [flails]
+  - id: longsword
+    name: "Longsword"
+    type: weapon
+    price: 1500
+    weight: 4
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+  - id: heavy-pick
+    name: "Heavy pick"
+    type: weapon
+    price: 800
+    weight: 6
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 4 }
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [axes]
+  - id: rapier
+    name: "Rapier"
+    type: weapon
+    price: 2000
+    weight: 2
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [light-blades]
+    finesse: true
+  - id: scimitar
+    name: "Scimitar"
+    type: weapon
+    price: 1500
+    weight: 4
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+  - id: trident
+    name: "Trident"
+    type: weapon
+    price: 1500
+    weight: 4
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "P"
+    special: [brace]
+    hands: 1
+    strength: full
+    groups: [spears, thrown]
+  - id: warhammer
+    name: "Warhammer"
+    type: weapon
+    price: 1200
+    weight: 5
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "B"
+    special: []
+    hands: 1
+    strength: full
+    groups: [hammers]
+  - id: falchion
+    name: "Falchion"
+    type: weapon
+    price: 7500
+    weight: 8
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d6", medium: "2d4" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 2
+    strength: full
+    groups: [heavy-blades]
+  - id: glaive
+    name: "Glaive"
+    type: weapon
+    price: 800
+    weight: 10
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: [reach]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+  - id: greataxe
+    name: "Greataxe"
+    type: weapon
+    price: 2000
+    weight: 12
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d10", medium: "1d12" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: []
+    hands: 2
+    strength: full
+    groups: [axes]
+  - id: greatclub
+    name: "Greatclub"
+    type: weapon
+    price: 500
+    weight: 8
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: []
+    hands: 2
+    strength: full
+    groups: [hammers]
+  - id: heavy-flail
+    name: "Heavy flail"
+    type: weapon
+    price: 1500
+    weight: 10
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "B"
+    special: [disarm, trip]
+    hands: 2
+    strength: full
+    groups: [flails]
+  - id: greatsword
+    name: "Greatsword"
+    type: weapon
+    price: 5000
+    weight: 8
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d10", medium: "2d6" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 2
+    strength: full
+    groups: [heavy-blades]
+  - id: guisarme
+    name: "Guisarme"
+    type: weapon
+    price: 900
+    weight: 12
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d6", medium: "2d4" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: [reach, trip]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+  - id: halberd
+    name: "Halberd"
+    type: weapon
+    price: 1000
+    weight: 12
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P or S"
+    special: [brace, trip]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+  - id: lance
+    name: "Lance"
+    type: weapon
+    price: 1000
+    weight: 10
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P"
+    special: [reach]
+    hands: 2
+    strength: full
+    groups: [spears]
+  - id: ranseur
+    name: "Ranseur"
+    type: weapon
+    price: 1000
+    weight: 12
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d6", medium: "2d4" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P"
+    special: [disarm, reach]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+  - id: scythe
+    name: "Scythe"
+    type: weapon
+    price: 1800
+    weight: 10
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d6", medium: "2d4" }
+    critical: { threat: 20, multiplier: 4 }
+    damageType: "P or S"
+    special: [trip]
+    hands: 2
+    strength: full
+    groups: [heavy-blades]
+  - id: longbow
+    name: "Longbow"
+    type: weapon
+    price: 7500
+    weight: 3
+    proficiency: martial
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 100
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: penalty
+    ammo: arrows
+    groups: [bows]
+  - id: composite-longbow
+    name: "Composite longbow"
+    type: weapon
+    price: 10000
+    weight: 3
+    proficiency: martial
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 110
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: composite
+    ammo: arrows
+    groups: [bows]
+  - id: shortbow
+    name: "Shortbow"
+    type: weapon
+    price: 3000
+    weight: 2
+    proficiency: martial
+    category: ranged
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 60
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: penalty
+    ammo: arrows
+    groups: [bows]
+  - id: composite-shortbow
+    name: "Composite shortbow"
+    type: weapon
+    price: 7500
+    weight: 2
+    proficiency: martial
+    category: ranged
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 70
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: composite
+    ammo: arrows
+    groups: [bows]
+  - id: kama
+    name: "Kama"
+    type: weapon
+    price: 200
+    weight: 2
+    proficiency: exotic
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S"
+    special: [monk, trip]
+    hands: 1
+    strength: full
+    groups: [light-blades, monk]
+  - id: nunchaku
+    name: "Nunchaku"
+    type: weapon
+    price: 200
+    weight: 2
+    proficiency: exotic
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [disarm, monk]
+    hands: 1
+    strength: full
+    groups: [flails, monk]
+  - id: sai
+    name: "Sai"
+    type: weapon
+    price: 100
+    weight: 1
+    proficiency: exotic
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [disarm, monk]
+    hands: 1
+    strength: full
+    groups: [monk]
+  - id: siangham
+    name: "Siangham"
+    type: weapon
+    price: 300
+    weight: 1
+    proficiency: exotic
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "P"
+    special: [monk]
+    hands: 1
+    strength: full
+    groups: [monk]
+  - id: bastard-sword
+    name: "Bastard sword"
+    type: weapon
+    price: 3500
+    weight: 6
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+  - id: dwarven-waraxe
+    name: "Dwarven waraxe"
+    type: weapon
+    price: 3000
+    weight: 8
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [axes]
+  - id: whip
+    name: "Whip"
+    type: weapon
+    price: 100
+    weight: 2
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d2", medium: "1d3" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S"
+    special: [disarm, nonlethal, reach, trip]
+    hands: 1
+    strength: full
+    groups: [flails]
+    finesse: true
+  - id: orc-double-axe
+    name: "Orc double axe"
+    type: weapon
+    price: 6000
+    weight: 15
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    secondDamage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: [double]
+    hands: 2
+    strength: full
+    groups: [axes, double]
+  - id: spiked-chain
+    name: "Spiked chain"
+    type: weapon
+    price: 2500
+    weight: 10
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d6", medium: "2d4" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "P"
+    special: [disarm, trip]
+    hands: 2
+    strength: full
+    groups: [flails]
+    finesse: true
+  - id: elven-curve-blade
+    name: "Elven curve blade"
+    type: weapon
+    price: 8000
+    weight: 7
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 2
+    strength: full
+    groups: [heavy-blades]
+  - id: dire-flail
+    name: "Dire flail"
+    type: weapon
+    price: 9000
+    weight: 10
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    secondDamage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [disarm, double, trip]
+    hands: 2
+    strength: full
+    groups: [double, flails]
+  - id: gnome-hooked-hammer
+    name: "Gnome hooked hammer"
+    type: weapon
+    price: 2000
+    weight: 6
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    secondDamage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 3, secondMultiplier: 4 }
+    damageType: "B or P"
+    special: [double, trip]
+    hands: 2
+    strength: full
+    groups: [double]
+  - id: two-bladed-sword
+    name: "Two-bladed sword"
+    type: weapon
+    price: 10000
+    weight: 10
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    secondDamage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: [double]
+    hands: 2
+    strength: full
+    groups: [heavy-blades, double]
+  - id: dwarven-urgrosh
+    name: "Dwarven urgrosh"
+    type: weapon
+    price: 5000
+    weight: 12
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    secondDamage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P or S"
+    special: [brace, double]
+    hands: 2
+    strength: full
+    groups: [double]
+  - id: bolas
+    name: "Bolas"
+    type: weapon
+    price: 500
+    weight: 2
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "B"
+    special: [nonlethal, trip]
+    hands: 1
+    strength: full
+    groups: [thrown]
+  - id: hand-crossbow
+    name: "Hand crossbow"
+    type: weapon
+    price: 10000
+    weight: 2
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 30
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: hand-crossbow-bolts
+    groups: [crossbows]
+  - id: heavy-repeating-crossbow
+    name: "Repeating heavy crossbow"
+    type: weapon
+    price: 40000
+    weight: 12
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 120
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: repeating-crossbow-bolts
+    groups: [crossbows]
+  - id: light-repeating-crossbow
+    name: "Repeating light crossbow"
+    type: weapon
+    price: 25000
+    weight: 6
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 80
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: repeating-crossbow-bolts
+    groups: [crossbows]
+  - id: net
+    name: "Net"
+    type: weapon
+    price: 2000
+    weight: 6
+    proficiency: exotic
+    category: ranged
+    damage: null
+    critical: null
+    range: 10
+    damageType: "—"
+    special: []
+    hands: 1
+    strength: none
+    groups: [thrown]
+  - id: shuriken
+    name: "Shuriken"
+    type: weapon
+    price: 20
+    weight: 0.1
+    bundle: 5
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1", medium: "1d2" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "P"
+    special: [monk]
+    hands: 1
+    strength: full
+    groups: [monk, thrown]
+  - id: halfling-sling-staff
+    name: "Halfling sling staff"
+    type: weapon
+    price: 2000
+    weight: 3
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 80
+    damageType: "B"
+    special: []
+    hands: 2
+    strength: full
+    ammo: sling-bullets
+    groups: [thrown]
+  - id: arrows
+    name: "Arrows"
+    type: ammunition
+    price: 5
+    weight: 0.15
+    bundle: 20
+  - id: crossbow-bolts
+    name: "Crossbow bolts"
+    type: ammunition
+    price: 10
+    weight: 0.1
+    bundle: 10
+  - id: hand-crossbow-bolts
+    name: "Hand crossbow bolts"
+    type: ammunition
+    price: 10
+    weight: 0.1
+    bundle: 10
+  - id: repeating-crossbow-bolts
+    name: "Repeating crossbow bolts"
+    type: ammunition
+    price: 20
+    weight: 0.2
+    bundle: 5
+  - id: sling-bullets
+    name: "Sling bullets"
+    type: ammunition
+    price: 1
+    weight: 0.5
+    bundle: 10
+  - id: blowgun-darts
+    name: "Blowgun darts"
+    type: ammunition
+    price: 5
+    weight: 0
+    bundle: 10
