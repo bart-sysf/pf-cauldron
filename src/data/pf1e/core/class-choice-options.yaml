@@ -2957,100 +2957,132 @@ entries:
     name: "Black"
     groupId: class-features
     grantId: sorcerer-dragon-ancestry
-    note: "Your bloodline abilities use acid."
+    note: "Your bloodline abilities use acid, and your breath weapon is a 60-foot line."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: acid, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: acid, minLevel: 20 }
   - id: sorcerer-dragon-ancestry-blue
     name: "Blue"
     groupId: class-features
     grantId: sorcerer-dragon-ancestry
-    note: "Your bloodline abilities use electricity."
+    note: "Your bloodline abilities use electricity, and your breath weapon is a 60-foot line."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: electricity, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: electricity, minLevel: 20 }
   - id: sorcerer-dragon-ancestry-brass
     name: "Brass"
     groupId: class-features
     grantId: sorcerer-dragon-ancestry
-    note: "Your bloodline abilities use fire."
+    note: "Your bloodline abilities use fire, and your breath weapon is a 60-foot line."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: fire, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: fire, minLevel: 20 }
   - id: sorcerer-dragon-ancestry-bronze
     name: "Bronze"
     groupId: class-features
     grantId: sorcerer-dragon-ancestry
-    note: "Your bloodline abilities use electricity."
+    note: "Your bloodline abilities use electricity, and your breath weapon is a 60-foot line."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: electricity, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: electricity, minLevel: 20 }
   - id: sorcerer-dragon-ancestry-copper
     name: "Copper"
     groupId: class-features
     grantId: sorcerer-dragon-ancestry
-    note: "Your bloodline abilities use acid."
+    note: "Your bloodline abilities use acid, and your breath weapon is a 60-foot line."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: acid, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: acid, minLevel: 20 }
   - id: sorcerer-dragon-ancestry-gold
     name: "Gold"
     groupId: class-features
     grantId: sorcerer-dragon-ancestry
-    note: "Your bloodline abilities use fire."
+    note: "Your bloodline abilities use fire, and your breath weapon is a 30-foot cone."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: fire, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: fire, minLevel: 20 }
   - id: sorcerer-dragon-ancestry-green
     name: "Green"
     groupId: class-features
     grantId: sorcerer-dragon-ancestry
-    note: "Your bloodline abilities use acid."
+    note: "Your bloodline abilities use acid, and your breath weapon is a 30-foot cone."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: acid, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: acid, minLevel: 20 }
   - id: sorcerer-dragon-ancestry-red
     name: "Red"
     groupId: class-features
     grantId: sorcerer-dragon-ancestry
-    note: "Your bloodline abilities use fire."
+    note: "Your bloodline abilities use fire, and your breath weapon is a 30-foot cone."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: fire, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: fire, minLevel: 20 }
   - id: sorcerer-dragon-ancestry-silver
     name: "Silver"
     groupId: class-features
     grantId: sorcerer-dragon-ancestry
-    note: "Your bloodline abilities use cold."
+    note: "Your bloodline abilities use cold, and your breath weapon is a 30-foot cone."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: cold, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: cold, minLevel: 20 }
   - id: sorcerer-dragon-ancestry-white
     name: "White"
     groupId: class-features
     grantId: sorcerer-dragon-ancestry
-    note: "Your bloodline abilities use cold."
+    note: "Your bloodline abilities use cold, and your breath weapon is a 30-foot cone."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: cold, value: { table: [[3, 5], [9, 10]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: cold, minLevel: 20 }
   - id: sorcerer-element-air
     name: "Air"
     groupId: class-features
     grantId: sorcerer-element
-    note: "Your bloodline abilities use electricity."
+    note: "Your bloodline abilities use electricity. You can fly at 60 feet (average) from 15th level."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: electricity, value: { table: [[3, 10], [9, 20]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: electricity, minLevel: 20 }
+      - { kind: defense, defense: movement, label: "Fly (average)", value: 60, minLevel: 15 }
   - id: sorcerer-element-earth
     name: "Earth"
     groupId: class-features
     grantId: sorcerer-element
-    note: "Your bloodline abilities use acid."
+    note: "Your bloodline abilities use acid. You can burrow at 30 feet from 15th level."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: acid, value: { table: [[3, 10], [9, 20]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: acid, minLevel: 20 }
+      - { kind: defense, defense: movement, label: Burrow, value: 30, minLevel: 15 }
   - id: sorcerer-element-fire
     name: "Fire"
     groupId: class-features
     grantId: sorcerer-element
-    note: "Your bloodline abilities use fire."
+    note: "Your bloodline abilities use fire. Your speed increases by 30 feet from 15th level."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: fire, value: { table: [[3, 10], [9, 20]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: fire, minLevel: 20 }
+      - { kind: stat-modifier, stat: speed, value: 30, minLevel: 15 }
   - id: sorcerer-element-water
     name: "Water"
     groupId: class-features
     grantId: sorcerer-element
-    note: "Your bloodline abilities use cold."
+    note: "Your bloodline abilities use cold. You can swim at 60 feet from 15th level."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: defense, defense: resist, label: cold, value: { table: [[3, 10], [9, 20]] }, maxLevel: 19 }
+      - { kind: defense, defense: immunity, label: cold, minLevel: 20 }
+      - { kind: defense, defense: movement, label: Swim, value: 60, minLevel: 15 }
   - id: sorcerer-school-power-abjuration
     name: "Abjuration"
     groupId: class-features
