@@ -242,9 +242,6 @@ input[type="checkbox"]:disabled { cursor: default; }
 .privacy-page > p { max-width: 70ch; margin-block-start: 1rem; }
 .roster-heading { margin-block: .5rem 0; }
 .roster-empty { margin-block-start: .5rem; color: var(--muted); }
-.editor-action-area { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; padding: 1rem 1.25rem; margin-block-end: 1rem; border: 1px solid var(--line); border-radius: .875rem; background: var(--paper); }
-.editor-action-area .save-controls { border: 0; padding: 0; }
-.editor-action-area .delete-disclosure { margin-inline-start: auto; }
 .delete-disclosure summary { min-height: 2.75rem; display: flex; align-items: center; cursor: pointer; color: var(--muted); font-size: .875rem; }
 .sources-page { padding-block: 2rem; }
 .sources-page h1 { margin-block-end: 1rem; }
@@ -269,8 +266,6 @@ input[type="checkbox"]:disabled { cursor: default; }
   .editor { padding-block-start: 1.5rem; }
   h1 { font-size: 2rem; }
   .editor-heading { flex-direction: column; gap: .8rem; }
-  .editor-action-area { align-items: flex-start; }
-  .editor-action-area .delete-disclosure { margin-inline-start: 0; }
   .review-columns { grid-template-columns: minmax(0, 1fr); }
   .form-section { padding-block: 1.25rem; }
   .builder-table :is(th, td) { padding-inline: .3rem; }
@@ -384,7 +379,6 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
   .choice-index { grid-template-columns: minmax(0, 1fr); }
 }
 
-.editor-heading .step-indicator { margin: .45rem 0 0; font-size: .875rem; font-weight: 650; }
 .step-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
 .step-next { margin-inline-start: auto; min-width: 5.5rem; }
 .step-next:only-child { width: 100%; }

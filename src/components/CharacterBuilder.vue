@@ -459,7 +459,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
     </div>
   </main>
 
-  <main v-else-if="active && view.mode === 'level-up'" class="app-shell editor">
+  <main v-else-if="active && view.mode === 'level-up'" class="editor editor-sheet">
     <LevelUp :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :block="levelUpBlock"
       :dashboard-href="dashboardHref" :edit-href="editHref" @reload="showLocation({ reload: true })" @applied="levelApplied" />
   </main>
