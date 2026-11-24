@@ -1,0 +1,373 @@
+kind: item-abilities
+entries:
+  - id: glamered
+    name: "Glamered"
+    appliesTo: [armor]
+    price: { gp: 2700 }
+    note: "On command the armor looks like normal clothing; the armor stays a magic item."
+  - id: light-fortification
+    name: "Light fortification"
+    appliesTo: [armor, shield]
+    price: { bonus: 1 }
+    excludes: [moderate-fortification, heavy-fortification]
+    note: "25% chance to ignore a critical hit or sneak attack."
+    effects:
+      - { kind: defense, defense: sense, label: "Fortification 25%" }
+  - id: slick
+    name: "Slick"
+    appliesTo: [armor]
+    price: { gp: 3750 }
+    excludes: [improved-slick, greater-slick]
+    note: "+5 competence bonus on Escape Artist."
+    effects:
+      - { kind: skill-modifier, skill: escape-artist, value: 5, bonusType: competence }
+  - id: shadow
+    name: "Shadow"
+    appliesTo: [armor]
+    price: { gp: 3750 }
+    excludes: [improved-shadow, greater-shadow]
+    note: "+5 competence bonus on Stealth."
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: 5, bonusType: competence }
+  - id: spell-resistance-13
+    name: "Spell resistance (13)"
+    appliesTo: [armor, shield]
+    price: { bonus: 2 }
+    excludes: [spell-resistance-15, spell-resistance-17, spell-resistance-19]
+    note: "Spell resistance 13."
+    effects:
+      - { kind: defense, defense: sr, label: "spell resistance", value: 13 }
+  - id: improved-slick
+    name: "Improved slick"
+    appliesTo: [armor]
+    price: { gp: 15000 }
+    excludes: [slick, greater-slick]
+    note: "+10 competence bonus on Escape Artist."
+    effects:
+      - { kind: skill-modifier, skill: escape-artist, value: 10, bonusType: competence }
+  - id: improved-shadow
+    name: "Improved shadow"
+    appliesTo: [armor]
+    price: { gp: 15000 }
+    excludes: [shadow, greater-shadow]
+    note: "+10 competence bonus on Stealth."
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: 10, bonusType: competence }
+  - id: energy-resistance
+    name: "Energy resistance"
+    appliesTo: [armor, shield]
+    price: { gp: 18000 }
+    choice: energy
+    excludes: [improved-energy-resistance, greater-energy-resistance]
+    note: "Resist 10 against the chosen energy type."
+    effects:
+      - { kind: defense, defense: resist, label: "{energy}", value: 10 }
+  - id: ghost-touch-armor
+    name: "Ghost touch"
+    appliesTo: [armor, shield]
+    price: { bonus: 3 }
+    note: "Counts as a ghost touch item against incorporeal creatures."
+  - id: invulnerability
+    name: "Invulnerability"
+    appliesTo: [armor]
+    price: { bonus: 3 }
+    note: "Damage reduction 5/magic."
+    effects:
+      - { kind: defense, defense: dr, label: "magic", value: 5 }
+  - id: moderate-fortification
+    name: "Moderate fortification"
+    appliesTo: [armor, shield]
+    price: { bonus: 3 }
+    excludes: [light-fortification, heavy-fortification]
+    note: "50% chance to ignore a critical hit or sneak attack."
+    effects:
+      - { kind: defense, defense: sense, label: "Fortification 50%" }
+  - id: spell-resistance-15
+    name: "Spell resistance (15)"
+    appliesTo: [armor, shield]
+    price: { bonus: 3 }
+    excludes: [spell-resistance-13, spell-resistance-17, spell-resistance-19]
+    note: "Spell resistance 15."
+    effects:
+      - { kind: defense, defense: sr, label: "spell resistance", value: 15 }
+  - id: wild
+    name: "Wild"
+    appliesTo: [armor, shield]
+    price: { bonus: 3 }
+    note: "The armor or shield keeps its bonuses while you are in a wild shape."
+  - id: greater-slick
+    name: "Greater slick"
+    appliesTo: [armor]
+    price: { gp: 33750 }
+    excludes: [slick, improved-slick]
+    note: "+15 competence bonus on Escape Artist."
+    effects:
+      - { kind: skill-modifier, skill: escape-artist, value: 15, bonusType: competence }
+  - id: greater-shadow
+    name: "Greater shadow"
+    appliesTo: [armor]
+    price: { gp: 33750 }
+    excludes: [shadow, improved-shadow]
+    note: "+15 competence bonus on Stealth."
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: 15, bonusType: competence }
+  - id: improved-energy-resistance
+    name: "Improved energy resistance"
+    appliesTo: [armor, shield]
+    price: { gp: 42000 }
+    choice: energy
+    excludes: [energy-resistance, greater-energy-resistance]
+    note: "Resist 20 against the chosen energy type."
+    effects:
+      - { kind: defense, defense: resist, label: "{energy}", value: 20 }
+  - id: spell-resistance-17
+    name: "Spell resistance (17)"
+    appliesTo: [armor, shield]
+    price: { bonus: 4 }
+    excludes: [spell-resistance-13, spell-resistance-15, spell-resistance-19]
+    note: "Spell resistance 17."
+    effects:
+      - { kind: defense, defense: sr, label: "spell resistance", value: 17 }
+  - id: etherealness
+    name: "Etherealness"
+    appliesTo: [armor]
+    price: { gp: 49000 }
+    note: "Once per day, an ethereal jaunt on command."
+  - id: undead-controlling
+    name: "Undead controlling"
+    appliesTo: [armor, shield]
+    price: { gp: 49000 }
+    note: "Dominates undead with a touch, as control undead."
+  - id: heavy-fortification
+    name: "Heavy fortification"
+    appliesTo: [armor, shield]
+    price: { bonus: 5 }
+    excludes: [light-fortification, moderate-fortification]
+    note: "75% chance to ignore a critical hit or sneak attack."
+    effects:
+      - { kind: defense, defense: sense, label: "Fortification 75%" }
+  - id: spell-resistance-19
+    name: "Spell resistance (19)"
+    appliesTo: [armor, shield]
+    price: { bonus: 5 }
+    excludes: [spell-resistance-13, spell-resistance-15, spell-resistance-17]
+    note: "Spell resistance 19."
+    effects:
+      - { kind: defense, defense: sr, label: "spell resistance", value: 19 }
+  - id: greater-energy-resistance
+    name: "Greater energy resistance"
+    appliesTo: [armor, shield]
+    price: { gp: 66000 }
+    choice: energy
+    excludes: [energy-resistance, improved-energy-resistance]
+    note: "Resist 30 against the chosen energy type."
+    effects:
+      - { kind: defense, defense: resist, label: "{energy}", value: 30 }
+  - id: arrow-catching
+    name: "Arrow catching"
+    appliesTo: [shield]
+    price: { bonus: 1 }
+    note: "Ranged weapons that target you or an adjacent ally may be redirected to the shield: +1 deflection bonus to AC against ranged attacks."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: deflection, vs: "ranged attacks" }
+  - id: bashing
+    name: "Bashing"
+    appliesTo: [shield]
+    price: { bonus: 1 }
+    requires: { shieldsOnly: [light, heavy] }
+    note: "Shield bashes with this shield deal more damage, as a shield one size larger and a +1 weapon."
+  - id: blinding
+    name: "Blinding"
+    appliesTo: [shield]
+    price: { bonus: 1 }
+    note: "Twice per day, a flash of light: DC 14 Reflex or blinded for 1d4 rounds."
+  - id: arrow-deflection
+    name: "Arrow deflection"
+    appliesTo: [shield]
+    price: { bonus: 2 }
+    note: "Once per round, deflect a ranged attack as with Deflect Arrows (DC 20 Reflex)."
+  - id: animated
+    name: "Animated"
+    appliesTo: [shield]
+    price: { bonus: 2 }
+    requires: { notTower: true }
+    note: "On command the shield defends you without being held."
+  - id: reflecting
+    name: "Reflecting"
+    appliesTo: [shield]
+    price: { bonus: 5 }
+    note: "Once per day, reflect a spell back at its caster, as spell turning."
+  - id: bane
+    name: "Bane"
+    appliesTo: [melee, ranged]
+    price: { bonus: 1 }
+    choice: creature-type
+    note: "Against {type}: +2 enhancement bonus on attack and damage rolls and +2d6 damage."
+  - id: defending
+    name: "Defending"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Move enhancement bonus from attack to AC each round."
+  - id: flaming
+    name: "Flaming"
+    appliesTo: [melee, ranged]
+    price: { bonus: 1 }
+    note: "Deals +1d6 fire damage; shed light on command."
+    weapon: { damage: "1d6 fire" }
+  - id: frost
+    name: "Frost"
+    appliesTo: [melee, ranged]
+    price: { bonus: 1 }
+    note: "Deals +1d6 cold damage."
+    weapon: { damage: "1d6 cold" }
+  - id: shock
+    name: "Shock"
+    appliesTo: [melee, ranged]
+    price: { bonus: 1 }
+    note: "Deals +1d6 electricity damage."
+    weapon: { damage: "1d6 electricity" }
+  - id: ghost-touch
+    name: "Ghost touch"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Strikes incorporeal creatures as if it had no miss chance."
+  - id: keen
+    name: "Keen"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    requires: { damageTypes: [P, S] }
+    note: "Doubles the threat range; does not stack with Improved Critical."
+    weapon: { keen: true }
+  - id: ki-focus
+    name: "Ki focus"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "A monk can use ki abilities through this weapon."
+  - id: merciful
+    name: "Merciful"
+    appliesTo: [melee, ranged]
+    price: { bonus: 1 }
+    note: "Deals +1d6 nonlethal damage and removes it on command."
+    weapon: { damage: "1d6 nonlethal" }
+  - id: mighty-cleaving
+    name: "Mighty cleaving"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Grants Cleave benefits; a second attack after a drop is made at full bonus."
+  - id: spell-storing
+    name: "Spell storing"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Stores one spell of up to 3rd level and casts it on a hit."
+  - id: throwing
+    name: "Throwing"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    requires: { noRange: true }
+    note: "The weapon can be thrown with a 10 ft. range increment."
+    weapon: { throwing: true }
+  - id: thundering
+    name: "Thundering"
+    appliesTo: [melee, ranged]
+    price: { bonus: 1 }
+    note: "+1d8 sonic damage on a critical hit (×3: 2d8, ×4: 3d8); may deafen."
+  - id: vicious
+    name: "Vicious"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Deals +2d6 damage and 1d6 damage to you on a hit."
+    weapon: { damage: "2d6 (1d6 to you)" }
+  - id: anarchic
+    name: "Anarchic"
+    appliesTo: [melee, ranged]
+    price: { bonus: 2 }
+    note: "+2d6 damage against lawful creatures; the weapon counts as chaotic."
+    weapon: { tag: "chaotic" }
+  - id: axiomatic
+    name: "Axiomatic"
+    appliesTo: [melee, ranged]
+    price: { bonus: 2 }
+    note: "+2d6 damage against chaotic creatures; the weapon counts as lawful."
+    weapon: { tag: "lawful" }
+  - id: disruption
+    name: "Disruption"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    requires: { damageTypes: [B] }
+    note: "Destroys undead on a failed DC 14 Will save."
+  - id: flaming-burst
+    name: "Flaming burst"
+    appliesTo: [melee, ranged]
+    price: { bonus: 2 }
+    excludes: [flaming]
+    note: "Deals +1d6 fire, and +1d10 fire more on a critical hit."
+    weapon: { damage: "1d6 fire", critical: "+1d10 fire on a critical hit (×3: 2d10, ×4: 3d10)" }
+  - id: icy-burst
+    name: "Icy burst"
+    appliesTo: [melee, ranged]
+    price: { bonus: 2 }
+    excludes: [frost]
+    note: "Deals +1d6 cold, and +1d10 cold more on a critical hit."
+    weapon: { damage: "1d6 cold", critical: "+1d10 cold on a critical hit (×3: 2d10, ×4: 3d10)" }
+  - id: holy
+    name: "Holy"
+    appliesTo: [melee, ranged]
+    price: { bonus: 2 }
+    note: "+2d6 damage against evil creatures; the weapon counts as good."
+    weapon: { tag: "good" }
+  - id: shocking-burst
+    name: "Shocking burst"
+    appliesTo: [melee, ranged]
+    price: { bonus: 2 }
+    excludes: [shock]
+    note: "Deals +1d6 electricity, and +1d10 electricity more on a critical hit."
+    weapon: { damage: "1d6 electricity", critical: "+1d10 electricity on a critical hit (×3: 2d10, ×4: 3d10)" }
+  - id: unholy
+    name: "Unholy"
+    appliesTo: [melee, ranged]
+    price: { bonus: 2 }
+    note: "+2d6 damage against good creatures; the weapon counts as evil."
+    weapon: { tag: "evil" }
+  - id: wounding
+    name: "Wounding"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    note: "Each hit causes 1 point of bleed damage."
+  - id: speed
+    name: "Speed"
+    appliesTo: [melee, ranged]
+    price: { bonus: 3 }
+    note: "One extra attack each round at the highest attack bonus."
+    weapon: { speed: true }
+  - id: brilliant-energy
+    name: "Brilliant energy"
+    appliesTo: [melee, ranged]
+    price: { bonus: 4 }
+    note: "Ignores nonliving matter; the weapon sheds light."
+  - id: dancing
+    name: "Dancing"
+    appliesTo: [melee]
+    price: { bonus: 4 }
+    note: "Fights on its own for 4 rounds when released."
+  - id: vorpal
+    name: "Vorpal"
+    appliesTo: [melee]
+    price: { bonus: 5 }
+    requires: { damageTypes: [S] }
+    note: "On a natural 20 followed by a confirmed critical hit, severs the head."
+  - id: distance
+    name: "Distance"
+    appliesTo: [ranged]
+    price: { bonus: 1 }
+    note: "Doubles the range increment."
+  - id: returning
+    name: "Returning"
+    appliesTo: [ranged]
+    price: { bonus: 1 }
+    requires: { thrown: true }
+    note: "A thrown weapon flies back to the thrower."
+  - id: seeking
+    name: "Seeking"
+    appliesTo: [ranged]
+    price: { bonus: 1 }
+    note: "Ranged attacks ignore the miss chance from concealment."

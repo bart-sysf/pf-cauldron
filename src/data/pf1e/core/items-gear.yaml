@@ -717,3 +717,10 @@ entries:
     price: 100
     weight: 5
     smallWeight: quarter
+  - id: locked-gauntlet
+    name: "Gauntlet, locked"
+    type: gear
+    section: adventuring
+    price: 800
+    weight: 5
+    note: "Locks a weapon to your hand: +10 against disarm; that hand can't cast spells."

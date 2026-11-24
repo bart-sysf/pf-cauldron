@@ -1,0 +1,8 @@
+kind: item-materials
+entries:
+  - { id: adamantine, name: "Adamantine", automaticMasterwork: true, masterworkPriceIncluded: true }
+  - { id: darkwood, name: "Darkwood", automaticMasterwork: true, masterworkPriceIncluded: false }
+  - { id: dragonhide, name: "Dragonhide", automaticMasterwork: true, masterworkPriceIncluded: false }
+  - { id: cold-iron, name: "Cold iron", automaticMasterwork: false, masterworkPriceIncluded: false }
+  - { id: mithral, name: "Mithral", automaticMasterwork: true, masterworkPriceIncluded: true }
+  - { id: alchemical-silver, name: "Alchemical silver", automaticMasterwork: false, masterworkPriceIncluded: false }

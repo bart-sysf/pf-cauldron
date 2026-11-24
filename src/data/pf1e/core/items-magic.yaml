@@ -1,0 +1,589 @@
+kind: items
+entries:
+  - id: ring-of-protection-1
+    name: "Ring of protection +1"
+    type: wondrous
+    slot: ring
+    price: 200000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: deflection }
+  - id: ring-of-protection-2
+    name: "Ring of protection +2"
+    type: wondrous
+    slot: ring
+    price: 800000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: deflection }
+  - id: ring-of-protection-3
+    name: "Ring of protection +3"
+    type: wondrous
+    slot: ring
+    price: 1800000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 3, bonusType: deflection }
+  - id: ring-of-protection-4
+    name: "Ring of protection +4"
+    type: wondrous
+    slot: ring
+    price: 3200000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 4, bonusType: deflection }
+  - id: ring-of-protection-5
+    name: "Ring of protection +5"
+    type: wondrous
+    slot: ring
+    price: 5000000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 5, bonusType: deflection }
+  - id: ring-of-climbing
+    name: "Ring of climbing"
+    type: wondrous
+    slot: ring
+    price: 250000
+    weight: 0
+    effects:
+      - { kind: skill-modifier, skill: climb, value: 5, bonusType: competence }
+  - id: improved-ring-of-climbing
+    name: "Ring of climbing, improved"
+    type: wondrous
+    slot: ring
+    price: 1000000
+    weight: 0
+    effects:
+      - { kind: skill-modifier, skill: climb, value: 10, bonusType: competence }
+  - id: ring-of-jumping
+    name: "Ring of jumping"
+    type: wondrous
+    slot: ring
+    price: 250000
+    weight: 0
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 5, bonusType: competence, vs: "to jump" }
+  - id: improved-ring-of-jumping
+    name: "Ring of jumping, improved"
+    type: wondrous
+    slot: ring
+    price: 1000000
+    weight: 0
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 10, bonusType: competence, vs: "to jump" }
+  - id: ring-of-swimming
+    name: "Ring of swimming"
+    type: wondrous
+    slot: ring
+    price: 250000
+    weight: 0
+    effects:
+      - { kind: skill-modifier, skill: swim, value: 5, bonusType: competence }
+  - id: improved-ring-of-swimming
+    name: "Ring of swimming, improved"
+    type: wondrous
+    slot: ring
+    price: 1000000
+    weight: 0
+    effects:
+      - { kind: skill-modifier, skill: swim, value: 10, bonusType: competence }
+  - id: amulet-of-natural-armor-1
+    name: "Amulet of natural armor +1"
+    type: wondrous
+    slot: neck
+    price: 200000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: natural-enhancement }
+  - id: amulet-of-natural-armor-2
+    name: "Amulet of natural armor +2"
+    type: wondrous
+    slot: neck
+    price: 800000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: natural-enhancement }
+  - id: amulet-of-natural-armor-3
+    name: "Amulet of natural armor +3"
+    type: wondrous
+    slot: neck
+    price: 1800000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 3, bonusType: natural-enhancement }
+  - id: amulet-of-natural-armor-4
+    name: "Amulet of natural armor +4"
+    type: wondrous
+    slot: neck
+    price: 3200000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 4, bonusType: natural-enhancement }
+  - id: amulet-of-natural-armor-5
+    name: "Amulet of natural armor +5"
+    type: wondrous
+    slot: neck
+    price: 5000000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 5, bonusType: natural-enhancement }
+  - id: cloak-of-resistance-1
+    name: "Cloak of resistance +1"
+    type: wondrous
+    slot: shoulders
+    price: 100000
+    weight: 1
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 1, bonusType: resistance }
+  - id: cloak-of-resistance-2
+    name: "Cloak of resistance +2"
+    type: wondrous
+    slot: shoulders
+    price: 400000
+    weight: 1
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: resistance }
+  - id: cloak-of-resistance-3
+    name: "Cloak of resistance +3"
+    type: wondrous
+    slot: shoulders
+    price: 900000
+    weight: 1
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 3, bonusType: resistance }
+  - id: cloak-of-resistance-4
+    name: "Cloak of resistance +4"
+    type: wondrous
+    slot: shoulders
+    price: 1600000
+    weight: 1
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 4, bonusType: resistance }
+  - id: cloak-of-resistance-5
+    name: "Cloak of resistance +5"
+    type: wondrous
+    slot: shoulders
+    price: 2500000
+    weight: 1
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 5, bonusType: resistance }
+  - id: bracers-of-armor-1
+    name: "Bracers of armor +1"
+    type: wondrous
+    slot: wrists
+    price: 100000
+    weight: 1
+    note: "The armor bonus does not stack with worn armor; the higher applies."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: armor }
+  - id: bracers-of-armor-2
+    name: "Bracers of armor +2"
+    type: wondrous
+    slot: wrists
+    price: 400000
+    weight: 1
+    note: "The armor bonus does not stack with worn armor; the higher applies."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: armor }
+  - id: bracers-of-armor-3
+    name: "Bracers of armor +3"
+    type: wondrous
+    slot: wrists
+    price: 900000
+    weight: 1
+    note: "The armor bonus does not stack with worn armor; the higher applies."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 3, bonusType: armor }
+  - id: bracers-of-armor-4
+    name: "Bracers of armor +4"
+    type: wondrous
+    slot: wrists
+    price: 1600000
+    weight: 1
+    note: "The armor bonus does not stack with worn armor; the higher applies."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 4, bonusType: armor }
+  - id: bracers-of-armor-5
+    name: "Bracers of armor +5"
+    type: wondrous
+    slot: wrists
+    price: 2500000
+    weight: 1
+    note: "The armor bonus does not stack with worn armor; the higher applies."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 5, bonusType: armor }
+  - id: bracers-of-armor-6
+    name: "Bracers of armor +6"
+    type: wondrous
+    slot: wrists
+    price: 3600000
+    weight: 1
+    note: "The armor bonus does not stack with worn armor; the higher applies."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 6, bonusType: armor }
+  - id: bracers-of-armor-7
+    name: "Bracers of armor +7"
+    type: wondrous
+    slot: wrists
+    price: 4900000
+    weight: 1
+    note: "The armor bonus does not stack with worn armor; the higher applies."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 7, bonusType: armor }
+  - id: bracers-of-armor-8
+    name: "Bracers of armor +8"
+    type: wondrous
+    slot: wrists
+    price: 6400000
+    weight: 1
+    note: "The armor bonus does not stack with worn armor; the higher applies."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 8, bonusType: armor }
+  - id: belt-of-giant-strength-2
+    name: "Belt of giant strength +2"
+    type: wondrous
+    slot: belt
+    price: 400000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: str, value: 2, bonusType: enhancement }
+  - id: belt-of-incredible-dexterity-2
+    name: "Belt of incredible dexterity +2"
+    type: wondrous
+    slot: belt
+    price: 400000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: dex, value: 2, bonusType: enhancement }
+  - id: belt-of-mighty-constitution-2
+    name: "Belt of mighty constitution +2"
+    type: wondrous
+    slot: belt
+    price: 400000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: con, value: 2, bonusType: enhancement }
+  - id: headband-of-alluring-charisma-2
+    name: "Headband of alluring charisma +2"
+    type: wondrous
+    slot: headband
+    price: 400000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: cha, value: 2, bonusType: enhancement }
+  - id: headband-of-inspired-wisdom-2
+    name: "Headband of inspired wisdom +2"
+    type: wondrous
+    slot: headband
+    price: 400000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: wis, value: 2, bonusType: enhancement }
+  - id: headband-of-vast-intelligence-2
+    name: "Headband of vast intelligence +2"
+    type: wondrous
+    slot: headband
+    price: 400000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once. After 24 hours it also grants skill ranks (not tracked)."
+    effects:
+      - { kind: ability-bonus, ability: int, value: 2, bonusType: enhancement }
+  - id: belt-of-giant-strength-4
+    name: "Belt of giant strength +4"
+    type: wondrous
+    slot: belt
+    price: 1600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: str, value: 4, bonusType: enhancement }
+  - id: belt-of-incredible-dexterity-4
+    name: "Belt of incredible dexterity +4"
+    type: wondrous
+    slot: belt
+    price: 1600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: dex, value: 4, bonusType: enhancement }
+  - id: belt-of-mighty-constitution-4
+    name: "Belt of mighty constitution +4"
+    type: wondrous
+    slot: belt
+    price: 1600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: con, value: 4, bonusType: enhancement }
+  - id: headband-of-alluring-charisma-4
+    name: "Headband of alluring charisma +4"
+    type: wondrous
+    slot: headband
+    price: 1600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: cha, value: 4, bonusType: enhancement }
+  - id: headband-of-inspired-wisdom-4
+    name: "Headband of inspired wisdom +4"
+    type: wondrous
+    slot: headband
+    price: 1600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: wis, value: 4, bonusType: enhancement }
+  - id: headband-of-vast-intelligence-4
+    name: "Headband of vast intelligence +4"
+    type: wondrous
+    slot: headband
+    price: 1600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once. After 24 hours it also grants skill ranks (not tracked)."
+    effects:
+      - { kind: ability-bonus, ability: int, value: 4, bonusType: enhancement }
+  - id: belt-of-giant-strength-6
+    name: "Belt of giant strength +6"
+    type: wondrous
+    slot: belt
+    price: 3600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: str, value: 6, bonusType: enhancement }
+  - id: belt-of-incredible-dexterity-6
+    name: "Belt of incredible dexterity +6"
+    type: wondrous
+    slot: belt
+    price: 3600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: dex, value: 6, bonusType: enhancement }
+  - id: belt-of-mighty-constitution-6
+    name: "Belt of mighty constitution +6"
+    type: wondrous
+    slot: belt
+    price: 3600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: con, value: 6, bonusType: enhancement }
+  - id: headband-of-alluring-charisma-6
+    name: "Headband of alluring charisma +6"
+    type: wondrous
+    slot: headband
+    price: 3600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: cha, value: 6, bonusType: enhancement }
+  - id: headband-of-inspired-wisdom-6
+    name: "Headband of inspired wisdom +6"
+    type: wondrous
+    slot: headband
+    price: 3600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: wis, value: 6, bonusType: enhancement }
+  - id: headband-of-vast-intelligence-6
+    name: "Headband of vast intelligence +6"
+    type: wondrous
+    slot: headband
+    price: 3600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once. After 24 hours it also grants skill ranks (not tracked)."
+    effects:
+      - { kind: ability-bonus, ability: int, value: 6, bonusType: enhancement }
+  - id: belt-of-physical-might-2
+    name: "Belt of physical might +2"
+    type: wondrous
+    slot: belt
+    price: 1000000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once. Choose two of Strength, Dexterity and Constitution."
+    abilityChoice: { count: 2, from: [str, dex, con], value: 2 }
+    effects: []
+  - id: belt-of-physical-perfection-2
+    name: "Belt of physical perfection +2"
+    type: wondrous
+    slot: belt
+    price: 1600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: str, value: 2, bonusType: enhancement }
+      - { kind: ability-bonus, ability: dex, value: 2, bonusType: enhancement }
+      - { kind: ability-bonus, ability: con, value: 2, bonusType: enhancement }
+  - id: headband-of-mental-prowess-2
+    name: "Headband of mental prowess +2"
+    type: wondrous
+    slot: headband
+    price: 1000000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once. Choose two of Intelligence, Wisdom and Charisma."
+    abilityChoice: { count: 2, from: [int, wis, cha], value: 2 }
+    effects: []
+  - id: headband-of-mental-superiority-2
+    name: "Headband of mental superiority +2"
+    type: wondrous
+    slot: headband
+    price: 1600000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once. After 24 hours it also grants skill ranks (not tracked)."
+    effects:
+      - { kind: ability-bonus, ability: int, value: 2, bonusType: enhancement }
+      - { kind: ability-bonus, ability: wis, value: 2, bonusType: enhancement }
+      - { kind: ability-bonus, ability: cha, value: 2, bonusType: enhancement }
+  - id: belt-of-physical-might-4
+    name: "Belt of physical might +4"
+    type: wondrous
+    slot: belt
+    price: 4000000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once. Choose two of Strength, Dexterity and Constitution."
+    abilityChoice: { count: 2, from: [str, dex, con], value: 4 }
+    effects: []
+  - id: belt-of-physical-perfection-4
+    name: "Belt of physical perfection +4"
+    type: wondrous
+    slot: belt
+    price: 6400000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: str, value: 4, bonusType: enhancement }
+      - { kind: ability-bonus, ability: dex, value: 4, bonusType: enhancement }
+      - { kind: ability-bonus, ability: con, value: 4, bonusType: enhancement }
+  - id: headband-of-mental-prowess-4
+    name: "Headband of mental prowess +4"
+    type: wondrous
+    slot: headband
+    price: 4000000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once. Choose two of Intelligence, Wisdom and Charisma."
+    abilityChoice: { count: 2, from: [int, wis, cha], value: 4 }
+    effects: []
+  - id: headband-of-mental-superiority-4
+    name: "Headband of mental superiority +4"
+    type: wondrous
+    slot: headband
+    price: 6400000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once. After 24 hours it also grants skill ranks (not tracked)."
+    effects:
+      - { kind: ability-bonus, ability: int, value: 4, bonusType: enhancement }
+      - { kind: ability-bonus, ability: wis, value: 4, bonusType: enhancement }
+      - { kind: ability-bonus, ability: cha, value: 4, bonusType: enhancement }
+  - id: belt-of-physical-might-6
+    name: "Belt of physical might +6"
+    type: wondrous
+    slot: belt
+    price: 9000000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once. Choose two of Strength, Dexterity and Constitution."
+    abilityChoice: { count: 2, from: [str, dex, con], value: 6 }
+    effects: []
+  - id: belt-of-physical-perfection-6
+    name: "Belt of physical perfection +6"
+    type: wondrous
+    slot: belt
+    price: 14400000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once."
+    effects:
+      - { kind: ability-bonus, ability: str, value: 6, bonusType: enhancement }
+      - { kind: ability-bonus, ability: dex, value: 6, bonusType: enhancement }
+      - { kind: ability-bonus, ability: con, value: 6, bonusType: enhancement }
+  - id: headband-of-mental-prowess-6
+    name: "Headband of mental prowess +6"
+    type: wondrous
+    slot: headband
+    price: 9000000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once. Choose two of Intelligence, Wisdom and Charisma."
+    abilityChoice: { count: 2, from: [int, wis, cha], value: 6 }
+    effects: []
+  - id: headband-of-mental-superiority-6
+    name: "Headband of mental superiority +6"
+    type: wondrous
+    slot: headband
+    price: 14400000
+    weight: 1
+    note: "The ability bonus is temporary for the first 24 hours; the sheet applies it at once. After 24 hours it also grants skill ranks (not tracked)."
+    effects:
+      - { kind: ability-bonus, ability: int, value: 6, bonusType: enhancement }
+      - { kind: ability-bonus, ability: wis, value: 6, bonusType: enhancement }
+      - { kind: ability-bonus, ability: cha, value: 6, bonusType: enhancement }
+  - id: boots-of-elvenkind
+    name: "Boots of elvenkind"
+    type: wondrous
+    slot: feet
+    price: 250000
+    weight: 1
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 5, bonusType: competence }
+  - id: boots-of-striding-and-springing
+    name: "Boots of striding and springing"
+    type: wondrous
+    slot: feet
+    price: 550000
+    weight: 1
+    effects:
+      - { kind: stat-modifier, stat: speed, value: 10, bonusType: enhancement }
+      - { kind: skill-modifier, skill: acrobatics, value: 5, bonusType: competence, vs: "to jump" }
+  - id: cloak-of-elvenkind
+    name: "Cloak of elvenkind"
+    type: wondrous
+    slot: shoulders
+    price: 250000
+    weight: 1
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: 5, bonusType: competence, vs: "with the hood up" }
+  - id: circlet-of-persuasion
+    name: "Circlet of persuasion"
+    type: wondrous
+    slot: head
+    price: 450000
+    weight: 0
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 3, bonusType: competence }
+      - { kind: skill-modifier, skill: diplomacy, value: 3, bonusType: competence }
+      - { kind: skill-modifier, skill: disguise, value: 3, bonusType: competence }
+      - { kind: skill-modifier, skill: handle-animal, value: 3, bonusType: competence }
+      - { kind: skill-modifier, skill: intimidate, value: 3, bonusType: competence }
+      - { kind: skill-modifier, skill: perform, value: 3, bonusType: competence }
+      - { kind: skill-modifier, skill: use-magic-device, value: 3, bonusType: competence }
+  - id: eyes-of-the-eagle
+    name: "Eyes of the eagle"
+    type: wondrous
+    slot: eyes
+    price: 250000
+    weight: 0
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 5, bonusType: competence }
+  - id: gloves-of-swimming-and-climbing
+    name: "Gloves of swimming and climbing"
+    type: wondrous
+    slot: hands
+    price: 625000
+    weight: 0
+    effects:
+      - { kind: skill-modifier, skill: swim, value: 5, bonusType: competence }
+      - { kind: skill-modifier, skill: climb, value: 5, bonusType: competence }
+  - id: lens-of-detection
+    name: "Lens of detection"
+    type: wondrous
+    slot: eyes
+    price: 350000
+    weight: 1
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 5, bonusType: competence }
+      - { kind: skill-modifier, skill: survival, value: 5, bonusType: competence, vs: "to track" }
