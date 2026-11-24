@@ -21,6 +21,7 @@ import ChoiceEditor from './ChoiceEditor.vue';
 import ProfileContext from './ProfileContext.vue';
 import SkillsEditor from './SkillsEditor.vue';
 import LevelUp from './LevelUp.vue';
+import EquipmentManager from './EquipmentManager.vue';
 
 const { catalog } = defineProps<{ catalog: Catalog }>();
 const storage = createCharacterStorage({
@@ -81,8 +82,10 @@ const levelUpBlock = computed(() => {
   }
 });
 const levelUpHref = computed(() => characterHref({ mode: 'level-up' }, activeId.value));
+const equipmentHref = computed(() => characterHref({ mode: 'equipment' }, activeId.value));
 const destinationTitle = computed(() => destination.value.mode === 'dashboard' ? 'Dashboard'
   : destination.value.mode === 'level-up' ? 'Choose a character to level up'
+    : destination.value.mode === 'equipment' ? 'Choose a character for equipment'
     : 'section' in destination.value ? `Choose a character for ${sectionLabels[destination.value.section]}` : 'Dashboard');
 const saveLabel = computed(() => ({
   saved: 'Saved on this browser', saving: 'Saving…', unsaved: 'Changes unsaved', conflict: 'Save conflict',
@@ -213,7 +216,7 @@ async function showLocation({ journey, focus = true, reload = false }: {
     phase.value = 'character';
     if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
     if (journey === 'finish') session.choices.creationStep = null;
-    title(route.view.mode === 'level-up' ? 'Level up' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    title(route.view.mode === 'level-up' ? 'Level up' : route.view.mode === 'equipment' ? 'Equipment' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
     await nextTick();
     if (navigation !== routeSequence) return;
     if (route.field) await focusCorrection(route.field, navigation);
@@ -472,6 +475,10 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
       :dashboard-href="dashboardHref" :edit-href="editHref" @reload="showLocation({ reload: true })" @applied="levelApplied" />
   </main>
 
+  <main v-else-if="active && view.mode === 'equipment'" class="editor editor-sheet">
+    <EquipmentManager :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :dashboard-href="dashboardHref" />
+  </main>
+
   <main v-else-if="active" class="editor" :class="section ? 'editor-sheet' : 'app-shell'">
     <nav v-if="section" class="sheet-bar" aria-label="Character editor">
       <div class="app-shell sheet-bar-inner">
@@ -654,6 +661,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
         <a v-if="resumeHref && !committed" :href="resumeHref" class="button button-primary resume-action" data-journey="checkpoint">Resume creation</a>
         <a v-else-if="!levelUpBlock" :href="levelUpHref" class="button button-primary resume-action">Level up</a>
         <p v-else-if="current.totalLevel >= levelCap" class="section-note">Level 20 cap reached</p>
+        <a :href="equipmentHref" class="button button-secondary resume-action">Equipment</a>
         <div v-if="pendingSkills" class="rank-actions">
           <p v-if="active.skillMessage" class="error" role="alert">{{ active.skillMessage }}</p>
           <a :href="sectionHref('edit', 'skills', activeId)">Review pending skill ranks</a>

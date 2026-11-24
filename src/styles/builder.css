@@ -541,3 +541,38 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
   .allocation-table :is(th, td):nth-child(2) { display: none; }
   .allocation-table .skill-class-note { display: block; }
 }
+
+.weapon-lines h3 { margin: .9rem 0 0; font-size: .9375rem; }
+.weapon-list { margin-block-start: .3rem; color: var(--ink); }
+.weapon-notes { color: var(--muted); margin-inline-start: .35rem; font-size: .8125rem; }
+
+.equipment-page { display: grid; gap: 1rem; min-width: 0; }
+.equipment-page .equipment-block { border: 1px solid var(--line); border-radius: .875rem; background: var(--paper); min-width: 0; }
+.equipment-head { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; }
+.equipment-head .button[aria-pressed="true"] { background: var(--green); color: white; border-color: var(--green); }
+.equipment-tabs .button[aria-pressed="true"] { background: var(--green); color: white; border-color: var(--green); }
+.equipment-wealth { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: .5rem 0; }
+.equipment-wealth dt { color: var(--muted); font-size: .8125rem; }
+.equipment-wealth dd { margin: .1rem 0 0; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.equipment-form { margin-block-start: .75rem; display: grid; gap: .35rem; }
+.equipment-form input, .equipment-quantity, .equipment-page select, .equipment-page input[type="search"] {
+  min-height: 2.75rem; padding: .4rem .6rem; border: 1px solid var(--field-line); border-radius: .4rem; font: inherit; background: var(--paper); color: var(--ink); max-width: 100%; box-sizing: border-box;
+}
+.equipment-quantity { width: 5rem; }
+.equipment-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.equipment-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .75rem; }
+.equipment-list { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: 0; }
+.equipment-list > li { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; justify-content: space-between; padding-block: .65rem; border-top: 1px solid var(--line); min-width: 0; }
+.equipment-list > li:first-child { border-top: 0; }
+.equipment-name { display: flex; flex-direction: column; gap: .15rem; min-width: 0; flex: 1 1 14rem; overflow-wrap: anywhere; }
+.log-list > li { flex-wrap: wrap; }
+.log-list .equipment-name { flex-direction: row; flex-wrap: wrap; gap: .35rem; align-items: baseline; }
+.log-list .undone .equipment-name { color: var(--muted); text-decoration: line-through; }
+.log-list .undone .equipment-tag { text-decoration: none; display: inline-block; }
+.log-amount { font-variant-numeric: tabular-nums; font-weight: 650; }
+.equipment-tag { display: inline-block; align-self: flex-start; font-size: .75rem; padding: .05rem .4rem; border-radius: .3rem; background: var(--mark); color: var(--ink); }
+.equipment-load { margin-block-start: .75rem; }
+.equipment-status { margin: 0; }
+@media (max-width: 640px) {
+  .inventory-row > .equipment-actions { flex: 1 1 100%; }
+}

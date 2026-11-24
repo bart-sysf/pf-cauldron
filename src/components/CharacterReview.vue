@@ -53,9 +53,10 @@ function editLink(section: CharacterStep) {
     </header>
     <div class="review-body">
       <section v-if="!only" class="review-section" aria-labelledby="statistics-heading">
-        <h2 id="statistics-heading">Unequipped statistics</h2>
+        <h2 id="statistics-heading">Statistics</h2>
         <CharacterStats :stats="result.stats" :iterative-attacks="result.progression.iterativeAttacks"
-          :conditionals="result.conditionals" :defenses="result.defenses" :states="result.states" @toggle-state="$emit('toggleState', $event)" />
+          :conditionals="result.conditionals" :defenses="result.defenses" :states="result.states"
+          :spell-failure="result.stats.spellFailure" :equipment="result.equipment" @toggle-state="$emit('toggleState', $event)" />
       </section>
       <CharacterFeatures v-if="!only" :features="result.features" />
       <section v-if="!only" class="review-section" aria-labelledby="information-review-heading">
