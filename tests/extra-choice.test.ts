@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
+import { levelGrants } from '../src/engine/level-grants';
 import { extendedCatalog, inventoryOf, owned } from './helpers';
 
 const domains = ['cleric-domain-healing', 'cleric-domain-good', 'cleric-domain-sun'];
@@ -74,3 +75,35 @@ describe('extra choices', () => {
     expect(slot.selected[0].effective).toBe(false);
   });
 });
+
+describe('extra choices across levels', () => {
+  const entry = (picks: Record<string, string[]> = {}) => ({
+    classId: 'cleric', hitDieResult: 4, favoredBenefit: 'hp' as const, skillRanks: {}, picks, replacements: [],
+  });
+  it('lets a feat taken at level 3 add a third domain to the level 1 grant', () => {
+    const choices = cleric({ 'cleric-domain:cleric:1': domains, 'level-one': ['toughness'] }, {
+      advancement: [entry(), entry({ 'level-feat:character:3': ['test-third-domain'] })],
+    });
+    const { result } = slotOf(choices, 'cleric-domain:cleric:1');
+    expect(result.mechanicalIssues.filter(({ field }) => field.startsWith('choice:cleric-domain'))).toEqual([]);
+    const without = cleric({ 'cleric-domain:cleric:1': domains, 'level-one': ['toughness'] }, { advancement: [entry(), entry()] });
+    expect(slotOf(without, 'cleric-domain:cleric:1').result.mechanicalIssues.map(({ message }) => message))
+      .toContain('Clear 1 to bring this choice within its allowance.');
+  });
+
+  it('adds one extra mercy pick for Extra Mercy, at the first mercy level only', () => {
+    const paladin = coreCatalogWith();
+    const grants = (extra: Map<string, { count: number; sources: string[] }>, level: number) =>
+      levelGrants(extendedCatalog, extendedCatalog.classes.find(({ id }) => id === 'paladin')!, level, level, extra)
+        .find(({ id }) => id.startsWith('paladin-mercy'));
+    expect(paladin).toBeDefined();
+    expect(grants(new Map(), 3)?.count).toBe(1);
+    expect(grants(new Map([['paladin-mercy', { count: 1, sources: ['Extra Mercy'] }]]), 3)?.count).toBe(2);
+    const mercy = extendedCatalog.feats.find(({ id }) => id === 'extra-mercy')!;
+    expect(mercy.effects).toEqual([{ kind: 'extra-choice', grant: 'paladin-mercy', count: 1 }]);
+  });
+});
+
+function coreCatalogWith() {
+  return extendedCatalog.choiceGrants.find(({ id }) => id === 'paladin-mercy');
+}

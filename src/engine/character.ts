@@ -242,7 +242,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
       slot.featCategory ? slot.selected.filter(({ effective }) => effective).map(({ id }) => ({ id, grantId: slot.id })) : [],
     ));
     const starting: StartingState = { abilities: scores, effects, skillRanks: validRanks, featSlots };
-    const grants = startingLevelGrants(catalog, choices, starting);
+    const grants = startingLevelGrants(catalog, choices, starting, pass ? outside : []);
     const progression = characterProgression(catalog, choices, starting, grants);
     if (pass < 2 && !sameAllowance(extraAllowance(outside), extraAllowance(progression.owned))) {
       outside = progression.owned;

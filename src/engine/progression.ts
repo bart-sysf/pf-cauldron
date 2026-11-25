@@ -244,9 +244,12 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
   }
 }
 
-export function startingLevelGrants(catalog: Catalog, choices: CharacterChoices, starting: StartingState) {
+/** `outside` carries effects from later levels, which can add choices to the starting grants. */
+export function startingLevelGrants(catalog: Catalog, choices: CharacterChoices, starting: StartingState,
+  outside: readonly OwnedEffect[] = []) {
   const entry = startingClass(catalog, choices);
-  const context = startingRuleContext(catalog, choices, starting.abilities, starting.featSlots.map(({ id }) => id));
+  const seed = startingRuleContext(catalog, choices, starting.abilities, starting.featSlots.map(({ id }) => id));
+  const context = outside.length ? { ...seed, owned: [...(seed.owned ?? []), ...outside] } : seed;
   return entry ? evaluateNewGrants(catalog, choices, entry, 1, 1, context, startingLevelPicks(choices, true), new Set(), starting.abilities, !choices.advancement.length)
     : { ...evaluateGrants(catalog, choices, [], startingLevelPicks(choices, true), context), extraApplied: [] as string[] };
 }

@@ -14,6 +14,11 @@ colors:
   field-line: "#849b8e"
   error: "#8b3528"
   error-ground: "#fbefe8"
+  on-spruce: "#d2e6d9"
+  on-spruce-muted: "#7b9c8c"
+  on-spruce-ok: "#7bd3a5"
+  on-spruce-error: "#ffd2c6"
+  on-spruce-error-dot: "#ff9d84"
 typography:
   display:
     fontFamily: "Bitter Variable, Georgia, serif"
@@ -31,6 +36,21 @@ typography:
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.55
+  label:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.4
+  stat:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.3
+  character-name:
+    fontFamily: "Bitter Variable, Georgia, serif"
+    fontSize: "1.35rem"
+    fontWeight: 700
+    lineHeight: 1.2
   compact:
     fontFamily: "system-ui, sans-serif"
     fontSize: "0.75rem"
@@ -40,6 +60,7 @@ rounded:
   control: "0.375rem"
   button: "0.4rem"
   sheet: "0.875rem"
+  pill: "999px"
 spacing:
   group: "1rem"
   column: "1.5rem"

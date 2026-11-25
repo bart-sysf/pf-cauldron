@@ -388,7 +388,8 @@ entries:
     prerequisites:
       - { kind: "class-feature", id: "lay-on-hands" }
       - { kind: "class-feature", id: "mercy" }
-    effects: []
+    effects:
+      - { kind: extra-choice, grant: paladin-mercy, count: 1 }
   - id: extra-performance
     name: "Extra Performance"
     category: general
