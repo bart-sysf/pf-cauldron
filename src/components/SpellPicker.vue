@@ -1,0 +1,234 @@
+<script setup lang="ts">
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { computed, ref, watch } from 'vue';
+import type { Catalog, Spell } from '../catalog/types';
+import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
+import {
+  effectiveLevel, heldDomains, metamagicFor, prepare, spellAvailability, type Availability, type PrepareOptions,
+} from '../engine/spell-preparation';
+import { icons } from '../icons';
+import SpellInspector from './SpellInspector.vue';
+import type { SpellsApi } from './useSpells';
+
+const props = defineProps<{ catalog: Catalog; api: SpellsApi }>();
+const emit = defineEmits<{ prepared: [] }>();
+
+const ctx = computed(() => props.api.ctx.value!);
+const target = computed(() => props.api.active.value);
+const search = ref('');
+const onlyDomain = ref(false);
+const onlyFavorites = ref(false);
+const school = ref('');
+const showUnavailable = ref(false);
+const inspected = ref('');
+const chosen = ref<string[]>([]);
+const heightenTo = ref(0);
+const problem = ref('');
+
+const hasDomains = computed(() => heldDomains(ctx.value).length > 0);
+const domainSpellIds = computed(() => new Set(heldDomains(ctx.value).flatMap((domain) => Object.values(props.catalog.spellGrants.domains[domain] ?? {}))));
+const classId = computed(() => ctx.value.characterClass.id);
+const slotLevelOf = (spell: Spell) => spell.levels[classId.value];
+const orisons = computed(() => ctx.value.characterClass.id === 'wizard' ? 'Cantrip' : 'Orison');
+const heading = computed(() => {
+  const slot = target.value;
+  if (!slot) return 'Spells';
+  const label = slot.level === 0 ? `${orisons.value} slot` : `Level ${slot.level}${slot.slot === 'regular' ? '' : ` ${slot.slot}`} slot`;
+  return label;
+});
+const schools = computed(() => [...new Set(props.catalog.spells.filter((spell) => spell.levels[classId.value] !== undefined).map(({ school }) => school))].sort());
+const owned = computed(() => props.catalog.feats.filter((feat) => feat.metamagic !== undefined && ctx.value.feats.has(feat.id)));
+
+interface Row { spell: Spell; availability: Availability; level: number; viaMetamagic: boolean }
+const rows = computed<Row[]>(() => {
+  const slot = target.value;
+  if (!slot) return [];
+  const query = search.value.trim();
+  const pool = props.catalog.spells.filter((spell) => spell.levels[classId.value] !== undefined || domainSpellIds.value.has(spell.id))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const matches = new Set(fuzzyFilter(pool, query, ({ name }) => name).map(({ item }) => item.id));
+  const result: Row[] = [];
+  for (const spell of pool) {
+    const level = slotLevelOf(spell);
+    const domainLevel = Object.entries(props.catalog.spellGrants.domains).filter(([domain]) => heldDomains(ctx.value).includes(domain))
+      .flatMap(([, grants]) => Object.entries(grants)).find(([, id]) => id === spell.id)?.[0];
+    const forSlot = slot.slot === 'domain' ? (domainLevel === undefined ? undefined : Number(domainLevel)) : spell.levels[classId.value];
+    if (!matches.has(spell.id)) continue;
+    if (onlyDomain.value && !domainSpellIds.value.has(spell.id)) continue;
+    if (onlyFavorites.value && !props.api.favorites.value.includes(spell.id)) continue;
+    if (school.value && spell.school !== school.value) continue;
+    const baseLevel = forSlot ?? (slot.slot === 'regular' && onlyDomain.value && domainLevel !== undefined ? Number(domainLevel) : level);
+    if (baseLevel === undefined) continue;
+    const viaMetamagic = baseLevel < slot.level && !query && metamagicFor(baseLevel, slot.level, ctx.value) !== undefined;
+    if (!query && baseLevel !== slot.level && !viaMetamagic) continue;
+    result.push({ spell, availability: spellAvailability(spell, ctx.value, slot), level: baseLevel, viaMetamagic });
+  }
+  return result;
+});
+const unavailableCount = computed(() => rows.value.filter(({ availability }) => !availability.ok).length);
+const shown = computed(() => rows.value.filter(({ availability }) => showUnavailable.value || availability.ok));
+const groups = computed(() => {
+  const favorites = new Set(props.api.favorites.value);
+  const query = search.value.trim();
+  const list = [
+    { id: 'favorites', label: 'Favorites', rows: shown.value.filter(({ spell }) => favorites.has(spell.id)) },
+    { id: 'level', label: query ? 'Matching spells' : target.value?.level === 0 ? orisons.value + 's' : `Level ${target.value?.level}`,
+      rows: shown.value.filter(({ spell, viaMetamagic }) => !favorites.has(spell.id) && !viaMetamagic) },
+    { id: 'metamagic', label: 'With metamagic', rows: shown.value.filter(({ spell, viaMetamagic }) => !favorites.has(spell.id) && viaMetamagic) },
+  ];
+  return list.filter((group) => group.rows.length);
+});
+const parts = (spell: Spell) => highlightParts(spell.name, fuzzyFilter([spell], search.value, ({ name }) => name)[0]?.match.indices ?? []);
+
+const spell = computed(() => props.api.spell(inspected.value));
+const spellLevel = computed(() => {
+  const found = spell.value;
+  if (!found || !target.value) return 0;
+  return rows.value.find((row) => row.spell.id === found.id)?.level ?? slotLevelOf(found) ?? 0;
+});
+const options = computed<PrepareOptions>(() => ({
+  metamagic: chosen.value.length ? chosen.value : undefined,
+  heightenTo: chosen.value.includes('heighten-spell') ? heightenTo.value || undefined : undefined,
+}));
+const effective = computed(() => effectiveLevel(spellLevel.value, options.value, ctx.value));
+const attempt = computed(() => spell.value && target.value
+  ? prepare(props.api.prepared.value, spell.value.id, target.value, options.value, ctx.value) : undefined);
+const inSlot = computed(() => {
+  const slot = target.value;
+  return slot?.index !== undefined && props.api.prepared.value[slot.index]?.spellId === inspected.value;
+});
+const text = computed(() => props.api.texts.value?.get(inspected.value));
+const doubled = computed(() => {
+  const duration = text.value?.duration;
+  const number = duration && /^(\d+)(.*)$/.exec(duration);
+  return number ? `${Number(number[1]) * 2}${number[2]}` : 'duration doubled';
+});
+const resultLine = computed(() => {
+  if (!effective.value.ok) return effective.value.message;
+  const notes = chosen.value.flatMap((id) => id === 'extend-spell' ? [`lasts ${doubled.value}`]
+    : id === 'silent-spell' ? ['no verbal component'] : id === 'still-spell' ? ['no somatic component'] : []);
+  return [`Uses a level ${effective.value.level} slot`, ...notes].join(' · ');
+});
+const actionLabel = computed(() => {
+  const slot = target.value;
+  if (!slot) return '';
+  return slot.slot === 'domain' ? 'Prepare in domain slot' : slot.slot === 'school' ? `Prepare in a level ${slot.level} school slot` : `Prepare in a level ${slot.level} slot`;
+});
+const unavailableReason = computed(() => {
+  const found = spell.value;
+  const slot = target.value;
+  if (!found || !slot) return '';
+  const availability = spellAvailability(found, ctx.value, slot);
+  return availability.ok ? '' : availability.reason;
+});
+
+function inspect(id: string) {
+  inspected.value = id;
+  problem.value = '';
+  const found = props.api.spell(id);
+  const slot = target.value;
+  chosen.value = [];
+  if (found && slot) {
+    const base = rows.value.find((row) => row.spell.id === id)?.level ?? slotLevelOf(found) ?? slot.level;
+    const fit = metamagicFor(base, slot.level, ctx.value);
+    chosen.value = fit?.metamagic ?? [];
+    heightenTo.value = fit?.heightenTo ?? slot.level;
+  }
+}
+function toggleMeta(id: string, on: boolean) {
+  chosen.value = on ? [...chosen.value, id] : chosen.value.filter((entry) => entry !== id);
+  if (id === 'heighten-spell' && on) heightenTo.value = target.value?.level ?? 1;
+}
+function doPrepare(id = inspected.value, plain = false) {
+  const slot = target.value;
+  if (!slot) return;
+  problem.value = props.api.prepareSpell(id, slot, plain ? {} : options.value) ?? '';
+  if (!problem.value) emit('prepared');
+}
+watch(target, (slot) => {
+  search.value = '';
+  const held = slot?.index !== undefined ? props.api.prepared.value[slot.index]?.spellId : undefined;
+  if (held) inspect(held);
+  else {
+    inspected.value = '';
+    chosen.value = [];
+    problem.value = '';
+  }
+}, { immediate: true });
+</script>
+
+<template>
+  <section class="spell-picker" aria-labelledby="picker-heading">
+    <h2 id="picker-heading">{{ heading }}</h2>
+    <div class="field">
+      <label for="spell-search">Search spells</label>
+      <input id="spell-search" v-model="search" type="search" autocomplete="off" />
+    </div>
+    <div class="picker-filters">
+      <label v-if="hasDomains" class="check-row"><input v-model="onlyDomain" type="checkbox" /> Domain spells</label>
+      <label class="check-row"><input v-model="onlyFavorites" type="checkbox" /> Favorites</label>
+      <label class="visually-hidden" for="spell-school">School</label>
+      <select id="spell-school" v-model="school">
+        <option value="">All schools</option>
+        <option v-for="name in schools" :key="name" :value="name">{{ name.charAt(0).toUpperCase() + name.slice(1) }}</option>
+      </select>
+    </div>
+    <label class="switch-row"><input v-model="showUnavailable" type="checkbox" role="switch" />
+      <span><strong>Show unavailable ({{ unavailableCount }})</strong></span></label>
+    <p v-if="!groups.length" class="section-note" role="status">No matching spells.</p>
+    <section v-for="group in groups" :key="group.id" :aria-labelledby="`picker-group-${group.id}`">
+      <h3 :id="`picker-group-${group.id}`" class="group-heading">{{ group.label }}</h3>
+      <ul class="spell-list">
+        <li v-for="row in group.rows" :key="row.spell.id" class="spell-row" :class="{ 'is-unavailable': !row.availability.ok, 'is-inspected': inspected === row.spell.id }">
+          <button type="button" class="star" :aria-pressed="api.favorites.value.includes(row.spell.id)" :aria-label="`Favorite ${row.spell.name}`"
+            @click="api.toggleFavorite(row.spell.id)">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.8l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L10 14.2 5 17l1.2-5.6L2 7.6l5.6-.6z" /></svg>
+          </button>
+          <button type="button" class="spell-pick" :aria-current="inspected === row.spell.id ? 'true' : undefined"
+            @click="inspect(row.spell.id)" @dblclick="row.availability.ok && doPrepare(row.spell.id, true)">
+            <span class="spell-pick-name"><template v-for="(part, index) in parts(row.spell)" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template>
+              <span v-if="search.trim() || row.viaMetamagic" class="spell-level-tag">L{{ row.level }}</span></span>
+            <span v-if="!row.availability.ok" class="spell-reason"><span aria-hidden="true">⊘</span> {{ row.availability.reason }}</span>
+            <span v-else-if="row.availability.note" class="spell-note">{{ row.availability.note }}</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <div v-if="spell" class="spell-detail">
+      <SpellInspector :spell="spell" :text="text" :catalog="catalog" :failed="api.textsFailed.value">
+        <div class="spell-prepare">
+          <template v-if="owned.length && !unavailableReason">
+            <fieldset class="metamagic">
+              <legend>Metamagic</legend>
+              <label v-for="feat in owned" :key="feat.id" class="check-row">
+                <input type="checkbox" :checked="chosen.includes(feat.id)" @change="toggleMeta(feat.id, ($event.target as HTMLInputElement).checked)" />
+                {{ feat.name }} ({{ feat.metamagic === 'heighten' ? 'any level' : `+${feat.metamagic}` }})
+              </label>
+              <div v-if="chosen.includes('heighten-spell')" class="field">
+                <label for="heighten-level">Heighten to level</label>
+                <select id="heighten-level" v-model.number="heightenTo">
+                  <option v-for="level in 9" :key="level" :value="level">{{ level }}</option>
+                </select>
+              </div>
+            </fieldset>
+          </template>
+          <p v-if="target && !unavailableReason" class="spell-result" role="status">{{ resultLine }}</p>
+          <p v-if="problem" class="error" role="alert">{{ problem }}</p>
+          <p v-if="!target" class="section-note">Choose a slot on the board to prepare this spell.</p>
+          <p v-else-if="inSlot" class="spell-in-slot"><FontAwesomeIcon :icon="icons.check" class="button-icon" />Prepared in this slot</p>
+          <template v-else-if="attempt?.ok">
+            <button type="button" class="button button-primary" @click="doPrepare()">{{ actionLabel }}</button>
+          </template>
+          <template v-else-if="attempt">
+            <button v-if="attempt.message.startsWith('No free')" type="button" class="button button-secondary" disabled>{{ attempt.message }}</button>
+            <template v-else>
+              <button type="button" class="button button-secondary" disabled>Can't prepare</button>
+              <p class="spell-box">{{ attempt.message }}</p>
+            </template>
+          </template>
+        </div>
+      </SpellInspector>
+    </div>
+  </section>
+</template>

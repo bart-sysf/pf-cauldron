@@ -60,10 +60,10 @@ export function useInventory(props: InventoryProps) {
     return true;
   }
   /** Commits and flashes the new log entry's label with an Undo bound to that transaction. */
-  function commitWithUndo(outcome: Outcome<object>) {
+  function commitWithUndo(outcome: Outcome<object>, message?: string) {
     const entry = outcome.ok ? outcome.inventory.log.at(-1) : undefined;
     if (!commit(outcome) || !entry) return false;
-    flash(entry.label, { label: 'Undo', run: () => undoTransaction(entry.id) });
+    flash(message ?? entry.label, { label: 'Undo', run: () => undoTransaction(entry.id) });
     return true;
   }
   function undoTransaction(id: string) {

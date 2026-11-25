@@ -230,6 +230,8 @@ const feat = z.strictObject({
   prerequisites: z.array(prerequisite),
   effects: z.array(characterEffect),
   parameter: z.strictObject({ kind: z.enum(['skill', 'weapon', 'school']), baseId: id, target: id }).optional(),
+  /** Metamagic feats: spell levels added to the slot, or 'heighten' for a chosen level. */
+  metamagic: z.union([z.number().int().min(1).max(4), z.literal('heighten')]).optional(),
 });
 const featureValue = z.strictObject({
   label: z.string().trim().min(1),
@@ -328,6 +330,8 @@ const gear = z.strictObject({
   type: z.literal('gear'),
   section: z.enum(['adventuring', 'substance', 'tool', 'clothing']),
   container: z.strictObject({ volume: z.string().trim().min(1).optional(), pounds: z.number().min(1).max(10_000).optional() }).optional(),
+  /** Where this gear is worn. Clothing and items worn in one obvious place carry it. */
+  wear: z.enum(['belt', 'body', 'chest', 'eyes', 'feet', 'hands', 'head', 'headband', 'neck', 'ring', 'shoulders', 'wrists', 'other']).optional(),
 });
 const wondrous = z.strictObject({
   ...itemBase,

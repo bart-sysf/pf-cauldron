@@ -112,3 +112,25 @@ describe('Core class tables', () => {
     }
   });
 });
+
+describe('leveling with open actions', () => {
+  it('applies a level while a feat slot is unspent and ends unfinished creation', () => {
+    const choices = start();
+    delete choices.picks['fighter-bonus'];
+    choices.creationStep = 'feats';
+    const current = evaluateCharacter(coreCatalog, choices);
+    expect(current.mechanicalIssues.length).toBeGreaterThanOrEqual(1);
+    const result = evaluateAdvancement(coreCatalog, choices, current, entry({ favoredBenefit: 'hp', skillRanks: { climb: 1, ride: 1 }, picks: { 'fighter-bonus:fighter:2': ['dodge'] } }));
+    expect(result.issues).toEqual([]);
+    expect(result.commit?.advancement).toHaveLength(1);
+    expect(result.commit?.creationStep).toBeNull();
+  });
+  it('only a missing Constitution blocks a level', () => {
+    const choices = start();
+    choices.baseScores.con = null;
+    const current = evaluateCharacter(coreCatalog, choices);
+    const result = evaluateAdvancement(coreCatalog, choices, current, entry());
+    expect(result.issues).toContainEqual({ field: 'character', message: 'Set Constitution before leveling up.' });
+    expect(result.commit).toBeUndefined();
+  });
+});

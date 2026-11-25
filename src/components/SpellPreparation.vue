@@ -1,0 +1,165 @@
+<script setup lang="ts">
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { computed, nextTick, ref } from 'vue';
+import type { Catalog } from '../catalog/types';
+import type { PreparedSpell } from '../engine/character';
+import {
+  canBackup, domainName, findSpell, heldDomains, isOpposition, metamagicTag, preparationSlots, spontaneousKind, spontaneousSpell,
+  type SlotKind,
+} from '../engine/spell-preparation';
+import { icons } from '../icons';
+import SavedPreparationsMenu from './SavedPreparationsMenu.vue';
+import type { SpellsApi } from './useSpells';
+
+const props = defineProps<{ catalog: Catalog; api: SpellsApi; channelHref: string; compact: boolean }>();
+const ctx = computed(() => props.api.ctx.value!);
+const prepared = computed(() => props.api.prepared.value);
+const domains = computed(() => heldDomains(ctx.value));
+const orisons = computed(() => ctx.value.characterClass.id === 'wizard' ? 'Cantrips' : 'Orisons');
+
+interface Row { key: string; level: number; kind: SlotKind; index?: number; entry?: PreparedSpell; double?: boolean }
+const levels = computed(() => {
+  const slots = preparationSlots(ctx.value);
+  const numbers = [...new Set([...slots.map(({ level }) => level), ...prepared.value.map(({ slotLevel }) => slotLevel)])].sort((a, b) => a - b);
+  return numbers.map((level) => {
+    const capacity = slots.find((row) => row.level === level);
+    const rows: Row[] = [];
+    const entries = prepared.value.map((entry, index) => ({ entry, index })).filter(({ entry }) => entry.slotLevel === level);
+    for (const kind of ['domain', 'school'] as const) {
+      const mine = entries.filter(({ entry }) => entry.slot === kind);
+      for (const { entry, index } of mine) rows.push({ key: `${level}:${kind}:${index}`, level, kind, index, entry });
+      for (let open = mine.length; open < (capacity?.[kind] ?? 0); open++) rows.push({ key: `${level}:${kind}:e${open}`, level, kind });
+    }
+    const regular = entries.filter(({ entry }) => entry.slot === 'regular');
+    const skipped = new Set<number>();
+    for (const { entry, index } of regular) {
+      if (skipped.has(index)) continue;
+      const spell = findSpell(props.catalog, entry.spellId);
+      const pair = spell && isOpposition(spell, ctx.value)
+        ? regular.find((other) => other.index !== index && !skipped.has(other.index) && other.entry.spellId === entry.spellId) : undefined;
+      if (pair) skipped.add(pair.index);
+      rows.push({ key: `${level}:regular:${index}`, level, kind: 'regular', index, entry, double: Boolean(pair) });
+    }
+    for (let open = regular.length; open < (capacity?.regular ?? 0); open++) rows.push({ key: `${level}:regular:e${open}`, level, kind: 'regular' });
+    const used = regular.length;
+    const domainFilled = rows.some((row) => row.kind === 'domain' && row.entry);
+    const schoolFilled = rows.some((row) => row.kind === 'school' && row.entry);
+    return {
+      level, rows, capacity, used, total: capacity?.regular ?? 0, domainFilled, schoolFilled,
+      hasDomain: Boolean(capacity?.domain), hasSchool: Boolean(capacity?.school),
+      marked: regular.filter(({ entry }) => entry.backup).length,
+    };
+  });
+});
+const flat = computed(() => levels.value.flatMap(({ rows }) => rows));
+const rovingKey = ref('');
+const rovingIndex = computed(() => Math.max(0, flat.value.findIndex(({ key }) => key === rovingKey.value)));
+const slotName = (row: Row) => row.entry ? props.api.spellName(row.entry.spellId) : `an empty level ${row.level} slot`;
+
+function isActive(row: Row) {
+  const active = props.api.active.value;
+  if (!active || active.level !== row.level || active.slot !== row.kind) return false;
+  if (row.index !== undefined) return active.index === row.index;
+  return active.index === undefined && flat.value.find((other) => other.level === row.level && other.kind === row.kind && other.index === undefined)?.key === row.key;
+}
+function activate(row: Row, event?: Event) {
+  rovingKey.value = row.key;
+  props.api.activate({ level: row.level, slot: row.kind, index: row.index });
+  const trigger = event?.currentTarget;
+  lastTrigger = trigger instanceof HTMLElement ? trigger : undefined;
+}
+let lastTrigger: HTMLElement | undefined;
+defineExpose({ restoreFocus: () => { if (lastTrigger?.isConnected) lastTrigger.focus(); } });
+function focusRow(index: number) {
+  const row = flat.value[index];
+  if (!row) return;
+  rovingKey.value = row.key;
+  void nextTick(() => document.getElementById(`slot-${row.key}`)?.focus());
+}
+function onKey(event: KeyboardEvent, row: Row, index: number) {
+  if (event.target !== event.currentTarget) return;
+  if (event.key === 'ArrowDown') { event.preventDefault(); focusRow(Math.min(flat.value.length - 1, index + 1)); }
+  else if (event.key === 'ArrowUp') { event.preventDefault(); focusRow(Math.max(0, index - 1)); }
+  else if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(row, event); }
+  else if ((event.key === 'Delete' || event.key === 'Backspace') && row.index !== undefined) { event.preventDefault(); props.api.removeAt(row.index); focusRow(Math.min(index, flat.value.length - 2)); }
+  else if (event.key.toLowerCase() === 'b' && row.entry && row.index !== undefined && canBackup(row.entry, ctx.value)) { event.preventDefault(); props.api.backupAt(row.index); }
+}
+/** Switches the domain and shows the new domain spell in the side column; on a phone the sheet stays closed. */
+function switchDomain(row: Row) {
+  props.api.domainAt(row.level);
+  if (!props.compact) props.api.activate({ level: row.level, slot: 'domain', index: row.index });
+}
+const baseLevel = (entry: PreparedSpell) => {
+  const spell = findSpell(props.catalog, entry.spellId);
+  if (!spell) return entry.slotLevel;
+  return spell.levels[ctx.value.characterClass.id]
+    ?? Number(Object.entries(props.catalog.spellGrants.domains[entry.domain ?? ''] ?? {}).find(([, id]) => id === entry.spellId)?.[0] ?? entry.slotLevel);
+};
+const emptyLabel = (row: Row) => {
+  const word = orisons.value.toLowerCase().slice(0, -1);
+  return row.level === 0 ? `Choose ${/^[aeiou]/.test(word) ? 'an' : 'a'} ${word}` : `Choose a level ${row.level} spell`;
+};
+const kind = computed(() => spontaneousKind(ctx.value));
+const lowerWord = computed(() => kind.value === 'positive' ? 'cure' : kind.value === 'negative' ? 'inflict' : 'summon');
+const backupNote = (level: number) => spontaneousSpell(level, ctx.value);
+const status = computed(() => props.api.basedOnName.value
+  ? `Based on “${props.api.basedOnName.value}”${props.api.changed.value ? ' · changed' : ''}` : '');
+</script>
+
+<template>
+  <section class="spell-board" aria-labelledby="board-heading">
+    <h2 id="board-heading" class="visually-hidden">Prepared spells</h2>
+    <div class="board-toolbar">
+      <SavedPreparationsMenu v-if="!compact" :api="api" />
+      <button v-if="!compact" type="button" class="button button-secondary" :disabled="!api.fillable.value" @click="api.fillSlots">Fill empty slots</button>
+      <button type="button" class="button button-secondary" @click="api.clearSlots">Clear all</button>
+      <span v-if="status" class="board-status" role="status">{{ status }}</span>
+    </div>
+    <p v-if="kind === 'unchosen'" class="section-note">
+      <a :href="channelHref">Choose positive or negative energy</a> to see spontaneous spells.
+    </p>
+    <ul class="board" aria-label="Spell slots">
+      <template v-for="group in levels" :key="group.level">
+        <li class="board-level" role="presentation">
+          <h3 :id="`spells:${ctx.characterClass.id}:${group.level}`" tabindex="-1">{{ group.level === 0 ? orisons : `Level ${group.level}` }}</h3>
+          <span class="choice-count-pill" :class="{ 'is-full': group.used >= group.total && (!group.hasDomain || group.domainFilled) && (!group.hasSchool || group.schoolFilled) }">
+            {{ group.used }} of {{ group.total }}<template v-if="group.hasDomain"> · domain <template v-if="group.domainFilled">✓</template><template v-else>open</template></template><template v-if="group.hasSchool"> · school <template v-if="group.schoolFilled">✓</template><template v-else>open</template></template>
+          </span>
+          <span v-if="group.capacity?.dc !== null && group.capacity" class="board-dc">Save DC {{ group.capacity.dc }}</span>
+        </li>
+        <li v-for="row in group.rows" :id="`slot-${row.key}`" :key="row.key" class="slot-row" :class="{ 'is-empty': !row.entry, 'is-active': isActive(row) }"
+          :tabindex="flat[rovingIndex]?.key === row.key ? 0 : -1" :aria-current="isActive(row) ? 'true' : undefined"
+          :aria-label="row.entry ? `${slotName(row)}, level ${row.level} ${row.kind} slot` : `${emptyLabel(row)}, ${row.kind} slot`"
+          @focus="rovingKey = row.key" @keydown="onKey($event, row, flat.indexOf(row))" @click="activate(row, $event)">
+          <span class="slot-kind" aria-hidden="true">{{ row.kind === 'domain' ? 'DOM' : row.kind === 'school' ? 'SCH' : '' }}</span>
+          <span v-if="row.kind === 'domain' && domains.length > 1 && row.entry" class="seg domain-toggle" role="group"
+            :aria-label="`Domain for level ${row.level}: ${domains.map((domain) => domainName(catalog, domain)).join(' or ')}`" @click.stop>
+            <button v-for="domain in domains" :key="domain" type="button" :aria-pressed="row.entry.domain === domain"
+              @click="row.entry.domain !== domain && switchDomain(row)">{{ domainName(catalog, domain) }}</button>
+          </span>
+          <span class="slot-body">
+            <template v-if="row.entry">
+              <strong class="slot-name">{{ api.spellName(row.entry.spellId) }}</strong>
+              <span v-for="id in row.entry.metamagic ?? []" :key="id" class="mm">{{ metamagicTag(id) }}</span>
+              <span v-if="row.double" class="mm">Opposition · 2 slots</span>
+              <span v-if="baseLevel(row.entry) !== row.entry.slotLevel" class="slot-note">Level {{ baseLevel(row.entry) }} spell in a level {{ row.entry.slotLevel }} slot</span>
+            </template>
+            <span v-else class="slot-empty">{{ emptyLabel(row) }}</span>
+          </span>
+          <span v-if="row.entry && row.index !== undefined" class="row-tools" @click.stop>
+            <button v-if="canBackup(row.entry, ctx)" type="button" class="backup-toggle" :aria-pressed="Boolean(row.entry.backup)"
+              @click="api.backupAt(row.index!)"><FontAwesomeIcon v-if="row.entry.backup" :icon="icons.check" class="button-icon" />Backup</button>
+            <button type="button" class="button-icon-only" :aria-label="`Remove ${api.spellName(row.entry.spellId)}`" @click="api.removeAt(row.index!)">
+              <FontAwesomeIcon :icon="icons.xmark" /></button>
+          </span>
+        </li>
+        <li v-if="kind !== 'none' && kind !== 'unchosen' && group.level >= 1 && backupNote(group.level)" class="board-note" role="presentation">
+          <template v-if="group.level === 1">Backups and any other level 1 spell can become <b>{{ backupNote(1)!.name }}</b></template>
+          <template v-else>Backups can become <b>{{ backupNote(group.level)!.name }}</b> or a lower {{ lowerWord }}</template>
+          · {{ group.marked }} marked
+        </li>
+      </template>
+    </ul>
+    <p v-if="!levels.length" class="section-note">No spell slots yet.</p>
+  </section>
+</template>

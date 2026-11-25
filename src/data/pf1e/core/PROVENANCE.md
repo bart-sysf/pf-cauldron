@@ -94,3 +94,10 @@ Saddlebags hold 20 lb per side, 40 lb in all, and cost 4 gp and weigh 8 lb
 
 Catalog extension fixtures use synthetic sources to exercise references and
 advancement grants.
+
+Spell texts (`texts/spells.yaml`): the casting time, components, range, target,
+area, effect, duration, saving throw, spell resistance and description of all 623
+Core spells come from the Core Rulebook spell pages on the legacy PRD at
+legacy.aonprd.com (https://legacy.aonprd.com/coreRulebook/spellIndex.html),
+collected 2026-11-25. Open Game Content under the OGL 1.0a. The file loads on the
+Spells tab only and is not part of the eager catalog.

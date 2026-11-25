@@ -1,5 +1,5 @@
-import type { Catalog, Item, Slot, Weapon } from '../catalog/types';
-import type { Inventory, InventoryEntry, InventoryTransaction } from './character';
+import type { Catalog, Item, Slot, Spell, Weapon } from '../catalog/types';
+import type { CharacterChoices, Inventory, InventoryEntry, InventoryTransaction } from './character';
 import { formatCoins } from './coins';
 import {
   customKey, customName, customPrice, entryWeight, isCustomizable, normalizeCustom, unitPrice, unitWeight, validateCustomization,
@@ -276,6 +276,83 @@ export function setLocation(inventory: Inventory, key: string, location: 'carrie
   return { ok: true, inventory: { ...inventory, entries } };
 }
 
+/** Where an equippable entry can go. `slot` is a magic item's slot; `wear` is a body slot for mundane gear. */
+export type EquipLocation =
+  | { kind: 'grip'; grip: Grip }
+  | { kind: 'slot'; slot: Slot }
+  | { kind: 'wear'; slot: WornSlot }
+  | { kind: 'armor' }
+  | { kind: 'shield' }
+  | { kind: 'container' };
+
+function handsTaken(inventory: Inventory, catalog: Catalog, exceptKey: string) {
+  const taken = { main: false, off: false };
+  for (const entry of inventory.entries) {
+    if (entry.key === exceptKey) continue;
+    const used = handsUsed(entry, find(catalog, entry.itemId));
+    taken.main ||= used.main;
+    taken.off ||= used.off;
+  }
+  return taken;
+}
+
+/** The one place a single click puts an item, or undefined when the player has to choose. */
+export function suggestedLocation(entry: InventoryEntry, item: Item, inventory: Inventory, catalog: Catalog): EquipLocation | undefined {
+  if (item.type === 'weapon') {
+    const grips = allowedGrips(item);
+    if (grips.length === 1 && grips[0] === 'two-handed') return { kind: 'grip', grip: 'two-handed' };
+    const taken = handsTaken(inventory, catalog, entry.key);
+    if (!taken.main || !grips.includes('off')) return { kind: 'grip', grip: 'main' };
+    if (!taken.off) return { kind: 'grip', grip: 'off' };
+    return { kind: 'grip', grip: 'main' };
+  }
+  if (item.type === 'wondrous') return { kind: 'slot', slot: item.slot };
+  if (item.type === 'armor') return { kind: 'armor' };
+  if (item.type === 'shield') return { kind: 'shield' };
+  if (isContainer(item)) return { kind: 'container' };
+  if (isWearable(item) && item.type === 'gear' && item.wear) return { kind: 'wear', slot: item.wear };
+  return undefined;
+}
+
+/** Entries equipped in a body slot: magic items in that slot and mundane gear worn there, oldest first. */
+export function slotOccupants(inventory: Inventory, catalog: Catalog, slot: WornSlot): InventoryEntry[] {
+  return inventory.entries.filter((entry) => {
+    if (entry.location !== 'equipped') return false;
+    const item = find(catalog, entry.itemId);
+    return item?.type === 'wondrous' ? item.slot === slot : entry.worn === slot;
+  });
+}
+
+/** Display name of what equipping at a location would move back to Carried, or undefined when nothing moves. */
+export function swapTarget(location: EquipLocation, inventory: Inventory, catalog: Catalog, exceptKey = ''): string | undefined {
+  const equipped = inventory.entries.filter((entry) => entry.location === 'equipped' && entry.key !== exceptKey);
+  const named = (entries: InventoryEntry[]) => entries.length ? entries.map((entry) => customName(catalog, entry)).join(' and ') : undefined;
+  if (location.kind === 'slot') {
+    const same = equipped.filter((entry) => { const other = find(catalog, entry.itemId); return other?.type === 'wondrous' && other.slot === location.slot; });
+    const capacity = location.slot === 'ring' ? 2 : 1;
+    return same.length >= capacity ? named(same.slice(0, same.length - capacity + 1)) : undefined;
+  }
+  if (location.kind === 'armor') return named(equipped.filter((entry) => find(catalog, entry.itemId)?.type === 'armor'));
+  if (location.kind === 'shield') return named(equipped.filter((entry) => find(catalog, entry.itemId)?.type === 'shield'));
+  if (location.kind === 'grip') {
+    const wanted = location.grip === 'two-handed' ? { main: true, off: true } : { main: location.grip === 'main', off: location.grip === 'off' };
+    return named(equipped.filter((entry) => {
+      const used = handsUsed(entry, find(catalog, entry.itemId));
+      return (wanted.main && used.main) || (wanted.off && used.off);
+    }));
+  }
+  return undefined;
+}
+
+/** Equips or wears an entry at a location through `equip` and `wear`. */
+export function equipAt(inventory: Inventory, catalog: Catalog, key: string, location: EquipLocation): Outcome<{ moved: string[] }> {
+  if (location.kind === 'wear') {
+    const outcome = wear(inventory, catalog, key, location.slot);
+    return outcome.ok ? { ...outcome, moved: [] } : outcome;
+  }
+  return equip(inventory, catalog, key, location.kind === 'grip' ? location.grip : undefined);
+}
+
 export const unequip = (inventory: Inventory, key: string) => setLocation(inventory, key, 'carried');
 
 const poundsText = (pounds: number) => String(Math.round(pounds * 100) / 100);
@@ -325,6 +402,50 @@ export function setSellPercent(inventory: Inventory, percent: number): Outcome {
   return { ok: true, inventory: { ...inventory, sellPercent: percent } };
 }
 
+
+export type ScribeSource = NonNullable<InventoryTransaction['source']>;
+/** Cost in cp of writing a spell of this level into a spellbook: 5 gp for a cantrip, otherwise 10 gp × level². */
+export const scribeCost = (spellLevel: number) => spellLevel === 0 ? 500 : spellLevel * spellLevel * 1000;
+const scribeLabels: Record<ScribeSource, string> = { scroll: 'from a scroll', spellbook: 'from another spellbook', other: 'by research' };
+
+/** Writes a wizard spell into the spellbook. The book is derived from the log, so no entry changes. */
+export function scribe(inventory: Inventory, catalog: Catalog, spellId: string, source: ScribeSource, options: { free?: boolean }, ids: Ids): Outcome {
+  const spell = catalog.spells.find(({ id }) => id === spellId);
+  const level = spell?.levels.wizard;
+  if (!spell || level === undefined) return refuse('That spell is not on the wizard list.');
+  const cost = options.free ? 0 : scribeCost(level);
+  if (cost > inventory.coins && !inventory.allowDebt) return refuse(`Costs ${formatCoins(cost)}; you have ${formatCoins(inventory.coins)}.`);
+  return {
+    ok: true,
+    inventory: log({ ...inventory, coins: inventory.coins - cost }, {
+      id: ids.id, at: ids.at, kind: 'scribe', label: `Scribed ${spell.name} ${scribeLabels[source]}`, cp: -cost, spellId, source,
+    }),
+  };
+}
+
+export const spellbookCapacity = 100;
+/** Granted (starting cantrips), learned and scribed wizard spells. */
+export function spellbookIds(choices: CharacterChoices, catalog: Catalog, casting: { granted: Spell[]; learned: Spell[] } | undefined): Set<string> {
+  const known = new Set(catalog.spells.map(({ id }) => id));
+  const ids = new Set<string>();
+  for (const spell of [...casting?.granted ?? [], ...casting?.learned ?? []]) ids.add(spell.id);
+  for (const transaction of choices.inventory?.log ?? []) {
+    if (transaction.kind === 'scribe' && !transaction.undone && transaction.spellId && known.has(transaction.spellId)) ids.add(transaction.spellId);
+  }
+  return ids;
+}
+/** One page per spell level, a cantrip takes one page. */
+export const spellPages = (catalog: Catalog, spellId: string) =>
+  Math.max(1, catalog.spells.find(({ id }) => id === spellId)?.levels.wizard ?? 1);
+export const spellbookPages = (catalog: Catalog, ids: Iterable<string>) => [...ids].reduce((sum, id) => sum + spellPages(catalog, id), 0);
+/** A refusal when the spell doesn't fit the pages that are left. */
+export function pageProblem(catalog: Catalog, ids: Iterable<string>, spellId: string): string | undefined {
+  const left = Math.max(0, spellbookCapacity - spellbookPages(catalog, ids));
+  const needs = spellPages(catalog, spellId);
+  if (needs <= left) return undefined;
+  const name = catalog.spells.find(({ id }) => id === spellId)?.name ?? 'That spell';
+  return `Your spellbook has room for ${left} more page${left === 1 ? '' : 's'}; ${name} needs ${needs}.`;
+}
 
 /** The log is stored oldest first. Reverses the newest transaction that is not already undone. */
 export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {

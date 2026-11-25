@@ -21,6 +21,7 @@ function snapshot(draft: CharacterChoices): CharacterChoices {
     favoredClassIds: [...draft.favoredClassIds],
     ...(draft.activeStates ? { activeStates: [...draft.activeStates] } : {}),
     ...(draft.inventory ? { inventory: JSON.parse(JSON.stringify(draft.inventory)) as typeof draft.inventory } : {}),
+    ...(draft.spells ? { spells: JSON.parse(JSON.stringify(draft.spells)) as typeof draft.spells } : {}),
     advancement: draft.advancement.map((entry) => ({
       ...entry, skillRanks: { ...entry.skillRanks },
       picks: Object.fromEntries(Object.entries(entry.picks).map(([id, picks]) => [id, [...picks]])),

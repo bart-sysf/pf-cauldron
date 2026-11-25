@@ -1,0 +1,40 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import type { Catalog, Spell } from '../catalog/types';
+import type { SpellText } from '../catalog/spell-texts';
+import { domainName } from '../engine/spell-preparation';
+
+const props = defineProps<{ spell: Spell; text?: SpellText; catalog: Catalog; failed?: boolean }>();
+const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
+
+const subline = computed(() => {
+  const school = capitalize(props.spell.school) + (props.spell.descriptors.length ? ` [${props.spell.descriptors.join(', ')}]` : '');
+  const classes = Object.entries(props.spell.levels).map(([id, level]) =>
+    `${props.catalog.classes.find((entry) => entry.id === id)?.name ?? capitalize(id)} ${level}`);
+  const domains = Object.entries(props.catalog.spellGrants.domains).flatMap(([domain, rows]) =>
+    Object.entries(rows).filter(([, id]) => id === props.spell.id).map(([level]) => `${domainName(props.catalog, domain)} domain ${level}`));
+  return [school, [...classes, ...domains].join(' · ')].filter(Boolean).join(' · ');
+});
+const fields = computed(() => (<[string, string | undefined][]>[
+  ['Casting time', props.text?.castingTime], ['Components', props.text?.components], ['Range', props.text?.range],
+  ['Target', props.text?.target], ['Area', props.text?.area], ['Effect', props.text?.effect], ['Duration', props.text?.duration],
+  ['Save', props.text?.save], ['SR', props.text?.spellResistance],
+]).filter((row): row is [string, string] => Boolean(row[1])));
+</script>
+
+<template>
+  <article class="spell-inspector" :aria-label="spell.name">
+    <h3>{{ spell.name }}</h3>
+    <p class="spell-subline">{{ subline }}</p>
+    <p v-if="failed" class="section-note">Spell details couldn't load. Reload the page to try again.</p>
+    <p v-else-if="!text" class="section-note" role="status">Loading spell details…</p>
+    <template v-else>
+      <dl class="stat spell-stats">
+        <div v-for="[label, value] in fields" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+      </dl>
+      <p v-for="(paragraph, index) in text.description" :key="index" class="spell-text">{{ paragraph }}</p>
+      <p class="section-note">Source: <a :href="text.source" target="_blank" rel="noopener">Core Rulebook</a></p>
+    </template>
+    <slot />
+  </article>
+</template>

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { loadCatalog } from '../src/catalog/load';
 import { coreCatalog } from '../src/catalog/core';
+import { parseSpellTexts } from '../src/catalog/spell-texts';
 const root = new URL('../src/data/pf1e/core/', import.meta.url);
 const yamlFiles = (directory: URL, prefix = '') => Object.fromEntries(
   readdirSync(directory).filter((path) => path.endsWith('.yaml'))
@@ -156,6 +157,21 @@ entries:
   - { id: second, name: Second, summary: Two, source: { kind: race, raceId: elf }, state: { id: dup, name: Dup }, effects: [] }
 `;
       expect(load(text)).toThrow(/entries.1.state.id.*duplicate state ID dup/);
+    });
+  });
+  it('has a spell text for every catalog spell and no others', () => {
+    const texts = parseSpellTexts('texts/spells.yaml', readFileSync(new URL('texts/spells.yaml', root), 'utf8'));
+    const ids = new Set(coreCatalog.spells.map(({ id }) => id));
+    expect(texts.size).toBe(623);
+    expect([...ids].filter((id) => !texts.has(id))).toEqual([]);
+    expect([...texts.keys()].filter((id) => !ids.has(id))).toEqual([]);
+    expect(texts.get('acid-arrow')?.description.length).toBeGreaterThan(0);
+  });
+  it('marks metamagic feats with their slot increase', () => {
+    const metamagic = Object.fromEntries(coreCatalog.feats.filter((feat) => feat.metamagic).map((feat) => [feat.id, feat.metamagic]));
+    expect(metamagic).toEqual({
+      'empower-spell': 2, 'enlarge-spell': 1, 'extend-spell': 1, 'heighten-spell': 'heighten', 'maximize-spell': 3,
+      'quicken-spell': 4, 'silent-spell': 1, 'still-spell': 1, 'widen-spell': 3,
     });
   });
 });

@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
 import {
   acquire, adjustGold, discard, equip, putIn, sameStack, sell, setAllowDebt, setLocation, setSellPercent, startInventory, takeOut,
-  undoLast, unequip, unitPrice, unitWeight, wear,
+  undoLast, unequip, unitPrice, unitWeight, wear, equipAt, slotOccupants, suggestedLocation, swapTarget, scribe, scribeCost, spellbookIds, spellbookPages, pageProblem,
   startingGold, rollStartingGold, wealthByLevel,
 } from '../src/engine/inventory';
-import type { Inventory } from '../src/engine/character';
+import type { CharacterChoices, Inventory } from '../src/engine/character';
 
 let counter = 0;
 const ids = () => ({ key: `k${++counter}`, id: `t${counter}`, at: `2026-01-01T00:00:${String(counter).padStart(2, '0')}Z` });
@@ -370,5 +370,94 @@ describe('wearing mundane gear', () => {
     const back = ok(undoLast(sold, coreCatalog)).inventory;
     expect(back.entries[0]).toMatchObject({ location: 'carried' });
     expect(back.entries[0].worn).toBeUndefined();
+  });
+});
+
+describe('scribing', () => {
+  const start = () => ok(startInventory(30000, 'Starting gold: 300 gp', ids())).inventory;
+  it('charges 10 gp × level², 5 gp for a cantrip, and nothing when free', () => {
+    expect([0, 1, 2, 3, 9].map(scribeCost)).toEqual([500, 1000, 4000, 9000, 81000]);
+    const written = ok(scribe(start(), coreCatalog, 'lightning-bolt', 'scroll', {}, ids())).inventory;
+    expect(written.coins).toBe(21000);
+    expect(written.entries).toEqual([]);
+    expect(written.log.at(-1)).toMatchObject({ kind: 'scribe', cp: -9000, spellId: 'lightning-bolt', source: 'scroll', label: 'Scribed Lightning Bolt from a scroll' });
+    expect(ok(scribe(start(), coreCatalog, 'haste', 'spellbook', { free: true }, ids())).inventory.coins).toBe(30000);
+    expect(ok(scribe(start(), coreCatalog, 'haste', 'other', {}, ids())).inventory.log.at(-1)?.label).toBe('Scribed Haste by research');
+  });
+  it('refuses without the gold unless debt is allowed, and for spells off the wizard list', () => {
+    const poor = ok(startInventory(1000, 'Starting gold: 10 gp', ids())).inventory;
+    expect(scribe(poor, coreCatalog, 'lightning-bolt', 'scroll', {}, ids())).toEqual({ ok: false, message: 'Costs 90 gp; you have 10 gp.' });
+    expect(scribe({ ...poor, allowDebt: true }, coreCatalog, 'lightning-bolt', 'scroll', {}, ids()).ok).toBe(true);
+    expect(scribe(poor, coreCatalog, 'cure-light-wounds', 'scroll', {}, ids()).ok).toBe(false);
+  });
+  it('undoes a scribe by returning the coins and removing the spell from the book', () => {
+    const written = ok(scribe(start(), coreCatalog, 'lightning-bolt', 'scroll', {}, ids())).inventory;
+    const choices = (inventory: Inventory) => ({ inventory }) as unknown as CharacterChoices;
+    const casting = { granted: [coreCatalog.spells.find(({ id }) => id === 'light')!], learned: [coreCatalog.spells.find(({ id }) => id === 'magic-missile')!] };
+    expect([...spellbookIds(choices(written), coreCatalog, casting)].sort()).toEqual(['light', 'lightning-bolt', 'magic-missile']);
+    const undone = ok(undoLast(written, coreCatalog)).inventory;
+    expect(undone.coins).toBe(30000);
+    expect(undone.log.at(-1)?.undone).toBe(true);
+    expect([...spellbookIds(choices(undone), coreCatalog, casting)].sort()).toEqual(['light', 'magic-missile']);
+  });
+  it('counts pages and refuses a spell that does not fit', () => {
+    expect(spellbookPages(coreCatalog, ['light', 'magic-missile', 'lightning-bolt'])).toBe(1 + 1 + 3);
+    const wizard = (level: number) => coreCatalog.spells.filter((spell) => spell.levels.wizard === level).map(({ id }) => id);
+    const book = [...wizard(4).slice(0, 24), ...wizard(0).slice(0, 2)];
+    expect(spellbookPages(coreCatalog, book)).toBe(98);
+    expect(pageProblem(coreCatalog, book, 'light')).toBeUndefined();
+    expect(pageProblem(coreCatalog, book, 'lightning-bolt')).toBe('Your spellbook has room for 2 more pages; Lightning Bolt needs 3.');
+  });
+});
+
+describe('suggested equip locations', () => {
+  const rich = () => ok(startInventory(10_000_000, 'Starting gold', ids())).inventory;
+  const entryFor = (inventory: Inventory, itemId: string) => inventory.entries.find((entry) => entry.itemId === itemId && entry.location === 'carried')!;
+  const itemOf = (id: string) => coreCatalog.items.find((item) => item.id === id)!;
+  const suggest = (inventory: Inventory, itemId: string) => suggestedLocation(entryFor(inventory, itemId), itemOf(itemId), inventory, coreCatalog);
+
+  it('suggests hands for weapons: main first, then off, two hands when it is the only grip', () => {
+    let inventory = buy(buy(buy(rich(), 'longsword'), 'dagger'), 'greatsword');
+    expect(suggest(inventory, 'longsword')).toEqual({ kind: 'grip', grip: 'main' });
+    expect(suggest(inventory, 'greatsword')).toEqual({ kind: 'grip', grip: 'two-handed' });
+    inventory = ok(equip(inventory, coreCatalog, entryFor(inventory, 'longsword').key, 'main')).inventory;
+    expect(suggest(inventory, 'dagger')).toEqual({ kind: 'grip', grip: 'off' });
+    expect(swapTarget({ kind: 'grip', grip: 'off' }, inventory, coreCatalog)).toBeUndefined();
+    expect(swapTarget({ kind: 'grip', grip: 'two-handed' }, inventory, coreCatalog)).toBe('Longsword');
+    const full = ok(equip(inventory, coreCatalog, entryFor(inventory, 'dagger').key, 'off')).inventory;
+    const another = buy(full, 'longsword');
+    expect(suggestedLocation(entryFor(another, 'longsword'), itemOf('longsword'), another, coreCatalog)).toEqual({ kind: 'grip', grip: 'main' });
+    expect(swapTarget({ kind: 'grip', grip: 'main' }, another, coreCatalog)).toBe('Longsword');
+  });
+  it('suggests a worn slot for gear and wondrous items, and nothing for gear without one', () => {
+    const inventory = buy(buy(buy(buy(rich(), 'wooden-holy-symbol'), 'cloak-of-elvenkind'), 'backpack'), 'hooded-lantern');
+    expect(suggest(inventory, 'wooden-holy-symbol')).toEqual({ kind: 'wear', slot: 'neck' });
+    expect(suggest(inventory, 'cloak-of-elvenkind')).toEqual({ kind: 'slot', slot: 'shoulders' });
+    expect(suggest(inventory, 'backpack')).toEqual({ kind: 'container' });
+    expect(suggest(inventory, 'hooded-lantern')).toBeUndefined();
+  });
+  it('swaps only exclusive slots: wondrous slots, rings at two, armor and shields', () => {
+    let inventory = buy(buy(buy(buy(rich(), 'cloak-of-elvenkind'), 'cloak-of-resistance-1'), 'scale-mail'), 'wooden-holy-symbol');
+    const cloak = { kind: 'slot', slot: 'shoulders' } as const;
+    expect(swapTarget(cloak, inventory, coreCatalog)).toBeUndefined();
+    inventory = ok(equipAt(inventory, coreCatalog, entryFor(inventory, 'cloak-of-elvenkind').key, cloak)).inventory;
+    expect(swapTarget(cloak, inventory, coreCatalog)).toBe('Cloak of elvenkind');
+    inventory = ok(equipAt(inventory, coreCatalog, entryFor(inventory, 'cloak-of-resistance-1').key, cloak)).inventory;
+    expect(entryFor(inventory, 'cloak-of-elvenkind')).toBeDefined();
+    inventory = ok(equipAt(inventory, coreCatalog, entryFor(inventory, 'wooden-holy-symbol').key, { kind: 'wear', slot: 'neck' })).inventory;
+    expect(slotOccupants(inventory, coreCatalog, 'neck').map(({ itemId }) => itemId)).toEqual(['wooden-holy-symbol']);
+    expect(swapTarget({ kind: 'wear', slot: 'neck' }, inventory, coreCatalog)).toBeUndefined();
+    expect(swapTarget({ kind: 'armor' }, inventory, coreCatalog)).toBeUndefined();
+    const armored = ok(equipAt(inventory, coreCatalog, entryFor(inventory, 'scale-mail').key, { kind: 'armor' })).inventory;
+    expect(swapTarget({ kind: 'armor' }, armored, coreCatalog)).toBe('Scale mail');
+  });
+  it('lets two rings share the slot before swapping the oldest', () => {
+    let inventory = buy(buy(buy(rich(), 'ring-of-protection-1'), 'ring-of-protection-2'), 'ring-of-protection-3');
+    const ring = { kind: 'slot', slot: 'ring' } as const;
+    for (const id of ['ring-of-protection-1', 'ring-of-protection-2']) {
+      expect(swapTarget(ring, inventory, coreCatalog)).toBeUndefined();
+      inventory = ok(equipAt(inventory, coreCatalog, entryFor(inventory, id).key, ring)).inventory;
+    }
+    expect(swapTarget(ring, inventory, coreCatalog)).toBe('Ring of protection +1');
   });
 });

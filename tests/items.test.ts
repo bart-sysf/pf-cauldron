@@ -45,4 +45,12 @@ describe('item loading', () => {
       '{ kind: ability-bonus, ability: str, value: 4, bonusType: morale, when: equipment-unarmored }');
     expect(() => loadCatalog(input)).toThrow(/ability bonuses cannot depend on equipment states/);
   });
+
+  it('says where worn gear goes', () => {
+    const gear = coreCatalog.items.filter((item) => item.type === 'gear');
+    for (const item of gear.filter((entry) => entry.section === 'clothing')) expect(item.wear, item.id).toBe('body');
+    expect(Object.fromEntries(gear.filter((item) => item.wear && item.section !== 'clothing').map((item) => [item.id, item.wear]))).toEqual({
+      'wooden-holy-symbol': 'neck', 'silver-holy-symbol': 'neck', 'signal-whistle': 'neck', 'signet-ring': 'ring', 'locked-gauntlet': 'hands',
+    });
+  });
 });

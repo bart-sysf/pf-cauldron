@@ -4,6 +4,7 @@ import { extraAllowance, sameAllowance } from './effects';
 import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from './ability-generation';
 import { characterProgression, favoredClasses, oldLevelPicks, startingLevelGrants, startingRuleContext, type StartingState } from './progression';
 import { classEligibility } from './prerequisites';
+import { spellIssues } from './spell-preparation';
 import type { SourcedEffect } from './features';
 import type { Customization } from './customization';
 
@@ -52,7 +53,7 @@ export interface InventoryTransaction {
   id: string;
   /** ISO timestamp. */
   at: string;
-  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade';
+  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade' | 'scribe';
   label: string;
   /** Signed change to the balance in copper pieces. */
   cp: number;
@@ -63,6 +64,10 @@ export interface InventoryTransaction {
   entry?: InventoryEntry;
   /** Sell and discard of a container: keys of the contents it released, for undo. */
   released?: string[];
+  /** Scribe only: the spell written into the spellbook. */
+  spellId?: string;
+  /** Scribe only: where the spell was copied from. */
+  source?: 'scroll' | 'spellbook' | 'other';
   undone?: boolean;
 }
 export interface Inventory {
@@ -102,7 +107,34 @@ export interface CharacterChoices {
   activeStates?: string[];
   /** Gold and gear. Optional so records saved before the equipment page load unchanged. */
   inventory?: Inventory;
+  /** Spell preparation and favorites. Optional so older records load unchanged. */
+  spells?: {
+    /** Spell ids, in the order they were starred. */
+    favorites: string[];
+    /** Keyed by class id. Prepared casters only. */
+    classes: Record<string, {
+      prepared: PreparedSpell[];
+      saved: SavedPreparation[];
+      /** Id of the saved set the current preparation was loaded from or saved as. */
+      basedOn?: string;
+    }>;
+  };
 }
+export interface PreparedSpell {
+  /** Slot level occupied after metamagic. 0 = orison/cantrip. */
+  slotLevel: number;
+  spellId: string;
+  slot: 'regular' | 'domain' | 'school';
+  /** Domain slots: the domain id (e.g. 'sun') the spell comes from. */
+  domain?: string;
+  /** Metamagic feat ids, in the order chosen. */
+  metamagic?: string[];
+  /** Heighten Spell: the effective spell level. */
+  heightenTo?: number;
+  /** Regular slots of clerics and druids only. */
+  backup?: boolean;
+}
+export interface SavedPreparation { id: string; name: string; prepared: PreparedSpell[] }
 
 export function createCharacter(): CharacterChoices {
   return {
@@ -255,7 +287,8 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     break;
   }
   const { evaluated, spentRanks, inactiveSkills, grants, progression } = result!;
-  const mechanicalIssues = [...issues, ...evaluated.issues, ...grants.issues, ...progression.state.issues];
+  const mechanicalIssues = [...issues, ...evaluated.issues, ...grants.issues, ...progression.state.issues,
+    ...spellIssues(catalog, choices, progression)];
   const groups = new Map(evaluated.choiceGroups.map((group) => [group.id, group]));
   for (const group of grants.groups) {
     const existing = groups.get(group.id);

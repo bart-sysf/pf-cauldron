@@ -10,11 +10,14 @@ const props = defineProps<{
   /** Section editors: the location text after the back link. */
   editorLabel?: string;
   backHref?: string;
+  /** The character has a spellcasting class that can cast. */
+  casts?: boolean;
 }>();
 
 const tabs = computed(() => ([
-  { mode: 'dashboard', label: 'Dashboard' }, { mode: 'shop', label: 'Shop' }, { mode: 'inventory', label: 'Inventory' },
-] as const).map(({ mode, label }) => ({
+  { mode: 'dashboard', label: 'Dashboard' }, ...(props.casts ? [{ mode: 'spells', label: 'Spells' }] : []),
+  { mode: 'shop', label: 'Shop' }, { mode: 'inventory', label: 'Inventory' },
+] as { mode: 'dashboard' | 'spells' | 'shop' | 'inventory'; label: string }[]).map(({ mode, label }) => ({
   label, href: characterHref({ mode }, props.characterId), current: props.view.mode === mode,
 })));
 </script>
