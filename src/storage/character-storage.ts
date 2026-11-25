@@ -106,7 +106,8 @@ function isAdvancement(value: unknown): boolean {
     ),
   );
 }
-const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade'];
+const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe'];
+const scribeSources = ['scroll', 'spellbook', 'other'];
 const materialIds = ['adamantine', 'darkwood', 'dragonhide', 'cold-iron', 'mithral', 'alchemical-silver'];
 const enhancementValue = (value: unknown) => Number.isInteger(value) && (value as number) >= 1 && (value as number) <= 5;
 function isCustomization(value: Record<string, unknown>): boolean {
@@ -149,14 +150,34 @@ function isInventory(value: unknown): boolean {
     && (entry.quantity === undefined || Number.isSafeInteger(entry.quantity))
     && (entry.entry === undefined || isInventoryEntry(entry.entry))
     && (entry.released === undefined || (Array.isArray(entry.released) && entry.released.every((key) => typeof key === 'string')))
-    && (entry.undone === undefined || typeof entry.undone === 'boolean'));
+    && (entry.undone === undefined || typeof entry.undone === 'boolean')
+    && (entry.spellId === undefined || (entry.kind === 'scribe' && typeof entry.spellId === 'string'))
+    && (entry.source === undefined || (entry.kind === 'scribe' && scribeSources.includes(entry.source as string))));
+}
+function isPreparedSpell(value: unknown): boolean {
+  return object(value) && Number.isInteger(value.slotLevel) && (value.slotLevel as number) >= 0 && (value.slotLevel as number) <= 9
+    && typeof value.spellId === 'string' && ['regular', 'domain', 'school'].includes(value.slot as string)
+    && (value.domain === undefined || typeof value.domain === 'string')
+    && (value.metamagic === undefined || stringList(value.metamagic))
+    && (value.heightenTo === undefined
+      || (Number.isInteger(value.heightenTo) && (value.heightenTo as number) >= 1 && (value.heightenTo as number) <= 9))
+    && (value.backup === undefined || typeof value.backup === 'boolean');
+}
+function isSpells(value: unknown): boolean {
+  return object(value) && stringList(value.favorites) && object(value.classes) && Object.values(value.classes).every((entry) =>
+    object(entry) && Array.isArray(entry.prepared) && entry.prepared.every(isPreparedSpell)
+    && Array.isArray(entry.saved) && entry.saved.every((set) => object(set) && typeof set.id === 'string'
+      && typeof set.name === 'string' && set.name.length >= 1 && set.name.length <= 40
+      && Array.isArray(set.prepared) && set.prepared.every(isPreparedSpell))
+    && (entry.basedOn === undefined || typeof entry.basedOn === 'string'));
 }
 function isChoices(value: unknown): value is CharacterChoices {
   return isV3Choices(value) && ['gender', 'region', 'bio'].every((key) => typeof value[key] === 'string')
     && handednessOptions.some((option) => option === value.handedness)
     && stringList(value.favoredClassIds) && isAdvancement(value.advancement)
     && (value.activeStates === undefined || stringList(value.activeStates))
-    && (value.inventory === undefined || isInventory(value.inventory));
+    && (value.inventory === undefined || isInventory(value.inventory))
+    && (value.spells === undefined || isSpells(value.spells));
 }
 // Stays in code: migration defaults for records saved before these fields existed.
 function addProfileAndHistory(choices: Record<string, unknown>): CharacterChoices {

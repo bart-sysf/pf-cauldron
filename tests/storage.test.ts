@@ -577,4 +577,58 @@ describe('versioned character roster', () => {
       expect(await readRaw(indexedDB)).toEqual(record);
     });
   });
+
+  describe('spells', () => {
+    const spells = () => ({
+      favorites: ['bless', 'shield-of-faith'],
+      classes: { cleric: {
+        prepared: [
+          { slotLevel: 1, spellId: 'cure-light-wounds', slot: 'domain', domain: 'healing' },
+          { slotLevel: 3, spellId: 'bless', slot: 'regular', metamagic: ['extend-spell'], heightenTo: 3, backup: true },
+        ],
+        saved: [{ id: 's1', name: 'Dungeon crawl', prepared: [{ slotLevel: 0, spellId: 'light', slot: 'regular' }] }],
+        basedOn: 's1',
+      } },
+    });
+    const withInventory = (log: object[]) => ({ coins: 0, entries: [], log: [{ id: 't', at: 'x', label: 'x', cp: 0, ...log[0] }] });
+
+    it('round-trips spells and a scribe transaction', async () => {
+      const { make } = setup();
+      const choices = { ...draft(), spells: spells(), inventory: withInventory([{ kind: 'scribe', spellId: 'haste', source: 'scroll', cp: -9000 }]) } as unknown as CharacterChoices;
+      expect(await make().create('caster', choices)).toMatchObject({ ok: true });
+      const loaded = await make().load('caster');
+      expect(loaded.status === 'restored' && loaded.record.choices).toMatchObject({ spells: spells() });
+    });
+
+    it('loads records without spells', async () => {
+      const { make } = setup();
+      await make().create('plain', draft());
+      const loaded = await make().load('plain');
+      expect(loaded.status === 'restored' && loaded.record.choices.spells).toBeUndefined();
+    });
+
+    const entry = (extra: object) => ({ slotLevel: 1, spellId: 'bless', slot: 'regular', ...extra });
+    const classWith = (prepared: object[], extra: object = {}) => ({ favorites: [], classes: { cleric: { prepared, saved: [], ...extra } } });
+    it.each([
+      ['a slot level of 10', { ...draft(), spells: classWith([entry({ slotLevel: 10 })]) }],
+      ['a negative slot level', { ...draft(), spells: classWith([entry({ slotLevel: -1 })]) }],
+      ['an unknown slot kind', { ...draft(), spells: classWith([entry({ slot: 'bonus' })]) }],
+      ['a heighten level of 0', { ...draft(), spells: classWith([entry({ heightenTo: 0 })]) }],
+      ['metamagic that is not a list', { ...draft(), spells: classWith([entry({ metamagic: 'extend-spell' })]) }],
+      ['a backup that is not a boolean', { ...draft(), spells: classWith([entry({ backup: 'yes' })]) }],
+      ['a 41-character saved name', { ...draft(), spells: classWith([], { saved: [{ id: 's', name: 'x'.repeat(41), prepared: [] }] }) }],
+      ['an empty saved name', { ...draft(), spells: classWith([], { saved: [{ id: 's', name: '', prepared: [] }] }) }],
+      ['a based-on that is not text', { ...draft(), spells: classWith([], { basedOn: 4 }) }],
+      ['favorites that are not a list', { ...draft(), spells: { favorites: 'bless', classes: {} } }],
+      ['a spell id on a buy transaction', { ...draft(), inventory: withInventory([{ kind: 'buy', spellId: 'haste' }]) }],
+      ['a source on a sell transaction', { ...draft(), inventory: withInventory([{ kind: 'sell', source: 'scroll' }]) }],
+      ['an unknown scribe source', { ...draft(), inventory: withInventory([{ kind: 'scribe', spellId: 'haste', source: 'theft' }]) }],
+    ])('keeps a record with %s for recovery', async (_name, choices) => {
+      const { make, indexedDB } = setup();
+      const record = { schemaVersion: 4, id: 'broken', ...versions, choices };
+      await seed(indexedDB, record);
+      expect((await make().load('broken')).status).toBe('recovery');
+      expect(await readRaw(indexedDB)).toEqual(record);
+    });
+  });
 });
