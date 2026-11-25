@@ -19,9 +19,7 @@ const mechanicalCount = computed(() => props.result.mechanicalIssues.length);
 </script>
 
 <template>
-  <p v-if="mechanicalCount === 0" class="action-status action-status-ready">
-    <FontAwesomeIcon :icon="icons.diceD20" class="button-icon" />Ready to play</p>
-  <p v-else class="action-status action-status-open">
+  <p v-if="mechanicalCount > 0" class="action-status action-status-open">
     <FontAwesomeIcon :icon="icons.warning" class="button-icon" />{{ mechanicalCount }} open {{ mechanicalCount === 1 ? 'action' : 'actions' }}<template v-if="conflicts"> · {{ conflicts }} {{ conflicts === 1 ? 'conflict' : 'conflicts' }}</template></p>
   <section v-for="group in groups" :key="group.section" class="action-group" :aria-label="group.label">
     <div class="action-group-heading">

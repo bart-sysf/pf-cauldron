@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import SearchableSelect from './SearchableSelect.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, toRaw } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, toRaw, watch } from 'vue';
 import type { Catalog } from '../catalog/types';
 import {
   applyChoice, characterSteps, createCharacter, evaluateCharacter, favoredAfterClassChange, rulesetVersion, withSecondFavored,
@@ -85,6 +85,17 @@ const levelUpBlock = computed(() => {
     return 'Resolve the remaining mechanical choices first.';
   }
 });
+// A complete character without advancement is finished: same effect as "Finish creation".
+watch(
+  () => phase.value === 'character' && view.value.mode === 'dashboard' && active.value && choices.value.creationStep !== null
+    && choices.value.advancement.length === 0 && current.value.mechanicalIssues.length === 0 ? active.value : undefined,
+  (session) => {
+    if (!session) return;
+    session.choices.creationStep = null;
+    void session.flush();
+  },
+  { immediate: true },
+);
 const levelUpHref = computed(() => characterHref({ mode: 'level-up' }, activeId.value));
 const actionList = computed(() => dashboardActions(current.value));
 const primaryAction = computed(() => choosePrimary({
@@ -430,7 +441,10 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
               <span v-if="entry.details">{{ entry.details }}</span>
               <span v-if="(nameCounts.get(entry.name) ?? 0) > 1" class="roster-id">ID {{ distinguishingId(entry) }}</span>
             </span>
-            <span class="roster-count">{{ entry.outstanding }} open {{ entry.outstanding === 1 ? 'action' : 'actions' }}</span>
+            <span v-if="entry.outstanding === 0" class="roster-count roster-count-ready">
+              <FontAwesomeIcon :icon="icons.diceD20" class="button-icon" />Ready to play</span>
+            <span v-else class="roster-count roster-count-open">
+              <FontAwesomeIcon :icon="icons.warning" class="button-icon" />{{ entry.outstanding }} open {{ entry.outstanding === 1 ? 'action' : 'actions' }}</span>
           </a>
         </li>
       </ul>

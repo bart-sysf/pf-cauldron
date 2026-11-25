@@ -46,6 +46,12 @@ describe('primary action', () => {
     expect(primaryAction({ ...base, creationStep: 'class', openActions: 2, firstAction: action }))
       .toEqual({ kind: 'resume', label: 'Continue creation', href: '/create/class/' });
   });
+  it('skips resume when no action is open and offers level up', () => {
+    expect(primaryAction({ ...base, creationStep: 'feats', openActions: 0 })).toMatchObject({ kind: 'level-up' });
+  });
+  it('still resumes with open actions', () => {
+    expect(primaryAction({ ...base, creationStep: 'feats', openActions: 2, firstAction: action })).toMatchObject({ kind: 'resume' });
+  });
   it('fixes the first open action after creation', () => {
     expect(primaryAction({ ...base, openActions: 3, firstAction: action }))
       .toEqual({ kind: 'fix', label: 'Fix 3 open actions', href: '/edit/x/?focus=class' });

@@ -522,7 +522,9 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .roster-character { display: grid; }
 .roster-character span, .roster-count { color: var(--muted); font-size: .875rem; }
 .roster-id, .roster-count { font-variant-numeric: tabular-nums; }
-.roster-count { white-space: nowrap; }
+.roster-count { white-space: nowrap; display: inline-flex; align-items: center; gap: .375rem; }
+.roster-count-ready { color: var(--green); }
+.roster-count-open { color: var(--error); }
 
 
 @media (min-width: 61.01rem) {
@@ -608,7 +610,6 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .stat-group:first-of-type .stat-subhead { margin-block-start: .5rem; }
 .feature-adjustments { margin: .15rem 0 0; font-size: .8125rem; color: var(--muted); }
 .action-status { display: flex; align-items: center; gap: .5rem; margin: 0; font-weight: 650; }
-.action-status-ready { color: var(--green); }
 .action-status-open { color: var(--error); }
 .action-group { display: grid; gap: .25rem; }
 .action-group-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
