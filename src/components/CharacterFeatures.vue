@@ -28,6 +28,7 @@ const meta = (feature: typeof props.features[number]) => [
       <div v-for="feature in group.features" :key="feature.id" class="feature-group">
         <p class="feature-name"><strong>{{ feature.name }}</strong><span v-if="feature.type" class="feature-tag"> ({{ feature.type }})</span></p>
         <p v-if="meta(feature)" class="feature-meta">{{ meta(feature) }}</p>
+        <p v-if="feature.adjustments.length" class="feature-adjustments">Includes {{ feature.adjustments.join(', ') }}</p>
         <p class="feature-summary">{{ feature.summary }}</p>
       </div>
     </div>

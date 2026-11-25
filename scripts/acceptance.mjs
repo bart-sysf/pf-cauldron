@@ -172,7 +172,7 @@ await withFirefox(async browser => {
   const go = (path, character) => browser.navigate(origin + route(path, character));
   const reload = () => browser.command('browsingContext.reload', { context: browser.context, wait: 'complete' });
   const saved = () => wait(
-    `document.querySelector('.save-status')?.dataset.status === 'saved'`,
+    `document.querySelector('.sheet-status')?.textContent.trim() === 'Saved'`,
     'Character did not report a saved state',
   );
   const assertNoOverflow = async () => assert(
@@ -374,16 +374,15 @@ await withFirefox(async browser => {
     }
     await set('ability:con', 12);
     await choose('Constitution', ENTER, true);
-    await activate(button('Save'));
     await saved();
     const savedAbilities = await record(first);
-    await activate(button('Save'));
+    await new Promise((done) => setTimeout(done, 600));
     await saved();
-    assert.equal((await record(first)).revision, savedAbilities.revision, 'Unchanged Save increased the revision');
+    assert.equal((await record(first)).revision, savedAbilities.revision, 'An unchanged character increased the revision');
     await activate(link('Return to character'));
     await at('/dashboard/', first);
     await assertColumns();
-    const resume = `(${link('Resume creation')}) ?? (${link('Resume')})`;
+    const resume = `(${link('Continue creation')}) ?? (${link('Continue')})`;
     assert.equal(await evaluate(`(${resume}).getAttribute('href')`), route('/create/abilities/', first));
     await activate(resume);
     await at('/create/abilities/', first);
@@ -675,7 +674,7 @@ await withFirefox(async browser => {
     assert.equal(advanced.revision, startLevel.revision + 1, 'Submitting one level produced more than one revision');
     assert.equal(advanced.record.choices.advancement.length, 1);
     assert.equal(advanced.record.choices.advancement[0].hitDieResult, 6);
-    assert.match(await text(query('.sheet-heading')), /Level 2.*Fighter 1.*Rogue 1/);
+    assert.match(await text(query('.character-header')), /Fighter 1 \/ Rogue 1/);
     assert.equal(await hpTotal(), startingHP + 8);
 
     await evaluate(`(${applyLevel}).click()`, stale.context);
@@ -684,7 +683,7 @@ await withFirefox(async browser => {
     await browser.command('browsingContext.close', { context: stale.context });
     await browser.command('browsingContext.activate', { context: browser.context });
     await reload();
-    await wait(`(${query('.sheet-heading')})?.textContent.includes('Rogue 1')`, 'Committed multiclass level was absent after reload');
+    await wait(`(${query('.character-header')})?.textContent.includes('Rogue 1')`, 'Committed multiclass level was absent after reload');
     assert.equal(await hpTotal(), startingHP + 8);
 
     await activate(link('Level up'));
@@ -698,8 +697,8 @@ await withFirefox(async browser => {
     await readyToLevel();
     await activate(applyLevel);
     await at('/dashboard/', first);
-    await wait(`(${query('.sheet-heading')})?.textContent.includes('Fighter 2')`, 'Repeat-class advancement was not rendered');
-    assert.match(await text(query('.sheet-heading')), /Level 3.*Fighter 2.*Rogue 1/);
+    await wait(`(${query('.character-header')})?.textContent.includes('Fighter 2')`, 'Repeat-class advancement was not rendered');
+    assert.match(await text(query('.character-header')), /Fighter 2 \/ Rogue 1/);
 
     await activate(link('Level up'));
     await at('/level-up/', first);
@@ -716,7 +715,7 @@ await withFirefox(async browser => {
     await readyToLevel();
     await activate(applyLevel);
     await at('/dashboard/', first);
-    await wait(`(${query('.sheet-heading')})?.textContent.includes('Wizard 1')`, 'Wizard multiclass level was not rendered');
+    await wait(`(${query('.character-header')})?.textContent.includes('Wizard 1')`, 'Wizard multiclass level was not rendered');
     const wizardLevel = (await record(first)).record.choices.advancement.at(-1);
     assert.equal(wizardLevel.classId, 'wizard');
     assert.deepEqual(wizardLevel.picks['wizard-familiar:wizard:1'], ['wizard-familiar-rat']);
@@ -742,7 +741,7 @@ await withFirefox(async browser => {
 
     await go('/edit/information/', second);
     await wait(`!!${id('character-name')}`, 'Deletion fixture did not load');
-    await activate(labeled('.delete-disclosure summary', 'More actions'));
+    await activate(labeled('.sheet-menu summary', 'More actions'));
     await activate(link('Delete this character'));
     await wait(`${id('delete-character')}.open`, 'Deletion confirmation did not open');
     await activate(button('Delete character'));

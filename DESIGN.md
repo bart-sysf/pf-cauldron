@@ -1,5 +1,5 @@
 ---
-name: FeatForge
+name: Cauldron
 description: A working character sheet for the level 1 builder
 colors:
   ink: "#1c2925"
@@ -66,7 +66,7 @@ components:
     rounded: "{rounded.sheet}"
 ---
 
-# Design System for FeatForge
+# Design System for Cauldron
 
 ## Overview
 
@@ -84,7 +84,9 @@ Bitter identifies the app and sheet headings. The system sans-serif carries cont
 
 The sheet groups identity, unequipped statistics, ability breakdowns, race and class features, skills, languages and feats in the main column. Heading links open the editors, including empty sections. Longer skill totals disclose on demand. The dashboard's adjacent action column keeps completion, save feedback, navigation and unresolved choices together. At 61rem and below this column follows the content. A jump link reaches it and a return link restores focus to the working control when available.
 
-Section editors open with one slim sticky sheet bar under the app header. It holds a back link with the character name, the location (with the step number while creating), the autosave status and a ⋯ menu with Delete. Saving is automatic: Retry or Reload appears only when saving fails or conflicts. The wizard shows its heading below the bar and puts Previous and Next at the end of the form. Standalone editing has no form-end navigation because the back link covers it. Level up uses the same bar: back link (cancels the draft), location with the level change, a Ready or choices-needed status and Apply level, repeated at the end of the form. Its right-hand column holds the live level preview and the inspector. Resume creation opens the saved checkpoint or the earliest unresolved step after Finish. Navigation focuses the heading or the correction control.
+Every character view sits under one green header and one white navigation bar. The header holds the Cauldron brand link, a divider, the character name with an identity line (race, class levels, alignment, deity), the save status and a ⋯ menu with Delete. Saving is automatic: Retry or Reload appears only when saving fails or conflicts. The bar shows the Dashboard, Shop and Inventory tabs with a 3px green underline on the current one, or in section editors a back link and the location (with the step number while creating). The wizard puts Previous and Next at the end of the form. Level up keeps its own sticky bar with the level change, a Ready or choices-needed status and Apply level, repeated at the end of the form. Its right-hand column holds the live level preview and the inspector. The primary action reads Continue creation while creation is unfinished, then Fix N open actions, then Level up. Navigation focuses the heading or the correction control.
+
+The shop and inventory use a main column and a 21rem side column that stack under 52rem.
 
 ## Elevation & Depth
 

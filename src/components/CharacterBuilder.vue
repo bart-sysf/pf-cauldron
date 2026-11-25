@@ -11,6 +11,7 @@ import {
   characterHref, characterRoute, choiceGroupsForSection, sectionForField, sectionHref, sectionLabels, type CharacterView,
 } from '../engine/character-sections';
 import type { ChoiceCommand } from '../engine/choices';
+import { dashboardActions, primaryAction as choosePrimary } from '../engine/dashboard-actions';
 import { levelCap } from '../engine/progression';
 import { toggleSkillRank } from '../engine/skill-allocation';
 import { icons } from '../icons';
@@ -18,12 +19,15 @@ import { createCharacterStorage } from '../storage/character-storage';
 import { createDraftSession, type DraftSession } from '../storage/draft-session';
 import AbilityEditor from './AbilityEditor.vue';
 import CharacterActions from './CharacterActions.vue';
+import CharacterHeader from './CharacterHeader.vue';
+import CharacterNav from './CharacterNav.vue';
 import CharacterReview from './CharacterReview.vue';
 import ChoiceEditor from './ChoiceEditor.vue';
 import ProfileContext from './ProfileContext.vue';
 import SkillsEditor from './SkillsEditor.vue';
 import LevelUp from './LevelUp.vue';
-import EquipmentManager from './EquipmentManager.vue';
+import ShopPage from './ShopPage.vue';
+import InventoryPage from './InventoryPage.vue';
 
 const { catalog } = defineProps<{ catalog: Catalog }>();
 const storage = createCharacterStorage({
@@ -82,14 +86,24 @@ const levelUpBlock = computed(() => {
   }
 });
 const levelUpHref = computed(() => characterHref({ mode: 'level-up' }, activeId.value));
-const equipmentHref = computed(() => characterHref({ mode: 'equipment' }, activeId.value));
+const actionList = computed(() => dashboardActions(current.value));
+const primaryAction = computed(() => choosePrimary({
+  creationStep: choices.value.creationStep, advancement: choices.value.advancement.length,
+  openActions: current.value.mechanicalIssues.length, firstAction: actionList.value[0], resumeHref: resumeHref.value,
+  editHref, levelUpHref: levelUpBlock.value ? undefined : levelUpHref.value, levelCapped: current.value.totalLevel >= levelCap,
+}));
+const identityLine = computed(() => [
+  current.value.race?.name,
+  current.value.classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / '),
+  choices.value.alignment, current.value.deity?.name,
+].filter(Boolean).join(' · '));
+const editorLabel = computed(() => section.value
+  ? `${sectionLabels[section.value]}${view.value.mode === 'create' ? ` · Step ${stepIndex.value + 1} of ${characterSteps.length}` : ''}` : undefined);
 const destinationTitle = computed(() => destination.value.mode === 'dashboard' ? 'Dashboard'
   : destination.value.mode === 'level-up' ? 'Choose a character to level up'
-    : destination.value.mode === 'equipment' ? 'Choose a character for equipment'
+    : destination.value.mode === 'shop' ? 'Choose a character for the shop'
+      : destination.value.mode === 'inventory' ? 'Choose a character for the inventory'
     : 'section' in destination.value ? `Choose a character for ${sectionLabels[destination.value.section]}` : 'Dashboard');
-const saveLabel = computed(() => ({
-  saved: 'Saved on this browser', saving: 'Saving…', unsaved: 'Changes unsaved', conflict: 'Save conflict',
-})[active.value?.status ?? 'unsaved']);
 const saveState = computed<{ label: string; tone: 'ok' | 'busy' | 'error'; action?: 'retry' | 'reload' }>(() => {
   const session = active.value;
   if (session?.status === 'saved') return { label: 'Saved', tone: 'ok' };
@@ -97,24 +111,6 @@ const saveState = computed<{ label: string; tone: 'ok' | 'busy' | 'error'; actio
   if (session?.status === 'unsaved' && session.message) return { label: 'Not saved', tone: 'error', action: 'retry' };
   return { label: 'Saving…', tone: 'busy' };
 });
-const sheetMenu = ref<HTMLDetailsElement>();
-function closeMenu(restoreFocus = false) {
-  if (!sheetMenu.value?.open) return;
-  sheetMenu.value.open = false;
-  if (restoreFocus) sheetMenu.value.querySelector('summary')?.focus();
-}
-function onMenuOutside(event: Event) {
-  if (!sheetMenu.value?.contains(event.target as Node)) closeMenu();
-}
-function onMenuToggle() {
-  if (sheetMenu.value?.open) document.addEventListener('pointerdown', onMenuOutside);
-  else document.removeEventListener('pointerdown', onMenuOutside);
-}
-function onMenuFocusOut(event: FocusEvent) {
-  const next = event.relatedTarget as Node | null;
-  if (next && !sheetMenu.value?.contains(next)) closeMenu();
-}
-onUnmounted(() => document.removeEventListener('pointerdown', onMenuOutside));
 const appearance = [
   { key: 'hair', label: 'Hair' }, { key: 'height', label: 'Height' }, { key: 'age', label: 'Age' },
   { key: 'eyes', label: 'Eyes' }, { key: 'weight', label: 'Weight' },
@@ -151,7 +147,7 @@ function distinguishingId(row: { id: string; name: string }) {
 }
 
 function title(text: string) {
-  document.title = `${text} · FeatForge`;
+  document.title = `${text} · Cauldron`;
 }
 
 function focusHeading() {
@@ -211,12 +207,14 @@ async function showLocation({ journey, focus = true, reload = false }: {
       activeGroup.value = '';
       jumpReturn.value = undefined;
     }
+    // The old equipment page is the inventory now; keep the query.
+    if (route.redirect) history.replaceState(null, '', characterHref(route.view, route.id, route.field));
     active.value = session;
     view.value = route.view;
     phase.value = 'character';
     if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
     if (journey === 'finish') session.choices.creationStep = null;
-    title(route.view.mode === 'level-up' ? 'Level up' : route.view.mode === 'equipment' ? 'Equipment' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    title(route.view.mode === 'level-up' ? 'Level up' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
     await nextTick();
     if (navigation !== routeSequence) return;
     if (route.field) await focusCorrection(route.field, navigation);
@@ -396,18 +394,24 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
 </script>
 
 <template>
-  <header class="app-header">
+  <CharacterHeader v-if="phase === 'character' && active" :name="characterName(choices.name)" :identity="identityLine"
+    :status="saveState.label" :status-tone="saveState.tone" :status-action="saveState.action" :heading="view.mode === 'dashboard'"
+    @retry="save()" @reload="showLocation({ reload: true })" @delete="openDelete" />
+  <header v-else class="app-header">
     <div class="app-shell app-header-inner">
       <div class="app-brand">
-        <a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" />FeatForge</a>
+        <a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" />Cauldron</a>
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="ruleset-label">Pathfinder 1e</span>
       </div>
     </div>
   </header>
+  <CharacterNav v-if="phase === 'character' && active" :view="view" :character-id="activeId"
+    :editor-label="editorLabel" :back-href="dashboardHref" />
+  <p v-if="phase === 'character' && active?.message" class="error sheet-error app-shell" role="alert">{{ active.message }}</p>
 
   <main v-if="phase === 'loading'" class="app-shell entry" aria-busy="true">
-    <h1>FeatForge</h1>
+    <h1>Cauldron</h1>
     <p role="status">Loading saved characters…</p>
   </main>
 
@@ -454,29 +458,15 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
       :dashboard-href="dashboardHref" :edit-href="editHref" @reload="showLocation({ reload: true })" @applied="levelApplied" />
   </main>
 
-  <main v-else-if="active && view.mode === 'equipment'" class="editor editor-sheet">
-    <EquipmentManager :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :dashboard-href="dashboardHref" />
+  <main v-else-if="active && view.mode === 'shop'" class="editor editor-sheet">
+    <ShopPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" />
+  </main>
+
+  <main v-else-if="active && view.mode === 'inventory'" class="editor editor-sheet">
+    <InventoryPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" />
   </main>
 
   <main v-else-if="active" class="editor" :class="section ? 'editor-sheet' : 'app-shell'">
-    <nav v-if="section" class="sheet-bar" aria-label="Character editor">
-      <div class="app-shell sheet-bar-inner">
-        <a class="sheet-back" :href="dashboardHref" :aria-label="`Return to the character sheet for ${characterName(choices.name)}`"><FontAwesomeIcon :icon="icons.arrowLeft" class="button-icon" />{{ characterName(choices.name) }}</a>
-        <span class="sheet-location">{{ sectionLabels[section] }}<template v-if="view.mode === 'create'"> · Step {{ stepIndex + 1 }} of {{ characterSteps.length }}</template></span>
-        <div class="sheet-end">
-          <span class="sheet-status" :data-status="active.status" :data-tone="saveState.tone" role="status">{{ saveState.label }}</span>
-          <button v-if="saveState.action === 'retry'" type="button" class="button button-quiet sheet-action" @click="save()">Retry</button>
-          <button v-else-if="saveState.action === 'reload'" type="button" class="button button-quiet sheet-action" @click="showLocation({ reload: true })">Reload saved character</button>
-          <details ref="sheetMenu" class="sheet-menu" @toggle="onMenuToggle" @keydown.esc="closeMenu(true)" @focusout="onMenuFocusOut">
-            <summary aria-label="More actions"><FontAwesomeIcon :icon="icons.ellipsis" /></summary>
-            <div class="sheet-menu-panel">
-              <a class="delete-link" href="#delete-character" aria-haspopup="dialog" @click.prevent="closeMenu(); openDelete()">Delete this character</a>
-            </div>
-          </details>
-        </div>
-      </div>
-    </nav>
-    <p v-if="section && active.message" class="error sheet-error" role="alert">{{ active.message }}</p>
     <div v-if="section" class="editor-heading">
       <div>
         <h1 id="character-view-heading" tabindex="-1">{{ sectionLabels[section] }}</h1>
@@ -621,39 +611,24 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
         <div ref="inspectorTarget"></div>
       </aside>
       <aside v-if="!section" id="character-actions" class="character-actions" tabindex="-1" aria-labelledby="character-actions-heading">
-        <h2 id="character-actions-heading">Character actions</h2>
-        <a v-if="resumeHref && !committed" :href="resumeHref" class="button button-primary resume-action" data-journey="checkpoint">Resume creation</a>
-        <a v-else-if="!levelUpBlock" :href="levelUpHref" class="button button-primary resume-action">Level up</a>
-        <p v-else-if="current.totalLevel >= levelCap" class="section-note">Level 20 cap reached</p>
-        <a :href="equipmentHref" class="button button-secondary resume-action">Equipment</a>
-        <CharacterActions :result="current" :edit-href="editHref" />
-        <div class="save-controls">
-          <div class="save-row">
-            <button v-if="active.status === 'conflict'" type="button" class="button button-secondary" @click="showLocation({ reload: true })">Reload saved character</button>
-            <button v-else class="button button-secondary" type="button" @click="save()">{{ active.message ? 'Retry saving' : 'Save' }}</button>
-            <span class="save-status" :data-status="active.status" role="status">{{ saveLabel }}</span>
-          </div>
-          <p v-if="active.message" class="error" role="alert">{{ active.message }}</p>
-          <details class="delete-disclosure">
-            <summary>More actions</summary>
-            <a class="delete-link" href="#delete-character" aria-haspopup="dialog" @click.prevent="openDelete">Delete this character</a>
-          </details>
-        </div>
-        <nav class="character-links" aria-label="Character navigation">
-          <a class="action-text" href="/">Dashboard</a>
-        </nav>
+        <h2 id="character-actions-heading" class="visually-hidden">Character actions</h2>
+        <a v-if="primaryAction?.kind && primaryAction.kind !== 'note'" :href="(primaryAction as { href: string }).href" class="button button-primary resume-action"
+          :data-journey="primaryAction.kind === 'resume' ? 'checkpoint' : undefined">{{ primaryAction.label }}</a>
+        <p v-else-if="primaryAction" class="section-note">{{ primaryAction.label }}</p>
+        <CharacterActions :result="current" :character-id="activeId" :edit-href="editHref" />
         <a class="action-jump return-to-content" href="#character-view-heading" @click.prevent="jumpBack">Back to character content</a>
       </aside>
     </div>
-    <dialog id="delete-character" ref="deleteDialog" class="delete-dialog"
-      aria-labelledby="delete-heading" aria-describedby="delete-description" @cancel="deleting && $event.preventDefault()">
-      <h2 id="delete-heading">Delete this character?</h2>
-      <p id="delete-description"><strong>{{ characterName(choices.name) }}</strong> will be permanently removed from this browser.</p>
-      <p v-if="deleteError" class="error" role="alert">{{ deleteError }}</p>
-      <div class="actions">
-        <button class="button button-secondary" type="button" autofocus :disabled="deleting" @click="deleteDialog?.close()">Cancel</button>
-        <button class="button button-danger" type="button" :disabled="deleting" @click="deleteCharacter">{{ deleting ? 'Deleting…' : 'Delete character' }}</button>
-      </div>
-    </dialog>
   </main>
+
+  <dialog v-if="phase === 'character' && active" id="delete-character" ref="deleteDialog" class="delete-dialog"
+    aria-labelledby="delete-heading" aria-describedby="delete-description" @cancel="deleting && $event.preventDefault()">
+  <h2 id="delete-heading">Delete this character?</h2>
+  <p id="delete-description"><strong>{{ characterName(choices.name) }}</strong> will be permanently removed from this browser.</p>
+  <p v-if="deleteError" class="error" role="alert">{{ deleteError }}</p>
+  <div class="actions">
+    <button class="button button-secondary" type="button" autofocus :disabled="deleting" @click="deleteDialog?.close()">Cancel</button>
+    <button class="button button-danger" type="button" :disabled="deleting" @click="deleteCharacter">{{ deleting ? 'Deleting…' : 'Delete character' }}</button>
+  </div>
+  </dialog>
 </template>
