@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@astrojs/vue": "^7.1.6",
-    "@awesome.me/kit-0fc3552a74": "^1.0.6",
+    "@awesome.me/kit-0fc3552a74": "^1.0.8",
     "@fontsource-variable/bitter": "^5.3.0",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/vue-fontawesome": "^3.3.3",
