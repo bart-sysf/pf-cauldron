@@ -1,7 +1,8 @@
 import {
-  abilityNames, standardGroups, type AbilityId, type Catalog, type CharacterClass, type ChoiceEffect,
+  abilityNames, standardGroups, type AbilityId, type Catalog, type CharacterClass, type ChoiceEffect, type Effect,
   type ChoiceGrant, type ChoicePool, type GrantOwner, type Prerequisite, type Race, type StatTarget,
 } from '../catalog/types';
+import { extraAllowance, extraChoiceSources, sameAllowance, type ExtraAllowance, type OwnedEffect } from './effects';
 import type { SourcedEffect } from './features';
 import { firstPrerequisite, type RuleContext } from './prerequisites';
 
@@ -40,6 +41,8 @@ export interface EvaluatedChoiceSlot {
   featCategory?: Extract<ChoicePool, { kind: 'feats' }>['category'];
   owner?: string;
   source: string;
+  /** Picks added by feats or items, already part of `allowed`. */
+  extra?: ExtraAllowance;
   used: number;
   allowed: number;
   replaceable: boolean;
@@ -77,6 +80,7 @@ interface SlotDefinition {
   name: string;
   grant: ChoiceGrant;
   owner?: string;
+  extra?: ExtraAllowance;
   allowance: number;
   reason?: string;
   replaceable: boolean;
@@ -95,7 +99,10 @@ function amountText(value: number | object) {
   return typeof value === 'number' ? `${value >= 0 ? '+' : ''}${value}` : 'A scaling bonus to';
 }
 
-export function effectDescription(effect: ChoiceEffect, skillName?: string) {
+const unitNames = { uses: 'uses', dc: 'DC' };
+const capital = (text: string) => text.replace(/^./, (char) => char.toUpperCase());
+
+export function effectDescription(effect: Effect, skillName?: string, catalog?: Catalog): string {
   const bound = 'weapon' in effect && effect.weapon ? ` with ${effect.weapon.replaceAll('-', ' ')}` : '';
   const vs = 'vs' in effect && effect.vs ? ` ${effect.vs}` : bound;
   switch (effect.kind) {
@@ -105,7 +112,7 @@ export function effectDescription(effect: ChoiceEffect, skillName?: string) {
     case 'skill-modifier': return `${amountText(effect.value)} ${skillName ?? effect.skill}${vs}`;
     case 'stat-modifier': return `${amountText(effect.value)} ${stats[effect.stat]}${vs}`;
     case 'skill-ranks': return `+${effect.value} skill ${effect.value === 1 ? 'rank' : 'ranks'}`;
-    case 'ability-adjustment': return `${effect.value >= 0 ? '+' : ''}${effect.value} ${abilityNames[effect.ability]}`;
+    case 'ability-adjustment': return `${effect.value >= 0 ? '+' : ''}${effect.value} ${effect.ability === 'chosen' ? 'chosen ability' : abilityNames[effect.ability]}`;
     case 'ability-bonus': return `${amountText(effect.value)} ${abilityNames[effect.ability]}`;
     case 'class-skill': return `${skillName ?? effect.skill} is a class skill`;
     case 'untrained-skill': return `${skillName ?? effect.skill} can be used untrained`;
@@ -116,6 +123,24 @@ export function effectDescription(effect: ChoiceEffect, skillName?: string) {
     case 'weapon-critical': return `Doubles the threat range of ${effect.weapon.replaceAll('-', ' ')}`;
     case 'flag': return effect.flag === 'weapon-finesse' ? 'Use Dexterity for attacks with light weapons'
       : effect.flag === 'steady-speed' ? 'Armor and load do not slow you' : 'Keeps Dexterity bonus when flat-footed';
+    case 'extra-feat': return `+${effect.count} bonus ${effect.category} ${effect.count === 1 ? 'feat' : 'feats'}`;
+    case 'skill-unavailable': return 'Some skills are unavailable';
+    case 'cmb-class-level': return 'Uses class level for CMB';
+    case 'extra-choice': {
+      const name = catalog?.choiceGrants.find(({ id }) => id === effect.grant)?.name ?? effect.grant.replaceAll('-', ' ');
+      return `+${effect.count} ${effect.count === 1 ? 'choice' : 'choices'}: ${capital(name)}`;
+    }
+    case 'feature-modifier': {
+      const names = effect.features.map((id) => catalog?.features.find((feature) => feature.id === id)?.name ?? id.replaceAll('-', ' '));
+      const label = capital(names.join(', '));
+      const parts = [
+        effect.uses !== undefined ? `${amountText(effect.uses)} ${unitNames.uses}` : '',
+        effect.dc !== undefined ? `${amountText(effect.dc)} ${unitNames.dc}` : '',
+        effect.value && effect.amount !== undefined ? `${amountText(effect.amount)} ${effect.value}` : '',
+      ].filter(Boolean);
+      if (effect.note && !parts.length) return effect.note;
+      return `${label}: ${parts.join(', ')}`;
+    }
   }
 }
 
@@ -156,8 +181,25 @@ function getPicks(picks: Picks, id: string) {
   return Object.hasOwn(picks, id) ? picks[id] : [];
 }
 
-function slotDefinitions(catalog: Catalog, picks: Picks, context: Context) {
-  return catalog.choiceGrants.flatMap((grant): SlotDefinition[] => {
+/** Bonus feat slots that feats, items and features add with `extra-feat`; race and class ones are catalog grants. */
+function effectGrants(catalog: Catalog, owned: readonly OwnedEffect[]): ChoiceGrant[] {
+  const known = new Set(catalog.choiceGrants.map(({ id }) => id));
+  const source = catalog.manifest.book ?? catalog.manifest.name;
+  const result: ChoiceGrant[] = [];
+  for (const { effect, source: name } of owned) {
+    if (effect.kind !== 'extra-feat' || known.has(effect.id)) continue;
+    known.add(effect.id);
+    result.push({
+      id: effect.id, name: `${name} bonus feat`, groupId: standardGroups.classFeats, source, required: true,
+      allowance: { kind: 'fixed', count: effect.count }, pool: { kind: 'feats', category: effect.category },
+    });
+  }
+  return result;
+}
+
+function slotDefinitions(catalog: Catalog, picks: Picks, context: Context,
+  extra: ReadonlyMap<string, ExtraAllowance> = new Map(), owned: readonly OwnedEffect[] = []) {
+  return [...catalog.choiceGrants, ...effectGrants(catalog, owned)].flatMap((grant): SlotDefinition[] => {
     if (grant.trigger) return [];
     if (foreignOwner(grant.owner, context) && !Object.keys(picks).some((id) => (id === grant.id || id.startsWith(`${grant.id}:`)) && picks[id].length)) {
       return [];
@@ -167,6 +209,7 @@ function slotDefinitions(catalog: Catalog, picks: Picks, context: Context) {
     if (grant.id === 'favored-benefit' && context.favoredAtStart === false && context.characterClass) {
       reason ??= 'The starting class is not a favored class.';
     }
+    const added = extra.get(grant.id);
     let allowance = grant.allowance.kind === 'fixed' ? grant.allowance.count : 0;
     if (grant.pool.kind === 'languages') {
       const intelligence = context.scores?.int.modifier;
@@ -175,17 +218,31 @@ function slotDefinitions(catalog: Catalog, picks: Picks, context: Context) {
       else if (intelligence <= 0) reason ??= 'A positive final Intelligence modifier grants bonus languages.';
       else allowance = intelligence;
     }
+    const base = allowance;
+    if (added && grant.pool.kind !== 'ability-adjustments') allowance += added.count;
     const count = grant.pool.kind === 'feats' ? allowance : 1;
-    return Array.from({ length: count }, (_, index) => {
+    const slots = Array.from({ length: count }, (_, index): SlotDefinition => {
       const id = index ? `${grant.id}:${index + 1}` : grant.id;
       return {
         grant, id, name: count === 1 ? grant.name : `${grant.name} ${index + 1}`,
         owner: owner ?? (grant.pool.kind === 'languages' ? context.race?.name : undefined),
         allowance: reason ? 0 : grant.pool.kind === 'feats' ? 1 : allowance,
+        extra: grant.pool.kind === 'feats' && index < base ? undefined : added,
         reason, replaceable: grant.pool.kind !== 'languages' && (grant.pool.kind === 'feats' || allowance === 1),
         picks: getPicks(picks, id),
       };
     });
+    if (grant.pool.kind !== 'feats') return slots;
+    // A feat slot granted by a source that is gone keeps its pick as a conflict.
+    const lost = Object.keys(picks).flatMap((id) => {
+      const match = new RegExp(`^${grant.id}:(\\d+)$`).exec(id);
+      return match && Number(match[1]) > count && picks[id].length ? [{ id, index: Number(match[1]) }] : [];
+    });
+    const sources = extraChoiceSources(catalog, grant.id);
+    return [...slots, ...lost.map(({ id, index }): SlotDefinition => ({
+      grant, id, name: `${grant.name} ${index}`, owner, allowance: 0, replaceable: true, picks: getPicks(picks, id),
+      reason: `Granted by ${sources.length ? sources.join(' or ') : 'another source'}, which is no longer active.`,
+    }))];
   });
 }
 
@@ -197,7 +254,7 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
       id: feat.id, name: feat.name, source: catalog.sourceByKind.feats[feat.id],
       detail: [
         feat.category === 'combat' ? 'Combat feat' : 'General feat',
-        ...feat.effects.map((effect) => effectDescription(effect)), ...(feat.note ? [feat.note] : []),
+        ...feat.effects.map((effect) => effectDescription(effect, undefined, catalog)), ...(feat.note ? [feat.note] : []),
       ],
       effects: feat.effects,
       blocked: pool.category === 'combat' && feat.category !== 'combat'
@@ -221,7 +278,7 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
     id: option.id, name: option.name, source: option.source,
     effects: option.effects,
     detail: [...option.effects.filter(({ kind }) => !quietEffects.has(kind)).map((effect) => effectDescription(effect, 'skill' in effect
-      ? catalog.skills.find(({ id }) => id === effect.skill)?.name : undefined)).filter((detail) => detail !== option.name), ...(option.note ? [option.note] : [])],
+      ? catalog.skills.find(({ id }) => id === effect.skill)?.name : undefined, catalog)).filter((detail) => detail !== option.name), ...(option.note ? [option.note] : [])],
     blocked: firstBlocked(catalog, option.prerequisites, context),
   }));
 }
@@ -278,6 +335,7 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
     : undefined;
   const slot: EvaluatedChoiceSlot = {
     id, name, owner, poolKind: grant.pool.kind, source: grant.source, field, used: picks.length, allowed: allowance,
+    extra: definition.extra,
     featCategory: grant.pool.kind === 'feats' ? grant.pool.category : undefined,
     replaceable, rule, reason: definition.reason ?? overageReason ?? fullReason, selected,
     options: candidates.map(({ id, name, source, detail, automatic, blocked }) => ({
@@ -319,24 +377,38 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, identity: Id
 
   return {
     adjustments: adjustments.flatMap(({ effects }) => effects.map(({ effect }) => effect)),
-    finish(scores: FinalScores, rules?: RuleContext) {
-      const feats = new Set(rules?.feats);
-      const proficiencies = new Set(rules?.proficiencies);
-      const context = { ...identity, scores, rules: { ...rules, feats, proficiencies } };
-      const definitions = slotDefinitions(catalog, picks, context);
-      const featSlots = definitions.filter(({ grant, allowance }) => grant.pool.kind === 'feats' && allowance > 0);
-      for (let changed = true; changed;) {
-        changed = false;
-        for (const slot of featSlots) {
-          const candidate = slot.picks.length === 1 ? catalog.feats.find(({ id }) => id === slot.picks[0]) : undefined;
-          if (!candidate || feats.has(candidate.id) || (slot.grant.pool.kind === 'feats' && slot.grant.pool.category === 'combat' && candidate.category !== 'combat')
-            || featSlots.some((other) => other !== slot && other.picks.includes(candidate.id))
-            || firstBlocked(catalog, candidate.prerequisites, context)) continue;
-          if (candidate.parameter) feats.add(candidate.parameter.baseId);
-          for (const effect of candidate.effects) if (effect.kind === 'proficiency') proficiencies.add(effect.id);
-          feats.add(candidate.id);
-          changed = true;
+    finish(scores: FinalScores, rules?: RuleContext, outside: readonly OwnedEffect[] = rules?.owned ?? []) {
+      // Feats picked in these slots can add slots of their own, so settle the allowances over a few passes.
+      let extra = extraAllowance(outside);
+      let feats = new Set<string>();
+      let proficiencies = new Set<string>();
+      let context: Context = identity;
+      let definitions: SlotDefinition[] = [];
+      let featSlots: SlotDefinition[] = [];
+      for (let pass = 0; pass < 3; pass++) {
+        feats = new Set(rules?.feats);
+        proficiencies = new Set(rules?.proficiencies);
+        context = { ...identity, scores, rules: { ...rules, feats, proficiencies } };
+        const owned: OwnedEffect[] = [...outside];
+        definitions = slotDefinitions(catalog, picks, context, extra, outside);
+        featSlots = definitions.filter(({ grant, allowance }) => grant.pool.kind === 'feats' && allowance > 0);
+        for (let changed = true; changed;) {
+          changed = false;
+          for (const slot of featSlots) {
+            const candidate = slot.picks.length === 1 ? catalog.feats.find(({ id }) => id === slot.picks[0]) : undefined;
+            if (!candidate || feats.has(candidate.id) || (slot.grant.pool.kind === 'feats' && slot.grant.pool.category === 'combat' && candidate.category !== 'combat')
+              || featSlots.some((other) => other !== slot && other.picks.includes(candidate.id))
+              || firstBlocked(catalog, candidate.prerequisites, context)) continue;
+            if (candidate.parameter) feats.add(candidate.parameter.baseId);
+            for (const effect of candidate.effects) if (effect.kind === 'proficiency') proficiencies.add(effect.id);
+            owned.push(...candidate.effects.map((effect): OwnedEffect => ({ effect, source: candidate.name, origin: 'feat' })));
+            feats.add(candidate.id);
+            changed = true;
+          }
         }
+        const next = extraAllowance(owned);
+        if (sameAllowance(extra, next)) break;
+        extra = next;
       }
       const knownSlots = new Set(definitions.map(({ id }) => id));
       const slots = [

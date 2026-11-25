@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-11-21T09:57:00Z",
-  "title": "Design System for FeatForge",
+  "title": "Design System for Cauldron",
   "extensions": {
     "typographyMeta": {
       "display": { "displayName": "Bitter", "purpose": "App and sheet headings" },

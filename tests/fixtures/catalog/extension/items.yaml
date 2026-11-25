@@ -1,0 +1,30 @@
+# Synthetic test content, not a published Pathfinder item.
+kind: items
+entries:
+  - id: phylactery-of-the-twin-sun
+    name: Phylactery of the Twin Sun
+    type: wondrous
+    slot: head
+    price: 1200000
+    weight: 0
+    effects:
+      - { kind: extra-choice, grant: cleric-domain, count: 1 }
+      - { kind: feature-modifier, features: [cleric-channel-energy], uses: 1 }
+  - id: test-gauntlets
+    name: Test Gauntlets
+    type: wondrous
+    slot: hands
+    price: 100000
+    weight: 0
+    effects: [{ kind: proficiency, id: longsword }]
+  - id: test-circlet
+    name: Test Circlet
+    type: wondrous
+    slot: headband
+    price: 100000
+    weight: 0
+    effects:
+      - { kind: language, id: dwarven }
+      - { kind: class-skill, skill: appraise }
+      - { kind: skill-ranks, value: 2 }
+      - { kind: grant-feat, id: dodge }

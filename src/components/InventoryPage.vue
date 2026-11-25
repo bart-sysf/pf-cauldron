@@ -1,0 +1,288 @@
+<script setup lang="ts">
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { computed, reactive, ref } from 'vue';
+import type { Catalog, Item } from '../catalog/types';
+import type { InventoryEntry } from '../engine/character';
+import { formatCoins } from '../engine/coins';
+import { isCustomizable, type Customization } from '../engine/customization';
+import {
+  allowedGrips, customize, discard, equip, isContainer, putIn, sell, setLocation, takeOut, unequip,
+} from '../engine/inventory';
+import { icons } from '../icons';
+import ItemCustomizer from './ItemCustomizer.vue';
+import RowMenu from './RowMenu.vue';
+import type { DraftSession } from '../storage/draft-session';
+import type { CharacterChoices, evaluateCharacter } from '../engine/character';
+import { ids, slotNames, useInventory } from './useInventory';
+
+const props = defineProps<{
+  catalog: Catalog;
+  choices: CharacterChoices;
+  result: ReturnType<typeof evaluateCharacter>;
+  session: DraftSession;
+}>();
+const state = useInventory(props);
+const {
+  inventory, looting, status, error, startText, startError, characterName, starting, balance, debt, rows, log,
+} = state;
+
+type Row = { entry: InventoryEntry; item: Item };
+const actionQuantities = reactive<Record<string, number>>({});
+const customizer = ref<InstanceType<typeof ItemCustomizer>>();
+const customizing = ref<InventoryEntry>();
+
+const byKey = computed(() => new Map(rows.value.map((row) => [row.entry.key, row])));
+const holderOf = (entry: InventoryEntry) => entry.container ? byKey.value.get(entry.container) : undefined;
+/** Contents of a container that is not worn show under it; a missing holder leaves the entry loose. */
+const contentsOf = (key: string) => rows.value.filter(({ entry }) => entry.container === key);
+const carried = computed(() => rows.value.filter(({ entry }) => entry.location === 'carried'
+  && (!entry.container || !holderOf(entry) || holderOf(entry)!.entry.location === 'stored')));
+const stored = computed(() => rows.value.filter(({ entry }) => entry.location === 'stored'));
+const equippedContainers = computed(() => rows.value.filter(({ entry, item }) => entry.location === 'equipped' && isContainer(item)));
+const equippedRows = computed(() => rows.value.filter(({ entry }) => entry.location === 'equipped'));
+const main = computed(() => equippedRows.value.find(({ entry, item }) => item.type === 'weapon' && (entry.grip === 'main' || entry.grip === 'two-handed')));
+const off = computed(() => equippedRows.value.find(({ entry, item }) => item.type === 'weapon' && entry.grip === 'off'));
+const armor = computed(() => equippedRows.value.find(({ item }) => item.type === 'armor'));
+const shield = computed(() => equippedRows.value.find(({ item }) => item.type === 'shield'));
+const worn = computed(() => equippedRows.value.filter(({ item }) => item.type === 'wondrous'));
+const plain = (name: string) => name.replace(/ \(empty\)$/, '');
+
+const gripLabels = { main: 'Main hand', off: 'Off hand', 'two-handed': 'Two hands' } as const;
+const gripsFor = (item: Item) => item.type === 'weapon' ? allowedGrips(item) : [];
+const canEquip = (item: Item) => item.type === 'armor' || item.type === 'shield' || item.type === 'wondrous' || isContainer(item);
+const quantityFor = (entry: InventoryEntry) => Math.min(entry.quantity, Math.max(1, Math.floor(actionQuantities[entry.key] ?? entry.quantity)));
+const capacityText = (item: Item) => {
+  if (!isContainer(item)) return '';
+  return [item.container.volume, item.container.pounds ? `up to ${item.container.pounds} lb` : ''].filter(Boolean).join(' · ');
+};
+const contentSummary = (key: string, item: Item) => {
+  const inside = contentsOf(key);
+  const pounds = Math.round(inside.reduce((sum, { entry }) => sum + state.entryWeight(entry), 0) * 100) / 100;
+  return [`${inside.reduce((sum, { entry }) => sum + entry.quantity, 0)} ${inside.length === 1 && inside[0].entry.quantity === 1 ? 'item' : 'items'}`,
+    `${pounds} lb`, capacityText(item)].filter(Boolean).join(' · ');
+};
+
+function wield(entry: InventoryEntry, grip?: NonNullable<InventoryEntry['grip']>) {
+  if (!inventory.value) return;
+  const outcome = equip(inventory.value, props.catalog, entry.key, grip);
+  const moved = outcome.ok ? outcome.moved : [];
+  state.commit(outcome, moved.length ? `Moved ${moved.join(', ')} to carried.` : '');
+}
+function onWield(entry: InventoryEntry, event: Event) {
+  const select = event.target as HTMLSelectElement;
+  const grip = select.value as NonNullable<InventoryEntry['grip']>;
+  select.value = '';
+  if (grip) wield(entry, grip);
+}
+function relocate(entry: InventoryEntry, location: 'carried' | 'stored') {
+  if (inventory.value) state.commit(location === 'carried' ? unequip(inventory.value, entry.key) : setLocation(inventory.value, entry.key, location));
+}
+function onPutIn(entry: InventoryEntry, event: Event) {
+  const select = event.target as HTMLSelectElement;
+  const target = select.value;
+  select.value = '';
+  if (target && inventory.value) state.commit(putIn(inventory.value, props.catalog, entry.key, target));
+}
+function remove(kind: 'sell' | 'discard', entry: InventoryEntry) {
+  if (!inventory.value) return;
+  const action = kind === 'sell' ? sell : discard;
+  state.commit(action(inventory.value, props.catalog, entry.key, quantityFor(entry), ids()));
+}
+function out(entry: InventoryEntry) {
+  if (inventory.value) state.commit(takeOut(inventory.value, entry.key));
+}
+function openCustomizer(entry: InventoryEntry, item: Item) {
+  customizing.value = entry;
+  customizer.value?.open({ item, size: entry.size, strengthRating: entry.strengthRating, quantity: entry.quantity, entry });
+}
+function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boolean) {
+  const target = customizing.value;
+  if (!target || !inventory.value) return;
+  const outcome = customize(inventory.value, props.catalog, target.key, custom, { free: looting.value || Boolean(loot) }, ids());
+  state.commit(outcome, outcome.ok ? outcome.inventory.log.at(-1)?.label ?? '' : '');
+}
+</script>
+
+<template>
+  <div class="editor-heading">
+    <div><h1 id="character-view-heading" tabindex="-1">Inventory</h1></div>
+  </div>
+  <p class="visually-hidden" role="status" aria-live="polite">{{ error || status }}</p>
+  <p v-if="error" class="error" role="alert">{{ error }}</p>
+  <p v-else-if="status" class="section-note equipment-status">{{ status }}</p>
+
+  <section v-if="!inventory" class="form-section equipment-block" aria-labelledby="starting-heading">
+    <h2 id="starting-heading">Starting gold</h2>
+    <p class="section-note">Choose how much gold {{ characterName }} starts with. You can adjust the balance later.</p>
+    <div v-if="starting" class="equipment-actions">
+      <button type="button" class="button button-primary" @click="state.takeAverage">Take average ({{ formatCoins(starting.averageCp) }})</button>
+      <button type="button" class="button button-secondary" @click="state.rollGold">Roll {{ starting.dice }}d6 × 10 gp</button>
+    </div>
+    <form class="equipment-form" @submit.prevent="state.enterStart">
+      <label for="starting-amount">Enter amount</label>
+      <div class="equipment-actions">
+        <input id="starting-amount" v-model="startText" type="text" @keydown.enter.prevent="state.enterStart" inputmode="decimal" autocomplete="off" placeholder="175" />
+        <button type="submit" class="button button-secondary">Use amount</button>
+      </div>
+      <p v-if="startError" class="error" role="alert">{{ startError }}</p>
+    </form>
+  </section>
+
+  <div v-else class="equipment-columns">
+    <div class="equipment-main">
+      <section class="form-section equipment-block" aria-labelledby="carried-heading">
+        <h2 id="carried-heading">Carried</h2>
+        <p v-if="!carried.length" class="section-note">Nothing carried.</p>
+        <ul v-else class="equipment-list">
+          <template v-for="{ entry, item } in carried" :key="entry.key">
+            <li class="inventory-row">
+              <div class="equipment-name">
+                <strong>{{ state.displayName(entry) }}</strong>
+                <span class="section-note">× {{ entry.quantity }} · {{ state.entryWeight(entry) }} lb · {{ formatCoins(state.entryValue(entry)) }}</span>
+                <span v-for="note in state.abilityNotes(entry)" :key="note" class="section-note">{{ note }}</span>
+              </div>
+              <div class="equipment-actions">
+                <template v-if="gripsFor(item).length > 1">
+                  <label :for="`wield-${entry.key}`" class="visually-hidden">Wield</label>
+                  <select :id="`wield-${entry.key}`" class="row-select" @change="onWield(entry, $event)">
+                    <option value="">Wield…</option>
+                    <option v-for="grip in gripsFor(item)" :key="grip" :value="grip">{{ gripLabels[grip] }}</option>
+                  </select>
+                </template>
+                <button v-else-if="gripsFor(item).length === 1" type="button" class="button button-secondary" @click="wield(entry, gripsFor(item)[0])">Wield: {{ gripLabels[gripsFor(item)[0]] }}</button>
+                <button v-if="canEquip(item)" type="button" class="button button-secondary" @click="wield(entry)">Equip</button>
+                <template v-if="equippedContainers.length && !isContainer(item)">
+                  <label :for="`put-${entry.key}`" class="visually-hidden">Put in</label>
+                  <select :id="`put-${entry.key}`" class="row-select" @change="onPutIn(entry, $event)">
+                    <option value="">Put in…</option>
+                    <option v-for="holder in equippedContainers" :key="holder.entry.key" :value="holder.entry.key">{{ plain(holder.item.name) }}</option>
+                  </select>
+                </template>
+                <button type="button" class="button button-secondary" @click="relocate(entry, 'stored')">Store</button>
+                <details class="row-menu">
+                  <summary :aria-label="`More actions for ${state.displayName(entry)}`"><FontAwesomeIcon :icon="icons.ellipsis" /></summary>
+                  <div class="row-menu-panel">
+                    <button v-if="isCustomizable(item)" type="button" class="button button-secondary" @click="openCustomizer(entry, item)">Customize</button>
+                    <template v-if="entry.quantity > 1">
+                      <label :for="`qty-${entry.key}`" class="visually-hidden">Quantity to sell or discard</label>
+                      <input :id="`qty-${entry.key}`" v-model.number="actionQuantities[entry.key]" type="number" min="1" :max="entry.quantity" step="1"
+                        :placeholder="String(entry.quantity)" class="equipment-quantity" />
+                    </template>
+                    <button type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>
+                    <button type="button" class="button button-secondary" @click="remove('discard', entry)">Discard</button>
+                  </div>
+                </details>
+              </div>
+            </li>
+            <li v-for="inside in contentsOf(entry.key)" :key="inside.entry.key" class="inventory-row nested-row">
+              <div class="equipment-name">
+                <strong>{{ state.displayName(inside.entry) }}</strong>
+                <span class="section-note">× {{ inside.entry.quantity }} · in {{ plain(item.name) }}</span>
+              </div>
+              <button type="button" class="button button-secondary" @click="out(inside.entry)">Take out</button>
+            </li>
+          </template>
+        </ul>
+        <p class="section-note equipment-load">Load: {{ state.loadText.value }}</p>
+      </section>
+
+      <section class="form-section equipment-block" aria-labelledby="stored-heading">
+        <h2 id="stored-heading">Stored</h2>
+        <p class="section-note">Not carried · no weight</p>
+        <p v-if="!stored.length" class="section-note">Nothing stored.</p>
+        <ul v-else class="equipment-list">
+          <li v-for="{ entry } in stored" :key="entry.key" class="inventory-row">
+            <div class="equipment-name">
+              <strong>{{ state.displayName(entry) }}</strong>
+              <span class="section-note">× {{ entry.quantity }} · {{ formatCoins(state.entryValue(entry)) }}</span>
+            </div>
+            <div class="equipment-actions">
+              <button type="button" class="button button-secondary" @click="relocate(entry, 'carried')">Carry</button>
+              <button type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>
+              <button type="button" class="button button-secondary" @click="remove('discard', entry)">Discard</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="form-section equipment-block" aria-labelledby="log-heading">
+        <h2 id="log-heading">Transaction log</h2>
+        <p v-if="!log.length" class="section-note">No transactions yet.</p>
+        <ol v-else class="equipment-list log-list">
+          <li v-for="entry in log" :key="entry.id" :class="{ undone: entry.undone }">
+            <span class="equipment-name"><span class="section-note">{{ state.when(entry.at) }}</span> {{ entry.label }}
+              <span v-if="entry.undone" class="equipment-tag">Undone</span></span>
+            <span class="log-amount">{{ state.amount(entry.cp) }}</span>
+            <button v-if="entry.id === state.undoable.value" type="button" class="button button-secondary" @click="state.undo">Undo</button>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <aside class="equipment-side" aria-label="Equipped gear">
+      <section class="form-section equipment-block" aria-labelledby="equipped-heading">
+        <h2 id="equipped-heading">Equipped</h2>
+        <h3 class="group-heading">Hands</h3>
+        <ul class="equipped-list">
+          <li><span class="slot-label">Main hand</span>
+            <template v-if="main">
+              <span class="equipment-name"><strong>{{ state.displayName(main.entry) }}</strong><span v-if="main.entry.grip === 'two-handed'" class="section-note">Both hands</span></span>
+              <button type="button" class="button button-secondary" @click="relocate(main.entry, 'carried')">Unequip</button>
+              <RowMenu :label="state.displayName(main.entry)" :customizable="isCustomizable(main.item)" @customize="openCustomizer(main.entry, main.item)" @sell="remove('sell', main.entry)" @discard="remove('discard', main.entry)" />
+            </template>
+            <em v-else class="empty">Empty</em></li>
+          <li><span class="slot-label">Off hand</span>
+            <template v-if="main?.entry.grip === 'two-handed'"><em class="empty">Both hands</em></template>
+            <template v-else-if="off">
+              <span class="equipment-name"><strong>{{ state.displayName(off.entry) }}</strong></span>
+              <button type="button" class="button button-secondary" @click="relocate(off.entry, 'carried')">Unequip</button>
+              <RowMenu :label="state.displayName(off.entry)" :customizable="isCustomizable(off.item)" @customize="openCustomizer(off.entry, off.item)" @sell="remove('sell', off.entry)" @discard="remove('discard', off.entry)" />
+            </template>
+            <em v-else class="empty">Empty</em></li>
+        </ul>
+        <h3 class="group-heading">Body</h3>
+        <ul class="equipped-list">
+          <li><span class="slot-label">Armor</span>
+            <template v-if="armor">
+              <span class="equipment-name"><strong>{{ state.displayName(armor.entry) }}</strong></span>
+              <button type="button" class="button button-secondary" @click="relocate(armor.entry, 'carried')">Unequip</button>
+              <RowMenu :label="state.displayName(armor.entry)" :customizable="isCustomizable(armor.item)" @customize="openCustomizer(armor.entry, armor.item)" @sell="remove('sell', armor.entry)" @discard="remove('discard', armor.entry)" />
+            </template>
+            <em v-else class="empty">Empty</em></li>
+          <li><span class="slot-label">Shield</span>
+            <template v-if="shield">
+              <span class="equipment-name"><strong>{{ state.displayName(shield.entry) }}</strong></span>
+              <button type="button" class="button button-secondary" @click="relocate(shield.entry, 'carried')">Unequip</button>
+              <RowMenu :label="state.displayName(shield.entry)" :customizable="isCustomizable(shield.item)" @customize="openCustomizer(shield.entry, shield.item)" @sell="remove('sell', shield.entry)" @discard="remove('discard', shield.entry)" />
+            </template>
+            <em v-else class="empty">Empty</em></li>
+        </ul>
+        <template v-if="worn.length">
+          <h3 class="group-heading">Worn</h3>
+          <ul class="equipped-list">
+            <li v-for="{ entry, item } in worn" :key="entry.key">
+              <span class="slot-label">{{ item.type === 'wondrous' ? slotNames[item.slot] : '' }}</span>
+              <span class="equipment-name"><strong>{{ state.displayName(entry) }}</strong></span>
+              <button type="button" class="button button-secondary" @click="relocate(entry, 'carried')">Unequip</button>
+              <RowMenu :label="state.displayName(entry)" :customizable="isCustomizable(item)" @customize="openCustomizer(entry, item)" @sell="remove('sell', entry)" @discard="remove('discard', entry)" />
+            </li>
+          </ul>
+        </template>
+        <section v-for="{ entry, item } in equippedContainers" :key="entry.key" class="container-group" :aria-label="plain(item.name)">
+          <h3 class="group-heading">{{ plain(item.name) }}</h3>
+          <p class="section-note">{{ contentSummary(entry.key, item) }}</p>
+          <ul v-if="contentsOf(entry.key).length" class="equipped-list">
+            <li v-for="inside in contentsOf(entry.key)" :key="inside.entry.key">
+              <span class="equipment-name"><strong>{{ state.displayName(inside.entry) }}</strong><span class="section-note">× {{ inside.entry.quantity }}</span></span>
+              <button type="button" class="button button-secondary" @click="out(inside.entry)">Take out</button>
+            </li>
+          </ul>
+          <button type="button" class="button button-secondary" @click="relocate(entry, 'carried')">Unequip {{ plain(item.name) }}</button>
+          <RowMenu :label="state.displayName(entry)" :customizable="false" @sell="remove('sell', entry)" @discard="remove('discard', entry)" />
+        </section>
+        <p class="section-note equipment-load">Load: {{ state.loadText.value }}</p>
+      </section>
+    </aside>
+  </div>
+  <ItemCustomizer ref="customizer" :catalog="catalog" :balance="balance" :looting="looting" :debt="debt" @submit="applyCustom" />
+</template>

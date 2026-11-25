@@ -27,6 +27,11 @@ const optional = computed(() => [
     [key.charAt(0).toUpperCase() + key.slice(1), props.choices[key].trim()]),
 ].filter(([, value]) => value));
 const reviewSections = ['abilities', 'class', 'skills', 'languages', 'feats'] as const;
+const grantedFeats = computed(() => {
+  const picked = new Set(props.result.choiceGroups.flatMap(({ slots }) => slots.flatMap((slot) =>
+    slot.selected.filter(({ effective }) => effective).map(({ id }) => id))));
+  return props.result.progression.feats.filter(({ id }) => !picked.has(id));
+});
 const sections = computed(() => reviewSections.filter((id) => !props.only || id === props.only).map((id) => ({
   id, groups: choiceGroupsForSection(props.result.choiceGroups, id),
 })));
@@ -43,14 +48,39 @@ function skillLines(id: string) {
 function editLink(section: CharacterStep) {
   return sectionHref('edit', section, props.characterId);
 }
+
+type Group = ReturnType<typeof choiceGroupsForSection>[number];
+const featLabels = new Set(['Combat feat', 'General feat']);
+/** One entry per slot: bold title, description, who chose what, and conflicts that stay links. */
+function choiceEntries(group: Group) {
+  const granted = group.granted.map((grant) => ({
+    key: `granted:${grant.id}`, title: grant.name, description: grant.detail, meta: `Granted by ${grant.owner}`, remaining: 0,
+    conflicts: [] as { name: string; href: string; reason?: string }[], unselected: false,
+  }));
+  const slots = group.slots.filter((slot) => slot.used || slot.allowed).map((slot) => {
+    const effective = slot.selected.filter((pick) => pick.effective);
+    const feat = slot.poolKind === 'feats';
+    const remaining = Math.max(0, slot.allowed - effective.length);
+    const description = effective.flatMap((pick) => pick.detail.filter((line) => !featLabels.has(line)));
+    const added = slot.extra ? ` · +${slot.extra.count} from ${slot.extra.sources.join(', ')}` : '';
+    return {
+      key: slot.id,
+      title: feat && effective.length ? effective[0].name : slot.name,
+      description: feat ? description.slice(-1) : [...new Set(description)],
+      meta: feat ? `${slot.name}${slot.owner ? ` · Granted by ${slot.owner}` : ''}${added}`
+        : `Chosen: ${effective.length ? effective.map((pick) => pick.name).join(', ') : 'nothing yet'}${remaining && effective.length ? ` · ${remaining} more to choose` : ''}${added}`,
+      remaining: feat ? 0 : remaining,
+      conflicts: slot.selected.filter((pick) => !pick.effective)
+        .map((pick) => ({ name: pick.name, href: props.editHref(pick.field), reason: pick.reason })),
+      unselected: feat && !effective.length,
+    };
+  });
+  return [...granted, ...slots];
+}
 </script>
 
 <template>
   <article class="review-sheet character-dashboard">
-    <header v-if="!only" class="sheet-heading">
-      <h1 id="character-view-heading" tabindex="-1">{{ choices.name.trim() || 'Unnamed character' }}</h1>
-      <p><span v-if="result.race">{{ result.race.name }} · </span>Level {{ result.totalLevel }}<span v-if="result.classBreakdown.length"> · {{ result.classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / ') }}</span></p>
-    </header>
     <div class="review-body">
       <section v-if="!only" class="review-section" aria-labelledby="statistics-heading">
         <h2 id="statistics-heading">Statistics</h2>
@@ -111,7 +141,7 @@ function editLink(section: CharacterStep) {
         </template>
         <template v-if="section.id === 'class'">
           <details v-if="result.race || result.progression.classHistory.length" class="dashboard-details">
-            <summary>Class and racial notes</summary>
+            <summary>Level history</summary>
             <div v-if="result.race" class="feature-group">
               <h3>{{ result.race.name }}</h3>
               <p>{{ result.race.features.join(', ') }}</p>
@@ -125,14 +155,6 @@ function editLink(section: CharacterStep) {
               <dl v-if="entry.detail" class="identity-grid">
                 <div v-for="(value, label) in entry.detail" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
               </dl>
-            </div>
-          </details>
-          <details v-if="result.progression.selectedFeatures.length" class="dashboard-details">
-            <summary>Selected class features</summary>
-            <div v-for="feature in result.progression.selectedFeatures" :key="feature.id" class="feature-group">
-              <h3>{{ feature.name }}</h3>
-              <p v-if="feature.note">{{ feature.note }}</p>
-              <p class="section-note">{{ feature.source }}</p>
             </div>
           </details>
           <template v-for="entry in result.progression.classHistory" :key="entry.id">
@@ -178,28 +200,26 @@ function editLink(section: CharacterStep) {
           </details>
         </template>
         <p v-if="section.id === 'languages'" class="section-note">{{ result.languages.automatic.length + result.languages.validChoices.length }} effective languages · {{ result.languages.validChoices.length }} / {{ result.languages.budget ?? '—' }} bonus languages selected</p>
-        <ul v-if="section.id === 'feats' && result.progression.feats.length" class="situational-list">
-          <li v-for="feat in result.progression.feats" :key="feat.id">{{ feat.name }}</li>
+        <ul v-if="section.id === 'feats' && grantedFeats.length" class="choice-list" aria-label="Granted feats">
+          <li v-for="feat in grantedFeats" :key="feat.id" class="choice-entry">
+            <p class="choice-title"><strong>{{ feat.name }}</strong></p>
+            <p v-if="feat.note" class="choice-description">{{ feat.note }}</p>
+            <p class="choice-meta">Granted</p>
+          </li>
         </ul>
-        <details v-for="group in section.groups" :key="group.id" class="review-choice-group dashboard-details">
-          <summary>{{ group.name }} <span class="section-note">· {{ group.used }} / {{ group.allowed }}</span></summary>
-          <p v-if="group.reason" class="section-note">{{ group.reason }}</p>
-          <div v-for="grant in group.granted" :key="grant.id" class="review-pick">
-            <p>{{ grant.name }} <span class="section-note">· Automatic</span></p>
-            <p class="section-note">Granted by {{ grant.owner }} · Source: {{ grant.source }}</p>
-            <p v-for="detail in grant.detail" :key="detail" class="section-note">{{ detail }}</p>
-          </div>
-          <template v-for="slot in group.slots" :key="slot.id">
-            <p v-if="!slot.selected.length" class="section-note">{{ slot.name }} · {{ slot.allowed ? 'Unselected' : slot.reason || 'No allowance' }}</p>
-            <div v-for="pick in slot.selected" :key="pick.field" class="review-pick" :data-effective="pick.effective">
-              <a v-if="!only" class="issue-link" :href="editHref(pick.field)">{{ pick.name }}{{ pick.effective ? '' : ' · Inactive conflict' }}</a>
-              <p v-else>{{ pick.name }}</p>
-              <p class="section-note">{{ slot.name }}<span v-if="slot.owner"> · Granted by {{ slot.owner }}</span> · Source: {{ pick.source || slot.source }}</p>
-              <p v-for="detail in pick.detail" :key="detail" class="section-note">{{ detail }}</p>
-              <p v-if="pick.reason" class="error">{{ pick.reason }}</p>
-            </div>
-          </template>
-        </details>
+        <ul v-for="group in section.groups" :key="group.id" class="choice-list" :aria-label="group.name">
+          <li v-if="group.reason && !group.slots.length" class="section-note">{{ group.reason }}</li>
+          <li v-for="entry in choiceEntries(group)" :key="entry.key" class="choice-entry">
+            <p class="choice-title"><strong>{{ entry.title }}</strong></p>
+            <p v-for="line in entry.description" :key="line" class="choice-description">{{ line }}</p>
+            <p class="choice-meta">{{ entry.unselected ? 'Not chosen yet' : entry.meta }}</p>
+            <p v-for="conflict in entry.conflicts" :key="conflict.name" class="choice-conflict">
+              <a v-if="!only" class="issue-link" :href="conflict.href">{{ conflict.name }} · Inactive conflict</a>
+              <template v-else>{{ conflict.name }}</template>
+              <span v-if="conflict.reason" class="error"> {{ conflict.reason }}</span>
+            </p>
+          </li>
+        </ul>
       </section>
     </div>
   </article>
@@ -213,7 +233,15 @@ function editLink(section: CharacterStep) {
 .identity-grid dt { font-size: .8125rem; color: var(--muted); }
 .identity-grid dd { margin: .1rem 0 0; overflow-wrap: anywhere; }
 .dashboard-details { margin-block-start: .75rem; }
-.dashboard-details summary { color: var(--green); font-weight: 600; cursor: pointer; }
+.dashboard-details summary { color: var(--ink); font-weight: 600; cursor: pointer; list-style: none; display: flex; align-items: center; gap: .5rem; min-height: 2.25rem; }
+.dashboard-details summary::-webkit-details-marker { display: none; }
+.dashboard-details summary::after { content: ''; width: .45rem; height: .45rem; border-inline-end: 2px solid var(--muted); border-block-end: 2px solid var(--muted); rotate: 45deg; translate: 0 -.1rem; transition: rotate .15s; }
+.dashboard-details[open] summary::after { rotate: -135deg; translate: 0 .1rem; }
+.choice-list { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: .85rem; }
+.choice-entry p { margin: 0; }
+.choice-description, .choice-meta { color: var(--muted); font-size: .875rem; }
+.choice-meta { margin-block-start: .15rem; }
+.choice-conflict { margin-block-start: .35rem; padding: .5rem .75rem; border-radius: .375rem; background: var(--error-ground); }
 .ability-review-table caption { text-align: start; margin-block: .35rem; }
 .review-pick[data-effective="false"] { padding: .5rem .75rem; border-radius: .375rem; background: var(--error-ground); }
 @media (max-width: 42rem) {

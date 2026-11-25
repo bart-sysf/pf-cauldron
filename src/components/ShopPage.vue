@@ -1,0 +1,250 @@
+<script setup lang="ts">
+import { computed, reactive, ref } from 'vue';
+import { abilityNames, type Catalog, type Item, type Wondrous } from '../catalog/types';
+import { formatCoins } from '../engine/coins';
+import type { Customization } from '../engine/customization';
+import { isCustomizable } from '../engine/customization';
+import { effectDescription } from '../engine/choices';
+import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
+import { acquire, sell, unitPrice, unitWeight } from '../engine/inventory';
+import { isWeaponProficient } from '../engine/proficiency';
+import ItemCustomizer from './ItemCustomizer.vue';
+import type { DraftSession } from '../storage/draft-session';
+import type { CharacterChoices, evaluateCharacter } from '../engine/character';
+import { ids, slotNames, useInventory } from './useInventory';
+
+const props = defineProps<{
+  catalog: Catalog;
+  choices: CharacterChoices;
+  result: ReturnType<typeof evaluateCharacter>;
+  session: DraftSession;
+}>();
+const state = useInventory(props);
+const {
+  inventory, size, looting, status, error, goldText, goldError, startText, startError, characterName, starting, balance, debt,
+  sellMode, sellPercent, rows, wealth, wealthReference,
+} = state;
+
+const categories = [
+  { id: 'weapon', label: 'Weapons' }, { id: 'ammunition', label: 'Ammunition' }, { id: 'armor', label: 'Armor' },
+  { id: 'shield', label: 'Shields' }, { id: 'adventuring', label: 'Adventuring gear' }, { id: 'substance', label: 'Substances' },
+  { id: 'tool', label: 'Tools and kits' }, { id: 'clothing', label: 'Clothing' }, { id: 'wondrous', label: 'Magic items' },
+] as const;
+const categoryOf = (item: Item) => item.type === 'gear' ? item.section : item.type;
+
+const search = ref('');
+const category = ref<typeof categories[number]['id']>('weapon');
+const quantities = reactive<Record<string, number>>({});
+const ratings = reactive<Record<string, number>>({});
+const picks = reactive<Record<string, string[]>>({});
+const customizer = ref<InstanceType<typeof ItemCustomizer>>();
+const shopTarget = ref<Item>();
+
+const itemsByCategory = computed(() => props.catalog.items.filter((item) => categoryOf(item) === category.value)
+  .sort((a, b) => a.name.localeCompare(b.name)));
+const shopRows = computed(() => {
+  const query = search.value.trim();
+  const pool = query ? props.catalog.items : itemsByCategory.value;
+  return fuzzyFilter(pool, query, (item) => item.name).map(({ item, match }) => ({
+    item, parts: highlightParts(item.name, match.indices),
+  }));
+});
+const quantityOf = (item: Item) => quantities[item.id] ?? item.bundle ?? 1;
+const ratingOf = (item: Item) => ratings[item.id] ?? 0;
+const rated = (item: Item) => item.id === 'composite-longbow' || item.id === 'composite-shortbow';
+const priceOf = (item: Item) => unitPrice(item, rated(item) ? ratingOf(item) : undefined);
+const costOf = (item: Item) => priceOf(item) * Math.max(1, Math.floor(quantityOf(item)));
+const short = (item: Item) => !looting.value && !debt.value && costOf(item) > balance.value;
+const proficiency = computed(() => ({ raceId: props.choices.raceId, proficiencies: props.result.proficiencies }));
+function notProficient(item: Item) {
+  if (item.type === 'weapon') return !isWeaponProficient(props.catalog, item.id, proficiency.value);
+  if (item.type === 'armor' || item.type === 'shield') return !props.result.proficiencies.has(item.proficiency);
+  return false;
+}
+const pickedAbilities = (item: Item) => item.type === 'wondrous' && item.abilityChoice
+  ? picks[item.id] ?? item.abilityChoice.from.slice(0, 2) : [];
+const pickProblem = (item: Item) => item.type === 'wondrous' && item.abilityChoice
+  && (new Set(pickedAbilities(item)).size !== item.abilityChoice.count || pickedAbilities(item).length !== item.abilityChoice.count);
+function setPick(item: Wondrous, index: number, value: string) {
+  const next = [...pickedAbilities(item)];
+  next[index] = value;
+  picks[item.id] = next;
+}
+function take(item: Item, custom?: Customization, asLoot = false) {
+  if (!inventory.value) return;
+  const free = looting.value || asLoot;
+  const quantity = Math.floor(quantityOf(item));
+  const choices = item.type === 'wondrous' && item.abilityChoice ? { abilities: pickedAbilities(item).join(',') } : undefined;
+  const outcome = acquire(inventory.value, props.catalog, {
+    itemId: item.id, quantity, size: size.value, strengthRating: rated(item) ? ratingOf(item) : undefined, free,
+    custom: custom ?? (choices ? { choices } : undefined),
+  }, ids());
+  const bought = outcome.ok ? outcome.inventory.log.at(-1)?.label.replace(/^(Bought|Looted)\s*/, '') : '';
+  state.commit(outcome, outcome.ok ? `${free ? 'Looted' : 'Bought'} ${bought}.` : '');
+}
+function openCustomizer(item: Item) {
+  shopTarget.value = item;
+  customizer.value?.open({ item, size: size.value, strengthRating: rated(item) ? ratingOf(item) : undefined, quantity: Math.floor(quantityOf(item)) });
+}
+function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boolean) {
+  if (shopTarget.value) take(shopTarget.value, custom, Boolean(loot));
+}
+
+/** What a magic item does, in the words the inspector uses. */
+function effectSummary(item: Wondrous) {
+  const names: Record<string, string> = { ac: 'AC', saves: 'all saves', speed: 'speed' };
+  return item.effects.flatMap((effect) => {
+    if (effect.kind === 'ability-bonus' && typeof effect.value === 'number') return [`+${effect.value} ${abilityNames[effect.ability]}`];
+    if (effect.kind === 'stat-modifier' && typeof effect.value === 'number') return [`+${effect.value} ${names[effect.stat] ?? effect.stat}${effect.bonusType ? ` (${effect.bonusType.replace('-', ' ')})` : ''}`];
+    if (effect.kind === 'skill-modifier' && typeof effect.value === 'number') {
+      const skill = props.catalog.skills.find(({ id }) => id === effect.skill)?.name ?? effect.skill;
+      return [`+${effect.value} ${skill}${effect.vs ? ` ${effect.vs}` : ''}`];
+    }
+    if (effect.kind === 'feature-modifier' || effect.kind === 'extra-choice') return [effectDescription(effect, undefined, props.catalog)];
+    return [];
+  }).join(', ');
+}
+
+const locationHint = (entry: { location: string; container?: string }) => {
+  if (entry.location === 'equipped') return 'Equipped';
+  if (entry.location === 'stored') return 'Stored';
+  return entry.container ? 'In a container' : 'Carried';
+};
+function sellStack(key: string, quantity: number) {
+  if (inventory.value) state.commit(sell(inventory.value, props.catalog, key, quantity, ids()));
+}
+const customPercent = ref<number | undefined>();
+function setCustom(event: Event) {
+  const value = Number((event.target as HTMLInputElement).value);
+  customPercent.value = value;
+  if (Number.isInteger(value) && value >= 0 && value <= 100) state.chooseSell('custom', value);
+}
+</script>
+
+<template>
+  <div class="editor-heading">
+    <div><h1 id="character-view-heading" tabindex="-1">Shop</h1></div>
+  </div>
+  <p class="visually-hidden" role="status" aria-live="polite">{{ error || status }}</p>
+  <p v-if="error" class="error" role="alert">{{ error }}</p>
+  <p v-else-if="status" class="section-note equipment-status">{{ status }}</p>
+
+  <section v-if="!inventory" class="form-section equipment-block" aria-labelledby="starting-heading">
+    <h2 id="starting-heading">Starting gold</h2>
+    <p class="section-note">Choose how much gold {{ characterName }} starts with. You can adjust the balance later.</p>
+    <div v-if="starting" class="equipment-actions">
+      <button type="button" class="button button-primary" @click="state.takeAverage">Take average ({{ formatCoins(starting.averageCp) }})</button>
+      <button type="button" class="button button-secondary" @click="state.rollGold">Roll {{ starting.dice }}d6 × 10 gp</button>
+    </div>
+    <form class="equipment-form" @submit.prevent="state.enterStart">
+      <label for="starting-amount">Enter amount</label>
+      <div class="equipment-actions">
+        <input id="starting-amount" v-model="startText" type="text" @keydown.enter.prevent="state.enterStart" inputmode="decimal" autocomplete="off" placeholder="175" />
+        <button type="submit" class="button button-secondary">Use amount</button>
+      </div>
+      <p v-if="startError" class="error" role="alert">{{ startError }}</p>
+    </form>
+  </section>
+
+  <div v-else class="equipment-columns shop-columns">
+    <section class="form-section equipment-block equipment-main" aria-labelledby="shop-heading">
+      <h2 id="shop-heading">Items</h2>
+      <div class="field">
+        <label for="shop-search">Search items</label>
+        <input id="shop-search" v-model="search" type="search" autocomplete="off" />
+      </div>
+      <div v-if="!search.trim()" class="equipment-tabs" role="group" aria-label="Item categories">
+        <button v-for="entry in categories" :key="entry.id" type="button" class="button button-secondary"
+          :aria-pressed="category === entry.id" @click="category = entry.id">{{ entry.label }}</button>
+      </div>
+      <p v-if="!shopRows.length" class="section-note">No matching items.</p>
+      <ul class="equipment-list shop-list">
+        <li v-for="{ item, parts } in shopRows" :key="item.id" class="inventory-row">
+          <div class="equipment-name">
+            <strong><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
+            <span v-if="notProficient(item)" class="equipment-tag">Not proficient</span>
+            <span class="section-note">{{ formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template></span>
+            <span v-if="item.type === 'gear' && item.container?.volume" class="section-note">Holds {{ item.container.volume }}</span>
+            <span v-if="item.type === 'wondrous'" class="section-note">{{ slotNames[item.slot] }} slot · {{ effectSummary(item) }}</span>
+            <span v-if="item.note" class="section-note">{{ item.note }}</span>
+            <span v-if="short(item)" class="section-note">Costs {{ formatCoins(costOf(item)) }}; you have {{ formatCoins(balance) }}.
+              <button type="button" class="link-button" @click="take(item, undefined, true)">Treat as loot</button></span>
+          </div>
+          <div class="equipment-actions">
+            <template v-if="rated(item)">
+              <label :for="`rating-${item.id}`" class="visually-hidden">Strength rating</label>
+              <select :id="`rating-${item.id}`" :value="ratingOf(item)" @change="ratings[item.id] = Number(($event.target as HTMLSelectElement).value)">
+                <option v-for="rating in [0, 1, 2, 3, 4, 5]" :key="rating" :value="rating">Rating {{ rating }}</option>
+              </select>
+            </template>
+            <template v-if="item.type === 'wondrous' && item.abilityChoice">
+              <label v-for="index in [0, 1]" :key="index" :for="`pick-${item.id}-${index}`" class="visually-hidden">Ability {{ index + 1 }}</label>
+              <select v-for="index in [0, 1]" :id="`pick-${item.id}-${index}`" :key="`select-${index}`" :value="pickedAbilities(item)[index]"
+                @change="setPick(item, index, ($event.target as HTMLSelectElement).value)">
+                <option v-for="ability in item.abilityChoice.from" :key="ability" :value="ability">{{ abilityNames[ability] }}</option>
+              </select>
+            </template>
+            <button v-if="isCustomizable(item)" type="button" class="button button-secondary" @click="openCustomizer(item)">Customize and buy</button>
+            <label :for="`buy-${item.id}`" class="visually-hidden">Quantity</label>
+            <input :id="`buy-${item.id}`" :value="quantityOf(item)" type="number" min="1" step="1" class="equipment-quantity"
+              @input="quantities[item.id] = Number(($event.target as HTMLInputElement).value)" />
+            <button type="button" class="button button-primary" :disabled="short(item) || Boolean(pickProblem(item))" @click="take(item)">{{ looting ? 'Loot' : 'Buy' }}</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="equipment-side" aria-label="Gold and gear">
+      <section class="form-section equipment-block" aria-labelledby="gold-heading">
+        <h2 id="gold-heading">Gold</h2>
+        <dl class="equipment-wealth">
+          <div><dt>Balance</dt><dd data-testid="balance" :class="{ negative: balance < 0 }">{{ formatCoins(balance) }}</dd></div>
+          <div><dt>Total wealth</dt><dd>{{ formatCoins(wealth) }}</dd></div>
+        </dl>
+        <p v-if="wealthReference" class="section-note">{{ wealthReference }}</p>
+        <form class="equipment-form" @submit.prevent="state.applyGold">
+          <label for="gold-amount">Add or spend gold</label>
+          <div class="equipment-actions">
+            <input id="gold-amount" v-model="goldText" type="text" @keydown.enter.prevent="state.applyGold" inputmode="decimal" autocomplete="off" placeholder="25 or -3 sp"
+              :aria-invalid="Boolean(goldError)" aria-describedby="gold-error" />
+            <button type="submit" class="button button-secondary">Apply</button>
+          </div>
+          <p id="gold-error" class="error" role="alert">{{ goldError }}</p>
+        </form>
+        <label class="switch-row"><input id="switch-loot" v-model="looting" type="checkbox" role="switch" />
+          <span><strong>Loot</strong><small class="section-note">Take items for free</small></span></label>
+        <label class="switch-row"><input id="switch-debt" type="checkbox" role="switch" :checked="debt" @change="state.toggleDebt(($event.target as HTMLInputElement).checked)" />
+          <span><strong>Allow debt</strong><small class="section-note">Balance may go below 0</small></span></label>
+        <fieldset class="sell-rate">
+          <legend>Sell at</legend>
+          <div class="segmented">
+            <button type="button" class="button button-secondary" :aria-pressed="sellMode === 'half'" @click="state.chooseSell('half')">Half (rules)</button>
+            <button type="button" class="button button-secondary" :aria-pressed="sellMode === 'full'" @click="state.chooseSell('full')">Full</button>
+            <button type="button" class="button button-secondary" :aria-pressed="sellMode === 'custom'" @click="state.chooseSell('custom')">Custom %</button>
+          </div>
+          <div v-if="sellMode === 'custom'" class="field">
+            <label for="sell-percent">Percent of the listed price</label>
+            <input id="sell-percent" class="equipment-quantity" type="number" min="0" max="100" step="1"
+              :value="customPercent ?? sellPercent" @input="setCustom" />
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="form-section equipment-block" aria-labelledby="gear-heading">
+        <h2 id="gear-heading">Your gear</h2>
+        <p v-if="!rows.length" class="section-note">Nothing owned yet.</p>
+        <ul v-else class="equipment-list">
+          <li v-for="{ entry } in rows" :key="entry.key" class="gear-row">
+            <span class="equipment-name"><strong>{{ state.displayName(entry) }}</strong>
+              <span class="section-note">× {{ entry.quantity }} · {{ locationHint(entry) }}</span></span>
+            <button type="button" class="button button-secondary" @click="sellStack(entry.key, entry.quantity)">Sell {{ formatCoins(state.salePrice(entry)) }}</button>
+          </li>
+        </ul>
+        <p v-if="state.undoableEntry.value" class="section-note last-line">Last: {{ state.undoableEntry.value.label }}
+          <template v-if="state.undoableEntry.value.cp"> · {{ state.amount(state.undoableEntry.value.cp) }}</template>
+          <button v-if="state.undoable.value === state.undoableEntry.value.id" type="button" class="link-button" @click="state.undo">Undo</button></p>
+      </section>
+    </aside>
+  </div>
+  <ItemCustomizer ref="customizer" :catalog="catalog" :balance="balance" :looting="looting" :debt="debt" @submit="applyCustom" />
+</template>

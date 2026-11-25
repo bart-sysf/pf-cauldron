@@ -1,7 +1,8 @@
 import { type AbilityId, type Catalog, type CharacterClass } from '../catalog/types';
 import type { AdvancementEntry, CharacterChoices } from './character';
 import type { CharacterIssue, EvaluatedChoiceGroup } from './choices';
-import { activeFeatures, evaluateSheet, grantedFeatIds, type SourcedEffect } from './features';
+import { extraAllowance, ownedEffects, sameAllowance, type OwnedEffect } from './effects';
+import { activeFeatures, evaluateSheet, type SourcedEffect } from './features';
 import { evaluateGrants, featPool, levelGrants, type LevelGrant } from './level-grants';
 import { classEligibility, firstPrerequisite, ruleId, type RuleContext } from './prerequisites';
 import { classCasting, spellChoices, spellReplacement } from './spell-progression';
@@ -98,16 +99,6 @@ export function startingRuleContext(catalog: Catalog, choices: CharacterChoices,
   return makeRuleContext(catalog, choices, classes, scores, choices.skillRanks, new Set(), featIds);
 }
 
-const optionIndex = new WeakMap<Catalog, Map<string, Catalog['choiceOptions'][number]>>();
-function optionEffects(catalog: Catalog, id: string) {
-  let index = optionIndex.get(catalog);
-  if (!index) {
-    index = new Map(catalog.choiceOptions.map((option) => [option.id, option]));
-    optionIndex.set(catalog, index);
-  }
-  return index.get(id)?.effects ?? [];
-}
-
 function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: Map<string, number>,
   scores: AbilityScores, ranks: Record<string, number>, selected: ReadonlySet<string>, featIds: string[]): RuleContext {
   const features = classFeatures(catalog, classes, selected);
@@ -119,21 +110,23 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
     if (parameter) feats.add(parameter.baseId);
   };
   for (const id of featIds) addFeat(id);
-  let active = activeFeatures(catalog, { raceId: choices.raceId, classLevels: classes, totalLevel: level, selected, feats });
-  // Granted feats can unlock feat-sourced features, which can grant more feats.
+  const activation = () => activeFeatures(catalog, { raceId: choices.raceId, classLevels: classes, totalLevel: level, selected, feats });
+  const ownedNow = (active: ReturnType<typeof activation>) => ownedEffects(catalog, {
+    activeFeatures: active, selectedOptionIds: selected, featIds: feats, inventory: choices.inventory,
+  });
+  // Granted feats can unlock feat-sourced features, which can grant more feats. Feats and items grant feats too.
+  let active = activation();
+  let owned = ownedNow(active);
   for (let size = -1; size !== feats.size;) {
     size = feats.size;
-    active = activeFeatures(catalog, { raceId: choices.raceId, classLevels: classes, totalLevel: level, selected, feats });
-    for (const id of grantedFeatIds(active)) addFeat(id);
+    active = activation();
+    owned = ownedNow(active);
+    for (const { effect } of owned) if (effect.kind === 'grant-feat') addFeat(effect.id);
   }
   const proficiencies = new Set(catalog.classes.filter(({ id }) => classes.has(id)).flatMap(({ proficiencies }) => proficiencies ?? []));
-  const effects = [...active.flatMap(({ feature }) => feature.effects), ...[...selected].flatMap((id) => optionEffects(catalog, id))];
-  for (const effect of effects) {
+  for (const { effect } of owned) {
     if (effect.kind === 'rule-feature') features.add(effect.id);
     if (effect.kind === 'proficiency') proficiencies.add(effect.id);
-  }
-  for (const feat of catalog.feats) {
-    if (feats.has(feat.id)) for (const effect of feat.effects) if (effect.kind === 'proficiency') proficiencies.add(effect.id);
   }
   const deity = catalog.deities.find(({ id }) => id === choices.deityId);
   // Stays in code: the favored weapon comes from the chosen deity, not from catalog features.
@@ -142,7 +135,7 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
     raceId: choices.raceId, classId: choices.classId, classLevels: classes, abilities: scores,
     level, skillRanks: ranks,
     bab: baseTotals(catalog, classes).bab, casterLevel: maxCasterLevel(catalog, classes),
-    features, feats, proficiencies,
+    features, feats, proficiencies, owned,
     deityId: choices.deityId || undefined, alignment: choices.alignment || undefined,
   };
 }
@@ -229,20 +222,36 @@ function startingLevelPicks(choices: CharacterChoices, dynamic: boolean) {
 export const oldLevelPicks = (choices: CharacterChoices) => startingLevelPicks(choices, false);
 
 function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: CharacterClass, classLevel: number,
-  totalLevel: number, context: RuleContext, picks: Record<string, string[]>, learned: ReadonlySet<string>, scores: AbilityScores, validateProfile = true) {
-  const grants = levelGrants(catalog, entry, classLevel, totalLevel);
+  totalLevel: number, context: RuleContext, picks: Record<string, string[]>, learned: ReadonlySet<string>, scores: AbilityScores,
+  validateProfile = true, applied: ReadonlySet<string> = new Set()) {
   const featurePicks = Object.fromEntries(Object.entries(picks).filter(([id]) => !id.startsWith('spells:')));
-  const features = evaluateGrants(catalog, choices, grants, featurePicks, context, validateProfile);
-  const spells = spellLevelGrants(catalog, entry, classLevel, scores, features.features, learned);
-  const secondary = secondaryChoices(catalog, entry, classLevel, features.selected, scores);
-  return evaluateGrants(catalog, choices, [...grants, ...spells, ...secondary], picks, context, validateProfile);
+  // Extra choices apply to the first instance of a grant only. Picked feats can add more, so repeat until stable.
+  const pending = (owned: readonly OwnedEffect[]) => new Map([...extraAllowance(owned)].filter(([id]) => !applied.has(id)));
+  let extra = pending(context.owned ?? []);
+  for (let pass = 0; ; pass++) {
+    const grants = levelGrants(catalog, entry, classLevel, totalLevel, extra);
+    const features = evaluateGrants(catalog, choices, grants, featurePicks, context, validateProfile);
+    const spells = spellLevelGrants(catalog, entry, classLevel, scores, features.features, learned);
+    const secondary = secondaryChoices(catalog, entry, classLevel, features.selected, scores);
+    const result = evaluateGrants(catalog, choices, [...grants, ...spells, ...secondary], picks, context, validateProfile);
+    const fromPicks = result.selected.flatMap(({ option }) => option.featId
+      ? option.effects.map((effect): OwnedEffect => ({ effect, source: option.name, origin: 'feat' })) : []);
+    const next = pending([...(context.owned ?? []), ...fromPicks]);
+    if (pass >= 2 || sameAllowance(extra, next)) {
+      return { ...result, extraApplied: grants.flatMap(({ id, extra: added }) => added ? [id.split(':')[0]] : []) };
+    }
+    extra = next;
+  }
 }
 
-export function startingLevelGrants(catalog: Catalog, choices: CharacterChoices, starting: StartingState) {
+/** `outside` carries effects from later levels, which can add choices to the starting grants. */
+export function startingLevelGrants(catalog: Catalog, choices: CharacterChoices, starting: StartingState,
+  outside: readonly OwnedEffect[] = []) {
   const entry = startingClass(catalog, choices);
-  const context = startingRuleContext(catalog, choices, starting.abilities, starting.featSlots.map(({ id }) => id));
+  const seed = startingRuleContext(catalog, choices, starting.abilities, starting.featSlots.map(({ id }) => id));
+  const context = outside.length ? { ...seed, owned: [...(seed.owned ?? []), ...outside] } : seed;
   return entry ? evaluateNewGrants(catalog, choices, entry, 1, 1, context, startingLevelPicks(choices, true), new Set(), starting.abilities, !choices.advancement.length)
-    : evaluateGrants(catalog, choices, [], startingLevelPicks(choices, true), context);
+    : { ...evaluateGrants(catalog, choices, [], startingLevelPicks(choices, true), context), extraApplied: [] as string[] };
 }
 
 export function favoredClasses(choices: CharacterChoices) {
@@ -259,6 +268,8 @@ interface ProgressState {
   selected: Set<string>;
   learned: Map<string, Set<string>>;
   issues: CharacterIssue[];
+  /** Grants whose extra choices an earlier level already used. */
+  extraApplied: Set<string>;
 }
 function detachedState(initial: ProgressState): ProgressState {
   return {
@@ -270,6 +281,7 @@ function detachedState(initial: ProgressState): ProgressState {
     selected: new Set(initial.selected),
     learned: new Map([...initial.learned.entries()].map(([id, spells]) => [id, new Set(spells)])),
     issues: [...initial.issues],
+    extraApplied: new Set(initial.extraApplied),
   };
 }
 
@@ -291,11 +303,12 @@ function startingState(choices: CharacterChoices, starting: StartingState,
   return {
     scores: starting.abilities, ranks: starting.skillRanks, effects, purchasedFeats, selected,
     classes: new Map(choices.classId ? [[choices.classId, 1]] : []),
-    learned: new Map([[choices.classId, learned]]), issues: [],
+    learned: new Map([[choices.classId, learned]]), issues: [], extraApplied: new Set(grants.extraApplied),
   } satisfies ProgressState;
 }
 
-function futureRankBudget(catalog: Catalog, choices: CharacterChoices, state: ProgressState, history: AdvancementEntry[]) {
+function futureRankBudget(catalog: Catalog, choices: CharacterChoices, state: ProgressState, history: AdvancementEntry[],
+  owned: readonly OwnedEffect[]) {
   const modifier = state.scores.int.modifier;
   if (modifier === null) return null;
   const classRanks = [...state.classes.entries()].reduce((sum, [id, level]) => {
@@ -304,8 +317,9 @@ function futureRankBudget(catalog: Catalog, choices: CharacterChoices, state: Pr
   }, 0);
   if (!startingClass(catalog, choices)) return null;
   const levels = history.length + 1;
-  const additional = state.effects.reduce((sum, { effect }) =>
-    effect.kind === 'skill-ranks' ? sum + effect.value * (effect.perLevel ? levels : 1) : sum, 0);
+  // A feat's effects arrive through the pick and through the owned list; each effect counts once.
+  const additional = [...new Set([...state.effects.map(({ effect }) => effect), ...owned.map(({ effect }) => effect)])]
+    .reduce((sum, effect) => effect.kind === 'skill-ranks' ? sum + effect.value * (effect.perLevel ? levels : 1) : sum, 0);
   const favored = favoredClasses(choices);
   const rewards = history.filter(({ classId, favoredBenefit }) => favoredBenefit === 'skill' && favored.includes(classId)).length;
   return classRanks + additional + rewards;
@@ -394,9 +408,10 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
   const context = makeRuleContext(catalog, choices, next.classes, next.scores, next.ranks, next.selected,
     next.purchasedFeats.map(({ id }) => id));
   const evaluated = evaluateNewGrants(catalog, choices, entry, classLevel, totalLevel, context,
-    draft.picks, next.learned.get(entry.id) ?? new Set(), next.scores, validateAlignment);
+    draft.picks, next.learned.get(entry.id) ?? new Set(), next.scores, validateAlignment, previous.extraApplied);
+  for (const id of evaluated.extraApplied) next.extraApplied.add(id);
   addFeatureChoices(next, entry, totalLevel, classLevel, evaluated);
-  const totalRankBudget = futureRankBudget(catalog, choices, next, [...prior, draft]);
+  const totalRankBudget = futureRankBudget(catalog, choices, next, [...prior, draft], context.owned ?? []);
   const rankBudget = totalRankBudget === null ? null : totalRankBudget - Object.values(previous.ranks).reduce((sum, rank) => sum + rank, 0);
   if (rankBudget === null || spent !== rankBudget) {
     add('skills', rankBudget === null ? 'Resolve Intelligence before allocating ranks.'
@@ -545,13 +560,12 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     return skill ? [{ id, name: skill.name, note: 'Skill Mastery', source: catalog.sourceByKind.skills[skill.id] }] : [];
   });
   const feats = catalog.feats.filter(({ id }) => context.feats?.has(id));
-  const classSkillBudget = futureRankBudget(catalog, choices, state, choices.advancement);
-  const automaticLanguages = sheet.active.flatMap(({ feature }) =>
-    feature.effects.flatMap((effect) => effect.kind === 'language' ? [effect.id] : []));
+  const classSkillBudget = futureRankBudget(catalog, choices, state, choices.advancement, context.owned ?? []);
+  const automaticLanguages = [...new Set((context.owned ?? []).flatMap(({ effect }) => effect.kind === 'language' ? [effect.id] : []))];
   return {
     totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures,
     conditionals: sheet.conditionals, defenses: sheet.defenses, features: sheet.features, states: sheet.states,
-    currentAbilities: sheet.scores, automaticLanguages, equipment: sheet.equipment,
+    currentAbilities: sheet.scores, automaticLanguages, equipment: sheet.equipment, owned: context.owned ?? [],
     proficiencies: context.proficiencies ?? new Set<string>(),
     skillBudget: classSkillBudget, spentRanks: Object.values(state.ranks).reduce((sum, rank) => sum + rank, 0),
   };

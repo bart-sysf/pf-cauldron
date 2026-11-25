@@ -8,8 +8,8 @@ import {
   isMasterwork, materialOf, normalizeCustom, validateCustomization, type Customization,
 } from '../engine/customization';
 
-const props = defineProps<{ catalog: Catalog; balance: number; looting: boolean }>();
-const emit = defineEmits<{ submit: [mode: 'buy' | 'upgrade', custom: Customization] }>();
+const props = defineProps<{ catalog: Catalog; balance: number; looting: boolean; debt?: boolean }>();
+const emit = defineEmits<{ submit: [mode: 'buy' | 'upgrade', custom: Customization, loot?: boolean] }>();
 
 type Mode = 'buy' | 'upgrade';
 const dialog = ref<HTMLDialogElement>();
@@ -69,13 +69,13 @@ const unitPrice = computed(() => item.value ? customPrice(props.catalog, entryLi
 const weight = computed(() => item.value ? entryWeight(props.catalog, entryLike.value) : 0);
 const unitCost = computed(() => mode.value === 'buy' ? unitPrice.value : Math.max(0, unitPrice.value - base.owned));
 const cost = computed(() => props.looting ? 0 : unitCost.value * base.quantity);
-const afford = computed(() => cost.value <= props.balance);
+const afford = computed(() => cost.value <= props.balance || Boolean(props.debt));
 const priceText = (ability: { price: { bonus: number } | { gp: number } }) =>
   'bonus' in ability.price ? `+${ability.price.bonus} bonus` : formatCoins(ability.price.gp * 100);
 
 const buttonLabel = computed(() => {
-  if (mode.value === 'buy') return props.looting ? 'Take for free' : `Buy for ${formatCoins(cost.value)}`;
-  if (props.looting) return 'Upgrade for free';
+  if (mode.value === 'buy') return props.looting ? 'Loot' : `Buy for ${formatCoins(cost.value)}`;
+  if (props.looting) return 'Upgrade as loot';
   return cost.value === 0 ? 'Save' : `Upgrade for ${formatCoins(cost.value)}`;
 });
 
@@ -86,16 +86,16 @@ function toggle(state: EndState, id: string, on: boolean) {
 const choiceValues = (kind: 'creature-type' | 'energy') => kind === 'energy' ? energyTypes : creatureTypes;
 const materialName = (id: string) => materialOf(props.catalog, id)?.name ?? id;
 
-function submit() {
-  if (problem.value || !afford.value) return;
-  emit('submit', mode.value, custom.value);
+function submit(loot = false) {
+  if (problem.value || (!loot && !afford.value)) return;
+  emit('submit', mode.value, custom.value, loot || undefined);
   dialog.value?.close();
 }
 </script>
 
 <template>
   <dialog ref="dialog" class="customizer-dialog" aria-labelledby="customizer-heading">
-    <form v-if="item" method="dialog" @submit.prevent="submit">
+    <form v-if="item" method="dialog" @submit.prevent="submit()">
       <h2 id="customizer-heading">Customize {{ item.name }}</h2>
       <div class="customizer-fields">
         <div class="field customizer-check">
@@ -157,6 +157,9 @@ function submit() {
         <button type="button" class="button button-secondary" @click="dialog?.close()">Cancel</button>
         <button type="submit" class="button button-primary" :disabled="Boolean(problem) || !afford">{{ buttonLabel }}</button>
       </div>
+      <p v-if="!problem && !afford" class="loot-note">
+        <button type="button" class="link-button" @click="submit(true)">Treat as loot</button>
+      </p>
     </form>
   </dialog>
 </template>

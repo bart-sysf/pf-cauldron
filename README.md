@@ -1,6 +1,6 @@
-# FeatForge
+# Cauldron
 
-FeatForge is a local character builder for Pathfinder First Edition. The Core starter catalog covers an unequipped level 1 Human or Dwarf Fighter or Rogue, including point-buy, rolled or manually entered ability scores, skill ranks, feats, languages, and a favored class benefit.
+Cauldron is a local character builder for Pathfinder First Edition. The Core starter catalog covers an unequipped level 1 Human or Dwarf Fighter or Rogue, including point-buy, rolled or manually entered ability scores, skill ranks, feats, languages, and a favored class benefit.
 
 ## Develop locally
 
@@ -20,7 +20,7 @@ pnpm run build
 pnpm run preview --background
 ```
 
-Open [the built preview](http://localhost:4321) after stopping the development server. Use `pnpm exec astro preview stop` to stop the preview. FeatForge runs as a static site and requires no remote API.
+Open [the built preview](http://localhost:4321) after stopping the development server. Use `pnpm exec astro preview stop` to stop the preview. Cauldron runs as a static site and requires no remote API.
 
 The browser saves your character roster in IndexedDB. Use the same browser, host and port to reopen a bookmark. For example, `localhost:4321` and `127.0.0.1:4321` have separate rosters. Clearing this site’s browser data removes that roster.
 
@@ -40,7 +40,7 @@ The roster shows an open-action count for each character. The dashboard shows th
 
 Method changes that replace entered values can be cancelled. Racial adjustments apply after base generation, including selectable adjustments on the ability page. The dashboard shows base, racial adjustment, final score and modifier separately.
 
-The roster upgrade automatically moves a compatible single-character save under its original ID. Early saves reopen with manual ability generation and optional identity details blank. Unsupported records stay intact and the roster shows a recovery notice. If an older tab blocks the upgrade, close old FeatForge tabs and retry. If two tabs change the same character, FeatForge preserves the first committed revision and offers the other tab a reload. The character menu’s **Delete this character** link asks for confirmation before removing the sheet from this browser.
+The roster upgrade automatically moves a compatible single-character save under its original ID. Early saves reopen with manual ability generation and optional identity details blank. Unsupported records stay intact and the roster shows a recovery notice. If an older tab blocks the upgrade, close old Cauldron tabs and retry. If two tabs change the same character, Cauldron preserves the first committed revision and offers the other tab a reload. The character menu’s **Delete this character** link asks for confirmation before removing the sheet from this browser.
 
 ### Buy skill ranks
 

@@ -63,7 +63,9 @@ export type Effect =
   | { kind: 'language'; id: string }
   | { kind: 'cmb-class-level'; classId: string }
   | { kind: 'weapon-critical'; weapon: string }
-  | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' };
+  | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' }
+  | { kind: 'feature-modifier'; features: string[]; uses?: Amount; dc?: Amount; value?: string; amount?: Amount; note?: string; minLevel?: number }
+  | { kind: 'extra-choice'; grant: string; count: number };
 
 export const abilityNames: Record<AbilityId, string> = {
   str: 'Strength',
@@ -74,12 +76,12 @@ export const abilityNames: Record<AbilityId, string> = {
   cha: 'Charisma',
 };
 
+/** Every effect a feature, feat or item can carry. */
+export type CharacterEffect = Exclude<Effect, { kind: 'ability-adjustment' }>;
 export type ChoiceEffect =
   | { kind: 'ability-adjustment'; ability: AbilityId; value: number }
-  | Extract<Effect, { kind: 'skill-ranks' | 'stat-modifier' | 'skill-modifier' | 'skill-focus' | 'grant-feat' | 'proficiency'
-    | 'ability-bonus' | 'class-skill' | 'untrained-skill' | 'skill-substitute' | 'defense' | 'rule-feature' | 'language'
-    | 'weapon-critical' | 'flag' }>;
-export type FeatEffect = Extract<Effect, { kind: 'stat-modifier' | 'skill-modifier' | 'skill-focus' | 'proficiency' | 'weapon-critical' | 'flag' }>;
+  | CharacterEffect;
+export type FeatEffect = CharacterEffect;
 
 export type Prerequisite =
   | { kind: 'minimum-ability'; ability: AbilityId; value: number }
@@ -264,10 +266,12 @@ interface ItemBase extends Entity {
   smallWeight?: 'half' | 'quarter';
   bundle?: number;
   note?: string;
+  /** Trade goods sell at full value. */
+  tradeGood?: true;
   effects?: ItemEffect[];
 }
-export type ItemEffect = Extract<Effect, { kind: 'skill-modifier' | 'stat-modifier' }>;
-export type AbilityEffect = ItemEffect | Extract<Effect, { kind: 'defense' }>;
+export type ItemEffect = CharacterEffect;
+export type AbilityEffect = ItemEffect;
 export interface Weapon extends ItemBase {
   type: 'weapon';
   proficiency: 'simple' | 'martial' | 'exotic';
@@ -293,12 +297,16 @@ export interface Shield extends ItemBase {
   type: 'shield'; bonus: number; maxDex?: number; checkPenalty: number; spellFailure: number;
   proficiency: 'shields' | 'tower-shields'; attackPenalty?: number; handsFree?: boolean; material: 'steel' | 'wood';
 }
-export interface Gear extends ItemBase { type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' }
+export interface Gear extends ItemBase {
+  type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing';
+  /** A container; `volume` is guide text, `pounds` an enforced capacity. */
+  container?: { volume?: string; pounds?: number };
+}
 export type Slot = 'belt' | 'body' | 'chest' | 'eyes' | 'feet' | 'hands' | 'head' | 'headband' | 'neck' | 'ring' | 'shoulders' | 'wrists';
 export interface Wondrous extends Omit<ItemBase, 'effects'> {
   type: 'wondrous';
   slot: Slot;
-  effects: (ItemEffect | Extract<Effect, { kind: 'ability-bonus' }>)[];
+  effects: ItemEffect[];
   /** Belts of physical might and headbands of mental prowess: the owner picks `count` of `from`. */
   abilityChoice?: { count: 2; from: AbilityId[]; value: number };
 }

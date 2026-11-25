@@ -25,24 +25,30 @@ const targetLabels: Record<string, string> = {
 };
 const lines = computed(() => props.conditionals.filter(({ target }) => !target.startsWith('skill:')).map(({ target, value, vs, sources }) =>
   `${targetLabels[target] ?? target} ${signed(value)}${vs === 'always' ? '' : ` ${vsText(vs)}`} (${sources.join(', ')})`));
-const cells = computed(() => [
-  ['Max HP', props.stats.hp ?? '—'],
-  ['AC', props.stats.ac ?? '—'],
-  ['Touch AC', props.stats.touchAc ?? '—'],
-  ['Flat-footed AC', props.stats.flatFootedAc ?? '—'],
-  ['Initiative', signed(props.stats.initiative)],
-  ['Base attack bonus', props.iterativeAttacks.length ? props.iterativeAttacks.map(signed).join('/') : '—'],
-  ['Melee attack', signed(props.stats.melee)],
-  ['Ranged attack', signed(props.stats.ranged)],
-  ['CMB', signed(props.stats.cmb)],
-  ['CMD', props.stats.cmd ?? '—'],
-  ['Fortitude', signed(props.stats.fort)],
-  ['Reflex', signed(props.stats.ref)],
-  ['Will', signed(props.stats.will)],
-  ['Speed', props.stats.speed === null ? '—' : `${props.stats.speed} ft`],
-  ['Size', props.stats.size === 'small' ? 'Small' : 'Medium'],
-  ...(props.spellFailure ? [['Arcane spell failure', `${props.spellFailure}%`]] as const : []),
-] as const);
+const groups = computed(() => [
+  { name: 'Defense', cells: [
+    ['Max HP', props.stats.hp ?? '—'],
+    ['AC', props.stats.ac ?? '—'],
+    ['Touch AC', props.stats.touchAc ?? '—'],
+    ['Flat-footed AC', props.stats.flatFootedAc ?? '—'],
+    ['Fortitude', signed(props.stats.fort)],
+    ['Reflex', signed(props.stats.ref)],
+    ['Will', signed(props.stats.will)],
+  ] },
+  { name: 'Offense', cells: [
+    ['Initiative', signed(props.stats.initiative)],
+    ['Base attack bonus', props.iterativeAttacks.length ? props.iterativeAttacks.map(signed).join('/') : '—'],
+    ['Melee attack', signed(props.stats.melee)],
+    ['Ranged attack', signed(props.stats.ranged)],
+    ['CMB', signed(props.stats.cmb)],
+    ['CMD', props.stats.cmd ?? '—'],
+  ] },
+  { name: 'Movement', cells: [
+    ['Speed', props.stats.speed === null ? '—' : `${props.stats.speed} ft`],
+    ['Size', props.stats.size === 'small' ? 'Small' : 'Medium'],
+    ...(props.spellFailure ? [['Arcane spell failure', `${props.spellFailure}%`]] : []),
+  ] },
+] as { name: string; cells: [string, string | number][] }[]);
 
 const attackText = (attacks: number[]) => attacks.map(signed).join('/');
 const armorLine = computed(() => {
@@ -67,9 +73,12 @@ const loadLine = computed(() => {
         {{ state.active ? state.name : `Not ${state.name.toLowerCase()}` }}
       </button>
     </div>
-    <dl class="stat-grid">
-      <div v-for="[label, value] in cells" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
-    </dl>
+    <section v-for="group in groups" :key="group.name" class="stat-group" :aria-label="group.name">
+      <h3 class="stat-subhead">{{ group.name }}</h3>
+      <dl class="stat-grid">
+        <div v-for="[label, value] in group.cells" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+      </dl>
+    </section>
     <p v-if="equipment?.bardSpellFailure !== undefined" class="defense-line">Bard spells: {{ equipment.bardSpellFailure }}% (light armor ignored)</p>
     <p v-if="armorLine" class="defense-line"><strong>Armor:</strong> {{ armorLine }}</p>
     <p v-if="loadLine" class="defense-line">{{ loadLine }}</p>

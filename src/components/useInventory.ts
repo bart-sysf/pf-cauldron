@@ -1,0 +1,144 @@
+import { computed, ref, type Ref } from 'vue';
+import type { Catalog, Item, Wondrous } from '../catalog/types';
+import type { CharacterChoices, evaluateCharacter, InventoryEntry } from '../engine/character';
+import { formatCoins, parseCoins } from '../engine/coins';
+import { customName, customPrice, entryWeight as customWeight } from '../engine/customization';
+import {
+  adjustGold, rollStartingGold, setAllowDebt, setSellPercent, startInventory, startingGold, undoLast, wealthByLevel,
+  type Ids, type Outcome,
+} from '../engine/inventory';
+import type { DraftSession } from '../storage/draft-session';
+
+export interface InventoryProps {
+  catalog: Catalog;
+  choices: CharacterChoices;
+  result: ReturnType<typeof evaluateCharacter>;
+  session: DraftSession;
+}
+
+export const slotNames: Record<Wondrous['slot'], string> = {
+  belt: 'Belt', body: 'Body', chest: 'Chest', eyes: 'Eyes', feet: 'Feet', hands: 'Hands', head: 'Head', headband: 'Headband',
+  neck: 'Neck', ring: 'Ring', shoulders: 'Shoulders', wrists: 'Wrists',
+};
+
+/** Loot is page state, shared by the shop and the inventory for the session; it is never saved. */
+const looting = ref(false);
+
+export function ids(): Ids {
+  return { key: crypto.randomUUID(), id: crypto.randomUUID(), at: new Date().toISOString() };
+}
+
+/** State and actions both pages share. `inventory.ts` stays the only place that changes the inventory. */
+export function useInventory(props: InventoryProps) {
+  const inventory = computed(() => props.choices.inventory);
+  const size = computed(() => props.result.stats.size);
+  const status = ref('');
+  const error = ref('');
+  const goldText = ref('');
+  const goldError = ref('');
+  const startText = ref('');
+  const startError = ref('');
+  const characterName = computed(() => props.choices.name.trim() || 'Unnamed character');
+  const catalogItem = (id: string): Item | undefined => props.catalog.items.find((item) => item.id === id);
+
+  function commit(outcome: Outcome<object>, message = '') {
+    status.value = '';
+    error.value = '';
+    if (!outcome.ok) {
+      error.value = outcome.message;
+      return false;
+    }
+    props.session.choices.inventory = outcome.inventory;
+    void props.session.flush();
+    status.value = message;
+    return true;
+  }
+
+  const starting = computed(() => startingGold(props.catalog, props.choices.classId));
+  const begin = (cp: number, label: string) => commit(startInventory(cp, label, ids()));
+  function takeAverage() {
+    if (starting.value) begin(starting.value.averageCp, `Starting gold: ${formatCoins(starting.value.averageCp)}`);
+  }
+  function rollGold() {
+    if (!starting.value) return;
+    const cp = rollStartingGold(starting.value.dice);
+    begin(cp, `Starting gold: ${formatCoins(cp)}`);
+  }
+  function enterStart() {
+    const parsed = parseCoins(startText.value);
+    startError.value = '';
+    if (!parsed.ok) startError.value = parsed.message;
+    else if (parsed.cp < 0) startError.value = 'Starting gold cannot be negative.';
+    else begin(parsed.cp, `Starting gold: ${formatCoins(parsed.cp)}`);
+  }
+  function applyGold() {
+    goldError.value = '';
+    const parsed = parseCoins(goldText.value);
+    if (!parsed.ok) {
+      goldError.value = parsed.message;
+      return;
+    }
+    if (!inventory.value) return;
+    const outcome = adjustGold(inventory.value, parsed.cp, ids());
+    if (!outcome.ok) goldError.value = outcome.message;
+    else if (commit(outcome)) goldText.value = '';
+  }
+
+  const balance = computed(() => inventory.value?.coins ?? 0);
+  const debt = computed(() => Boolean(inventory.value?.allowDebt));
+  const sellPercent = computed(() => inventory.value?.sellPercent ?? 50);
+  const sellMode = computed<'half' | 'full' | 'custom'>(() => sellPercent.value === 50 ? 'half' : sellPercent.value === 100 ? 'full' : 'custom');
+  function toggleDebt(on: boolean) {
+    if (inventory.value) commit(setAllowDebt(inventory.value, on));
+  }
+  function chooseSell(mode: 'half' | 'full' | 'custom', custom?: number) {
+    if (!inventory.value) return;
+    commit(setSellPercent(inventory.value, mode === 'half' ? 50 : mode === 'full' ? 100 : custom ?? (sellPercent.value === 50 || sellPercent.value === 100 ? 75 : sellPercent.value)));
+  }
+
+  const rows = computed(() => (inventory.value?.entries ?? []).flatMap((entry) => {
+    const item = catalogItem(entry.itemId);
+    return item ? [{ entry, item }] : [];
+  }));
+  const entryWeight = (entry: InventoryEntry) => Math.round(customWeight(props.catalog, entry) * entry.quantity * 100) / 100;
+  const entryValue = (entry: InventoryEntry) => customPrice(props.catalog, entry) * entry.quantity;
+  const salePrice = (entry: InventoryEntry) => {
+    const item = catalogItem(entry.itemId);
+    const percent = item?.tradeGood ? 100 : sellPercent.value;
+    return Math.floor(customPrice(props.catalog, entry) * entry.quantity * percent / 100);
+  };
+  const displayName = (entry: InventoryEntry) =>
+    `${customName(props.catalog, entry)}${entry.strengthRating ? ` (rating ${entry.strengthRating})` : ''}${entry.size !== size.value ? ` (${entry.size})` : ''}`;
+  const abilityNotes = (entry: InventoryEntry) => [...new Set([...(entry.abilities ?? []), ...(entry.second?.abilities ?? [])])].flatMap((id) => {
+    const ability = props.catalog.itemAbilities.find((candidate) => candidate.id === id);
+    const choice = entry.choices?.[id];
+    return ability ? [`${ability.name}${choice ? ` (${choice})` : ''}: ${ability.note.replace('{type}', choice ?? 'the chosen type')}`] : [];
+  });
+
+  const wealth = computed(() => balance.value + rows.value.reduce((sum, { entry }) => sum + entryValue(entry), 0));
+  const wealthReference = computed(() => {
+    const level = props.result.totalLevel;
+    if (level <= 1) return starting.value ? `Class average starting gold: ${formatCoins(starting.value.averageCp)}` : '';
+    return `Wealth by level for level ${level}: ${formatCoins(wealthByLevel(level))}`;
+  });
+
+  const log = computed(() => [...(inventory.value?.log ?? [])].reverse());
+  const undoableEntry = computed(() => inventory.value?.log.findLast((entry) => !entry.undone && entry.kind !== 'start'));
+  const undoable = computed(() => inventory.value?.log.findLast((entry) => !entry.undone)?.id);
+  function undo() {
+    if (inventory.value) commit(undoLast(inventory.value, props.catalog), 'Undid the latest change.');
+  }
+  const when = (at: string) => new Date(at).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' });
+  const amount = (cp: number) => cp === 0 ? '' : cp > 0 ? `+${formatCoins(cp)}` : formatCoins(cp);
+  const load = computed(() => props.result.equipment.load);
+  const loadText = computed(() => load.value.category === 'over'
+    ? `Over the heavy load limit (${load.value.limit} lb)`
+    : `${load.value.category[0].toUpperCase()}${load.value.category.slice(1)} · ${load.value.weight} of ${load.value.limit} lb`);
+
+  return {
+    inventory, size, looting: looting as Ref<boolean>, status, error, goldText, goldError, startText, startError, characterName,
+    catalogItem, commit, starting, takeAverage, rollGold, enterStart, applyGold, balance, debt, sellPercent, sellMode, toggleDebt,
+    chooseSell, rows, entryWeight, entryValue, salePrice, displayName, abilityNotes, wealth, wealthReference, log, undoable,
+    undoableEntry, undo, when, amount, load, loadText,
+  };
+}

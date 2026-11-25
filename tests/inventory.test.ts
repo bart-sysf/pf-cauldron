@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
 import {
-  acquire, adjustGold, discard, equip, sell, setLocation, startInventory, undoLast, unequip, unitPrice, unitWeight,
+  acquire, adjustGold, discard, equip, putIn, sameStack, sell, setAllowDebt, setLocation, setSellPercent, startInventory, takeOut,
+  undoLast, unequip, unitPrice, unitWeight,
   startingGold, rollStartingGold, wealthByLevel,
 } from '../src/engine/inventory';
 import type { Inventory } from '../src/engine/character';
@@ -199,5 +200,123 @@ describe('limits and undo of equipped sales', () => {
     const sold = ok(sell(worn, coreCatalog, worn.entries[0].key, 1, ids())).inventory;
     const back = ok(undoLast(sold, coreCatalog)).inventory;
     expect(back.entries[0].location).toBe('carried');
+  });
+});
+
+describe('sell rate and debt', () => {
+  const start = (cp = 100000) => ok(startInventory(cp, 'Starting gold', ids())).inventory;
+  const sellAt = (percent: number | undefined, itemId = 'longsword') => {
+    const bought = { ...buy(start(), itemId), ...(percent === undefined ? {} : { sellPercent: percent }) };
+    return ok(sell(bought, coreCatalog, bought.entries[0].key, 1, ids())).inventory;
+  };
+  it.each([[undefined, 750], [50, 750], [100, 1500], [30, 450]])('sells a longsword at %s percent', (percent, gained) => {
+    const bought = { ...buy(start(), 'longsword'), ...(percent === undefined ? {} : { sellPercent: percent }) };
+    const sold = ok(sell(bought, coreCatalog, bought.entries[0].key, 1, ids())).inventory;
+    expect(sold.coins - bought.coins).toBe(gained);
+  });
+  it('floors the price of a partial rate', () => {
+    expect(sellAt(33, 'dagger').coins - (100000 - 200)).toBe(Math.floor(200 * 33 / 100));
+  });
+  it('sells a trade good at full value whatever the rate', () => {
+    const catalog = { ...coreCatalog, items: coreCatalog.items.map((item) => item.id === 'backpack' ? { ...item, tradeGood: true as const } : item) };
+    const bought = { ...ok(acquire(start(), catalog, { itemId: 'backpack', quantity: 1, size: 'medium' }, ids())).inventory, sellPercent: 50 };
+    const sold = ok(sell(bought, catalog, bought.entries[0].key, 1, ids())).inventory;
+    expect(sold.coins - bought.coins).toBe(200);
+  });
+  it('validates the rate', () => {
+    expect(setSellPercent(start(), 101).ok).toBe(false);
+    expect(setSellPercent(start(), 12.5).ok).toBe(false);
+    expect(ok(setSellPercent(start(), 100)).inventory.sellPercent).toBe(100);
+  });
+  it('lets a purchase go into debt only while debt is allowed', () => {
+    const poor = start(1000);
+    expect(acquire(poor, coreCatalog, { itemId: 'longsword', quantity: 1, size: 'medium' }, ids()))
+      .toEqual({ ok: false, message: 'Costs 15 gp; you have 10 gp.' });
+    const indebted = ok(acquire(ok(setAllowDebt(poor, true)).inventory, coreCatalog, { itemId: 'longsword', quantity: 1, size: 'medium' }, ids())).inventory;
+    expect(indebted.coins).toBe(-500);
+    const off = ok(setAllowDebt(indebted, false)).inventory;
+    expect(off.coins).toBe(-500);
+    expect(acquire(off, coreCatalog, { itemId: 'dagger', quantity: 1, size: 'medium' }, ids()).ok).toBe(false);
+    expect(adjustGold(off, 1000, ids()).ok).toBe(true);
+    expect(adjustGold(off, -100, ids()).ok).toBe(false);
+  });
+  it('refuses an undo that would leave a negative balance unless debt is allowed', () => {
+    const bought = buy(start(10000), 'longsword');
+    const sold = ok(sell(bought, coreCatalog, bought.entries[0].key, 1, ids())).inventory;
+    const poorer = { ...sold, coins: 100 };
+    expect(undoLast(poorer, coreCatalog)).toMatchObject({ ok: false, message: 'Undoing this would leave you with −6 gp 5 sp.' });
+    expect(undoLast({ ...poorer, allowDebt: true }, coreCatalog).ok).toBe(true);
+  });
+});
+
+describe('containers', () => {
+  const start = () => ok(startInventory(100000, 'Starting gold', ids())).inventory;
+  const withBag = (itemId = 'backpack') => {
+    const bought = buy(start(), itemId);
+    return ok(equip(bought, coreCatalog, bought.entries[0].key)).inventory;
+  };
+  const bagKey = (inventory: Inventory, itemId = 'backpack') => inventory.entries.find((entry) => entry.itemId === itemId)!.key;
+
+  it('equips a container without a slot and allows several', () => {
+    const first = withBag();
+    const second = buy(first, 'backpack');
+    const both = ok(equip(second, coreCatalog, second.entries.find((entry) => entry.location === 'carried')!.key)).inventory;
+    expect(both.entries.filter((entry) => entry.location === 'equipped')).toHaveLength(2);
+  });
+  it('puts an item in and takes it out', () => {
+    const bag = withBag();
+    const stocked = buy(bag, 'bedroll');
+    const inside = ok(putIn(stocked, coreCatalog, entryOf(stocked, 'bedroll')!.key, bagKey(stocked))).inventory;
+    expect(entryOf(inside, 'bedroll')).toMatchObject({ container: bagKey(stocked), location: 'carried' });
+    const out = ok(takeOut(inside, entryOf(inside, 'bedroll')!.key)).inventory;
+    expect(entryOf(out, 'bedroll')?.container).toBeUndefined();
+  });
+  it('splits a stack when only some units go in', () => {
+    const stocked = buy(withBag(), 'torch', 5);
+    const inside = ok(putIn(stocked, coreCatalog, entryOf(stocked, 'torch')!.key, bagKey(stocked), 2)).inventory;
+    expect(inside.entries.filter((entry) => entry.itemId === 'torch').map((entry) => [entry.quantity, entry.container ? 'in' : 'out']).sort())
+      .toEqual([[2, 'in'], [3, 'out']]);
+  });
+  it('refuses an unequipped target, a container inside a container and a stored item', () => {
+    const carried = buy(buy(start(), 'backpack'), 'bedroll');
+    expect(putIn(carried, coreCatalog, entryOf(carried, 'bedroll')!.key, bagKey(carried)).ok).toBe(false);
+    const bag = withBag();
+    const pouch = buy(bag, 'belt-pouch');
+    expect(putIn(pouch, coreCatalog, entryOf(pouch, 'belt-pouch')!.key, bagKey(pouch))).toMatchObject({ ok: false });
+    const stored = buy(bag, 'bedroll');
+    const away = ok(setLocation(stored, entryOf(stored, 'bedroll')!.key, 'stored')).inventory;
+    expect(putIn(away, coreCatalog, entryOf(away, 'bedroll')!.key, bagKey(away)).ok).toBe(false);
+  });
+  it('enforces the saddlebags capacity', () => {
+    const pots = buy(withBag('saddlebags'), 'iron-pot', 11);
+    const potKey = entryOf(pots, 'iron-pot')!.key;
+    const filled = ok(putIn(pots, coreCatalog, potKey, bagKey(pots, 'saddlebags'), 10)).inventory;
+    const rest = filled.entries.find((entry) => entry.itemId === 'iron-pot' && !entry.container)!;
+    expect(putIn(filled, coreCatalog, rest.key, bagKey(filled, 'saddlebags')))
+      .toEqual({ ok: false, message: 'Saddlebags hold up to 40 lb; this would make 44 lb.' });
+  });
+  it('loosens the contents when a container is stored or sold, and relinks them on undo', () => {
+    const stocked = buy(withBag(), 'bedroll');
+    const inside = ok(putIn(stocked, coreCatalog, entryOf(stocked, 'bedroll')!.key, bagKey(stocked))).inventory;
+    const stored = ok(setLocation(inside, bagKey(inside), 'stored')).inventory;
+    expect(entryOf(stored, 'bedroll')?.container).toBeUndefined();
+
+    const sold = ok(sell(inside, coreCatalog, bagKey(inside), 1, ids())).inventory;
+    expect(entryOf(sold, 'bedroll')?.container).toBeUndefined();
+    const back = ok(undoLast(sold, coreCatalog)).inventory;
+    expect(entryOf(back, 'bedroll')?.container).toBe(bagKey(inside));
+  });
+  it('keeps contents when a container is unequipped', () => {
+    const stocked = buy(withBag(), 'bedroll');
+    const inside = ok(putIn(stocked, coreCatalog, entryOf(stocked, 'bedroll')!.key, bagKey(stocked))).inventory;
+    const carried = ok(unequip(inside, bagKey(inside))).inventory;
+    expect(entryOf(carried, 'backpack')).toMatchObject({ location: 'carried' });
+    expect(entryOf(carried, 'bedroll')?.container).toBe(bagKey(inside));
+  });
+  it('keeps stacks in different containers apart and never merges a holder', () => {
+    const base = { key: 'a', itemId: 'bedroll', quantity: 1, location: 'carried' as const, size: 'medium' as const };
+    expect(sameStack(base, { ...base, key: 'b' })).toBe(true);
+    expect(sameStack({ ...base, container: 'x' }, { ...base, key: 'b', container: 'y' })).toBe(false);
+    expect(sameStack(base, { ...base, key: 'b' }, new Set(['a']))).toBe(false);
   });
 });

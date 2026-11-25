@@ -94,6 +94,27 @@ const minimumAbility = z.strictObject({
   value: z.number().int().min(3).max(30),
 });
 
+const featureModifier = z.strictObject({
+  kind: z.literal('feature-modifier'),
+  features: z.array(id).min(1),
+  uses: amount.optional(),
+  dc: amount.optional(),
+  value: z.string().trim().min(1).optional(),
+  amount: amount.optional(),
+  note: z.string().trim().min(1).optional(),
+  minLevel: effectLevel.optional(),
+}).refine((e) => e.uses || e.dc || e.note || (e.value && e.amount), 'A feature modifier needs uses, dc, value+amount or note.');
+const extraChoice = z.strictObject({
+  kind: z.literal('extra-choice'),
+  grant: id,
+  count: z.number().int().min(1).max(10),
+});
+const characterEffect = z.discriminatedUnion('kind', [
+  skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
+  skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, weaponCritical,
+  extraFeat, featureModifier, extraChoice,
+]);
+
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });
 const classOwner = z.strictObject({ kind: z.literal('class'), id });
 const anyClass = z.strictObject({ kind: z.literal('any-class') });
@@ -149,6 +170,7 @@ const choiceOption = z.strictObject({
   effects: z.array(z.discriminatedUnion('kind', [
     abilityAdjustment.extend({ ability }), skillRanks, statModifier, skillModifier, skillFocus, grantFeat, proficiency,
     abilityBonus, classSkill, untrainedSkill, skillSubstitute, defense, ruleFeature, languageEffect,
+    featureModifier, extraChoice,
   ])),
 });
 
@@ -206,7 +228,7 @@ const feat = z.strictObject({
   note: z.string().trim().min(1).optional(),
   category,
   prerequisites: z.array(prerequisite),
-  effects: z.array(z.discriminatedUnion('kind', [statModifier, skillModifier, skillFocus, proficiency, weaponCritical, flag])),
+  effects: z.array(characterEffect),
   parameter: z.strictObject({ kind: z.enum(['skill', 'weapon', 'school']), baseId: id, target: id }).optional(),
 });
 const featureValue = z.strictObject({
@@ -243,10 +265,7 @@ const feature = z.strictObject({
   dc: amount.optional(),
   values: z.array(featureValue).optional(),
   state: z.strictObject({ id, name: z.string().trim().min(1) }).optional(),
-  effects: z.array(z.discriminatedUnion('kind', [
-    skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
-    skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, weaponCritical,
-  ])),
+  effects: z.array(characterEffect),
 });
 const itemBase = {
   ...entity,
@@ -255,7 +274,8 @@ const itemBase = {
   smallWeight: z.enum(['half', 'quarter']).optional(),
   bundle: z.number().int().min(1).max(1000).optional(),
   note: z.string().trim().min(1).optional(),
-  effects: z.array(z.discriminatedUnion('kind', [statModifier, skillModifier])).optional(),
+  tradeGood: z.literal(true).optional(),
+  effects: z.array(characterEffect).optional(),
 };
 const diceText = z.string().regex(/^\d+(?:d\d+)?$/);
 const dicePair = z.strictObject({ small: diceText, medium: diceText });
@@ -303,12 +323,17 @@ const shield = z.strictObject({
   handsFree: z.boolean().optional(),
   material: z.enum(['steel', 'wood']),
 });
-const gear = z.strictObject({ ...itemBase, type: z.literal('gear'), section: z.enum(['adventuring', 'substance', 'tool', 'clothing']) });
+const gear = z.strictObject({
+  ...itemBase,
+  type: z.literal('gear'),
+  section: z.enum(['adventuring', 'substance', 'tool', 'clothing']),
+  container: z.strictObject({ volume: z.string().trim().min(1).optional(), pounds: z.number().min(1).max(10_000).optional() }).optional(),
+});
 const wondrous = z.strictObject({
   ...itemBase,
   type: z.literal('wondrous'),
   slot: z.enum(['belt', 'body', 'chest', 'eyes', 'feet', 'hands', 'head', 'headband', 'neck', 'ring', 'shoulders', 'wrists']),
-  effects: z.array(z.discriminatedUnion('kind', [statModifier, skillModifier, abilityBonus])),
+  effects: z.array(characterEffect),
   abilityChoice: z.strictObject({ count: z.literal(2), from: z.array(ability).min(2), value: z.number().int().min(1).max(10) }).optional(),
 });
 const item = z.discriminatedUnion('type', [weapon, ammunition, armor, shield, gear, wondrous]);
@@ -332,7 +357,7 @@ const itemAbility = z.strictObject({
   choice: z.enum(['creature-type', 'energy']).optional(),
   excludes: z.array(id).optional(),
   note: z.string().trim().min(1),
-  effects: z.array(z.discriminatedUnion('kind', [statModifier, skillModifier, defense])).optional(),
+  effects: z.array(characterEffect).optional(),
   weapon: z.strictObject({
     damage: z.string().trim().min(1).optional(),
     critical: z.string().trim().min(1).optional(),
