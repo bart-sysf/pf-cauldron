@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { choiceTiles } from '../src/engine/choice-tiles';
+import { coreCatalog } from '../src/catalog/core';
+import { createCharacter, evaluateCharacter } from '../src/engine/character';
+import { choiceTiles, showsTileDetails, usesTiles } from '../src/engine/choice-tiles';
 import type { EvaluatedChoiceSlot } from '../src/engine/choices';
 
 function slot(overrides: Partial<EvaluatedChoiceSlot>): EvaluatedChoiceSlot {
@@ -52,5 +54,42 @@ describe('choiceTiles', () => {
       selected: [pick('war', 0, { effective: false, reason: 'Nope' })],
     }));
     expect(tiles[0]).toMatchObject({ checked: true, effective: false, reason: 'Nope', unavailable: false, disabled: false });
+  });
+});
+
+describe('usesTiles', () => {
+  const groupsFor = (raceId: string, classId = 'fighter') => {
+    const choices = { ...createCharacter(), raceId, classId, generation: { method: 'manual' as const } };
+    return evaluateCharacter(coreCatalog, choices).choiceGroups;
+  };
+  const find = (groups: ReturnType<typeof groupsFor>, id: string) => groups.find((group) => group.id === id)!;
+
+  it('uses tiles for the human racial adjustment without details', () => {
+    const group = find(groupsFor('human'), 'racial-adjustment');
+    expect(usesTiles(group)).toBe(true);
+    expect(group.slots[0].options).toHaveLength(6);
+    expect(showsTileDetails(group.slots[0], group.slots[0].options[0].id)).toBe(false);
+  });
+
+  it('uses tiles for the favored class benefit', () => {
+    expect(usesTiles(find(groupsFor('human'), 'favored-benefit'))).toBe(true);
+  });
+
+  it('keeps the list for half-elf Adaptability and for feats', () => {
+    const groups = groupsFor('half-elf');
+    expect(usesTiles(find(groups, 'half-elf-adaptability'))).toBe(false);
+    expect(usesTiles(find(groupsFor('human'), 'level-feat'))).toBe(false);
+  });
+
+  it('always uses tiles for class features and never for empty groups', () => {
+    expect(usesTiles({ id: 'class-features', slots: [] })).toBe(true);
+    expect(usesTiles({ id: 'other', slots: [] })).toBe(false);
+  });
+
+  it('shows details only for option pools with a detail list', () => {
+    const withDetail = slot({ poolKind: 'options', options: [option('a', { detail: ['x'] }), option('b')] });
+    expect(showsTileDetails(withDetail, 'a')).toBe(true);
+    expect(showsTileDetails(withDetail, 'b')).toBe(false);
+    expect(showsTileDetails({ ...withDetail, poolKind: 'languages' }, 'a')).toBe(false);
   });
 });
