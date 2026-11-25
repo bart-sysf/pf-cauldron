@@ -1,0 +1,19 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import type { TableProps } from './useTable';
+
+const props = defineProps<TableProps>();
+const languages = computed(() => [...new Set([...props.result.languages.automatic, ...props.result.languages.validChoices])]
+  .map((id) => props.catalog.languages.find((language) => language.id === id)?.name ?? id));
+const senses = computed(() => props.result.defenses.filter(({ kind }) => kind === 'sense').map(({ label }) => label));
+</script>
+
+<template>
+  <section class="table-panel" aria-labelledby="languages-heading">
+    <h2 id="languages-heading">Languages and senses</h2>
+    <dl class="plain-list">
+      <div><dt>Languages</dt><dd>{{ languages.length ? languages.join(', ') : 'None' }}</dd></div>
+      <div><dt>Senses</dt><dd>{{ senses.length ? senses.join(', ') : 'Normal vision' }}</dd></div>
+    </dl>
+  </section>
+</template>

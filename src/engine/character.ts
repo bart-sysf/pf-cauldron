@@ -367,6 +367,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     alignmentRestriction,
     abilities: progression.state.scores,
     currentAbilities: progression.currentAbilities,
+    baseSaves: progression.baseSaves,
     abilityEffects: progression.abilityEffects,
     saveParts: progression.saveParts,
     baseline: progression.baseline,

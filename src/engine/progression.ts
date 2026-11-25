@@ -571,6 +571,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   return {
     totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures,
     conditionals: sheet.conditionals, defenses: sheet.defenses, features: sheet.features, states: sheet.states,
+    baseSaves: { fort: basis.fort, ref: basis.ref, will: basis.will },
     currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, saveParts: sheet.saveParts,
     baseline: { stats: baseline.stats, scores: baseline.scores, skills: baseline.skills, saveParts: baseline.saveParts },
     automaticLanguages, equipment: sheet.equipment, owned: context.owned ?? [],

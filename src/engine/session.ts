@@ -117,6 +117,13 @@ export function rest(catalog: Catalog, choices: CharacterChoices, healed: number
   return next;
 }
 
+/** Names of the active conditions, buffs and custom modifiers, for example `Fatigued, Heroism, +2 Diplomacy`. */
+export function activeEffectNames(catalog: Catalog, session: TableSession): string[] {
+  const names = session.effects.flatMap((id) => catalog.conditions.find((entry) => entry.id === id)?.name ?? []);
+  const custom = session.custom.map((modifier) => modifierLabel(modifier, catalog.skills.find((skill) => skill.id === (modifier.target.kind === 'skill' ? modifier.target.skill : ''))?.name));
+  return [...names, ...custom];
+}
+
 export function modifierLabel(modifier: CustomModifier, skillName?: string): string {
   const sign = modifier.value > 0 ? `+${modifier.value}` : `−${-modifier.value}`;
   const target = modifier.target.kind === 'skill' ? (modifier.target.skill === 'all' ? 'All skills' : skillName ?? modifier.target.skill)

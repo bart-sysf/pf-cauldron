@@ -10,6 +10,7 @@ import SpellbookView from './SpellbookView.vue';
 import SpellInspector from './SpellInspector.vue';
 import SpellPicker from './SpellPicker.vue';
 import SpellPreparation from './SpellPreparation.vue';
+import { trapFocus } from './useFocusTrap';
 import { ids, useInventory } from './useInventory';
 import { useSpells, type SpellsProps } from './useSpells';
 
@@ -46,21 +47,7 @@ function closeSheet() {
   api.active.value = undefined;
   void nextTick(() => board.value?.restoreFocus());
 }
-function trap(event: KeyboardEvent) {
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    closeSheet();
-    return;
-  }
-  if (event.key !== 'Tab' || !sheet.value) return;
-  const focusable = [...sheet.value.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), [tabindex="0"]')]
-    .filter((element) => element.offsetParent !== null);
-  if (!focusable.length) return;
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-}
+const trap = (event: KeyboardEvent) => trapFocus(event, sheet.value, closeSheet);
 watch(() => api.sheetOpen.value && narrow.value, (open) => {
   if (open) void nextTick(() => document.getElementById('spell-search')?.focus());
 });

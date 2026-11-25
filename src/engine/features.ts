@@ -53,7 +53,7 @@ export interface FeatureView {
 }
 export interface StateView { id: string; name: string; active: boolean }
 export interface Conditional { target: string; value: number; vs: string; sources: string[] }
-export interface DefenseView { label: string; sources: string[] }
+export interface DefenseView { kind: string; label: string; sources: string[] }
 
 const rowLevels = new WeakMap<Catalog, Map<string, number>>();
 function featureRow(catalog: Catalog, classId: string, featureId: string) {
@@ -399,7 +399,8 @@ export function evaluateSheet(input: SheetInput) {
     const block = blocks.find((effect) => effect.abilities.includes(skill.ability) && !effect.except.includes(skill.id));
     const parts = partsOf([...bySkill].filter(([target]) => matchesSkill(target, skill.id)).flatMap(([, list]) => list));
     return {
-      ...skill, rank, classSkill, unavailable, total, parts, ability: skill.ability,
+      ...skill, rank, classSkill, unavailable, total, parts,
+      bits: { classBonus: classSkill && rank ? 3 : 0, abilityModifier: ability, focus, size: sizeBonus, penalty },
       blocked: block ? `Unavailable while ${stateNames.get(block.when)}` : undefined,
     };
   });
@@ -457,6 +458,7 @@ export function evaluateSheet(input: SheetInput) {
       const highest = Math.max(0, ...group.filter(({ stacks }) => !stacks).map(({ value = 0 }) => value));
       const known = group.some(({ value }) => value !== undefined);
       return {
+        kind: group[0].kind,
         label: defenseText(group[0].kind, group[0].label, known ? summed + highest : undefined),
         sources: unique(group.map(({ source }) => source)),
       };
