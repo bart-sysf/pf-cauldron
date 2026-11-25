@@ -496,7 +496,7 @@ export function characterProgression(catalog: Catalog, choices: CharacterChoices
   return { ...summarize(catalog, choices, state), state };
 }
 
-function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressState) {
+function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressState, combat = false) {
   const classes = rawClasses(choices);
   const basis = baseTotals(catalog, classes);
   const startingEntry = startingClass(catalog, choices);
@@ -538,7 +538,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const sheetInput: SheetInput = {
     catalog, race: catalog.races.find(({ id }) => id === choices.raceId), classLevels: state.classes, totalLevel,
     selected: state.selected, feats: context.feats ?? new Set(), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
-    scores: state.scores, activeStates: choices.activeStates ?? [], sourcedEffects: [...state.effects, ...sessionEffects(catalog, session)], base: basis,
+    scores: state.scores, activeStates: choices.activeStates ?? [], sourcedEffects: [...state.effects, ...sessionEffects(catalog, session, { bab: basis.bab, acrobaticsRanks: state.ranks.acrobatics ?? 0 })], base: basis,
     hasClass: Boolean(startingEntry), hitDice,
     favoredHp: choices.advancement.filter(({ classId, favoredBenefit }) => favoredBenefit === 'hp' && favored.includes(classId)).length,
     ranks: state.ranks, classSkills,
@@ -546,11 +546,21 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
       const entry = catalog.classes.find(({ id }) => id === classId);
       return entry ? baseProgression(entry, state.classes.get(classId) ?? 0).bab : 0;
     },
-    equipment: { inventory: choices.inventory, proficiencies: context.proficiencies ?? new Set(), iterativeAttacks },
+    equipment: {
+      inventory: choices.inventory, proficiencies: context.proficiencies ?? new Set(), iterativeAttacks,
+      ...(combat ? { combat: { options: session.options, includeCarried: true, freeAmmo: choices.house?.freeAmmo === true } } : {}),
+    },
   };
   const sheet = evaluateSheet(sheetInput);
   // Only a session with effects needs a second pass to show what the effects change.
-  const baseline = hasSessionEffects(session) ? evaluateSheet({ ...sheetInput, sourcedEffects: state.effects }) : sheet;
+  const baseline = hasSessionEffects(session)
+    ? evaluateSheet({ ...sheetInput, sourcedEffects: state.effects, equipment: { ...sheetInput.equipment!, combat: sheetInput.equipment!.combat && { ...sheetInput.equipment!.combat, options: undefined } } })
+    : sheet;
+  // The Combat view compares against the character with no states and no table effects at all.
+  const plain = combat && (hasSessionEffects(session) || (choices.activeStates ?? []).length)
+    ? evaluateSheet({ ...sheetInput, activeStates: [], sourcedEffects: state.effects,
+      equipment: { ...sheetInput.equipment!, combat: { ...sheetInput.equipment!.combat!, options: undefined } } })
+    : baseline === sheet || !combat ? sheet : baseline;
   const { stats, skills } = sheet;
   const selectedFeatures = [...state.selected].flatMap((id) => {
     const option = catalog.choiceOptions.find((option) => id === option.id || id.startsWith(option.id + ':'));
@@ -574,11 +584,17 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     baseSaves: { fort: basis.fort, ref: basis.ref, will: basis.will },
     currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, saveParts: sheet.saveParts,
     baseline: { stats: baseline.stats, scores: baseline.scores, skills: baseline.skills, saveParts: baseline.saveParts },
-    automaticLanguages, equipment: sheet.equipment, owned: context.owned ?? [],
+    automaticLanguages, equipment: sheet.equipment, owned: context.owned ?? [], combatFlags: sheet.combatFlags,
+    plain: { stats: plain.stats, weapons: plain.equipment.weapons, twoWeapon: plain.equipment.twoWeapon },
     proficiencies: context.proficiencies ?? new Set<string>(),
     ownedFeatureIds: context.features ?? new Set<string>(), ownedFeatIds: context.feats ?? new Set<string>(),
     skillBudget: classSkillBudget, spentRanks: Object.values(state.ranks).reduce((sum, rank) => sum + rank, 0),
   };
+}
+
+/** The sheet for the Combat view: carried weapons, option damage and a no-effects comparison. */
+export function combatSummary(catalog: Catalog, choices: CharacterChoices, progression: { state: ProgressState }) {
+  return summarize(catalog, choices, progression.state, true);
 }
 
 export function evaluateAdvancement(catalog: Catalog, choices: CharacterChoices,

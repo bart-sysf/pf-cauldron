@@ -1,6 +1,8 @@
-import { weaponGroupNames, type Armor, type Catalog, type Effect, type Item, type Shield, type Weapon, type WeaponGroup } from '../catalog/types';
-import type { Inventory, InventoryEntry } from './character';
-import { customName, effectiveGear, entryWeight, gearEffects, weaponCustom, type CustomEntry } from './customization';
+import { weaponGroupNames, type Armor, type Catalog, type CombatFlag, type Effect, type Item, type Shield, type Weapon, type WeaponGroup } from '../catalog/types';
+import type { Inventory, InventoryEntry, TableSession } from './character';
+import { optionDamage, twoWeaponPenalties } from './combat';
+import type { ModifierPart } from './features';
+import { customName, effectiveGear, entryWeight, gearEffects, isBasicAmmo, weaponCustom, type CustomEntry } from './customization';
 import { stack, type TypedValue } from './modifiers';
 import { isWeaponProficient, type ProficiencyContext } from './proficiency';
 
@@ -96,6 +98,7 @@ export const unarmedStrike: Weapon = {
   strength: 'full', groups: ['close', 'monk', 'natural'],
 };
 
+export interface BreakdownPart { label: string; value: number; /** Same-type bonus that does not stack, so it is not counted. */ ignored?: true }
 export interface WeaponLine {
   /** Inventory key, `unarmed-strike`, or `<key>:thrown`. */
   key: string;
@@ -104,6 +107,41 @@ export interface WeaponLine {
   damage: string;
   critical: string;
   notes: string[];
+  /** First attack, before iteratives. */
+  hit: number;
+  /** Die text without the bonus, such as `2d6`. */
+  dice: string;
+  damageBonus: number;
+  /** False for a weapon that is only carried. */
+  inHand: boolean;
+  grip: NonNullable<InventoryEntry['grip']>;
+  kind: 'melee' | 'ranged' | 'thrown';
+  /** Weapon category and damage type, for the card's subtext. */
+  category: Weapon['category'];
+  damageType: string;
+  /** Range increment in feet. */
+  range?: number;
+  /** Why the weapon can't be used right now. */
+  blocked?: string;
+  breakdown: { attack: BreakdownPart[]; damage: BreakdownPart[] };
+  ammo?: { name: string; quantity: number | 'free' };
+}
+
+export interface TwoWeapon {
+  main: WeaponLine;
+  off: WeaponLine;
+  /** Penalties for the main and off hand. */
+  penalties: [number, number];
+  feat: boolean;
+  improved: boolean;
+  greater: boolean;
+  /** The off-hand weapon is light. */
+  light: boolean;
+  /** Every attack of a full attack, main hand first. */
+  attacks: number[];
+  /** Why neither hand can attack right now. */
+  blocked?: string;
+  rows: { label: string; main: number; off: number }[];
 }
 
 export interface WeaponEffect {
@@ -132,6 +170,22 @@ export interface WeaponLineInput {
   proficiency: ProficiencyContext;
   /** Present when the character fights with Improved Unarmed Strike. */
   unarmed?: { damage?: string };
+  /** Combat view only: carried weapons, option damage, blocked reasons, ammunition and the two-weapon card. */
+  combat?: {
+    bab: number;
+    feats: ReadonlySet<string>;
+    options: TableSession['options'];
+    flags: ReadonlySet<CombatFlag>;
+    includeCarried: boolean;
+    freeAmmo: boolean;
+    /** Attack modifiers from features, feats and session effects. */
+    attackParts: { melee: ModifierPart[]; ranged: ModifierPart[] };
+    /** Damage modifiers that always apply, with their sources. */
+    damageParts: ModifierPart[];
+    /** Armor and shield penalties already inside `melee` and `ranged`. */
+    attackPenalty: number;
+    abilityLabels: { str: string; dex: string };
+  };
 }
 
 const signed = (value: number) => value < 0 ? `−${-value}` : `+${value}`;
@@ -156,38 +210,95 @@ function strengthDamage(weapon: Weapon, mode: 'melee' | 'thrown' | 'ranged', gri
   return strength;
 }
 
-export function buildWeaponLines(input: WeaponLineInput): WeaponLine[] {
+const strengthLabel = (weapon: Weapon, mode: 'melee' | 'thrown' | 'ranged', grip: NonNullable<InventoryEntry['grip']>, strength: number) => {
+  if (weapon.strength === 'none') return 'Str (none)';
+  if (weapon.strength === 'penalty') return 'Str (penalty only)';
+  if (weapon.strength === 'composite') return 'Str (composite rating)';
+  if (strength <= 0) return 'Str';
+  if (grip === 'off') return 'Str ×½ (off hand)';
+  const light = weapon.category === 'light' || weapon.category === 'unarmed';
+  return grip === 'two-handed' && mode === 'melee' && !light ? 'Str ×1.5' : 'Str';
+};
+const isLight = (weapon: Weapon) => weapon.category === 'light' || weapon.category === 'unarmed';
+
+export interface WeaponView { lines: WeaponLine[]; twoWeapon?: TwoWeapon }
+
+export function buildWeaponView(input: WeaponLineInput): WeaponView {
   const { catalog, size, strength, dexterity, iterativeAttacks } = input;
-  if (strength === null || dexterity === null || input.melee === null || input.ranged === null || !iterativeAttacks.length) return [];
+  if (strength === null || dexterity === null || input.melee === null || input.ranged === null || !iterativeAttacks.length) return { lines: [] };
+  const combat = input.combat;
   const lines: WeaponLine[] = [];
   const effectTotal = (weapon: Weapon, stat: WeaponEffect['stat']) => {
     const own = stack(input.effects.filter((effect) => effect.stat === stat && effect.weapon === weapon.id));
     const groups = weapon.groups.map((group) => stack(input.effects.filter((effect) => effect.stat === stat && effect.group === group)));
     return own + Math.max(0, ...groups);
   };
-  const add = (key: string, weapon: Weapon, entry: Pick<InventoryEntry, 'size' | 'strengthRating'> & Partial<CustomEntry>,
-    grip: NonNullable<InventoryEntry['grip']>, mode: 'melee' | 'thrown' | 'ranged', unarmed?: { damage?: string }) => {
+  const ammoLine = (weapon: Weapon) => {
+    if (!weapon.ammo || !combat) return undefined;
+    const item = catalog.items.find(({ id }) => id === weapon.ammo);
+    const entries = (input.inventory?.entries ?? []).filter((entry) => entry.itemId === weapon.ammo && entry.location !== 'stored');
+    const counted = combat.freeAmmo && item ? entries.filter((entry) => !isBasicAmmo(entry, item)) : entries;
+    const quantity = counted.reduce((sum, entry) => sum + entry.quantity, 0);
+    return { name: item?.name ?? weapon.ammo, quantity: combat.freeAmmo && quantity === 0 ? 'free' as const : quantity };
+  };
+  const blockedReason = (weapon: Weapon, grip: NonNullable<InventoryEntry['grip']>, mode: 'melee' | 'thrown' | 'ranged') => {
+    if (!combat) return undefined;
+    if (combat.options?.['total-defense']) return 'No attacks during total defense';
+    if (combat.flags.has('no-actions')) return 'No actions while stunned';
+    if (combat.flags.has('no-two-hands') && (grip === 'two-handed' || (mode === 'ranged' && weapon.hands === 2))) {
+      return "Can't use two hands while grappled";
+    }
+    if (combat.flags.has('prone') && mode === 'ranged' && weapon.groups.includes('bows')) return "Can't shoot a bow while prone";
+    return undefined;
+  };
+  /** One weapon's line. `damageGrip` is the grip that decides Strength damage. */
+  const make = (key: string, weapon: Weapon, entry: Pick<InventoryEntry, 'size' | 'strengthRating'> & Partial<CustomEntry>,
+    grip: NonNullable<InventoryEntry['grip']>, mode: 'melee' | 'thrown' | 'ranged', inHand: boolean,
+    unarmed?: { damage?: string }, damageGrip: NonNullable<InventoryEntry['grip']> = grip): WeaponLine => {
     const notes: string[] = [];
+    const attackParts: BreakdownPart[] = [];
+    const damageParts: BreakdownPart[] = [];
     const custom = unarmed ? undefined : weaponCustom(catalog, weapon, { ...entry, itemId: weapon.id });
     // Enhancement and masterwork attack bonuses do not stack; the higher applies.
     const endBonus = (enhancement: number) => Math.max(enhancement, custom?.masterwork ? 1 : 0);
-    let base = mode === 'melee' ? input.melee! : input.ranged!;
     const eligible = weapon.category === 'light' || weapon.category === 'unarmed' || weapon.finesse;
-    if (mode === 'melee' && input.finesse && eligible && entry.size === size) {
-      base = base - strength + Math.max(strength, dexterity) + (input.shield?.checkPenalty ?? 0);
+    const finesse = mode === 'melee' && input.finesse && eligible && entry.size === size;
+    const sheetParts = combat ? (mode === 'melee' ? combat.attackParts.melee : combat.attackParts.ranged) : [];
+    let base = (mode === 'melee' ? input.melee : input.ranged)!;
+    if (finesse) base = base - strength + Math.max(strength, dexterity) + (input.shield?.checkPenalty ?? 0);
+    const enhancementBonus = endBonus(custom?.enhancement[0] ?? 0);
+    let total = base + effectTotal(weapon, 'attack') + enhancementBonus;
+    if (combat) {
+      const usesDex = mode !== 'melee';
+      attackParts.push({ label: 'Base attack bonus', value: combat.bab });
+      attackParts.push({ label: usesDex ? combat.abilityLabels.dex : combat.abilityLabels.str, value: usesDex ? dexterity : strength });
+      if (finesse) {
+        const swap = Math.max(strength, dexterity) - strength + (input.shield?.checkPenalty ?? 0);
+        if (swap) attackParts.push({ label: 'Weapon Finesse (Dex instead of Str)', value: swap });
+      }
+      if (size === 'small') attackParts.push({ label: 'Small size', value: 1 });
+      for (const part of sheetParts) {
+        attackParts.push({ label: `${part.source}${part.bonusType !== 'untyped' ? ` (${part.bonusType})` : ''}`, value: part.ignored ? 0 : part.value, ...(part.ignored ? { ignored: true as const } : {}) });
+      }
+      if (combat.attackPenalty) attackParts.push({ label: 'Armor or shield without proficiency', value: combat.attackPenalty });
+      const weaponBonus = effectTotal(weapon, 'attack');
+      if (weaponBonus) attackParts.push({ label: 'Weapon bonus', value: weaponBonus });
+      if (enhancementBonus) attackParts.push({ label: custom?.enhancement[0] ? 'Enhancement' : 'Masterwork', value: enhancementBonus });
     }
-    let total = base + effectTotal(weapon, 'attack') + endBonus(custom?.enhancement[0] ?? 0);
     if (!unarmed && !isWeaponProficient(catalog, weapon.id, input.proficiency)) {
       total -= 4;
       notes.push('Not proficient');
+      attackParts.push({ label: 'Not proficient', value: -4 });
     }
     if (entry.size !== size) {
       total -= 2;
       notes.push('Wrong size (−2)');
+      attackParts.push({ label: 'Wrong size', value: -2 });
     }
     if (weapon.strength === 'composite' && (entry.strengthRating ?? 0) > strength) {
       total -= 2;
       notes.push('Strength below bow rating (−2)');
+      attackParts.push({ label: 'Strength below bow rating', value: -2 });
     }
     if (weapon.special.includes('nonlethal') && !unarmed) notes.push('Nonlethal');
     const second = custom?.enhancement[1];
@@ -197,36 +308,111 @@ export function buildWeaponLines(input: WeaponLineInput): WeaponLine[] {
     for (const tag of custom?.tags ?? []) notes.push(tag);
     if (custom?.silver) notes.push('silver: −1 damage, minimum 1');
     for (const text of custom?.critical ?? []) notes.push(text);
-    const strengthBonus = strengthDamage(weapon, mode, grip, strength, entry.strengthRating) + effectTotal(weapon, 'damage')
-      + input.alwaysDamage + (custom?.silver ? -1 : 0);
+
+    const strengthPart = strengthDamage(weapon, mode, damageGrip, strength, entry.strengthRating);
+    const optionPart = combat ? optionDamage({ options: combat.options } as TableSession, combat.bab, mode, damageGrip, isLight(weapon)) : 0;
+    const weaponDamage = effectTotal(weapon, 'damage');
+    const flat = strengthPart + weaponDamage + input.alwaysDamage + (custom?.silver ? -1 : 0) + optionPart;
+    if (combat) {
+      damageParts.push({ label: strengthLabel(weapon, mode, damageGrip, strength), value: strengthPart });
+      if (optionPart) {
+        const picked = combat.options ?? {};
+        const name = mode === 'melee' ? 'Power Attack' : picked['deadly-aim'] && picked['point-blank-shot'] ? 'Deadly Aim and Point-Blank Shot'
+          : picked['deadly-aim'] ? 'Deadly Aim' : 'Point-Blank Shot';
+        const ratio = mode === 'melee' && damageGrip === 'two-handed' && !isLight(weapon) ? ' ×1.5' : mode === 'melee' && damageGrip === 'off' ? ' ×½' : '';
+        damageParts.push({ label: `${name}${ratio}`, value: optionPart });
+      }
+      for (const part of combat.damageParts) {
+        damageParts.push({ label: part.source, value: part.ignored ? 0 : part.value, ...(part.ignored ? { ignored: true as const } : {}) });
+      }
+      if (weaponDamage) damageParts.push({ label: 'Weapon bonus', value: weaponDamage });
+      if (custom?.silver) damageParts.push({ label: 'Silver', value: -1 });
+    }
     const dice = unarmed?.damage ?? weapon.damage?.[entry.size];
     const secondDice = weapon.secondDamage?.[entry.size];
     const text = (die: string, enhancement: number, extra: string[]) => {
-      const bonus = strengthBonus + enhancement;
+      const bonus = flat + enhancement;
       return `${bonus ? `${die}${signed(bonus)}` : die}${extra.map((part) => ` plus ${part}`).join('')}`;
     };
-    const attacks = iterativeAttacks.map((value) => total - iterativeAttacks[0] + value);
-    lines.push({
+    const enhancement = custom?.enhancement[0] ?? 0;
+    if (combat && enhancement) damageParts.push({ label: 'Enhancement', value: enhancement });
+    const iteratives = iterativeAttacks.map((value) => total - iterativeAttacks[0]! + value);
+    const extraAttacks = [
+      ...(combat?.flags.has('extra-attack') ? [total] : []),
+      ...(combat?.options?.['rapid-shot'] && mode === 'ranged' ? [total] : []),
+      ...(custom?.speed ? [total] : []),
+    ];
+    return {
       key, name: key.endsWith(':thrown') ? `${customName(catalog, { ...entry, itemId: weapon.id })} (thrown)`
         : custom ? customName(catalog, { ...entry, itemId: weapon.id }) : weapon.name,
-      attacks: custom?.speed ? [attacks[0], ...attacks] : attacks,
+      attacks: [...extraAttacks, ...iteratives],
       damage: dice === undefined ? '—' : secondDice
-        ? `${text(dice, custom?.enhancement[0] ?? 0, custom?.damage[0] ?? [])}/${text(secondDice, custom?.enhancement[1] ?? 0, custom?.damage[1] ?? [])}`
-        : text(dice, custom?.enhancement[0] ?? 0, custom?.damage[0] ?? []),
+        ? `${text(dice, enhancement, custom?.damage[0] ?? [])}/${text(secondDice, custom?.enhancement[1] ?? 0, custom?.damage[1] ?? [])}`
+        : text(dice, enhancement, custom?.damage[0] ?? []),
       critical: criticalText(weapon, input.criticalWeapons.has(weapon.id) || Boolean(custom?.keen)),
-      notes,
-    });
+      notes, hit: total, dice: dice ?? '—', damageBonus: flat + enhancement, inHand, grip, kind: mode,
+      category: weapon.category, damageType: weapon.damageType, ...(weapon.range ? { range: weapon.range } : {}),
+      ...(blockedReason(weapon, grip, mode) ? { blocked: blockedReason(weapon, grip, mode) } : {}),
+      breakdown: { attack: attackParts, damage: damageParts }, ...(ammoLine(weapon) ? { ammo: ammoLine(weapon) } : {}),
+    };
   };
+
+  const equipped: { entry: InventoryEntry; weapon: Weapon }[] = [];
   for (const entry of input.inventory?.entries ?? []) {
     if (entry.location !== 'equipped' || !entry.grip) continue;
     const item = catalog.items.find(({ id }) => id === entry.itemId);
-    if (item?.type !== 'weapon') continue;
-    add(entry.key, item, entry, entry.grip, item.category === 'ranged' ? 'ranged' : 'melee');
-    const throwing = item.category !== 'ranged' && (item.range || weaponCustom(catalog, item, entry).throwing);
-    if (throwing) add(`${entry.key}:thrown`, item, entry, 'main', 'thrown');
+    if (item?.type === 'weapon') equipped.push({ entry, weapon: item });
   }
-  if (input.unarmed) add('unarmed-strike', unarmedStrike, { size, strengthRating: undefined }, 'main', 'melee', input.unarmed);
-  return lines;
+  for (const { entry, weapon } of equipped) {
+    const mode = weapon.category === 'ranged' ? 'ranged' : 'melee';
+    // In the combat view an off-hand weapon shows its numbers as if it were wielded alone.
+    lines.push(make(entry.key, weapon, entry, entry.grip!, mode, true, undefined, combat && entry.grip === 'off' ? 'main' : entry.grip!));
+    const throwing = weapon.category !== 'ranged' && (weapon.range || weaponCustom(catalog, weapon, entry).throwing);
+    if (throwing) lines.push(make(`${entry.key}:thrown`, weapon, entry, 'main', 'thrown', true));
+  }
+  if (input.unarmed) lines.push(make('unarmed-strike', unarmedStrike, { size, strengthRating: undefined }, 'main', 'melee', true, input.unarmed));
+  if (combat?.includeCarried) {
+    for (const entry of input.inventory?.entries ?? []) {
+      if (entry.location !== 'carried') continue;
+      const weapon = catalog.items.find(({ id }) => id === entry.itemId);
+      if (weapon?.type !== 'weapon') continue;
+      const grip = weapon.category === 'two-handed' || (weapon.category === 'ranged' && weapon.hands === 2) ? 'two-handed' as const : 'main' as const;
+      lines.push(make(entry.key, weapon, entry, grip, weapon.category === 'ranged' ? 'ranged' : 'melee', false));
+      const throwing = weapon.category !== 'ranged' && (weapon.range || weaponCustom(catalog, weapon, entry).throwing);
+      if (throwing) lines.push(make(`${entry.key}:thrown`, weapon, entry, 'main', 'thrown', false));
+    }
+  }
+
+  let twoWeapon: TwoWeapon | undefined;
+  const mainEntry = equipped.find(({ entry, weapon }) => entry.grip === 'main' && weapon.category !== 'ranged');
+  const offEntry = equipped.find(({ entry, weapon }) => entry.grip === 'off' && weapon.category !== 'ranged');
+  if (combat?.includeCarried && mainEntry && offEntry) {
+    const feat = combat.feats.has('two-weapon-fighting');
+    const light = isLight(offEntry.weapon);
+    const penalties = twoWeaponPenalties(feat, light);
+    const mainLine = lines.find(({ key }) => key === mainEntry.entry.key)!;
+    const offAlone = lines.find(({ key }) => key === offEntry.entry.key)!;
+    const offLine = make(offEntry.entry.key, offEntry.weapon, offEntry.entry, 'off', 'melee', true);
+    const improved = combat.feats.has('improved-two-weapon-fighting');
+    const greater = combat.feats.has('greater-two-weapon-fighting');
+    const mainAttacks = mainLine.attacks.map((attack) => attack + penalties[0]);
+    const first = offAlone.hit + penalties[1];
+    const offAttacks = [first, ...(improved ? [first - 5] : []), ...(greater ? [first - 10] : [])];
+    const normal = twoWeaponPenalties(false, false);
+    const rows = [{ label: 'Normal', main: normal[0], off: normal[1] }];
+    if (light) rows.push({ label: 'Light off-hand weapon', main: 2, off: 2 });
+    if (feat) rows.push({ label: 'Two-Weapon Fighting', main: 2, off: 6 });
+    rows.push({ label: 'Result', main: penalties[0], off: penalties[1] });
+    twoWeapon = {
+      main: { ...mainLine, attacks: mainAttacks }, off: { ...offLine, attacks: offAttacks, hit: first }, penalties, feat, improved, greater, light,
+      attacks: [...mainAttacks, ...offAttacks], blocked: mainLine.blocked ?? offAlone.blocked, rows,
+    };
+  }
+  return { lines, ...(twoWeapon ? { twoWeapon } : {}) };
+}
+
+export function buildWeaponLines(input: WeaponLineInput): WeaponLine[] {
+  return buildWeaponView(input).lines;
 }
 
 export const itemName = (catalog: Catalog, id: string): string | undefined => {

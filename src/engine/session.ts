@@ -91,7 +91,7 @@ export function setAmount(session: TableSession, id: string, amount: number): Ta
 
 export const damageAmountPattern = /^(\d{1,3}|\d{1,2}d\d{1,3}([+-]\d{1,3})?)$/;
 export const isDiceAmount = (amount: string) => amount.includes('d');
-const newId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+const newId = (): string => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
 /** Adds damage taken at the start of each turn. A bad label or amount leaves the session as it is. */
 export function addOngoing(session: TableSession, label: string, amount: string, rounds?: number, id = newId()): TableSession {

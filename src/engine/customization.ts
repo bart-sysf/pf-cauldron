@@ -411,3 +411,9 @@ export function weaponCustom(catalog: Catalog, item: Weapon, entry: CustomEntry)
     silver: entry.material === 'alchemical-silver' && /\b[PS]\b/.test(item.damageType),
   };
 }
+
+/** Ammunition with no masterwork, material, enhancement or ability. */
+export function isBasicAmmo(entry: Customization, item: { type: string }): boolean {
+  return item.type === 'ammunition' && !entry.masterwork && !entry.material && !entry.enhancement
+    && !(entry.abilities?.length) && !(entry.choices && Object.keys(entry.choices).length) && !entry.second && !entry.spikes;
+}
