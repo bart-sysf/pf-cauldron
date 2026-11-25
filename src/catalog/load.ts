@@ -267,6 +267,9 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     checkEffects(`${location}.effects`, condition.effects);
   }
   const spellIds = new Set(catalog.spells.map(({ id }) => id));
+  for (const condition of catalog.conditions) {
+    if (condition.spell) references(`${entryLocation('conditions', condition.id)}.spell`, [condition.spell], spellIds);
+  }
   for (const spell of catalog.spells) references(`${entryLocation('spells', spell.id)}.levels`, Object.keys(spell.levels), classes);
   for (const key of ['domains', 'bloodlines'] as const) {
     for (const [id, rows] of Object.entries(catalog.spellGrants[key])) {
@@ -305,9 +308,12 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       references(`${location}.source.levelOf`, source.levelOf, classes);
     }
     checkEffects(`${location}.effects`, feature.effects);
+    if (feature.state?.blockedBy) references(`${location}.state.blockedBy`, feature.state.blockedBy, conditionIds);
+    if (feature.state?.after) references(`${location}.state.after.effect`, [feature.state.after.effect], conditionIds);
   }
   for (const feat of catalog.feats) {
     const location = entryLocation('feats', feat.id);
+    if (feat.spends) references(`${location}.spends`, [feat.spends], featureIds);
     checkEffects(`${location}.effects`, feat.effects);
     if (feat.parameter?.kind === 'skill') references(`${location}.parameter.target`, [feat.parameter.target], skills);
     feat.prerequisites.forEach((predicate, index) => checkOwner(`${entryLocation('feats', feat.id)}.prerequisites.${index}`, predicate));

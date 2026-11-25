@@ -44,6 +44,18 @@ interface Qualifiers {
 }
 export type DefenseKind = 'dr' | 'resist' | 'immunity' | 'sr' | 'sense' | 'movement';
 
+export type CombatFlag = 'flat-footed' | 'denied-dex' | 'half-speed' | 'no-run' | 'no-move' | 'prone' | 'no-two-hands'
+  | 'no-actions' | 'extra-attack';
+export const combatFlags: readonly CombatFlag[] = ['flat-footed', 'denied-dex', 'half-speed', 'no-run', 'no-move', 'prone',
+  'no-two-hands', 'no-actions', 'extra-attack'];
+/** How a power with uses appears in the Special attacks panel. `effect` may hold `{dice}`, `{amount}` and `{dc}`. */
+export interface PowerCombat {
+  action: string;
+  reach?: string;
+  attack?: 'melee-touch' | 'ranged-touch';
+  effect?: string;
+}
+
 export type Effect =
   | { kind: 'ability-adjustment'; ability: AbilityId | 'chosen'; value: number }
   | { kind: 'extra-feat'; id: string; category: 'general' | 'combat'; count: number }
@@ -64,6 +76,7 @@ export type Effect =
   | { kind: 'cmb-class-level'; classId: string }
   | { kind: 'weapon-critical'; weapon: string }
   | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' }
+  | { kind: 'combat-flag'; flag: CombatFlag; when?: string }
   | { kind: 'feature-modifier'; features: string[]; uses?: Amount; dc?: Amount; value?: string; amount?: Amount; note?: string; minLevel?: number }
   | { kind: 'extra-choice'; grant: string; count: number };
 
@@ -174,6 +187,9 @@ export interface Feat extends Entity {
   parameter?: { kind: 'skill' | 'weapon' | 'school'; baseId: string; target: string };
   /** Metamagic feats: slot levels added, or 'heighten' for a chosen level. */
   metamagic?: number | 'heighten';
+  /** Feature id whose uses this feat spends. */
+  spends?: string;
+  combat?: PowerCombat;
 }
 
 export type FeatureSource =
@@ -199,7 +215,16 @@ export interface Feature extends Entity {
   uses?: { amount: Amount; per: 'day' | 'rounds' | 'minutes' | 'feet' | 'points'; atWillFrom?: number };
   dc?: Amount;
   values?: FeatureValue[];
-  state?: { id: string; name: string };
+  state?: {
+    id: string; name: string;
+    /** Condition ids that prevent starting the state. */
+    blockedBy?: string[];
+    /** Condition added when the state ends, lasting `roundsPerRound` × rounds spent. */
+    after?: { effect: string; roundsPerRound: number };
+  };
+  /** Text after the first dice value on attack cards. */
+  combatNote?: string;
+  combat?: PowerCombat;
   effects: Effect[];
 }
 
@@ -330,6 +355,12 @@ export interface Condition extends Entity {
   effects: CharacterEffect[];
   /** Condition ids removed when this one is activated. */
   replaces?: string[];
+  /** Takes `amounts[id]` damage at the start of each turn. */
+  perTurn?: 'damage';
+  /** Spell id whose casting activates this condition. */
+  spell?: string;
+  /** Rounds when activated by a cast: `perLevel` × caster level, or a fixed number. */
+  duration?: { perLevel?: number; rounds?: number };
 }
 
 export type MaterialId = 'adamantine' | 'darkwood' | 'dragonhide' | 'cold-iron' | 'mithral' | 'alchemical-silver';

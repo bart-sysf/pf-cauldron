@@ -170,6 +170,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: "Damage bonus", amount: { level: { divisor: 2 }, min: 1 }, format: bonus, text: morale }
+    combat: { action: Free, reach: "With one melee attack", effect: "{amount} morale bonus on damage" }
     effects: []
   - id: domain-destruction-destructive-aura
     name: "Destructive aura"
@@ -229,6 +230,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: fire }
+    combat: { action: Standard, reach: "30 ft", attack: ranged-touch, effect: "{dice} fire" }
     effects: []
   - id: domain-fire-fire-resistance
     name: "Fire resistance"
@@ -292,6 +294,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Healing, dice: { count: 1, sides: 4, bonus: { level: { divisor: 2 } } }, text: healing }
+    combat: { action: Standard, reach: Touch, effect: "Heal {dice} to a creature below 0 hit points" }
     effects: []
   - id: domain-healing-healers-blessing
     name: "Healer's blessing"
@@ -459,6 +462,7 @@ entries:
     type: Sp
     summary: "Touch an ally to share your resistance bonus with them for 1 minute."
     uses: { amount: { base: 3, ability: wis }, per: day }
+    combat: { action: Standard, reach: Touch, attack: melee-touch, effect: "An ally gains your resistance bonus on saves for 1 minute; you lose it meanwhile" }
     effects: []
   - id: domain-protection-aura-of-protection
     name: "Aura of protection"

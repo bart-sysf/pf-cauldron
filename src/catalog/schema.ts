@@ -87,6 +87,8 @@ const ruleFeature = z.strictObject({ kind: z.literal('rule-feature'), id });
 const languageEffect = z.strictObject({ kind: z.literal('language'), id });
 const cmbClassLevel = z.strictObject({ kind: z.literal('cmb-class-level'), classId: id });
 const flag = z.strictObject({ kind: z.literal('flag'), flag: z.enum(['uncanny-dodge', 'weapon-finesse', 'steady-speed']) });
+const combatFlagId = z.enum(['flat-footed', 'denied-dex', 'half-speed', 'no-run', 'no-move', 'prone', 'no-two-hands', 'no-actions', 'extra-attack']);
+const combatFlag = z.strictObject({ kind: z.literal('combat-flag'), flag: combatFlagId, when: id.optional() });
 const weaponCritical = z.strictObject({ kind: z.literal('weapon-critical'), weapon: id });
 const minimumAbility = z.strictObject({
   kind: z.literal('minimum-ability'),
@@ -111,7 +113,7 @@ const extraChoice = z.strictObject({
 });
 const characterEffect = z.discriminatedUnion('kind', [
   skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
-  skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, weaponCritical,
+  skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
   extraFeat, featureModifier, extraChoice,
 ]);
 
@@ -223,6 +225,12 @@ const characterClass = z.strictObject({
   effects: z.array(z.discriminatedUnion('kind', [extraFeat, skillRanks, statModifier])),
 });
 const skill = z.strictObject({ ...entity, ability, trainedOnly: z.boolean() });
+const powerCombat = z.strictObject({
+  action: z.string().trim().min(1),
+  reach: z.string().trim().min(1).optional(),
+  attack: z.enum(['melee-touch', 'ranged-touch']).optional(),
+  effect: z.string().trim().min(1).optional(),
+});
 const feat = z.strictObject({
   ...entity,
   note: z.string().trim().min(1).optional(),
@@ -232,6 +240,8 @@ const feat = z.strictObject({
   parameter: z.strictObject({ kind: z.enum(['skill', 'weapon', 'school']), baseId: id, target: id }).optional(),
   /** Metamagic feats: spell levels added to the slot, or 'heighten' for a chosen level. */
   metamagic: z.union([z.number().int().min(1).max(4), z.literal('heighten')]).optional(),
+  spends: id.optional(),
+  combat: powerCombat.optional(),
 });
 const featureValue = z.strictObject({
   label: z.string().trim().min(1),
@@ -266,7 +276,13 @@ const feature = z.strictObject({
   }).optional(),
   dc: amount.optional(),
   values: z.array(featureValue).optional(),
-  state: z.strictObject({ id, name: z.string().trim().min(1) }).optional(),
+  state: z.strictObject({
+    id, name: z.string().trim().min(1),
+    blockedBy: z.array(id).min(1).optional(),
+    after: z.strictObject({ effect: id, roundsPerRound: z.number().int().min(1).max(10) }).optional(),
+  }).optional(),
+  combatNote: z.string().trim().min(1).optional(),
+  combat: powerCombat.optional(),
   effects: z.array(characterEffect),
 });
 const itemBase = {
@@ -387,6 +403,10 @@ const condition = z.strictObject({
   summary: z.string().trim().min(1),
   effects: z.array(characterEffect),
   replaces: z.array(id).optional(),
+  perTurn: z.literal('damage').optional(),
+  spell: id.optional(),
+  duration: z.strictObject({ perLevel: z.number().int().min(1).max(100).optional(), rounds: z.number().int().min(1).max(1000).optional() })
+    .refine((value) => Object.keys(value).length === 1, 'Give exactly one of perLevel and rounds.').optional(),
 });
 const spellGrantMap = z.record(id, z.record(z.string().regex(/^[1-9][0-9]?$/), id));
 const alignment = z.enum(alignmentNames);
