@@ -1,5 +1,6 @@
 import type { AbilityId, Catalog } from '../catalog/types';
-import { emptySession, type CharacterChoices, type CustomModifier, type TableSession } from './character';
+import { emptySession, type CharacterChoices, type CombatOptionId, type CustomModifier, type TableSession } from './character';
+import { optionDisabled } from './combat';
 import type { SourcedEffect } from './features';
 
 export type HpState = 'dead' | 'dying' | 'disabled' | 'unconscious' | 'staggered';
@@ -132,3 +133,14 @@ export function modifierLabel(modifier: CustomModifier, skillName?: string): str
   return `${sign} ${target}`;
 }
 export type { AbilityId };
+
+/** Sets a combat option's state, applying the Total defense exclusions. A disabled option stays as it is. */
+export function setOption(session: TableSession, id: CombatOptionId, state: 'turn' | 'kept' | undefined): TableSession {
+  const options = { ...session.options };
+  if (state && optionDisabled(session, id)) return session;
+  if (state) {
+    options[id] = state;
+    if (id === 'total-defense') for (const other of ['fighting-defensively', 'charge', 'combat-expertise'] as const) delete options[other];
+  } else delete options[id];
+  return { ...session, options };
+}
