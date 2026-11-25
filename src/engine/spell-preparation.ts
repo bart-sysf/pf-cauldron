@@ -1,5 +1,6 @@
 import { abilityNames, type Catalog, type CharacterClass, type Spell } from '../catalog/types';
-import type { PreparedSpell, SavedPreparation } from './character';
+import type { CharacterChoices, PreparedSpell, SavedPreparation } from './character';
+import { spellbookIds } from './inventory';
 import type { CharacterIssue } from './choices';
 import type { classCasting } from './spell-progression';
 
@@ -369,4 +370,55 @@ const fingerprint = (prepared: PreparedSpell[]) => JSON.stringify(prepared.map((
 export function isChanged(state: ClassSpells): boolean {
   const base = state.saved.find((set) => set.id === state.basedOn);
   return base ? fingerprint(base.prepared) !== fingerprint(state.prepared) : false;
+}
+
+/** Classes that prepare spells; bard and sorcerer know theirs. */
+export const isPreparedCaster = (characterClass: CharacterClass) => characterClass.progression?.casting?.mode !== 'known';
+
+interface ProgressionView {
+  classHistory: { id: string; casting?: PrepContext['casting'] }[];
+  state: { scores: Record<string, { score: number | null }> };
+  ownedFeatureIds: ReadonlySet<string>;
+  ownedFeatIds: ReadonlySet<string>;
+}
+/** The preparation context of one casting class, or undefined when it doesn't cast yet. */
+export function prepContext(catalog: Catalog, choices: CharacterChoices, progression: ProgressionView, classId: string): PrepContext | undefined {
+  const entry = progression.classHistory.find(({ id }) => id === classId);
+  const characterClass = catalog.classes.find(({ id }) => id === classId);
+  if (!entry?.casting || !characterClass) return undefined;
+  const deity = catalog.deities.find(({ id }) => id === choices.deityId);
+  const level = (choices.advancement.filter((advance) => advance.classId === classId).length) + (choices.classId === classId ? 1 : 0);
+  return {
+    catalog, characterClass, casting: entry.casting, classLevel: level,
+    abilityScore: progression.state.scores[entry.casting.ability]?.score ?? null,
+    features: progression.ownedFeatureIds, feats: progression.ownedFeatIds, alignment: choices.alignment,
+    deityName: deity?.name, deityAlignment: deity?.alignment,
+    ...(characterClass.id === 'wizard' ? { spellbook: spellbookIds(choices, catalog, entry.casting) } : {}),
+  };
+}
+/** Every issue with the saved preparations of all prepared casters. */
+export function spellIssues(catalog: Catalog, choices: CharacterChoices, progression: ProgressionView): CharacterIssue[] {
+  return progression.classHistory.flatMap(({ id }) => {
+    const ctx = prepContext(catalog, choices, progression, id);
+    const saved = choices.spells?.classes[id]?.prepared;
+    return ctx && saved?.length && isPreparedCaster(ctx.characterClass) ? preparationIssues(saved, ctx) : [];
+  });
+}
+
+/** The owned metamagic feats that lift a spell of `spellLevel` into a slot of `slotLevel`, or undefined. */
+export function metamagicFor(spellLevel: number, slotLevel: number, ctx: PrepContext): PrepareOptions | undefined {
+  if (spellLevel === slotLevel) return {};
+  if (spellLevel > slotLevel) return undefined;
+  const owned = ctx.catalog.feats.filter((feat) => feat.metamagic !== undefined && ctx.feats.has(feat.id));
+  const numeric = owned.filter((feat) => typeof feat.metamagic === 'number');
+  const gap = slotLevel - spellLevel;
+  let best: string[] | undefined;
+  for (let mask = 1; mask < 1 << numeric.length; mask++) {
+    const picked = numeric.filter((_, bit) => mask & (1 << bit));
+    if (picked.reduce((sum, feat) => sum + (feat.metamagic as number), 0) !== gap) continue;
+    if (!best || picked.length < best.length) best = picked.map(({ id }) => id);
+  }
+  if (best) return { metamagic: best };
+  const heighten = owned.find((feat) => feat.metamagic === 'heighten');
+  return heighten ? { metamagic: [heighten.id], heightenTo: slotLevel } : undefined;
 }

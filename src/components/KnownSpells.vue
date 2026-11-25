@@ -1,0 +1,46 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import type { Catalog, Spell } from '../catalog/types';
+import type { PrepContext } from '../engine/spell-preparation';
+import type { SpellsApi } from './useSpells';
+
+const props = defineProps<{ catalog: Catalog; api: SpellsApi; inspected: string }>();
+const emit = defineEmits<{ inspect: [id: string] }>();
+const ctx = computed(() => props.api.ctx.value as PrepContext);
+const modifier = computed(() => ctx.value.abilityScore === null ? null : Math.floor((ctx.value.abilityScore - 10) / 2));
+const abbreviation = computed(() => ctx.value.casting.ability.charAt(0).toUpperCase() + ctx.value.casting.ability.slice(1));
+const bloodline = computed(() => new Set(ctx.value.casting.granted.map(({ id }) => id)));
+
+const levels = computed(() => ctx.value.casting.slots.filter((slot) => slot.accessible).map((slot) => {
+  const classId = ctx.value.characterClass.id;
+  const known = [...new Map([...ctx.value.casting.granted, ...ctx.value.casting.learned].map((spell) => [spell.id, spell])).values()]
+    .filter((spell: Spell) => spell.levels[classId] === slot.level).sort((a, b) => a.name.localeCompare(b.name));
+  const perDay = slot.atWill ? 'at will' : `${(slot.base ?? 0) + slot.bonus} per day${slot.bonus ? ` (${slot.base ?? 0} + ${slot.bonus} ${abbreviation.value})` : ''}`;
+  return { level: slot.level, known, perDay, dc: modifier.value === null ? null : 10 + slot.level + modifier.value };
+}));
+</script>
+
+<template>
+  <div class="known-spells">
+    <p class="section-note">Spell picks stay in creation and level up.</p>
+    <section v-for="group in levels" :key="group.level" class="form-section equipment-block known-level" :aria-labelledby="`known-${group.level}`">
+      <div class="board-level">
+        <h3 :id="`known-${group.level}`">{{ group.level === 0 ? 'Cantrips' : `Level ${group.level}` }}</h3>
+        <span class="choice-count-pill">{{ group.perDay }}</span>
+        <span v-if="group.dc !== null" class="board-dc">Save DC {{ group.dc }}</span>
+      </div>
+      <p v-if="!group.known.length" class="section-note">No spells known at this level.</p>
+      <ul v-else class="spell-list">
+        <li v-for="spell in group.known" :key="spell.id" class="spell-row" :class="{ 'is-inspected': inspected === spell.id }">
+          <button type="button" class="star" :aria-pressed="api.favorites.value.includes(spell.id)" :aria-label="`Favorite ${spell.name}`"
+            @click="api.toggleFavorite(spell.id)">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.8l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L10 14.2 5 17l1.2-5.6L2 7.6l5.6-.6z" /></svg>
+          </button>
+          <button type="button" class="spell-pick" :aria-current="inspected === spell.id ? 'true' : undefined" @click="emit('inspect', spell.id)">
+            <span class="spell-pick-name">{{ spell.name }} <span v-if="bloodline.has(spell.id) && ctx.characterClass.id === 'sorcerer'" class="mm">Bloodline</span></span>
+          </button>
+        </li>
+      </ul>
+    </section>
+  </div>
+</template>

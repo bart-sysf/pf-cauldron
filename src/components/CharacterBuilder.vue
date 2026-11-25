@@ -29,6 +29,7 @@ import SkillsEditor from './SkillsEditor.vue';
 import LevelUp from './LevelUp.vue';
 import ShopPage from './ShopPage.vue';
 import InventoryPage from './InventoryPage.vue';
+import SpellsPage from './SpellsPage.vue';
 
 const { catalog } = defineProps<{ catalog: Catalog }>();
 const storage = createCharacterStorage({
@@ -95,6 +96,7 @@ watch(
   },
   { immediate: true },
 );
+const casts = computed(() => current.value.progression.classHistory.some(({ casting }) => casting && casting.casterLevel >= 1));
 const levelUpHref = computed(() => characterHref({ mode: 'level-up' }, activeId.value));
 const actionList = computed(() => dashboardActions(current.value));
 const primaryAction = computed(() => choosePrimary({
@@ -113,6 +115,7 @@ const destinationTitle = computed(() => destination.value.mode === 'dashboard' ?
   : destination.value.mode === 'level-up' ? 'Choose a character to level up'
     : destination.value.mode === 'shop' ? 'Choose a character for the shop'
       : destination.value.mode === 'inventory' ? 'Choose a character for the inventory'
+        : destination.value.mode === 'spells' ? 'Choose a character for spells'
     : 'section' in destination.value ? `Choose a character for ${sectionLabels[destination.value.section]}` : 'Dashboard');
 const saveState = computed<{ label: string; tone: 'ok' | 'busy' | 'error'; action?: 'retry' | 'reload' }>(() => {
   const session = active.value;
@@ -224,7 +227,7 @@ async function showLocation({ journey, focus = true, reload = false }: {
     phase.value = 'character';
     if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
     if (journey === 'finish') session.choices.creationStep = null;
-    title(route.view.mode === 'level-up' ? 'Level up' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    title(route.view.mode === 'level-up' ? 'Level up' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
     await nextTick();
     if (navigation !== routeSequence) return;
     if (route.field) await focusCorrection(route.field, navigation);
@@ -298,6 +301,7 @@ function stepHref(step: CharacterStep) {
 }
 
 function editHref(field: string) {
+  if (field.startsWith('spells:')) return characterHref({ mode: 'spells' }, activeId.value, field);
   return sectionHref('edit', sectionForField(field, current.value.choiceGroups), activeId.value, field);
 }
 
@@ -418,7 +422,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   </header>
   <FlashNotices />
   <CharacterNav v-if="phase === 'character' && active" :view="view" :character-id="activeId"
-    :editor-label="editorLabel" :back-href="dashboardHref" />
+    :editor-label="editorLabel" :back-href="dashboardHref" :casts="casts" />
   <p v-if="phase === 'character' && active?.message" class="error sheet-error app-shell" role="alert">{{ active.message }}</p>
 
   <main v-if="phase === 'loading'" class="app-shell entry" aria-busy="true">
@@ -474,6 +478,10 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
 
   <main v-else-if="active && view.mode === 'shop'" class="editor editor-sheet">
     <ShopPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" />
+  </main>
+
+  <main v-else-if="active && view.mode === 'spells'" class="editor editor-sheet">
+    <SpellsPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" />
   </main>
 
   <main v-else-if="active && view.mode === 'inventory'" class="editor editor-sheet">

@@ -16,12 +16,13 @@ export interface DashboardAction {
   label?: string;
   conflict: boolean;
   profile: boolean;
-  section: CharacterStep | 'optional';
+  section: CharacterStep | 'spells' | 'optional';
 }
 export interface ActionGroup {
-  section: CharacterStep | 'optional';
+  section: CharacterStep | 'spells' | 'optional';
   label: string;
   /** The section the Edit link opens. */
+  /** The section the Edit link opens; the Spells group opens the Spells tab. */
   editSection: CharacterStep;
   items: DashboardAction[];
 }
@@ -47,18 +48,18 @@ export function dashboardActions(result: Result): DashboardAction[] {
     const profile = reminders.has(field);
     return {
       field, message, label: info?.label ?? ability ?? fieldNames[field], conflict, profile,
-      section: profile ? 'optional' : sectionForField(field, choiceGroups),
+      section: profile ? 'optional' : field.startsWith('spells:') ? 'spells' : sectionForField(field, choiceGroups),
     };
   }).sort((left, right) => Number(right.conflict) - Number(left.conflict));
 }
 
 /** Actions by section in step order, then optional details; conflicts lead each group. */
 export function actionGroups(actions: readonly DashboardAction[]): ActionGroup[] {
-  return [...characterSteps, 'optional' as const].flatMap((section) => {
+  return [...characterSteps, 'spells' as const, 'optional' as const].flatMap((section) => {
     const items = actions.filter((action) => action.section === section);
     return items.length ? [{
-      section, label: section === 'optional' ? 'Optional details' : sectionLabels[section],
-      editSection: section === 'optional' ? 'information' as const : section, items,
+      section, label: section === 'optional' ? 'Optional details' : section === 'spells' ? 'Spells' : sectionLabels[section],
+      editSection: section === 'optional' || section === 'spells' ? 'information' as const : section, items,
     }] : [];
   });
 }

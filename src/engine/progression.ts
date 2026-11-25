@@ -567,6 +567,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     conditionals: sheet.conditionals, defenses: sheet.defenses, features: sheet.features, states: sheet.states,
     currentAbilities: sheet.scores, automaticLanguages, equipment: sheet.equipment, owned: context.owned ?? [],
     proficiencies: context.proficiencies ?? new Set<string>(),
+    ownedFeatureIds: context.features ?? new Set<string>(), ownedFeatIds: context.feats ?? new Set<string>(),
     skillBudget: classSkillBudget, spentRanks: Object.values(state.ranks).reduce((sum, rank) => sum + rank, 0),
   };
 }

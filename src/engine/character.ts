@@ -4,6 +4,7 @@ import { extraAllowance, sameAllowance } from './effects';
 import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from './ability-generation';
 import { characterProgression, favoredClasses, oldLevelPicks, startingLevelGrants, startingRuleContext, type StartingState } from './progression';
 import { classEligibility } from './prerequisites';
+import { spellIssues } from './spell-preparation';
 import type { SourcedEffect } from './features';
 import type { Customization } from './customization';
 
@@ -286,7 +287,8 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     break;
   }
   const { evaluated, spentRanks, inactiveSkills, grants, progression } = result!;
-  const mechanicalIssues = [...issues, ...evaluated.issues, ...grants.issues, ...progression.state.issues];
+  const mechanicalIssues = [...issues, ...evaluated.issues, ...grants.issues, ...progression.state.issues,
+    ...spellIssues(catalog, choices, progression)];
   const groups = new Map(evaluated.choiceGroups.map((group) => [group.id, group]));
   for (const group of grants.groups) {
     const existing = groups.get(group.id);

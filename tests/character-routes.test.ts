@@ -11,6 +11,7 @@ describe('character page URLs', () => {
     { mode: 'level-up' },
     { mode: 'shop' },
     { mode: 'inventory' },
+    { mode: 'spells' },
     ...characterSteps.flatMap((section): CharacterView[] => [
       { mode: 'create', section }, { mode: 'edit', section },
     ]),
@@ -25,6 +26,7 @@ describe('character page URLs', () => {
   it('links the shop and inventory pages by character ID', () => {
     expect(characterHref({ mode: 'shop' }, 'abc')).toBe('/shop/?character=abc');
     expect(characterHref({ mode: 'inventory' }, 'abc')).toBe('/inventory/?character=abc');
+    expect(characterHref({ mode: 'spells' }, 'abc')).toBe('/spells/?character=abc');
   });
 
   it('sends the old equipment page to the inventory and keeps the query', () => {
