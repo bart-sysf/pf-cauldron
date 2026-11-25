@@ -1,3 +1,23 @@
+# [1.11.0](https://github.com/bart-sysf/pf-featforge/compare/v1.10.0...v1.11.0) (2026-11-25)
+
+
+### Bug Fixes
+
+* buy items with uses one at a time ([d5b6bcc](https://github.com/bart-sysf/pf-featforge/commit/d5b6bcc9724dff16c6b0278a225225055144bc45))
+
+
+### Features
+
+* add conditions, consumables, uses and spell items to the catalog ([4ede34c](https://github.com/bart-sysf/pf-featforge/commit/4ede34ced0107e6c850058832a821fc9ff159efa))
+* add favorite skills and family grouping helpers ([dca3fe6](https://github.com/bart-sysf/pf-featforge/commit/dca3fe69f75618d758b5907ede1373f78fdee6dd))
+* add potions, scrolls and wands to the shop and uses to the inventory ([c582ae8](https://github.com/bart-sysf/pf-featforge/commit/c582ae8f7ddbe7f4c5ac21523cfd51fd2b34d6be))
+* add spell items, item uses and the use transaction ([cf5e91b](https://github.com/bart-sysf/pf-featforge/commit/cf5e91b0fc219069b3eaeb2cca036c5e1a56c780))
+* add table session, favorites and item uses to the character model ([bfdfb4d](https://github.com/bart-sysf/pf-featforge/commit/bfdfb4d00e61a210698d5629cf9b1b7f38a047f5))
+* add the At the table route and navigation tab ([b9dda98](https://github.com/bart-sysf/pf-featforge/commit/b9dda9821d2d77e568761eb9cf62ee4d5ee51d3a))
+* add the table session engine and sheet baseline ([aab3863](https://github.com/bart-sysf/pf-featforge/commit/aab386398174cd988e26770b53a7937988d4cad2))
+* build the At the table roleplay view, favorites and dark theme ([ac02f55](https://github.com/bart-sysf/pf-featforge/commit/ac02f55b717f21a4ac4b3f8aa8714b4e85054436))
+* document At the table, dark mode and catalog authoring ([62b48fd](https://github.com/bart-sysf/pf-featforge/commit/62b48fdcb2e795d7aaa99472fb2a7a062a749156))
+
 # [1.10.0](https://github.com/bart-sysf/pf-featforge/compare/v1.9.0...v1.10.0) (2026-11-25)
 
 
