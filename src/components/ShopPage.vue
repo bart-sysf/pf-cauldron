@@ -66,15 +66,17 @@ function setPick(item: Wondrous, index: number, value: string) {
   next[index] = value;
   picks[item.id] = next;
 }
-function take(item: Item, custom?: Customization, asLoot = false) {
+function take(item: Item, custom?: Customization, asLoot = false, withDebt = false) {
   if (!inventory.value) return;
   const free = looting.value || asLoot;
   const quantity = Math.floor(quantityOf(item));
   const choices = item.type === 'wondrous' && item.abilityChoice ? { abilities: pickedAbilities(item).join(',') } : undefined;
-  const outcome = acquire(inventory.value, props.catalog, {
+  const held = inventory.value;
+  const outcome = acquire(withDebt ? { ...held, allowDebt: true } : held, props.catalog, {
     itemId: item.id, quantity, size: size.value, strengthRating: rated(item) ? ratingOf(item) : undefined, free,
     custom: custom ?? (choices ? { choices } : undefined),
   }, ids());
+  // A balance below zero needs Allow debt, so buying with debt switches it on.
   state.commitWithUndo(outcome);
 }
 function openCustomizer(item: Item) {
@@ -120,6 +122,7 @@ const gearGroups = computed(() => categories.flatMap(({ id, label }) => {
   return entries.length ? [{ id, label, entries }] : [];
 }));
 const lootInfoOpen = ref(false);
+const sellInfoOpen = ref(false);
 const lootInfo = ref<HTMLElement>();
 function closeLootInfo(event: Event) {
   if (event instanceof KeyboardEvent ? event.key === 'Escape' : !lootInfo.value?.contains(event.target as Node)) lootInfoOpen.value = false;
@@ -179,12 +182,11 @@ function setCustom(event: Event) {
         <li v-for="{ item, parts } in shopRows" :key="item.id" class="inventory-row">
           <div class="equipment-name">
             <strong><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
-            <span v-if="notProficient(item)" class="equipment-tag">Not proficient</span>
-            <span class="section-note">{{ formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template></span>
+            <span class="section-note">{{ formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template>
+              <span v-if="notProficient(item)" class="equipment-tag equipment-tag-inline">Not proficient</span></span>
             <span v-if="item.type === 'gear' && item.container?.volume" class="section-note">Holds {{ item.container.volume }}</span>
             <span v-if="item.type === 'wondrous'" class="section-note">{{ slotNames[item.slot] }} slot · {{ effectSummary(item) }}</span>
             <span v-if="item.note" class="section-note">{{ item.note }}</span>
-            <span v-if="short(item)" class="section-note">Costs {{ formatCoins(costOf(item)) }}; you have {{ formatCoins(balance) }}.</span>
           </div>
           <div class="shop-actions">
            <div class="equipment-actions">
@@ -201,13 +203,13 @@ function setCustom(event: Event) {
                 <option v-for="ability in item.abilityChoice.from" :key="ability" :value="ability">{{ abilityNames[ability] }}</option>
               </select>
             </template>
-            <button v-if="isCustomizable(item)" type="button" class="button button-secondary" @click="openCustomizer(item)">Customize and buy</button>
+            <button v-if="isCustomizable(item)" type="button" class="button button-secondary" @click="openCustomizer(item)">Customize</button>
             <label :for="`buy-${item.id}`" class="visually-hidden">Quantity</label>
             <input :id="`buy-${item.id}`" :value="quantityOf(item)" type="number" min="1" step="1" class="equipment-quantity"
               @input="quantities[item.id] = Number(($event.target as HTMLInputElement).value)" />
             <button type="button" class="button button-primary" :disabled="short(item) || Boolean(pickProblem(item))" @click="take(item)">{{ looting ? 'Loot' : 'Buy' }}</button>
            </div>
-           <p v-if="short(item)" class="loot-row"><button type="button" class="link-button" @click="take(item, undefined, true)">Treat as loot</button></p>
+           <p v-if="short(item)" class="loot-row"><button type="button" class="link-button" @click="take(item, undefined, true)">Treat as loot</button> · <button type="button" class="link-button" @click="take(item, undefined, false, true)">Buy with debt</button></p>
           </div>
         </li>
       </ul>
@@ -240,11 +242,14 @@ function setCustom(event: Event) {
         <label class="switch-row"><input id="switch-debt" type="checkbox" role="switch" :checked="debt" @change="state.toggleDebt(($event.target as HTMLInputElement).checked)" />
           <span><strong>Allow debt</strong><small class="section-note">Balance may go below 0</small></span></label>
         <fieldset class="sell-rate">
-          <legend>Sell at</legend>
-          <div class="segmented">
-            <button type="button" class="button button-secondary" :aria-pressed="sellMode === 'half'" @click="state.chooseSell('half')">Half (rules)</button>
-            <button type="button" class="button button-secondary" :aria-pressed="sellMode === 'full'" @click="state.chooseSell('full')">Full</button>
-            <button type="button" class="button button-secondary" :aria-pressed="sellMode === 'custom'" @click="state.chooseSell('custom')">Custom %</button>
+          <legend>Sell at
+            <button type="button" class="info-button" aria-label="About the sell rate" :aria-expanded="sellInfoOpen" aria-controls="sell-info"
+              @click="sellInfoOpen = !sellInfoOpen"><FontAwesomeIcon :icon="icons.info" /></button></legend>
+          <p v-if="sellInfoOpen" id="sell-info" class="toggletip" role="status">Half follows the rules: a sale pays half the listed price. Full pays 1:1. Custom lets you set any percentage from 0 to 100.</p>
+          <div class="seg sell-seg" role="group" aria-label="Sell rate">
+            <button type="button" :aria-pressed="sellMode === 'half'" @click="state.chooseSell('half')">Half</button>
+            <button type="button" :aria-pressed="sellMode === 'full'" @click="state.chooseSell('full')">Full</button>
+            <button type="button" :aria-pressed="sellMode === 'custom'" @click="state.chooseSell('custom')">Custom</button>
           </div>
           <div v-if="sellMode === 'custom'" class="field">
             <label for="sell-percent">Percent of the listed price</label>

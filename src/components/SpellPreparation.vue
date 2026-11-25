@@ -84,6 +84,11 @@ function onKey(event: KeyboardEvent, row: Row, index: number) {
   else if ((event.key === 'Delete' || event.key === 'Backspace') && row.index !== undefined) { event.preventDefault(); props.api.removeAt(row.index); focusRow(Math.min(index, flat.value.length - 2)); }
   else if (event.key.toLowerCase() === 'b' && row.entry && row.index !== undefined && canBackup(row.entry, ctx.value)) { event.preventDefault(); props.api.backupAt(row.index); }
 }
+/** Switches the domain and shows the new domain spell in the side column; on a phone the sheet stays closed. */
+function switchDomain(row: Row) {
+  props.api.domainAt(row.level);
+  if (!props.compact) props.api.activate({ level: row.level, slot: 'domain', index: row.index });
+}
 const baseLevel = (entry: PreparedSpell) => {
   const spell = findSpell(props.catalog, entry.spellId);
   if (!spell) return entry.slotLevel;
@@ -130,7 +135,7 @@ const status = computed(() => props.api.basedOnName.value
           <span v-if="row.kind === 'domain' && domains.length > 1 && row.entry" class="seg domain-toggle" role="group"
             :aria-label="`Domain for level ${row.level}: ${domains.map((domain) => domainName(catalog, domain)).join(' or ')}`" @click.stop>
             <button v-for="domain in domains" :key="domain" type="button" :aria-pressed="row.entry.domain === domain"
-              @click="row.entry.domain !== domain && api.domainAt(row.level)">{{ domainName(catalog, domain) }}</button>
+              @click="row.entry.domain !== domain && switchDomain(row)">{{ domainName(catalog, domain) }}</button>
           </span>
           <span class="slot-body">
             <template v-if="row.entry">

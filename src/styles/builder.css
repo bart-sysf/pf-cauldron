@@ -829,3 +829,9 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 @media (min-width: 52.01rem) {
   .spells-columns .equipment-side { position: sticky; inset-block-start: 1rem; max-block-size: calc(100dvh - 2rem); overflow: auto; }
 }
+
+.equipment-tag-inline { margin-inline-start: .35rem; vertical-align: baseline; }
+.sell-rate legend { display: flex; align-items: center; gap: .25rem; }
+.sell-rate legend .info-button { margin: 0; }
+.sell-seg { display: flex; }
+.sell-seg button { flex: 1; }
