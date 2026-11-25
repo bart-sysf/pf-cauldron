@@ -5,6 +5,7 @@ import { icons } from '../icons';
 import { useTheme, type Theme } from './useTheme';
 
 defineProps<{
+  settingsHref?: string;
   name: string;
   identity: string;
   status: string;
@@ -61,6 +62,9 @@ onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
                   :aria-pressed="theme === option.id" @click="setTheme(option.id)">{{ option.label }}</button>
               </span>
             </div>
+            <hr class="menu-divider" />
+            <a v-if="settingsHref" class="menu-link" :href="settingsHref" @click="closeMenu()">Settings</a>
+            <hr v-if="settingsHref" class="menu-divider" />
             <a class="delete-link" href="#delete-character" aria-haspopup="dialog" @click.prevent="closeMenu(); emit('delete')">Delete this character</a>
           </div>
         </details>

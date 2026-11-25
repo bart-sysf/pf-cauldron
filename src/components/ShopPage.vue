@@ -7,7 +7,7 @@ import type { Customization } from '../engine/customization';
 import { isCustomizable } from '../engine/customization';
 import { effectDescription } from '../engine/choices';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
-import { acquire, sell, unitPrice, unitWeight } from '../engine/inventory';
+import { acquire, isBasicAmmo, sell, unitPrice, unitWeight } from '../engine/inventory';
 import { icons } from '../icons';
 import ItemCustomizer from './ItemCustomizer.vue';
 import SpellItemDialog, { type SpellItemPurchase } from './SpellItemDialog.vue';
@@ -63,7 +63,9 @@ const shopRows = computed(() => {
 const quantityOf = (item: Item) => quantities[item.id] ?? item.bundle ?? 1;
 const ratingOf = (item: Item) => ratings[item.id] ?? 0;
 const rated = (item: Item) => item.id === 'composite-longbow' || item.id === 'composite-shortbow';
-const priceOf = (item: Item) => unitPrice(item, rated(item) ? ratingOf(item) : undefined);
+/** Basic ammunition is free under the house rule. */
+const isFree = (item: Item) => props.choices.house?.freeAmmo === true && isBasicAmmo({}, item);
+const priceOf = (item: Item) => isFree(item) ? 0 : unitPrice(item, rated(item) ? ratingOf(item) : undefined);
 const costOf = (item: Item) => priceOf(item) * Math.max(1, Math.floor(quantityOf(item)));
 const short = (item: Item) => !looting.value && !debt.value && costOf(item) > balance.value;
 const { notProficient } = state;
@@ -84,6 +86,7 @@ function take(item: Item, custom?: Customization, asLoot = false, withDebt = fal
   const held = inventory.value;
   const outcome = acquire(withDebt ? { ...held, allowDebt: true } : held, props.catalog, {
     itemId: item.id, quantity, size: size.value, strengthRating: rated(item) ? ratingOf(item) : undefined, free,
+    freeAmmo: props.choices.house?.freeAmmo === true,
     custom: custom ?? (choices ? { choices } : undefined),
   }, ids());
   // A balance below zero needs Allow debt, so buying with debt switches it on.
@@ -120,7 +123,7 @@ const locationHint = (entry: { location: string; container?: string }) => {
 function sellStack(key: string, quantity: number) {
   if (!inventory.value) return;
   const entry = inventory.value.entries.find((candidate) => candidate.key === key);
-  const outcome = sell(inventory.value, props.catalog, key, quantity, ids());
+  const outcome = sell(inventory.value, props.catalog, key, quantity, ids(), { freeAmmo: props.choices.house?.freeAmmo === true });
   const equipped = entry?.location === 'equipped';
   state.commitWithUndo(outcome, equipped && entry && outcome.ok
     ? `Unequipped and sold ${state.displayName(entry)} for ${formatCoins(state.salePrice({ ...entry, quantity }))}` : undefined);
@@ -193,7 +196,7 @@ function setCustom(event: Event) {
           <div class="equipment-name">
             <strong><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
             <span v-if="item.type === 'spell-item'" class="section-note">Priced from the spell and caster level</span>
-            <span v-else class="section-note">{{ formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template>
+            <span v-else class="section-note">{{ isFree(item) ? 'Free (house rule)' : formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template>
               <span v-if="notProficient(item)" class="equipment-tag equipment-tag-inline">Not proficient</span></span>
             <span v-if="item.type === 'gear' && item.container?.volume" class="section-note">Holds {{ item.container.volume }}</span>
             <span v-if="item.type === 'wondrous'" class="section-note">{{ slotNames[item.slot] }} slot · {{ effectSummary(item) }}</span>

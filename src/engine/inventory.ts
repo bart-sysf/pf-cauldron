@@ -3,11 +3,11 @@ import { scrollKinds, spellItemBasis, spellItemPrice, wandCharges, type SpellKin
 import type { CharacterChoices, Inventory, InventoryEntry, InventoryTransaction } from './character';
 import { formatCoins } from './coins';
 import {
-  customKey, customName, customPrice, entryWeight, isCustomizable, normalizeCustom, unitPrice, unitWeight, validateCustomization,
+  customKey, customName, customPrice, entryWeight, isBasicAmmo, isCustomizable, normalizeCustom, unitPrice, unitWeight, validateCustomization,
   type Customization,
 } from './customization';
 
-export { unitPrice, unitWeight };
+export { isBasicAmmo, unitPrice, unitWeight };
 
 export type Outcome<T = object> = ({ ok: true; inventory: Inventory } & T) | { ok: false; message: string };
 /** Values the caller supplies so the functions stay pure and tests stay deterministic. */
@@ -92,6 +92,8 @@ function merge(entries: InventoryEntry[], added: InventoryEntry, holders: Readon
 
 export interface Purchase {
   itemId: string; quantity: number; size: 'small' | 'medium'; strengthRating?: number; free?: boolean; custom?: Customization;
+  /** The house rule: basic ammunition costs nothing. */
+  freeAmmo?: boolean;
   /** Potions, scrolls and wands: the spell, and for a wand its charges (1 to 50, default 50). */
   spell?: { spellId: string; casterLevel: number; kind?: SpellKind; charges?: number };
 }
@@ -131,7 +133,7 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
     ? spellItemPrice('wand', spellItemBasis(catalog, catalog.spells.find(({ id }) => id === spellFields.spellId)!, 'wand')!.level,
       spellFields.casterLevel!, charges)
     : customPrice(catalog, wanted);
-  const cost = purchase.free ? 0 : unit * purchase.quantity;
+  const cost = purchase.free || (purchase.freeAmmo && isBasicAmmo(wanted, item)) ? 0 : unit * purchase.quantity;
   const held = inventory.entries.filter((entry) => entry.itemId === item.id).reduce((sum, entry) => sum + entry.quantity, 0);
   if (!safe(purchase.quantity + held) || !safe(cost)) return refuse('That quantity is too large.');
   if (cost > inventory.coins && !inventory.allowDebt) return refuse(`Costs ${formatCoins(cost)}; you have ${formatCoins(inventory.coins)}.`);
@@ -151,13 +153,14 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   return {
     ok: true,
     inventory: log(withLog(entries, { ...inventory, coins: inventory.coins - cost }), {
-      id: ids.id, at: ids.at, kind: purchase.free ? 'loot' : 'buy', label, cp: -cost,
+      id: ids.id, at: ids.at, kind: purchase.free ? 'loot' : 'buy', label, cp: 0 - cost,
       key: target.key, itemId: item.id, quantity: purchase.quantity,
     }),
   };
 }
 
-function remove(inventory: Inventory, catalog: Catalog, key: string, quantity: number, kind: 'sell' | 'discard', ids: Ids): Outcome {
+function remove(inventory: Inventory, catalog: Catalog, key: string, quantity: number, kind: 'sell' | 'discard', ids: Ids,
+  options: { freeAmmo?: boolean } = {}): Outcome {
   const entry = inventory.entries.find((candidate) => candidate.key === key);
   const item = entry && find(catalog, entry.itemId);
   if (!entry || !item) return refuse('That item is no longer in your inventory.');
@@ -166,7 +169,7 @@ function remove(inventory: Inventory, catalog: Catalog, key: string, quantity: n
   if (contents.length && quantity < entry.quantity) {
     return refuse(`Take everything out of the ${item.name} before ${kind === 'sell' ? 'selling' : 'discarding'} part of the stack.`);
   }
-  const percent = item.tradeGood ? 100 : inventory.sellPercent ?? 50;
+  const percent = options.freeAmmo && isBasicAmmo(entry, item) ? 0 : item.tradeGood ? 100 : inventory.sellPercent ?? 50;
   const value = entry.usesTotal === undefined ? Math.floor(entryPrice(catalog, entry) * quantity * percent / 100)
     : Math.floor(entryPrice(catalog, entry) * quantity * (entry.usesLeft ?? 0) * percent / (entry.usesTotal * 100));
   const loosened = inventory.entries.map((candidate) => candidate.container === key ? withoutContainer(candidate) : candidate);
@@ -184,8 +187,8 @@ function remove(inventory: Inventory, catalog: Catalog, key: string, quantity: n
     }),
   };
 }
-export const sell = (inventory: Inventory, catalog: Catalog, key: string, quantity: number, ids: Ids) =>
-  remove(inventory, catalog, key, quantity, 'sell', ids);
+export const sell = (inventory: Inventory, catalog: Catalog, key: string, quantity: number, ids: Ids, options: { freeAmmo?: boolean } = {}) =>
+  remove(inventory, catalog, key, quantity, 'sell', ids, options);
 export const discard = (inventory: Inventory, catalog: Catalog, key: string, quantity: number, ids: Ids) =>
   remove(inventory, catalog, key, quantity, 'discard', ids);
 
@@ -325,7 +328,7 @@ export function customize(inventory: Inventory, catalog: Catalog, key: string, c
   return {
     ok: true,
     inventory: log(withLog(entries, { ...inventory, coins: inventory.coins - cost }), {
-      id: ids.id, at: ids.at, kind: 'upgrade', label, cp: -cost, key: target.key, itemId: item.id, quantity,
+      id: ids.id, at: ids.at, kind: 'upgrade', label, cp: 0 - cost, key: target.key, itemId: item.id, quantity,
       entry: { ...entry, key: target.key, quantity },
     }),
   };
@@ -490,7 +493,7 @@ export function scribe(inventory: Inventory, catalog: Catalog, spellId: string, 
   return {
     ok: true,
     inventory: log({ ...inventory, coins: inventory.coins - cost }, {
-      id: ids.id, at: ids.at, kind: 'scribe', label: `Scribed ${spell.name} ${scribeLabels[source]}`, cp: -cost, spellId, source,
+      id: ids.id, at: ids.at, kind: 'scribe', label: `Scribed ${spell.name} ${scribeLabels[source]}`, cp: 0 - cost, spellId, source,
     }),
   };
 }

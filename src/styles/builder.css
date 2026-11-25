@@ -1033,3 +1033,23 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .uses-form .field { min-width: 7rem; }
 .uses-form input { min-height: 2.75rem; padding: .4rem .6rem; border: 1px solid var(--field-line); border-radius: .4rem; font: inherit; background: var(--field-bg); color: var(--ink); inline-size: 100%; }
 .customizer-fields > .field:first-child { grid-column: 1 / -1; }
+
+/* Settings */
+.settings-stack { display: grid; gap: 1rem; max-inline-size: 40rem; min-width: 0; margin-block-end: 2rem; }
+.setting-list { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: .5rem; }
+.setting-row.on { background: var(--selected); border-color: var(--green); }
+.setting-text { display: grid; gap: .15rem; min-width: 0; }
+.switch { flex: none; min-inline-size: 4.5rem; min-block-size: 2.75rem; padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--field-line); background: var(--paper); color: var(--spruce); font: 650 .875rem/1.2 var(--sans); cursor: pointer; }
+.switch[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--on-green); }
+.taps-intro { margin-block: .9rem .5rem; }
+.tap-modes { display: grid; gap: .5rem; }
+.tap-mode { display: flex; gap: .7rem; align-items: flex-start; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: .5rem; cursor: pointer; min-block-size: 2.75rem; }
+.tap-mode.on { background: var(--selected); border-color: var(--green); }
+.tap-mode input { margin-block-start: .3rem; inline-size: 1.15rem; block-size: 1.15rem; }
+.tap-mode small { display: block; color: var(--muted); font-size: .8125rem; }
+.settings-seg { margin-block-end: .6rem; }
+.settings-seg button { min-inline-size: 5rem; }
+.menu-divider { border: 0; border-block-start: 1px solid var(--line); margin-block: .25rem; }
+.menu-link { display: flex; align-items: center; min-block-size: 2.75rem; font-weight: 600; }
+.rest-house { padding: .6rem .8rem; border: 1px solid var(--green); border-radius: .5rem; background: var(--selected); }

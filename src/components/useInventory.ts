@@ -2,7 +2,7 @@ import { computed, ref, type Ref } from 'vue';
 import type { Catalog, Item, Wondrous } from '../catalog/types';
 import type { CharacterChoices, evaluateCharacter, InventoryEntry } from '../engine/character';
 import { formatCoins, parseCoins } from '../engine/coins';
-import { customName, customPrice, entryWeight as customWeight } from '../engine/customization';
+import { customName, customPrice, isBasicAmmo, entryWeight as customWeight } from '../engine/customization';
 import {
   adjustGold, rollStartingGold, setAllowDebt, setSellPercent, startInventory, startingGold, undoLast, wealthByLevel,
   type Ids, type Outcome, type WornSlot,
@@ -125,6 +125,7 @@ export function useInventory(props: InventoryProps) {
   const entryValue = (entry: InventoryEntry) => customPrice(props.catalog, entry) * entry.quantity;
   const salePrice = (entry: InventoryEntry) => {
     const item = catalogItem(entry.itemId);
+    if (props.choices.house?.freeAmmo && item && isBasicAmmo(entry, item)) return 0;
     const percent = item?.tradeGood ? 100 : sellPercent.value;
     return Math.floor(customPrice(props.catalog, entry) * entry.quantity * percent / 100);
   };

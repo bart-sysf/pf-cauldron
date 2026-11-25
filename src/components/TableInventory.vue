@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import type { Item } from '../catalog/types';
 import type { InventoryEntry } from '../engine/character';
-import { customName } from '../engine/customization';
+import { customName, isBasicAmmo } from '../engine/customization';
 import { use } from '../engine/inventory';
 import { ids, useInventory } from './useInventory';
 import type { TableProps } from './useTable';
@@ -10,14 +10,17 @@ import type { TableProps } from './useTable';
 const props = defineProps<TableProps>();
 const api = useInventory(props);
 
-const isConsumable = (item: Item) => item.type === 'ammunition' || item.consumable === true;
+const freeAmmo = computed(() => props.choices.house?.freeAmmo === true);
+/** Basic ammunition isn't counted under the free-ammunition house rule, so it is plain gear. */
+const isConsumable = (item: Item, entry: InventoryEntry) =>
+  !(freeAmmo.value && isBasicAmmo(entry, item)) && (item.type === 'ammunition' || item.consumable === true);
 const rows = computed(() => (props.choices.inventory?.entries ?? []).flatMap((entry) => {
   const item = props.catalog.items.find(({ id }) => id === entry.itemId);
   return item && entry.location !== 'stored' ? [{ entry, item }] : [];
 }));
-const consumables = computed(() => rows.value.filter(({ entry, item }) => entry.usesTotal === undefined && isConsumable(item)));
+const consumables = computed(() => rows.value.filter(({ entry, item }) => entry.usesTotal === undefined && isConsumable(item, entry)));
 const withUses = computed(() => rows.value.filter(({ entry }) => entry.usesTotal !== undefined));
-const gear = computed(() => rows.value.filter(({ entry, item }) => entry.usesTotal === undefined && !isConsumable(item)));
+const gear = computed(() => rows.value.filter(({ entry, item }) => entry.usesTotal === undefined && !isConsumable(item, entry)));
 
 const name = (entry: InventoryEntry) => customName(props.catalog, entry);
 const note = (item: Item) => item.type === 'spell-item' ? undefined : item.note;

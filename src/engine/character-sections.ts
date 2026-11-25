@@ -11,7 +11,7 @@ export const sectionLabels: Record<CharacterStep, string> = {
   feats: 'Feats and other choices',
 };
 
-export type CharacterView = { mode: 'dashboard' | 'table' | 'level-up' | 'shop' | 'inventory' | 'spells' } | { mode: 'create' | 'edit'; section: CharacterStep };
+export type CharacterView = { mode: 'dashboard' | 'table' | 'level-up' | 'shop' | 'inventory' | 'spells' | 'settings' } | { mode: 'create' | 'edit'; section: CharacterStep };
 
 export type CharacterRoute =
   | { kind: 'roster' | 'unknown' }
@@ -30,12 +30,12 @@ export function characterRoute(url: URL): CharacterRoute {
     const view = sectionView(url.hash.slice(1));
     return view ? { kind: 'legacy', view } : { kind: 'roster' };
   }
-  const standalone = /^\/(dashboard|table|level-up|shop|inventory|spells|equipment)\/?$/.exec(url.pathname);
+  const standalone = /^\/(dashboard|table|level-up|shop|inventory|spells|settings|equipment)\/?$/.exec(url.pathname);
   const mode = standalone?.[1];
   // The old equipment page is the inventory now.
   const redirect = mode === 'equipment';
   const view: CharacterView | undefined = mode === 'equipment' ? { mode: 'inventory' }
-    : mode === 'dashboard' || mode === 'table' || mode === 'level-up' || mode === 'shop' || mode === 'inventory' || mode === 'spells' ? { mode } : sectionView(url.pathname);
+    : mode === 'dashboard' || mode === 'table' || mode === 'level-up' || mode === 'shop' || mode === 'inventory' || mode === 'spells' || mode === 'settings' ? { mode } : sectionView(url.pathname);
   if (!view) return { kind: 'unknown' };
   const [id, ...duplicates] = url.searchParams.getAll('character');
   if (!id?.trim() || duplicates.length) return { kind: 'choose', view };
