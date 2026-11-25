@@ -399,7 +399,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   <header class="app-header">
     <div class="app-shell app-header-inner">
       <div class="app-brand">
-        <a class="wordmark" href="/">FeatForge</a>
+        <a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" />FeatForge</a>
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="ruleset-label">Pathfinder 1e</span>
       </div>

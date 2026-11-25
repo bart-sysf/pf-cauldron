@@ -1,6 +1,8 @@
 ---
 import '@fontsource-variable/bitter';
 import '../styles/builder.css';
+import AppIcons from '../components/AppIcons.astro';
+import Wordmark from '../components/Wordmark.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 ---
 
@@ -9,10 +11,11 @@ import SiteFooter from '../components/SiteFooter.astro';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Privacy Policy · FeatForge</title>
+    <AppIcons />
   </head>
   <body class="site-frame">
     <header class="app-header">
-      <div class="app-shell app-header-inner"><a class="wordmark" href="/">FeatForge</a></div>
+      <div class="app-shell app-header-inner"><Wordmark /></div>
     </header>
     <main class="app-shell sources-page privacy-page">
       <h1>Privacy Policy</h1>

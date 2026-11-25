@@ -1,0 +1,9 @@
+---
+import { icon } from '@fortawesome/fontawesome-svg-core';
+import '@fortawesome/fontawesome-svg-core/styles.css';
+import { icons } from '../icons';
+
+const svg = icon(icons.cauldron, { classes: ['wordmark-icon'] }).html[0];
+---
+
+<a class="wordmark" href="/"><Fragment set:html={svg} />FeatForge</a>

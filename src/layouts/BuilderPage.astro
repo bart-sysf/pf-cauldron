@@ -4,6 +4,7 @@ import '@fortawesome/fontawesome-svg-core/styles.css';
 import '../styles/builder.css';
 import CharacterBuilder from '../components/CharacterBuilder.vue';
 import { coreCatalog } from '../catalog/core';
+import AppIcons from '../components/AppIcons.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 ---
 
@@ -14,6 +15,7 @@ import SiteFooter from '../components/SiteFooter.astro';
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content="Create and review a level 1 Pathfinder First Edition character with the FeatForge Core starter catalog." />
     <title>FeatForge · PF1e character builder</title>
+    <AppIcons />
   </head>
   <body>
     <CharacterBuilder client:load catalog={coreCatalog} />
