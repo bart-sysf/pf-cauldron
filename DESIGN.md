@@ -160,6 +160,10 @@ Primary actions advance creation or resume its checkpoint. Native links navigate
 
 Short confirmations appear in a stack at the bottom center of the viewport, at most three, each on the deep ground (`--deep`, text `--paper`, the row menu's shadow and a half-rem radius). A flash holds a message, an optional action link in pale green `#bfe6cf` (Undo) and a 2.75rem close button. It dismisses itself after six seconds, and hovering or focusing it pauses the timer. The slide-in is 150 ms and is dropped for reduced motion. The region is the page's polite live region. The Shop and Inventory use it for purchases, sales, moves and undo. Errors stay inline.
 
+## Inventory rows
+
+Equipped rows carry one quiet icon button (`button-icon-only`, 2.75rem square, muted until hover) that unequips the item. Selling, discarding and customizing happen from Carried and Stored. Mundane gear is worn on a body slot through the Wear… select and shows under Worn with its slot label. Weapons, armor and shields the character isn't proficient with carry a Not proficient tag on every list.
+
 ## Choice lists
 
 Class choices stack their targets as full-width headers, each with a `picked / allowed` count pill that fills green with a check when full. One target is open at a time and shows its options as visible tiles: radio tiles for single picks, checkbox tiles otherwise. A click selects or clears a tile, and a small details button opens the shared inspector. Blocked options stay hidden behind a Show unavailable toggle and explain themselves when focused. Targets with more than twelve options add a fuzzy search. A filled target hands off to the next open one. Rust outlines a retained conflict.

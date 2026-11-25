@@ -5,9 +5,11 @@ import { formatCoins, parseCoins } from '../engine/coins';
 import { customName, customPrice, entryWeight as customWeight } from '../engine/customization';
 import {
   adjustGold, rollStartingGold, setAllowDebt, setSellPercent, startInventory, startingGold, undoLast, wealthByLevel,
-  type Ids, type Outcome,
+  type Ids, type Outcome, type WornSlot,
 } from '../engine/inventory';
+import { isWeaponProficient } from '../engine/proficiency';
 import type { DraftSession } from '../storage/draft-session';
+import { flash } from './useFlash';
 
 export interface InventoryProps {
   catalog: Catalog;
@@ -19,6 +21,11 @@ export interface InventoryProps {
 export const slotNames: Record<Wondrous['slot'], string> = {
   belt: 'Belt', body: 'Body', chest: 'Chest', eyes: 'Eyes', feet: 'Feet', hands: 'Hands', head: 'Head', headband: 'Headband',
   neck: 'Neck', ring: 'Ring', shoulders: 'Shoulders', wrists: 'Wrists',
+};
+/** Where mundane gear can be worn, in display order. */
+export const wornLabels: Record<WornSlot, string> = {
+  head: 'Head', headband: 'Headband', eyes: 'Eyes', neck: 'Neck', shoulders: 'Shoulders', body: 'Body', chest: 'Chest',
+  belt: 'Belt', wrists: 'Wrists', hands: 'Hands', ring: 'Ring', feet: 'Feet', other: 'Other',
 };
 
 /** Loot is page state, shared by the shop and the inventory for the session; it is never saved. */
@@ -32,7 +39,6 @@ export function ids(): Ids {
 export function useInventory(props: InventoryProps) {
   const inventory = computed(() => props.choices.inventory);
   const size = computed(() => props.result.stats.size);
-  const status = ref('');
   const error = ref('');
   const goldText = ref('');
   const goldError = ref('');
@@ -41,8 +47,8 @@ export function useInventory(props: InventoryProps) {
   const characterName = computed(() => props.choices.name.trim() || 'Unnamed character');
   const catalogItem = (id: string): Item | undefined => props.catalog.items.find((item) => item.id === id);
 
+  /** Saves a successful outcome and flashes `message`; a failure shows inline. */
   function commit(outcome: Outcome<object>, message = '') {
-    status.value = '';
     error.value = '';
     if (!outcome.ok) {
       error.value = outcome.message;
@@ -50,8 +56,23 @@ export function useInventory(props: InventoryProps) {
     }
     props.session.choices.inventory = outcome.inventory;
     void props.session.flush();
-    status.value = message;
+    if (message) flash(message);
     return true;
+  }
+  /** Commits and flashes the new log entry's label with an Undo bound to that transaction. */
+  function commitWithUndo(outcome: Outcome<object>) {
+    const entry = outcome.ok ? outcome.inventory.log.at(-1) : undefined;
+    if (!commit(outcome) || !entry) return false;
+    flash(entry.label, { label: 'Undo', run: () => undoTransaction(entry.id) });
+    return true;
+  }
+  function undoTransaction(id: string) {
+    const latest = inventory.value?.log.findLast((entry) => !entry.undone);
+    if (!inventory.value || !latest || latest.id !== id) {
+      flash('That change can no longer be undone.');
+      return;
+    }
+    commit(undoLast(inventory.value, props.catalog), `Undid: ${latest.label}`);
   }
 
   const starting = computed(() => startingGold(props.catalog, props.choices.classId));
@@ -118,15 +139,21 @@ export function useInventory(props: InventoryProps) {
   const wealth = computed(() => balance.value + rows.value.reduce((sum, { entry }) => sum + entryValue(entry), 0));
   const wealthReference = computed(() => {
     const level = props.result.totalLevel;
-    if (level <= 1) return starting.value ? `Class average starting gold: ${formatCoins(starting.value.averageCp)}` : '';
+    if (level <= 1) return '';
     return `Wealth by level for level ${level}: ${formatCoins(wealthByLevel(level))}`;
   });
 
   const log = computed(() => [...(inventory.value?.log ?? [])].reverse());
-  const undoableEntry = computed(() => inventory.value?.log.findLast((entry) => !entry.undone && entry.kind !== 'start'));
   const undoable = computed(() => inventory.value?.log.findLast((entry) => !entry.undone)?.id);
   function undo() {
-    if (inventory.value) commit(undoLast(inventory.value, props.catalog), 'Undid the latest change.');
+    const latest = inventory.value?.log.findLast((entry) => !entry.undone);
+    if (latest) undoTransaction(latest.id);
+  }
+  const proficiency = computed(() => ({ raceId: props.choices.raceId, proficiencies: props.result.proficiencies }));
+  function notProficient(item: Item) {
+    if (item.type === 'weapon') return !isWeaponProficient(props.catalog, item.id, proficiency.value);
+    if (item.type === 'armor' || item.type === 'shield') return !props.result.proficiencies.has(item.proficiency);
+    return false;
   }
   const when = (at: string) => new Date(at).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' });
   const amount = (cp: number) => cp === 0 ? '' : cp > 0 ? `+${formatCoins(cp)}` : formatCoins(cp);
@@ -136,9 +163,9 @@ export function useInventory(props: InventoryProps) {
     : `${load.value.category[0].toUpperCase()}${load.value.category.slice(1)} · ${load.value.weight} of ${load.value.limit} lb`);
 
   return {
-    inventory, size, looting: looting as Ref<boolean>, status, error, goldText, goldError, startText, startError, characterName,
-    catalogItem, commit, starting, takeAverage, rollGold, enterStart, applyGold, balance, debt, sellPercent, sellMode, toggleDebt,
+    inventory, size, looting: looting as Ref<boolean>, error, goldText, goldError, startText, startError, characterName,
+    catalogItem, commit, commitWithUndo, undoTransaction, notProficient, starting, takeAverage, rollGold, enterStart, applyGold, balance, debt, sellPercent, sellMode, toggleDebt,
     chooseSell, rows, entryWeight, entryValue, salePrice, displayName, abilityNotes, wealth, wealthReference, log, undoable,
-    undoableEntry, undo, when, amount, load, loadText,
+    undo, when, amount, load, loadText,
   };
 }

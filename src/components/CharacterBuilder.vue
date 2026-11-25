@@ -414,7 +414,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
       <div class="app-brand">
         <a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" />Cauldron</a>
         <span class="brand-divider" aria-hidden="true"></span>
-        <span class="ruleset-label">Pathfinder 1e</span>
+        <span class="ruleset-label" aria-label="Pathfinder 1e character workbench">Pathfinder 1e<span class="ruleset-extra"> character workbench</span></span>
       </div>
     </div>
   </header>
