@@ -663,9 +663,10 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .gear-row .equipment-name { flex: 1 1 0; min-width: 0; }
 .gear-row .button { flex-shrink: 0; }
 .shop-actions { display: grid; justify-items: end; gap: .15rem; }
+.shop-actions .equipment-actions { justify-content: flex-end; }
 .loot-row { margin: 0; font-size: .875rem; }
 .switch-with-info { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 0 .25rem; }
-.switch-with-info .switch-row { flex: 1; min-width: 0; }
+.switch-with-info .switch-row { flex: 0 1 auto; min-width: 0; }
 .info-button { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: .375rem; background: none; color: var(--muted); cursor: pointer; }
 .info-button:hover, .info-button[aria-expanded="true"] { background: var(--selected); color: var(--spruce); }
 .toggletip { flex: 1 1 100%; margin: 0 0 .25rem; padding: .625rem .75rem; font-size: .875rem; background: var(--selected); border-radius: .375rem; }
@@ -683,6 +684,8 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .equipped-list { list-style: none; margin: 0; padding: 0; }
 .equipped-list > li { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; min-height: 2.75rem; padding-block: .35rem; border-top: 1px solid var(--line); }
 .equipped-list > li:first-child { border-top: 0; }
+.equipped-list .equipment-name { flex: 1 1 0; }
+.equipped-list > li { flex-wrap: nowrap; }
 .slot-label { flex: 0 0 5rem; font-size: .8125rem; color: var(--muted); }
 .empty { color: var(--muted); font-style: italic; }
 .container-group { margin-block-start: .5rem; }
