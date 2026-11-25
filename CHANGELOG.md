@@ -1,3 +1,18 @@
+# [1.6.0](https://github.com/bart-sysf/pf-featforge/compare/v1.5.0...v1.6.0) (2026-11-25)
+
+
+### Bug Fixes
+
+* bump icon kit ([a406e08](https://github.com/bart-sysf/pf-featforge/commit/a406e0867a677687397e51ec797521cfafe30bf4))
+
+
+### Features
+
+* add tile, skill toggle and favored class engine helpers ([705a4ef](https://github.com/bart-sysf/pf-featforge/commit/705a4efc3fe3177b8eb3a5a902d7b23578d72a8b))
+* compact languages, hide empty inspector, update acceptance script and surface notes ([bf5363d](https://github.com/bart-sysf/pf-featforge/commit/bf5363d37f969b5d900f2f98217bde6bc74f7fe0))
+* tile choices, immediate skills, favored class rules and Font Awesome icons ([45623d9](https://github.com/bart-sysf/pf-featforge/commit/45623d9a4017daddf692fa3473c5d3073a8d7d00))
+* use the cauldron-dice-d20 icon as favicon, app icon and wordmark mark ([5831b62](https://github.com/bart-sysf/pf-featforge/commit/5831b62721e1fdf260cb878c9701db679af44cac))
+
 # [1.5.0](https://github.com/bart-sysf/pf-featforge/compare/v1.4.0...v1.5.0) (2026-11-24)
 
 
