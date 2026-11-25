@@ -1,3 +1,16 @@
+# [1.8.0](https://github.com/bart-sysf/pf-featforge/compare/v1.7.0...v1.8.0) (2026-11-25)
+
+
+### Bug Fixes
+
+* resolve Impeccable design-system advisories ([25d4b54](https://github.com/bart-sysf/pf-featforge/commit/25d4b54e5cdb36dde2c4d431c5ddea57ef121f4b))
+* shrink the Buy me a coffee button to footer scale ([4bbbfd0](https://github.com/bart-sysf/pf-featforge/commit/4bbbfd026b6e512b3fa3ff3cb326794de0b1d13d))
+
+
+### Features
+
+* add a Buy me a coffee button next to the footer copyright ([decd2ab](https://github.com/bart-sysf/pf-featforge/commit/decd2abfd9e51f1537496b1306ff230f48bae32e))
+
 # [1.7.0](https://github.com/bart-sysf/pf-featforge/compare/v1.6.0...v1.7.0) (2026-11-25)
 
 
