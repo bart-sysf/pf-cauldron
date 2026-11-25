@@ -79,8 +79,8 @@ const earlierOpen = ref(false);
 const skillGroups = computed(() => groupSkills(visibleSkills.value));
 const rankCap = computed(() => evaluation.value.totalLevel);
 const remainingRanks = computed(() => (evaluation.value.rankBudget ?? 0) - rankCount.value);
-const canAddRank = (skill: { rank: number }) => remainingRanks.value > 0
-  && skill.rank + (draft.value.skillRanks[(skill as { id: string }).id] ?? 0) < rankCap.value;
+const canAddRank = (skill: { id: string; rank: number }) => remainingRanks.value > 0
+  && skill.rank + (draft.value.skillRanks[skill.id] ?? 0) < rankCap.value;
 const addedOf = (id: string) => draft.value.skillRanks[id] ?? 0;
 function stepRank(id: string, by: number) {
   updateRanks(id, String(Math.max(0, addedOf(id) + by)));

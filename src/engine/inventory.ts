@@ -276,6 +276,83 @@ export function setLocation(inventory: Inventory, key: string, location: 'carrie
   return { ok: true, inventory: { ...inventory, entries } };
 }
 
+/** Where an equippable entry can go. `slot` is a magic item's slot; `wear` is a body slot for mundane gear. */
+export type EquipLocation =
+  | { kind: 'grip'; grip: Grip }
+  | { kind: 'slot'; slot: Slot }
+  | { kind: 'wear'; slot: WornSlot }
+  | { kind: 'armor' }
+  | { kind: 'shield' }
+  | { kind: 'container' };
+
+function handsTaken(inventory: Inventory, catalog: Catalog, exceptKey: string) {
+  const taken = { main: false, off: false };
+  for (const entry of inventory.entries) {
+    if (entry.key === exceptKey) continue;
+    const used = handsUsed(entry, find(catalog, entry.itemId));
+    taken.main ||= used.main;
+    taken.off ||= used.off;
+  }
+  return taken;
+}
+
+/** The one place a single click puts an item, or undefined when the player has to choose. */
+export function suggestedLocation(entry: InventoryEntry, item: Item, inventory: Inventory, catalog: Catalog): EquipLocation | undefined {
+  if (item.type === 'weapon') {
+    const grips = allowedGrips(item);
+    if (grips.length === 1 && grips[0] === 'two-handed') return { kind: 'grip', grip: 'two-handed' };
+    const taken = handsTaken(inventory, catalog, entry.key);
+    if (!taken.main || !grips.includes('off')) return { kind: 'grip', grip: 'main' };
+    if (!taken.off) return { kind: 'grip', grip: 'off' };
+    return { kind: 'grip', grip: 'main' };
+  }
+  if (item.type === 'wondrous') return { kind: 'slot', slot: item.slot };
+  if (item.type === 'armor') return { kind: 'armor' };
+  if (item.type === 'shield') return { kind: 'shield' };
+  if (isContainer(item)) return { kind: 'container' };
+  if (isWearable(item) && item.type === 'gear' && item.wear) return { kind: 'wear', slot: item.wear };
+  return undefined;
+}
+
+/** Entries equipped in a body slot: magic items in that slot and mundane gear worn there, oldest first. */
+export function slotOccupants(inventory: Inventory, catalog: Catalog, slot: WornSlot): InventoryEntry[] {
+  return inventory.entries.filter((entry) => {
+    if (entry.location !== 'equipped') return false;
+    const item = find(catalog, entry.itemId);
+    return item?.type === 'wondrous' ? item.slot === slot : entry.worn === slot;
+  });
+}
+
+/** Display name of what equipping at a location would move back to Carried, or undefined when nothing moves. */
+export function swapTarget(location: EquipLocation, inventory: Inventory, catalog: Catalog, exceptKey = ''): string | undefined {
+  const equipped = inventory.entries.filter((entry) => entry.location === 'equipped' && entry.key !== exceptKey);
+  const named = (entries: InventoryEntry[]) => entries.length ? entries.map((entry) => customName(catalog, entry)).join(' and ') : undefined;
+  if (location.kind === 'slot') {
+    const same = equipped.filter((entry) => { const other = find(catalog, entry.itemId); return other?.type === 'wondrous' && other.slot === location.slot; });
+    const capacity = location.slot === 'ring' ? 2 : 1;
+    return same.length >= capacity ? named(same.slice(0, same.length - capacity + 1)) : undefined;
+  }
+  if (location.kind === 'armor') return named(equipped.filter((entry) => find(catalog, entry.itemId)?.type === 'armor'));
+  if (location.kind === 'shield') return named(equipped.filter((entry) => find(catalog, entry.itemId)?.type === 'shield'));
+  if (location.kind === 'grip') {
+    const wanted = location.grip === 'two-handed' ? { main: true, off: true } : { main: location.grip === 'main', off: location.grip === 'off' };
+    return named(equipped.filter((entry) => {
+      const used = handsUsed(entry, find(catalog, entry.itemId));
+      return (wanted.main && used.main) || (wanted.off && used.off);
+    }));
+  }
+  return undefined;
+}
+
+/** Equips or wears an entry at a location through `equip` and `wear`. */
+export function equipAt(inventory: Inventory, catalog: Catalog, key: string, location: EquipLocation): Outcome<{ moved: string[] }> {
+  if (location.kind === 'wear') {
+    const outcome = wear(inventory, catalog, key, location.slot);
+    return outcome.ok ? { ...outcome, moved: [] } : outcome;
+  }
+  return equip(inventory, catalog, key, location.kind === 'grip' ? location.grip : undefined);
+}
+
 export const unequip = (inventory: Inventory, key: string) => setLocation(inventory, key, 'carried');
 
 const poundsText = (pounds: number) => String(Math.round(pounds * 100) / 100);

@@ -302,6 +302,8 @@ export interface Gear extends ItemBase {
   type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing';
   /** A container; `volume` is guide text, `pounds` an enforced capacity. */
   container?: { volume?: string; pounds?: number };
+  /** Where this gear is worn. */
+  wear?: Slot | 'other';
 }
 export type Slot = 'belt' | 'body' | 'chest' | 'eyes' | 'feet' | 'hands' | 'head' | 'headband' | 'neck' | 'ring' | 'shoulders' | 'wrists';
 export interface Wondrous extends Omit<ItemBase, 'effects'> {

@@ -367,12 +367,14 @@ entries:
     name: "Signal whistle"
     type: gear
     section: adventuring
+    wear: neck
     price: 80
     weight: 0
   - id: signet-ring
     name: "Signet ring"
     type: gear
     section: adventuring
+    wear: ring
     price: 500
     weight: 0
   - id: sledge
@@ -566,6 +568,7 @@ entries:
     name: "Holy symbol, wooden"
     type: gear
     section: tool
+    wear: neck
     price: 100
     weight: 0
     note: "Divine focus."
@@ -573,6 +576,7 @@ entries:
     name: "Holy symbol, silver"
     type: gear
     section: tool
+    wear: neck
     price: 2500
     weight: 1
     note: "Divine focus."
@@ -653,6 +657,7 @@ entries:
     name: "Artisan's outfit"
     type: gear
     section: clothing
+    wear: body
     price: 100
     weight: 4
     smallWeight: quarter
@@ -660,6 +665,7 @@ entries:
     name: "Cleric's vestments"
     type: gear
     section: clothing
+    wear: body
     price: 500
     weight: 6
     smallWeight: quarter
@@ -667,6 +673,7 @@ entries:
     name: "Cold-weather outfit"
     type: gear
     section: clothing
+    wear: body
     price: 800
     weight: 7
     smallWeight: quarter
@@ -674,6 +681,7 @@ entries:
     name: "Courtier's outfit"
     type: gear
     section: clothing
+    wear: body
     price: 3000
     weight: 6
     smallWeight: quarter
@@ -681,6 +689,7 @@ entries:
     name: "Entertainer's outfit"
     type: gear
     section: clothing
+    wear: body
     price: 300
     weight: 4
     smallWeight: quarter
@@ -688,6 +697,7 @@ entries:
     name: "Explorer's outfit"
     type: gear
     section: clothing
+    wear: body
     price: 1000
     weight: 8
     smallWeight: quarter
@@ -695,6 +705,7 @@ entries:
     name: "Monk's outfit"
     type: gear
     section: clothing
+    wear: body
     price: 500
     weight: 2
     smallWeight: quarter
@@ -702,6 +713,7 @@ entries:
     name: "Noble's outfit"
     type: gear
     section: clothing
+    wear: body
     price: 7500
     weight: 10
     smallWeight: quarter
@@ -709,6 +721,7 @@ entries:
     name: "Peasant's outfit"
     type: gear
     section: clothing
+    wear: body
     price: 10
     weight: 2
     smallWeight: quarter
@@ -716,6 +729,7 @@ entries:
     name: "Royal outfit"
     type: gear
     section: clothing
+    wear: body
     price: 20000
     weight: 15
     smallWeight: quarter
@@ -723,6 +737,7 @@ entries:
     name: "Scholar's outfit"
     type: gear
     section: clothing
+    wear: body
     price: 500
     weight: 6
     smallWeight: quarter
@@ -730,6 +745,7 @@ entries:
     name: "Traveler's outfit"
     type: gear
     section: clothing
+    wear: body
     price: 100
     weight: 5
     smallWeight: quarter
@@ -737,6 +753,7 @@ entries:
     name: "Gauntlet, locked"
     type: gear
     section: adventuring
+    wear: hands
     price: 800
     weight: 5
     note: "Locks a weapon to your hand: +10 against disarm; that hand can't cast spells."

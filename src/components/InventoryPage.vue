@@ -6,9 +6,13 @@ import type { InventoryEntry } from '../engine/character';
 import { formatCoins } from '../engine/coins';
 import { isCustomizable, type Customization } from '../engine/customization';
 import {
-  allowedGrips, customize, discard, equip, isContainer, isWearable, putIn, sell, setLocation, takeOut, unequip, wear, wornSlots,
-  type WornSlot,
+  customize, discard, equipAt, isContainer, isWearable, putIn, sell, setLocation, suggestedLocation, swapTarget, takeOut, unequip,
+  wornSlots, type EquipLocation, type WornSlot,
 } from '../engine/inventory';
+import { customName } from '../engine/customization';
+import { allowedGrips } from '../engine/inventory';
+import EquipButton from './EquipButton.vue';
+import EquipDialog from './EquipDialog.vue';
 import { icons } from '../icons';
 import ItemCustomizer from './ItemCustomizer.vue';
 import type { DraftSession } from '../storage/draft-session';
@@ -67,23 +71,36 @@ const contentSummary = (key: string, item: Item) => {
     `${pounds} lb`, capacityText(item)].filter(Boolean).join(' · ');
 };
 
-function wield(entry: InventoryEntry, grip?: NonNullable<InventoryEntry['grip']>) {
-  if (!inventory.value) return;
-  const outcome = equip(inventory.value, props.catalog, entry.key, grip);
-  const moved = outcome.ok ? outcome.moved : [];
-  state.commit(outcome, moved.length ? `Moved ${moved.join(', ')} to carried.` : '');
+const equipDialog = ref<InstanceType<typeof EquipDialog>>();
+const equippable = (item: Item) => gripsFor(item).length > 0 || canEquip(item) || isWearable(item);
+const suggestion = (entry: InventoryEntry, item: Item) =>
+  inventory.value ? suggestedLocation(entry, item, inventory.value, props.catalog) : undefined;
+const swapFor = (entry: InventoryEntry, location?: EquipLocation) =>
+  location && inventory.value ? swapTarget(location, inventory.value, props.catalog, entry.key) : undefined;
+function placeName(location: EquipLocation) {
+  if (location.kind === 'grip') return gripLabels[location.grip];
+  if (location.kind === 'slot' || location.kind === 'wear') return wornLabels[location.slot];
+  return location.kind;
 }
-function onWear(entry: InventoryEntry, event: Event) {
-  const select = event.target as HTMLSelectElement;
-  const slot = select.value as WornSlot;
-  select.value = '';
-  if (slot && inventory.value) state.commit(wear(inventory.value, props.catalog, entry.key, slot));
+/** Equips or wears at a location and says what happened; a swap can be undone from the notice. */
+function equipAtLocation(key: string, location: EquipLocation) {
+  const previous = inventory.value;
+  const entry = previous?.entries.find((candidate) => candidate.key === key);
+  if (!previous || !entry) return;
+  const swapped = swapTarget(location, previous, props.catalog, key);
+  const name = customName(props.catalog, entry);
+  const outcome = equipAt(previous, props.catalog, key, location);
+  if (!state.commit(outcome)) return;
+  if (swapped) {
+    flash(`Swapped ${swapped} for ${name}`, { label: 'Undo', run: () => { state.commit({ ok: true, inventory: previous }); } });
+  } else if (location.kind === 'grip') flash(`Wielding ${name} in ${placeName(location)}`);
+  else if (location.kind === 'wear' || location.kind === 'slot') flash(`Wearing ${name} on ${placeName(location)}`);
+  else flash(`Equipped ${name}`);
 }
-function onWield(entry: InventoryEntry, event: Event) {
-  const select = event.target as HTMLSelectElement;
-  const grip = select.value as NonNullable<InventoryEntry['grip']>;
-  select.value = '';
-  if (grip) wield(entry, grip);
+function equipHere(entry: InventoryEntry, item: Item) {
+  const location = suggestion(entry, item);
+  if (location) equipAtLocation(entry.key, location);
+  else equipDialog.value?.open(entry, item);
 }
 function relocate(entry: InventoryEntry, location: 'carried' | 'stored') {
   if (inventory.value) state.commit(location === 'carried' ? unequip(inventory.value, entry.key) : setLocation(inventory.value, entry.key, location));
@@ -152,22 +169,9 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                 <span v-for="note in state.abilityNotes(entry)" :key="note" class="section-note">{{ note }}</span>
               </div>
               <div class="equipment-actions">
-                <template v-if="gripsFor(item).length > 1">
-                  <label :for="`wield-${entry.key}`" class="visually-hidden">Wield</label>
-                  <select :id="`wield-${entry.key}`" class="row-select" @change="onWield(entry, $event)">
-                    <option value="">Wield…</option>
-                    <option v-for="grip in gripsFor(item)" :key="grip" :value="grip">{{ gripLabels[grip] }}</option>
-                  </select>
-                </template>
-                <button v-else-if="gripsFor(item).length === 1" type="button" class="button button-secondary" @click="wield(entry, gripsFor(item)[0])">Wield: {{ gripLabels[gripsFor(item)[0]] }}</button>
-                <button v-if="canEquip(item)" type="button" class="button button-secondary" @click="wield(entry)">Equip</button>
-                <template v-if="isWearable(item)">
-                  <label :for="`wear-${entry.key}`" class="visually-hidden">Wear on</label>
-                  <select :id="`wear-${entry.key}`" class="row-select" @change="onWear(entry, $event)">
-                    <option value="">Wear…</option>
-                    <option v-for="slot in wornSlots" :key="slot" :value="slot">{{ wornLabels[slot] }}</option>
-                  </select>
-                </template>
+                <EquipButton v-if="equippable(item)" :name="state.displayName(entry)" :location="suggestion(entry, item)"
+                  :swap="swapFor(entry, suggestion(entry, item))" @equip="equipHere(entry, item)"
+                  @elsewhere="equipDialog?.open(entry, item, $event)" />
                 <template v-if="equippedContainers.length && !isContainer(item)">
                   <label :for="`put-${entry.key}`" class="visually-hidden">Put in</label>
                   <select :id="`put-${entry.key}`" class="row-select" @change="onPutIn(entry, $event)">
@@ -301,5 +305,6 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
       </section>
     </aside>
   </div>
+  <EquipDialog v-if="inventory" ref="equipDialog" :catalog="catalog" :inventory="inventory" @confirm="equipAtLocation" />
   <ItemCustomizer ref="customizer" :catalog="catalog" :balance="balance" :looting="looting" :debt="debt" @submit="applyCustom" />
 </template>
