@@ -1,3 +1,16 @@
+# [1.7.0](https://github.com/bart-sysf/pf-featforge/compare/v1.6.0...v1.7.0) (2026-11-25)
+
+
+### Bug Fixes
+
+* apply later-level extra choices to starting grants, add Extra Mercy effect and document new design tokens ([30bff60](https://github.com/bart-sysf/pf-featforge/commit/30bff60547fba48bd92fc3c9a1335a6810439842))
+
+
+### Features
+
+* Cauldron frame, dashboard actions, shop and inventory pages ([4148da8](https://github.com/bart-sysf/pf-featforge/commit/4148da8b874059ae76ffe3d042a1fc20ede513ba))
+* shared character effect vocabulary, feature modifiers, extra choices, debt, sell rate and containers in the engine ([524441e](https://github.com/bart-sysf/pf-featforge/commit/524441e13398e043c85d60e8aabf5c6fae662f39))
+
 # [1.6.0](https://github.com/bart-sysf/pf-featforge/compare/v1.5.0...v1.6.0) (2026-11-25)
 
 
