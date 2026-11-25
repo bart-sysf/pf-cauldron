@@ -166,7 +166,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   const favoredLimit = race?.favoredClassCount ?? 1;
   const namedFavored = favored.filter((id) => catalog.classes.some((entry) => entry.id === id));
   if (characterClass && (namedFavored.length !== favoredLimit || new Set(namedFavored).size !== favoredLimit)) {
-    issue('favored-classes', `Choose ${favoredLimit === 1 ? 'a favored class' : 'two different favored classes'}.`);
+    issue('favored-classes', favoredLimit === 1 ? 'Choose a favored class.' : 'Choose a second favored class.');
   }
   if (characterClass && !choices.advancement.length) {
     const restriction = classEligibility(catalog, characterClass, choices.alignment, choices.deityId, choices.divineConcept);
@@ -272,4 +272,16 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
 
 export function applyChoice(choices: CharacterChoices, result: ReturnType<typeof evaluateCharacter>, command: ChoiceCommand) {
   return changePicks(choices.picks, result.choiceGroups, command);
+}
+
+/** Favored class ids after the starting class changes from `previous` to `next`. */
+export function favoredAfterClassChange(ids: string[], previous: string, next: string): string[] {
+  if (!ids.length || ids[0] !== previous) return ids; // empty, or legacy explicit choice: keep
+  const second = ids[1];
+  return !second || second === next ? [] : [next, second];
+}
+
+/** Sets the half-elf second favored class; '' clears it. */
+export function withSecondFavored(classId: string, second: string): string[] {
+  return second && second !== classId ? [classId, second] : [];
 }

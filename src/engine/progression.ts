@@ -246,9 +246,8 @@ export function startingLevelGrants(catalog: Catalog, choices: CharacterChoices,
 }
 
 export function favoredClasses(choices: CharacterChoices) {
-  // Starter records historically implied that the starting class was favored.
-  return choices.favoredClassIds.length ? choices.favoredClassIds
-    : choices.picks['favored-benefit']?.length ? [choices.classId] : [];
+  // An empty list means the starting class is the favored class (PF1: chosen at 1st level, fixed).
+  return choices.favoredClassIds.length ? choices.favoredClassIds : choices.classId ? [choices.classId] : [];
 }
 
 interface ProgressState {

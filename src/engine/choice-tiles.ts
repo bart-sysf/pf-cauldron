@@ -39,3 +39,15 @@ export function choiceTiles(slot: EvaluatedChoiceSlot): ChoiceTile[] {
   }
   return tiles;
 }
+
+export const tileOptionLimit = 20;
+/** True when a non-feat group should render as click-to-apply tiles. */
+export function usesTiles(group: { id: string; slots: EvaluatedChoiceSlot[] }): boolean {
+  if (group.id === 'class-features') return true;
+  if (!group.slots.length) return false;
+  return group.slots.every((slot) => slot.poolKind !== 'feats' && slot.poolKind !== 'unavailable'
+    && slot.options.length <= tileOptionLimit);
+}
+export function showsTileDetails(slot: EvaluatedChoiceSlot, optionId: string): boolean {
+  return slot.poolKind === 'options' && (slot.options.find(({ id }) => id === optionId)?.detail.length ?? 0) > 0;
+}

@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import type { Catalog } from '../catalog/types';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { sectionHref } from '../engine/character-sections';
-import { previewSkillAllocation, type PendingRanks } from '../engine/skill-allocation';
+import { groupSkills } from '../engine/skill-allocation';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -11,31 +11,21 @@ const props = defineProps<{
   result: ReturnType<typeof evaluateCharacter>;
   characterId: string;
 }>();
-const pending = defineModel<PendingRanks>({ required: true });
-const preview = computed(() => previewSkillAllocation(props.catalog, props.choices, pending.value));
-const change = computed(() => preview.value.spentRanks - props.result.spentRanks);
-const remaining = computed(() => preview.value.skillBudget === null ? null : preview.value.skillBudget - preview.value.spentRanks);
-const hasPending = (id: string) => Object.hasOwn(pending.value, id);
-const assigned = (id: string) => Object.hasOwn(props.choices.skillRanks, id) ? props.choices.skillRanks[id] : 0;
+const emit = defineEmits<{ toggle: [id: string] }>();
+const budget = computed(() => props.result.skillBudget);
+const remaining = computed(() => budget.value === null ? null : budget.value - props.result.spentRanks);
+const grouped = computed(() => groupSkills(props.result.skills));
 const issue = (id: string) => props.result.issues.find(({ field }) => field === `skill:${id}`)?.message;
-
-function toggle(id: string) {
-  if (hasPending(id)) {
-    pending.value = Object.fromEntries(Object.entries(pending.value).filter(([key]) => key !== id));
-  } else {
-    pending.value = { ...pending.value, [id]: assigned(id) === 0 ? 1 : 0 };
-  }
-}
-
-function action(id: string) {
-  if (hasPending(id)) return 'Undo';
-  const rank = assigned(id);
-  if (rank === 0) return 'Buy';
-  return rank === 1 ? 'Refund' : 'Remove';
-}
+const noRoom = (rank: number) => rank === 0 && (remaining.value === null || remaining.value <= 0);
 
 function signed(value: number | null) {
   return value === null ? '—' : value >= 0 ? `+${value}` : String(value);
+}
+function subline(skill: { ability: string; unavailable?: boolean; total: number | null }) {
+  return `${skill.ability.toUpperCase()} · ${skill.unavailable ? 'Untrained' : signed(skill.total)}`;
+}
+function click(rank: number, id: string) {
+  if (!noRoom(rank)) emit('toggle', id);
 }
 </script>
 
@@ -43,36 +33,37 @@ function signed(value: number | null) {
   <section class="form-section" aria-label="Skill ranks and totals">
     <div id="skills-budget" tabindex="-1">
       <p class="budget-line" role="status">
-        <strong>{{ result.spentRanks }} assigned</strong>
-        <span v-if="Object.keys(pending).length"> · {{ signed(change) }} pending · {{ preview.spentRanks }} preview</span>
-        <span v-if="remaining !== null"> · {{ remaining < 0 ? `${-remaining} over budget` : `${remaining} remaining` }}</span>
+        <template v-if="budget !== null"><strong>{{ result.spentRanks }} of {{ budget }} ranks used</strong> · {{ remaining! < 0 ? `${-remaining!} over budget` : `${remaining} remaining` }}</template>
+        <strong v-else>{{ result.spentRanks }} ranks used</strong>
       </p>
       <p v-if="remaining === null" class="section-note">Choose a <a :href="sectionHref('edit', 'class', characterId)">class</a> and set Intelligence in <a :href="sectionHref('edit', 'abilities', characterId)">Ability scores</a> to calculate the rank budget.</p>
       <p v-else-if="remaining < 0" class="section-note error">Refund ranks to reduce the overage. Totals omit ranks while the budget is exceeded.</p>
     </div>
-    <table class="builder-table skills-table allocation-table">
-      <thead><tr><th scope="col">Skill</th><th scope="col"><abbr title="Class skill">Class</abbr></th><th scope="col">Rank</th><th scope="col">Total</th><th scope="col">Action</th></tr></thead>
-      <tbody>
-        <tr v-for="skill in preview.skills" :key="skill.id" :data-pending="hasPending(skill.id)">
-          <th scope="row">
-            {{ skill.name }} <span class="skill-ability">{{ skill.ability.toUpperCase() }}</span>
-            <small v-if="skill.classSkill" class="section-note skill-class-note">Class skill</small>
-            <small v-if="issue(skill.id)" class="error">{{ issue(skill.id) }}</small>
-          </th>
-          <td>{{ result.characterClass ? skill.classSkill ? 'Yes' : 'No' : '—' }}</td>
-          <td>{{ skill.rank }}<small v-if="hasPending(skill.id)" class="pending-rank">Pending</small></td>
-          <td :class="{ emphasis: !skill.unavailable }">{{ skill.unavailable ? 'Untrained' : signed(skill.total) }}</td>
-          <td>
-            <button :id="`skill:${skill.id}`" type="button" class="button button-secondary rank-button"
-              :disabled="!hasPending(skill.id) && assigned(skill.id) === 0 && (remaining === null || remaining <= 0)"
-              :aria-label="`${action(skill.id)} rank for ${skill.name}`" @click="toggle(skill.id)">{{ action(skill.id) }}</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <template v-for="(list, index) in [{ id: 'general', heading: '', skills: grouped.general.map((skill) => ({ ...skill, label: skill.name })) }, ...grouped.families]" :key="list.id">
+      <section :class="index ? 'skill-family' : undefined" :aria-labelledby="index ? `skills-${list.id}` : undefined">
+        <h3 v-if="index" :id="`skills-${list.id}`">{{ list.heading }}</h3>
+        <div class="choice-tiles skill-tiles">
+          <div v-for="skill in list.skills" :key="skill.id" class="choice-tile-wrap">
+            <button :id="`skill:${skill.id}`" type="button" class="choice-tile skill-tile" role="checkbox"
+              :aria-checked="skill.rank > 0" :aria-disabled="noRoom(skill.rank) || undefined"
+              :aria-describedby="noRoom(skill.rank) ? `skill-reason-${skill.id}` : issue(skill.id) ? `skill-issue-${skill.id}` : undefined"
+              @click="click(skill.rank, skill.id)">
+              <span class="choice-tile-box" aria-hidden="true"></span>
+              <span class="choice-tile-text">
+                <span class="choice-tile-name">{{ skill.label }}</span>
+                <span class="choice-tile-sub">{{ subline(skill) }}</span>
+                <span v-if="skill.classSkill" class="skill-class-badge">Class skill</span>
+              </span>
+            </button>
+            <span v-if="noRoom(skill.rank)" :id="`skill-reason-${skill.id}`" class="visually-hidden">No skill ranks remaining.</span>
+            <span v-if="issue(skill.id)" :id="`skill-issue-${skill.id}`" class="visually-hidden">{{ issue(skill.id) }}</span>
+          </div>
+        </div>
+      </section>
+    </template>
     <div v-for="[id, rank] in result.inactiveSkills" :key="id" class="invalid-choice">
-      <span>{{ id }} · {{ rank }} inactive {{ rank === 1 ? 'rank' : 'ranks' }}<span v-if="hasPending(id)"> · Removal pending</span></span>
-      <button :id="`skill:${id}`" class="button button-secondary rank-button" type="button" :aria-label="`${hasPending(id) ? 'Undo removal' : 'Remove rank'} for ${id}`" @click="toggle(id)">{{ hasPending(id) ? 'Undo' : 'Remove' }}</button>
+      <span>{{ id }} · {{ rank }} inactive {{ rank === 1 ? 'rank' : 'ranks' }}</span>
+      <button :id="`skill:${id}`" class="button button-secondary" type="button" :aria-label="`Remove rank for ${id}`" @click="emit('toggle', id)">Remove</button>
     </div>
   </section>
 </template>

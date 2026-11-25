@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import SearchableSelect from './SearchableSelect.vue';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, ref, watch } from 'vue';
+import { standardGroups } from '../catalog/types';
 import type { EvaluatedChoiceGroup } from '../engine/character';
-import { choiceTiles, type ChoiceTile } from '../engine/choice-tiles';
+import { choiceTiles, showsTileDetails, usesTiles, type ChoiceTile } from '../engine/choice-tiles';
+import { icons } from '../icons';
 import { featChoices, type EvaluatedChoiceSlot } from '../engine/choices';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
 
@@ -76,13 +79,21 @@ const inspectedFeatTarget = computed(() => featOptions.value.find((option) => op
 const inspected = computed(() => (inspectedSlot.value?.options ?? options.value).find((entry) => entry.id === inspectedId.value));
 const inspectedPick = computed(() => inspectedSlot.value?.selected.find(({ id }) => id === inspectedId.value));
 const slotReason = computed(() => isFeats.value ? undefined : slot.value?.reason);
-const stackedGroupId = 'class-features';
-const stacked = computed(() => group.value?.id === stackedGroupId);
+/** Languages with no bonus picks only list the known languages. */
+const compactLanguages = (entry?: EvaluatedChoiceGroup) => entry?.id === standardGroups.languages && entry.allowed === 0;
+const tileGroup = (entry?: EvaluatedChoiceGroup) => !!entry && entry.id !== featWorkspaceId && !compactLanguages(entry) && usesTiles(entry);
+const stacked = computed(() => tileGroup(group.value));
+const hasDetails = computed(() => !stacked.value
+  || (group.value?.slots.some((entry) => entry.options.some(({ id }) => showsTileDetails(entry, id))) ?? false));
+const singleSlot = computed(() => (group.value?.slots.length ?? 0) === 1);
+const knownLanguages = computed(() => group.value?.id === standardGroups.languages && group.value.granted.length
+  ? group.value.granted.map(({ name }) => name).join(', ') : '');
 const openTargetId = ref('');
 const targetSearch = ref('');
 const showUnavailable = ref(false);
 const firstWithRoom = (slots: EvaluatedChoiceSlot[] | undefined) => slots?.find((entry) => entry.used < entry.allowed)?.id ?? '';
-const openSlot = computed(() => stacked.value ? group.value?.slots.find((entry) => entry.id === openTargetId.value) : undefined);
+const openSlot = computed(() => !stacked.value ? undefined
+  : singleSlot.value ? group.value?.slots[0] : group.value?.slots.find((entry) => entry.id === openTargetId.value));
 const openTiles = computed(() => openSlot.value ? choiceTiles(openSlot.value) : []);
 const unavailableCount = computed(() => openTiles.value.filter((tile) => tile.unavailable).length);
 const tileSearchable = computed(() => (openSlot.value?.options.length ?? 0) > 12);
@@ -102,7 +113,7 @@ const inspectionOrigin = ref<HTMLElement>();
 const selectedHeading = ref<HTMLElement>();
 const results = ref<HTMLElement>();
 watch(() => group.value?.id, () => {
-  openTargetId.value = group.value?.id === stackedGroupId ? firstWithRoom(group.value.slots) : '';
+  openTargetId.value = !stacked.value || !group.value ? '' : singleSlot.value ? group.value.slots[0].id : firstWithRoom(group.value.slots);
   showAll.value = false;
   search.value = '';
   limit.value = 20;
@@ -223,10 +234,11 @@ async function focusField(field: string) {
   await nextTick();
   const target = destination.slots.find((entry) => entry.field === field || entry.selected.some((pick) => pick.field === field));
   if (target && !isFeats.value) targetId.value = target.id;
-  if (destination.id === stackedGroupId && target) {
+  if (tileGroup(destination) && target) {
     openTargetId.value = target.id;
     await nextTick();
-    (document.getElementById(`choice-clear-${field}`) ?? document.getElementById(`choice-target-${target.field}`))?.focus();
+    (document.getElementById(`choice-clear-${field}`) ?? document.getElementById(`choice-target-${target.field}`)
+      ?? document.getElementById(`choice-tiles-${target.id}`))?.focus();
     return true;
   }
   await nextTick();
@@ -249,10 +261,11 @@ defineExpose({ focusField });
     <div v-if="group" id="choice-panel" class="choice-panel" :aria-label="group.name">
       <header class="choice-panel-heading">
         <h2>{{ group.name }}</h2>
-        <p class="budget-line"><strong>{{ group.used }} / {{ group.allowed }}</strong> choices used</p>
+        <p v-if="group.allowed !== 0" class="budget-line"><strong>{{ group.used }} / {{ group.allowed }}</strong> choices used</p>
       </header>
       <p v-if="group.reason" id="choice-group-reason" class="section-note">{{ group.reason }}</p>
-      <div v-if="group.granted.length" class="choice-granted">
+      <p v-if="knownLanguages" class="known-languages"><strong>Known languages:</strong> {{ knownLanguages }}</p>
+      <div v-else-if="group.granted.length" class="choice-granted">
         <h4>Granted automatically</h4>
         <div v-for="grant in group.granted" :key="grant.id" class="granted-row">
           <strong>{{ grant.name }}</strong>
@@ -267,7 +280,7 @@ defineExpose({ focusField });
           <p v-if="open.length" class="section-note">{{ open.map(({ name }) => name).join(' · ') }}</p>
         </li>
       </ul>
-      <template v-else-if="slot && !stacked">
+      <template v-else-if="slot && !stacked && !compactLanguages(group)">
         <div v-if="group.slots.length > 1" class="field choice-target">
           <label for="choice-target">Choose a target</label>
           <SearchableSelect id="choice-target" :model-value="slot.id" search-label="Search choice targets"
@@ -282,25 +295,25 @@ defineExpose({ focusField });
       </template>
       <div v-if="stacked" class="choice-targets">
         <section v-for="target in group.slots" :key="target.id" class="choice-target-item">
-          <h4 class="choice-target-heading">
+          <h4 v-if="!singleSlot" class="choice-target-heading">
             <button :id="`choice-target-${target.field}`" type="button" class="choice-target-header"
               :class="{ 'is-open': openTargetId === target.id }" :aria-expanded="openTargetId === target.id"
               :aria-controls="`choice-target-panel-${target.id}`" @click="toggleTarget(target.id)">
               <span class="choice-target-name">{{ target.name }}</span>
               <span class="choice-count-pill" :class="{ 'is-full': target.allowed > 0 && target.used >= target.allowed }">
-                {{ target.used }} / {{ target.allowed }}<template v-if="target.allowed > 0 && target.used >= target.allowed"> ✓</template>
+                {{ target.used }} / {{ target.allowed }}<template v-if="target.allowed > 0 && target.used >= target.allowed"> <FontAwesomeIcon :icon="icons.check" /></template>
               </span>
               <span class="choice-target-sub section-note">{{ [target.owner, targetPicks(target).join(', ')].filter(Boolean).join(' · ') }}</span>
             </button>
           </h4>
-          <div v-if="openTargetId === target.id" :id="`choice-target-panel-${target.id}`" class="choice-target-body">
+          <div v-if="singleSlot || openTargetId === target.id" :id="`choice-target-panel-${target.id}`" class="choice-target-body">
             <p v-if="target.rule" class="section-note">{{ target.rule }}</p>
             <p v-if="target.reason && target.reason !== group.reason" class="section-note">{{ target.reason }}</p>
             <div v-if="tileSearchable" class="field choice-tile-search">
               <label :for="`choice-tile-search-${target.id}`">Search {{ target.name }}</label>
               <input :id="`choice-tile-search-${target.id}`" v-model="targetSearch" type="search" autocomplete="off" />
             </div>
-            <div class="choice-tiles" :role="target.allowed === 1 ? 'radiogroup' : 'group'" :aria-label="target.name">
+            <div :id="`choice-tiles-${target.id}`" class="choice-tiles" tabindex="-1" :role="target.allowed === 1 ? 'radiogroup' : 'group'" :aria-label="target.name">
               <div v-for="{ tile, indices } in shownTiles" :key="tile.id" class="choice-tile-wrap">
                 <button :id="tileField(target, tile) ? `choice-clear-${tileField(target, tile)}` : undefined" type="button"
                   class="choice-tile" :class="{ 'is-radio': target.allowed === 1 }"
@@ -320,8 +333,8 @@ defineExpose({ focusField });
                   </span>
                 </button>
                 <span v-if="tile.reason" :id="`tile-reason-${target.id}-${tile.id}`" class="visually-hidden">{{ tile.reason }}</span>
-                <button v-if="target.options.some(({ id }) => id === tile.id)" type="button" class="choice-tile-info"
-                  :aria-label="`Details for ${tile.name}`" @click="inspectTile(target.id, tile.id, $event)">i</button>
+                <button v-if="showsTileDetails(target, tile.id)" type="button" class="choice-tile-info"
+                  :aria-label="`Details for ${tile.name}`" @click="inspectTile(target.id, tile.id, $event)"><FontAwesomeIcon :icon="icons.info" /></button>
               </div>
             </div>
             <p v-if="tileSearchable && targetSearch.trim() && !shownTiles.length" class="section-note" role="status">No matching options.</p>
@@ -333,7 +346,7 @@ defineExpose({ focusField });
           </div>
         </section>
       </div>
-      <div v-else-if="slot" class="choice-layout" :class="{ 'choice-list-workspace': listLayout }">
+      <div v-else-if="slot && !compactLanguages(group)" class="choice-layout" :class="{ 'choice-list-workspace': listLayout }">
         <div class="choice-available">
           <div class="choice-filters">
             <div v-if="listLayout" class="choice-list-heading">
@@ -398,7 +411,7 @@ defineExpose({ focusField });
           </section>
         </div>
       </div>
-      <Teleport v-if="inspectorTarget" :to="inspectorTarget">
+      <Teleport v-if="inspectorTarget && !compactLanguages(group) && (hasDetails || inspected)" :to="inspectorTarget">
         <section v-if="inspected" id="choice-inspection" class="choice-inspection" aria-labelledby="inspected-choice-heading">
           <h3 id="inspected-choice-heading" ref="inspectionHeading" tabindex="-1">{{ inspected.name }}</h3>
           <p class="section-note"><span v-if="(inspectedSlot ?? inspectedFeatTarget)?.owner">Granted by {{ (inspectedSlot ?? inspectedFeatTarget)?.owner }} · </span>Source: {{ inspected.source }}</p>

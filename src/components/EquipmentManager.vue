@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, reactive, ref } from 'vue';
+import { icons } from '../icons';
 import { abilityNames, type Catalog, type Item, type Wondrous } from '../catalog/types';
 import type { evaluateCharacter, CharacterChoices, InventoryEntry } from '../engine/character';
 import { formatCoins, parseCoins } from '../engine/coins';
@@ -246,7 +248,7 @@ const loadText = computed(() => load.value.category === 'over'
 <template>
   <nav class="sheet-bar" aria-label="Equipment">
     <div class="app-shell sheet-bar-inner">
-      <a class="sheet-back" :href="dashboardHref" :aria-label="`Return to the character sheet for ${characterName}`">← {{ characterName }}</a>
+      <a class="sheet-back" :href="dashboardHref" :aria-label="`Return to the character sheet for ${characterName}`"><FontAwesomeIcon :icon="icons.arrowLeft" class="button-icon" />{{ characterName }}</a>
       <span class="sheet-location">Equipment</span>
       <div class="sheet-end">
         <span class="sheet-status" :data-status="session.status" role="status">{{ session.status === 'saved' ? 'Saved' : session.status === 'saving' ? 'Saving…' : 'Not saved' }}</span>

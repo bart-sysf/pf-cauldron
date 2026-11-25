@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import SearchableSelect from './SearchableSelect.vue';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, ref } from 'vue';
 import type { AbilityId, Catalog } from '../catalog/types';
 import { abilities, abilityNames, evaluateCharacter, type AdvancementEntry, type CharacterChoices } from '../engine/character';
@@ -8,6 +9,7 @@ import { evaluateAdvancement, rollHitDie } from '../engine/progression';
 import type { DraftSession } from '../storage/draft-session';
 import ChoiceEditor from './ChoiceEditor.vue';
 import { fuzzyMatch, highlightParts } from '../engine/fuzzy';
+import { hitDieIcon, icons } from '../icons';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -50,16 +52,6 @@ const replacementTargets = computed(() => evaluation.value.replacementChoices.fi
   grants.findIndex((grant) => grant.grantId === grantId) === index));
 const ability = (id: AbilityId) => evaluation.value.next.scores[id].score;
 const signed = (value: number | null) => value === null ? '—' : value >= 0 ? `+${value}` : String(value);
-const dieFaces: Record<number, string> = {
-  6: '3,3 21,3 21,21 3,21',
-  8: '12,2 22,12 12,22 2,12',
-  10: '12,2 22,9 18,21 6,21 2,9',
-  12: '12,2 21,8 21,16 12,22 3,16 3,8',
-};
-const dieEdges: Record<number, string> = {
-  6: 'M3 3l5 5h13M8 8v13', 8: 'M12 2 8 12l4 10 4-10-4-10M2 12h20',
-  10: 'M12 2 7 12l5 9 5-9-5-10M2 9l5 3m10 0 5-3', 12: 'm12 6 6 4-2 7H8l-2-7 6-4ZM12 2v4m9 2-3 2m3 6-5 1m-4 5-4-5m-5-1 5 1m-5-9 3 2',
-};
 
 function updateDie(value: string) {
   inputDie.value = value;
@@ -120,8 +112,8 @@ async function apply() {
 <template>
   <nav class="sheet-bar" aria-label="Level up">
     <div class="app-shell sheet-bar-inner">
-      <a class="sheet-back" :href="dashboardHref" :aria-label="`Cancel level up and return to the character sheet for ${characterName}`">← {{ characterName }}</a>
-      <span class="sheet-location">Level up · Level {{ result.totalLevel }}<template v-if="!block"> → {{ result.totalLevel + 1 }}</template></span>
+      <a class="sheet-back" :href="dashboardHref" :aria-label="`Cancel level up and return to the character sheet for ${characterName}`"><FontAwesomeIcon :icon="icons.arrowLeft" class="button-icon" />{{ characterName }}</a>
+      <span class="sheet-location">Level up · Level {{ result.totalLevel }}<template v-if="!block"> <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ result.totalLevel + 1 }}</template></span>
       <div class="sheet-end">
         <span v-if="!block" class="sheet-status" :data-tone="evaluation.commit ? 'ok' : 'busy'" role="status">{{ evaluation.commit ? 'Ready to apply' : `${pendingIssues.length || 'Some'} ${pendingIssues.length === 1 ? 'choice' : 'choices'} needed` }}</span>
         <button v-if="session.status === 'conflict'" type="button" class="button button-secondary sheet-action" @click="emit('reload')">Reload saved character</button>
@@ -144,7 +136,6 @@ async function apply() {
         <a :href="editHref(issue.field)">{{ issue.message }}</a>
       </li>
     </ul>
-    <a v-if="Object.keys(session.pendingRanks).length" :href="editHref('skills')">Review pending skill ranks</a>
   </div>
   <div v-else class="character-workspace">
   <form id="level-up-form" class="builder-form advancement-form" @submit.prevent="apply">
@@ -163,10 +154,7 @@ async function apply() {
               <input id="hit-die-result" type="number" required min="1" :max="evaluation.entry.hitDie" step="1"
                 :value="inputDie" @input="updateDie(($event.target as HTMLInputElement).value)" />
               <button type="button" class="button button-secondary" @click="updateDie(String(rollHitDie(evaluation.entry!.hitDie)))">
-                <svg class="die-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                  <polygon :points="dieFaces[evaluation.entry.hitDie]" />
-                  <path :d="dieEdges[evaluation.entry.hitDie]" />
-                </svg>
+                <FontAwesomeIcon :icon="hitDieIcon(evaluation.entry.hitDie)" class="button-icon" />
                 Roll d{{ evaluation.entry.hitDie }}
               </button>
             </div>
@@ -182,7 +170,7 @@ async function apply() {
           :key="issue.field" class="error">{{ issue.message }} <a :href="editHref(issue.field)">Edit character information</a></p>
       </section>
 
-      <section v-if="evaluation.entry && (evaluation.abilityDue || evaluation.favoredDue)" class="form-section" aria-labelledby="advance-rewards-heading">
+      <section v-if="evaluation.entry" class="form-section" aria-labelledby="advance-rewards-heading">
         <h2 id="advance-rewards-heading">Level benefits</h2>
         <div class="detail-grid">
           <div v-if="evaluation.abilityDue" class="field">
@@ -200,6 +188,7 @@ async function apply() {
               @update:model-value="draft.favoredBenefit = ($event || undefined) as typeof draft.favoredBenefit" />
           </div>
         </div>
+        <p v-if="!evaluation.favoredDue" class="section-note">{{ evaluation.entry.name }} is not a favored class, so this level gives no favored class benefit.</p>
       </section>
 
       <section v-if="evaluation.rankBudget !== null" class="form-section" aria-labelledby="advance-skills-heading">
@@ -259,11 +248,11 @@ async function apply() {
       <h3 id="level-preview-heading">At level {{ result.totalLevel + 1 }}</h3>
       <p>{{ evaluation.preview.classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / ') }}</p>
       <dl class="level-preview">
-        <div><dt>Maximum HP</dt><dd>{{ result.stats.hp ?? '—' }} → {{ evaluation.preview.stats.hp ?? '—' }}</dd></div>
-        <div><dt>Base attack bonus</dt><dd>{{ signed(result.stats.bab) }} → {{ signed(evaluation.preview.stats.bab) }}</dd></div>
-        <div><dt>Fortitude</dt><dd>{{ signed(result.stats.fort) }} → {{ signed(evaluation.preview.stats.fort) }}</dd></div>
-        <div><dt>Reflex</dt><dd>{{ signed(result.stats.ref) }} → {{ signed(evaluation.preview.stats.ref) }}</dd></div>
-        <div><dt>Will</dt><dd>{{ signed(result.stats.will) }} → {{ signed(evaluation.preview.stats.will) }}</dd></div>
+        <div><dt>Maximum HP</dt><dd>{{ result.stats.hp ?? '—' }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ evaluation.preview.stats.hp ?? '—' }}</dd></div>
+        <div><dt>Base attack bonus</dt><dd>{{ signed(result.stats.bab) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.bab) }}</dd></div>
+        <div><dt>Fortitude</dt><dd>{{ signed(result.stats.fort) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.fort) }}</dd></div>
+        <div><dt>Reflex</dt><dd>{{ signed(result.stats.ref) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.ref) }}</dd></div>
+        <div><dt>Will</dt><dd>{{ signed(result.stats.will) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.will) }}</dd></div>
       </dl>
       <details v-if="pendingIssues.length" class="dashboard-details">
         <summary>Choices still needed ({{ pendingIssues.length }})</summary>
@@ -281,7 +270,6 @@ async function apply() {
 .advancement-form .form-section + .form-section { margin-block-start: 1.5rem; }
 .die-control { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .die-control input { inline-size: 5rem; }
-.die-icon { inline-size: 1.25rem; block-size: 1.25rem; margin-inline-end: .35rem; vertical-align: middle; }
 .hp-preview { margin-block-end: 0; }
 .advancement-form td input { inline-size: 4rem; }
 .advancement-inspector:empty { display: none; }

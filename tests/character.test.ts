@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
-import { applyChoice, createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
+import { applyChoice, createCharacter, evaluateCharacter, favoredAfterClassChange, withSecondFavored, type CharacterChoices } from '../src/engine/character';
+import { favoredClasses } from '../src/engine/progression';
 import { featChoices } from '../src/engine/choices';
 
 function humanFighter(): CharacterChoices {
@@ -309,4 +310,41 @@ it('exposes and clears both an unknown slot and an unknown option from a readabl
   ]));
   expect(applyChoice(choices, result, { slotId: 'unknown-slot', index: 0 })).not.toHaveProperty('unknown-slot');
   expect(choices.picks['unknown-slot']).toEqual(['rare-feat']);
+});
+
+describe('favored class', () => {
+  it('defaults to the starting class', () => {
+    expect(favoredClasses({ ...createCharacter(), classId: 'fighter', favoredClassIds: [] })).toEqual(['fighter']);
+    expect(favoredClasses({ ...createCharacter(), classId: '', favoredClassIds: [] })).toEqual([]);
+    expect(favoredClasses({ ...createCharacter(), classId: 'fighter', favoredClassIds: ['wizard'] })).toEqual(['wizard']);
+  });
+
+  it('tracks the starting class change', () => {
+    expect(favoredAfterClassChange(['fighter', 'wizard'], 'fighter', 'rogue')).toEqual(['rogue', 'wizard']);
+    expect(favoredAfterClassChange(['fighter', 'wizard'], 'fighter', 'wizard')).toEqual([]);
+    expect(favoredAfterClassChange(['fighter'], 'fighter', 'rogue')).toEqual([]);
+    expect(favoredAfterClassChange(['wizard'], 'fighter', 'rogue')).toEqual(['wizard']);
+    expect(favoredAfterClassChange([], 'fighter', 'rogue')).toEqual([]);
+  });
+
+  it('sets and clears the second favored class', () => {
+    expect(withSecondFavored('fighter', 'wizard')).toEqual(['fighter', 'wizard']);
+    expect(withSecondFavored('fighter', 'fighter')).toEqual([]);
+    expect(withSecondFavored('fighter', '')).toEqual([]);
+  });
+
+  it('needs no favored class choice for a one-favored-class race', () => {
+    const choices = { ...humanFighter(), favoredClassIds: [], picks: {} };
+    const result = evaluateCharacter(coreCatalog, choices);
+    expect(result.issues.some(({ field }) => field === 'favored-classes')).toBe(false);
+    const slot = result.choiceGroups.find(({ id }) => id === 'favored-benefit')!.slots[0];
+    expect(slot.allowed).toBe(1);
+    expect(slot.reason).toBeUndefined();
+  });
+
+  it('asks half-elves for a second favored class', () => {
+    const choices = { ...humanFighter(), raceId: 'half-elf', favoredClassIds: [] };
+    const issue = evaluateCharacter(coreCatalog, choices).issues.find(({ field }) => field === 'favored-classes');
+    expect(issue?.message).toBe('Choose a second favored class.');
+  });
 });

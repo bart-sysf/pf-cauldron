@@ -1,0 +1,12 @@
+{
+  "name": "FeatForge",
+  "short_name": "FeatForge",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#236352",
+  "background_color": "#edf3ed",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

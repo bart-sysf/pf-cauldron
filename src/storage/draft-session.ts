@@ -1,6 +1,5 @@
 import { reactive, watch } from 'vue';
 import type { CharacterChoices } from '../engine/character';
-import type { PendingRanks } from '../engine/skill-allocation';
 import type { createCharacterStorage } from './character-storage';
 
 type Storage = ReturnType<typeof createCharacterStorage>;
@@ -36,8 +35,6 @@ export function createDraftSession(storage: Storage, id: string, choices: Charac
     revision,
     status: (revision === null ? 'unsaved' : 'saved') as 'unsaved' | 'saving' | 'saved' | 'conflict',
     message: '',
-    pendingRanks: {} as PendingRanks,
-    skillMessage: '',
   });
   let queue = Promise.resolve();
   let sequence = 0;
@@ -72,8 +69,8 @@ export function createDraftSession(storage: Storage, id: string, choices: Charac
     try {
       await queue;
       if (state.status === 'conflict') return { ok: false, reason: 'conflict', message: state.message };
-      if (state.revision === null || state.status !== 'saved' || Object.keys(state.pendingRanks).length) {
-        return { ok: false, reason: 'error', message: 'Save the current character and resolve pending skill ranks first.' };
+      if (state.revision === null || state.status !== 'saved') {
+        return { ok: false, reason: 'error', message: 'Save the current character first.' };
       }
       const next = prepare(snapshot(state.choices));
       if (!next) return { ok: false, reason: 'error', message: 'Review the current level requirements before saving.' };

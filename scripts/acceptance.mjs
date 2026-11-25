@@ -212,6 +212,12 @@ await withFirefox(async browser => {
   }
 
   async function choose(label, key = ENTER, checkReturn = false) {
+    const tile = `(${labeled('.choice-tile .choice-tile-name', label)})?.closest('.choice-tile')`;
+    if (await evaluate(`!!(${tile})`)) {
+      await activate(tile, key);
+      await wait(`${tile}.getAttribute('aria-checked') === 'true'`, `Tile ${label} was not applied`);
+      return;
+    }
     if (!await evaluate(`!!(${option(label)})`)) await set('choice-search', label);
     await activate(option(label), key);
     await wait(`document.activeElement.id === 'inspected-choice-heading'`, `Inspector did not focus for ${label}`);
@@ -384,7 +390,6 @@ await withFirefox(async browser => {
     await activate(link('Next'));
     await at('/create/class/', first);
     await set('character-class', 'fighter');
-    await set('character-favored-1', 'fighter');
     await chooseInGrant('Favored class benefit', undefined, '+1 maximum HP');
     await activate(link('Next'));
     await at('/create/skills/', first);
@@ -392,30 +397,27 @@ await withFirefox(async browser => {
     const rank = skill => id(`skill:${skill}`);
     await budget(5);
     await activate(rank('climb'));
-    await activate(id('apply-ranks'));
     await saved();
-    const initial = await record(first);
-    assert.deepEqual(initial.record.choices.skillRanks, { climb: 1 });
-    await activate(rank('ride'));
-    await activate(rank('swim'));
-    await budget(2);
     assert.deepEqual((await record(first)).record.choices.skillRanks, { climb: 1 });
-    await activate(id('cancel-ranks'));
+    await activate(rank('ride'));
+    await saved();
+    assert.deepEqual((await record(first)).record.choices.skillRanks, { climb: 1, ride: 1 });
+    await activate(rank('ride'));
+    await saved();
+    assert.deepEqual((await record(first)).record.choices.skillRanks, { climb: 1 });
     await budget(4);
     await activate(rank('ride'));
-    await activate(rank('swim'));
-    await activate(id('apply-ranks'));
     await saved();
-    const batch = await record(first);
-    assert.deepEqual(batch.record.choices.skillRanks, { climb: 1, ride: 1, swim: 1 });
-    assert.equal(batch.revision, initial.revision + 1, 'Apply generated multiple writes');
-    assert.match(await text(`${rank('swim')}.closest('tr')`), /\+4/);
+    await activate(rank('swim'));
+    await saved();
+    assert.deepEqual((await record(first)).record.choices.skillRanks, { climb: 1, ride: 1, swim: 1 });
+    assert.equal(await evaluate(`${rank('swim')}.getAttribute('aria-checked')`), 'true');
+    assert.match(await text(`${rank('swim')}.closest('.choice-tile-wrap')`), /\+4/);
     await activate(rank('perception'));
     await activate(rank('acrobatics'));
     await budget(0);
-    assert(await evaluate(`${rank('stealth')}.disabled`), 'A new buy is enabled after spending the last rank');
-    await activate(button('Save'));
     await saved();
+    assert.equal(await evaluate(`${rank('stealth')}.getAttribute('aria-disabled')`), 'true', 'A new buy is enabled after spending the last rank');
     const trained = { climb: 1, ride: 1, swim: 1, perception: 1, acrobatics: 1 };
     assert.deepEqual((await record(first)).record.choices.skillRanks, trained);
     await reload();
@@ -545,21 +547,26 @@ await withFirefox(async browser => {
     assert(await evaluate(`${rank('climb')}.getBoundingClientRect().height >= 44`), 'Rank button is too small for touch');
     await activate(rank('climb'), SPACE);
     await budget(1);
+    await saved();
+    const { climb: refunded, ...withoutClimb } = trained;
+    assert.deepEqual((await record(first)).record.choices.skillRanks, withoutClimb);
     await activate(link('Return to character'));
     await activate(charLink('/', null));
     await activate(charLink('/dashboard/', second));
     await at('/dashboard/', second);
     await openSection('Skills', '/edit/skills/', second);
-    assert(!await evaluate(`document.querySelector('.allocation-table [data-pending="true"]')`), 'Another character received a pending rank');
+    assert(!await evaluate(`document.querySelector('.skill-tile[aria-checked="true"]')`), 'Another character received a rank');
     await activate(link('Return to character'));
     await activate(charLink('/', null));
     await activate(charLink('/dashboard/', first));
     await at('/dashboard/', first);
     await openSection('Skills', '/edit/skills/', first);
     await budget(1);
-    assert.deepEqual((await record(first)).record.choices.skillRanks, trained);
-    await activate(id('cancel-ranks'), SPACE);
+    assert.deepEqual((await record(first)).record.choices.skillRanks, withoutClimb);
+    await activate(rank('climb'), SPACE);
+    await saved();
     await budget(0);
+    assert.deepEqual((await record(first)).record.choices.skillRanks, trained);
     await activate(link('Return to character'));
     await at('/dashboard/', first);
     const jump = query('a[href="#character-actions"]');
