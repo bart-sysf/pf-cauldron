@@ -106,8 +106,19 @@ const locationHint = (entry: { location: string; container?: string }) => {
   return entry.container ? 'In a container' : 'Carried';
 };
 function sellStack(key: string, quantity: number) {
-  if (inventory.value) state.commitWithUndo(sell(inventory.value, props.catalog, key, quantity, ids()));
+  if (!inventory.value) return;
+  const entry = inventory.value.entries.find((candidate) => candidate.key === key);
+  const outcome = sell(inventory.value, props.catalog, key, quantity, ids());
+  const equipped = entry?.location === 'equipped';
+  state.commitWithUndo(outcome, equipped && entry && outcome.ok
+    ? `Unequipped and sold ${state.displayName(entry)} for ${formatCoins(state.salePrice({ ...entry, quantity }))}` : undefined);
 }
+/** Your gear grouped by type, in the shop's category order, each group sorted by name. */
+const gearGroups = computed(() => categories.flatMap(({ id, label }) => {
+  const entries = rows.value.filter(({ item }) => categoryOf(item) === id)
+    .sort((a, b) => state.displayName(a.entry).localeCompare(state.displayName(b.entry)));
+  return entries.length ? [{ id, label, entries }] : [];
+}));
 const lootInfoOpen = ref(false);
 const lootInfo = ref<HTMLElement>();
 function closeLootInfo(event: Event) {
@@ -246,13 +257,18 @@ function setCustom(event: Event) {
       <section class="form-section equipment-block" aria-labelledby="gear-heading">
         <h2 id="gear-heading">Your gear</h2>
         <p v-if="!rows.length" class="section-note">Nothing owned yet.</p>
-        <ul v-else class="equipment-list">
-          <li v-for="{ entry } in rows" :key="entry.key" class="gear-row">
-            <span class="equipment-name"><strong>{{ state.displayName(entry) }}</strong>
-              <span class="section-note">× {{ entry.quantity }} · {{ locationHint(entry) }} · Sells for {{ formatCoins(state.salePrice(entry)) }}</span></span>
-            <button type="button" class="button button-secondary" :aria-label="`Sell ${state.displayName(entry)}`" @click="sellStack(entry.key, entry.quantity)">Sell</button>
-          </li>
-        </ul>
+        <template v-else>
+          <section v-for="group in gearGroups" :key="group.id" :aria-labelledby="`gear-group-${group.id}`">
+            <h3 :id="`gear-group-${group.id}`" class="gear-group">{{ group.label }}</h3>
+            <ul class="equipment-list">
+              <li v-for="{ entry } in group.entries" :key="entry.key" class="gear-row">
+                <span class="equipment-name"><strong>{{ state.displayName(entry) }}</strong>
+                  <span class="section-note">× {{ entry.quantity }} · {{ locationHint(entry) }} · Sells for {{ formatCoins(state.salePrice(entry)) }}</span></span>
+                <button type="button" class="button button-secondary" :aria-label="`Sell ${state.displayName(entry)}`" @click="sellStack(entry.key, entry.quantity)">Sell</button>
+              </li>
+            </ul>
+          </section>
+        </template>
       </section>
     </aside>
   </div>
