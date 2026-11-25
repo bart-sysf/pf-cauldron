@@ -2,7 +2,9 @@ import { type AbilityId, type Catalog, type CharacterClass } from '../catalog/ty
 import type { AdvancementEntry, CharacterChoices } from './character';
 import type { CharacterIssue, EvaluatedChoiceGroup } from './choices';
 import { extraAllowance, ownedEffects, sameAllowance, type OwnedEffect } from './effects';
-import { activeFeatures, evaluateSheet, type SourcedEffect } from './features';
+import { activeFeatures, evaluateSheet, type SheetInput, type SourcedEffect } from './features';
+import { emptySession } from './character';
+import { hasSessionEffects, sessionEffects } from './session';
 import { evaluateGrants, featPool, levelGrants, type LevelGrant } from './level-grants';
 import { classEligibility, firstPrerequisite, ruleId, type RuleContext } from './prerequisites';
 import { classCasting, spellChoices, spellReplacement } from './spell-progression';
@@ -532,10 +534,11 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   })] : [];
   const iterativeAttacks = startingEntry ? [basis.bab] : [];
   for (let attack = basis.bab - 5; attack > 0; attack -= 5) iterativeAttacks.push(attack);
-  const sheet = evaluateSheet({
+  const session = choices.session ?? emptySession();
+  const sheetInput: SheetInput = {
     catalog, race: catalog.races.find(({ id }) => id === choices.raceId), classLevels: state.classes, totalLevel,
     selected: state.selected, feats: context.feats ?? new Set(), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
-    scores: state.scores, activeStates: choices.activeStates ?? [], sourcedEffects: state.effects, base: basis,
+    scores: state.scores, activeStates: choices.activeStates ?? [], sourcedEffects: [...state.effects, ...sessionEffects(catalog, session)], base: basis,
     hasClass: Boolean(startingEntry), hitDice,
     favoredHp: choices.advancement.filter(({ classId, favoredBenefit }) => favoredBenefit === 'hp' && favored.includes(classId)).length,
     ranks: state.ranks, classSkills,
@@ -544,7 +547,10 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
       return entry ? baseProgression(entry, state.classes.get(classId) ?? 0).bab : 0;
     },
     equipment: { inventory: choices.inventory, proficiencies: context.proficiencies ?? new Set(), iterativeAttacks },
-  });
+  };
+  const sheet = evaluateSheet(sheetInput);
+  // Only a session with effects needs a second pass to show what the effects change.
+  const baseline = hasSessionEffects(session) ? evaluateSheet({ ...sheetInput, sourcedEffects: state.effects }) : sheet;
   const { stats, skills } = sheet;
   const selectedFeatures = [...state.selected].flatMap((id) => {
     const option = catalog.choiceOptions.find((option) => id === option.id || id.startsWith(option.id + ':'));
@@ -565,7 +571,9 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   return {
     totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures,
     conditionals: sheet.conditionals, defenses: sheet.defenses, features: sheet.features, states: sheet.states,
-    currentAbilities: sheet.scores, automaticLanguages, equipment: sheet.equipment, owned: context.owned ?? [],
+    currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, saveParts: sheet.saveParts,
+    baseline: { stats: baseline.stats, scores: baseline.scores, skills: baseline.skills, saveParts: baseline.saveParts },
+    automaticLanguages, equipment: sheet.equipment, owned: context.owned ?? [],
     proficiencies: context.proficiencies ?? new Set<string>(),
     ownedFeatureIds: context.features ?? new Set<string>(), ownedFeatIds: context.feats ?? new Set<string>(),
     skillBudget: classSkillBudget, spentRanks: Object.values(state.ranks).reduce((sum, rank) => sum + rank, 0),
