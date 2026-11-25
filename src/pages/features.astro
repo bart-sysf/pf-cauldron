@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/bitter';
+import '../styles/builder.css';
+import AppIcons from '../components/AppIcons.astro';
+import Wordmark from '../components/Wordmark.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const groups = [
+  {
+    heading: 'Build your character',
+    items: [
+      'Follow the guided steps from name and race to class, skills and feats, or jump straight to any section.',
+      'Generate ability scores your way: point buy, rolled, or typed in by hand.',
+      'Pick class features, domains, favored benefits and feats, with clear reasons when an option is unavailable.',
+      'Spend skill ranks and watch the totals update as you go.',
+    ],
+  },
+  {
+    heading: 'Keep the sheet in view',
+    items: [
+      'See your statistics, features, skills, languages and feats on one dashboard.',
+      'Follow the open actions list straight to whatever still needs a choice.',
+      'Fill in appearance, bio, deity and alignment whenever you like.',
+    ],
+  },
+  {
+    heading: 'Grow your hero',
+    items: [
+      'Level up with a live preview of what changes, up to level 20.',
+      'Choose new feats, skills and features at each level without losing track of earlier ones.',
+    ],
+  },
+  {
+    heading: 'Gear up',
+    items: [
+      'Take the average starting gold, roll for it, or enter your own.',
+      'Shop weapons, armor, tools, clothing and magic items with fuzzy search.',
+      'Customize weapons and armor with masterwork, materials, enhancements and special abilities.',
+      'Switch on Loot mode to add what your GM hands out, or allow debt and set your own sell rate.',
+      'Wield, equip or wear gear, pack it into containers and store what you leave behind.',
+      'Keep an eye on your load and on items you are not proficient with.',
+      'Undo any purchase or sale with one click, or review everything in the transaction log.',
+    ],
+  },
+  {
+    heading: 'Yours to keep',
+    items: [
+      'Create as many characters as you like and reopen them from the home page.',
+      'Everything saves automatically in your browser. Nothing is sent to a server.',
+      'Use it free of charge, on your phone or at the table.',
+    ],
+  },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App features · Cauldron</title>
+    <AppIcons />
+  </head>
+  <body class="site-frame">
+    <header class="app-header">
+      <div class="app-shell app-header-inner"><Wordmark /></div>
+    </header>
+    <main class="app-shell sources-page">
+      <h1>App features</h1>
+      <p>Cauldron is a Pathfinder First Edition character workbench. Here is what you can do with it today.</p>
+      {groups.map((group) => (
+        <section>
+          <h2>{group.heading}</h2>
+          <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+        </section>
+      ))}
+      <p><a class="button button-primary" href="/">Start a character</a></p>
+    </main>
+    <SiteFooter />
+  </body>
+</html>

@@ -244,6 +244,7 @@ input[type="checkbox"]:disabled { cursor: default; }
 .roster-empty { margin-block-start: .5rem; color: var(--muted); }
 .sources-page { padding-block: 2rem; }
 .sources-page h1 { margin-block-end: 1rem; }
+.sources-page > section:first-of-type { margin-block-start: 1.25rem; }
 .community-use-notice { max-width: 70ch; margin-block: 1.5rem; }
 .community-use-notice p { margin-block-start: .5rem; }
 .sources-page pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .9375rem/1.7 var(--sans); max-width: 75ch; }
