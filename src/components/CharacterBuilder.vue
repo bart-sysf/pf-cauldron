@@ -18,6 +18,7 @@ import { icons } from '../icons';
 import { createCharacterStorage } from '../storage/character-storage';
 import { createDraftSession, type DraftSession } from '../storage/draft-session';
 import AbilityEditor from './AbilityEditor.vue';
+import FlashNotices from './FlashNotices.vue';
 import CharacterActions from './CharacterActions.vue';
 import CharacterHeader from './CharacterHeader.vue';
 import CharacterNav from './CharacterNav.vue';
@@ -417,6 +418,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
       </div>
     </div>
   </header>
+  <FlashNotices />
   <CharacterNav v-if="phase === 'character' && active" :view="view" :character-id="activeId"
     :editor-label="editorLabel" :back-href="dashboardHref" />
   <p v-if="phase === 'character' && active?.message" class="error sheet-error app-shell" role="alert">{{ active.message }}</p>

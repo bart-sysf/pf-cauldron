@@ -1,7 +1,7 @@
 import { config } from '@fortawesome/fontawesome-svg-core';
 import {
   faArrowLeft, faArrowRight, faCheck, faChevronDown, faCircleInfo, faEllipsis,
-  faDiceD6, faDiceD8, faDiceD10, faDiceD12, faDiceD20, faTriangleExclamation,
+  faArrowRightFromBracket, faXmark, faDiceD6, faDiceD8, faDiceD10, faDiceD12, faDiceD20, faTriangleExclamation,
 } from '@awesome.me/kit-0fc3552a74/icons/classic/light';
 import { faCauldronDiceD20 } from '@awesome.me/kit-0fc3552a74/icons/kit/custom';
 
@@ -11,7 +11,7 @@ config.autoAddCss = false;
 export const icons = {
   arrowLeft: faArrowLeft, arrowRight: faArrowRight, check: faCheck, chevronDown: faChevronDown,
   info: faCircleInfo, ellipsis: faEllipsis, diceD20: faDiceD20, cauldron: faCauldronDiceD20,
-  warning: faTriangleExclamation,
+  warning: faTriangleExclamation, xmark: faXmark, unequip: faArrowRightFromBracket,
 };
 const hitDice = { 6: faDiceD6, 8: faDiceD8, 10: faDiceD10, 12: faDiceD12 } as const;
 /** Hit die icon; core classes use d6–d12, anything else falls back to the d20. */
