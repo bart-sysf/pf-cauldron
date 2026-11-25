@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { coreCatalog as catalog } from '../src/catalog/core';
 import type { PreparedSpell } from '../src/engine/character';
 import { classCasting } from '../src/engine/spell-progression';
+import { createCharacter, evaluateCharacter } from '../src/engine/character';
+import { actionGroups, dashboardActions } from '../src/engine/dashboard-actions';
 import {
   clearAll, fillDomainSlots, fillEmpty, findSpell, isChanged, load, preparationIssues, preparationSlots, prepare, remove,
   rename, saveAs, spellAvailability, spontaneousSpell, toggleBackup, toggleDomain, update, type ClassSpells, type PrepContext,
@@ -236,5 +238,30 @@ describe('saved sets', () => {
     expect(loaded.dropped).toEqual(['Protection from Good', 'Prayer']);
     expect(loaded.state.basedOn).toBe('s');
     expect(loaded.state.prepared.map((entry) => entry.spellId)).toEqual(['bless', 'cure-light-wounds', 'cure-moderate-wounds', 'cure-serious-wounds']);
+  });
+});
+
+describe('saved preparations on the character', () => {
+  const base = () => ({
+    ...createCharacter(), generation: { method: 'manual' as const }, creationStep: null, raceId: 'human', classId: 'cleric',
+    favoredClassIds: ['cleric'], deityId: 'sarenrae', alignment: 'Neutral Good',
+    baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: 14, cha: 10 },
+    picks: { 'human-adjustment': ['racial-wis'], 'cleric-domain:cleric:1': ['cleric-domain-healing', 'cleric-domain-sun'], 'cleric-channel:cleric:1': ['cleric-channel-positive'] },
+  });
+  it('adds spell issues to the open actions under a Spells group', () => {
+    const choices = { ...base(), spells: { favorites: [], classes: { cleric: { saved: [], prepared: [
+      { slotLevel: 1, spellId: 'protection-from-good', slot: 'regular' as const },
+      { slotLevel: 1, spellId: 'bless', slot: 'regular' as const, metamagic: ['extend-spell'] },
+    ] } } } };
+    const result = evaluateCharacter(catalog, choices);
+    const spells = result.mechanicalIssues.filter(({ field }) => field.startsWith('spells:'));
+    expect(spells.map(({ message }) => message)).toEqual([
+      "Protection from Good can't be prepared: Evil spell: your alignment is good",
+      'Extended Bless needs Extend Spell',
+    ]);
+    expect(actionGroups(dashboardActions(result)).map(({ label }) => label)).toContain('Spells');
+  });
+  it('has no spell issues without saved preparations', () => {
+    expect(evaluateCharacter(catalog, base()).mechanicalIssues.filter(({ field }) => field.startsWith('spells:'))).toEqual([]);
   });
 });

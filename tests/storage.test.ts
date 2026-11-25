@@ -579,6 +579,17 @@ describe('versioned character roster', () => {
   });
 
   describe('spells', () => {
+    it('saves spells set on a draft session', async () => {
+      const store = setup().make();
+      await store.create('caster', draft());
+      const session = createDraftSession(store, 'caster', draft(), 1);
+      session.choices.spells = { favorites: ['bless'], classes: { cleric: { prepared: [{ slotLevel: 1, spellId: 'bless', slot: 'regular' }], saved: [] } } };
+      await session.flush();
+      await session.settled();
+      const loaded = await store.load('caster');
+      expect(loaded.status === 'restored' && loaded.record.choices.spells?.favorites).toEqual(['bless']);
+      session.stop();
+    });
     const spells = () => ({
       favorites: ['bless', 'shield-of-faith'],
       classes: { cleric: {

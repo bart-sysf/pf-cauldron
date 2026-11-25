@@ -104,6 +104,8 @@ function components(alignment: string | undefined): Set<string> {
   for (const word of ['lawful', 'chaotic', 'good', 'evil']) if (text.toLowerCase().includes(word)) found.add(word);
   return found;
 }
+/** A plain copy that also works on Vue's reactive proxies. */
+const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** The level a class casts the spell at in a slot of this kind. */
@@ -331,11 +333,11 @@ function checkName(state: ClassSpells, raw: string, except?: string): { ok: true
 export function saveAs(state: ClassSpells, name: string, id: string = crypto.randomUUID()): Change {
   const checked = checkName(state, name);
   if (!checked.ok) return checked;
-  return { ok: true, state: { ...state, saved: [...state.saved, { id, name: checked.name, prepared: structuredClone(state.prepared) }], basedOn: id } };
+  return { ok: true, state: { ...state, saved: [...state.saved, { id, name: checked.name, prepared: clone(state.prepared) }], basedOn: id } };
 }
 export function update(state: ClassSpells, id: string): Change {
   if (!state.saved.some((set) => set.id === id)) return { ok: false, message: 'That saved preparation no longer exists.' };
-  return { ok: true, state: { ...state, saved: state.saved.map((set) => set.id === id ? { ...set, prepared: structuredClone(state.prepared) } : set), basedOn: id } };
+  return { ok: true, state: { ...state, saved: state.saved.map((set) => set.id === id ? { ...set, prepared: clone(state.prepared) } : set), basedOn: id } };
 }
 export function load(state: ClassSpells, id: string, ctx: PrepContext): { ok: true; state: ClassSpells; dropped: string[] } | { ok: false; message: string } {
   const set = state.saved.find((candidate) => candidate.id === id);
@@ -348,7 +350,7 @@ export function load(state: ClassSpells, id: string, ctx: PrepContext): { ok: tr
     const fits = spell && spellAvailability(spell, ctx, { level: entry.slotLevel, slot: entry.slot }).ok
       && (entry.metamagic ?? []).every((feat) => ctx.feats.has(feat))
       && capacity(rows.find((row) => row.level === entry.slotLevel), entry.slot) - count(kept, entry.slot, entry.slotLevel) > 0;
-    if (fits) kept.push(structuredClone(entry));
+    if (fits) kept.push(clone(entry));
     else {
       const name = spell?.name ?? entry.spellId;
       if (!dropped.includes(name)) dropped.push(name);

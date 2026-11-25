@@ -4,6 +4,7 @@ description: A working character sheet for the level 1 builder
 colors:
   ink: "#1c2925"
   muted: "#50665c"
+  favorite: "#8a6a12"
   ground: "#edf3ed"
   paper: "#fdfefa"
   spruce: "#153a30"
@@ -140,9 +141,9 @@ Bitter identifies the app and sheet headings. Page titles drop to the compact di
 
 The sheet groups identity, unequipped statistics, ability breakdowns, race and class features, skills, languages and feats in the main column. Heading links open the editors, including empty sections. Longer skill totals disclose on demand. The dashboard's adjacent action column keeps completion, save feedback, navigation and unresolved choices together. At 61rem and below this column follows the content. A jump link reaches it and a return link restores focus to the working control when available.
 
-Every character view sits under one green header and one white navigation bar. The header holds the Cauldron brand link, a divider, the character name with an identity line (race, class levels, alignment, deity), the save status and a ⋯ menu with Delete. Saving is automatic: Retry or Reload appears only when saving fails or conflicts. The bar shows the Dashboard, Shop and Inventory tabs with a 3px green underline on the current one, or in section editors a back link and the location (with the step number while creating). The wizard puts Previous and Next at the end of the form. Level up keeps its own sticky bar with the level change, a Ready or choices-needed status and Apply level, repeated at the end of the form. Its right-hand column holds the live level preview and the inspector. The primary action reads Continue creation while creation is unfinished and actions are open, then Fix N open actions, then Level up. Navigation focuses the heading or the correction control.
+Every character view sits under one green header and one white navigation bar. The header holds the Cauldron brand link, a divider, the character name with an identity line (race, class levels, alignment, deity), the save status and a ⋯ menu with Delete. Saving is automatic: Retry or Reload appears only when saving fails or conflicts. The bar shows the Dashboard, Spells (only when the character can cast), Shop and Inventory tabs with a 3px green underline on the current one, or in section editors a back link and the location (with the step number while creating). The wizard puts Previous and Next at the end of the form. Level up keeps its own sticky bar with the level change, a Ready status or a Still needed list of links to the controls that block it, and Apply level, repeated at the end of the form. Earlier open actions never block a level; one neutral note counts them and a Show button reveals the list. Its right-hand column holds the live level preview and the inspector. The primary action reads Continue creation while creation is unfinished and actions are open, then Fix N open actions, then Level up. Navigation focuses the heading or the correction control.
 
-The shop and inventory use a main column and a 21rem side column that stack under 52rem.
+The shop, inventory and spells use a main column and a 21rem side column that stack under 52rem.
 
 ## Elevation & Depth
 
@@ -175,3 +176,19 @@ Feats and other repeatable choices offer separate available and selected lists w
 The active list starts with twenty results and has a next-results action. Show all includes entries blocked by a prerequisite or the remaining slots. Celadon marks the active category, inspected option and effective selections. Rust marks retained conflicts. The inspector separates granting owner from source book. Dashboard correction links focus a selected choice’s Clear button or the relevant input. Filtering and inspection never save the character.
 
 Skills show committed ranks, pending purchases or refunds, and the preview budget together. The shared action column holds Apply ranks and Cancel. Pending rows use the celadon selection surface.
+
+## Spells
+
+The Spells tab has a main column and the shared 21rem side column. Prepared casters (cleric, druid, wizard, paladin, ranger) get a board: one section per spell level with a header (the level, a count pill such as `4 of 4 · domain ✓`, the save DC at the right) and a list of slot rows. A row is 2.75rem tall at least. Domain rows start with DOM and, for clerics, a two-way toggle of the two domains; school rows start with SCH; empty rows are dashed and say what to choose. A prepared row shows the spell name, metamagic tags in the mark colour and a note when the slot is higher than the spell. Clerics and druids can mark a regular row as a Backup: a pressed toggle in the celadon selection colour with a check. The Backup toggle and the remove button show when the row is hovered or focused, when the Backup is on, and always on touch screens. Slots are one roving-tabindex list: arrows move, Enter or Space selects, Delete removes and `b` toggles a Backup.
+
+The picker sits in the side column and names the active slot. It lists Favorites, the level, and (when the character owns a metamagic feat) With metamagic. The star is the only place `--favorite` is used (5.6:1 on paper). The Show unavailable rule from Choice lists applies to spell lists: unavailable spells stay hidden behind the switch and, when shown, stay in place in muted ink with the first reason below a ⊘ at full muted contrast, never at reduced opacity. The inspector under the list holds the rules text, the metamagic checkboxes, the slot the spell would use and one action. Under 52rem the picker and inspector open as a bottom sheet (modal, focus trapped, Escape closes it and focus returns to the slot); Prepare stays at the bottom of the sheet with the Saved preparations and Fill empty slots buttons.
+
+Wizards add a Spellbook view with a page meter and an Add to spellbook dialog that shows the writing cost and Spellcraft DC. Bard and sorcerer get a read-only Known spells view.
+
+## Rank stepper
+
+Skills use two round 2.75rem icon buttons (minus and plus) around the added value in tabular numerals. The minus is disabled at zero; the plus is disabled at the skill's cap or when no ranks remain. Level up shows every skill as a tile with `5 → 6 ranks · total +12`; the creation Skills step uses the same stepper with a cap of 1.
+
+## Equipping
+
+A carried row has one split button. The main part does the obvious thing (`Wield: Main hand`, `Wear on Neck`, `Equip`) and reads `Swap on Shoulders` when the item excludes another one (magic items in one slot, hands, armor, shields; rings only when both are taken). The arrow opens a dialog with a body figure and a list of every location: what is there now, locations the item can't use muted and skipped by the arrow keys, the suggested one selected. Ordinary worn gear keeps sharing a slot and never swaps. The figure is hidden under 40rem.
