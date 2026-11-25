@@ -170,7 +170,8 @@ export interface Feat extends Entity {
   prerequisites: Prerequisite[];
   effects: FeatEffect[];
   parameter?: { kind: 'skill' | 'weapon' | 'school'; baseId: string; target: string };
-
+  /** Metamagic feats: slot levels added, or 'heighten' for a chosen level. */
+  metamagic?: number | 'heighten';
 }
 
 export type FeatureSource =

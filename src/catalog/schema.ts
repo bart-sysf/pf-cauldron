@@ -230,6 +230,8 @@ const feat = z.strictObject({
   prerequisites: z.array(prerequisite),
   effects: z.array(characterEffect),
   parameter: z.strictObject({ kind: z.enum(['skill', 'weapon', 'school']), baseId: id, target: id }).optional(),
+  /** Metamagic feats: spell levels added to the slot, or 'heighten' for a chosen level. */
+  metamagic: z.union([z.number().int().min(1).max(4), z.literal('heighten')]).optional(),
 });
 const featureValue = z.strictObject({
   label: z.string().trim().min(1),
