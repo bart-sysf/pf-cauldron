@@ -83,6 +83,8 @@ const slotReason = computed(() => isFeats.value ? undefined : slot.value?.reason
 const compactLanguages = (entry?: EvaluatedChoiceGroup) => entry?.id === standardGroups.languages && entry.allowed === 0;
 const tileGroup = (entry?: EvaluatedChoiceGroup) => !!entry && entry.id !== featWorkspaceId && !compactLanguages(entry) && usesTiles(entry);
 const stacked = computed(() => tileGroup(group.value));
+const hasDetails = computed(() => !stacked.value
+  || (group.value?.slots.some((entry) => entry.options.some(({ id }) => showsTileDetails(entry, id))) ?? false));
 const singleSlot = computed(() => (group.value?.slots.length ?? 0) === 1);
 const knownLanguages = computed(() => group.value?.id === standardGroups.languages && group.value.granted.length
   ? group.value.granted.map(({ name }) => name).join(', ') : '');
@@ -262,7 +264,7 @@ defineExpose({ focusField });
         <p v-if="group.allowed !== 0" class="budget-line"><strong>{{ group.used }} / {{ group.allowed }}</strong> choices used</p>
       </header>
       <p v-if="group.reason" id="choice-group-reason" class="section-note">{{ group.reason }}</p>
-      <p v-if="knownLanguages" class="known-languages"><strong>Known languages</strong> {{ knownLanguages }}</p>
+      <p v-if="knownLanguages" class="known-languages"><strong>Known languages:</strong> {{ knownLanguages }}</p>
       <div v-else-if="group.granted.length" class="choice-granted">
         <h4>Granted automatically</h4>
         <div v-for="grant in group.granted" :key="grant.id" class="granted-row">
@@ -409,7 +411,7 @@ defineExpose({ focusField });
           </section>
         </div>
       </div>
-      <Teleport v-if="inspectorTarget" :to="inspectorTarget">
+      <Teleport v-if="inspectorTarget && !compactLanguages(group) && (hasDetails || inspected)" :to="inspectorTarget">
         <section v-if="inspected" id="choice-inspection" class="choice-inspection" aria-labelledby="inspected-choice-heading">
           <h3 id="inspected-choice-heading" ref="inspectionHeading" tabindex="-1">{{ inspected.name }}</h3>
           <p class="section-note"><span v-if="(inspectedSlot ?? inspectedFeatTarget)?.owner">Granted by {{ (inspectedSlot ?? inspectedFeatTarget)?.owner }} · </span>Source: {{ inspected.source }}</p>
