@@ -22,6 +22,7 @@ function snapshot(draft: CharacterChoices): CharacterChoices {
     ...(draft.activeStates ? { activeStates: [...draft.activeStates] } : {}),
     ...(draft.inventory ? { inventory: JSON.parse(JSON.stringify(draft.inventory)) as typeof draft.inventory } : {}),
     ...(draft.session ? { session: JSON.parse(JSON.stringify(draft.session)) as typeof draft.session } : {}),
+    ...(draft.house ? { house: { ...draft.house } } : {}),
     ...(draft.favoriteSkills ? { favoriteSkills: [...draft.favoriteSkills] } : {}),
     ...(draft.spells ? { spells: JSON.parse(JSON.stringify(draft.spells)) as typeof draft.spells } : {}),
     advancement: draft.advancement.map((entry) => ({
