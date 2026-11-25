@@ -10,7 +10,8 @@ import type { DraftSession } from '../storage/draft-session';
 import ChoiceEditor from './ChoiceEditor.vue';
 import { fuzzyMatch, highlightParts } from '../engine/fuzzy';
 import { dashboardActions } from '../engine/dashboard-actions';
-import { groupSkills } from '../engine/skill-allocation';
+import { groupSkills, toggleFavoriteSkill } from '../engine/skill-allocation';
+import HeartIcon from './HeartIcon.vue';
 import RankStepper from './RankStepper.vue';
 import { hitDieIcon, icons } from '../icons';
 
@@ -41,6 +42,12 @@ const classOptions = computed(() => classes.value.map((entry) => {
   const level = props.result.classBreakdown.find(({ id }) => id === entry.id)?.level ?? 0;
   return { ...entry, title: level ? `${entry.name} ${level} → ${level + 1}` : `${entry.name} 1` };
 }));
+const favorites = computed(() => new Set(props.choices.favoriteSkills ?? []));
+function toggleHeart(id: string) {
+  if (props.session.status === 'conflict') return;
+  props.session.choices.favoriteSkills = toggleFavoriteSkill(props.choices, id);
+  void props.session.flush();
+}
 const characterName = computed(() => props.choices.name.trim() || 'Unnamed character');
 const visibleSkills = computed(() => {
   return props.result.skills.flatMap((skill) => {
@@ -256,6 +263,10 @@ async function apply() {
             <h3 v-if="index" :id="`advance-skills-${list.id}`">{{ list.heading }}</h3>
             <div class="rank-tiles">
               <div v-for="skill in list.skills" :id="`skill:${skill.id}`" :key="skill.id" class="rank-tile" tabindex="-1" :data-added="addedOf(skill.id) > 0">
+                <button type="button" class="heart-button heart-inline" :class="{ on: favorites.has(skill.id) }" :aria-pressed="favorites.has(skill.id)"
+                  :aria-label="favorites.has(skill.id) ? `Remove ${skill.name} from favorites` : `Add ${skill.name} to favorites`" @click="toggleHeart(skill.id)">
+                  <HeartIcon :filled="favorites.has(skill.id)" />
+                </button>
                 <span class="rank-tile-text">
                   <span>{{ skill.label }}</span>
                   <span class="rank-tile-sub">{{ rankLine(skill) }}</span>

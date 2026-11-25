@@ -4,15 +4,29 @@ import { abilities, abilityNames, type CharacterChoices, type CharacterStep, typ
 import { choiceGroupsForSection, sectionHref, sectionLabels } from '../engine/character-sections';
 import CharacterFeatures from './CharacterFeatures.vue';
 import CharacterStats from './CharacterStats.vue';
+import HeartIcon from './HeartIcon.vue';
+import { characterHref } from '../engine/character-sections';
+import { emptySession } from '../engine/character';
+import type { Catalog } from '../catalog/types';
+import { activeEffectNames } from '../engine/session';
 
 const props = defineProps<{
+  catalog: Catalog;
   result: ReturnType<typeof evaluateCharacter>;
   choices: CharacterChoices;
   characterId: string;
   editHref: (field: string) => string;
   only?: CharacterStep;
 }>();
-defineEmits<{ toggleState: [id: string] }>();
+defineEmits<{ toggleState: [id: string]; toggleFavorite: [id: string] }>();
+const favorites = computed(() => props.choices.favoriteSkills ?? []);
+/** Favorites first, in the order they were favorited; the rest keep their order. */
+const skillRows = computed(() => {
+  const hearted = favorites.value.flatMap((id) => props.result.skills.find((skill) => skill.id === id) ?? []);
+  return [...hearted, ...props.result.skills.filter(({ id }) => !favorites.value.includes(id))];
+});
+const activeEffects = computed(() => activeEffectNames(props.catalog, props.choices.session ?? emptySession()));
+const tableHref = computed(() => characterHref({ mode: 'table' }, props.characterId));
 
 const identity = computed(() => [
   ['Gender', props.choices.gender.trim()],
@@ -87,6 +101,7 @@ function choiceEntries(group: Group) {
         <CharacterStats :stats="result.stats" :iterative-attacks="result.progression.iterativeAttacks"
           :conditionals="result.conditionals" :defenses="result.defenses" :states="result.states"
           :spell-failure="result.stats.spellFailure" :equipment="result.equipment" @toggle-state="$emit('toggleState', $event)" />
+        <p v-if="activeEffects.length" class="active-effects">Active: {{ activeEffects.join(', ') }} · <a :href="tableHref">At the table</a></p>
       </section>
       <CharacterFeatures v-if="!only" :features="result.features" />
       <section v-if="!only" class="review-section" aria-labelledby="information-review-heading">
@@ -181,8 +196,12 @@ function choiceEntries(group: Group) {
             <table class="builder-table skills-table">
               <thead><tr><th scope="col">Skill</th><th scope="col"><abbr title="Class skill">Class</abbr></th><th scope="col">Rank</th><th scope="col">Total</th></tr></thead>
               <tbody>
-                <tr v-for="skill in result.skills" :key="skill.id">
-                  <th scope="row">{{ skill.name }} <span class="skill-ability">{{ skill.ability.toUpperCase() }}</span></th>
+                <tr v-for="skill in skillRows" :key="skill.id">
+                  <th scope="row">
+                    <button type="button" class="heart-button heart-inline" :class="{ on: favorites.includes(skill.id) }" :aria-pressed="favorites.includes(skill.id)"
+                      :aria-label="favorites.includes(skill.id) ? `Remove ${skill.name} from favorites` : `Add ${skill.name} to favorites`"
+                      @click="$emit('toggleFavorite', skill.id)"><HeartIcon :filled="favorites.includes(skill.id)" /></button>
+                    {{ skill.name }} <span class="skill-ability">{{ skill.ability.toUpperCase() }}</span></th>
                   <td>{{ result.characterClass ? skill.classSkill ? 'Yes' : 'No' : '—' }}</td>
                   <td>{{ skill.rank }}</td>
                   <td :class="{ emphasis: !skill.unavailable && !skill.blocked }">{{ skill.blocked ?? (skill.unavailable ? 'Untrained' : signed(skill.total)) }}

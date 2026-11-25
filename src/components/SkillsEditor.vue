@@ -4,6 +4,7 @@ import type { Catalog } from '../catalog/types';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { sectionHref } from '../engine/character-sections';
 import { groupSkills } from '../engine/skill-allocation';
+import HeartIcon from './HeartIcon.vue';
 import RankStepper from './RankStepper.vue';
 
 const props = defineProps<{
@@ -12,7 +13,8 @@ const props = defineProps<{
   result: ReturnType<typeof evaluateCharacter>;
   characterId: string;
 }>();
-const emit = defineEmits<{ toggle: [id: string] }>();
+const emit = defineEmits<{ toggle: [id: string]; favorite: [id: string] }>();
+const favorites = computed(() => new Set(props.choices.favoriteSkills ?? []));
 const budget = computed(() => props.result.skillBudget);
 const remaining = computed(() => budget.value === null ? null : budget.value - props.result.spentRanks);
 const grouped = computed(() => groupSkills(props.result.skills));
@@ -52,6 +54,10 @@ function remove(rank: number, id: string) {
         <div class="rank-tiles">
           <div v-for="skill in list.skills" :id="`skill:${skill.id}`" :key="skill.id" class="rank-tile" tabindex="-1"
             :data-added="skill.rank > 0" :aria-describedby="issue(skill.id) ? `skill-issue-${skill.id}` : undefined">
+            <button type="button" class="heart-button heart-inline" :class="{ on: favorites.has(skill.id) }" :aria-pressed="favorites.has(skill.id)"
+              :aria-label="favorites.has(skill.id) ? `Remove ${skill.name} from favorites` : `Add ${skill.name} to favorites`" @click="emit('favorite', skill.id)">
+              <HeartIcon :filled="favorites.has(skill.id)" />
+            </button>
             <span class="rank-tile-text">
               <span>{{ skill.label }}</span>
               <span class="rank-tile-sub">{{ subline(skill) }}</span>
