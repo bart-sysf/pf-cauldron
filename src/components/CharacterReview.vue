@@ -20,10 +20,10 @@ const props = defineProps<{
 }>();
 defineEmits<{ toggleState: [id: string]; toggleFavorite: [id: string] }>();
 const favorites = computed(() => props.choices.favoriteSkills ?? []);
-/** Favorites first, in the order they were favorited; the rest keep their order. */
+/** Favorites first, each group in the table's original order. */
 const skillRows = computed(() => {
-  const hearted = favorites.value.flatMap((id) => props.result.skills.find((skill) => skill.id === id) ?? []);
-  return [...hearted, ...props.result.skills.filter(({ id }) => !favorites.value.includes(id))];
+  const hearted = new Set(favorites.value);
+  return [...props.result.skills.filter(({ id }) => hearted.has(id)), ...props.result.skills.filter(({ id }) => !hearted.has(id))];
 });
 const activeEffects = computed(() => activeEffectNames(props.catalog, props.choices.session ?? emptySession()));
 const tableHref = computed(() => characterHref({ mode: 'table' }, props.characterId));

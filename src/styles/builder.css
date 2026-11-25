@@ -902,7 +902,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .hp-label { font: 650 .75rem/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .hp-value { font: 700 1.75rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
 .hp-extra { font-size: .875rem; font-variant-numeric: tabular-nums; }
-.hp-extra.nonlethal { color: var(--nl); }
+.hp-extra.nonlethal { color: var(--favorite); }
 .hp-extra.temp { color: var(--buff); }
 .state-tag { padding: .1rem .55rem; border-radius: 999px; font: 650 .75rem/1.4 var(--sans); background: var(--error-ground); color: var(--error-deep); border: 1px solid var(--error-line); }
 .state-tag.warn { background: var(--selected); color: var(--ink); border-color: var(--field-line); }
