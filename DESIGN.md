@@ -14,6 +14,9 @@ colors:
   field-line: "#849b8e"
   error: "#8b3528"
   error-ground: "#fbefe8"
+  error-deep: "#67291f"
+  error-line: "#d8b6a8"
+  selection: "#c4e9d3"
   on-spruce: "#d2e6d9"
   on-spruce-muted: "#7b9c8c"
   on-spruce-ok: "#7bd3a5"
@@ -29,6 +32,36 @@ typography:
   body:
     fontFamily: "system-ui, sans-serif"
     fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  display-compact:
+    fontFamily: "Bitter Variable, Georgia, serif"
+    fontSize: "2rem"
+    fontWeight: 700
+    lineHeight: 1.1
+  subheading:
+    fontFamily: "Bitter Variable, Georgia, serif"
+    fontSize: "1.0625rem"
+    fontWeight: 700
+    lineHeight: 1.3
+  minor-heading:
+    fontFamily: "Bitter Variable, Georgia, serif"
+    fontSize: "0.9375rem"
+    fontWeight: 700
+    lineHeight: 1.3
+  wordmark:
+    fontFamily: "Bitter Variable, Georgia, serif"
+    fontSize: "1.55rem"
+    fontWeight: 700
+    lineHeight: 1.2
+  wordmark-compact:
+    fontFamily: "Bitter Variable, Georgia, serif"
+    fontSize: "1.1rem"
+    fontWeight: 700
+    lineHeight: 1.2
+  lead:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.55
   small:
@@ -57,8 +90,10 @@ typography:
     fontWeight: 400
     lineHeight: 1.4
 rounded:
+  small: "0.2rem"
   control: "0.375rem"
   button: "0.4rem"
+  card: "0.5rem"
   sheet: "0.875rem"
   pill: "999px"
 spacing:
@@ -95,11 +130,11 @@ The dashboard is the working character sheet and the landing view for saved char
 
 ## Colors
 
-Spruce covers the header and character name on the sheet. Celadon separates the page ground from the paper surfaces. Green marks the primary action, focus, selected controls and completion. Rust marks validation and save conflicts.
+Spruce covers the header and character name on the sheet. Celadon separates the page ground from the paper surfaces. Green marks the primary action, focus, selected controls and completion. Rust marks validation and save conflicts, with a deeper rust for hover and a pale rust border around destructive confirmations. Text selection uses a stronger celadon than selected controls.
 
 ## Typography
 
-Bitter identifies the app and sheet headings. The system sans-serif carries controls, tables and supporting text. Tabular numerals align changing scores and statistics.
+Bitter identifies the app and sheet headings. Page titles drop to the compact display size on phones, and the wordmark shrinks in the character header there. The system sans-serif carries controls, tables and supporting text. Tabular numerals align changing scores and statistics.
 
 ## Layout
 
@@ -115,7 +150,7 @@ Borders separate the form, sheet and inputs from their backgrounds. Horizontal r
 
 ## Shapes
 
-Use the smaller radii for native controls and buttons. Reserve the sheet radius for the main form and summary surfaces.
+Use the small radius for checkbox marks and highlighted matches, and the control and button radii for native controls, options, tags and buttons. Cards, notices and confirmations use the card radius. Reserve the sheet radius for the main form and summary surfaces.
 
 ## Components
 
