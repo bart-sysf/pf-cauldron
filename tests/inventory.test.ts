@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
 import {
   acquire, adjustGold, discard, equip, putIn, sameStack, sell, setAllowDebt, setLocation, setSellPercent, startInventory, takeOut,
-  undoLast, unequip, unitPrice, unitWeight, wear,
+  undoLast, unequip, unitPrice, unitWeight, wear, scribe, scribeCost, spellbookIds, spellbookPages, pageProblem,
   startingGold, rollStartingGold, wealthByLevel,
 } from '../src/engine/inventory';
-import type { Inventory } from '../src/engine/character';
+import type { CharacterChoices, Inventory } from '../src/engine/character';
 
 let counter = 0;
 const ids = () => ({ key: `k${++counter}`, id: `t${counter}`, at: `2026-01-01T00:00:${String(counter).padStart(2, '0')}Z` });
@@ -370,5 +370,42 @@ describe('wearing mundane gear', () => {
     const back = ok(undoLast(sold, coreCatalog)).inventory;
     expect(back.entries[0]).toMatchObject({ location: 'carried' });
     expect(back.entries[0].worn).toBeUndefined();
+  });
+});
+
+describe('scribing', () => {
+  const start = () => ok(startInventory(30000, 'Starting gold: 300 gp', ids())).inventory;
+  it('charges 10 gp × level², 5 gp for a cantrip, and nothing when free', () => {
+    expect([0, 1, 2, 3, 9].map(scribeCost)).toEqual([500, 1000, 4000, 9000, 81000]);
+    const written = ok(scribe(start(), coreCatalog, 'lightning-bolt', 'scroll', {}, ids())).inventory;
+    expect(written.coins).toBe(21000);
+    expect(written.entries).toEqual([]);
+    expect(written.log.at(-1)).toMatchObject({ kind: 'scribe', cp: -9000, spellId: 'lightning-bolt', source: 'scroll', label: 'Scribed Lightning Bolt from a scroll' });
+    expect(ok(scribe(start(), coreCatalog, 'haste', 'spellbook', { free: true }, ids())).inventory.coins).toBe(30000);
+    expect(ok(scribe(start(), coreCatalog, 'haste', 'other', {}, ids())).inventory.log.at(-1)?.label).toBe('Scribed Haste by research');
+  });
+  it('refuses without the gold unless debt is allowed, and for spells off the wizard list', () => {
+    const poor = ok(startInventory(1000, 'Starting gold: 10 gp', ids())).inventory;
+    expect(scribe(poor, coreCatalog, 'lightning-bolt', 'scroll', {}, ids())).toEqual({ ok: false, message: 'Costs 90 gp; you have 10 gp.' });
+    expect(scribe({ ...poor, allowDebt: true }, coreCatalog, 'lightning-bolt', 'scroll', {}, ids()).ok).toBe(true);
+    expect(scribe(poor, coreCatalog, 'cure-light-wounds', 'scroll', {}, ids()).ok).toBe(false);
+  });
+  it('undoes a scribe by returning the coins and removing the spell from the book', () => {
+    const written = ok(scribe(start(), coreCatalog, 'lightning-bolt', 'scroll', {}, ids())).inventory;
+    const choices = (inventory: Inventory) => ({ inventory }) as unknown as CharacterChoices;
+    const casting = { granted: [coreCatalog.spells.find(({ id }) => id === 'light')!], learned: [coreCatalog.spells.find(({ id }) => id === 'magic-missile')!] };
+    expect([...spellbookIds(choices(written), coreCatalog, casting)].sort()).toEqual(['light', 'lightning-bolt', 'magic-missile']);
+    const undone = ok(undoLast(written, coreCatalog)).inventory;
+    expect(undone.coins).toBe(30000);
+    expect(undone.log.at(-1)?.undone).toBe(true);
+    expect([...spellbookIds(choices(undone), coreCatalog, casting)].sort()).toEqual(['light', 'magic-missile']);
+  });
+  it('counts pages and refuses a spell that does not fit', () => {
+    expect(spellbookPages(coreCatalog, ['light', 'magic-missile', 'lightning-bolt'])).toBe(1 + 1 + 3);
+    const wizard = (level: number) => coreCatalog.spells.filter((spell) => spell.levels.wizard === level).map(({ id }) => id);
+    const book = [...wizard(4).slice(0, 24), ...wizard(0).slice(0, 2)];
+    expect(spellbookPages(coreCatalog, book)).toBe(98);
+    expect(pageProblem(coreCatalog, book, 'light')).toBeUndefined();
+    expect(pageProblem(coreCatalog, book, 'lightning-bolt')).toBe('Your spellbook has room for 2 more pages; Lightning Bolt needs 3.');
   });
 });

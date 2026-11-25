@@ -1,5 +1,5 @@
-import type { Catalog, Item, Slot, Weapon } from '../catalog/types';
-import type { Inventory, InventoryEntry, InventoryTransaction } from './character';
+import type { Catalog, Item, Slot, Spell, Weapon } from '../catalog/types';
+import type { CharacterChoices, Inventory, InventoryEntry, InventoryTransaction } from './character';
 import { formatCoins } from './coins';
 import {
   customKey, customName, customPrice, entryWeight, isCustomizable, normalizeCustom, unitPrice, unitWeight, validateCustomization,
@@ -325,6 +325,50 @@ export function setSellPercent(inventory: Inventory, percent: number): Outcome {
   return { ok: true, inventory: { ...inventory, sellPercent: percent } };
 }
 
+
+export type ScribeSource = NonNullable<InventoryTransaction['source']>;
+/** Cost in cp of writing a spell of this level into a spellbook: 5 gp for a cantrip, otherwise 10 gp × level². */
+export const scribeCost = (spellLevel: number) => spellLevel === 0 ? 500 : spellLevel * spellLevel * 1000;
+const scribeLabels: Record<ScribeSource, string> = { scroll: 'from a scroll', spellbook: 'from another spellbook', other: 'by research' };
+
+/** Writes a wizard spell into the spellbook. The book is derived from the log, so no entry changes. */
+export function scribe(inventory: Inventory, catalog: Catalog, spellId: string, source: ScribeSource, options: { free?: boolean }, ids: Ids): Outcome {
+  const spell = catalog.spells.find(({ id }) => id === spellId);
+  const level = spell?.levels.wizard;
+  if (!spell || level === undefined) return refuse('That spell is not on the wizard list.');
+  const cost = options.free ? 0 : scribeCost(level);
+  if (cost > inventory.coins && !inventory.allowDebt) return refuse(`Costs ${formatCoins(cost)}; you have ${formatCoins(inventory.coins)}.`);
+  return {
+    ok: true,
+    inventory: log({ ...inventory, coins: inventory.coins - cost }, {
+      id: ids.id, at: ids.at, kind: 'scribe', label: `Scribed ${spell.name} ${scribeLabels[source]}`, cp: -cost, spellId, source,
+    }),
+  };
+}
+
+export const spellbookCapacity = 100;
+/** Granted (starting cantrips), learned and scribed wizard spells. */
+export function spellbookIds(choices: CharacterChoices, catalog: Catalog, casting: { granted: Spell[]; learned: Spell[] } | undefined): Set<string> {
+  const known = new Set(catalog.spells.map(({ id }) => id));
+  const ids = new Set<string>();
+  for (const spell of [...casting?.granted ?? [], ...casting?.learned ?? []]) ids.add(spell.id);
+  for (const transaction of choices.inventory?.log ?? []) {
+    if (transaction.kind === 'scribe' && !transaction.undone && transaction.spellId && known.has(transaction.spellId)) ids.add(transaction.spellId);
+  }
+  return ids;
+}
+/** One page per spell level, a cantrip takes one page. */
+export const spellPages = (catalog: Catalog, spellId: string) =>
+  Math.max(1, catalog.spells.find(({ id }) => id === spellId)?.levels.wizard ?? 1);
+export const spellbookPages = (catalog: Catalog, ids: Iterable<string>) => [...ids].reduce((sum, id) => sum + spellPages(catalog, id), 0);
+/** A refusal when the spell doesn't fit the pages that are left. */
+export function pageProblem(catalog: Catalog, ids: Iterable<string>, spellId: string): string | undefined {
+  const left = Math.max(0, spellbookCapacity - spellbookPages(catalog, ids));
+  const needs = spellPages(catalog, spellId);
+  if (needs <= left) return undefined;
+  const name = catalog.spells.find(({ id }) => id === spellId)?.name ?? 'That spell';
+  return `Your spellbook has room for ${left} more page${left === 1 ? '' : 's'}; ${name} needs ${needs}.`;
+}
 
 /** The log is stored oldest first. Reverses the newest transaction that is not already undone. */
 export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
