@@ -826,3 +826,6 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
   .board { padding-inline: .75rem; }
 }
 @media (prefers-reduced-motion: no-preference) { .spell-sheet { animation: sheet-in .18s ease-out; } @keyframes sheet-in { from { translate: 0 1.5rem; opacity: .4; } } }
+@media (min-width: 52.01rem) {
+  .spells-columns .equipment-side { position: sticky; inset-block-start: 1rem; max-block-size: calc(100dvh - 2rem); overflow: auto; }
+}
