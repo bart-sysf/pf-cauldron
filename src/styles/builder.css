@@ -230,7 +230,8 @@ input[type="checkbox"]:disabled { cursor: default; }
 .site-footer { width: 100%; max-width: 76rem; margin: auto auto 0; padding: 1.5rem 2rem 2.25rem; font-size: .8125rem; color: var(--muted); }
 .site-footer p { max-width: 78ch; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-block-start: .55rem; }
-.site-footer .copyright { margin-block-start: .55rem; }
+.site-footer .footer-credit { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-block-start: .55rem; }
+.site-footer .copyright { margin: 0; }
 .privacy-page > p { max-width: 70ch; margin-block-start: 1rem; }
 .roster-heading { margin-block: .5rem 0; }
 .roster-empty { margin-block-start: .5rem; color: var(--muted); }
