@@ -207,8 +207,7 @@ function choiceEntries(group: Group) {
             <p class="choice-meta">Granted</p>
           </li>
         </ul>
-        <ul v-for="group in section.groups" :key="group.id" class="choice-list" :aria-label="group.name">
-          <li v-if="group.reason && !group.slots.length" class="section-note">{{ group.reason }}</li>
+        <ul v-for="group in section.groups.filter((entry) => choiceEntries(entry).length)" :key="group.id" class="choice-list" :aria-label="group.name">
           <li v-for="entry in choiceEntries(group)" :key="entry.key" class="choice-entry">
             <p class="choice-title"><strong>{{ entry.title }}</strong></p>
             <p v-for="line in entry.description" :key="line" class="choice-description">{{ line }}</p>
