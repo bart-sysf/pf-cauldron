@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, onBeforeUnmount, ref, useAttrs, watch } from 'vue';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
+import { icons } from '../icons';
 
 defineOptions({ inheritAttrs: false });
 
@@ -168,6 +170,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
       :aria-expanded="open" :aria-controls="open ? listboxId : undefined" :aria-activedescendant="open && !canSearch ? activeId : undefined"
       :disabled="disabled" @click="onTriggerClick" @keydown="onKeydown">
       <span class="combo-value">{{ selectedLabel }}</span>
+      <FontAwesomeIcon :icon="icons.chevronDown" class="combo-chevron" />
     </button>
     <div v-if="open" class="combo-pop">
       <input v-if="canSearch" :id="`${id}-search`" ref="searchInput" v-model="query" class="combo-search" role="combobox"
@@ -185,7 +188,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
               <template v-else>{{ part.text }}</template>
             </template>
           </span>
-          <span v-if="entry.value === model" class="combo-check" aria-hidden="true">✓</span>
+          <FontAwesomeIcon v-if="entry.value === model" :icon="icons.check" class="combo-check" />
         </li>
       </ul>
       <p v-if="status" class="combo-status" role="status">{{ status }}</p>
@@ -200,7 +203,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
   padding: .45rem .625rem; border: 1px solid var(--field-line); border-radius: .375rem; background: #fff; color: var(--ink);
   font: inherit; text-align: start; cursor: pointer;
 }
-.combo-trigger::after { content: '▾'; flex-shrink: 0; color: var(--muted); }
+.combo-chevron { flex-shrink: 0; color: var(--muted); }
 .combo-trigger:hover:not(:disabled) { border-color: var(--green); }
 .combo-trigger:disabled { cursor: not-allowed; opacity: .6; }
 .combo-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -86,8 +86,6 @@ h4 { font-size: .9375rem; }
 .sheet-menu summary:hover, .sheet-menu[open] summary { background: var(--selected); color: var(--spruce); }
 .sheet-menu-panel { position: absolute; inset-inline-end: 0; inset-block-start: 100%; z-index: 25; min-width: 12rem; padding: .25rem .75rem; background: var(--paper); border: 1px solid var(--field-line); border-radius: .375rem; box-shadow: 0 .5rem 1.5rem rgb(17 44 36 / .18); }
 .sheet-error { margin-block-start: 1rem; }
-.rank-panel { margin-block-end: 1rem; }
-.rank-panel > .rank-actions { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); }
 .form-end { margin-block-start: 1.5rem; padding-block-start: 1.25rem; border-top: 1px solid var(--line); }
 @media (max-width: 30rem) {
   .sheet-location { display: none; }
@@ -158,8 +156,6 @@ h4 { font-size: .9375rem; }
 .field select option:disabled { color: GrayText; }
 .faith-fields { margin-block-start: 1rem; }
 .faith-fields label .section-note { margin-inline-start: .25rem; font-weight: 400; }
-.deity-details { font-size: .875rem; color: var(--muted); }
-.deity-details strong { color: var(--spruce); }
 @media (max-width: 32rem) {
   .faith-fields { grid-template-columns: minmax(0, 1fr); }
 }
@@ -367,12 +363,19 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .choice-tile[aria-disabled="true"][aria-checked="true"] { opacity: .85; }
 .choice-tile-text { display: grid; min-width: 0; }
 .choice-tile-sub { font-size: .75rem; font-weight: 400; color: var(--muted); }
-.choice-tile-info { position: absolute; inset-block-start: 50%; inset-inline-end: .35rem; translate: 0 -50%; width: 1.75rem; height: 1.75rem; padding: 0; font: italic 700 .8125rem/1 var(--display); color: var(--spruce); background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
+.choice-tile-info { position: absolute; inset-block-start: 50%; inset-inline-end: .35rem; translate: 0 -50%; width: 1.75rem; height: 1.75rem; padding: 0; font-size: .8125rem; line-height: 1; color: var(--spruce); background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
 .choice-tile-info:hover { background: var(--selected); border-color: var(--green); }
 .choice-unavailable-toggle { justify-self: start; }
 .choice-tile-search { max-width: 22rem; }
+.skill-tiles { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.skill-tile { padding-inline-end: .6rem; }
+.skill-family { margin-block-start: 1.25rem; }
+.skill-family h3 { margin: 0 0 .5rem; font-size: 1.0625rem; }
+.skill-class-badge { font-size: .75rem; font-weight: 600; color: var(--spruce); }
+.known-languages { margin-block: .5rem; }
 @media (max-width: 42rem) {
   .choice-tiles { grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); }
+  .skill-tiles { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
 }
 
 #inspected-choice-heading:focus, #selected-choices-heading:focus { outline: 3px solid var(--green); outline-offset: 4px; }
@@ -397,10 +400,15 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .generation-confirmation { margin-block: 1rem; }
 .generation-status { margin-block: 1rem; }
 .generation-status > .button { margin-block-start: .5rem; }
-.roll-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .5rem; list-style: none; padding: 0; margin-block: .75rem; }
-.roll-results li { display: grid; padding: .5rem .65rem; border-radius: .375rem; background: var(--ground); }
+.roll-results { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .375rem; list-style: none; padding: 0; margin-block: .75rem; }
+.roll-results li { display: grid; min-width: 0; padding: .375rem .5rem; border-radius: .375rem; background: var(--ground); }
 .roll-results li strong { font-variant-numeric: tabular-nums; font-size: 1.2rem; }
-.roll-results li span { font-size: .8125rem; color: var(--muted); }
+.roll-results li span { font-size: .75rem; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 42rem) {
+  .roll-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.button-icon { margin-inline-end: .375rem; }
+.value-arrow { margin-inline: .3rem; font-size: .8em; color: var(--muted); }
 .roll-assignment { display: block; margin-block-start: .25rem; max-width: 100%; }
 .combo.roll-assignment .combo-trigger { min-height: 2.25rem; padding: .3rem .25rem; }
 .score-stepper { display: inline-grid; grid-template-columns: auto minmax(1.25rem, auto) auto; align-items: center; text-align: center; }
@@ -479,7 +487,6 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 }
 .save-row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; }
 .save-status[data-status="conflict"] { color: var(--error); }
-.rank-actions .error { margin-block-end: .5rem; }
 .delete-link { color: color-mix(in srgb, var(--error) 87%, var(--paper)); }
 .delete-link:hover { color: var(--error); }
 .delete-dialog {
@@ -538,11 +545,6 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .roster-id, .roster-count { font-variant-numeric: tabular-nums; }
 .roster-count { white-space: nowrap; }
 
-.allocation-table tr[data-pending="true"] { background: var(--selected); }
-.pending-rank { display: block; font-size: .75rem; color: var(--muted); }
-.rank-button { padding-inline: .5rem; }
-.allocation-table :is(th, td) { overflow-wrap: anywhere; }
-.allocation-table .skill-class-note { display: none; }
 
 @media (min-width: 61.01rem) {
   .character-actions {
@@ -557,12 +559,6 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 @media (max-width: 61rem) {
   .character-workspace { grid-template-columns: minmax(0, 1fr); }
   .character-actions .action-list { max-block-size: none; }
-}
-@media (max-width: 30rem) {
-  .allocation-table :is(th, td) { padding-inline: .2rem; }
-  .allocation-table .rank-button { padding-inline: .25rem; font-size: .75rem; }
-  .allocation-table :is(th, td):nth-child(2) { display: none; }
-  .allocation-table .skill-class-note { display: block; }
 }
 
 .weapon-lines h3 { margin: .9rem 0 0; font-size: .9375rem; }

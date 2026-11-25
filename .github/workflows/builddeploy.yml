@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
+    env:
+      FONTAWESOME_PACKAGE_TOKEN: ${{ secrets.FONTAWESOME_PACKAGE_TOKEN }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -53,6 +55,8 @@ jobs:
           pnpm_path="$(command -v pnpm)"
           test "$pnpm_path" = "$HOME/.safe-chain/shims/pnpm" || { echo "pnpm is not routed through Safe Chain: $pnpm_path" >&2; exit 1; }
           pnpm --version
+          echo "::add-mask::$FONTAWESOME_PACKAGE_TOKEN"
+          sh pnpm-config.sh
           pnpm install --frozen-lockfile
       - run: pnpm test
       - name: Verify release gate fixtures

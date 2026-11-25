@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import SearchableSelect from './SearchableSelect.vue';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { icons } from '../icons';
 import { nextTick, ref, toRaw } from 'vue';
 import type { AbilityId } from '../catalog/types';
 import {
@@ -124,7 +126,7 @@ function signed(value: number | null) {
         </ol>
         <button ref="rollButton" type="button" class="button button-secondary"
           @click="choices.generation.rolls.length ? confirm('reroll') : update(generateRolls(toRaw(choices)))">
-          {{ choices.generation.rolls.length ? 'Reroll scores' : 'Roll scores' }}
+          <FontAwesomeIcon :icon="icons.diceD20" class="button-icon" />{{ choices.generation.rolls.length ? 'Reroll scores' : 'Roll scores' }}
         </button>
       </template>
       <p v-else class="section-note">Enter whole numbers from 3 to 18.</p>

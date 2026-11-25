@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import SearchableSelect from './SearchableSelect.vue';
-import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef } from 'vue';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, toRaw } from 'vue';
 import type { Catalog } from '../catalog/types';
 import {
-  applyChoice, characterSteps, createCharacter, evaluateCharacter, rulesetVersion,
+  applyChoice, characterSteps, createCharacter, evaluateCharacter, favoredAfterClassChange, rulesetVersion, withSecondFavored,
   type CharacterChoices, type CharacterStep,
 } from '../engine/character';
 import {
@@ -11,7 +12,8 @@ import {
 } from '../engine/character-sections';
 import type { ChoiceCommand } from '../engine/choices';
 import { levelCap } from '../engine/progression';
-import { applySkillAllocation } from '../engine/skill-allocation';
+import { toggleSkillRank } from '../engine/skill-allocation';
+import { icons } from '../icons';
 import { createCharacterStorage } from '../storage/character-storage';
 import { createDraftSession, type DraftSession } from '../storage/draft-session';
 import AbilityEditor from './AbilityEditor.vue';
@@ -70,11 +72,9 @@ const resumeHref = computed(() => {
   const next = choices.value.creationStep ?? characterSteps.find((step) => unresolved.includes(step));
   return next && sectionHref('create', next, activeId.value);
 });
-const pendingSkills = computed(() => Object.keys(active.value?.pendingRanks ?? {}).length > 0);
 const levelUpBlock = computed(() => {
   if (current.value.totalLevel >= levelCap) return 'This character has reached the level 20 cap.';
   if (active.value?.status === 'conflict') return 'Reload the saved character to resolve the current save conflict.';
-  if (pendingSkills.value) return 'Apply or cancel pending skill ranks first.';
   if (active.value?.revision == null || active.value.status === 'unsaved') return 'Save this character first.';
   if (choices.value.creationStep !== null) return 'Finish the character creation steps first.';
   if (!current.value.characterClass?.progression || current.value.abilities.con.modifier === null || current.value.mechanicalIssues.length) {
@@ -164,7 +164,7 @@ async function focusCorrection(field: string, navigation: number) {
   const targets: Record<string, string> = {
     name: 'character-name', race: 'character-race', deity: 'character-deity',
     alignment: 'character-alignment', class: 'character-class', skills: 'skills-budget',
-    'favored-classes': 'character-favored-1', 'divine-concept': 'character-divine-concept',
+    'favored-classes': 'character-favored', 'divine-concept': 'character-divine-concept',
     gender: 'character-gender', handedness: 'character-handedness', region: 'character-region',
     bio: 'character-bio', age: 'character-age', hair: 'character-hair', height: 'character-height',
     eyes: 'character-eyes', weight: 'character-weight',
@@ -266,22 +266,14 @@ function onHistory() {
   void showLocation();
 }
 
-function beforeUnload(event: BeforeUnloadEvent) {
-  if (![...sessions.values()].some(({ pendingRanks }) => Object.keys(pendingRanks).length)) return;
-  event.preventDefault();
-  event.returnValue = true;
-}
-
 onMounted(() => {
   document.addEventListener('click', onLink);
   window.addEventListener('popstate', onHistory);
-  window.addEventListener('beforeunload', beforeUnload);
   void showLocation({ focus: false });
 });
 onUnmounted(() => {
   document.removeEventListener('click', onLink);
   window.removeEventListener('popstate', onHistory);
-  window.removeEventListener('beforeunload', beforeUnload);
   sessions.forEach(({ stop }) => stop());
 });
 
@@ -314,17 +306,20 @@ async function selectChoice(command: ChoiceCommand) {
   document.getElementById('choice-search')?.focus();
 }
 
-function chooseFavored(index: number, id: string) {
-  const next = Array.from({ length: favoredCount.value }, (_, position) => choices.value.favoredClassIds[position] ?? '');
-  next[index] = id;
-  if (!next.some(Boolean)) choices.value.favoredClassIds = [];
-  else choices.value.favoredClassIds = next;
-  if (next.some(Boolean) && !next.includes(choices.value.classId) && choices.value.picks['favored-benefit']?.length) {
-    const picks = { ...choices.value.picks };
-    delete picks['favored-benefit'];
-    choices.value.picks = picks;
-  }
+function chooseClass(id: string) {
+  choices.value.favoredClassIds = favoredAfterClassChange(choices.value.favoredClassIds, choices.value.classId, id);
+  choices.value.classId = id;
 }
+
+const secondFavored = computed(() => {
+  const [first, second] = choices.value.favoredClassIds;
+  return first === choices.value.classId ? second ?? '' : '';
+});
+const legacyFavored = computed(() => {
+  const ids = choices.value.favoredClassIds;
+  if (favoredCount.value > 1 || !ids.length || (ids.length === 1 && ids[0] === choices.value.classId)) return undefined;
+  return catalog.classes.find(({ id }) => id === ids[0])?.name ?? ids[0];
+});
 
 function levelApplied() {
   if (view.value.mode !== 'level-up') return;
@@ -332,32 +327,16 @@ function levelApplied() {
   void showLocation();
 }
 
-function cancelRanks() {
-  if (!active.value) return;
-  active.value.pendingRanks = {};
-  active.value.skillMessage = '';
-  document.getElementById('skills-budget')?.focus();
-}
-
-function applyRanks(session: DraftSession) {
-  const ranks = applySkillAllocation(catalog, session.choices, session.pendingRanks);
-  if (!ranks) {
-    session.skillMessage = 'This purchase no longer fits the current skill budget. Adjust the pending ranks and try again.';
-    return false;
-  }
-  session.pendingRanks = {};
-  session.skillMessage = '';
-  session.choices.skillRanks = ranks;
-  return true;
-}
-
-function save({ ranksOnly = false } = {}) {
+function toggleSkill(id: string) {
   const session = active.value;
   if (!session || session.status === 'conflict') return;
-  if (pendingSkills.value) {
-    if (!applyRanks(session)) return;
-    if (ranksOnly) document.getElementById('skills-budget')?.focus();
-  } else if (ranksOnly) return;
+  const ranks = toggleSkillRank(catalog, toRaw(session.choices), id);
+  if (ranks) session.choices.skillRanks = ranks;
+}
+
+function save() {
+  const session = active.value;
+  if (!session || session.status === 'conflict') return;
   void session.flush();
 }
 
@@ -482,14 +461,14 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   <main v-else-if="active" class="editor" :class="section ? 'editor-sheet' : 'app-shell'">
     <nav v-if="section" class="sheet-bar" aria-label="Character editor">
       <div class="app-shell sheet-bar-inner">
-        <a class="sheet-back" :href="dashboardHref" :aria-label="`Return to the character sheet for ${characterName(choices.name)}`">← {{ characterName(choices.name) }}</a>
+        <a class="sheet-back" :href="dashboardHref" :aria-label="`Return to the character sheet for ${characterName(choices.name)}`"><FontAwesomeIcon :icon="icons.arrowLeft" class="button-icon" />{{ characterName(choices.name) }}</a>
         <span class="sheet-location">{{ sectionLabels[section] }}<template v-if="view.mode === 'create'"> · Step {{ stepIndex + 1 }} of {{ characterSteps.length }}</template></span>
         <div class="sheet-end">
           <span class="sheet-status" :data-status="active.status" :data-tone="saveState.tone" role="status">{{ saveState.label }}</span>
           <button v-if="saveState.action === 'retry'" type="button" class="button button-quiet sheet-action" @click="save()">Retry</button>
           <button v-else-if="saveState.action === 'reload'" type="button" class="button button-quiet sheet-action" @click="showLocation({ reload: true })">Reload saved character</button>
           <details ref="sheetMenu" class="sheet-menu" @toggle="onMenuToggle" @keydown.esc="closeMenu(true)" @focusout="onMenuFocusOut">
-            <summary aria-label="More actions">⋯</summary>
+            <summary aria-label="More actions"><FontAwesomeIcon :icon="icons.ellipsis" /></summary>
             <div class="sheet-menu-panel">
               <a class="delete-link" href="#delete-character" aria-haspopup="dialog" @click.prevent="closeMenu(); openDelete()">Delete this character</a>
             </div>
@@ -504,18 +483,6 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
       </div>
     </div>
     <a v-else class="action-jump sheet-action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to character actions</a>
-    <section v-if="section && pendingSkills" class="rank-panel" aria-label="Pending skill ranks">
-      <div class="rank-actions">
-        <p v-if="active.skillMessage" class="error" role="alert">{{ active.skillMessage }}</p>
-        <template v-if="section === 'skills'">
-          <div class="actions">
-            <button id="apply-ranks" class="button button-primary" type="button" :disabled="active.status === 'conflict'" @click="save({ ranksOnly: true })">Apply ranks</button>
-            <button id="cancel-ranks" class="button button-quiet" type="button" @click="cancelRanks">Cancel rank changes</button>
-          </div>
-        </template>
-        <a v-else :href="sectionHref('edit', 'skills', activeId)">Review pending skill ranks</a>
-      </div>
-    </section>
     <div class="character-workspace">
       <div class="character-content" @focusin="rememberContentFocus">
         <CharacterReview v-if="!section" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" @toggle-state="toggleState" />
@@ -560,23 +527,18 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
                 <label for="character-deity">Deity <span class="section-note">Optional</span></label>
                 <SearchableSelect id="character-deity" v-model="deityId" search-label="Search deities"
                   placeholder="No deity" :aria-invalid="issue('deity') ? true : undefined"
-                  :aria-describedby="issue('deity') ? 'deity-error' : current.deity ? 'deity-details' : undefined"
+                  :aria-describedby="issue('deity') ? 'deity-error' : undefined"
                   :options="catalogOptions(catalog.deities, deityId)" />
-                <div v-if="current.deity" id="deity-details" class="deity-details">
-                  <strong>{{ current.deity.alignment }}</strong>
-                  <p>{{ current.deity.description }}</p>
-                </div>
                 <p v-if="issue('deity')" id="deity-error" class="error">{{ issue('deity') }}</p>
               </div>
               <div class="field">
                 <label for="character-alignment">Alignment</label>
                 <SearchableSelect id="character-alignment" v-model="choices.alignment" search-label="Search alignments"
                   :aria-invalid="issue('alignment') ? true : undefined"
-                  :aria-describedby="current.alignmentRestriction ? (issue('alignment') ? 'alignment-note alignment-error' : 'alignment-note') : undefined"
+                  :aria-describedby="issue('alignment') ? 'alignment-error' : undefined"
                   :options="current.alignmentOptions.map(({ alignment, reason }) => ({
                     value: alignment, label: (alignment || 'Unset') + (reason ? ' (restricted)' : ''), disabled: !!reason, title: reason,
                   }))" />
-                <p v-if="current.alignmentRestriction" id="alignment-note" class="section-note">{{ current.alignmentRestriction }}</p>
                 <p v-if="issue('alignment')" id="alignment-error" class="error">
                   {{ issue('alignment') }}
                 </p>
@@ -615,7 +577,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
           <section v-else-if="section === 'class'" class="form-section" aria-label="Character class">
             <div class="field class-field">
               <label for="character-class">Class</label>
-              <SearchableSelect id="character-class" v-model="choices.classId" search-label="Search classes"
+              <SearchableSelect id="character-class" :model-value="choices.classId" @update:model-value="chooseClass" search-label="Search classes"
                 placeholder="Select a class" :aria-describedby="issue('class') ? 'class-error' : undefined"
                 :options="catalogOptions(catalog.classes, choices.classId)" />
               <p v-if="issue('class')" id="class-error" class="section-note">{{ issue('class') }}</p>
@@ -625,29 +587,31 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
                 {{ issue(field) }} <a :href="editHref(field)">Edit {{ field.replace('-', ' ') }}</a>
               </template>
             </p>
-            <div v-if="current.characterClass" class="detail-grid">
-              <div v-for="index in favoredCount" :key="index" class="field">
-                <label :for="`character-favored-${index}`">Favored class{{ favoredCount > 1 ? ' ' + index : '' }}</label>
-                <SearchableSelect :id="`character-favored-${index}`" :model-value="choices.favoredClassIds[index - 1] ?? ''"
-                  :search-label="favoredCount > 1 ? `Search favored class ${index}` : 'Search favored classes'"
-                  placeholder="Choose a favored class" @update:model-value="chooseFavored(index - 1, $event)"
-                  :options="catalog.classes.map(({ id, name }) => ({
-                    value: id, label: name, disabled: choices.favoredClassIds.some((chosen, position) => chosen === id && position !== index - 1),
-                  }))" />
+            <div v-if="current.characterClass && favoredCount > 1" class="field class-field">
+              <label for="character-favored">Second favored class</label>
+              <SearchableSelect id="character-favored" :model-value="secondFavored" search-label="Search favored classes"
+                placeholder="Choose a second favored class" :aria-describedby="issue('favored-classes') ? 'favored-error' : 'favored-note'"
+                :options="catalog.classes.filter(({ id }) => id !== choices.classId).map(({ id, name }) => ({ value: id, label: name }))"
+                @update:model-value="choices.favoredClassIds = withSecondFavored(choices.classId, $event)" />
+              <p id="favored-note" class="section-note">Half-elves have two favored classes. Your starting class, {{ current.characterClass.name }}, is the first.</p>
+              <p v-if="issue('favored-classes')" id="favored-error" class="section-note">{{ issue('favored-classes') }}</p>
+            </div>
+            <div v-else-if="current.characterClass && legacyFavored" class="field">
+              <p class="section-note">Favored class: {{ legacyFavored }}. Your starting class is {{ current.characterClass.name }}.</p>
+              <div class="actions">
+                <button id="character-favored" type="button" class="button button-secondary" @click="choices.favoredClassIds = []">Make {{ current.characterClass.name }} the favored class</button>
               </div>
-              <p v-if="issue('favored-classes')" class="section-note">{{ issue('favored-classes') }}</p>
             </div>
           </section>
 
-          <SkillsEditor v-else-if="section === 'skills'" v-model="active.pendingRanks"
-            :catalog="catalog" :choices="choices" :result="current" :character-id="activeId" />
+          <SkillsEditor v-else-if="section === 'skills'"
+            :catalog="catalog" :choices="choices" :result="current" :character-id="activeId" @toggle="toggleSkill" />
           <ChoiceEditor v-if="sectionGroups.length" ref="choiceEditor" v-model:active-group="activeGroup"
             :groups="sectionGroups" :inspector-target="inspectorTarget" @select="selectChoice" />
         </div>
         <nav v-if="section && view.mode === 'create'" class="form-end step-actions" aria-label="Creation steps">
           <a v-if="stepIndex > 0" class="action-text" :href="stepHref(characterSteps[stepIndex - 1])" data-journey="checkpoint">Previous</a>
-          <a v-if="stepIndex < characterSteps.length - 1" class="button step-next"
-            :class="section === 'skills' && pendingSkills ? 'button-secondary' : 'button-primary'"
+          <a v-if="stepIndex < characterSteps.length - 1" class="button button-primary step-next"
             :href="stepHref(characterSteps[stepIndex + 1])" data-journey="checkpoint">Next: {{ sectionLabels[characterSteps[stepIndex + 1]] }}</a>
           <a v-else class="button button-primary step-next" :href="dashboardHref" data-journey="finish">Finish creation</a>
         </nav>
@@ -662,10 +626,6 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
         <a v-else-if="!levelUpBlock" :href="levelUpHref" class="button button-primary resume-action">Level up</a>
         <p v-else-if="current.totalLevel >= levelCap" class="section-note">Level 20 cap reached</p>
         <a :href="equipmentHref" class="button button-secondary resume-action">Equipment</a>
-        <div v-if="pendingSkills" class="rank-actions">
-          <p v-if="active.skillMessage" class="error" role="alert">{{ active.skillMessage }}</p>
-          <a :href="sectionHref('edit', 'skills', activeId)">Review pending skill ranks</a>
-        </div>
         <CharacterActions :result="current" :edit-href="editHref" />
         <div class="save-controls">
           <div class="save-row">
