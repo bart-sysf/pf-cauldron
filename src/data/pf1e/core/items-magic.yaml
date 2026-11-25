@@ -587,3 +587,6 @@ entries:
     effects:
       - { kind: skill-modifier, skill: perception, value: 5, bonusType: competence }
       - { kind: skill-modifier, skill: survival, value: 5, bonusType: competence, vs: "to track" }
+  - { id: potion, name: "Potion", type: spell-item, form: potion, price: 0, weight: 0, consumable: true, note: "Drink as a standard action. Costly material components are not included." }
+  - { id: scroll, name: "Scroll", type: spell-item, form: scroll, price: 0, weight: 0, consumable: true, note: "Read as a standard action or the spell's casting time. Costly material components are not included." }
+  - { id: wand, name: "Wand", type: spell-item, form: wand, price: 0, weight: 0, uses: { count: 50 }, note: "Spell trigger, standard action. Costly material components are not included." }

@@ -17,6 +17,7 @@ entries:
     school: conjuration
     descriptors: [acid]
   - id: aid
+    potion: true
     name: "Aid"
     levels: { cleric: 2 }
     school: enchantment
@@ -32,6 +33,7 @@ entries:
     school: abjuration
     descriptors: []
   - id: align-weapon
+    potion: true
     name: "Align Weapon"
     levels: { cleric: 2 }
     school: transmutation
@@ -62,11 +64,13 @@ entries:
     school: transmutation
     descriptors: []
   - id: animal-trance
+    potion: true
     name: "Animal Trance"
     levels: { bard: 2, druid: 2 }
     school: enchantment
     descriptors: [mind-affecting, sonic]
   - id: animate-dead
+    potion: true
     name: "Animate Dead"
     levels: { cleric: 3, sorcerer: 4, wizard: 4 }
     school: necromancy
@@ -82,6 +86,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: animate-rope
+    potion: true
     name: "Animate Rope"
     levels: { bard: 1, sorcerer: 1, wizard: 1 }
     school: transmutation
@@ -112,6 +117,7 @@ entries:
     school: divination
     descriptors: []
   - id: arcane-lock
+    potion: true
     name: "Arcane Lock"
     levels: { sorcerer: 2, wizard: 2 }
     school: abjuration
@@ -167,11 +173,13 @@ entries:
     school: abjuration
     descriptors: []
   - id: barkskin
+    potion: true
     name: "Barkskin"
     levels: { druid: 2, ranger: 2 }
     school: transmutation
     descriptors: []
   - id: bear-s-endurance
+    potion: true
     name: "Bear's Endurance"
     levels: { cleric: 2, druid: 2, ranger: 2, sorcerer: 2, wizard: 2 }
     school: transmutation
@@ -202,6 +210,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: bestow-curse
+    potion: true
     name: "Bestow Curse"
     levels: { cleric: 3, sorcerer: 4, wizard: 4 }
     school: necromancy
@@ -227,6 +236,7 @@ entries:
     school: evocation
     descriptors: [evil, sonic]
   - id: bleed
+    potion: true
     name: "Bleed"
     levels: { cleric: 0, sorcerer: 0, wizard: 0 }
     school: necromancy
@@ -242,6 +252,7 @@ entries:
     school: transmutation
     descriptors: [good]
   - id: bless-weapon
+    potion: true
     name: "Bless Weapon"
     levels: { paladin: 1 }
     school: transmutation
@@ -252,6 +263,7 @@ entries:
     school: necromancy
     descriptors: []
   - id: blindness-deafness
+    potion: true
     name: "Blindness/Deafness"
     levels: { bard: 2, cleric: 3, sorcerer: 2, wizard: 2 }
     school: necromancy
@@ -262,6 +274,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: blur
+    potion: true
     name: "Blur"
     levels: { bard: 2, sorcerer: 2, wizard: 2 }
     school: illusion
@@ -277,6 +290,7 @@ entries:
     school: conjuration
     descriptors: []
   - id: bull-s-strength
+    potion: true
     name: "Bull's Strength"
     levels: { cleric: 2, druid: 2, paladin: 2, sorcerer: 2, wizard: 2 }
     school: transmutation
@@ -302,6 +316,7 @@ entries:
     school: evocation
     descriptors: [electricity]
   - id: calm-animals
+    potion: true
     name: "Calm Animals"
     levels: { druid: 1, ranger: 1 }
     school: enchantment
@@ -312,6 +327,7 @@ entries:
     school: enchantment
     descriptors: [mind-affecting]
   - id: cat-s-grace
+    potion: true
     name: "Cat's Grace"
     levels: { bard: 2, druid: 2, ranger: 2, sorcerer: 2, wizard: 2 }
     school: transmutation
@@ -322,6 +338,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: cause-fear
+    potion: true
     name: "Cause Fear"
     levels: { bard: 1, cleric: 1, sorcerer: 1, wizard: 1 }
     school: necromancy
@@ -342,11 +359,13 @@ entries:
     school: evocation
     descriptors: [chaotic]
   - id: charm-animal
+    potion: true
     name: "Charm Animal"
     levels: { druid: 1, ranger: 1 }
     school: enchantment
     descriptors: [mind-affecting]
   - id: charm-monster
+    potion: true
     name: "Charm Monster"
     levels: { bard: 3, sorcerer: 4, wizard: 4 }
     school: enchantment
@@ -357,16 +376,19 @@ entries:
     school: enchantment
     descriptors: [mind-affecting]
   - id: charm-person
+    potion: true
     name: "Charm Person"
     levels: { bard: 1, sorcerer: 1, wizard: 1 }
     school: enchantment
     descriptors: [mind-affecting]
   - id: chill-metal
+    potion: true
     name: "Chill Metal"
     levels: { druid: 2 }
     school: transmutation
     descriptors: [cold]
   - id: chill-touch
+    potion: true
     name: "Chill Touch"
     levels: { sorcerer: 1, wizard: 1 }
     school: necromancy
@@ -407,6 +429,7 @@ entries:
     school: illusion
     descriptors: [mind-affecting]
   - id: command
+    potion: true
     name: "Command"
     levels: { cleric: 1 }
     school: enchantment
@@ -417,11 +440,13 @@ entries:
     school: enchantment
     descriptors: [language-dependent, mind-affecting]
   - id: command-plants
+    potion: true
     name: "Command Plants"
     levels: { druid: 4, ranger: 3 }
     school: transmutation
     descriptors: []
   - id: command-undead
+    potion: true
     name: "Command Undead"
     levels: { sorcerer: 2, wizard: 2 }
     school: necromancy
@@ -447,11 +472,13 @@ entries:
     school: evocation
     descriptors: [cold]
   - id: confusion
+    potion: true
     name: "Confusion"
     levels: { bard: 3, sorcerer: 4, wizard: 4 }
     school: enchantment
     descriptors: [mind-affecting]
   - id: confusion-lesser
+    potion: true
     name: "Confusion, Lesser"
     levels: { bard: 1 }
     school: enchantment
@@ -467,6 +494,7 @@ entries:
     school: divination
     descriptors: []
   - id: contagion
+    potion: true
     name: "Contagion"
     levels: { cleric: 3, druid: 3, sorcerer: 4, wizard: 4 }
     school: necromancy
@@ -477,6 +505,7 @@ entries:
     school: evocation
     descriptors: []
   - id: continual-flame
+    potion: true
     name: "Continual Flame"
     levels: { cleric: 3, sorcerer: 2, wizard: 2 }
     school: evocation
@@ -552,6 +581,7 @@ entries:
     school: conjuration
     descriptors: []
   - id: cure-light-wounds
+    potion: true
     name: "Cure Light Wounds"
     levels: { bard: 1, cleric: 1, druid: 1, paladin: 1, ranger: 2 }
     school: conjuration
@@ -562,6 +592,7 @@ entries:
     school: conjuration
     descriptors: []
   - id: cure-moderate-wounds
+    potion: true
     name: "Cure Moderate Wounds"
     levels: { bard: 2, cleric: 2, druid: 3, paladin: 3, ranger: 3 }
     school: conjuration
@@ -572,6 +603,7 @@ entries:
     school: conjuration
     descriptors: []
   - id: cure-serious-wounds
+    potion: true
     name: "Cure Serious Wounds"
     levels: { bard: 3, cleric: 3, druid: 4, paladin: 4, ranger: 4 }
     school: conjuration
@@ -592,31 +624,37 @@ entries:
     school: evocation
     descriptors: [light]
   - id: darkness
+    potion: true
     name: "Darkness"
     levels: { bard: 2, cleric: 2, sorcerer: 2, wizard: 2 }
     school: evocation
     descriptors: [darkness]
   - id: darkvision
+    potion: true
     name: "Darkvision"
     levels: { ranger: 3, sorcerer: 2, wizard: 2 }
     school: transmutation
     descriptors: []
   - id: daylight
+    potion: true
     name: "Daylight"
     levels: { bard: 3, cleric: 3, druid: 3, paladin: 3, sorcerer: 3, wizard: 3 }
     school: evocation
     descriptors: [light]
   - id: daze
+    potion: true
     name: "Daze"
     levels: { bard: 0, sorcerer: 0, wizard: 0 }
     school: enchantment
     descriptors: [mind-affecting]
   - id: daze-monster
+    potion: true
     name: "Daze Monster"
     levels: { bard: 2, sorcerer: 2, wizard: 2 }
     school: enchantment
     descriptors: [mind-affecting]
   - id: death-knell
+    potion: true
     name: "Death Knell"
     levels: { cleric: 2 }
     school: necromancy
@@ -637,11 +675,13 @@ entries:
     school: enchantment
     descriptors: [mind-affecting]
   - id: deeper-darkness
+    potion: true
     name: "Deeper Darkness"
     levels: { cleric: 3 }
     school: evocation
     descriptors: [darkness]
   - id: delay-poison
+    potion: true
     name: "Delay Poison"
     levels: { bard: 2, cleric: 2, druid: 2, paladin: 2, ranger: 1 }
     school: conjuration
@@ -697,6 +737,7 @@ entries:
     school: divination
     descriptors: []
   - id: detect-poison
+    potion: true
     name: "Detect Poison"
     levels: { cleric: 0, druid: 0, paladin: 1, ranger: 1, sorcerer: 0, wizard: 0 }
     school: divination
@@ -747,11 +788,13 @@ entries:
     school: abjuration
     descriptors: []
   - id: diminish-plants
+    potion: true
     name: "Diminish Plants"
     levels: { druid: 3, ranger: 3 }
     school: transmutation
     descriptors: []
   - id: discern-lies
+    potion: true
     name: "Discern Lies"
     levels: { cleric: 4, paladin: 3 }
     school: divination
@@ -797,6 +840,7 @@ entries:
     school: abjuration
     descriptors: [chaotic]
   - id: dispel-magic
+    potion: true
     name: "Dispel Magic"
     levels: { bard: 3, cleric: 3, druid: 4, paladin: 3, sorcerer: 3, wizard: 3 }
     school: abjuration
@@ -807,6 +851,7 @@ entries:
     school: abjuration
     descriptors: []
   - id: displacement
+    potion: true
     name: "Displacement"
     levels: { bard: 3, sorcerer: 3, wizard: 3 }
     school: illusion
@@ -837,6 +882,7 @@ entries:
     school: evocation
     descriptors: []
   - id: dominate-animal
+    potion: true
     name: "Dominate Animal"
     levels: { druid: 3 }
     school: enchantment
@@ -852,6 +898,7 @@ entries:
     school: enchantment
     descriptors: [mind-affecting]
   - id: doom
+    potion: true
     name: "Doom"
     levels: { cleric: 1 }
     school: necromancy
@@ -862,6 +909,7 @@ entries:
     school: illusion
     descriptors: [mind-affecting]
   - id: eagle-s-splendor
+    potion: true
     name: "Eagle's Splendor"
     levels: { bard: 2, cleric: 2, paladin: 2, sorcerer: 2, wizard: 2 }
     school: transmutation
@@ -902,6 +950,7 @@ entries:
     school: conjuration
     descriptors: []
   - id: endure-elements
+    potion: true
     name: "Endure Elements"
     levels: { cleric: 1, druid: 1, paladin: 1, ranger: 1, sorcerer: 1, wizard: 1 }
     school: abjuration
@@ -917,6 +966,7 @@ entries:
     school: necromancy
     descriptors: []
   - id: enlarge-person
+    potion: true
     name: "Enlarge Person"
     levels: { sorcerer: 1, wizard: 1 }
     school: transmutation
@@ -932,6 +982,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: enthrall
+    potion: true
     name: "Enthrall"
     levels: { bard: 2, cleric: 2 }
     school: enchantment
@@ -942,6 +993,7 @@ entries:
     school: abjuration
     descriptors: []
   - id: erase
+    potion: true
     name: "Erase"
     levels: { bard: 1, sorcerer: 1, wizard: 1 }
     school: transmutation
@@ -962,6 +1014,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: explosive-runes
+    potion: true
     name: "Explosive Runes"
     levels: { sorcerer: 3, wizard: 3 }
     school: abjuration
@@ -997,6 +1050,7 @@ entries:
     school: necromancy
     descriptors: [fear, mind-affecting]
   - id: feather-fall
+    potion: true
     name: "Feather Fall"
     levels: { bard: 1, sorcerer: 1, wizard: 1 }
     school: transmutation
@@ -1047,6 +1101,7 @@ entries:
     school: evocation
     descriptors: [fire]
   - id: flame-arrow
+    potion: true
     name: "Flame Arrow"
     levels: { sorcerer: 3, wizard: 3 }
     school: transmutation
@@ -1082,6 +1137,7 @@ entries:
     school: evocation
     descriptors: [force]
   - id: fly
+    potion: true
     name: "Fly"
     levels: { sorcerer: 3, wizard: 3 }
     school: transmutation
@@ -1127,6 +1183,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: fox-s-cunning
+    potion: true
     name: "Fox's Cunning"
     levels: { bard: 2, sorcerer: 2, wizard: 2 }
     school: transmutation
@@ -1152,6 +1209,7 @@ entries:
     school: evocation
     descriptors: [cold]
   - id: gaseous-form
+    potion: true
     name: "Gaseous Form"
     levels: { bard: 3, sorcerer: 3, wizard: 3 }
     school: transmutation
@@ -1162,6 +1220,7 @@ entries:
     school: conjuration
     descriptors: []
   - id: geas-lesser
+    potion: true
     name: "Geas, Lesser"
     levels: { bard: 3, sorcerer: 4, wizard: 4 }
     school: enchantment
@@ -1172,6 +1231,7 @@ entries:
     school: enchantment
     descriptors: [language-dependent, mind-affecting]
   - id: gentle-repose
+    potion: true
     name: "Gentle Repose"
     levels: { cleric: 2, sorcerer: 3, wizard: 3 }
     school: necromancy
@@ -1182,6 +1242,7 @@ entries:
     school: illusion
     descriptors: []
   - id: ghoul-touch
+    potion: true
     name: "Ghoul touch"
     levels: { sorcerer: 2, wizard: 2 }
     school: necromancy
@@ -1232,11 +1293,13 @@ entries:
     school: abjuration
     descriptors: []
   - id: good-hope
+    potion: true
     name: "Good Hope"
     levels: { bard: 3 }
     school: enchantment
     descriptors: [mind-affecting]
   - id: goodberry
+    potion: true
     name: "Goodberry"
     levels: { druid: 1 }
     school: transmutation
@@ -1247,6 +1310,7 @@ entries:
     school: evocation
     descriptors: [force]
   - id: grease
+    potion: true
     name: "Grease"
     levels: { bard: 1, sorcerer: 1, wizard: 1 }
     school: conjuration
@@ -1257,6 +1321,7 @@ entries:
     school: abjuration
     descriptors: []
   - id: guidance
+    potion: true
     name: "Guidance"
     levels: { cleric: 0, druid: 0 }
     school: divination
@@ -1277,6 +1342,7 @@ entries:
     school: illusion
     descriptors: []
   - id: halt-undead
+    potion: true
     name: "Halt Undead"
     levels: { sorcerer: 3, wizard: 3 }
     school: necromancy
@@ -1287,6 +1353,7 @@ entries:
     school: necromancy
     descriptors: []
   - id: haste
+    potion: true
     name: "Haste"
     levels: { bard: 3, sorcerer: 3, wizard: 3 }
     school: transmutation
@@ -1302,11 +1369,13 @@ entries:
     school: conjuration
     descriptors: []
   - id: heal-mount
+    potion: true
     name: "Heal Mount"
     levels: { paladin: 3 }
     school: conjuration
     descriptors: []
   - id: heat-metal
+    potion: true
     name: "Heat Metal"
     levels: { druid: 2 }
     school: transmutation
@@ -1322,6 +1391,7 @@ entries:
     school: conjuration
     descriptors: [creation]
   - id: heroism
+    potion: true
     name: "Heroism"
     levels: { bard: 2, sorcerer: 3, wizard: 3 }
     school: enchantment
@@ -1332,21 +1402,25 @@ entries:
     school: enchantment
     descriptors: [mind-affecting]
   - id: hide-from-animals
+    potion: true
     name: "Hide from Animals"
     levels: { druid: 1, ranger: 1 }
     school: abjuration
     descriptors: []
   - id: hide-from-undead
+    potion: true
     name: "Hide from Undead"
     levels: { cleric: 1 }
     school: abjuration
     descriptors: []
   - id: hideous-laughter
+    potion: true
     name: "Hideous Laughter"
     levels: { bard: 1, sorcerer: 2, wizard: 2 }
     school: enchantment
     descriptors: [mind-affecting]
   - id: hold-animal
+    potion: true
     name: "Hold Animal"
     levels: { druid: 2, ranger: 2 }
     school: enchantment
@@ -1362,6 +1436,7 @@ entries:
     school: enchantment
     descriptors: [mind-affecting]
   - id: hold-person
+    potion: true
     name: "Hold Person"
     levels: { bard: 2, cleric: 2, sorcerer: 3, wizard: 3 }
     school: enchantment
@@ -1372,6 +1447,7 @@ entries:
     school: enchantment
     descriptors: [mind-affecting]
   - id: hold-portal
+    potion: true
     name: "Hold Portal"
     levels: { sorcerer: 1, wizard: 1 }
     school: abjuration
@@ -1462,6 +1538,7 @@ entries:
     school: necromancy
     descriptors: []
   - id: inflict-light-wounds
+    potion: true
     name: "Inflict Light Wounds"
     levels: { cleric: 1 }
     school: necromancy
@@ -1472,6 +1549,7 @@ entries:
     school: necromancy
     descriptors: []
   - id: inflict-moderate-wounds
+    potion: true
     name: "Inflict Moderate Wounds"
     levels: { cleric: 2 }
     school: necromancy
@@ -1482,6 +1560,7 @@ entries:
     school: necromancy
     descriptors: []
   - id: inflict-serious-wounds
+    potion: true
     name: "Inflict Serious Wounds"
     levels: { cleric: 3 }
     school: necromancy
@@ -1512,6 +1591,7 @@ entries:
     school: evocation
     descriptors: [force]
   - id: invisibility
+    potion: true
     name: "Invisibility"
     levels: { bard: 2, sorcerer: 2, wizard: 2 }
     school: illusion
@@ -1552,16 +1632,19 @@ entries:
     school: enchantment
     descriptors: [mind-affecting]
   - id: jump
+    potion: true
     name: "Jump"
     levels: { druid: 1, ranger: 1, sorcerer: 1, wizard: 1 }
     school: transmutation
     descriptors: []
   - id: keen-edge
+    potion: true
     name: "Keen Edge"
     levels: { sorcerer: 3, wizard: 3 }
     school: transmutation
     descriptors: []
   - id: knock
+    potion: true
     name: "Knock"
     levels: { sorcerer: 2, wizard: 2 }
     school: transmutation
@@ -1577,11 +1660,13 @@ entries:
     school: divination
     descriptors: []
   - id: levitate
+    potion: true
     name: "Levitate"
     levels: { sorcerer: 2, wizard: 2 }
     school: transmutation
     descriptors: []
   - id: light
+    potion: true
     name: "Light"
     levels: { bard: 0, cleric: 0, druid: 0, sorcerer: 0, wizard: 0 }
     school: evocation
@@ -1622,11 +1707,13 @@ entries:
     school: enchantment
     descriptors: [mind-affecting]
   - id: mage-armor
+    potion: true
     name: "Mage Armor"
     levels: { sorcerer: 1, wizard: 1 }
     school: conjuration
     descriptors: [force]
   - id: mage-hand
+    potion: true
     name: "Mage Hand"
     levels: { bard: 0, sorcerer: 0, wizard: 0 }
     school: transmutation
@@ -1662,6 +1749,7 @@ entries:
     school: evocation
     descriptors: [force]
   - id: magic-aura
+    potion: true
     name: "Magic Aura"
     levels: { bard: 1, sorcerer: 1, wizard: 1 }
     school: illusion
@@ -1687,11 +1775,13 @@ entries:
     school: abjuration
     descriptors: [chaotic]
   - id: magic-fang
+    potion: true
     name: "Magic Fang"
     levels: { druid: 1, ranger: 1 }
     school: transmutation
     descriptors: []
   - id: magic-fang-greater
+    potion: true
     name: "Magic Fang, Greater"
     levels: { druid: 3, ranger: 3 }
     school: transmutation
@@ -1702,31 +1792,37 @@ entries:
     school: necromancy
     descriptors: []
   - id: magic-missile
+    potion: true
     name: "Magic Missile"
     levels: { sorcerer: 1, wizard: 1 }
     school: evocation
     descriptors: [force]
   - id: magic-mouth
+    potion: true
     name: "Magic Mouth"
     levels: { bard: 1, sorcerer: 2, wizard: 2 }
     school: illusion
     descriptors: []
   - id: magic-stone
+    potion: true
     name: "Magic Stone"
     levels: { cleric: 1, druid: 1 }
     school: transmutation
     descriptors: []
   - id: magic-vestment
+    potion: true
     name: "Magic Vestment"
     levels: { cleric: 3 }
     school: transmutation
     descriptors: []
   - id: magic-weapon
+    potion: true
     name: "Magic Weapon"
     levels: { cleric: 1, paladin: 1, sorcerer: 1, wizard: 1 }
     school: transmutation
     descriptors: []
   - id: magic-weapon-greater
+    potion: true
     name: "Magic Weapon, Greater"
     levels: { cleric: 4, paladin: 3, sorcerer: 3, wizard: 3 }
     school: transmutation
@@ -1767,6 +1863,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: message
+    potion: true
     name: "Message"
     levels: { bard: 0, sorcerer: 0, wizard: 0 }
     school: transmutation
@@ -1812,6 +1909,7 @@ entries:
     school: illusion
     descriptors: []
   - id: misdirection
+    potion: true
     name: "Misdirection"
     levels: { bard: 2, sorcerer: 2, wizard: 2 }
     school: illusion
@@ -1847,6 +1945,7 @@ entries:
     school: transmutation
     descriptors: [earth]
   - id: neutralize-poison
+    potion: true
     name: "Neutralize Poison"
     levels: { bard: 4, cleric: 4, druid: 3, paladin: 4, ranger: 3 }
     school: conjuration
@@ -1857,11 +1956,13 @@ entries:
     school: illusion
     descriptors: [mind-affecting, evil]
   - id: nondetection
+    potion: true
     name: "Nondetection"
     levels: { ranger: 4, sorcerer: 3, wizard: 3 }
     school: abjuration
     descriptors: []
   - id: obscure-object
+    potion: true
     name: "Obscure Object"
     levels: { bard: 1, cleric: 3, sorcerer: 2, wizard: 2 }
     school: abjuration
@@ -1872,6 +1973,7 @@ entries:
     school: conjuration
     descriptors: []
   - id: open-close
+    potion: true
     name: "Open/Close"
     levels: { bard: 0, sorcerer: 0, wizard: 0 }
     school: transmutation
@@ -1887,6 +1989,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: owl-s-wisdom
+    potion: true
     name: "Owl's Wisdom"
     levels: { cleric: 2, druid: 2, paladin: 2, ranger: 2, sorcerer: 2, wizard: 2 }
     school: transmutation
@@ -1897,6 +2000,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: pass-without-trace
+    potion: true
     name: "Pass without Trace"
     levels: { druid: 1, ranger: 1 }
     school: transmutation
@@ -1932,6 +2036,7 @@ entries:
     school: conjuration
     descriptors: []
   - id: phantom-trap
+    potion: true
     name: "Phantom Trap"
     levels: { sorcerer: 2, wizard: 2 }
     school: illusion
@@ -1977,6 +2082,7 @@ entries:
     school: conjuration
     descriptors: []
   - id: plant-growth
+    potion: true
     name: "Plant Growth"
     levels: { druid: 3, ranger: 3 }
     school: transmutation
@@ -1997,6 +2103,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: poison
+    potion: true
     name: "Poison"
     levels: { cleric: 4, druid: 3 }
     school: necromancy
@@ -2042,6 +2149,7 @@ entries:
     school: enchantment
     descriptors: [mind-affecting]
   - id: prestidigitation
+    potion: true
     name: "Prestidigitation"
     levels: { bard: 0, sorcerer: 0, wizard: 0 }
     school: universal
@@ -2077,31 +2185,37 @@ entries:
     school: illusion
     descriptors: []
   - id: protection-from-arrows
+    potion: true
     name: "Protection from Arrows"
     levels: { sorcerer: 2, wizard: 2 }
     school: abjuration
     descriptors: []
   - id: protection-from-chaos
+    potion: true
     name: "Protection from Chaos"
     levels: { cleric: 1, paladin: 1, sorcerer: 1, wizard: 1 }
     school: abjuration
     descriptors: [lawful]
   - id: protection-from-energy
+    potion: true
     name: "Protection from Energy"
     levels: { cleric: 3, druid: 3, ranger: 2, sorcerer: 3, wizard: 3 }
     school: abjuration
     descriptors: []
   - id: protection-from-evil
+    potion: true
     name: "Protection from Evil"
     levels: { cleric: 1, paladin: 1, sorcerer: 1, wizard: 1 }
     school: abjuration
     descriptors: [good]
   - id: protection-from-good
+    potion: true
     name: "Protection from Good"
     levels: { cleric: 1, sorcerer: 1, wizard: 1 }
     school: abjuration
     descriptors: [evil]
   - id: protection-from-law
+    potion: true
     name: "Protection from Law"
     levels: { cleric: 1, sorcerer: 1, wizard: 1 }
     school: abjuration
@@ -2122,21 +2236,25 @@ entries:
     school: divination
     descriptors: []
   - id: purify-food-and-drink
+    potion: true
     name: "Purify Food and Drink"
     levels: { cleric: 0, druid: 0 }
     school: transmutation
     descriptors: []
   - id: pyrotechnics
+    potion: true
     name: "Pyrotechnics"
     levels: { bard: 2, sorcerer: 2, wizard: 2 }
     school: transmutation
     descriptors: []
   - id: quench
+    potion: true
     name: "Quench"
     levels: { druid: 3 }
     school: transmutation
     descriptors: []
   - id: rage
+    potion: true
     name: "Rage"
     levels: { bard: 2, sorcerer: 3, wizard: 3 }
     school: enchantment
@@ -2172,11 +2290,13 @@ entries:
     school: divination
     descriptors: []
   - id: reduce-animal
+    potion: true
     name: "Reduce Animal"
     levels: { druid: 2, ranger: 3 }
     school: transmutation
     descriptors: []
   - id: reduce-person
+    potion: true
     name: "Reduce Person"
     levels: { sorcerer: 1, wizard: 1 }
     school: transmutation
@@ -2202,26 +2322,31 @@ entries:
     school: transmutation
     descriptors: []
   - id: remove-blindness-deafness
+    potion: true
     name: "Remove Blindness/Deafness"
     levels: { cleric: 3, paladin: 3 }
     school: conjuration
     descriptors: []
   - id: remove-curse
+    potion: true
     name: "Remove Curse"
     levels: { bard: 3, cleric: 3, paladin: 3, sorcerer: 4, wizard: 4 }
     school: abjuration
     descriptors: []
   - id: remove-disease
+    potion: true
     name: "Remove Disease"
     levels: { cleric: 3, druid: 3, ranger: 3 }
     school: conjuration
     descriptors: []
   - id: remove-fear
+    potion: true
     name: "Remove Fear"
     levels: { bard: 1, cleric: 1 }
     school: abjuration
     descriptors: []
   - id: remove-paralysis
+    potion: true
     name: "Remove Paralysis"
     levels: { cleric: 2, paladin: 2 }
     school: conjuration
@@ -2252,11 +2377,13 @@ entries:
     school: evocation
     descriptors: [force]
   - id: resist-energy
+    potion: true
     name: "Resist Energy"
     levels: { cleric: 2, druid: 2, paladin: 2, ranger: 1, sorcerer: 2, wizard: 2 }
     school: abjuration
     descriptors: []
   - id: resistance
+    potion: true
     name: "Resistance"
     levels: { bard: 0, cleric: 0, druid: 0, paladin: 1, sorcerer: 0, wizard: 0 }
     school: abjuration
@@ -2272,6 +2399,7 @@ entries:
     school: conjuration
     descriptors: []
   - id: restoration-lesser
+    potion: true
     name: "Restoration, Lesser"
     levels: { cleric: 2, druid: 2, paladin: 1 }
     school: conjuration
@@ -2292,6 +2420,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: rope-trick
+    potion: true
     name: "Rope Trick"
     levels: { sorcerer: 2, wizard: 2 }
     school: transmutation
@@ -2302,11 +2431,13 @@ entries:
     school: transmutation
     descriptors: []
   - id: sanctuary
+    potion: true
     name: "Sanctuary"
     levels: { cleric: 1 }
     school: abjuration
     descriptors: []
   - id: scare
+    potion: true
     name: "Scare"
     levels: { bard: 2, sorcerer: 2, wizard: 2 }
     school: necromancy
@@ -2337,6 +2468,7 @@ entries:
     school: divination
     descriptors: []
   - id: sculpt-sound
+    potion: true
     name: "Sculpt Sound"
     levels: { bard: 3 }
     school: transmutation
@@ -2427,6 +2559,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: shatter
+    potion: true
     name: "Shatter"
     levels: { bard: 2, cleric: 2, sorcerer: 2, wizard: 2 }
     school: evocation
@@ -2437,6 +2570,7 @@ entries:
     school: abjuration
     descriptors: [force]
   - id: shield-of-faith
+    potion: true
     name: "Shield of Faith"
     levels: { cleric: 1 }
     school: abjuration
@@ -2447,16 +2581,19 @@ entries:
     school: abjuration
     descriptors: [lawful]
   - id: shield-other
+    potion: true
     name: "Shield Other"
     levels: { cleric: 2, paladin: 2 }
     school: abjuration
     descriptors: []
   - id: shillelagh
+    potion: true
     name: "Shillelagh"
     levels: { druid: 1 }
     school: transmutation
     descriptors: []
   - id: shocking-grasp
+    potion: true
     name: "Shocking Grasp"
     levels: { sorcerer: 1, wizard: 1 }
     school: evocation
@@ -2472,6 +2609,7 @@ entries:
     school: evocation
     descriptors: [sonic]
   - id: shrink-item
+    potion: true
     name: "Shrink Item"
     levels: { sorcerer: 3, wizard: 3 }
     school: transmutation
@@ -2507,11 +2645,13 @@ entries:
     school: conjuration
     descriptors: [cold]
   - id: slow
+    potion: true
     name: "Slow"
     levels: { bard: 3, sorcerer: 3, wizard: 3 }
     school: transmutation
     descriptors: []
   - id: snare
+    potion: true
     name: "Snare"
     levels: { druid: 3, ranger: 2 }
     school: transmutation
@@ -2587,6 +2727,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: spider-climb
+    potion: true
     name: "Spider Climb"
     levels: { druid: 2, sorcerer: 2, wizard: 2 }
     school: transmutation
@@ -2607,6 +2748,7 @@ entries:
     school: evocation
     descriptors: [force]
   - id: stabilize
+    potion: true
     name: "Stabilize"
     levels: { cleric: 0, druid: 0 }
     school: conjuration
@@ -2617,6 +2759,7 @@ entries:
     school: transmutation
     descriptors: []
   - id: status
+    potion: true
     name: "Status"
     levels: { cleric: 2 }
     school: divination
@@ -2627,6 +2770,7 @@ entries:
     school: conjuration
     descriptors: []
   - id: stone-shape
+    potion: true
     name: "Stone Shape"
     levels: { cleric: 3, druid: 3, sorcerer: 4, wizard: 4 }
     school: transmutation
@@ -2652,6 +2796,7 @@ entries:
     school: conjuration
     descriptors: []
   - id: suggestion
+    potion: true
     name: "Suggestion"
     levels: { bard: 2, sorcerer: 3, wizard: 3 }
     school: enchantment
@@ -2872,16 +3017,19 @@ entries:
     school: evocation
     descriptors: [force]
   - id: tongues
+    potion: true
     name: "Tongues"
     levels: { bard: 2, cleric: 4, sorcerer: 3, wizard: 3 }
     school: divination
     descriptors: []
   - id: touch-of-fatigue
+    potion: true
     name: "Touch of Fatigue"
     levels: { sorcerer: 0, wizard: 0 }
     school: necromancy
     descriptors: []
   - id: touch-of-idiocy
+    potion: true
     name: "Touch of Idiocy"
     levels: { sorcerer: 2, wizard: 2 }
     school: enchantment
@@ -2947,6 +3095,7 @@ entries:
     school: necromancy
     descriptors: []
   - id: undetectable-alignment
+    potion: true
     name: "Undetectable Alignment"
     levels: { bard: 1, cleric: 2, paladin: 2 }
     school: abjuration
@@ -2972,6 +3121,7 @@ entries:
     school: conjuration
     descriptors: []
   - id: vampiric-touch
+    potion: true
     name: "Vampiric touch"
     levels: { sorcerer: 3, wizard: 3 }
     school: necromancy
@@ -2987,6 +3137,7 @@ entries:
     school: illusion
     descriptors: []
   - id: virtue
+    potion: true
     name: "Virtue"
     levels: { cleric: 0, druid: 0, paladin: 1 }
     school: transmutation
@@ -3032,16 +3183,19 @@ entries:
     school: conjuration
     descriptors: []
   - id: warp-wood
+    potion: true
     name: "Warp Wood"
     levels: { druid: 2 }
     school: transmutation
     descriptors: []
   - id: water-breathing
+    potion: true
     name: "Water Breathing"
     levels: { cleric: 3, druid: 3, sorcerer: 3, wizard: 3 }
     school: transmutation
     descriptors: []
   - id: water-walk
+    potion: true
     name: "Water Walk"
     levels: { cleric: 3, ranger: 3 }
     school: transmutation
@@ -3092,6 +3246,7 @@ entries:
     school: universal
     descriptors: []
   - id: wood-shape
+    potion: true
     name: "Wood Shape"
     levels: { druid: 2 }
     school: transmutation

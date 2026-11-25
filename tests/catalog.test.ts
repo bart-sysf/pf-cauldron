@@ -174,4 +174,43 @@ entries:
       'quicken-spell': 4, 'silent-spell': 1, 'still-spell': 1, 'widen-spell': 3,
     });
   });
+  describe('table content', () => {
+    const conditions = loadCatalog(files()).conditions;
+    it('loads 10 conditions and 13 buffs', () => {
+      expect(conditions).toHaveLength(23);
+      expect(conditions.filter(({ category }) => category === 'condition').map(({ id }) => id)).toEqual([
+        'fatigued', 'exhausted', 'shaken', 'frightened', 'sickened', 'dazzled', 'blinded', 'deafened', 'entangled', 'crushing-despair']);
+      expect(conditions.filter(({ category }) => category === 'buff')).toHaveLength(13);
+    });
+    it('resolves replaces references', () => {
+      const ids = new Set(conditions.map(({ id }) => id));
+      expect(conditions.find(({ id }) => id === 'fatigued')?.replaces).toEqual(['exhausted']);
+      for (const { replaces } of conditions) for (const id of replaces ?? []) expect(ids.has(id)).toBe(true);
+    });
+    it('rejects an unknown replaces id with its path', () => {
+      const input = files();
+      input['conditions.yaml'] = input['conditions.yaml']!.replace('replaces: [exhausted]', 'replaces: [nope]');
+      expect(() => loadCatalog(input)).toThrow(/conditions.yaml.*replaces.*nope/);
+    });
+    it('rejects an effect that references an unknown skill', () => {
+      const input = files();
+      input['conditions.yaml'] = input['conditions.yaml']!.replace('skill: perception', 'skill: nope');
+      expect(() => loadCatalog(input)).toThrow(/conditions.yaml.*skill.*nope/);
+    });
+    it('flags exactly 155 spells for potions', () => {
+      const spells = loadCatalog(files()).spells;
+      expect(spells.filter(({ potion }) => potion)).toHaveLength(155);
+      expect(spells.find(({ id }) => id === 'shield')?.potion).toBeUndefined();
+      expect(spells.find(({ id }) => id === 'cure-light-wounds')?.potion).toBe(true);
+    });
+    it('flags consumables and uses', () => {
+      const items = new Map(loadCatalog(files()).items.map((item) => [item.id, item]));
+      expect(items.get('torch')?.consumable).toBe(true);
+      expect(items.get('everburning-torch')?.consumable).toBeUndefined();
+      expect(items.get('healers-kit')?.uses).toEqual({ count: 10 });
+      expect(items.get('disguise-kit')?.uses).toEqual({ count: 10 });
+      expect(items.get('wand')).toMatchObject({ type: 'spell-item', form: 'wand', uses: { count: 50 } });
+      expect(items.get('potion')).toMatchObject({ form: 'potion', consumable: true });
+    });
+  });
 });
