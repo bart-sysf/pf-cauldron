@@ -83,5 +83,14 @@ selections, ability uses and immunities. Spell progression records access and
 selected spells for future preparation support. Daily preparation, spent slots,
 casting and resolution are outside the sheet’s scope.
 
+Equipment facts: a sale pays half the listed price, except trade goods, which
+sell at full value ([Core Rulebook, Selling](https://aonprd.com/Rules.aspx?ID=109)).
+Container capacities are guide text from the Ultimate Equipment item pages:
+backpack about 2 cubic feet, belt pouch 100–200 coins or two apples, sack about
+4 cubic feet, basket about 2 cubic feet, small chest 2 cubic feet, bucket 1–2
+gallons, barrel none ([Misc. equipment](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Backpack%20(common))).
+Saddlebags hold 20 lb per side, 40 lb in all, and cost 4 gp and weigh 8 lb
+(Core Rulebook p.159; Ultimate Equipment p.81). Only the saddlebags capacity is enforced.
+
 Catalog extension fixtures use synthetic sources to exercise references and
 advancement grants.

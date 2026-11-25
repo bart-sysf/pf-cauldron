@@ -9,7 +9,8 @@ describe('character page URLs', () => {
   const views: CharacterView[] = [
     { mode: 'dashboard' },
     { mode: 'level-up' },
-    { mode: 'equipment' },
+    { mode: 'shop' },
+    { mode: 'inventory' },
     ...characterSteps.flatMap((section): CharacterView[] => [
       { mode: 'create', section }, { mode: 'edit', section },
     ]),
@@ -21,8 +22,17 @@ describe('character page URLs', () => {
     expect(href.split('?')[0]).toBe('section' in view ? `/${view.mode}/${view.section}/` : `/${view.mode}/`);
   });
 
-  it('links the equipment page by character ID', () => {
-    expect(characterHref({ mode: 'equipment' }, 'abc')).toBe('/equipment/?character=abc');
+  it('links the shop and inventory pages by character ID', () => {
+    expect(characterHref({ mode: 'shop' }, 'abc')).toBe('/shop/?character=abc');
+    expect(characterHref({ mode: 'inventory' }, 'abc')).toBe('/inventory/?character=abc');
+  });
+
+  it('sends the old equipment page to the inventory and keeps the query', () => {
+    expect(characterRoute(new URL('/shop/?character=a', origin))).toEqual({ kind: 'character', view: { mode: 'shop' }, id: 'a' });
+    expect(characterRoute(new URL('/inventory/?character=a', origin))).toEqual({ kind: 'character', view: { mode: 'inventory' }, id: 'a' });
+    expect(characterRoute(new URL('/equipment/?character=a&focus=x', origin)))
+      .toEqual({ kind: 'character', view: { mode: 'inventory' }, id: 'a', field: 'x', redirect: true });
+    expect(characterRoute(new URL('/inventory/?character=a', origin))).not.toHaveProperty('redirect');
   });
 
   it('requires a single saved character ID for a direct advancement link', () => {

@@ -9,7 +9,7 @@ describe('equipment catalog', () => {
     expect(count(({ type }) => type === 'ammunition')).toBe(6);
     expect(count(({ type }) => type === 'armor')).toBe(12);
     expect(count(({ type }) => type === 'shield')).toBe(6);
-    expect(count((item) => item.type === 'gear' && item.section === 'adventuring')).toBe(69);
+    expect(count((item) => item.type === 'gear' && item.section === 'adventuring')).toBe(70);
     expect(count((item) => item.type === 'gear' && item.section === 'substance')).toBe(10);
     expect(count((item) => item.type === 'gear' && item.section === 'tool')).toBe(18);
     expect(count((item) => item.type === 'gear' && item.section === 'clothing')).toBe(12);

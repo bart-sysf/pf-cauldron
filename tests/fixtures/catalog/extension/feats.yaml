@@ -6,3 +6,59 @@ entries:
     category: combat
     prerequisites: [{ kind: minimum-ability, ability: wis, value: 13 }]
     effects: [{ kind: stat-modifier, stat: will, value: 1 }]
+  - id: test-third-domain
+    name: Test Third Domain
+    category: general
+    prerequisites: []
+    effects: [{ kind: extra-choice, grant: cleric-domain, count: 1 }]
+  - id: test-extra-slot
+    name: Test Extra Slot
+    category: general
+    prerequisites: []
+    effects: [{ kind: extra-choice, grant: level-one, count: 1 }]
+  - id: test-everything
+    name: Test Everything
+    category: general
+    prerequisites: []
+    effects:
+      - { kind: skill-ranks, value: 1 }
+      - { kind: skill-modifier, skill: acrobatics, value: 1 }
+      - { kind: skill-focus, skill: acrobatics }
+      - { kind: grant-feat, id: toughness }
+      - { kind: proficiency, id: longsword }
+      - { kind: stat-modifier, stat: will, value: 1 }
+      - { kind: ability-bonus, ability: str, value: 1, bonusType: enhancement }
+      - { kind: class-skill, skill: appraise }
+      - { kind: untrained-skill, skill: use-magic-device }
+      - { kind: skill-unavailable, abilities: [int], except: [], when: rage }
+      - { kind: skill-substitute, from: bluff, skills: [diplomacy] }
+      - { kind: defense, defense: resist, label: fire, value: 5 }
+      - { kind: rule-feature, id: test-rule }
+      - { kind: language, id: dwarven }
+      - { kind: cmb-class-level, classId: fighter }
+      - { kind: flag, flag: steady-speed }
+      - { kind: weapon-critical, weapon: longsword }
+      - { kind: extra-feat, id: test-everything-bonus, category: combat, count: 1 }
+      - { kind: feature-modifier, features: [cleric-channel-energy], uses: 1 }
+      - { kind: extra-choice, grant: cleric-domain, count: 1 }
+  - id: test-scholar
+    name: Test Scholar
+    category: general
+    prerequisites: []
+    effects:
+      - { kind: language, id: dwarven }
+      - { kind: class-skill, skill: appraise }
+      - { kind: skill-ranks, value: 2 }
+      - { kind: grant-feat, id: dodge }
+  - id: test-channel-note
+    name: Test Channel Note
+    category: general
+    prerequisites: []
+    effects:
+      - { kind: feature-modifier, features: [cleric-channel-energy], note: "Also heals constructs." }
+      - { kind: feature-modifier, features: [cleric-channel-energy], value: Damage or healing, amount: 1 }
+  - id: test-extra-slot-two
+    name: Test Extra Slot Two
+    category: general
+    prerequisites: []
+    effects: [{ kind: extra-choice, grant: level-one, count: 1 }]

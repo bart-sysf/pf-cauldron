@@ -523,6 +523,17 @@ describe('versioned character roster', () => {
       const loaded = await make().load('custom');
       expect(loaded.status === 'restored' && loaded.record.choices.inventory).toEqual(custom);
     });
+    it('round-trips debt, a sell rate and a container entry, and loads older saves without them', async () => {
+      const { make } = setup();
+      const richer = { ...inventory(), coins: -3500, allowDebt: true, sellPercent: 100,
+        entries: [{ key: 'bag', itemId: 'backpack', quantity: 1, location: 'equipped', size: 'medium' },
+          { key: 'roll', itemId: 'bedroll', quantity: 1, location: 'carried', size: 'medium', container: 'bag' }] };
+      const choices = { ...draft(), inventory: richer } as unknown as CharacterChoices;
+      expect(await make().create('debt', choices)).toMatchObject({ ok: true });
+      const loaded = await make().load('debt');
+      expect(loaded.status === 'restored' && loaded.record.choices.inventory).toEqual(richer);
+      expect(await make().create('old', { ...draft(), inventory: inventory() } as unknown as CharacterChoices)).toMatchObject({ ok: true });
+    });
     it('round-trips a valid inventory', async () => {
       const { make } = setup();
       const choices = { ...draft(), inventory: inventory() } as unknown as CharacterChoices;
@@ -534,6 +545,10 @@ describe('versioned character roster', () => {
     it.each([
       ['a fractional balance', { ...inventory(), coins: 1.5 }],
       ['a negative balance', { ...inventory(), coins: -1 }],
+      ['a negative balance with debt off', { ...inventory(), coins: -1, allowDebt: false }],
+      ['a sell rate above 100', { ...inventory(), sellPercent: 101 }],
+      ['a fractional sell rate', { ...inventory(), sellPercent: 50.5 }],
+      ['an empty container key', { ...inventory(), entries: [{ ...inventory().entries[1], container: '' }] }],
       ['a duplicate key', { ...inventory(), entries: [...inventory().entries, { ...inventory().entries[0] }] }],
       ['a zero quantity', { ...inventory(), entries: [{ ...inventory().entries[0], quantity: 0 }] }],
       ['an unknown location', { ...inventory(), entries: [{ ...inventory().entries[0], location: 'worn' }] }],

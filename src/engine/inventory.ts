@@ -2,7 +2,7 @@ import type { Catalog, Item, Weapon } from '../catalog/types';
 import type { Inventory, InventoryEntry, InventoryTransaction } from './character';
 import { formatCoins } from './coins';
 import {
-  customKey, customName, customPrice, isCustomizable, normalizeCustom, unitPrice, unitWeight, validateCustomization,
+  customKey, customName, customPrice, entryWeight, isCustomizable, normalizeCustom, unitPrice, unitWeight, validateCustomization,
   type Customization,
 } from './customization';
 
@@ -16,12 +16,19 @@ type Grip = NonNullable<InventoryEntry['grip']>;
 const safe = (value: number) => Number.isSafeInteger(value) && value <= 1e12;
 const refuse = (message: string): { ok: false; message: string } => ({ ok: false, message });
 const find = (catalog: Catalog, id: string): Item | undefined => catalog.items.find((item) => item.id === id);
+export const isContainer = (item: Item | undefined): item is Extract<Item, { type: 'gear' }> & { container: object } =>
+  item?.type === 'gear' && item.container !== undefined;
 
 export function allowedGrips(item: Weapon): Grip[] {
   if (item.category === 'two-handed') return ['two-handed'];
   if (item.category === 'one-handed') return ['main', 'off', 'two-handed'];
   if (item.category === 'ranged') return item.hands === 2 ? ['two-handed'] : ['main', 'off'];
   return ['main', 'off'];
+}
+
+function withoutContainer(entry: InventoryEntry): InventoryEntry {
+  const { container: _container, ...rest } = entry;
+  return rest;
 }
 
 const log = (inventory: Inventory, transaction: InventoryTransaction): Inventory =>
@@ -36,7 +43,9 @@ export function startInventory(cp: number, label: string, ids: Ids): Outcome {
 export function adjustGold(inventory: Inventory, cp: number, ids: Ids): Outcome {
   if (!Number.isInteger(cp) || cp === 0) return refuse('Enter an amount, for example 25 or 12 gp 5 sp.');
   if (!safe(Math.abs(cp)) || !safe(inventory.coins + cp)) return refuse('That amount is too large.');
-  if (inventory.coins + cp < 0) return refuse(`You have ${formatCoins(inventory.coins)}; you can't spend ${formatCoins(-cp)}.`);
+  if (cp < 0 && inventory.coins + cp < 0 && !inventory.allowDebt) {
+    return refuse(`You have ${formatCoins(inventory.coins)}; you can't spend ${formatCoins(-cp)}.`);
+  }
   const label = cp > 0 ? `Added ${formatCoins(cp)}` : `Spent ${formatCoins(-cp)}`;
   return {
     ok: true,
@@ -44,8 +53,13 @@ export function adjustGold(inventory: Inventory, cp: number, ids: Ids): Outcome 
   };
 }
 
-const sameStack = (entry: InventoryEntry, other: InventoryEntry) => entry.itemId === other.itemId && entry.size === other.size
+/** Keys of entries that hold other entries. They never merge, since the contents point at their key. */
+const holdersOf = (entries: readonly InventoryEntry[]) => new Set(entries.flatMap(({ container }) => container ? [container] : []));
+
+export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders: ReadonlySet<string> = new Set()) =>
+  entry.itemId === other.itemId && entry.size === other.size
   && entry.strengthRating === other.strengthRating && entry.location === other.location && !entry.grip && !other.grip
+  && entry.container === other.container && !holders.has(entry.key) && !holders.has(other.key)
   && customKey(entry) === customKey(other);
 
 const customNames = ['masterwork', 'material', 'enhancement', 'abilities', 'choices', 'second', 'spikes'] as const;
@@ -57,8 +71,8 @@ const withoutCustom = (entry: InventoryEntry): InventoryEntry => {
 /** Market price in cp for one unit of an entry. */
 export const entryPrice = (catalog: Catalog, entry: InventoryEntry) => customPrice(catalog, entry);
 
-function merge(entries: InventoryEntry[], added: InventoryEntry): InventoryEntry[] {
-  const index = entries.findIndex((entry) => sameStack(entry, added));
+function merge(entries: InventoryEntry[], added: InventoryEntry, holders: ReadonlySet<string> = holdersOf(entries)): InventoryEntry[] {
+  const index = entries.findIndex((entry) => sameStack(entry, added, holders));
   if (index < 0) return [...entries, added];
   return entries.map((entry, at) => at === index ? { ...entry, quantity: entry.quantity + added.quantity } : entry);
 }
@@ -80,14 +94,14 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   const cost = purchase.free ? 0 : customPrice(catalog, wanted) * purchase.quantity;
   const held = inventory.entries.filter((entry) => entry.itemId === item.id).reduce((sum, entry) => sum + entry.quantity, 0);
   if (!safe(purchase.quantity + held) || !safe(cost)) return refuse('That quantity is too large.');
-  if (cost > inventory.coins) return refuse(`Costs ${formatCoins(cost)}; you have ${formatCoins(inventory.coins)}.`);
+  if (cost > inventory.coins && !inventory.allowDebt) return refuse(`Costs ${formatCoins(cost)}; you have ${formatCoins(inventory.coins)}.`);
   const added: InventoryEntry = {
     key: ids.key, itemId: item.id, quantity: purchase.quantity, location: 'carried', size: purchase.size,
     ...(strengthRating === undefined ? {} : { strengthRating }),
     ...(item.type === 'wondrous' ? (purchase.custom?.choices ? { choices: purchase.custom.choices } : {}) : custom),
   };
   const entries = merge(inventory.entries, added);
-  const target = entries.find((entry) => sameStack(entry, added))!;
+  const target = entries.find((entry) => sameStack(entry, added, holdersOf(inventory.entries)))!;
   const verb = purchase.free ? 'Looted' : 'Bought';
   const label = `${verb} ${purchase.quantity > 1 ? `${purchase.quantity} ` : ''}${customName(catalog, added)}`;
   return {
@@ -104,10 +118,16 @@ function remove(inventory: Inventory, catalog: Catalog, key: string, quantity: n
   const item = entry && find(catalog, entry.itemId);
   if (!entry || !item) return refuse('That item is no longer in your inventory.');
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > entry.quantity) return refuse(`Choose a quantity from 1 to ${entry.quantity}.`);
-  const value = Math.floor(entryPrice(catalog, entry) * quantity / 2);
+  const contents = inventory.entries.filter((candidate) => candidate.container === key);
+  if (contents.length && quantity < entry.quantity) {
+    return refuse(`Take everything out of the ${item.name} before ${kind === 'sell' ? 'selling' : 'discarding'} part of the stack.`);
+  }
+  const percent = item.tradeGood ? 100 : inventory.sellPercent ?? 50;
+  const value = Math.floor(entryPrice(catalog, entry) * quantity * percent / 100);
+  const loosened = inventory.entries.map((candidate) => candidate.container === key ? withoutContainer(candidate) : candidate);
   const entries = quantity === entry.quantity
-    ? inventory.entries.filter((candidate) => candidate.key !== key)
-    : inventory.entries.map((candidate) => candidate.key === key ? { ...candidate, quantity: candidate.quantity - quantity } : candidate);
+    ? loosened.filter((candidate) => candidate.key !== key)
+    : loosened.map((candidate) => candidate.key === key ? { ...candidate, quantity: candidate.quantity - quantity } : candidate);
   const name = `${quantity > 1 ? `${quantity} ` : ''}${customName(catalog, entry)}`;
   const gained = kind === 'sell' ? value : 0;
   return {
@@ -115,7 +135,7 @@ function remove(inventory: Inventory, catalog: Catalog, key: string, quantity: n
     inventory: log(withLog(entries, { ...inventory, coins: inventory.coins + gained }), {
       id: ids.id, at: ids.at, kind, cp: gained, key, itemId: item.id, quantity,
       label: kind === 'sell' ? `Sold ${name} for ${formatCoins(value)}` : `Discarded ${name}`,
-      entry: { ...entry, quantity },
+      entry: { ...entry, quantity }, ...(contents.length ? { released: contents.map(({ key: held }) => held) } : {}),
     }),
   };
 }
@@ -150,7 +170,9 @@ export function equip(inventory: Inventory, catalog: Catalog, key: string, grip?
   const entry = inventory.entries.find((candidate) => candidate.key === key);
   const item = entry && find(catalog, entry.itemId);
   if (!entry || !item) return refuse('That item is no longer in your inventory.');
-  if (item.type !== 'weapon' && item.type !== 'armor' && item.type !== 'shield' && item.type !== 'wondrous') return refuse(`${item.name} can't be equipped.`);
+  if (item.type !== 'weapon' && item.type !== 'armor' && item.type !== 'shield' && item.type !== 'wondrous' && !isContainer(item)) {
+    return refuse(`${item.name} can't be equipped.`);
+  }
   if (item.type === 'weapon') {
     if (!grip || !allowedGrips(item).includes(grip)) return refuse(`${item.name} can't be held that way.`);
   }
@@ -166,7 +188,7 @@ export function equip(inventory: Inventory, catalog: Catalog, key: string, grip?
   }
   const moved: string[] = [];
   const entries = split.map((candidate) => {
-    if (candidate.key === target.key) return { ...candidate, location: 'equipped' as const, ...(item.type === 'weapon' ? { grip } : {}) };
+    if (candidate.key === target.key) return { ...withoutContainer(candidate), location: 'equipped' as const, ...(item.type === 'weapon' ? { grip } : {}) };
     if (candidate.location !== 'equipped') return candidate;
     const other = find(catalog, candidate.itemId);
     const hands = handsUsed(candidate, other);
@@ -179,8 +201,9 @@ export function equip(inventory: Inventory, catalog: Catalog, key: string, grip?
     return { ...rest, location: 'carried' as const };
   });
   // Moved items merge back into matching carried stacks.
+  const holders = holdersOf(inventory.entries);
   const merged = entries.reduce<InventoryEntry[]>((all, candidate) => candidate.location === 'carried' && !candidate.grip
-    ? merge(all, candidate) : [...all, candidate], []);
+    ? merge(all, candidate, holders) : [...all, candidate], []);
   return { ok: true, inventory: { ...inventory, entries: merged }, moved };
 }
 
@@ -200,7 +223,7 @@ export function customize(inventory: Inventory, catalog: Catalog, key: string, c
   const changed: InventoryEntry = { ...withoutCustom(entry), ...next };
   const cost = options.free ? 0 : Math.max(0, customPrice(catalog, changed) - customPrice(catalog, entry)) * quantity;
   if (!safe(cost)) return refuse('That amount is too large.');
-  if (cost > inventory.coins) return refuse(`Costs ${formatCoins(cost)}; you have ${formatCoins(inventory.coins)}.`);
+  if (cost > inventory.coins && !inventory.allowDebt) return refuse(`Costs ${formatCoins(cost)}; you have ${formatCoins(inventory.coins)}.`);
   const { entries: split, target } = wholeStack ? { entries: inventory.entries, target: entry }
     : takeOne(inventory.entries, key, new Set(inventory.entries.map((candidate) => candidate.key)));
   const entries = split.map((candidate) => candidate.key === target.key ? { ...withoutCustom(candidate), ...next } : candidate);
@@ -217,17 +240,69 @@ export function customize(inventory: Inventory, catalog: Catalog, key: string, c
 export function setLocation(inventory: Inventory, key: string, location: 'carried' | 'stored'): Outcome {
   const entry = inventory.entries.find((candidate) => candidate.key === key);
   if (!entry) return refuse('That item is no longer in your inventory.');
-  const { grip: _grip, ...rest } = entry;
-  const moved: InventoryEntry = { ...rest, location };
-  const twin = inventory.entries.find((candidate) => candidate.key !== key && sameStack(candidate, moved));
+  const { grip: _grip, ...base } = entry;
+  // Stored gear is not in a container, and a stored container empties out.
+  const moved: InventoryEntry = location === 'stored' ? withoutContainer({ ...base, location }) : { ...base, location };
+  const released = inventory.entries.map((candidate) =>
+    location === 'stored' && candidate.container === key ? withoutContainer(candidate) : candidate);
+  const holders = holdersOf(released);
+  const twin = released.find((candidate) => candidate.key !== key && sameStack(candidate, moved, holders));
   const entries = twin
-    ? inventory.entries.filter((candidate) => candidate.key !== key)
+    ? released.filter((candidate) => candidate.key !== key)
       .map((candidate) => candidate === twin ? { ...candidate, quantity: candidate.quantity + moved.quantity } : candidate)
-    : inventory.entries.map((candidate) => candidate.key === key ? moved : candidate);
+    : released.map((candidate) => candidate.key === key ? moved : candidate);
   return { ok: true, inventory: { ...inventory, entries } };
 }
 
 export const unequip = (inventory: Inventory, key: string) => setLocation(inventory, key, 'carried');
+
+const poundsText = (pounds: number) => String(Math.round(pounds * 100) / 100);
+
+/** Moves a carried entry into an equipped container, splitting the stack when only some units go. */
+export function putIn(inventory: Inventory, catalog: Catalog, key: string, containerKey: string, quantity?: number): Outcome {
+  const entry = inventory.entries.find((candidate) => candidate.key === key);
+  const holder = inventory.entries.find((candidate) => candidate.key === containerKey);
+  const item = entry && find(catalog, entry.itemId);
+  const holderItem = holder && find(catalog, holder.itemId);
+  if (!entry || !item) return refuse('That item is no longer in your inventory.');
+  if (!holder || !isContainer(holderItem) || holder.location !== 'equipped') return refuse('Choose an equipped container.');
+  if (isContainer(item)) return refuse("A container can't go inside another container.");
+  if (entry.location !== 'carried') return refuse('Only carried items can go in a container.');
+  const count = quantity ?? entry.quantity;
+  if (!Number.isInteger(count) || count < 1 || count > entry.quantity) return refuse(`Choose a quantity from 1 to ${entry.quantity}.`);
+  const capacity = holderItem.container.pounds;
+  if (capacity !== undefined) {
+    const held = inventory.entries.filter((candidate) => candidate.container === containerKey)
+      .reduce((sum, candidate) => sum + entryWeight(catalog, candidate) * candidate.quantity, 0);
+    const total = held + entryWeight(catalog, entry) * count;
+    if (total > capacity) return refuse(`${holderItem.name} hold up to ${capacity} lb; this would make ${poundsText(total)} lb.`);
+  }
+  const keys = new Set(inventory.entries.map((candidate) => candidate.key));
+  let counter = 1;
+  while (keys.has(`${key}~${counter}`)) counter += 1;
+  const whole = count === entry.quantity;
+  const moved: InventoryEntry = { ...entry, key: whole ? key : `${key}~${counter}`, quantity: count, container: containerKey };
+  const rest = whole ? inventory.entries.filter((candidate) => candidate.key !== key)
+    : inventory.entries.map((candidate) => candidate.key === key ? { ...candidate, quantity: candidate.quantity - count } : candidate);
+  return { ok: true, inventory: { ...inventory, entries: merge(rest, moved, holdersOf(inventory.entries)) } };
+}
+
+export function takeOut(inventory: Inventory, key: string): Outcome {
+  const entry = inventory.entries.find((candidate) => candidate.key === key);
+  if (!entry?.container) return refuse('That item is not in a container.');
+  const rest = inventory.entries.filter((candidate) => candidate.key !== key);
+  return { ok: true, inventory: { ...inventory, entries: merge(rest, withoutContainer(entry), holdersOf(inventory.entries)) } };
+}
+
+export function setAllowDebt(inventory: Inventory, allowDebt: boolean): Outcome {
+  return { ok: true, inventory: { ...inventory, allowDebt } };
+}
+
+export function setSellPercent(inventory: Inventory, percent: number): Outcome {
+  if (!Number.isInteger(percent) || percent < 0 || percent > 100) return refuse('Enter a whole percentage from 0 to 100.');
+  return { ok: true, inventory: { ...inventory, sellPercent: percent } };
+}
+
 
 /** The log is stored oldest first. Reverses the newest transaction that is not already undone. */
 export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
@@ -236,7 +311,7 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
   const transaction = inventory.log[index];
   if (transaction.kind === 'start') return refuse("Starting gold can't be undone. Use the gold field to correct it.");
   const coins = inventory.coins - transaction.cp;
-  if (coins < 0) return refuse(`Undoing this would leave you with ${formatCoins(coins)}.`);
+  if (coins < 0 && !inventory.allowDebt) return refuse(`Undoing this would leave you with ${formatCoins(coins)}.`);
   let entries = inventory.entries;
   if (transaction.kind === 'buy' || transaction.kind === 'loot') {
     const entry = entries.find((candidate) => candidate.key === transaction.key);
@@ -250,7 +325,7 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
     const current = entries.find((candidate) => candidate.key === transaction.key);
     if (!previous || !current || current.quantity !== previous.quantity) return refuse('The upgraded item is no longer in your inventory.');
     const restored = { ...withoutCustom(current), ...Object.fromEntries(customNames.flatMap((name) => previous[name] === undefined ? [] : [[name, previous[name]]])) };
-    const twin = entries.find((candidate) => candidate.key !== current.key && sameStack(candidate, restored));
+    const twin = entries.find((candidate) => candidate.key !== current.key && sameStack(candidate, restored, holdersOf(entries)));
     entries = twin
       ? entries.filter((candidate) => candidate.key !== current.key)
         .map((candidate) => candidate === twin ? { ...candidate, quantity: candidate.quantity + current.quantity } : candidate)
@@ -259,16 +334,17 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
     const restored = transaction.entry;
     if (!restored) return refuse('This entry can no longer be undone.');
     const existing = entries.find((candidate) => candidate.key === restored.key);
-    entries = existing
-      ? entries.map((candidate) => candidate === existing ? { ...candidate, quantity: candidate.quantity + restored.quantity } : candidate)
-      : [...entries, restored];
-    if (!existing) {
-      const { grip: _grip, ...rest } = restored;
-      entries = merge(entries.slice(0, -1), { ...rest, location: 'carried' });
-    } else if (existing.location === 'equipped' || restored.location === 'equipped') {
-      entries = entries.map((candidate) => candidate === existing ? { ...candidate, quantity: candidate.quantity - restored.quantity } : candidate);
-      const { grip: _grip, ...rest } = restored;
+    const { grip: _grip, ...rest } = restored;
+    if (transaction.released?.length && !existing) {
+      // A container comes back with its contents, as it was before the sale.
+      entries = [...entries.map((candidate) => transaction.released!.includes(candidate.key) && candidate.location === 'carried'
+        ? { ...candidate, container: restored.key } : candidate), { ...rest, location: 'carried' as const }];
+    } else if (!existing) {
       entries = merge(entries, { ...rest, location: 'carried' });
+    } else if (existing.location === 'equipped' || restored.location === 'equipped') {
+      entries = merge(entries, { ...rest, location: 'carried' });
+    } else {
+      entries = entries.map((candidate) => candidate === existing ? { ...candidate, quantity: candidate.quantity + restored.quantity } : candidate);
     }
   }
   const marked = inventory.log.map((entry, at) => at === index ? { ...entry, undone: true } : entry);

@@ -1,4 +1,4 @@
-import { weaponGroupNames, type AbilityId, type BonusType, type Catalog, type Effect, type Feature, type FeatureValue, type Race, type Skill } from '../catalog/types';
+import { weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type Effect, type Feature, type FeatureValue, type Race, type Skill } from '../catalog/types';
 import type { Inventory } from './character';
 import {
   buildWeaponLines, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, type WeaponEffect, type WeaponLine,
@@ -29,6 +29,8 @@ export interface FeatureView {
   type?: 'Ex' | 'Su' | 'Sp';
   uses?: string;
   dc?: number | null;
+  /** Feat and item adjustments already included in uses, DC and values, such as `Extra Channel +2/day`. */
+  adjustments: string[];
   values: { label: string; text: string }[];
   summary: string;
   state?: { id: string; name: string; active: boolean };
@@ -139,6 +141,11 @@ function unique(values: string[]) {
   return [...new Set(values)];
 }
 
+/** The amount plus a flat adjustment, for a scaling amount through its base. */
+function addAmount(amount: Amount, extra: number): Amount {
+  return typeof amount === 'number' ? amount + extra : { ...amount, base: (amount.base ?? 0) + extra };
+}
+
 function renderValue(value: FeatureValue, level: number, modifiers: Modifiers, size: 'small' | 'medium') {
   const suffix = value.text && (value.amount !== undefined || value.dice) ? ` ${value.text}` : '';
   if (value.table || value.bySize) {
@@ -161,12 +168,17 @@ function renderValue(value: FeatureValue, level: number, modifiers: Modifiers, s
   return value.text === undefined ? undefined : { label: value.label, text: value.text };
 }
 
-function renderUses(feature: Feature, level: number, modifiers: Modifiers) {
+const usesUnit: Record<NonNullable<Feature['uses']>['per'], string> = {
+  day: '/day', rounds: ' rounds/day', minutes: ' minutes/day', feet: ' ft/day', points: ' points',
+};
+
+function renderUses(feature: Feature, level: number, modifiers: Modifiers, extra = 0) {
   const { uses } = feature;
   if (!uses) return undefined;
   if (uses.atWillFrom !== undefined && level >= uses.atWillFrom) return 'At will';
-  const amount = evaluateScale(uses.amount, { level, modifiers });
-  if (amount === null) return '—';
+  const base = evaluateScale(uses.amount, { level, modifiers });
+  if (base === null) return '—';
+  const amount = base + extra;
   switch (uses.per) {
     case 'day': return `${amount}/day`;
     case 'rounds': return `${amount} rounds/day`;
@@ -198,7 +210,8 @@ export function evaluateSheet(input: SheetInput) {
   const baseModifiers = Object.fromEntries(abilityIds.map((id) => [id, input.scores[id].modifier])) as Modifiers;
 
   const levelOf = (classId?: string) => classId === undefined ? totalLevel : classLevels.get(classId) ?? totalLevel;
-  const grantedFeats = catalog.feats.filter(({ id }) => grantedFeatIds(active).includes(id) && !input.purchasedFeats.has(id));
+  // Feats granted by features, other feats and items; a purchased feat arrives through `sourcedEffects`.
+  const grantedFeats = catalog.feats.filter(({ id }) => input.feats.has(id) && !input.purchasedFeats.has(id));
   const raw: Entry[] = [
     ...grantedFeats.flatMap((feat) => feat.effects.map((effect) => ({ effect, source: feat.name, level: totalLevel }))),
     ...active.flatMap(({ feature, level }) => feature.effects.map((effect) => ({ effect, source: feature.name, level }))),
@@ -410,6 +423,8 @@ export function evaluateSheet(input: SheetInput) {
     });
 
   const classOrder = [...classLevels.keys()];
+  const modifiers_ = entries.flatMap((entry) => entry.effect.kind === 'feature-modifier'
+    ? [{ ...entry, effect: entry.effect }] : []);
   const optionName = (ids: string[]) => {
     const id = ids.find((candidate) => input.selected.has(candidate));
     return catalog.choiceOptions.find((option) => option.id === id)?.name;
@@ -424,11 +439,47 @@ export function evaluateSheet(input: SheetInput) {
         : source.kind === 'feat'
           ? [1000, catalog.feats.find(({ id }) => id === source.featId)?.name ?? source.featId, 0]
           : [2000, optionName(source.optionIds) ?? feature.name, feature.minLevel ?? 0];
-    const dc = feature.dc === undefined ? undefined : evaluateScale(feature.dc, { level, modifiers: baseModifiers });
+    const mine = modifiers_.filter(({ effect }) => effect.features.includes(feature.id));
+    const adjustments: string[] = [];
+    const amountOf = (value: Amount, entry: typeof mine[number]) =>
+      evaluateScale(value, { level: entry.level, pickLevel: entry.pickLevel, modifiers }) ?? 0;
+    let extraUses = 0;
+    let extraDc = 0;
+    const adjustedValues: Record<string, number> = {};
+    const notes: { label: string; text: string }[] = [];
+    const atWill = feature.uses?.atWillFrom !== undefined && level >= feature.uses.atWillFrom;
+    for (const entry of mine) {
+      const { effect, source } = entry;
+      if (effect.uses !== undefined && feature.uses && !atWill) {
+        const amount = amountOf(effect.uses, entry);
+        extraUses += amount;
+        if (amount) adjustments.push(`${source} ${signed(amount)}${usesUnit[feature.uses.per]}`);
+      }
+      if (effect.dc !== undefined && feature.dc !== undefined) {
+        const amount = amountOf(effect.dc, entry);
+        extraDc += amount;
+        if (amount) adjustments.push(`${source} ${signed(amount)} DC`);
+      }
+      if (effect.value && effect.amount !== undefined) {
+        const target = feature.values?.find(({ label, amount }) => label === effect.value && amount !== undefined);
+        if (target) {
+          const amount = amountOf(effect.amount, entry);
+          adjustedValues[target.label] = (adjustedValues[target.label] ?? 0) + amount;
+          if (amount) adjustments.push(`${source} ${signed(amount)} ${target.label.toLowerCase()}`);
+        }
+      }
+      if (effect.note) notes.push({ label: source, text: effect.note });
+    }
+    const base = feature.dc === undefined ? undefined : evaluateScale(feature.dc, { level, modifiers: baseModifiers });
+    const dc = base === undefined || base === null ? base : base + extraDc;
+    const rendered = (feature.values ?? []).flatMap((value) => {
+      const extra = adjustedValues[value.label];
+      return renderValue(extra ? { ...value, amount: addAmount(value.amount!, extra) } : value, level, baseModifiers, size) ?? [];
+    });
     const view: FeatureView = {
       id: feature.id, name: feature.name, group, type: feature.type,
-      uses: renderUses(feature, level, baseModifiers),
-      values: (feature.values ?? []).flatMap((value) => renderValue(value, level, baseModifiers, size) ?? []),
+      uses: renderUses(feature, level, baseModifiers, extraUses),
+      values: [...rendered, ...notes], adjustments: adjustments.sort((a, b) => a.localeCompare(b)),
       summary: feature.summary,
       state: feature.state ? { ...feature.state, active: activeStates.has(feature.state.id) } : undefined,
     };

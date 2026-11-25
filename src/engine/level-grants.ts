@@ -1,6 +1,7 @@
 import { standardGroups, type Catalog, type CharacterClass, type ChoiceEffect, type ChoiceGrant, type Feat, type Prerequisite } from '../catalog/types';
 import type { CharacterChoices } from './character';
 import { effectDescription, type CharacterIssue, type EvaluatedChoiceGroup, type EvaluatedChoiceSlot } from './choices';
+import type { ExtraAllowance } from './effects';
 import { firstPrerequisite, type RuleContext } from './prerequisites';
 
 export interface LevelOption {
@@ -24,12 +25,14 @@ export interface LevelGrant {
   allowRepeat?: boolean;
   prerequisites?: Prerequisite[];
   options: LevelOption[];
+  /** Picks added by feats or items; already part of `count`. */
+  extra?: ExtraAllowance;
 }
 
 function featToOption(catalog: Catalog, feat: Feat, ignorePrerequisites = false): LevelOption {
   return {
     id: feat.id, name: feat.name, source: catalog.sourceByKind.feats[feat.id], featId: feat.id,
-    detail: [...(feat.note ? [feat.note] : []), ...feat.effects.map((effect) => effectDescription(effect))],
+    detail: [...(feat.note ? [feat.note] : []), ...feat.effects.map((effect) => effectDescription(effect, undefined, catalog))],
     effects: feat.effects, prerequisites: ignorePrerequisites ? [] : feat.prerequisites,
   };
 }
@@ -78,7 +81,8 @@ function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOption[] 
     });
 }
 
-export function levelGrants(catalog: Catalog, characterClass: CharacterClass, classLevel: number, totalLevel: number): LevelGrant[] {
+export function levelGrants(catalog: Catalog, characterClass: CharacterClass, classLevel: number, totalLevel: number,
+  extra: ReadonlyMap<string, ExtraAllowance> = new Map()): LevelGrant[] {
   const core = catalog.manifest.book ?? catalog.manifest.name;
   const result = catalog.choiceGrants.flatMap((grant): LevelGrant[] => {
     const trigger = grant.trigger;
@@ -86,9 +90,10 @@ export function levelGrants(catalog: Catalog, characterClass: CharacterClass, cl
     const subject = trigger.kind === 'class-level' ? characterClass.id : 'character';
     const level = trigger.kind === 'class-level' ? classLevel : totalLevel;
     if (!trigger.levels.includes(level) || (trigger.kind === 'class-level' && trigger.classId !== characterClass.id)) return [];
+    const added = grant.pool.kind === 'options' ? extra.get(grant.id) : undefined;
     return [{
       id: `${grant.id}:${subject}:${level}`, groupId: grant.groupId, name: grant.name, source: grant.source,
-      count: grant.allowance.kind === 'fixed' ? grant.allowance.count : 0,
+      count: (grant.allowance.kind === 'fixed' ? grant.allowance.count : 0) + (added?.count ?? 0), extra: added,
       optional: !grant.required, prerequisites: grant.prerequisites, allowRepeat: grant.allowRepeat,
       options: configuredOptions(catalog, grant),
     }];
@@ -171,15 +176,17 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
     const values = selections.filter((entry) => entry.grant === grant);
     const active = !blocked;
     if (active && !grant.optional && values.length < grant.count) addIssue(field, `Choose ${grant.count - values.length} for ${grant.name}.`);
+    const overage = active && values.length > grant.count ? `Clear ${values.length - grant.count} to bring this choice within its allowance.` : undefined;
+    if (overage) addIssue(field, overage);
     const slot: EvaluatedChoiceSlot = {
-      id: grant.id, name: grant.name, field, source: grant.source, poolKind: 'options', reason: blocked,
+      id: grant.id, name: grant.name, field, source: grant.source, poolKind: 'options', reason: blocked ?? overage, extra: grant.extra,
       used: values.length, allowed: active ? grant.count : 0, replaceable: active && grant.count === 1,
       selected: values.map(({ key, index, option }) => {
         const target = `${field}:${index}`;
         const effective = selected.has(`${grant.id}:${index}`);
         const reason = effective ? undefined
           : !option ? 'This option is unavailable. Enable its source or clear the selection.'
-            : optionReason(grant, option) ?? (index >= grant.count ? 'This grant has no remaining choices.' : 'This choice is already selected.');
+            : optionReason(grant, option) ?? (index >= grant.count ? overage ?? 'This grant has no remaining choices.' : 'This choice is already selected.');
         if (reason) addIssue(target, reason);
         return { id: key, name: option?.name ?? key, field: target, detail: option?.detail ?? [], effective, index, reason, source: option?.source };
       }),

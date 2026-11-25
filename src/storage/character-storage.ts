@@ -128,11 +128,15 @@ function isInventoryEntry(value: unknown): boolean {
     && (value.size === 'small' || value.size === 'medium')
     && (value.strengthRating === undefined
       || (Number.isInteger(value.strengthRating) && (value.strengthRating as number) >= 0 && (value.strengthRating as number) <= 5))
+    && (value.container === undefined || (typeof value.container === 'string' && value.container.length > 0))
     && isCustomization(value);
 }
 function isInventory(value: unknown): boolean {
-  if (!object(value) || !Number.isSafeInteger(value.coins) || (value.coins as number) < 0
+  if (!object(value) || !Number.isSafeInteger(value.coins) || ((value.coins as number) < 0 && value.allowDebt !== true)
     || !Array.isArray(value.entries) || !Array.isArray(value.log)) return false;
+  if (value.allowDebt !== undefined && typeof value.allowDebt !== 'boolean') return false;
+  if (value.sellPercent !== undefined
+    && (!Number.isInteger(value.sellPercent) || (value.sellPercent as number) < 0 || (value.sellPercent as number) > 100)) return false;
   if (!value.entries.every(isInventoryEntry)) return false;
   const keys = (value.entries as { key: string }[]).map(({ key }) => key);
   return new Set(keys).size === keys.length && value.log.every((entry) => object(entry)
@@ -142,6 +146,7 @@ function isInventory(value: unknown): boolean {
     && (entry.itemId === undefined || typeof entry.itemId === 'string')
     && (entry.quantity === undefined || Number.isSafeInteger(entry.quantity))
     && (entry.entry === undefined || isInventoryEntry(entry.entry))
+    && (entry.released === undefined || (Array.isArray(entry.released) && entry.released.every((key) => typeof key === 'string')))
     && (entry.undone === undefined || typeof entry.undone === 'boolean'));
 }
 function isChoices(value: unknown): value is CharacterChoices {

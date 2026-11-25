@@ -1,3 +1,4 @@
+import type { OwnedEffect } from './effects';
 import { isWeaponProficient } from './proficiency';
 import { abilityNames, type AbilityId, type Catalog, type CharacterClass, type Prerequisite } from '../catalog/types';
 
@@ -15,6 +16,8 @@ export interface RuleContext {
   proficiencies?: ReadonlySet<string>;
   deityId?: string;
   alignment?: string;
+  /** Effects of owned features, picked options, feats and items. */
+  owned?: readonly OwnedEffect[];
 }
 
 export const ruleId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

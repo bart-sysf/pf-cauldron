@@ -362,21 +362,25 @@ entries:
     note: "Benefit: You can channel energy two additional times per day. Special: If a paladin with the ability to channel positive energy takes this feat, she can use lay on hands four additional times a day, but only to channel positive energy. Prerequisites: Channel energy class feature."
     prerequisites:
       - { kind: "class-feature", id: "channel-energy" }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [cleric-channel-energy], uses: 2 }
+      - { kind: feature-modifier, features: [paladin-channel-positive-energy], note: "+4 lay on hands uses per day, for channeling only" }
   - id: extra-ki
     name: "Extra Ki"
     category: general
     note: "Benefit: Your ki pool increases by 2. Special: You can gain Extra Ki multiple times. Its effects stack. Prerequisites: Ki pool class feature."
     prerequisites:
       - { kind: "class-feature", id: "ki-pool" }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [monk-ki-pool], uses: 2 }
   - id: extra-lay-on-hands
     name: "Extra Lay On Hands"
     category: general
     note: "Benefit: You can use your lay on hands ability two additional times per day. Special: You can gain Extra Lay On Hands multiple times. Its effects stack. Prerequisites: Lay on hands class feature."
     prerequisites:
       - { kind: "class-feature", id: "lay-on-hands" }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [paladin-lay-on-hands], uses: 2 }
   - id: extra-mercy
     name: "Extra Mercy"
     category: general
@@ -391,14 +395,16 @@ entries:
     note: "Benefit: You can use bardic performance for 6 additional rounds per day. Special: You can gain Extra Performance multiple times. Its effects stack. Prerequisites: Bardic performance class feature."
     prerequisites:
       - { kind: "class-feature", id: "bardic-performance" }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [bard-bardic-performance], uses: 6 }
   - id: extra-rage
     name: "Extra Rage"
     category: general
     note: "Benefit: You can rage for 6 additional rounds per day. Special: You can gain Extra Rage multiple times. Its effects stack. Prerequisites: Rage class feature."
     prerequisites:
       - { kind: "class-feature", id: "rage" }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [barbarian-rage], uses: 6 }
   - id: far-shot
     name: "Far Shot"
     category: combat
@@ -637,7 +643,8 @@ entries:
     note: "Benefit: Add 2 to the DC of saving throws made to resist the effects of your channel energy ability. Prerequisites: Channel energy class feature."
     prerequisites:
       - { kind: "class-feature", id: "channel-energy" }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [cleric-channel-energy, paladin-channel-positive-energy], dc: 2 }
   - id: improved-counterspell
     name: "Improved Counterspell"
     category: general

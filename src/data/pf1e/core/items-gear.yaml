@@ -7,18 +7,21 @@ entries:
     price: 200
     weight: 2
     smallWeight: quarter
+    container: { volume: "about 2 cubic feet" }
   - id: barrel
     name: "Barrel (empty)"
     type: gear
     section: adventuring
     price: 200
     weight: 30
+    container: {}
   - id: basket
     name: "Basket (empty)"
     type: gear
     section: adventuring
     price: 40
     weight: 1
+    container: { volume: "about 2 cubic feet" }
   - id: bedroll
     name: "Bedroll"
     type: gear
@@ -57,6 +60,7 @@ entries:
     section: adventuring
     price: 50
     weight: 2
+    container: { volume: "1–2 gallons of liquid" }
   - id: caltrops
     name: "Caltrops"
     type: gear
@@ -81,6 +85,7 @@ entries:
     section: adventuring
     price: 100
     weight: 0.5
+    container: {}
   - id: chain
     name: "Chain (10 ft.)"
     type: gear
@@ -99,6 +104,7 @@ entries:
     section: adventuring
     price: 200
     weight: 25
+    container: { volume: "2 cubic feet" }
   - id: crowbar
     name: "Crowbar"
     type: gear
@@ -298,6 +304,7 @@ entries:
     price: 100
     weight: 0.5
     smallWeight: quarter
+    container: { volume: "100–200 coins or two apples" }
   - id: portable-ram
     name: "Ram, portable"
     type: gear
@@ -330,6 +337,14 @@ entries:
     price: 10
     weight: 0.5
     smallWeight: quarter
+    container: { volume: "about 4 cubic feet" }
+  - id: saddlebags
+    name: "Saddlebags"
+    type: gear
+    section: adventuring
+    price: 400
+    weight: 8
+    container: { volume: "20 lb per side", pounds: 40 }
   - id: sealing-wax
     name: "Sealing wax"
     type: gear
@@ -603,6 +618,7 @@ entries:
     price: 500
     weight: 2
     note: "Material components without a listed cost."
+    container: {}
   - id: blank-spellbook
     name: "Spellbook, wizard's (blank)"
     type: gear

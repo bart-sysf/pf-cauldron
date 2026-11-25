@@ -1,7 +1,7 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { describe, expect, it } from 'vitest';
 import { loadCatalog } from '../src/catalog/load';
-import { applyChoice, createCharacter, evaluateCharacter, rulesetVersion, type CharacterChoices } from '../src/engine/character';
+import { applyChoice, createCharacter, evaluateCharacter, rulesetVersion, type CharacterChoices, type Inventory } from '../src/engine/character';
 import { evaluateAdvancement } from '../src/engine/progression';
 import { createCharacterStorage } from '../src/storage/character-storage';
 
@@ -162,6 +162,79 @@ describe('bundled catalog extension', () => {
       control.advancement.push(entry('test-savant'));
       // Now at savant level 3: one level since the pick.
       expect(reflexGain(choices, control)).toBe(1);
+    });
+  });
+
+  describe('shared effect vocabulary for feats and items', () => {
+    const cleric = (picks: Record<string, string[]>, inventory?: Inventory): CharacterChoices => ({
+      ...createCharacter(), generation: { method: 'manual' as const }, creationStep: null, raceId: 'human', classId: 'cleric',
+      favoredClassIds: ['cleric'], deityId: 'sarenrae', alignment: 'Neutral Good',
+      baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: 16, cha: 14 },
+      picks: { 'human-adjustment': ['racial-wis'], 'cleric-channel:cleric:1': ['cleric-channel-positive'],
+        'cleric-domain:cleric:1': ['cleric-domain-healing', 'cleric-domain-good'], ...picks },
+      ...(inventory ? { inventory } : {}),
+    });
+    const worn = (itemId: string, location: 'equipped' | 'carried' = 'equipped'): Inventory =>
+      ({ coins: 0, log: [], entries: [{ key: 'e0', itemId, quantity: 1, location, size: 'medium' }] });
+
+    it('accepts every character effect kind on a feat', () => {
+      const feat = catalog.feats.find(({ id }) => id === 'test-everything')!;
+      expect(new Set(feat.effects.map(({ kind }) => kind)).size).toBe(feat.effects.length);
+      expect(feat.effects.map(({ kind }) => kind)).toEqual(expect.arrayContaining(['feature-modifier', 'extra-choice', 'extra-feat', 'language']));
+    });
+
+    it('accepts item effects of other kinds', () => {
+      expect(catalog.items.find(({ id }) => id === 'test-circlet')!.effects!.map(({ kind }) => kind))
+        .toEqual(['language', 'class-skill', 'skill-ranks', 'grant-feat']);
+    });
+
+    const extra = (kind: 'feats' | 'items', body: string) => ({
+      ...Object.fromEntries(Object.entries({ ...core, ...extension })),
+      './fixtures/catalog/extension/dangling.yaml': `kind: ${kind}\nentries:\n${body}`,
+    });
+    it('fails to load a dangling feature or grant reference', () => {
+      const feat = (effect: string) => `  - id: dangling\n    name: Dangling\n    category: general\n    prerequisites: []\n    effects: [${effect}]\n`;
+      expect(() => loadCatalog(extra('feats', feat('{ kind: feature-modifier, features: [no-such-feature], uses: 1 }'))))
+        .toThrow(/dangling.yaml.*features.*unknown reference no-such-feature/);
+      expect(() => loadCatalog(extra('feats', feat('{ kind: extra-choice, grant: no-such-grant, count: 1 }'))))
+        .toThrow(/dangling.yaml.*grant.*unknown reference no-such-grant/);
+      expect(() => loadCatalog(extra('items', '  - id: dangling-ring\n    name: Dangling ring\n    type: wondrous\n    slot: ring\n    price: 100\n    weight: 0\n    effects: [{ kind: extra-choice, grant: no-such-grant, count: 1 }]\n')))
+        .toThrow(/dangling.yaml.*unknown reference no-such-grant/);
+      expect(() => loadCatalog(extra('feats', feat('{ kind: feature-modifier, features: [cleric-channel-energy] }'))))
+        .toThrow(/needs uses, dc, value\+amount or note/);
+    });
+
+    it('makes a weapon proficient through a worn item only', () => {
+      const wizard = (inventory: Inventory) => ({
+        ...createCharacter(), generation: { method: 'manual' as const }, creationStep: null, raceId: 'human', classId: 'wizard',
+        favoredClassIds: ['wizard'], baseScores: { str: 10, dex: 10, con: 10, int: 16, wis: 10, cha: 10 }, inventory,
+        picks: { 'human-adjustment': ['racial-int'] },
+      });
+      const held = (location: 'equipped' | 'carried') => ({ ...worn('test-gauntlets', location),
+        entries: [...worn('test-gauntlets', location).entries,
+          { key: 'e1', itemId: 'longsword', quantity: 1, location: 'equipped' as const, grip: 'main' as const, size: 'medium' as const }] });
+      const notes = (inventory: Inventory) => evaluateCharacter(catalog, wizard(inventory)).equipment.weapons[0].notes;
+      expect(notes(held('equipped'))).not.toContain('Not proficient');
+      expect(notes(held('carried'))).toContain('Not proficient');
+    });
+
+    it.each([
+      ['feat', () => cleric({ 'level-one': ['test-scholar'] })],
+      ['item', () => cleric({ 'level-one': ['toughness'] }, worn('test-circlet'))],
+    ] as const)('brings a %s language, class skill, skill ranks and granted feat to the character', (_name, build) => {
+      const choices = build();
+      const plain = evaluateCharacter(catalog, cleric({ 'level-one': ['toughness'] }));
+      const result = evaluateCharacter(catalog, choices);
+      expect(result.languages.automatic).toContain('dwarven');
+      expect(result.skills.find(({ id }) => id === 'appraise')!.classSkill).toBe(true);
+      expect(result.skillBudget).toBe(plain.skillBudget! + 2);
+      expect(result.progression.feats.map(({ id }) => id)).toContain('dodge');
+    });
+
+    it('does not apply the item effects when the item is only carried', () => {
+      const result = evaluateCharacter(catalog, cleric({ 'level-one': ['toughness'] }, worn('test-circlet', 'carried')));
+      expect(result.languages.automatic).not.toContain('dwarven');
+      expect(result.progression.feats.map(({ id }) => id)).not.toContain('dodge');
     });
   });
 });

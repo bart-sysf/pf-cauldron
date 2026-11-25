@@ -1,5 +1,6 @@
 import { abilityNames, alignmentNames, type AbilityId, type Catalog } from '../catalog/types';
 import { changePicks, makeChoiceEvaluator, type CharacterIssue, type ChoiceCommand } from './choices';
+import { extraAllowance, sameAllowance } from './effects';
 import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from './ability-generation';
 import { characterProgression, favoredClasses, oldLevelPicks, startingLevelGrants, startingRuleContext, type StartingState } from './progression';
 import { classEligibility } from './prerequisites';
@@ -42,6 +43,8 @@ export interface InventoryEntry extends Customization {
   size: 'small' | 'medium';
   /** Composite bows, 0 to 5. */
   strengthRating?: number;
+  /** Key of the equipped container entry that holds this entry. Only for entries that are carried. */
+  container?: string;
 }
 export interface InventoryTransaction {
   id: string;
@@ -56,9 +59,19 @@ export interface InventoryTransaction {
   quantity?: number;
   /** Sell and discard: the removed units, for undo. Upgrade: the units before the change. */
   entry?: InventoryEntry;
+  /** Sell and discard of a container: keys of the contents it released, for undo. */
+  released?: string[];
   undone?: boolean;
 }
-export interface Inventory { coins: number; entries: InventoryEntry[]; log: InventoryTransaction[] }
+export interface Inventory {
+  coins: number;
+  entries: InventoryEntry[];
+  log: InventoryTransaction[];
+  /** The balance may go below zero. */
+  allowDebt?: boolean;
+  /** Percent of the listed price a sale pays, 0 to 100. Half when absent. */
+  sellPercent?: number;
+}
 
 export interface CharacterChoices {
   name: string;
@@ -190,36 +203,56 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     scores[ability] = { base, adjustment, score, modifier: score === null ? null : Math.floor((score - 10) / 2) };
   }
 
-  const evaluated = choiceEvaluator.finish(scores, startingRuleContext(catalog, choices, scores));
-  const effects = [...automaticEffects, ...evaluated.effects];
   const intelligence = scores.int.modifier;
-  const skillBudget = characterClass && intelligence !== null
-    ? Math.max(1, characterClass.skillRanks + intelligence) + effects.reduce((sum, { effect }) => effect.kind === 'skill-ranks' ? sum + effect.value : sum, 0)
-    : null;
-  const spentRanks = Object.values(choices.skillRanks).reduce(
-    (sum, rank) => sum + (Number.isInteger(rank) && rank > 0 ? rank : 0), 0,
-  );
-  if (skillBudget !== null && spentRanks !== skillBudget) {
-    const remaining = skillBudget - spentRanks;
-    issue('skills', remaining > 0
-      ? `Assign ${remaining} more skill ${remaining === 1 ? 'rank' : 'ranks'}.`
-      : `Remove ${-remaining} skill ${remaining === -1 ? 'rank' : 'ranks'} to stay within your budget.`);
+  const rules = startingRuleContext(catalog, choices, scores);
+  // Feats and items can add choices; the final progression knows every owned effect, so settle over a few passes.
+  let outside = rules.owned ?? [];
+  let result: { evaluated: ReturnType<typeof choiceEvaluator.finish>; skillBudget: number | null; spentRanks: number;
+    inactiveSkills: [string, number][]; grants: ReturnType<typeof startingLevelGrants>;
+    progression: ReturnType<typeof characterProgression> } | undefined;
+  let pass = 0;
+  for (;; pass++) {
+    const evaluated = choiceEvaluator.finish(scores, rules, outside);
+    const effects = [...automaticEffects, ...evaluated.effects];
+    const passIssues: CharacterIssue[] = [];
+    // A feat arrives through its pick and through the owned list; each effect counts once.
+    const ranksFrom = [...new Set([...effects.map(({ effect }) => effect), ...(rules.owned ?? []).map(({ effect }) => effect)])];
+    const skillBudget = characterClass && intelligence !== null
+      ? Math.max(1, characterClass.skillRanks + intelligence) + ranksFrom.reduce((sum, effect) => effect.kind === 'skill-ranks' ? sum + effect.value : sum, 0)
+      : null;
+    const spentRanks = Object.values(choices.skillRanks).reduce(
+      (sum, rank) => sum + (Number.isInteger(rank) && rank > 0 ? rank : 0), 0,
+    );
+    if (skillBudget !== null && spentRanks !== skillBudget) {
+      const remaining = skillBudget - spentRanks;
+      passIssues.push({ field: 'skills', message: remaining > 0
+        ? `Assign ${remaining} more skill ${remaining === 1 ? 'rank' : 'ranks'}.`
+        : `Remove ${-remaining} skill ${remaining === -1 ? 'rank' : 'ranks'} to stay within your budget.` });
+    }
+    const knownSkills = new Set(catalog.skills.map(({ id }) => id));
+    const inactiveSkills = Object.entries(choices.skillRanks).filter(([id, rank]) => !knownSkills.has(id) && rank !== 0);
+    for (const [id] of inactiveSkills) passIssues.push({ field: `skill:${id}`, message: `Remove the rank in unavailable skill ${id}.` });
+    const validRanks: Record<string, number> = {};
+    for (const [id, rank] of Object.entries(choices.skillRanks)) {
+      if (!knownSkills.has(id)) continue;
+      if (rank !== 0 && rank !== 1) passIssues.push({ field: `skill:${id}`, message: 'At level 1, use zero or one rank.' });
+      if (rank === 1 && skillBudget !== null && spentRanks <= skillBudget) validRanks[id] = 1;
+    }
+    const featSlots = evaluated.choiceGroups.flatMap(({ slots }) => slots.flatMap((slot) =>
+      slot.featCategory ? slot.selected.filter(({ effective }) => effective).map(({ id }) => ({ id, grantId: slot.id })) : [],
+    ));
+    const starting: StartingState = { abilities: scores, effects, skillRanks: validRanks, featSlots };
+    const grants = startingLevelGrants(catalog, choices, starting);
+    const progression = characterProgression(catalog, choices, starting, grants);
+    if (pass < 2 && !sameAllowance(extraAllowance(outside), extraAllowance(progression.owned))) {
+      outside = progression.owned;
+      continue;
+    }
+    issues.push(...passIssues);
+    result = { evaluated, skillBudget, spentRanks, inactiveSkills, grants, progression };
+    break;
   }
-  const knownSkills = new Set(catalog.skills.map(({ id }) => id));
-  const inactiveSkills = Object.entries(choices.skillRanks).filter(([id, rank]) => !knownSkills.has(id) && rank !== 0);
-  for (const [id] of inactiveSkills) issue(`skill:${id}`, `Remove the rank in unavailable skill ${id}.`);
-  const validRanks: Record<string, number> = {};
-  for (const [id, rank] of Object.entries(choices.skillRanks)) {
-    if (!knownSkills.has(id)) continue;
-    if (rank !== 0 && rank !== 1) issue(`skill:${id}`, 'At level 1, use zero or one rank.');
-    if (rank === 1 && skillBudget !== null && spentRanks <= skillBudget) validRanks[id] = 1;
-  }
-  const featSlots = evaluated.choiceGroups.flatMap(({ slots }) => slots.flatMap((slot) =>
-    slot.featCategory ? slot.selected.filter(({ effective }) => effective).map(({ id }) => ({ id, grantId: slot.id })) : [],
-  ));
-  const starting: StartingState = { abilities: scores, effects, skillRanks: validRanks, featSlots };
-  const grants = startingLevelGrants(catalog, choices, starting);
-  const progression = characterProgression(catalog, choices, starting, grants);
+  const { evaluated, spentRanks, inactiveSkills, grants, progression } = result!;
   const mechanicalIssues = [...issues, ...evaluated.issues, ...grants.issues, ...progression.state.issues];
   const groups = new Map(evaluated.choiceGroups.map((group) => [group.id, group]));
   for (const group of grants.groups) {
