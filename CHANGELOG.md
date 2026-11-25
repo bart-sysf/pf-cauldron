@@ -1,3 +1,21 @@
+# [1.9.0](https://github.com/bart-sysf/pf-featforge/compare/v1.8.0...v1.9.0) (2026-11-25)
+
+
+### Bug Fixes
+
+* dashboard choice lists skip empty categories ([a8c59af](https://github.com/bart-sysf/pf-featforge/commit/a8c59af6193fbadb72a56c40f6c4130020cab7f0))
+* keep unequip icons and the loot info button inline ([745ee51](https://github.com/bart-sysf/pf-featforge/commit/745ee514fe73852c91dd39056b6ecb4bf87ea7fd))
+
+
+### Features
+
+* add an App features page linked from the footer ([b8a0761](https://github.com/bart-sysf/pf-featforge/commit/b8a0761d736544ad9ada0311f48e73d230ade4fa))
+* calmer dashboard side column and roster status icons ([d1f5111](https://github.com/bart-sysf/pf-featforge/commit/d1f5111eb1fedc244e8c978e65f456a35f7275be))
+* flash notifications for the character views ([e500b25](https://github.com/bart-sysf/pf-featforge/commit/e500b256306dd374f28042e82744dd4139a8cebb))
+* footer says where character data lives ([7764936](https://github.com/bart-sysf/pf-featforge/commit/7764936742640fab59ff05caa382647588d3ba12))
+* shop and inventory flashes, wearable gear, tidier rows, searchable abilities, longer header label ([c8db61d](https://github.com/bart-sysf/pf-featforge/commit/c8db61dc79212d8d7abe49d00cb5d4aef8266230))
+* wear mundane gear on a body slot (engine and storage) ([7bb8727](https://github.com/bart-sysf/pf-featforge/commit/7bb8727fa9bd8bbc0d674389628de9bf7be1092c))
+
 # [1.8.0](https://github.com/bart-sysf/pf-featforge/compare/v1.7.0...v1.8.0) (2026-11-25)
 
 
