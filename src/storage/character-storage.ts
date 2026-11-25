@@ -120,11 +120,13 @@ function isCustomization(value: Record<string, unknown>): boolean {
       && (second.abilities === undefined || (stringList(second.abilities) && (second.abilities as string[]).length <= 12))))
     && (value.spikes === undefined || typeof value.spikes === 'boolean');
 }
+const wornIds = ['head', 'headband', 'eyes', 'neck', 'shoulders', 'body', 'chest', 'belt', 'wrists', 'hands', 'ring', 'feet', 'other'];
 function isInventoryEntry(value: unknown): boolean {
   return object(value) && typeof value.key === 'string' && value.key.length > 0 && typeof value.itemId === 'string'
     && Number.isSafeInteger(value.quantity) && (value.quantity as number) >= 1
     && ['equipped', 'carried', 'stored'].includes(value.location as string)
     && (value.grip === undefined || ['main', 'off', 'two-handed'].includes(value.grip as string))
+    && (value.worn === undefined || (value.location === 'equipped' && wornIds.includes(value.worn as string)))
     && (value.size === 'small' || value.size === 'medium')
     && (value.strengthRating === undefined
       || (Number.isInteger(value.strengthRating) && (value.strengthRating as number) >= 0 && (value.strengthRating as number) <= 5))

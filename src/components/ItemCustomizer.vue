@@ -7,6 +7,7 @@ import {
   applicableAbilities, applicableMaterials, creatureTypes, customName, customPrice, energyTypes, entryWeight, isDouble,
   isMasterwork, materialOf, normalizeCustom, validateCustomization, type Customization,
 } from '../engine/customization';
+import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
 
 const props = defineProps<{ catalog: Catalog; balance: number; looting: boolean; debt?: boolean }>();
 const emit = defineEmits<{ submit: [mode: 'buy' | 'upgrade', custom: Customization, loot?: boolean] }>();
@@ -24,6 +25,7 @@ const masterwork = ref(false);
 const material = ref('');
 const spikes = ref(false);
 const choices = reactive<Record<string, string>>({});
+const abilitySearch = ref('');
 
 function fill(state: EndState, source?: { enhancement?: number; abilities?: string[] }) {
   state.enhancement = source?.enhancement ?? 0;
@@ -44,6 +46,7 @@ function open(target: { item: Item; size: 'small' | 'medium'; strengthRating?: n
   masterwork.value = Boolean(entry?.masterwork);
   material.value = entry?.material ?? '';
   spikes.value = Boolean(entry?.spikes);
+  abilitySearch.value = '';
   for (const key of Object.keys(choices)) delete choices[key];
   Object.assign(choices, entry?.choices ?? {});
   dialog.value?.showModal();
@@ -52,6 +55,11 @@ defineExpose({ open });
 
 const materials = computed(() => item.value ? applicableMaterials(props.catalog, item.value) : []);
 const abilities = computed(() => item.value ? applicableAbilities(props.catalog, item.value) : []);
+const abilityMatches = computed(() => new Map(fuzzyFilter(abilities.value, abilitySearch.value.trim(), (ability) => ability.name)
+  .map(({ item, match }) => [item.id, highlightParts(item.name, match.indices)] as const)));
+/** Abilities that match the search, plus any already checked on this end. */
+const visibleAbilities = (end: EndState) => abilities.value.filter((ability) => abilityMatches.value.has(ability.id) || end.abilities.includes(ability.id))
+  .map((ability) => ({ ability, parts: abilityMatches.value.get(ability.id) ?? [{ text: ability.name, mark: false }] }));
 const double = computed(() => isDouble(item.value));
 const canSpike = computed(() => item.value?.type === 'armor' || (item.value?.type === 'shield' && item.value.id !== 'tower-shield' && item.value.id !== 'buckler'));
 const ammunition = computed(() => item.value?.type === 'ammunition');
@@ -99,7 +107,8 @@ function submit(loot = false) {
       <h2 id="customizer-heading">Customize {{ item.name }}</h2>
       <div class="customizer-fields">
         <div class="field customizer-check">
-          <label><input type="checkbox" :checked="masterwork || forced" :disabled="forced"
+          <span class="check-spacer" aria-hidden="true">&nbsp;</span>
+          <label class="check-row"><input type="checkbox" :checked="masterwork || forced" :disabled="forced"
             @change="masterwork = ($event.target as HTMLInputElement).checked" /> Masterwork</label>
           <span v-if="forced" class="section-note">Always masterwork with this enhancement or material.</span>
         </div>
@@ -123,18 +132,24 @@ function submit(loot = false) {
           </select>
         </div>
         <div v-if="canSpike" class="field customizer-check">
-          <label><input v-model="spikes" type="checkbox" /> {{ item.type === 'armor' ? 'Armor spikes' : 'Shield spikes' }}</label>
+          <span class="check-spacer" aria-hidden="true">&nbsp;</span>
+          <label class="check-row"><input v-model="spikes" type="checkbox" /> {{ item.type === 'armor' ? 'Armor spikes' : 'Shield spikes' }}</label>
         </div>
       </div>
 
+      <div v-if="abilities.length" class="field customizer-search">
+        <label for="customizer-ability-search">Search special abilities</label>
+        <input id="customizer-ability-search" v-model="abilitySearch" type="search" autocomplete="off" />
+      </div>
       <template v-for="(end, index) in (double ? [first, second] : [first])" :key="index">
         <fieldset v-if="abilities.length" class="customizer-abilities">
           <legend>{{ double ? (index ? 'Special abilities, second end' : 'Special abilities, first end') : 'Special abilities' }}</legend>
-          <div v-for="ability in abilities" :key="ability.id" class="customizer-ability">
+          <p v-if="!visibleAbilities(end).length" class="section-note" role="status">No matching special abilities.</p>
+          <div v-for="{ ability, parts } in visibleAbilities(end)" :key="ability.id" class="customizer-ability">
             <label :for="`ability-${index}-${ability.id}`">
               <input :id="`ability-${index}-${ability.id}`" type="checkbox" :checked="end.abilities.includes(ability.id)"
                 @change="toggle(end, ability.id, ($event.target as HTMLInputElement).checked)" />
-              {{ ability.name }} <span class="section-note">({{ priceText(ability) }})</span>
+              <span><template v-for="(part, at) in parts" :key="at"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></span> <span class="section-note">({{ priceText(ability) }})</span>
             </label>
             <select v-if="ability.choice && end.abilities.includes(ability.id)" :aria-label="`${ability.name} choice`"
               :value="choices[ability.id] ?? ''" @change="choices[ability.id] = ($event.target as HTMLSelectElement).value">

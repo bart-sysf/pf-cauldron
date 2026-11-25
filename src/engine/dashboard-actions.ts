@@ -80,7 +80,7 @@ export type PrimaryAction =
 
 /** The one button at the top of the character actions. */
 export function primaryAction(input: PrimaryInput): PrimaryAction {
-  if (input.creationStep !== null && input.advancement === 0 && input.resumeHref) {
+  if (input.creationStep !== null && input.advancement === 0 && input.openActions > 0 && input.resumeHref) {
     return { kind: 'resume', label: 'Continue creation', href: input.resumeHref };
   }
   if (input.openActions > 0 && input.firstAction) {

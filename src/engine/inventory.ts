@@ -1,4 +1,4 @@
-import type { Catalog, Item, Weapon } from '../catalog/types';
+import type { Catalog, Item, Slot, Weapon } from '../catalog/types';
 import type { Inventory, InventoryEntry, InventoryTransaction } from './character';
 import { formatCoins } from './coins';
 import {
@@ -12,6 +12,8 @@ export type Outcome<T = object> = ({ ok: true; inventory: Inventory } & T) | { o
 /** Values the caller supplies so the functions stay pure and tests stay deterministic. */
 export interface Ids { key: string; id: string; at: string }
 type Grip = NonNullable<InventoryEntry['grip']>;
+export type WornSlot = Slot | 'other';
+export const wornSlots: readonly WornSlot[] = ['head', 'headband', 'eyes', 'neck', 'shoulders', 'body', 'chest', 'belt', 'wrists', 'hands', 'ring', 'feet', 'other'];
 
 const safe = (value: number) => Number.isSafeInteger(value) && value <= 1e12;
 const refuse = (message: string): { ok: false; message: string } => ({ ok: false, message });
@@ -25,6 +27,12 @@ export function allowedGrips(item: Weapon): Grip[] {
   if (item.category === 'ranged') return item.hands === 2 ? ['two-handed'] : ['main', 'off'];
   return ['main', 'off'];
 }
+
+/** Mundane gear that can be worn on a body slot. */
+export const isWearable = (item: Item | undefined) => item?.type === 'gear' && item.section !== 'substance' && !isContainer(item);
+
+/** Drops what only means something while equipped. */
+const withoutUse = ({ grip: _grip, worn: _worn, ...rest }: InventoryEntry): InventoryEntry => rest;
 
 function withoutContainer(entry: InventoryEntry): InventoryEntry {
   const { container: _container, ...rest } = entry;
@@ -59,6 +67,7 @@ const holdersOf = (entries: readonly InventoryEntry[]) => new Set(entries.flatMa
 export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders: ReadonlySet<string> = new Set()) =>
   entry.itemId === other.itemId && entry.size === other.size
   && entry.strengthRating === other.strengthRating && entry.location === other.location && !entry.grip && !other.grip
+  && entry.worn === other.worn
   && entry.container === other.container && !holders.has(entry.key) && !holders.has(other.key)
   && customKey(entry) === customKey(other);
 
@@ -197,14 +206,27 @@ export function equip(inventory: Inventory, catalog: Catalog, key: string, grip?
       || (wanted.main && hands.main) || (wanted.off && hands.off) || displaced.has(candidate.key);
     if (!conflict) return candidate;
     moved.push(customName(catalog, candidate));
-    const { grip: _grip, ...rest } = candidate;
-    return { ...rest, location: 'carried' as const };
+    return { ...withoutUse(candidate), location: 'carried' as const };
   });
   // Moved items merge back into matching carried stacks.
   const holders = holdersOf(inventory.entries);
   const merged = entries.reduce<InventoryEntry[]>((all, candidate) => candidate.location === 'carried' && !candidate.grip
     ? merge(all, candidate, holders) : [...all, candidate], []);
   return { ok: true, inventory: { ...inventory, entries: merged }, moved };
+}
+
+/** Wears one unit of mundane gear on a body slot. It displaces nothing and writes no log entry. */
+export function wear(inventory: Inventory, catalog: Catalog, key: string, slot: WornSlot): Outcome {
+  const entry = inventory.entries.find((candidate) => candidate.key === key);
+  const item = entry && find(catalog, entry.itemId);
+  if (!entry || !item) return refuse('That item is no longer in your inventory.');
+  if (!isWearable(item)) return refuse(`${item.name} can't be worn.`);
+  if (!wornSlots.includes(slot)) return refuse('Choose where to wear it.');
+  const { entries: split, target } = takeOne(inventory.entries, key, new Set(inventory.entries.map((candidate) => candidate.key)));
+  const holders = holdersOf(inventory.entries);
+  const moved: InventoryEntry = { ...withoutContainer(target), location: 'equipped', worn: slot };
+  const rest = split.filter((candidate) => candidate.key !== target.key);
+  return { ok: true, inventory: { ...inventory, entries: merge(rest, moved, holders) } };
 }
 
 export interface CustomizeOptions { free?: boolean }
@@ -240,7 +262,7 @@ export function customize(inventory: Inventory, catalog: Catalog, key: string, c
 export function setLocation(inventory: Inventory, key: string, location: 'carried' | 'stored'): Outcome {
   const entry = inventory.entries.find((candidate) => candidate.key === key);
   if (!entry) return refuse('That item is no longer in your inventory.');
-  const { grip: _grip, ...base } = entry;
+  const base = withoutUse(entry);
   // Stored gear is not in a container, and a stored container empties out.
   const moved: InventoryEntry = location === 'stored' ? withoutContainer({ ...base, location }) : { ...base, location };
   const released = inventory.entries.map((candidate) =>
@@ -334,7 +356,7 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
     const restored = transaction.entry;
     if (!restored) return refuse('This entry can no longer be undone.');
     const existing = entries.find((candidate) => candidate.key === restored.key);
-    const { grip: _grip, ...rest } = restored;
+    const rest = withoutUse(restored);
     if (transaction.released?.length && !existing) {
       // A container comes back with its contents, as it was before the sale.
       entries = [...entries.map((candidate) => transaction.released!.includes(candidate.key) && candidate.location === 'carried'

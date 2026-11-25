@@ -1,4 +1,4 @@
-import { abilityNames, alignmentNames, type AbilityId, type Catalog } from '../catalog/types';
+import { abilityNames, alignmentNames, type AbilityId, type Catalog, type Slot } from '../catalog/types';
 import { changePicks, makeChoiceEvaluator, type CharacterIssue, type ChoiceCommand } from './choices';
 import { extraAllowance, sameAllowance } from './effects';
 import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from './ability-generation';
@@ -39,6 +39,8 @@ export interface InventoryEntry extends Customization {
   location: 'equipped' | 'carried' | 'stored';
   /** Weapons with location `equipped` only. */
   grip?: 'main' | 'off' | 'two-handed';
+  /** Mundane gear with location `equipped`: where it is worn. */
+  worn?: Slot | 'other';
   /** Character size when acquired. */
   size: 'small' | 'medium';
   /** Composite bows, 0 to 5. */
