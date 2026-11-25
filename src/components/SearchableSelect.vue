@@ -219,7 +219,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
 .combo-list { max-height: 18rem; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
 .combo-option {
   display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 2.75rem; padding: .35rem .625rem;
-  border-radius: .25rem; cursor: pointer; overflow-wrap: anywhere;
+  border-radius: .375rem; cursor: pointer; overflow-wrap: anywhere;
 }
 .combo-option.is-active { background: var(--selected); }
 .combo-option[aria-selected="true"] { font-weight: 650; }
