@@ -1,3 +1,19 @@
+# [1.10.0](https://github.com/bart-sysf/pf-featforge/compare/v1.9.0...v1.10.0) (2026-11-25)
+
+
+### Features
+
+* add Core spell texts with a lazy loader and metamagic feat data ([c0c8906](https://github.com/bart-sysf/pf-featforge/commit/c0c8906b0c09d2a21dc62d251743e06ab558472b))
+* add the spell preparation engine ([2552c87](https://github.com/bart-sysf/pf-featforge/commit/2552c8763863e7fb8c0968f48f0aa97f60d66a6a))
+* add the Spells tab with preparation board, picker, spellbook and scribing ([794aa17](https://github.com/bart-sysf/pf-featforge/commit/794aa17748db7dc9cf7d15f23a4e92b3eb405cc7))
+* document the Spells tab, rank stepper and equipping, and persist spells on the draft ([fb99b52](https://github.com/bart-sysf/pf-featforge/commit/fb99b52b68c0f247492bf2fcfe9a228a548b8d65))
+* equip with one click and choose elsewhere in a body-diagram dialog ([8d25323](https://github.com/bart-sysf/pf-featforge/commit/8d25323e94be80e98ae494bc4074a025a27ac7a3))
+* group Your gear by type in the shop ([9414f0a](https://github.com/bart-sysf/pf-featforge/commit/9414f0a90f8cb48bb46d74e56a16434c8f80ce38))
+* level up with open actions and redesign the level-up skills step ([5ad91a3](https://github.com/bart-sysf/pf-featforge/commit/5ad91a3e0274ba2322e2cec2bd2860026f17c881))
+* scribe wizard spells into the inventory log ([af15576](https://github.com/bart-sysf/pf-featforge/commit/af1557676b2a4762b11c1fb9cb3659cc231e162e))
+* store spell preparation, favorites and scribe transactions ([4ba28c7](https://github.com/bart-sysf/pf-featforge/commit/4ba28c7964c2588d5f204a6af5c57f6dda8a335b))
+* tidy the shop, add Buy with debt, and show the new domain spell when switching ([38f9f2e](https://github.com/bart-sysf/pf-featforge/commit/38f9f2e339d53d9104caf947ab3cf2553ba92fd2))
+
 # [1.9.0](https://github.com/bart-sysf/pf-featforge/compare/v1.8.0...v1.9.0) (2026-11-25)
 
 
