@@ -1,0 +1,60 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import { vsText } from '../engine/features';
+import { tone, type CombatProps } from './useCombat';
+import { signed } from './useTable';
+
+const props = defineProps<CombatProps>();
+
+const stats = computed(() => props.combat.stats);
+const plain = computed(() => props.combat.plain.stats);
+const main = computed(() => [
+  { id: 'ac', label: 'AC', value: stats.value.ac, tone: tone(stats.value.ac, plain.value.ac) },
+  { id: 'touch', label: 'Touch', value: stats.value.touchAc, tone: tone(stats.value.touchAc, plain.value.touchAc) },
+  { id: 'flat', label: 'Flat-footed', value: stats.value.flatFootedAc, tone: tone(stats.value.flatFootedAc, plain.value.flatFootedAc) },
+  { id: 'cmd', label: 'CMD', value: stats.value.cmd, tone: tone(stats.value.cmd, plain.value.cmd) },
+]);
+const more = computed(() => [
+  { id: 'cmb', label: 'CMB', text: signed(stats.value.cmb), tone: tone(stats.value.cmb, plain.value.cmb) },
+  { id: 'init', label: 'Init', text: signed(stats.value.initiative), tone: tone(stats.value.initiative, plain.value.initiative) },
+  { id: 'speed', label: 'Speed', text: stats.value.speed === null ? '—' : `${stats.value.speed} ft`, tone: tone(stats.value.speed, plain.value.speed) },
+]);
+const parts = computed(() => props.combat.acParts.map(({ label, value }) => `${label} ${signed(value)}`).join(' · '));
+const flags = computed(() => props.combat.combatFlags);
+const denied = computed(() => flags.value.has('denied-dex') || (flags.value.has('flat-footed') && !props.combat.uncannyDodge));
+const situational = computed(() => {
+  const lines: string[] = [];
+  if (props.combat.uncannyDodge) lines.push('Uncanny dodge: you keep your Dex bonus to AC when caught flat-footed or attacked by an unseen foe.');
+  const against = props.result.conditionals.filter(({ target, vs }) => target === 'ac' && vs.startsWith('against '));
+  if (flags.value.has('prone') && against.length) {
+    lines.push(against.map(({ value, vs }, index) => `${signed(value)}${index === 0 ? ' AC' : ''} ${vs}`).join(', '));
+  }
+  for (const { value, vs, sources } of props.result.conditionals.filter(({ target, vs }) => target === 'ac' && !vs.startsWith('against '))) {
+    lines.push(`${signed(value)} AC ${vsText(vs)} · ${sources.join(', ')}`);
+  }
+  if (denied.value) lines.push('You lose your Dex bonus to AC and Dodge');
+  return lines;
+});
+</script>
+
+<template>
+  <section class="table-panel" aria-labelledby="defense-heading">
+    <h2 id="defense-heading">Defense</h2>
+    <ul class="defense-grid">
+      <li v-for="cell in main" :key="cell.id" :class="cell.tone">
+        <span class="cell-label">{{ cell.label }}</span>
+        <strong>{{ cell.value ?? '—' }}</strong>
+      </li>
+    </ul>
+    <p v-if="parts" class="section-note ac-parts">{{ parts }}</p>
+    <ul class="defense-row">
+      <li v-for="cell in more" :key="cell.id" :class="cell.tone">
+        <span class="cell-label">{{ cell.label }}</span>
+        <strong>{{ cell.text }}</strong>
+      </li>
+    </ul>
+    <ul v-if="situational.length" class="skill-situational">
+      <li v-for="line in situational" :key="line">{{ line }}</li>
+    </ul>
+  </section>
+</template>

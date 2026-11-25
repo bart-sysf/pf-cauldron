@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-import { characterHref } from '../engine/character-sections';
+import CombatView from './CombatView.vue';
+import MovementPanel from './MovementPanel.vue';
 import TableAbilities from './TableAbilities.vue';
 import TableInventory from './TableInventory.vue';
 import TableLanguages from './TableLanguages.vue';
@@ -35,14 +36,13 @@ onMounted(() => {
 onUnmounted(() => query?.removeEventListener('change', onQuery));
 
 const sections = {
-  status: TableStatus, skills: TableSkills, abilities: TableAbilities, today: TableToday,
+  status: TableStatus, skills: TableSkills, abilities: TableAbilities, movement: MovementPanel, today: TableToday,
   inventory: TableInventory, languages: TableLanguages, notes: TableNotes,
 } as const;
 type Key = keyof typeof sections;
-const phone: Key[] = ['status', 'skills', 'abilities', 'today', 'inventory', 'languages', 'notes'];
-const main: Key[] = ['skills', 'abilities', 'inventory', 'languages'];
+const phone: Key[] = ['status', 'skills', 'abilities', 'movement', 'today', 'inventory', 'languages', 'notes'];
+const main: Key[] = ['skills', 'abilities', 'movement', 'inventory', 'languages'];
 const side: Key[] = ['status', 'today', 'notes'];
-const dashboardHref = computed(() => characterHref({ mode: 'dashboard' }, props.session.id));
 </script>
 
 <template>
@@ -56,11 +56,7 @@ const dashboardHref = computed(() => characterHref({ mode: 'dashboard' }, props.
     </div>
   </div>
 
-  <section v-if="view === 'combat'" class="form-section equipment-block combat-empty" aria-labelledby="combat-heading">
-    <h2 id="combat-heading">Combat view comes next</h2>
-    <p>Attacks, AC and initiative stay on the Dashboard until then. HP, conditions and uses you track here carry over.</p>
-    <p><a class="button button-secondary" :href="dashboardHref">Dashboard</a></p>
-  </section>
+  <CombatView v-if="view === 'combat'" v-bind="props" :wide="wide" />
 
   <div v-else-if="wide" class="equipment-columns table-columns">
     <div class="equipment-main">

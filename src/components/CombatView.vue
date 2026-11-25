@@ -1,0 +1,49 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import { combatSummary } from '../engine/progression';
+import AttacksPanel from './AttacksPanel.vue';
+import DefensePanel from './DefensePanel.vue';
+import MovementPanel from './MovementPanel.vue';
+import OptionsPanel from './OptionsPanel.vue';
+import SpecialAttacksPanel from './SpecialAttacksPanel.vue';
+import SpellsPanel from './SpellsPanel.vue';
+import TableInventory from './TableInventory.vue';
+import TableSaves from './TableSaves.vue';
+import TableStatus from './TableStatus.vue';
+import type { TableProps } from './useTable';
+
+const props = defineProps<TableProps & { wide: boolean }>();
+// The Combat view needs carried weapons, option damage and a no-effects comparison, which the shared sheet leaves out.
+const combat = computed(() => combatSummary(props.catalog, props.choices, props.result.progression));
+const shared = computed(() => ({ catalog: props.catalog, choices: props.choices, result: props.result, session: props.session }));
+const full = computed(() => ({ ...shared.value, combat: combat.value }));
+</script>
+
+<template>
+  <div v-if="wide" class="equipment-columns table-columns combat-columns">
+    <div class="equipment-main">
+      <AttacksPanel v-bind="full" />
+      <OptionsPanel v-bind="full" />
+      <SpecialAttacksPanel v-bind="full" />
+      <SpellsPanel v-bind="full" />
+    </div>
+    <aside class="equipment-side" aria-label="Defense and status">
+      <TableStatus v-bind="shared" />
+      <DefensePanel v-bind="full" />
+      <TableSaves v-bind="shared" />
+      <MovementPanel v-bind="shared" />
+      <TableInventory v-bind="shared" quick />
+    </aside>
+  </div>
+  <div v-else class="table-stack">
+    <TableStatus v-bind="shared" />
+    <AttacksPanel v-bind="full" />
+    <OptionsPanel v-bind="full" />
+    <SpecialAttacksPanel v-bind="full" />
+    <SpellsPanel v-bind="full" />
+    <DefensePanel v-bind="full" />
+    <TableSaves v-bind="shared" />
+    <MovementPanel v-bind="shared" />
+    <TableInventory v-bind="shared" quick />
+  </div>
+</template>

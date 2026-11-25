@@ -151,7 +151,7 @@ function matchesSkill(target: string, skill: string) {
     || ((target === 'knowledge' || target === 'craft' || target === 'perform') && skill.startsWith(`${target}-`));
 }
 
-const vsPrefixes = ['with ', 'in ', 'to ', 'for '];
+const vsPrefixes = ['with ', 'in ', 'to ', 'for ', 'against '];
 /** Conditional wording: "vs evil outsiders" but "with Axes weapons". */
 export function vsText(vs: string) {
   return vsPrefixes.some((prefix) => vs.startsWith(prefix)) ? vs : `vs ${vs}`;
@@ -449,9 +449,25 @@ export function evaluateSheet(input: SheetInput) {
     } : {}),
   }) : { lines: [] as WeaponLine[], twoWeapon: undefined as TwoWeapon | undefined };
   const weapons = weaponView.lines;
+  // What makes up AC and speed, for the Combat view.
+  const acParts: { label: string; value: number }[] = [
+    ...(gear.armor ? [{ label: gear.armor.name, value: gear.armor.bonus }] : []),
+    ...(gear.shield ? [{ label: gear.shield.name, value: gear.shield.bonus }] : []),
+    ...(dexToAc !== null && !(deniedDex && dexToAc > 0) ? [{ label: 'Dex', value: dexToAc }] : []),
+    ...(sizeModifier ? [{ label: 'Size', value: sizeModifier }] : []),
+    ...partsOf(acModifiers.filter(({ bonusType }) => bonusType !== 'armor' && bonusType !== 'shield'))
+      .filter(({ ignored, bonusType, value }) => !ignored && !(deniedDex && bonusType === 'dodge' && value > 0))
+      .map(({ source, value }) => ({ label: source, value })),
+  ].filter(({ value }) => value !== 0);
+  const speedInfo = {
+    base: race?.speed ?? null,
+    parts: partsOf(byStat.get('speed') ?? []).filter(({ ignored }) => !ignored),
+    slowed: baseSpeed !== null && speed !== null && speed < baseSpeed
+      ? { source: gear.armor && gear.armor.category !== 'light' ? gear.armor.name : 'Load', amount: speed - baseSpeed } : undefined,
+  };
   const equipmentView = {
     load,
-    armor: gear.armor ? { name: gear.armor.name, checkPenalty, maxDex } : undefined,
+    armor: gear.armor ? { name: gear.armor.name, checkPenalty, maxDex, category: gear.armor.category } : undefined,
     worn: gear.armor || gear.shield ? { checkPenalty, maxDex } : undefined,
     shield: gear.shield ? { name: gear.shield.name } : undefined,
     bardSpellFailure: gear.armor?.category === 'light' && classLevels.has('bard') ? gear.shield?.spellFailure ?? 0 : undefined,
@@ -565,5 +581,5 @@ export function evaluateSheet(input: SheetInput) {
   const states: StateView[] = active.flatMap(({ feature }) =>
     feature.state ? [{ ...feature.state, active: activeStates.has(feature.state.id) }] : []);
 
-  return { stats, combatFlags, uncannyDodge: flatFootedKept, scores: current, abilityEffects, saveParts, skills, conditionals, defenses, features, states, active, equipment: equipmentView };
+  return { stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, saveParts, skills, conditionals, defenses, features, states, active, equipment: equipmentView };
 }

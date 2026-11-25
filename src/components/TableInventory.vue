@@ -7,7 +7,7 @@ import { use } from '../engine/inventory';
 import { ids, useInventory } from './useInventory';
 import type { TableProps } from './useTable';
 
-const props = defineProps<TableProps>();
+const props = defineProps<TableProps & { quick?: boolean }>();
 const api = useInventory(props);
 
 const freeAmmo = computed(() => props.choices.house?.freeAmmo === true);
@@ -45,9 +45,10 @@ const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ?
 
 <template>
   <section class="table-panel" aria-labelledby="table-inventory-heading">
-    <h2 id="table-inventory-heading">Inventory</h2>
+    <h2 id="table-inventory-heading">{{ quick ? 'Quick items' : 'Inventory' }}</h2>
     <p v-if="!choices.inventory" class="section-note">No inventory yet. Start one on the Inventory page.</p>
     <p v-else-if="!rows.length" class="section-note">Nothing carried.</p>
+    <p v-else-if="quick && !consumables.length && !freeAmmo" class="section-note">No consumables.</p>
     <p v-if="api.error.value" class="error" role="alert">{{ api.error.value }}</p>
 
     <template v-if="consumables.length">
@@ -61,7 +62,7 @@ const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ?
       </ul>
     </template>
 
-    <template v-if="withUses.length">
+    <template v-if="withUses.length && !quick">
       <h3 class="skill-heading">Uses left</h3>
       <ul class="inv-list">
         <li v-for="{ entry, item } in withUses" :key="entry.key">
@@ -73,7 +74,7 @@ const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ?
       </ul>
     </template>
 
-    <template v-if="gear.length">
+    <template v-if="gear.length && !quick">
       <h3 class="skill-heading">Gear</h3>
       <ul class="inv-list inv-gear">
         <li v-for="{ entry, item } in gear" :key="entry.key">
@@ -82,5 +83,6 @@ const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ?
         </li>
       </ul>
     </template>
+    <p v-if="quick && freeAmmo" class="section-note">Basic ammunition is free (house rule), so it isn't counted here.</p>
   </section>
 </template>

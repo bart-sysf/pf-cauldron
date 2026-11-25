@@ -1,0 +1,69 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import type { WeaponLine } from '../engine/equipment';
+import { tone } from './useCombat';
+import { signed } from './useTable';
+
+const props = defineProps<{
+  line: WeaponLine;
+  /** The same weapon with no states or table effects. */
+  plain?: WeaponLine;
+  sneak?: string;
+  /** A carried weapon: compact, with a Draw button. */
+  carried?: boolean;
+}>();
+const emit = defineEmits<{ draw: [] }>();
+const open = ref(false);
+
+const categoryNames = { unarmed: 'Unarmed', light: 'Light', 'one-handed': 'One-handed', 'two-handed': 'Two-handed', ranged: 'Ranged' } as const;
+const attackText = computed(() => props.line.attacks.map(signed).join('/'));
+const attackTone = computed(() => tone(props.line.hit, props.plain?.hit));
+const damageTone = computed(() => tone(props.line.damageBonus, props.plain?.damageBonus));
+const sub = computed(() => `${categoryNames[props.line.category]} · ${props.line.damageType}`);
+const details = computed(() => [props.line.critical, props.line.range ? `${props.line.range} ft` : ''].filter(Boolean).join(' · '));
+const without = computed(() => props.plain && (props.plain.hit !== props.line.hit || props.plain.damage !== props.line.damage)
+  ? `${signed(props.plain.hit)}, ${props.plain.damage} without effects` : '');
+const ammo = computed(() => {
+  const entry = props.line.ammo;
+  if (!entry) return '';
+  return entry.quantity === 'free' ? `${entry.name}: free (house rule)` : entry.quantity === 0 ? `${entry.name}: none carried` : `${entry.name} ×${entry.quantity}`;
+});
+const unavailable = computed(() => props.line.blocked !== undefined);
+</script>
+
+<template>
+  <li class="weapon" :class="{ 'weapon-carried': carried, 'weapon-hand': !carried, blocked: unavailable }">
+    <button type="button" class="weapon-main" :aria-expanded="open" @click="open = !open">
+      <span class="weapon-name">{{ line.name }}<small>{{ sub }}</small></span>
+      <template v-if="carried">
+        <span class="weapon-quiet">
+          <span :class="attackTone">{{ unavailable ? 'Unavailable' : signed(line.hit) }}</span> · <span :class="damageTone">{{ line.damage }}</span>
+        </span>
+        <small class="weapon-sub-line">{{ details }}</small>
+      </template>
+      <template v-else>
+        <span class="weapon-attack" :class="attackTone">{{ unavailable ? 'Unavailable' : attackText }}</span>
+        <span class="weapon-damage"><span :class="damageTone">{{ line.damage }}</span> · {{ details }}</span>
+      </template>
+    </button>
+    <button v-if="carried" type="button" class="button button-secondary draw-button" :aria-label="`Draw ${line.name}`" @click="emit('draw')">Draw</button>
+    <p v-if="unavailable" class="weapon-note">{{ line.blocked }}</p>
+    <p v-else-if="without" class="weapon-note">{{ without }}</p>
+    <p v-if="ammo" class="weapon-note">{{ ammo }}</p>
+    <p v-if="sneak" class="weapon-note">{{ sneak }}</p>
+    <ul v-if="line.notes.length && !carried" class="weapon-note-list"><li v-for="note in line.notes" :key="note">{{ note }}</li></ul>
+    <div v-if="open" class="weapon-breakdown">
+      <h4>Attack</h4>
+      <ul>
+        <li v-for="part in line.breakdown.attack" :key="part.label" :class="{ ignored: part.ignored }">
+          <span>{{ part.label }}</span><span>{{ part.ignored ? '—' : signed(part.value) }}</span>
+        </li>
+      </ul>
+      <p v-if="line.breakdown.attack.some(({ ignored }) => ignored)" class="section-note">Same-type bonuses don't stack</p>
+      <h4>Damage</h4>
+      <ul>
+        <li v-for="part in line.breakdown.damage" :key="part.label"><span>{{ part.label }}</span><span>{{ signed(part.value) }}</span></li>
+      </ul>
+    </div>
+  </li>
+</template>
