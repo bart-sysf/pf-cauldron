@@ -81,10 +81,8 @@ const levelUpBlock = computed(() => {
   if (current.value.totalLevel >= levelCap) return 'This character has reached the level 20 cap.';
   if (active.value?.status === 'conflict') return 'Reload the saved character to resolve the current save conflict.';
   if (active.value?.revision == null || active.value.status === 'unsaved') return 'Save this character first.';
-  if (choices.value.creationStep !== null) return 'Finish the character creation steps first.';
-  if (!current.value.characterClass?.progression || current.value.abilities.con.modifier === null || current.value.mechanicalIssues.length) {
-    return 'Resolve the remaining mechanical choices first.';
-  }
+  if (!current.value.characterClass?.progression) return 'Choose a class first.';
+  if (current.value.abilities.con.modifier === null) return 'Set Constitution before leveling up.';
 });
 // A complete character without advancement is finished: same effect as "Finish creation".
 watch(
@@ -631,6 +629,8 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
         <a v-if="primaryAction?.kind && primaryAction.kind !== 'note'" :href="(primaryAction as { href: string }).href" class="button button-primary resume-action"
           :data-journey="primaryAction.kind === 'resume' ? 'checkpoint' : undefined">{{ primaryAction.label }}</a>
         <p v-else-if="primaryAction" class="section-note">{{ primaryAction.label }}</p>
+        <a v-if="(primaryAction?.kind === 'fix' || primaryAction?.kind === 'resume') && !levelUpBlock"
+          :href="levelUpHref" class="button button-secondary level-up-action">Level up</a>
         <CharacterActions :result="current" :character-id="activeId" :edit-href="editHref" />
         <a class="action-jump return-to-content" href="#character-view-heading" @click.prevent="jumpBack">Back to character content</a>
       </aside>

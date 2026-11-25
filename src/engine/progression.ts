@@ -575,10 +575,10 @@ export function evaluateAdvancement(catalog: Catalog, choices: CharacterChoices,
   current: { progression: ReturnType<typeof characterProgression>; mechanicalIssues: CharacterIssue[] }, draft: AdvancementEntry) {
   const evaluated = applyEntry(catalog, choices, current.progression.state,
     choices.advancement, draft, true);
-  const relevant = current.mechanicalIssues.filter(({ field }) => field !== 'alignment' || choices.advancement.length === 0);
-  const blocked = choices.creationStep !== null || current.progression.state.scores.con.modifier === null || relevant.length > 0;
-  const issues = [...(blocked ? [{ field: 'character', message: 'Resolve the character’s mechanical choices before leveling up.' }] : []), ...evaluated.issues];
-  const nextChoices = { ...choices, advancement: [...choices.advancement, draft] };
+  // Open actions never block a level; only a missing Constitution does.
+  const blocked = current.progression.state.scores.con.modifier === null;
+  const issues = [...(blocked ? [{ field: 'character', message: 'Set Constitution before leveling up.' }] : []), ...evaluated.issues];
+  const nextChoices = { ...choices, creationStep: null, advancement: [...choices.advancement, draft] };
   return {
     ...evaluated, issues,
     preview: summarize(catalog, nextChoices, evaluated.next),

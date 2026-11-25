@@ -4,6 +4,7 @@ import type { Catalog } from '../catalog/types';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { sectionHref } from '../engine/character-sections';
 import { groupSkills } from '../engine/skill-allocation';
+import RankStepper from './RankStepper.vue';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -17,6 +18,9 @@ const remaining = computed(() => budget.value === null ? null : budget.value - p
 const grouped = computed(() => groupSkills(props.result.skills));
 const issue = (id: string) => props.result.issues.find(({ field }) => field === `skill:${id}`)?.message;
 const noRoom = (rank: number) => rank === 0 && (remaining.value === null || remaining.value <= 0);
+// Creation buys one rank per skill; the cap is the character level, which is 1 here.
+const cap = computed(() => Math.min(1, props.result.totalLevel));
+const canAdd = (rank: number) => rank < cap.value && !noRoom(rank);
 
 function signed(value: number | null) {
   return value === null ? '—' : value >= 0 ? `+${value}` : String(value);
@@ -24,8 +28,11 @@ function signed(value: number | null) {
 function subline(skill: { ability: string; unavailable?: boolean; total: number | null }) {
   return `${skill.ability.toUpperCase()} · ${skill.unavailable ? 'Untrained' : signed(skill.total)}`;
 }
-function click(rank: number, id: string) {
-  if (!noRoom(rank)) emit('toggle', id);
+function add(rank: number, id: string) {
+  if (canAdd(rank)) emit('toggle', id);
+}
+function remove(rank: number, id: string) {
+  if (rank > 0) emit('toggle', id);
 }
 </script>
 
@@ -42,20 +49,16 @@ function click(rank: number, id: string) {
     <template v-for="(list, index) in [{ id: 'general', heading: '', skills: grouped.general.map((skill) => ({ ...skill, label: skill.name })) }, ...grouped.families]" :key="list.id">
       <section :class="index ? 'skill-family' : undefined" :aria-labelledby="index ? `skills-${list.id}` : undefined">
         <h3 v-if="index" :id="`skills-${list.id}`">{{ list.heading }}</h3>
-        <div class="choice-tiles skill-tiles">
-          <div v-for="skill in list.skills" :key="skill.id" class="choice-tile-wrap">
-            <button :id="`skill:${skill.id}`" type="button" class="choice-tile skill-tile" role="checkbox"
-              :aria-checked="skill.rank > 0" :aria-disabled="noRoom(skill.rank) || undefined"
-              :aria-describedby="noRoom(skill.rank) ? `skill-reason-${skill.id}` : issue(skill.id) ? `skill-issue-${skill.id}` : undefined"
-              @click="click(skill.rank, skill.id)">
-              <span class="choice-tile-box" aria-hidden="true"></span>
-              <span class="choice-tile-text">
-                <span class="choice-tile-name">{{ skill.label }}</span>
-                <span class="choice-tile-sub">{{ subline(skill) }}</span>
-                <span v-if="skill.classSkill" class="skill-class-badge">Class skill</span>
-              </span>
-            </button>
-            <span v-if="noRoom(skill.rank)" :id="`skill-reason-${skill.id}`" class="visually-hidden">No skill ranks remaining.</span>
+        <div class="rank-tiles">
+          <div v-for="skill in list.skills" :id="`skill:${skill.id}`" :key="skill.id" class="rank-tile" tabindex="-1"
+            :data-added="skill.rank > 0" :aria-describedby="issue(skill.id) ? `skill-issue-${skill.id}` : undefined">
+            <span class="rank-tile-text">
+              <span>{{ skill.label }}</span>
+              <span class="rank-tile-sub">{{ subline(skill) }}</span>
+              <span v-if="skill.classSkill" class="skill-class-badge">Class skill</span>
+            </span>
+            <RankStepper :name="skill.name" :added="skill.rank" :can-add="canAdd(skill.rank)"
+              @add="add(skill.rank, skill.id)" @remove="remove(skill.rank, skill.id)" />
             <span v-if="issue(skill.id)" :id="`skill-issue-${skill.id}`" class="visually-hidden">{{ issue(skill.id) }}</span>
           </div>
         </div>

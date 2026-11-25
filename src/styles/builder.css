@@ -400,7 +400,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .step-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
 .step-next { margin-inline-start: auto; min-width: 5.5rem; }
 .step-next:only-child { width: 100%; }
-.resume-action { justify-self: start; }
+.resume-action, .level-up-action { justify-self: start; }
 .appearance-fields { margin-block-start: 1.75rem; }
 .appearance-fields h2 .section-note { margin-inline-start: .35rem; font-weight: 400; }
 .class-field { max-width: 25rem; }
@@ -696,3 +696,22 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 
 .gear-group { margin: 1.25rem 0 0; font: 700 .9375rem/1.3 'Bitter Variable', Georgia, serif; color: var(--spruce); }
 .gear-group:first-of-type { margin-top: .5rem; }
+
+/* Rank stepper and skill tiles */
+.rank-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .5rem; }
+.rank-tile { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-width: 0; padding: .4rem .5rem .4rem .75rem; background: var(--paper); border: 1px solid var(--field-line); border-radius: .375rem; }
+.rank-tile[data-added="true"] { background: var(--selected); border-color: var(--green); }
+.rank-tile-text { display: grid; min-width: 0; font: 600 .875rem/1.35 var(--sans); overflow-wrap: anywhere; }
+.rank-tile-sub { font-size: .75rem; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank-stepper { display: inline-flex; align-items: center; gap: .25rem; flex-shrink: 0; }
+.step-button { inline-size: 2.75rem; block-size: 2.75rem; padding: 0; display: inline-grid; place-items: center; color: var(--spruce); background: var(--paper); border: 1px solid var(--field-line); border-radius: 50%; cursor: pointer; }
+.step-button:hover:not(:disabled) { border-color: var(--green); background: var(--selected); }
+.step-button:disabled { color: var(--muted); border-color: var(--line); cursor: not-allowed; }
+.step-value { min-inline-size: 1.75rem; text-align: center; font: 700 .9375rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+@media (max-width: 40rem) { .rank-tiles { grid-template-columns: 1fr; } }
+
+.still-needed { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; font-size: .875rem; }
+.still-needed .link-button { min-height: 2.75rem; }
+.earlier-actions { display: grid; gap: .5rem; padding: .75rem 1rem; margin-block-end: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: .5rem; }
+.earlier-actions p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.earlier-actions ul { margin: 0; padding-inline-start: 1.25rem; }
