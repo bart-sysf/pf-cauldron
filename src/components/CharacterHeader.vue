@@ -2,6 +2,7 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { onUnmounted, ref } from 'vue';
 import { icons } from '../icons';
+import { useTheme, type Theme } from './useTheme';
 
 defineProps<{
   name: string;
@@ -14,6 +15,8 @@ defineProps<{
 }>();
 const emit = defineEmits<{ retry: []; reload: []; delete: [] }>();
 
+const { theme, setTheme } = useTheme();
+const themes: { id: Theme; label: string }[] = [{ id: 'system', label: 'System' }, { id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }];
 const menu = ref<HTMLDetailsElement>();
 function closeMenu(restoreFocus = false) {
   if (!menu.value?.open) return;
@@ -51,6 +54,13 @@ onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
         <details ref="menu" class="sheet-menu" @toggle="onToggle" @keydown.esc="closeMenu(true)" @focusout="onFocusOut">
           <summary aria-label="More actions"><FontAwesomeIcon :icon="icons.ellipsis" /></summary>
           <div class="sheet-menu-panel">
+            <div class="appearance" role="group" aria-label="Appearance">
+              <span class="appearance-label">Appearance</span>
+              <span class="seg">
+                <button v-for="option in themes" :id="`theme-${option.id}`" :key="option.id" type="button"
+                  :aria-pressed="theme === option.id" @click="setTheme(option.id)">{{ option.label }}</button>
+              </span>
+            </div>
             <a class="delete-link" href="#delete-character" aria-haspopup="dialog" @click.prevent="closeMenu(); emit('delete')">Delete this character</a>
           </div>
         </details>

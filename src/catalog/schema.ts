@@ -277,6 +277,8 @@ const itemBase = {
   bundle: z.number().int().min(1).max(1000).optional(),
   note: z.string().trim().min(1).optional(),
   tradeGood: z.literal(true).optional(),
+  consumable: z.literal(true).optional(),
+  uses: z.strictObject({ count: z.number().int().min(1).max(100), per: z.literal('day').optional() }).optional(),
   effects: z.array(characterEffect).optional(),
 };
 const diceText = z.string().regex(/^\d+(?:d\d+)?$/);
@@ -340,7 +342,8 @@ const wondrous = z.strictObject({
   effects: z.array(characterEffect),
   abilityChoice: z.strictObject({ count: z.literal(2), from: z.array(ability).min(2), value: z.number().int().min(1).max(10) }).optional(),
 });
-const item = z.discriminatedUnion('type', [weapon, ammunition, armor, shield, gear, wondrous]);
+const spellItem = z.strictObject({ ...itemBase, type: z.literal('spell-item'), form: z.enum(['potion', 'scroll', 'wand']) });
+const item = z.discriminatedUnion('type', [weapon, ammunition, armor, shield, gear, wondrous, spellItem]);
 const material = z.strictObject({
   id: z.enum(['adamantine', 'darkwood', 'dragonhide', 'cold-iron', 'mithral', 'alchemical-silver']),
   name: entity.name,
@@ -376,6 +379,14 @@ const spell = z.strictObject({
   school: z.string().trim().min(1),
   descriptors: z.array(z.string().trim().min(1)),
   levels: z.record(id, z.number().int().min(0).max(9)),
+  potion: z.literal(true).optional(),
+});
+const condition = z.strictObject({
+  ...entity,
+  category: z.enum(['condition', 'buff']),
+  summary: z.string().trim().min(1),
+  effects: z.array(characterEffect),
+  replaces: z.array(id).optional(),
 });
 const spellGrantMap = z.record(id, z.record(z.string().regex(/^[1-9][0-9]?$/), id));
 const alignment = z.enum(alignmentNames);
@@ -415,5 +426,6 @@ export const documentSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('items'), entries: z.array(item) }),
   z.strictObject({ kind: z.literal('item-materials'), entries: z.array(material) }),
   z.strictObject({ kind: z.literal('item-abilities'), entries: z.array(itemAbility) }),
+  z.strictObject({ kind: z.literal('conditions'), entries: z.array(condition) }),
   z.strictObject({ kind: z.literal('spell-grants'), domains: spellGrantMap, bloodlines: spellGrantMap }),
 ]);

@@ -141,6 +141,8 @@ export interface Spell extends Entity {
   school: string;
   descriptors: string[];
   levels: Record<string, number>;
+  /** Can be made into a potion. */
+  potion?: true;
 }
 export type SpellGrantMap = Record<string, Record<string, string>>;
 
@@ -269,6 +271,10 @@ interface ItemBase extends Entity {
   note?: string;
   /** Trade goods sell at full value. */
   tradeGood?: true;
+  /** Spent one at a time and removed at zero. */
+  consumable?: true;
+  /** A count of uses that is not restored unless `per` is `day`. */
+  uses?: { count: number; per?: 'day' };
   effects?: ItemEffect[];
 }
 export type ItemEffect = CharacterEffect;
@@ -313,7 +319,18 @@ export interface Wondrous extends Omit<ItemBase, 'effects'> {
   /** Belts of physical might and headbands of mental prowess: the owner picks `count` of `from`. */
   abilityChoice?: { count: 2; from: AbilityId[]; value: number };
 }
-export type Item = Weapon | Ammunition | Armor | Shield | Gear | Wondrous;
+/** A potion, scroll or wand: the owner picks the spell, and code computes the price. */
+export interface SpellItem extends ItemBase { type: 'spell-item'; form: 'potion' | 'scroll' | 'wand' }
+export type Item = Weapon | Ammunition | Armor | Shield | Gear | Wondrous | SpellItem;
+
+/** A condition or buff that a player toggles at the table. */
+export interface Condition extends Entity {
+  category: 'condition' | 'buff';
+  summary: string;
+  effects: CharacterEffect[];
+  /** Condition ids removed when this one is activated. */
+  replaces?: string[];
+}
 
 export type MaterialId = 'adamantine' | 'darkwood' | 'dragonhide' | 'cold-iron' | 'mithral' | 'alchemical-silver';
 export interface Material extends Entity {
@@ -356,4 +373,5 @@ export interface Catalog {
   items: Item[];
   materials: Material[];
   itemAbilities: ItemAbility[];
+  conditions: Condition[];
 }

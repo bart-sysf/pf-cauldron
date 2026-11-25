@@ -497,6 +497,60 @@ describe('versioned character roster', () => {
     });
   });
 
+  describe('table session', () => {
+    const session = () => ({
+      damage: 7, nonlethal: 2, temp: 4, effects: ['fatigued', 'heroism'],
+      custom: [{ id: 'c1', label: 'Inspired', target: { kind: 'skill', skill: 'diplomacy' }, value: 2, bonusType: 'circumstance' }],
+      spentUses: { 'bardic-performance': 3 }, slotsUsed: { bard: [0, 1] }, notes: 'The inn is called the Gilded Pig.',
+    });
+    const withUses = () => ({
+      coins: 0, log: [{ id: 'u1', at: '2026-01-01T00:00:00Z', kind: 'use', label: 'Used 1 Torch', cp: 0 }],
+      entries: [{ key: 'w', itemId: 'wand', quantity: 1, location: 'carried', size: 'medium',
+        usesLeft: 23, usesTotal: 50, spellId: 'magic-missile', casterLevel: 1 },
+      { key: 's', itemId: 'scroll', quantity: 1, location: 'carried', size: 'medium', spellId: 'fireball', casterLevel: 8, spellKind: 'arcane' }],
+    });
+
+    it('round-trips a session, favorites, a cast flag, a wand and a use transaction', async () => {
+      const { make } = setup();
+      const choices = {
+        ...draft(), session: session(), favoriteSkills: ['diplomacy', 'knowledge-local'], inventory: withUses(),
+        spells: { favorites: [], classes: { wizard: { prepared: [{ slotLevel: 1, spellId: 'shield', slot: 'regular', cast: true }], saved: [] } } },
+      } as unknown as CharacterChoices;
+      expect(await make().create('table', choices)).toMatchObject({ ok: true });
+      const loaded = await make().load('table');
+      expect(loaded.status === 'restored' && loaded.record.choices).toMatchObject({
+        session: session(), favoriteSkills: ['diplomacy', 'knowledge-local'],
+        inventory: { entries: [{ usesLeft: 23, usesTotal: 50 }, { spellKind: 'arcane' }], log: [{ kind: 'use' }] },
+        spells: { classes: { wizard: { prepared: [{ cast: true }] } } },
+      });
+    });
+
+    it('copies the session when a draft session saves', async () => {
+      const { make } = setup();
+      const store = make();
+      await store.create('play', draft());
+      const live = createDraftSession(store, 'play', draft(), 1);
+      live.choices.session = session() as never;
+      live.choices.favoriteSkills = ['bluff'];
+      await live.flush();
+      expect(await make().load('play')).toMatchObject({ status: 'restored', record: { choices: { session: { damage: 7 }, favoriteSkills: ['bluff'] } } });
+    });
+
+    it.each([
+      ['uses left above total', { inventory: { ...withUses(), entries: [{ ...withUses().entries[0], usesLeft: 51, usesTotal: 50 }] } }],
+      ['negative damage', { session: { ...session(), damage: -1 } }],
+      ['too long notes', { session: { ...session(), notes: 'x'.repeat(10001) } }],
+      ['a zero modifier', { session: { ...session(), custom: [{ ...session().custom[0], value: 0 }] } }],
+      ['favorites that are not strings', { favoriteSkills: [1] }],
+      ['a cast flag that is not a boolean', { spells: { favorites: [], classes: { w: { prepared: [{ slotLevel: 1, spellId: 's', slot: 'regular', cast: 'yes' }], saved: [] } } } }],
+    ])('keeps a record with %s for recovery', async (_name, extra) => {
+      const { make, indexedDB } = setup();
+      const record = { schemaVersion: 4, id: 'broken', ...versions, choices: { ...draft(), ...extra } };
+      await seed(indexedDB, record);
+      expect((await make().load('broken')).status).toBe('recovery');
+    });
+  });
+
   describe('inventory', () => {
     const inventory = () => ({
       coins: 8390,

@@ -3,7 +3,7 @@ import { coreCatalog } from '../src/catalog/core';
 import {
   acquire, adjustGold, discard, equip, putIn, sameStack, sell, setAllowDebt, setLocation, setSellPercent, startInventory, takeOut,
   undoLast, unequip, unitPrice, unitWeight, wear, equipAt, slotOccupants, suggestedLocation, swapTarget, scribe, scribeCost, spellbookIds, spellbookPages, pageProblem,
-  startingGold, rollStartingGold, wealthByLevel,
+  startingGold, rollStartingGold, wealthByLevel, use, setUses,
 } from '../src/engine/inventory';
 import type { CharacterChoices, Inventory } from '../src/engine/character';
 
@@ -459,5 +459,51 @@ describe('suggested equip locations', () => {
       inventory = ok(equipAt(inventory, coreCatalog, entryFor(inventory, id).key, ring)).inventory;
     }
     expect(swapTarget(ring, inventory, coreCatalog)).toBe('Ring of protection +1');
+  });
+});
+
+describe('using items', () => {
+  const owned = (itemId: string, extra: object = {}): Inventory => ({
+    coins: 0, log: [], entries: [{ key: 'a', itemId, quantity: 1, location: 'carried', size: 'medium', ...extra }],
+  });
+  it('spends one torch of three and undoes it', () => {
+    const used = ok(use(owned('torch', { quantity: 3 }), coreCatalog, 'a', ids())).inventory;
+    expect(used.entries[0]!.quantity).toBe(2);
+    expect(used.log.at(-1)).toMatchObject({ kind: 'use', label: 'Used 1 Torch', cp: 0 });
+    expect(ok(undoLast(used, coreCatalog)).inventory.entries[0]!.quantity).toBe(3);
+  });
+  it('removes the last torch and brings it back carried on undo', () => {
+    const used = ok(use(owned('torch'), coreCatalog, 'a', ids())).inventory;
+    expect(used.entries).toEqual([]);
+    expect(ok(undoLast(used, coreCatalog)).inventory.entries).toMatchObject([{ itemId: 'torch', quantity: 1, location: 'carried' }]);
+  });
+  it('counts down a healer\'s kit', () => {
+    const used = ok(use(owned('healers-kit', { usesLeft: 7, usesTotal: 10 }), coreCatalog, 'a', ids())).inventory;
+    expect(used.entries[0]!.usesLeft).toBe(6);
+    expect(used.log.at(-1)!.label).toBe("Used Healer's kit (6 of 10 left)");
+    expect(ok(undoLast(used, coreCatalog)).inventory.entries[0]!.usesLeft).toBe(7);
+  });
+  it('refuses an empty wand, keeps it in the inventory, and refuses plain gear', () => {
+    const wand = owned('wand', { usesLeft: 0, usesTotal: 50, spellId: 'magic-missile', casterLevel: 1 });
+    expect(use(wand, coreCatalog, 'a', ids())).toEqual({ ok: false, message: 'No uses left.' });
+    expect(use(owned('silk-rope'), coreCatalog, 'a', ids())).toEqual({ ok: false, message: 'This item has no uses to spend.' });
+  });
+  it('sets uses within range without a transaction', () => {
+    const wand = owned('wand', { usesLeft: 50, usesTotal: 50 });
+    const set = ok(setUses(wand, 'a', 23, 50)).inventory;
+    expect(set.entries[0]).toMatchObject({ usesLeft: 23, usesTotal: 50 });
+    expect(set.log).toEqual([]);
+    expect(setUses(wand, 'a', 51, 50).ok).toBe(false);
+    expect(setUses(wand, 'a', 1, 101).ok).toBe(false);
+    expect(setUses(owned('torch'), 'a', 1, 2).ok).toBe(false);
+  });
+  it('refuses to buy several kits at once', () => {
+    const start: Inventory = { coins: 100000, entries: [], log: [] };
+    expect(acquire(start, coreCatalog, { itemId: 'healers-kit', quantity: 2, size: 'medium' }, ids()).ok).toBe(false);
+  });
+  it('buying a kit gives it ten uses and never merges two kits', () => {
+    const start: Inventory = { coins: 100000, entries: [], log: [] };
+    const two = buy(buy(start, 'healers-kit'), 'healers-kit');
+    expect(two.entries.map(({ usesLeft, usesTotal }) => [usesLeft, usesTotal])).toEqual([[10, 10], [10, 10]]);
   });
 });

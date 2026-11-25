@@ -106,7 +106,7 @@ function isAdvancement(value: unknown): boolean {
     ),
   );
 }
-const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe'];
+const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe', 'use'];
 const scribeSources = ['scroll', 'spellbook', 'other'];
 const materialIds = ['adamantine', 'darkwood', 'dragonhide', 'cold-iron', 'mithral', 'alchemical-silver'];
 const enhancementValue = (value: unknown) => Number.isInteger(value) && (value as number) >= 1 && (value as number) <= 5;
@@ -122,6 +122,19 @@ function isCustomization(value: Record<string, unknown>): boolean {
     && (value.spikes === undefined || typeof value.spikes === 'boolean');
 }
 const wornIds = ['head', 'headband', 'eyes', 'neck', 'shoulders', 'body', 'chest', 'belt', 'wrists', 'hands', 'ring', 'feet', 'other'];
+const bonusTypeIds = ['untyped', 'dodge', 'morale', 'enhancement', 'deflection', 'natural', 'racial', 'insight', 'luck',
+  'sacred', 'profane', 'competence', 'resistance', 'inherent', 'circumstance', 'size', 'armor', 'shield', 'natural-enhancement'];
+function isUses(value: Record<string, unknown>): boolean {
+  const left = value.usesLeft;
+  const total = value.usesTotal;
+  if ((left === undefined) !== (total === undefined)) return false;
+  return (left === undefined || (Number.isInteger(left) && Number.isInteger(total)
+      && (left as number) >= 0 && (left as number) <= (total as number) && (total as number) <= 100 && (total as number) >= 1))
+    && (value.spellId === undefined || typeof value.spellId === 'string')
+    && (value.casterLevel === undefined
+      || (Number.isInteger(value.casterLevel) && (value.casterLevel as number) >= 1 && (value.casterLevel as number) <= 20))
+    && (value.spellKind === undefined || value.spellKind === 'arcane' || value.spellKind === 'divine');
+}
 function isInventoryEntry(value: unknown): boolean {
   return object(value) && typeof value.key === 'string' && value.key.length > 0 && typeof value.itemId === 'string'
     && Number.isSafeInteger(value.quantity) && (value.quantity as number) >= 1
@@ -132,6 +145,7 @@ function isInventoryEntry(value: unknown): boolean {
     && (value.strengthRating === undefined
       || (Number.isInteger(value.strengthRating) && (value.strengthRating as number) >= 0 && (value.strengthRating as number) <= 5))
     && (value.container === undefined || (typeof value.container === 'string' && value.container.length > 0))
+    && isUses(value)
     && isCustomization(value);
 }
 function isInventory(value: unknown): boolean {
@@ -161,7 +175,26 @@ function isPreparedSpell(value: unknown): boolean {
     && (value.metamagic === undefined || stringList(value.metamagic))
     && (value.heightenTo === undefined
       || (Number.isInteger(value.heightenTo) && (value.heightenTo as number) >= 1 && (value.heightenTo as number) <= 9))
-    && (value.backup === undefined || typeof value.backup === 'boolean');
+    && (value.backup === undefined || typeof value.backup === 'boolean')
+    && (value.cast === undefined || typeof value.cast === 'boolean');
+}
+const count = (value: unknown) => Number.isSafeInteger(value) && (value as number) >= 0;
+function isCustomModifier(value: unknown): boolean {
+  if (!object(value) || typeof value.id !== 'string' || typeof value.label !== 'string'
+    || value.label.length < 1 || value.label.length > 40
+    || !Number.isInteger(value.value) || value.value === 0 || (value.value as number) < -20 || (value.value as number) > 20
+    || !bonusTypeIds.includes(value.bonusType as string) || !object(value.target)) return false;
+  const target = value.target;
+  if (target.kind === 'skill') return typeof target.skill === 'string';
+  if (target.kind === 'save') return ['fort', 'ref', 'will', 'saves'].includes(target.save as string);
+  return target.kind === 'ability' && abilities.includes(target.ability as AbilityId);
+}
+function isSession(value: unknown): boolean {
+  return object(value) && count(value.damage) && count(value.nonlethal) && count(value.temp)
+    && stringList(value.effects) && Array.isArray(value.custom) && value.custom.every(isCustomModifier)
+    && object(value.spentUses) && Object.values(value.spentUses).every(count)
+    && object(value.slotsUsed) && Object.values(value.slotsUsed).every((used) => Array.isArray(used) && used.every(count))
+    && typeof value.notes === 'string' && value.notes.length <= 10000;
 }
 function isSpells(value: unknown): boolean {
   return object(value) && stringList(value.favorites) && object(value.classes) && Object.values(value.classes).every((entry) =>
@@ -177,6 +210,8 @@ function isChoices(value: unknown): value is CharacterChoices {
     && stringList(value.favoredClassIds) && isAdvancement(value.advancement)
     && (value.activeStates === undefined || stringList(value.activeStates))
     && (value.inventory === undefined || isInventory(value.inventory))
+    && (value.session === undefined || isSession(value.session))
+    && (value.favoriteSkills === undefined || stringList(value.favoriteSkills))
     && (value.spells === undefined || isSpells(value.spells));
 }
 // Stays in code: migration defaults for records saved before these fields existed.

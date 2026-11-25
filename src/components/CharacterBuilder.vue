@@ -13,7 +13,7 @@ import {
 import type { ChoiceCommand } from '../engine/choices';
 import { dashboardActions, primaryAction as choosePrimary } from '../engine/dashboard-actions';
 import { levelCap } from '../engine/progression';
-import { toggleSkillRank } from '../engine/skill-allocation';
+import { toggleFavoriteSkill, toggleSkillRank } from '../engine/skill-allocation';
 import { icons } from '../icons';
 import { createCharacterStorage } from '../storage/character-storage';
 import { createDraftSession, type DraftSession } from '../storage/draft-session';
@@ -30,6 +30,7 @@ import LevelUp from './LevelUp.vue';
 import ShopPage from './ShopPage.vue';
 import InventoryPage from './InventoryPage.vue';
 import SpellsPage from './SpellsPage.vue';
+import TablePage from './TablePage.vue';
 
 const { catalog } = defineProps<{ catalog: Catalog }>();
 const storage = createCharacterStorage({
@@ -112,6 +113,7 @@ const identityLine = computed(() => [
 const editorLabel = computed(() => section.value
   ? `${sectionLabels[section.value]}${view.value.mode === 'create' ? ` · Step ${stepIndex.value + 1} of ${characterSteps.length}` : ''}` : undefined);
 const destinationTitle = computed(() => destination.value.mode === 'dashboard' ? 'Dashboard'
+  : destination.value.mode === 'table' ? 'Choose a character for the table'
   : destination.value.mode === 'level-up' ? 'Choose a character to level up'
     : destination.value.mode === 'shop' ? 'Choose a character for the shop'
       : destination.value.mode === 'inventory' ? 'Choose a character for the inventory'
@@ -227,7 +229,7 @@ async function showLocation({ journey, focus = true, reload = false }: {
     phase.value = 'character';
     if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
     if (journey === 'finish') session.choices.creationStep = null;
-    title(route.view.mode === 'level-up' ? 'Level up' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    title(route.view.mode === 'level-up' ? 'Level up' : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
     await nextTick();
     if (navigation !== routeSequence) return;
     if (route.field) await focusCorrection(route.field, navigation);
@@ -344,6 +346,13 @@ function toggleSkill(id: string) {
   if (!session || session.status === 'conflict') return;
   const ranks = toggleSkillRank(catalog, toRaw(session.choices), id);
   if (ranks) session.choices.skillRanks = ranks;
+}
+
+function toggleFavorite(id: string) {
+  const session = active.value;
+  if (!session || session.status === 'conflict') return;
+  session.choices.favoriteSkills = toggleFavoriteSkill(session.choices, id);
+  void session.flush();
 }
 
 function save() {
@@ -476,6 +485,10 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
       :dashboard-href="dashboardHref" :edit-href="editHref" @reload="showLocation({ reload: true })" @applied="levelApplied" />
   </main>
 
+  <main v-else-if="active && view.mode === 'table'" class="editor editor-sheet">
+    <TablePage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" />
+  </main>
+
   <main v-else-if="active && view.mode === 'shop'" class="editor editor-sheet">
     <ShopPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" />
   </main>
@@ -497,11 +510,11 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
     <a v-else class="action-jump sheet-action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to character actions</a>
     <div class="character-workspace">
       <div class="character-content" @focusin="rememberContentFocus">
-        <CharacterReview v-if="!section" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" @toggle-state="toggleState" />
+        <CharacterReview v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" @toggle-state="toggleState" @toggle-favorite="toggleFavorite" />
         <div v-else-if="lockedSection" class="builder-form">
           <section class="form-section">
             <p>These starting choices were committed when this character advanced. The character sheet shows the current totals and details.</p>
-            <CharacterReview :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" :only="section" />
+            <CharacterReview :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" :only="section" />
           </section>
         </div>
         <div v-else :key="`${activeId}:${view.mode}:${section}`" class="builder-form">
@@ -617,7 +630,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
           </section>
 
           <SkillsEditor v-else-if="section === 'skills'"
-            :catalog="catalog" :choices="choices" :result="current" :character-id="activeId" @toggle="toggleSkill" />
+            :catalog="catalog" :choices="choices" :result="current" :character-id="activeId" @toggle="toggleSkill" @favorite="toggleFavorite" />
           <ChoiceEditor v-if="sectionGroups.length" ref="choiceEditor" v-model:active-group="activeGroup"
             :groups="sectionGroups" :inspector-target="inspectorTarget" @select="selectChoice" />
         </div>

@@ -15,9 +15,9 @@ const props = defineProps<{
 }>();
 
 const tabs = computed(() => ([
-  { mode: 'dashboard', label: 'Dashboard' }, ...(props.casts ? [{ mode: 'spells', label: 'Spells' }] : []),
+  { mode: 'dashboard', label: 'Dashboard' }, { mode: 'table', label: 'At the table' }, ...(props.casts ? [{ mode: 'spells', label: 'Spells' }] : []),
   { mode: 'shop', label: 'Shop' }, { mode: 'inventory', label: 'Inventory' },
-] as { mode: 'dashboard' | 'spells' | 'shop' | 'inventory'; label: string }[]).map(({ mode, label }) => ({
+] as { mode: 'dashboard' | 'table' | 'spells' | 'shop' | 'inventory'; label: string }[]).map(({ mode, label }) => ({
   label, href: characterHref({ mode }, props.characterId), current: props.view.mode === mode,
 })));
 </script>

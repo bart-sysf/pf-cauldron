@@ -1,0 +1,33 @@
+<script setup lang="ts">
+import { nextTick, onMounted, onUnmounted, ref } from 'vue';
+import { trapFocus } from './useFocusTrap';
+
+const props = defineProps<{ title: string; labelId: string }>();
+const emit = defineEmits<{ close: [] }>();
+const sheet = ref<HTMLElement>();
+let opener: Element | null = null;
+
+onMounted(() => {
+  opener = document.activeElement;
+  void nextTick(() => sheet.value?.querySelector<HTMLElement>('[data-autofocus]')?.focus()
+    ?? sheet.value?.querySelector<HTMLElement>('input, button, select, textarea')?.focus());
+});
+onUnmounted(() => {
+  if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+});
+const close = () => emit('close');
+</script>
+
+<template>
+  <div class="sheet-backdrop table-backdrop" @click.self="close">
+    <div ref="sheet" class="spell-sheet table-sheet" role="dialog" aria-modal="true" :aria-labelledby="props.labelId"
+      @keydown="trapFocus($event, sheet, close)">
+      <div class="sheet-heading">
+        <h2 :id="props.labelId">{{ title }}</h2>
+        <button type="button" class="button button-secondary sheet-close" @click="close">Close</button>
+      </div>
+      <div class="sheet-scroll"><slot /></div>
+      <div v-if="$slots.footer" class="sheet-footer"><slot name="footer" /></div>
+    </div>
+  </div>
+</template>

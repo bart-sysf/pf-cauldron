@@ -68,6 +68,7 @@ entries:
     price: 100
     weight: 2
   - id: candle
+    consumable: true
     name: "Candle"
     type: gear
     section: adventuring
@@ -93,6 +94,7 @@ entries:
     price: 3000
     weight: 2
   - id: chalk
+    consumable: true
     name: "Chalk, 1 piece"
     type: gear
     section: adventuring
@@ -112,6 +114,7 @@ entries:
     price: 200
     weight: 5
   - id: firewood
+    consumable: true
     name: "Firewood (per day)"
     type: gear
     section: adventuring
@@ -160,6 +163,7 @@ entries:
     price: 2500
     weight: 1
   - id: ink
+    consumable: true
     name: "Ink (1 oz. vial)"
     type: gear
     section: adventuring
@@ -250,18 +254,21 @@ entries:
     price: 2
     weight: 1
   - id: oil
+    consumable: true
     name: "Oil (1-pint flask)"
     type: gear
     section: adventuring
     price: 10
     weight: 1
   - id: paper
+    consumable: true
     name: "Paper (sheet)"
     type: gear
     section: adventuring
     price: 40
     weight: 0
   - id: parchment
+    consumable: true
     name: "Parchment (sheet)"
     type: gear
     section: adventuring
@@ -312,6 +319,7 @@ entries:
     price: 1000
     weight: 20
   - id: trail-rations
+    consumable: true
     name: "Rations, trail (per day)"
     type: gear
     section: adventuring
@@ -346,6 +354,7 @@ entries:
     weight: 8
     container: { volume: "20 lb per side", pounds: 40 }
   - id: sealing-wax
+    consumable: true
     name: "Sealing wax"
     type: gear
     section: adventuring
@@ -384,6 +393,7 @@ entries:
     price: 100
     weight: 10
   - id: soap
+    consumable: true
     name: "Soap (per lb.)"
     type: gear
     section: adventuring
@@ -403,6 +413,7 @@ entries:
     weight: 20
     smallWeight: quarter
   - id: torch
+    consumable: true
     name: "Torch"
     type: gear
     section: adventuring
@@ -434,6 +445,7 @@ entries:
     price: 2
     weight: 1
   - id: acid
+    consumable: true
     name: "Acid (flask)"
     type: gear
     section: substance
@@ -441,6 +453,7 @@ entries:
     weight: 1
     note: "Splash weapon, ranged touch, 10 ft. increment: 1d6 acid on a direct hit, 1 acid splash within 5 ft."
   - id: alchemists-fire
+    consumable: true
     name: "Alchemist's fire (flask)"
     type: gear
     section: substance
@@ -448,6 +461,7 @@ entries:
     weight: 1
     note: "Splash weapon, ranged touch, 10 ft. increment: 1d6 fire, 1 fire splash; burns 1d6 more next round unless extinguished (DC 15 Reflex)."
   - id: antitoxin
+    consumable: true
     name: "Antitoxin (vial)"
     type: gear
     section: substance
@@ -462,6 +476,7 @@ entries:
     weight: 1
     note: "Continual flame: torch light without heat."
   - id: holy-water
+    consumable: true
     name: "Holy water (flask)"
     type: gear
     section: substance
@@ -469,6 +484,7 @@ entries:
     weight: 1
     note: "Splash weapon against undead and evil outsiders: 2d4 on a direct hit, 1 splash within 5 ft."
   - id: smokestick
+    consumable: true
     name: "Smokestick"
     type: gear
     section: substance
@@ -476,6 +492,7 @@ entries:
     weight: 0.5
     note: "Creates a 10-ft. cube of smoke (as fog cloud) for 1 minute."
   - id: sunrod
+    consumable: true
     name: "Sunrod"
     type: gear
     section: substance
@@ -483,6 +500,7 @@ entries:
     weight: 1
     note: "Normal light in a 30-ft. radius, increased light 30 ft. beyond, for 6 hours."
   - id: tanglefoot-bag
+    consumable: true
     name: "Tanglefoot bag"
     type: gear
     section: substance
@@ -490,6 +508,7 @@ entries:
     weight: 4
     note: "Ranged touch, 10 ft. increment: entangles (−2 attack, −4 Dex); DC 15 Reflex or stuck to the floor."
   - id: thunderstone
+    consumable: true
     name: "Thunderstone"
     type: gear
     section: substance
@@ -497,6 +516,7 @@ entries:
     weight: 1
     note: "Thrown, 20 ft. increment: DC 15 Fortitude or deafened for 1 hour in a 10-ft. radius."
   - id: tindertwig
+    consumable: true
     name: "Tindertwig"
     type: gear
     section: substance
@@ -539,6 +559,7 @@ entries:
     effects:
       - { kind: skill-modifier, skill: climb, value: 2, bonusType: circumstance }
   - id: disguise-kit
+    uses: { count: 10 }
     name: "Disguise kit"
     type: gear
     section: tool
@@ -549,6 +570,7 @@ entries:
     effects:
       - { kind: skill-modifier, skill: disguise, value: 2, bonusType: circumstance }
   - id: healers-kit
+    uses: { count: 10 }
     name: "Healer's kit"
     type: gear
     section: tool

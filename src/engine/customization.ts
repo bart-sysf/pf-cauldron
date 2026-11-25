@@ -1,6 +1,7 @@
 import type {
   AbilityId, Armor, Catalog, Effect, Item, ItemAbility, Material, MaterialId, Shield, Weapon, Wondrous,
 } from '../catalog/types';
+import { spellItemEntryPrice, spellItemName } from './spell-items';
 
 /** Fields a customized weapon, armor, shield or piece of ammunition stores; all optional so plain entries stay small. */
 export interface Customization {
@@ -18,6 +19,10 @@ export interface Customization {
 }
 export interface CustomEntry extends Customization {
   itemId: string;
+  spellId?: string;
+  casterLevel?: number;
+  spellKind?: 'arcane' | 'divine';
+  usesLeft?: number;
   size: 'small' | 'medium';
   strengthRating?: number;
 }
@@ -242,6 +247,7 @@ export const customKey = (entry: Customization) => JSON.stringify(customFields(e
 export function customPrice(catalog: Catalog, entry: CustomEntry): number {
   const item = find(catalog, entry.itemId);
   if (!item) return 0;
+  if (item.type === 'spell-item') return spellItemEntryPrice(catalog, item.form, entry);
   const base = unitPrice(item, entry.strengthRating);
   const kind = customKind(item);
   if (!kind || !isCustomized(entry)) return base;
@@ -308,6 +314,7 @@ const abilityLabel = (ability: ItemAbility, choices: Record<string, string> | un
 export function customName(catalog: Catalog, entry: CustomEntry): string {
   const item = find(catalog, entry.itemId);
   if (!item) return entry.itemId;
+  if (item.type === 'spell-item') return spellItemName(catalog, item.form, entry);
   if (item.type === 'wondrous') {
     const picks = (entry.choices?.abilities ?? '').split(',').filter(Boolean);
     return picks.length ? `${item.name} (${picks.map((pick) => pick[0].toUpperCase() + pick.slice(1)).join(', ')})` : item.name;

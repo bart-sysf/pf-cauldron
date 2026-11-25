@@ -10,6 +10,7 @@ import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
 import { acquire, sell, unitPrice, unitWeight } from '../engine/inventory';
 import { icons } from '../icons';
 import ItemCustomizer from './ItemCustomizer.vue';
+import SpellItemDialog, { type SpellItemPurchase } from './SpellItemDialog.vue';
 import type { DraftSession } from '../storage/draft-session';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { ids, slotNames, useInventory } from './useInventory';
@@ -30,6 +31,7 @@ const categories = [
   { id: 'weapon', label: 'Weapons' }, { id: 'ammunition', label: 'Ammunition' }, { id: 'armor', label: 'Armor' },
   { id: 'shield', label: 'Shields' }, { id: 'adventuring', label: 'Adventuring gear' }, { id: 'substance', label: 'Substances' },
   { id: 'tool', label: 'Tools and kits' }, { id: 'clothing', label: 'Clothing' }, { id: 'wondrous', label: 'Magic items' },
+  { id: 'spell-item', label: 'Potions, scrolls and wands' },
 ] as const;
 const categoryOf = (item: Item) => item.type === 'gear' ? item.section : item.type;
 
@@ -40,6 +42,14 @@ const ratings = reactive<Record<string, number>>({});
 const picks = reactive<Record<string, string[]>>({});
 const customizer = ref<InstanceType<typeof ItemCustomizer>>();
 const shopTarget = ref<Item>();
+const spellDialog = ref<InstanceType<typeof SpellItemDialog>>();
+function takeSpellItem(purchase: SpellItemPurchase) {
+  if (!inventory.value) return;
+  const outcome = acquire(inventory.value, props.catalog, {
+    itemId: purchase.itemId, quantity: purchase.quantity, size: size.value, free: looting.value || purchase.loot, spell: purchase.spell,
+  }, ids());
+  state.commitWithUndo(outcome);
+}
 
 const itemsByCategory = computed(() => props.catalog.items.filter((item) => categoryOf(item) === category.value)
   .sort((a, b) => a.name.localeCompare(b.name)));
@@ -182,7 +192,8 @@ function setCustom(event: Event) {
         <li v-for="{ item, parts } in shopRows" :key="item.id" class="inventory-row">
           <div class="equipment-name">
             <strong><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
-            <span class="section-note">{{ formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template>
+            <span v-if="item.type === 'spell-item'" class="section-note">Priced from the spell and caster level</span>
+            <span v-else class="section-note">{{ formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template>
               <span v-if="notProficient(item)" class="equipment-tag equipment-tag-inline">Not proficient</span></span>
             <span v-if="item.type === 'gear' && item.container?.volume" class="section-note">Holds {{ item.container.volume }}</span>
             <span v-if="item.type === 'wondrous'" class="section-note">{{ slotNames[item.slot] }} slot · {{ effectSummary(item) }}</span>
@@ -203,13 +214,16 @@ function setCustom(event: Event) {
                 <option v-for="ability in item.abilityChoice.from" :key="ability" :value="ability">{{ abilityNames[ability] }}</option>
               </select>
             </template>
+            <button v-if="item.type === 'spell-item'" type="button" class="button button-primary" @click="spellDialog?.open(item)">{{ item.name }}…</button>
+            <template v-else>
             <button v-if="isCustomizable(item)" type="button" class="button button-secondary" @click="openCustomizer(item)">Customize</button>
             <label :for="`buy-${item.id}`" class="visually-hidden">Quantity</label>
-            <input :id="`buy-${item.id}`" :value="quantityOf(item)" type="number" min="1" step="1" class="equipment-quantity"
+            <input v-if="!item.uses" :id="`buy-${item.id}`" :value="quantityOf(item)" type="number" min="1" step="1" class="equipment-quantity"
               @input="quantities[item.id] = Number(($event.target as HTMLInputElement).value)" />
             <button type="button" class="button button-primary" :disabled="short(item) || Boolean(pickProblem(item))" @click="take(item)">{{ looting ? 'Loot' : 'Buy' }}</button>
+            </template>
            </div>
-           <p v-if="short(item)" class="loot-row"><button type="button" class="link-button" @click="take(item, undefined, true)">Treat as loot</button> · <button type="button" class="link-button" @click="take(item, undefined, false, true)">Buy with debt</button></p>
+           <p v-if="item.type !== 'spell-item' && short(item)" class="loot-row"><button type="button" class="link-button" @click="take(item, undefined, true)">Treat as loot</button> · <button type="button" class="link-button" @click="take(item, undefined, false, true)">Buy with debt</button></p>
           </div>
         </li>
       </ul>
@@ -278,4 +292,5 @@ function setCustom(event: Event) {
     </aside>
   </div>
   <ItemCustomizer ref="customizer" :catalog="catalog" :balance="balance" :looting="looting" :debt="debt" @submit="applyCustom" />
+  <SpellItemDialog ref="spellDialog" :catalog="catalog" :balance="balance" :looting="looting" :debt="debt" @submit="takeSpellItem" />
 </template>

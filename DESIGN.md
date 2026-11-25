@@ -23,6 +23,29 @@ colors:
   on-spruce-ok: "#7bd3a5"
   on-spruce-error: "#ffd2c6"
   on-spruce-error-dot: "#ff9d84"
+  heading: "#153a30"
+  buff: "#1f5a7a"
+  buff-ground: "#e6f0f5"
+  buff-line: "#a9c6d6"
+  nonlethal: "#b99a4a"
+  field-bg: "#ffffff"
+  on-green: "#ffffff"
+  dark-ink: "#e3e7e5"
+  dark-muted: "#a2aba7"
+  dark-ground: "#111413"
+  dark-paper: "#1a1e1d"
+  dark-deep: "#2a302e"
+  dark-green: "#5fc29c"
+  dark-selected: "#22302a"
+  dark-line: "#2d3331"
+  dark-field-line: "#5b6461"
+  dark-error: "#f2a896"
+  dark-error-ground: "#2e1f1b"
+  dark-buff: "#8fc6e4"
+  dark-buff-ground: "#172631"
+  dark-bar: "#181c1b"
+  dark-on-bar: "#d5dcd8"
+  dark-on-green: "#0b1a15"
 typography:
   display:
     fontFamily: "Bitter Variable, Georgia, serif"
@@ -133,6 +156,10 @@ The dashboard is the working character sheet and the landing view for saved char
 
 Spruce covers the header and character name on the sheet. Celadon separates the page ground from the paper surfaces. Green marks the primary action, focus, selected controls and completion. Rust marks validation and save conflicts, with a deeper rust for hover and a pale rust border around destructive confirmations. Text selection uses a stronger celadon than selected controls.
 
+Every colour is a token on `:root`; no rule uses a literal. The same names carry a dark set under `prefers-color-scheme: dark` (unless the page says `data-theme="light"`) and under `data-theme="dark"`. Dark mode uses neutral grey surfaces: ground `#111413`, paper `#1a1e1d`, ink `#e3e7e5`. Green is the only accent (`#5fc29c`): the primary button, focus, the current tab, meters and slot pips. The header becomes `--bar` (`#181c1b`) with `--on-bar` text; `--spruce` turns light and headings use `--heading`. Rust conditions and blue buffs (`--buff`, `--buff-ground`, `--buff-line`) keep their meaning in both themes. `--nl` (nonlethal, `#b99a4a` light, `#c9a95a` dark) colours only the hit point bar, because it falls under 4.5:1 as light text; the "Nonlethal N" label uses `--favorite`. All text meets 4.5:1 and large text 3:1 in both themes.
+
+The pre-paint script (`ThemeScript.astro`, `<script is:inline>`) sets `data-theme` from `localStorage['cauldron:theme']` before first paint, so no wrong-theme flash. The character header's ⋯ menu has **Appearance**, a three-button segmented control (System, Light, Dark with `aria-pressed`) above Delete. Light and Dark store the key; System removes it. `theme-color` has one meta per scheme.
+
 ## Typography
 
 Bitter identifies the app and sheet headings. Page titles drop to the compact display size on phones, and the wordmark shrinks in the character header there. The system sans-serif carries controls, tables and supporting text. Tabular numerals align changing scores and statistics.
@@ -141,7 +168,7 @@ Bitter identifies the app and sheet headings. Page titles drop to the compact di
 
 The sheet groups identity, unequipped statistics, ability breakdowns, race and class features, skills, languages and feats in the main column. Heading links open the editors, including empty sections. Longer skill totals disclose on demand. The dashboard's adjacent action column keeps completion, save feedback, navigation and unresolved choices together. At 61rem and below this column follows the content. A jump link reaches it and a return link restores focus to the working control when available.
 
-Every character view sits under one green header and one white navigation bar. The header holds the Cauldron brand link, a divider, the character name with an identity line (race, class levels, alignment, deity), the save status and a ⋯ menu with Delete. Saving is automatic: Retry or Reload appears only when saving fails or conflicts. The bar shows the Dashboard, Spells (only when the character can cast), Shop and Inventory tabs with a 3px green underline on the current one, or in section editors a back link and the location (with the step number while creating). The wizard puts Previous and Next at the end of the form. Level up keeps its own sticky bar with the level change, a Ready status or a Still needed list of links to the controls that block it, and Apply level, repeated at the end of the form. Earlier open actions never block a level; one neutral note counts them and a Show button reveals the list. Its right-hand column holds the live level preview and the inspector. The primary action reads Continue creation while creation is unfinished and actions are open, then Fix N open actions, then Level up. Navigation focuses the heading or the correction control.
+Every character view sits under one green header and one white navigation bar. The header holds the Cauldron brand link, a divider, the character name with an identity line (race, class levels, alignment, deity), the save status and a ⋯ menu with Delete. Saving is automatic: Retry or Reload appears only when saving fails or conflicts. The bar shows the Dashboard, At the table, Spells (only when the character can cast), Shop and Inventory tabs with a 3px green underline on the current one, or in section editors a back link and the location (with the step number while creating). The wizard puts Previous and Next at the end of the form. Level up keeps its own sticky bar with the level change, a Ready status or a Still needed list of links to the controls that block it, and Apply level, repeated at the end of the form. Earlier open actions never block a level; one neutral note counts them and a Show button reveals the list. Its right-hand column holds the live level preview and the inspector. The primary action reads Continue creation while creation is unfinished and actions are open, then Fix N open actions, then Level up. Navigation focuses the heading or the correction control.
 
 The shop, inventory and spells use a main column and a 21rem side column that stack under 52rem.
 
@@ -159,7 +186,7 @@ Primary actions advance creation or resume its checkpoint. Native links navigate
 
 ## Flash notifications
 
-Short confirmations appear in a stack at the bottom center of the viewport, at most three, each on the deep ground (`--deep`, text `--paper`, the row menu's shadow and a half-rem radius). A flash holds a message, an optional action link in pale green `#bfe6cf` (Undo) and a 2.75rem close button. It dismisses itself after six seconds, and hovering or focusing it pauses the timer. The slide-in is 150 ms and is dropped for reduced motion. The region is the page's polite live region. The Shop and Inventory use it for purchases, sales, moves and undo. Errors stay inline.
+Short confirmations appear in a stack at the bottom center of the viewport, at most three, each on the deep ground (`--deep`, text `--flash-text`, the row menu's shadow and a half-rem radius). A flash holds a message, an optional action link in `--flash-action` (Undo) and a 2.75rem close button. It dismisses itself after six seconds, and hovering or focusing it pauses the timer. The slide-in is 150 ms and is dropped for reduced motion. The region is the page's polite live region. The Shop and Inventory use it for purchases, sales, moves and undo. Errors stay inline.
 
 ## Inventory rows
 
@@ -184,6 +211,20 @@ The Spells tab has a main column and the shared 21rem side column. Prepared cast
 The picker sits in the side column and names the active slot. It lists Favorites, the level, and (when the character owns a metamagic feat) With metamagic. The star is the only place `--favorite` is used (5.6:1 on paper). The Show unavailable rule from Choice lists applies to spell lists: unavailable spells stay hidden behind the switch and, when shown, stay in place in muted ink with the first reason below a ⊘ at full muted contrast, never at reduced opacity. The inspector under the list holds the rules text, the metamagic checkboxes, the slot the spell would use and one action. Under 52rem the picker and inspector open as a bottom sheet (modal, focus trapped, Escape closes it and focus returns to the slot); Prepare stays at the bottom of the sheet with the Saved preparations and Fill empty slots buttons.
 
 Wizards add a Spellbook view with a page meter and an Add to spellbook dialog that shows the writing cost and Spellcraft DC. Bard and sorcerer get a read-only Known spells view.
+
+## At the table
+
+The At the table tab is the play sheet for the non-combat part of a session. Under the heading sits a **Roleplay | Combat** segmented switch (Combat is an empty state). Panels are bordered paper cards. On phones they stack in the order Status, Skills, Ability scores, Saving throws, Today, Inventory, Languages and senses, Session notes; from 52rem the main column holds Skills, Abilities, Saves, Inventory and Languages and the 21rem side column holds Status, Today and Notes.
+
+**Status strip.** Current HP over max in the display face with tabular numerals, "Nonlethal N" and "Temp N" when present, a state tag (Dead, Dying, Disabled, Unconscious, Staggered) and an Adjust button. A bar shows green (current minus nonlethal), gold (nonlethal) and blue (temporary). On phones the strip is sticky at the top; from 52rem it is static. Below it, chips: rust for conditions, blue for buffs, green for custom modifiers (`+2 Diplomacy`), and a dashed **+ Condition or buff** chip. Activating a chip ends the effect. Adjust and the effects sheet are bottom sheets on phones and centred dialogs from 52rem, with the focus trap, Escape and focus return of the spell picker.
+
+**Skills.** A search field, then Favorites, then All skills. Each row has a heart button (outline when off, filled `--error` when on) and one row button with the name and total; the total is rust when effects lower it and blue when they raise it, with "+9 without effects" below. Activating the row opens the breakdown: ranks, class skill, ability modifier, other contributions and each session effect by source and type, with a note when same-type bonuses don't stack. Craft and Perform show only skills with ranks or a heart and one "Other Craft (untrained)" summary row. Unusable skills say "Unavailable while Raging".
+
+**Abilities and saves.** Six cells with the modifier large; an affected cell is tinted rust or blue and shows "14 −2 Fatigued". Saves show the total with a parts line ("Base +3 · Dex +2 · Heroism +2"), coloured by the net change from baseline, and a Situational list.
+
+**Today.** Rest sits in the panel header. Per-day uses are round pips (green filled available, outlined spent); rounds, minutes, points and feet use a minus and plus stepper with a meter. Spontaneous casters list slot pips per level with a Cast button per known spell; prepared casters list a checkbox per prepared spell. The Rest sheet holds four radio presets, an editable HP healed field and a What changes list; its Rest button sits in the sheet footer.
+
+**Inventory.** Consumables (`×N`, Use one), Uses left (`N/T`, Use one) and Gear. A scroll the character can't cast shows a rust note. Use one flashes with Undo.
 
 ## Rank stepper
 

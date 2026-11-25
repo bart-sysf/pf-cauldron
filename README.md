@@ -101,6 +101,24 @@ A `choice-options` entry can join an existing group or target one grant using `g
 
 The test-only Training source adds [Stone hall practice and Drill routine](tests/fixtures/catalog/extension/grants.yaml) for Dwarves and Fighters. Its [options](tests/fixtures/catalog/extension/options.yaml) also add Extra Training to Core's favored class benefit category. A grant points to the race or class that provides the allowance. The manifest identifies the source book for each option.
 
+### Add conditions, buffs and consumables
+
+A `conditions` document lists the conditions and buffs players toggle on At the table. Each entry has a `category` (`condition` or `buff`), a plain-words `summary`, `effects` in the same vocabulary as features (without `when`) and optional `replaces` IDs. Activating an entry removes the ones it replaces. The loader rejects an unknown `replaces` ID or an invalid effect reference.
+
+```yaml
+kind: conditions
+entries:
+  - id: fatigued
+    name: Fatigued
+    category: condition
+    summary: "−2 Str and Dex. Can't run or charge."
+    replaces: [exhausted]
+    effects:
+      - { kind: ability-bonus, ability: str, value: -2, bonusType: untyped }
+```
+
+Items can set `consumable: true` (spent one at a time and removed at zero) or `uses: { count: 10 }` (a counter that stays at zero; `per: day` restores it on rest). A `type: spell-item` item with `form: potion`, `scroll` or `wand` lets the player pick a spell; code prices it from the spell level and caster level, so its `price` is 0. Spells with `potion: true` are offered as potions. Wands take spells of 4th level or lower and 50 charges.
+
 ### Add a class, race or feat feature
 
 A `features` document describes what a feature does on the sheet. Put it in a file such as `features-classes.yaml`. Each entry needs a `source` (a class `featureId` from the progression table, a class `level`, a `race`, a `feat`, or selected `option` IDs), a plain-words `summary`, and a list of `effects`. A feature is active while its source is present and the owner's level reaches `minLevel`. Inactive features never appear on the sheet.

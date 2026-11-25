@@ -19,6 +19,19 @@ export interface SourcedEffect {
   classId?: string;
   /** Level in `classId` at which the option was picked. */
   pickLevel?: number;
+  /** A condition, buff or custom modifier toggled at the table. */
+  session?: true;
+}
+
+/** One contribution to a skill or save, with the stacking outcome. */
+export interface ModifierPart {
+  source: string;
+  value: number;
+  bonusType: BonusType;
+  /** Came from a condition, buff or custom modifier. */
+  session?: true;
+  /** Same-type bonus that does not stack, so it is not counted. */
+  ignored?: true;
 }
 
 export interface ActiveFeature { feature: Feature; level: number }
@@ -28,6 +41,9 @@ export interface FeatureView {
   group: string;
   type?: 'Ex' | 'Su' | 'Sp';
   uses?: string;
+  /** Daily amount including feat and item adjustments; undefined when at will or unresolved. */
+  usesMax?: number;
+  usesPer?: NonNullable<Feature['uses']>['per'];
   dc?: number | null;
   /** Feat and item adjustments already included in uses, DC and values, such as `Extra Channel +2/day`. */
   adjustments: string[];
@@ -37,7 +53,7 @@ export interface FeatureView {
 }
 export interface StateView { id: string; name: string; active: boolean }
 export interface Conditional { target: string; value: number; vs: string; sources: string[] }
-export interface DefenseView { label: string; sources: string[] }
+export interface DefenseView { kind: string; label: string; sources: string[] }
 
 const rowLevels = new WeakMap<Catalog, Map<string, number>>();
 function featureRow(catalog: Catalog, classId: string, featureId: string) {
@@ -115,7 +131,7 @@ export interface SheetInput {
   equipment?: { inventory?: Inventory; proficiencies: ReadonlySet<string>; iterativeAttacks: number[] };
 }
 
-interface Entry { effect: Effect; source: string; level: number; pickLevel?: number }
+interface Entry { effect: Effect; source: string; level: number; pickLevel?: number; session?: true }
 const acCmdTypes = new Set<BonusType>(['circumstance', 'deflection', 'dodge', 'insight', 'luck', 'morale', 'profane', 'sacred']);
 const signed = (value: number) => value >= 0 ? `+${value}` : String(value);
 const modifierOf = (score: number | null) => score === null ? null : Math.floor((score - 10) / 2);
@@ -172,20 +188,38 @@ const usesUnit: Record<NonNullable<Feature['uses']>['per'], string> = {
   day: '/day', rounds: ' rounds/day', minutes: ' minutes/day', feet: ' ft/day', points: ' points',
 };
 
-function renderUses(feature: Feature, level: number, modifiers: Modifiers, extra = 0) {
+function renderUses(feature: Feature, level: number, modifiers: Modifiers, extra = 0): { text: string; max?: number } | undefined {
   const { uses } = feature;
   if (!uses) return undefined;
-  if (uses.atWillFrom !== undefined && level >= uses.atWillFrom) return 'At will';
+  if (uses.atWillFrom !== undefined && level >= uses.atWillFrom) return { text: 'At will' };
   const base = evaluateScale(uses.amount, { level, modifiers });
-  if (base === null) return '—';
+  if (base === null) return { text: '—' };
   const amount = base + extra;
   switch (uses.per) {
-    case 'day': return `${amount}/day`;
-    case 'rounds': return `${amount} rounds/day`;
-    case 'minutes': return `${amount} minutes/day`;
-    case 'feet': return `${amount} ft/day`;
-    default: return `${amount} points`;
+    case 'day': return { text: `${amount}/day`, max: amount };
+    case 'rounds': return { text: `${amount} rounds/day`, max: amount };
+    case 'minutes': return { text: `${amount} minutes/day`, max: amount };
+    case 'feet': return { text: `${amount} ft/day`, max: amount };
+    default: return { text: `${amount} points`, max: amount };
   }
+}
+
+/** Lists modifiers with the ones that stacking ignores marked. Mirrors `stack`. */
+function partsOf(items: readonly (TypedValue & { source: string; session?: true })[]): ModifierPart[] {
+  const best = new Map<BonusType, number>();
+  const stacking = new Set<BonusType>(['untyped', 'dodge']);
+  for (const { value, bonusType = 'untyped' } of items) {
+    if (value >= 0 && !stacking.has(bonusType)) best.set(bonusType, Math.max(best.get(bonusType) ?? 0, value));
+  }
+  const taken = new Set<BonusType>();
+  return items.map(({ value, bonusType = 'untyped', source, session }) => {
+    const part: ModifierPart = { source, value, bonusType, ...(session ? { session } : {}) };
+    if (value >= 0 && !stacking.has(bonusType)) {
+      if (value === best.get(bonusType) && !taken.has(bonusType)) taken.add(bonusType);
+      else part.ignored = true;
+    }
+    return part;
+  });
 }
 
 function defenseText(kind: string, label: string, value: number | undefined) {
@@ -215,7 +249,7 @@ export function evaluateSheet(input: SheetInput) {
   const raw: Entry[] = [
     ...grantedFeats.flatMap((feat) => feat.effects.map((effect) => ({ effect, source: feat.name, level: totalLevel }))),
     ...active.flatMap(({ feature, level }) => feature.effects.map((effect) => ({ effect, source: feature.name, level }))),
-    ...input.sourcedEffects.map(({ effect, source, classId, pickLevel }) => ({ effect, source, level: levelOf(classId), pickLevel })),
+    ...input.sourcedEffects.map(({ effect, source, classId, pickLevel, session }) => ({ effect, source, level: levelOf(classId), pickLevel, session })),
   ];
   const gatesFor = (states: ReadonlySet<string>) => (entry: Entry) => {
     const effect = entry.effect as { when?: string; minLevel?: number; maxLevel?: number };
@@ -230,9 +264,12 @@ export function evaluateSheet(input: SheetInput) {
   const abilityEntries = [...raw.filter(gatesFor(activeStates)), ...itemEffects.filter(({ effect }) => effect.kind === 'ability-bonus')];
 
   const abilityBonuses = new Map<AbilityId, TypedValue[]>();
-  for (const { effect, level, pickLevel } of abilityEntries) {
+  const abilityEffects = Object.fromEntries(abilityIds.map((id) => [id, [] as { source: string; value: number }[]])) as
+    Record<AbilityId, { source: string; value: number }[]>;
+  for (const { effect, level, pickLevel, session, source } of abilityEntries) {
     if (effect.kind !== 'ability-bonus') continue;
     const value = evaluateScale(effect.value, { level, pickLevel, modifiers: baseModifiers });
+    if (value && session) abilityEffects[effect.ability].push({ source, value });
     if (value) abilityBonuses.set(effect.ability, [...abilityBonuses.get(effect.ability) ?? [], { value, bonusType: effect.bonusType }]);
   }
   const current = {} as Scores;
@@ -251,7 +288,7 @@ export function evaluateSheet(input: SheetInput) {
   const itemEntries = itemEffects.filter(({ effect }) => effect.kind !== 'ability-bonus');
   const entries = [...raw, ...itemEntries].filter(gatesFor(new Set([...activeStates, ...equipmentStates])));
 
-  interface Modifier extends TypedValue { source: string }
+  interface Modifier extends TypedValue { source: string; session?: true }
   const byStat = new Map<string, Modifier[]>();
   const bySkill = new Map<string, Modifier[]>();
   const conditionalGroups = new Map<string, { target: string; vs: string; items: Modifier[] }>();
@@ -262,11 +299,11 @@ export function evaluateSheet(input: SheetInput) {
     conditionalGroups.set(key, group);
   };
   const weaponEffects: WeaponEffect[] = [];
-  for (const { effect, level, pickLevel, source } of entries) {
+  for (const { effect, level, pickLevel, source, session } of entries) {
     if (effect.kind !== 'stat-modifier' && effect.kind !== 'skill-modifier') continue;
     const value = evaluateScale(effect.value, { level, pickLevel, modifiers });
     if (!value) continue;
-    const item = { value, bonusType: effect.bonusType, source };
+    const item: Modifier = { value, bonusType: effect.bonusType, source, ...(session ? { session } : {}) };
     if (effect.kind === 'stat-modifier' && (effect.weapon || effect.weaponGroup)) {
       // Weapon-bound bonuses never join the general totals; weapon lines apply them.
       const label = effect.weapon ? `with ${itemName(catalog, effect.weapon) ?? effect.weapon}`
@@ -360,11 +397,15 @@ export function evaluateSheet(input: SheetInput) {
     const total = ability === null || unavailable ? null
       : ability + rank + (classSkill && rank ? 3 : 0) + passive + focus + sizeBonus + penalty;
     const block = blocks.find((effect) => effect.abilities.includes(skill.ability) && !effect.except.includes(skill.id));
+    const parts = partsOf([...bySkill].filter(([target]) => matchesSkill(target, skill.id)).flatMap(([, list]) => list));
     return {
-      ...skill, rank, classSkill, unavailable, total,
+      ...skill, rank, classSkill, unavailable, total, parts,
+      bits: { classBonus: classSkill && rank ? 3 : 0, abilityModifier: ability, focus, size: sizeBonus, penalty },
       blocked: block ? `Unavailable while ${stateNames.get(block.when)}` : undefined,
     };
   });
+  const saveParts = Object.fromEntries((['fort', 'ref', 'will'] as const).map((save) =>
+    [save, partsOf([...byStat.get(save) ?? [], ...byStat.get('saves') ?? []])])) as Record<'fort' | 'ref' | 'will', ModifierPart[]>;
   const substitutes = entries.flatMap(({ effect }) => effect.kind === 'skill-substitute' ? [effect] : []);
   const conditionals: Conditional[] = [...conditionalGroups.values()].map(({ target, vs, items }) => ({
     target, vs, value: stack(items), sources: unique(items.map(({ source }) => source)),
@@ -417,6 +458,7 @@ export function evaluateSheet(input: SheetInput) {
       const highest = Math.max(0, ...group.filter(({ stacks }) => !stacks).map(({ value = 0 }) => value));
       const known = group.some(({ value }) => value !== undefined);
       return {
+        kind: group[0].kind,
         label: defenseText(group[0].kind, group[0].label, known ? summed + highest : undefined),
         sources: unique(group.map(({ source }) => source)),
       };
@@ -476,9 +518,10 @@ export function evaluateSheet(input: SheetInput) {
       const extra = adjustedValues[value.label];
       return renderValue(extra ? { ...value, amount: addAmount(value.amount!, extra) } : value, level, baseModifiers, size) ?? [];
     });
+    const uses = renderUses(feature, level, baseModifiers, extraUses);
     const view: FeatureView = {
       id: feature.id, name: feature.name, group, type: feature.type,
-      uses: renderUses(feature, level, baseModifiers, extraUses),
+      uses: uses?.text, usesMax: uses?.max, usesPer: uses?.max === undefined ? undefined : feature.uses?.per,
       values: [...rendered, ...notes], adjustments: adjustments.sort((a, b) => a.localeCompare(b)),
       summary: feature.summary,
       state: feature.state ? { ...feature.state, active: activeStates.has(feature.state.id) } : undefined,
@@ -495,5 +538,5 @@ export function evaluateSheet(input: SheetInput) {
   const states: StateView[] = active.flatMap(({ feature }) =>
     feature.state ? [{ ...feature.state, active: activeStates.has(feature.state.id) }] : []);
 
-  return { stats, scores: current, skills, conditionals, defenses, features, states, active, equipment: equipmentView };
+  return { stats, scores: current, abilityEffects, saveParts, skills, conditionals, defenses, features, states, active, equipment: equipmentView };
 }

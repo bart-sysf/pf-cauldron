@@ -1,0 +1,83 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import type { Item } from '../catalog/types';
+import type { InventoryEntry } from '../engine/character';
+import { customName } from '../engine/customization';
+import { use } from '../engine/inventory';
+import { ids, useInventory } from './useInventory';
+import type { TableProps } from './useTable';
+
+const props = defineProps<TableProps>();
+const api = useInventory(props);
+
+const isConsumable = (item: Item) => item.type === 'ammunition' || item.consumable === true;
+const rows = computed(() => (props.choices.inventory?.entries ?? []).flatMap((entry) => {
+  const item = props.catalog.items.find(({ id }) => id === entry.itemId);
+  return item && entry.location !== 'stored' ? [{ entry, item }] : [];
+}));
+const consumables = computed(() => rows.value.filter(({ entry, item }) => entry.usesTotal === undefined && isConsumable(item)));
+const withUses = computed(() => rows.value.filter(({ entry }) => entry.usesTotal !== undefined));
+const gear = computed(() => rows.value.filter(({ entry, item }) => entry.usesTotal === undefined && !isConsumable(item)));
+
+const name = (entry: InventoryEntry) => customName(props.catalog, entry);
+const note = (item: Item) => item.type === 'spell-item' ? undefined : item.note;
+
+/** Casting classes with their caster level and the spells on their list. */
+const scrollNote = (entry: InventoryEntry, item: Item) => {
+  if (item.type !== 'spell-item' || item.form !== 'scroll' || !entry.spellId || !entry.casterLevel) return undefined;
+  const spell = props.catalog.spells.find(({ id }) => id === entry.spellId);
+  if (!spell) return undefined;
+  const levels = props.result.progression.classHistory.filter(({ id, casting }) => casting && spell.levels[id] !== undefined)
+    .map(({ casting }) => casting!.casterLevel);
+  if (!levels.length) return 'Not on your list: Use Magic Device';
+  return entry.casterLevel > Math.max(...levels) ? `Caster level check DC ${entry.casterLevel + 1}` : undefined;
+};
+function useOne(key: string) {
+  const current = props.choices.inventory;
+  if (!current) return;
+  api.commitWithUndo(use(current, props.catalog, key, ids()));
+}
+const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ? 'Equipped' : '';
+</script>
+
+<template>
+  <section class="table-panel" aria-labelledby="table-inventory-heading">
+    <h2 id="table-inventory-heading">Inventory</h2>
+    <p v-if="!choices.inventory" class="section-note">No inventory yet. Start one on the Inventory page.</p>
+    <p v-else-if="!rows.length" class="section-note">Nothing carried.</p>
+    <p v-if="api.error.value" class="error" role="alert">{{ api.error.value }}</p>
+
+    <template v-if="consumables.length">
+      <h3 class="skill-heading">Consumables</h3>
+      <ul class="inv-list">
+        <li v-for="{ entry, item } in consumables" :key="entry.key">
+          <span class="inv-main"><strong>{{ name(entry) }}</strong><small v-if="note(item)">{{ note(item) }}</small><small v-if="scrollNote(entry, item)" class="inv-flag">{{ scrollNote(entry, item) }}</small></span>
+          <span class="inv-qty">×{{ entry.quantity }}</span>
+          <button type="button" class="button button-secondary" :aria-label="`Use one ${name(entry)}`" @click="useOne(entry.key)">Use one</button>
+        </li>
+      </ul>
+    </template>
+
+    <template v-if="withUses.length">
+      <h3 class="skill-heading">Uses left</h3>
+      <ul class="inv-list">
+        <li v-for="{ entry, item } in withUses" :key="entry.key">
+          <span class="inv-main"><strong>{{ name(entry) }}</strong><small v-if="note(item)">{{ note(item) }}</small></span>
+          <span class="inv-qty">{{ entry.usesLeft }}/{{ entry.usesTotal }}{{ item.uses?.per === 'day' ? ' today' : '' }}</span>
+          <button type="button" class="button button-secondary" :disabled="(entry.usesLeft ?? 0) < 1" :aria-label="`Use one of ${name(entry)}`"
+            @click="useOne(entry.key)">Use one</button>
+        </li>
+      </ul>
+    </template>
+
+    <template v-if="gear.length">
+      <h3 class="skill-heading">Gear</h3>
+      <ul class="inv-list inv-gear">
+        <li v-for="{ entry, item } in gear" :key="entry.key">
+          <span class="inv-main"><strong>{{ name(entry) }}</strong><small v-if="note(item)">{{ note(item) }}</small></span>
+          <span class="inv-qty">{{ entry.quantity > 1 ? `×${entry.quantity}` : equippedLabel(entry) }}</span>
+        </li>
+      </ul>
+    </template>
+  </section>
+</template>

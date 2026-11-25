@@ -1,4 +1,4 @@
-import { abilityNames, alignmentNames, type AbilityId, type Catalog, type Slot } from '../catalog/types';
+import { abilityNames, alignmentNames, type AbilityId, type BonusType, type Catalog, type Slot } from '../catalog/types';
 import { changePicks, makeChoiceEvaluator, type CharacterIssue, type ChoiceCommand } from './choices';
 import { extraAllowance, sameAllowance } from './effects';
 import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from './ability-generation';
@@ -48,19 +48,28 @@ export interface InventoryEntry extends Customization {
   strengthRating?: number;
   /** Key of the equipped container entry that holds this entry. Only for entries that are carried. */
   container?: string;
+  /** Items with uses: remaining and total. Set on acquire from the item's `uses.count` (50 for wands). */
+  usesLeft?: number;
+  usesTotal?: number;
+  /** Potion, scroll and wand entries. */
+  spellId?: string;
+  /** 1 to 20. */
+  casterLevel?: number;
+  /** Scrolls only. */
+  spellKind?: 'arcane' | 'divine';
 }
 export interface InventoryTransaction {
   id: string;
   /** ISO timestamp. */
   at: string;
-  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade' | 'scribe';
+  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade' | 'scribe' | 'use';
   label: string;
   /** Signed change to the balance in copper pieces. */
   cp: number;
   key?: string;
   itemId?: string;
   quantity?: number;
-  /** Sell and discard: the removed units, for undo. Upgrade: the units before the change. */
+  /** Sell and discard: the removed units, for undo. Upgrade and use: the units before the change. */
   entry?: InventoryEntry;
   /** Sell and discard of a container: keys of the contents it released, for undo. */
   released?: string[];
@@ -78,6 +87,36 @@ export interface Inventory {
   allowDebt?: boolean;
   /** Percent of the listed price a sale pays, 0 to 100. Half when absent. */
   sellPercent?: number;
+}
+
+export interface CustomModifier {
+  id: string;
+  /** 1 to 40 characters. */
+  label: string;
+  target: { kind: 'skill'; skill: string }
+    | { kind: 'save'; save: 'fort' | 'ref' | 'will' | 'saves' }
+    | { kind: 'ability'; ability: AbilityId };
+  /** −20 to 20, never 0. */
+  value: number;
+  bonusType: BonusType;
+}
+/** State that changes during play and resets on rest. */
+export interface TableSession {
+  damage: number;
+  nonlethal: number;
+  temp: number;
+  /** Ids from `conditions` documents. */
+  effects: string[];
+  custom: CustomModifier[];
+  /** Feature id → amount spent. */
+  spentUses: Record<string, number>;
+  /** Class id → used slots per spell level (index = level). */
+  slotsUsed: Record<string, number[]>;
+  /** At most 10 000 characters. */
+  notes: string;
+}
+export function emptySession(): TableSession {
+  return { damage: 0, nonlethal: 0, temp: 0, effects: [], custom: [], spentUses: {}, slotsUsed: {}, notes: '' };
 }
 
 export interface CharacterChoices {
@@ -108,6 +147,10 @@ export interface CharacterChoices {
   /** Gold and gear. Optional so records saved before the equipment page load unchanged. */
   inventory?: Inventory;
   /** Spell preparation and favorites. Optional so older records load unchanged. */
+  /** Play state (hit points, conditions, uses). Optional so older records load unchanged. */
+  session?: TableSession;
+  /** Skill ids, in the order they were favorited. */
+  favoriteSkills?: string[];
   spells?: {
     /** Spell ids, in the order they were starred. */
     favorites: string[];
@@ -133,6 +176,8 @@ export interface PreparedSpell {
   heightenTo?: number;
   /** Regular slots of clerics and druids only. */
   backup?: boolean;
+  /** Cast today. Cleared by a rest. */
+  cast?: boolean;
 }
 export interface SavedPreparation { id: string; name: string; prepared: PreparedSpell[] }
 
@@ -322,6 +367,10 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     alignmentRestriction,
     abilities: progression.state.scores,
     currentAbilities: progression.currentAbilities,
+    baseSaves: progression.baseSaves,
+    abilityEffects: progression.abilityEffects,
+    saveParts: progression.saveParts,
+    baseline: progression.baseline,
     equipment: progression.equipment,
     proficiencies: progression.proficiencies,
     stats: progression.stats,

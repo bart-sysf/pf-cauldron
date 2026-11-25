@@ -7,7 +7,7 @@ import { formatCoins } from '../engine/coins';
 import { isCustomizable, type Customization } from '../engine/customization';
 import {
   customize, discard, equipAt, isContainer, isWearable, putIn, sell, setLocation, suggestedLocation, swapTarget, takeOut, unequip,
-  wornSlots, type EquipLocation, type WornSlot,
+  setUses, wornSlots, type EquipLocation, type WornSlot,
 } from '../engine/inventory';
 import { customName } from '../engine/customization';
 import { allowedGrips } from '../engine/inventory';
@@ -116,6 +116,30 @@ function remove(kind: 'sell' | 'discard', entry: InventoryEntry) {
   const action = kind === 'sell' ? sell : discard;
   state.commitWithUndo(action(inventory.value, props.catalog, entry.key, quantityFor(entry), ids()));
 }
+/** The Set uses… form: which entry, and the numbers typed so far. */
+const settingUses = ref<{ key: string; left: number | string; total: number | string }>();
+const usesError = ref('');
+const usesName = computed(() => {
+  const entry = inventory.value?.entries.find(({ key }) => key === settingUses.value?.key);
+  return entry ? customName(props.catalog, entry) : '';
+});
+function openUses(entry: InventoryEntry, event?: Event) {
+  (event?.target as HTMLElement | undefined)?.closest('details')?.removeAttribute('open');
+  usesError.value = '';
+  settingUses.value = { key: entry.key, left: entry.usesLeft ?? 0, total: entry.usesTotal ?? 1 };
+}
+function saveUses() {
+  const form = settingUses.value;
+  if (!form || !inventory.value) return;
+  const outcome = setUses(inventory.value, form.key, Number(form.left), Number(form.total));
+  if (!outcome.ok) {
+    usesError.value = outcome.message;
+    return;
+  }
+  settingUses.value = undefined;
+  state.commit(outcome, 'Uses saved');
+}
+const usesText = (entry: InventoryEntry) => entry.usesTotal === undefined ? '' : ` · ${entry.usesLeft}/${entry.usesTotal} uses`;
 function out(entry: InventoryEntry) {
   if (inventory.value) state.commit(takeOut(inventory.value, entry.key));
 }
@@ -156,6 +180,19 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
 
   <div v-else class="equipment-columns">
     <div class="equipment-main">
+      <section v-if="settingUses" class="form-section equipment-block" aria-labelledby="uses-heading">
+        <h2 id="uses-heading">Set uses for {{ usesName }}</h2>
+        <form class="uses-form" @submit.prevent="saveUses">
+          <div class="field"><label for="uses-left">Uses left</label>
+            <input id="uses-left" v-model="settingUses.left" type="number" min="0" step="1" inputmode="numeric" /></div>
+          <div class="field"><label for="uses-total">Total</label>
+            <input id="uses-total" v-model="settingUses.total" type="number" min="1" max="100" step="1" inputmode="numeric" /></div>
+          <button type="submit" class="button button-primary">Save</button>
+          <button type="button" class="button button-secondary" @click="settingUses = undefined">Cancel</button>
+          <p v-if="usesError" class="error" role="alert">{{ usesError }}</p>
+        </form>
+      </section>
+
       <section class="form-section equipment-block" aria-labelledby="carried-heading">
         <h2 id="carried-heading">Carried</h2>
         <p v-if="!carried.length" class="section-note">Nothing carried.</p>
@@ -165,7 +202,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
               <div class="equipment-name">
                 <strong>{{ state.displayName(entry) }}</strong>
                 <span v-if="state.notProficient(item)" class="equipment-tag">Not proficient</span>
-                <span class="section-note">× {{ entry.quantity }} · {{ state.entryWeight(entry) }} lb · {{ formatCoins(state.entryValue(entry)) }}</span>
+                <span class="section-note">× {{ entry.quantity }}{{ usesText(entry) }} · {{ state.entryWeight(entry) }} lb · {{ formatCoins(state.entryValue(entry)) }}</span>
                 <span v-for="note in state.abilityNotes(entry)" :key="note" class="section-note">{{ note }}</span>
               </div>
               <div class="equipment-actions">
@@ -184,6 +221,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                   <summary :aria-label="`More actions for ${state.displayName(entry)}`"><FontAwesomeIcon :icon="icons.ellipsis" /></summary>
                   <div class="row-menu-panel">
                     <button v-if="isCustomizable(item)" type="button" class="button button-secondary" @click="openCustomizer(entry, item)">Customize</button>
+                    <button v-if="entry.usesTotal !== undefined" type="button" class="button button-secondary" @click="openUses(entry, $event)">Set uses…</button>
                     <template v-if="entry.quantity > 1">
                       <label :for="`qty-${entry.key}`" class="visually-hidden">Quantity to sell or discard</label>
                       <input :id="`qty-${entry.key}`" v-model.number="actionQuantities[entry.key]" type="number" min="1" :max="entry.quantity" step="1"
@@ -217,9 +255,10 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
             <div class="equipment-name">
               <strong>{{ state.displayName(entry) }}</strong>
               <span v-if="state.notProficient(item)" class="equipment-tag">Not proficient</span>
-              <span class="section-note">× {{ entry.quantity }} · {{ formatCoins(state.entryValue(entry)) }}</span>
+              <span class="section-note">× {{ entry.quantity }}{{ usesText(entry) }} · {{ formatCoins(state.entryValue(entry)) }}</span>
             </div>
             <div class="equipment-actions">
+              <button v-if="entry.usesTotal !== undefined" type="button" class="button button-secondary" @click="openUses(entry)">Set uses…</button>
               <button type="button" class="button button-secondary" @click="relocate(entry, 'carried')">Carry</button>
               <button type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>
               <button type="button" class="button button-secondary" @click="remove('discard', entry)">Discard</button>

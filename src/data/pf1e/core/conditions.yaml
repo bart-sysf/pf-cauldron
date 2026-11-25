@@ -1,0 +1,181 @@
+# Conditions and buffs a player toggles at the table. Effects use the same vocabulary as features.
+kind: conditions
+entries:
+  - id: fatigued
+    name: "Fatigued"
+    category: condition
+    summary: "−2 Str and Dex. Can't run or charge. Ends after 8 hours of rest."
+    replaces: [exhausted]
+    effects:
+      - { kind: ability-bonus, ability: str, value: -2, bonusType: untyped }
+      - { kind: ability-bonus, ability: dex, value: -2, bonusType: untyped }
+  - id: exhausted
+    name: "Exhausted"
+    category: condition
+    summary: "−6 Str and Dex. Half speed, can't run or charge. Becomes fatigued after 1 hour of rest."
+    replaces: [fatigued]
+    effects:
+      - { kind: ability-bonus, ability: str, value: -6, bonusType: untyped }
+      - { kind: ability-bonus, ability: dex, value: -6, bonusType: untyped }
+  - id: shaken
+    name: "Shaken"
+    category: condition
+    summary: "−2 on attack rolls, saves, skill and ability checks."
+    effects:
+      - { kind: skill-modifier, skill: all, value: -2 }
+      - { kind: stat-modifier, stat: saves, value: -2 }
+      - { kind: stat-modifier, stat: attack, value: -2 }
+  - id: frightened
+    name: "Frightened"
+    category: condition
+    summary: "As shaken, and you must flee from the source if you can."
+    effects:
+      - { kind: skill-modifier, skill: all, value: -2 }
+      - { kind: stat-modifier, stat: saves, value: -2 }
+      - { kind: stat-modifier, stat: attack, value: -2 }
+  - id: sickened
+    name: "Sickened"
+    category: condition
+    summary: "−2 on attack rolls, weapon damage, saves, skill and ability checks."
+    effects:
+      - { kind: skill-modifier, skill: all, value: -2 }
+      - { kind: stat-modifier, stat: saves, value: -2 }
+      - { kind: stat-modifier, stat: attack, value: -2 }
+      - { kind: stat-modifier, stat: damage, value: -2 }
+  - id: dazzled
+    name: "Dazzled"
+    category: condition
+    summary: "−1 on attack rolls and sight-based Perception checks."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: -1 }
+      - { kind: skill-modifier, skill: perception, value: -1, vs: "sight-based checks" }
+  - id: blinded
+    name: "Blinded"
+    category: condition
+    summary: "−2 AC and no Dex bonus to AC. −4 on most Str and Dex skills and opposed Perception. Sight-based checks fail."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: -2 }
+      - { kind: skill-modifier, skill: acrobatics, value: -4 }
+      - { kind: skill-modifier, skill: climb, value: -4 }
+      - { kind: skill-modifier, skill: disable-device, value: -4 }
+      - { kind: skill-modifier, skill: escape-artist, value: -4 }
+      - { kind: skill-modifier, skill: fly, value: -4 }
+      - { kind: skill-modifier, skill: ride, value: -4 }
+      - { kind: skill-modifier, skill: sleight-of-hand, value: -4 }
+      - { kind: skill-modifier, skill: stealth, value: -4 }
+      - { kind: skill-modifier, skill: swim, value: -4 }
+      - { kind: skill-modifier, skill: perception, value: -4, vs: "opposed checks" }
+  - id: deafened
+    name: "Deafened"
+    category: condition
+    summary: "−4 initiative and opposed Perception. Sound-based Perception fails. 20% failure for spells with verbal components."
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: -4 }
+      - { kind: skill-modifier, skill: perception, value: -4, vs: "opposed checks" }
+  - id: entangled
+    name: "Entangled"
+    category: condition
+    summary: "−2 on attack rolls, −4 Dex. Half speed, can't run or charge."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: -2 }
+      - { kind: ability-bonus, ability: dex, value: -4, bonusType: untyped }
+  - id: crushing-despair
+    name: "Crushing despair"
+    category: condition
+    summary: "−2 on attack rolls, saves, ability and skill checks, and weapon damage."
+    effects:
+      - { kind: skill-modifier, skill: all, value: -2 }
+      - { kind: stat-modifier, stat: saves, value: -2 }
+      - { kind: stat-modifier, stat: attack, value: -2 }
+      - { kind: stat-modifier, stat: damage, value: -2 }
+  - id: heroism
+    name: "Heroism"
+    category: buff
+    summary: "+2 morale on attack rolls, saves and skill checks."
+    effects:
+      - { kind: skill-modifier, skill: all, value: 2, bonusType: morale }
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: morale }
+      - { kind: stat-modifier, stat: attack, value: 2, bonusType: morale }
+  - id: good-hope
+    name: "Good hope"
+    category: buff
+    summary: "+2 morale on attack rolls, weapon damage, saves, ability and skill checks."
+    effects:
+      - { kind: skill-modifier, skill: all, value: 2, bonusType: morale }
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: morale }
+      - { kind: stat-modifier, stat: attack, value: 2, bonusType: morale }
+      - { kind: stat-modifier, stat: damage, value: 2, bonusType: morale }
+  - id: prayer
+    name: "Prayer"
+    category: buff
+    summary: "+1 luck on attack rolls, weapon damage, saves and skill checks."
+    effects:
+      - { kind: skill-modifier, skill: all, value: 1, bonusType: luck }
+      - { kind: stat-modifier, stat: saves, value: 1, bonusType: luck }
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: luck }
+      - { kind: stat-modifier, stat: damage, value: 1, bonusType: luck }
+  - id: resistance
+    name: "Resistance"
+    category: buff
+    summary: "+1 resistance on saves."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 1, bonusType: resistance }
+  - id: bless
+    name: "Bless"
+    category: buff
+    summary: "+1 morale on attack rolls and on saves against fear."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: morale }
+      - { kind: stat-modifier, stat: saves, value: 1, bonusType: morale, vs: fear }
+  - id: aid
+    name: "Aid"
+    category: buff
+    summary: "+1 morale on attack rolls and saves against fear. Add 1d8 + caster level temporary HP with Adjust."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: morale }
+      - { kind: stat-modifier, stat: saves, value: 1, bonusType: morale, vs: fear }
+  - id: rage-spell
+    name: "Rage (spell)"
+    category: buff
+    summary: "+2 morale to Str and Con, +1 morale on Will saves, −2 AC."
+    effects:
+      - { kind: ability-bonus, ability: str, value: 2, bonusType: morale }
+      - { kind: ability-bonus, ability: con, value: 2, bonusType: morale }
+      - { kind: stat-modifier, stat: will, value: 1, bonusType: morale }
+      - { kind: stat-modifier, stat: ac, value: -2 }
+  - id: bulls-strength
+    name: "Bull's strength"
+    category: buff
+    summary: "+4 enhancement to Strength."
+    effects:
+      - { kind: ability-bonus, ability: str, value: 4, bonusType: enhancement }
+  - id: cats-grace
+    name: "Cat's grace"
+    category: buff
+    summary: "+4 enhancement to Dexterity."
+    effects:
+      - { kind: ability-bonus, ability: dex, value: 4, bonusType: enhancement }
+  - id: bears-endurance
+    name: "Bear's endurance"
+    category: buff
+    summary: "+4 enhancement to Constitution."
+    effects:
+      - { kind: ability-bonus, ability: con, value: 4, bonusType: enhancement }
+  - id: foxs-cunning
+    name: "Fox's cunning"
+    category: buff
+    summary: "+4 enhancement to Intelligence."
+    effects:
+      - { kind: ability-bonus, ability: int, value: 4, bonusType: enhancement }
+  - id: owls-wisdom
+    name: "Owl's wisdom"
+    category: buff
+    summary: "+4 enhancement to Wisdom."
+    effects:
+      - { kind: ability-bonus, ability: wis, value: 4, bonusType: enhancement }
+  - id: eagles-splendor
+    name: "Eagle's splendor"
+    category: buff
+    summary: "+4 enhancement to Charisma."
+    effects:
+      - { kind: ability-bonus, ability: cha, value: 4, bonusType: enhancement }

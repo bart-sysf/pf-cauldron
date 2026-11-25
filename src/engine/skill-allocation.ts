@@ -50,3 +50,43 @@ export function groupSkills<T extends { id: string; name: string }>(skills: T[])
     })).filter(({ skills }) => skills.length),
   };
 }
+
+/** The new favorites after hearting or un-hearting a skill. Ranks never change. */
+export function toggleFavoriteSkill(choices: Pick<CharacterChoices, 'favoriteSkills'>, skillId: string): string[] {
+  const favorites = choices.favoriteSkills ?? [];
+  return favorites.includes(skillId) ? favorites.filter((id) => id !== skillId) : [...favorites, skillId];
+}
+
+/**
+ * Splits favorites, in the order they were favorited, into ungrouped skills and families. Only a family with two or more
+ * favorites keeps its label; a single favorite from a family joins the ungrouped skills with its full name.
+ */
+export function groupFavorites<T extends { id: string; name: string }>(skills: T[], favorites: readonly string[]) {
+  const byId = new Map(skills.map((skill) => [skill.id, skill]));
+  const chosen = favorites.flatMap((id) => byId.get(id) ?? []);
+  const grouped = groupSkills(chosen);
+  const families = grouped.families.filter(({ skills: members }) => members.length >= 2);
+  const kept = new Set(families.flatMap(({ skills: members }) => members.map(({ id }) => id)));
+  return { general: chosen.filter(({ id }) => !kept.has(id)), families };
+}
+
+interface FamilyRow { id: string; rank: number; total: number | null; unavailable: boolean }
+/**
+ * Craft and Perform list only skills with a rank or a heart, plus one summary row for the rest when they are usable
+ * untrained. Knowledge and Profession are not compressed: every skill usable untrained is listed.
+ */
+export function compressFamily<T extends FamilyRow>(skills: T[], favorites: readonly string[], family: SkillFamily) {
+  const usable = skills.filter(({ unavailable }) => !unavailable);
+  if (family !== 'craft' && family !== 'perform') return { rows: usable, other: undefined };
+  const rows = skills.filter(({ rank, id }) => rank > 0 || favorites.includes(id));
+  const rest = skills.filter(({ rank, id, unavailable, total }) => rank === 0 && !favorites.includes(id) && !unavailable && total !== null);
+  if (!rest.length) return { rows, other: undefined };
+  const totals = rest.map(({ total }) => total!);
+  const lowest = Math.min(...totals);
+  return {
+    rows,
+    other: {
+      name: `Other ${family === 'craft' ? 'Craft' : 'Perform'} (untrained)`, total: lowest, from: totals.some((total) => total !== lowest),
+    },
+  };
+}
