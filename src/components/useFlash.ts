@@ -4,6 +4,11 @@ export interface Flash { id: number; message: string; action?: { label: string; 
 
 const maxFlashes = 3;
 const flashes = ref<Flash[]>([]);
+/** Sheets that are open right now. Flashes stay hidden meanwhile so they never cover a sheet's buttons. */
+const openSheets = ref(0);
+export const sheetOpened = () => { openSheets.value++; };
+export const sheetClosed = () => { openSheets.value = Math.max(0, openSheets.value - 1); };
+export const flashesHidden = readonly(openSheets);
 const timeouts = new Map<number, number>();
 const timers = new Map<number, ReturnType<typeof setTimeout>>();
 let nextId = 1;

@@ -89,18 +89,24 @@ export interface Inventory {
   sellPercent?: number;
 }
 
+export const customStats = ['attack', 'melee', 'ranged', 'damage', 'ac', 'cmb', 'cmd', 'initiative'] as const;
+export type CustomStat = typeof customStats[number];
+export const customStatNames: Record<CustomStat, string> = {
+  attack: 'Attack', melee: 'Melee attack', ranged: 'Ranged attack', damage: 'Damage', ac: 'AC', cmb: 'CMB', cmd: 'CMD', initiative: 'Initiative',
+};
+
 export interface CustomModifier {
   id: string;
   /** 1 to 40 characters. */
   label: string;
   target: { kind: 'skill'; skill: string }
     | { kind: 'save'; save: 'fort' | 'ref' | 'will' | 'saves' }
-    | { kind: 'ability'; ability: AbilityId };
+    | { kind: 'ability'; ability: AbilityId }
+    | { kind: 'stat'; stat: CustomStat };
   /** −20 to 20, never 0. */
   value: number;
   bonusType: BonusType;
 }
-/** State that changes during play and resets on rest. */
 export type CombatOptionId = 'power-attack' | 'combat-expertise' | 'deadly-aim' | 'rapid-shot' | 'point-blank-shot'
   | 'flanking' | 'fighting-defensively' | 'total-defense' | 'charge';
 export const combatOptionIds: readonly CombatOptionId[] = ['power-attack', 'combat-expertise', 'deadly-aim', 'rapid-shot',
@@ -109,6 +115,7 @@ export const combatOptionIds: readonly CombatOptionId[] = ['power-attack', 'comb
 export interface OngoingDamage { id: string; label: string; amount: string }
 export interface Reminder { id: string; label: string; amount: string }
 
+/** State that changes during play and resets on rest. */
 export interface TableSession {
   damage: number;
   nonlethal: number;

@@ -1,0 +1,33 @@
+import { computed } from 'vue';
+import type { CharacterChoices } from '../engine/character';
+import { dismiss, flash } from './useFlash';
+import type { TableProps } from './useTable';
+
+type Undoable = Pick<CharacterChoices, 'session' | 'activeStates' | 'inventory' | 'spells' | 'trackTurns'>;
+const keys = ['session', 'activeStates', 'inventory', 'spells', 'trackTurns'] as const;
+
+// One step of undo for the whole table: starting a turn, casting, drawing or an HP change. A newer change replaces it.
+let lastFlash: number | undefined;
+
+/** Applies a change to the character and flashes `message` with an Undo that puts everything back the way it was. */
+export function useTableUndo(props: TableProps) {
+  const locked = computed(() => props.session.status === 'conflict');
+  const snapshot = (): Partial<Undoable> => JSON.parse(JSON.stringify(Object.fromEntries(keys.map((key) => [key, props.session.choices[key]]))));
+  function put(values: Partial<Undoable>) {
+    const target = props.session.choices as unknown as Record<string, unknown>;
+    for (const key of keys) {
+      if (values[key] === undefined) delete target[key];
+      else target[key] = values[key];
+    }
+    void props.session.flush();
+  }
+  function apply(next: Partial<Undoable>, message: string, undoable = true) {
+    if (locked.value) return;
+    const before = snapshot();
+    const after = { ...before, ...JSON.parse(JSON.stringify(next)) } as Partial<Undoable>;
+    put(after);
+    if (lastFlash !== undefined) dismiss(lastFlash);
+    lastFlash = message ? flash(message, undoable ? { label: 'Undo', run: () => put(before) } : undefined) : undefined;
+  }
+  return { apply };
+}

@@ -565,5 +565,5 @@ export function evaluateSheet(input: SheetInput) {
   const states: StateView[] = active.flatMap(({ feature }) =>
     feature.state ? [{ ...feature.state, active: activeStates.has(feature.state.id) }] : []);
 
-  return { stats, combatFlags, scores: current, abilityEffects, saveParts, skills, conditionals, defenses, features, states, active, equipment: equipmentView };
+  return { stats, combatFlags, uncannyDodge: flatFootedKept, scores: current, abilityEffects, saveParts, skills, conditionals, defenses, features, states, active, equipment: equipmentView };
 }

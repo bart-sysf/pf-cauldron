@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { icons } from '../icons';
-import { dismiss, useFlash } from './useFlash';
+import { dismiss, flashesHidden, useFlash } from './useFlash';
 
 const { flashes, pause, resume } = useFlash();
 </script>
 
 <template>
-  <div class="flash-region" role="status" aria-live="polite">
+  <div v-show="flashesHidden === 0" class="flash-region" role="status" aria-live="polite">
     <div v-for="entry in flashes" :key="entry.id" class="flash"
       @mouseenter="pause(entry.id)" @mouseleave="resume(entry.id)" @focusin="pause(entry.id)" @focusout="resume(entry.id)">
       <span class="flash-message">{{ entry.message }}</span>

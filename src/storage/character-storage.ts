@@ -1,5 +1,5 @@
 import { pointBuyBudgets, pointBuyCosts, rolledTotal, type AbilityRoll, type PointBuyBudget } from '../engine/ability-generation.ts';
-import { abilities, alignments, characterSteps, combatOptionIds, handednessOptions, type CharacterChoices } from '../engine/character.ts';
+import { abilities, alignments, characterSteps, combatOptionIds, customStats, handednessOptions, type CharacterChoices } from '../engine/character.ts';
 import type { AbilityId } from '../catalog/types.ts';
 
 const SCHEMA_VERSION = 4;
@@ -188,6 +188,7 @@ function isCustomModifier(value: unknown): boolean {
   const target = value.target;
   if (target.kind === 'skill') return typeof target.skill === 'string';
   if (target.kind === 'save') return ['fort', 'ref', 'will', 'saves'].includes(target.save as string);
+  if (target.kind === 'stat') return customStats.includes(target.stat as never);
   return target.kind === 'ability' && abilities.includes(target.ability as AbilityId);
 }
 const positive = (value: unknown) => Number.isSafeInteger(value) && (value as number) >= 1;

@@ -1,6 +1,6 @@
 import { computed } from 'vue';
 import type { Catalog } from '../catalog/types';
-import { abilityNames, emptySession, type CharacterChoices, type evaluateCharacter, type TableSession } from '../engine/character';
+import { abilityNames, customStatNames, emptySession, type CharacterChoices, type evaluateCharacter, type TableSession } from '../engine/character';
 import type { DraftSession } from '../storage/draft-session';
 import { flash } from './useFlash';
 
@@ -34,7 +34,7 @@ export function useTable(props: TableProps) {
   function customText(modifier: TableSession['custom'][number]) {
     const { target } = modifier;
     const name = target.kind === 'skill' ? (target.skill === 'all' ? 'All skills' : skillName(target.skill))
-      : target.kind === 'save' ? saveNames[target.save] : abilityNames[target.ability];
+      : target.kind === 'save' ? saveNames[target.save] : target.kind === 'stat' ? customStatNames[target.stat] : abilityNames[target.ability];
     return `${signed(modifier.value)} ${name}`;
   }
   return { state, locked, commit, maxHp, conScore, skillName, customText };

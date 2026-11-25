@@ -1,5 +1,5 @@
 import type { AbilityId, Catalog } from '../catalog/types';
-import { emptySession, type CharacterChoices, type CombatOptionId, type CustomModifier, type TableSession } from './character';
+import { customStatNames, emptySession, type CharacterChoices, type CombatOptionId, type CustomModifier, type TableSession } from './character';
 import { combatOptionNames, optionDisabled, optionEffects, type OptionContext } from './combat';
 import type { FeatureView, SourcedEffect } from './features';
 
@@ -18,7 +18,8 @@ export function sessionEffects(catalog: Catalog, session: TableSession, options?
     source: label, session: true,
     effect: target.kind === 'skill' ? { kind: 'skill-modifier', skill: target.skill, value, bonusType }
       : target.kind === 'save' ? { kind: 'stat-modifier', stat: target.save, value, bonusType }
-        : { kind: 'ability-bonus', ability: target.ability, value, bonusType },
+        : target.kind === 'stat' ? { kind: 'stat-modifier', stat: target.stat, value, bonusType }
+          : { kind: 'ability-bonus', ability: target.ability, value, bonusType },
   }));
   return [...fromCatalog, ...custom, ...(options ? optionEffects(session, options) : [])];
 }
@@ -183,7 +184,8 @@ export function modifierLabel(modifier: CustomModifier, skillName?: string): str
   const sign = modifier.value > 0 ? `+${modifier.value}` : `−${-modifier.value}`;
   const target = modifier.target.kind === 'skill' ? (modifier.target.skill === 'all' ? 'All skills' : skillName ?? modifier.target.skill)
     : modifier.target.kind === 'save' ? ({ fort: 'Fortitude', ref: 'Reflex', will: 'Will', saves: 'All saves' })[modifier.target.save]
-      : modifier.target.ability.toUpperCase();
+      : modifier.target.kind === 'stat' ? customStatNames[modifier.target.stat]
+        : modifier.target.ability.toUpperCase();
   return `${sign} ${target}`;
 }
 export type { AbilityId };
@@ -371,7 +373,7 @@ export function endEncounter(catalog: Catalog, choices: CharacterChoices, { endS
     next = result.choices;
     notes.push(result.note);
   }
-  return { choices: next, note: notes[0]! };
+  return { choices: next, note: notes.join(' · ') };
 }
 
 /** Turns turn-tracking off or on. Off ends any encounter and clears durations; on starts clean. */
