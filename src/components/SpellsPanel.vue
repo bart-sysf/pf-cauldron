@@ -19,7 +19,9 @@ const texts = ref<Map<string, SpellText>>(new Map());
 onMounted(async () => { texts.value = await loadSpellTexts(); });
 
 const ordinal = (level: number) => `${level}${level === 1 ? 'st' : level === 2 ? 'nd' : level === 3 ? 'rd' : 'th'}`;
-const spellName = (id: string) => props.catalog.spells.find((spell) => spell.id === id)?.name ?? id;
+/** Spell names read as sentence case here: Cure light wounds, Shield of faith. */
+const sentence = (name: string) => name.charAt(0) + name.slice(1).toLowerCase();
+const spellName = (id: string) => sentence(props.catalog.spells.find((spell) => spell.id === id)?.name ?? id);
 const combatCasting = computed(() => props.result.progression.ownedFeatIds.has('combat-casting'));
 
 /** Action, range and save of a spell at a caster level and DC. */
@@ -58,7 +60,7 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   });
   const orisons = prepares
     ? stored.filter(({ slotLevel }) => slotLevel === 0).map(({ spellId }) => spellName(spellId))
-    : unique(known.filter((spell) => spell.levels[entry.id] === 0)).map(({ name }) => name);
+    : unique(known.filter((spell) => spell.levels[entry.id] === 0)).map(({ name }) => sentence(name));
   return [{ id: entry.id, name: entry.name, prepares, cl, modifier, levels, orisons, conc: concentration(cl, modifier, combatCasting.value) }];
 }));
 const touchLine = computed(() => `Melee touch ${signed(props.combat.stats.melee)} · Ranged touch ${signed(props.combat.stats.ranged)}`);
@@ -181,11 +183,11 @@ const restoreText = computed(() => {
           <template v-else>
             <li v-for="spell in level.known" :key="spell.id" class="spell-row">
               <div class="spell-text">
-                <strong>{{ spell.name }}</strong>
+                <strong>{{ sentence(spell.name) }}</strong>
                 <span class="section-note">{{ detail(spell.id, caster.cl, level.dc).line }}</span>
                 <span class="section-note">{{ detail(spell.id, caster.cl, level.dc).duration }}</span>
               </div>
-              <button type="button" class="button button-secondary" :disabled="level.left < 1" :aria-label="`Cast ${spell.name}`"
+              <button type="button" class="button button-secondary" :disabled="level.left < 1" :aria-label="`Cast ${sentence(spell.name)}`"
                 @click="castKnown(caster.id, level.level, level.total, spell.id, caster.cl)">Cast</button>
             </li>
             <li class="spell-pips">

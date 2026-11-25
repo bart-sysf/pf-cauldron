@@ -93,7 +93,7 @@ const stateLabel = (value: OptionState) => value === 'turn' ? 'on this turn' : v
       <h2 id="options-heading">Options</h2>
       <span class="section-note">{{ hint }}</span>
     </div>
-    <RageBlock v-bind="props" />
+    <RageBlock :catalog="props.catalog" :choices="props.choices" :result="props.result" :session="props.session" />
     <ul class="option-grid">
       <li v-for="tile in tiles" :key="tile.id">
         <button type="button" class="option-tile" :class="tile.state" :aria-pressed="Boolean(tile.state)" :aria-disabled="tile.disabled ? true : undefined"
