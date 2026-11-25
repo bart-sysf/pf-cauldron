@@ -534,6 +534,17 @@ describe('versioned character roster', () => {
       expect(loaded.status === 'restored' && loaded.record.choices.inventory).toEqual(richer);
       expect(await make().create('old', { ...draft(), inventory: inventory() } as unknown as CharacterChoices)).toMatchObject({ ok: true });
     });
+    it('loads a worn entry and rejects bad worn values', async () => {
+      const { make } = setup();
+      const entry = { key: 'h', itemId: 'wooden-holy-symbol', quantity: 1, size: 'medium' };
+      const withEntry = (extra: object) => ({ ...draft(), inventory: { ...inventory(), entries: [{ ...entry, ...extra }] } }) as unknown as CharacterChoices;
+      expect(await make().create('worn', withEntry({ location: 'equipped', worn: 'neck' }))).toMatchObject({ ok: true });
+      const loaded = await make().load('worn');
+      expect(loaded.status === 'restored' && loaded.record.choices.inventory?.entries[0].worn).toBe('neck');
+      expect(await make().create('worn-other', withEntry({ location: 'equipped', worn: 'other' }))).toMatchObject({ ok: true });
+      expect(await make().create('worn-carried', withEntry({ location: 'carried', worn: 'neck' }))).toMatchObject({ ok: false });
+      expect(await make().create('worn-tail', withEntry({ location: 'equipped', worn: 'tail' }))).toMatchObject({ ok: false });
+    });
     it('round-trips a valid inventory', async () => {
       const { make } = setup();
       const choices = { ...draft(), inventory: inventory() } as unknown as CharacterChoices;

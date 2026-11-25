@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
 import {
   acquire, adjustGold, discard, equip, putIn, sameStack, sell, setAllowDebt, setLocation, setSellPercent, startInventory, takeOut,
-  undoLast, unequip, unitPrice, unitWeight,
+  undoLast, unequip, unitPrice, unitWeight, wear,
   startingGold, rollStartingGold, wealthByLevel,
 } from '../src/engine/inventory';
 import type { Inventory } from '../src/engine/character';
@@ -318,5 +318,57 @@ describe('containers', () => {
     expect(sameStack(base, { ...base, key: 'b' })).toBe(true);
     expect(sameStack({ ...base, container: 'x' }, { ...base, key: 'b', container: 'y' })).toBe(false);
     expect(sameStack(base, { ...base, key: 'b' }, new Set(['a']))).toBe(false);
+  });
+});
+
+describe('wearing mundane gear', () => {
+  const start = () => ok(startInventory(1_000_000, 'Starting gold', ids())).inventory;
+  const worn = (inventory: Inventory, itemId: string, slot: Parameters<typeof wear>[3]) =>
+    ok(wear(inventory, coreCatalog, entryOf(inventory, itemId)!.key, slot)).inventory;
+
+  it('wears one unit, then unequip merges it back', () => {
+    const symbols = buy(start(), 'wooden-holy-symbol', 2);
+    const key = symbols.entries[0].key;
+    const result = ok(wear(symbols, coreCatalog, key, 'neck'));
+    expect(result.inventory.entries).toMatchObject([
+      { key, quantity: 1, location: 'carried' },
+      { key: `${key}~1`, quantity: 1, location: 'equipped', worn: 'neck' },
+    ]);
+    const back = ok(unequip(result.inventory, `${key}~1`)).inventory;
+    expect(back.entries).toHaveLength(1);
+    expect(back.entries[0]).toMatchObject({ key, quantity: 2, location: 'carried' });
+    expect(back.entries[0].worn).toBeUndefined();
+    expect(result.inventory.log).toHaveLength(symbols.log.length);
+  });
+  it('refuses a substance, a container and an unknown slot', () => {
+    const acid = buy(start(), 'acid');
+    expect(wear(acid, coreCatalog, acid.entries[0].key, 'neck')).toEqual({ ok: false, message: "Acid (flask) can't be worn." });
+    const bag = buy(start(), 'backpack');
+    expect(wear(bag, coreCatalog, bag.entries[0].key, 'neck')).toMatchObject({ ok: false });
+    const symbol = buy(start(), 'wooden-holy-symbol');
+    expect(wear(symbol, coreCatalog, symbol.entries[0].key, 'tail' as never)).toEqual({ ok: false, message: 'Choose where to wear it.' });
+  });
+  it('does not displace an equipped wondrous item', () => {
+    const amulet = buy(start(), 'amulet-of-natural-armor-1');
+    const equipped = ok(equip(amulet, coreCatalog, amulet.entries[0].key)).inventory;
+    const both = worn(buy(equipped, 'wooden-holy-symbol'), 'wooden-holy-symbol', 'neck');
+    expect(both.entries.filter((entry) => entry.location === 'equipped')).toHaveLength(2);
+  });
+  it('merges worn units only on the same slot', () => {
+    const symbols = buy(start(), 'wooden-holy-symbol', 3);
+    const key = symbols.entries[0].key;
+    const one = ok(wear(symbols, coreCatalog, key, 'neck')).inventory;
+    const two = ok(wear(one, coreCatalog, key, 'head')).inventory;
+    expect(two.entries.filter((entry) => entry.location === 'equipped')).toHaveLength(2);
+    const a = one.entries.find((entry) => entry.worn)!;
+    expect(sameStack(a, { ...a, key: 'z' })).toBe(true);
+    expect(sameStack(a, { ...a, key: 'z', worn: 'head' })).toBe(false);
+  });
+  it('returns a sold worn item carried and without worn on undo', () => {
+    const symbol = worn(buy(start(), 'wooden-holy-symbol'), 'wooden-holy-symbol', 'neck');
+    const sold = ok(sell(symbol, coreCatalog, symbol.entries[0].key, 1, ids())).inventory;
+    const back = ok(undoLast(sold, coreCatalog)).inventory;
+    expect(back.entries[0]).toMatchObject({ location: 'carried' });
+    expect(back.entries[0].worn).toBeUndefined();
   });
 });
