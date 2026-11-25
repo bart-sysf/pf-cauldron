@@ -218,7 +218,7 @@ function setCustom(event: Event) {
             <template v-else>
             <button v-if="isCustomizable(item)" type="button" class="button button-secondary" @click="openCustomizer(item)">Customize</button>
             <label :for="`buy-${item.id}`" class="visually-hidden">Quantity</label>
-            <input :id="`buy-${item.id}`" :value="quantityOf(item)" type="number" min="1" step="1" class="equipment-quantity"
+            <input v-if="!item.uses" :id="`buy-${item.id}`" :value="quantityOf(item)" type="number" min="1" step="1" class="equipment-quantity"
               @input="quantities[item.id] = Number(($event.target as HTMLInputElement).value)" />
             <button type="button" class="button button-primary" :disabled="short(item) || Boolean(pickProblem(item))" @click="take(item)">{{ looting ? 'Loot' : 'Buy' }}</button>
             </template>

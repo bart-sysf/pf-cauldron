@@ -497,6 +497,10 @@ describe('using items', () => {
     expect(setUses(wand, 'a', 1, 101).ok).toBe(false);
     expect(setUses(owned('torch'), 'a', 1, 2).ok).toBe(false);
   });
+  it('refuses to buy several kits at once', () => {
+    const start: Inventory = { coins: 100000, entries: [], log: [] };
+    expect(acquire(start, coreCatalog, { itemId: 'healers-kit', quantity: 2, size: 'medium' }, ids()).ok).toBe(false);
+  });
   it('buying a kit gives it ten uses and never merges two kits', () => {
     const start: Inventory = { coins: 100000, entries: [], log: [] };
     const two = buy(buy(start, 'healers-kit'), 'healers-kit');

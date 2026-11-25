@@ -100,6 +100,7 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   const item = find(catalog, purchase.itemId);
   if (!item) return refuse('That item is not in the catalog.');
   if (!Number.isInteger(purchase.quantity) || purchase.quantity < 1) return refuse('Enter a quantity of at least 1.');
+  if (item.uses && purchase.quantity !== 1) return refuse(`${item.name} is bought one at a time.`);
   const rated = item.id === 'composite-longbow' || item.id === 'composite-shortbow';
   const strengthRating = rated ? purchase.strengthRating ?? 0 : undefined;
   const custom = normalizeCustom(catalog, purchase.custom ?? {});
