@@ -1,3 +1,13 @@
+# [1.13.0](https://github.com/bart-sysf/pf-featforge/compare/v1.12.0...v1.13.0) (2026-11-26)
+
+
+### Features
+
+* add readiness reminders, character export documents and import parsing ([0ee29a4](https://github.com/bart-sysf/pf-featforge/commit/0ee29a42c7fa3ba406992adbb28a9f00abcecdd0))
+* edit earlier levels, move statistics beside the actions, add reminders, export and import ([49bf9de](https://github.com/bart-sysf/pf-featforge/commit/49bf9dec2377b25ddece173308477ea0196891d8))
+* evaluate edits to earlier levels and check level 1 skill ranks against the level 1 budget ([ead6d69](https://github.com/bart-sysf/pf-featforge/commit/ead6d690194b261b4cddb5d760862c3dc3ee3ed7))
+* precache the app for offline use with a prompt-to-update service worker ([7305a40](https://github.com/bart-sysf/pf-featforge/commit/7305a40349bc4f3f5ed35e1c252bdf9bfad7b290))
+
 # [1.12.0](https://github.com/bart-sysf/pf-featforge/compare/v1.11.0...v1.12.0) (2026-11-26)
 
 
