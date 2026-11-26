@@ -106,7 +106,7 @@ function isAdvancement(value: unknown): boolean {
     ),
   );
 }
-const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe', 'use'];
+const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe', 'use', 'craft', 'crafted'];
 const scribeSources = ['scroll', 'spellbook', 'other'];
 const materialIds = ['adamantine', 'darkwood', 'dragonhide', 'cold-iron', 'mithral', 'alchemical-silver'];
 const enhancementValue = (value: unknown) => Number.isInteger(value) && (value as number) >= 1 && (value as number) <= 5;
@@ -133,7 +133,8 @@ function isUses(value: Record<string, unknown>): boolean {
     && (value.spellId === undefined || typeof value.spellId === 'string')
     && (value.casterLevel === undefined
       || (Number.isInteger(value.casterLevel) && (value.casterLevel as number) >= 1 && (value.casterLevel as number) <= 20))
-    && (value.spellKind === undefined || value.spellKind === 'arcane' || value.spellKind === 'divine');
+    && (value.spellKind === undefined || value.spellKind === 'arcane' || value.spellKind === 'divine')
+    && (value.cursed === undefined || value.cursed === true);
 }
 function isInventoryEntry(value: unknown): boolean {
   return object(value) && typeof value.key === 'string' && value.key.length > 0 && typeof value.itemId === 'string'
@@ -229,6 +230,27 @@ function isSpells(value: unknown): boolean {
       && Array.isArray(set.prepared) && set.prepared.every(isPreparedSpell))
     && (entry.basedOn === undefined || typeof entry.basedOn === 'string'));
 }
+const whole = (value: unknown, min: number, max = Number.MAX_SAFE_INTEGER) =>
+  Number.isSafeInteger(value) && (value as number) >= min && (value as number) <= max;
+function isCraftProject(value: unknown): boolean {
+  if (!object(value) || typeof value.id !== 'string' || typeof value.startedAt !== 'string') return false;
+  if (value.kind === 'alchemy') {
+    return typeof value.itemId === 'string' && whole(value.quantity, 1, 99) && whole(value.targetCp, 0)
+      && whole(value.progressCp, 0) && whole(value.originalMaterialsCp, 0) && whole(value.materialsCp, 0) && whole(value.checks, 0);
+  }
+  return value.kind === 'magic' && ['potion', 'scroll', 'wand'].includes(value.form as string)
+    && typeof value.classId === 'string' && typeof value.spellId === 'string'
+    && whole(value.spellLevel, 0, 9) && whole(value.casterLevel, 1, 20)
+    && (value.spellKind === undefined || value.spellKind === 'arcane' || value.spellKind === 'divine')
+    && typeof value.accelerated === 'boolean' && whole(value.basePrice, 0) && whole(value.componentCp, 0)
+    && whole(value.materialsCp, 0) && whole(value.hoursNeeded, 1) && whole(value.hoursDone, 0) && whole(value.days, 0);
+}
+function isCrafting(value: unknown): boolean {
+  return object(value) && (value.project === undefined || isCraftProject(value.project))
+    && Array.isArray(value.history) && value.history.length <= 20 && value.history.every((record) => object(record)
+      && typeof record.id === 'string' && typeof record.at === 'string' && typeof record.label === 'string'
+      && ['crafted', 'failed', 'cursed', 'abandoned'].includes(record.outcome as string));
+}
 function isChoices(value: unknown): value is CharacterChoices {
   return isV3Choices(value) && ['gender', 'region', 'bio'].every((key) => typeof value[key] === 'string')
     && handednessOptions.some((option) => option === value.handedness)
@@ -236,6 +258,7 @@ function isChoices(value: unknown): value is CharacterChoices {
     && (value.activeStates === undefined || stringList(value.activeStates))
     && (value.inventory === undefined || isInventory(value.inventory))
     && (value.session === undefined || isSession(value.session))
+    && (value.crafting === undefined || isCrafting(value.crafting))
     && (value.house === undefined || isHouse(value.house))
     && (value.optionTaps === undefined || ['cycle', 'turn', 'kept'].includes(value.optionTaps as string))
     && (value.trackTurns === undefined || typeof value.trackTurns === 'boolean')

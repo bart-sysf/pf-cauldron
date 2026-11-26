@@ -590,6 +590,74 @@ describe('versioned character roster', () => {
     });
   });
 
+  describe('crafting', () => {
+    const magic = () => ({
+      kind: 'magic', id: 'p1', startedAt: '2026-11-25T00:00:00Z', form: 'scroll', classId: 'wizard', spellId: 'mage-armor',
+      spellLevel: 1, casterLevel: 1, spellKind: 'arcane', accelerated: false, basePrice: 2500, componentCp: 0,
+      materialsCp: 1250, hoursNeeded: 2, hoursDone: 0, days: 0,
+    });
+    const alchemy = () => ({
+      kind: 'alchemy', id: 'p2', startedAt: '2026-11-25T00:00:00Z', itemId: 'acid', quantity: 1, targetCp: 1000,
+      progressCp: 0, originalMaterialsCp: 333, materialsCp: 333, checks: 0,
+    });
+    const history = [{ id: 'h1', at: '2026-11-24T00:00:00Z', label: 'Potion of Bless', outcome: 'cursed' }];
+    const roundTrip = async (name: string, crafting: unknown) => {
+      const { make } = setup();
+      const choices = { ...draft(), crafting } as unknown as CharacterChoices;
+      expect(await make().create(name, choices)).toMatchObject({ ok: true });
+      return make().load(name);
+    };
+
+    it('loads records without crafting unchanged', async () => {
+      const { make } = setup();
+      await make().create('plain', draft());
+      const loaded = await make().load('plain');
+      expect(loaded.status === 'restored' && 'crafting' in loaded.record.choices).toBe(false);
+    });
+
+    it.each([
+      ['a magic project', { project: magic(), history }],
+      ['an alchemy project', { project: alchemy(), history: [] }],
+      ['history only', { history }],
+    ])('round-trips %s', async (_name, crafting) => {
+      const loaded = await roundTrip('craft', crafting);
+      expect(loaded.status === 'restored' && loaded.record.choices.crafting).toEqual(crafting);
+    });
+
+    it('keeps a cursed inventory entry', async () => {
+      const { make } = setup();
+      const entry = { key: 'c', itemId: 'potion', quantity: 1, location: 'carried', size: 'medium', spellId: 'bless', casterLevel: 1, cursed: true };
+      const inventory = { coins: 0, entries: [entry], log: [{ id: 'l', at: '2026-01-01T00:00:00Z', kind: 'crafted', label: 'Crafted Potion', cp: 0 }] };
+      await make().create('cursed', { ...draft(), inventory } as unknown as CharacterChoices);
+      const loaded = await make().load('cursed');
+      expect(loaded.status === 'restored' && loaded.record.choices.inventory).toEqual(inventory);
+    });
+
+    it.each([
+      ['an unknown project kind', { project: { ...magic(), kind: 'forge' }, history: [] }],
+      ['an unknown form', { project: { ...magic(), form: 'ring' }, history: [] }],
+      ['hours done that are not a whole number', { project: { ...magic(), hoursDone: 1.5 }, history: [] }],
+      ['a caster level of 21', { project: { ...magic(), casterLevel: 21 }, history: [] }],
+      ['a quantity of 100', { project: { ...alchemy(), quantity: 100 }, history: [] }],
+      ['negative progress', { project: { ...alchemy(), progressCp: -1 }, history: [] }],
+      ['a missing history', { project: alchemy() }],
+      ['an unknown outcome', { history: [{ ...history[0], outcome: 'lost' }] }],
+      ['21 history records', { history: Array.from({ length: 21 }, (_, index) => ({ ...history[0], id: `h${index}` })) }],
+      ['a crafting value that is not an object', 'busy'],
+    ])('keeps a record with %s for recovery', async (_name, crafting) => {
+      const { make, indexedDB } = setup();
+      await seed(indexedDB, { schemaVersion: 4, id: 'broken', ...versions, choices: { ...draft(), crafting } });
+      expect((await make().load('broken')).status).toBe('recovery');
+    });
+
+    it('keeps a record with a cursed flag that is not true for recovery', async () => {
+      const { make, indexedDB } = setup();
+      const entry = { key: 'c', itemId: 'potion', quantity: 1, location: 'carried', size: 'medium', cursed: false };
+      await seed(indexedDB, { schemaVersion: 4, id: 'broken', ...versions, choices: { ...draft(), inventory: { coins: 0, entries: [entry], log: [] } } });
+      expect((await make().load('broken')).status).toBe('recovery');
+    });
+  });
+
   describe('inventory', () => {
     const inventory = () => ({
       coins: 8390,
