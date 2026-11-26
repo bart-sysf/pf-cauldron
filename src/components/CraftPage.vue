@@ -74,10 +74,13 @@ const componentsHint = computed(() => chosen.value ? texts.value?.get(chosen.val
 watch([activeForm, () => activeClass.value?.id], () => {
   if (spellId.value && !eligible.value.some(({ spell }) => spell.id === spellId.value)) spellId.value = '';
 });
-watch([spellId, activeForm, texts], () => {
+const prefill = () => {
   const cost = activeForm.value ? defaultComponentCp(activeForm.value, componentsHint.value) : undefined;
   componentText.value = cost === undefined ? '' : formatCoins(cost);
-});
+};
+watch([spellId, activeForm], prefill);
+// Loading the spell texts must not overwrite what the player typed meanwhile.
+watch(texts, () => { if (!componentText.value.trim()) prefill(); });
 watch(spellId, () => { casterLevel.value = minLevel.value; });
 
 const componentParsed = computed(() => {
