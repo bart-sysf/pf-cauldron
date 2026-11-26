@@ -449,6 +449,7 @@ entries:
     name: "Acid (flask)"
     type: gear
     section: substance
+    craft: { skill: craft-alchemy, dc: 15 }
     price: 1000
     weight: 1
     note: "Splash weapon, ranged touch, 10 ft. increment: 1d6 acid on a direct hit, 1 acid splash within 5 ft."
@@ -457,6 +458,7 @@ entries:
     name: "Alchemist's fire (flask)"
     type: gear
     section: substance
+    craft: { skill: craft-alchemy, dc: 20 }
     price: 2000
     weight: 1
     note: "Splash weapon, ranged touch, 10 ft. increment: 1d6 fire, 1 fire splash; burns 1d6 more next round unless extinguished (DC 15 Reflex)."
@@ -465,6 +467,7 @@ entries:
     name: "Antitoxin (vial)"
     type: gear
     section: substance
+    craft: { skill: craft-alchemy, dc: 25 }
     price: 5000
     weight: 0
     note: "Drink for a +5 alchemical bonus on Fortitude saves against poison for 1 hour."
@@ -488,6 +491,7 @@ entries:
     name: "Smokestick"
     type: gear
     section: substance
+    craft: { skill: craft-alchemy, dc: 20 }
     price: 2000
     weight: 0.5
     note: "Creates a 10-ft. cube of smoke (as fog cloud) for 1 minute."
@@ -496,6 +500,7 @@ entries:
     name: "Sunrod"
     type: gear
     section: substance
+    craft: { skill: craft-alchemy, dc: 25 }
     price: 200
     weight: 1
     note: "Normal light in a 30-ft. radius, increased light 30 ft. beyond, for 6 hours."
@@ -504,6 +509,7 @@ entries:
     name: "Tanglefoot bag"
     type: gear
     section: substance
+    craft: { skill: craft-alchemy, dc: 25 }
     price: 5000
     weight: 4
     note: "Ranged touch, 10 ft. increment: entangles (−2 attack, −4 Dex); DC 15 Reflex or stuck to the floor."
@@ -512,6 +518,7 @@ entries:
     name: "Thunderstone"
     type: gear
     section: substance
+    craft: { skill: craft-alchemy, dc: 25 }
     price: 3000
     weight: 1
     note: "Thrown, 20 ft. increment: DC 15 Fortitude or deafened for 1 hour in a 10-ft. radius."
@@ -520,6 +527,7 @@ entries:
     name: "Tindertwig"
     type: gear
     section: substance
+    craft: { skill: craft-alchemy, dc: 20 }
     price: 100
     weight: 0
     note: "Lights a fire with a strike; lighting a torch is a standard action."

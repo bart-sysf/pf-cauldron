@@ -350,6 +350,8 @@ const gear = z.strictObject({
   container: z.strictObject({ volume: z.string().trim().min(1).optional(), pounds: z.number().min(1).max(10_000).optional() }).optional(),
   /** Where this gear is worn. Clothing and items worn in one obvious place carry it. */
   wear: z.enum(['belt', 'body', 'chest', 'eyes', 'feet', 'hands', 'head', 'headband', 'neck', 'ring', 'shoulders', 'wrists', 'other']).optional(),
+  /** Craft (alchemy) check DC for items a character can make. */
+  craft: z.strictObject({ skill: z.literal('craft-alchemy'), dc: z.number().int().min(5).max(40) }).optional(),
 });
 const wondrous = z.strictObject({
   ...itemBase,

@@ -46,6 +46,15 @@ The roster upgrade automatically moves a compatible single-character save under 
 
 In **Skills**, Buy or Refund stages rank changes and updates the preview totals and remaining allowance. Each level 1 skill holds up to one rank. A trained class skill receives +3 in addition to its rank and ability modifier. **Apply ranks** or **Save** commits the batch. **Cancel** clears the pending changes. The dashboard displays saved assignments and links to a pending batch. Leaving the page with an uncommitted batch can prompt you to stay.
 
+### Craft potions, scrolls, wands and alchemy
+
+The **Craft** tab at `/craft/?character=<id>` follows the Core Rulebook. It tracks one project at a time, pays the raw materials when the project starts and puts the finished item in the Inventory. Cauldron has no calendar, so the page states the one-magic-item-a-day rule and trusts you. It never rolls dice. Roll at the table and enter the check total. **Take 10** fills it in.
+
+- **Potions, scrolls and wands** need Brew Potion, Scribe Scroll or Craft Wand. Pick a spell the class can cast (a wizard needs it in the spellbook, a sorcerer or bard needs to know it) and a caster level. The market price, materials (half the price plus costly material components, ×50 for a wand), time and DC follow from them. A potion or scroll of 250 gp or less takes 2 hours, anything else 8 hours per 1,000 gp. **Accelerate** adds 5 to the DC and halves the time. The component cost is prefilled from a fixed “worth N gp” material component in the spell text and stays editable.
+- **Logging work** adds 8 hours for a downtime day or 2 for an adventuring day, and expends the spell as if cast: a prepared entry, or a slot for a spontaneous caster. When the hours are done, record the check. Meeting the DC makes the item, missing by 1 to 4 wastes the materials, and missing by 5 or more makes a cursed item that your GM describes.
+- **Alchemy** makes the Core Craft (alchemy) items (acid, alchemist's fire, smokestick, tindertwig, antitoxin, sunrod, tanglefoot bag, thunderstone) in quantities up to 99. Record a weekly or daily check, optionally at +10 DC. Progress is the total times the DC, and a check that misses by 5 or more ruins half the materials, which you pay for again.
+- Every Craft action has one step of **Undo**, and a finished project goes in a short history. Abandoning a project loses its materials.
+
 ## Rules sources
 
 Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.

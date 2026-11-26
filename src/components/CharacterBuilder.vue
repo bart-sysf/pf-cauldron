@@ -34,6 +34,7 @@ import SkillsEditor from './SkillsEditor.vue';
 import LevelUp from './LevelUp.vue';
 import ShopPage from './ShopPage.vue';
 import InventoryPage from './InventoryPage.vue';
+import CraftPage from './CraftPage.vue';
 import SpellsPage from './SpellsPage.vue';
 import TablePage from './TablePage.vue';
 import SettingsPage from './SettingsPage.vue';
@@ -133,6 +134,7 @@ const destinationTitle = computed(() => destination.value.mode === 'dashboard' ?
   : destination.value.mode === 'level-up' ? 'Choose a character to level up'
     : destination.value.mode === 'shop' ? 'Choose a character for the shop'
       : destination.value.mode === 'inventory' ? 'Choose a character for the inventory'
+        : destination.value.mode === 'craft' ? 'Choose a character to craft for'
         : destination.value.mode === 'spells' ? 'Choose a character for spells'
     : 'section' in destination.value ? `Choose a character for ${sectionLabels[destination.value.section]}` : 'Dashboard');
 const saveState = computed<{ label: string; tone: 'ok' | 'busy' | 'error'; action?: 'retry' | 'reload' }>(() => {
@@ -247,7 +249,7 @@ async function showLocation({ journey, focus = true, reload = false }: {
     phase.value = 'character';
     if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
     if (journey === 'finish') session.choices.creationStep = null;
-    title(route.view.mode === 'level-up' ? (route.level ? `Edit level ${route.level}` : 'Level up') : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    title(route.view.mode === 'level-up' ? (route.level ? `Edit level ${route.level}` : 'Level up') : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'craft' ? 'Craft' : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
     await nextTick();
     if (navigation !== routeSequence) return;
     if (route.field) {
@@ -584,6 +586,10 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
 
   <main v-else-if="active && view.mode === 'inventory'" class="editor editor-sheet">
     <InventoryPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" />
+  </main>
+
+  <main v-else-if="active && view.mode === 'craft'" class="editor editor-sheet">
+    <CraftPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :character-id="activeId" />
   </main>
 
   <main v-else-if="active" class="editor" :class="section ? 'editor-sheet' : 'app-shell'">

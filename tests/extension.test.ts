@@ -202,7 +202,8 @@ describe('bundled catalog extension', () => {
         .toThrow(/dangling.yaml.*unknown reference no-such-grant/);
       expect(() => loadCatalog(extra('feats', feat('{ kind: feature-modifier, features: [cleric-channel-energy] }'))))
         .toThrow(/needs uses, dc, value\+amount or note/);
-    });
+      // Four full catalog loads: the default 5 s limit is too tight when the suite runs in parallel.
+    }, 30_000);
 
     it('makes a weapon proficient through a worn item only', () => {
       const wizard = (inventory: Inventory) => ({

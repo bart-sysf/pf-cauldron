@@ -11,6 +11,7 @@ describe('character page URLs', () => {
     { mode: 'level-up' },
     { mode: 'shop' },
     { mode: 'inventory' },
+    { mode: 'craft' },
     { mode: 'spells' },
     { mode: 'table' },
     { mode: 'settings' },
@@ -28,6 +29,9 @@ describe('character page URLs', () => {
   it('links the shop and inventory pages by character ID', () => {
     expect(characterHref({ mode: 'shop' }, 'abc')).toBe('/shop/?character=abc');
     expect(characterHref({ mode: 'inventory' }, 'abc')).toBe('/inventory/?character=abc');
+    expect(characterHref({ mode: 'craft' }, 'abc')).toBe('/craft/?character=abc');
+    expect(characterRoute(new URL('/craft/?character=a', origin))).toEqual({ kind: 'character', view: { mode: 'craft' }, id: 'a' });
+    expect(characterRoute(new URL('/craft/', origin))).toEqual({ kind: 'choose', view: { mode: 'craft' } });
     expect(characterHref({ mode: 'spells' }, 'abc')).toBe('/spells/?character=abc');
   });
 

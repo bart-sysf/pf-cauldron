@@ -57,12 +57,14 @@ export interface InventoryEntry extends Customization {
   casterLevel?: number;
   /** Scrolls only. */
   spellKind?: 'arcane' | 'divine';
+  /** Spell items from a failed crafting check. */
+  cursed?: true;
 }
 export interface InventoryTransaction {
   id: string;
   /** ISO timestamp. */
   at: string;
-  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade' | 'scribe' | 'use';
+  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade' | 'scribe' | 'use' | 'craft' | 'crafted';
   label: string;
   /** Signed change to the balance in copper pieces. */
   cp: number;
@@ -147,6 +149,51 @@ export function emptySession(): TableSession {
   return { damage: 0, nonlethal: 0, temp: 0, effects: [], custom: [], spentUses: {}, slotsUsed: {}, notes: '' };
 }
 
+export type CraftForm = 'potion' | 'scroll' | 'wand';
+export interface MagicProject {
+  kind: 'magic';
+  id: string;
+  /** ISO timestamp. */
+  startedAt: string;
+  form: CraftForm;
+  classId: string;
+  spellId: string;
+  /** The crafter's class level for the spell, 0 to 9. */
+  spellLevel: number;
+  casterLevel: number;
+  /** Scrolls only. */
+  spellKind?: 'arcane' | 'divine';
+  accelerated: boolean;
+  /** Market price in cp, without components. */
+  basePrice: number;
+  /** Costly material components in cp (already ×50 for a wand). */
+  componentCp: number;
+  /** cp paid at the start: floor(basePrice / 2) + componentCp. */
+  materialsCp: number;
+  hoursNeeded: number;
+  hoursDone: number;
+  days: number;
+}
+export interface AlchemyProject {
+  kind: 'alchemy';
+  id: string;
+  startedAt: string;
+  itemId: string;
+  /** 1 to 99. */
+  quantity: number;
+  /** price × quantity, cp. */
+  targetCp: number;
+  progressCp: number;
+  /** floor(targetCp / 3), the original cost. */
+  originalMaterialsCp: number;
+  /** Total paid, including replacements. */
+  materialsCp: number;
+  checks: number;
+}
+export type CraftProject = MagicProject | AlchemyProject;
+export interface CraftRecord { id: string; at: string; label: string; outcome: 'crafted' | 'failed' | 'cursed' | 'abandoned' }
+export interface Crafting { project?: CraftProject; history: CraftRecord[] }
+
 export interface CharacterChoices {
   name: string;
   gender: string;
@@ -177,6 +224,8 @@ export interface CharacterChoices {
   /** Spell preparation and favorites. Optional so older records load unchanged. */
   /** Play state (hit points, conditions, uses). Optional so older records load unchanged. */
   session?: TableSession;
+  /** Crafting projects. Optional so older records load unchanged. */
+  crafting?: Crafting;
   /** Rules this table plays differently, saved with the character. */
   house?: { freeAmmo?: boolean; fullHpRest?: boolean };
   /** What a tap on a combat option does. Absent means `cycle`. */

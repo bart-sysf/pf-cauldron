@@ -1147,6 +1147,22 @@ entries:
     prerequisites: []
     effects:
       - { kind: "skill-focus", skill: "craft-armor" }
+  - id: skill-focus-craft-baskets
+    name: "Skill Focus (Craft (baskets))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: craft-baskets }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "craft-baskets" }
+  - id: skill-focus-craft-books
+    name: "Skill Focus (Craft (books))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: craft-books }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "craft-books" }
   - id: skill-focus-craft-bows
     name: "Skill Focus (Craft (bows))"
     category: general
@@ -1155,6 +1171,30 @@ entries:
     prerequisites: []
     effects:
       - { kind: "skill-focus", skill: "craft-bows" }
+  - id: skill-focus-craft-calligraphy
+    name: "Skill Focus (Craft (calligraphy))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: craft-calligraphy }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "craft-calligraphy" }
+  - id: skill-focus-craft-carpentry
+    name: "Skill Focus (Craft (carpentry))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: craft-carpentry }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "craft-carpentry" }
+  - id: skill-focus-craft-cloth
+    name: "Skill Focus (Craft (cloth))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: craft-cloth }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "craft-cloth" }
   - id: skill-focus-craft-clothing
     name: "Skill Focus (Craft (clothing))"
     category: general
@@ -1163,6 +1203,14 @@ entries:
     prerequisites: []
     effects:
       - { kind: "skill-focus", skill: "craft-clothing" }
+  - id: skill-focus-craft-glass
+    name: "Skill Focus (Craft (glass))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: craft-glass }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "craft-glass" }
   - id: skill-focus-craft-jewelry
     name: "Skill Focus (Craft (jewelry))"
     category: general
@@ -1179,14 +1227,62 @@ entries:
     prerequisites: []
     effects:
       - { kind: "skill-focus", skill: "craft-leather" }
-  - id: skill-focus-craft-stone
-    name: "Skill Focus (Craft (stone))"
+  - id: skill-focus-craft-locks
+    name: "Skill Focus (Craft (locks))"
     category: general
-    parameter: { kind: skill, baseId: skill-focus, target: craft-stone }
+    parameter: { kind: skill, baseId: skill-focus, target: craft-locks }
     note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
     prerequisites: []
     effects:
-      - { kind: "skill-focus", skill: "craft-stone" }
+      - { kind: "skill-focus", skill: "craft-locks" }
+  - id: skill-focus-craft-paintings
+    name: "Skill Focus (Craft (paintings))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: craft-paintings }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "craft-paintings" }
+  - id: skill-focus-craft-pottery
+    name: "Skill Focus (Craft (pottery))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: craft-pottery }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "craft-pottery" }
+  - id: skill-focus-craft-sculptures
+    name: "Skill Focus (Craft (sculptures))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: craft-sculptures }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "craft-sculptures" }
+  - id: skill-focus-craft-ships
+    name: "Skill Focus (Craft (ships))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: craft-ships }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "craft-ships" }
+  - id: skill-focus-craft-shoes
+    name: "Skill Focus (Craft (shoes))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: craft-shoes }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "craft-shoes" }
+  - id: skill-focus-craft-stonemasonry
+    name: "Skill Focus (Craft (stonemasonry))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: craft-stonemasonry }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "craft-stonemasonry" }
   - id: skill-focus-craft-traps
     name: "Skill Focus (Craft (traps))"
     category: general
@@ -1203,14 +1299,6 @@ entries:
     prerequisites: []
     effects:
       - { kind: "skill-focus", skill: "craft-weapons" }
-  - id: skill-focus-craft-wood
-    name: "Skill Focus (Craft (wood))"
-    category: general
-    parameter: { kind: skill, baseId: skill-focus, target: craft-wood }
-    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
-    prerequisites: []
-    effects:
-      - { kind: "skill-focus", skill: "craft-wood" }
   - id: skill-focus-diplomacy
     name: "Skill Focus (Diplomacy)"
     category: general
@@ -1443,6 +1531,86 @@ entries:
     prerequisites: []
     effects:
       - { kind: "skill-focus", skill: "perform-wind-instruments" }
+  - id: skill-focus-profession-architect
+    name: "Skill Focus (Profession (architect))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-architect }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-architect" }
+  - id: skill-focus-profession-baker
+    name: "Skill Focus (Profession (baker))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-baker }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-baker" }
+  - id: skill-focus-profession-barrister
+    name: "Skill Focus (Profession (barrister))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-barrister }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-barrister" }
+  - id: skill-focus-profession-brewer
+    name: "Skill Focus (Profession (brewer))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-brewer }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-brewer" }
+  - id: skill-focus-profession-butcher
+    name: "Skill Focus (Profession (butcher))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-butcher }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-butcher" }
+  - id: skill-focus-profession-clerk
+    name: "Skill Focus (Profession (clerk))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-clerk }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-clerk" }
+  - id: skill-focus-profession-cook
+    name: "Skill Focus (Profession (cook))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-cook }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-cook" }
+  - id: skill-focus-profession-courtesan
+    name: "Skill Focus (Profession (courtesan))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-courtesan }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-courtesan" }
+  - id: skill-focus-profession-driver
+    name: "Skill Focus (Profession (driver))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-driver }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-driver" }
+  - id: skill-focus-profession-engineer
+    name: "Skill Focus (Profession (engineer))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-engineer }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-engineer" }
   - id: skill-focus-profession-farmer
     name: "Skill Focus (Profession (farmer))"
     category: general
@@ -1451,6 +1619,22 @@ entries:
     prerequisites: []
     effects:
       - { kind: "skill-focus", skill: "profession-farmer" }
+  - id: skill-focus-profession-fisherman
+    name: "Skill Focus (Profession (fisherman))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-fisherman }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-fisherman" }
+  - id: skill-focus-profession-gambler
+    name: "Skill Focus (Profession (gambler))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-gambler }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-gambler" }
   - id: skill-focus-profession-gardener
     name: "Skill Focus (Profession (gardener))"
     category: general
@@ -1475,6 +1659,22 @@ entries:
     prerequisites: []
     effects:
       - { kind: "skill-focus", skill: "profession-hunter" }
+  - id: skill-focus-profession-innkeeper
+    name: "Skill Focus (Profession (innkeeper))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-innkeeper }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-innkeeper" }
+  - id: skill-focus-profession-librarian
+    name: "Skill Focus (Profession (librarian))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-librarian }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-librarian" }
   - id: skill-focus-profession-merchant
     name: "Skill Focus (Profession (merchant))"
     category: general
@@ -1483,6 +1683,62 @@ entries:
     prerequisites: []
     effects:
       - { kind: "skill-focus", skill: "profession-merchant" }
+  - id: skill-focus-profession-midwife
+    name: "Skill Focus (Profession (midwife))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-midwife }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-midwife" }
+  - id: skill-focus-profession-miller
+    name: "Skill Focus (Profession (miller))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-miller }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-miller" }
+  - id: skill-focus-profession-miner
+    name: "Skill Focus (Profession (miner))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-miner }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-miner" }
+  - id: skill-focus-profession-porter
+    name: "Skill Focus (Profession (porter))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-porter }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-porter" }
+  - id: skill-focus-profession-sailor
+    name: "Skill Focus (Profession (sailor))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-sailor }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-sailor" }
+  - id: skill-focus-profession-scribe
+    name: "Skill Focus (Profession (scribe))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-scribe }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-scribe" }
+  - id: skill-focus-profession-shepherd
+    name: "Skill Focus (Profession (shepherd))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-shepherd }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-shepherd" }
   - id: skill-focus-profession-soldier
     name: "Skill Focus (Profession (soldier))"
     category: general
@@ -1491,6 +1747,30 @@ entries:
     prerequisites: []
     effects:
       - { kind: "skill-focus", skill: "profession-soldier" }
+  - id: skill-focus-profession-stable-master
+    name: "Skill Focus (Profession (stable master))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-stable-master }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-stable-master" }
+  - id: skill-focus-profession-tanner
+    name: "Skill Focus (Profession (tanner))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-tanner }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-tanner" }
+  - id: skill-focus-profession-trapper
+    name: "Skill Focus (Profession (trapper))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-trapper }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-trapper" }
   - id: skill-focus-profession-warden
     name: "Skill Focus (Profession (warden))"
     category: general
@@ -1499,6 +1779,14 @@ entries:
     prerequisites: []
     effects:
       - { kind: "skill-focus", skill: "profession-warden" }
+  - id: skill-focus-profession-woodcutter
+    name: "Skill Focus (Profession (woodcutter))"
+    category: general
+    parameter: { kind: skill, baseId: skill-focus, target: profession-woodcutter }
+    note: "Choose one skill. This feat grants +3 on checks with that skill, increasing to +6 with 10 or more ranks."
+    prerequisites: []
+    effects:
+      - { kind: "skill-focus", skill: "profession-woodcutter" }
   - id: skill-focus-ride
     name: "Skill Focus (Ride)"
     category: general

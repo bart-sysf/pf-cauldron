@@ -13,14 +13,25 @@ entries:
       - climb
       - craft-alchemy
       - craft-armor
+      - craft-baskets
+      - craft-books
       - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
       - craft-clothing
+      - craft-glass
       - craft-jewelry
       - craft-leather
-      - craft-stone
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
       - craft-traps
       - craft-weapons
-      - craft-wood
       - handle-animal
       - intimidate
       - knowledge-nature
@@ -178,14 +189,25 @@ entries:
       - climb
       - craft-alchemy
       - craft-armor
+      - craft-baskets
+      - craft-books
       - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
       - craft-clothing
+      - craft-glass
       - craft-jewelry
       - craft-leather
-      - craft-stone
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
       - craft-traps
       - craft-weapons
-      - craft-wood
       - diplomacy
       - disguise
       - escape-artist
@@ -211,13 +233,38 @@ entries:
       - perform-sing
       - perform-string-instruments
       - perform-wind-instruments
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
       - profession-farmer
+      - profession-fisherman
+      - profession-gambler
       - profession-gardener
       - profession-herbalist
       - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
       - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
       - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
       - profession-warden
+      - profession-woodcutter
       - sense-motive
       - sleight-of-hand
       - spellcraft
@@ -713,14 +760,25 @@ entries:
       - appraise
       - craft-alchemy
       - craft-armor
+      - craft-baskets
+      - craft-books
       - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
       - craft-clothing
+      - craft-glass
       - craft-jewelry
       - craft-leather
-      - craft-stone
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
       - craft-traps
       - craft-weapons
-      - craft-wood
       - diplomacy
       - heal
       - knowledge-arcana
@@ -729,13 +787,38 @@ entries:
       - knowledge-planes
       - knowledge-religion
       - linguistics
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
       - profession-farmer
+      - profession-fisherman
+      - profession-gambler
       - profession-gardener
       - profession-herbalist
       - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
       - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
       - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
       - profession-warden
+      - profession-woodcutter
       - sense-motive
       - spellcraft
     effects: []
@@ -1081,27 +1164,63 @@ entries:
       - climb
       - craft-alchemy
       - craft-armor
+      - craft-baskets
+      - craft-books
       - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
       - craft-clothing
+      - craft-glass
       - craft-jewelry
       - craft-leather
-      - craft-stone
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
       - craft-traps
       - craft-weapons
-      - craft-wood
       - fly
       - handle-animal
       - heal
       - knowledge-geography
       - knowledge-nature
       - perception
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
       - profession-farmer
+      - profession-fisherman
+      - profession-gambler
       - profession-gardener
       - profession-herbalist
       - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
       - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
       - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
       - profession-warden
+      - profession-woodcutter
       - ride
       - spellcraft
       - survival
@@ -1470,25 +1589,61 @@ entries:
       - climb
       - craft-alchemy
       - craft-armor
+      - craft-baskets
+      - craft-books
       - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
       - craft-clothing
+      - craft-glass
       - craft-jewelry
       - craft-leather
-      - craft-stone
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
       - craft-traps
       - craft-weapons
-      - craft-wood
       - handle-animal
       - intimidate
       - knowledge-dungeoneering
       - knowledge-engineering
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
       - profession-farmer
+      - profession-fisherman
+      - profession-gambler
       - profession-gardener
       - profession-herbalist
       - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
       - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
       - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
       - profession-warden
+      - profession-woodcutter
       - ride
       - survival
       - swim
@@ -1638,14 +1793,25 @@ entries:
       - climb
       - craft-alchemy
       - craft-armor
+      - craft-baskets
+      - craft-books
       - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
       - craft-clothing
+      - craft-glass
       - craft-jewelry
       - craft-leather
-      - craft-stone
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
       - craft-traps
       - craft-weapons
-      - craft-wood
       - escape-artist
       - intimidate
       - knowledge-history
@@ -1660,13 +1826,38 @@ entries:
       - perform-sing
       - perform-string-instruments
       - perform-wind-instruments
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
       - profession-farmer
+      - profession-fisherman
+      - profession-gambler
       - profession-gardener
       - profession-herbalist
       - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
       - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
       - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
       - profession-warden
+      - profession-woodcutter
       - ride
       - sense-motive
       - stealth
@@ -1949,26 +2140,62 @@ entries:
     classSkills:
       - craft-alchemy
       - craft-armor
+      - craft-baskets
+      - craft-books
       - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
       - craft-clothing
+      - craft-glass
       - craft-jewelry
       - craft-leather
-      - craft-stone
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
       - craft-traps
       - craft-weapons
-      - craft-wood
       - diplomacy
       - handle-animal
       - heal
       - knowledge-nobility
       - knowledge-religion
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
       - profession-farmer
+      - profession-fisherman
+      - profession-gambler
       - profession-gardener
       - profession-herbalist
       - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
       - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
       - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
       - profession-warden
+      - profession-woodcutter
       - ride
       - sense-motive
       - spellcraft
@@ -2242,14 +2469,25 @@ entries:
       - climb
       - craft-alchemy
       - craft-armor
+      - craft-baskets
+      - craft-books
       - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
       - craft-clothing
+      - craft-glass
       - craft-jewelry
       - craft-leather
-      - craft-stone
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
       - craft-traps
       - craft-weapons
-      - craft-wood
       - handle-animal
       - heal
       - intimidate
@@ -2257,13 +2495,38 @@ entries:
       - knowledge-geography
       - knowledge-nature
       - perception
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
       - profession-farmer
+      - profession-fisherman
+      - profession-gambler
       - profession-gardener
       - profession-herbalist
       - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
       - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
       - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
       - profession-warden
+      - profession-woodcutter
       - ride
       - spellcraft
       - stealth
@@ -2542,14 +2805,25 @@ entries:
       - climb
       - craft-alchemy
       - craft-armor
+      - craft-baskets
+      - craft-books
       - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
       - craft-clothing
+      - craft-glass
       - craft-jewelry
       - craft-leather
-      - craft-stone
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
       - craft-traps
       - craft-weapons
-      - craft-wood
       - diplomacy
       - disable-device
       - disguise
@@ -2568,13 +2842,38 @@ entries:
       - perform-sing
       - perform-string-instruments
       - perform-wind-instruments
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
       - profession-farmer
+      - profession-fisherman
+      - profession-gambler
       - profession-gardener
       - profession-herbalist
       - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
       - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
       - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
       - profession-warden
+      - profession-woodcutter
       - sense-motive
       - sleight-of-hand
       - stealth
@@ -2735,24 +3034,60 @@ entries:
       - bluff
       - craft-alchemy
       - craft-armor
+      - craft-baskets
+      - craft-books
       - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
       - craft-clothing
+      - craft-glass
       - craft-jewelry
       - craft-leather
-      - craft-stone
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
       - craft-traps
       - craft-weapons
-      - craft-wood
       - fly
       - intimidate
       - knowledge-arcana
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
       - profession-farmer
+      - profession-fisherman
+      - profession-gambler
       - profession-gardener
       - profession-herbalist
       - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
       - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
       - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
       - profession-warden
+      - profession-woodcutter
       - spellcraft
       - use-magic-device
     effects: []
@@ -3318,14 +3653,25 @@ entries:
       - appraise
       - craft-alchemy
       - craft-armor
+      - craft-baskets
+      - craft-books
       - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
       - craft-clothing
+      - craft-glass
       - craft-jewelry
       - craft-leather
-      - craft-stone
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
       - craft-traps
       - craft-weapons
-      - craft-wood
       - fly
       - knowledge-arcana
       - knowledge-dungeoneering
@@ -3338,13 +3684,38 @@ entries:
       - knowledge-planes
       - knowledge-religion
       - linguistics
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
       - profession-farmer
+      - profession-fisherman
+      - profession-gambler
       - profession-gardener
       - profession-herbalist
       - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
       - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
       - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
       - profession-warden
+      - profession-woodcutter
       - spellcraft
     effects: []
     features:
