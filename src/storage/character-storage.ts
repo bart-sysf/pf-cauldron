@@ -456,7 +456,19 @@ export function createCharacterStorage(options: StorageOptions) {
         : { ok: false as const, reason: 'error' as const, message: message(writeFailure ?? error) };
     }
   }
+  function readImport(text: string): { ok: true; choices: CharacterChoices } | { ok: false; message: string } {
+    let wrapper: unknown;
+    try { wrapper = JSON.parse(text); } catch { return { ok: false, message: "This file isn't valid JSON." }; }
+    if (!object(wrapper) || wrapper.format !== 'cauldron-character' || wrapper.formatVersion !== 1) {
+      return { ok: false, message: "This file isn't a Cauldron character export." };
+    }
+    const record = normalizeRecord(wrapper.record);
+    if (!record) return { ok: false, message: "This character uses a format or rules this version of Cauldron can't read." };
+    return { ok: true, choices: structuredClone(record.choices) };
+  }
   return {
+    exportRecord: (id: string, choices: CharacterChoices): CharacterRecord => makeRecord(id, choices),
+    readImport,
     list: async () => {
       try {
         const entries = await transact<StoredCharacter[]>('readonly', (tx) => tx.objectStore('roster').getAll());

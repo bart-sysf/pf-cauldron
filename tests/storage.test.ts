@@ -736,3 +736,32 @@ describe('versioned character roster', () => {
     });
   });
 });
+
+describe('character export and import', () => {
+  const wrap = (record: unknown) => JSON.stringify({ format: 'cauldron-character', formatVersion: 1, record });
+  it('round trips an exported record', () => {
+    const { make } = setup();
+    const storage = make();
+    const choices = { ...draft(), name: 'Brug' };
+    const record = storage.exportRecord('abc', choices);
+    expect(record.id).toBe('abc');
+    expect(storage.readImport(wrap(record))).toEqual({ ok: true, choices });
+  });
+
+  it('explains each failure', () => {
+    const storage = setup().make();
+    expect(storage.readImport('nope')).toEqual({ ok: false, message: "This file isn't valid JSON." });
+    expect(storage.readImport('{}')).toEqual({ ok: false, message: "This file isn't a Cauldron character export." });
+    expect(storage.readImport('[]')).toEqual({ ok: false, message: "This file isn't a Cauldron character export." });
+    expect(storage.readImport(JSON.stringify({ format: 'cauldron-character', formatVersion: 2, record: {} })).ok).toBe(false);
+    expect(storage.readImport(wrap({ schemaVersion: 4, id: 'x' }))).toEqual({
+      ok: false, message: "This character uses a format or rules this version of Cauldron can't read.",
+    });
+  });
+
+  it('migrates an older schema record', () => {
+    const storage = setup().make();
+    const result = storage.readImport(wrap({ schemaVersion: 3, id: 'three', ...versions, choices: draft() }));
+    expect(result.ok).toBe(true);
+  });
+});
