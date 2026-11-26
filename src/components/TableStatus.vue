@@ -184,7 +184,7 @@ const tagClass = computed(() => tag.value === 'dead' || tag.value === 'dying' ? 
         <span v-if="state.temp" class="hp-extra temp">Temp {{ state.temp }}</span>
         <span v-if="tag" class="state-tag" :class="tagClass">{{ hpStateNames[tag] }}</span>
       </p>
-      <button type="button" class="button button-secondary" :disabled="maxHp === null" @click="openAdjust">Adjust</button>
+      <button type="button" class="button button-secondary" :disabled="maxHp === null" @click="openAdjust()">Adjust</button>
     </div>
     <div class="hp-bar" role="img" :aria-label="`${current ?? 0} of ${maxHp ?? 0} hit points`">
       <span class="bar-good" :style="{ inlineSize: bar.good }" /><span class="bar-nl" :style="{ inlineSize: bar.nonlethal }" /><span class="bar-temp" :style="{ inlineSize: bar.temp }" />
