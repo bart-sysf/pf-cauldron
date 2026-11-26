@@ -24,7 +24,7 @@ Skills are checkbox tiles: ungrouped skills first, then Craft, Knowledge, Perfor
 
 ## At the table
 
-A phone-first play sheet at `/table/?character=<id>` with a Roleplay | Combat switch (Combat is a stub). It never edits the build. Session state (damage, nonlethal, temporary HP, conditions and buffs, custom modifiers, uses spent, slots used, prepared spells cast, notes) lives on the character and flows through the same effect engine as the Dashboard, so the Dashboard shows the numbers too. See DESIGN.md, At the table.
+A phone-first play sheet at `/table/?character=<id>` with a Roleplay | Combat switch. Combat shows attacks, options, special attacks, spells, defense, saves, movement and quick items, with encounters and rounds. The only build change is Draw, which equips a carried weapon. A Settings page (`/settings/`, from the ⋯ menu) holds per-character house rules, the option tap mode and the Track turns and rounds switch. Session state (damage, nonlethal, temporary HP, conditions and buffs, custom modifiers, uses spent, slots used, prepared spells cast, notes) lives on the character and flows through the same effect engine as the Dashboard, so the Dashboard shows the numbers too. See DESIGN.md, At the table.
 
 ## Dark mode
 
