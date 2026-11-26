@@ -104,7 +104,7 @@ jobs:
       - name: Save verified image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: docker save pf-featforge:verified -o /tmp/pf-featforge-image.tar
-      - uses: actions/upload-artifact@v6.0.0
+      - uses: actions/upload-artifact@v7.0.2
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           name: verified-image
