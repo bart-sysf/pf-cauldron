@@ -89,7 +89,8 @@ h1, .wordmark, .character-name {
 h1 { font-size: 2.75rem; line-height: 1.1; }
 h2 { font-size: 1.25rem; line-height: 1.25; }
 h3 { font-size: 1.0625rem; line-height: 1.3; }
-h4 { font-size: .9375rem; }
+h4, .minor-heading { font-size: .9375rem; }
+p, li { text-wrap: pretty; }
 
 .app-shell, .editor-sheet > :not(.sheet-bar, dialog) { max-width: 76rem; margin-inline: auto; padding-inline: 2rem; }
 .app-header { background: var(--bar); color: var(--on-bar-strong); }
@@ -282,7 +283,8 @@ input[type="checkbox"]:disabled { cursor: default; }
 
 .site-footer { width: 100%; max-width: 76rem; margin: auto auto 0; padding: 1.5rem 2rem 2.25rem; font-size: .8125rem; color: var(--muted); }
 .site-footer p { max-width: 78ch; }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-block-start: .55rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-block-start: .25rem; }
+.site-footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .site-footer .footer-credit { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-block-start: .55rem; }
 .site-footer .copyright { margin: 0; }
 .site-footer .bmc-btn { min-width: 0; height: 2.25rem; padding: 0 .875rem; border-radius: .5rem; font-size: 1rem; line-height: 1; }
@@ -425,7 +427,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .skill-tiles { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
 .skill-tile { padding-inline: .5rem; gap: .4rem; }
 .skill-family { margin-block-start: 1.25rem; }
-.skill-family h3 { margin: 0 0 .5rem; font-size: 1.0625rem; }
+.skill-family > h2 { margin: 0 0 .5rem; font-size: 1.0625rem; line-height: 1.3; }
 .skill-class-badge { font-size: .75rem; font-weight: 600; color: var(--spruce); }
 .known-languages { margin-block: .5rem; }
 @media (max-width: 42rem) {
@@ -662,6 +664,16 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .sheet-menu-panel { color: var(--ink); }
 .character-nav { background: var(--paper); border-block-end: 1px solid var(--line); }
 .character-nav-inner { display: flex; align-items: stretch; gap: 1.5rem; overflow-x: auto; min-height: 2.75rem; }
+/* Edge shadows show only while more tabs sit off screen: the paper covers scroll with the tabs and hide the fixed shadows at either end. */
+.character-nav-inner {
+  background:
+    linear-gradient(to right, var(--paper) 50%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--paper) 50%, transparent) right / 2.5rem 100% no-repeat local,
+    linear-gradient(to right, var(--shadow), transparent) left / 1.25rem 100% no-repeat scroll,
+    linear-gradient(to right, var(--shadow), transparent) left / .625rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--shadow), transparent) right / 1.25rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--shadow), transparent) right / .625rem 100% no-repeat scroll;
+}
 .nav-tab, .nav-back { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--spruce); font-weight: 600; text-decoration: none; white-space: nowrap; border-block-end: 3px solid transparent; }
 .nav-tab:hover, .nav-back:hover { text-decoration: underline; }
 .nav-tab[aria-current="page"] { border-block-end-color: var(--green); color: var(--ink); }
@@ -717,6 +729,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .shop-actions { display: grid; justify-items: end; gap: .15rem; }
 .shop-actions .equipment-actions { justify-content: flex-end; }
 .loot-row { margin: 0; font-size: .875rem; }
+.loot-row .link-button { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .switch-with-info { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 0 .25rem; }
 .switch-with-info .switch-row { flex: 0 1 auto; min-width: 0; }
 .info-button { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: .375rem; background: none; color: var(--muted); cursor: pointer; }

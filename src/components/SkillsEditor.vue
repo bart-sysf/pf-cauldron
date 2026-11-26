@@ -57,7 +57,7 @@ function remove(rank: number, id: string) {
     <p v-if="advanced" class="section-note">Level 1 ranks. Ranks from later levels are changed on that level's page.</p>
     <template v-for="(list, index) in [{ id: 'general', heading: '', skills: grouped.general.map((skill) => ({ ...skill, label: skill.name })) }, ...grouped.families]" :key="list.id">
       <section :class="index ? 'skill-family' : undefined" :aria-labelledby="index ? `skills-${list.id}` : undefined">
-        <h3 v-if="index" :id="`skills-${list.id}`">{{ list.heading }}</h3>
+        <h2 v-if="index" :id="`skills-${list.id}`">{{ list.heading }}</h2>
         <div class="rank-tiles">
           <div v-for="skill in list.skills" :id="`skill:${skill.id}`" :key="skill.id" class="rank-tile" tabindex="-1"
             :data-added="skill.rank > 0" :aria-describedby="issue(skill.id) ? `skill-issue-${skill.id}` : undefined">
