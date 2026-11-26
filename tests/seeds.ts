@@ -14,7 +14,7 @@ export const carried = (itemId: string, quantity = 1): Spec => ({ itemId, quanti
 const base = (changes: Partial<CharacterChoices>): CharacterChoices => ({
   ...createCharacter(), generation: { method: 'manual' }, creationStep: null, ...changes,
 });
-const entry = (classId: string, picks: Record<string, string[]> = {}, skillRanks: Record<string, number> = {}): AdvancementEntry =>
+export const entry = (classId: string, picks: Record<string, string[]> = {}, skillRanks: Record<string, number> = {}): AdvancementEntry =>
   ({ classId, hitDieResult: 4, skillRanks, picks, replacements: [] });
 
 /** Human barbarian 3: Str 16 (racial +2), Dex 14, Con 14. Chain shirt, greatsword in two hands, longbow, javelin and 38 arrows carried. */
