@@ -732,6 +732,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .craft-reason { margin: 0; }
 .craft-project progress { width: 100%; max-width: 40rem; height: 1rem; accent-color: var(--green); }
 .craft-progress-text { margin-block: 0 .35rem; font-weight: 650; }
+.craft-project .craft-form { margin-block-start: 1rem; }
 .craft-abandon { margin-block-start: 1.25rem; }
 
 .segmented { display: flex; flex-wrap: wrap; gap: .35rem; }

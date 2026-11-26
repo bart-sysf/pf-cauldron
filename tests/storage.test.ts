@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { reactive } from 'vue';
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { coreCatalog } from '../src/catalog/core';
 import type { AbilityRoll } from '../src/engine/ability-generation';
@@ -648,6 +649,17 @@ describe('versioned character roster', () => {
       const { make, indexedDB } = setup();
       await seed(indexedDB, { schemaVersion: 4, id: 'broken', ...versions, choices: { ...draft(), crafting } });
       expect((await make().load('broken')).status).toBe('recovery');
+    });
+
+    it('copies crafting when a draft session saves', async () => {
+      const { make } = setup();
+      const store = make();
+      await store.create('forge', draft());
+      const session = createDraftSession(store, 'forge', draft(), 1);
+      session.choices.crafting = reactive({ project: alchemy(), history }) as never;
+      await session.flush();
+      expect(session.status).toBe('saved');
+      expect(await make().load('forge')).toMatchObject({ status: 'restored', record: { choices: { crafting: { project: { kind: 'alchemy' }, history } } } });
     });
 
     it('keeps a record with a cursed flag that is not true for recovery', async () => {
