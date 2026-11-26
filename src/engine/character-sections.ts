@@ -16,7 +16,7 @@ export type CharacterView = { mode: 'dashboard' | 'table' | 'level-up' | 'shop' 
 export type CharacterRoute =
   | { kind: 'roster' | 'unknown' }
   | { kind: 'choose' | 'legacy'; view: CharacterView }
-  | { kind: 'character'; view: CharacterView; id: string; field?: string; redirect?: boolean };
+  | { kind: 'character'; view: CharacterView; id: string; field?: string; level?: number; redirect?: boolean };
 
 function sectionView(path: string): CharacterView | undefined {
   const match = /^\/(create|edit)\/([^/]+)\/?$/.exec(path);
@@ -39,7 +39,10 @@ export function characterRoute(url: URL): CharacterRoute {
   if (!view) return { kind: 'unknown' };
   const [id, ...duplicates] = url.searchParams.getAll('character');
   if (!id?.trim() || duplicates.length) return { kind: 'choose', view };
-  return { kind: 'character', view, id, field: url.searchParams.get('focus') ?? undefined, ...(redirect ? { redirect } : {}) };
+  const levelText = view.mode === 'level-up' ? url.searchParams.get('level') : null;
+  const level = levelText !== null && /^\d+$/.test(levelText) && Number(levelText) >= 2 ? Number(levelText) : undefined;
+  return { kind: 'character', view, id, field: url.searchParams.get('focus') ?? undefined,
+    ...(level !== undefined ? { level } : {}), ...(redirect ? { redirect } : {}) };
 }
 
 export function characterHref(view: CharacterView, id: string, field?: string) {
@@ -47,6 +50,12 @@ export function characterHref(view: CharacterView, id: string, field?: string) {
   if (field) query.set('focus', field);
   const path = 'section' in view ? `/${view.mode}/${view.section}/` : `/${view.mode}/`;
   return `${path}?${query}`;
+}
+
+export function levelEditHref(id: string, level: number, field?: string) {
+  const query = new URLSearchParams({ character: id, level: String(level) });
+  if (field) query.set('focus', field);
+  return `/level-up/?${query}`;
 }
 
 export function sectionHref(mode: 'create' | 'edit', section: CharacterStep, id: string, field?: string) {

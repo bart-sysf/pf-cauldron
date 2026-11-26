@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { characterSteps } from '../src/engine/character';
-import { characterHref, characterRoute, sectionForField, type CharacterView } from '../src/engine/character-sections';
+import { characterHref, characterRoute, levelEditHref, sectionForField, type CharacterView } from '../src/engine/character-sections';
 
 const origin = 'https://featforge.test';
 const id = 'id /+&?=💠 %2F';
@@ -77,5 +77,20 @@ describe('character page URLs', () => {
   it('preserves precise correction targets on direct editor links', () => {
     const view = { mode: 'edit', section: 'skills' } as const;
     expect(characterRoute(new URL(characterHref(view, id, 'skill:ride'), origin))).toEqual({ kind: 'character', view, id, field: 'skill:ride' });
+  });
+});
+
+describe('level edit routes', () => {
+  const route = (path: string) => characterRoute(new URL(path, origin));
+  it('reads a level of 2 or more on the level-up page only', () => {
+    expect(route('/level-up/?character=a&level=3')).toMatchObject({ kind: 'character', id: 'a', level: 3 });
+    for (const path of ['/level-up/?character=a&level=1', '/level-up/?character=a&level=x', '/level-up/?character=a&level=2.5', '/dashboard/?character=a&level=3']) {
+      expect(route(path)).not.toHaveProperty('level');
+    }
+  });
+
+  it('builds level edit links', () => {
+    expect(levelEditHref('a', 3)).toBe('/level-up/?character=a&level=3');
+    expect(levelEditHref('a', 3, 'skills')).toBe('/level-up/?character=a&level=3&focus=skills');
   });
 });
