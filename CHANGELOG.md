@@ -1,3 +1,5 @@
+## [1.13.2](https://github.com/bart-sysf/pf-featforge/compare/v1.13.1...v1.13.2) (2026-11-26)
+
 ## [1.13.1](https://github.com/bart-sysf/pf-featforge/compare/v1.13.0...v1.13.1) (2026-11-26)
 
 
