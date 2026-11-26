@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { authorizeRelease, classifyReleaseLookup, releaseVersion, resolvePriorRelease, imageTagAction } from './gate.mjs';
+import { authorizeRelease, classifyReleaseLookup, imageTagAction, nextVersion, releaseVersion, resolvePriorRelease } from './gate.mjs';
 
 const good = { base: { ref: 'main', repo: { full_name: 'bart-sysf/pf-featforge' } }, merged_at: '2026-11-22T00:00:00Z', merge_commit_sha: 'abc' };
 
@@ -79,4 +79,16 @@ test('an original run can recover its own Git tag after main advances and publis
   } finally {
     rmSync(repo, { recursive: true, force: true });
   }
+});
+
+test('next version follows the release rules', () => {
+  for (const [last, messages, expected] of [
+    ['1.12.0', ['fix: a', 'Merge pull request #19 from x'], '1.12.1'],
+    ['1.12.0', ['feat: x', 'fix: y'], '1.13.0'],
+    ['1.12.0', ['breaking: drop'], '2.0.0'],
+    ['1.12.0', ['feat: x\n\nBREAKING CHANGE: y'], '2.0.0'],
+    ['1.12.0', ['chore(deps): bump'], '1.12.1'],
+    ['1.12.0', ['docs: x'], '1.12.0'],
+    ['1.9.3', ['feat: x'], '1.10.0'],
+  ]) assert.equal(nextVersion(last, messages), expected, JSON.stringify(messages));
 });

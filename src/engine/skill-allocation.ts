@@ -21,10 +21,11 @@ export function applySkillAllocation(catalog: Catalog, choices: CharacterChoices
     return null;
   }
   const current = evaluateCharacter(catalog, choices);
-  if (current.skillBudget === null && changes.some(([, rank]) => rank === 1)) return null;
+  if (current.startingSkills.budget === null && changes.some(([, rank]) => rank === 1)) return null;
   const skillRanks = mergeRanks(choices.skillRanks, pending);
   const preview = evaluateCharacter(catalog, { ...choices, skillRanks });
-  if (preview.skillBudget !== null && preview.spentRanks > preview.skillBudget && preview.spentRanks >= current.spentRanks) return null;
+  const { budget, spent } = preview.startingSkills;
+  if (budget !== null && spent > budget && spent >= current.startingSkills.spent) return null;
   return skillRanks;
 }
 

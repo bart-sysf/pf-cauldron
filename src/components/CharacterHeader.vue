@@ -14,7 +14,7 @@ defineProps<{
   /** The name is the page heading (dashboard). */
   heading?: boolean;
 }>();
-const emit = defineEmits<{ retry: []; reload: []; delete: [] }>();
+const emit = defineEmits<{ retry: []; reload: []; delete: []; export: [] }>();
 
 const { theme, setTheme } = useTheme();
 const themes: { id: Theme; label: string }[] = [{ id: 'system', label: 'System' }, { id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }];
@@ -63,9 +63,10 @@ onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
               </span>
             </div>
             <hr class="menu-divider" />
-            <a v-if="settingsHref" class="menu-link" :href="settingsHref" @click="closeMenu()">Settings</a>
-            <hr v-if="settingsHref" class="menu-divider" />
-            <a class="delete-link" href="#delete-character" aria-haspopup="dialog" @click.prevent="closeMenu(); emit('delete')">Delete this character</a>
+            <a v-if="settingsHref" class="menu-item" :href="settingsHref" @click="closeMenu()"><FontAwesomeIcon :icon="icons.gear" class="menu-icon" />Settings</a>
+            <button type="button" class="menu-item" @click="closeMenu(); emit('export')"><FontAwesomeIcon :icon="icons.fileExport" class="menu-icon" />Export character</button>
+            <hr class="menu-divider" />
+            <a class="menu-item menu-item-danger" href="#delete-character" aria-haspopup="dialog" @click.prevent="closeMenu(); emit('delete')"><FontAwesomeIcon :icon="icons.trash" class="menu-icon" />Delete this character</a>
           </div>
         </details>
       </div>

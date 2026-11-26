@@ -2,6 +2,7 @@
 import SearchableSelect from './SearchableSelect.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, toRaw, watch } from 'vue';
+import { registerSW } from 'virtual:pwa-register';
 import type { Catalog } from '../catalog/types';
 import {
   applyChoice, characterSteps, createCharacter, evaluateCharacter, favoredAfterClassChange, rulesetVersion, withSecondFavored,
@@ -13,16 +14,20 @@ import {
 import type { ChoiceCommand } from '../engine/choices';
 import { dashboardActions, primaryAction as choosePrimary } from '../engine/dashboard-actions';
 import { levelCap } from '../engine/progression';
+import { exportDocument, exportFileName } from '../engine/export-file';
+import { readinessReminders } from '../engine/readiness';
 import { toggleFavoriteSkill, toggleSkillRank } from '../engine/skill-allocation';
 import { icons } from '../icons';
 import { createCharacterStorage } from '../storage/character-storage';
 import { createDraftSession, type DraftSession } from '../storage/draft-session';
 import AbilityEditor from './AbilityEditor.vue';
 import FlashNotices from './FlashNotices.vue';
+import { flash } from './useFlash';
 import CharacterActions from './CharacterActions.vue';
 import CharacterHeader from './CharacterHeader.vue';
 import CharacterNav from './CharacterNav.vue';
 import CharacterReview from './CharacterReview.vue';
+import DashboardStats from './DashboardStats.vue';
 import ChoiceEditor from './ChoiceEditor.vue';
 import ProfileContext from './ProfileContext.vue';
 import SkillsEditor from './SkillsEditor.vue';
@@ -42,6 +47,8 @@ type RosterResult = Awaited<ReturnType<typeof storage.list>>;
 
 const phase = ref<'loading' | 'roster' | 'missing' | 'error' | 'character'>('loading');
 const view = ref<CharacterView>({ mode: 'dashboard' });
+const editLevel = ref<number>();
+const focusField = ref<string>();
 const destination = ref<CharacterView>({ mode: 'dashboard' });
 const roster = shallowRef<RosterResult>();
 const accessMessage = ref('');
@@ -72,7 +79,7 @@ const deleting = ref(false);
 const deleteError = ref('');
 const issue = (field: string) => [...current.value.issues, ...current.value.optionalConflicts].find((entry) => entry.field === field)?.message;
 const committed = computed(() => choices.value.advancement.length > 0);
-const lockedSection = computed(() => committed.value && section.value && section.value !== 'information');
+const lockedSection = computed(() => committed.value && section.value === 'abilities');
 const favoredCount = computed(() => catalog.races.find(({ id }) => id === choices.value.raceId)?.favoredClassCount ?? 1);
 const dashboardHref = computed(() => characterHref({ mode: 'dashboard' }, activeId.value));
 const resumeHref = computed(() => {
@@ -81,6 +88,12 @@ const resumeHref = computed(() => {
   return next && sectionHref('create', next, activeId.value);
 });
 const levelUpBlock = computed(() => {
+  const editing = editLevel.value !== undefined;
+  if (editing) {
+    if (active.value?.status === 'conflict') return 'Reload the saved character to resolve the current save conflict.';
+    if (active.value?.revision == null || active.value.status === 'unsaved') return 'Save this character first.';
+    return;
+  }
   if (current.value.totalLevel >= levelCap) return 'This character has reached the level 20 cap.';
   if (active.value?.status === 'conflict') return 'Reload the saved character to resolve the current save conflict.';
   if (active.value?.revision == null || active.value.status === 'unsaved') return 'Save this character first.';
@@ -101,6 +114,7 @@ watch(
 const casts = computed(() => current.value.progression.classHistory.some(({ casting }) => casting && casting.casterLevel >= 1));
 const levelUpHref = computed(() => characterHref({ mode: 'level-up' }, activeId.value));
 const actionList = computed(() => dashboardActions(current.value));
+const reminders = computed(() => readinessReminders(catalog, choices.value, current.value));
 const primaryAction = computed(() => choosePrimary({
   creationStep: choices.value.creationStep, advancement: choices.value.advancement.length,
   openActions: current.value.mechanicalIssues.length, firstAction: actionList.value[0], resumeHref: resumeHref.value,
@@ -228,14 +242,18 @@ async function showLocation({ journey, focus = true, reload = false }: {
     if (route.redirect) history.replaceState(null, '', characterHref(route.view, route.id, route.field));
     active.value = session;
     view.value = route.view;
+    editLevel.value = route.level;
+    focusField.value = route.field;
     phase.value = 'character';
     if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
     if (journey === 'finish') session.choices.creationStep = null;
-    title(route.view.mode === 'level-up' ? 'Level up' : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    title(route.view.mode === 'level-up' ? (route.level ? `Edit level ${route.level}` : 'Level up') : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
     await nextTick();
     if (navigation !== routeSequence) return;
-    if (route.field) await focusCorrection(route.field, navigation);
-    else if (focus) focusHeading();
+    if (route.field) {
+      // The level page focuses its own field.
+      if (route.view.mode !== 'level-up') await focusCorrection(route.field, navigation);
+    } else if (focus) focusHeading();
     return;
   }
 
@@ -284,6 +302,13 @@ function onHistory() {
 onMounted(() => {
   document.addEventListener('click', onLink);
   window.addEventListener('popstate', onHistory);
+  if (import.meta.env.PROD) {
+    const update = registerSW({
+      immediate: true,
+      onNeedRefresh: () => flash('A new version of Cauldron is ready.', { label: 'Reload', run: () => void update() }, 600_000),
+      onOfflineReady: () => flash('Cauldron now works offline.'),
+    });
+  }
   void showLocation({ focus: false });
 });
 onUnmounted(() => {
@@ -292,12 +317,60 @@ onUnmounted(() => {
   sessions.forEach(({ stop }) => stop());
 });
 
+function newId() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 function openNew() {
-  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  const id = newId();
   const session = createDraftSession(storage, id, createCharacter(), null);
   sessions.set(id, session);
   void session.flush();
   navigate(sectionHref('create', 'information', id));
+}
+
+function exportCharacter() {
+  const session = active.value;
+  if (!session) return;
+  const now = new Date();
+  const record = storage.exportRecord(session.id, toRaw(session.choices));
+  const text = `${JSON.stringify(exportDocument(record, __APP_VERSION__, now), null, 2)}\n`;
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = exportFileName(session.choices.name, now);
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  flash(`Exported ${characterName(session.choices.name)}`);
+}
+
+const importInput = ref<HTMLInputElement>();
+const importErrors = ref<string[]>([]);
+async function importFiles(files: File[]) {
+  importErrors.value = [];
+  const imported: string[] = [];
+  for (const file of files) {
+    const parsed = storage.readImport(await file.text());
+    if (!parsed.ok) {
+      importErrors.value.push(`${file.name}: ${parsed.message}`);
+      continue;
+    }
+    const created = await storage.create(newId(), parsed.choices);
+    if (created.ok) imported.push(characterName(parsed.choices.name));
+    else importErrors.value.push(`${file.name}: ${created.message}`);
+  }
+  roster.value = await storage.list();
+  if (imported.length && !importErrors.value.length) {
+    flash(imported.length === 1 ? `Imported ${imported[0]}` : `Imported ${imported.length} characters`);
+  }
+}
+async function onImport(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const files = [...(input.files ?? [])];
+  input.value = '';
+  if (files.length) await importFiles(files);
 }
 
 function stepHref(step: CharacterStep) {
@@ -310,7 +383,6 @@ function editHref(field: string) {
 }
 
 async function selectChoice(command: ChoiceCommand) {
-  if (committed.value) return;
   const picks = applyChoice(choices.value, current.value, command);
   if (!picks) return;
   choices.value.picks = picks;
@@ -422,7 +494,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   <CharacterHeader v-if="phase === 'character' && active" :name="characterName(choices.name)" :identity="identityLine"
     :status="saveState.label" :status-tone="saveState.tone" :status-action="saveState.action" :heading="view.mode === 'dashboard'"
     :settings-href="characterHref({ mode: 'settings' }, activeId)"
-    @retry="save()" @reload="showLocation({ reload: true })" @delete="openDelete" />
+    @retry="save()" @reload="showLocation({ reload: true })" @delete="openDelete" @export="exportCharacter" />
   <header v-else class="app-header">
     <div class="app-shell app-header-inner">
       <div class="app-brand">
@@ -448,6 +520,9 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
       <p v-if="destination.mode === 'dashboard'" class="entry-intro">Create a Pathfinder First Edition character or reopen a saved one. Characters are saved in this browser.</p>
       <h2 v-if="destination.mode === 'dashboard'" class="roster-heading">Saved characters</h2>
       <p v-if="roster?.status === 'error'" class="feedback error" role="alert">{{ roster.message }}</p>
+      <p v-if="importErrors.length" class="feedback error" role="alert">
+        <template v-for="(line, index) in importErrors" :key="index"><br v-if="index" />{{ line }}</template>
+      </p>
       <p v-if="roster?.status === 'listed' && roster.recovery" class="feedback error" role="status">{{ roster.recovery }}</p>
       <ul v-if="rosterRows.length" class="roster-list">
         <li v-for="entry in rosterRows" :key="entry.id">
@@ -467,6 +542,8 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
       <p v-else-if="roster?.status === 'listed'" class="roster-empty">No characters saved yet.</p>
       <div class="actions">
         <button id="new-character" type="button" class="button button-primary" @click="openNew">New character</button>
+        <button type="button" class="button button-secondary" @click="importInput?.click()"><FontAwesomeIcon :icon="icons.upload" class="button-icon" />Import characters</button>
+        <input id="import-characters" ref="importInput" type="file" accept=".json,application/json" multiple hidden @change="onImport" />
         <button v-if="roster?.status === 'error'" type="button" class="button button-secondary" @click="showLocation()">Retry loading</button>
       </div>
     </div>
@@ -484,7 +561,8 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   </main>
 
   <main v-else-if="active && view.mode === 'level-up'" class="editor editor-sheet">
-    <LevelUp :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :block="levelUpBlock"
+    <LevelUp :key="`${activeId}:${editLevel ?? 'new'}`" :catalog="catalog" :choices="choices" :result="current" :session="active" :block="levelUpBlock"
+      :edit-level="editLevel" :focus-field="focusField"
       :dashboard-href="dashboardHref" :edit-href="editHref" @reload="showLocation({ reload: true })" @applied="levelApplied" />
   </main>
 
@@ -516,8 +594,9 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
     </div>
     <a v-else class="action-jump sheet-action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to character actions</a>
     <div class="character-workspace">
+      <DashboardStats v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" @toggle-state="toggleState" />
       <div class="character-content" @focusin="rememberContentFocus">
-        <CharacterReview v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" @toggle-state="toggleState" @toggle-favorite="toggleFavorite" />
+        <CharacterReview v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" @toggle-favorite="toggleFavorite" />
         <div v-else-if="lockedSection" class="builder-form">
           <section class="form-section">
             <p>These starting choices were committed when this character advanced. The character sheet shows the current totals and details.</p>
@@ -610,8 +689,9 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
             <div class="field class-field">
               <label for="character-class">Class</label>
               <SearchableSelect id="character-class" :model-value="choices.classId" @update:model-value="chooseClass" search-label="Search classes"
-                placeholder="Select a class" :aria-describedby="issue('class') ? 'class-error' : undefined"
+                placeholder="Select a class" :disabled="committed" :aria-describedby="issue('class') ? 'class-error' : undefined"
                 :options="catalogOptions(catalog.classes, choices.classId)" />
+              <p v-if="committed" class="section-note">Class and favored classes were set when this character advanced. You can still change the choices below.</p>
               <p v-if="issue('class')" id="class-error" class="section-note">{{ issue('class') }}</p>
             </div>
             <p v-for="field in ['alignment', 'deity', 'divine-concept']" :key="field" class="section-note">
@@ -622,7 +702,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
             <div v-if="current.characterClass && favoredCount > 1" class="field class-field">
               <label for="character-favored">Second favored class</label>
               <SearchableSelect id="character-favored" :model-value="secondFavored" search-label="Search favored classes"
-                placeholder="Choose a second favored class" :aria-describedby="issue('favored-classes') ? 'favored-error' : 'favored-note'"
+                placeholder="Choose a second favored class" :disabled="committed" :aria-describedby="issue('favored-classes') ? 'favored-error' : 'favored-note'"
                 :options="catalog.classes.filter(({ id }) => id !== choices.classId).map(({ id, name }) => ({ value: id, label: name }))"
                 @update:model-value="choices.favoredClassIds = withSecondFavored(choices.classId, $event)" />
               <p id="favored-note" class="section-note">Half-elves have two favored classes. Your starting class, {{ current.characterClass.name }}, is the first.</p>
@@ -631,7 +711,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
             <div v-else-if="current.characterClass && legacyFavored" class="field">
               <p class="section-note">Favored class: {{ legacyFavored }}. Your starting class is {{ current.characterClass.name }}.</p>
               <div class="actions">
-                <button id="character-favored" type="button" class="button button-secondary" @click="choices.favoredClassIds = []">Make {{ current.characterClass.name }} the favored class</button>
+                <button id="character-favored" type="button" class="button button-secondary" :disabled="committed" @click="choices.favoredClassIds = []">Make {{ current.characterClass.name }} the favored class</button>
               </div>
             </div>
           </section>
@@ -659,7 +739,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
         <p v-else-if="primaryAction" class="section-note">{{ primaryAction.label }}</p>
         <a v-if="(primaryAction?.kind === 'fix' || primaryAction?.kind === 'resume') && !levelUpBlock"
           :href="levelUpHref" class="button button-secondary level-up-action">Level up</a>
-        <CharacterActions :result="current" :character-id="activeId" :edit-href="editHref" />
+        <CharacterActions :result="current" :character-id="activeId" :edit-href="editHref" :reminders="reminders" />
         <a class="action-jump return-to-content" href="#character-view-heading" @click.prevent="jumpBack">Back to character content</a>
       </aside>
     </div>

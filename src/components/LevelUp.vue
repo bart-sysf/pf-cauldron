@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import SearchableSelect from './SearchableSelect.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { computed, nextTick, ref } from 'vue';
+import { computed, nextTick, onMounted, ref } from 'vue';
 import type { AbilityId, Catalog } from '../catalog/types';
 import { abilities, abilityNames, evaluateCharacter, type AdvancementEntry, type CharacterChoices } from '../engine/character';
 import { changePicks, type ChoiceCommand } from '../engine/choices';
 import { evaluateAdvancement, rollHitDie } from '../engine/progression';
+import { evaluateLevelEdit, levelRows } from '../engine/level-edit';
+import { flash } from './useFlash';
 import type { DraftSession } from '../storage/draft-session';
 import ChoiceEditor from './ChoiceEditor.vue';
 import { fuzzyMatch, highlightParts } from '../engine/fuzzy';
@@ -23,25 +25,42 @@ const props = defineProps<{
   dashboardHref: string;
   block?: string;
   editHref: (field: string) => string;
+  editLevel?: number;
+  focusField?: string;
 }>();
 const emit = defineEmits<{ applied: []; reload: [] }>();
 
+// Editing level n replaces advancement[n - 2]; the character as it stood before that level is the basis.
+const editIndex = computed(() => props.editLevel !== undefined && props.editLevel <= props.result.totalLevel ? props.editLevel - 2 : undefined);
+const noSuchLevel = computed(() => props.editLevel !== undefined && props.editLevel > props.result.totalLevel);
+const base = computed(() => editIndex.value === undefined ? props.result
+  : evaluateCharacter(props.catalog, { ...props.choices, advancement: props.choices.advancement.slice(0, editIndex.value) }));
 const classes = computed(() => props.catalog.classes.filter((entry) =>
-  (props.result.classBreakdown.find(({ id }) => id === entry.id)?.level ?? 0) < (entry.progression?.levels.length ?? 1)));
+  (base.value.classBreakdown.find(({ id }) => id === entry.id)?.level ?? 0) < (entry.progression?.levels.length ?? 1)));
 const newDraft = (classId: string): AdvancementEntry => ({ classId, hitDieResult: 0, skillRanks: {}, picks: {}, replacements: [] });
-const draft = ref(newDraft(classes.value.some(({ id }) => id === props.choices.classId) ? props.choices.classId : ''));
-const inputDie = ref('');
+const existing = editIndex.value === undefined ? undefined : props.choices.advancement[editIndex.value];
+const draft = ref(existing ? JSON.parse(JSON.stringify(existing)) as AdvancementEntry
+  : newDraft(classes.value.some(({ id }) => id === props.choices.classId) ? props.choices.classId : ''));
+const inputDie = ref(existing ? String(existing.hitDieResult) : '');
 const saving = ref(false);
 const message = ref('');
 const activeGroup = ref('');
 const choiceEditor = ref<InstanceType<typeof ChoiceEditor>>();
 const inspector = ref<HTMLElement>();
 const skillSearch = ref('');
-const evaluation = computed(() => evaluateAdvancement(props.catalog, props.choices, props.result, draft.value));
-const classOptions = computed(() => classes.value.map((entry) => {
-  const level = props.result.classBreakdown.find(({ id }) => id === entry.id)?.level ?? 0;
-  return { ...entry, title: level ? `${entry.name} ${level} → ${level + 1}` : `${entry.name} 1` };
-}));
+const evaluation = computed(() => editIndex.value === undefined
+  ? evaluateAdvancement(props.catalog, props.choices, props.result, draft.value)
+  : evaluateLevelEdit(props.catalog, props.choices, editIndex.value, draft.value));
+const classOptions = computed(() => {
+  if (editIndex.value !== undefined) {
+    const row = levelRows(props.catalog, props.choices)[editIndex.value];
+    return row ? [{ id: row.classId, title: `${row.name} ${row.classLevel}` }] : [];
+  }
+  return classes.value.map((entry) => {
+    const level = props.result.classBreakdown.find(({ id }) => id === entry.id)?.level ?? 0;
+    return { ...entry, title: level ? `${entry.name} ${level} → ${level + 1}` : `${entry.name} 1` };
+  });
+});
 const favorites = computed(() => new Set(props.choices.favoriteSkills ?? []));
 function toggleHeart(id: string) {
   if (props.session.status === 'conflict') return;
@@ -50,7 +69,7 @@ function toggleHeart(id: string) {
 }
 const characterName = computed(() => props.choices.name.trim() || 'Unnamed character');
 const visibleSkills = computed(() => {
-  return props.result.skills.flatMap((skill) => {
+  return base.value.skills.flatMap((skill) => {
     const match = fuzzyMatch(skillSearch.value, skill.name);
     return match || draft.value.skillRanks[skill.id]
       ? [{ ...skill, parts: highlightParts(skill.name, match?.indices ?? []) }] : [];
@@ -68,6 +87,9 @@ const needed = computed(() => evaluation.value.issues.flatMap(({ field, message 
   if (field === 'character') return [];
   return [{ field, label: message }];
 }));
+onMounted(() => {
+  if (props.focusField) void nextTick(() => focusNeeded(props.focusField!));
+});
 async function focusNeeded(field: string) {
   const targets: Record<string, string> = {
     'hit-die': 'hit-die-result', class: 'advance-class', 'ability-increase': 'ability-increase',
@@ -81,7 +103,7 @@ async function focusNeeded(field: string) {
   if (await choiceEditor.value?.focusField(field)) return;
   if (['alignment', 'deity', 'divine-concept'].includes(field)) location.assign(props.editHref(field));
 }
-const earlier = computed(() => dashboardActions(props.result));
+const earlier = computed(() => editIndex.value === undefined ? dashboardActions(props.result) : []);
 const earlierOpen = ref(false);
 const skillGroups = computed(() => groupSkills(visibleSkills.value));
 const rankCap = computed(() => evaluation.value.totalLevel);
@@ -152,10 +174,19 @@ async function apply() {
   message.value = '';
   try {
     const pending = JSON.parse(JSON.stringify(draft.value)) as AdvancementEntry;
-    const result = await props.session.commit((current) =>
-      evaluateAdvancement(props.catalog, current, evaluateCharacter(props.catalog, current), pending).commit);
-    if (result.ok) emit('applied');
-    else message.value = result.message;
+    const index = editIndex.value;
+    const result = await props.session.commit((current) => index === undefined
+      ? evaluateAdvancement(props.catalog, current, evaluateCharacter(props.catalog, current), pending).commit
+      : evaluateLevelEdit(props.catalog, current, index, pending).commit);
+    if (result.ok) {
+      if (index !== undefined) {
+        const level = index + 2;
+        const later = evaluateCharacter(props.catalog, result.record.choices).mechanicalIssues
+          .some((issue) => issue.level !== undefined && issue.level > level);
+        flash(later ? `Saved level ${level} · Check the open actions for later levels` : `Saved level ${level}`);
+      }
+      emit('applied');
+    } else message.value = result.message;
   } finally {
     saving.value = false;
   }
@@ -165,15 +196,16 @@ async function apply() {
 <template>
   <nav class="sheet-bar" aria-label="Level up">
     <div class="app-shell sheet-bar-inner">
-      <a class="sheet-back" :href="dashboardHref" :aria-label="`Cancel level up and return to the character sheet for ${characterName}`"><FontAwesomeIcon :icon="icons.arrowLeft" class="button-icon" />{{ characterName }}</a>
-      <span class="sheet-location">Level up · Level {{ result.totalLevel }}<template v-if="!block"> <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ result.totalLevel + 1 }}</template></span>
+      <a class="sheet-back" :href="dashboardHref" :aria-label="`Cancel ${editLevel !== undefined ? 'level edit' : 'level up'} and return to the character sheet for ${characterName}`"><FontAwesomeIcon :icon="icons.arrowLeft" class="button-icon" />{{ characterName }}</a>
+      <span v-if="editLevel !== undefined" class="sheet-location">Edit level {{ editLevel }}</span>
+      <span v-else class="sheet-location">Level up · Level {{ result.totalLevel }}<template v-if="!block"> <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ result.totalLevel + 1 }}</template></span>
       <div class="sheet-end">
         <span v-if="!block && evaluation.commit" class="sheet-status" data-tone="ok" role="status">Ready to apply</span>
         <span v-else-if="!block" class="sheet-status still-needed" data-tone="busy" role="status">Still needed:
           <button v-for="item in needed" :key="item.field" type="button" class="link-button" @click="focusNeeded(item.field)">{{ item.label }}</button></span>
         <button v-if="session.status === 'conflict'" type="button" class="button button-secondary sheet-action" @click="emit('reload')">Reload saved character</button>
         <button v-else-if="!block" type="submit" form="level-up-form" class="button button-primary sheet-apply" :disabled="!evaluation.commit || saving">
-          {{ saving ? 'Applying level…' : 'Apply level' }}
+          {{ editIndex !== undefined ? (saving ? 'Saving level…' : `Save level ${editLevel}`) : saving ? 'Applying level…' : 'Apply level' }}
         </button>
       </div>
     </div>
@@ -181,13 +213,17 @@ async function apply() {
   <p v-if="message" class="error sheet-error" role="alert">{{ message }}</p>
   <div class="editor-heading">
     <div>
-      <h1 id="character-view-heading" tabindex="-1">Level up</h1>
+      <h1 id="character-view-heading" tabindex="-1">{{ editLevel !== undefined ? `Edit level ${editLevel}` : 'Level up' }}</h1>
     </div>
   </div>
-  <div v-if="block" class="form-section">
+  <div v-if="noSuchLevel" class="form-section">
+    <p role="status">This character has no level {{ editLevel }}.</p>
+    <p><a :href="dashboardHref">Back to the character sheet</a></p>
+  </div>
+  <div v-else-if="block" class="form-section">
     <p role="status">{{ block }}</p>
   </div>
-  <div v-if="!block && earlier.length" class="earlier-actions">
+  <div v-if="!block && !noSuchLevel && earlier.length" class="earlier-actions">
     <p>{{ earlier.length }} open {{ earlier.length === 1 ? 'action' : 'actions' }} from earlier levels won't block this level up.
       <button type="button" class="button button-secondary" :aria-expanded="earlierOpen" aria-controls="earlier-actions-list"
         @click="earlierOpen = !earlierOpen">{{ earlierOpen ? 'Hide' : 'Show' }}</button></p>
@@ -197,7 +233,7 @@ async function apply() {
       </li>
     </ul>
   </div>
-  <div v-if="!block" class="character-workspace">
+  <div v-if="!block && !noSuchLevel" class="character-workspace">
   <form id="level-up-form" class="builder-form advancement-form" @submit.prevent="apply">
     <fieldset :disabled="saving">
       <section class="form-section" aria-labelledby="advance-class-heading">
@@ -206,7 +242,9 @@ async function apply() {
           <div class="field">
             <label for="advance-class">Class to advance</label>
             <SearchableSelect id="advance-class" :model-value="draft.classId" search-label="Search classes" placeholder="Select a class"
+              :disabled="editIndex !== undefined"
               :options="classOptions.map(({ id, title }) => ({ value: id, label: title }))" @update:model-value="changeClass" />
+            <p v-if="editIndex !== undefined" class="section-note">The class of a past level can't change.</p>
           </div>
           <div v-if="evaluation.entry" class="field">
             <label for="hit-die-result">Hit Die result</label>
@@ -238,7 +276,7 @@ async function apply() {
             <SearchableSelect id="ability-increase" :model-value="draft.abilityIncrease ?? ''" search-label="Search abilities"
               placeholder="Choose an ability" @update:model-value="draft.abilityIncrease = ($event || undefined) as AbilityId | undefined"
               :options="abilities.map((id) => ({
-                value: id, label: `${abilityNames[id]} (${result.abilities[id].score} → ${ability(id) === result.abilities[id].score ? (ability(id) ?? 0) + 1 : ability(id)})`,
+                value: id, label: `${abilityNames[id]} (${base.abilities[id].score} → ${ability(id) === base.abilities[id].score ? (ability(id) ?? 0) + 1 : ability(id)})`,
               }))" />
           </div>
           <div v-if="evaluation.favoredDue" class="field">
@@ -311,19 +349,19 @@ async function apply() {
       <span v-if="!evaluation.commit" class="still-needed">Still needed:
         <button v-for="item in needed" :key="item.field" type="button" class="link-button" @click="focusNeeded(item.field)">{{ item.label }}</button></span>
       <button v-if="session.status === 'conflict'" type="button" class="button button-secondary step-next" @click="emit('reload')">Reload saved character</button>
-      <button v-else type="submit" class="button button-primary step-next" :disabled="!evaluation.commit || saving">{{ saving ? 'Applying level…' : 'Apply level' }}</button>
+      <button v-else type="submit" class="button button-primary step-next" :disabled="!evaluation.commit || saving">{{ editIndex !== undefined ? (saving ? 'Saving level…' : `Save level ${editLevel}`) : saving ? 'Applying level…' : 'Apply level' }}</button>
     </nav>
   </form>
   <aside class="editor-context" aria-label="What this level does">
     <section v-if="evaluation.entry" class="context-card" aria-labelledby="level-preview-heading">
-      <h3 id="level-preview-heading">At level {{ result.totalLevel + 1 }}</h3>
+      <h3 id="level-preview-heading">At level {{ base.totalLevel + 1 }}</h3>
       <p>{{ evaluation.preview.classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / ') }}</p>
       <dl class="level-preview">
-        <div><dt>Maximum HP</dt><dd>{{ result.stats.hp ?? '—' }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ evaluation.preview.stats.hp ?? '—' }}</dd></div>
-        <div><dt>Base attack bonus</dt><dd>{{ signed(result.stats.bab) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.bab) }}</dd></div>
-        <div><dt>Fortitude</dt><dd>{{ signed(result.stats.fort) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.fort) }}</dd></div>
-        <div><dt>Reflex</dt><dd>{{ signed(result.stats.ref) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.ref) }}</dd></div>
-        <div><dt>Will</dt><dd>{{ signed(result.stats.will) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.will) }}</dd></div>
+        <div><dt>Maximum HP</dt><dd>{{ base.stats.hp ?? '—' }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ evaluation.preview.stats.hp ?? '—' }}</dd></div>
+        <div><dt>Base attack bonus</dt><dd>{{ signed(base.stats.bab) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.bab) }}</dd></div>
+        <div><dt>Fortitude</dt><dd>{{ signed(base.stats.fort) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.fort) }}</dd></div>
+        <div><dt>Reflex</dt><dd>{{ signed(base.stats.ref) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.ref) }}</dd></div>
+        <div><dt>Will</dt><dd>{{ signed(base.stats.will) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.will) }}</dd></div>
       </dl>
     </section>
     <p v-else class="context-card section-note">Choose a class to advance to see what the level adds.</p>

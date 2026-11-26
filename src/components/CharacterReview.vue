@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { abilities, abilityNames, type CharacterChoices, type CharacterStep, type evaluateCharacter } from '../engine/character';
-import { choiceGroupsForSection, sectionHref, sectionLabels } from '../engine/character-sections';
+import { choiceGroupsForSection, levelEditHref, sectionHref, sectionLabels } from '../engine/character-sections';
+import { levelRows } from '../engine/level-edit';
 import CharacterFeatures from './CharacterFeatures.vue';
-import CharacterStats from './CharacterStats.vue';
 import HeartIcon from './HeartIcon.vue';
-import { characterHref } from '../engine/character-sections';
-import { emptySession } from '../engine/character';
 import type { Catalog } from '../catalog/types';
-import { activeEffectNames } from '../engine/session';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -18,15 +15,13 @@ const props = defineProps<{
   editHref: (field: string) => string;
   only?: CharacterStep;
 }>();
-defineEmits<{ toggleState: [id: string]; toggleFavorite: [id: string] }>();
+defineEmits<{ toggleFavorite: [id: string] }>();
 const favorites = computed(() => props.choices.favoriteSkills ?? []);
 /** Favorites first, each group in the table's original order. */
 const skillRows = computed(() => {
   const hearted = new Set(favorites.value);
   return [...props.result.skills.filter(({ id }) => hearted.has(id)), ...props.result.skills.filter(({ id }) => !hearted.has(id))];
 });
-const activeEffects = computed(() => activeEffectNames(props.catalog, props.choices.session ?? emptySession()));
-const tableHref = computed(() => characterHref({ mode: 'table' }, props.characterId));
 
 const identity = computed(() => [
   ['Gender', props.choices.gender.trim()],
@@ -40,6 +35,7 @@ const optional = computed(() => [
   ...(['age', 'hair', 'height', 'eyes', 'weight'] as const).map((key) =>
     [key.charAt(0).toUpperCase() + key.slice(1), props.choices[key].trim()]),
 ].filter(([, value]) => value));
+const laterLevels = computed(() => levelRows(props.catalog, props.choices));
 const reviewSections = ['abilities', 'class', 'skills', 'languages', 'feats'] as const;
 const grantedFeats = computed(() => {
   const picked = new Set(props.result.choiceGroups.flatMap(({ slots }) => slots.flatMap((slot) =>
@@ -96,13 +92,6 @@ function choiceEntries(group: Group) {
 <template>
   <article class="review-sheet character-dashboard">
     <div class="review-body">
-      <section v-if="!only" class="review-section" aria-labelledby="statistics-heading">
-        <h2 id="statistics-heading">Statistics</h2>
-        <CharacterStats :stats="result.stats" :iterative-attacks="result.progression.iterativeAttacks"
-          :conditionals="result.conditionals" :defenses="result.defenses" :states="result.states"
-          :spell-failure="result.stats.spellFailure" :equipment="result.equipment" @toggle-state="$emit('toggleState', $event)" />
-        <p v-if="activeEffects.length" class="active-effects">Active: {{ activeEffects.join(', ') }} · <a :href="tableHref">At the table</a></p>
-      </section>
       <CharacterFeatures v-if="!only" :features="result.features" />
       <section v-if="!only" class="review-section" aria-labelledby="information-review-heading">
         <div class="review-section-heading">
@@ -155,6 +144,15 @@ function choiceEntries(group: Group) {
           </table>
         </template>
         <template v-if="section.id === 'class'">
+          <template v-if="!only && laterLevels.length">
+            <h3 class="level-list-heading">Later levels</h3>
+            <ol class="level-list">
+              <li v-for="row in laterLevels" :key="row.level">
+                <span>Level {{ row.level }} · {{ row.name }} {{ row.classLevel }}</span>
+                <a class="edit-link" :href="levelEditHref(characterId, row.level)" :aria-label="`Edit level ${row.level}`">Edit</a>
+              </li>
+            </ol>
+          </template>
           <details v-if="result.race || result.progression.classHistory.length" class="dashboard-details">
             <summary>Level history</summary>
             <div v-if="result.race" class="feature-group">

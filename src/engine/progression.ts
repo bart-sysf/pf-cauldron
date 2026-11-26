@@ -490,7 +490,7 @@ export function characterProgression(catalog: Catalog, choices: CharacterChoices
     const evaluated = applyEntry(catalog, choices, state, choices.advancement.slice(0, index), entry, false);
     state = evaluated.next;
     state.issues.push(...evaluated.issues.map(({ field, message }) => ({
-      field, message: `Level ${index + 2}: ${message}`,
+      field, message: `Level ${index + 2}: ${message}`, level: index + 2,
     })));
   }
   return { ...summarize(catalog, choices, state), state };

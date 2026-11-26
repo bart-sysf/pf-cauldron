@@ -67,6 +67,8 @@ export interface CharacterIssue {
   field: string;
   message: string;
   groupId?: string;
+  /** The advancement level the issue comes from (2 and up). */
+  level?: number;
 }
 
 type Picks = Record<string, string[]>;

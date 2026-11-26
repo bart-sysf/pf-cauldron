@@ -122,3 +122,21 @@ describe('favorite skills', () => {
     expect(knowledge.other).toBeUndefined();
   });
 });
+
+describe('level 1 ranks after advancement', () => {
+  const advanced = () => {
+    const choices = fighter();
+    choices.raceId = 'dwarf';
+    choices.baseScores.int = 10;
+    choices.skillRanks = { climb: 1, ride: 1 };
+    choices.advancement = [{ classId: 'fighter', hitDieResult: 5, favoredBenefit: 'hp', skillRanks: { climb: 1, ride: 1 }, picks: {}, replacements: [] }];
+    return choices;
+  };
+  it('checks the level 1 budget, not the whole character total', () => {
+    const choices = advanced();
+    const result = evaluateCharacter(coreCatalog, choices);
+    expect(result.startingSkills).toEqual({ budget: 2, spent: 2 });
+    expect(toggleSkillRank(coreCatalog, choices, 'swim')).toBeNull();
+    expect(toggleSkillRank(coreCatalog, choices, 'ride')).toEqual({ climb: 1 });
+  });
+});

@@ -1,0 +1,47 @@
+// Checks the built site for offline use: one shared HTML shell for every builder route, all of it precached.
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const builderPage = /^(?:index\.html|(?:dashboard|equipment|inventory|level-up|settings|shop|spells|table)\/index\.html|(?:create|edit)\/[^/]+\/index\.html)$/;
+
+/** @param {Map<string, Buffer>} files dist-relative path to file content */
+export function offlineProblems(files) {
+  const problems = [];
+  const worker = files.get('sw.js');
+  if (!worker) problems.push('missing sw.js');
+  const shell = files.get('index.html');
+  for (const [path, content] of files) {
+    if (path !== 'index.html' && builderPage.test(path) && (!shell || !content.equals(shell))) {
+      problems.push(`builder page ${path} differs from index.html`);
+    }
+  }
+  if (worker) {
+    const text = worker.toString('utf8');
+    if (!text.includes('index.html')) problems.push('sw.js does not precache index.html');
+    if (text.includes('table/index.html')) problems.push('sw.js precaches table/index.html');
+    for (const path of files.keys()) {
+      if (path.startsWith('_astro/') && !text.includes(path)) problems.push(`not precached: ${path}`);
+    }
+  }
+  return problems;
+}
+
+function readTree(root) {
+  const files = new Map();
+  const visit = (directory) => {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) visit(path);
+      else files.set(relative(root, path).split(sep).join('/'), readFileSync(path));
+    }
+  };
+  visit(root);
+  return files;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const problems = offlineProblems(readTree(fileURLToPath(new URL('../dist/', import.meta.url))));
+  for (const problem of problems) console.error(problem);
+  process.exit(problems.length ? 1 : 0);
+}
