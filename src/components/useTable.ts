@@ -3,6 +3,7 @@ import type { Catalog } from '../catalog/types';
 import { abilityNames, customStatNames, emptySession, type CharacterChoices, type evaluateCharacter, type TableSession } from '../engine/character';
 import type { DraftSession } from '../storage/draft-session';
 import { flash } from './useFlash';
+import { forgetUndo } from './useTableUndo';
 
 export interface TableProps {
   catalog: Catalog;
@@ -23,6 +24,7 @@ export function useTable(props: TableProps) {
   /** Saves the session; a message flashes when given. */
   function commit(next: TableSession, message?: string) {
     if (locked.value) return;
+    forgetUndo();
     props.session.choices.session = next;
     void props.session.flush();
     if (message) flash(message);

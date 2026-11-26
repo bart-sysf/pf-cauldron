@@ -9,6 +9,12 @@ const keys = ['session', 'activeStates', 'inventory', 'spells', 'trackTurns'] as
 // One step of undo for the whole table: starting a turn, casting, drawing or an HP change. A newer change replaces it.
 let lastFlash: number | undefined;
 
+/** Drops the pending Undo, because a newer change would make it rewind more than it should. */
+export function forgetUndo() {
+  if (lastFlash !== undefined) dismiss(lastFlash);
+  lastFlash = undefined;
+}
+
 /** Applies a change to the character and flashes `message` with an Undo that puts everything back the way it was. */
 export function useTableUndo(props: TableProps) {
   const locked = computed(() => props.session.status === 'conflict');
@@ -26,7 +32,7 @@ export function useTableUndo(props: TableProps) {
     const before = snapshot();
     const after = { ...before, ...JSON.parse(JSON.stringify(next)) } as Partial<Undoable>;
     put(after);
-    if (lastFlash !== undefined) dismiss(lastFlash);
+    forgetUndo();
     lastFlash = message ? flash(message, undoable ? { label: 'Undo', run: () => put(before) } : undefined) : undefined;
   }
   return { apply };

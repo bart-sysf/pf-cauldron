@@ -73,15 +73,21 @@ function press(id: CombatOptionId) {
   held = undefined;
   if (!tracked.value || mode.value !== 'cycle') return;
   clearTimeout(timer);
-  timer = setTimeout(() => { held = id; change(id, 'kept'); }, 500);
+  timer = setTimeout(() => {
+    if (optionDisabled(state.value, id) && !state.value.options?.[id]) return;
+    held = id;
+    change(id, 'kept');
+  }, 500);
 }
 function release() {
   clearTimeout(timer);
 }
 function tap(tile: { id: CombatOptionId; state: OptionState; disabled?: string }) {
   if (held === tile.id) { held = undefined; return; }
-  if (tile.disabled) return;
-  change(tile.id, nextOptionState(tile.state, mode.value));
+  const next = nextOptionState(tile.state, mode.value);
+  // A disabled option can still be turned off, so it never gets stuck on.
+  if (tile.disabled && next !== undefined) return;
+  change(tile.id, next);
 }
 onBeforeUnmount(() => clearTimeout(timer));
 const stateLabel = (value: OptionState) => value === 'turn' ? 'on this turn' : value === 'kept' ? 'kept on' : 'off';
