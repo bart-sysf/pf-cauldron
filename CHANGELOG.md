@@ -1,3 +1,11 @@
+## [1.13.1](https://github.com/bart-sysf/pf-featforge/compare/v1.13.0...v1.13.1) (2026-11-26)
+
+
+### Bug Fixes
+
+* lay out the potion, scroll and wand form in clear rows after a spell is chosen ([9ccc59e](https://github.com/bart-sysf/pf-featforge/commit/9ccc59e0f28b28d1a615f7367d193d0b8baa865f))
+* resolve the Impeccable audit findings across the app ([1c9b0f9](https://github.com/bart-sysf/pf-featforge/commit/1c9b0f91f52a00d5f3e15a03ea4dc5982f545732))
+
 # [1.13.0](https://github.com/bart-sysf/pf-featforge/compare/v1.12.0...v1.13.0) (2026-11-26)
 
 
