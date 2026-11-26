@@ -80,18 +80,18 @@ function submit(loot = false) {
   <dialog ref="dialog" class="customizer-dialog" aria-labelledby="spell-item-heading">
     <form v-if="item" method="dialog" @submit.prevent="submit()">
       <h2 id="spell-item-heading">{{ formName }} of…</h2>
-      <div class="customizer-fields">
-        <div class="field">
+      <div class="customizer-fields spell-item-fields">
+        <div class="field spell-item-wide">
           <label for="spell-item-spell">Spell</label>
           <SearchableSelect id="spell-item-spell" v-model="spellId" search-label="Search spells" placeholder="Choose a spell" :options="options" />
         </div>
-        <fieldset v-if="kinds.length > 1" class="field kind-choice">
+        <fieldset v-if="kinds.length > 1" class="field kind-choice spell-item-wide">
           <legend>Kind</legend>
           <label v-for="option in kinds" :key="option" class="check-row">
             <input v-model="kind" type="radio" name="spell-item-kind" :value="option" /> {{ kindLabel[option] }}
           </label>
         </fieldset>
-        <p v-else-if="kinds.length === 1" class="section-note">{{ kindLabel[kinds[0]!] }} scroll</p>
+        <p v-else-if="kinds.length === 1" class="section-note spell-item-wide">{{ kindLabel[kinds[0]!] }} scroll</p>
         <div class="field">
           <label for="spell-item-cl">Caster level</label>
           <div class="step-field">

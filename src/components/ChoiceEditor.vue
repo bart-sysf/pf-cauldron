@@ -266,7 +266,7 @@ defineExpose({ focusField });
       <p v-if="group.reason" id="choice-group-reason" class="section-note">{{ group.reason }}</p>
       <p v-if="knownLanguages" class="known-languages"><strong>Known languages:</strong> {{ knownLanguages }}</p>
       <div v-else-if="group.granted.length" class="choice-granted">
-        <h4>Granted automatically</h4>
+        <h3 class="minor-heading">Granted automatically</h3>
         <div v-for="grant in group.granted" :key="grant.id" class="granted-row">
           <strong>{{ grant.name }}</strong>
           <p class="section-note">Granted by {{ grant.owner }} · Source: {{ grant.source }}</p>
@@ -288,14 +288,14 @@ defineExpose({ focusField });
               value: target.id, label: `${target.name} · ${target.used} / ${target.allowed}`,
             }))" />
         </div>
-        <h4 v-if="slot.name !== group.name">{{ slot.name }}</h4>
+        <h3 class="minor-heading" v-if="slot.name !== group.name">{{ slot.name }}</h3>
         <p class="section-note"><span v-if="slot.owner">Granted by {{ slot.owner }} · </span>Source: {{ slot.source }} · {{ slot.used }} / {{ slot.allowed }} used</p>
         <p v-if="slot.rule" class="section-note">{{ slot.rule }}</p>
         <p v-if="slot.reason && slot.reason !== group.reason" id="choice-slot-reason" class="section-note">{{ slot.reason }}</p>
       </template>
       <div v-if="stacked" class="choice-targets">
         <section v-for="target in group.slots" :key="target.id" class="choice-target-item">
-          <h4 v-if="!singleSlot" class="choice-target-heading">
+          <h3 v-if="!singleSlot" class="choice-target-heading minor-heading">
             <button :id="`choice-target-${target.field}`" type="button" class="choice-target-header"
               :class="{ 'is-open': openTargetId === target.id }" :aria-expanded="openTargetId === target.id"
               :aria-controls="`choice-target-panel-${target.id}`" @click="toggleTarget(target.id)">
@@ -305,7 +305,7 @@ defineExpose({ focusField });
               </span>
               <span class="choice-target-sub section-note">{{ [target.owner, targetPicks(target).join(', ')].filter(Boolean).join(' · ') }}</span>
             </button>
-          </h4>
+          </h3>
           <div v-if="singleSlot || openTargetId === target.id" :id="`choice-target-panel-${target.id}`" class="choice-target-body">
             <p v-if="target.rule" class="section-note">{{ target.rule }}</p>
             <p v-if="target.reason && target.reason !== group.reason" class="section-note">{{ target.reason }}</p>
@@ -350,7 +350,7 @@ defineExpose({ focusField });
         <div class="choice-available">
           <div class="choice-filters">
             <div v-if="listLayout" class="choice-list-heading">
-              <h4>{{ isFeats ? 'Available feats' : 'Available choices' }}</h4>
+              <h3 class="minor-heading">{{ isFeats ? 'Available feats' : 'Available choices' }}</h3>
               <button type="button" class="button button-quiet choice-jump" @click="selectedHeading?.focus()">{{ isFeats ? 'Selected feats' : 'Selected choices' }}</button>
             </div>
             <div class="choice-toolbar">
@@ -390,7 +390,7 @@ defineExpose({ focusField });
         </div>
         <div class="choice-side">
           <section v-if="selected.length || listLayout" class="choice-selected" aria-labelledby="selected-choices-heading">
-            <h4 id="selected-choices-heading" ref="selectedHeading" tabindex="-1">{{ isFeats ? 'Selected feats' : listLayout ? 'Selected choices' : 'Selected choices and conflicts' }}</h4>
+            <h3 id="selected-choices-heading" class="minor-heading" ref="selectedHeading" tabindex="-1">{{ isFeats ? 'Selected feats' : listLayout ? 'Selected choices' : 'Selected choices and conflicts' }}</h3>
             <p v-if="!selected.length" class="section-note">{{ isFeats ? 'No feats selected.' : 'No choices selected.' }}</p>
             <div v-for="pick in selected" :key="`${pick.slotId}:${pick.index}`" class="selected-choice" :data-effective="pick.effective">
               <div>

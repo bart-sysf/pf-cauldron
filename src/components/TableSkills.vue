@@ -68,6 +68,8 @@ function toggleHeart(id: string) {
 function toggleOpen(id: string) {
   open.value = open.value.includes(id) ? open.value.filter((entry) => entry !== id) : [...open.value, id];
 }
+/** Family headings sit under Favorites / All skills when favorites exist, else straight under Skills. */
+const familyHeading = computed(() => groups.value.favorite.length ? 'h4' : 'h3');
 </script>
 
 <template>
@@ -89,7 +91,7 @@ function toggleOpen(id: string) {
       <template v-if="groups.favorite.length">
         <h3 class="skill-heading">Favorites</h3>
         <template v-for="section in groups.favorite" :key="section.id">
-          <h4 v-if="section.heading" class="skill-family">{{ section.heading }}</h4>
+          <component :is="familyHeading" v-if="section.heading" class="skill-family">{{ section.heading }}</component>
           <ul class="skill-list">
             <TableSkillRow v-for="row in section.rows" :key="row.skill.id" :skill="row.skill" :label="row.label" :baseline="baseline.get(row.skill.id)" :favorite="favorites.includes(row.skill.id)"
             :open="open.includes(row.skill.id)" :conditionals="result.conditionals" @heart="toggleHeart(row.skill.id)" @toggle="toggleOpen(row.skill.id)" />
@@ -98,7 +100,7 @@ function toggleOpen(id: string) {
       </template>
       <h3 v-if="groups.favorite.length" class="skill-heading">All skills</h3>
       <template v-for="section in groups.others" :key="section.id">
-        <h4 v-if="section.heading" class="skill-family">{{ section.heading }}</h4>
+        <component :is="familyHeading" v-if="section.heading" class="skill-family">{{ section.heading }}</component>
         <ul class="skill-list">
           <TableSkillRow v-for="row in section.rows" :key="row.skill.id" :skill="row.skill" :label="row.label" :baseline="baseline.get(row.skill.id)" :favorite="favorites.includes(row.skill.id)"
             :open="open.includes(row.skill.id)" :conditionals="result.conditionals" @heart="toggleHeart(row.skill.id)" @toggle="toggleOpen(row.skill.id)" />
