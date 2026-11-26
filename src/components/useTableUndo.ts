@@ -3,8 +3,8 @@ import type { CharacterChoices } from '../engine/character';
 import { dismiss, flash } from './useFlash';
 import type { TableProps } from './useTable';
 
-type Undoable = Pick<CharacterChoices, 'session' | 'activeStates' | 'inventory' | 'spells' | 'trackTurns'>;
-const keys = ['session', 'activeStates', 'inventory', 'spells', 'trackTurns'] as const;
+type Undoable = Pick<CharacterChoices, 'session' | 'activeStates' | 'inventory' | 'spells' | 'trackTurns' | 'crafting'>;
+const keys = ['session', 'activeStates', 'inventory', 'spells', 'trackTurns', 'crafting'] as const;
 
 // One step of undo for the whole table: starting a turn, casting, drawing or an HP change. A newer change replaces it.
 let lastFlash: number | undefined;

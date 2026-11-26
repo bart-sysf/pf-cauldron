@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const builderPage = /^(?:index\.html|(?:dashboard|equipment|inventory|level-up|settings|shop|spells|table)\/index\.html|(?:create|edit)\/[^/]+\/index\.html)$/;
+const builderPage = /^(?:index\.html|(?:dashboard|craft|equipment|inventory|level-up|settings|shop|spells|table)\/index\.html|(?:create|edit)\/[^/]+\/index\.html)$/;
 
 /** @param {Map<string, Buffer>} files dist-relative path to file content */
 export function offlineProblems(files) {
