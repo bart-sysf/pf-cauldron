@@ -81,6 +81,13 @@ describe('buying and selling spell items', () => {
     const wands = buy(buy(wallet, 'wand', 1, 'magic-missile', 1), 'wand', 2, 'magic-missile', 1);
     expect(wands.entries).toHaveLength(2);
   });
+  it('marks a cursed spell item in its name and keeps it out of normal stacks', () => {
+    expect(customName(coreCatalog, { itemId: 'potion', size: 'medium', spellId: 'cure-light-wounds', casterLevel: 1, cursed: true })).toBe('Potion of Cure Light Wounds (CL 1, cursed)');
+    expect(customName(coreCatalog, { itemId: 'scroll', size: 'medium', spellId: 'charm-person', casterLevel: 1, spellKind: 'arcane', cursed: true })).toBe('Scroll of Charm Person (arcane, CL 1, cursed)');
+    const potion = (extra: object) => ok(acquire(wallet, coreCatalog, { itemId: 'potion', quantity: 1, size: 'medium', spell: { spellId: 'cure-light-wounds', casterLevel: 1 }, ...extra }, ids(1))).inventory;
+    const both = ok(acquire(potion({ crafted: true }), coreCatalog, { itemId: 'potion', quantity: 1, size: 'medium', crafted: true, cursed: true, spell: { spellId: 'cure-light-wounds', casterLevel: 1 } }, ids(2))).inventory;
+    expect(both.entries.map((entry) => entry.cursed)).toEqual([undefined, true]);
+  });
   it('refuses an ineligible spell and a caster level below the minimum', () => {
     expect(acquire(wallet, coreCatalog, { itemId: 'potion', quantity: 1, size: 'medium', spell: { spellId: 'shield', casterLevel: 1 } }, ids(1)).ok).toBe(false);
     expect(acquire(wallet, coreCatalog, { itemId: 'potion', quantity: 1, size: 'medium', spell: { spellId: 'invisibility', casterLevel: 1 } }, ids(1)).ok).toBe(false);

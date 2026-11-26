@@ -48,7 +48,7 @@ export function spellItemPrice(form: SpellItemForm, level: number, casterLevel: 
   return form === 'wand' && charges !== undefined && charges < wandCharges ? Math.floor(price * charges / wandCharges) : price;
 }
 
-export interface SpellItemFields { spellId?: string; casterLevel?: number; spellKind?: SpellKind }
+export interface SpellItemFields { spellId?: string; casterLevel?: number; spellKind?: SpellKind; cursed?: true }
 
 /** Price of one unit of a potion, scroll or wand entry at full charges. */
 export function spellItemEntryPrice(catalog: Catalog, form: SpellItemForm, entry: SpellItemFields): number {
@@ -62,6 +62,6 @@ export function spellItemName(catalog: Catalog, form: SpellItemForm, entry: Spel
   const spell = catalog.spells.find(({ id }) => id === entry.spellId);
   const label = form[0]!.toUpperCase() + form.slice(1);
   if (!spell) return label;
-  const detail = [...(form === 'scroll' && entry.spellKind ? [entry.spellKind] : []), ...(entry.casterLevel ? [`CL ${entry.casterLevel}`] : [])].join(', ');
+  const detail = [...(form === 'scroll' && entry.spellKind ? [entry.spellKind] : []), ...(entry.casterLevel ? [`CL ${entry.casterLevel}`] : []), ...(entry.cursed ? ['cursed'] : [])].join(', ');
   return `${label} of ${spell.name}${detail ? ` (${detail})` : ''}${form === 'wand' && entry.usesLeft === 0 ? ' (empty)' : ''}`;
 }

@@ -22,6 +22,7 @@ export interface CustomEntry extends Customization {
   spellId?: string;
   casterLevel?: number;
   spellKind?: 'arcane' | 'divine';
+  cursed?: true;
   usesLeft?: number;
   size: 'small' | 'medium';
   strengthRating?: number;

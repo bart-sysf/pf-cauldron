@@ -3,7 +3,7 @@ import { coreCatalog } from '../src/catalog/core';
 import {
   acquire, adjustGold, discard, equip, putIn, sameStack, sell, setAllowDebt, setLocation, setSellPercent, startInventory, takeOut,
   undoLast, unequip, unitPrice, unitWeight, wear, equipAt, slotOccupants, suggestedLocation, swapTarget, scribe, scribeCost, spellbookIds, spellbookPages, pageProblem,
-  startingGold, rollStartingGold, wealthByLevel, use, setUses,
+  startingGold, rollStartingGold, wealthByLevel, use, setUses, payCrafting,
 } from '../src/engine/inventory';
 import type { CharacterChoices, Inventory } from '../src/engine/character';
 
@@ -531,5 +531,45 @@ describe('free basic ammunition (house rule)', () => {
   });
   it('does not make other items free', () => {
     expect(buy(start(), 'longsword', 1, { freeAmmo: true }).coins).toBeLessThan(10000000);
+  });
+});
+
+describe('crafting in the inventory', () => {
+  const start = () => ok(startInventory(10000, 'Starting gold: 100 gp', ids())).inventory;
+  it('pays materials and logs them as craft', () => {
+    const paid = ok(payCrafting(start(), 2500, 'Materials for Potion of Bless (CL 1)', ids())).inventory;
+    expect(paid.coins).toBe(7500);
+    expect(paid.log.at(-1)).toMatchObject({ kind: 'craft', cp: -2500, label: 'Materials for Potion of Bless (CL 1)' });
+  });
+  it('refuses short coins unless debt is allowed', () => {
+    expect(payCrafting(start(), 10001, 'x', ids())).toEqual({ ok: false, message: 'Costs 100 gp 1 cp; you have 100 gp.' });
+    expect(ok(payCrafting({ ...start(), allowDebt: true }, 10001, 'x', ids())).inventory.coins).toBe(-1);
+  });
+  it('adds crafted items for free and logs them as crafted', () => {
+    const made = buy(start(), 'acid', 5, { crafted: true });
+    expect(made.coins).toBe(10000);
+    expect(made.entries[0]).toMatchObject({ itemId: 'acid', quantity: 5 });
+    expect(made.log.at(-1)).toMatchObject({ kind: 'crafted', cp: 0, label: 'Crafted 5 Acid (flask)' });
+    const wand = buy(start(), 'wand', 1, { crafted: true, spell: { spellId: 'magic-missile', casterLevel: 1 } });
+    expect(wand.entries[0]).toMatchObject({ usesLeft: 50, usesTotal: 50 });
+    expect(wand.coins).toBe(10000);
+  });
+  it('keeps cursed items apart from sound ones', () => {
+    const spell = { spellId: 'cure-light-wounds', casterLevel: 1 };
+    const both = buy(buy(start(), 'potion', 1, { crafted: true, spell }), 'potion', 1, { crafted: true, cursed: true, spell });
+    expect(both.entries).toHaveLength(2);
+    expect(both.entries.filter((entry) => entry.cursed)).toHaveLength(1);
+    expect(sameStack(both.entries[0], both.entries[1])).toBe(false);
+  });
+  it('sends the player to the Craft page to undo crafting', () => {
+    const paid = ok(payCrafting(start(), 100, 'Materials', ids())).inventory;
+    expect(undoLast(paid, coreCatalog)).toEqual({ ok: false, message: 'Undo crafting on the Craft page.' });
+    const made = buy(start(), 'acid', 1, { crafted: true });
+    expect(undoLast(made, coreCatalog)).toEqual({ ok: false, message: 'Undo crafting on the Craft page.' });
+  });
+  it('sells and discards a cursed item as usual', () => {
+    const made = buy(start(), 'potion', 1, { crafted: true, cursed: true, spell: { spellId: 'cure-light-wounds', casterLevel: 1 } });
+    expect(ok(sell(made, coreCatalog, made.entries[0].key, 1, ids())).inventory.entries).toHaveLength(0);
+    expect(ok(discard(made, coreCatalog, made.entries[0].key, 1, ids())).inventory.entries).toHaveLength(0);
   });
 });

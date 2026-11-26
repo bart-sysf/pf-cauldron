@@ -62,6 +62,13 @@ export function adjustGold(inventory: Inventory, cp: number, ids: Ids): Outcome 
   };
 }
 
+/** Pays crafting materials. Refuses when coins are short, like gold spending. */
+export function payCrafting(inventory: Inventory, cp: number, label: string, ids: Ids): Outcome {
+  if (!Number.isInteger(cp) || cp < 0 || !safe(cp)) return refuse('That amount is too large.');
+  if (cp > inventory.coins && !inventory.allowDebt) return refuse(`Costs ${formatCoins(cp)}; you have ${formatCoins(inventory.coins)}.`);
+  return { ok: true, inventory: log({ ...inventory, coins: inventory.coins - cp }, { id: ids.id, at: ids.at, kind: 'craft', label, cp: 0 - cp }) };
+}
+
 /** Keys of entries that hold other entries. They never merge, since the contents point at their key. */
 const holdersOf = (entries: readonly InventoryEntry[]) => new Set(entries.flatMap(({ container }) => container ? [container] : []));
 
@@ -70,6 +77,7 @@ export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders:
   // Entries with uses count down on their own, so they never merge.
   && entry.usesTotal === undefined && other.usesTotal === undefined
   && entry.spellId === other.spellId && entry.casterLevel === other.casterLevel && entry.spellKind === other.spellKind
+  && entry.cursed === other.cursed
   && entry.strengthRating === other.strengthRating && entry.location === other.location && !entry.grip && !other.grip
   && entry.worn === other.worn
   && entry.container === other.container && !holders.has(entry.key) && !holders.has(other.key)
@@ -96,6 +104,10 @@ export interface Purchase {
   freeAmmo?: boolean;
   /** Potions, scrolls and wands: the spell, and for a wand its charges (1 to 50, default 50). */
   spell?: { spellId: string; casterLevel: number; kind?: SpellKind; charges?: number };
+  /** Made by the crafter: costs nothing and is logged as crafted. */
+  crafted?: true;
+  /** A spell item from a failed crafting check. */
+  cursed?: true;
 }
 
 export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purchase, ids: Ids): Outcome {
@@ -106,7 +118,7 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   const rated = item.id === 'composite-longbow' || item.id === 'composite-shortbow';
   const strengthRating = rated ? purchase.strengthRating ?? 0 : undefined;
   const custom = normalizeCustom(catalog, purchase.custom ?? {});
-  let spellFields: Pick<InventoryEntry, 'spellId' | 'casterLevel' | 'spellKind'> = {};
+  let spellFields: Pick<InventoryEntry, 'spellId' | 'casterLevel' | 'spellKind' | 'cursed'> = {};
   let charges: number | undefined;
   if (item.type === 'spell-item') {
     const spell = purchase.spell && catalog.spells.find(({ id }) => id === purchase.spell!.spellId);
@@ -123,7 +135,7 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
     charges = item.form === 'wand' ? purchase.spell.charges ?? wandCharges : undefined;
     if (charges !== undefined && (!Number.isInteger(charges) || charges < 1 || charges > wandCharges)) return refuse('Choose from 1 to 50 charges.');
     if (item.form === 'wand' && purchase.quantity !== 1) return refuse('Wands are bought one at a time.');
-    spellFields = { spellId: spell.id, casterLevel, ...(kind ? { spellKind: kind } : {}) };
+    spellFields = { spellId: spell.id, casterLevel, ...(kind ? { spellKind: kind } : {}), ...(purchase.cursed ? { cursed: true as const } : {}) };
   }
   const wanted = { itemId: item.id, size: purchase.size, strengthRating, ...spellFields,
     ...(item.type === 'wondrous' ? { choices: purchase.custom?.choices } : custom) };
@@ -133,7 +145,7 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
     ? spellItemPrice('wand', spellItemBasis(catalog, catalog.spells.find(({ id }) => id === spellFields.spellId)!, 'wand')!.level,
       spellFields.casterLevel!, charges)
     : customPrice(catalog, wanted);
-  const cost = purchase.free || (purchase.freeAmmo && isBasicAmmo(wanted, item)) ? 0 : unit * purchase.quantity;
+  const cost = purchase.free || purchase.crafted || (purchase.freeAmmo && isBasicAmmo(wanted, item)) ? 0 : unit * purchase.quantity;
   const held = inventory.entries.filter((entry) => entry.itemId === item.id).reduce((sum, entry) => sum + entry.quantity, 0);
   if (!safe(purchase.quantity + held) || !safe(cost)) return refuse('That quantity is too large.');
   if (cost > inventory.coins && !inventory.allowDebt) return refuse(`Costs ${formatCoins(cost)}; you have ${formatCoins(inventory.coins)}.`);
@@ -148,12 +160,12 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   const entries = merge(inventory.entries, added);
   const target = entries.find((entry) => entry.key === added.key)
     ?? entries.find((entry) => sameStack(entry, added, holdersOf(inventory.entries)))!;
-  const verb = purchase.free ? 'Looted' : 'Bought';
+  const verb = purchase.crafted ? 'Crafted' : purchase.free ? 'Looted' : 'Bought';
   const label = `${verb} ${purchase.quantity > 1 ? `${purchase.quantity} ` : ''}${customName(catalog, added)}`;
   return {
     ok: true,
     inventory: log(withLog(entries, { ...inventory, coins: inventory.coins - cost }), {
-      id: ids.id, at: ids.at, kind: purchase.free ? 'loot' : 'buy', label, cp: 0 - cost,
+      id: ids.id, at: ids.at, kind: purchase.crafted ? 'crafted' : purchase.free ? 'loot' : 'buy', label, cp: 0 - cost,
       key: target.key, itemId: item.id, quantity: purchase.quantity,
     }),
   };
@@ -528,6 +540,7 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
   if (index < 0) return refuse('There is nothing to undo.');
   const transaction = inventory.log[index];
   if (transaction.kind === 'start') return refuse("Starting gold can't be undone. Use the gold field to correct it.");
+  if (transaction.kind === 'craft' || transaction.kind === 'crafted') return refuse('Undo crafting on the Craft page.');
   const coins = inventory.coins - transaction.cp;
   if (coins < 0 && !inventory.allowDebt) return refuse(`Undoing this would leave you with ${formatCoins(coins)}.`);
   let entries = inventory.entries;
