@@ -1,3 +1,27 @@
+# [1.12.0](https://github.com/bart-sysf/pf-featforge/compare/v1.11.0...v1.12.0) (2026-11-26)
+
+
+### Bug Fixes
+
+* let a disabled option be turned off and drop a stale Undo after later changes ([ba5a6c6](https://github.com/bart-sysf/pf-featforge/commit/ba5a6c63d88564c04ef3dbbc795e4d6345fc7d61))
+* move debt and sell rate to Settings and tidy skills and dashboard layout ([646a7c2](https://github.com/bart-sysf/pf-featforge/commit/646a7c2f1e7b6c55f3e747a86fcdee173a47d1e3))
+* open the HP sheet from Adjust without treating the click as a reminder ([23d1a49](https://github.com/bart-sysf/pf-featforge/commit/23d1a4967fe27f7666a46446988a6fa27811775c))
+* sentence-case spell names and keep combat props off the rage block ([3b54eba](https://github.com/bart-sysf/pf-featforge/commit/3b54eba60175264ec3ccb4f4b7f318ab9246e1d1))
+
+
+### Features
+
+* add combat conditions, buffs, rage state and power data to the catalog ([598ef74](https://github.com/bart-sysf/pf-featforge/commit/598ef749bf8c227b3da83764bb7d42e7c712c97d))
+* add encounter row, rounds, reminders, search and ongoing damage to the status strip ([0112f0d](https://github.com/bart-sysf/pf-featforge/commit/0112f0d59cb8b8198d7ac5fa7222219388d42fec))
+* add encounters, rounds, bleed, ongoing damage and round-spending states to the session engine ([efa748a](https://github.com/bart-sysf/pf-featforge/commit/efa748a7ef5193b5e101733c0ebb417fa20fb179))
+* add the combat option, two-weapon and movement engine ([8afb09b](https://github.com/bart-sysf/pf-featforge/commit/8afb09b24a0e7f6ff4c073a09b19c87d6f1e1485))
+* add the combat sheet: carried weapons, option damage, two-weapon card, denied Dex ([76b1d42](https://github.com/bart-sysf/pf-featforge/commit/76b1d425f6c60723ff45b9553f305a242edfaa8a))
+* add the Combat view with attacks, options, special attacks, spells, defense and movement ([37bf565](https://github.com/bart-sysf/pf-featforge/commit/37bf565e810449a04a8e9612985d14161d37ad81))
+* add the features page items, docs and design fixes for the Combat view ([6a47aaa](https://github.com/bart-sysf/pf-featforge/commit/6a47aaaa554d795fed7eed540e0511969bcdde88))
+* add the Settings page, house rules and free basic ammunition ([7e38871](https://github.com/bart-sysf/pf-featforge/commit/7e38871df05b0fa9e5a20c1be2e5523a8cc08260))
+* add the spell casting engine ([03b358b](https://github.com/bart-sysf/pf-featforge/commit/03b358b82ea07e053d414384e98a1f03f7f86969))
+* store combat session state, house rules and option taps ([0e193b2](https://github.com/bart-sysf/pf-featforge/commit/0e193b248cbff6466805405685644f0f2fb0c8a0))
+
 # [1.11.0](https://github.com/bart-sysf/pf-featforge/compare/v1.10.0...v1.11.0) (2026-11-25)
 
 
