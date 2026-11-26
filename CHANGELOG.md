@@ -1,3 +1,23 @@
+# [1.14.0](https://github.com/bart-sysf/pf-featforge/compare/v1.13.2...v1.14.0) (2026-11-26)
+
+
+### Bug Fixes
+
+* give the dangling-reference catalog test a realistic timeout ([b83c394](https://github.com/bart-sysf/pf-featforge/commit/b83c394f018c502a6013041cec15ac5fc919a0af))
+* keep a typed component cost when spell texts load ([2d73316](https://github.com/bart-sysf/pf-featforge/commit/2d73316cdcaead3552632ab45012e77fc3e99942))
+* save crafting with the character ([fbb4b22](https://github.com/bart-sysf/pf-featforge/commit/fbb4b220962be71804e7f1a911dea11c71e2602c))
+
+
+### Features
+
+* add Craft (alchemy) DCs to alchemical gear ([2fbb683](https://github.com/bart-sysf/pf-featforge/commit/2fbb683d41bccd306703b521c0925d03f2052389))
+* add crafting model types and storage validation ([8a13139](https://github.com/bart-sysf/pf-featforge/commit/8a131390f11b08cf64ad8899bcb82d4b6b9b0ba0))
+* add the Core Craft and Profession skill specialties ([cdeb870](https://github.com/bart-sysf/pf-featforge/commit/cdeb870d016213ce07ec3ad1547fd5de8fecc864))
+* add the Craft page ([f3c8c58](https://github.com/bart-sysf/pf-featforge/commit/f3c8c581629c41457b46e43790e712540027cc1b))
+* add the Craft route, tab and offline rules ([7a07364](https://github.com/bart-sysf/pf-featforge/commit/7a0736429069c828434fd1ca0c91c0ee1b257827))
+* add the crafting engine for potions, scrolls, wands and alchemy ([d8c92c1](https://github.com/bart-sysf/pf-featforge/commit/d8c92c197754ca2b74bdc67470b52b5b0749dc4e))
+* let the inventory pay for and add crafted items ([278f255](https://github.com/bart-sysf/pf-featforge/commit/278f255f81c3fce6a6baa071d43e0feacd8bc7ea))
+
 ## [1.13.2](https://github.com/bart-sysf/pf-featforge/compare/v1.13.1...v1.13.2) (2026-11-26)
 
 ## [1.13.1](https://github.com/bart-sysf/pf-featforge/compare/v1.13.0...v1.13.1) (2026-11-26)
