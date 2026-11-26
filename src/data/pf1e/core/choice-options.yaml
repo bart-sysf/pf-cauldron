@@ -58,30 +58,54 @@ entries:
     grantId: gnome-obsessive
     prerequisites: []
     effects: [{ kind: skill-modifier, skill: craft-armor, value: 2 }]
+  - id: gnome-obsessive-craft-baskets
+    name: Craft (Baskets)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-baskets, value: 2 }]
+  - id: gnome-obsessive-craft-books
+    name: Craft (Books)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-books, value: 2 }]
   - id: gnome-obsessive-craft-bows
     name: Craft (Bows)
     groupId: gnome-obsessive
     grantId: gnome-obsessive
     prerequisites: []
     effects: [{ kind: skill-modifier, skill: craft-bows, value: 2 }]
-  - id: gnome-obsessive-craft-traps
-    name: Craft (Traps)
+  - id: gnome-obsessive-craft-calligraphy
+    name: Craft (Calligraphy)
     groupId: gnome-obsessive
     grantId: gnome-obsessive
     prerequisites: []
-    effects: [{ kind: skill-modifier, skill: craft-traps, value: 2 }]
-  - id: gnome-obsessive-craft-weapons
-    name: Craft (Weapons)
+    effects: [{ kind: skill-modifier, skill: craft-calligraphy, value: 2 }]
+  - id: gnome-obsessive-craft-carpentry
+    name: Craft (Carpentry)
     groupId: gnome-obsessive
     grantId: gnome-obsessive
     prerequisites: []
-    effects: [{ kind: skill-modifier, skill: craft-weapons, value: 2 }]
+    effects: [{ kind: skill-modifier, skill: craft-carpentry, value: 2 }]
+  - id: gnome-obsessive-craft-cloth
+    name: Craft (Cloth)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-cloth, value: 2 }]
   - id: gnome-obsessive-craft-clothing
     name: Craft (Clothing)
     groupId: gnome-obsessive
     grantId: gnome-obsessive
     prerequisites: []
     effects: [{ kind: skill-modifier, skill: craft-clothing, value: 2 }]
+  - id: gnome-obsessive-craft-glass
+    name: Craft (Glass)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-glass, value: 2 }]
   - id: gnome-obsessive-craft-jewelry
     name: Craft (Jewelry)
     groupId: gnome-obsessive
@@ -94,24 +118,138 @@ entries:
     grantId: gnome-obsessive
     prerequisites: []
     effects: [{ kind: skill-modifier, skill: craft-leather, value: 2 }]
-  - id: gnome-obsessive-craft-stone
-    name: Craft (Stone)
+  - id: gnome-obsessive-craft-locks
+    name: Craft (Locks)
     groupId: gnome-obsessive
     grantId: gnome-obsessive
     prerequisites: []
-    effects: [{ kind: skill-modifier, skill: craft-stone, value: 2 }]
-  - id: gnome-obsessive-craft-wood
-    name: Craft (Wood)
+    effects: [{ kind: skill-modifier, skill: craft-locks, value: 2 }]
+  - id: gnome-obsessive-craft-paintings
+    name: Craft (Paintings)
     groupId: gnome-obsessive
     grantId: gnome-obsessive
     prerequisites: []
-    effects: [{ kind: skill-modifier, skill: craft-wood, value: 2 }]
+    effects: [{ kind: skill-modifier, skill: craft-paintings, value: 2 }]
+  - id: gnome-obsessive-craft-pottery
+    name: Craft (Pottery)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-pottery, value: 2 }]
+  - id: gnome-obsessive-craft-sculptures
+    name: Craft (Sculptures)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-sculptures, value: 2 }]
+  - id: gnome-obsessive-craft-ships
+    name: Craft (Ships)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-ships, value: 2 }]
+  - id: gnome-obsessive-craft-shoes
+    name: Craft (Shoes)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-shoes, value: 2 }]
+  - id: gnome-obsessive-craft-stonemasonry
+    name: Craft (Stonemasonry)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-stonemasonry, value: 2 }]
+  - id: gnome-obsessive-craft-traps
+    name: Craft (Traps)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-traps, value: 2 }]
+  - id: gnome-obsessive-craft-weapons
+    name: Craft (Weapons)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: craft-weapons, value: 2 }]
+  - id: gnome-obsessive-profession-architect
+    name: Profession (Architect)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-architect, value: 2 }]
+  - id: gnome-obsessive-profession-baker
+    name: Profession (Baker)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-baker, value: 2 }]
+  - id: gnome-obsessive-profession-barrister
+    name: Profession (Barrister)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-barrister, value: 2 }]
+  - id: gnome-obsessive-profession-brewer
+    name: Profession (Brewer)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-brewer, value: 2 }]
+  - id: gnome-obsessive-profession-butcher
+    name: Profession (Butcher)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-butcher, value: 2 }]
+  - id: gnome-obsessive-profession-clerk
+    name: Profession (Clerk)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-clerk, value: 2 }]
+  - id: gnome-obsessive-profession-cook
+    name: Profession (Cook)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-cook, value: 2 }]
+  - id: gnome-obsessive-profession-courtesan
+    name: Profession (Courtesan)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-courtesan, value: 2 }]
+  - id: gnome-obsessive-profession-driver
+    name: Profession (Driver)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-driver, value: 2 }]
+  - id: gnome-obsessive-profession-engineer
+    name: Profession (Engineer)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-engineer, value: 2 }]
   - id: gnome-obsessive-profession-farmer
     name: Profession (Farmer)
     groupId: gnome-obsessive
     grantId: gnome-obsessive
     prerequisites: []
     effects: [{ kind: skill-modifier, skill: profession-farmer, value: 2 }]
+  - id: gnome-obsessive-profession-fisherman
+    name: Profession (Fisherman)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-fisherman, value: 2 }]
+  - id: gnome-obsessive-profession-gambler
+    name: Profession (Gambler)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-gambler, value: 2 }]
   - id: gnome-obsessive-profession-gardener
     name: Profession (Gardener)
     groupId: gnome-obsessive
@@ -130,24 +268,102 @@ entries:
     grantId: gnome-obsessive
     prerequisites: []
     effects: [{ kind: skill-modifier, skill: profession-hunter, value: 2 }]
+  - id: gnome-obsessive-profession-innkeeper
+    name: Profession (Innkeeper)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-innkeeper, value: 2 }]
+  - id: gnome-obsessive-profession-librarian
+    name: Profession (Librarian)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-librarian, value: 2 }]
   - id: gnome-obsessive-profession-merchant
     name: Profession (Merchant)
     groupId: gnome-obsessive
     grantId: gnome-obsessive
     prerequisites: []
     effects: [{ kind: skill-modifier, skill: profession-merchant, value: 2 }]
+  - id: gnome-obsessive-profession-midwife
+    name: Profession (Midwife)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-midwife, value: 2 }]
+  - id: gnome-obsessive-profession-miller
+    name: Profession (Miller)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-miller, value: 2 }]
+  - id: gnome-obsessive-profession-miner
+    name: Profession (Miner)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-miner, value: 2 }]
+  - id: gnome-obsessive-profession-porter
+    name: Profession (Porter)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-porter, value: 2 }]
+  - id: gnome-obsessive-profession-sailor
+    name: Profession (Sailor)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-sailor, value: 2 }]
+  - id: gnome-obsessive-profession-scribe
+    name: Profession (Scribe)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-scribe, value: 2 }]
+  - id: gnome-obsessive-profession-shepherd
+    name: Profession (Shepherd)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-shepherd, value: 2 }]
   - id: gnome-obsessive-profession-soldier
     name: Profession (Soldier)
     groupId: gnome-obsessive
     grantId: gnome-obsessive
     prerequisites: []
     effects: [{ kind: skill-modifier, skill: profession-soldier, value: 2 }]
+  - id: gnome-obsessive-profession-stable-master
+    name: Profession (Stable Master)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-stable-master, value: 2 }]
+  - id: gnome-obsessive-profession-tanner
+    name: Profession (Tanner)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-tanner, value: 2 }]
+  - id: gnome-obsessive-profession-trapper
+    name: Profession (Trapper)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-trapper, value: 2 }]
   - id: gnome-obsessive-profession-warden
     name: Profession (Warden)
     groupId: gnome-obsessive
     grantId: gnome-obsessive
     prerequisites: []
     effects: [{ kind: skill-modifier, skill: profession-warden, value: 2 }]
+  - id: gnome-obsessive-profession-woodcutter
+    name: Profession (Woodcutter)
+    groupId: gnome-obsessive
+    grantId: gnome-obsessive
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: profession-woodcutter, value: 2 }]
   - id: half-elf-skill-focus-acrobatics
     name: Skill Focus (Acrobatics)
     groupId: half-elf-adaptability
@@ -184,18 +400,54 @@ entries:
     grantId: half-elf-adaptability
     prerequisites: []
     effects: [{ kind: skill-focus, skill: craft-armor }]
+  - id: half-elf-skill-focus-craft-baskets
+    name: Skill Focus (Craft (baskets))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-baskets }]
+  - id: half-elf-skill-focus-craft-books
+    name: Skill Focus (Craft (books))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-books }]
   - id: half-elf-skill-focus-craft-bows
     name: Skill Focus (Craft (bows))
     groupId: half-elf-adaptability
     grantId: half-elf-adaptability
     prerequisites: []
     effects: [{ kind: skill-focus, skill: craft-bows }]
+  - id: half-elf-skill-focus-craft-calligraphy
+    name: Skill Focus (Craft (calligraphy))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-calligraphy }]
+  - id: half-elf-skill-focus-craft-carpentry
+    name: Skill Focus (Craft (carpentry))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-carpentry }]
+  - id: half-elf-skill-focus-craft-cloth
+    name: Skill Focus (Craft (cloth))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-cloth }]
   - id: half-elf-skill-focus-craft-clothing
     name: Skill Focus (Craft (clothing))
     groupId: half-elf-adaptability
     grantId: half-elf-adaptability
     prerequisites: []
     effects: [{ kind: skill-focus, skill: craft-clothing }]
+  - id: half-elf-skill-focus-craft-glass
+    name: Skill Focus (Craft (glass))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-glass }]
   - id: half-elf-skill-focus-craft-jewelry
     name: Skill Focus (Craft (jewelry))
     groupId: half-elf-adaptability
@@ -208,12 +460,48 @@ entries:
     grantId: half-elf-adaptability
     prerequisites: []
     effects: [{ kind: skill-focus, skill: craft-leather }]
-  - id: half-elf-skill-focus-craft-stone
-    name: Skill Focus (Craft (stone))
+  - id: half-elf-skill-focus-craft-locks
+    name: Skill Focus (Craft (locks))
     groupId: half-elf-adaptability
     grantId: half-elf-adaptability
     prerequisites: []
-    effects: [{ kind: skill-focus, skill: craft-stone }]
+    effects: [{ kind: skill-focus, skill: craft-locks }]
+  - id: half-elf-skill-focus-craft-paintings
+    name: Skill Focus (Craft (paintings))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-paintings }]
+  - id: half-elf-skill-focus-craft-pottery
+    name: Skill Focus (Craft (pottery))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-pottery }]
+  - id: half-elf-skill-focus-craft-sculptures
+    name: Skill Focus (Craft (sculptures))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-sculptures }]
+  - id: half-elf-skill-focus-craft-ships
+    name: Skill Focus (Craft (ships))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-ships }]
+  - id: half-elf-skill-focus-craft-shoes
+    name: Skill Focus (Craft (shoes))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-shoes }]
+  - id: half-elf-skill-focus-craft-stonemasonry
+    name: Skill Focus (Craft (stonemasonry))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: craft-stonemasonry }]
   - id: half-elf-skill-focus-craft-traps
     name: Skill Focus (Craft (traps))
     groupId: half-elf-adaptability
@@ -226,12 +514,6 @@ entries:
     grantId: half-elf-adaptability
     prerequisites: []
     effects: [{ kind: skill-focus, skill: craft-weapons }]
-  - id: half-elf-skill-focus-craft-wood
-    name: Skill Focus (Craft (wood))
-    groupId: half-elf-adaptability
-    grantId: half-elf-adaptability
-    prerequisites: []
-    effects: [{ kind: skill-focus, skill: craft-wood }]
   - id: half-elf-skill-focus-diplomacy
     name: Skill Focus (Diplomacy)
     groupId: half-elf-adaptability
@@ -406,12 +688,84 @@ entries:
     grantId: half-elf-adaptability
     prerequisites: []
     effects: [{ kind: skill-focus, skill: perform-wind-instruments }]
+  - id: half-elf-skill-focus-profession-architect
+    name: Skill Focus (Profession (architect))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-architect }]
+  - id: half-elf-skill-focus-profession-baker
+    name: Skill Focus (Profession (baker))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-baker }]
+  - id: half-elf-skill-focus-profession-barrister
+    name: Skill Focus (Profession (barrister))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-barrister }]
+  - id: half-elf-skill-focus-profession-brewer
+    name: Skill Focus (Profession (brewer))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-brewer }]
+  - id: half-elf-skill-focus-profession-butcher
+    name: Skill Focus (Profession (butcher))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-butcher }]
+  - id: half-elf-skill-focus-profession-clerk
+    name: Skill Focus (Profession (clerk))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-clerk }]
+  - id: half-elf-skill-focus-profession-cook
+    name: Skill Focus (Profession (cook))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-cook }]
+  - id: half-elf-skill-focus-profession-courtesan
+    name: Skill Focus (Profession (courtesan))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-courtesan }]
+  - id: half-elf-skill-focus-profession-driver
+    name: Skill Focus (Profession (driver))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-driver }]
+  - id: half-elf-skill-focus-profession-engineer
+    name: Skill Focus (Profession (engineer))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-engineer }]
   - id: half-elf-skill-focus-profession-farmer
     name: Skill Focus (Profession (farmer))
     groupId: half-elf-adaptability
     grantId: half-elf-adaptability
     prerequisites: []
     effects: [{ kind: skill-focus, skill: profession-farmer }]
+  - id: half-elf-skill-focus-profession-fisherman
+    name: Skill Focus (Profession (fisherman))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-fisherman }]
+  - id: half-elf-skill-focus-profession-gambler
+    name: Skill Focus (Profession (gambler))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-gambler }]
   - id: half-elf-skill-focus-profession-gardener
     name: Skill Focus (Profession (gardener))
     groupId: half-elf-adaptability
@@ -430,24 +784,102 @@ entries:
     grantId: half-elf-adaptability
     prerequisites: []
     effects: [{ kind: skill-focus, skill: profession-hunter }]
+  - id: half-elf-skill-focus-profession-innkeeper
+    name: Skill Focus (Profession (innkeeper))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-innkeeper }]
+  - id: half-elf-skill-focus-profession-librarian
+    name: Skill Focus (Profession (librarian))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-librarian }]
   - id: half-elf-skill-focus-profession-merchant
     name: Skill Focus (Profession (merchant))
     groupId: half-elf-adaptability
     grantId: half-elf-adaptability
     prerequisites: []
     effects: [{ kind: skill-focus, skill: profession-merchant }]
+  - id: half-elf-skill-focus-profession-midwife
+    name: Skill Focus (Profession (midwife))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-midwife }]
+  - id: half-elf-skill-focus-profession-miller
+    name: Skill Focus (Profession (miller))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-miller }]
+  - id: half-elf-skill-focus-profession-miner
+    name: Skill Focus (Profession (miner))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-miner }]
+  - id: half-elf-skill-focus-profession-porter
+    name: Skill Focus (Profession (porter))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-porter }]
+  - id: half-elf-skill-focus-profession-sailor
+    name: Skill Focus (Profession (sailor))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-sailor }]
+  - id: half-elf-skill-focus-profession-scribe
+    name: Skill Focus (Profession (scribe))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-scribe }]
+  - id: half-elf-skill-focus-profession-shepherd
+    name: Skill Focus (Profession (shepherd))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-shepherd }]
   - id: half-elf-skill-focus-profession-soldier
     name: Skill Focus (Profession (soldier))
     groupId: half-elf-adaptability
     grantId: half-elf-adaptability
     prerequisites: []
     effects: [{ kind: skill-focus, skill: profession-soldier }]
+  - id: half-elf-skill-focus-profession-stable-master
+    name: Skill Focus (Profession (stable master))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-stable-master }]
+  - id: half-elf-skill-focus-profession-tanner
+    name: Skill Focus (Profession (tanner))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-tanner }]
+  - id: half-elf-skill-focus-profession-trapper
+    name: Skill Focus (Profession (trapper))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-trapper }]
   - id: half-elf-skill-focus-profession-warden
     name: Skill Focus (Profession (warden))
     groupId: half-elf-adaptability
     grantId: half-elf-adaptability
     prerequisites: []
     effects: [{ kind: skill-focus, skill: profession-warden }]
+  - id: half-elf-skill-focus-profession-woodcutter
+    name: Skill Focus (Profession (woodcutter))
+    groupId: half-elf-adaptability
+    grantId: half-elf-adaptability
+    prerequisites: []
+    effects: [{ kind: skill-focus, skill: profession-woodcutter }]
   - id: half-elf-skill-focus-ride
     name: Skill Focus (Ride)
     groupId: half-elf-adaptability

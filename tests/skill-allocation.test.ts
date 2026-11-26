@@ -72,7 +72,7 @@ describe('groupSkills', () => {
     expect(general).toHaveLength(22);
     expect(general[0].id).toBe('acrobatics');
     expect(families.map(({ id }) => id)).toEqual(['craft', 'knowledge', 'perform', 'profession']);
-    expect(families[0].skills).toHaveLength(10);
+    expect(families[0].skills).toHaveLength(21);
     expect(families[0].skills[0]).toMatchObject({ id: 'craft-alchemy', label: 'Alchemy' });
   });
 });

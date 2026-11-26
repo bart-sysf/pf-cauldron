@@ -36,7 +36,7 @@ a GM-approved divine concept with compatible domains.
   Feats use Core names, categories, prerequisites and passive effects where the
   sheet has a corresponding statistic. Toughness uses its total Hit Dice
   scaling. Dodge’s AC bonus applies while the character retains Dexterity to AC.
-  [Skill acquisition](https://legacy.aonprd.com/coreRulebook/usingSkills.html) · [Skill descriptions](https://legacy.aonprd.com/coreRulebook/skillDescriptions.html) · [Core feats](https://legacy.aonprd.com/coreRulebook/feats.html)
+  [Skill acquisition](https://legacy.aonprd.com/coreRulebook/usingSkills.html) · [Skill descriptions](https://legacy.aonprd.com/coreRulebook/skillDescriptions.html) · [Craft](https://legacy.aonprd.com/coreRulebook/skills/craft.html) · [Profession](https://legacy.aonprd.com/coreRulebook/skills/profession.html) · [Core feats](https://legacy.aonprd.com/coreRulebook/feats.html)
 - Ability generation uses the Core purchase costs for base scores 7–18.
   Low, Standard, High and Epic budgets are 10, 15, 20 and 25. The rolled method
   uses six independent sets of four six-sided dice and drops each set’s lowest

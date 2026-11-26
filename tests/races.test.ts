@@ -96,6 +96,6 @@ describe('Core races', () => {
     expect(coreCatalog.choiceOptions.filter(({ id }) => id.startsWith('half-elf-skill-focus-')).map(({ id }) => id))
       .toEqual(coreCatalog.skills.map(({ id }) => `half-elf-skill-focus-${id}`));
     expect(coreCatalog.choiceOptions.filter(({ id }) => id.startsWith('gnome-obsessive-')))
-      .toHaveLength(17);
+      .toHaveLength(53);
   });
 });

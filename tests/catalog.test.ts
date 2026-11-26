@@ -159,6 +159,29 @@ entries:
       expect(load(text)).toThrow(/entries.1.state.id.*duplicate state ID dup/);
     });
   });
+  it('carries the Core Craft and Profession specialties', () => {
+    const ids = coreCatalog.skills.map(({ id }) => id);
+    expect(ids.filter((id) => id.startsWith('craft-'))).toHaveLength(21);
+    expect(ids.filter((id) => id.startsWith('profession-'))).toHaveLength(32);
+    expect(ids).not.toContain('craft-stone');
+    expect(ids).not.toContain('craft-wood');
+    expect(ids).toEqual([...ids].sort());
+    const feats = new Set(coreCatalog.feats.map(({ id }) => id));
+    const options = new Set(coreCatalog.choiceOptions.map(({ id }) => id));
+    for (const id of ids) {
+      expect(feats.has(`skill-focus-${id}`), id).toBe(true);
+      expect(options.has(`half-elf-skill-focus-${id}`), id).toBe(true);
+      if (/^(craft|profession)-/.test(id)) expect(options.has(`gnome-obsessive-${id}`), id).toBe(true);
+    }
+    expect(coreCatalog.skills.find(({ id }) => id === 'profession-stable-master')?.name).toBe('Profession (stable master)');
+    expect(coreCatalog.choiceOptions.find(({ id }) => id === 'gnome-obsessive-profession-stable-master')?.name).toBe('Profession (Stable Master)');
+    expect(coreCatalog.feats.find(({ id }) => id === 'skill-focus-craft-stonemasonry')?.name).toBe('Skill Focus (Craft (stonemasonry))');
+    const classSkills = (id: string) => coreCatalog.classes.find((entry) => entry.id === id)!.classSkills;
+    expect(classSkills('wizard')).toEqual(expect.arrayContaining(['craft-calligraphy', 'profession-scribe']));
+    expect(classSkills('barbarian')).toContain('craft-sculptures');
+    expect(classSkills('barbarian').some((id) => id.startsWith('profession-'))).toBe(false);
+  });
+
   it('has a spell text for every catalog spell and no others', () => {
     const texts = parseSpellTexts('texts/spells.yaml', readFileSync(new URL('texts/spells.yaml', root), 'utf8'));
     const ids = new Set(coreCatalog.spells.map(({ id }) => id));
