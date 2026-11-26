@@ -721,6 +721,19 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .switch-row input[type="checkbox"]:checked { background: var(--green); }
 .switch-row input[type="checkbox"]:checked::after { translate: 1.1rem 0; }
 .shop-settings-note { margin-block-start: .75rem; }
+.craft-gold { margin-block: 0 .25rem; }
+.craft-note { margin-block: 0 1rem; }
+.craft-form { display: grid; gap: 1rem; min-width: 0; max-width: 40rem; }
+.craft-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.craft-form legend { font-weight: 650; font-size: .875rem; padding: 0; margin-block-end: .25rem; }
+.craft-form fieldset .check-row { display: flex; }
+.craft-form .field input[type="text"] { min-height: 2.75rem; padding: .4rem .6rem; border: 1px solid var(--field-line); border-radius: .4rem; font: inherit; background: var(--paper); color: var(--ink); max-width: 100%; box-sizing: border-box; }
+.craft-form .customizer-summary { margin: 0; }
+.craft-reason { margin: 0; }
+.craft-project progress { width: 100%; max-width: 40rem; height: 1rem; accent-color: var(--green); }
+.craft-progress-text { margin-block: 0 .35rem; font-weight: 650; }
+.craft-abandon { margin-block-start: 1.25rem; }
+
 .segmented { display: flex; flex-wrap: wrap; gap: .35rem; }
 .segmented .button[aria-pressed="true"] { background: var(--green); color: var(--on-green); border-color: var(--green); }
 .equipment-list > .gear-row { flex-wrap: nowrap; gap: .5rem; align-items: flex-start; }
