@@ -335,6 +335,8 @@ export interface Gear extends ItemBase {
   container?: { volume?: string; pounds?: number };
   /** Where this gear is worn. */
   wear?: Slot | 'other';
+  /** Craft (alchemy) check DC for items a character can make. */
+  craft?: { skill: 'craft-alchemy'; dc: number };
 }
 export type Slot = 'belt' | 'body' | 'chest' | 'eyes' | 'feet' | 'hands' | 'head' | 'headband' | 'neck' | 'ring' | 'shoulders' | 'wrists';
 export interface Wondrous extends Omit<ItemBase, 'effects'> {

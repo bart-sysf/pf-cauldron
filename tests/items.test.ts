@@ -15,6 +15,16 @@ describe('equipment catalog', () => {
     expect(count((item) => item.type === 'gear' && item.section === 'clothing')).toBe(12);
   });
 
+  it('gives the eight Core alchemical items their Craft (alchemy) DC', () => {
+    const dcs = Object.fromEntries(coreCatalog.items.flatMap((item) => item.type === 'gear' && item.craft ? [[item.id, item.craft.dc]] : []));
+    expect(dcs).toEqual({
+      acid: 15, 'alchemists-fire': 20, smokestick: 20, tindertwig: 20,
+      antitoxin: 25, sunrod: 25, 'tanglefoot-bag': 25, thunderstone: 25,
+    });
+    const holy = coreCatalog.items.find(({ id }) => id === 'holy-water');
+    expect(holy && 'craft' in holy).toBe(false);
+  });
+
   it('has a weapon item for every Weapon Focus target', () => {
     const skipped = new Set(['ray', 'grapple', 'unarmed-strike', 'light-shield', 'heavy-shield', 'light-spiked-shield', 'heavy-spiked-shield', 'spiked-armor']);
     const weapons = new Set(coreCatalog.items.filter(({ type }) => type === 'weapon').map(({ id }) => id));
