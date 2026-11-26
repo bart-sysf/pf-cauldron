@@ -15,9 +15,15 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ toggle: [id: string]; favorite: [id: string] }>();
 const favorites = computed(() => new Set(props.choices.favoriteSkills ?? []));
-const budget = computed(() => props.result.skillBudget);
-const remaining = computed(() => budget.value === null ? null : budget.value - props.result.spentRanks);
-const grouped = computed(() => groupSkills(props.result.skills));
+const advanced = computed(() => props.choices.advancement.length > 0);
+const budget = computed(() => props.result.startingSkills.budget);
+const spent = computed(() => props.result.startingSkills.spent);
+const remaining = computed(() => budget.value === null ? null : budget.value - spent.value);
+// After advancement the result's ranks are whole-character totals; this editor changes the level 1 ranks.
+const rows = computed(() => props.result.skills.map((skill) => ({
+  ...skill, rank: advanced.value ? props.choices.skillRanks[skill.id] ?? 0 : skill.rank,
+})));
+const grouped = computed(() => groupSkills(rows.value));
 const issue = (id: string) => props.result.issues.find(({ field }) => field === `skill:${id}`)?.message;
 const noRoom = (rank: number) => rank === 0 && (remaining.value === null || remaining.value <= 0);
 // Creation buys one rank per skill; the cap is the character level, which is 1 here.
@@ -42,12 +48,13 @@ function remove(rank: number, id: string) {
   <section class="form-section" aria-label="Skill ranks and totals">
     <div id="skills-budget" tabindex="-1">
       <p class="budget-line" role="status">
-        <template v-if="budget !== null"><strong>{{ result.spentRanks }} of {{ budget }} ranks used</strong> · {{ remaining! < 0 ? `${-remaining!} over budget` : `${remaining} remaining` }}</template>
-        <strong v-else>{{ result.spentRanks }} ranks used</strong>
+        <template v-if="budget !== null"><strong>{{ spent }} of {{ budget }} ranks used</strong> · {{ remaining! < 0 ? `${-remaining!} over budget` : `${remaining} remaining` }}</template>
+        <strong v-else>{{ spent }} ranks used</strong>
       </p>
       <p v-if="remaining === null" class="section-note error prereq-note">Choose a <a :href="sectionHref('edit', 'class', characterId)">class</a> and set Intelligence in <a :href="sectionHref('edit', 'abilities', characterId)">Ability scores</a> to calculate the rank budget.</p>
       <p v-else-if="remaining < 0" class="section-note error">Refund ranks to reduce the overage. Totals omit ranks while the budget is exceeded.</p>
     </div>
+    <p v-if="advanced" class="section-note">Level 1 ranks. Ranks from later levels are changed on that level's page.</p>
     <template v-for="(list, index) in [{ id: 'general', heading: '', skills: grouped.general.map((skill) => ({ ...skill, label: skill.name })) }, ...grouped.families]" :key="list.id">
       <section :class="index ? 'skill-family' : undefined" :aria-labelledby="index ? `skills-${list.id}` : undefined">
         <h3 v-if="index" :id="`skills-${list.id}`">{{ list.heading }}</h3>
