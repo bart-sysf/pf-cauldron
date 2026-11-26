@@ -45,7 +45,7 @@ function remove(rank: number, id: string) {
         <template v-if="budget !== null"><strong>{{ result.spentRanks }} of {{ budget }} ranks used</strong> · {{ remaining! < 0 ? `${-remaining!} over budget` : `${remaining} remaining` }}</template>
         <strong v-else>{{ result.spentRanks }} ranks used</strong>
       </p>
-      <p v-if="remaining === null" class="section-note">Choose a <a :href="sectionHref('edit', 'class', characterId)">class</a> and set Intelligence in <a :href="sectionHref('edit', 'abilities', characterId)">Ability scores</a> to calculate the rank budget.</p>
+      <p v-if="remaining === null" class="section-note error prereq-note">Choose a <a :href="sectionHref('edit', 'class', characterId)">class</a> and set Intelligence in <a :href="sectionHref('edit', 'abilities', characterId)">Ability scores</a> to calculate the rank budget.</p>
       <p v-else-if="remaining < 0" class="section-note error">Refund ranks to reduce the overage. Totals omit ranks while the budget is exceeded.</p>
     </div>
     <template v-for="(list, index) in [{ id: 'general', heading: '', skills: grouped.general.map((skill) => ({ ...skill, label: skill.name })) }, ...grouped.families]" :key="list.id">

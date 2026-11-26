@@ -493,11 +493,11 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   </main>
 
   <main v-else-if="active && view.mode === 'settings'" class="editor editor-sheet">
-    <SettingsPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" />
+    <SettingsPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :character-id="activeId" />
   </main>
 
   <main v-else-if="active && view.mode === 'shop'" class="editor editor-sheet">
-    <ShopPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" />
+    <ShopPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :character-id="activeId" />
   </main>
 
   <main v-else-if="active && view.mode === 'spells'" class="editor editor-sheet">

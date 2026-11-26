@@ -242,4 +242,4 @@ Combat uses the same bordered paper panels. On phones the order is Status strip,
 
 **Options.** Tiles in two columns (three from 34rem). A half-filled dot with THIS TURN, or a filled dot, a pin and KEPT ON, shows the state; a 500 ms press keeps an option on. **Strip.** The encounter row sits under the HP bar: Start encounter, or the round with End and Start my turn. Durations show after a divider inside the chip ("Bless | 8"); ongoing damage chips and reminders use the rust tint.
 
-**Settings** (`/settings/`) is one column of bordered panels up to 40rem wide: House rules, Combat options and Appearance. Rules are On/Off switches with a selected tint when on.
+**Settings** (`/settings/`) is one column of bordered panels up to 40rem wide: House rules, Combat options, Shop and Appearance. Rules are On/Off switches with a selected tint when on. Shop holds Allow debt and the sell rate (Half, Full, Custom percent); the Shop page shows both in one line with a link to Settings. A missing prerequisite (no starting gold, no class or Intelligence, no race) is a rust note with 1rem below it.
