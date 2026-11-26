@@ -20,12 +20,15 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
+    outputs:
+      app_version: ${{ steps.app_version.outputs.version }}
     env:
       FONTAWESOME_PACKAGE_TOKEN: ${{ secrets.FONTAWESOME_PACKAGE_TOKEN }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Verify action lock
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,11 +61,21 @@ jobs:
           echo "::add-mask::$FONTAWESOME_PACKAGE_TOKEN"
           sh pnpm-config.sh
           pnpm install --frozen-lockfile
+      - name: Work out the release version
+        id: app_version
+        run: echo "version=$(node scripts/release/next-version.mjs)" >> "$GITHUB_OUTPUT"
       - run: pnpm test
       - name: Verify release gate fixtures
         run: node --test scripts/release/gate.fixtures.mjs
+      - name: Verify offline check
+        run: node --test scripts/offline-check.test.mjs
       - run: pnpm run check
-      - run: pnpm run build
+      - name: Build
+        env:
+          APP_VERSION: ${{ steps.app_version.outputs.version }}
+        run: pnpm run build
+      - name: Check the offline precache
+        run: pnpm run check:offline
       - uses: docker/setup-buildx-action@v4.4.1
       - name: Build production image
         run: docker buildx build --load --target production -t pf-featforge:verified .
@@ -86,6 +99,8 @@ jobs:
           headers=$(curl -fsSI "http://127.0.0.1:4387$asset_path")
           grep -Eqi '^Content-Type: (text/css|application/javascript)' <<<"$headers"
           grep -Eqi '^Cache-Control: public, immutable' <<<"$headers"
+          curl -fsS http://127.0.0.1:4387/sw.js >/dev/null
+          grep -Eqi '^Cache-Control: no-cache' <<<"$(curl -fsSI http://127.0.0.1:4387/sw.js)"
       - name: Save verified image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: docker save pf-featforge:verified -o /tmp/pf-featforge-image.tar
@@ -97,7 +112,7 @@ jobs:
           if-no-files-found: error
 
   authorize:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'dependabot[bot]'
     needs: verify
     runs-on: ubuntu-latest
     permissions:
@@ -107,6 +122,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Verify merged PR and release retry eligibility
         env:
           REPOSITORY: ${{ github.repository }}
@@ -116,14 +132,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           prs=$(gh api "repos/$REPOSITORY/commits/$EVENT_SHA/pulls")
-          current_main=$(git ls-remote origin refs/heads/main | cut -f1)
-          git fetch --tags origin
+          current_main=$(gh api "repos/$REPOSITORY/git/ref/heads/main" --jq .object.sha)
           prior_release=$(node scripts/release/prior-release.mjs "$EVENT_SHA")
           export PRS_JSON="$prs" CURRENT_MAIN="$current_main" PRIOR_RELEASE_JSON="$prior_release"
           node --input-type=module -e 'import {authorizeRelease} from "./scripts/release/gate.mjs"; const ok=authorizeRelease({event:process.env.EVENT_NAME,ref:process.env.EVENT_REF,repository:process.env.REPOSITORY,expectedRepository:"bart-sysf/pf-featforge",commit:process.env.EVENT_SHA,pullRequests:JSON.parse(process.env.PRS_JSON),currentMain:process.env.CURRENT_MAIN,existingRelease:process.env.PRIOR_RELEASE_JSON!=="null"}); if (!ok) { console.error("Release denied: event/PR association failed, or this is a stale SHA with no corresponding release."); process.exit(1); }'
 
   release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'dependabot[bot]'
     needs: [verify, authorize]
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -139,6 +154,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/download-artifact@v7.0.0
         with:
           name: verified-image
@@ -153,15 +169,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           APPROVED_SHA: ${{ github.sha }}
         run: |
-          git fetch --tags origin
           prior_release=$(node scripts/release/prior-release.mjs "$APPROVED_SHA")
           echo "prior_release=$prior_release" >> "$GITHUB_OUTPUT"
           prior_version=$(node -e 'const p=JSON.parse(process.argv[1]); if (p) process.stdout.write(p.version)' "$prior_release")
           echo "version=$prior_version" >> "$GITHUB_OUTPUT"
       - name: Require current main before new semantic release
         if: steps.prior.outputs.version == ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          remote=$(git ls-remote origin refs/heads/main | cut -f1)
+          remote=$(gh api "repos/${{ github.repository }}/git/ref/heads/main" --jq .object.sha)
           test "$remote" = "$GITHUB_SHA" || { echo "Refusing stale release: main is $remote, verified image is $GITHUB_SHA" >&2; exit 1; }
       - name: Run semantic release
         id: semantic
@@ -188,6 +205,13 @@ jobs:
         run: |
           resolved=$(node --input-type=module -e 'import {releaseVersion} from "./scripts/release/gate.mjs"; const p=JSON.parse(process.env.PRIOR_RELEASE_JSON||"null"); const r=releaseVersion({published:process.env.RELEASED==="true",version:process.env.RELEASE_VERSION,existingTag:p}); if(r) process.stdout.write(r.version)')
           if [[ -n "$resolved" ]]; then echo "version=$resolved" >> "$GITHUB_OUTPUT"; else echo 'No release belongs to this approved main SHA; skipping image publication.'; fi
+      - name: Require the verified image to carry the release version
+        if: steps.version.outputs.version != ''
+        env:
+          VERIFIED: ${{ needs.verify.outputs.app_version }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          test "$VERSION" = "$VERIFIED" || { echo "Verified image carries $VERIFIED but the release is $VERSION; not publishing." >&2; exit 1; }
       - name: Load verified image
         if: steps.version.outputs.version != ''
         run: docker load -i /tmp/pf-featforge-image.tar
