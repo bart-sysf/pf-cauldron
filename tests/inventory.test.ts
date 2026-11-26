@@ -507,3 +507,29 @@ describe('using items', () => {
     expect(two.entries.map(({ usesLeft, usesTotal }) => [usesLeft, usesTotal])).toEqual([[10, 10], [10, 10]]);
   });
 });
+
+describe('free basic ammunition (house rule)', () => {
+  const start = () => ok(startInventory(10000000, 'Starting gold', ids())).inventory;
+  it('costs nothing for basic ammunition and logs a 0 cp purchase', () => {
+    const bought = buy(start(), 'arrows', 20, { freeAmmo: true });
+    expect(bought.coins).toBe(10000000);
+    expect(bought.log.at(-1)).toMatchObject({ kind: 'buy', cp: 0 });
+    expect(entryOf(bought, 'arrows')?.quantity).toBe(20);
+  });
+  it('still charges when the rule is off, and for customized ammunition', () => {
+    expect(buy(start(), 'arrows', 20).coins).toBeLessThan(10000000);
+    const magic = buy(start(), 'arrows', 20, { freeAmmo: true, custom: { enhancement: 1 } });
+    expect(magic.coins).toBeLessThan(10000000);
+  });
+  it('selling basic arrows pays nothing, but +1 arrows pay as before', () => {
+    const owned = buy(start(), 'arrows', 20);
+    const key = owned.entries[0]!.key;
+    expect(ok(sell(owned, coreCatalog, key, 20, ids(), { freeAmmo: true })).inventory.coins).toBe(owned.coins);
+    expect(ok(sell(owned, coreCatalog, key, 20, ids())).inventory.coins).toBeGreaterThan(owned.coins);
+    const magic = buy(start(), 'arrows', 20, { custom: { enhancement: 1 } });
+    expect(ok(sell(magic, coreCatalog, magic.entries[0]!.key, 20, ids(), { freeAmmo: true })).inventory.coins).toBeGreaterThan(magic.coins);
+  });
+  it('does not make other items free', () => {
+    expect(buy(start(), 'longsword', 1, { freeAmmo: true }).coins).toBeLessThan(10000000);
+  });
+});

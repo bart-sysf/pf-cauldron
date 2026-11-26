@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref } from 'vue';
+import { sheetClosed, sheetOpened } from './useFlash';
 import { trapFocus } from './useFocusTrap';
 
 const props = defineProps<{ title: string; labelId: string }>();
@@ -8,11 +9,13 @@ const sheet = ref<HTMLElement>();
 let opener: Element | null = null;
 
 onMounted(() => {
+  sheetOpened();
   opener = document.activeElement;
   void nextTick(() => sheet.value?.querySelector<HTMLElement>('[data-autofocus]')?.focus()
     ?? sheet.value?.querySelector<HTMLElement>('input, button, select, textarea')?.focus());
 });
 onUnmounted(() => {
+  sheetClosed();
   if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
 });
 const close = () => emit('close');

@@ -7,24 +7,26 @@ import type { Customization } from '../engine/customization';
 import { isCustomizable } from '../engine/customization';
 import { effectDescription } from '../engine/choices';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
-import { acquire, sell, unitPrice, unitWeight } from '../engine/inventory';
+import { acquire, isBasicAmmo, sell, unitPrice, unitWeight } from '../engine/inventory';
 import { icons } from '../icons';
 import ItemCustomizer from './ItemCustomizer.vue';
 import SpellItemDialog, { type SpellItemPurchase } from './SpellItemDialog.vue';
 import type { DraftSession } from '../storage/draft-session';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { ids, slotNames, useInventory } from './useInventory';
+import { characterHref } from '../engine/character-sections';
 
 const props = defineProps<{
   catalog: Catalog;
   choices: CharacterChoices;
   result: ReturnType<typeof evaluateCharacter>;
   session: DraftSession;
+  characterId: string;
 }>();
 const state = useInventory(props);
 const {
   inventory, size, looting, error, goldText, goldError, startText, startError, characterName, starting, balance, debt,
-  sellMode, sellPercent, rows, wealth, wealthReference,
+  sellPercent, rows, wealth, wealthReference,
 } = state;
 
 const categories = [
@@ -63,7 +65,9 @@ const shopRows = computed(() => {
 const quantityOf = (item: Item) => quantities[item.id] ?? item.bundle ?? 1;
 const ratingOf = (item: Item) => ratings[item.id] ?? 0;
 const rated = (item: Item) => item.id === 'composite-longbow' || item.id === 'composite-shortbow';
-const priceOf = (item: Item) => unitPrice(item, rated(item) ? ratingOf(item) : undefined);
+/** Basic ammunition is free under the house rule. */
+const isFree = (item: Item) => props.choices.house?.freeAmmo === true && isBasicAmmo({}, item);
+const priceOf = (item: Item) => isFree(item) ? 0 : unitPrice(item, rated(item) ? ratingOf(item) : undefined);
 const costOf = (item: Item) => priceOf(item) * Math.max(1, Math.floor(quantityOf(item)));
 const short = (item: Item) => !looting.value && !debt.value && costOf(item) > balance.value;
 const { notProficient } = state;
@@ -84,6 +88,7 @@ function take(item: Item, custom?: Customization, asLoot = false, withDebt = fal
   const held = inventory.value;
   const outcome = acquire(withDebt ? { ...held, allowDebt: true } : held, props.catalog, {
     itemId: item.id, quantity, size: size.value, strengthRating: rated(item) ? ratingOf(item) : undefined, free,
+    freeAmmo: props.choices.house?.freeAmmo === true,
     custom: custom ?? (choices ? { choices } : undefined),
   }, ids());
   // A balance below zero needs Allow debt, so buying with debt switches it on.
@@ -120,7 +125,7 @@ const locationHint = (entry: { location: string; container?: string }) => {
 function sellStack(key: string, quantity: number) {
   if (!inventory.value) return;
   const entry = inventory.value.entries.find((candidate) => candidate.key === key);
-  const outcome = sell(inventory.value, props.catalog, key, quantity, ids());
+  const outcome = sell(inventory.value, props.catalog, key, quantity, ids(), { freeAmmo: props.choices.house?.freeAmmo === true });
   const equipped = entry?.location === 'equipped';
   state.commitWithUndo(outcome, equipped && entry && outcome.ok
     ? `Unequipped and sold ${state.displayName(entry)} for ${formatCoins(state.salePrice({ ...entry, quantity }))}` : undefined);
@@ -132,7 +137,6 @@ const gearGroups = computed(() => categories.flatMap(({ id, label }) => {
   return entries.length ? [{ id, label, entries }] : [];
 }));
 const lootInfoOpen = ref(false);
-const sellInfoOpen = ref(false);
 const lootInfo = ref<HTMLElement>();
 function closeLootInfo(event: Event) {
   if (event instanceof KeyboardEvent ? event.key === 'Escape' : !lootInfo.value?.contains(event.target as Node)) lootInfoOpen.value = false;
@@ -145,12 +149,8 @@ onUnmounted(() => {
   document.removeEventListener('click', closeLootInfo);
   document.removeEventListener('keydown', closeLootInfo);
 });
-const customPercent = ref<number | undefined>();
-function setCustom(event: Event) {
-  const value = Number((event.target as HTMLInputElement).value);
-  customPercent.value = value;
-  if (Number.isInteger(value) && value >= 0 && value <= 100) state.chooseSell('custom', value);
-}
+const settingsHref = computed(() => characterHref({ mode: 'settings' }, props.characterId));
+const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed price' : sellPercent.value === 100 ? 'the full listed price' : `${sellPercent.value}% of the listed price`);
 </script>
 
 <template>
@@ -193,7 +193,7 @@ function setCustom(event: Event) {
           <div class="equipment-name">
             <strong><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
             <span v-if="item.type === 'spell-item'" class="section-note">Priced from the spell and caster level</span>
-            <span v-else class="section-note">{{ formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template>
+            <span v-else class="section-note">{{ isFree(item) ? 'Free (house rule)' : formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template>
               <span v-if="notProficient(item)" class="equipment-tag equipment-tag-inline">Not proficient</span></span>
             <span v-if="item.type === 'gear' && item.container?.volume" class="section-note">Holds {{ item.container.volume }}</span>
             <span v-if="item.type === 'wondrous'" class="section-note">{{ slotNames[item.slot] }} slot · {{ effectSummary(item) }}</span>
@@ -253,24 +253,7 @@ function setCustom(event: Event) {
             @click="lootInfoOpen = !lootInfoOpen"><FontAwesomeIcon :icon="icons.info" /></button>
           <p v-if="lootInfoOpen" id="loot-info" class="toggletip" role="status">Loot mode lets you take items from the shop for free. Use it to add the loot your GM handed out without changing your gold.</p>
         </div>
-        <label class="switch-row"><input id="switch-debt" type="checkbox" role="switch" :checked="debt" @change="state.toggleDebt(($event.target as HTMLInputElement).checked)" />
-          <span><strong>Allow debt</strong><small class="section-note">Balance may go below 0</small></span></label>
-        <fieldset class="sell-rate">
-          <legend>Sell at
-            <button type="button" class="info-button" aria-label="About the sell rate" :aria-expanded="sellInfoOpen" aria-controls="sell-info"
-              @click="sellInfoOpen = !sellInfoOpen"><FontAwesomeIcon :icon="icons.info" /></button></legend>
-          <p v-if="sellInfoOpen" id="sell-info" class="toggletip" role="status">Half follows the rules: a sale pays half the listed price. Full pays 1:1. Custom lets you set any percentage from 0 to 100.</p>
-          <div class="seg sell-seg" role="group" aria-label="Sell rate">
-            <button type="button" :aria-pressed="sellMode === 'half'" @click="state.chooseSell('half')">Half</button>
-            <button type="button" :aria-pressed="sellMode === 'full'" @click="state.chooseSell('full')">Full</button>
-            <button type="button" :aria-pressed="sellMode === 'custom'" @click="state.chooseSell('custom')">Custom</button>
-          </div>
-          <div v-if="sellMode === 'custom'" class="field">
-            <label for="sell-percent">Percent of the listed price</label>
-            <input id="sell-percent" class="equipment-quantity" type="number" min="0" max="100" step="1"
-              :value="customPercent ?? sellPercent" @input="setCustom" />
-          </div>
-        </fieldset>
+        <p class="section-note shop-settings-note">{{ debt ? 'Debt allowed' : 'No debt' }} · Gear sells for {{ sellRate }}. <a :href="settingsHref">Change in Settings</a></p>
       </section>
 
       <section class="form-section equipment-block" aria-labelledby="gear-heading">

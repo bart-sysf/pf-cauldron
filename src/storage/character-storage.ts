@@ -1,5 +1,5 @@
 import { pointBuyBudgets, pointBuyCosts, rolledTotal, type AbilityRoll, type PointBuyBudget } from '../engine/ability-generation.ts';
-import { abilities, alignments, characterSteps, handednessOptions, type CharacterChoices } from '../engine/character.ts';
+import { abilities, alignments, characterSteps, combatOptionIds, customStats, handednessOptions, type CharacterChoices } from '../engine/character.ts';
 import type { AbilityId } from '../catalog/types.ts';
 
 const SCHEMA_VERSION = 4;
@@ -176,7 +176,8 @@ function isPreparedSpell(value: unknown): boolean {
     && (value.heightenTo === undefined
       || (Number.isInteger(value.heightenTo) && (value.heightenTo as number) >= 1 && (value.heightenTo as number) <= 9))
     && (value.backup === undefined || typeof value.backup === 'boolean')
-    && (value.cast === undefined || typeof value.cast === 'boolean');
+    && (value.cast === undefined || typeof value.cast === 'boolean')
+    && (value.castAs === undefined || typeof value.castAs === 'string');
 }
 const count = (value: unknown) => Number.isSafeInteger(value) && (value as number) >= 0;
 function isCustomModifier(value: unknown): boolean {
@@ -187,10 +188,34 @@ function isCustomModifier(value: unknown): boolean {
   const target = value.target;
   if (target.kind === 'skill') return typeof target.skill === 'string';
   if (target.kind === 'save') return ['fort', 'ref', 'will', 'saves'].includes(target.save as string);
+  if (target.kind === 'stat') return customStats.includes(target.stat as never);
   return target.kind === 'ability' && abilities.includes(target.ability as AbilityId);
 }
+const positive = (value: unknown) => Number.isSafeInteger(value) && (value as number) >= 1;
+const damageAmount = /^(\d{1,3}|\d{1,2}d\d{1,3}([+-]\d{1,3})?)$/;
+const optionIds: readonly string[] = combatOptionIds;
+function isDamageList(value: unknown): boolean {
+  return Array.isArray(value) && value.every((entry) => object(entry) && typeof entry.id === 'string'
+    && typeof entry.label === 'string' && entry.label.length >= 1 && entry.label.length <= 40
+    && typeof entry.amount === 'string' && damageAmount.test(entry.amount));
+}
+function isCombatSession(value: Record<string, unknown>): boolean {
+  return (value.rounds === undefined || (object(value.rounds) && Object.values(value.rounds).every(positive)))
+    && (value.amounts === undefined || (object(value.amounts) && Object.values(value.amounts).every(positive)))
+    && (value.ongoing === undefined || isDamageList(value.ongoing))
+    && (value.reminders === undefined || isDamageList(value.reminders))
+    && (value.encounter === undefined || (object(value.encounter) && positive(value.encounter.round) && typeof value.encounter.acted === 'boolean'))
+    && (value.options === undefined || (object(value.options)
+      && Object.entries(value.options).every(([id, state]) => optionIds.includes(id) && (state === 'turn' || state === 'kept'))))
+    && (value.stateRounds === undefined || (object(value.stateRounds) && Object.values(value.stateRounds).every(count)))
+    && (value.difficultTerrain === undefined || typeof value.difficultTerrain === 'boolean');
+}
+function isHouse(value: unknown): boolean {
+  return object(value) && (value.freeAmmo === undefined || typeof value.freeAmmo === 'boolean')
+    && (value.fullHpRest === undefined || typeof value.fullHpRest === 'boolean');
+}
 function isSession(value: unknown): boolean {
-  return object(value) && count(value.damage) && count(value.nonlethal) && count(value.temp)
+  return object(value) && isCombatSession(value) && count(value.damage) && count(value.nonlethal) && count(value.temp)
     && stringList(value.effects) && Array.isArray(value.custom) && value.custom.every(isCustomModifier)
     && object(value.spentUses) && Object.values(value.spentUses).every(count)
     && object(value.slotsUsed) && Object.values(value.slotsUsed).every((used) => Array.isArray(used) && used.every(count))
@@ -211,6 +236,9 @@ function isChoices(value: unknown): value is CharacterChoices {
     && (value.activeStates === undefined || stringList(value.activeStates))
     && (value.inventory === undefined || isInventory(value.inventory))
     && (value.session === undefined || isSession(value.session))
+    && (value.house === undefined || isHouse(value.house))
+    && (value.optionTaps === undefined || ['cycle', 'turn', 'kept'].includes(value.optionTaps as string))
+    && (value.trackTurns === undefined || typeof value.trackTurns === 'boolean')
     && (value.favoriteSkills === undefined || stringList(value.favoriteSkills))
     && (value.spells === undefined || isSpells(value.spells));
 }

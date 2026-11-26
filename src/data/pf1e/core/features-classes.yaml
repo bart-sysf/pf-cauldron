@@ -14,7 +14,7 @@ entries:
     type: Ex
     summary: "Enter a fury that boosts Strength, Constitution and Will at the cost of AC; afterward you are fatigued for twice the rounds spent raging."
     uses: { amount: { base: 2, level: { multiplier: 2 }, ability: con }, per: rounds }
-    state: { id: rage, name: Raging }
+    state: { id: rage, name: Raging, blockedBy: [fatigued, exhausted], after: { effect: fatigued, roundsPerRound: 2 } }
     effects:
       - { kind: ability-bonus, ability: str, value: 4, bonusType: morale, when: rage }
       - { kind: ability-bonus, ability: con, value: 4, bonusType: morale, when: rage }
@@ -241,6 +241,7 @@ entries:
     dc: { base: 10, level: { divisor: 2 }, ability: cha }
     values:
       - { label: Damage or healing, dice: { count: { level: { offset: 1, divisor: 2 } }, sides: 6 } }
+    combat: { action: Standard, reach: "30-ft burst", effect: "{dice} healing to the living, or {dice} to undead (Will DC {dc} half)" }
     effects: []
   - id: cleric-domains
     name: Domains
@@ -782,6 +783,7 @@ entries:
     summary: "Deal extra damage to a foe that cannot defend itself well."
     values:
       - { label: Extra damage, dice: { count: { level: { offset: 1, divisor: 2 } }, sides: 6 } }
+    combatNote: "when flanking or the target loses Dex"
     effects: []
   - id: rogue-trapfinding
     name: Trapfinding

@@ -123,6 +123,7 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
     case 'weapon-critical': return `Doubles the threat range of ${effect.weapon.replaceAll('-', ' ')}`;
     case 'flag': return effect.flag === 'weapon-finesse' ? 'Use Dexterity for attacks with light weapons'
       : effect.flag === 'steady-speed' ? 'Armor and load do not slow you' : 'Keeps Dexterity bonus when flat-footed';
+    case 'combat-flag': return `Combat rule: ${effect.flag.replaceAll('-', ' ')}`;
     case 'extra-feat': return `+${effect.count} bonus ${effect.category} ${effect.count === 1 ? 'feat' : 'feats'}`;
     case 'skill-unavailable': return 'Some skills are unavailable';
     case 'cmb-class-level': return 'Uses class level for CMB';

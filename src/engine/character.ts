@@ -89,17 +89,32 @@ export interface Inventory {
   sellPercent?: number;
 }
 
+export const customStats = ['attack', 'melee', 'ranged', 'damage', 'ac', 'cmb', 'cmd', 'initiative'] as const;
+export type CustomStat = typeof customStats[number];
+export const customStatNames: Record<CustomStat, string> = {
+  attack: 'Attack', melee: 'Melee attack', ranged: 'Ranged attack', damage: 'Damage', ac: 'AC', cmb: 'CMB', cmd: 'CMD', initiative: 'Initiative',
+};
+
 export interface CustomModifier {
   id: string;
   /** 1 to 40 characters. */
   label: string;
   target: { kind: 'skill'; skill: string }
     | { kind: 'save'; save: 'fort' | 'ref' | 'will' | 'saves' }
-    | { kind: 'ability'; ability: AbilityId };
+    | { kind: 'ability'; ability: AbilityId }
+    | { kind: 'stat'; stat: CustomStat };
   /** −20 to 20, never 0. */
   value: number;
   bonusType: BonusType;
 }
+export type CombatOptionId = 'power-attack' | 'combat-expertise' | 'deadly-aim' | 'rapid-shot' | 'point-blank-shot'
+  | 'flanking' | 'fighting-defensively' | 'total-defense' | 'charge';
+export const combatOptionIds: readonly CombatOptionId[] = ['power-attack', 'combat-expertise', 'deadly-aim', 'rapid-shot',
+  'point-blank-shot', 'flanking', 'fighting-defensively', 'total-defense', 'charge'];
+/** `amount` is a whole number or dice such as `2d4` or `1d6+1`. */
+export interface OngoingDamage { id: string; label: string; amount: string }
+export interface Reminder { id: string; label: string; amount: string }
+
 /** State that changes during play and resets on rest. */
 export interface TableSession {
   damage: number;
@@ -114,6 +129,19 @@ export interface TableSession {
   slotsUsed: Record<string, number[]>;
   /** At most 10 000 characters. */
   notes: string;
+  /** Rounds left (≥ 1), keyed by a condition id, `custom:<id>` or `ongoing:<id>`. */
+  rounds?: Record<string, number>;
+  /** Damage each turn for per-turn conditions such as bleed (≥ 1). */
+  amounts?: Record<string, number>;
+  ongoing?: OngoingDamage[];
+  reminders?: Reminder[];
+  /** Absent when not in combat. */
+  encounter?: { round: number; acted: boolean };
+  /** Absent means off. */
+  options?: Partial<Record<CombatOptionId, 'turn' | 'kept'>>;
+  /** State id → rounds spent in the current activation. */
+  stateRounds?: Record<string, number>;
+  difficultTerrain?: boolean;
 }
 export function emptySession(): TableSession {
   return { damage: 0, nonlethal: 0, temp: 0, effects: [], custom: [], spentUses: {}, slotsUsed: {}, notes: '' };
@@ -149,6 +177,12 @@ export interface CharacterChoices {
   /** Spell preparation and favorites. Optional so older records load unchanged. */
   /** Play state (hit points, conditions, uses). Optional so older records load unchanged. */
   session?: TableSession;
+  /** Rules this table plays differently, saved with the character. */
+  house?: { freeAmmo?: boolean; fullHpRest?: boolean };
+  /** What a tap on a combat option does. Absent means `cycle`. */
+  optionTaps?: 'cycle' | 'turn' | 'kept';
+  /** Absent means on. */
+  trackTurns?: boolean;
   /** Skill ids, in the order they were favorited. */
   favoriteSkills?: string[];
   spells?: {
@@ -164,6 +198,8 @@ export interface CharacterChoices {
   };
 }
 export interface PreparedSpell {
+  /** Spell id cast in this spell's place (a cleric's cure). */
+  castAs?: string;
   /** Slot level occupied after metamagic. 0 = orison/cantrip. */
   slotLevel: number;
   spellId: string;

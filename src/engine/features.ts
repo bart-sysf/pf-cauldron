@@ -1,7 +1,7 @@
-import { weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type Effect, type Feature, type FeatureValue, type Race, type Skill } from '../catalog/types';
-import type { Inventory } from './character';
+import { weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, type FeatureValue, type Race, type Skill } from '../catalog/types';
+import type { Inventory, TableSession } from './character';
 import {
-  buildWeaponLines, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, type WeaponEffect, type WeaponLine,
+  buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, type TwoWeapon, type WeaponEffect, type WeaponLine,
 } from './equipment';
 import { stack, type TypedValue } from './modifiers';
 import { evaluateScale } from './scale';
@@ -10,7 +10,7 @@ const abilityIds = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
 type Modifiers = Record<AbilityId, number | null>;
 type Scores = Record<AbilityId, { score: number | null; modifier: number | null }>;
 
-export type { WeaponLine };
+export type { TwoWeapon, WeaponLine };
 export interface SourcedEffect {
   effect: Effect;
   /** Display name of the option, feat or race that supplied the effect. */
@@ -128,7 +128,11 @@ export interface SheetInput {
   /** BAB a class contributes on its own at its current level. */
   classBab: (classId: string) => number;
   /** Gold and gear; without an inventory the equipment states are on and no armor or load applies. */
-  equipment?: { inventory?: Inventory; proficiencies: ReadonlySet<string>; iterativeAttacks: number[] };
+  equipment?: {
+    inventory?: Inventory; proficiencies: ReadonlySet<string>; iterativeAttacks: number[];
+    /** The Combat view: carried weapons, option damage, blocked reasons, ammunition and the two-weapon card. */
+    combat?: { options: TableSession['options']; includeCarried: boolean; freeAmmo: boolean };
+  };
 }
 
 interface Entry { effect: Effect; source: string; level: number; pickLevel?: number; session?: true }
@@ -147,7 +151,7 @@ function matchesSkill(target: string, skill: string) {
     || ((target === 'knowledge' || target === 'craft' || target === 'perform') && skill.startsWith(`${target}-`));
 }
 
-const vsPrefixes = ['with ', 'in ', 'to ', 'for '];
+const vsPrefixes = ['with ', 'in ', 'to ', 'for ', 'against '];
 /** Conditional wording: "vs evil outsiders" but "with Axes weapons". */
 export function vsText(vs: string) {
   return vsPrefixes.some((prefix) => vs.startsWith(prefix)) ? vs : `vs ${vs}`;
@@ -328,6 +332,9 @@ export function evaluateSheet(input: SheetInput) {
   if (gear.shield) byStat.set('ac', [...byStat.get('ac') ?? [], { value: gear.shield.bonus, bonusType: 'shield', source: gear.shield.name }]);
   const stat = (...targets: string[]) => stack(targets.flatMap((target) => byStat.get(target) ?? []));
   const flatFootedKept = entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'uncanny-dodge');
+  const combatFlags = new Set<CombatFlag>(entries.flatMap(({ effect }) => effect.kind === 'combat-flag' ? [effect.flag] : []));
+  // Flat-footed without uncanny dodge, or an effect that takes the Dex bonus away, costs Dex and dodge bonuses.
+  const deniedDex = combatFlags.has('denied-dex') || (combatFlags.has('flat-footed') && !flatFootedKept);
   const acModifiers = byStat.get('ac') ?? [];
 
   const str = current.str.modifier;
@@ -351,8 +358,9 @@ export function evaluateSheet(input: SheetInput) {
     ? (gear.armor && !proficient.has(gear.armor.proficiency) ? gear.armor.checkPenalty : 0)
       + (gear.shield && !proficient.has(gear.shield.proficiency) ? gear.shield.checkPenalty : 0) + (gear.shield?.attackPenalty ?? 0)
     : 0;
-  const ac = dexToAc === null ? null : 10 + dexToAc + sizeModifier + stat('ac');
   const dodge = stack(acModifiers.filter(({ bonusType }) => bonusType === 'dodge'));
+  const fullAc = dexToAc === null ? null : 10 + dexToAc + sizeModifier + stat('ac');
+  const ac = fullAc === null || dexToAc === null ? null : deniedDex ? fullAc - Math.max(0, dexToAc) - dodge : fullAc;
   const natural = stack(acModifiers.filter(({ bonusType }) => bonusType === 'natural' || bonusType === 'natural-enhancement'));
   const hp = con === null || !input.hasClass ? null
     : input.hitDice.reduce((sum, die) => sum + Math.max(1, die + con), 0) + input.favoredHp + stat('hp');
@@ -366,15 +374,16 @@ export function evaluateSheet(input: SheetInput) {
     initiative: dex === null ? null : dex + stat('initiative'),
     ac,
     touchAc: ac === null ? null : ac - natural - armorBonus - shieldBonus,
-    flatFootedAc: ac === null || dexToAc === null ? null : flatFootedKept ? ac : ac - Math.max(0, dexToAc) - dodge,
+    flatFootedAc: ac === null || fullAc === null || dexToAc === null ? null : flatFootedKept ? ac : fullAc - Math.max(0, dexToAc) - dodge,
     bab,
     fort: input.hasClass && con !== null ? input.base.fort + con + stat('fort', 'saves') : null,
     ref: input.hasClass && dex !== null ? input.base.ref + dex + stat('ref', 'saves') : null,
     will: input.hasClass && wis !== null ? input.base.will + wis + stat('will', 'saves') : null,
     cmb: bab === null || str === null ? null : bab + cmbAdjustment + str + specialSize + stat('cmb'),
     cmd: bab === null || str === null || dex === null ? null
-      : 10 + bab + str + dex + specialSize
-        + stack(acModifiers.filter(({ bonusType = 'untyped', value }) => value < 0 || acCmdTypes.has(bonusType))) + stat('cmd'),
+      : 10 + bab + str + (deniedDex ? Math.min(0, dex) : dex) + specialSize
+        + stack(acModifiers.filter(({ bonusType = 'untyped', value }) =>
+          (value < 0 || acCmdTypes.has(bonusType)) && !(deniedDex && bonusType === 'dodge'))) + stat('cmd'),
     melee: bab === null || str === null ? null : bab + str + sizeModifier + stat('attack', 'melee') + attackPenalty,
     ranged: bab === null || dex === null ? null : bab + dex + sizeModifier + stat('attack', 'ranged') + attackPenalty,
     speed,
@@ -413,7 +422,12 @@ export function evaluateSheet(input: SheetInput) {
   const always = conditionalGroups.get('damage\u0000always');
   const unarmedFeature = active.find(({ feature }) => feature.id === 'monk-unarmed-strike');
   const unarmedRows = unarmedFeature?.feature.values?.find((value) => value.bySize)?.bySize?.[size];
-  const weapons = equipment ? buildWeaponLines({
+  const combat = equipment?.combat;
+  const scoreLabel = (id: 'str' | 'dex', name: string) => {
+    const sources = abilityEffects[id].map(({ source, value }) => `${source} ${signed(value)}`);
+    return `${name} ${current[id].score}${sources.length ? ` (${sources.join(', ')})` : ''}`;
+  };
+  const weaponView = equipment ? buildWeaponView({
     catalog, inventory, size, strength: str, dexterity: dex, melee: stats.melee, ranged: stats.ranged, shield: gear.shield,
     iterativeAttacks: equipment.iterativeAttacks, effects: weaponEffects, alwaysDamage: always ? stack(always.items) : 0,
     criticalWeapons: new Set(entries.flatMap(({ effect }) => effect.kind === 'weapon-critical' ? [effect.weapon] : [])),
@@ -421,14 +435,43 @@ export function evaluateSheet(input: SheetInput) {
     proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies },
     unarmed: input.feats.has('improved-unarmed-strike')
       ? { damage: unarmedFeature && unarmedRows ? pickRow(unarmedRows, unarmedFeature.level) : undefined } : undefined,
-  }) : [];
+    ...(combat ? {
+      combat: {
+        bab: bab ?? 0, feats: input.feats, options: combat.options, flags: combatFlags, includeCarried: combat.includeCarried,
+        freeAmmo: combat.freeAmmo, attackPenalty,
+        attackParts: {
+          melee: partsOf([...byStat.get('attack') ?? [], ...byStat.get('melee') ?? []]),
+          ranged: partsOf([...byStat.get('attack') ?? [], ...byStat.get('ranged') ?? []]),
+        },
+        damageParts: partsOf(always?.items ?? []),
+        abilityLabels: { str: scoreLabel('str', 'Str'), dex: scoreLabel('dex', 'Dex') },
+      },
+    } : {}),
+  }) : { lines: [] as WeaponLine[], twoWeapon: undefined as TwoWeapon | undefined };
+  const weapons = weaponView.lines;
+  // What makes up AC and speed, for the Combat view.
+  const acParts: { label: string; value: number }[] = [
+    ...(gear.armor ? [{ label: gear.armor.name, value: gear.armor.bonus }] : []),
+    ...(gear.shield ? [{ label: gear.shield.name, value: gear.shield.bonus }] : []),
+    ...(dexToAc !== null && !(deniedDex && dexToAc > 0) ? [{ label: 'Dex', value: dexToAc }] : []),
+    ...(sizeModifier ? [{ label: 'Size', value: sizeModifier }] : []),
+    ...partsOf(acModifiers.filter(({ bonusType }) => bonusType !== 'armor' && bonusType !== 'shield'))
+      .filter(({ ignored, bonusType, value }) => !ignored && !(deniedDex && bonusType === 'dodge' && value > 0))
+      .map(({ source, value }) => ({ label: source, value })),
+  ].filter(({ value }) => value !== 0);
+  const speedInfo = {
+    base: race?.speed ?? null,
+    parts: partsOf(byStat.get('speed') ?? []).filter(({ ignored }) => !ignored),
+    slowed: baseSpeed !== null && speed !== null && speed < baseSpeed
+      ? { source: gear.armor && gear.armor.category !== 'light' ? gear.armor.name : 'Load', amount: speed - baseSpeed } : undefined,
+  };
   const equipmentView = {
     load,
-    armor: gear.armor ? { name: gear.armor.name, checkPenalty, maxDex } : undefined,
+    armor: gear.armor ? { name: gear.armor.name, checkPenalty, maxDex, category: gear.armor.category } : undefined,
     worn: gear.armor || gear.shield ? { checkPenalty, maxDex } : undefined,
     shield: gear.shield ? { name: gear.shield.name } : undefined,
     bardSpellFailure: gear.armor?.category === 'light' && classLevels.has('bard') ? gear.shield?.spellFailure ?? 0 : undefined,
-    weapons,
+    weapons, twoWeapon: weaponView.twoWeapon,
   };
   const skills = skillTotals.map((skill) => ({
     ...skill,
@@ -538,5 +581,5 @@ export function evaluateSheet(input: SheetInput) {
   const states: StateView[] = active.flatMap(({ feature }) =>
     feature.state ? [{ ...feature.state, active: activeStates.has(feature.state.id) }] : []);
 
-  return { stats, scores: current, abilityEffects, saveParts, skills, conditionals, defenses, features, states, active, equipment: equipmentView };
+  return { stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, saveParts, skills, conditionals, defenses, features, states, active, equipment: equipmentView };
 }

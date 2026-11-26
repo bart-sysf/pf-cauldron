@@ -66,7 +66,7 @@ defineExpose({ open });
   <dialog ref="dialog" class="equip-dialog scribe-dialog" aria-labelledby="scribe-title" @close="opener?.isConnected && opener.focus()">
     <h2 id="scribe-title">Add to spellbook</h2>
     <template v-if="!inventory">
-      <p class="section-note">Set your starting gold in the Shop first. Writing is recorded in the shop's transaction log.</p>
+      <p class="section-note error prereq-note">Set your starting gold in the Shop first. Writing is recorded in the shop's transaction log.</p>
       <p><a :href="characterHref({ mode: 'shop' }, characterId)">Open the Shop</a></p>
       <div class="actions"><button type="button" class="button button-secondary" @click="close">Cancel</button></div>
     </template>

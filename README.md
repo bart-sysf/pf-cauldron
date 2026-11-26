@@ -103,7 +103,7 @@ The test-only Training source adds [Stone hall practice and Drill routine](tests
 
 ### Add conditions, buffs and consumables
 
-A `conditions` document lists the conditions and buffs players toggle on At the table. Each entry has a `category` (`condition` or `buff`), a plain-words `summary`, `effects` in the same vocabulary as features (without `when`) and optional `replaces` IDs. Activating an entry removes the ones it replaces. The loader rejects an unknown `replaces` ID or an invalid effect reference.
+A `conditions` document lists the conditions and buffs players toggle on At the table. Each entry has a `category` (`condition` or `buff`), a plain-words `summary`, `effects` in the same vocabulary as features (without `when`) and optional `replaces` IDs. Activating an entry removes the ones it replaces. A condition can also set `perTurn: damage` (it takes the amount a player enters at the start of each turn, like bleed), `spell` (the spell ID whose Cast starts it) and `duration` (`perLevel` rounds per caster level, or fixed `rounds`; exactly one). The effect `{ kind: combat-flag, flag: … }` switches a combat rule: `flat-footed`, `denied-dex`, `half-speed`, `no-run`, `no-move`, `prone`, `no-two-hands`, `no-actions` or `extra-attack`. The loader rejects an unknown `replaces` ID or an invalid effect reference.
 
 ```yaml
 kind: conditions
@@ -148,6 +148,6 @@ entries:
       - { kind: stat-modifier, stat: will, value: { table: [[2, 1], [6, 2], [10, 3]] }, vs: fear }
 ```
 
-The loader rejects an unknown class, race, feat, option, `featureId`, granted feat, language or skill, a `when` that names no state, a duplicate state ID, and a `minLevel` above 20. The test-only Training source adds a [feature with a scaled use count and a state](tests/fixtures/catalog/extension/features.yaml).
+A feature's `state` can list `blockedBy` condition IDs that stop it starting and an `after` condition with `roundsPerRound` that follows it (rage and fatigue). A feature can add `combatNote` (text after its first dice on attack cards) and `combat` (`action`, `reach`, `attack`, `effect` with `{dice}`, `{amount}` and `{dc}`) for the Special attacks panel; a feat can add `spends` (the feature ID whose uses it spends) and `combat`. The loader rejects an unknown `spell`, `blockedBy`, `after.effect` or `spends` ID, a `duration` with both fields, and an unknown class, race, feat, option, `featureId`, granted feat, language or skill, a `when` that names no state, a duplicate state ID, and a `minLevel` above 20. The test-only Training source adds a [feature with a scaled use count and a state](tests/fixtures/catalog/extension/features.yaml).
 
 Choice workspaces route by stable standard group IDs and typed grant pools. Ability adjustments appear in Ability scores, the favored benefit in Class, and language grants in Languages. Feats and other choices holds the remaining grants. Unknown or inactive saved slots remain reachable for correction.

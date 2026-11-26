@@ -1,6 +1,7 @@
 import type { AbilityId, Catalog } from '../catalog/types';
-import { emptySession, type CharacterChoices, type CustomModifier, type TableSession } from './character';
-import type { SourcedEffect } from './features';
+import { customStatNames, emptySession, type CharacterChoices, type CombatOptionId, type CustomModifier, type TableSession } from './character';
+import { combatOptionNames, optionDisabled, optionEffects, type OptionContext } from './combat';
+import type { FeatureView, SourcedEffect } from './features';
 
 export type HpState = 'dead' | 'dying' | 'disabled' | 'unconscious' | 'staggered';
 export const hpStateNames: Record<HpState, string> = {
@@ -8,7 +9,7 @@ export const hpStateNames: Record<HpState, string> = {
 };
 
 /** Active conditions, buffs and custom modifiers as effects for the sheet. */
-export function sessionEffects(catalog: Catalog, session: TableSession): SourcedEffect[] {
+export function sessionEffects(catalog: Catalog, session: TableSession, options?: OptionContext): SourcedEffect[] {
   const fromCatalog = session.effects.flatMap((id) => {
     const condition = catalog.conditions.find((entry) => entry.id === id);
     return condition ? condition.effects.map((effect): SourcedEffect => ({ effect, source: condition.name, session: true })) : [];
@@ -17,12 +18,14 @@ export function sessionEffects(catalog: Catalog, session: TableSession): Sourced
     source: label, session: true,
     effect: target.kind === 'skill' ? { kind: 'skill-modifier', skill: target.skill, value, bonusType }
       : target.kind === 'save' ? { kind: 'stat-modifier', stat: target.save, value, bonusType }
-        : { kind: 'ability-bonus', ability: target.ability, value, bonusType },
+        : target.kind === 'stat' ? { kind: 'stat-modifier', stat: target.stat, value, bonusType }
+          : { kind: 'ability-bonus', ability: target.ability, value, bonusType },
   }));
-  return [...fromCatalog, ...custom];
+  return [...fromCatalog, ...custom, ...(options ? optionEffects(session, options) : [])];
 }
 
-export const hasSessionEffects = (session: TableSession | undefined) => Boolean(session && (session.effects.length || session.custom.length));
+export const hasSessionEffects = (session: TableSession | undefined) =>
+  Boolean(session && (session.effects.length || session.custom.length || Object.keys(session.options ?? {}).length));
 
 /** Current HP is `max - damage`. Con is the current Constitution score. */
 export function hpState(max: number, session: TableSession, con: number): HpState | undefined {
@@ -45,24 +48,64 @@ export function applyNonlethal(session: TableSession, amount: number, max: numbe
   return { ...session, nonlethal: Math.min(Math.max(0, max), session.nonlethal + amount) };
 }
 export function applyHeal(session: TableSession, amount: number): TableSession {
-  return { ...session, damage: Math.max(0, session.damage - amount), nonlethal: Math.max(0, session.nonlethal - amount) };
+  const healed = { ...session, damage: Math.max(0, session.damage - amount), nonlethal: Math.max(0, session.nonlethal - amount) };
+  return amount > 0 && session.effects.includes('bleed') ? dropEffect(healed, 'bleed') : healed;
 }
 export function applyTemp(session: TableSession, amount: number): TableSession {
   return { ...session, temp: Math.max(session.temp, amount) };
 }
 
+/** Removes an effect with its duration and per-turn amount. */
+function dropEffect(session: TableSession, id: string): TableSession {
+  const { [id]: _rounds, ...rounds } = session.rounds ?? {};
+  const { [id]: _amount, ...amounts } = session.amounts ?? {};
+  return { ...session, effects: session.effects.filter((entry) => entry !== id), rounds, amounts };
+}
+
 /** Switches a condition or buff on or off; a condition removes the ones it replaces. */
 export function toggleEffect(catalog: Catalog, session: TableSession, id: string): TableSession {
-  if (session.effects.includes(id)) return { ...session, effects: session.effects.filter((entry) => entry !== id) };
-  const replaces = catalog.conditions.find((entry) => entry.id === id)?.replaces ?? [];
-  return { ...session, effects: [...session.effects.filter((entry) => !replaces.includes(entry)), id] };
+  if (session.effects.includes(id)) return dropEffect(session, id);
+  const condition = catalog.conditions.find((entry) => entry.id === id);
+  let next = session;
+  for (const replaced of condition?.replaces ?? []) if (next.effects.includes(replaced)) next = dropEffect(next, replaced);
+  next = { ...next, effects: [...next.effects, id] };
+  return condition?.perTurn ? { ...next, amounts: { ...next.amounts, [id]: next.amounts?.[id] ?? 1 } } : next;
 }
 
 export function addCustom(session: TableSession, modifier: CustomModifier): TableSession {
   return { ...session, custom: [...session.custom, modifier] };
 }
 export function removeCustom(session: TableSession, id: string): TableSession {
-  return { ...session, custom: session.custom.filter((entry) => entry.id !== id) };
+  const { [`custom:${id}`]: _rounds, ...rounds } = session.rounds ?? {};
+  return { ...session, custom: session.custom.filter((entry) => entry.id !== id), rounds };
+}
+
+/** Sets how many rounds an effect lasts; no number, or less than 1, means until removed. */
+export function setRounds(session: TableSession, key: string, rounds: number | null): TableSession {
+  const { [key]: _old, ...others } = session.rounds ?? {};
+  return { ...session, rounds: rounds !== null && Number.isSafeInteger(rounds) && rounds >= 1 ? { ...others, [key]: rounds } : others };
+}
+/** Sets the damage a condition such as bleed deals each turn (a whole number, at least 1). */
+export function setAmount(session: TableSession, id: string, amount: number): TableSession {
+  return Number.isSafeInteger(amount) && amount >= 1 ? { ...session, amounts: { ...session.amounts, [id]: amount } } : session;
+}
+
+export const damageAmountPattern = /^(\d{1,3}|\d{1,2}d\d{1,3}([+-]\d{1,3})?)$/;
+export const isDiceAmount = (amount: string) => amount.includes('d');
+const newId = (): string => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+
+/** Adds damage taken at the start of each turn. A bad label or amount leaves the session as it is. */
+export function addOngoing(session: TableSession, label: string, amount: string, rounds?: number, id = newId()): TableSession {
+  const text = label.trim();
+  if (text.length < 1 || text.length > 40 || !damageAmountPattern.test(amount)) return session;
+  const next = { ...session, ongoing: [...session.ongoing ?? [], { id, label: text, amount }] };
+  return rounds ? setRounds(next, `ongoing:${id}`, rounds) : next;
+}
+export function removeOngoing(session: TableSession, id: string): TableSession {
+  return { ...setRounds(session, `ongoing:${id}`, null), ongoing: (session.ongoing ?? []).filter((entry) => entry.id !== id) };
+}
+export function removeReminder(session: TableSession, id: string): TableSession {
+  return { ...session, reminders: (session.reminders ?? []).filter((entry) => entry.id !== id) };
 }
 
 /** Changes the amount spent of a feature's daily allowance, kept between 0 and `max`. */
@@ -85,17 +128,30 @@ export const restPresets = (level: number) => [
   { id: 'care-day', mult: 4, label: 'Full day with long-term care', detail: '24 hours with a Heal check' },
 ].map((preset) => ({ ...preset, hp: level * preset.mult }));
 
+/** HP the full-HP house rule heals: all lethal damage. */
+export const fullRestHealing = (session: TableSession) => session.damage;
+
+/** Drops an effect's own rounds, amount and, for per-turn state, everything combat keeps in the session. */
+const clearCombat = (session: TableSession): TableSession => {
+  const { encounter: _encounter, ...rest } = session;
+  const options = Object.fromEntries(Object.entries(session.options ?? {}).filter(([, state]) => state === 'kept'));
+  return { ...rest, ongoing: [], reminders: [], stateRounds: {}, options };
+};
+
 /** Settles a rest: heals, clears temporary effects, restores uses, and ends buffs and fatigue. */
 export function rest(catalog: Catalog, choices: CharacterChoices, healed: number): CharacterChoices {
   const session = choices.session ?? emptySession();
   const buffs = new Set(catalog.conditions.filter(({ category }) => category === 'buff').map(({ id }) => id));
-  const kept = session.effects.filter((id) => !buffs.has(id) && id !== 'fatigued' && id !== 'exhausted');
+  const kept = session.effects.filter((id) => !buffs.has(id) && id !== 'fatigued' && id !== 'exhausted' && id !== 'flat-footed');
   const effects = session.effects.includes('exhausted') ? [...kept, 'fatigued'] : kept;
+  const rounds = Object.fromEntries(Object.entries(session.rounds ?? {}).filter(([key]) =>
+    key.startsWith('custom:') ? true : effects.includes(key)));
   const next: CharacterChoices = {
     ...choices,
     session: {
-      ...session, damage: Math.max(0, session.damage - Math.max(0, healed)), nonlethal: 0, temp: 0,
-      effects, spentUses: {}, slotsUsed: {},
+      ...clearCombat(session), damage: Math.max(0, session.damage - Math.max(0, healed)), nonlethal: 0, temp: 0,
+      effects, rounds, amounts: Object.fromEntries(Object.entries(session.amounts ?? {}).filter(([id]) => effects.includes(id))),
+      spentUses: {}, slotsUsed: {},
     },
   };
   if (choices.spells) {
@@ -128,7 +184,206 @@ export function modifierLabel(modifier: CustomModifier, skillName?: string): str
   const sign = modifier.value > 0 ? `+${modifier.value}` : `−${-modifier.value}`;
   const target = modifier.target.kind === 'skill' ? (modifier.target.skill === 'all' ? 'All skills' : skillName ?? modifier.target.skill)
     : modifier.target.kind === 'save' ? ({ fort: 'Fortitude', ref: 'Reflex', will: 'Will', saves: 'All saves' })[modifier.target.save]
-      : modifier.target.ability.toUpperCase();
+      : modifier.target.kind === 'stat' ? customStatNames[modifier.target.stat]
+        : modifier.target.ability.toUpperCase();
   return `${sign} ${target}`;
 }
 export type { AbilityId };
+
+/** Sets a combat option's state, applying the Total defense exclusions. A disabled option stays as it is. */
+export function setOption(session: TableSession, id: CombatOptionId, state: 'turn' | 'kept' | undefined): TableSession {
+  const options = { ...session.options };
+  if (state && optionDisabled(session, id)) return session;
+  if (state) {
+    options[id] = state;
+    if (id === 'total-defense') for (const other of ['fighting-defensively', 'charge', 'combat-expertise'] as const) delete options[other];
+  } else delete options[id];
+  return { ...session, options };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Encounters, turns and round-spending states
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Round 1, flat-footed until the first turn. */
+export function startEncounter(session: TableSession): TableSession {
+  return {
+    ...session, encounter: { round: 1, acted: false },
+    effects: session.effects.includes('flat-footed') ? session.effects : [...session.effects, 'flat-footed'],
+  };
+}
+
+const tracked = (choices: CharacterChoices) => choices.trackTurns !== false;
+const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+const nameOf = (catalog: Catalog, id: string) => catalog.conditions.find((entry) => entry.id === id)?.name ?? id;
+
+export interface StateContext { features: readonly Pick<FeatureView, 'id' | 'usesMax'>[] }
+const roundSpenders = (catalog: Catalog) => catalog.features.filter((feature) => feature.state && feature.uses?.per === 'rounds');
+const maxRounds = (ctx: StateContext, featureId: string) => ctx.features.find(({ id }) => id === featureId)?.usesMax ?? 0;
+
+/** Why a round-spending state can't start now. */
+export function stateBlocked(catalog: Catalog, choices: CharacterChoices, featureId: string, ctx: StateContext): string | undefined {
+  const feature = catalog.features.find(({ id }) => id === featureId);
+  const session = choices.session ?? emptySession();
+  const blocker = feature?.state?.blockedBy?.find((id) => session.effects.includes(id));
+  if (feature && blocker) return `Can't ${lower(feature.name)} while ${lower(nameOf(catalog, blocker))}`;
+  if (tracked(choices) && (session.spentUses[featureId] ?? 0) >= maxRounds(ctx, featureId)) return 'No rounds left';
+  return undefined;
+}
+
+/** Starts a round-spending state: one round spent, and one round raged. */
+export function startState(catalog: Catalog, choices: CharacterChoices, featureId: string, ctx: StateContext): { choices: CharacterChoices; note: string } {
+  const feature = catalog.features.find(({ id }) => id === featureId);
+  const state = feature?.state;
+  if (!feature || !state || stateBlocked(catalog, choices, featureId, ctx)) return { choices, note: '' };
+  const session = choices.session ?? emptySession();
+  const active = [...(choices.activeStates ?? []).filter((id) => id !== state.id), state.id];
+  if (!tracked(choices)) return { choices: { ...choices, activeStates: active }, note: `${state.name} · spend rounds with − as you go` };
+  const spent = (session.spentUses[featureId] ?? 0) + 1;
+  const max = maxRounds(ctx, featureId);
+  return {
+    choices: {
+      ...choices, activeStates: active,
+      session: { ...session, spentUses: { ...session.spentUses, [featureId]: spent }, stateRounds: { ...session.stateRounds, [state.id]: 1 } },
+    },
+    note: `${state.name} · ${max - spent} of ${max} rounds left`,
+  };
+}
+
+/** Ends a round-spending state and adds the condition that follows it. */
+export function endState(catalog: Catalog, choices: CharacterChoices, stateId: string): { choices: CharacterChoices; note: string } {
+  const feature = roundSpenders(catalog).find(({ state }) => state?.id === stateId)
+    ?? catalog.features.find(({ state }) => state?.id === stateId);
+  const state = feature?.state;
+  const session = choices.session ?? emptySession();
+  const { [stateId]: raged = 0, ...stateRounds } = session.stateRounds ?? {};
+  const base: CharacterChoices = { ...choices, activeStates: (choices.activeStates ?? []).filter((id) => id !== stateId), session: { ...session, stateRounds } };
+  if (!state?.after || session.effects.includes('exhausted') && state.after.effect === 'fatigued') {
+    return { choices: base, note: `${feature?.name ?? stateId} ended` };
+  }
+  const after = state.after.effect;
+  const rounds = tracked(choices) && raged > 0 ? state.after.roundsPerRound * raged : null;
+  const added = setRounds(toggleOn(catalog, base.session!, after), after, rounds);
+  const label = nameOf(catalog, after);
+  return {
+    choices: { ...base, session: added },
+    note: `${feature!.name} ended · ${label} ${rounds ? `for ${rounds} rounds` : 'until you remove it'}`,
+  };
+}
+const toggleOn = (catalog: Catalog, session: TableSession, id: string) =>
+  session.effects.includes(id) ? session : toggleEffect(catalog, session, id);
+
+export interface TurnResult { choices: CharacterChoices; notes: string[]; flash: string }
+
+/** Everything Start my turn does, in order. Does nothing outside an encounter or with turns off. */
+export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: StateContext): TurnResult {
+  const before = choices.session ?? emptySession();
+  if (!tracked(choices) || !before.encounter) return { choices, notes: [], flash: '' };
+  const notes: string[] = [];
+  const ended: string[] = [];
+  let next: CharacterChoices = choices;
+  let session: TableSession = before;
+
+  // 1. The first turn ends the surprise; later turns count rounds.
+  if (!before.encounter.acted) {
+    session = { ...session, encounter: { ...before.encounter, acted: true } };
+    if (session.effects.includes('flat-footed')) {
+      session = dropEffect(session, 'flat-footed');
+      notes.push('No longer flat-footed');
+    }
+  } else session = { ...session, encounter: { ...before.encounter, round: before.encounter.round + 1 } };
+
+  // 2. Damage over time, then reminders for dice.
+  for (const id of session.effects) {
+    const condition = catalog.conditions.find((entry) => entry.id === id);
+    const amount = session.amounts?.[id];
+    if (condition?.perTurn === 'damage' && amount) {
+      session = applyDamage(session, amount);
+      notes.push(`${condition.name}: took ${amount}`);
+    }
+  }
+  const reminders = [...session.reminders ?? []];
+  for (const entry of session.ongoing ?? []) {
+    if (isDiceAmount(entry.amount)) {
+      const at = reminders.findIndex(({ id }) => id === entry.id);
+      const reminder = { id: entry.id, label: entry.label, amount: entry.amount };
+      if (at >= 0) reminders[at] = reminder; else reminders.push(reminder);
+    } else {
+      session = applyDamage(session, Number(entry.amount));
+      notes.push(`${entry.label}: took ${entry.amount}`);
+    }
+  }
+  session = { ...session, reminders };
+
+  // 3. This-turn options end.
+  for (const [id, state] of Object.entries(session.options ?? {})) {
+    if (state === 'turn') ended.push(combatOptionNames[id as CombatOptionId]);
+  }
+  session = { ...session, options: Object.fromEntries(Object.entries(session.options ?? {}).filter(([, state]) => state === 'kept')) };
+
+  // 4. Durations count down.
+  for (const [key, left] of Object.entries(session.rounds ?? {})) {
+    if (left > 1) { session = setRounds(session, key, left - 1); continue; }
+    if (key.startsWith('custom:')) {
+      const custom = session.custom.find(({ id }) => id === key.slice(7));
+      if (custom) { session = removeCustom(session, custom.id); ended.push(custom.label); }
+    } else if (key.startsWith('ongoing:')) {
+      const entry = session.ongoing?.find(({ id }) => id === key.slice(8));
+      if (entry) { session = removeOngoing(session, entry.id); ended.push(entry.label); }
+    } else {
+      session = dropEffect(session, key);
+      ended.push(nameOf(catalog, key));
+    }
+  }
+
+  // 5. Round-spending states pay one round each, or end.
+  next = { ...choices, session };
+  for (const feature of roundSpenders(catalog)) {
+    const state = feature.state!;
+    if (!next.activeStates?.includes(state.id)) continue;
+    const spent = next.session!.spentUses[feature.id] ?? 0;
+    const max = maxRounds(ctx, feature.id);
+    if (spent < max) {
+      const current = next.session!;
+      next = {
+        ...next, session: {
+          ...current, spentUses: { ...current.spentUses, [feature.id]: spent + 1 },
+          stateRounds: { ...current.stateRounds, [state.id]: (current.stateRounds?.[state.id] ?? 0) + 1 },
+        },
+      };
+      notes.push(`${feature.name} ${max - spent - 1} left`);
+    } else {
+      const result = endState(catalog, next, state.id);
+      notes.push(result.note);
+      next = result.choices;
+    }
+  }
+  const line = [...notes, ...(ended.length ? [`${ended.join(', ')} ended`] : [])];
+  return { choices: next, notes: line, flash: [`Round ${next.session!.encounter!.round}`, ...line].join(' · ') };
+}
+
+/** Ends the encounter: this-turn options, Flat-footed and reminders go. Rounds on effects stay, paused. */
+export function endEncounter(catalog: Catalog, choices: CharacterChoices, { endState: stateId }: { endState?: string }): { choices: CharacterChoices; note: string } {
+  const session = choices.session ?? emptySession();
+  const rounds = session.encounter?.round ?? 0;
+  let next: CharacterChoices = { ...choices, session: { ...clearCombat(dropEffect(session, 'flat-footed')), ongoing: session.ongoing, stateRounds: session.stateRounds } };
+  const notes = [`Encounter ended after ${rounds} ${rounds === 1 ? 'round' : 'rounds'}`];
+  if (stateId) {
+    const result = endState(catalog, next, stateId);
+    next = result.choices;
+    notes.push(result.note);
+  }
+  return { choices: next, note: notes.join(' · ') };
+}
+
+/** Turns turn-tracking off or on. Off ends any encounter and clears durations; on starts clean. */
+export function setTrackTurns(choices: CharacterChoices, on: boolean): CharacterChoices {
+  const session = choices.session ?? emptySession();
+  const cleared = dropEffect(session, 'flat-footed');
+  const { encounter: _encounter, ...rest } = cleared;
+  const options = Object.fromEntries(Object.entries(session.options ?? {}).map(([id, state]) => [id, state && 'kept']));
+  return {
+    ...choices, trackTurns: on,
+    session: { ...rest, rounds: {}, ongoing: [], reminders: [], stateRounds: {}, options },
+  };
+}

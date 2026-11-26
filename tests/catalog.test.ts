@@ -132,7 +132,7 @@ ${extra}`;
         'z-features.yaml': replace('effects: []', 'state: { id: test-state, name: Testing }\n    effects:\n      - { kind: stat-modifier, stat: ac, value: 1, when: test-state }'),
       });
       expect(catalog.features.find(({ id }) => id === 'test-feature')?.state).toEqual({ id: 'test-state', name: 'Testing' });
-      expect(catalog.features.find(({ id }) => id === 'barbarian-rage')?.state).toEqual({ id: 'rage', name: 'Raging' });
+      expect(catalog.features.find(({ id }) => id === 'barbarian-rage')?.state).toMatchObject({ id: 'rage', name: 'Raging' });
     });
 
     it.each([
@@ -176,11 +176,73 @@ entries:
   });
   describe('table content', () => {
     const conditions = loadCatalog(files()).conditions;
-    it('loads 10 conditions and 13 buffs', () => {
-      expect(conditions).toHaveLength(23);
+    it('loads 16 conditions and 16 buffs', () => {
+      expect(conditions).toHaveLength(32);
       expect(conditions.filter(({ category }) => category === 'condition').map(({ id }) => id)).toEqual([
-        'fatigued', 'exhausted', 'shaken', 'frightened', 'sickened', 'dazzled', 'blinded', 'deafened', 'entangled', 'crushing-despair']);
-      expect(conditions.filter(({ category }) => category === 'buff')).toHaveLength(13);
+        'fatigued', 'exhausted', 'shaken', 'frightened', 'sickened', 'dazzled', 'blinded', 'deafened', 'entangled', 'crushing-despair',
+        'flat-footed', 'bleed', 'prone', 'grappled', 'pinned', 'stunned']);
+      expect(conditions.filter(({ category }) => category === 'buff')).toHaveLength(16);
+    });
+    it('loads the nine combat entries with their flags, links and durations', () => {
+      const byId = (id: string) => conditions.find((entry) => entry.id === id)!;
+      for (const id of ['flat-footed', 'bleed', 'prone', 'grappled', 'pinned', 'stunned', 'haste', 'shield-of-faith', 'inspire-courage']) {
+        expect(byId(id)).toBeDefined();
+      }
+      expect(byId('bleed').perTurn).toBe('damage');
+      expect(byId('haste')).toMatchObject({ spell: 'haste', duration: { perLevel: 1 } });
+      expect(byId('bless')).toMatchObject({ spell: 'bless', duration: { perLevel: 10 } });
+      expect(byId('resistance')).toMatchObject({ spell: 'resistance', duration: { rounds: 10 } });
+      expect(byId('exhausted').effects).toContainEqual({ kind: 'combat-flag', flag: 'half-speed' });
+      expect(byId('fatigued').effects).toContainEqual({ kind: 'combat-flag', flag: 'no-run' });
+      expect(byId('stunned').effects).toContainEqual({ kind: 'combat-flag', flag: 'denied-dex' });
+    });
+    it('makes pinned and grappled replace each other', () => {
+      expect(conditions.find(({ id }) => id === 'pinned')?.replaces).toEqual(['grappled']);
+      expect(conditions.find(({ id }) => id === 'grappled')?.replaces).toEqual(['pinned']);
+    });
+    it('links every condition spell to a spell in the catalog', () => {
+      const spellIds = new Set(coreCatalog.spells.map(({ id }) => id));
+      const linked = coreCatalog.conditions.filter(({ spell }) => spell);
+      expect(linked.length).toBeGreaterThanOrEqual(15);
+      for (const { spell } of linked) expect(spellIds.has(spell!)).toBe(true);
+    });
+    it('rejects an unknown condition spell and a duration with two fields', () => {
+      const unknown = files();
+      unknown['conditions.yaml'] = unknown['conditions.yaml']!.replace('spell: haste', 'spell: nope');
+      expect(() => loadCatalog(unknown)).toThrow(/conditions.yaml.*spell.*nope/);
+      const both = files();
+      both['conditions.yaml'] = both['conditions.yaml']!.replace('spell: haste\n    duration: { perLevel: 1 }', 'spell: haste\n    duration: { perLevel: 1, rounds: 3 }');
+      expect(() => loadCatalog(both)).toThrow(/conditions.yaml/);
+    });
+    it('describes rage as a round-spending state and sneak attack with a combat note', () => {
+      const rage = coreCatalog.features.find(({ id }) => id === 'barbarian-rage')!;
+      expect(rage.state).toEqual({ id: 'rage', name: 'Raging', blockedBy: ['fatigued', 'exhausted'], after: { effect: 'fatigued', roundsPerRound: 2 } });
+      expect(coreCatalog.features.find(({ id }) => id === 'rogue-sneak-attack')?.combatNote).toBe('when flanking or the target loses Dex');
+    });
+    it('rejects an unknown blockedBy or after.effect id with its path', () => {
+      const blocked = files();
+      blocked['features-classes.yaml'] = blocked['features-classes.yaml']!.replace('blockedBy: [fatigued, exhausted]', 'blockedBy: [nope]');
+      expect(() => loadCatalog(blocked)).toThrow(/features-classes.yaml.*blockedBy.*nope/);
+      const after = files();
+      after['features-classes.yaml'] = after['features-classes.yaml']!.replace('after: { effect: fatigued', 'after: { effect: nope');
+      expect(() => loadCatalog(after)).toThrow(/features-classes.yaml.*after.*nope/);
+    });
+    it('makes the Dodge feat a dodge bonus', () => {
+      expect(coreCatalog.feats.find(({ id }) => id === 'dodge')?.effects).toEqual([{ kind: 'stat-modifier', stat: 'ac', value: 1, bonusType: 'dodge' }]);
+    });
+    it('lets channel feats spend channel energy and gives powers an action line', () => {
+      for (const id of ['channel-smite', 'turn-undead', 'command-undead', 'alignment-channel', 'elemental-channel']) {
+        const feat = coreCatalog.feats.find((entry) => entry.id === id)!;
+        expect(feat.spends).toBe('cleric-channel-energy');
+        expect(feat.combat?.action).toBeTruthy();
+      }
+      expect(coreCatalog.features.find(({ id }) => id === 'cleric-channel-energy')?.combat).toMatchObject({ action: 'Standard', reach: '30-ft burst' });
+      expect(coreCatalog.features.find(({ id }) => id === 'domain-fire-fire-bolt')?.combat).toMatchObject({ attack: 'ranged-touch' });
+    });
+    it('rejects an unknown spends id with its path', () => {
+      const input = files();
+      input['feats.yaml'] = input['feats.yaml']!.replace('spends: cleric-channel-energy', 'spends: nope');
+      expect(() => loadCatalog(input)).toThrow(/feats.yaml.*spends.*nope/);
     });
     it('resolves replaces references', () => {
       const ids = new Set(conditions.map(({ id }) => id));

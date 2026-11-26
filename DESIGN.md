@@ -214,7 +214,7 @@ Wizards add a Spellbook view with a page meter and an Add to spellbook dialog th
 
 ## At the table
 
-The At the table tab is the play sheet for the non-combat part of a session. Under the heading sits a **Roleplay | Combat** segmented switch (Combat is an empty state). Panels are bordered paper cards. On phones they stack in the order Status, Skills, Ability scores, Saving throws, Today, Inventory, Languages and senses, Session notes; from 52rem the main column holds Skills, Abilities, Saves, Inventory and Languages and the 21rem side column holds Status, Today and Notes.
+The At the table tab is the play sheet for the non-combat part of a session. Under the heading sits a **Roleplay | Combat** segmented switch. Panels are bordered paper cards. On phones they stack in the order Status, Skills, Ability scores, Saving throws, Today, Inventory, Languages and senses, Session notes; from 52rem the main column holds Skills, Abilities, Saves, Inventory and Languages and the 21rem side column holds Status, Today and Notes.
 
 **Status strip.** Current HP over max in the display face with tabular numerals, "Nonlethal N" and "Temp N" when present, a state tag (Dead, Dying, Disabled, Unconscious, Staggered) and an Adjust button. A bar shows green (current minus nonlethal), gold (nonlethal) and blue (temporary). On phones the strip is sticky at the top; from 52rem it is static. Below it, chips: rust for conditions, blue for buffs, green for custom modifiers (`+2 Diplomacy`), and a dashed **+ Condition or buff** chip. Activating a chip ends the effect. Adjust and the effects sheet are bottom sheets on phones and centred dialogs from 52rem, with the focus trap, Escape and focus return of the spell picker.
 
@@ -233,3 +233,13 @@ Skills use two round 2.75rem icon buttons (minus and plus) around the added valu
 ## Equipping
 
 A carried row has one split button. The main part does the obvious thing (`Wield: Main hand`, `Wear on Neck`, `Equip`) and reads `Swap on Shoulders` when the item excludes another one (magic items in one slot, hands, armor, shields; rings only when both are taken). The arrow opens a dialog with a body figure and a list of every location: what is there now, locations the item can't use muted and skipped by the arrow keys, the suggested one selected. Ordinary worn gear keeps sharing a slot and never swaps. The figure is hidden under 40rem.
+
+### Combat view
+
+Combat uses the same bordered paper panels. On phones the order is Status strip, Attacks, Options, Special attacks, Spells, Defense, Saving throws, Movement and Quick items. From a 52rem container the main column holds what you do on your turn (Attacks, Options, Special attacks, Spells) and the 21rem side column holds what happens to you (strip, Defense, Saves, Movement, Quick items). The strip is sticky on phones only.
+
+**Attacks.** In-hand weapons are cards with a green 1px border and a 1.5rem attack number; carried weapons are compact rows (min-height 2.75rem, 1rem attack in muted ink) with a Draw button. Attack and damage numbers turn blue when higher and rust when lower than the character with no effects, and a "+6, 2d6+4 without effects" line explains the change. Tapping a card opens its breakdown.
+
+**Options.** Tiles in two columns (three from 34rem). A half-filled dot with THIS TURN, or a filled dot, a pin and KEPT ON, shows the state; a 500 ms press keeps an option on. **Strip.** The encounter row sits under the HP bar: Start encounter, or the round with End and Start my turn. Durations show after a divider inside the chip ("Bless | 8"); ongoing damage chips and reminders use the rust tint.
+
+**Settings** (`/settings/`) is one column of bordered panels up to 40rem wide: House rules, Combat options, Shop and Appearance. Rules are On/Off switches with a selected tint when on. Shop holds Allow debt and the sell rate (Half, Full, Custom percent); the Shop page shows both in one line with a link to Settings. A missing prerequisite (no starting gold, no class or Intelligence, no race) is a rust note with 1rem below it.

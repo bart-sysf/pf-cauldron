@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import type { PreparedSpell } from '../engine/character';
 import { customName } from '../engine/customization';
 import { isPreparedCaster } from '../engine/spell-preparation';
-import { rest, restPresets, spendUse, useSlot } from '../engine/session';
+import { fullRestHealing, rest, restPresets, spendUse, useSlot } from '../engine/session';
 import { icons } from '../icons';
 import SheetDialog from './SheetDialog.vue';
 import { flash } from './useFlash';
@@ -78,9 +78,10 @@ const open = ref(false);
 const preset = ref('night');
 const healed = ref<number | string>(0);
 const error = ref('');
+const fullHp = computed(() => props.choices.house?.fullHpRest === true);
 function openRest() {
   preset.value = 'night';
-  healed.value = presets.value[0]!.hp;
+  healed.value = fullHp.value ? fullRestHealing(state.value) : presets.value[0]!.hp;
   error.value = '';
   open.value = true;
 }
@@ -95,7 +96,8 @@ const dailyItems = computed(() => (props.choices.inventory?.entries ?? []).flatM
 const changes = computed(() => {
   const session = state.value;
   const amount = Math.max(0, Math.floor(Number(healed.value) || 0));
-  const lines: string[] = [session.damage > 0 ? `Heal ${Math.min(amount, session.damage)} HP` : 'HP already full'];
+  const healing = Math.min(amount, session.damage);
+  const lines: string[] = [session.damage > 0 ? `Heal ${healing} HP${fullHp.value && healing === session.damage ? ' (back to full)' : ''}` : 'HP already full'];
   if (session.nonlethal) lines.push(`Clear ${session.nonlethal} nonlethal damage`);
   if (session.temp) lines.push('Temporary HP ends');
   const slotsSpent = Object.values(session.slotsUsed).some((used) => used.some((count) => count > 0));
@@ -206,7 +208,8 @@ function applyRest() {
 
   <SheetDialog v-if="open" title="Rest" label-id="rest-title" @close="open = false">
     <form id="rest-form" class="sheet-form" @submit.prevent="applyRest">
-      <fieldset class="rest-presets">
+      <p v-if="fullHp" class="rest-house"><strong>Resting restores full HP (house rule)</strong></p>
+      <fieldset v-else class="rest-presets">
         <legend>How long</legend>
         <label v-for="entry in presets" :key="entry.id" class="rest-option">
           <input type="radio" name="rest-preset" :value="entry.id" :checked="preset === entry.id" @change="choose(entry.id)" />

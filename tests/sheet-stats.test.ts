@@ -24,7 +24,7 @@ describe('Worked example 1: Human Barbarian 1', () => {
       fort: 4, will: 0, size: 'medium',
     });
     expect(feature(result, 'barbarian-rage')).toMatchObject({ group: 'Barbarian', uses: '6 rounds/day' });
-    expect(result.states).toEqual([{ id: 'rage', name: 'Raging', active: false }]);
+    expect(result.states).toMatchObject([{ id: 'rage', name: 'Raging', active: false }]);
   });
 
   it('recomputes while raging', () => {

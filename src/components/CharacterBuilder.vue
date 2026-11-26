@@ -31,6 +31,7 @@ import ShopPage from './ShopPage.vue';
 import InventoryPage from './InventoryPage.vue';
 import SpellsPage from './SpellsPage.vue';
 import TablePage from './TablePage.vue';
+import SettingsPage from './SettingsPage.vue';
 
 const { catalog } = defineProps<{ catalog: Catalog }>();
 const storage = createCharacterStorage({
@@ -113,6 +114,7 @@ const identityLine = computed(() => [
 const editorLabel = computed(() => section.value
   ? `${sectionLabels[section.value]}${view.value.mode === 'create' ? ` · Step ${stepIndex.value + 1} of ${characterSteps.length}` : ''}` : undefined);
 const destinationTitle = computed(() => destination.value.mode === 'dashboard' ? 'Dashboard'
+  : destination.value.mode === 'settings' ? 'Choose a character'
   : destination.value.mode === 'table' ? 'Choose a character for the table'
   : destination.value.mode === 'level-up' ? 'Choose a character to level up'
     : destination.value.mode === 'shop' ? 'Choose a character for the shop'
@@ -229,7 +231,7 @@ async function showLocation({ journey, focus = true, reload = false }: {
     phase.value = 'character';
     if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
     if (journey === 'finish') session.choices.creationStep = null;
-    title(route.view.mode === 'level-up' ? 'Level up' : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    title(route.view.mode === 'level-up' ? 'Level up' : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
     await nextTick();
     if (navigation !== routeSequence) return;
     if (route.field) await focusCorrection(route.field, navigation);
@@ -419,6 +421,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
 <template>
   <CharacterHeader v-if="phase === 'character' && active" :name="characterName(choices.name)" :identity="identityLine"
     :status="saveState.label" :status-tone="saveState.tone" :status-action="saveState.action" :heading="view.mode === 'dashboard'"
+    :settings-href="characterHref({ mode: 'settings' }, activeId)"
     @retry="save()" @reload="showLocation({ reload: true })" @delete="openDelete" />
   <header v-else class="app-header">
     <div class="app-shell app-header-inner">
@@ -489,8 +492,12 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
     <TablePage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" />
   </main>
 
+  <main v-else-if="active && view.mode === 'settings'" class="editor editor-sheet">
+    <SettingsPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :character-id="activeId" />
+  </main>
+
   <main v-else-if="active && view.mode === 'shop'" class="editor editor-sheet">
-    <ShopPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" />
+    <ShopPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :character-id="activeId" />
   </main>
 
   <main v-else-if="active && view.mode === 'spells'" class="editor editor-sheet">

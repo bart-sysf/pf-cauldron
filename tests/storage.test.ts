@@ -525,6 +525,45 @@ describe('versioned character roster', () => {
       });
     });
 
+    it('round-trips rounds, amounts, ongoing damage, reminders, an encounter, options, state rounds, house rules and castAs', async () => {
+      const { make } = setup();
+      const combat = {
+        ...session(), rounds: { bless: 8, 'custom:c1': 2, 'ongoing:o1': 3 }, amounts: { bleed: 2 },
+        ongoing: [{ id: 'o1', label: 'Acid arrow', amount: '2d4' }, { id: 'o2', label: 'Burning', amount: '1d6+1' }],
+        reminders: [{ id: 'r1', label: 'Acid arrow', amount: '2d4' }], encounter: { round: 3, acted: true },
+        options: { 'power-attack': 'kept', charge: 'turn' }, stateRounds: { rage: 2 }, difficultTerrain: true,
+      };
+      const choices = {
+        ...draft(), session: combat, house: { freeAmmo: true, fullHpRest: false }, optionTaps: 'turn', trackTurns: false,
+        spells: { favorites: [], classes: { cleric: { prepared: [{ slotLevel: 1, spellId: 'command', slot: 'regular', cast: true, castAs: 'cure-light-wounds' }], saved: [] } } },
+      } as unknown as CharacterChoices;
+      expect(await make().create('combat', choices)).toMatchObject({ ok: true });
+      const loaded = await make().load('combat');
+      expect(loaded.status === 'restored' && loaded.record.choices).toMatchObject({
+        session: combat, house: { freeAmmo: true, fullHpRest: false }, optionTaps: 'turn', trackTurns: false,
+        spells: { classes: { cleric: { prepared: [{ castAs: 'cure-light-wounds' }] } } },
+      });
+    });
+
+    it.each([
+      ['ongoing amount "2d"', { session: { ...session(), ongoing: [{ id: 'o', label: 'Acid', amount: '2d' }] } }],
+      ['a rounds value of 0', { session: { ...session(), rounds: { bless: 0 } } }],
+      ['an option value "on"', { session: { ...session(), options: { charge: 'on' } } }],
+      ['an unknown option id', { session: { ...session(), options: { nope: 'kept' } } }],
+      ['encounter round 0', { session: { ...session(), encounter: { round: 0, acted: false } } }],
+      ['an ongoing label that is too long', { session: { ...session(), ongoing: [{ id: 'o', label: 'x'.repeat(41), amount: '3' }] } }],
+      ['an amounts value of 0', { session: { ...session(), amounts: { bleed: 0 } } }],
+      ['optionTaps "all"', { optionTaps: 'all' }],
+      ['house.freeAmmo as text', { house: { freeAmmo: 'yes' } }],
+      ['trackTurns as text', { trackTurns: 'no' }],
+      ['castAs that is not text', { spells: { favorites: [], classes: { w: { prepared: [{ slotLevel: 1, spellId: 's', slot: 'regular', castAs: 3 }], saved: [] } } } }],
+    ])('keeps a record with %s for recovery', async (_name, extra) => {
+      const { make, indexedDB } = setup();
+      const record = { schemaVersion: 4, id: 'broken', ...versions, choices: { ...draft(), ...extra } };
+      await seed(indexedDB, record);
+      expect((await make().load('broken')).status).toBe('recovery');
+    });
+
     it('copies the session when a draft session saves', async () => {
       const { make } = setup();
       const store = make();

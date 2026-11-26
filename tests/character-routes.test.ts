@@ -13,6 +13,7 @@ describe('character page URLs', () => {
     { mode: 'inventory' },
     { mode: 'spells' },
     { mode: 'table' },
+    { mode: 'settings' },
     ...characterSteps.flatMap((section): CharacterView[] => [
       { mode: 'create', section }, { mode: 'edit', section },
     ]),
@@ -34,6 +35,12 @@ describe('character page URLs', () => {
     expect(characterRoute(new URL('/table/?character=abc', origin))).toEqual({ kind: 'character', view: { mode: 'table' }, id: 'abc' });
     expect(characterHref({ mode: 'table' }, 'abc')).toBe('/table/?character=abc');
     expect(characterRoute(new URL('/table/', origin))).toEqual({ kind: 'choose', view: { mode: 'table' } });
+  });
+
+  it('routes the Settings page', () => {
+    expect(characterRoute(new URL('/settings/?character=abc', origin))).toEqual({ kind: 'character', view: { mode: 'settings' }, id: 'abc' });
+    expect(characterHref({ mode: 'settings' }, 'abc')).toBe('/settings/?character=abc');
+    expect(characterRoute(new URL('/settings/', origin))).toEqual({ kind: 'choose', view: { mode: 'settings' } });
   });
 
   it('sends the old equipment page to the inventory and keeps the query', () => {
