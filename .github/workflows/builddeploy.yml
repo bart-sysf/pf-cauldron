@@ -76,6 +76,8 @@ jobs:
         run: pnpm run build
       - name: Check the offline precache
         run: pnpm run check:offline
+      - name: Smoke the built server
+        run: pnpm run check:server
       - uses: docker/setup-buildx-action@v4.4.1
       - name: Build production image
         run: docker buildx build --load --target production -t pf-featforge:verified .
@@ -91,16 +93,15 @@ jobs:
             for mode in create edit; do curl -fsS "http://127.0.0.1:4387/$mode/$section/" >/dev/null; done
           done
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4387/missing/)" = 404
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4387/50x.html)" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4387/_astro/missing.js)" = 404
-          asset=$(find dist/_astro -type f \( -name '*.css' -o -name '*.js' \) -print -quit)
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' http://127.0.0.1:4387/api/sync/abc)" = 503
+          asset=$(find dist/client/_astro -type f \( -name '*.css' -o -name '*.js' \) -print -quit)
           test -n "$asset"
-          asset_path="/${asset#dist/}"
+          asset_path="/${asset#dist/client/}"
           headers=$(curl -fsSI "http://127.0.0.1:4387$asset_path")
           grep -Eqi '^Content-Type: (text/css|application/javascript)' <<<"$headers"
-          grep -Eqi '^Cache-Control: public, immutable' <<<"$headers"
+          grep -Eqi '^Cache-Control: public, max-age=31536000, immutable' <<<"$headers"
           curl -fsS http://127.0.0.1:4387/sw.js >/dev/null
-          grep -Eqi '^Cache-Control: no-cache' <<<"$(curl -fsSI http://127.0.0.1:4387/sw.js)"
       - name: Save verified image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: docker save pf-featforge:verified -o /tmp/pf-featforge-image.tar

@@ -41,7 +41,7 @@ function readTree(root) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const problems = offlineProblems(readTree(fileURLToPath(new URL('../dist/', import.meta.url))));
+  const problems = offlineProblems(readTree(fileURLToPath(new URL('../dist/client/', import.meta.url))));
   for (const problem of problems) console.error(problem);
   process.exit(problems.length ? 1 : 0);
 }
