@@ -4,6 +4,7 @@ import {
   buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, type TwoWeapon, type WeaponEffect, type WeaponLine,
 } from './equipment';
 import { stack, type TypedValue } from './modifiers';
+import { mergeClassFeatures } from './multiclass';
 import { evaluateScale } from './scale';
 
 const abilityIds = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
@@ -574,10 +575,14 @@ export function evaluateSheet(input: SheetInput) {
   });
   const groupRank = new Map<string, number>();
   for (const { rank, group } of views) groupRank.set(group, Math.min(groupRank.get(group) ?? rank, rank));
-  const features = views
+  const classSources = new Map(active.flatMap(({ feature }) => feature.source.kind === 'class'
+    ? [[feature.id, { classId: feature.source.classId, effects: JSON.stringify(feature.effects) }] as const] : []));
+  const features = mergeClassFeatures(views
     .map((item, index) => ({ ...item, index }))
     .sort((a, b) => groupRank.get(a.group)! - groupRank.get(b.group)! || a.group.localeCompare(b.group) || a.unlock - b.unlock || a.index - b.index)
-    .map(({ view }) => view);
+    .map(({ view }) => view), classSources, [...classLevels].map(([id, level]) => ({
+    id, level, name: catalog.classes.find((entry) => entry.id === id)?.name ?? id,
+  })));
   const states: StateView[] = active.flatMap(({ feature }) =>
     feature.state ? [{ ...feature.state, active: activeStates.has(feature.state.id) }] : []);
 
