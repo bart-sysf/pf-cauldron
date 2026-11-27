@@ -1,3 +1,26 @@
+# [1.16.0](https://github.com/bart-sysf/pf-featforge/compare/v1.15.0...v1.16.0) (2026-11-27)
+
+
+### Bug Fixes
+
+* accept the Node server's text/javascript type in the image smoke check ([795c902](https://github.com/bart-sysf/pf-featforge/commit/795c902e9d19c08a36c084be7454ef7c1486d79d))
+* keep sync conflicts and links safe across pulls, pushes and stop ([2d50c9c](https://github.com/bart-sysf/pf-featforge/commit/2d50c9cf9bb14b9a5dee7cde42e22689fc9c2fca))
+* read the asset cache headers with GET in the image smoke check ([6ccb99e](https://github.com/bart-sysf/pf-featforge/commit/6ccb99e60b7f174951e435eb5e6528f848257012))
+* stop the conflict tests racing the debounce timer ([553af6a](https://github.com/bart-sysf/pf-featforge/commit/553af6ab3eb73c78e4e61ec2ad576760b72212c4))
+
+
+### Features
+
+* add sync tokens and the sync API ([662c3ad](https://github.com/bart-sysf/pf-featforge/commit/662c3ad5f641966864a77ed292a82b529f91f2fc))
+* add the link-open page and the read-only shared sheet ([dc52754](https://github.com/bart-sysf/pf-featforge/commit/dc527541037c249d027c365503fa7579a2057b76))
+* add the sync client and service ([b2e3bea](https://github.com/bart-sysf/pf-featforge/commit/b2e3bea9bbc36babf8983e6cd0439b71da141b99))
+* add the sync dialog, header status, conflict sheet and roster badge ([4fa4949](https://github.com/bart-sysf/pf-featforge/commit/4fa49498f3d28bfe75e4b060067707fa6dfa0330))
+* document sync in the privacy policy, footer, features page and README ([a3feb9d](https://github.com/bart-sysf/pf-featforge/commit/a3feb9d527da2f8bf32f943aabe0d468b4ae65af))
+* export all characters as one backup file ([8c3fb43](https://github.com/bart-sysf/pf-featforge/commit/8c3fb43596d5f3ec89e2cfd676baa70f1d005236))
+* serve Cauldron from a Node server with prerendered pages ([018f5fa](https://github.com/bart-sysf/pf-featforge/commit/018f5fa7a4d4acc539306372f44931f9cc587b94))
+* show an install hint on touch devices ([1a1468c](https://github.com/bart-sysf/pf-featforge/commit/1a1468c1071b3213c81ce06a33bb83628084509a))
+* store sync links and replace records from sync on the device ([ec7b96b](https://github.com/bart-sysf/pf-featforge/commit/ec7b96b4327aa22a8e2e54ba413ff001dcf0c59c))
+
 # [1.15.0](https://github.com/bart-sysf/pf-featforge/compare/v1.14.1...v1.15.0) (2026-11-27)
 
 
