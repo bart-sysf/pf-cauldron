@@ -11,6 +11,8 @@ const props = defineProps<{
   result: ReturnType<typeof evaluateCharacter>;
   choices: CharacterChoices;
   characterId: string;
+  /** A shared sheet: no state toggles and no link to the table. */
+  readonly?: boolean;
 }>();
 defineEmits<{ toggleState: [id: string] }>();
 const activeEffects = computed(() => activeEffectNames(props.catalog, props.choices.session ?? emptySession()));
@@ -23,9 +25,9 @@ const tableHref = computed(() => characterHref({ mode: 'table' }, props.characte
       <section class="review-section">
         <h2 id="statistics-heading">Statistics</h2>
         <CharacterStats :stats="result.stats" :iterative-attacks="result.progression.iterativeAttacks"
-          :conditionals="result.conditionals" :defenses="result.defenses" :states="result.states"
+          :conditionals="result.conditionals" :defenses="result.defenses" :states="readonly ? [] : result.states"
           :spell-failure="result.stats.spellFailure" :equipment="result.equipment" @toggle-state="$emit('toggleState', $event)" />
-        <p v-if="activeEffects.length" class="active-effects">Active: {{ activeEffects.join(', ') }} · <a :href="tableHref">At the table</a></p>
+        <p v-if="activeEffects.length" class="active-effects">Active: {{ activeEffects.join(', ') }}<template v-if="!readonly"> · <a :href="tableHref">At the table</a></template></p>
       </section>
     </div>
   </article>

@@ -50,3 +50,16 @@ export function useFlash(): { flashes: Readonly<Ref<readonly Flash[]>>; pause(id
     resume: (id) => { if (timeouts.has(id)) start(id); },
   };
 }
+
+const pendingKey = 'cauldron-flash';
+/** Keeps a notice across a page navigation (sessionStorage; best effort). */
+export function flashAfterNavigation(message: string) {
+  try { sessionStorage.setItem(pendingKey, message); } catch { /* the notice is optional */ }
+}
+/** Shows and clears a notice saved by flashAfterNavigation. */
+export function flashPending() {
+  try {
+    const message = sessionStorage.getItem(pendingKey);
+    if (message) { sessionStorage.removeItem(pendingKey); flash(message); }
+  } catch { /* nothing to show */ }
+}

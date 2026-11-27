@@ -1,0 +1,10 @@
+---
+export const prerender = true;
+import AppPage from '../layouts/AppPage.astro';
+import LinkPage from '../components/LinkPage.vue';
+import { coreCatalog } from '../catalog/core';
+---
+
+<AppPage title="Open a synced character · Cauldron" noindex>
+  <LinkPage client:load catalog={coreCatalog} />
+</AppPage>

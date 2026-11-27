@@ -16,7 +16,7 @@ Players can create a level 1 character through skippable guided steps, review th
 
 ## Operating Context
 
-Cauldron runs as a static site. Each browser origin keeps its own roster in IndexedDB. A stable URL opens each saved character and its section editors.
+Cauldron is prerendered pages with a small sync API backed by S3. Each browser origin keeps its own roster in IndexedDB, and a character is stored on the server only after the player turns on sync for it. A stable URL opens each saved character and its section editors.
 
 ## Capabilities and Constraints
 

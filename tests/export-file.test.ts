@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { exportDocument, exportFileName } from '../src/engine/export-file';
+import { exportDocument, exportFileName, rosterDocument, rosterFileName } from '../src/engine/export-file';
 import { createCharacter } from '../src/engine/character';
 
 describe('export file', () => {
@@ -15,6 +15,14 @@ describe('export file', () => {
     const record = { schemaVersion: 4 as const, id: 'a', rulesetVersion: 'r', sourceVersions: { core: '2.0.0' }, choices: createCharacter() };
     expect(exportDocument(record, '1.13.0', new Date('2026-11-26T17:05:00.000Z'))).toEqual({
       format: 'cauldron-character', formatVersion: 1, exportedAt: '2026-11-26T17:05:00.000Z', appVersion: '1.13.0', record,
+    });
+  });
+
+  it('names and wraps a roster export', () => {
+    expect(rosterFileName(new Date(2026, 10, 27))).toBe('cauldron-roster-2026-11-27.json');
+    const record = { schemaVersion: 4 as const, id: 'a', rulesetVersion: 'r', sourceVersions: { core: '2.0.0' }, choices: createCharacter() };
+    expect(rosterDocument([record, { ...record, id: 'b' }], '1.15.0', new Date('2026-11-27T17:05:00.000Z'))).toEqual({
+      format: 'cauldron-roster', formatVersion: 1, exportedAt: '2026-11-27T17:05:00.000Z', appVersion: '1.15.0', characters: [record, { ...record, id: 'b' }],
     });
   });
 });

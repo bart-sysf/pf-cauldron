@@ -1,0 +1,66 @@
+// Starts the built server from a copy of dist/ without node_modules and checks the main routes.
+import { spawn } from 'node:child_process';
+import { cpSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { createServer } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const dist = fileURLToPath(new URL('../dist/', import.meta.url));
+
+function freePort() {
+  return new Promise((resolve, reject) => {
+    const server = createServer();
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', () => {
+      const { port } = server.address();
+      server.close(() => resolve(port));
+    });
+  });
+}
+
+const problems = [];
+const check = (condition, message) => { if (!condition) problems.push(message); };
+
+const directory = mkdtempSync(join(tmpdir(), 'cauldron-smoke-'));
+cpSync(dist, join(directory, 'dist'), { recursive: true });
+const port = await freePort();
+const env = { PATH: process.env.PATH, HOST: '127.0.0.1', PORT: String(port), NODE_ENV: 'production' };
+const server = spawn(process.execPath, ['dist/server/entry.mjs'], { cwd: directory, env, stdio: ['ignore', 'pipe', 'pipe'] });
+let output = '';
+server.stdout.on('data', (chunk) => { output += chunk; });
+server.stderr.on('data', (chunk) => { output += chunk; });
+let exited = false;
+server.once('exit', () => { exited = true; });
+
+const base = `http://127.0.0.1:${port}`;
+try {
+  for (let attempt = 0; attempt < 50 && !exited; attempt++) {
+    try { await fetch(`${base}/`); break; } catch { await new Promise((resolve) => setTimeout(resolve, 200)); }
+  }
+  check(!exited, `server exited early:\n${output}`);
+  if (!exited) {
+    const home = await fetch(`${base}/`);
+    check(home.status === 200 && (home.headers.get('content-type') ?? '').includes('text/html'), 'GET / is not 200 HTML');
+    check((await fetch(`${base}/dashboard/`)).status === 200, 'GET /dashboard/ is not 200');
+    check((await fetch(`${base}/missing/`)).status === 404, 'GET /missing/ is not 404');
+    const api = await fetch(`${base}/api/sync/abc`, { headers: { Authorization: `Bearer ${'a'.repeat(43)}` } });
+    const body = await api.json().catch(() => null);
+    check(api.status === 503 && body?.error === 'not-configured', `GET /api/sync/abc gave ${api.status} ${JSON.stringify(body)}, expected 503 not-configured`);
+    const asset = readdirSync(join(directory, 'dist/client/_astro')).find((name) => name.endsWith('.js'));
+    check(Boolean(asset), 'no /_astro/*.js asset in the build');
+    if (asset) {
+      const response = await fetch(`${base}/_astro/${asset}`);
+      check((response.headers.get('cache-control') ?? '').includes('immutable'), `/_astro/${asset} is not immutable`);
+    }
+    const missing = await fetch(`${base}/_astro/missing.js`);
+    check(missing.status === 404, `GET /_astro/missing.js is ${missing.status}, expected 404`);
+    check((await fetch(`${base}/sw.js`)).status === 200, 'GET /sw.js is not 200');
+  }
+} finally {
+  server.kill();
+  rmSync(directory, { recursive: true, force: true });
+}
+
+for (const problem of problems) console.error(problem);
+process.exit(problems.length ? 1 : 0);

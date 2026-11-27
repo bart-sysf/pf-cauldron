@@ -14,6 +14,8 @@ const props = defineProps<{
   characterId: string;
   editHref: (field: string) => string;
   only?: CharacterStep;
+  /** A shared sheet: no edit links, no favorite hearts. */
+  readonly?: boolean;
 }>();
 defineEmits<{ toggleFavorite: [id: string] }>();
 const favorites = computed(() => props.choices.favoriteSkills ?? []);
@@ -96,7 +98,7 @@ function choiceEntries(group: Group) {
       <section v-if="!only" class="review-section" aria-labelledby="information-review-heading">
         <div class="review-section-heading">
           <h2 id="information-review-heading">Character information</h2>
-          <a class="edit-link" :href="editLink('information')" aria-label="Edit character information">Edit</a>
+          <a v-if="!readonly" class="edit-link" :href="editLink('information')" aria-label="Edit character information">Edit</a>
         </div>
         <dl v-if="identity.length" class="identity-grid compact-identity-grid">
           <div v-for="[label, value] in identity" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
@@ -110,10 +112,12 @@ function choiceEntries(group: Group) {
           </dl>
           <ul v-if="result.optionalDetails.length || result.optionalConflicts.length" class="optional-prompts">
             <li v-for="item in result.optionalConflicts" :key="item.field" class="error">
-              <a class="issue-link" :href="editHref(item.field)">{{ item.message }}</a>
+              <template v-if="readonly">{{ item.message }}</template>
+              <a v-else class="issue-link" :href="editHref(item.field)">{{ item.message }}</a>
             </li>
             <li v-for="item in result.optionalDetails" :key="item.field">
-              <a class="issue-link" :href="editHref(item.field)">{{ item.message }}</a>
+              <template v-if="readonly">{{ item.message }}</template>
+              <a v-else class="issue-link" :href="editHref(item.field)">{{ item.message }}</a>
             </li>
           </ul>
         </details>
@@ -121,7 +125,7 @@ function choiceEntries(group: Group) {
       <section v-for="section in sections" :key="section.id" class="review-section" :aria-labelledby="`${section.id}-review-heading`">
         <div class="review-section-heading">
           <h2 :id="`${section.id}-review-heading`">{{ sectionLabels[section.id] }}</h2>
-          <a v-if="!only" class="edit-link" :href="editLink(section.id)" :aria-label="`Edit ${sectionLabels[section.id].toLowerCase()}`">Edit</a>
+          <a v-if="!only && !readonly" class="edit-link" :href="editLink(section.id)" :aria-label="`Edit ${sectionLabels[section.id].toLowerCase()}`">Edit</a>
         </div>
         <template v-if="section.id === 'abilities'">
           <p class="section-note">
@@ -149,7 +153,7 @@ function choiceEntries(group: Group) {
             <ol class="level-list">
               <li v-for="row in laterLevels" :key="row.level">
                 <span>Level {{ row.level }} · {{ row.name }} {{ row.classLevel }}</span>
-                <a class="edit-link" :href="levelEditHref(characterId, row.level)" :aria-label="`Edit level ${row.level}`">Edit</a>
+                <a v-if="!readonly" class="edit-link" :href="levelEditHref(characterId, row.level)" :aria-label="`Edit level ${row.level}`">Edit</a>
               </li>
             </ol>
           </template>
@@ -196,7 +200,7 @@ function choiceEntries(group: Group) {
               <tbody>
                 <tr v-for="skill in skillRows" :key="skill.id">
                   <th scope="row">
-                    <button type="button" class="heart-button heart-inline" :class="{ on: favorites.includes(skill.id) }" :aria-pressed="favorites.includes(skill.id)"
+                    <button v-if="!readonly" type="button" class="heart-button heart-inline" :class="{ on: favorites.includes(skill.id) }" :aria-pressed="favorites.includes(skill.id)"
                       :aria-label="favorites.includes(skill.id) ? `Remove ${skill.name} from favorites` : `Add ${skill.name} to favorites`"
                       @click="$emit('toggleFavorite', skill.id)"><HeartIcon :filled="favorites.includes(skill.id)" /></button>
                     {{ skill.name }} <span class="skill-ability">{{ skill.ability.toUpperCase() }}</span></th>
@@ -212,7 +216,8 @@ function choiceEntries(group: Group) {
               </tbody>
             </table>
             <div v-for="[id, rank] in result.inactiveSkills" :key="id" class="review-pick">
-              <a class="issue-link" :href="editHref(`skill:${id}`)">{{ id }} · {{ rank }} retained rank · Unavailable skill</a>
+              <template v-if="readonly">{{ id }} · {{ rank }} retained rank · Unavailable skill</template>
+              <a v-else class="issue-link" :href="editHref(`skill:${id}`)">{{ id }} · {{ rank }} retained rank · Unavailable skill</a>
             </div>
           </details>
         </template>
@@ -230,8 +235,8 @@ function choiceEntries(group: Group) {
             <p v-for="line in entry.description" :key="line" class="choice-description">{{ line }}</p>
             <p class="choice-meta">{{ entry.unselected ? 'Not chosen yet' : entry.meta }}</p>
             <p v-for="conflict in entry.conflicts" :key="conflict.name" class="choice-conflict">
-              <a v-if="!only" class="issue-link" :href="conflict.href">{{ conflict.name }} · Inactive conflict</a>
-              <template v-else>{{ conflict.name }}</template>
+              <a v-if="!only && !readonly" class="issue-link" :href="conflict.href">{{ conflict.name }} · Inactive conflict</a>
+              <template v-else>{{ conflict.name }}<template v-if="readonly"> · Inactive conflict</template></template>
               <span v-if="conflict.reason" class="error"> {{ conflict.reason }}</span>
             </p>
           </li>

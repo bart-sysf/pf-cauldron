@@ -11,3 +11,12 @@ export function exportFileName(name: string, date: Date): string {
 export function exportDocument(record: CharacterRecord, appVersion: string, now: Date) {
   return { format: 'cauldron-character', formatVersion: 1, exportedAt: now.toISOString(), appVersion, record };
 }
+
+/** `cauldron-roster-<yyyy-mm-dd>.json` with the local date. */
+export function rosterFileName(date: Date): string {
+  return `cauldron-roster-${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}.json`;
+}
+
+export function rosterDocument(records: CharacterRecord[], appVersion: string, now: Date) {
+  return { format: 'cauldron-roster', formatVersion: 1, exportedAt: now.toISOString(), appVersion, characters: records };
+}

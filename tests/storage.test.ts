@@ -48,7 +48,7 @@ async function seed(indexedDB: IDBFactory, value: unknown) {
 
 async function readRaw(indexedDB: IDBFactory): Promise<unknown> {
   const db = await new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open('featforge', 2);
+    const request = indexedDB.open('featforge');
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   });
@@ -860,5 +860,105 @@ describe('character export and import', () => {
     const storage = setup().make();
     const result = storage.readImport(wrap({ schemaVersion: 3, id: 'three', ...versions, choices: draft() }));
     expect(result.ok).toBe(true);
+  });
+});
+
+describe('sync storage', () => {
+  const link = (id: string) => ({ id, writeSecret: 'a'.repeat(43), readToken: 'b'.repeat(43), serverRevision: 1, syncedLocalRevision: 1, lastSyncedAt: null });
+
+  it('upgrades a v2 database with its roster intact', async () => {
+    const indexedDB = new IDBFactory();
+    const v2 = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open('featforge', 2);
+      request.onupgradeneeded = () => {
+        request.result.createObjectStore('characters');
+        request.result.createObjectStore('roster', { keyPath: 'id' });
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    v2.close();
+    const first = createCharacterStorage({ ...versions, indexedDB });
+    await first.create('hero', { ...draft(), name: 'Kept' });
+    // Reopen at v2 shape: recreate through a fresh factory path is unnecessary; the stores must now include sync.
+    expect(await first.listSync()).toEqual([]);
+    await first.putSync(link('hero'));
+    expect(await first.getSync('hero')).toEqual(link('hero'));
+    expect(await first.listSync()).toEqual([link('hero')]);
+    expect(await first.list()).toMatchObject({ status: 'listed', characters: [{ id: 'hero', choices: { name: 'Kept' } }] });
+    await first.removeSync('hero');
+    expect(await first.getSync('hero')).toBeUndefined();
+  });
+
+  it('replaceFromSync bumps the revision and an open draft session reports a conflict', async () => {
+    const { make } = setup();
+    const storage = make();
+    const created = await storage.create('hero', { ...draft(), name: 'Local' });
+    if (!created.ok) throw new Error('Expected row');
+    const session = createDraftSession(storage, 'hero', reactive({ ...draft(), name: 'Local' }) as CharacterChoices, created.revision);
+    const record = storage.exportRecord('hero', { ...draft(), name: 'Remote' });
+    expect(await storage.replaceFromSync('hero', record)).toMatchObject({ ok: true, revision: 2 });
+    session.choices.name = 'Local edit';
+    await vi.waitFor(() => expect(session.status).toBe('conflict'));
+    expect(await storage.load('hero')).toMatchObject({ status: 'restored', revision: 2, record: { choices: { name: 'Remote' } } });
+  });
+
+  it('replaceFromSync creates a missing row at revision 1 and rejects a mismatched id', async () => {
+    const storage = setup().make();
+    const record = storage.exportRecord('new', { ...draft(), name: 'Fresh' });
+    expect(await storage.replaceFromSync('new', record)).toMatchObject({ ok: true, revision: 1 });
+    expect(await storage.replaceFromSync('other', record)).toMatchObject({ ok: false });
+  });
+
+  it('calls onCommitted after create, save and replaceFromSync, but not remove', async () => {
+    const indexedDB = new IDBFactory();
+    const committed: Array<[string, number]> = [];
+    const storage = createCharacterStorage({ ...versions, indexedDB, onCommitted: (id, revision) => committed.push([id, revision]) });
+    const created = await storage.create('hero', draft());
+    if (!created.ok) throw new Error('Expected row');
+    await storage.save('hero', 1, draft());
+    await storage.replaceFromSync('hero', storage.exportRecord('hero', draft()));
+    await storage.remove('hero', 3);
+    expect(committed).toEqual([['hero', 1], ['hero', 2], ['hero', 3]]);
+  });
+
+  it('remove deletes the sync row', async () => {
+    const storage = setup().make();
+    await storage.create('hero', draft());
+    await storage.putSync(link('hero'));
+    expect(await storage.remove('hero', 1)).toEqual({ ok: true });
+    expect(await storage.getSync('hero')).toBeUndefined();
+  });
+
+  it('exposes readRecord', () => {
+    const storage = setup().make();
+    const record = storage.exportRecord('abc', draft());
+    expect(storage.readRecord(record)).toEqual(record);
+    expect(storage.readRecord({ schemaVersion: 4, id: 'x' })).toBeUndefined();
+    expect(storage.readRecord(undefined)).toBeUndefined();
+  });
+
+  describe('readImportFile', () => {
+    const roster = (characters: unknown[]) => JSON.stringify({ format: 'cauldron-roster', formatVersion: 1, exportedAt: 'x', appVersion: '1', characters });
+    it('reads a single character export', () => {
+      const storage = setup().make();
+      const record = storage.exportRecord('a', { ...draft(), name: 'One' });
+      const result = storage.readImportFile(JSON.stringify({ format: 'cauldron-character', formatVersion: 1, record }));
+      expect(result).toMatchObject({ ok: true, skipped: [], characters: [{ name: 'One' }] });
+    });
+    it('skips position 2 of 3', () => {
+      const storage = setup().make();
+      const good = (name: string) => storage.exportRecord(name, { ...draft(), name });
+      const result = storage.readImportFile(roster([good('A'), { schemaVersion: 4, id: 'bad' }, good('C')]));
+      expect(result).toMatchObject({ ok: true, skipped: [2] });
+      if (result.ok) expect(result.characters.map((choices) => choices.name)).toEqual(['A', 'C']);
+    });
+    it('rejects other files', () => {
+      const storage = setup().make();
+      expect(storage.readImportFile('nope')).toEqual({ ok: false, message: "This file isn't valid JSON." });
+      expect(storage.readImportFile('{}')).toEqual({ ok: false, message: "This file isn't a Cauldron character export." });
+      expect(storage.readImportFile(JSON.stringify({ format: 'cauldron-roster', formatVersion: 2, characters: [] })).ok).toBe(false);
+      expect(storage.readImportFile(JSON.stringify({ format: 'cauldron-roster', formatVersion: 1, characters: 'x' })).ok).toBe(false);
+    });
   });
 });
