@@ -3,7 +3,7 @@ import { abilities, alignments, characterSteps, combatOptionIds, customStats, ha
 import type { AbilityId } from '../catalog/types.ts';
 
 const SCHEMA_VERSION = 4;
-const DATABASE_VERSION = 2;
+const DATABASE_VERSION = 3;
 
 export interface CharacterRecord {
   schemaVersion: typeof SCHEMA_VERSION;
@@ -30,7 +30,20 @@ export interface StorageOptions {
   sourceVersions: Record<string, string>;
   databaseName?: string;
   indexedDB?: IDBFactory;
+  /** Called after a successful create, save or replaceFromSync, never after remove. */
+  onCommitted?: (id: string, revision: number) => void;
 }
+export interface SyncLink {
+  id: string;
+  writeSecret: string;
+  readToken: string;
+  serverRevision: number;
+  syncedLocalRevision: number;
+  lastSyncedAt: string | null;
+}
+export type ImportFileResult =
+  | { ok: true; characters: CharacterChoices[]; skipped: number[] }
+  | { ok: false; message: string };
 
 function object(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -375,6 +388,7 @@ export function createCharacterStorage(options: StorageOptions) {
       request.onupgradeneeded = () => {
         const db = request.result;
         const tx = request.transaction!;
+        if (!db.objectStoreNames.contains('sync')) db.createObjectStore('sync', { keyPath: 'id' });
         const oldStore = db.objectStoreNames.contains('characters') ? tx.objectStore('characters') : db.createObjectStore('characters');
         const roster = db.objectStoreNames.contains('roster') ? tx.objectStore('roster') : db.createObjectStore('roster', { keyPath: 'id' });
         const current = oldStore.get('current');
@@ -474,6 +488,7 @@ export function createCharacterStorage(options: StorageOptions) {
           return get;
         });
         const revision = create ? 1 : expectedRevision + 1;
+        options.onCommitted?.(id, revision);
         return { ok: true as const, record: structuredClone(record), revision };
       });
     } catch (error) {
@@ -492,7 +507,62 @@ export function createCharacterStorage(options: StorageOptions) {
     if (!record) return { ok: false, message: "This character uses a format or rules this version of Cauldron can't read." };
     return { ok: true, choices: structuredClone(record.choices) };
   }
+  function readImportFile(text: string): ImportFileResult {
+    let wrapper: unknown;
+    try { wrapper = JSON.parse(text); } catch { return { ok: false, message: "This file isn't valid JSON." }; }
+    if (object(wrapper) && wrapper.format === 'cauldron-roster' && wrapper.formatVersion === 1 && Array.isArray(wrapper.characters)) {
+      const characters: CharacterChoices[] = [];
+      const skipped: number[] = [];
+      wrapper.characters.forEach((entry, index) => {
+        const record = normalizeRecord(entry);
+        if (record) characters.push(structuredClone(record.choices));
+        else skipped.push(index + 1);
+      });
+      return { ok: true, characters, skipped };
+    }
+    if (object(wrapper) && wrapper.format === 'cauldron-roster') return { ok: false, message: "This file isn't a Cauldron character export." };
+    const single = readImport(text);
+    return single.ok ? { ok: true, characters: [single.choices], skipped: [] } : single;
+  }
+  async function replaceFromSync(id: string, record: CharacterRecord): Promise<SaveResult> {
+    if (record.id !== id) return { ok: false, reason: 'error', message: 'The synced record belongs to a different character.' };
+    let writeFailure: unknown;
+    try {
+      return await enqueue(id, async () => {
+        const normalized = normalizeRecord(structuredClone(record));
+        if (!normalized || normalized.id !== id) throw new Error('The synced record cannot be read by this version of Cauldron.');
+        let revision = 1;
+        await transact<unknown>('readwrite', (tx) => {
+          const store = tx.objectStore('roster');
+          const get = store.get(id);
+          get.onsuccess = () => {
+            const existing = get.result === undefined ? undefined : readStored(get.result, id);
+            revision = existing ? existing.revision + 1 : 1;
+            try {
+              const put = store.put({ id, revision, record: normalized } satisfies StoredCharacter);
+              put.onerror = () => { writeFailure = put.error; };
+            } catch (error) {
+              writeFailure = error;
+              tx.abort();
+            }
+          };
+          return get;
+        });
+        options.onCommitted?.(id, revision);
+        return { ok: true as const, record: structuredClone(normalized), revision };
+      });
+    } catch (error) {
+      return { ok: false, reason: 'error', message: message(writeFailure ?? error) };
+    }
+  }
   return {
+    readRecord: (value: unknown): CharacterRecord | undefined => normalizeRecord(value),
+    readImportFile,
+    replaceFromSync,
+    getSync: (id: string) => transact<SyncLink | undefined>('readonly', (tx) => tx.objectStore('sync').get(id), 'sync'),
+    listSync: () => transact<SyncLink[]>('readonly', (tx) => tx.objectStore('sync').getAll(), 'sync'),
+    putSync: async (link: SyncLink) => { await transact<IDBValidKey>('readwrite', (tx) => tx.objectStore('sync').put(link), 'sync'); },
+    removeSync: async (id: string) => { await transact<undefined>('readwrite', (tx) => tx.objectStore('sync').delete(id), 'sync'); },
     exportRecord: (id: string, choices: CharacterChoices): CharacterRecord => makeRecord(id, choices),
     readImport,
     list: async () => {
@@ -530,7 +600,10 @@ export function createCharacterStorage(options: StorageOptions) {
           const store = tx.objectStore('roster');
           const get = store.get(id);
           get.onsuccess = () => {
-            if (get.result === undefined) return;
+            if (get.result === undefined) {
+              tx.objectStore('sync').delete(id);
+              return;
+            }
             const existing = readStored(get.result, id);
             if (!existing || existing.revision !== expectedRevision) {
               conflict = true;
@@ -540,13 +613,14 @@ export function createCharacterStorage(options: StorageOptions) {
             try {
               const remove = store.delete(id);
               remove.onerror = () => { writeFailure = remove.error; };
+              tx.objectStore('sync').delete(id);
             } catch (error) {
               writeFailure = error;
               tx.abort();
             }
           };
           return get;
-        });
+        }, ['roster', 'sync']);
         return { ok: true };
       } catch (error) {
         return conflict
