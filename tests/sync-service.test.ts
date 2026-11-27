@@ -1,0 +1,283 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { IDBFactory } from 'fake-indexeddb';
+import { createCharacter, type CharacterChoices } from '../src/engine/character';
+import { createCharacterStorage } from '../src/storage/character-storage';
+import { createMemoryStore, type ObjectStore } from '../src/server/object-store';
+import { handleShare, handleSync } from '../src/server/sync-api';
+import { createSyncClient } from '../src/sync/sync-client';
+import { createSyncService } from '../src/sync/sync-service';
+
+const versions = { rulesetVersion: 'pf1e:level-1:2', sourceVersions: { core: '1.0.0' } };
+const draft = (name = 'Hero'): CharacterChoices => ({
+  ...createCharacter(), generation: { method: 'manual' }, creationStep: null, name, raceId: '', classId: '',
+  baseScores: { str: 14, dex: null, con: 12, int: 14, wis: 10, cha: 8 }, skillRanks: {}, picks: {},
+});
+const id = '0123456789abcdef0123456789abcdef';
+
+function serverFetch(store: ObjectStore, state: { offline: boolean } = { offline: false }): typeof fetch {
+  return (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (state.offline) throw new TypeError('offline');
+    const url = new URL(String(input), 'http://cauldron.test');
+    const parts = url.pathname.split('/').filter(Boolean);
+    if (parts[1] === 'share') return handleShare(parts[2], parts[3], store);
+    return handleSync(new Request(url, init), parts[2], store, () => new Date());
+  }) as typeof fetch;
+}
+
+function device(store: ObjectStore, state = { offline: false }, debounceMs = 1500) {
+  const indexedDB = new IDBFactory();
+  // eslint-disable-next-line prefer-const
+  let service: ReturnType<typeof createSyncService>;
+  const storage = createCharacterStorage({ ...versions, indexedDB, onCommitted: (changed, revision) => service.committed(changed, revision) });
+  service = createSyncService({ storage, client: createSyncClient(serverFetch(store, state)), debounceMs });
+  const replaced: string[] = [];
+  service.onReplaced((_, name) => replaced.push(name));
+  return { storage, service, replaced, state };
+}
+
+async function rename(d: ReturnType<typeof device>, name: string) {
+  const loaded = await d.storage.load(id);
+  if (loaded.status !== 'restored') throw new Error('Expected row');
+  const result = await d.storage.save(id, loaded.revision, { ...loaded.record.choices, name });
+  if (!result.ok) throw new Error(result.message);
+}
+async function serverRecord(store: ObjectStore, d: ReturnType<typeof device>) {
+  const link = await d.storage.getSync(id);
+  const response = await handleSync(new Request(`http://x/api/sync/${id}`, { headers: { Authorization: `Bearer ${link!.writeSecret}` } }), id, store, () => new Date());
+  return { status: response.status, body: await response.json() };
+}
+
+afterEach(() => { vi.useRealTimers(); });
+
+describe('sync service', () => {
+  it('enables sync and stores a link at server revision 1', async () => {
+    const store = createMemoryStore();
+    const a = device(store);
+    await a.storage.create(id, draft());
+    const result = await a.service.enable(id);
+    expect(result.ok).toBe(true);
+    expect(await a.storage.getSync(id)).toMatchObject({ id, serverRevision: 1, syncedLocalRevision: 1 });
+    expect(a.service.status.get(id)).toBe('synced');
+  });
+
+  it('reports why enabling failed', async () => {
+    const a = device(createMemoryStore());
+    await a.storage.create(id, draft());
+    a.state.offline = true;
+    expect(await a.service.enable(id)).toEqual({ ok: false, message: "You're offline. Connect to turn on sync." });
+    const unconfigured = createSyncService({ storage: a.storage, client: createSyncClient((async () => new Response('{"error":"not-configured"}', { status: 503 })) as typeof fetch) });
+    expect(await unconfigured.enable(id)).toEqual({ ok: false, message: "Sync isn't available on this server." });
+    const broken = createSyncService({ storage: a.storage, client: createSyncClient((async () => new Response('{}', { status: 500 })) as typeof fetch) });
+    expect(await broken.enable(id)).toEqual({ ok: false, message: 'Sync failed. Try again.' });
+    expect(await a.storage.getSync(id)).toBeUndefined();
+  });
+
+  it('debounces commits into a single push', async () => {
+    const store = createMemoryStore();
+    const a = device(store);
+    await a.storage.create(id, draft());
+    await a.service.enable(id);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await rename(a, 'One');
+    await rename(a, 'Two');
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(a.service.status.get(id)).toBe('syncing');
+    expect((await serverRecord(store, a)).body.revision).toBe(1);
+    await vi.advanceTimersByTimeAsync(1000);
+    await vi.waitFor(async () => expect((await serverRecord(store, a)).body.revision).toBe(2));
+    expect((await serverRecord(store, a)).body.record.choices.name).toBe('Two');
+    expect(a.service.status.get(id)).toBe('synced');
+    expect(await a.storage.getSync(id)).toMatchObject({ serverRevision: 2, syncedLocalRevision: 3 });
+  });
+
+  it('pulls another device change', async () => {
+    const store = createMemoryStore();
+    const a = device(store);
+    const b = device(store);
+    await a.storage.create(id, draft('Hero'));
+    const enabled = await a.service.enable(id);
+    if (!enabled.ok) throw new Error('enable');
+    const remote = await handleSync(new Request(`http://x/api/sync/${id}`, { headers: { Authorization: `Bearer ${enabled.link.writeSecret}` } }), id, store, () => new Date());
+    expect(await b.service.attach(id, enabled.link.writeSecret, await remote.json())).toBe('created');
+    expect(await b.storage.getSync(id)).toMatchObject({ serverRevision: 1, syncedLocalRevision: 1 });
+
+    await rename(a, 'Renamed');
+    await a.service.push(id);
+    expect(await b.service.pull(id)).toBe('replaced');
+    expect(b.replaced).toEqual(['Renamed']);
+    expect(await b.storage.load(id)).toMatchObject({ record: { choices: { name: 'Renamed' } } });
+    expect(await b.storage.getSync(id)).toMatchObject({ serverRevision: 2 });
+    expect(await b.service.pull(id)).toBe('unchanged');
+  });
+
+  async function twoDevicesDiverged() {
+    const store = createMemoryStore();
+    const a = device(store, { offline: false }, 5);
+    const b = device(store, { offline: false }, 5);
+    await a.storage.create(id, draft('Hero'));
+    const enabled = await a.service.enable(id);
+    if (!enabled.ok) throw new Error('enable');
+    const remote = await handleSync(new Request(`http://x/api/sync/${id}`, { headers: { Authorization: `Bearer ${enabled.link.writeSecret}` } }), id, store, () => new Date());
+    await b.service.attach(id, enabled.link.writeSecret, await remote.json());
+    b.state.offline = true;
+    await rename(b, 'From B');
+    b.state.offline = false;
+    await rename(a, 'From A');
+    await a.service.push(id);
+    return { store, a, b };
+  }
+
+  it('opens a conflict when both changed, and keeps this device on request', async () => {
+    const { store, b } = await twoDevicesDiverged();
+    expect(await b.service.pull(id)).toBe('conflict');
+    expect(b.service.status.get(id)).toBe('conflict');
+    const conflict = b.service.conflicts.get(id)!;
+    expect(conflict.remote.record.choices.name).toBe('From A');
+    expect(conflict.local.choices.name).toBe('From B');
+    await b.service.resolve(id, 'local');
+    expect(b.service.conflicts.has(id)).toBe(false);
+    expect(b.service.status.get(id)).toBe('synced');
+    expect((await serverRecord(store, b)).body).toMatchObject({ revision: 3, record: { choices: { name: 'From B' } } });
+  });
+
+  it('uses the synced version on request', async () => {
+    const { b } = await twoDevicesDiverged();
+    expect(await b.service.pull(id)).toBe('conflict');
+    await b.service.resolve(id, 'remote');
+    const local = await b.storage.load(id);
+    expect(local).toMatchObject({ status: 'restored', record: { choices: { name: 'From A' } } });
+    expect(b.service.status.get(id)).toBe('synced');
+    expect(b.replaced).toEqual(['From A']);
+  });
+
+  it('opens a conflict when a push gets 409 and pauses further pushes', async () => {
+    const { store, b } = await twoDevicesDiverged();
+    await b.service.push(id);
+    expect(b.service.status.get(id)).toBe('conflict');
+    await b.service.push(id);
+    expect((await serverRecord(store, b)).body.record.choices.name).toBe('From A');
+  });
+
+  it('removes the link when the server copy is gone', async () => {
+    const store = createMemoryStore();
+    const a = device(store);
+    const notices: string[] = [];
+    a.service.onNotice((message) => notices.push(message));
+    await a.storage.create(id, draft());
+    await a.service.enable(id);
+    const link = (await a.storage.getSync(id))!;
+    await handleSync(new Request(`http://x/api/sync/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${link.writeSecret}` } }), id, store, () => new Date());
+    expect(await a.service.pull(id)).toBe('removed');
+    expect(await a.storage.getSync(id)).toBeUndefined();
+    expect(notices).toEqual(['Sync stopped: the synced copy was removed. This device keeps its copy.']);
+    expect(await a.storage.load(id)).toMatchObject({ status: 'restored' });
+  });
+
+  it('goes offline, then pushes on the next pull once the network is back', async () => {
+    const store = createMemoryStore();
+    const a = device(store);
+    await a.storage.create(id, draft());
+    await a.service.enable(id);
+    a.state.offline = true;
+    await rename(a, 'Offline edit');
+    await a.service.push(id);
+    expect(a.service.status.get(id)).toBe('offline');
+    expect(await a.service.pull(id)).toBe('failed');
+    a.state.offline = false;
+    expect(await a.service.pull(id)).toBe('unchanged');
+    expect(a.service.status.get(id)).toBe('synced');
+    expect((await serverRecord(store, a)).body.record.choices.name).toBe('Offline edit');
+  });
+
+  it('shows unavailable on a 5xx', async () => {
+    const a = device(createMemoryStore());
+    await a.storage.create(id, draft());
+    await a.service.enable(id);
+    const broken = createSyncService({ storage: a.storage, client: createSyncClient((async () => new Response('{}', { status: 500 })) as typeof fetch) });
+    expect(await broken.pull(id)).toBe('failed');
+    expect(broken.status.get(id)).toBe('unavailable');
+  });
+
+  it('refuses an unreadable synced record without changing anything local', async () => {
+    const store = createMemoryStore();
+    const a = device(store);
+    await a.storage.create(id, draft('Local'));
+    const enabled = await a.service.enable(id);
+    if (!enabled.ok) throw new Error('enable');
+    const bad = createSyncService({ storage: a.storage, client: createSyncClient((async () => Response.json({ revision: 5, updatedAt: 'x', record: { schemaVersion: 99, id } })) as typeof fetch) });
+    const notices: string[] = [];
+    bad.onNotice((message) => notices.push(message));
+    expect(await bad.pull(id)).toBe('failed');
+    expect(bad.status.get(id)).toBe('unavailable');
+    expect(notices).toEqual(['The synced copy was saved by a newer version of Cauldron. Reload to update.']);
+    expect(await a.storage.load(id)).toMatchObject({ record: { choices: { name: 'Local' } } });
+  });
+
+  describe('attach', () => {
+    async function remoteFor(store: ObjectStore, name: string) {
+      const source = device(store);
+      await source.storage.create(id, draft(name));
+      const enabled = await source.service.enable(id);
+      if (!enabled.ok) throw new Error('enable');
+      const response = await handleSync(new Request(`http://x/api/sync/${id}`, { headers: { Authorization: `Bearer ${enabled.link.writeSecret}` } }), id, store, () => new Date());
+      return { secret: enabled.link.writeSecret, remote: await response.json() };
+    }
+
+    it('creates a missing character', async () => {
+      const store = createMemoryStore();
+      const { secret, remote } = await remoteFor(store, 'Hero');
+      const b = device(store);
+      expect(await b.service.attach(id, secret, remote)).toBe('created');
+      expect(await b.storage.load(id)).toMatchObject({ status: 'restored', revision: 1 });
+    });
+
+    it('links an unlinked local copy that equals the synced one', async () => {
+      const store = createMemoryStore();
+      const { secret, remote } = await remoteFor(store, 'Hero');
+      const b = device(store);
+      await b.storage.create(id, draft('Hero'));
+      expect(await b.service.attach(id, secret, remote)).toBe('linked');
+      expect(await b.storage.getSync(id)).toMatchObject({ serverRevision: 1, syncedLocalRevision: 1 });
+    });
+
+    it('opens a conflict for an unlinked local copy that differs', async () => {
+      const store = createMemoryStore();
+      const { secret, remote } = await remoteFor(store, 'Hero');
+      const b = device(store);
+      await b.storage.create(id, draft('Different'));
+      expect(await b.service.attach(id, secret, remote)).toBe('conflict');
+      expect(b.service.status.get(id)).toBe('conflict');
+      await b.service.resolve(id, 'remote');
+      expect(await b.storage.load(id)).toMatchObject({ record: { choices: { name: 'Hero' } } });
+    });
+
+    it('pulls when the character is already linked', async () => {
+      const store = createMemoryStore();
+      const { secret, remote } = await remoteFor(store, 'Hero');
+      const b = device(store);
+      await b.service.attach(id, secret, remote);
+      expect(await b.service.attach(id, secret, remote)).toBe('linked');
+    });
+  });
+
+  it('stops syncing by deleting the server copy and the link', async () => {
+    const store = createMemoryStore();
+    const a = device(store);
+    await a.storage.create(id, draft());
+    await a.service.enable(id);
+    const link = (await a.storage.getSync(id))!;
+    expect(await a.service.stop(id)).toEqual({ ok: true });
+    expect(await a.storage.getSync(id)).toBeUndefined();
+    const response = await handleSync(new Request(`http://x/api/sync/${id}`, { headers: { Authorization: `Bearer ${link.writeSecret}` } }), id, store, () => new Date());
+    expect(response.status).toBe(404);
+  });
+
+  it('keeps the link when stopping fails', async () => {
+    const a = device(createMemoryStore());
+    await a.storage.create(id, draft());
+    await a.service.enable(id);
+    a.state.offline = true;
+    expect(await a.service.stop(id)).toMatchObject({ ok: false });
+    expect(await a.storage.getSync(id)).toBeDefined();
+  });
+});
