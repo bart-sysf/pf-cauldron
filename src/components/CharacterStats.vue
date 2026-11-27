@@ -28,8 +28,7 @@ const lines = computed(() => props.conditionals.filter(({ target }) => !target.s
   `${targetLabels[target] ?? target} ${signed(value)}${vs === 'always' ? '' : ` ${vsText(vs)}`} (${sources.join(', ')})`));
 const abilityCells = computed<[string, string | number, string?][]>(() => props.abilities ? abilityIds.map((id) => {
   const ability = props.abilities![id];
-  const note = [signed(ability.modifier), ability.adjustment ? `${signed(ability.adjustment)} adjusted` : ''].filter(Boolean).join(' · ');
-  return [abilityNames[id], ability.score ?? '—', note];
+  return [abilityNames[id], ability.score ?? '—', signed(ability.modifier)];
 }) : []);
 const groups = computed(() => [
   ...(abilityCells.value.length ? [{ name: 'Abilities', cells: abilityCells.value }] : []),
