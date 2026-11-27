@@ -1225,3 +1225,6 @@ summary.sync-link-heading { cursor: pointer; }
 @media (max-width: 30rem) {
   .sync-status { padding: 0 .125rem; gap: .25rem; font-size: .8125rem; }
 }
+.shared-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding-block: 1rem 0; }
+.shared-actions p { margin: 0; }
+.shared-status { color: var(--muted); font-size: .9375rem; }

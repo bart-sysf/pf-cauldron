@@ -1,0 +1,10 @@
+---
+export const prerender = true;
+import AppPage from '../layouts/AppPage.astro';
+import SharedSheet from '../components/SharedSheet.vue';
+import { coreCatalog } from '../catalog/core';
+---
+
+<AppPage title="Shared character · Cauldron" noindex>
+  <SharedSheet client:load catalog={coreCatalog} />
+</AppPage>

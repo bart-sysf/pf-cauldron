@@ -24,7 +24,7 @@ import { createSyncService } from '../sync/sync-service';
 import { createDraftSession, type DraftSession } from '../storage/draft-session';
 import AbilityEditor from './AbilityEditor.vue';
 import FlashNotices from './FlashNotices.vue';
-import { flash } from './useFlash';
+import { flash, flashPending } from './useFlash';
 import CharacterActions from './CharacterActions.vue';
 import CharacterHeader from './CharacterHeader.vue';
 import CharacterNav from './CharacterNav.vue';
@@ -340,6 +340,7 @@ onMounted(() => {
   });
   sync.onNotice((message) => { void refreshLinks(); flash(message); });
   void refreshLinks();
+  flashPending();
   void showLocation({ focus: false });
 });
 function pullActive() {

@@ -1,0 +1,30 @@
+---
+// The shell for app pages that are not the builder: the builder head and footer around a slot.
+import '@fontsource-variable/bitter';
+import '@fortawesome/fontawesome-svg-core/styles.css';
+import '../styles/builder.css';
+import AppIcons from '../components/AppIcons.astro';
+import ThemeScript from '../components/ThemeScript.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props { title: string; noindex?: boolean }
+const { title, noindex = false } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeScript />
+    <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="referrer" content="no-referrer" />}
+    <title>{title}</title>
+    <AppIcons />
+  </head>
+  <body>
+    <slot />
+    <noscript>Enable JavaScript to use this page.</noscript>
+    <SiteFooter />
+  </body>
+</html>
