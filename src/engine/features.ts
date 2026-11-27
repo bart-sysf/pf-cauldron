@@ -166,21 +166,21 @@ function addAmount(amount: Amount, extra: number): Amount {
   return typeof amount === 'number' ? amount + extra : { ...amount, base: (amount.base ?? 0) + extra };
 }
 
-function renderValue(value: FeatureValue, level: number, modifiers: Modifiers, size: 'small' | 'medium') {
+function renderValue(value: FeatureValue, level: number, modifiers: Modifiers, size: 'small' | 'medium', totalLevel: number) {
   const suffix = value.text && (value.amount !== undefined || value.dice) ? ` ${value.text}` : '';
   if (value.table || value.bySize) {
     const text = pickRow(value.table ?? value.bySize![size], level);
     return text === undefined ? undefined : { label: value.label, text };
   }
   if (value.dice) {
-    const count = evaluateScale(value.dice.count, { level, modifiers });
-    const bonus = value.dice.bonus === undefined ? 0 : evaluateScale(value.dice.bonus, { level, modifiers });
+    const count = evaluateScale(value.dice.count, { level, totalLevel, modifiers });
+    const bonus = value.dice.bonus === undefined ? 0 : evaluateScale(value.dice.bonus, { level, totalLevel, modifiers });
     if (count === null || bonus === null) return { label: value.label, text: '—' };
     if (count === 0) return undefined;
     return { label: value.label, text: `${count}d${value.dice.sides}${bonus ? signed(bonus) : ''}${suffix}` };
   }
   if (value.amount !== undefined) {
-    const amount = evaluateScale(value.amount, { level, modifiers });
+    const amount = evaluateScale(value.amount, { level, totalLevel, modifiers });
     if (amount === null) return { label: value.label, text: '—' };
     const text = value.format === 'bonus' ? signed(amount) : value.format === 'feet' ? `${amount} ft` : String(amount);
     return { label: value.label, text: text + suffix };
@@ -192,11 +192,11 @@ const usesUnit: Record<NonNullable<Feature['uses']>['per'], string> = {
   day: '/day', rounds: ' rounds/day', minutes: ' minutes/day', feet: ' ft/day', points: ' points',
 };
 
-function renderUses(feature: Feature, level: number, modifiers: Modifiers, extra = 0): { text: string; max?: number } | undefined {
+function renderUses(feature: Feature, level: number, modifiers: Modifiers, totalLevel: number, extra = 0): { text: string; max?: number } | undefined {
   const { uses } = feature;
   if (!uses) return undefined;
   if (uses.atWillFrom !== undefined && level >= uses.atWillFrom) return { text: 'At will' };
-  const base = evaluateScale(uses.amount, { level, modifiers });
+  const base = evaluateScale(uses.amount, { level, totalLevel, modifiers });
   if (base === null) return { text: '—' };
   const amount = base + extra;
   switch (uses.per) {
@@ -527,7 +527,7 @@ export function evaluateSheet(input: SheetInput) {
     const mine = modifiers_.filter(({ effect }) => effect.features.includes(feature.id));
     const adjustments: string[] = [];
     const amountOf = (value: Amount, entry: typeof mine[number]) =>
-      evaluateScale(value, { level: entry.level, pickLevel: entry.pickLevel, modifiers }) ?? 0;
+      evaluateScale(value, { level: entry.level, pickLevel: entry.pickLevel, totalLevel, modifiers }) ?? 0;
     let extraUses = 0;
     let extraDc = 0;
     const adjustedValues: Record<string, number> = {};
@@ -555,13 +555,13 @@ export function evaluateSheet(input: SheetInput) {
       }
       if (effect.note) notes.push({ label: source, text: effect.note });
     }
-    const base = feature.dc === undefined ? undefined : evaluateScale(feature.dc, { level, modifiers: baseModifiers });
+    const base = feature.dc === undefined ? undefined : evaluateScale(feature.dc, { level, totalLevel, modifiers: baseModifiers });
     const dc = base === undefined || base === null ? base : base + extraDc;
     const rendered = (feature.values ?? []).flatMap((value) => {
       const extra = adjustedValues[value.label];
-      return renderValue(extra ? { ...value, amount: addAmount(value.amount!, extra) } : value, level, baseModifiers, size) ?? [];
+      return renderValue(extra ? { ...value, amount: addAmount(value.amount!, extra) } : value, level, baseModifiers, size, totalLevel) ?? [];
     });
-    const uses = renderUses(feature, level, baseModifiers, extraUses);
+    const uses = renderUses(feature, level, baseModifiers, totalLevel, extraUses);
     const view: FeatureView = {
       id: feature.id, name: feature.name, group, type: feature.type,
       uses: uses?.text, usesMax: uses?.max, usesPer: uses?.max === undefined ? undefined : feature.uses?.per,

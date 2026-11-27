@@ -24,7 +24,8 @@ const scale = z.strictObject({
   abilityPositive: z.boolean().optional(),
   min: scaleNumber.optional(),
   max: scaleNumber.optional(),
-  levelBasis: z.enum(['owner', 'since-pick']).optional(),
+  levelBasis: z.enum(['owner', 'since-pick', 'character']).optional(),
+  otherLevels: z.strictObject({ divisor: z.number().int().min(1).max(100) }).optional(),
 });
 const amount = z.union([scaleNumber, scale]);
 const effectLevel = z.number().int().min(1).max(20);

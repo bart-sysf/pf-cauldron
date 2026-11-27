@@ -21,7 +21,10 @@ export interface Scale {
   abilityPositive?: boolean;
   min?: number;
   max?: number;
-  levelBasis?: 'owner' | 'since-pick';
+  /** `character` reads the total character level for the `level` part. */
+  levelBasis?: 'owner' | 'since-pick' | 'character';
+  /** Adds one per `divisor` levels the character has beyond the owner's level. */
+  otherLevels?: { divisor: number };
 }
 export type Amount = number | Scale;
 
