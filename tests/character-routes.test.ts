@@ -71,6 +71,7 @@ describe('character page URLs', () => {
     expect(characterRoute(new URL('/#/edit/typo', origin))).toEqual({ kind: 'roster' });
     expect(characterRoute(new URL('/edit/typo/', origin))).toEqual({ kind: 'unknown' });
     expect(characterRoute(new URL('/sources/', origin))).toEqual({ kind: 'unknown' });
+    expect(characterRoute(new URL('/guide/sync/', origin))).toEqual({ kind: 'unknown' });
   });
 
   it.each(['gender', 'handedness', 'region', 'bio', 'age', 'hair', 'height', 'eyes', 'weight'])(

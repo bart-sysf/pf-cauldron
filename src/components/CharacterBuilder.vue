@@ -653,6 +653,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
     <div class="entry-card">
       <h1 id="character-view-heading" tabindex="-1">{{ destinationTitle }}</h1>
       <p v-if="destination.mode === 'dashboard'" class="entry-intro">Create a Pathfinder First Edition character or reopen a saved one. Characters are saved in this browser.</p>
+      <p v-if="destination.mode === 'dashboard'" class="entry-guide"><a href="/guide/">Getting started with Cauldron and other documentation</a></p>
       <h2 v-if="destination.mode === 'dashboard'" class="roster-heading">Saved characters</h2>
       <InstallHint />
       <p v-if="roster?.status === 'error'" class="feedback error" role="alert">{{ roster.message }}</p>

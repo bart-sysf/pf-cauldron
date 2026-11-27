@@ -1,6 +1,6 @@
 ---
 name: Cauldron
-description: A working character sheet for the level 1 builder
+description: A working character sheet for Pathfinder First Edition characters
 colors:
   ink: "#1c2925"
   muted: "#50665c"

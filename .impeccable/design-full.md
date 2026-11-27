@@ -1,6 +1,6 @@
 ---
 name: Cauldron
-description: A working character sheet for the level 1 builder
+description: A working character sheet for Pathfinder First Edition characters
 colors:
   ink: "#1c2925"
   muted: "#50665c"
@@ -166,7 +166,7 @@ Bitter identifies the app and sheet headings. Page titles drop to the compact di
 
 ## Layout
 
-The sheet groups identity, unequipped statistics, ability breakdowns, race and class features, skills, languages and feats in the main column. Heading links open the editors, including empty sections. Longer skill totals disclose on demand. The dashboard's adjacent action column keeps completion, save feedback, navigation and unresolved choices together. At 61rem and below this column follows the content. A jump link reaches it and a return link restores focus to the working control when available. On wide screens the Statistics card sits in the right column, directly under the character actions, and the actions card no longer sticks; on phones Statistics stays the first card.
+The sheet groups identity, statistics, ability breakdowns, race and class features, skills, languages and feats in the main column. Heading links open the editors, including empty sections. Longer skill totals disclose on demand. The dashboard's adjacent action column keeps completion, save feedback, navigation and unresolved choices together. At 61rem and below this column follows the content. A jump link reaches it and a return link restores focus to the working control when available. On wide screens the Statistics card sits in the right column, directly under the character actions, and the actions card no longer sticks; on phones Statistics stays the first card.
 
 Every character view sits under one green header and one white navigation bar. The header holds the Cauldron brand link, a divider, the character name with an identity line (race, class levels, alignment, deity), the save status and a ⋯ menu with Delete. Saving is automatic: Retry or Reload appears only when saving fails or conflicts. The bar shows the Dashboard, At the table, Spells (only when the character can cast), Shop and Inventory tabs with a 3px green underline on the current one, or in section editors a back link and the location (with the step number while creating). The wizard puts Previous and Next at the end of the form. Level up keeps its own sticky bar with the level change, a Ready status or a Still needed list of links to the controls that block it, and Apply level, repeated at the end of the form. Earlier open actions never block a level; one neutral note counts them and a Show button reveals the list. Its right-hand column holds the live level preview and the inspector. The primary action reads Continue creation while creation is unfinished and actions are open, then Fix N open actions, then Level up. Navigation focuses the heading or the correction control. The ⋯ menu lists Appearance, then full-width rows with an icon and a label (Settings, Export character), a divider and Delete this character in rust. Rows are 2.75rem tall with no underline, and hover and keyboard focus use the selected ground (the rust ground for Delete). The character actions open with a Before you play group (prepare spells, empty inventory) that never counts as an open action.
 
@@ -202,7 +202,7 @@ Feats and other repeatable choices offer separate available and selected lists w
 
 The active list starts with twenty results and has a next-results action. Show all includes entries blocked by a prerequisite or the remaining slots. Celadon marks the active category, inspected option and effective selections. Rust marks retained conflicts. The inspector separates granting owner from source book. Dashboard correction links focus a selected choice’s Clear button or the relevant input. Filtering and inspection never save the character.
 
-Skills show committed ranks, pending purchases or refunds, and the preview budget together. The shared action column holds Apply ranks and Cancel. Pending rows use the celadon selection surface.
+Skills show committed ranks and the remaining budget together. Each add or remove saves at once, so there is no pending state.
 
 ## Spells
 

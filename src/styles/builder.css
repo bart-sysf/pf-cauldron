@@ -296,6 +296,15 @@ input[type="checkbox"]:disabled { cursor: default; }
 .sources-page { padding-block: 2rem; }
 .sources-page h1 { margin-block-end: 1rem; }
 .sources-page > section:first-of-type { margin-block-start: 1.25rem; }
+.guide-nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-block-end: 1.5rem; }
+.guide-nav a[aria-current='page'] { font-weight: 650; text-decoration: none; }
+.guide-page h2 { margin-block: 1.75rem .5rem; font-size: 1.25rem; }
+.guide-page p, .guide-page ul, .guide-page ol { max-width: 70ch; }
+.guide-page li + li { margin-block-start: .375rem; }
+.guide-topics { padding-inline-start: 1.25rem; }
+.guide-topics span { display: block; }
+.guide-pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; margin-block-start: 2.5rem; }
+.entry-guide { margin-block: .25rem .75rem; }
 .community-use-notice { max-width: 70ch; margin-block: 1.5rem; }
 .community-use-notice p { margin-block-start: .5rem; }
 .sources-page pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .9375rem/1.7 var(--sans); max-width: 75ch; }

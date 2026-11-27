@@ -1,6 +1,6 @@
 # Cauldron
 
-Cauldron is a local character builder for Pathfinder First Edition. The Core starter catalog covers an unequipped level 1 Human or Dwarf Fighter or Rogue, including point-buy, rolled or manually entered ability scores, skill ranks, feats, languages, and a favored class benefit.
+Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20), gear, spells, crafting, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
 
 ## Develop locally
 
@@ -22,61 +22,11 @@ pnpm run preview --background
 
 Open [the built preview](http://localhost:4321) after stopping the development server. Use `pnpm exec astro preview stop` to stop the preview. Cauldron serves prerendered pages from a Node server (`@astrojs/node`, standalone). Only the sync API routes run on demand, and without a server store configured the app works fully offline with sync off.
 
-The browser saves your character roster in IndexedDB. Use the same browser, host and port to reopen a bookmark. For example, `localhost:4321` and `127.0.0.1:4321` have separate rosters. Clearing this site’s browser data removes that roster.
+The browser keeps the roster per origin, so `localhost:4321` and `127.0.0.1:4321` have separate rosters.
 
-## Create and resume a character
+## Sync server
 
-Open **Saved characters** at `/` to start a new character or reopen a sheet. New characters start with Character information, followed by Ability scores, Class and favored benefit, Skills, Languages, and Feats and other choices. Every step allows incomplete inputs and offers a return to the dashboard. Name, race and class are required for completion. Deity and appearance details are optional and do not change statistics. Selecting a Core Rulebook deity makes a compatible alignment required for completion. Physical descriptions accept plain text and units.
-
-The roster shows an open-action count for each character. The dashboard shows the whole character, derived unequipped statistics and remaining actions. Each editable heading opens its standalone editor, including sections that are still empty. Correction actions open the relevant control for a missing choice or retained conflict. Skills disclose their ranks and totals. Automatic grants and selected choices retain their granting owner and source. Changes to race, class or abilities keep invalid selections visible until cleared.
-
-**Resume creation** opens the saved wizard step or the earliest unresolved section after Finish. Standalone edits preserve the wizard checkpoint. Bookmark a sheet at `/dashboard/?character=<id>` or a step at `/create/abilities/?character=<id>` or `/edit/skills/?character=<id>`. These links support direct loads, reload, and browser history. Older hash bookmarks open the same step and ask you to choose a sheet when the roster contains several.
-
-### Generate ability scores
-
-- **Point buy** starts six base scores at 10 with a Standard Fantasy budget of 15. Low (10), High (20) and Epic (25) presets are available. Purchases use the Core cumulative costs for scores 7–18, and lowering scores refunds points. The budget must be spent exactly for completion. Changing a preset keeps allocations and can expose an overage.
-- **Roll** generates six independent 4d6 results, dropping the lowest die from each. Assign each result once, including separately identified equal totals. Assignments and actual dice survive saving and reloading. Only an intentional roll or reroll creates new dice.
-- **Manual** accepts six whole-number base scores from 3–18, with blank entries allowed while incomplete. It has no point budget.
-
-Method changes that replace entered values can be cancelled. Racial adjustments apply after base generation, including selectable adjustments on the ability page. The dashboard shows base, racial adjustment, final score and modifier separately.
-
-The roster upgrade automatically moves a compatible single-character save under its original ID. Early saves reopen with manual ability generation and optional identity details blank. Unsupported records stay intact and the roster shows a recovery notice. If an older tab blocks the upgrade, close old Cauldron tabs and retry. If two tabs change the same character, Cauldron preserves the first committed revision and offers the other tab a reload. The character menu’s **Delete this character** link asks for confirmation before removing the sheet from this browser.
-
-### Buy skill ranks
-
-In **Skills**, Buy or Refund stages rank changes and updates the preview totals and remaining allowance. Each level 1 skill holds up to one rank. A trained class skill receives +3 in addition to its rank and ability modifier. **Apply ranks** or **Save** commits the batch. **Cancel** clears the pending changes. The dashboard displays saved assignments and links to a pending batch. Leaving the page with an uncommitted batch can prompt you to stay.
-
-### Craft potions, scrolls, wands and alchemy
-
-The **Craft** tab at `/craft/?character=<id>` follows the Core Rulebook. It tracks one project at a time, pays the raw materials when the project starts and puts the finished item in the Inventory. Cauldron has no calendar, so the page states the one-magic-item-a-day rule and trusts you. It never rolls dice. Roll at the table and enter the check total. **Take 10** fills it in.
-
-- **Potions, scrolls and wands** need Brew Potion, Scribe Scroll or Craft Wand. Pick a spell the class can cast (a wizard needs it in the spellbook, a sorcerer or bard needs to know it) and a caster level. The market price, materials (half the price plus costly material components, ×50 for a wand), time and DC follow from them. A potion or scroll of 250 gp or less takes 2 hours, anything else 8 hours per 1,000 gp. **Accelerate** adds 5 to the DC and halves the time. The component cost is prefilled from a fixed “worth N gp” material component in the spell text and stays editable.
-- **Logging work** adds 8 hours for a downtime day or 2 for an adventuring day, and expends the spell as if cast: a prepared entry, or a slot for a spontaneous caster. When the hours are done, record the check. Meeting the DC makes the item, missing by 1 to 4 wastes the materials, and missing by 5 or more makes a cursed item that your GM describes.
-- **Alchemy** makes the Core Craft (alchemy) items (acid, alchemist's fire, smokestick, tindertwig, antitoxin, sunrod, tanglefoot bag, thunderstone) in quantities up to 99. Record a weekly or daily check, optionally at +10 DC. Progress is the total times the DC, and a check that misses by 5 or more ruins half the materials, which you pay for again.
-- Every Craft action has one step of **Undo**, and a finished project goes in a short history. Abandoning a project loses its materials.
-
-### Spell components
-
-Spells with a costly material component, a costly focus or a divine focus (DF) check the Inventory before they are cast. Components are catalog items in the **Spell components** Shop category, one item per distinct material and value (for example Gold dust (25 gp)). Cheap components stay covered by the spell component pouch.
-
-- **What counts.** Only equipped and carried entries count, including entries in a container. Stored entries never do. Materials are used up by the cast. A focus and a divine focus (a holy symbol for clerics and paladins, holly and mistletoe for druids and rangers) only have to be carried.
-- **Casting.** The Combat and At the table screens show a line under each spell: `Uses Gold dust (25 gp)` or `Missing Gold dust (25 gp)`. Combat and spontaneous casters get a **Cast anyway** button when something is missing. Ticking a prepared spell on At the table opens a sheet instead. A spell that scales with a count, such as Animate dead, or has two costs, such as Restoration, opens the same sheet to ask for the count or the cost. Casting anyway still uses up the materials you carry.
-- **Restoring.** Restoring a cast spell offers **Return components**, checked by default. The **Return components when you restore a spell** setting on the Settings page changes that default per character. At the table, **Undo** puts everything back, including the materials. Resting forgets what a cast used.
-- **Crafting.** A potion, scroll or wand uses carried component items first and prefills the **Costly material components** coins only for the rest. For a spell with a count or two costs, crafting uses the base quantity and the first cost, and the extra goes in the coin field.
-- **Catalog.** A spell's optional `components` holds `df`, `materials`, `foci`, `variants` and a `note`. Item ids are checked when the catalog loads. `df` follows the spell's Components line.
-
-## Sync and share
-
-Sync keeps one character up to date on several devices. No account or personal details are involved.
-
-- **Turn on sync.** In a character's menu, choose **Sync to another device**, then **Turn on sync**. Cauldron stores the character on its server under a secret link and shows it as a QR code, with **Copy link** and, where the device supports it, **Share**.
-- **Open the edit link.** `/link/#c=<id>&k=<secret>` puts the character in that browser's roster and links it. The secrets stay in the URL fragment, which browsers never send to a server. Both devices then push their changes after a short delay and pull the other's when the app opens, becomes visible or comes back online.
-- **Conflicts.** When both devices changed, a sheet asks which version to keep. Nothing is overwritten silently.
-- **Stop syncing.** **Stop syncing** deletes the synced copy and revokes every link. Deleting a linked character offers to delete the synced copy too. To rotate a link, stop syncing and turn it on again.
-- **Read-only link.** `/view/#c=<id>&r=<token>` shows the sheet without edit controls. **Save a copy to this device** keeps an unlinked copy.
-- **Export all characters.** The roster's **Export all characters** downloads one `cauldron-roster-<date>.json` file. **Import characters** accepts it and single character exports. Neither includes sync links.
-
-Server settings, read at request time:
+Sync stores one character per object. Server settings, read at request time:
 
 | Variable | Purpose |
 | --- | --- |
@@ -85,7 +35,11 @@ Server settings, read at request time:
 | `AWS_ENDPOINT` | Optional S3-compatible endpoint (path-style addressing). |
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Credentials from the AWS SDK default chain. |
 
-Each character is one object, `characters/<id>-<readToken>.json`, where the read token is the base64url SHA-256 of the write secret. Objects are capped at 256 KB. The bucket's lifecycle rule (set up outside this repository) expires them 365 days after the last change. Rate limiting belongs to the ingress.
+Each character is one object, `characters/<id>-<readToken>.json`, where the read token is the base64url SHA-256 of the write secret. Objects are capped at 256 KB. In production the bucket is `app-pf-cauldron` (`module "s3-pf-cauldron"` in sysf-orchestrator `terraform/legacy`), whose lifecycle expires objects 365 days after their last change. The ingress has no rate limiting yet.
+
+## Hosting
+
+Production runs on the SyS-F K3s cluster from sysf-orchestrator `k3s/apps/pf-featforge` at `cauldron.sysf.app`. Flux deploys each released image in the 1.x range. The pod maps the `/k3s/s3/pf-cauldron` parameter (`S3_*` keys) to the `AWS_*` variables above.
 
 ## Rules sources
 
@@ -103,7 +57,7 @@ docker run --rm --read-only --tmpfs /tmp -p 127.0.0.1:4387:8080 pf-featforge:loc
 
 The image runs `node dist/server/entry.mjs` as the `node` user. `pnpm run check:offline` checks the precache in `dist/client`, and `pnpm run check:server` starts the built server from a copy without `node_modules` and checks its main routes.
 
-Open [the local image](http://localhost:4387/). The same image serves the roster, dashboard, section URLs, rules sources and generated assets. To check the character flow in an isolated headless Firefox profile, run `node scripts/acceptance.mjs http://localhost:4387/`.
+Open [the local image](http://localhost:4387/). The same image serves the roster, dashboard, section URLs, guide, rules sources and generated assets. To check the character flow in an isolated headless Firefox profile, run `node scripts/acceptance.mjs http://localhost:4387/`.
 
 Pull requests check types, tests, the built output, the server smoke test and HTTP responses from the image. A qualifying merge into `main` publishes a GitHub release and the image `ghcr.io/bart-sysf/pf-featforge:<version>`. Semantic-release selects the version. `breaking:` requests a major bump, `feat:` a minor bump, and `fix:` or `chore:` a patch bump. The Git tag, `VERSION` and `CHANGELOG.md` come from that release. A Trivy scan reports fixable high and critical findings after the image publishes.
 
@@ -114,7 +68,7 @@ gh release view --repo bart-sysf/pf-featforge v<version>
 docker buildx imagetools inspect ghcr.io/bart-sysf/pf-featforge:<version>
 ```
 
-If GitHub release succeeds but the image upload fails, rerun the original approved workflow so it can recover that version from the Git tag and publish the verified image. An existing tag stays intact. For a defective release, merge a reviewed fix or revert to release a new version. Use a roster-aware build on the same browser origin to recover after the database upgrade. Any live deployment requires a separate SyS-F orchestrator pull request.
+If GitHub release succeeds but the image upload fails, rerun the original approved workflow so it can recover that version from the Git tag and publish the verified image. An existing tag stays intact. For a defective release, merge a reviewed fix or revert to release a new version. Any live deployment requires a separate SyS-F orchestrator pull request.
 
 ## Extend the catalog
 
@@ -143,6 +97,10 @@ A `choice-groups` entry sets the category name and its order. A `choice-grants` 
 A `choice-options` entry can join an existing group or target one grant using `grantId`. Requirements can name a `race` or `class`, require `any-class`, or check a `minimum-ability` against the final ability score. Options can modify a statistic or add skill ranks. An ability adjustment pool takes one pick and accepts explicit ability adjustments with identity-based requirements. This lets adjustments count toward later qualifications.
 
 The test-only Training source adds [Stone hall practice and Drill routine](tests/fixtures/catalog/extension/grants.yaml) for Dwarves and Fighters. Its [options](tests/fixtures/catalog/extension/options.yaml) also add Extra Training to Core's favored class benefit category. A grant points to the race or class that provides the allowance. The manifest identifies the source book for each option.
+
+### Spell components
+
+A spell's optional `components` holds `df`, `materials`, `foci`, `variants` and a `note`. Item ids are checked when the catalog loads. `df` follows the spell's Components line.
 
 ### Add conditions, buffs and consumables
 

@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/bitter';
+import '../styles/builder.css';
+import AppIcons from '../components/AppIcons.astro';
+import ThemeScript from '../components/ThemeScript.astro';
+import Wordmark from '../components/Wordmark.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { guideIndex, guideNeighbours, guideTopics, guideHref } from '../guide/topics';
+
+interface Props { slug?: string }
+const { slug } = Astro.props;
+const topic = slug ? guideTopics.find((entry) => entry.slug === slug) : undefined;
+if (slug && !topic) throw new Error(`Unknown guide topic: ${slug}`);
+const heading = topic?.title ?? guideIndex.title;
+const title = topic ? `${topic.title} · Cauldron guide` : 'Cauldron guide · Cauldron';
+const description = topic?.summary ?? 'How to use Cauldron, the Pathfinder First Edition character workbench.';
+const pager = slug ? guideNeighbours(slug) : undefined;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeScript />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <AppIcons />
+  </head>
+  <body class="site-frame">
+    <header class="app-header">
+      <div class="app-shell app-header-inner"><Wordmark /></div>
+    </header>
+    <main class="app-shell sources-page guide-page">
+      <nav class="guide-nav" aria-label="Guide">
+        <a href={guideIndex.href} aria-current={slug ? undefined : 'page'}>{guideIndex.title}</a>
+        {guideTopics.map((entry) => (
+          <a href={guideHref(entry.slug)} aria-current={entry.slug === slug ? 'page' : undefined}>{entry.title}</a>
+        ))}
+      </nav>
+      <h1>{heading}</h1>
+      <slot />
+      {pager && (
+        <nav class="guide-pager" aria-label="Previous and next">
+          <a rel="prev" href={pager.previous.href}>← {pager.previous.title}</a>
+          <a rel="next" href={pager.next.href}>{pager.next.title} →</a>
+        </nav>
+      )}
+    </main>
+    <SiteFooter />
+  </body>
+</html>

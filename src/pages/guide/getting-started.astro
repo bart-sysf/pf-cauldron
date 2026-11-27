@@ -1,0 +1,33 @@
+---
+export const prerender = true;
+import GuidePage from '../../layouts/GuidePage.astro';
+---
+<GuidePage slug="getting-started">
+  <h2>What Cauldron is</h2>
+  <p>Cauldron builds and plays Pathfinder First Edition characters with the full Core Rulebook: 7 races, 11 classes and levels 1 to 20. It is free and needs no account.</p>
+
+  <h2>The home page</h2>
+  <p>The home page lists your <strong>Saved characters</strong>. Next to each one you see either <strong>Ready to play</strong> or a count such as <strong>2 open actions</strong>, which are the choices that still need attention. A <strong>Synced</strong> badge marks a character that is kept up to date on several devices. Choose <strong>New character</strong> to start a new one, or open a name to continue with it.</p>
+
+  <h2>The six steps</h2>
+  <p>A new character starts with a guided path:</p>
+  <ol>
+    <li>Character information</li>
+    <li>Ability scores</li>
+    <li>Class and favored benefit</li>
+    <li>Skills</li>
+    <li>Languages</li>
+    <li>Feats and other choices</li>
+  </ol>
+  <p>You can leave any step unfinished and return to the dashboard. Name, race and class are required to finish. Deity and appearance details are optional and never change your statistics. If you pick a Core Rulebook deity, you need a compatible alignment.</p>
+
+  <h2>The dashboard</h2>
+  <p>The dashboard shows the whole character: statistics, features, skills, languages and feats. Every heading opens the editor for that section, even when the section is still empty. The open actions list links straight to whatever still needs a choice. If you stopped halfway, <strong>Resume creation</strong> takes you back to the step you left or to the first section that still needs work.</p>
+  <p>When you change your race, class or ability scores, choices that no longer fit stay visible until you clear them, so nothing disappears without you noticing.</p>
+
+  <h2>Bookmarks</h2>
+  <p>Every sheet and every step has its own address, so you can bookmark them. A sheet looks like <code>/dashboard/?character=&lt;id&gt;</code> and a step like <code>/edit/skills/?character=&lt;id&gt;</code>. They survive a reload, and the back button works as you expect.</p>
+
+  <h2>Deleting a character</h2>
+  <p>Open the character menu and choose <strong>Delete this character</strong>. Cauldron asks you to confirm before it removes the sheet from this browser. If the character is synced, it also offers to delete the synced copy.</p>
+</GuidePage>

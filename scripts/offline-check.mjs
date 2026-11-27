@@ -4,6 +4,10 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const builderPage = /^(?:index\.html|(?:dashboard|craft|equipment|inventory|level-up|settings|shop|spells|table)\/index\.html|(?:create|edit)\/[^/]+\/index\.html)$/;
+const guidePage = /^guide\/(?:[^/]+\/)?index\.html$/;
+
+// The worker lists a page by its route (`guide/sync`), not by its file name.
+const precachesRoute = (worker, route) => new RegExp(`url:["'\`]${route}["'\`]`).test(worker);
 
 /** @param {Map<string, Buffer>} files dist-relative path to file content */
 export function offlineProblems(files) {
@@ -21,6 +25,7 @@ export function offlineProblems(files) {
     if (!text.includes('index.html')) problems.push('sw.js does not precache index.html');
     if (text.includes('table/index.html')) problems.push('sw.js precaches table/index.html');
     for (const path of files.keys()) {
+      if (guidePage.test(path) && !precachesRoute(text, path.replace(/\/?index\.html$/, ''))) problems.push(`not precached: ${path}`);
       if (path.startsWith('_astro/') && !text.includes(path)) problems.push(`not precached: ${path}`);
     }
   }

@@ -1,0 +1,34 @@
+---
+export const prerender = true;
+import GuidePage from '../../layouts/GuidePage.astro';
+---
+<GuidePage slug="at-the-table">
+  <p>Open <strong>At the table</strong> during a session. It is a play sheet with your skills, saves and hit points, and every active condition and buff is already counted. Switch between the <strong>Roleplay</strong> and <strong>Combat</strong> views at the top.</p>
+
+  <h2>Hit points, conditions and buffs</h2>
+  <p>Track damage and healing on the sheet. Turn on conditions and buffs such as Shaken, Haste or Bless, search the full list, and see exactly what each one changes. Turning one on removes the ones it replaces.</p>
+
+  <h2>Combat</h2>
+  <p>The Combat view shows every weapon's attack and damage, with rage, Power Attack, flanking and fighting defensively worked in. Swap weapons mid-fight with one tap. Two-weapon fighting shows a full attack for both hands. Special attacks, channel energy, domain powers and the feats that spend them show their uses, and the uses come back when you rest.</p>
+
+  <h2>Turns and rounds</h2>
+  <p><strong>Start encounter</strong> begins a fight and <strong>Start my turn</strong> counts a round. Durations run down, ongoing damage such as bleeding lands and rage rounds are spent for you. If you would rather keep it simple, switch off <strong>Track turns and rounds</strong> on the Settings page. Every option and effect then stays on until you turn it off.</p>
+
+  <h2>Spells, consumables and charges</h2>
+  <p>Cast prepared and spontaneous spells from this screen. Buff spells start their own durations, and you can take back a spell you cast by mistake. Spells that need costly components show whether you have them. Mark potions, scrolls and charges as used, with undo.</p>
+
+  <h2>Rest</h2>
+  <p><strong>Rest</strong> restores spells, uses and hit points. By default a rest heals 1 hit point per level, and you choose the kind of rest in the Rest sheet.</p>
+
+  <h2>Notes and favorite skills</h2>
+  <p>Keep <strong>Session notes</strong> on the sheet. Tap the heart next to a skill to put your favorite skills first, here and in the Skills editor.</p>
+
+  <h2>Settings and house rules</h2>
+  <p>The <strong>Settings</strong> page holds options for the character you have open:</p>
+  <ul>
+    <li><strong>House rules</strong>: <em>Basic ammunition is free</em> and <em>Resting restores full HP</em>. They are saved with the character and travel with it when you sync.</li>
+    <li><strong>Combat options</strong>: <em>Track turns and rounds</em>, <em>Return components when you restore a spell</em> and, when turns are on, how a tap on Power Attack, Flanking or Charge behaves.</li>
+    <li><strong>Shop</strong>: <em>Allow debt</em> and the sell rate.</li>
+    <li><strong>Appearance</strong>: System, Light or Dark.</li>
+  </ul>
+</GuidePage>

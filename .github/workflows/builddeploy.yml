@@ -88,6 +88,8 @@ jobs:
           for attempt in {1..30}; do curl -fsS http://127.0.0.1:4387/ >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:4387/ >/dev/null
           curl -fsS http://127.0.0.1:4387/sources/ >/dev/null
+          curl -fsS http://127.0.0.1:4387/guide/ >/dev/null
+          curl -fsS http://127.0.0.1:4387/guide/getting-started/ >/dev/null
           curl -fsS http://127.0.0.1:4387/dashboard/ >/dev/null
           for section in information abilities class skills languages feats; do
             for mode in create edit; do curl -fsS "http://127.0.0.1:4387/$mode/$section/" >/dev/null; done

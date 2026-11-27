@@ -1,0 +1,23 @@
+---
+export const prerender = true;
+import GuidePage from '../../layouts/GuidePage.astro';
+---
+<GuidePage slug="building">
+  <h2>Ability scores</h2>
+  <p>Pick one of three ways to set your six scores:</p>
+  <ul>
+    <li><strong>Point buy</strong> starts every score at 10 with the Standard Fantasy budget of 15 points. Presets for Low (10), High (20) and Epic (25) are available. Raising a score costs points and lowering it gives them back. Spend the budget exactly to finish. Changing the preset keeps your choices and shows if you are now over budget.</li>
+    <li><strong>Roll</strong> rolls 4d6 six times and drops the lowest die of each. Assign every result to an ability once. The dice are saved with the character, so reloading never rerolls them. Only an intentional roll or reroll makes new dice.</li>
+    <li><strong>Manual</strong> accepts whole numbers from 3 to 18 for each score, with no budget.</li>
+  </ul>
+  <p>Racial adjustments apply after you set your base scores, including adjustments you choose yourself. The dashboard shows base score, racial adjustment, final score and modifier separately.</p>
+
+  <h2>Skills</h2>
+  <p>In <strong>Skills</strong>, every skill is a tile. Use the add and remove buttons on a tile to buy or refund a rank. Every change saves at once, and the totals and your remaining ranks update as you go. A skill holds at most as many ranks as your character level. A trained class skill gets +3 on top of its ranks and ability modifier, and class skills carry a <strong>Class skill</strong> badge. Craft and Profession list every Core specialty. The heart on a tile puts that skill first everywhere. After level 1, you change the ranks of a later level on that level's page.</p>
+
+  <h2>Class, feats and other choices</h2>
+  <p>Class features, domains, the favored class benefit, languages and feats each have their own place. Where an option is unavailable, the inspector tells you why, for example a missing prerequisite. Correction links on the dashboard open the exact control that needs a decision. Whatever a race, class or feat grants keeps its source, so you can always see where something came from.</p>
+
+  <h2>Level up</h2>
+  <p>Choose <strong>Level up</strong> on the dashboard to raise your character one level at a time, up to level 20. A live preview shows what changes before you confirm. At each level you pick the new feats, skill ranks and class features that level offers, and the choices from earlier levels stay in place. You can go back and edit a level you already took.</p>
+</GuidePage>
