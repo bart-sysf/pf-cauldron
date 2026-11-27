@@ -6,7 +6,7 @@ const shell = Buffer.from('<html>shell</html>');
 const site = () => new Map([
   ['index.html', shell], ['table/index.html', shell], ['create/class/index.html', shell], ['sources/index.html', Buffer.from('<p>sources</p>')], ['guide/index.html', Buffer.from('<p>guide</p>')],
   ['_astro/x.js', Buffer.from('x')],
-  ['sw.js', Buffer.from('precacheAndRoute([{url:"index.html"},{url:"guide/index.html"},{url:"_astro/x.js"}])')],
+  ['sw.js', Buffer.from('precacheAndRoute([{url:"index.html"},{url:"guide"},{url:"_astro/x.js"}])')],
 ]);
 
 test('a consistent build has no problems', () => {
