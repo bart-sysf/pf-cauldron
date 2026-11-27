@@ -1,3 +1,16 @@
+# [1.20.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.19.0...v1.20.0) (2026-11-27)
+
+
+### Bug Fixes
+
+* narrow the grant owner type in the homebrew page ([60c553e](https://github.com/bart-sysf/pf-cauldron/commit/60c553e606f03fa7d67c480039f89738ff24544f))
+* save homebrew and disabled sources through the draft session ([04f23a5](https://github.com/bart-sysf/pf-cauldron/commit/04f23a5d556067beeeefdc29f4acf431735f035d))
+
+
+### Features
+
+* per-character sources and homebrew items and boons ([aa5d99c](https://github.com/bart-sysf/pf-cauldron/commit/aa5d99c5328e2709d7bc86f48e960cf6801e605f))
+
 # [1.19.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.18.0...v1.19.0) (2026-11-27)
 
 
