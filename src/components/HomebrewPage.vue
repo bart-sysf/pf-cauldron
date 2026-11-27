@@ -44,7 +44,7 @@ function saveName(event: Event) {
 }
 
 const stats: Record<StatTarget, string> = {
-  hp: 'Hit points', initiative: 'Initiative', ac: 'AC', fort: 'Fortitude', ref: 'Reflex', will: 'Will', saves: 'All saves',
+  hp: 'Hit points', initiative: 'Initiative', ac: 'AC', fort: 'Fortitude (CON)', ref: 'Reflex (DEX)', will: 'Will (WIS)', saves: 'All saves',
   attack: 'Attack', melee: 'Melee attack', ranged: 'Ranged attack', damage: 'Damage', cmb: 'CMB', cmd: 'CMD', speed: 'Speed',
 };
 const kinds: { id: HomebrewEffect['kind']; label: string }[] = [

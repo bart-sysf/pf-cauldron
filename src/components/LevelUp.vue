@@ -365,9 +365,9 @@ async function apply() {
       <dl class="level-preview">
         <div><dt>Maximum HP</dt><dd>{{ base.stats.hp ?? '—' }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ evaluation.preview.stats.hp ?? '—' }}</dd></div>
         <div><dt>Base attack bonus</dt><dd>{{ signed(base.stats.bab) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.bab) }}</dd></div>
-        <div><dt>Fortitude</dt><dd>{{ signed(base.stats.fort) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.fort) }}</dd></div>
-        <div><dt>Reflex</dt><dd>{{ signed(base.stats.ref) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.ref) }}</dd></div>
-        <div><dt>Will</dt><dd>{{ signed(base.stats.will) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.will) }}</dd></div>
+        <div><dt>Fortitude (CON)</dt><dd>{{ signed(base.stats.fort) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.fort) }}</dd></div>
+        <div><dt>Reflex (DEX)</dt><dd>{{ signed(base.stats.ref) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.ref) }}</dd></div>
+        <div><dt>Will (WIS)</dt><dd>{{ signed(base.stats.will) }} <FontAwesomeIcon :icon="icons.arrowRight" class="value-arrow" /> {{ signed(evaluation.preview.stats.will) }}</dd></div>
       </dl>
     </section>
     <p v-else class="context-card section-note">Choose a class to advance to see what the level adds.</p>

@@ -952,15 +952,15 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 }
 @media (prefers-reduced-motion: no-preference) { .spell-sheet { animation: sheet-in .18s ease-out; } @keyframes sheet-in { from { translate: 0 1.5rem; opacity: .4; } } }
 @media (min-width: 52.01rem) {
-  .spells-columns .equipment-side { position: sticky; inset-block-start: 1rem; max-block-size: calc(100dvh - 2rem); overflow: auto; }
+  .spells-columns .equipment-side { position: sticky; inset-block-start: .5rem; max-block-size: calc(100dvh - 1rem); overflow: auto; }
 }
 /* The spell list scrolls inside its own block; the selected spell and its Prepare button stay in view below it. */
 @media (min-width: 52.01rem) {
   .spells-columns .equipment-side:has(.spell-picker-stack) { overflow: hidden; }
-  .equipment-side .spell-picker-stack { max-block-size: calc(100dvh - 2rem); grid-template-rows: minmax(18rem, 1fr) auto; }
+  .equipment-side .spell-picker-stack { max-block-size: calc(100dvh - 1rem); grid-template-rows: minmax(28rem, 1fr) auto; }
   .equipment-side .spell-picker { display: flex; flex-direction: column; min-height: 0; }
-  .equipment-side .picker-results { flex: 1 1 auto; max-block-size: none; min-height: 14rem; }
-  .equipment-side .spell-selected { overflow: auto; max-block-size: 36dvh; }
+  .equipment-side .picker-results { flex: 1 1 auto; max-block-size: none; min-height: 12rem; }
+  .equipment-side .spell-selected { overflow: auto; max-block-size: 40dvh; }
 }
 
 .equipment-tag-inline { margin-inline-start: .35rem; vertical-align: baseline; }

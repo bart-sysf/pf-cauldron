@@ -207,7 +207,7 @@ export function activeEffectNames(catalog: Catalog, session: TableSession): stri
 export function modifierLabel(modifier: CustomModifier, skillName?: string): string {
   const sign = modifier.value > 0 ? `+${modifier.value}` : `-${-modifier.value}`;
   const target = modifier.target.kind === 'skill' ? (modifier.target.skill === 'all' ? 'All skills' : skillName ?? modifier.target.skill)
-    : modifier.target.kind === 'save' ? ({ fort: 'Fortitude', ref: 'Reflex', will: 'Will', saves: 'All saves' })[modifier.target.save]
+    : modifier.target.kind === 'save' ? ({ fort: 'Fortitude (CON)', ref: 'Reflex (DEX)', will: 'Will (WIS)', saves: 'All saves' })[modifier.target.save]
       : modifier.target.kind === 'stat' ? customStatNames[modifier.target.stat]
         : modifier.target.ability.toUpperCase();
   return `${sign} ${target}`;

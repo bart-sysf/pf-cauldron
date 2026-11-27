@@ -37,9 +37,9 @@ const groups = computed(() => [
     ['AC', props.stats.ac ?? '—'],
     ['Touch AC', props.stats.touchAc ?? '—'],
     ['Flat-footed AC', props.stats.flatFootedAc ?? '—'],
-    ['Fortitude', signed(props.stats.fort)],
-    ['Reflex', signed(props.stats.ref)],
-    ['Will', signed(props.stats.will)],
+    ['Fortitude (CON)', signed(props.stats.fort)],
+    ['Reflex (DEX)', signed(props.stats.ref)],
+    ['Will (WIS)', signed(props.stats.will)],
   ] },
   { name: 'Offense', cells: [
     ['Initiative', signed(props.stats.initiative)],
