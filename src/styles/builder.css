@@ -726,7 +726,11 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .equipment-columns { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 1rem; align-items: start; min-width: 0; margin-block-end: 2rem; }
 .equipment-main, .equipment-side { display: grid; gap: 1rem; min-width: 0; align-content: start; }
 .equipment-block { border: 1px solid var(--line); border-radius: .875rem; background: var(--paper); min-width: 0; }
-.editor-sheet > .equipment-block { margin-block-end: 2rem; }
+.editor-sheet { --page-pad: 2rem; }
+@media (max-width: 52rem) { .editor-sheet { --page-pad: 1.25rem; } }
+@media (max-width: 42rem) { .editor-sheet { --page-pad: .875rem; } }
+/* A block that is a direct child of the sheet (Craft, Starting gold) lines up with the boxes inside the page columns instead of spanning the full shell. */
+.editor-sheet > .equipment-block { margin-block-end: 2rem; margin-inline: max(var(--page-pad), calc((100% - 76rem) / 2 + var(--page-pad))); padding-inline: clamp(1rem, 3vw, 2.25rem); max-width: none; }
 .equipment-form input, .equipment-quantity, .equipment-block select, .equipment-block input[type="search"], .equipment-block input[type="number"] {
   min-height: 2.75rem; padding: .4rem .6rem; border: 1px solid var(--field-line); border-radius: .4rem; font: inherit; background: var(--paper); color: var(--ink); max-width: 100%; box-sizing: border-box;
 }

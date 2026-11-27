@@ -153,7 +153,6 @@ const primaryAction = computed(() => choosePrimary({
 const identityLine = computed(() => [
   current.value.race?.name,
   current.value.classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / '),
-  choices.value.alignment, current.value.deity?.name,
 ].filter(Boolean).join(' · '));
 const editorLabel = computed(() => section.value
   ? `${sectionLabels[section.value]}${view.value.mode === 'create' ? ` · Step ${stepIndex.value + 1} of ${characterSteps.length}` : ''}` : undefined);

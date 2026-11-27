@@ -38,7 +38,6 @@ const identity = computed(() => {
   return [
     current.race?.name,
     current.classBreakdown.map(({ name: className, level }) => `${className} ${level}`).join(' / '),
-    choices.value.alignment, current.deity?.name,
   ].filter(Boolean).join(' · ');
 });
 
