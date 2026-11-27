@@ -28,7 +28,7 @@ const props = defineProps<{
 }>();
 const state = useInventory(props);
 const {
-  inventory, looting, error, startText, startError, characterName, starting, balance, debt, rows, log,
+  inventory, looting, error, startText, startError, characterName, starting, balance, debt, rows, log, unavailable,
 } = state;
 
 type Row = { entry: InventoryEntry; item: Item };
@@ -191,6 +191,20 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
           <button type="button" class="button button-secondary" @click="settingUses = undefined">Cancel</button>
           <p v-if="usesError" class="error" role="alert">{{ usesError }}</p>
         </form>
+      </section>
+
+      <section v-if="unavailable.length" class="form-section equipment-block" aria-labelledby="unavailable-heading">
+        <h2 id="unavailable-heading">Not available</h2>
+        <p class="section-note">These items no longer count for {{ characterName }}. Remove them, or turn their source back on in Settings.</p>
+        <ul class="equipment-list">
+          <li v-for="{ entry, name, source } in unavailable" :key="entry.key" class="inventory-row">
+            <div class="equipment-name">
+              <strong>{{ name }}</strong>
+              <span class="section-note">{{ source ? `From ${source} (turned off)` : 'No longer in its homebrew source' }}</span>
+            </div>
+            <button type="button" class="button button-secondary" @click="state.removeUnavailable(entry.key, name)">Remove</button>
+          </li>
+        </ul>
       </section>
 
       <section class="form-section equipment-block" aria-labelledby="carried-heading">

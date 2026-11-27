@@ -11,12 +11,12 @@ export const sectionLabels: Record<CharacterStep, string> = {
   feats: 'Feats and other choices',
 };
 
-export type CharacterView = { mode: 'dashboard' | 'table' | 'level-up' | 'shop' | 'inventory' | 'craft' | 'companion' | 'spells' | 'settings' } | { mode: 'create' | 'edit'; section: CharacterStep };
+export type CharacterView = { mode: 'dashboard' | 'table' | 'level-up' | 'shop' | 'inventory' | 'craft' | 'companion' | 'spells' | 'settings' | 'homebrew' } | { mode: 'create' | 'edit'; section: CharacterStep };
 
 export type CharacterRoute =
   | { kind: 'roster' | 'unknown' }
   | { kind: 'choose' | 'legacy'; view: CharacterView }
-  | { kind: 'character'; view: CharacterView; id: string; field?: string; level?: number; redirect?: boolean };
+  | { kind: 'character'; view: CharacterView; id: string; field?: string; level?: number; source?: string; redirect?: boolean };
 
 function sectionView(path: string): CharacterView | undefined {
   const match = /^\/(create|edit)\/([^/]+)\/?$/.exec(path);
@@ -30,19 +30,20 @@ export function characterRoute(url: URL): CharacterRoute {
     const view = sectionView(url.hash.slice(1));
     return view ? { kind: 'legacy', view } : { kind: 'roster' };
   }
-  const standalone = /^\/(dashboard|table|level-up|shop|inventory|craft|companion|spells|settings|equipment)\/?$/.exec(url.pathname);
+  const standalone = /^\/(dashboard|table|level-up|shop|inventory|craft|companion|spells|settings|homebrew|equipment)\/?$/.exec(url.pathname);
   const mode = standalone?.[1];
   // The old equipment page is the inventory now.
   const redirect = mode === 'equipment';
   const view: CharacterView | undefined = mode === 'equipment' ? { mode: 'inventory' }
-    : mode === 'dashboard' || mode === 'table' || mode === 'level-up' || mode === 'shop' || mode === 'inventory' || mode === 'craft' || mode === 'companion' || mode === 'spells' || mode === 'settings' ? { mode } : sectionView(url.pathname);
+    : mode === 'dashboard' || mode === 'table' || mode === 'level-up' || mode === 'shop' || mode === 'inventory' || mode === 'craft' || mode === 'companion' || mode === 'spells' || mode === 'settings' || mode === 'homebrew' ? { mode } : sectionView(url.pathname);
   if (!view) return { kind: 'unknown' };
   const [id, ...duplicates] = url.searchParams.getAll('character');
   if (!id?.trim() || duplicates.length) return { kind: 'choose', view };
   const levelText = view.mode === 'level-up' ? url.searchParams.get('level') : null;
   const level = levelText !== null && /^\d+$/.test(levelText) && Number(levelText) >= 2 ? Number(levelText) : undefined;
+  const source = view.mode === 'homebrew' ? url.searchParams.get('source') : null;
   return { kind: 'character', view, id, field: url.searchParams.get('focus') ?? undefined,
-    ...(level !== undefined ? { level } : {}), ...(redirect ? { redirect } : {}) };
+    ...(level !== undefined ? { level } : {}), ...(source ? { source } : {}), ...(redirect ? { redirect } : {}) };
 }
 
 export function characterHref(view: CharacterView, id: string, field?: string) {
@@ -56,6 +57,10 @@ export function levelEditHref(id: string, level: number, field?: string) {
   const query = new URLSearchParams({ character: id, level: String(level) });
   if (field) query.set('focus', field);
   return `/level-up/?${query}`;
+}
+
+export function homebrewHref(id: string, sourceId: string) {
+  return `/homebrew/?${new URLSearchParams({ character: id, source: sourceId })}`;
 }
 
 export function sectionHref(mode: 'create' | 'edit', section: CharacterStep, id: string, field?: string) {

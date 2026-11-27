@@ -1092,6 +1092,21 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .setting-text { display: grid; gap: .15rem; min-width: 0; }
 .switch { flex: none; min-inline-size: 4.5rem; min-block-size: 2.75rem; padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--field-line); background: var(--paper); color: var(--spruce); font: 650 .875rem/1.2 var(--sans); cursor: pointer; }
 .switch[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--on-green); }
+/* Sources and homebrew */
+.source-actions, .source-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .4rem; }
+.source-buttons { margin-block-start: .9rem; }
+.homebrew-form { display: grid; gap: .9rem; min-width: 0; }
+.homebrew-effects { display: grid; gap: .6rem; min-width: 0; margin: 0; padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; }
+.homebrew-effects legend { padding-inline: .35rem; font-weight: 650; }
+.effect-row { display: flex; flex-wrap: wrap; gap: .4rem .5rem; align-items: center; padding-block: .5rem; border-top: 1px solid var(--line); min-width: 0; }
+.effect-row > strong { flex: 1 1 100%; font-size: .875rem; }
+.effect-row select, .effect-row input { min-block-size: 2.75rem; max-inline-size: 100%; min-width: 0; padding: .35rem .5rem; border: 1px solid var(--field-line); border-radius: .375rem; background: var(--field-bg); color: var(--ink); font: inherit; }
+.effect-row input[type="number"] { inline-size: 5rem; }
+.effect-row .error { flex: 1 1 100%; margin: 0; }
+.effect-add { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.effect-add label { font-weight: 650; font-size: .875rem; }
+.effect-add select { min-block-size: 2.75rem; max-inline-size: 100%; min-width: 0; padding: .35rem .5rem; border: 1px solid var(--field-line); border-radius: .375rem; background: var(--field-bg); color: var(--ink); font: inherit; }
+.homebrew-card .setting-text { flex: 1 1 auto; }
 .taps-intro { margin-block: .9rem .5rem; }
 .tap-modes { display: grid; gap: .5rem; }
 .tap-mode { display: flex; gap: .7rem; align-items: flex-start; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: .5rem; cursor: pointer; min-block-size: 2.75rem; }

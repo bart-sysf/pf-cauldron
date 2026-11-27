@@ -36,6 +36,16 @@ describe('dashboard actions', () => {
   });
 });
 
+describe('inventory actions', () => {
+  it('groups inventory conflicts after spells and before optional details', () => {
+    const actions = [
+      { field: 'inventory:e0', message: 'm', label: 'Inventory', conflict: true, profile: false, section: 'inventory' as const },
+      { field: 'name', message: 'm', conflict: false, profile: true, section: 'optional' as const },
+    ];
+    expect(actionGroups(actions).map(({ section, label }) => [section, label])).toEqual([['inventory', 'Inventory'], ['optional', 'Optional details']]);
+  });
+});
+
 describe('primary action', () => {
   const base: PrimaryInput = {
     creationStep: null, advancement: 0, openActions: 0, editHref, levelCapped: false, levelUpHref: '/level-up/',

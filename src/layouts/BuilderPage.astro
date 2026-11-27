@@ -20,7 +20,7 @@ import SiteFooter from '../components/SiteFooter.astro';
     <AppIcons />
   </head>
   <body>
-    <CharacterBuilder client:load catalog={coreCatalog} />
+    <CharacterBuilder client:load baseCatalog={coreCatalog} />
     <noscript>Enable JavaScript to use the character builder.</noscript>
     <SiteFooter />
   </body>

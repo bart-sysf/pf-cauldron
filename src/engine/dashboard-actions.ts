@@ -18,10 +18,10 @@ export interface DashboardAction {
   profile: boolean;
   /** The advancement level the action comes from (2 and up). */
   level?: number;
-  section: CharacterStep | 'spells' | 'optional';
+  section: CharacterStep | 'spells' | 'inventory' | 'optional';
 }
 export interface ActionGroup {
-  section: CharacterStep | 'spells' | 'optional';
+  section: CharacterStep | 'spells' | 'inventory' | 'optional';
   label: string;
   /** The section the Edit link opens. */
   /** The section the Edit link opens; the Spells group opens the Spells tab. */
@@ -46,22 +46,23 @@ export function dashboardActions(result: Result): DashboardAction[] {
   return issues.map(({ field, message, level }): DashboardAction => {
     const info = fields.get(field);
     const ability = field.startsWith('ability:') ? abilityNames[field.slice(8) as AbilityId] : undefined;
-    const conflict = info?.conflict ?? (field === 'deity' || (field === 'alignment' && message === alignmentRestriction));
+    const inventory = field.startsWith('inventory:');
+    const conflict = inventory || (info?.conflict ?? (field === 'deity' || (field === 'alignment' && message === alignmentRestriction)));
     const profile = reminders.has(field);
     return {
-      field, message, label: info?.label ?? ability ?? fieldNames[field], conflict, profile, ...(level !== undefined ? { level } : {}),
-      section: profile ? 'optional' : field.startsWith('spells:') ? 'spells' : sectionForField(field, choiceGroups),
+      field, message, label: inventory ? 'Inventory' : info?.label ?? ability ?? fieldNames[field], conflict, profile, ...(level !== undefined ? { level } : {}),
+      section: profile ? 'optional' : field.startsWith('spells:') ? 'spells' : inventory ? 'inventory' : sectionForField(field, choiceGroups),
     };
   }).sort((left, right) => Number(right.conflict) - Number(left.conflict));
 }
 
 /** Actions by section in step order, then optional details; conflicts lead each group. */
 export function actionGroups(actions: readonly DashboardAction[]): ActionGroup[] {
-  return [...characterSteps, 'spells' as const, 'optional' as const].flatMap((section) => {
+  return [...characterSteps, 'spells' as const, 'inventory' as const, 'optional' as const].flatMap((section) => {
     const items = actions.filter((action) => action.section === section);
     return items.length ? [{
-      section, label: section === 'optional' ? 'Optional details' : section === 'spells' ? 'Spells' : sectionLabels[section],
-      editSection: section === 'optional' || section === 'spells' ? 'information' as const : section, items,
+      section, label: section === 'optional' ? 'Optional details' : section === 'spells' ? 'Spells' : section === 'inventory' ? 'Inventory' : sectionLabels[section],
+      editSection: section === 'optional' || section === 'spells' || section === 'inventory' ? 'information' as const : section, items,
     }] : [];
   });
 }

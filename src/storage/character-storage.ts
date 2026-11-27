@@ -2,6 +2,7 @@ import { pointBuyBudgets, pointBuyCosts, rolledTotal, type AbilityRoll, type Poi
 import { abilities, alignments, characterSteps, combatOptionIds, customStats, handednessOptions, type CharacterChoices } from '../engine/character.ts';
 import type { AbilityId } from '../catalog/types.ts';
 import { companionTricks } from '../engine/companion-tricks.ts';
+import { homebrewSourcesSchema } from '../catalog/homebrew-schema.ts';
 
 const SCHEMA_VERSION = 4;
 const DATABASE_VERSION = 3;
@@ -298,7 +299,9 @@ function isChoices(value: unknown): value is CharacterChoices {
     && (value.trackTurns === undefined || typeof value.trackTurns === 'boolean')
     && (value.returnComponents === undefined || typeof value.returnComponents === 'boolean')
     && (value.favoriteSkills === undefined || stringList(value.favoriteSkills))
-    && (value.spells === undefined || isSpells(value.spells));
+    && (value.spells === undefined || isSpells(value.spells))
+    && (value.homebrew === undefined || homebrewSourcesSchema.safeParse(value.homebrew).success)
+    && (value.disabledSources === undefined || stringList(value.disabledSources));
 }
 // Stays in code: migration defaults for records saved before these fields existed.
 function addProfileAndHistory(choices: Record<string, unknown>): CharacterChoices {

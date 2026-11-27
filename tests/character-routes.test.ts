@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { characterSteps } from '../src/engine/character';
-import { characterHref, characterRoute, levelEditHref, sectionForField, type CharacterView } from '../src/engine/character-sections';
+import { characterHref, characterRoute, homebrewHref, levelEditHref, sectionForField, type CharacterView } from '../src/engine/character-sections';
 
 const origin = 'https://featforge.test';
 const id = 'id /+&?=💠 %2F';
@@ -16,6 +16,7 @@ describe('character page URLs', () => {
     { mode: 'spells' },
     { mode: 'table' },
     { mode: 'settings' },
+    { mode: 'homebrew' },
     ...characterSteps.flatMap((section): CharacterView[] => [
       { mode: 'create', section }, { mode: 'edit', section },
     ]),
@@ -34,6 +35,13 @@ describe('character page URLs', () => {
     expect(characterRoute(new URL('/craft/?character=a', origin))).toEqual({ kind: 'character', view: { mode: 'craft' }, id: 'a' });
     expect(characterRoute(new URL('/craft/', origin))).toEqual({ kind: 'choose', view: { mode: 'craft' } });
     expect(characterHref({ mode: 'spells' }, 'abc')).toBe('/spells/?character=abc');
+  });
+
+  it('routes the homebrew editor with its source', () => {
+    expect(homebrewHref('abc', 'hb-sarenrae01')).toBe('/homebrew/?character=abc&source=hb-sarenrae01');
+    expect(characterRoute(new URL('/homebrew/?character=abc&source=hb-sarenrae01', origin)))
+      .toEqual({ kind: 'character', view: { mode: 'homebrew' }, id: 'abc', field: undefined, source: 'hb-sarenrae01' });
+    expect(characterRoute(new URL('/homebrew/', origin))).toEqual({ kind: 'choose', view: { mode: 'homebrew' } });
   });
 
   it('routes the Companion page', () => {

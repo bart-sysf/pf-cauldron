@@ -1,6 +1,7 @@
 import { standardGroups, type Catalog, type CharacterClass, type ChoiceEffect, type ChoiceGrant, type Feat, type Prerequisite } from '../catalog/types';
 import type { CharacterChoices } from './character';
-import { effectDescription, type CharacterIssue, type EvaluatedChoiceGroup, type EvaluatedChoiceSlot } from './choices';
+import { turnedOffMessage } from '../catalog/character-catalog';
+import { effectDescription, turnedOffName, type CharacterIssue, type EvaluatedChoiceGroup, type EvaluatedChoiceSlot } from './choices';
 import type { ExtraAllowance } from './effects';
 import { firstPrerequisite, type RuleContext } from './prerequisites';
 
@@ -185,10 +186,10 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
         const target = `${field}:${index}`;
         const effective = selected.has(`${grant.id}:${index}`);
         const reason = effective ? undefined
-          : !option ? 'This option is unavailable. Enable its source or clear the selection.'
+          : !option ? turnedOffMessage(catalog, ['feats', 'choice-options'], key) ?? 'This option is unavailable. Enable its source or clear the selection.'
             : optionReason(grant, option) ?? (index >= grant.count ? overage ?? 'This grant has no remaining choices.' : 'This choice is already selected.');
         if (reason) addIssue(target, reason);
-        return { id: key, name: option?.name ?? key, field: target, detail: option?.detail ?? [], effective, index, reason, source: option?.source };
+        return { id: key, name: option?.name ?? turnedOffName(catalog, key) ?? key, field: target, detail: option?.detail ?? [], effective, index, reason, source: option?.source };
       }),
       options: grant.options.map((option) => ({
         ...option,
@@ -204,7 +205,7 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
     groups.set(grant.groupId, group);
   }
   for (const [id, values] of Object.entries(picks)) {
-    if (!known.has(id) && values.length) issues.push({ field: `choice:${id}`, message: 'This grant is unavailable. Enable its source or clear the selection.' });
+    if (!known.has(id) && values.length) issues.push({ field: `choice:${id}`, message: turnedOffMessage(catalog, ['choice-grants'], id.split(':')[0]) ?? 'This grant is unavailable. Enable its source or clear the selection.' });
   }
   return { groups: [...groups.values()], selected: [...selected.values()], features, feats, issues };
 }

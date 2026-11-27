@@ -6,6 +6,7 @@ import type { AbilityRoll } from '../src/engine/ability-generation';
 import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 import { createDraftSession } from '../src/storage/draft-session';
 import { createCharacterStorage } from '../src/storage/character-storage';
+import { temple } from './helpers';
 
 const draft = (): CharacterChoices => ({
   ...createCharacter(), generation: { method: 'manual' }, creationStep: null,
@@ -221,6 +222,18 @@ describe('versioned character roster', () => {
     if (loaded.status !== 'restored') throw new Error('Expected character to be restored');
     expect(await store.save('pre-deity', 1, { ...loaded.record.choices, deityId: 'erastil' }))
       .toMatchObject({ ok: true, record: { choices: { deityId: 'erastil' } } });
+  });
+
+  it('round-trips homebrew and disabled sources and rejects an invalid homebrew effect', async () => {
+    const { make } = setup();
+    const store = make();
+    const choices = { ...draft(), disabledSources: ['hb-sarenrae01'], homebrew: [temple] };
+    expect(await store.create('brew', choices)).toMatchObject({ ok: true });
+    const loaded = await store.load('brew');
+    if (loaded.status !== 'restored') throw new Error('Expected character to be restored');
+    expect(loaded.record.choices).toMatchObject({ disabledSources: ['hb-sarenrae01'], homebrew: [temple] });
+    const bad = { ...temple, entries: [{ ...temple.entries[0], effects: [{ kind: 'flag', flag: 'weapon-finesse' }] }] };
+    expect(await store.create('bad', { ...draft(), homebrew: [bad] } as unknown as CharacterChoices)).toMatchObject({ ok: false, reason: 'error' });
   });
 
   it('keeps incompatible legacy bytes while listing healthy rows and recovery notice', async () => {

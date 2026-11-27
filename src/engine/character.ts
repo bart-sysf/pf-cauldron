@@ -5,8 +5,11 @@ import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from '.
 import { characterProgression, favoredClasses, oldLevelPicks, startingLevelGrants, startingRuleContext, type StartingState } from './progression';
 import { classEligibility } from './prerequisites';
 import { spellIssues } from './spell-preparation';
+import { inventoryIssues } from './source-issues';
+import { turnedOffMessage } from '../catalog/character-catalog';
 import type { SourcedEffect } from './features';
 import type { Customization } from './customization';
+import type { HomebrewSource } from './homebrew';
 
 export { abilityNames };
 export const alignments = ['', ...alignmentNames] as const;
@@ -251,6 +254,10 @@ export interface CharacterChoices {
   returnComponents?: boolean;
   /** Skill ids, in the order they were favorited. */
   favoriteSkills?: string[];
+  /** Source ids turned off for this character: bundled manifest ids other than `core`, or homebrew source ids. Absent means all on. */
+  disabledSources?: string[];
+  /** The character's own homebrew sources, in the order the player created or imported them. */
+  homebrew?: HomebrewSource[];
   spells?: {
     /** Spell ids, in the order they were starred. */
     favorites: string[];
@@ -349,12 +356,14 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     ['weight', choices.weight, 'Add a weight'],
   ].flatMap(([field, value, message]) => value?.trim() ? [] : [{ field: field!, message: message! }]);
   const optionalConflicts: CharacterIssue[] = [];
-  if (choices.deityId && !deity) optionalConflicts.push({ field: 'deity', message: 'Choose a deity from the current catalog or clear this choice.' });
+  if (choices.deityId && !deity) {
+    optionalConflicts.push({ field: 'deity', message: turnedOffMessage(catalog, ['deities'], choices.deityId) ?? 'Choose a deity from the current catalog or clear this choice.' });
+  }
   if (deity && choices.alignment && !deity.allowedAlignments.includes(choices.alignment as typeof deity.alignment)) {
     optionalConflicts.push({ field: 'alignment', message: alignmentRestriction });
   }
-  if (!race) issue('race', choices.raceId ? 'Choose a race from the current catalog.' : 'Choose a race.');
-  if (!characterClass) issue('class', choices.classId ? 'Choose a class from the current catalog.' : 'Choose a class.');
+  if (!race) issue('race', choices.raceId ? turnedOffMessage(catalog, ['races'], choices.raceId) ?? 'Choose a race from the current catalog.' : 'Choose a race.');
+  if (!characterClass) issue('class', choices.classId ? turnedOffMessage(catalog, ['classes'], choices.classId) ?? 'Choose a class from the current catalog.' : 'Choose a class.');
 
   const favored = favoredClasses(choices);
   const favoredLimit = race?.favoredClassCount ?? 1;
@@ -412,7 +421,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     }
     const knownSkills = new Set(catalog.skills.map(({ id }) => id));
     const inactiveSkills = Object.entries(choices.skillRanks).filter(([id, rank]) => !knownSkills.has(id) && rank !== 0);
-    for (const [id] of inactiveSkills) passIssues.push({ field: `skill:${id}`, message: `Remove the rank in unavailable skill ${id}.` });
+    for (const [id] of inactiveSkills) passIssues.push({ field: `skill:${id}`, message: turnedOffMessage(catalog, ['skills'], id, 'Remove the rank') ?? `Remove the rank in unavailable skill ${id}.` });
     const validRanks: Record<string, number> = {};
     for (const [id, rank] of Object.entries(choices.skillRanks)) {
       if (!knownSkills.has(id)) continue;
@@ -435,7 +444,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   }
   const { evaluated, spentRanks, inactiveSkills, grants, progression } = result!;
   const mechanicalIssues = [...issues, ...evaluated.issues, ...grants.issues, ...progression.state.issues,
-    ...spellIssues(catalog, choices, progression)];
+    ...spellIssues(catalog, choices, progression), ...inventoryIssues(catalog, choices)];
   const groups = new Map(evaluated.choiceGroups.map((group) => [group.id, group]));
   for (const group of grants.groups) {
     const existing = groups.get(group.id);

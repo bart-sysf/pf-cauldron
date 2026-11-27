@@ -45,6 +45,10 @@ describe('catalog', () => {
     input['class-choice-grants.yaml'] = input['class-choice-grants.yaml']!.replace('ids: [ranger-bond-animal]', 'ids: [unknown-bond]');
     expect(() => loadCatalog(input)).toThrow(/class-choice-grants.yaml.*prerequisites.1.ids.*unknown-bond/);
   });
+  it('reserves ids that start with hb- for homebrew', () => {
+    expect(() => loadCatalog({ ...files(), 'z-reserved.yaml': 'kind: languages\nentries:\n  - id: hb-reserved\n    name: Reserved\n' }))
+      .toThrow(/z-reserved.yaml.*IDs starting with hb- are reserved for homebrew/);
+  });
   it('rejects unknown references with file and field', () => {
     const input = files();
     input['classes.yaml'] = input['classes.yaml']!.replace('climb', 'unknown-skill');

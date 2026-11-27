@@ -36,7 +36,7 @@ const mechanicalCount = computed(() => props.result.mechanicalIssues.length);
   <section v-for="group in groups" :key="group.section" class="action-group" :aria-label="group.label">
     <div class="action-group-heading">
       <h3>{{ group.label }}</h3>
-      <a class="edit-link" :href="group.section === 'spells' ? characterHref({ mode: 'spells' }, characterId) : sectionHref('edit', group.editSection, characterId)" :aria-label="`Edit ${group.label.toLowerCase()}`">Edit</a>
+      <a class="edit-link" :href="group.section === 'spells' || group.section === 'inventory' ? characterHref({ mode: group.section }, characterId) : sectionHref('edit', group.editSection, characterId)" :aria-label="`Edit ${group.label.toLowerCase()}`">Edit</a>
     </div>
     <ul class="action-list">
       <li v-for="{ field, message, label, conflict, profile, level } in group.items" :key="field" :data-conflict="conflict" :data-profile="profile">

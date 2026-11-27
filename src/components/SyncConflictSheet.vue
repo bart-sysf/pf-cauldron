@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { Catalog } from '../catalog/types';
+import { characterCatalog } from '../catalog/character-catalog';
 import { evaluateCharacter } from '../engine/character';
 import { relativeTime } from '../sync/relative-time';
 import type { SyncConflict } from '../sync/sync-service';
@@ -11,7 +12,7 @@ const emit = defineEmits<{ resolve: ['remote' | 'local']; close: [] }>();
 
 const summary = (choices: SyncConflict['local']['choices'], updated: string) => ({
   name: choices.name.trim() || 'Unnamed character',
-  level: evaluateCharacter(props.catalog, choices).totalLevel,
+  level: evaluateCharacter(characterCatalog(props.catalog, choices), choices).totalLevel,
   updated,
 });
 const now = new Date();
