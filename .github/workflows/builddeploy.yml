@@ -80,11 +80,11 @@ jobs:
         run: pnpm run check:server
       - uses: docker/setup-buildx-action@v4.4.1
       - name: Build production image
-        run: docker buildx build --load --target production -t pf-featforge:verified .
+        run: docker buildx build --load --target production -t pf-cauldron:verified .
       - name: Smoke production image
         run: |
-          docker run --rm -d --read-only --tmpfs /tmp -p 127.0.0.1:4387:8080 --name featforge-smoke pf-featforge:verified
-          trap 'docker rm -f featforge-smoke >/dev/null 2>&1 || true' EXIT
+          docker run --rm -d --read-only --tmpfs /tmp -p 127.0.0.1:4387:8080 --name cauldron-smoke pf-cauldron:verified
+          trap 'docker rm -f cauldron-smoke >/dev/null 2>&1 || true' EXIT
           for attempt in {1..30}; do curl -fsS http://127.0.0.1:4387/ >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:4387/ >/dev/null
           curl -fsS http://127.0.0.1:4387/sources/ >/dev/null
@@ -106,12 +106,12 @@ jobs:
           curl -fsS http://127.0.0.1:4387/sw.js >/dev/null
       - name: Save verified image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: docker save pf-featforge:verified -o /tmp/pf-featforge-image.tar
+        run: docker save pf-cauldron:verified -o /tmp/pf-cauldron-image.tar
       - uses: actions/upload-artifact@v7.0.2
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           name: verified-image
-          path: /tmp/pf-featforge-image.tar
+          path: /tmp/pf-cauldron-image.tar
           if-no-files-found: error
 
   authorize:
@@ -138,7 +138,7 @@ jobs:
           current_main=$(gh api "repos/$REPOSITORY/git/ref/heads/main" --jq .object.sha)
           prior_release=$(node scripts/release/prior-release.mjs "$EVENT_SHA")
           export PRS_JSON="$prs" CURRENT_MAIN="$current_main" PRIOR_RELEASE_JSON="$prior_release"
-          node --input-type=module -e 'import {authorizeRelease} from "./scripts/release/gate.mjs"; const ok=authorizeRelease({event:process.env.EVENT_NAME,ref:process.env.EVENT_REF,repository:process.env.REPOSITORY,expectedRepository:"bart-sysf/pf-featforge",commit:process.env.EVENT_SHA,pullRequests:JSON.parse(process.env.PRS_JSON),currentMain:process.env.CURRENT_MAIN,existingRelease:process.env.PRIOR_RELEASE_JSON!=="null"}); if (!ok) { console.error("Release denied: event/PR association failed, or this is a stale SHA with no corresponding release."); process.exit(1); }'
+          node --input-type=module -e 'import {authorizeRelease} from "./scripts/release/gate.mjs"; const ok=authorizeRelease({event:process.env.EVENT_NAME,ref:process.env.EVENT_REF,repository:process.env.REPOSITORY,expectedRepository:"bart-sysf/pf-cauldron",commit:process.env.EVENT_SHA,pullRequests:JSON.parse(process.env.PRS_JSON),currentMain:process.env.CURRENT_MAIN,existingRelease:process.env.PRIOR_RELEASE_JSON!=="null"}); if (!ok) { console.error("Release denied: event/PR association failed, or this is a stale SHA with no corresponding release."); process.exit(1); }'
 
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'dependabot[bot]'
@@ -151,7 +151,7 @@ jobs:
       contents: write
       packages: write
     concurrency:
-      group: featforge-release-main
+      group: cauldron-release-main
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7.0.1
@@ -217,7 +217,7 @@ jobs:
           test "$VERSION" = "$VERIFIED" || { echo "Verified image carries $VERIFIED but the release is $VERSION; not publishing." >&2; exit 1; }
       - name: Load verified image
         if: steps.version.outputs.version != ''
-        run: docker load -i /tmp/pf-featforge-image.tar
+        run: docker load -i /tmp/pf-cauldron-image.tar
       - uses: docker/login-action@v4.8.0
         if: steps.version.outputs.version != ''
         with:
@@ -229,13 +229,13 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          image="ghcr.io/bart-sysf/pf-featforge:$VERSION"
+          image="ghcr.io/bart-sysf/pf-cauldron:$VERSION"
           manifest_output=$(docker manifest inspect "$image" 2>&1) && manifest_found=true || manifest_found=false
           action=$(MANIFEST_FOUND="$manifest_found" MANIFEST_OUTPUT="$manifest_output" node --input-type=module -e '
             import {imageTagAction} from "./scripts/release/gate.mjs";
             console.log(imageTagAction({found:process.env.MANIFEST_FOUND==="true",output:process.env.MANIFEST_OUTPUT}));')
           if [[ "$action" == publish ]]; then
-            docker tag pf-featforge:verified "$image"
+            docker tag pf-cauldron:verified "$image"
             docker push "$image"
           else
             echo "$image already exists; preserving immutable tag."
@@ -258,7 +258,7 @@ jobs:
       - name: Scan released image
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: ghcr.io/bart-sysf/pf-featforge:${{ needs.release.outputs.version }}
+          image-ref: ghcr.io/bart-sysf/pf-cauldron:${{ needs.release.outputs.version }}
           format: json
           output: trivy-results.json
           exit-code: '0'
@@ -274,8 +274,8 @@ jobs:
             const fs = require('fs');
             const report = JSON.parse(fs.readFileSync('trivy-results.json', 'utf8'));
             const vulns = (report.Results || []).flatMap(r => r.Vulnerabilities || []);
-            await core.summary.addHeading('Trivy scan: pf-featforge', 3)
-              .addRaw(`Image: ghcr.io/bart-sysf/pf-featforge:${process.env.VERSION}`).addBreak()
+            await core.summary.addHeading('Trivy scan: pf-cauldron', 3)
+              .addRaw(`Image: ghcr.io/bart-sysf/pf-cauldron:${process.env.VERSION}`).addBreak()
               .addRaw(`HIGH: ${vulns.filter(v => v.Severity === 'HIGH').length}; CRITICAL: ${vulns.filter(v => v.Severity === 'CRITICAL').length}`).write();
       - name: Create or update Trivy findings issue
         uses: actions/github-script@v9.0.0
@@ -290,8 +290,8 @@ jobs:
             const label = 'trivy-findings';
             try { await github.rest.issues.getLabel({ ...context.repo, name: label }); }
             catch { await github.rest.issues.createLabel({ ...context.repo, name: label, color: 'd73a4a', description: 'Automated Trivy vulnerability findings' }); }
-            const title = 'security: trivy findings for pf-featforge';
-            const body = `Trivy found ${vulns.length} HIGH/CRITICAL vulnerabilities in ghcr.io/bart-sysf/pf-featforge:${process.env.VERSION}.\n\nWorkflow: ${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+            const title = 'security: trivy findings for pf-cauldron';
+            const body = `Trivy found ${vulns.length} HIGH/CRITICAL vulnerabilities in ghcr.io/bart-sysf/pf-cauldron:${process.env.VERSION}.\n\nWorkflow: ${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
             const { data } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: label, per_page: 100 });
             const existing = data.find(issue => issue.title === title);
             if (existing) await github.rest.issues.update({ ...context.repo, issue_number: existing.number, body });

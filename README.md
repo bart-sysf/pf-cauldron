@@ -51,21 +51,21 @@ Build the site before packaging it so Docker uses the checked output. The build 
 
 ```sh
 pnpm run build
-docker build --target production -t pf-featforge:local .
-docker run --rm --read-only --tmpfs /tmp -p 127.0.0.1:4387:8080 pf-featforge:local
+docker build --target production -t pf-cauldron:local .
+docker run --rm --read-only --tmpfs /tmp -p 127.0.0.1:4387:8080 pf-cauldron:local
 ```
 
 The image runs `node dist/server/entry.mjs` as the `node` user. `pnpm run check:offline` checks the precache in `dist/client`, and `pnpm run check:server` starts the built server from a copy without `node_modules` and checks its main routes.
 
 Open [the local image](http://localhost:4387/). The same image serves the roster, dashboard, section URLs, guide, rules sources and generated assets. To check the character flow in an isolated headless Firefox profile, run `node scripts/acceptance.mjs http://localhost:4387/`.
 
-Pull requests check types, tests, the built output, the server smoke test and HTTP responses from the image. A qualifying merge into `main` publishes a GitHub release and the image `ghcr.io/bart-sysf/pf-featforge:<version>`. Semantic-release selects the version. `breaking:` requests a major bump, `feat:` a minor bump, and `fix:` or `chore:` a patch bump. The Git tag, `VERSION` and `CHANGELOG.md` come from that release. A Trivy scan reports fixable high and critical findings after the image publishes.
+Pull requests check types, tests, the built output, the server smoke test and HTTP responses from the image. A qualifying merge into `main` publishes a GitHub release and the image `ghcr.io/bart-sysf/pf-cauldron:<version>`. Semantic-release selects the version. `breaking:` requests a major bump, `feat:` a minor bump, and `fix:` or `chore:` a patch bump. The Git tag, `VERSION` and `CHANGELOG.md` come from that release. A Trivy scan reports fixable high and critical findings after the image publishes.
 
 GHCR controls package visibility separately from repository visibility. The first publish creates a private package by default. Sign in to GHCR with package read access before inspecting or pulling a private image.
 
 ```sh
-gh release view --repo bart-sysf/pf-featforge v<version>
-docker buildx imagetools inspect ghcr.io/bart-sysf/pf-featforge:<version>
+gh release view --repo bart-sysf/pf-cauldron v<version>
+docker buildx imagetools inspect ghcr.io/bart-sysf/pf-cauldron:<version>
 ```
 
 If GitHub release succeeds but the image upload fails, rerun the original approved workflow so it can recover that version from the Git tag and publish the verified image. An existing tag stays intact. For a defective release, merge a reviewed fix or revert to release a new version. Any live deployment requires a separate SyS-F orchestrator pull request.
@@ -112,7 +112,7 @@ entries:
   - id: fatigued
     name: Fatigued
     category: condition
-    summary: "−2 Str and Dex. Can't run or charge."
+    summary: "-2 Str and Dex. Can't run or charge."
     replaces: [exhausted]
     effects:
       - { kind: ability-bonus, ability: str, value: -2, bonusType: untyped }
