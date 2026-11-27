@@ -2,6 +2,8 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { onUnmounted, ref } from 'vue';
 import { icons } from '../icons';
+import { syncStatusLabels } from '../sync/relative-time';
+import type { SyncStatus } from '../sync/sync-service';
 import { useTheme, type Theme } from './useTheme';
 
 defineProps<{
@@ -13,8 +15,10 @@ defineProps<{
   statusAction?: 'retry' | 'reload';
   /** The name is the page heading (dashboard). */
   heading?: boolean;
+  /** Set for linked characters only. */
+  syncStatus?: SyncStatus;
 }>();
-const emit = defineEmits<{ retry: []; reload: []; delete: []; export: [] }>();
+const emit = defineEmits<{ retry: []; reload: []; delete: []; export: []; sync: []; syncStatus: [] }>();
 
 const { theme, setTheme } = useTheme();
 const themes: { id: Theme; label: string }[] = [{ id: 'system', label: 'System' }, { id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }];
@@ -49,6 +53,9 @@ onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
         <p v-if="identity" class="character-line">{{ identity }}</p>
       </div>
       <div class="sheet-end">
+        <button v-if="syncStatus" type="button" class="sync-status" :data-state="syncStatus" @click="emit('syncStatus')">
+          <FontAwesomeIcon :icon="syncStatus === 'synced' ? icons.cloudCheck : syncStatus === 'offline' ? icons.cloudSlash : icons.sync" class="button-icon" :spin="syncStatus === 'syncing'" />{{ syncStatusLabels[syncStatus] }}
+        </button>
         <span class="sheet-status" :data-tone="statusTone" role="status">{{ status }}</span>
         <button v-if="statusAction === 'retry'" type="button" class="button button-quiet sheet-action" @click="emit('retry')">Retry</button>
         <button v-else-if="statusAction === 'reload'" type="button" class="button button-quiet sheet-action" @click="emit('reload')">Reload saved character</button>
@@ -64,6 +71,7 @@ onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
             </div>
             <hr class="menu-divider" />
             <a v-if="settingsHref" class="menu-item" :href="settingsHref" @click="closeMenu()"><FontAwesomeIcon :icon="icons.gear" class="menu-icon" />Settings</a>
+            <button type="button" class="menu-item" @click="closeMenu(); emit('sync')"><FontAwesomeIcon :icon="icons.qrcode" class="menu-icon" />Sync to another device</button>
             <button type="button" class="menu-item" @click="closeMenu(); emit('export')"><FontAwesomeIcon :icon="icons.fileExport" class="menu-icon" />Export character</button>
             <hr class="menu-divider" />
             <a class="menu-item menu-item-danger" href="#delete-character" aria-haspopup="dialog" @click.prevent="closeMenu(); emit('delete')"><FontAwesomeIcon :icon="icons.trash" class="menu-icon" />Delete this character</a>

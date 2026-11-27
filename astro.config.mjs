@@ -12,6 +12,7 @@ const builderPages = /^\/(?:dashboard|table|spells|shop|inventory|craft|equipmen
 const sectionPages = /^\/(?:create|edit)\/(?:information|abilities|class|skills|languages|feats)\/?(?:\?|$)/;
 
 // Bundle the server so dist/server runs without node_modules.
+/** @type {import('astro').AstroIntegration} */
 const bundleServer = {
   name: 'cauldron-bundle-server',
   hooks: {

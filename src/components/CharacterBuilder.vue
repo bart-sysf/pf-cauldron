@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import SearchableSelect from './SearchableSelect.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, toRaw, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, reactive, ref, shallowRef, toRaw, watch } from 'vue';
 import { registerSW } from 'virtual:pwa-register';
 import type { Catalog } from '../catalog/types';
 import {
@@ -18,7 +18,9 @@ import { exportDocument, exportFileName } from '../engine/export-file';
 import { readinessReminders } from '../engine/readiness';
 import { toggleFavoriteSkill, toggleSkillRank } from '../engine/skill-allocation';
 import { icons } from '../icons';
-import { createCharacterStorage } from '../storage/character-storage';
+import { createCharacterStorage, type SyncLink } from '../storage/character-storage';
+import { createSyncClient } from '../sync/sync-client';
+import { createSyncService } from '../sync/sync-service';
 import { createDraftSession, type DraftSession } from '../storage/draft-session';
 import AbilityEditor from './AbilityEditor.vue';
 import FlashNotices from './FlashNotices.vue';
@@ -38,12 +40,25 @@ import CraftPage from './CraftPage.vue';
 import SpellsPage from './SpellsPage.vue';
 import TablePage from './TablePage.vue';
 import SettingsPage from './SettingsPage.vue';
+import SyncConflictSheet from './SyncConflictSheet.vue';
+import SyncDialog from './SyncDialog.vue';
 
 const { catalog } = defineProps<{ catalog: Catalog }>();
 const storage = createCharacterStorage({
   rulesetVersion,
   sourceVersions: Object.fromEntries(catalog.manifests.map((manifest) => [manifest.id, manifest.version])),
+  onCommitted: (id, revision) => sync.committed(id, revision),
 });
+const sync = createSyncService({ storage, client: createSyncClient(), reactiveMap: () => reactive(new Map()) as never });
+const links = shallowRef(new Map<string, SyncLink>());
+async function refreshLinks() {
+  try { links.value = new Map((await storage.listSync()).map((link) => [link.id, link])); } catch { /* sync links are optional */ }
+}
+const syncOpen = ref(false);
+const conflictOpen = ref(false);
+const syncBusy = ref(false);
+const syncError = ref('');
+const deleteRemote = ref(true);
 type RosterResult = Awaited<ReturnType<typeof storage.list>>;
 
 const phase = ref<'loading' | 'roster' | 'missing' | 'error' | 'character'>('loading');
@@ -68,6 +83,9 @@ const deityId = computed({
 });
 const current = computed(() => evaluateCharacter(catalog, choices.value));
 const activeId = computed(() => active.value?.id ?? '');
+const activeLink = computed(() => links.value.get(activeId.value));
+const activeSyncStatus = computed(() => activeLink.value ? sync.status.get(activeId.value) ?? 'synced' : undefined);
+const activeConflict = computed(() => sync.conflicts.get(activeId.value));
 const section = computed(() => 'section' in view.value ? view.value.section : undefined);
 const stepIndex = computed(() => section.value ? characterSteps.indexOf(section.value) : -1);
 const sectionGroups = computed(() => section.value ? choiceGroupsForSection(current.value.choiceGroups, section.value) : []);
@@ -159,6 +177,7 @@ const rosterRows = computed(() => {
       id, name: characterName(choices.name),
       details: [race?.name, `Level ${totalLevel}`, classes].filter(Boolean).join(' · '),
       outstanding: issues.length,
+      synced: links.value.has(id),
     };
   }).sort((left, right) => left.name.localeCompare(right.name)
     || (left.id < right.id ? -1 : left.id === right.id ? 0 : 1),
@@ -264,7 +283,7 @@ async function showLocation({ journey, focus = true, reload = false }: {
   destination.value = route.kind === 'choose' || route.kind === 'legacy' ? route.view : { mode: 'dashboard' };
   await Promise.all([...sessions.values()].map(({ settled }) => settled()));
   if (navigation !== routeSequence) return;
-  const list = await storage.list();
+  const [list] = await Promise.all([storage.list(), refreshLinks()]);
   if (navigation !== routeSequence) return;
   roster.value = list;
 
@@ -311,9 +330,37 @@ onMounted(() => {
       onOfflineReady: () => flash('Cauldron now works offline.'),
     });
   }
+  document.addEventListener('visibilitychange', onVisible);
+  window.addEventListener('online', onOnline);
+  sync.onReplaced((id) => {
+    void refreshLinks();
+    if (active.value?.id !== id) return;
+    void showLocation({ reload: true, focus: false });
+    flash('Updated from another device');
+  });
+  sync.onNotice((message) => { void refreshLinks(); flash(message); });
+  void refreshLinks();
   void showLocation({ focus: false });
 });
+function pullActive() {
+  if (phase.value === 'character' && activeId.value) void sync.pull(activeId.value).then(refreshLinks);
+}
+function onVisible() {
+  if (document.visibilityState === 'visible') pullActive();
+}
+function onOnline() {
+  pullActive();
+}
+watch(() => (phase.value === 'character' ? activeId.value : ''), (id) => {
+  syncOpen.value = false;
+  conflictOpen.value = false;
+  if (id) pullActive();
+});
+watch(() => activeConflict.value !== undefined, (open) => { if (open) conflictOpen.value = true; });
+watch(() => [...sync.status.entries()].join(), () => { void refreshLinks(); });
 onUnmounted(() => {
+  document.removeEventListener('visibilitychange', onVisible);
+  window.removeEventListener('online', onOnline);
   document.removeEventListener('click', onLink);
   window.removeEventListener('popstate', onHistory);
   sessions.forEach(({ stop }) => stop());
@@ -445,8 +492,58 @@ function toggleState(id: string) {
   void session.flush();
 }
 
+async function openSyncDialog() {
+  syncError.value = '';
+  await refreshLinks();
+  syncOpen.value = true;
+}
+function openSyncStatus() {
+  if (activeConflict.value) conflictOpen.value = true;
+  else void openSyncDialog();
+}
+async function enableSync() {
+  const session = active.value;
+  if (!session || syncBusy.value) return;
+  syncBusy.value = true;
+  syncError.value = '';
+  try {
+    await session.settled();
+    const result = await sync.enable(session.id);
+    if (result.ok) await refreshLinks();
+    else syncError.value = result.message;
+  } finally {
+    syncBusy.value = false;
+  }
+}
+async function stopSync() {
+  const session = active.value;
+  if (!session || syncBusy.value) return;
+  syncBusy.value = true;
+  syncError.value = '';
+  try {
+    const result = await sync.stop(session.id);
+    if (result.ok) await refreshLinks();
+    else syncError.value = result.message;
+  } finally {
+    syncBusy.value = false;
+  }
+}
+async function resolveConflict(keep: 'remote' | 'local') {
+  const session = active.value;
+  if (!session || syncBusy.value) return;
+  syncBusy.value = true;
+  try {
+    await sync.resolve(session.id, keep);
+    conflictOpen.value = false;
+    await refreshLinks();
+  } finally {
+    syncBusy.value = false;
+  }
+}
+
 function openDelete() {
   deleteError.value = '';
+  deleteRemote.value = true;
   deleteDialog.value?.showModal();
 }
 
@@ -457,6 +554,13 @@ async function deleteCharacter() {
   deleteError.value = '';
   try {
     await session.settled();
+    if (activeLink.value && deleteRemote.value) {
+      const remote = await sync.deleteRemote(session.id);
+      if (!remote.ok) {
+        deleteError.value = "Couldn't delete the synced copy. Try again or untick the box.";
+        return;
+      }
+    }
     const result = await storage.remove(session.id, session.revision);
     if (!result.ok) {
       deleteError.value = result.message;
@@ -464,6 +568,8 @@ async function deleteCharacter() {
     }
     session.stop();
     sessions.delete(session.id);
+    sync.status.delete(session.id);
+    await refreshLinks();
     if (active.value === session) {
       history.replaceState(null, '', '/');
       await showLocation();
@@ -496,6 +602,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   <CharacterHeader v-if="phase === 'character' && active" :name="characterName(choices.name)" :identity="identityLine"
     :status="saveState.label" :status-tone="saveState.tone" :status-action="saveState.action" :heading="view.mode === 'dashboard'"
     :settings-href="characterHref({ mode: 'settings' }, activeId)"
+    :sync-status="activeSyncStatus" @sync="openSyncDialog" @sync-status="openSyncStatus"
     @retry="save()" @reload="showLocation({ reload: true })" @delete="openDelete" @export="exportCharacter" />
   <header v-else class="app-header">
     <div class="app-shell app-header-inner">
@@ -533,6 +640,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
               <strong>{{ entry.name }}</strong>
               <span v-if="entry.details">{{ entry.details }}</span>
               <span v-if="(nameCounts.get(entry.name) ?? 0) > 1" class="roster-id">ID {{ distinguishingId(entry) }}</span>
+              <span v-if="entry.synced" class="roster-synced"><FontAwesomeIcon :icon="icons.cloudCheck" class="button-icon" />Synced</span>
             </span>
             <span v-if="entry.outstanding === 0" class="roster-count roster-count-ready">
               <FontAwesomeIcon :icon="icons.diceD20" class="button-icon" />Ready to play</span>
@@ -751,10 +859,17 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
     </div>
   </main>
 
+  <SyncDialog v-if="syncOpen && phase === 'character' && active" :name="characterName(choices.name)" :link="activeLink"
+    :status="activeSyncStatus" :last-synced-at="activeLink?.lastSyncedAt ?? null" :busy="syncBusy" :error="syncError"
+    @enable="enableSync" @stop="stopSync" @close="syncOpen = false" />
+  <SyncConflictSheet v-if="conflictOpen && activeConflict && phase === 'character'" :catalog="catalog" :conflict="activeConflict"
+    :busy="syncBusy" @resolve="resolveConflict" @close="conflictOpen = false" />
+
   <dialog v-if="phase === 'character' && active" id="delete-character" ref="deleteDialog" class="delete-dialog"
     aria-labelledby="delete-heading" aria-describedby="delete-description" @cancel="deleting && $event.preventDefault()">
   <h2 id="delete-heading">Delete this character?</h2>
   <p id="delete-description"><strong>{{ characterName(choices.name) }}</strong> will be permanently removed from this browser.</p>
+  <label v-if="activeLink" class="delete-remote"><input v-model="deleteRemote" type="checkbox" :disabled="deleting" /> Also delete the synced copy for all devices</label>
   <p v-if="deleteError" class="error" role="alert">{{ deleteError }}</p>
   <div class="actions">
     <button class="button button-secondary" type="button" autofocus :disabled="deleting" @click="deleteDialog?.close()">Cancel</button>

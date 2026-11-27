@@ -72,19 +72,19 @@ describe('sync api', () => {
     const memory = createMemoryStore();
     const secret = newWriteSecret();
     const key = objectKey(id, await readTokenFor(secret));
+    let raced = false;
     const racing: ObjectStore = {
       ...memory,
       async get(k) {
         const found = await memory.get(k);
-        if (!found && k === key && !racing.raced) {
-          racing.raced = true;
+        if (!found && k === key && !raced) {
+          raced = true;
           await memory.put(k, JSON.stringify({ format: 'cauldron-sync', formatVersion: 1, characterId: id, revision: 1, updatedAt: 'x', record: record({ other: true }) }), { ifNoneMatch: '*' });
           return null;
         }
         return found;
       },
-      raced: false,
-    } as ObjectStore & { raced: boolean };
+    };
     const response = await call(racing, 'PUT', secret, { baseRevision: 0, record: record() });
     expect(response.status).toBe(409);
     expect((await response.json()).record).toEqual(record({ other: true }));

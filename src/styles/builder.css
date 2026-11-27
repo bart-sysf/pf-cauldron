@@ -1199,3 +1199,29 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 /* Spell components: the line under a spell that names what a cast uses or lacks. */
 .component-line { display: block; color: var(--muted); font-size: .875rem; }
 .component-line.error, .change-list li.error { color: var(--error); }
+
+/* Device sync */
+.sync-status { display: inline-flex; align-items: center; gap: .4rem; min-block-size: 2.75rem; padding: 0 .5rem; border: 0; border-radius: .375rem; background: none; color: var(--on-bar); font: inherit; font-size: .875rem; cursor: pointer; }
+.sync-status:hover, .sync-status:focus-visible { background: color-mix(in srgb, var(--on-bar-strong) 14%, transparent); color: var(--on-bar-strong); }
+.sync-status[data-state="conflict"], .sync-status[data-state="unavailable"] { color: var(--on-bar-error); }
+.sync-body { display: grid; gap: 1rem; padding: 1rem; }
+.sync-body p { margin: 0; overflow-wrap: anywhere; }
+.sync-status-line { display: flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--green); }
+.sync-link-panel { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); }
+.sync-link-heading { margin: 0; font-size: 1rem; font-weight: 700; color: var(--heading); }
+summary.sync-link-heading { cursor: pointer; }
+.sync-link-panel[open] > summary { margin-block-end: .25rem; }
+.sync-note { color: var(--muted); font-size: .9375rem; }
+.sync-qr { margin: 0 auto; inline-size: 100%; max-inline-size: 240px; line-height: 0; border: 1px solid var(--line); background: #fff; }
+.sync-qr svg { display: block; inline-size: 100%; block-size: auto; }
+.sync-url { inline-size: 100%; min-block-size: 2.75rem; padding: 0 .75rem; border: 1px solid var(--field-line); border-radius: .375rem; background: var(--field-bg); color: var(--ink); font: inherit; font-size: .875rem; }
+.sync-notice { color: var(--green); font-weight: 600; }
+.sync-stop { justify-content: flex-start; }
+.sync-versions { display: grid; gap: .75rem; margin: 1rem 0 0; }
+.sync-versions dt { font-size: .875rem; color: var(--muted); }
+.sync-versions dd { margin: 0; overflow-wrap: anywhere; }
+.delete-remote { display: flex; align-items: center; gap: .5rem; margin-block: .75rem; min-block-size: 2.75rem; }
+.roster-synced { display: inline-flex; align-items: center; gap: .3rem; color: var(--green); }
+@media (max-width: 30rem) {
+  .sync-status { padding: 0 .125rem; gap: .25rem; font-size: .8125rem; }
+}
