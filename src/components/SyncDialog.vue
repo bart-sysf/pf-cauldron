@@ -16,12 +16,15 @@ const props = defineProps<{
   lastSyncedAt: string | null;
   busy: boolean;
   error: string;
+  saveLabel?: string;
+  saveTone?: 'ok' | 'busy' | 'error';
 }>();
 const emit = defineEmits<{ enable: []; stop: []; close: [] }>();
 
 const confirming = ref(false);
 const notice = ref('');
 watch(() => props.link === undefined, () => { confirming.value = false; });
+const shown = ref<Record<string, boolean>>({});
 const inputs = ref<Record<string, HTMLInputElement | null>>({});
 const origin = typeof location === 'undefined' ? '' : location.origin;
 
@@ -78,15 +81,17 @@ const links = computed(() => [
 
     <div v-else class="sync-body">
       <p class="sync-status-line" role="status"><FontAwesomeIcon :icon="status === 'synced' || !status ? icons.cloudCheck : icons.sync" class="button-icon" />{{ statusLine }}</p>
+      <p v-if="saveLabel" class="sync-status-line sync-local" :data-tone="saveTone"><FontAwesomeIcon :icon="saveTone === 'error' ? icons.warning : icons.check" class="button-icon" />{{ saveLabel === 'Saved' ? 'Saved on this device' : saveLabel }}</p>
       <section v-for="(entry, index) in links" :key="entry.key" class="sync-link" :class="{ 'sync-link-secondary': index === 1 }">
         <component :is="index === 0 ? 'div' : 'details'" class="sync-link-panel">
           <component :is="index === 0 ? 'h3' : 'summary'" class="sync-link-heading">{{ index === 0 ? 'Edit link' : 'Read-only link' }}</component>
           <p class="sync-note">{{ index === 0
             ? 'Open this on your phone or tablet. Anyone with this link can change this character, so keep it to your own devices.'
             : 'Anyone with this link can view the sheet but not change it.' }}</p>
-          <figure class="sync-qr" role="img" :aria-label="entry.qrLabel" v-html="qr(entry.url)"></figure>
+          <figure v-if="shown[entry.key]" class="sync-qr" role="img" :aria-label="entry.qrLabel" v-html="qr(entry.url)"></figure>
           <input :ref="(element) => { inputs[entry.key] = element as HTMLInputElement | null; }" class="sync-url" type="text" readonly :value="entry.url" :aria-label="`${entry.label} text`" @focus="($event.target as HTMLInputElement).select()" />
           <div class="actions">
+            <button type="button" class="button button-secondary" :aria-expanded="Boolean(shown[entry.key])" @click="shown[entry.key] = !shown[entry.key]"><FontAwesomeIcon :icon="icons.qrcode" class="button-icon" />{{ shown[entry.key] ? 'Hide QR code' : 'Show QR code' }}</button>
             <button type="button" class="button button-secondary" @click="copy(entry.url, entry.key)"><FontAwesomeIcon :icon="icons.copy" class="button-icon" />Copy link</button>
             <button v-if="canShare(entry.url)" type="button" class="button button-secondary" @click="share(entry.url, entry.key)"><FontAwesomeIcon :icon="icons.share" class="button-icon" />Share</button>
           </div>

@@ -109,7 +109,7 @@ p, li { text-wrap: pretty; }
 .brand-divider { width: 1px; height: 1.4rem; background: var(--bar-line); }
 .ruleset-label { font-size: .875rem; color: var(--on-bar); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 30rem) { .ruleset-extra { display: none; } }
-.entry { padding-block: clamp(3rem, 10vw, 7rem); }
+.entry { padding-block: clamp(1rem, 3vw, 2rem) clamp(2rem, 6vw, 4rem); }
 .entry-card { max-width: 43rem; padding: clamp(1.5rem, 5vw, 3.5rem); border: 1px solid var(--line); border-radius: .875rem; background: var(--paper); }
 .entry-roster { max-width: none; }
 .entry:has(> .entry-roster) { width: 100%; }
@@ -947,6 +947,14 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 @media (min-width: 52.01rem) {
   .spells-columns .equipment-side { position: sticky; inset-block-start: 1rem; max-block-size: calc(100dvh - 2rem); overflow: auto; }
 }
+/* The spell list scrolls inside its own block; the selected spell and its Prepare button stay in view below it. */
+@media (min-width: 52.01rem) {
+  .spells-columns .equipment-side:has(.spell-picker-stack) { overflow: hidden; }
+  .equipment-side .spell-picker-stack { max-block-size: calc(100dvh - 2rem); grid-template-rows: minmax(10rem, 1fr) auto; }
+  .equipment-side .spell-picker { display: flex; flex-direction: column; min-height: 0; }
+  .equipment-side .picker-results { flex: 1 1 auto; max-block-size: none; min-height: 5rem; }
+  .equipment-side .spell-selected { overflow: auto; max-block-size: 50dvh; }
+}
 
 .equipment-tag-inline { margin-inline-start: .35rem; vertical-align: baseline; }
 
@@ -1069,7 +1077,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .cast-list li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2.75rem; border-block-start: 1px solid var(--line); }
 .cast-list li:first-child { border-block-start: 0; }
 .check-row { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; cursor: pointer; flex: 1; }
-.check-row input { inline-size: 1.15rem; block-size: 1.15rem; }
+.check-row input { inline-size: 1.15rem; block-size: 1.15rem; flex-shrink: 0; }
 .rest-presets { border: 0; margin: 0; padding: 0; display: grid; gap: .25rem; }
 .rest-presets legend { font-weight: 650; padding: 0; margin-block-end: .35rem; }
 .rest-option { display: flex; align-items: flex-start; gap: .75rem; min-height: 2.75rem; padding: .35rem 0; cursor: pointer; }
@@ -1264,6 +1272,9 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .sync-status[data-state="conflict"], .sync-status[data-state="unavailable"] { color: var(--on-bar-error); }
 .sync-body { display: grid; gap: 1rem; padding: 1rem; }
 .sync-body p { margin: 0; overflow-wrap: anywhere; }
+.sync-local { margin-block-start: -.25rem; }
+.sync-local[data-tone="busy"] { color: var(--muted); }
+.sync-local[data-tone="error"] { color: var(--error); }
 .sync-status-line { display: flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--green); }
 .sync-link-panel { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); }
 .sync-link-heading { margin: 0; font-size: 1rem; font-weight: 700; color: var(--heading); }

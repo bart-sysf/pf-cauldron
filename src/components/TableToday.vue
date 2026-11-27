@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import type { PreparedSpell } from '../engine/character';
 import { evaluateCompanion } from '../engine/companion';
 import { customName } from '../engine/customization';
+import { dayHours, logMagicDay, projectLabel } from '../engine/crafting';
 import { materialList, returnComponents } from '../engine/spell-components';
 import { castPrepared, restorePrepared } from '../engine/spell-casting';
 import { isPreparedCaster } from '../engine/spell-preparation';
@@ -119,6 +120,10 @@ const open = ref(false);
 const preset = ref('night');
 const healed = ref<number | string>(0);
 const error = ref('');
+const project = computed(() => props.choices.crafting?.project);
+const magicProject = computed(() => project.value?.kind === 'magic' && project.value.hoursDone < project.value.hoursNeeded ? project.value : undefined);
+const craftDay = ref(true);
+const craftMode = ref<keyof typeof dayHours>('downtime');
 const fullHp = computed(() => props.choices.house?.fullHpRest === true);
 const companion = computed(() => evaluateCompanion(props.catalog, props.choices, props.result));
 /** What rest heals the companion: all of it with the full-HP house rule, otherwise its hit dice. */
@@ -160,6 +165,7 @@ const changes = computed(() => {
   });
   if (buffs.length) lines.push(`Buffs end: ${buffs.join(', ')}`);
   if (dailyItems.value.length) lines.push(`Restore daily item uses: ${dailyItems.value.join(', ')}`);
+  if (magicProject.value && craftDay.value) lines.push(`Another day on ${projectLabel(props.catalog, magicProject.value)} (${dayHours[craftMode.value]} hours)`);
   return lines;
 });
 function applyRest() {
@@ -173,9 +179,19 @@ function applyRest() {
   props.session.choices.session = next.session;
   if (next.spells) props.session.choices.spells = next.spells;
   if (next.inventory) props.session.choices.inventory = next.inventory;
+  let message = 'Rested';
+  if (magicProject.value && craftDay.value) {
+    const day = logMagicDay(props.catalog, { ...props.choices, session: next.session, spells: next.spells ?? props.choices.spells, inventory: next.inventory ?? props.choices.inventory }, props.result, craftMode.value);
+    if (day.ok) {
+      props.session.choices.crafting = day.choices.crafting;
+      props.session.choices.session = day.choices.session;
+      if (day.choices.spells) props.session.choices.spells = day.choices.spells;
+      message = `Rested · ${day.message}`;
+    } else message = `Rested · ${day.message}`;
+  }
   void props.session.flush();
   open.value = false;
-  flash('Rested');
+  flash(message);
 }
 </script>
 
@@ -183,7 +199,7 @@ function applyRest() {
   <section class="table-panel table-today" aria-labelledby="today-heading">
     <div class="panel-heading">
       <h2 id="today-heading">Today</h2>
-      <button type="button" class="button button-secondary" @click="openRest">Rest</button>
+      <button type="button" class="button button-secondary" @click="openRest"><FontAwesomeIcon :icon="icons.moon" class="button-icon" aria-hidden="true" />Rest</button>
     </div>
     <p v-if="!hasToday" class="section-note">Nothing to track yet. Daily powers and spell slots show up here.</p>
 
@@ -271,6 +287,14 @@ function applyRest() {
         <input id="rest-hp" v-model="healed" type="number" inputmode="numeric" min="0" step="1" />
         <p v-if="error" class="error" role="alert">{{ error }}</p>
       </div>
+      <fieldset v-if="magicProject" class="rest-presets">
+        <legend>Crafting</legend>
+        <label class="check-row"><input v-model="craftDay" type="checkbox" /> <span>Log another crafting day on {{ projectLabel(catalog, magicProject) }}</span></label>
+        <div v-if="craftDay" class="field">
+          <label for="rest-craft-mode">Time spent crafting</label>
+          <select id="rest-craft-mode" v-model="craftMode"><option value="downtime">Downtime (8 hours)</option><option value="adventuring">Adventuring (2 hours)</option></select>
+        </div>
+      </fieldset>
       <div>
         <h3 class="skill-heading">What changes</h3>
         <ul class="change-list"><li v-for="line in changes" :key="line">{{ line }}</li></ul>

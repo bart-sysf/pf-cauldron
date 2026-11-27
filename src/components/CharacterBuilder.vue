@@ -910,7 +910,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
 
   <SyncDialog v-if="syncOpen && phase === 'character' && active" :name="characterName(choices.name)" :link="activeLink"
     :status="activeSyncStatus" :last-synced-at="activeLink?.lastSyncedAt ?? null" :busy="syncBusy" :error="syncError"
-    @enable="enableSync" @stop="stopSync" @close="syncOpen = false" />
+    :save-label="saveState.label" :save-tone="saveState.tone" @enable="enableSync" @stop="stopSync" @close="syncOpen = false" />
   <SyncConflictSheet v-if="conflictOpen && activeConflict && phase === 'character'" :catalog="catalog" :conflict="activeConflict"
     :busy="syncBusy" @resolve="resolveConflict" @close="conflictOpen = false" />
 
