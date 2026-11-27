@@ -99,7 +99,7 @@ jobs:
           test -n "$asset"
           asset_path="/${asset#dist/client/}"
           headers=$(curl -fsSI "http://127.0.0.1:4387$asset_path")
-          grep -Eqi '^Content-Type: (text/css|application/javascript)' <<<"$headers"
+          grep -Eqi '^Content-Type: (text/css|(text|application)/javascript)' <<<"$headers"
           grep -Eqi '^Cache-Control: public, max-age=31536000, immutable' <<<"$headers"
           curl -fsS http://127.0.0.1:4387/sw.js >/dev/null
       - name: Save verified image
