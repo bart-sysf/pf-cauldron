@@ -6,7 +6,7 @@ import { createCharacter, evaluateCharacter } from '../src/engine/character';
 import { actionGroups, dashboardActions } from '../src/engine/dashboard-actions';
 import {
   clearAll, fillDomainSlots, fillEmpty, findSpell, isChanged, load, preparationIssues, preparationSlots, prepare, remove,
-  rename, saveAs, spellAvailability, spontaneousSpell, toggleBackup, toggleDomain, update, type ClassSpells, type PrepContext,
+  rename, saveAs, spellAvailability, spontaneousSpell, toggleDomain, update, type ClassSpells, type PrepContext,
 } from '../src/engine/spell-preparation';
 
 const none = new Set<string>();
@@ -144,26 +144,13 @@ describe('prepare', () => {
   });
 });
 
-describe('spontaneous spells and backups', () => {
+describe('spontaneous spells', () => {
   it('finds the highest cure, inflict or summon spell of a level', () => {
     expect(spontaneousSpell(2, cleric())?.id).toBe('cure-moderate-wounds');
     expect(spontaneousSpell(2, cleric({}, ['cleric-domain-healing', 'cleric-domain-sun', 'cleric-channel-negative']))?.id).toBe('inflict-moderate-wounds');
     expect(spontaneousSpell(2, cleric({}, ['cleric-domain-healing']))).toBeUndefined();
     expect(spontaneousSpell(3, context('druid', 5, 16, ['druid-bond-air']))?.name).toBe("Summon Nature's Ally III");
     expect(spontaneousSpell(1, context('wizard', 5, 16, []))).toBeUndefined();
-  });
-  it('marks backups on regular cleric slots only', () => {
-    const ctx = cleric();
-    const prepared: PreparedSpell[] = [
-      { slotLevel: 1, spellId: 'cure-light-wounds', slot: 'domain', domain: 'healing' },
-      { slotLevel: 1, spellId: 'bless', slot: 'regular' },
-      { slotLevel: 0, spellId: 'light', slot: 'regular' },
-    ];
-    expect(toggleBackup(prepared, 0, ctx)).toBe(prepared);
-    expect(toggleBackup(prepared, 2, ctx)).toBe(prepared);
-    const on = toggleBackup(prepared, 1, ctx);
-    expect(on[1].backup).toBe(true);
-    expect(toggleBackup(on, 1, ctx)[1]).toEqual({ slotLevel: 1, spellId: 'bless', slot: 'regular' });
   });
 });
 

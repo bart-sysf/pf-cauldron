@@ -4,7 +4,7 @@ import { computed, nextTick, ref } from 'vue';
 import type { Catalog } from '../catalog/types';
 import type { PreparedSpell } from '../engine/character';
 import {
-  canBackup, domainName, findSpell, heldDomains, isOpposition, metamagicTag, preparationSlots, spontaneousKind, spontaneousSpell,
+  domainName, findSpell, heldDomains, isOpposition, metamagicTag, preparationSlots, spontaneousKind, spontaneousSpell,
   type SlotKind,
 } from '../engine/spell-preparation';
 import { icons } from '../icons';
@@ -47,7 +47,6 @@ const levels = computed(() => {
     return {
       level, rows, capacity, used, total: capacity?.regular ?? 0, domainFilled, schoolFilled,
       hasDomain: Boolean(capacity?.domain), hasSchool: Boolean(capacity?.school),
-      marked: regular.filter(({ entry }) => entry.backup).length,
     };
   });
 });
@@ -82,7 +81,6 @@ function onKey(event: KeyboardEvent, row: Row, index: number) {
   else if (event.key === 'ArrowUp') { event.preventDefault(); focusRow(Math.max(0, index - 1)); }
   else if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(row, event); }
   else if ((event.key === 'Delete' || event.key === 'Backspace') && row.index !== undefined) { event.preventDefault(); props.api.removeAt(row.index); focusRow(Math.min(index, flat.value.length - 2)); }
-  else if (event.key.toLowerCase() === 'b' && row.entry && row.index !== undefined && canBackup(row.entry, ctx.value)) { event.preventDefault(); props.api.backupAt(row.index); }
 }
 /** Switches the domain and shows the new domain spell in the side column; on a phone the sheet stays closed. */
 function switchDomain(row: Row) {
@@ -101,7 +99,7 @@ const emptyLabel = (row: Row) => {
 };
 const kind = computed(() => spontaneousKind(ctx.value));
 const lowerWord = computed(() => kind.value === 'positive' ? 'cure' : kind.value === 'negative' ? 'inflict' : 'summon');
-const backupNote = (level: number) => spontaneousSpell(level, ctx.value);
+const spontaneousNote = (level: number) => spontaneousSpell(level, ctx.value);
 const status = computed(() => props.api.basedOnName.value
   ? `Based on “${props.api.basedOnName.value}”${props.api.changed.value ? ' · changed' : ''}` : '');
 </script>
@@ -147,16 +145,13 @@ const status = computed(() => props.api.basedOnName.value
             <span v-else class="slot-empty">{{ emptyLabel(row) }}</span>
           </span>
           <span v-if="row.entry && row.index !== undefined" class="row-tools" @click.stop>
-            <button v-if="canBackup(row.entry, ctx)" type="button" class="backup-toggle" :aria-pressed="Boolean(row.entry.backup)"
-              @click="api.backupAt(row.index!)"><FontAwesomeIcon v-if="row.entry.backup" :icon="icons.check" class="button-icon" />Backup</button>
             <button type="button" class="button-icon-only" :aria-label="`Remove ${api.spellName(row.entry.spellId)}`" @click="api.removeAt(row.index!)">
               <FontAwesomeIcon :icon="icons.xmark" /></button>
           </span>
         </li>
-        <li v-if="kind !== 'none' && kind !== 'unchosen' && group.level >= 1 && backupNote(group.level)" class="board-note" role="presentation">
-          <template v-if="group.level === 1">Backups and any other level 1 spell can become <b>{{ backupNote(1)!.name }}</b></template>
-          <template v-else>Backups can become <b>{{ backupNote(group.level)!.name }}</b> or a lower {{ lowerWord }}</template>
-          · {{ group.marked }} marked
+        <li v-if="kind !== 'none' && kind !== 'unchosen' && group.level >= 1 && spontaneousNote(group.level)" class="board-note" role="presentation">
+          <template v-if="group.level === 1">Any level 1 spell can become <b>{{ spontaneousNote(1)!.name }}</b></template>
+          <template v-else>Any level {{ group.level }} spell can become <b>{{ spontaneousNote(group.level)!.name }}</b> or a lower {{ lowerWord }}</template>
         </li>
       </template>
     </ul>

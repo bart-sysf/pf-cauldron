@@ -4,7 +4,7 @@ import { loadSpellTexts, type SpellText } from '../catalog/spell-texts';
 import type { CharacterChoices, evaluateCharacter, PreparedSpell } from '../engine/character';
 import {
   clearAll, fillDomainSlots, fillEmpty, findSpell, isChanged, isPreparedCaster, load, prepContext, prepare, remove, rename, saveAs,
-  toggleBackup, toggleDomain, update, type ClassSpells, type PrepareOptions, type PrepContext, type SlotKind,
+  toggleDomain, update, type ClassSpells, type PrepareOptions, type PrepContext, type SlotKind,
 } from '../engine/spell-preparation';
 import type { DraftSession } from '../storage/draft-session';
 import { flash } from './useFlash';
@@ -122,9 +122,6 @@ export function useSpells(props: SpellsProps) {
       `Removed ${spellName(props.catalog, entry.spellId)}`);
     active.value = undefined;
   }
-  function backupAt(index: number) {
-    if (ctx.value) commit({ ...state.value, prepared: toggleBackup(prepared.value, index, ctx.value) });
-  }
   function domainAt(level: number) {
     if (ctx.value) commit({ ...state.value, prepared: toggleDomain(prepared.value, level, ctx.value) });
   }
@@ -177,7 +174,7 @@ export function useSpells(props: SpellsProps) {
 
   return {
     casters, classId, caster, chooseClass, ctx, state, prepared, favorites, changed, basedOnName, texts, textsFailed, toggleFavorite,
-    active: active as Ref<ActiveSlot | undefined>, sheetOpen, activate, prepareSpell, removeAt, backupAt, domainAt, fillSlots, fillable,
+    active: active as Ref<ActiveSlot | undefined>, sheetOpen, activate, prepareSpell, removeAt, domainAt, fillSlots, fillable,
     clearSlots, saveSet, updateSet, loadSet, renameSet, deleteSet, spellName: (id: string) => spellName(props.catalog, id),
     spell: (id: string): Spell | undefined => findSpell(props.catalog, id),
   };
