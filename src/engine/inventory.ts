@@ -72,6 +72,11 @@ export function payCrafting(inventory: Inventory, cp: number, label: string, ids
 /** Keys of entries that hold other entries. They never merge, since the contents point at their key. */
 const holdersOf = (entries: readonly InventoryEntry[]) => new Set(entries.flatMap(({ container }) => container ? [container] : []));
 
+/** Units of this catalog item the character has, in every location, including inside containers. */
+export function ownedCount(inventory: Inventory | undefined, itemId: string): number {
+  return (inventory?.entries ?? []).reduce((total, entry) => entry.itemId === itemId ? total + entry.quantity : total, 0);
+}
+
 export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders: ReadonlySet<string> = new Set()) =>
   entry.itemId === other.itemId && entry.size === other.size
   // Entries with uses count down on their own, so they never merge.

@@ -3,7 +3,7 @@ import type { Inventory } from '../src/engine/character';
 import { undoLast } from '../src/engine/inventory';
 import {
   carried, componentAsk, componentLine, componentNeeds, componentStatus, consumeComponents, craftComponents, divineFoci, missingList, missingNeeds,
-  returnComponents,
+  returnComponents, slotWarning,
 } from '../src/engine/spell-components';
 import { carried as carriedSpec, coreCatalog, inventory } from './seeds';
 
@@ -114,6 +114,17 @@ describe('component line', () => {
     expect(componentLine(coreCatalog, 'animate-dead', 'cleric', inventory([]))).toEqual({
       text: 'Uses Onyx gem (25 gp) per Hit Die of the undead', missing: false,
     });
+  });
+});
+
+describe('slot warning', () => {
+  it('warns only when something needed is not carried', () => {
+    expect(slotWarning(coreCatalog, 'arcane-lock', 'wizard', inventory([]))).toBe('Missing Gold dust (25 gp)');
+    expect(slotWarning(coreCatalog, 'arcane-lock', 'wizard', inventory([carriedSpec('gold-dust-25')]))).toBeUndefined();
+    expect(slotWarning(coreCatalog, 'magic-missile', 'wizard', inventory([]))).toBeUndefined();
+    expect(slotWarning(coreCatalog, 'consecrate', 'cleric', inventory([carriedSpec('holy-water'), carriedSpec('silver-dust-25')]))).toBe('Missing a holy symbol');
+    expect(slotWarning(coreCatalog, 'animate-dead', 'cleric', inventory([]))).toBeUndefined();
+    expect(slotWarning(coreCatalog, 'arcane-lock', 'wizard', undefined)).toBe('Missing Gold dust (25 gp)');
   });
 });
 

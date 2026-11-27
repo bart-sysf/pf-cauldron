@@ -3,7 +3,7 @@ import { coreCatalog } from '../src/catalog/core';
 import {
   acquire, adjustGold, discard, equip, putIn, removeEntry, sameStack, sell, setAllowDebt, setLocation, setSellPercent, startInventory, takeOut,
   undoLast, unequip, unitPrice, unitWeight, wear, equipAt, slotOccupants, suggestedLocation, swapTarget, scribe, scribeCost, spellbookIds, spellbookPages, pageProblem,
-  startingGold, rollStartingGold, wealthByLevel, use, setUses, payCrafting,
+  ownedCount, startingGold, rollStartingGold, wealthByLevel, use, setUses, payCrafting,
 } from '../src/engine/inventory';
 import type { CharacterChoices, Inventory } from '../src/engine/character';
 
@@ -586,5 +586,15 @@ describe('removing an entry whose item is gone', () => {
     expect(back.entries.find(({ key }) => key === 'gone')).toMatchObject({ itemId: 'hb-gone000001' });
     expect(back.entries.find(({ key }) => key === 'held')?.container).toBe('gone');
     expect(back.coins).toBe(5);
+  });
+});
+
+describe('ownedCount', () => {
+  const entry = (itemId: string, quantity: number, location: 'carried' | 'stored' = 'carried') => ({ itemId, quantity, location, size: 'medium' as const, key: `${itemId}-${location}` });
+  it('sums every location', () => {
+    const have = { coins: 0, entries: [entry('torch', 3), entry('torch', 2, 'stored'), entry('hemp-rope', 1)], log: [] } as unknown as Inventory;
+    expect(ownedCount(have, 'torch')).toBe(5);
+    expect(ownedCount(undefined, 'torch')).toBe(0);
+    expect(ownedCount({ ...have, entries: [entry('hemp-rope', 1)] }, 'torch')).toBe(0);
   });
 });
