@@ -1,3 +1,15 @@
+# [1.19.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.18.0...v1.19.0) (2026-11-27)
+
+
+### Features
+
+* druid and ranger, or wizard and sorcerer, share one stacked companion ([355afc2](https://github.com/bart-sysf/pf-cauldron/commit/355afc2ff56459b5e3345cc65c05a66f5760355b))
+* merge identical class features and grant improved uncanny dodge across classes ([0487d64](https://github.com/bart-sysf/pf-cauldron/commit/0487d642e37eb363316abde22a7cc1007b7ff7ec))
+* per-class table on the sheet and two stat columns in the dashboard sidebar ([3142f09](https://github.com/bart-sysf/pf-cauldron/commit/3142f0936851e2b3db83356fcba7dea8e26bbd34))
+* preview a new class's first level at level-up ([9bb8d47](https://github.com/bart-sysf/pf-cauldron/commit/9bb8d4748547e382c21b9a314bab95291b1cacd2))
+* scale amounts that read character level and other class levels ([d1df0f1](https://github.com/bart-sysf/pf-cauldron/commit/d1df0f19b714f21b95b3e344efbe7300e70b7e7a))
+* show component status under the selected spell ([f13fd5e](https://github.com/bart-sysf/pf-cauldron/commit/f13fd5e796e6305917f956545871ce496788e198))
+
 # [1.18.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.17.0...v1.18.0) (2026-11-27)
 
 
