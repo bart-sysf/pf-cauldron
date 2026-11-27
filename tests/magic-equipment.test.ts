@@ -151,7 +151,7 @@ describe('worked example 6: weapon abilities', () => {
   it('tags materials and takes the silver damage penalty', () => {
     const silver = evaluate(fighter(inventory([held('longsword', { material: 'alchemical-silver' })]))).equipment.weapons[0];
     expect(silver.damage).toBe('1d8+2');
-    expect(silver.notes).toContain('silver: −1 damage, minimum 1');
+    expect(silver.notes).toContain('silver: -1 damage, minimum 1');
     expect(line({ material: 'cold-iron' }).notes).toContain('cold iron');
   });
   it('shows both ends of a double weapon', () => {

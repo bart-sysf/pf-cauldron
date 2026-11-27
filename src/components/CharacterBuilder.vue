@@ -13,6 +13,7 @@ import {
 } from '../engine/character-sections';
 import type { ChoiceCommand } from '../engine/choices';
 import { dashboardActions, primaryAction as choosePrimary } from '../engine/dashboard-actions';
+import { evaluateCompanion } from '../engine/companion';
 import { levelCap } from '../engine/progression';
 import { exportDocument, exportFileName, rosterDocument, rosterFileName } from '../engine/export-file';
 import { readinessReminders } from '../engine/readiness';
@@ -38,6 +39,7 @@ import LevelUp from './LevelUp.vue';
 import ShopPage from './ShopPage.vue';
 import InventoryPage from './InventoryPage.vue';
 import CraftPage from './CraftPage.vue';
+import CompanionPage from './CompanionPage.vue';
 import SpellsPage from './SpellsPage.vue';
 import TablePage from './TablePage.vue';
 import InstallHint from './InstallHint.vue';
@@ -133,6 +135,7 @@ watch(
   { immediate: true },
 );
 const casts = computed(() => current.value.progression.classHistory.some(({ casting }) => casting && casting.casterLevel >= 1));
+const companion = computed(() => evaluateCompanion(catalog, choices.value, current.value));
 const levelUpHref = computed(() => characterHref({ mode: 'level-up' }, activeId.value));
 const actionList = computed(() => dashboardActions(current.value));
 const reminders = computed(() => readinessReminders(catalog, choices.value, current.value));
@@ -155,6 +158,7 @@ const destinationTitle = computed(() => destination.value.mode === 'dashboard' ?
     : destination.value.mode === 'shop' ? 'Choose a character for the shop'
       : destination.value.mode === 'inventory' ? 'Choose a character for the inventory'
         : destination.value.mode === 'craft' ? 'Choose a character to craft for'
+        : destination.value.mode === 'companion' ? 'Choose a character for the companion page'
         : destination.value.mode === 'spells' ? 'Choose a character for spells'
     : 'section' in destination.value ? `Choose a character for ${sectionLabels[destination.value.section]}` : 'Dashboard');
 const saveState = computed<{ label: string; tone: 'ok' | 'busy' | 'error'; action?: 'retry' | 'reload' }>(() => {
@@ -270,7 +274,7 @@ async function showLocation({ journey, focus = true, reload = false }: {
     phase.value = 'character';
     if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
     if (journey === 'finish') session.choices.creationStep = null;
-    title(route.view.mode === 'level-up' ? (route.level ? `Edit level ${route.level}` : 'Level up') : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'craft' ? 'Craft' : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    title(route.view.mode === 'level-up' ? (route.level ? `Edit level ${route.level}` : 'Level up') : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'craft' ? 'Craft' : route.view.mode === 'companion' ? (companion.value?.label ?? 'Companion') : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
     await nextTick();
     if (navigation !== routeSequence) return;
     if (route.field) {
@@ -641,7 +645,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   </header>
   <FlashNotices />
   <CharacterNav v-if="phase === 'character' && active" :view="view" :character-id="activeId"
-    :editor-label="editorLabel" :back-href="dashboardHref" :casts="casts" />
+    :editor-label="editorLabel" :back-href="dashboardHref" :casts="casts" :companion="companion?.label" />
   <p v-if="phase === 'character' && active?.message" class="error sheet-error app-shell" role="alert">{{ active.message }}</p>
 
   <main v-if="phase === 'loading'" class="app-shell entry" aria-busy="true">
@@ -727,6 +731,10 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
 
   <main v-else-if="active && view.mode === 'craft'" class="editor editor-sheet">
     <CraftPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :character-id="activeId" />
+  </main>
+
+  <main v-else-if="active && view.mode === 'companion'" class="editor editor-sheet">
+    <CompanionPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :character-id="activeId" />
   </main>
 
   <main v-else-if="active" class="editor" :class="section ? 'editor-sheet' : 'app-shell'">

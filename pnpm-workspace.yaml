@@ -6,7 +6,3 @@ minimumReleaseAgeExclude:
 strictDepBuilds: true
 blockExoticSubdeps: true
 trustPolicy: no-downgrade
-overrides:
-  # Node 22 typings request ~6.21.0, which pnpm rejects on provenance.
-  # Remove this once the typings resolve a provenance-backed release.
-  '@types/node@22>undici-types': 6.23.0

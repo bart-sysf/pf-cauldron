@@ -594,6 +594,52 @@ describe('versioned character roster', () => {
     });
   });
 
+  describe('companion', () => {
+    const session = () => ({ damage: 7, nonlethal: 2, temp: 4, effects: [], custom: [], spentUses: {}, slotsUsed: {}, notes: '' });
+    const companion = { name: 'Dawn', increases: ['str', 'dex'], feats: ['dodge'], tricks: ['attack', 'come'], skillRanks: { perception: 2 } };
+    const played = () => ({ ...session(), companion: { damage: 5, nonlethal: 2 }, mounted: { mount: 'other', speed: 60, move: 'run' } });
+
+    it('round-trips the picks, the companion damage and the mount', async () => {
+      const { make } = setup();
+      const choices = { ...draft(), companion, session: played() } as unknown as CharacterChoices;
+      expect(await make().create('rider', choices)).toMatchObject({ ok: true });
+      const loaded = await make().load('rider');
+      expect(loaded.status === 'restored' && loaded.record.choices).toMatchObject({ companion, session: played() });
+    });
+
+    it('copies the picks when a draft session saves', async () => {
+      const { make } = setup();
+      const store = make();
+      await store.create('play', draft());
+      const live = createDraftSession(store, 'play', draft(), 1);
+      live.choices.companion = { name: 'Fang' } as never;
+      await live.flush();
+      expect(await make().load('play')).toMatchObject({ status: 'restored', record: { choices: { companion: { name: 'Fang' } } } });
+    });
+
+    it.each([
+      ['a name over 40 characters', { companion: { name: 'x'.repeat(41) } }],
+      ['five ability increases', { companion: { increases: ['str', 'str', 'str', 'str', 'str'] } }],
+      ['an unknown ability increase', { companion: { increases: ['luck'] } }],
+      ['eleven feats', { companion: { feats: Array.from({ length: 11 }, (_, index) => `feat-${index}`) } }],
+      ['an unknown trick', { companion: { tricks: ['dance'] } }],
+      ['a repeated trick', { companion: { tricks: ['attack', 'attack'] } }],
+      ['a skill rank of 0', { companion: { skillRanks: { perception: 0 } } }],
+      ['a skill rank of 21', { companion: { skillRanks: { perception: 21 } } }],
+      ['a companion that is not an object', { companion: 'Dawn' }],
+      ['negative companion damage', { session: { ...session(), companion: { damage: -1, nonlethal: 0 } } }],
+      ['an unknown mount', { session: { ...session(), mounted: { mount: 'dragon' } } }],
+      ['a mount speed of 4', { session: { ...session(), mounted: { mount: 'other', speed: 4 } } }],
+      ['a mount speed of 125', { session: { ...session(), mounted: { mount: 'other', speed: 125 } } }],
+      ['an unknown mount move', { session: { ...session(), mounted: { mount: 'companion', move: 'fly' } } }],
+    ])('keeps a record with %s for recovery', async (_name, extra) => {
+      const { make, indexedDB } = setup();
+      const record = { schemaVersion: 4, id: 'broken', ...versions, choices: { ...draft(), ...extra } };
+      await seed(indexedDB, record);
+      expect((await make().load('broken')).status).toBe('recovery');
+    });
+  });
+
   describe('crafting', () => {
     const magic = () => ({
       kind: 'magic', id: 'p1', startedAt: '2026-11-25T00:00:00Z', form: 'scroll', classId: 'wizard', spellId: 'mage-armor',

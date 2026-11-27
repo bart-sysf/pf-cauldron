@@ -13,7 +13,7 @@ export interface TableProps {
 }
 
 export const signed = (value: number | null | undefined) =>
-  value === null || value === undefined ? '—' : value >= 0 ? `+${value}` : `−${-value}`;
+  value === null || value === undefined ? '—' : value >= 0 ? `+${value}` : `-${-value}`;
 
 export const saveNames = { fort: 'Fortitude', ref: 'Reflex', will: 'Will', saves: 'All saves' } as const;
 

@@ -7,14 +7,14 @@ import { delimiter, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { authorizeRelease, classifyReleaseLookup, imageTagAction, nextVersion, releaseVersion, resolvePriorRelease } from './gate.mjs';
 
-const good = { base: { ref: 'main', repo: { full_name: 'bart-sysf/pf-featforge' } }, merged_at: '2026-11-22T00:00:00Z', merge_commit_sha: 'abc' };
+const good = { base: { ref: 'main', repo: { full_name: 'bart-sysf/pf-cauldron' } }, merged_at: '2026-11-22T00:00:00Z', merge_commit_sha: 'abc' };
 
 test('release gate accepts only a merged PR whose merge SHA is this main push', () => {
-  const common = { event: 'push', ref: 'refs/heads/main', repository: 'bart-sysf/pf-featforge', expectedRepository: 'bart-sysf/pf-featforge', commit: 'abc', currentMain: 'abc' };
+  const common = { event: 'push', ref: 'refs/heads/main', repository: 'bart-sysf/pf-cauldron', expectedRepository: 'bart-sysf/pf-cauldron', commit: 'abc', currentMain: 'abc' };
   assert.equal(authorizeRelease({ ...common, pullRequests: [good] }), true);
   for (const change of [
     { event: 'pull_request' }, { event: 'workflow_dispatch' }, { ref: 'refs/heads/topic' },
-    { repository: 'fork/pf-featforge' }, { commit: 'unrelated' }, { lookupSucceeded: false }
+    { repository: 'fork/pf-cauldron' }, { commit: 'unrelated' }, { lookupSucceeded: false }
   ]) assert.equal(authorizeRelease({ ...common, ...change, pullRequests: [good] }), false);
   assert.equal(authorizeRelease({ ...common, pullRequests: [{ ...good, base: { ...good.base, ref: 'develop' } }] }), false);
   assert.equal(authorizeRelease({ ...common, currentMain: 'newer', existingRelease: false, pullRequests: [good] }), false);

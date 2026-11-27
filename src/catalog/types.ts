@@ -395,6 +395,30 @@ export interface ItemAbility extends Entity {
   weapon?: { damage?: string; critical?: string; keen?: true; speed?: true; throwing?: true; tag?: string };
 }
 
+export type CompanionSize = 'diminutive' | 'tiny' | 'small' | 'medium' | 'large';
+export interface CompanionAttack {
+  name: string; count: number; damage?: string; secondary?: true; ranged?: true; touch?: true; or?: true; note?: string;
+}
+export interface CompanionScores { str: number; dex: number; con: number; int: number; wis: number; cha: number }
+/** An animal companion, mount or familiar stat block. The engine derives the rest from the owner's level. */
+export interface Companion extends Entity {
+  type: 'animal' | 'familiar';
+  /** Class choice options that select this companion. */
+  optionIds: string[];
+  size: CompanionSize;
+  speed: { land: number; climb?: number; swim?: number; burrow?: number; fly?: number; flyManeuver?: 'clumsy' | 'poor' | 'average' | 'good' | 'perfect' };
+  naturalArmor: number;
+  abilities: CompanionScores;
+  attacks: CompanionAttack[];
+  special: string[];
+  skills?: Record<string, number>;
+  racial?: Record<string, number>;
+  advancement?: {
+    level: 4 | 7; size?: CompanionSize; naturalArmor?: number; abilities: Partial<CompanionScores>;
+    attacks?: CompanionAttack[]; special?: string[]; replaces?: string[];
+  };
+}
+
 export interface Catalog {
   manifest: Manifest;
   manifests: Manifest[];
@@ -416,4 +440,5 @@ export interface Catalog {
   materials: Material[];
   itemAbilities: ItemAbility[];
   conditions: Condition[];
+  companions: Companion[];
 }

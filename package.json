@@ -1,5 +1,5 @@
 {
-  "name": "pf-featforge",
+  "name": "pf-cauldron",
   "type": "module",
   "version": "0.0.1",
   "packageManager": "pnpm@12.21.0",
@@ -32,7 +32,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/node": "^22.20.7",
+    "@types/node": "^24.19.4",
     "@vite-pwa/astro": "2.0.4",
     "fake-indexeddb": "^6.2.8",
     "magicast": "0.5.5",

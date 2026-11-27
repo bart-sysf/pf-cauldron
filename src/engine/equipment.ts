@@ -121,6 +121,8 @@ export interface WeaponLine {
   damageType: string;
   /** Range increment in feet. */
   range?: number;
+  /** Damage multiplier of a mounted charge. Combat view only. */
+  multiplier?: 2 | 3;
   /** Why the weapon can't be used right now. */
   blocked?: string;
   breakdown: { attack: BreakdownPart[]; damage: BreakdownPart[] };
@@ -178,6 +180,8 @@ export interface WeaponLineInput {
     flags: ReadonlySet<CombatFlag>;
     includeCarried: boolean;
     freeAmmo: boolean;
+    /** The rider is mounted. */
+    mounted: boolean;
     /** Attack modifiers from features, feats and session effects. */
     attackParts: { melee: ModifierPart[]; ranged: ModifierPart[] };
     /** Damage modifiers that always apply, with their sources. */
@@ -188,7 +192,7 @@ export interface WeaponLineInput {
   };
 }
 
-const signed = (value: number) => value < 0 ? `−${-value}` : `+${value}`;
+const signed = (value: number) => value < 0 ? `-${-value}` : `+${value}`;
 
 function criticalText(weapon: Weapon, doubled: boolean) {
   if (!weapon.critical) return '—';
@@ -292,12 +296,12 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     }
     if (entry.size !== size) {
       total -= 2;
-      notes.push('Wrong size (−2)');
+      notes.push('Wrong size (-2)');
       attackParts.push({ label: 'Wrong size', value: -2 });
     }
     if (weapon.strength === 'composite' && (entry.strengthRating ?? 0) > strength) {
       total -= 2;
-      notes.push('Strength below bow rating (−2)');
+      notes.push('Strength below bow rating (-2)');
       attackParts.push({ label: 'Strength below bow rating', value: -2 });
     }
     if (weapon.special.includes('nonlethal') && !unarmed) notes.push('Nonlethal');
@@ -306,8 +310,13 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       notes.push(`Other end: ${signed(total + endBonus(second) - endBonus(custom!.enhancement[0]))}`);
     }
     for (const tag of custom?.tags ?? []) notes.push(tag);
-    if (custom?.silver) notes.push('silver: −1 damage, minimum 1');
+    if (custom?.silver) notes.push('silver: -1 damage, minimum 1');
     for (const text of custom?.critical ?? []) notes.push(text);
+    // A mounted charge multiplies damage: a lance doubles it, or triples it with Spirited Charge; other melee weapons need Spirited Charge.
+    const spirited = combat?.feats.has('spirited-charge') ?? false;
+    const multiplier: 2 | 3 | undefined = combat?.mounted && combat.options?.charge && mode === 'melee'
+      ? weapon.id === 'lance' ? (spirited ? 3 : 2) : spirited ? 2 : undefined : undefined;
+    if (multiplier) notes.push(`Mounted charge: ×${multiplier} damage`);
 
     const strengthPart = strengthDamage(weapon, mode, damageGrip, strength, entry.strengthRating);
     const optionPart = combat ? optionDamage({ options: combat.options } as TableSession, combat.bab, mode, damageGrip, isLight(weapon)) : 0;
@@ -352,6 +361,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       critical: criticalText(weapon, input.criticalWeapons.has(weapon.id) || Boolean(custom?.keen)),
       notes, hit: total, dice: dice ?? '—', damageBonus: flat + enhancement, inHand, grip, kind: mode,
       category: weapon.category, damageType: weapon.damageType, ...(weapon.range ? { range: weapon.range } : {}),
+      ...(multiplier ? { multiplier } : {}),
       ...(blockedReason(weapon, grip, mode) ? { blocked: blockedReason(weapon, grip, mode) } : {}),
       breakdown: { attack: attackParts, damage: damageParts }, ...(ammoLine(weapon) ? { ammo: ammoLine(weapon) } : {}),
     };

@@ -12,12 +12,15 @@ const props = defineProps<{
   backHref?: string;
   /** The character has a spellcasting class that can cast. */
   casts?: boolean;
+  /** The companion tab's label (Companion, Mount or Familiar). Absent when the character has none. */
+  companion?: string;
 }>();
 
 const tabs = computed(() => ([
-  { mode: 'dashboard', label: 'Dashboard' }, { mode: 'table', label: 'At the table' }, ...(props.casts ? [{ mode: 'spells', label: 'Spells' }] : []),
+  { mode: 'dashboard', label: 'Dashboard' }, { mode: 'table', label: 'At the table' },
+  ...(props.companion ? [{ mode: 'companion', label: props.companion }] : []), ...(props.casts ? [{ mode: 'spells', label: 'Spells' }] : []),
   { mode: 'shop', label: 'Shop' }, { mode: 'inventory', label: 'Inventory' }, { mode: 'craft', label: 'Craft' },
-] as { mode: 'dashboard' | 'table' | 'spells' | 'shop' | 'inventory' | 'craft'; label: string }[]).map(({ mode, label }) => ({
+] as { mode: 'dashboard' | 'table' | 'companion' | 'spells' | 'shop' | 'inventory' | 'craft'; label: string }[]).map(({ mode, label }) => ({
   label, href: characterHref({ mode }, props.characterId), current: props.view.mode === mode,
 })));
 </script>

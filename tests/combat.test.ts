@@ -7,14 +7,14 @@ import { setOption } from '../src/engine/session';
 import type { CombatFlag } from '../src/catalog/types';
 
 const on = (options: Record<string, 'turn' | 'kept'>) => ({ ...emptySession(), options });
-const stats = (session = emptySession(), bab = 3, acrobaticsRanks = 0) =>
-  optionEffects(session, { bab, acrobaticsRanks }).map(({ effect, source }) => ({ ...effect, source }));
+const stats = (session = emptySession(), bab = 3, acrobaticsRanks = 0, mountedArchery = false) =>
+  optionEffects(session, { bab, acrobaticsRanks, ...(mountedArchery ? { mountedArchery } : {}) }).map(({ effect, source }) => ({ ...effect, source }));
 
 describe('available options', () => {
   it('lists feat options only with the feat, in the documented order', () => {
-    expect(availableOptions(new Set())).toEqual(['flanking', 'fighting-defensively', 'total-defense', 'charge']);
+    expect(availableOptions(new Set())).toEqual(['flanking', 'fighting-defensively', 'total-defense', 'charge', 'higher-ground']);
     expect(availableOptions(new Set(['power-attack', 'deadly-aim', 'point-blank-shot']))).toEqual(
-      ['power-attack', 'deadly-aim', 'point-blank-shot', 'flanking', 'fighting-defensively', 'total-defense', 'charge']);
+      ['power-attack', 'deadly-aim', 'point-blank-shot', 'flanking', 'fighting-defensively', 'total-defense', 'charge', 'higher-ground']);
   });
 });
 
@@ -150,5 +150,33 @@ describe('movement', () => {
   });
   it('has nothing without a speed', () => {
     expect(movement(null, flags(), false, false)).toMatchObject({ move: 0, run: 0 });
+  });
+});
+
+describe('Higher ground', () => {
+  it('adds +1 to melee attacks for everyone', () => {
+    expect(stats(on({ 'higher-ground': 'turn' }))).toEqual([{ kind: 'stat-modifier', stat: 'melee', value: 1, source: 'Higher ground' }]);
+  });
+});
+
+describe('mounted ranged penalties', () => {
+  const mounted = (move?: 'double' | 'run') => ({ ...emptySession(), mounted: { mount: 'companion' as const, ...(move ? { move } : {}) } });
+  it('costs 4 when the mount double moves and 8 when it runs', () => {
+    expect(stats(mounted('double'))).toEqual([{ kind: 'stat-modifier', stat: 'ranged', value: -4, source: 'Mounted' }]);
+    expect(stats(mounted('run'))).toEqual([{ kind: 'stat-modifier', stat: 'ranged', value: -8, source: 'Mounted' }]);
+  });
+  it('is halved with Mounted Archery', () => {
+    expect(stats(mounted('double'), 3, 0, true)[0]).toMatchObject({ stat: 'ranged', value: -2 });
+    expect(stats(mounted('run'), 3, 0, true)[0]).toMatchObject({ stat: 'ranged', value: -4 });
+  });
+  it('has no penalty at up to speed or when not riding', () => {
+    expect(stats(mounted())).toEqual([]);
+    expect(stats({ ...emptySession() })).toEqual([]);
+  });
+});
+
+describe('mount movement', () => {
+  it('a mount with speed 50 moves 50, double moves 100, runs 200 and charges 100', () => {
+    expect(movement(50, new Set(), false, false)).toMatchObject({ move: 50, double: 100, run: 200, charge: 100 });
   });
 });

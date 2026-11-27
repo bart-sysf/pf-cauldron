@@ -119,7 +119,7 @@ const totalOf = (skill: { id: string; total: number | null }) =>
 function rankLine(skill: { id: string; rank: number; total: number | null }) {
   const added = addedOf(skill.id);
   const total = totalOf(skill);
-  const text = total === null ? '' : ` · total ${total >= 0 ? '+' : '−'}${Math.abs(total)}`;
+  const text = total === null ? '' : ` · total ${total >= 0 ? '+' : '-'}${Math.abs(total)}`;
   return `${added ? `${skill.rank} → ${skill.rank + added}` : skill.rank} ranks${text}`;
 }
 const rankCount = computed(() => Object.values(draft.value.skillRanks).reduce((sum, count) => sum + count, 0));

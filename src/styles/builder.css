@@ -1241,3 +1241,44 @@ summary.sync-link-heading { cursor: pointer; }
 .install-hint p { margin: 0; }
 .install-hint .actions { margin: 0; }
 .privacy-page h2 { margin-block: 1.75rem .5rem; font-size: 1.25rem; }
+
+/* Companion page */
+.companion-name { max-width: 20rem; }
+.companion-subline { margin-block: .5rem 0; }
+.companion-benefit { margin-block: .5rem 0 0; font-weight: 600; }
+.companion-abilities { margin-block-end: .5rem; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); }
+.companion-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.companion-feat-list { margin-block-end: .75rem; }
+.companion-feat-list li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.companion-group { margin-block-start: 1.5rem; padding: 0; border: 0; min-width: 0; }
+.companion-group legend { font-weight: 650; font-size: 1.0625rem; padding: 0; margin-block-end: .4rem; }
+.companion-issues { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .3rem; }
+.companion-increases { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; }
+.companion-trick { align-items: flex-start; padding-block: .25rem; }
+.companion-trick input { margin-block-start: .85rem; }
+.companion-skill-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.companion-skill-list li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2.75rem; border-block-end: 1px solid var(--line); }
+.companion-rank { display: inline-flex; align-items: center; gap: .5rem; }
+.companion-rank strong { min-inline-size: 2.25rem; text-align: end; font-variant-numeric: tabular-nums; }
+.companion-empty p { max-width: 40rem; }
+
+/* Companion card on At the table */
+.table-companion { display: grid; gap: .6rem; }
+.table-companion .panel-heading { align-items: flex-start; margin-block-end: 0; }
+.table-companion .panel-heading h2 { margin-block-end: 0; overflow-wrap: anywhere; }
+.companion-card-sub { margin: .1rem 0 0; }
+.companion-adjust { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.companion-amount { inline-size: 5.5rem; margin: 0; }
+.companion-amount input { text-align: center; }
+.companion-card-lines { gap: .25rem; font-size: .9375rem; }
+
+/* Mounted */
+.mounted-row { margin-block-start: .5rem; }
+.mount-choice { border: 0; margin: .75rem 0 0; padding: 0; min-width: 0; display: grid; gap: .1rem; }
+.mount-choice legend { font-weight: 650; font-size: .875rem; padding: 0; margin-block-end: .1rem; }
+.mount-speed { margin-inline-start: 1.6rem; }
+.mount-speed input { inline-size: 5rem; }
+.mount-move { display: grid; gap: .35rem; margin-block-start: .75rem; }
+.mount-move-label { font-weight: 650; font-size: .875rem; }
+.mounted-panel .companion-list { gap: .5rem; }
+.weapon-multiplier { font-weight: 700; }

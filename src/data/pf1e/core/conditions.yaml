@@ -4,7 +4,7 @@ entries:
   - id: fatigued
     name: "Fatigued"
     category: condition
-    summary: "−2 Str and Dex. Can't run or charge. Ends after 8 hours of rest."
+    summary: "-2 Str and Dex. Can't run or charge. Ends after 8 hours of rest."
     replaces: [exhausted]
     effects:
       - { kind: ability-bonus, ability: str, value: -2, bonusType: untyped }
@@ -13,7 +13,7 @@ entries:
   - id: exhausted
     name: "Exhausted"
     category: condition
-    summary: "−6 Str and Dex. Half speed, can't run or charge. Becomes fatigued after 1 hour of rest."
+    summary: "-6 Str and Dex. Half speed, can't run or charge. Becomes fatigued after 1 hour of rest."
     replaces: [fatigued]
     effects:
       - { kind: ability-bonus, ability: str, value: -6, bonusType: untyped }
@@ -23,7 +23,7 @@ entries:
   - id: shaken
     name: "Shaken"
     category: condition
-    summary: "−2 on attack rolls, saves, skill and ability checks."
+    summary: "-2 on attack rolls, saves, skill and ability checks."
     effects:
       - { kind: skill-modifier, skill: all, value: -2 }
       - { kind: stat-modifier, stat: saves, value: -2 }
@@ -39,7 +39,7 @@ entries:
   - id: sickened
     name: "Sickened"
     category: condition
-    summary: "−2 on attack rolls, weapon damage, saves, skill and ability checks."
+    summary: "-2 on attack rolls, weapon damage, saves, skill and ability checks."
     effects:
       - { kind: skill-modifier, skill: all, value: -2 }
       - { kind: stat-modifier, stat: saves, value: -2 }
@@ -48,14 +48,14 @@ entries:
   - id: dazzled
     name: "Dazzled"
     category: condition
-    summary: "−1 on attack rolls and sight-based Perception checks."
+    summary: "-1 on attack rolls and sight-based Perception checks."
     effects:
       - { kind: stat-modifier, stat: attack, value: -1 }
       - { kind: skill-modifier, skill: perception, value: -1, vs: "sight-based checks" }
   - id: blinded
     name: "Blinded"
     category: condition
-    summary: "−2 AC and no Dex bonus to AC. −4 on most Str and Dex skills and opposed Perception. Sight-based checks fail."
+    summary: "-2 AC and no Dex bonus to AC. -4 on most Str and Dex skills and opposed Perception. Sight-based checks fail."
     effects:
       - { kind: stat-modifier, stat: ac, value: -2 }
       - { kind: skill-modifier, skill: acrobatics, value: -4 }
@@ -71,14 +71,14 @@ entries:
   - id: deafened
     name: "Deafened"
     category: condition
-    summary: "−4 initiative and opposed Perception. Sound-based Perception fails. 20% failure for spells with verbal components."
+    summary: "-4 initiative and opposed Perception. Sound-based Perception fails. 20% failure for spells with verbal components."
     effects:
       - { kind: stat-modifier, stat: initiative, value: -4 }
       - { kind: skill-modifier, skill: perception, value: -4, vs: "opposed checks" }
   - id: entangled
     name: "Entangled"
     category: condition
-    summary: "−2 on attack rolls, −4 Dex. Half speed, can't run or charge."
+    summary: "-2 on attack rolls, -4 Dex. Half speed, can't run or charge."
     effects:
       - { kind: stat-modifier, stat: attack, value: -2 }
       - { kind: ability-bonus, ability: dex, value: -4, bonusType: untyped }
@@ -87,7 +87,7 @@ entries:
   - id: crushing-despair
     name: "Crushing despair"
     category: condition
-    summary: "−2 on attack rolls, saves, ability and skill checks, and weapon damage."
+    summary: "-2 on attack rolls, saves, ability and skill checks, and weapon damage."
     effects:
       - { kind: skill-modifier, skill: all, value: -2 }
       - { kind: stat-modifier, stat: saves, value: -2 }
@@ -155,7 +155,7 @@ entries:
     name: "Rage (spell)"
     category: buff
     spell: rage
-    summary: "+2 morale to Str and Con, +1 morale on Will saves, −2 AC."
+    summary: "+2 morale to Str and Con, +1 morale on Will saves, -2 AC."
     effects:
       - { kind: ability-bonus, ability: str, value: 2, bonusType: morale }
       - { kind: ability-bonus, ability: con, value: 2, bonusType: morale }
@@ -224,7 +224,7 @@ entries:
   - id: prone
     name: "Prone"
     category: condition
-    summary: "−4 melee attacks, no bows. −4 AC against melee, +4 against ranged. Crawl 5 ft."
+    summary: "-4 melee attacks, no bows. -4 AC against melee, +4 against ranged. Crawl 5 ft."
     effects:
       - { kind: stat-modifier, stat: melee, value: -4 }
       - { kind: combat-flag, flag: prone }
@@ -234,7 +234,7 @@ entries:
     name: "Grappled"
     category: condition
     replaces: [pinned]
-    summary: "−2 on attacks and CMB, −4 Dex. Can't move or use two hands."
+    summary: "-2 on attacks and CMB, -4 Dex. Can't move or use two hands."
     effects:
       - { kind: stat-modifier, stat: attack, value: -2 }
       - { kind: stat-modifier, stat: cmb, value: -2 }
@@ -245,7 +245,7 @@ entries:
     name: "Pinned"
     category: condition
     replaces: [grappled]
-    summary: "As grappled, plus −4 AC and no Dex bonus to AC."
+    summary: "As grappled, plus -4 AC and no Dex bonus to AC."
     effects:
       - { kind: stat-modifier, stat: attack, value: -2 }
       - { kind: stat-modifier, stat: cmb, value: -2 }
@@ -257,7 +257,7 @@ entries:
   - id: stunned
     name: "Stunned"
     category: condition
-    summary: "−2 AC and no Dex bonus to AC. Drops what it holds and takes no actions."
+    summary: "-2 AC and no Dex bonus to AC. Drops what it holds and takes no actions."
     effects:
       - { kind: stat-modifier, stat: ac, value: -2 }
       - { kind: combat-flag, flag: denied-dex }

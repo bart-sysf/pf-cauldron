@@ -1,6 +1,7 @@
 import { pointBuyBudgets, pointBuyCosts, rolledTotal, type AbilityRoll, type PointBuyBudget } from '../engine/ability-generation.ts';
 import { abilities, alignments, characterSteps, combatOptionIds, customStats, handednessOptions, type CharacterChoices } from '../engine/character.ts';
 import type { AbilityId } from '../catalog/types.ts';
+import { companionTricks } from '../engine/companion-tricks.ts';
 
 const SCHEMA_VERSION = 4;
 const DATABASE_VERSION = 3;
@@ -224,7 +225,14 @@ function isCombatSession(value: Record<string, unknown>): boolean {
     && (value.options === undefined || (object(value.options)
       && Object.entries(value.options).every(([id, state]) => optionIds.includes(id) && (state === 'turn' || state === 'kept'))))
     && (value.stateRounds === undefined || (object(value.stateRounds) && Object.values(value.stateRounds).every(count)))
-    && (value.difficultTerrain === undefined || typeof value.difficultTerrain === 'boolean');
+    && (value.difficultTerrain === undefined || typeof value.difficultTerrain === 'boolean')
+    && (value.companion === undefined || (object(value.companion) && count(value.companion.damage) && count(value.companion.nonlethal)))
+    && (value.mounted === undefined || isMounted(value.mounted));
+}
+function isMounted(value: unknown): boolean {
+  return object(value) && (value.mount === 'companion' || value.mount === 'other')
+    && (value.speed === undefined || whole(value.speed, 5, 120))
+    && (value.move === undefined || value.move === 'double' || value.move === 'run');
 }
 function isHouse(value: unknown): boolean {
   return object(value) && (value.freeAmmo === undefined || typeof value.freeAmmo === 'boolean')
@@ -266,6 +274,16 @@ function isCrafting(value: unknown): boolean {
       && typeof record.id === 'string' && typeof record.at === 'string' && typeof record.label === 'string'
       && ['crafted', 'failed', 'cursed', 'abandoned'].includes(record.outcome as string));
 }
+const trickIds: readonly string[] = companionTricks.map(({ id }) => id);
+function isCompanionChoices(value: unknown): boolean {
+  return object(value) && (value.name === undefined || (typeof value.name === 'string' && value.name.length <= 40))
+    && (value.increases === undefined || (Array.isArray(value.increases) && value.increases.length <= 4
+      && value.increases.every((id) => abilities.includes(id as AbilityId))))
+    && (value.feats === undefined || (stringList(value.feats) && (value.feats as string[]).length <= 10))
+    && (value.tricks === undefined || (Array.isArray(value.tricks) && value.tricks.length <= trickIds.length
+      && new Set(value.tricks).size === value.tricks.length && value.tricks.every((id) => trickIds.includes(id as string))))
+    && (value.skillRanks === undefined || (object(value.skillRanks) && Object.values(value.skillRanks).every((rank) => whole(rank, 1, 20))));
+}
 function isChoices(value: unknown): value is CharacterChoices {
   return isV3Choices(value) && ['gender', 'region', 'bio'].every((key) => typeof value[key] === 'string')
     && handednessOptions.some((option) => option === value.handedness)
@@ -274,6 +292,7 @@ function isChoices(value: unknown): value is CharacterChoices {
     && (value.inventory === undefined || isInventory(value.inventory))
     && (value.session === undefined || isSession(value.session))
     && (value.crafting === undefined || isCrafting(value.crafting))
+    && (value.companion === undefined || isCompanionChoices(value.companion))
     && (value.house === undefined || isHouse(value.house))
     && (value.optionTaps === undefined || ['cycle', 'turn', 'kept'].includes(value.optionTaps as string))
     && (value.trackTurns === undefined || typeof value.trackTurns === 'boolean')

@@ -139,7 +139,7 @@ function addModifier() {
   const value = Number(bonus.value);
   const rounds = tracked.value ? wholeRounds(customRounds.value) : null;
   if (text.length > 40) customError.value = 'Use 40 characters or fewer for what it\'s from.';
-  else if (!Number.isInteger(value) || value === 0 || value < -20 || value > 20) customError.value = 'Enter a bonus from −20 to 20, not 0.';
+  else if (!Number.isInteger(value) || value === 0 || value < -20 || value > 20) customError.value = 'Enter a bonus from -20 to 20, not 0.';
   else if (rounds === undefined) customError.value = 'Enter a whole number of rounds, 1 or more, or leave it empty.';
   else {
     const [kind, id] = target.value.split(':') as ['skill' | 'save' | 'ability' | 'stat', string];

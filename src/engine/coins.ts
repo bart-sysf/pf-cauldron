@@ -1,6 +1,6 @@
 /** All money is integer copper pieces (cp): 1 sp = 10 cp, 1 gp = 100 cp, 1 pp = 1,000 cp. */
 export function formatCoins(cp: number): string {
-  const sign = cp < 0 ? '−' : '';
+  const sign = cp < 0 ? '-' : '';
   const value = Math.abs(Math.round(cp));
   const gp = Math.floor(value / 100);
   const sp = Math.floor(value % 100 / 10);

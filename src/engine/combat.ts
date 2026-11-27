@@ -5,7 +5,7 @@ import type { SourcedEffect } from './features';
 export const combatOptionNames: Record<CombatOptionId, string> = {
   'power-attack': 'Power Attack', 'combat-expertise': 'Combat Expertise', 'deadly-aim': 'Deadly Aim', 'rapid-shot': 'Rapid Shot',
   'point-blank-shot': 'Point-Blank Shot', flanking: 'Flanking', 'fighting-defensively': 'Fighting defensively',
-  'total-defense': 'Total defense', charge: 'Charge',
+  'total-defense': 'Total defense', charge: 'Charge', 'higher-ground': 'Higher ground',
 };
 const featOptions = new Set<CombatOptionId>(['power-attack', 'combat-expertise', 'deadly-aim', 'rapid-shot', 'point-blank-shot']);
 export type OptionState = 'turn' | 'kept' | undefined;
@@ -27,12 +27,12 @@ export function optionDisabled(session: TableSession, id: CombatOptionId): strin
   return undefined;
 }
 
-export interface OptionContext { bab: number; acrobaticsRanks: number }
+export interface OptionContext { bab: number; acrobaticsRanks: number; mountedArchery?: boolean }
 /** The penalty of Power Attack, Combat Expertise and Deadly Aim: 1, plus 1 per 4 base attack bonus. */
 export const optionPenalty = (bab: number) => 1 + Math.floor(Math.max(0, bab) / 4);
 
 /** Sheet effects of every option that is on. */
-export function optionEffects(session: TableSession, { bab, acrobaticsRanks }: OptionContext): SourcedEffect[] {
+export function optionEffects(session: TableSession, { bab, acrobaticsRanks, mountedArchery }: OptionContext): SourcedEffect[] {
   const options = session.options ?? {};
   const penalty = optionPenalty(bab);
   const trained = acrobaticsRanks >= 3;
@@ -48,6 +48,13 @@ export function optionEffects(session: TableSession, { bab, acrobaticsRanks }: O
   if (options['fighting-defensively']) { add('fighting-defensively', 'attack', -4); add('fighting-defensively', 'ac', trained ? 3 : 2, 'dodge'); }
   if (options['total-defense']) add('total-defense', 'ac', trained ? 6 : 4, 'dodge');
   if (options.charge) { add('charge', 'melee', 2); add('charge', 'ac', -2); }
+  if (options['higher-ground']) add('higher-ground', 'melee', 1);
+  const move = session.mounted?.move;
+  if (move) {
+    // A mount that double moves or runs spoils ranged attacks; Mounted Archery halves it.
+    const penalty = (move === 'run' ? 8 : 4) / (mountedArchery ? 2 : 1);
+    result.push({ effect: { kind: 'stat-modifier', stat: 'ranged', value: -penalty }, source: 'Mounted', session: true });
+  }
   return result;
 }
 

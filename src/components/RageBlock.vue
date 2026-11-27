@@ -36,7 +36,7 @@ function effectHint(featureId: string) {
   const will = owner.effects.find((effect) => effect.kind === 'stat-modifier' && effect.stat === 'will');
   if (will && will.kind === 'stat-modifier' && typeof will.value === 'number') parts.push(`+${will.value} Will`);
   const ac = owner.effects.find((effect) => effect.kind === 'stat-modifier' && effect.stat === 'ac');
-  if (ac && ac.kind === 'stat-modifier' && typeof ac.value === 'number') parts.push(`${ac.value < 0 ? '−' : '+'}${Math.abs(ac.value)} AC`);
+  if (ac && ac.kind === 'stat-modifier' && typeof ac.value === 'number') parts.push(`${ac.value < 0 ? '-' : '+'}${Math.abs(ac.value)} AC`);
   const after = owner.state?.after;
   const tail = !tracked.value ? 'Fatigued afterward.' : after ? `Fatigued for ${after.roundsPerRound === 2 ? 'twice' : `${after.roundsPerRound} times`} the rounds afterward.` : '';
   return `${parts.join(', ')}${parts.length ? '. ' : ''}${tail}`;

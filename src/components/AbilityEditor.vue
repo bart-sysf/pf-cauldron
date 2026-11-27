@@ -151,7 +151,7 @@ function signed(value: number | null) {
             <td>
               <div v-if="choices.generation.method === 'point-buy'" :id="`ability:${ability}`" class="score-stepper" tabindex="-1" role="group" :aria-labelledby="`label-${ability}`"
                 :aria-describedby="issue(`ability:${ability}`) ? `score-error-${ability}` : undefined">
-                <button class="button button-secondary" type="button" :aria-label="`Lower ${abilityNames[ability]}`" :disabled="!adjust(ability, -1, false)" @click="adjust(ability, -1, true)">−</button>
+                <button class="button button-secondary" type="button" :aria-label="`Lower ${abilityNames[ability]}`" :disabled="!adjust(ability, -1, false)" @click="adjust(ability, -1, true)">-</button>
                 <span>{{ choices.baseScores[ability] ?? '—' }}</span>
                 <button class="button button-secondary" type="button" :aria-label="`Raise ${abilityNames[ability]}`" :disabled="!adjust(ability, 1, false)" @click="adjust(ability, 1, true)">+</button>
                 <small class="section-note">{{ pointBuyCosts[choices.baseScores[ability] ?? 10] ?? '—' }} pts</small>

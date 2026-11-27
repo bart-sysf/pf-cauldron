@@ -105,14 +105,14 @@ export interface CustomModifier {
     | { kind: 'save'; save: 'fort' | 'ref' | 'will' | 'saves' }
     | { kind: 'ability'; ability: AbilityId }
     | { kind: 'stat'; stat: CustomStat };
-  /** −20 to 20, never 0. */
+  /** -20 to 20, never 0. */
   value: number;
   bonusType: BonusType;
 }
 export type CombatOptionId = 'power-attack' | 'combat-expertise' | 'deadly-aim' | 'rapid-shot' | 'point-blank-shot'
-  | 'flanking' | 'fighting-defensively' | 'total-defense' | 'charge';
+  | 'flanking' | 'fighting-defensively' | 'total-defense' | 'charge' | 'higher-ground';
 export const combatOptionIds: readonly CombatOptionId[] = ['power-attack', 'combat-expertise', 'deadly-aim', 'rapid-shot',
-  'point-blank-shot', 'flanking', 'fighting-defensively', 'total-defense', 'charge'];
+  'point-blank-shot', 'flanking', 'fighting-defensively', 'total-defense', 'charge', 'higher-ground'];
 /** `amount` is a whole number or dice such as `2d4` or `1d6+1`. */
 export interface OngoingDamage { id: string; label: string; amount: string }
 export interface Reminder { id: string; label: string; amount: string }
@@ -144,6 +144,10 @@ export interface TableSession {
   /** State id → rounds spent in the current activation. */
   stateRounds?: Record<string, number>;
   difficultTerrain?: boolean;
+  /** The companion's damage. Absent when it has taken none. */
+  companion?: { damage: number; nonlethal: number };
+  /** Absent when not riding. `move` is what the mount does this turn; absent means up to its speed. */
+  mounted?: { mount: 'companion' | 'other'; speed?: number; move?: 'double' | 'run' };
 }
 export function emptySession(): TableSession {
   return { damage: 0, nonlethal: 0, temp: 0, effects: [], custom: [], spentUses: {}, slotsUsed: {}, notes: '' };
@@ -194,6 +198,15 @@ export type CraftProject = MagicProject | AlchemyProject;
 export interface CraftRecord { id: string; at: string; label: string; outcome: 'crafted' | 'failed' | 'cursed' | 'abandoned' }
 export interface Crafting { project?: CraftProject; history: CraftRecord[] }
 
+/** The player's picks for an animal companion or mount. Familiars have none. */
+export interface CompanionChoices {
+  name?: string;
+  increases?: AbilityId[];
+  feats?: string[];
+  tricks?: string[];
+  skillRanks?: Record<string, number>;
+}
+
 export interface CharacterChoices {
   name: string;
   gender: string;
@@ -226,6 +239,8 @@ export interface CharacterChoices {
   session?: TableSession;
   /** Crafting projects. Optional so older records load unchanged. */
   crafting?: Crafting;
+  /** Picks for the animal companion or mount. */
+  companion?: CompanionChoices;
   /** Rules this table plays differently, saved with the character. */
   house?: { freeAmmo?: boolean; fullHpRest?: boolean };
   /** What a tap on a combat option does. Absent means `cycle`. */

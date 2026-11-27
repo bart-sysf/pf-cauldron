@@ -3,8 +3,8 @@ import type { CharacterChoices } from '../engine/character';
 import { dismiss, flash } from './useFlash';
 import type { TableProps } from './useTable';
 
-type Undoable = Pick<CharacterChoices, 'session' | 'activeStates' | 'inventory' | 'spells' | 'trackTurns' | 'crafting'>;
-const keys = ['session', 'activeStates', 'inventory', 'spells', 'trackTurns', 'crafting'] as const;
+type Undoable = Pick<CharacterChoices, 'session' | 'activeStates' | 'inventory' | 'spells' | 'trackTurns' | 'crafting' | 'companion'>;
+const keys = ['session', 'activeStates', 'inventory', 'spells', 'trackTurns', 'crafting', 'companion'] as const;
 
 // One step of undo for the whole table: starting a turn, casting, drawing or an HP change. A newer change replaces it.
 let lastFlash: number | undefined;
@@ -31,6 +31,8 @@ export function useTableUndo(props: TableProps) {
     if (locked.value) return;
     const before = snapshot();
     const after = { ...before, ...JSON.parse(JSON.stringify(next)) } as Partial<Undoable>;
+    // JSON drops undefined values, so a key set to undefined is removed explicitly.
+    for (const key of keys) if (key in next && next[key] === undefined) delete after[key];
     put(after);
     forgetUndo();
     lastFlash = message ? flash(message, undoable ? { label: 'Undo', run: () => put(before) } : undefined) : undefined;

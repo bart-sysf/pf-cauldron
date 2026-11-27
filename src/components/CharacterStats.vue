@@ -55,7 +55,7 @@ const armorLine = computed(() => {
   const worn = props.equipment?.worn;
   if (!worn) return '';
   const names = [props.equipment?.armor?.name, props.equipment?.shield?.name].filter(Boolean).join(', ');
-  return `${names} · check penalty ${worn.checkPenalty < 0 ? `−${-worn.checkPenalty}` : 0}${worn.maxDex === undefined ? '' : ` · max Dex +${worn.maxDex}`}`;
+  return `${names} · check penalty ${worn.checkPenalty < 0 ? `-${-worn.checkPenalty}` : 0}${worn.maxDex === undefined ? '' : ` · max Dex +${worn.maxDex}`}`;
 });
 const loadLine = computed(() => {
   const load = props.equipment?.load;

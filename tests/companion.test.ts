@@ -1,0 +1,213 @@
+import { describe, expect, it } from 'vitest';
+import { coreCatalog } from '../src/catalog/core';
+import { createCharacter, evaluateCharacter, type AdvancementEntry, type CharacterChoices } from '../src/engine/character';
+import { canRide, companionDamageText, evaluateCompanion } from '../src/engine/companion';
+
+type Result = ReturnType<typeof evaluateCharacter>;
+type PicksByLevel = Record<number, Record<string, string[]>>;
+
+const scores = { str: 14, dex: 14, con: 14, int: 14, wis: 14, cha: 14 };
+
+function build(classId: string, level: number, picks: PicksByLevel = {}, changes: Partial<CharacterChoices> = {}): CharacterChoices {
+  const entry = (at: number): AdvancementEntry => ({
+    classId, hitDieResult: 1, skillRanks: {}, picks: picks[at] ?? {}, replacements: [],
+  });
+  return {
+    ...createCharacter(), generation: { method: 'manual' }, creationStep: null, raceId: 'human', classId, favoredClassIds: [classId],
+    baseScores: scores, picks: picks[1] ?? {},
+    advancement: Array.from({ length: level - 1 }, (_, index) => entry(index + 2)), ...changes,
+  };
+}
+const sheet = (classId: string, level: number, picks?: PicksByLevel, changes?: Partial<CharacterChoices>): Result =>
+  evaluateCharacter(coreCatalog, build(classId, level, picks, changes));
+
+describe('sorcerer arcane bond (R9)', () => {
+  const arcane = {
+    'sorcerer-bloodline:sorcerer:1': ['sorcerer-bloodline-arcane'],
+    'sorcerer-arcane-class-skill:sorcerer:1': ['sorcerer-arcane-class-skill-arcana'],
+  };
+
+  it('counts the bond choice for arcane bloodline sorcerers only', () => {
+    const pick = { 'sorcerer-arcane-bond:sorcerer:1': ['sorcerer-bond-familiar'] };
+    const arcaneBlood = sheet('sorcerer', 1, { 1: { ...arcane, ...pick } });
+    const draconic = sheet('sorcerer', 1, { 1: { 'sorcerer-bloodline:sorcerer:1': ['sorcerer-bloodline-draconic'], ...pick } });
+    expect(arcaneBlood.progression.ownedFeatureIds.has('sorcerer-bond-familiar')).toBe(true);
+    expect(draconic.progression.ownedFeatureIds.has('sorcerer-bond-familiar')).toBe(false);
+  });
+
+  it('gives the master the copied familiar benefit', () => {
+    const result = sheet('sorcerer', 1, { 1: {
+      ...arcane, 'sorcerer-arcane-bond:sorcerer:1': ['sorcerer-bond-familiar'], 'sorcerer-familiar:sorcerer:1': ['sorcerer-familiar-toad'],
+    } });
+    const plain = sheet('sorcerer', 1, { 1: {
+      ...arcane, 'sorcerer-arcane-bond:sorcerer:1': ['sorcerer-bond-object'], 'sorcerer-bonded-object:sorcerer:1': ['sorcerer-bonded-object-ring'],
+    } });
+    expect(result.progression.ownedFeatureIds.has('sorcerer-familiar-toad')).toBe(true);
+    expect(result.stats.hp! - plain.stats.hp!).toBe(3);
+  });
+});
+
+const druidPicks = (animal: string): PicksByLevel => ({
+  1: { 'druid-bond:druid:1': ['druid-bond-companion'], 'druid-companion:druid:1': [`druid-companion-${animal}`] },
+});
+function view(classId: string, level: number, picks: PicksByLevel, companion?: CharacterChoices['companion'], changes: Partial<CharacterChoices> = {}) {
+  const choices = { ...build(classId, level, picks, changes), ...(companion ? { companion } : {}) };
+  return evaluateCompanion(coreCatalog, choices, evaluateCharacter(coreCatalog, choices))!;
+}
+const druid = (animal: string, level: number, companion?: CharacterChoices['companion']) => view('druid', level, druidPicks(animal), companion);
+const ranger = (animal: string, level: number) => view('ranger', level, { 4: { 'ranger-bond:ranger:4': ['ranger-bond-animal'], 'ranger-companion:ranger:4': [`ranger-companion-${animal}`] } });
+const paladin = (level: number, animal = 'heavy-horse', companion?: CharacterChoices['companion']) => view('paladin', level, {
+  5: { 'paladin-bond:paladin:5': ['paladin-bond-mount'], 'paladin-mount:paladin:5': [`paladin-mount-${animal}`] },
+}, companion);
+const attacks = (companion: { attacks: { text: string }[] }) => companion.attacks.map(({ text }) => text);
+
+describe('companion engine (R1–R4)', () => {
+  it('A: druid 1 wolf', () => {
+    const wolf = druid('wolf', 1);
+    expect(wolf).toMatchObject({ kind: 'animal', label: 'Companion', level: 1, hd: 2, bab: 1, size: 'medium', hp: 13, ac: 14, touchAc: 12, flatFootedAc: 12,
+      initiative: 2, saves: { fort: 5, ref: 5, will: 1 }, cmb: 2, cmd: 14 });
+    expect(wolf.speed.land).toBe(50);
+    expect(Object.fromEntries(Object.entries(wolf.abilities).map(([id, { score }]) => [id, score]))).toEqual({ str: 13, dex: 15, con: 15, int: 2, wis: 12, cha: 6 });
+    expect(attacks(wolf)).toEqual(['Bite +2 (1d6+1 plus trip)']);
+    expect(wolf.allowance).toMatchObject({ skills: 2, feats: 1, bonusTricks: 1, tricks: 7 });
+    expect(wolf.special).toEqual(['Low-light vision', 'Scent', 'Link', 'Share spells']);
+  });
+
+  it('A2: ranger 4 has the numbers of a level 1 companion', () => {
+    const wolf = ranger('wolf', 4);
+    expect(wolf.level).toBe(1);
+    expect(wolf).toMatchObject({ hd: 2, bab: 1, hp: 13, ac: 14, cmb: 2, cmd: 14, saves: { fort: 5, ref: 5, will: 1 } });
+    expect(wolf.subLabel).toBe('Animal companion');
+  });
+
+  it('B: druid 7 wolf with a Strength increase', () => {
+    const wolf = druid('wolf', 7, { increases: ['str'] });
+    expect(wolf).toMatchObject({ size: 'large', hd: 6, bab: 4, hp: 51, ac: 19, saves: { fort: 9, ref: 7, will: 3 }, cmb: 12, cmd: 24 });
+    expect([wolf.abilities.str.score, wolf.abilities.dex.score, wolf.abilities.con.score]).toEqual([24, 15, 19]);
+    expect(attacks(wolf)).toEqual(['Bite +10 (1d8+10 plus trip)']);
+    expect(wolf.special).toContain('Evasion');
+    expect(wolf.special.some((entry) => entry.startsWith('Devotion'))).toBe(true);
+  });
+
+  it('C: paladin 5 heavy horse mount', () => {
+    const horse = paladin(5, 'heavy-horse', { increases: ['str'] });
+    expect(horse).toMatchObject({ kind: 'mount', label: 'Mount', subLabel: 'Divine bond mount', hd: 5, bab: 3, hp: 37, ac: 17,
+      saves: { fort: 7, ref: 6, will: 2 }, cmb: 9, cmd: 21 });
+    expect([horse.abilities.str.score, horse.abilities.dex.score, horse.abilities.con.score, horse.abilities.int.score]).toEqual([20, 14, 17, 6]);
+    expect(attacks(horse)).toEqual(['Bite +7 (1d4+5)', '2 hooves +2 (1d6+2)']);
+    expect(horse.special).toContain('Combat trained');
+    expect(horse.allowance).toMatchObject({ tricks: 20 });
+    expect(horse.allowance!.allowedFeats).toContain('mounted-combat');
+  });
+
+  it('D: ranger 7 dire rat', () => {
+    const rat = ranger('dire-rat', 7);
+    expect(rat).toMatchObject({ level: 4, hd: 4, bab: 3, size: 'small' });
+    expect([rat.abilities.str.score, rat.abilities.dex.score, rat.abilities.con.score]).toEqual([13, 18, 14]);
+    expect(attacks(rat)).toEqual(['Bite +5 (1d4+1 plus disease (filth fever: Fort DC 14, onset 1d3 days, 1/day, 1d3 Dex and 1d3 Con damage, cure 2 consecutive saves))']);
+  });
+
+  it('E: druid 9 dog gets a multiattack bite', () => {
+    const dog = druid('dog', 9, { increases: ['str', 'str'] });
+    expect(dog.abilities.str.score).toBe(22);
+    expect(attacks(dog)).toEqual(['Bite +12 (1d6+6)', 'Bite (multiattack) +7 (1d6+6)']);
+  });
+
+  it('F: druid 9 horse hooves take -2', () => {
+    expect(attacks(druid('horse', 9))[1]).toMatch(/^2 hooves \+\d+ /);
+    const lower = druid('horse', 8);
+    const full = druid('horse', 9);
+    expect(lower.attacks[1].bonus - lower.bab).toBe(full.attacks[1].bonus - full.bab - 3);
+  });
+
+  it('G: paladin 11 and 15 mount extras', () => {
+    const eleven = paladin(11);
+    expect(eleven.special.some((entry) => entry.startsWith('Celestial: darkvision 60 ft., resist acid, cold and electricity 10, DR 5/evil'))).toBe(true);
+    expect(eleven.sr).toBeUndefined();
+    const fifteen = paladin(15);
+    expect(fifteen.special).toContain('Spell resistance 26');
+    expect(fifteen.sr).toBe(26);
+  });
+
+  it('H: wizard 3 cat familiar', () => {
+    const picks = { 1: { 'wizard-bond:wizard:1': ['wizard-bond-familiar'], 'wizard-familiar:wizard:1': ['wizard-familiar-cat'] } };
+    const base = build('wizard', 3, picks);
+    const choices = { ...base, skillRanks: { perception: 1 },
+      advancement: base.advancement.map((entry) => ({ ...entry, skillRanks: { perception: 1 } })) };
+    const result = evaluateCharacter(coreCatalog, choices);
+    const cat = evaluateCompanion(coreCatalog, choices, result)!;
+    expect(cat).toMatchObject({ kind: 'familiar', label: 'Familiar', hd: 3, ac: 16, cmb: 1, cmd: 7, hp: Math.floor(result.stats.hp! / 2),
+      saves: { fort: 1, ref: 4, will: 4 } });
+    expect(cat.abilities.int.score).toBe(7);
+    expect(attacks(cat)).toEqual(['2 claws +5 (1d2-4)', 'Bite +5 (1d3-4)']);
+    expect(cat.skills.find(({ id }) => id === 'stealth')!.total).toBe(14);
+    expect(cat.skills.find(({ id }) => id === 'perception')!.total).toBe(7);
+    expect(cat.special).toContain('Deliver touch spells');
+    expect(cat.special).not.toContain('Speak with master');
+    expect(cat.allowance).toBeUndefined();
+  });
+
+  it('shows Fly for a familiar only with a fly speed', () => {
+    const picks = { 1: { 'wizard-bond:wizard:1': ['wizard-bond-familiar'], 'wizard-familiar:wizard:1': ['wizard-familiar-cat'] } };
+    const base = build('wizard', 3, picks);
+    const choices = { ...base, skillRanks: { fly: 1 } };
+    const cat = evaluateCompanion(coreCatalog, choices, evaluateCharacter(coreCatalog, choices))!;
+    expect(cat.skills.some(({ id }) => id === 'fly')).toBe(false);
+  });
+
+  it('I: arcane sorcerer toad familiar', () => {
+    const toad = view('sorcerer', 1, { 1: {
+      'sorcerer-bloodline:sorcerer:1': ['sorcerer-bloodline-arcane'], 'sorcerer-arcane-class-skill:sorcerer:1': ['sorcerer-arcane-class-skill-arcana'],
+      'sorcerer-arcane-bond:sorcerer:1': ['sorcerer-bond-familiar'], 'sorcerer-familiar:sorcerer:1': ['sorcerer-familiar-toad'],
+    } });
+    expect(toad).toMatchObject({ entryId: 'toad', kind: 'familiar', species: 'Toad' });
+    expect(toad.masterBenefit).toContain('+3');
+    expect(attacks(toad)).toEqual(['No attacks']);
+  });
+
+  it('has no companion without a matching class choice', () => {
+    const choices = build('druid', 1);
+    expect(evaluateCompanion(coreCatalog, choices, evaluateCharacter(coreCatalog, choices))).toBeNull();
+  });
+});
+
+describe('companion rules details', () => {
+  it('names the companion and falls back to its species', () => {
+    expect(druid('wolf', 1, { name: 'Fang' }).name).toBe('Fang');
+    expect(druid('wolf', 1, { name: ' ' }).name).toBe('Wolf');
+  });
+
+  it('applies chosen feats, ignoring extras and unavailable ones', () => {
+    const base = druid('wolf', 1).ac;
+    const dodge = druid('wolf', 1, { feats: ['dodge'] });
+    expect(dodge.ac).toBe(base + 1);
+    expect(dodge.flatFootedAc).toBe(dodge.ac - 2 - 1);
+    expect(druid('wolf', 1, { feats: ['toughness'] }).hp).toBe(13 + 3);
+    const over = druid('wolf', 1, { feats: ['dodge', 'toughness'] });
+    expect(over.issues).toContain('Remove 1 feat; this companion has 1.');
+    expect(druid('wolf', 1, { feats: ['leadership'] }).issues).toContain("Leadership isn't available to this companion.");
+  });
+
+  it('counts tricks, skill ranks and ability increases against their limits', () => {
+    expect(druid('wolf', 1, { tricks: ['attack', 'come', 'defend', 'down', 'fetch', 'guard', 'heel', 'perform'] }).issues)
+      .toContain('Remove 1 trick; this companion knows at most 7.');
+    expect(druid('wolf', 1, { skillRanks: { perception: 2, stealth: 1 } }).issues).toContain('Remove 1 skill rank; this companion has 2.');
+    expect(druid('wolf', 1, { increases: ['str'] }).issues).toContain('Too many ability increases; only the first 0 count.');
+    expect(druid('wolf', 1, { skillRanks: { perception: 2 } }).skills.find(({ id }) => id === 'perception')!.total).toBe(1 + 2 + 3);
+  });
+
+  it('rides only a larger mount', () => {
+    expect(canRide(druid('wolf', 1), 'medium')).toBe(false);
+    expect(canRide(paladin(5), 'medium')).toBe(true);
+    expect(canRide(druid('wolf', 7), 'medium')).toBe(true);
+    expect(canRide(druid('dog', 4), 'small')).toBe(true);
+    expect(canRide(null, 'medium')).toBe(false);
+  });
+
+  it('formats damage text', () => {
+    expect(companionDamageText('1d6', 1)).toBe('1d6+1');
+    expect(companionDamageText('1d3', -4)).toBe('1d3-4');
+    expect(companionDamageText('1d8', 0)).toBe('1d8');
+    expect(companionDamageText(undefined, 2)).toBeNull();
+  });
+});

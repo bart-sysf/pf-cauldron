@@ -3,10 +3,12 @@ import { computed } from 'vue';
 import { combatSummary } from '../engine/progression';
 import AttacksPanel from './AttacksPanel.vue';
 import DefensePanel from './DefensePanel.vue';
+import MountedPanel from './MountedPanel.vue';
 import MovementPanel from './MovementPanel.vue';
 import OptionsPanel from './OptionsPanel.vue';
 import SpecialAttacksPanel from './SpecialAttacksPanel.vue';
 import SpellsPanel from './SpellsPanel.vue';
+import TableCompanion from './TableCompanion.vue';
 import TableInventory from './TableInventory.vue';
 import TableSaves from './TableSaves.vue';
 import TableStatus from './TableStatus.vue';
@@ -24,11 +26,13 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
     <div class="equipment-main">
       <AttacksPanel v-bind="full" />
       <OptionsPanel v-bind="full" />
+      <MountedPanel v-bind="shared" />
       <SpecialAttacksPanel v-bind="full" />
       <SpellsPanel v-bind="full" />
     </div>
     <aside class="equipment-side" aria-label="Defense and status">
       <TableStatus v-bind="shared" />
+      <TableCompanion v-bind="shared" />
       <DefensePanel v-bind="full" />
       <TableSaves v-bind="shared" />
       <MovementPanel v-bind="shared" />
@@ -37,8 +41,10 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
   </div>
   <div v-else class="table-stack">
     <TableStatus v-bind="shared" />
+    <TableCompanion v-bind="shared" />
     <AttacksPanel v-bind="full" />
     <OptionsPanel v-bind="full" />
+    <MountedPanel v-bind="shared" />
     <SpecialAttacksPanel v-bind="full" />
     <SpellsPanel v-bind="full" />
     <DefensePanel v-bind="full" />

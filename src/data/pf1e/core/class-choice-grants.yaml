@@ -167,6 +167,15 @@ entries:
     pool: { kind: options }
     required: true
     trigger: { kind: class-level, classId: rogue, levels: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20] }
+  - id: sorcerer-arcane-bond
+    name: "Arcane bond"
+    groupId: class-features
+    owner: { kind: class, id: sorcerer }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: sorcerer, levels: [1] }
+    prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-arcane }]
   - id: sorcerer-arcane-class-skill
     name: "Arcane bloodline class skill"
     groupId: class-features
@@ -192,6 +201,15 @@ entries:
     pool: { kind: options }
     required: true
     trigger: { kind: class-level, classId: sorcerer, levels: [7, 13, 19] }
+  - id: sorcerer-bonded-object
+    name: "Arcane bond object"
+    groupId: class-features
+    owner: { kind: class, id: sorcerer }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: sorcerer, levels: [1] }
+    prerequisites: [{ kind: class-feature, id: sorcerer-bond-object }]
   - id: sorcerer-dragon-ancestry
     name: "Draconic ancestry"
     groupId: class-features
@@ -210,6 +228,15 @@ entries:
     required: true
     trigger: { kind: class-level, classId: sorcerer, levels: [1] }
     prerequisites: [{ kind: class-feature, id: sorcerer-bloodline-elemental }]
+  - id: sorcerer-familiar
+    name: "Arcane bond familiar"
+    groupId: class-features
+    owner: { kind: class, id: sorcerer }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: sorcerer, levels: [1] }
+    prerequisites: [{ kind: class-feature, id: sorcerer-bond-familiar }]
   - id: sorcerer-school-power
     name: "Arcane bloodline school power"
     groupId: class-features
