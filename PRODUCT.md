@@ -16,7 +16,7 @@ Players create a character through skippable guided steps, review and edit it on
 
 ## Operating Context
 
-Cauldron is prerendered pages with a small sync API backed by S3. Each browser origin keeps its own roster in IndexedDB, and a character is stored on the server only after the player turns on sync for it. A stable URL opens each saved character and its section editors. Hosted at cauldron.sysf.app on the SyS-F K3s cluster.
+Cauldron is prerendered pages with a small sync API backed by S3. Each browser origin keeps its own roster in IndexedDB, and a character is stored on the server only after the player turns on sync for it. A stable URL opens each saved character and its section editors. Hosted at cauldron.sysf.app on the SyS-F K3s cluster. Cauldron is labelled Preview in every header, because it is still being play-tested and may have bugs.
 
 ## Capabilities and Constraints
 

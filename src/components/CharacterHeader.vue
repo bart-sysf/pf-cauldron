@@ -45,7 +45,7 @@ onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
 <template>
   <header class="app-header character-header">
     <div class="app-shell app-header-inner">
-      <span class="brand-lockup"><a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" />Cauldron</a><span class="preview-badge" title="Cauldron is in preview and may still have bugs">Preview</span></span>
+      <span class="brand-lockup"><a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" /><span class="wordmark-text">Cauldron</span></a><span class="preview-badge" title="Cauldron is in preview and may still have bugs">Preview</span></span>
       <span class="brand-divider" aria-hidden="true"></span>
       <div class="character-identity">
         <h1 v-if="heading" id="character-view-heading" tabindex="-1" class="character-name">{{ name }}</h1>

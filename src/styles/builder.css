@@ -697,6 +697,10 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
   .character-header .app-header-inner { gap: .6rem; }
   .character-header .wordmark { font-size: 1.1rem; }
 }
+.character-header .brand-lockup { flex-shrink: 0; }
+@media (max-width: 24rem) {
+  .character-header .wordmark-text { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 
 /* Dashboard */
 .stat-subhead { margin: 1rem 0 0; font: 650 .75rem/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
