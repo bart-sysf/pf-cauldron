@@ -112,8 +112,8 @@ describe('sync service', () => {
 
   async function twoDevicesDiverged() {
     const store = createMemoryStore();
-    const a = device(store, { offline: false }, 5);
-    const b = device(store, { offline: false }, 5);
+    const a = device(store, { offline: false }, 3_600_000);
+    const b = device(store, { offline: false }, 3_600_000);
     await a.storage.create(id, draft('Hero'));
     const enabled = await a.service.enable(id);
     if (!enabled.ok) throw new Error('enable');
