@@ -194,6 +194,15 @@ export type CraftProject = MagicProject | AlchemyProject;
 export interface CraftRecord { id: string; at: string; label: string; outcome: 'crafted' | 'failed' | 'cursed' | 'abandoned' }
 export interface Crafting { project?: CraftProject; history: CraftRecord[] }
 
+/** The player's picks for an animal companion or mount. Familiars have none. */
+export interface CompanionChoices {
+  name?: string;
+  increases?: AbilityId[];
+  feats?: string[];
+  tricks?: string[];
+  skillRanks?: Record<string, number>;
+}
+
 export interface CharacterChoices {
   name: string;
   gender: string;
@@ -226,6 +235,8 @@ export interface CharacterChoices {
   session?: TableSession;
   /** Crafting projects. Optional so older records load unchanged. */
   crafting?: Crafting;
+  /** Picks for the animal companion or mount. */
+  companion?: CompanionChoices;
   /** Rules this table plays differently, saved with the character. */
   house?: { freeAmmo?: boolean; fullHpRest?: boolean };
   /** What a tap on a combat option does. Absent means `cycle`. */

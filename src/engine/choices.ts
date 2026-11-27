@@ -280,10 +280,16 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
     && (!option.grantId || option.grantId === grant.id)).map((option) => ({
     id: option.id, name: option.name, source: option.source,
     effects: option.effects,
-    detail: [...option.effects.filter(({ kind }) => !quietEffects.has(kind)).map((effect) => effectDescription(effect, 'skill' in effect
-      ? catalog.skills.find(({ id }) => id === effect.skill)?.name : undefined, catalog)).filter((detail) => detail !== option.name), ...(option.note ? [option.note] : [])],
+    detail: optionDetail(catalog, option),
     blocked: firstBlocked(catalog, option.prerequisites, context),
   }));
+}
+
+/** The lines a class choice tile shows for an option: its effects, then its note. */
+export function optionDetail(catalog: Catalog, option: { name: string; effects: ChoiceEffect[]; note?: string }): string[] {
+  return [...option.effects.filter(({ kind }) => !quietEffects.has(kind)).map((effect) => effectDescription(effect, 'skill' in effect
+    ? catalog.skills.find(({ id }) => id === effect.skill)?.name : undefined, catalog)).filter((detail) => detail !== option.name),
+  ...(option.note ? [option.note] : [])];
 }
 
 function fieldId(slotId: string) {
