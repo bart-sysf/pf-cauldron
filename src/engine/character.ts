@@ -144,6 +144,10 @@ export interface TableSession {
   /** State id → rounds spent in the current activation. */
   stateRounds?: Record<string, number>;
   difficultTerrain?: boolean;
+  /** The companion's damage. Absent when it has taken none. */
+  companion?: { damage: number; nonlethal: number };
+  /** Absent when not riding. `move` is what the mount does this turn; absent means up to its speed. */
+  mounted?: { mount: 'companion' | 'other'; speed?: number; move?: 'double' | 'run' };
 }
 export function emptySession(): TableSession {
   return { damage: 0, nonlethal: 0, temp: 0, effects: [], custom: [], spentUses: {}, slotsUsed: {}, notes: '' };
