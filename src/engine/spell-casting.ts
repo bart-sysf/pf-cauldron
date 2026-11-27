@@ -72,8 +72,10 @@ const withPrepared = (choices: CharacterChoices, classId: string, change: (list:
   return { ...choices, spells: { ...spells, classes: { ...spells.classes, [classId]: { ...entry, prepared: change(entry.prepared) } } } };
 };
 
-export const castPrepared = (choices: CharacterChoices, classId: string, index: number) =>
-  withPrepared(choices, classId, (list) => list.map((spell, at) => at === index ? { ...spell, cast: true } : spell));
+/** Marks a prepared spell cast. `components` are the materials it used up, kept for Restore. */
+export const castPrepared = (choices: CharacterChoices, classId: string, index: number, components: { itemId: string; quantity: number }[] = []) =>
+  withPrepared(choices, classId, (list) => list.map((spell, at) =>
+    at === index ? { ...spell, cast: true, ...(components.length ? { components } : {}) } : spell));
 
 /** Indexes of the uncast, non-domain prepared spells of `level` or higher that a cleric can give up for a cure. */
 export function cureCandidates(choices: CharacterChoices, classId: string, level: number): number[] {

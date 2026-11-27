@@ -31,7 +31,7 @@ const {
 
 const categories = [
   { id: 'weapon', label: 'Weapons' }, { id: 'ammunition', label: 'Ammunition' }, { id: 'armor', label: 'Armor' },
-  { id: 'shield', label: 'Shields' }, { id: 'adventuring', label: 'Adventuring gear' }, { id: 'substance', label: 'Substances' },
+  { id: 'shield', label: 'Shields' }, { id: 'adventuring', label: 'Adventuring gear' }, { id: 'substance', label: 'Substances' }, { id: 'component', label: 'Spell components' },
   { id: 'tool', label: 'Tools and kits' }, { id: 'clothing', label: 'Clothing' }, { id: 'wondrous', label: 'Magic items' },
   { id: 'spell-item', label: 'Potions, scrolls and wands' },
 ] as const;

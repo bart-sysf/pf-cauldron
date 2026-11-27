@@ -7,6 +7,7 @@ import { formatCoins } from './coins';
 import { acquire, payCrafting, spellbookIds, type Ids } from './inventory';
 import { useSlot } from './session';
 import { castPrepared } from './spell-casting';
+import { consumeComponents, craftComponents } from './spell-components';
 import { isPreparedCaster } from './spell-preparation';
 import { arcaneClasses, minCasterLevel, spellItemName, spellItemPrice, type SpellKind } from './spell-items';
 
@@ -184,7 +185,12 @@ export function startMagic(catalog: Catalog, choices: CharacterChoices, result: 
     hoursNeeded: quote.hoursNeeded, hoursDone: 0, days: 0,
   };
   const label = projectLabel(catalog, project);
-  const paid = payCrafting(inventory, project.materialsCp, `Materials for ${label}`, ids);
+  // Carried component items go first; the coins the player entered cover the rest.
+  const plan = craftComponents(catalog, inventory, form, classId, option.spell.id);
+  let serial = 0;
+  const taken = consumeComponents(inventory, catalog, plan.fromInventory.map(({ itemId, quantity }) =>
+    ({ kind: 'material' as const, itemIds: [itemId], quantity })), label, () => ({ key: `${ids.key}-c${++serial}`, id: `${ids.id}-c${serial}`, at: ids.at }));
+  const paid = payCrafting(taken.inventory ?? inventory, project.materialsCp, `Materials for ${label}`, ids);
   if (!paid.ok) return paid;
   return { ok: true, message: `Started ${label}`, choices: crafted(choices, { inventory: paid.inventory, crafting: { project, history: choices.crafting?.history ?? [] } }) };
 }

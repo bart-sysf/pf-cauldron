@@ -3,15 +3,24 @@ import { computed, ref } from 'vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import type { PreparedSpell } from '../engine/character';
 import { customName } from '../engine/customization';
+import { materialList, returnComponents } from '../engine/spell-components';
+import { castPrepared, restorePrepared } from '../engine/spell-casting';
 import { isPreparedCaster } from '../engine/spell-preparation';
 import { fullRestHealing, rest, restPresets, spendUse, useSlot } from '../engine/session';
 import { icons } from '../icons';
+import RestoreSpellSheet from './RestoreSpellSheet.vue';
 import SheetDialog from './SheetDialog.vue';
+import SpellComponentSheet from './SpellComponentSheet.vue';
 import { flash } from './useFlash';
+import { ids } from './useInventory';
+import { useSpellComponents } from './useSpellComponents';
 import { useTable, type TableProps } from './useTable';
+import { useTableUndo } from './useTableUndo';
 
 const props = defineProps<TableProps>();
 const { state, commit, locked } = useTable(props);
+const { apply } = useTableUndo(props);
+const casts = useSpellComponents(props);
 
 const unit = { day: '', rounds: ' rounds', minutes: ' minutes', feet: ' ft', points: ' points' } as const;
 
@@ -53,20 +62,51 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   }];
 }));
 const spellName = (id: string) => props.catalog.spells.find((spell) => spell.id === id)?.name ?? id;
-function cast(classId: string, level: number, total: number, name: string) {
-  commit(useSlot(state.value, classId, level, 1, total), `Cast ${name}`);
+function cast(classId: string, level: number, total: number, spellId: string, name: string) {
+  casts.begin(spellId, classId, { name, anyway: true }, (result) =>
+    apply({ session: useSlot(state.value, classId, level, 1, total), ...(result.inventory ? { inventory: result.inventory } : {}) }, `Cast ${name}${result.suffix}`));
 }
 function slotPip(classId: string, level: number, total: number, index: number, left: number) {
   commit(useSlot(state.value, classId, level, index < left ? 1 : -1, total));
 }
-function setCast(classId: string, index: number, value: boolean) {
+function setCast(classId: string, index: number, value: boolean, box?: HTMLInputElement) {
   if (locked.value) return;
   const spells = props.choices.spells;
   const entry = spells?.classes[classId];
   if (!spells || !entry) return;
+  const spell = entry.prepared[index];
+  if (value && spell) {
+    const name = spellName(spell.spellId);
+    // The box stays unticked until the cast goes through.
+    if (box) box.checked = false;
+    casts.begin(spell.spellId, classId, { name, anyway: false }, (result) => {
+      const next = castPrepared(props.choices, classId, index, result.used);
+      apply({ spells: next.spells, ...(result.inventory ? { inventory: result.inventory } : {}) }, result.used.length || result.suffix ? `Cast ${name}${result.suffix}` : '', false);
+    });
+    return;
+  }
+  if (!value && spell?.components?.length) {
+    if (box) box.checked = true;
+    restoring.value = { classId, index };
+    return;
+  }
   const prepared = entry.prepared.map((spell, at): PreparedSpell => at === index ? { ...spell, cast: value } : spell);
   props.session.choices.spells = { ...spells, classes: { ...spells.classes, [classId]: { ...entry, prepared } } };
   void props.session.flush();
+}
+const restoring = ref<{ classId: string; index: number }>();
+const restoreSpell = computed(() => restoring.value && props.choices.spells?.classes[restoring.value.classId]?.prepared[restoring.value.index]);
+const restoreComponents = computed(() => restoreSpell.value?.components?.length ? materialList(props.catalog, restoreSpell.value.components) : undefined);
+function confirmRestore(choice: { returnComponents: boolean }) {
+  const target = restoring.value;
+  const spell = restoreSpell.value;
+  if (!target || !spell) return;
+  const next = restorePrepared(props.catalog, props.choices, target.classId, target.index, { endBuff: false });
+  const back = choice.returnComponents && spell.components
+    ? returnComponents(props.choices.inventory, props.catalog, spell.components, casts.fullName(spell.spellId), ids) : undefined;
+  apply({ spells: next.spells, ...(back ? { inventory: back } : {}) },
+    `Restored ${spellName(spell.spellId)}${back ? ` · returned ${restoreComponents.value}` : ''}`);
+  restoring.value = undefined;
 }
 const hasToday = computed(() => uses.value.length || casters.value.some(({ levels, prepared, orisons, cantrips }) =>
   levels.length || prepared.length || orisons.length || cantrips.length));
@@ -182,9 +222,10 @@ function applyRest() {
             </div>
             <ul class="cast-list">
               <li v-for="spell in slot.spells" :key="spell.id">
-                <span>{{ spell.name }}</span>
-                <button type="button" class="button button-secondary" :disabled="slot.left < 1" :aria-label="`Cast ${spell.name}`"
-                  @click="cast(caster.id, slot.level, slot.total, spell.name)">Cast</button>
+                <span>{{ spell.name }}<span v-if="casts.lineFor(spell.id, caster.id)" class="component-line" :class="{ error: casts.lineFor(spell.id, caster.id)!.missing }">{{ casts.lineFor(spell.id, caster.id)!.text }}</span></span>
+                <button type="button" class="button button-secondary" :disabled="slot.left < 1"
+                  :aria-label="`Cast ${spell.name}${casts.lineFor(spell.id, caster.id)?.missing ? ' anyway' : ''}`"
+                  @click="cast(caster.id, slot.level, slot.total, spell.id, spell.name)">{{ casts.lineFor(spell.id, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
               </li>
             </ul>
           </div>
@@ -195,8 +236,8 @@ function applyRest() {
             <ul class="cast-list">
               <li v-for="{ spell, index } in group.entries" :key="index">
                 <label class="check-row">
-                  <input type="checkbox" :checked="Boolean(spell.cast)" @change="setCast(caster.id, index, ($event.target as HTMLInputElement).checked)" />
-                  <span>{{ spellName(spell.spellId) }}</span>
+                  <input type="checkbox" :checked="Boolean(spell.cast)" @change="setCast(caster.id, index, ($event.target as HTMLInputElement).checked, $event.target as HTMLInputElement)" />
+                  <span>{{ spellName(spell.spellId) }}<span v-if="!spell.cast && casts.lineFor(spell.spellId, caster.id)" class="component-line" :class="{ error: casts.lineFor(spell.spellId, caster.id)!.missing }">{{ casts.lineFor(spell.spellId, caster.id)!.text }}</span></span>
                 </label>
               </li>
             </ul>
@@ -231,4 +272,10 @@ function applyRest() {
       <button type="button" class="button button-secondary" @click="open = false">Cancel</button>
     </template>
   </SheetDialog>
+
+  <RestoreSpellSheet v-if="restoring && restoreSpell" :title="`Restore ${spellName(restoreSpell.spellId)}?`" :components="restoreComponents"
+    :return-default="choices.returnComponents !== false" @close="restoring = undefined" @confirm="confirmRestore" />
+  <SpellComponentSheet v-if="casts.pending.value" :catalog="catalog" :spell-id="casts.pending.value.spellId" :class-id="casts.pending.value.classId"
+    :inventory="choices.inventory" :name="casts.pending.value.name" @close="casts.pending.value = undefined"
+    @cast="(choice) => casts.confirm(choice)" />
 </template>

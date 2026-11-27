@@ -10,6 +10,7 @@ import {
   defaultComponentCp, eligibleSpells, finishMagic, formVerbs, logMagicDay, magicQuote, noAbilityMessage, ownedForms, projectLabel,
   startAlchemy, startMagic, unparsedComponentCost, type CraftOutcome,
 } from '../engine/crafting';
+import { craftComponents, materialList } from '../engine/spell-components';
 import { minCasterLevel } from '../engine/spell-items';
 import type { DraftSession } from '../storage/draft-session';
 import SearchableSelect from './SearchableSelect.vue';
@@ -74,7 +75,14 @@ const componentsHint = computed(() => chosen.value ? texts.value?.get(chosen.val
 watch([activeForm, () => activeClass.value?.id], () => {
   if (spellId.value && !eligible.value.some(({ spell }) => spell.id === spellId.value)) spellId.value = '';
 });
+const plan = computed(() => chosen.value?.spell.components && activeForm.value && activeClass.value
+  ? craftComponents(props.catalog, inventory.value, activeForm.value, activeClass.value.id, chosen.value.spell.id) : undefined);
+const fromInventory = computed(() => plan.value?.fromInventory.length ? materialList(props.catalog, plan.value.fromInventory) : '');
 const prefill = () => {
+  if (plan.value) {
+    componentText.value = plan.value.coinCp ? formatCoins(plan.value.coinCp) : '';
+    return;
+  }
   const cost = activeForm.value ? defaultComponentCp(activeForm.value, componentsHint.value) : undefined;
   componentText.value = cost === undefined ? '' : formatCoins(cost);
 };
@@ -299,6 +307,7 @@ const when = (at: string) => new Date(at).toLocaleDateString();
         <div class="field">
           <label for="craft-components">Costly material components</label>
           <input id="craft-components" v-model="componentText" type="text" inputmode="decimal" autocomplete="off" placeholder="0 gp" />
+          <p v-if="fromInventory" class="section-note">From your inventory: {{ fromInventory }}</p>
           <p v-if="componentsHint" class="section-note">Components: {{ componentsHint }}</p>
           <p v-if="unparsedComponentCost(componentsHint)" class="section-note">Enter the component cost your GM sets.</p>
           <p v-if="!componentParsed.ok" class="error" role="alert">{{ componentParsed.message }}</p>

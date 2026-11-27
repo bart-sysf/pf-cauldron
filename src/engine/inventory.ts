@@ -30,7 +30,7 @@ export function allowedGrips(item: Weapon): Grip[] {
 }
 
 /** Mundane gear that can be worn on a body slot. */
-export const isWearable = (item: Item | undefined) => item?.type === 'gear' && item.section !== 'substance' && !isContainer(item);
+export const isWearable = (item: Item | undefined) => item?.type === 'gear' && item.section !== 'substance' && item.section !== 'component' && !isContainer(item);
 
 /** Drops what only means something while equipped. */
 const withoutUse = ({ grip: _grip, worn: _worn, ...rest }: InventoryEntry): InventoryEntry => rest;
