@@ -3739,6 +3739,50 @@ entries:
     note: "Use Knowledge (religion) as a class skill. Some humanoid undead can be affected by your mind-affecting spells."
     prerequisites: []
     effects: [{ kind: class-skill, skill: knowledge-religion }]
+  - id: sorcerer-bond-familiar
+    name: "Familiar"
+    groupId: class-features
+    grantId: sorcerer-arcane-bond
+    note: "Choose a familiar that grants the listed benefit and advances with your sorcerer level."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bond-object
+    name: "Bonded object"
+    groupId: class-features
+    grantId: sorcerer-arcane-bond
+    note: "While wielding or wearing it, cast one additional spell per day."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bonded-object-amulet
+    name: "Amulet"
+    groupId: class-features
+    grantId: sorcerer-bonded-object
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bonded-object-ring
+    name: "Ring"
+    groupId: class-features
+    grantId: sorcerer-bonded-object
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bonded-object-staff
+    name: "Staff"
+    groupId: class-features
+    grantId: sorcerer-bonded-object
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bonded-object-wand
+    name: "Wand"
+    groupId: class-features
+    grantId: sorcerer-bonded-object
+    prerequisites: []
+    effects: []
+  - id: sorcerer-bonded-object-weapon
+    name: "Weapon"
+    groupId: class-features
+    grantId: sorcerer-bonded-object
+    prerequisites: []
+    effects: []
   - id: sorcerer-dragon-ancestry-black
     name: "Black"
     groupId: class-features
@@ -3869,6 +3913,74 @@ entries:
       - { kind: defense, defense: resist, label: cold, value: { table: [[3, 10], [9, 20]] }, maxLevel: 19 }
       - { kind: defense, defense: immunity, label: cold, minLevel: 20 }
       - { kind: defense, defense: movement, label: Swim, value: 60, minLevel: 15 }
+  - id: sorcerer-familiar-bat
+    name: "Bat"
+    groupId: class-features
+    grantId: sorcerer-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: fly, value: 3 }]
+  - id: sorcerer-familiar-cat
+    name: "Cat"
+    groupId: class-features
+    grantId: sorcerer-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: stealth, value: 3 }]
+  - id: sorcerer-familiar-hawk
+    name: "Hawk"
+    groupId: class-features
+    grantId: sorcerer-familiar
+    note: "Gain +3 on sight-based and opposed Perception checks in bright light."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-familiar-lizard
+    name: "Lizard"
+    groupId: class-features
+    grantId: sorcerer-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: climb, value: 3 }]
+  - id: sorcerer-familiar-monkey
+    name: "Monkey"
+    groupId: class-features
+    grantId: sorcerer-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: acrobatics, value: 3 }]
+  - id: sorcerer-familiar-owl
+    name: "Owl"
+    groupId: class-features
+    grantId: sorcerer-familiar
+    note: "Gain +3 on sight-based and opposed Perception checks in shadows or darkness."
+    prerequisites: []
+    effects: []
+  - id: sorcerer-familiar-rat
+    name: "Rat"
+    groupId: class-features
+    grantId: sorcerer-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: fort, value: 2 }]
+  - id: sorcerer-familiar-raven
+    name: "Raven"
+    groupId: class-features
+    grantId: sorcerer-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: appraise, value: 3 }]
+  - id: sorcerer-familiar-toad
+    name: "Toad"
+    groupId: class-features
+    grantId: sorcerer-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: hp, value: 3 }]
+  - id: sorcerer-familiar-viper
+    name: "Viper"
+    groupId: class-features
+    grantId: sorcerer-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: bluff, value: 3 }]
+  - id: sorcerer-familiar-weasel
+    name: "Weasel"
+    groupId: class-features
+    grantId: sorcerer-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: ref, value: 2 }]
   - id: sorcerer-school-power-abjuration
     name: "Abjuration"
     groupId: class-features
