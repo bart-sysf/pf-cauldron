@@ -21,7 +21,10 @@ export interface Scale {
   abilityPositive?: boolean;
   min?: number;
   max?: number;
-  levelBasis?: 'owner' | 'since-pick';
+  /** `character` reads the total character level for the `level` part. */
+  levelBasis?: 'owner' | 'since-pick' | 'character';
+  /** Adds one per `divisor` levels the character has beyond the owner's level. */
+  otherLevels?: { divisor: number };
 }
 export type Amount = number | Scale;
 
@@ -104,6 +107,7 @@ export type Prerequisite =
   | { kind: 'minimum-class-level'; id: string; value: number }
   | { kind: 'skill-ranks'; id: string; value: number }
   | { kind: 'feat' | 'class-feature' | 'proficiency'; id: string }
+  | { kind: 'without-class-feature'; ids: string[] }
   | { kind: 'deity-domain'; id: string }
   | { kind: 'alignment-domain'; component: 'Lawful' | 'Chaotic' | 'Good' | 'Evil' }
   | { kind: 'special'; note: string };

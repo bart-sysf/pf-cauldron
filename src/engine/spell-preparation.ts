@@ -261,18 +261,6 @@ export function spontaneousSpell(level: number, ctx: PrepContext): Spell | undef
   return best;
 }
 
-export const canBackup = (entry: PreparedSpell, ctx: PrepContext) =>
-  (ctx.characterClass.id === 'cleric' || ctx.characterClass.id === 'druid') && entry.slot === 'regular' && entry.slotLevel >= 1;
-export function toggleBackup(prepared: PreparedSpell[], index: number, ctx?: PrepContext): PreparedSpell[] {
-  const entry = prepared[index];
-  if (!entry || (ctx && !canBackup(entry, ctx))) return prepared;
-  return prepared.map((candidate, at) => {
-    if (at !== index) return candidate;
-    const { backup: _backup, ...rest } = candidate;
-    return candidate.backup ? rest : { ...rest, backup: true };
-  });
-}
-
 export function fillEmpty(prepared: PreparedSpell[], favorites: string[], ctx: PrepContext): { prepared: PreparedSpell[]; filled: number; open: number } {
   let result = fillDomainSlots(prepared, ctx);
   let filled = result.length - prepared.length;

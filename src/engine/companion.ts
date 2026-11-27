@@ -17,8 +17,10 @@ export interface CompanionAttackView {
 export interface CompanionView {
   entryId: string; optionId: string; kind: CompanionKind; label: string; subLabel: string;
   name: string; species: string; classId: string; className: string; classLevel: number;
-  /** Effective level: the class level, or the ranger's level minus 3. */
+  /** Effective level: the class levels that grant this companion added together (a ranger counts as level minus 3). */
   level: number;
+  /** Each contributing class with its level, such as `Druid 4`, in class order. */
+  levelParts: string[];
   hd: number; bab: number; size: CompanionSize;
   speed: Companion['speed'];
   abilities: Record<AbilityId, { score: number; modifier: number }>;
@@ -59,6 +61,12 @@ const sources = [
   { grantId: 'wizard-familiar', kind: 'familiar', classId: 'wizard', offset: 0 },
   { grantId: 'sorcerer-familiar', kind: 'familiar', classId: 'sorcerer', offset: 0 },
 ] as const;
+/** Classes whose levels add up for one companion, with the option that proves the class has the bond. */
+const contributions: Record<CompanionKind, { classId: string; bondId: string; offset: number }[]> = {
+  animal: [{ classId: 'druid', bondId: 'druid-bond-companion', offset: 0 }, { classId: 'ranger', bondId: 'ranger-bond-animal', offset: -3 }],
+  familiar: [{ classId: 'wizard', bondId: 'wizard-bond-familiar', offset: 0 }, { classId: 'sorcerer', bondId: 'sorcerer-bond-familiar', offset: 0 }],
+  mount: [{ classId: 'paladin', bondId: 'paladin-bond-mount', offset: 0 }],
+};
 const kindLabels: Record<CompanionKind, { label: string; subLabel: string }> = {
   animal: { label: 'Companion', subLabel: 'Animal companion' },
   mount: { label: 'Mount', subLabel: 'Divine bond mount' },
@@ -179,9 +187,14 @@ function companionSource(catalog: Catalog, result: Result) {
     if (!option) continue;
     const entry = catalog.companions.find(({ optionIds }) => optionIds.includes(option.id));
     const classLevel = result.classBreakdown.find(({ id }) => id === source.classId)?.level ?? 0;
-    const level = Math.min(20, classLevel + source.offset);
+    const parts = result.classBreakdown.flatMap(({ id, name, level: classLevel }) => {
+      const share = contributions[source.kind].find(({ classId }) => classId === id);
+      const value = share && owned.has(share.bondId) ? Math.max(0, classLevel + share.offset) : 0;
+      return value > 0 ? [{ name, classLevel, value }] : [];
+    });
+    const level = Math.min(20, parts.reduce((sum, { value }) => sum + value, 0));
     if (!entry || level < 1) return null;
-    return { source, option, entry, classLevel, level };
+    return { source, option, entry, classLevel, level, levelParts: parts.map(({ name, classLevel }) => `${name} ${classLevel}`) };
   }
   return null;
 }
@@ -189,13 +202,13 @@ function companionSource(catalog: Catalog, result: Result) {
 export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, result: Result): CompanionView | null {
   const found = companionSource(catalog, result);
   if (!found) return null;
-  const { source, entry, option, classLevel, level } = found;
+  const { source, entry, option, classLevel, level, levelParts } = found;
   const kind: CompanionKind = source.kind;
   const className = result.classBreakdown.find(({ id }) => id === source.classId)?.name ?? source.classId;
   const picks = choices.companion ?? {};
   const base = {
     entryId: entry.id, optionId: option.id, kind, ...kindLabels[kind], name: picks.name?.trim() || entry.name, species: entry.name,
-    classId: source.classId, className, classLevel, level,
+    classId: source.classId, className, classLevel, level, levelParts,
   };
   const maneuver = entry.speed.flyManeuver ?? 'average';
   const skillName = (id: string) => catalog.skills.find((skill) => skill.id === id)?.name ?? id;

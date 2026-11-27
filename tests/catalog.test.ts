@@ -40,6 +40,11 @@ describe('catalog', () => {
   it('rejects duplicate IDs with file and field', () => {
     expect(() => loadCatalog({...files(), 'z-duplicate.yaml': 'kind: languages\nentries:\n  - id: common\n    name: Duplicate\n'})).toThrow(/z-duplicate.yaml.*entries.0.id.*duplicate.*languages.yaml/i);
   });
+  it('rejects a without-class-feature prerequisite for an unknown option', () => {
+    const input = files();
+    input['class-choice-grants.yaml'] = input['class-choice-grants.yaml']!.replace('ids: [ranger-bond-animal]', 'ids: [unknown-bond]');
+    expect(() => loadCatalog(input)).toThrow(/class-choice-grants.yaml.*prerequisites.1.ids.*unknown-bond/);
+  });
   it('rejects unknown references with file and field', () => {
     const input = files();
     input['classes.yaml'] = input['classes.yaml']!.replace('climb', 'unknown-skill');

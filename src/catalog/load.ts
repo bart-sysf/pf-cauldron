@@ -179,6 +179,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (predicate.kind === 'class' || predicate.kind === 'minimum-class-level') references(location, [predicate.id], classes);
     if (predicate.kind === 'skill-ranks') references(location, [predicate.id], skills);
     if (predicate.kind === 'feat') references(location, [predicate.id], feats);
+    if (predicate.kind === 'without-class-feature') references(`${location}.ids`, predicate.ids, optionIds);
   }
 
   const races = new Set(catalog.races.map(({ id }) => id));

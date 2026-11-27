@@ -276,8 +276,6 @@ export interface PreparedSpell {
   metamagic?: string[];
   /** Heighten Spell: the effective spell level. */
   heightenTo?: number;
-  /** Regular slots of clerics and druids only. */
-  backup?: boolean;
   /** Cast today. Cleared by a rest. */
   cast?: boolean;
   /** Materials this cast used up, for Restore. */

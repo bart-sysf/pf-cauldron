@@ -7,6 +7,7 @@ import { abilities, abilityNames, evaluateCharacter, type AdvancementEntry, type
 import { changePicks, type ChoiceCommand } from '../engine/choices';
 import { evaluateAdvancement, rollHitDie } from '../engine/progression';
 import { evaluateLevelEdit, levelRows } from '../engine/level-edit';
+import { newClassPreview } from '../engine/class-preview';
 import { flash } from './useFlash';
 import type { DraftSession } from '../storage/draft-session';
 import ChoiceEditor from './ChoiceEditor.vue';
@@ -103,6 +104,11 @@ async function focusNeeded(field: string) {
   if (await choiceEditor.value?.focusField(field)) return;
   if (['alignment', 'deity', 'divine-concept'].includes(field)) location.assign(props.editHref(field));
 }
+// A class the character does not have yet: show what its first level brings.
+const newClass = computed(() => editIndex.value === undefined && evaluation.value.entry && evaluation.value.classLevel === 1
+  ? newClassPreview(props.catalog, evaluation.value.entry, {
+    proficiencies: base.value.proficiencies, progression: base.value.progression, race: { id: props.choices.raceId },
+  }) : undefined);
 const earlier = computed(() => editIndex.value === undefined ? dashboardActions(props.result) : []);
 const earlierOpen = ref(false);
 const skillGroups = computed(() => groupSkills(visibleSkills.value));
@@ -365,6 +371,17 @@ async function apply() {
       </dl>
     </section>
     <p v-else class="context-card section-note">Choose a class to advance to see what the level adds.</p>
+    <section v-if="newClass" class="context-card" aria-labelledby="new-class-heading">
+      <h3 id="new-class-heading">New class: {{ newClass.name }}</h3>
+      <p><strong>Hit die</strong> d{{ newClass.hitDie }} · <strong>Skill ranks</strong> {{ newClass.skillRanks }} + Int per level</p>
+      <p><strong>Base attack</strong> {{ newClass.attack }} · <strong>Good saves</strong> {{ newClass.goodSaves }}</p>
+      <p><strong>Level 1 features</strong> {{ newClass.features.join(', ') }}</p>
+      <p v-if="newClass.proficiencies.length"><strong>New proficiencies</strong> {{ newClass.proficiencies.join(', ') }}</p>
+      <details v-if="newClass.classSkills.length" class="context-skills">
+        <summary><strong>New class skills</strong> ({{ newClass.classSkills.length }})</summary>
+        <p>{{ newClass.classSkills.join(', ') }}</p>
+      </details>
+    </section>
     <div ref="inspector" class="advancement-inspector"></div>
   </aside>
   </div>

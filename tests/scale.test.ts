@@ -47,3 +47,19 @@ describe('evaluateScale', () => {
     expect(evaluateScale({ level: { divisor: 4 } }, { level: 12, pickLevel: 4, modifiers })).toBe(3);
   });
 });
+
+describe('character level scaling', () => {
+  it('adds one per divisor levels beyond the owner level', () => {
+    expect(evaluateScale({ level: {}, otherLevels: { divisor: 4 } }, { level: 1, totalLevel: 5, modifiers })).toBe(2);
+  });
+
+  it('reads the total level with levelBasis character', () => {
+    const dc = { base: 10, level: { divisor: 2 }, levelBasis: 'character' as const };
+    expect(evaluateScale(dc, { level: 1, totalLevel: 5, modifiers })).toBe(12);
+  });
+
+  it('falls back to the owner level without a total level', () => {
+    expect(evaluateScale({ level: {}, otherLevels: { divisor: 4 } }, { level: 5, modifiers })).toBe(5);
+    expect(evaluateScale({ level: { divisor: 2 }, levelBasis: 'character' }, { level: 5, modifiers })).toBe(2);
+  });
+});

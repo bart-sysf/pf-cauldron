@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Inventory } from '../src/engine/character';
 import { undoLast } from '../src/engine/inventory';
 import {
-  carried, componentAsk, componentLine, componentNeeds, consumeComponents, craftComponents, divineFoci, missingList, missingNeeds,
+  carried, componentAsk, componentLine, componentNeeds, componentStatus, consumeComponents, craftComponents, divineFoci, missingList, missingNeeds,
   returnComponents,
 } from '../src/engine/spell-components';
 import { carried as carriedSpec, coreCatalog, inventory } from './seeds';
@@ -128,5 +128,42 @@ describe('crafting plan', () => {
   it('uses the first variant and ignores per', () => {
     expect(craftComponents(coreCatalog, inventory([]), 'scroll', 'cleric', 'restoration').coinCp).toBe(10000);
     expect(craftComponents(coreCatalog, inventory([]), 'scroll', 'cleric', 'animate-dead').coinCp).toBe(0);
+  });
+});
+
+describe('component status (R8)', () => {
+  const status = (spell: string, cls: string, items: ReturnType<typeof carriedSpec>[] = []) =>
+    componentStatus(coreCatalog, spell, cls, inventory(items));
+
+  it('shows a carried material for bless water', () => {
+    expect(status('bless-water', 'cleric', [carriedSpec('silver-dust-25', 2)])).toEqual([
+      { kind: 'material', label: 'Silver dust (25 gp)', detail: '2 carried', needed: 1, have: 2, ok: true },
+    ]);
+  });
+
+  it('shows a missing divine focus for consecrate, and carried once a holy symbol is in the pack', () => {
+    const items = [carriedSpec('holy-water'), carriedSpec('silver-dust-25', 2)];
+    expect(status('consecrate', 'cleric', items)).toEqual([
+      { kind: 'material', label: 'Holy water (flask)', detail: '1 carried', needed: 1, have: 1, ok: true },
+      { kind: 'material', label: 'Silver dust (25 gp)', detail: '2 carried', needed: 1, have: 2, ok: true },
+      { kind: 'divine-focus', label: 'Holy symbol', detail: 'Not carried', needed: 1, have: 0, ok: false },
+    ]);
+    expect(status('consecrate', 'cleric', [...items, carriedSpec('wooden-holy-symbol')])[2]).toMatchObject({ detail: 'Carried', ok: true });
+    expect(status('consecrate', 'druid')[2]).toMatchObject({ label: 'Holly and mistletoe', ok: false });
+  });
+
+  it('names the per Hit Die amount for animate dead', () => {
+    expect(status('animate-dead', 'wizard')).toEqual([
+      { kind: 'material', label: 'Onyx gem (25 gp)', detail: '1 per Hit Die of the undead · Not carried', needed: 1, have: 0, ok: false },
+    ]);
+  });
+
+  it('lists every variant of restoration with its label', () => {
+    const rows = status('restoration', 'wizard');
+    expect(rows.map(({ label }) => label)).toEqual(['Standard (100 gp): Diamond dust (100 gp)', 'Permanent negative level (1,000 gp): Diamond dust (1,000 gp)']);
+  });
+
+  it('is empty for a spell without components', () => {
+    expect(status('magic-missile', 'wizard')).toEqual([]);
   });
 });

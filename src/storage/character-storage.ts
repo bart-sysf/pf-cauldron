@@ -190,7 +190,7 @@ function isPreparedSpell(value: unknown): boolean {
     && (value.metamagic === undefined || stringList(value.metamagic))
     && (value.heightenTo === undefined
       || (Number.isInteger(value.heightenTo) && (value.heightenTo as number) >= 1 && (value.heightenTo as number) <= 9))
-    && (value.backup === undefined || typeof value.backup === 'boolean')
+    && (value.backup === undefined || typeof value.backup === 'boolean') // Older records: ignored.
     && (value.cast === undefined || typeof value.cast === 'boolean')
     && (value.components === undefined || (Array.isArray(value.components) && value.components.length <= 20 && value.components.every((use) =>
       object(use) && typeof use.itemId === 'string' && Number.isInteger(use.quantity) && (use.quantity as number) >= 1)))

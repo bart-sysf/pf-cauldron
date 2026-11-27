@@ -24,7 +24,8 @@ const scale = z.strictObject({
   abilityPositive: z.boolean().optional(),
   min: scaleNumber.optional(),
   max: scaleNumber.optional(),
-  levelBasis: z.enum(['owner', 'since-pick']).optional(),
+  levelBasis: z.enum(['owner', 'since-pick', 'character']).optional(),
+  otherLevels: z.strictObject({ divisor: z.number().int().min(1).max(100) }).optional(),
 });
 const amount = z.union([scaleNumber, scale]);
 const effectLevel = z.number().int().min(1).max(20);
@@ -131,6 +132,7 @@ const prerequisite = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('skill-ranks'), id, value: level }),
   ...(['feat', 'class-feature', 'proficiency'] as const)
     .map((kind) => z.strictObject({ kind: z.literal(kind), id })),
+  z.strictObject({ kind: z.literal('without-class-feature'), ids: z.array(id).min(1) }),
   z.strictObject({ kind: z.literal('deity-domain'), id }),
   z.strictObject({ kind: z.literal('alignment-domain'), component: z.enum(['Lawful', 'Chaotic', 'Good', 'Evil']) }),
   z.strictObject({ kind: z.literal('special'), note: z.string().trim().min(1) }),

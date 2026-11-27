@@ -401,8 +401,8 @@ entries:
     source: { kind: class, classId: monk, featureId: stunning-fist }
     type: Ex
     summary: "Declare a stunning attack before you roll. A hit may stun the target, with extra conditions as you level."
-    uses: { amount: { level: {} }, per: day }
-    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    uses: { amount: { level: {}, otherLevels: { divisor: 4 } }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, levelBasis: character, ability: wis }
     values:
       - label: Extra conditions
         table:

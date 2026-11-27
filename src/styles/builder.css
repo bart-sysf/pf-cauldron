@@ -253,6 +253,7 @@ input[type="checkbox"]:disabled { cursor: default; }
 .review-section + .review-section, .review-columns { border-top: 1px solid var(--line); }
 .review-section > .section-note { margin-block-start: .25rem; }
 .level-list-heading { margin: .5rem 0 0; font-size: .9375rem; }
+.class-levels-table caption { text-align: start; caption-side: top; padding-block-end: .25rem; }
 .level-list { list-style: none; margin: 0 0 .75rem; padding: 0; }
 .level-list li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; border-block-start: 1px solid var(--line); }
 .level-list li:first-child { border-block-start: 0; }
@@ -615,6 +616,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
   .character-workspace:has(> .dashboard-stats) > .character-content { grid-column: 1; grid-row: 1 / span 2; }
   .character-workspace > .character-actions { grid-column: 2; grid-row: 1; }
   .return-to-content { display: none; }
+  .dashboard-stats .review-section .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 61rem) {
@@ -860,8 +862,6 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .slot-row:not(:hover):not(:focus-within) .row-tools button:not([aria-pressed="true"]) { opacity: 0; }
 @media (hover: none) { .slot-row .row-tools button { opacity: 1 !important; } }
 .row-tools .button-icon-only { margin-inline-start: 0; }
-.backup-toggle { min-height: 2.75rem; padding: .25rem .7rem; font: 600 .8125rem/1 var(--sans); color: var(--spruce); background: var(--paper); border: 1px solid var(--field-line); border-radius: .375rem; cursor: pointer; }
-.backup-toggle[aria-pressed="true"] { background: var(--selection); border-color: var(--green); }
 .domain-toggle button { min-height: 2.25rem; padding-inline: .6rem; font-size: .8125rem; }
 .board-note { margin: .1rem 0 0; font-size: .8125rem; color: var(--muted); }
 .board-note b { color: var(--ink); }
@@ -1282,3 +1282,8 @@ summary.sync-link-heading { cursor: pointer; }
 .mount-move-label { font-weight: 650; font-size: .875rem; }
 .mounted-panel .companion-list { gap: .5rem; }
 .weapon-multiplier { font-weight: 700; }
+
+.component-status { list-style: none; margin: .25rem 0 .5rem; padding: 0; font-size: .875rem; display: grid; gap: .125rem; }
+.component-status li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .375rem; }
+.component-status .is-ok svg { color: var(--green); }
+.component-status .is-missing, .component-status .is-missing svg { color: var(--error); }
