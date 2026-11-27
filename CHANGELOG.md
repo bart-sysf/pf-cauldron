@@ -1,3 +1,24 @@
+# [1.18.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.17.0...v1.18.0) (2026-11-27)
+
+
+### Bug Fixes
+
+* clear the last companion pick, hide Fly without a fly speed and count only allowed ranks ([e56f756](https://github.com/bart-sysf/pf-cauldron/commit/e56f756d411f8d736fe1be922a0d6ff55fabfa10))
+* place the Mounted panel once per layout and style the companion amount field ([13b2164](https://github.com/bart-sysf/pf-cauldron/commit/13b216433962789221e137a6effb3c2a443e3559))
+* read the companion label from the computed value for the document title ([249be34](https://github.com/bart-sysf/pf-cauldron/commit/249be3474cf29f5cf107ef754504d08721d24155))
+* use the keyboard minus in every number ([ec4c6d2](https://github.com/bart-sysf/pf-cauldron/commit/ec4c6d264bd310f490719d63af45b7bc9682eff0))
+
+
+### Features
+
+* add arcane bond choices for arcane bloodline sorcerers ([f9ab3e3](https://github.com/bart-sysf/pf-cauldron/commit/f9ab3e3703b62e85aba5339de4219c9f297b4255))
+* add the companion card on At the table and companion rest healing ([09d9fdf](https://github.com/bart-sysf/pf-cauldron/commit/09d9fdf40b463f54f1a1663b6250bcc083b7c053))
+* add the Companion page, route and nav tab ([92e23f5](https://github.com/bart-sysf/pf-cauldron/commit/92e23f5e55f691329d063492e9b21824d870421b))
+* add the companions catalog kind with Core animal companions and familiars ([b08f8f1](https://github.com/bart-sysf/pf-cauldron/commit/b08f8f1bc6b7a4f55345dfe1228e8a79f0661bea))
+* add the Mounted switch, mounted charge multipliers and Higher ground ([e5df80d](https://github.com/bart-sysf/pf-cauldron/commit/e5df80d9b6fd91d766c05c20d2c2ea2e50456964))
+* compute animal companion, mount and familiar stat blocks ([0be5add](https://github.com/bart-sysf/pf-cauldron/commit/0be5add86bb2afadefd329ec722cb62549863a56))
+* persist companion picks, companion damage and the mount ([0c8394a](https://github.com/bart-sysf/pf-cauldron/commit/0c8394a964a539db660c650447f29f6d13d0035a))
+
 # [1.17.0](https://github.com/bart-sysf/pf-featforge/compare/v1.16.0...v1.17.0) (2026-11-27)
 
 
