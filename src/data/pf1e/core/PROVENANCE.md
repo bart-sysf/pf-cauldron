@@ -41,7 +41,7 @@ a GM-approved divine concept with compatible domains.
   Low, Standard, High and Epic budgets are 10, 15, 20 and 25. The rolled method
   uses six independent sets of four six-sided dice and drops each set’s lowest
   die. Manual entry accepts whole base scores 3–18. Racial adjustments apply
-  after generation. Modifiers use the rounded-down value of (score − 10) ÷ 2.
+  after generation. Modifiers use the rounded-down value of (score - 10) ÷ 2.
   Exact-budget completion, saved assignments and cancellation are application
   behavior. [Ability generation](https://legacy.aonprd.com/coreRulebook/gettingStarted.html#generating-ability-scores)
 - Alignment uses the lawful, neutral and chaotic axis and the good, neutral and

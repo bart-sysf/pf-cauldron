@@ -95,7 +95,7 @@ function submit(loot = false) {
         <div class="field">
           <label for="spell-item-cl">Caster level</label>
           <div class="step-field">
-            <button type="button" class="button button-secondary stepper-button" aria-label="Lower caster level" :disabled="level <= minCl" @click="level = level - 1">−</button>
+            <button type="button" class="button button-secondary stepper-button" aria-label="Lower caster level" :disabled="level <= minCl" @click="level = level - 1">-</button>
             <input id="spell-item-cl" v-model.number="level" type="number" :min="minCl" max="20" step="1" inputmode="numeric" />
             <button type="button" class="button button-secondary stepper-button" aria-label="Raise caster level" :disabled="level >= 20" @click="level = level + 1">+</button>
           </div>

@@ -32,15 +32,15 @@ const effectText = computed<Record<CombatOptionId, string>>(() => {
   const light = mainWeapon.value ? mainWeapon.value.category === 'light' || mainWeapon.value.category === 'unarmed' : false;
   const dmg = optionDamage({ ...state.value, options: { 'power-attack': 'kept' } }, bab.value, 'melee', grip, light);
   return {
-    'power-attack': `−${p} melee, +${dmg} damage${grip === 'two-handed' && !light ? ' two-handed' : ''}`,
-    'combat-expertise': `−${p} melee, +${p} dodge AC`,
-    'deadly-aim': `−${p} ranged, +${2 * p} ranged damage`,
-    'rapid-shot': '−2 ranged, one extra shot',
+    'power-attack': `-${p} melee, +${dmg} damage${grip === 'two-handed' && !light ? ' two-handed' : ''}`,
+    'combat-expertise': `-${p} melee, +${p} dodge AC`,
+    'deadly-aim': `-${p} ranged, +${2 * p} ranged damage`,
+    'rapid-shot': '-2 ranged, one extra shot',
     'point-blank-shot': '+1 ranged attack and damage within 30 ft',
     flanking: '+2 melee attack',
-    'fighting-defensively': `−4 attacks, ${dodge(2)}`,
+    'fighting-defensively': `-4 attacks, ${dodge(2)}`,
     'total-defense': `${dodge(4)}, no attacks`,
-    charge: '+2 melee, −2 AC',
+    charge: '+2 melee, -2 AC',
     'higher-ground': '+1 melee',
   };
 });

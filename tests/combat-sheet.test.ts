@@ -69,7 +69,7 @@ describe('rogue', () => {
     expect(result.equipment.weapons.find(({ key }) => key === 'e2')).toMatchObject({ name: 'Dagger', hit: 5, damage: '1d4+1' });
     expect(result.stats).toMatchObject({ ac: 16, touchAc: 14, cmd: 17, flatFootedAc: 12 });
   });
-  it('Both weapons: +3/+3 with main 1d6+1 and off 1d4, penalties −2 / −2', () => {
+  it('Both weapons: +3/+3 with main 1d6+1 and off 1d4, penalties -2 / -2', () => {
     const { twoWeapon } = view(rogue()).equipment;
     expect(twoWeapon).toMatchObject({ penalties: [-2, -2], feat: true, light: true, attacks: [3, 3] });
     expect(twoWeapon!.main.damage).toBe('1d6+1');
@@ -79,7 +79,7 @@ describe('rogue', () => {
       { label: 'Two-Weapon Fighting', main: 2, off: 6 }, { label: 'Result', main: -2, off: -2 },
     ]);
   });
-  it('without Two-Weapon Fighting: +1/−3', () => {
+  it('without Two-Weapon Fighting: +1/-3', () => {
     const choices = rogue({ picks: { ...rogue().picks, 'human-bonus': ['iron-will'] } });
     expect(view(choices).equipment.twoWeapon).toMatchObject({ penalties: [-4, -8], feat: false, attacks: [1, -3] });
   });

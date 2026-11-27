@@ -244,7 +244,7 @@ describe('sell rate and debt', () => {
     const bought = buy(start(10000), 'longsword');
     const sold = ok(sell(bought, coreCatalog, bought.entries[0].key, 1, ids())).inventory;
     const poorer = { ...sold, coins: 100 };
-    expect(undoLast(poorer, coreCatalog)).toMatchObject({ ok: false, message: 'Undoing this would leave you with −6 gp 5 sp.' });
+    expect(undoLast(poorer, coreCatalog)).toMatchObject({ ok: false, message: 'Undoing this would leave you with -6 gp 5 sp.' });
     expect(undoLast({ ...poorer, allowDebt: true }, coreCatalog).ok).toBe(true);
   });
 });

@@ -192,7 +192,7 @@ export interface WeaponLineInput {
   };
 }
 
-const signed = (value: number) => value < 0 ? `−${-value}` : `+${value}`;
+const signed = (value: number) => value < 0 ? `-${-value}` : `+${value}`;
 
 function criticalText(weapon: Weapon, doubled: boolean) {
   if (!weapon.critical) return '—';
@@ -296,12 +296,12 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     }
     if (entry.size !== size) {
       total -= 2;
-      notes.push('Wrong size (−2)');
+      notes.push('Wrong size (-2)');
       attackParts.push({ label: 'Wrong size', value: -2 });
     }
     if (weapon.strength === 'composite' && (entry.strengthRating ?? 0) > strength) {
       total -= 2;
-      notes.push('Strength below bow rating (−2)');
+      notes.push('Strength below bow rating (-2)');
       attackParts.push({ label: 'Strength below bow rating', value: -2 });
     }
     if (weapon.special.includes('nonlethal') && !unarmed) notes.push('Nonlethal');
@@ -310,7 +310,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       notes.push(`Other end: ${signed(total + endBonus(second) - endBonus(custom!.enhancement[0]))}`);
     }
     for (const tag of custom?.tags ?? []) notes.push(tag);
-    if (custom?.silver) notes.push('silver: −1 damage, minimum 1');
+    if (custom?.silver) notes.push('silver: -1 damage, minimum 1');
     for (const text of custom?.critical ?? []) notes.push(text);
     // A mounted charge multiplies damage: a lance doubles it, or triples it with Spirited Charge; other melee weapons need Spirited Charge.
     const spirited = combat?.feats.has('spirited-charge') ?? false;

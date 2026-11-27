@@ -398,7 +398,7 @@ describe('Track turns and rounds', () => {
     const off = setTrackTurns(barbarianSeed(), false);
     const started = startState(coreCatalog, off, 'barbarian-rage', { features: evaluateSeed(off).features });
     expect(sessionOf(started.choices).spentUses).toEqual({});
-    expect(started.note).toBe('Raging · spend rounds with − as you go');
+    expect(started.note).toBe('Raging · spend rounds with - as you go');
   });
   it('turning it back on starts clean', () => {
     const next = setTrackTurns(setTrackTurns(busy(), false), true);

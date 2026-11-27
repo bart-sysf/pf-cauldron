@@ -281,7 +281,7 @@ entries:
     name: Wild empathy
     source: { kind: class, classId: druid, featureId: wild-empathy-druid }
     type: Ex
-    summary: "Improve the attitude of an animal. Magical beasts with Intelligence 1 or 2 are harder to sway (−4)."
+    summary: "Improve the attitude of an animal. Magical beasts with Intelligence 1 or 2 are harder to sway (-4)."
     values:
       - { label: Check, amount: { level: {}, ability: cha }, format: bonus }
     effects: []
@@ -688,7 +688,7 @@ entries:
     name: Wild empathy
     source: { kind: class, classId: ranger, featureId: wild-empathy-ranger }
     type: Ex
-    summary: "Improve the attitude of an animal. Magical beasts with Intelligence 1 or 2 are harder to sway (−4)."
+    summary: "Improve the attitude of an animal. Magical beasts with Intelligence 1 or 2 are harder to sway (-4)."
     values:
       - { label: Check, amount: { level: {}, ability: cha }, format: bonus }
     effects: []

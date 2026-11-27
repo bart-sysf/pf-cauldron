@@ -105,7 +105,7 @@ export interface CustomModifier {
     | { kind: 'save'; save: 'fort' | 'ref' | 'will' | 'saves' }
     | { kind: 'ability'; ability: AbilityId }
     | { kind: 'stat'; stat: CustomStat };
-  /** −20 to 20, never 0. */
+  /** -20 to 20, never 0. */
   value: number;
   bonusType: BonusType;
 }

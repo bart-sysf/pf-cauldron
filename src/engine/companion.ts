@@ -41,7 +41,7 @@ export { companionTricks };
 
 const row = (hd: number, bab: number, fort: number, ref: number, will: number, skills: number, feats: number, natural: number,
   strDex: number, tricks: number) => ({ hd, bab, fort, ref, will, skills, feats, natural, strDex, tricks });
-/** Animal companion progression by effective level (index = level − 1). */
+/** Animal companion progression by effective level (index = level - 1). */
 export const companionProgression: readonly ReturnType<typeof row>[] = [
   row(2, 1, 3, 3, 0, 2, 1, 0, 0, 1), row(3, 2, 3, 3, 1, 3, 2, 0, 0, 1), row(3, 2, 3, 3, 1, 3, 2, 2, 1, 2),
   row(4, 3, 4, 4, 1, 4, 2, 2, 1, 2), row(5, 3, 4, 4, 1, 5, 3, 2, 1, 2), row(6, 4, 5, 5, 2, 6, 3, 4, 2, 3),

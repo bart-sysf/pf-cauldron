@@ -106,7 +106,7 @@ describe('halfling rogue (worked example 6)', () => {
     expect(result.equipment.load).toMatchObject({ weight: 9, category: 'light', limit: 19 });
   });
   it('rolls Small damage dice', () => {
-    expect(result.equipment.weapons[0]).toMatchObject({ name: 'Short sword', attacks: [0], damage: '1d4−1', critical: '19–20/×2' });
+    expect(result.equipment.weapons[0]).toMatchObject({ name: 'Short sword', attacks: [0], damage: '1d4-1', critical: '19–20/×2' });
     expect(result.stats.ac).toBe(16);
   });
 });
@@ -117,7 +117,7 @@ describe('composite bow strength rating (worked example 7)', () => {
     inventory: inventory([{ ...worn('composite-longbow', 'medium', 'two-handed'), strengthRating }]),
   })).equipment.weapons[0];
   it('penalizes a rating above the Strength modifier', () => {
-    expect(bow(2)).toMatchObject({ attacks: [1], damage: '1d8+1', notes: ['Strength below bow rating (−2)'] });
+    expect(bow(2)).toMatchObject({ attacks: [1], damage: '1d8+1', notes: ['Strength below bow rating (-2)'] });
   });
   it('does not penalize a matching rating', () => {
     expect(bow(1)).toMatchObject({ attacks: [3], damage: '1d8+1', notes: [] });
@@ -175,7 +175,7 @@ describe('item effects and unarmed strikes', () => {
       entry({ 'fighter-bonus:fighter:8': ['improved-critical-longsword'] })] }).equipment.weapons[0];
     expect(line.critical).toBe('17–20/×2');
   });
-  it('takes −4 with a nonproficient weapon', () => {
+  it('takes -4 with a nonproficient weapon', () => {
     const wizard = evaluate(character('human', 'wizard', { str: 14 }, { inventory: inventory([worn('longsword', 'medium', 'main')]) }));
     expect(wizard.equipment.weapons[0].attacks).toEqual([0 + 2 - 4]);
     expect(wizard.equipment.weapons[0].notes).toContain('Not proficient');

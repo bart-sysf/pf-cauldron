@@ -520,7 +520,7 @@ entries:
     craft: { skill: craft-alchemy, dc: 25 }
     price: 5000
     weight: 4
-    note: "Ranged touch, 10 ft. increment: entangles (−2 attack, −4 Dex); DC 15 Reflex or stuck to the floor."
+    note: "Ranged touch, 10 ft. increment: entangles (-2 attack, -4 Dex); DC 15 Reflex or stuck to the floor."
   - id: thunderstone
     consumable: true
     name: "Thunderstone"
@@ -554,7 +554,7 @@ entries:
     section: tool
     price: 500
     weight: 5
-    note: "Needed for Craft; improvised tools give a −2 penalty."
+    note: "Needed for Craft; improvised tools give a -2 penalty."
   - id: masterwork-artisans-tools
     name: "Artisan's tools, masterwork"
     type: gear
@@ -674,7 +674,7 @@ entries:
     section: tool
     price: 3000
     weight: 1
-    note: "Without them, −2 on Disable Device."
+    note: "Without them, -2 on Disable Device."
   - id: masterwork-thieves-tools
     name: "Thieves' tools, masterwork"
     type: gear

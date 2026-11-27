@@ -205,7 +205,7 @@ export function activeEffectNames(catalog: Catalog, session: TableSession): stri
 }
 
 export function modifierLabel(modifier: CustomModifier, skillName?: string): string {
-  const sign = modifier.value > 0 ? `+${modifier.value}` : `−${-modifier.value}`;
+  const sign = modifier.value > 0 ? `+${modifier.value}` : `-${-modifier.value}`;
   const target = modifier.target.kind === 'skill' ? (modifier.target.skill === 'all' ? 'All skills' : skillName ?? modifier.target.skill)
     : modifier.target.kind === 'save' ? ({ fort: 'Fortitude', ref: 'Reflex', will: 'Will', saves: 'All saves' })[modifier.target.save]
       : modifier.target.kind === 'stat' ? customStatNames[modifier.target.stat]
@@ -262,7 +262,7 @@ export function startState(catalog: Catalog, choices: CharacterChoices, featureI
   if (!feature || !state || stateBlocked(catalog, choices, featureId, ctx)) return { choices, note: '' };
   const session = choices.session ?? emptySession();
   const active = [...(choices.activeStates ?? []).filter((id) => id !== state.id), state.id];
-  if (!tracked(choices)) return { choices: { ...choices, activeStates: active }, note: `${state.name} · spend rounds with − as you go` };
+  if (!tracked(choices)) return { choices: { ...choices, activeStates: active }, note: `${state.name} · spend rounds with - as you go` };
   const spent = (session.spentUses[featureId] ?? 0) + 1;
   const max = maxRounds(ctx, featureId);
   return {
