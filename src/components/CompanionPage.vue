@@ -88,7 +88,8 @@ function toggleTrick(id: string, name: string, on: boolean) {
   change({ tricks: on ? [...list, id] : list.filter((entry) => entry !== id) }, on ? `${view.value?.name} learns ${name}` : `${view.value?.name} forgets ${name}`);
 }
 
-const spent = computed(() => Object.values(picks.value.skillRanks ?? {}).reduce((sum, value) => sum + value, 0));
+const skillRows = computed(() => view.value?.skills ?? []);
+const spent = computed(() => skillRows.value.reduce((sum, skill) => sum + skill.ranks, 0));
 function stepRank(id: string, name: string, delta: number) {
   const ranks = { ...(picks.value.skillRanks ?? {}) };
   const next = (ranks[id] ?? 0) + delta;
@@ -96,7 +97,6 @@ function stepRank(id: string, name: string, delta: number) {
   else delete ranks[id];
   change({ skillRanks: ranks }, `${view.value?.name} ${delta > 0 ? 'gains' : 'loses'} a rank in ${name}`);
 }
-const skillRows = computed(() => view.value?.skills ?? []);
 </script>
 
 <template>

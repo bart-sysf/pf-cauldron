@@ -147,6 +147,14 @@ describe('companion engine (R1–R4)', () => {
     expect(cat.allowance).toBeUndefined();
   });
 
+  it('shows Fly for a familiar only with a fly speed', () => {
+    const picks = { 1: { 'wizard-bond:wizard:1': ['wizard-bond-familiar'], 'wizard-familiar:wizard:1': ['wizard-familiar-cat'] } };
+    const base = build('wizard', 3, picks);
+    const choices = { ...base, skillRanks: { fly: 1 } };
+    const cat = evaluateCompanion(coreCatalog, choices, evaluateCharacter(coreCatalog, choices))!;
+    expect(cat.skills.some(({ id }) => id === 'fly')).toBe(false);
+  });
+
   it('I: arcane sorcerer toad familiar', () => {
     const toad = view('sorcerer', 1, { 1: {
       'sorcerer-bloodline:sorcerer:1': ['sorcerer-bloodline-arcane'], 'sorcerer-arcane-class-skill:sorcerer:1': ['sorcerer-arcane-class-skill-arcana'],

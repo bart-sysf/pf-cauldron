@@ -31,6 +31,8 @@ export function useTableUndo(props: TableProps) {
     if (locked.value) return;
     const before = snapshot();
     const after = { ...before, ...JSON.parse(JSON.stringify(next)) } as Partial<Undoable>;
+    // JSON drops undefined values, so a key set to undefined is removed explicitly.
+    for (const key of keys) if (key in next && next[key] === undefined) delete after[key];
     put(after);
     forgetUndo();
     lastFlash = message ? flash(message, undoable ? { label: 'Undo', run: () => put(before) } : undefined) : undefined;

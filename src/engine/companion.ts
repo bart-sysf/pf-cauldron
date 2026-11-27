@@ -226,7 +226,7 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
     const masterRanks = new Map(result.skills.filter(({ rank }) => rank > 0).map(({ id, rank }) => [id, rank]));
     const familiarClass = [...classSkills.filter((id) => id !== 'fly' || entry.speed.fly), ...Object.keys(entry.skills ?? {})];
     const ids = [...new Set([...Object.keys(entry.skills ?? {}), ...familiarClass, ...masterRanks.keys()])]
-      .filter((id) => catalog.skills.some((skill) => skill.id === id));
+      .filter((id) => catalog.skills.some((skill) => skill.id === id) && (id !== 'fly' || entry.speed.fly));
     const skills = ids.map((id) => {
       const abilityMod = abilities[skillAbility(id) as AbilityId].modifier;
       const racial = entry.racial?.[id] ?? 0;
