@@ -51,17 +51,15 @@ const groups = computed(() => [
 ] as { name: string; cells: [string, string | number][] }[]);
 
 const attackText = (attacks: number[]) => attacks.map(signed).join('/');
-const armorLine = computed(() => {
+const gearCells = computed<[string, string | number][]>(() => {
   const worn = props.equipment?.worn;
-  if (!worn) return '';
-  const names = [props.equipment?.armor?.name, props.equipment?.shield?.name].filter(Boolean).join(', ');
-  return `${names} · check penalty ${worn.checkPenalty < 0 ? `-${-worn.checkPenalty}` : 0}${worn.maxDex === undefined ? '' : ` · max Dex +${worn.maxDex}`}`;
-});
-const loadLine = computed(() => {
   const load = props.equipment?.load;
-  if (!load || !(load.weight || load.limits.light)) return '';
-  if (load.category === 'over') return `Load: Over the heavy load limit (${load.limit} lb)`;
-  return `Load: ${load.category[0].toUpperCase()}${load.category.slice(1)} · ${load.weight} of ${load.limit} lb`;
+  return [
+    ...(load && (load.weight || load.limits.light) ? [['Load', load.category === 'over' ? `Over the heavy load limit (${load.limit} lb)`
+      : `${load.category[0].toUpperCase()}${load.category.slice(1)} · ${load.weight} of ${load.limit} lb`] as [string, string]] : []),
+    ...(worn ? [['Armor check penalty', worn.checkPenalty < 0 ? `-${-worn.checkPenalty}` : 0] as [string, number]] : []),
+    ...(worn?.maxDex === undefined ? [] : [['Max Dex bonus', `+${worn.maxDex}`] as [string, string]]),
+  ];
 });
 </script>
 
@@ -79,9 +77,13 @@ const loadLine = computed(() => {
         <div v-for="[label, value] in group.cells" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
       </dl>
     </section>
+    <section v-if="gearCells.length" class="stat-group" aria-label="Gear">
+      <h3 class="stat-subhead">Gear</h3>
+      <dl class="stat-grid">
+        <div v-for="[label, value] in gearCells" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+      </dl>
+    </section>
     <p v-if="equipment?.bardSpellFailure !== undefined" class="defense-line">Bard spells: {{ equipment.bardSpellFailure }}% (light armor ignored)</p>
-    <p v-if="armorLine" class="defense-line"><strong>Armor:</strong> {{ armorLine }}</p>
-    <p v-if="loadLine" class="defense-line">{{ loadLine }}</p>
     <div v-if="equipment?.weapons.length" class="weapon-lines">
       <h3>Weapons</h3>
       <ul class="conditional-list weapon-list">
