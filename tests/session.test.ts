@@ -143,6 +143,10 @@ describe('rest', () => {
     });
     expect(next.spells!.classes.wizard!.prepared[0]).not.toHaveProperty('cast');
   });
+  it('drops the components a cast used', () => {
+    const choices = bard(undefined, { spells: { favorites: [], classes: { wizard: { prepared: [{ slotLevel: 2, spellId: 'arcane-lock', slot: 'regular', cast: true, components: [{ itemId: 'gold-dust-25', quantity: 1 }] }], saved: [] } } } });
+    expect(rest(coreCatalog, choices, 0).spells!.classes.wizard!.prepared[0]).toEqual({ slotLevel: 2, spellId: 'arcane-lock', slot: 'regular' });
+  });
   it('turns Exhausted into Fatigued', () => {
     expect(rest(coreCatalog, bard({ effects: ['exhausted', 'shaken'] }), 0).session!.effects).toEqual(['shaken', 'fatigued']);
   });

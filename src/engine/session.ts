@@ -158,7 +158,7 @@ export function rest(catalog: Catalog, choices: CharacterChoices, healed: number
     next.spells = {
       ...choices.spells,
       classes: Object.fromEntries(Object.entries(choices.spells.classes).map(([id, entry]) => [id, {
-        ...entry, prepared: entry.prepared.map(({ cast: _cast, ...spell }) => spell),
+        ...entry, prepared: entry.prepared.map(({ cast: _cast, components: _components, ...spell }) => spell),
       }])),
     };
   }

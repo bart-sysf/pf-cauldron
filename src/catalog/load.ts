@@ -270,7 +270,20 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   for (const condition of catalog.conditions) {
     if (condition.spell) references(`${entryLocation('conditions', condition.id)}.spell`, [condition.spell], spellIds);
   }
-  for (const spell of catalog.spells) references(`${entryLocation('spells', spell.id)}.levels`, Object.keys(spell.levels), classes);
+  for (const spell of catalog.spells) {
+    const location = entryLocation('spells', spell.id);
+    references(`${location}.levels`, Object.keys(spell.levels), classes);
+    const { components } = spell;
+    if (!components) continue;
+    const checkUses = (at: string, uses: { item: string }[] | undefined) => {
+      for (const [index, use] of (uses ?? []).entries()) {
+        if (!itemIds.has(use.item)) fail(`${at}.${index}.item`, `unknown reference ${use.item}`);
+      }
+    };
+    checkUses(`${location}.components.materials`, components.materials);
+    checkUses(`${location}.components.foci`, components.foci);
+    components.variants?.forEach((variant, index) => checkUses(`${location}.components.variants.${index}.materials`, variant.materials));
+  }
   for (const key of ['domains', 'bloodlines'] as const) {
     for (const [id, rows] of Object.entries(catalog.spellGrants[key])) {
       const location = spellGrantLocations[key].get(id)!;

@@ -64,7 +64,7 @@ export interface InventoryTransaction {
   id: string;
   /** ISO timestamp. */
   at: string;
-  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade' | 'scribe' | 'use' | 'craft' | 'crafted';
+  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade' | 'scribe' | 'use' | 'craft' | 'crafted' | 'component';
   label: string;
   /** Signed change to the balance in copper pieces. */
   cp: number;
@@ -232,6 +232,8 @@ export interface CharacterChoices {
   optionTaps?: 'cycle' | 'turn' | 'kept';
   /** Absent means on. */
   trackTurns?: boolean;
+  /** Restore gives used components back by default. Absent means on. */
+  returnComponents?: boolean;
   /** Skill ids, in the order they were favorited. */
   favoriteSkills?: string[];
   spells?: {
@@ -263,6 +265,8 @@ export interface PreparedSpell {
   backup?: boolean;
   /** Cast today. Cleared by a rest. */
   cast?: boolean;
+  /** Materials this cast used up, for Restore. */
+  components?: { itemId: string; quantity: number }[];
 }
 export interface SavedPreparation { id: string; name: string; prepared: PreparedSpell[] }
 

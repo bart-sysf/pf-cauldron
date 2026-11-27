@@ -1195,3 +1195,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .spell-row.cast .spell-text .section-note:last-child { text-decoration: none; }
 .spell-pips { display: block; }
 .table-stack { display: grid; gap: 1rem; margin-block-end: 2rem; }
+
+/* Spell components: the line under a spell that names what a cast uses or lacks. */
+.component-line { display: block; color: var(--muted); font-size: .875rem; }
+.component-line.error, .change-list li.error { color: var(--error); }

@@ -106,7 +106,7 @@ function isAdvancement(value: unknown): boolean {
     ),
   );
 }
-const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe', 'use', 'craft', 'crafted'];
+const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe', 'use', 'craft', 'crafted', 'component'];
 const scribeSources = ['scroll', 'spellbook', 'other'];
 const materialIds = ['adamantine', 'darkwood', 'dragonhide', 'cold-iron', 'mithral', 'alchemical-silver'];
 const enhancementValue = (value: unknown) => Number.isInteger(value) && (value as number) >= 1 && (value as number) <= 5;
@@ -178,6 +178,8 @@ function isPreparedSpell(value: unknown): boolean {
       || (Number.isInteger(value.heightenTo) && (value.heightenTo as number) >= 1 && (value.heightenTo as number) <= 9))
     && (value.backup === undefined || typeof value.backup === 'boolean')
     && (value.cast === undefined || typeof value.cast === 'boolean')
+    && (value.components === undefined || (Array.isArray(value.components) && value.components.length <= 20 && value.components.every((use) =>
+      object(use) && typeof use.itemId === 'string' && Number.isInteger(use.quantity) && (use.quantity as number) >= 1)))
     && (value.castAs === undefined || typeof value.castAs === 'string');
 }
 const count = (value: unknown) => Number.isSafeInteger(value) && (value as number) >= 0;
@@ -262,6 +264,7 @@ function isChoices(value: unknown): value is CharacterChoices {
     && (value.house === undefined || isHouse(value.house))
     && (value.optionTaps === undefined || ['cycle', 'turn', 'kept'].includes(value.optionTaps as string))
     && (value.trackTurns === undefined || typeof value.trackTurns === 'boolean')
+    && (value.returnComponents === undefined || typeof value.returnComponents === 'boolean')
     && (value.favoriteSkills === undefined || stringList(value.favoriteSkills))
     && (value.spells === undefined || isSpells(value.spells));
 }

@@ -55,6 +55,16 @@ The **Craft** tab at `/craft/?character=<id>` follows the Core Rulebook. It trac
 - **Alchemy** makes the Core Craft (alchemy) items (acid, alchemist's fire, smokestick, tindertwig, antitoxin, sunrod, tanglefoot bag, thunderstone) in quantities up to 99. Record a weekly or daily check, optionally at +10 DC. Progress is the total times the DC, and a check that misses by 5 or more ruins half the materials, which you pay for again.
 - Every Craft action has one step of **Undo**, and a finished project goes in a short history. Abandoning a project loses its materials.
 
+### Spell components
+
+Spells with a costly material component, a costly focus or a divine focus (DF) check the Inventory before they are cast. Components are catalog items in the **Spell components** Shop category, one item per distinct material and value (for example Gold dust (25 gp)). Cheap components stay covered by the spell component pouch.
+
+- **What counts.** Only equipped and carried entries count, including entries in a container. Stored entries never do. Materials are used up by the cast. A focus and a divine focus (a holy symbol for clerics and paladins, holly and mistletoe for druids and rangers) only have to be carried.
+- **Casting.** The Combat and At the table screens show a line under each spell: `Uses Gold dust (25 gp)` or `Missing Gold dust (25 gp)`. Combat and spontaneous casters get a **Cast anyway** button when something is missing. Ticking a prepared spell on At the table opens a sheet instead. A spell that scales with a count, such as Animate dead, or has two costs, such as Restoration, opens the same sheet to ask for the count or the cost. Casting anyway still uses up the materials you carry.
+- **Restoring.** Restoring a cast spell offers **Return components**, checked by default. The **Return components when you restore a spell** setting on the Settings page changes that default per character. At the table, **Undo** puts everything back, including the materials. Resting forgets what a cast used.
+- **Crafting.** A potion, scroll or wand uses carried component items first and prefills the **Costly material components** coins only for the rest. For a spell with a count or two costs, crafting uses the base quantity and the first cost, and the extra goes in the coin field.
+- **Catalog.** A spell's optional `components` holds `df`, `materials`, `foci`, `variants` and a `note`. Item ids are checked when the catalog loads. `df` follows the spell's Components line.
+
 ## Rules sources
 
 Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.

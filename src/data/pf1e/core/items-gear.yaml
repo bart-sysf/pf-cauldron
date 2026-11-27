@@ -486,6 +486,14 @@ entries:
     price: 2500
     weight: 1
     note: "Splash weapon against undead and evil outsiders: 2d4 on a direct hit, 1 splash within 5 ft."
+  - id: unholy-water
+    consumable: true
+    name: "Unholy water (flask)"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 1
+    note: "Splash weapon against good outsiders: 2d4 on a direct hit, 1 splash within 5 ft."
   - id: smokestick
     consumable: true
     name: "Smokestick"
@@ -787,3 +795,448 @@ entries:
     price: 800
     weight: 5
     note: "Locks a weapon to your hand: +10 against disarm; that hand can't cast spells."
+  - id: gold-dust-25
+    consumable: true
+    name: "Gold dust (25 gp)"
+    type: gear
+    section: component
+    price: 2500
+    weight: 0
+  - id: gold-dust-50
+    consumable: true
+    name: "Gold dust (50 gp)"
+    type: gear
+    section: component
+    price: 5000
+    weight: 0
+  - id: onyx-gem-25
+    consumable: true
+    name: "Onyx gem (25 gp)"
+    type: gear
+    section: component
+    price: 2500
+    weight: 0
+  - id: onyx-gem-50
+    consumable: true
+    name: "Onyx gem (50 gp)"
+    type: gear
+    section: component
+    price: 5000
+    weight: 0
+  - id: jacinth-1000
+    consumable: true
+    name: "Jacinth (1,000 gp)"
+    type: gear
+    section: component
+    price: 100000
+    weight: 0
+  - id: incense-25
+    consumable: true
+    name: "Incense (25 gp)"
+    type: gear
+    section: component
+    price: 2500
+    weight: 0
+  - id: herbs-and-oils-2000
+    consumable: true
+    name: "Herbs and oils (2,000 gp)"
+    type: gear
+    section: component
+    price: 200000
+    weight: 0
+  - id: opal-500
+    consumable: true
+    name: "Opal (500 gp)"
+    type: gear
+    section: component
+    price: 50000
+    weight: 0
+  - id: silver-dust-25
+    consumable: true
+    name: "Silver dust (25 gp)"
+    type: gear
+    section: component
+    price: 2500
+    weight: 0
+  - id: black-pearl-500
+    consumable: true
+    name: "Black pearl (500 gp)"
+    type: gear
+    section: component
+    price: 50000
+    weight: 0
+  - id: laboratory-supplies-1000
+    consumable: true
+    name: "Laboratory supplies (1,000 gp)"
+    type: gear
+    section: component
+    price: 100000
+    weight: 0
+  - id: incense-and-holy-water-500
+    consumable: true
+    name: "Incense and holy water (500 gp)"
+    type: gear
+    section: component
+    price: 50000
+    weight: 0
+  - id: ruby-dust-50
+    consumable: true
+    name: "Ruby dust (50 gp)"
+    type: gear
+    section: component
+    price: 5000
+    weight: 0
+  - id: crushed-jade-250
+    consumable: true
+    name: "Crushed jade (250 gp)"
+    type: gear
+    section: component
+    price: 25000
+    weight: 0
+  - id: holy-water-and-incense-1500
+    consumable: true
+    name: "Holy water and incense (1,500 gp)"
+    type: gear
+    section: component
+    price: 150000
+    weight: 0
+  - id: ruby-dust-500
+    consumable: true
+    name: "Ruby dust (500 gp)"
+    type: gear
+    section: component
+    price: 50000
+    weight: 0
+  - id: diamond-dust-200
+    consumable: true
+    name: "Diamond dust (200 gp)"
+    type: gear
+    section: component
+    price: 20000
+    weight: 0
+  - id: herbs-oils-and-incense-1000
+    consumable: true
+    name: "Herbs, oils and incense (1,000 gp)"
+    type: gear
+    section: component
+    price: 100000
+    weight: 0
+  - id: lead-ink-50
+    consumable: true
+    name: "Lead-based ink (50 gp)"
+    type: gear
+    section: component
+    price: 5000
+    weight: 0
+  - id: sapphire-1000
+    consumable: true
+    name: "Sapphire (1,000 gp)"
+    type: gear
+    section: component
+    price: 100000
+    weight: 0
+  - id: incense-250
+    consumable: true
+    name: "Incense (250 gp)"
+    type: gear
+    section: component
+    price: 25000
+    weight: 0
+  - id: diamond-1500
+    consumable: true
+    name: "Diamond (1,500 gp)"
+    type: gear
+    section: component
+    price: 150000
+    weight: 0
+  - id: honeycomb-and-jade-dust-10
+    consumable: true
+    name: "Honeycomb and jade dust (10 gp)"
+    type: gear
+    section: component
+    price: 1000
+    weight: 0
+  - id: diamond-dust-50
+    consumable: true
+    name: "Diamond dust (50 gp)"
+    type: gear
+    section: component
+    price: 5000
+    weight: 0
+  - id: phantom-trap-dust-50
+    consumable: true
+    name: "Phantom trap dust (50 gp)"
+    type: gear
+    section: component
+    price: 5000
+    weight: 0
+  - id: offerings-500
+    consumable: true
+    name: "Offerings (500 gp)"
+    type: gear
+    section: component
+    price: 50000
+    weight: 0
+  - id: offerings-1250
+    consumable: true
+    name: "Offerings (1,250 gp)"
+    type: gear
+    section: component
+    price: 125000
+    weight: 0
+  - id: offerings-2500
+    consumable: true
+    name: "Offerings (2,500 gp)"
+    type: gear
+    section: component
+    price: 250000
+    weight: 0
+  - id: fleece-and-jade-dust-25
+    consumable: true
+    name: "Fleece and jade dust (25 gp)"
+    type: gear
+    section: component
+    price: 2500
+    weight: 0
+  - id: replica-of-yourself-5
+    consumable: true
+    name: "Small replica of yourself (5 gp)"
+    type: gear
+    section: component
+    price: 500
+    weight: 0
+  - id: diamond-500
+    consumable: true
+    name: "Diamond (500 gp)"
+    type: gear
+    section: component
+    price: 50000
+    weight: 0
+  - id: diamond-5000
+    consumable: true
+    name: "Diamond (5,000 gp)"
+    type: gear
+    section: component
+    price: 500000
+    weight: 0
+  - id: prepared-object-1500
+    consumable: true
+    name: "Prepared object (1,500 gp)"
+    type: gear
+    section: component
+    price: 150000
+    weight: 0
+  - id: rare-oils-1000
+    consumable: true
+    name: "Rare oils (1,000 gp)"
+    type: gear
+    section: component
+    price: 100000
+    weight: 0
+  - id: diamond-dust-100
+    consumable: true
+    name: "Diamond dust (100 gp)"
+    type: gear
+    section: component
+    price: 10000
+    weight: 0
+  - id: diamond-dust-1000
+    consumable: true
+    name: "Diamond dust (1,000 gp)"
+    type: gear
+    section: component
+    price: 100000
+    weight: 0
+  - id: diamond-dust-5000
+    consumable: true
+    name: "Diamond dust (5,000 gp)"
+    type: gear
+    section: component
+    price: 500000
+    weight: 0
+  - id: diamond-10000
+    consumable: true
+    name: "Diamond (10,000 gp)"
+    type: gear
+    section: component
+    price: 1000000
+    weight: 0
+  - id: powdered-amber-500
+    consumable: true
+    name: "Powdered amber (500 gp)"
+    type: gear
+    section: component
+    price: 50000
+    weight: 0
+  - id: diamond-dust-250
+    consumable: true
+    name: "Diamond dust (250 gp)"
+    type: gear
+    section: component
+    price: 25000
+    weight: 0
+  - id: diamond-and-opal-dust-1000
+    consumable: true
+    name: "Diamond and opal dust (1,000 gp)"
+    type: gear
+    section: component
+    price: 100000
+    weight: 0
+  - id: diamond-and-opal-dust-5000
+    consumable: true
+    name: "Diamond and opal dust (5,000 gp)"
+    type: gear
+    section: component
+    price: 500000
+    weight: 0
+  - id: crushed-pearls-1500
+    consumable: true
+    name: "Crushed pearls (1,500 gp)"
+    type: gear
+    section: component
+    price: 150000
+    weight: 0
+  - id: amber-dust-1000
+    consumable: true
+    name: "Amber dust (1,000 gp)"
+    type: gear
+    section: component
+    price: 100000
+    weight: 0
+  - id: gem-dust-5000
+    consumable: true
+    name: "Diamond, emerald, ruby and sapphire dust (5,000 gp)"
+    type: gear
+    section: component
+    price: 500000
+    weight: 0
+  - id: gem-1000
+    consumable: true
+    name: "Gem (1,000 gp)"
+    type: gear
+    section: component
+    price: 100000
+    weight: 0
+  - id: diamond-25000
+    consumable: true
+    name: "Diamond (25,000 gp)"
+    type: gear
+    section: component
+    price: 2500000
+    weight: 0
+  - id: eye-ointment-250
+    consumable: true
+    name: "Eye ointment (250 gp)"
+    type: gear
+    section: component
+    price: 25000
+    weight: 0
+  - id: diamond-dust-500
+    consumable: true
+    name: "Diamond dust (500 gp)"
+    type: gear
+    section: component
+    price: 50000
+    weight: 0
+  - id: ruby-and-gold-lens-1500
+    name: "Ruby and gold lens (1,500 gp)"
+    type: gear
+    section: component
+    price: 150000
+    weight: 0
+  - id: prayer-beads-500
+    name: "Prayer beads (500 gp)"
+    type: gear
+    section: component
+    price: 50000
+    weight: 0
+  - id: marked-sticks-25
+    name: "Marked sticks or bones (25 gp)"
+    type: gear
+    section: component
+    price: 2500
+    weight: 0
+  - id: tiny-reliquary-500
+    name: "Tiny reliquary (500 gp)"
+    type: gear
+    section: component
+    price: 50000
+    weight: 0
+  - id: laboratory-equipment-500
+    name: "Laboratory equipment (500 gp)"
+    type: gear
+    section: component
+    price: 50000
+    weight: 0
+  - id: ivory-statuette-1500
+    name: "Ivory statuette of yourself (1,500 gp)"
+    type: gear
+    section: component
+    price: 150000
+    weight: 0
+  - id: holy-symbol-500
+    name: "Holy symbol (500 gp)"
+    type: gear
+    section: component
+    price: 50000
+    weight: 0
+  - id: ivory-pieces-200
+    name: "Four ivory pieces (200 gp)"
+    type: gear
+    section: component
+    price: 20000
+    weight: 0
+  - id: mansion-miniatures-15
+    name: "Ivory door, marble and silver spoon (15 gp)"
+    type: gear
+    section: component
+    price: 1500
+    weight: 0
+  - id: platinum-sword-250
+    name: "Miniature platinum sword (250 gp)"
+    type: gear
+    section: component
+    price: 25000
+    weight: 0
+  - id: gem-or-crystal-100
+    name: "Gem or crystal (100 gp)"
+    type: gear
+    section: component
+    price: 10000
+    weight: 0
+  - id: ivory-plaque-50
+    name: "Ivory plaque (50 gp)"
+    type: gear
+    section: component
+    price: 5000
+    weight: 0
+  - id: diamond-1000
+    name: "Diamond (1,000 gp)"
+    type: gear
+    section: component
+    price: 100000
+    weight: 0
+  - id: canine-statuettes-50
+    name: "Pair of canine statuettes (50 gp)"
+    type: gear
+    section: component
+    price: 5000
+    weight: 0
+  - id: silver-mirror-1000
+    name: "Silver mirror (1,000 gp)"
+    type: gear
+    section: component
+    price: 100000
+    weight: 0
+  - id: jade-circlet-1500
+    name: "Jade circlet (1,500 gp)"
+    type: gear
+    section: component
+    price: 150000
+    weight: 0
+  - id: platinum-rings-50
+    name: "Pair of platinum rings (50 gp)"
+    type: gear
+    section: component
+    price: 5000
+    weight: 0

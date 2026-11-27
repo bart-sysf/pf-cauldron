@@ -346,7 +346,7 @@ const shield = z.strictObject({
 const gear = z.strictObject({
   ...itemBase,
   type: z.literal('gear'),
-  section: z.enum(['adventuring', 'substance', 'tool', 'clothing']),
+  section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component']),
   container: z.strictObject({ volume: z.string().trim().min(1).optional(), pounds: z.number().min(1).max(10_000).optional() }).optional(),
   /** Where this gear is worn. Clothing and items worn in one obvious place carry it. */
   wear: z.enum(['belt', 'body', 'chest', 'eyes', 'feet', 'hands', 'head', 'headband', 'neck', 'ring', 'shoulders', 'wrists', 'other']).optional(),
@@ -392,12 +392,29 @@ const itemAbility = z.strictObject({
     tag: z.string().trim().min(1).optional(),
   }).optional(),
 });
+const componentUse = z.strictObject({
+  item: id,
+  quantity: z.number().int().min(0).max(10).optional(),
+  per: z.strictObject({
+    label: z.string().trim().min(1),
+    quantity: z.number().int().min(1).max(10),
+    min: z.number().int().min(0).max(99),
+  }).optional(),
+}).refine((use) => use.quantity !== 0 || use.per, 'A quantity of 0 needs a per.');
+const spellComponents = z.strictObject({
+  df: z.enum(['required', 'instead-of-material', 'instead-of-focus']).optional(),
+  materials: z.array(componentUse).optional(),
+  foci: z.array(componentUse).optional(),
+  variants: z.array(z.strictObject({ label: z.string().trim().min(1), materials: z.array(componentUse) })).min(2).optional(),
+  note: z.string().trim().min(1).optional(),
+}).refine((value) => !(value.variants && value.materials), 'Variants replace top-level materials.');
 const spell = z.strictObject({
   ...entity,
   school: z.string().trim().min(1),
   descriptors: z.array(z.string().trim().min(1)),
   levels: z.record(id, z.number().int().min(0).max(9)),
   potion: z.literal(true).optional(),
+  components: spellComponents.optional(),
 });
 const condition = z.strictObject({
   ...entity,

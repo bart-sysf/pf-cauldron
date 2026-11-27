@@ -70,6 +70,13 @@ function toggleTurns() {
   save();
   flash(next.trackTurns === false ? 'Turns off · everything stays on until you turn it off' : 'Turns and rounds tracked');
 }
+const returnComponents = computed(() => props.choices.returnComponents !== false);
+function toggleReturnComponents() {
+  if (locked.value) return;
+  props.session.choices.returnComponents = !returnComponents.value;
+  save();
+  flash(props.session.choices.returnComponents ? 'Restored spells return their components' : 'Restored spells keep their components used');
+}
 const tapModes = [
   { id: 'cycle', name: 'Tap for this turn, again to keep on', detail: 'Tap once: on until your next turn. Tap again: kept on. A third tap: off. A long press keeps it on straight away.',
     message: 'Options: tap for this turn, again to keep on' },
@@ -119,6 +126,13 @@ function chooseTaps(id: 'cycle' | 'turn' | 'kept') {
             <span class="section-note">Start encounter, Start my turn, durations in rounds and ongoing damage. Off: every option and effect simply stays on until you turn it off.</span>
           </div>
           <button type="button" class="switch" :aria-pressed="trackTurns" aria-labelledby="rule-track-turns" @click="toggleTurns">{{ trackTurns ? 'On' : 'Off' }}</button>
+        </li>
+        <li class="setting-row" :class="{ on: returnComponents }">
+          <div class="setting-text">
+            <strong id="rule-return-components">Return components when you restore a spell</strong>
+            <span class="section-note">Restoring a cast spell gives its material components back to the inventory.</span>
+          </div>
+          <button type="button" class="switch" :aria-pressed="returnComponents" aria-labelledby="rule-return-components" @click="toggleReturnComponents">{{ returnComponents ? 'On' : 'Off' }}</button>
         </li>
       </ul>
       <template v-if="trackTurns">

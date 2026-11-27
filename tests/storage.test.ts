@@ -557,6 +557,9 @@ describe('versioned character roster', () => {
       ['optionTaps "all"', { optionTaps: 'all' }],
       ['house.freeAmmo as text', { house: { freeAmmo: 'yes' } }],
       ['trackTurns as text', { trackTurns: 'no' }],
+      ['returnComponents as text', { returnComponents: 'yes' }],
+      ['a component use of 0', { spells: { favorites: [], classes: { w: { prepared: [{ slotLevel: 1, spellId: 's', slot: 'regular', components: [{ itemId: 'x', quantity: 0 }] }], saved: [] } } } }],
+      ['too many component uses', { spells: { favorites: [], classes: { w: { prepared: [{ slotLevel: 1, spellId: 's', slot: 'regular', components: Array.from({ length: 21 }, () => ({ itemId: 'x', quantity: 1 })) }], saved: [] } } } }],
       ['castAs that is not text', { spells: { favorites: [], classes: { w: { prepared: [{ slotLevel: 1, spellId: 's', slot: 'regular', castAs: 3 }], saved: [] } } } }],
     ])('keeps a record with %s for recovery', async (_name, extra) => {
       const { make, indexedDB } = setup();
@@ -717,6 +720,20 @@ describe('versioned character roster', () => {
       expect(await make().create('worn-other', withEntry({ location: 'equipped', worn: 'other' }))).toMatchObject({ ok: true });
       expect(await make().create('worn-carried', withEntry({ location: 'carried', worn: 'neck' }))).toMatchObject({ ok: false });
       expect(await make().create('worn-tail', withEntry({ location: 'equipped', worn: 'tail' }))).toMatchObject({ ok: false });
+    });
+    it('round-trips spell components, the setting and a component transaction', async () => {
+      const { make } = setup();
+      const choices = {
+        ...draft(), returnComponents: false,
+        inventory: { ...inventory(), log: [{ id: 'c1', at: '2026-01-01T00:00:00Z', kind: 'component', label: 'Used Gold dust (25 gp) for Arcane Lock', cp: 0, itemId: 'gold-dust-25', quantity: 1 }] },
+        spells: { favorites: [], classes: { wizard: { prepared: [{ slotLevel: 2, spellId: 'arcane-lock', slot: 'regular', cast: true, components: [{ itemId: 'gold-dust-25', quantity: 1 }] }], saved: [] } } },
+      } as unknown as CharacterChoices;
+      expect(await make().create('comp', choices)).toMatchObject({ ok: true });
+      const loaded = await make().load('comp');
+      expect(loaded.status === 'restored' && loaded.record.choices).toMatchObject({
+        returnComponents: false, inventory: { log: [{ kind: 'component' }] },
+        spells: { classes: { wizard: { prepared: [{ components: [{ itemId: 'gold-dust-25', quantity: 1 }] }] } } },
+      });
     });
     it('round-trips a valid inventory', async () => {
       const { make } = setup();

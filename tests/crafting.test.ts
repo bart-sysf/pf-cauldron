@@ -168,6 +168,19 @@ describe('starting a magic project', () => {
     expect(started.choices.inventory!.log.at(-1)).toMatchObject({ kind: 'craft', cp: -2500, label: 'Materials for Potion of Cure Light Wounds (CL 1)' });
     expect(started.choices.crafting!.project).toMatchObject({ kind: 'magic', hoursNeeded: 2, hoursDone: 0, materialsCp: 2500, spellLevel: 1 });
   });
+  it('uses carried component items first and pays coins for the rest', () => {
+    const base = wizard();
+    const choices = wizard({
+      advancement: [...base.advancement, entry('wizard'), entry('wizard', { 'level-feat:character:5': ['craft-wand'] })],
+      inventory: { ...purse(100000000, scribed('arcane-lock')), entries: [{ key: 'g1', itemId: 'gold-dust-25', quantity: 10, location: 'carried', size: 'medium' }] },
+    });
+    const started = ok(start(choices, { form: 'wand', classId: 'wizard', spellId: 'arcane-lock', casterLevel: 3, accelerated: false, componentCp: 100000 }));
+    expect(started.choices.crafting!.project).toMatchObject({ componentCp: 100000 });
+    expect(started.choices.inventory!.entries).toEqual([]);
+    const kinds = started.choices.inventory!.log.slice(-2);
+    expect(kinds[0]).toMatchObject({ kind: 'component', cp: 0, label: 'Used 10 Gold dust (25 gp) for Wand of Arcane Lock (CL 3)' });
+    expect(kinds[1]).toMatchObject({ kind: 'craft', label: 'Materials for Wand of Arcane Lock (CL 3)' });
+  });
   it('adds the scroll kind and the component cost', () => {
     const choices = wizard();
     const started = ok(start(choices, { form: 'scroll', classId: 'wizard', spellId: 'arcane-lock', casterLevel: 3, accelerated: false, componentCp: 2500 }));
