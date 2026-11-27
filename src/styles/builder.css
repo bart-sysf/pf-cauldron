@@ -1231,3 +1231,4 @@ summary.sync-link-heading { cursor: pointer; }
 .install-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-block: 1rem; padding: .875rem 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--selected); color: var(--ink); }
 .install-hint p { margin: 0; }
 .install-hint .actions { margin: 0; }
+.privacy-page h2 { margin-block: 1.75rem .5rem; font-size: 1.25rem; }
