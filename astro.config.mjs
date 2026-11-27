@@ -29,7 +29,7 @@ export default defineConfig({
     registerType: 'prompt',
     injectRegister: false,
     manifest: false,
-    maximumFileSizeToCacheInBytes: 3_000_000,
+    maximumFileSizeToCacheInBytes: 3_500_000,
     generateSW: {
       cacheId: 'cauldron',
       globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest}'],
