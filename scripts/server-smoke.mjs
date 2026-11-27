@@ -53,6 +53,8 @@ try {
       const response = await fetch(`${base}/_astro/${asset}`);
       check((response.headers.get('cache-control') ?? '').includes('immutable'), `/_astro/${asset} is not immutable`);
     }
+    const missing = await fetch(`${base}/_astro/missing.js`);
+    check(missing.status === 404, `GET /_astro/missing.js is ${missing.status}, expected 404`);
     check((await fetch(`${base}/sw.js`)).status === 200, 'GET /sw.js is not 200');
   }
 } finally {

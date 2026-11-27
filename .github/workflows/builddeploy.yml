@@ -98,7 +98,7 @@ jobs:
           asset=$(find dist/client/_astro -type f \( -name '*.css' -o -name '*.js' \) -print -quit)
           test -n "$asset"
           asset_path="/${asset#dist/client/}"
-          headers=$(curl -fsSI "http://127.0.0.1:4387$asset_path")
+          headers=$(curl -fsS -D - -o /dev/null "http://127.0.0.1:4387$asset_path")
           grep -Eqi '^Content-Type: (text/css|(text|application)/javascript)' <<<"$headers"
           grep -Eqi '^Cache-Control: public, max-age=31536000, immutable' <<<"$headers"
           curl -fsS http://127.0.0.1:4387/sw.js >/dev/null
