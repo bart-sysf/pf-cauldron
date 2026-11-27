@@ -253,6 +253,7 @@ input[type="checkbox"]:disabled { cursor: default; }
 .review-section + .review-section, .review-columns { border-top: 1px solid var(--line); }
 .review-section > .section-note { margin-block-start: .25rem; }
 .level-list-heading { margin: .5rem 0 0; font-size: .9375rem; }
+.class-levels-table caption { text-align: start; caption-side: top; padding-block-end: .25rem; }
 .level-list { list-style: none; margin: 0 0 .75rem; padding: 0; }
 .level-list li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; border-block-start: 1px solid var(--line); }
 .level-list li:first-child { border-block-start: 0; }
@@ -615,6 +616,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
   .character-workspace:has(> .dashboard-stats) > .character-content { grid-column: 1; grid-row: 1 / span 2; }
   .character-workspace > .character-actions { grid-column: 2; grid-row: 1; }
   .return-to-content { display: none; }
+  .dashboard-stats .review-section .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 61rem) {

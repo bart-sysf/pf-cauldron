@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { abilities, abilityNames, type CharacterChoices, type CharacterStep, type evaluateCharacter } from '../engine/character';
 import { choiceGroupsForSection, levelEditHref, sectionHref, sectionLabels } from '../engine/character-sections';
-import { levelRows } from '../engine/level-edit';
+import { classLevelRows, levelRows } from '../engine/level-edit';
 import CharacterFeatures from './CharacterFeatures.vue';
 import HeartIcon from './HeartIcon.vue';
 import type { Catalog } from '../catalog/types';
@@ -38,6 +38,8 @@ const optional = computed(() => [
     [key.charAt(0).toUpperCase() + key.slice(1), props.choices[key].trim()]),
 ].filter(([, value]) => value));
 const laterLevels = computed(() => levelRows(props.catalog, props.choices));
+const classRows = computed(() => props.result.classBreakdown.length >= 2 ? classLevelRows(props.catalog, props.choices) : []);
+const showCasterLevel = computed(() => classRows.value.some(({ casterLevel }) => casterLevel !== null));
 const reviewSections = ['abilities', 'class', 'skills', 'languages', 'feats'] as const;
 const grantedFeats = computed(() => {
   const picked = new Set(props.result.choiceGroups.flatMap(({ slots }) => slots.flatMap((slot) =>
@@ -148,6 +150,25 @@ function choiceEntries(group: Group) {
           </table>
         </template>
         <template v-if="section.id === 'class'">
+          <template v-if="classRows.length">
+            <h3 class="level-list-heading">Classes</h3>
+            <table class="builder-table class-levels-table">
+              <caption class="section-note">Levels, base attack and base saves per class</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Class</th><th scope="col">Levels</th><th scope="col">BAB</th><th scope="col">Fort</th><th scope="col">Ref</th><th scope="col">Will</th>
+                  <th v-if="showCasterLevel" scope="col">CL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in classRows" :key="row.id">
+                  <th scope="row">{{ row.name }} {{ row.level }}</th>
+                  <td>{{ row.levels }}</td><td>{{ signed(row.bab) }}</td><td>{{ signed(row.fort) }}</td><td>{{ signed(row.ref) }}</td><td>{{ signed(row.will) }}</td>
+                  <td v-if="showCasterLevel">{{ row.casterLevel ?? '—' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </template>
           <template v-if="!only && laterLevels.length">
             <h3 class="level-list-heading">Later levels</h3>
             <ol class="level-list">
