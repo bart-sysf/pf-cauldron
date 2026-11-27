@@ -1,8 +1,9 @@
 {
   "name": "Cauldron",
   "short_name": "Cauldron",
+  "id": "/",
   "start_url": "/",
-  "display": "browser",
+  "display": "standalone",
   "theme_color": "#236352",
   "background_color": "#edf3ed",
   "icons": [

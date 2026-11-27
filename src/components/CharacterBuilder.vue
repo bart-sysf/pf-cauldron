@@ -25,6 +25,7 @@ import { createDraftSession, type DraftSession } from '../storage/draft-session'
 import AbilityEditor from './AbilityEditor.vue';
 import FlashNotices from './FlashNotices.vue';
 import { flash, flashPending } from './useFlash';
+import { captureInstallPrompt } from './useInstall';
 import CharacterActions from './CharacterActions.vue';
 import CharacterHeader from './CharacterHeader.vue';
 import CharacterNav from './CharacterNav.vue';
@@ -39,6 +40,7 @@ import InventoryPage from './InventoryPage.vue';
 import CraftPage from './CraftPage.vue';
 import SpellsPage from './SpellsPage.vue';
 import TablePage from './TablePage.vue';
+import InstallHint from './InstallHint.vue';
 import SettingsPage from './SettingsPage.vue';
 import SyncConflictSheet from './SyncConflictSheet.vue';
 import SyncDialog from './SyncDialog.vue';
@@ -332,6 +334,7 @@ onMounted(() => {
   }
   document.addEventListener('visibilitychange', onVisible);
   window.addEventListener('online', onOnline);
+  window.addEventListener('beforeinstallprompt', captureInstallPrompt);
   sync.onReplaced((id) => {
     void refreshLinks();
     if (active.value?.id !== id) return;
@@ -362,6 +365,7 @@ watch(() => [...sync.status.entries()].join(), () => { void refreshLinks(); });
 onUnmounted(() => {
   document.removeEventListener('visibilitychange', onVisible);
   window.removeEventListener('online', onOnline);
+  window.removeEventListener('beforeinstallprompt', captureInstallPrompt);
   document.removeEventListener('click', onLink);
   window.removeEventListener('popstate', onHistory);
   sessions.forEach(({ stop }) => stop());
@@ -650,6 +654,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
       <h1 id="character-view-heading" tabindex="-1">{{ destinationTitle }}</h1>
       <p v-if="destination.mode === 'dashboard'" class="entry-intro">Create a Pathfinder First Edition character or reopen a saved one. Characters are saved in this browser.</p>
       <h2 v-if="destination.mode === 'dashboard'" class="roster-heading">Saved characters</h2>
+      <InstallHint />
       <p v-if="roster?.status === 'error'" class="feedback error" role="alert">{{ roster.message }}</p>
       <p v-if="importErrors.length" class="feedback error" role="alert">
         <template v-for="(line, index) in importErrors" :key="index"><br v-if="index" />{{ line }}</template>
@@ -730,6 +735,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
       </div>
     </div>
     <a v-else class="action-jump sheet-action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to character actions</a>
+    <InstallHint v-if="!section" class="app-shell" />
     <div class="character-workspace">
       <DashboardStats v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" @toggle-state="toggleState" />
       <div class="character-content" @focusin="rememberContentFocus">

@@ -1228,3 +1228,6 @@ summary.sync-link-heading { cursor: pointer; }
 .shared-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding-block: 1rem 0; }
 .shared-actions p { margin: 0; }
 .shared-status { color: var(--muted); font-size: .9375rem; }
+.install-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-block: 1rem; padding: .875rem 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--selected); color: var(--ink); }
+.install-hint p { margin: 0; }
+.install-hint .actions { margin: 0; }
