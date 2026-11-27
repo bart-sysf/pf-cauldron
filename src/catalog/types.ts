@@ -150,12 +150,21 @@ export interface ClassProgression {
   levels: ClassLevel[];
 }
 
+export interface ComponentUse { item: string; quantity?: number; per?: { label: string; quantity: number; min: number } }
+export interface SpellComponents {
+  df?: 'required' | 'instead-of-material' | 'instead-of-focus';
+  materials?: ComponentUse[];
+  foci?: ComponentUse[];
+  variants?: { label: string; materials: ComponentUse[] }[];
+  note?: string;
+}
 export interface Spell extends Entity {
   school: string;
   descriptors: string[];
   levels: Record<string, number>;
   /** Can be made into a potion. */
   potion?: true;
+  components?: SpellComponents;
 }
 export type SpellGrantMap = Record<string, Record<string, string>>;
 
@@ -330,7 +339,7 @@ export interface Shield extends ItemBase {
   proficiency: 'shields' | 'tower-shields'; attackPenalty?: number; handsFree?: boolean; material: 'steel' | 'wood';
 }
 export interface Gear extends ItemBase {
-  type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing';
+  type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component';
   /** A container; `volume` is guide text, `pounds` an enforced capacity. */
   container?: { volume?: string; pounds?: number };
   /** Where this gear is worn. */

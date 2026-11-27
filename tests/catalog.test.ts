@@ -190,6 +190,47 @@ entries:
     expect([...texts.keys()].filter((id) => !ids.has(id))).toEqual([]);
     expect(texts.get('acid-arrow')?.description.length).toBeGreaterThan(0);
   });
+  describe('spell components', () => {
+    const texts = () => parseSpellTexts('texts/spells.yaml', readFileSync(new URL('texts/spells.yaml', root), 'utf8'));
+    function expectedDf(line: string) {
+      const tokens: string[] = [];
+      let depth = 0, current = '';
+      for (const char of line.replace(/^[:\s]+/, '')) {
+        if (char === '(') depth++;
+        if (char === ')') depth--;
+        if (char === ',' && depth === 0) { tokens.push(current.trim()); current = ''; } else current += char;
+      }
+      tokens.push(current.trim());
+      let result: string | undefined;
+      for (const token of tokens) {
+        const word = /^[A-Za-z/]+/.exec(token)?.[0];
+        if (word === 'DF') result = 'required';
+        else if (word === 'M/DF') result = 'instead-of-material';
+        else if (word === 'F/DF') result = 'instead-of-focus';
+      }
+      return result;
+    }
+    it('sets df from every Components line', () => {
+      const all = texts();
+      for (const spell of coreCatalog.spells) {
+        expect([spell.id, spell.components?.df]).toEqual([spell.id, expectedDf(all.get(spell.id)?.components ?? '')]);
+      }
+      expect(coreCatalog.spells.filter((spell) => spell.components?.df)).toHaveLength(149);
+    });
+    it('lists costly components for exactly the spells whose text names gp', () => {
+      const all = texts();
+      const costly = new Set([...all].filter(([, text]) => /\bgp\b/.test(text.components ?? '')).map(([id]) => id));
+      const modelled = new Set(coreCatalog.spells.filter(({ components }) =>
+        components?.materials || components?.foci || components?.variants).map(({ id }) => id));
+      expect(costly.size).toBe(78);
+      expect(modelled).toEqual(costly);
+    });
+    it('rejects an unknown component item', () => {
+      const input = files();
+      input['spells.yaml'] = input['spells.yaml']!.replace('{ item: gold-dust-25 }', '{ item: no-such-dust }');
+      expect(() => loadCatalog(input)).toThrow(/spells.yaml.*components.materials.0.item.*unknown reference no-such-dust/);
+    });
+  });
   it('marks metamagic feats with their slot increase', () => {
     const metamagic = Object.fromEntries(coreCatalog.feats.filter((feat) => feat.metamagic).map((feat) => [feat.id, feat.metamagic]));
     expect(metamagic).toEqual({

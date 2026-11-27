@@ -22,22 +22,26 @@ entries:
     levels: { cleric: 2 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { df: required }
   - id: air-walk
     name: "Air Walk"
     levels: { cleric: 4, druid: 4 }
     school: transmutation
     descriptors: [air]
+    components: { df: required }
   - id: alarm
     name: "Alarm"
     levels: { bard: 1, ranger: 1, sorcerer: 1, wizard: 1 }
     school: abjuration
     descriptors: []
+    components: { df: instead-of-focus }
   - id: align-weapon
     potion: true
     name: "Align Weapon"
     levels: { cleric: 2 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: alter-self
     name: "Alter Self"
     levels: { bard: 2, sorcerer: 2, wizard: 2 }
@@ -48,6 +52,7 @@ entries:
     levels: { bard: 6, sorcerer: 6, wizard: 6 }
     school: divination
     descriptors: []
+    components: { foci: [{ item: ruby-and-gold-lens-1500 }] }
   - id: animal-growth
     name: "Animal Growth"
     levels: { druid: 5, ranger: 4, sorcerer: 5, wizard: 5 }
@@ -63,6 +68,7 @@ entries:
     levels: { druid: 8 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: animal-trance
     potion: true
     name: "Animal Trance"
@@ -75,6 +81,7 @@ entries:
     levels: { cleric: 3, sorcerer: 4, wizard: 4 }
     school: necromancy
     descriptors: [evil]
+    components: { materials: [{ item: onyx-gem-25, quantity: 0, per: { label: "Hit Die of the undead", quantity: 1, min: 1 } }] }
   - id: animate-objects
     name: "Animate Objects"
     levels: { bard: 6, cleric: 6 }
@@ -96,21 +103,25 @@ entries:
     levels: { cleric: 6, druid: 6 }
     school: abjuration
     descriptors: []
+    components: { df: required }
   - id: antimagic-field
     name: "Antimagic Field"
     levels: { cleric: 8, sorcerer: 6, wizard: 6 }
     school: abjuration
     descriptors: []
+    components: { df: instead-of-material }
   - id: antipathy
     name: "Antipathy"
     levels: { druid: 9, sorcerer: 8, wizard: 8 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { df: instead-of-material }
   - id: antiplant-shell
     name: "Antiplant Shell"
     levels: { druid: 4 }
     school: abjuration
     descriptors: []
+    components: { df: required }
   - id: arcane-eye
     name: "Arcane Eye"
     levels: { sorcerer: 4, wizard: 4 }
@@ -122,6 +133,7 @@ entries:
     levels: { sorcerer: 2, wizard: 2 }
     school: abjuration
     descriptors: []
+    components: { materials: [{ item: gold-dust-25 }] }
   - id: arcane-mark
     name: "Arcane Mark"
     levels: { sorcerer: 0, wizard: 0 }
@@ -142,21 +154,25 @@ entries:
     levels: { cleric: 9, sorcerer: 9, wizard: 9 }
     school: necromancy
     descriptors: []
+    components: { materials: [{ item: jacinth-1000 }] }
   - id: atonement
     name: "Atonement"
     levels: { cleric: 5, druid: 5 }
     school: abjuration
     descriptors: []
+    components: { df: required, foci: [{ item: prayer-beads-500 }] }
   - id: augury
     name: "Augury"
     levels: { cleric: 2 }
     school: divination
     descriptors: []
+    components: { materials: [{ item: incense-25 }], foci: [{ item: marked-sticks-25 }] }
   - id: awaken
     name: "Awaken"
     levels: { druid: 5 }
     school: transmutation
     descriptors: []
+    components: { df: required, materials: [{ item: herbs-and-oils-2000 }] }
   - id: baleful-polymorph
     name: "Baleful Polymorph"
     levels: { druid: 5, sorcerer: 5, wizard: 5 }
@@ -167,6 +183,7 @@ entries:
     levels: { cleric: 1 }
     school: enchantment
     descriptors: [fear, mind-affecting]
+    components: { df: required }
   - id: banishment
     name: "Banishment"
     levels: { cleric: 6, sorcerer: 7, wizard: 7 }
@@ -178,12 +195,14 @@ entries:
     levels: { druid: 2, ranger: 2 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: bear-s-endurance
     potion: true
     name: "Bear's Endurance"
     levels: { cleric: 2, druid: 2, ranger: 2, sorcerer: 2, wizard: 2 }
     school: transmutation
     descriptors: []
+    components: { df: instead-of-material }
   - id: bear-s-endurance-mass
     name: "Bear's Endurance, Mass"
     levels: { cleric: 6, druid: 6, sorcerer: 6, wizard: 6 }
@@ -220,6 +239,7 @@ entries:
     levels: { sorcerer: 8, wizard: 8 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { materials: [{ item: opal-500, quantity: 0, per: { label: "Hit Die of the target", quantity: 1, min: 1 } }], note: "Plus the other components the spell lists." }
   - id: black-tentacles
     name: "Black Tentacles"
     levels: { sorcerer: 4, wizard: 4 }
@@ -246,11 +266,13 @@ entries:
     levels: { cleric: 1, paladin: 1 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { df: required }
   - id: bless-water
     name: "Bless Water"
     levels: { cleric: 1, paladin: 1 }
     school: transmutation
     descriptors: [good]
+    components: { materials: [{ item: silver-dust-25 }] }
   - id: bless-weapon
     potion: true
     name: "Bless Weapon"
@@ -262,6 +284,7 @@ entries:
     levels: { druid: 4, sorcerer: 5, wizard: 5 }
     school: necromancy
     descriptors: []
+    components: { df: required }
   - id: blindness-deafness
     potion: true
     name: "Blindness/Deafness"
@@ -295,6 +318,7 @@ entries:
     levels: { cleric: 2, druid: 2, paladin: 2, sorcerer: 2, wizard: 2 }
     school: transmutation
     descriptors: []
+    components: { df: instead-of-material }
   - id: bull-s-strength-mass
     name: "Bull's Strength, Mass"
     levels: { cleric: 6, druid: 6, sorcerer: 6, wizard: 6 }
@@ -326,6 +350,7 @@ entries:
     levels: { bard: 2, cleric: 2 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { df: required }
   - id: cat-s-grace
     potion: true
     name: "Cat's Grace"
@@ -387,6 +412,7 @@ entries:
     levels: { druid: 2 }
     school: transmutation
     descriptors: [cold]
+    components: { df: required }
   - id: chill-touch
     potion: true
     name: "Chill Touch"
@@ -398,26 +424,31 @@ entries:
     levels: { sorcerer: 6, wizard: 6 }
     school: necromancy
     descriptors: [death]
+    components: { materials: [{ item: black-pearl-500 }] }
   - id: clairaudience-clairvoyance
     name: "Clairaudience/Clairvoyance"
     levels: { bard: 3, sorcerer: 3, wizard: 3 }
     school: divination
     descriptors: []
+    components: { df: instead-of-focus }
   - id: clenched-fist
     name: "Clenched Fist"
     levels: { sorcerer: 8, wizard: 8 }
     school: evocation
     descriptors: [force]
+    components: { df: instead-of-focus }
   - id: cloak-of-chaos
     name: "Cloak of Chaos"
     levels: { cleric: 8 }
     school: abjuration
     descriptors: [chaotic]
+    components: { foci: [{ item: tiny-reliquary-500 }] }
   - id: clone
     name: "Clone"
     levels: { sorcerer: 8, wizard: 8 }
     school: necromancy
     descriptors: []
+    components: { materials: [{ item: laboratory-supplies-1000 }], foci: [{ item: laboratory-equipment-500 }] }
   - id: cloudkill
     name: "Cloudkill"
     levels: { sorcerer: 5, wizard: 5 }
@@ -456,6 +487,7 @@ entries:
     levels: { cleric: 5 }
     school: divination
     descriptors: []
+    components: { df: required, materials: [{ item: incense-and-holy-water-500 }] }
   - id: commune-with-nature
     name: "Commune with Nature"
     levels: { druid: 5, ranger: 4 }
@@ -466,6 +498,7 @@ entries:
     levels: { bard: 1, cleric: 1, sorcerer: 1, wizard: 1 }
     school: divination
     descriptors: []
+    components: { df: instead-of-material }
   - id: cone-of-cold
     name: "Cone of Cold"
     levels: { sorcerer: 5, wizard: 5 }
@@ -477,17 +510,20 @@ entries:
     levels: { bard: 3, sorcerer: 4, wizard: 4 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { df: instead-of-material }
   - id: confusion-lesser
     potion: true
     name: "Confusion, Lesser"
     levels: { bard: 1 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { df: required }
   - id: consecrate
     name: "Consecrate"
     levels: { cleric: 2 }
     school: evocation
     descriptors: [good]
+    components: { df: required, materials: [{ item: holy-water }, { item: silver-dust-25 }] }
   - id: contact-other-plane
     name: "Contact Other Plane"
     levels: { sorcerer: 5, wizard: 5 }
@@ -504,17 +540,20 @@ entries:
     levels: { sorcerer: 6, wizard: 6 }
     school: evocation
     descriptors: []
+    components: { foci: [{ item: ivory-statuette-1500 }] }
   - id: continual-flame
     potion: true
     name: "Continual Flame"
     levels: { cleric: 3, sorcerer: 2, wizard: 2 }
     school: evocation
     descriptors: [light]
+    components: { materials: [{ item: ruby-dust-50 }] }
   - id: control-plants
     name: "Control Plants"
     levels: { druid: 8 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: control-undead
     name: "Control Undead"
     levels: { sorcerer: 7, wizard: 7 }
@@ -525,6 +564,7 @@ entries:
     levels: { cleric: 4, druid: 4, sorcerer: 6, wizard: 6 }
     school: transmutation
     descriptors: [water]
+    components: { df: instead-of-material }
   - id: control-weather
     name: "Control Weather"
     levels: { cleric: 7, druid: 7, sorcerer: 7, wizard: 7 }
@@ -550,6 +590,7 @@ entries:
     levels: { cleric: 6, sorcerer: 6, wizard: 6 }
     school: necromancy
     descriptors: [evil]
+    components: { materials: [{ item: onyx-gem-50, quantity: 0, per: { label: "Hit Die of the undead", quantity: 1, min: 1 } }] }
   - id: create-water
     name: "Create Water"
     levels: { cleric: 0, druid: 0, paladin: 1 }
@@ -618,6 +659,7 @@ entries:
     levels: { cleric: 1 }
     school: necromancy
     descriptors: [evil]
+    components: { materials: [{ item: silver-dust-25 }] }
   - id: dancing-lights
     name: "Dancing Lights"
     levels: { bard: 0, sorcerer: 0, wizard: 0 }
@@ -629,6 +671,7 @@ entries:
     levels: { bard: 2, cleric: 2, sorcerer: 2, wizard: 2 }
     school: evocation
     descriptors: [darkness]
+    components: { df: instead-of-material }
   - id: darkvision
     potion: true
     name: "Darkvision"
@@ -664,6 +707,7 @@ entries:
     levels: { cleric: 4, druid: 5, paladin: 4 }
     school: necromancy
     descriptors: []
+    components: { df: required }
   - id: deathwatch
     name: "Deathwatch"
     levels: { cleric: 1 }
@@ -686,6 +730,7 @@ entries:
     levels: { bard: 2, cleric: 2, druid: 2, paladin: 2, ranger: 1 }
     school: conjuration
     descriptors: []
+    components: { df: required }
   - id: delayed-blast-fireball
     name: "Delayed Blast Fireball"
     levels: { sorcerer: 7, wizard: 7 }
@@ -701,11 +746,13 @@ entries:
     levels: { cleric: 2 }
     school: evocation
     descriptors: [evil]
+    components: { df: required, materials: [{ item: unholy-water }, { item: silver-dust-25 }] }
   - id: destruction
     name: "Destruction"
     levels: { cleric: 7 }
     school: necromancy
     descriptors: [death]
+    components: { foci: [{ item: holy-symbol-500 }] }
   - id: detect-animals-or-plants
     name: "Detect Animals or Plants"
     levels: { druid: 1, ranger: 1 }
@@ -721,6 +768,7 @@ entries:
     levels: { cleric: 1 }
     school: divination
     descriptors: []
+    components: { df: required }
   - id: detect-good
     name: "Detect Good"
     levels: { cleric: 1 }
@@ -762,11 +810,13 @@ entries:
     levels: { bard: 2, sorcerer: 2, wizard: 2 }
     school: divination
     descriptors: [mind-affecting]
+    components: { df: instead-of-focus }
   - id: detect-undead
     name: "Detect Undead"
     levels: { cleric: 1, paladin: 1, sorcerer: 1, wizard: 1 }
     school: divination
     descriptors: []
+    components: { df: instead-of-material }
   - id: dictum
     name: "Dictum"
     levels: { cleric: 7 }
@@ -793,17 +843,20 @@ entries:
     levels: { druid: 3, ranger: 3 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: discern-lies
     potion: true
     name: "Discern Lies"
     levels: { cleric: 4, paladin: 3 }
     school: divination
     descriptors: []
+    components: { df: required }
   - id: discern-location
     name: "Discern Location"
     levels: { cleric: 8, sorcerer: 8, wizard: 8 }
     school: divination
     descriptors: []
+    components: { df: required }
   - id: disguise-self
     name: "Disguise Self"
     levels: { bard: 1, sorcerer: 1, wizard: 1 }
@@ -814,11 +867,13 @@ entries:
     levels: { sorcerer: 6, wizard: 6 }
     school: transmutation
     descriptors: []
+    components: { df: instead-of-material }
   - id: dismissal
     name: "Dismissal"
     levels: { cleric: 4, sorcerer: 5, wizard: 5 }
     school: abjuration
     descriptors: []
+    components: { df: required }
   - id: dispel-chaos
     name: "Dispel Chaos"
     levels: { cleric: 5, paladin: 4 }
@@ -829,6 +884,7 @@ entries:
     levels: { cleric: 5, paladin: 4 }
     school: abjuration
     descriptors: [good]
+    components: { df: required }
   - id: dispel-good
     name: "Dispel Good"
     levels: { cleric: 5 }
@@ -871,16 +927,19 @@ entries:
     levels: { cleric: 4 }
     school: divination
     descriptors: []
+    components: { materials: [{ item: incense-25 }] }
   - id: divine-favor
     name: "Divine Favor"
     levels: { cleric: 1, paladin: 1 }
     school: evocation
     descriptors: []
+    components: { df: required }
   - id: divine-power
     name: "Divine Power"
     levels: { cleric: 4 }
     school: evocation
     descriptors: []
+    components: { df: required }
   - id: dominate-animal
     potion: true
     name: "Dominate Animal"
@@ -903,6 +962,7 @@ entries:
     levels: { cleric: 1 }
     school: necromancy
     descriptors: [fear, mind-affecting]
+    components: { df: required }
   - id: dream
     name: "Dream"
     levels: { bard: 5, sorcerer: 5, wizard: 5 }
@@ -914,6 +974,7 @@ entries:
     levels: { bard: 2, cleric: 2, paladin: 2, sorcerer: 2, wizard: 2 }
     school: transmutation
     descriptors: []
+    components: { df: instead-of-material }
   - id: eagle-s-splendor-mass
     name: "Eagle's Splendor, Mass"
     levels: { bard: 6, cleric: 6, sorcerer: 6, wizard: 6 }
@@ -924,6 +985,7 @@ entries:
     levels: { cleric: 8, druid: 8 }
     school: evocation
     descriptors: [earth]
+    components: { df: required }
   - id: elemental-body-i
     name: "Elemental Body I"
     levels: { sorcerer: 4, wizard: 4 }
@@ -981,6 +1043,7 @@ entries:
     levels: { druid: 1, ranger: 1 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: enthrall
     potion: true
     name: "Enthrall"
@@ -1034,6 +1097,7 @@ entries:
     levels: { druid: 1 }
     school: evocation
     descriptors: [light]
+    components: { df: required }
   - id: false-life
     name: "False Life"
     levels: { sorcerer: 2, wizard: 2 }
@@ -1044,6 +1108,7 @@ entries:
     levels: { bard: 5, sorcerer: 5, wizard: 5 }
     school: illusion
     descriptors: []
+    components: { materials: [{ item: crushed-jade-250 }] }
   - id: fear
     name: "Fear"
     levels: { bard: 3, sorcerer: 4, wizard: 4 }
@@ -1095,6 +1160,7 @@ entries:
     levels: { druid: 2, sorcerer: 4, wizard: 4 }
     school: abjuration
     descriptors: [fire]
+    components: { materials: [{ item: gold-dust-25 }] }
   - id: fireball
     name: "Fireball"
     levels: { sorcerer: 3, wizard: 3 }
@@ -1111,16 +1177,19 @@ entries:
     levels: { druid: 2 }
     school: evocation
     descriptors: [fire]
+    components: { df: required }
   - id: flame-strike
     name: "Flame Strike"
     levels: { cleric: 5, druid: 4 }
     school: evocation
     descriptors: [fire]
+    components: { df: required }
   - id: flaming-sphere
     name: "Flaming Sphere"
     levels: { druid: 2, sorcerer: 2, wizard: 2 }
     school: evocation
     descriptors: [fire]
+    components: { df: instead-of-material }
   - id: flare
     name: "Flare"
     levels: { bard: 0, druid: 0, sorcerer: 0, wizard: 0 }
@@ -1152,11 +1221,13 @@ entries:
     levels: { cleric: 6 }
     school: abjuration
     descriptors: []
+    components: { df: required, materials: [{ item: holy-water-and-incense-1500, quantity: 1, per: { label: "60-foot cube", quantity: 1, min: 0 } }] }
   - id: forcecage
     name: "Forcecage"
     levels: { sorcerer: 7, wizard: 7 }
     school: evocation
     descriptors: [force]
+    components: { materials: [{ item: ruby-dust-500 }] }
   - id: forceful-hand
     name: "Forceful Hand"
     levels: { sorcerer: 6, wizard: 6 }
@@ -1167,6 +1238,7 @@ entries:
     levels: { druid: 9, sorcerer: 9, wizard: 9 }
     school: divination
     descriptors: []
+    components: { df: instead-of-material }
   - id: form-of-the-dragon-i
     name: "Form of the Dragon I"
     levels: { sorcerer: 6, wizard: 6 }
@@ -1188,6 +1260,7 @@ entries:
     levels: { bard: 2, sorcerer: 2, wizard: 2 }
     school: transmutation
     descriptors: []
+    components: { df: instead-of-material }
   - id: fox-s-cunning-mass
     name: "Fox's Cunning, Mass"
     levels: { bard: 6, sorcerer: 6, wizard: 6 }
@@ -1203,6 +1276,7 @@ entries:
     levels: { bard: 4, cleric: 4, druid: 4, ranger: 4 }
     school: abjuration
     descriptors: []
+    components: { df: required }
   - id: freezing-sphere
     name: "Freezing Sphere"
     levels: { sorcerer: 6, wizard: 6 }
@@ -1214,6 +1288,7 @@ entries:
     levels: { bard: 3, sorcerer: 3, wizard: 3 }
     school: transmutation
     descriptors: []
+    components: { df: instead-of-material }
   - id: gate
     name: "Gate"
     levels: { cleric: 9, sorcerer: 9, wizard: 9 }
@@ -1236,6 +1311,7 @@ entries:
     levels: { cleric: 2, sorcerer: 3, wizard: 3 }
     school: necromancy
     descriptors: []
+    components: { df: instead-of-material }
   - id: ghost-sound
     name: "Ghost Sound"
     levels: { bard: 0, sorcerer: 0, wizard: 0 }
@@ -1262,6 +1338,7 @@ entries:
     levels: { cleric: 4, druid: 4 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: glibness
     name: "Glibness"
     levels: { bard: 3 }
@@ -1287,6 +1364,7 @@ entries:
     levels: { cleric: 3 }
     school: abjuration
     descriptors: []
+    components: { materials: [{ item: diamond-dust-200 }] }
   - id: glyph-of-warding-greater
     name: "Glyph of Warding, Greater"
     levels: { cleric: 6 }
@@ -1304,6 +1382,7 @@ entries:
     levels: { druid: 1 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: grasping-hand
     name: "Grasping Hand"
     levels: { sorcerer: 7, wizard: 7 }
@@ -1336,6 +1415,7 @@ entries:
     levels: { cleric: 5, druid: 5 }
     school: evocation
     descriptors: [good]
+    components: { df: required, materials: [{ item: herbs-oils-and-incense-1000, quantity: 1, per: { label: "level of the spell tied to the area", quantity: 1, min: 0 } }] }
   - id: hallucinatory-terrain
     name: "Hallucinatory Terrain"
     levels: { bard: 4, sorcerer: 4, wizard: 4 }
@@ -1380,16 +1460,19 @@ entries:
     levels: { druid: 2 }
     school: transmutation
     descriptors: [fire]
+    components: { df: required }
   - id: helping-hand
     name: "Helping Hand"
     levels: { cleric: 3 }
     school: evocation
     descriptors: []
+    components: { df: required }
   - id: heroes-feast
     name: "Heroes' Feast"
     levels: { bard: 6, cleric: 6 }
     school: conjuration
     descriptors: [creation]
+    components: { df: required }
   - id: heroism
     potion: true
     name: "Heroism"
@@ -1407,12 +1490,14 @@ entries:
     levels: { druid: 1, ranger: 1 }
     school: abjuration
     descriptors: []
+    components: { df: required }
   - id: hide-from-undead
     potion: true
     name: "Hide from Undead"
     levels: { cleric: 1 }
     school: abjuration
     descriptors: []
+    components: { df: required }
   - id: hideous-laughter
     potion: true
     name: "Hideous Laughter"
@@ -1430,6 +1515,7 @@ entries:
     levels: { bard: 4, sorcerer: 5, wizard: 5 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { df: instead-of-material }
   - id: hold-monster-mass
     name: "Hold Monster, Mass"
     levels: { sorcerer: 9, wizard: 9 }
@@ -1441,6 +1527,7 @@ entries:
     levels: { bard: 2, cleric: 2, sorcerer: 3, wizard: 3 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { df: instead-of-focus }
   - id: hold-person-mass
     name: "Hold Person, Mass"
     levels: { sorcerer: 7, wizard: 7 }
@@ -1457,6 +1544,7 @@ entries:
     levels: { cleric: 8 }
     school: abjuration
     descriptors: [good]
+    components: { foci: [{ item: tiny-reliquary-500 }] }
   - id: holy-smite
     name: "Holy Smite"
     levels: { cleric: 4 }
@@ -1477,6 +1565,7 @@ entries:
     levels: { sorcerer: 8, wizard: 8 }
     school: necromancy
     descriptors: []
+    components: { df: instead-of-material }
   - id: hypnotic-pattern
     name: "Hypnotic Pattern"
     levels: { bard: 2, sorcerer: 2, wizard: 2 }
@@ -1492,6 +1581,7 @@ entries:
     levels: { druid: 4, sorcerer: 4, wizard: 4 }
     school: evocation
     descriptors: [cold]
+    components: { df: instead-of-material }
   - id: identify
     name: "Identify"
     levels: { bard: 1, sorcerer: 1, wizard: 1 }
@@ -1502,6 +1592,7 @@ entries:
     levels: { bard: 3, sorcerer: 3, wizard: 3 }
     school: illusion
     descriptors: [mind-affecting]
+    components: { materials: [{ item: lead-ink-50 }] }
   - id: illusory-wall
     name: "Illusory Wall"
     levels: { sorcerer: 4, wizard: 4 }
@@ -1512,6 +1603,7 @@ entries:
     levels: { cleric: 4 }
     school: evocation
     descriptors: []
+    components: { df: required }
   - id: implosion
     name: "Implosion"
     levels: { cleric: 9 }
@@ -1580,11 +1672,13 @@ entries:
     levels: { cleric: 5, druid: 5 }
     school: conjuration
     descriptors: []
+    components: { df: required }
   - id: instant-summons
     name: "Instant Summons"
     levels: { sorcerer: 7, wizard: 7 }
     school: conjuration
     descriptors: []
+    components: { materials: [{ item: sapphire-1000 }] }
   - id: interposing-hand
     name: "Interposing Hand"
     levels: { sorcerer: 5, wizard: 5 }
@@ -1596,6 +1690,7 @@ entries:
     levels: { bard: 2, sorcerer: 2, wizard: 2 }
     school: illusion
     descriptors: []
+    components: { df: instead-of-material }
   - id: invisibility-greater
     name: "Invisibility, Greater"
     levels: { bard: 4, sorcerer: 4, wizard: 4 }
@@ -1621,6 +1716,7 @@ entries:
     levels: { sorcerer: 8, wizard: 8 }
     school: transmutation
     descriptors: []
+    components: { df: instead-of-material }
   - id: ironwood
     name: "Ironwood"
     levels: { druid: 6 }
@@ -1659,6 +1755,7 @@ entries:
     levels: { bard: 4, sorcerer: 6, wizard: 6 }
     school: divination
     descriptors: []
+    components: { materials: [{ item: incense-250 }], foci: [{ item: ivory-pieces-200 }] }
   - id: levitate
     potion: true
     name: "Levitate"
@@ -1671,6 +1768,7 @@ entries:
     levels: { bard: 0, cleric: 0, druid: 0, sorcerer: 0, wizard: 0 }
     school: evocation
     descriptors: [light]
+    components: { df: instead-of-material }
   - id: lightning-bolt
     name: "Lightning Bolt"
     levels: { sorcerer: 3, wizard: 3 }
@@ -1681,6 +1779,7 @@ entries:
     levels: { sorcerer: 7, wizard: 7 }
     school: universal
     descriptors: []
+    components: { materials: [{ item: diamond-1500 }] }
   - id: liveoak
     name: "Liveoak"
     levels: { druid: 6 }
@@ -1696,6 +1795,7 @@ entries:
     levels: { bard: 2, cleric: 3, sorcerer: 2, wizard: 2 }
     school: divination
     descriptors: []
+    components: { df: instead-of-focus }
   - id: longstrider
     name: "Longstrider"
     levels: { druid: 1, ranger: 1 }
@@ -1738,6 +1838,7 @@ entries:
     levels: { sorcerer: 7, wizard: 7 }
     school: conjuration
     descriptors: []
+    components: { foci: [{ item: mansion-miniatures-15 }] }
   - id: mage-s-private-sanctum
     name: "Mage's Private Sanctum"
     levels: { sorcerer: 5, wizard: 5 }
@@ -1748,6 +1849,7 @@ entries:
     levels: { sorcerer: 7, wizard: 7 }
     school: evocation
     descriptors: [force]
+    components: { foci: [{ item: platinum-sword-250 }] }
   - id: magic-aura
     potion: true
     name: "Magic Aura"
@@ -1764,6 +1866,7 @@ entries:
     levels: { cleric: 3, paladin: 3, sorcerer: 3, wizard: 3 }
     school: abjuration
     descriptors: [good]
+    components: { df: instead-of-material }
   - id: magic-circle-against-good
     name: "Magic Circle against Good"
     levels: { cleric: 3, sorcerer: 3, wizard: 3 }
@@ -1780,6 +1883,7 @@ entries:
     levels: { druid: 1, ranger: 1 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: magic-fang-greater
     potion: true
     name: "Magic Fang, Greater"
@@ -1791,6 +1895,7 @@ entries:
     levels: { sorcerer: 5, wizard: 5 }
     school: necromancy
     descriptors: []
+    components: { foci: [{ item: gem-or-crystal-100 }] }
   - id: magic-missile
     potion: true
     name: "Magic Missile"
@@ -1803,30 +1908,35 @@ entries:
     levels: { bard: 1, sorcerer: 2, wizard: 2 }
     school: illusion
     descriptors: []
+    components: { materials: [{ item: honeycomb-and-jade-dust-10 }] }
   - id: magic-stone
     potion: true
     name: "Magic Stone"
     levels: { cleric: 1, druid: 1 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: magic-vestment
     potion: true
     name: "Magic Vestment"
     levels: { cleric: 3 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: magic-weapon
     potion: true
     name: "Magic Weapon"
     levels: { cleric: 1, paladin: 1, sorcerer: 1, wizard: 1 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: magic-weapon-greater
     potion: true
     name: "Magic Weapon, Greater"
     levels: { cleric: 4, paladin: 3, sorcerer: 3, wizard: 3 }
     school: transmutation
     descriptors: []
+    components: { df: instead-of-material }
   - id: major-creation
     name: "Major Creation"
     levels: { sorcerer: 5, wizard: 5 }
@@ -1847,6 +1957,7 @@ entries:
     levels: { cleric: 5, paladin: 4 }
     school: necromancy
     descriptors: []
+    components: { df: required }
   - id: maze
     name: "Maze"
     levels: { sorcerer: 8, wizard: 8 }
@@ -1857,6 +1968,7 @@ entries:
     levels: { cleric: 3, druid: 3 }
     school: transmutation
     descriptors: [earth]
+    components: { df: required }
   - id: mending
     name: "Mending"
     levels: { bard: 0, cleric: 0, druid: 0, sorcerer: 0, wizard: 0 }
@@ -1924,6 +2036,7 @@ entries:
     levels: { sorcerer: 4, wizard: 4 }
     school: transmutation
     descriptors: []
+    components: { foci: [{ item: ivory-plaque-50 }] }
   - id: modify-memory
     name: "Modify Memory"
     levels: { bard: 4 }
@@ -1950,6 +2063,7 @@ entries:
     levels: { bard: 4, cleric: 4, druid: 3, paladin: 4, ranger: 3 }
     school: conjuration
     descriptors: []
+    components: { df: instead-of-material }
   - id: nightmare
     name: "Nightmare"
     levels: { bard: 5, sorcerer: 5, wizard: 5 }
@@ -1961,12 +2075,14 @@ entries:
     levels: { ranger: 4, sorcerer: 3, wizard: 3 }
     school: abjuration
     descriptors: []
+    components: { materials: [{ item: diamond-dust-50 }] }
   - id: obscure-object
     potion: true
     name: "Obscure Object"
     levels: { bard: 1, cleric: 3, sorcerer: 2, wizard: 2 }
     school: abjuration
     descriptors: []
+    components: { df: instead-of-material }
   - id: obscuring-mist
     name: "Obscuring Mist"
     levels: { cleric: 1, druid: 1, sorcerer: 1, wizard: 1 }
@@ -1994,6 +2110,7 @@ entries:
     levels: { cleric: 2, druid: 2, paladin: 2, ranger: 2, sorcerer: 2, wizard: 2 }
     school: transmutation
     descriptors: []
+    components: { df: instead-of-material }
   - id: owl-s-wisdom-mass
     name: "Owl's Wisdom, Mass"
     levels: { cleric: 6, druid: 6, sorcerer: 6, wizard: 6 }
@@ -2005,6 +2122,7 @@ entries:
     levels: { druid: 1, ranger: 1 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: passwall
     name: "Passwall"
     levels: { sorcerer: 5, wizard: 5 }
@@ -2041,6 +2159,7 @@ entries:
     levels: { sorcerer: 2, wizard: 2 }
     school: illusion
     descriptors: []
+    components: { materials: [{ item: phantom-trap-dust-50 }] }
   - id: phase-door
     name: "Phase Door"
     levels: { sorcerer: 7, wizard: 7 }
@@ -2051,16 +2170,19 @@ entries:
     levels: { cleric: 6 }
     school: conjuration
     descriptors: []
+    components: { df: required, materials: [{ item: offerings-1250 }], note: "Plus payment for the outsider's service." }
   - id: planar-ally-greater
     name: "Planar Ally, Greater"
     levels: { cleric: 8 }
     school: conjuration
     descriptors: []
+    components: { df: required, materials: [{ item: offerings-2500 }], note: "Plus payment for the outsider's service." }
   - id: planar-ally-lesser
     name: "Planar Ally, Lesser"
     levels: { cleric: 4 }
     school: conjuration
     descriptors: []
+    components: { df: required, materials: [{ item: offerings-500 }], note: "Plus payment for the outsider's service." }
   - id: planar-binding
     name: "Planar Binding"
     levels: { sorcerer: 6, wizard: 6 }
@@ -2087,6 +2209,7 @@ entries:
     levels: { druid: 3, ranger: 3 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: plant-shape-i
     name: "Plant Shape I"
     levels: { sorcerer: 5, wizard: 5 }
@@ -2108,6 +2231,7 @@ entries:
     levels: { cleric: 4, druid: 3 }
     school: necromancy
     descriptors: []
+    components: { df: required }
   - id: polar-ray
     name: "Polar Ray"
     levels: { sorcerer: 8, wizard: 8 }
@@ -2123,6 +2247,7 @@ entries:
     levels: { sorcerer: 8, wizard: 8 }
     school: transmutation
     descriptors: []
+    components: { df: instead-of-material }
   - id: polymorph-greater
     name: "Polymorph, Greater"
     levels: { sorcerer: 7, wizard: 7 }
@@ -2148,6 +2273,7 @@ entries:
     levels: { cleric: 3, paladin: 3 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { df: required }
   - id: prestidigitation
     potion: true
     name: "Prestidigitation"
@@ -2179,11 +2305,13 @@ entries:
     levels: { bard: 6, sorcerer: 6, wizard: 6 }
     school: illusion
     descriptors: []
+    components: { materials: [{ item: fleece-and-jade-dust-25 }] }
   - id: project-image
     name: "Project Image"
     levels: { bard: 6, sorcerer: 7, wizard: 7 }
     school: illusion
     descriptors: []
+    components: { materials: [{ item: replica-of-yourself-5 }] }
   - id: protection-from-arrows
     potion: true
     name: "Protection from Arrows"
@@ -2202,12 +2330,14 @@ entries:
     levels: { cleric: 3, druid: 3, ranger: 2, sorcerer: 3, wizard: 3 }
     school: abjuration
     descriptors: []
+    components: { df: required }
   - id: protection-from-evil
     potion: true
     name: "Protection from Evil"
     levels: { cleric: 1, paladin: 1, sorcerer: 1, wizard: 1 }
     school: abjuration
     descriptors: [good]
+    components: { df: instead-of-material }
   - id: protection-from-good
     potion: true
     name: "Protection from Good"
@@ -2225,6 +2355,7 @@ entries:
     levels: { sorcerer: 8, wizard: 8 }
     school: abjuration
     descriptors: []
+    components: { materials: [{ item: diamond-500 }], foci: [{ item: diamond-1000, quantity: 0, per: { label: "target", quantity: 1, min: 1 } }] }
   - id: prying-eyes
     name: "Prying Eyes"
     levels: { sorcerer: 5, wizard: 5 }
@@ -2253,6 +2384,7 @@ entries:
     levels: { druid: 3 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: rage
     potion: true
     name: "Rage"
@@ -2269,6 +2401,7 @@ entries:
     levels: { cleric: 5 }
     school: conjuration
     descriptors: []
+    components: { df: required, materials: [{ item: diamond-5000 }] }
   - id: ray-of-enfeeblement
     name: "Ray of Enfeeblement"
     levels: { sorcerer: 1, wizard: 1 }
@@ -2311,16 +2444,19 @@ entries:
     levels: { cleric: 7, sorcerer: 9, wizard: 9 }
     school: conjuration
     descriptors: []
+    components: { materials: [{ item: prepared-object-1500 }] }
   - id: regenerate
     name: "Regenerate"
     levels: { cleric: 7, druid: 9 }
     school: conjuration
     descriptors: []
+    components: { df: required }
   - id: reincarnate
     name: "Reincarnate"
     levels: { druid: 4 }
     school: transmutation
     descriptors: []
+    components: { df: required, materials: [{ item: rare-oils-1000 }] }
   - id: remove-blindness-deafness
     potion: true
     name: "Remove Blindness/Deafness"
@@ -2361,6 +2497,7 @@ entries:
     levels: { bard: 4, cleric: 4, druid: 4, ranger: 3 }
     school: abjuration
     descriptors: []
+    components: { df: required }
   - id: repel-wood
     name: "Repel Wood"
     levels: { druid: 6 }
@@ -2371,6 +2508,7 @@ entries:
     levels: { cleric: 7, sorcerer: 6, wizard: 6 }
     school: abjuration
     descriptors: []
+    components: { df: instead-of-focus, foci: [{ item: canine-statuettes-50 }] }
   - id: resilient-sphere
     name: "Resilient Sphere"
     levels: { sorcerer: 4, wizard: 4 }
@@ -2382,22 +2520,26 @@ entries:
     levels: { cleric: 2, druid: 2, paladin: 2, ranger: 1, sorcerer: 2, wizard: 2 }
     school: abjuration
     descriptors: []
+    components: { df: required }
   - id: resistance
     potion: true
     name: "Resistance"
     levels: { bard: 0, cleric: 0, druid: 0, paladin: 1, sorcerer: 0, wizard: 0 }
     school: abjuration
     descriptors: []
+    components: { df: instead-of-material }
   - id: restoration
     name: "Restoration"
     levels: { cleric: 4, paladin: 4 }
     school: conjuration
     descriptors: []
+    components: { variants: [{ label: "Standard (100 gp)", materials: [{ item: diamond-dust-100 }] }, { label: "Permanent negative level (1,000 gp)", materials: [{ item: diamond-dust-1000 }] }] }
   - id: restoration-greater
     name: "Restoration, Greater"
     levels: { cleric: 7 }
     school: conjuration
     descriptors: []
+    components: { materials: [{ item: diamond-dust-5000 }] }
   - id: restoration-lesser
     potion: true
     name: "Restoration, Lesser"
@@ -2409,16 +2551,19 @@ entries:
     levels: { cleric: 7 }
     school: conjuration
     descriptors: []
+    components: { df: required, materials: [{ item: diamond-10000 }] }
   - id: reverse-gravity
     name: "Reverse Gravity"
     levels: { druid: 8, sorcerer: 7, wizard: 7 }
     school: transmutation
     descriptors: []
+    components: { df: instead-of-material }
   - id: righteous-might
     name: "Righteous Might"
     levels: { cleric: 5 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: rope-trick
     potion: true
     name: "Rope Trick"
@@ -2430,12 +2575,14 @@ entries:
     levels: { druid: 4 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: sanctuary
     potion: true
     name: "Sanctuary"
     levels: { cleric: 1 }
     school: abjuration
     descriptors: []
+    components: { df: required }
   - id: scare
     potion: true
     name: "Scare"
@@ -2462,6 +2609,7 @@ entries:
     levels: { bard: 3, cleric: 5, druid: 4, sorcerer: 4, wizard: 4 }
     school: divination
     descriptors: []
+    components: { df: instead-of-material, foci: [{ item: silver-mirror-1000 }] }
   - id: scrying-greater
     name: "Scrying, Greater"
     levels: { bard: 6, cleric: 7, druid: 7, sorcerer: 7, wizard: 7 }
@@ -2508,11 +2656,13 @@ entries:
     levels: { cleric: 4, sorcerer: 5, wizard: 5 }
     school: evocation
     descriptors: []
+    components: { df: instead-of-material }
   - id: sepia-snake-sigil
     name: "Sepia Snake Sigil"
     levels: { bard: 3, sorcerer: 3, wizard: 3 }
     school: conjuration
     descriptors: [force]
+    components: { materials: [{ item: powdered-amber-500 }] }
   - id: sequester
     name: "Sequester"
     levels: { sorcerer: 7, wizard: 7 }
@@ -2558,12 +2708,14 @@ entries:
     levels: { druid: 9, sorcerer: 9, wizard: 9 }
     school: transmutation
     descriptors: []
+    components: { foci: [{ item: jade-circlet-1500 }] }
   - id: shatter
     potion: true
     name: "Shatter"
     levels: { bard: 2, cleric: 2, sorcerer: 2, wizard: 2 }
     school: evocation
     descriptors: [sonic]
+    components: { df: instead-of-material }
   - id: shield
     name: "Shield"
     levels: { sorcerer: 1, wizard: 1 }
@@ -2580,18 +2732,21 @@ entries:
     levels: { cleric: 8 }
     school: abjuration
     descriptors: [lawful]
+    components: { foci: [{ item: tiny-reliquary-500 }] }
   - id: shield-other
     potion: true
     name: "Shield Other"
     levels: { cleric: 2, paladin: 2 }
     school: abjuration
     descriptors: []
+    components: { foci: [{ item: platinum-rings-50 }] }
   - id: shillelagh
     potion: true
     name: "Shillelagh"
     levels: { druid: 1 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: shocking-grasp
     potion: true
     name: "Shocking Grasp"
@@ -2629,6 +2784,7 @@ entries:
     levels: { sorcerer: 7, wizard: 7 }
     school: illusion
     descriptors: []
+    components: { materials: [{ item: ruby-dust-500, quantity: 0, per: { label: "Hit Die of the simulacrum", quantity: 1, min: 1 } }] }
   - id: slay-living
     name: "Slay Living"
     levels: { cleric: 5 }
@@ -2644,6 +2800,7 @@ entries:
     levels: { druid: 3, sorcerer: 3, wizard: 3 }
     school: conjuration
     descriptors: [cold]
+    components: { df: instead-of-material }
   - id: slow
     potion: true
     name: "Slow"
@@ -2656,11 +2813,13 @@ entries:
     levels: { druid: 3, ranger: 2 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: soften-earth-and-stone
     name: "Soften Earth and Stone"
     levels: { druid: 2 }
     school: transmutation
     descriptors: [earth]
+    components: { df: required }
   - id: solid-fog
     name: "Solid Fog"
     levels: { sorcerer: 4, wizard: 4 }
@@ -2681,6 +2840,7 @@ entries:
     levels: { bard: 2, cleric: 2 }
     school: evocation
     descriptors: [sonic]
+    components: { df: instead-of-focus }
   - id: speak-with-animals
     name: "Speak with Animals"
     levels: { bard: 3, druid: 1, ranger: 1 }
@@ -2691,6 +2851,7 @@ entries:
     levels: { cleric: 3 }
     school: necromancy
     descriptors: [language-dependent]
+    components: { df: required }
   - id: speak-with-plants
     name: "Speak with Plants"
     levels: { bard: 4, druid: 3, ranger: 2 }
@@ -2706,6 +2867,7 @@ entries:
     levels: { cleric: 4 }
     school: abjuration
     descriptors: []
+    components: { df: required }
   - id: spell-immunity-greater
     name: "Spell Immunity, Greater"
     levels: { cleric: 8 }
@@ -2716,11 +2878,13 @@ entries:
     levels: { cleric: 5 }
     school: abjuration
     descriptors: []
+    components: { df: required }
   - id: spell-turning
     name: "Spell Turning"
     levels: { sorcerer: 7, wizard: 7 }
     school: abjuration
     descriptors: []
+    components: { df: instead-of-material }
   - id: spellstaff
     name: "Spellstaff"
     levels: { druid: 6 }
@@ -2737,16 +2901,19 @@ entries:
     levels: { druid: 3, ranger: 2 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: spike-stones
     name: "Spike Stones"
     levels: { druid: 4 }
     school: transmutation
     descriptors: [earth]
+    components: { df: required }
   - id: spiritual-weapon
     name: "Spiritual Weapon"
     levels: { cleric: 2 }
     school: evocation
     descriptors: [force]
+    components: { df: required }
   - id: stabilize
     potion: true
     name: "Stabilize"
@@ -2775,11 +2942,13 @@ entries:
     levels: { cleric: 3, druid: 3, sorcerer: 4, wizard: 4 }
     school: transmutation
     descriptors: [earth]
+    components: { df: instead-of-material }
   - id: stone-tell
     name: "Stone Tell"
     levels: { druid: 6 }
     school: divination
     descriptors: []
+    components: { df: required }
   - id: stone-to-flesh
     name: "Stone to Flesh"
     levels: { sorcerer: 6, wizard: 6 }
@@ -2790,6 +2959,7 @@ entries:
     levels: { druid: 5, sorcerer: 4, wizard: 4 }
     school: abjuration
     descriptors: []
+    components: { materials: [{ item: diamond-dust-250 }] }
   - id: storm-of-vengeance
     name: "Storm of Vengeance"
     levels: { cleric: 9, druid: 9 }
@@ -2816,6 +2986,7 @@ entries:
     levels: { bard: 1, cleric: 1, sorcerer: 1, wizard: 1 }
     school: conjuration
     descriptors: []
+    components: { df: instead-of-focus }
   - id: summon-monster-ii
     name: "Summon Monster II"
     levels: { bard: 2, cleric: 2, sorcerer: 2, wizard: 2 }
@@ -2861,6 +3032,7 @@ entries:
     levels: { druid: 1, ranger: 1 }
     school: conjuration
     descriptors: []
+    components: { df: required }
   - id: summon-nature-s-ally-ii
     name: "Summon Nature's Ally II"
     levels: { druid: 2, ranger: 2 }
@@ -2906,56 +3078,67 @@ entries:
     levels: { bard: 2, druid: 2, sorcerer: 2, wizard: 2 }
     school: conjuration
     descriptors: []
+    components: { df: instead-of-material }
   - id: sunbeam
     name: "Sunbeam"
     levels: { druid: 7 }
     school: evocation
     descriptors: [light]
+    components: { df: required }
   - id: sunburst
     name: "Sunburst"
     levels: { druid: 8, sorcerer: 8, wizard: 8 }
     school: evocation
     descriptors: [light]
+    components: { df: instead-of-material }
   - id: symbol-of-death
     name: "Symbol of Death"
     levels: { cleric: 8, sorcerer: 8, wizard: 8 }
     school: necromancy
     descriptors: [death]
+    components: { materials: [{ item: diamond-and-opal-dust-5000, quantity: 2 }] }
   - id: symbol-of-fear
     name: "Symbol of Fear"
     levels: { cleric: 6, sorcerer: 6, wizard: 6 }
     school: necromancy
     descriptors: [fear, mind-affecting]
+    components: { materials: [{ item: diamond-and-opal-dust-1000 }] }
   - id: symbol-of-insanity
     name: "Symbol of Insanity"
     levels: { cleric: 8, sorcerer: 8, wizard: 8 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { materials: [{ item: diamond-and-opal-dust-5000 }] }
   - id: symbol-of-pain
     name: "Symbol of Pain"
     levels: { cleric: 5, sorcerer: 5, wizard: 5 }
     school: necromancy
     descriptors: [evil]
+    components: { materials: [{ item: diamond-and-opal-dust-1000 }] }
   - id: symbol-of-persuasion
     name: "Symbol of Persuasion"
     levels: { cleric: 6, sorcerer: 6, wizard: 6 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { materials: [{ item: diamond-and-opal-dust-5000 }] }
   - id: symbol-of-sleep
     name: "Symbol of Sleep"
     levels: { cleric: 5, sorcerer: 5, wizard: 5 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { materials: [{ item: diamond-and-opal-dust-1000 }] }
   - id: symbol-of-stunning
     name: "Symbol of Stunning"
     levels: { cleric: 7, sorcerer: 7, wizard: 7 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { materials: [{ item: diamond-and-opal-dust-5000 }] }
   - id: symbol-of-weakness
     name: "Symbol of Weakness"
     levels: { cleric: 7, sorcerer: 7, wizard: 7 }
     school: necromancy
     descriptors: []
+    components: { materials: [{ item: diamond-and-opal-dust-5000 }] }
   - id: sympathetic-vibration
     name: "Sympathetic Vibration"
     levels: { bard: 6 }
@@ -2966,6 +3149,7 @@ entries:
     levels: { druid: 9, sorcerer: 8, wizard: 8 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { materials: [{ item: crushed-pearls-1500 }] }
   - id: telekinesis
     name: "Telekinesis"
     levels: { sorcerer: 5, wizard: 5 }
@@ -3001,11 +3185,13 @@ entries:
     levels: { sorcerer: 9, wizard: 9 }
     school: conjuration
     descriptors: []
+    components: { materials: [{ item: amber-dust-1000 }] }
   - id: temporal-stasis
     name: "Temporal Stasis"
     levels: { sorcerer: 8, wizard: 8 }
     school: transmutation
     descriptors: []
+    components: { materials: [{ item: gem-dust-5000 }] }
   - id: time-stop
     name: "Time Stop"
     levels: { sorcerer: 9, wizard: 9 }
@@ -3022,6 +3208,7 @@ entries:
     levels: { bard: 2, cleric: 4, sorcerer: 3, wizard: 3 }
     school: divination
     descriptors: []
+    components: { df: instead-of-material }
   - id: touch-of-fatigue
     potion: true
     name: "Touch of Fatigue"
@@ -3044,16 +3231,19 @@ entries:
     levels: { druid: 7 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: transmute-mud-to-rock
     name: "Transmute Mud to Rock"
     levels: { druid: 5, sorcerer: 5, wizard: 5 }
     school: transmutation
     descriptors: [earth]
+    components: { df: instead-of-material }
   - id: transmute-rock-to-mud
     name: "Transmute Rock to Mud"
     levels: { druid: 5, sorcerer: 5, wizard: 5 }
     school: transmutation
     descriptors: [earth]
+    components: { df: instead-of-material }
   - id: transport-via-plants
     name: "Transport via Plants"
     levels: { druid: 6 }
@@ -3064,26 +3254,31 @@ entries:
     levels: { sorcerer: 8, wizard: 8 }
     school: conjuration
     descriptors: []
+    components: { materials: [{ item: gem-1000, quantity: 0, per: { label: "Hit Die of the trapped creature", quantity: 1, min: 1 } }] }
   - id: tree-shape
     name: "Tree Shape"
     levels: { druid: 2, ranger: 3 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: tree-stride
     name: "Tree Stride"
     levels: { druid: 5, ranger: 4 }
     school: conjuration
     descriptors: []
+    components: { df: required }
   - id: true-resurrection
     name: "True Resurrection"
     levels: { cleric: 9 }
     school: conjuration
     descriptors: []
+    components: { df: required, materials: [{ item: diamond-25000 }] }
   - id: true-seeing
     name: "True Seeing"
     levels: { cleric: 5, druid: 7, sorcerer: 6, wizard: 6 }
     school: divination
     descriptors: []
+    components: { materials: [{ item: eye-ointment-250 }] }
   - id: true-strike
     name: "True Strike"
     levels: { sorcerer: 1, wizard: 1 }
@@ -3094,6 +3289,7 @@ entries:
     levels: { cleric: 6, sorcerer: 6, wizard: 6 }
     school: necromancy
     descriptors: []
+    components: { df: instead-of-material, materials: [{ item: diamond-dust-500 }] }
   - id: undetectable-alignment
     potion: true
     name: "Undetectable Alignment"
@@ -3105,11 +3301,13 @@ entries:
     levels: { cleric: 5, druid: 5 }
     school: evocation
     descriptors: [evil]
+    components: { materials: [{ item: herbs-oils-and-incense-1000, quantity: 1, per: { label: "level of the spell tied to the area", quantity: 1, min: 0 } }] }
   - id: unholy-aura
     name: "Unholy Aura"
     levels: { cleric: 8 }
     school: abjuration
     descriptors: [evil]
+    components: { foci: [{ item: tiny-reliquary-500 }] }
   - id: unholy-blight
     name: "Unholy Blight"
     levels: { cleric: 4 }
@@ -3142,6 +3340,7 @@ entries:
     levels: { cleric: 0, druid: 0, paladin: 1 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: vision
     name: "Vision"
     levels: { sorcerer: 7, wizard: 7 }
@@ -3157,6 +3356,7 @@ entries:
     levels: { druid: 5, sorcerer: 4, wizard: 4 }
     school: evocation
     descriptors: [fire]
+    components: { df: instead-of-material }
   - id: wall-of-force
     name: "Wall of Force"
     levels: { sorcerer: 5, wizard: 5 }
@@ -3172,11 +3372,13 @@ entries:
     levels: { sorcerer: 6, wizard: 6 }
     school: conjuration
     descriptors: []
+    components: { materials: [{ item: gold-dust-50 }] }
   - id: wall-of-stone
     name: "Wall of Stone"
     levels: { cleric: 5, druid: 6, sorcerer: 5, wizard: 5 }
     school: conjuration
     descriptors: [earth]
+    components: { df: instead-of-material }
   - id: wall-of-thorns
     name: "Wall of Thorns"
     levels: { druid: 5 }
@@ -3194,12 +3396,14 @@ entries:
     levels: { cleric: 3, druid: 3, sorcerer: 3, wizard: 3 }
     school: transmutation
     descriptors: []
+    components: { df: instead-of-material }
   - id: water-walk
     potion: true
     name: "Water Walk"
     levels: { cleric: 3, ranger: 3 }
     school: transmutation
     descriptors: [water]
+    components: { df: required }
   - id: waves-of-exhaustion
     name: "Waves of Exhaustion"
     levels: { sorcerer: 7, wizard: 7 }
@@ -3225,6 +3429,7 @@ entries:
     levels: { druid: 8 }
     school: evocation
     descriptors: [air]
+    components: { df: required }
   - id: whispering-wind
     name: "Whispering Wind"
     levels: { bard: 2, sorcerer: 2, wizard: 2 }
@@ -3235,22 +3440,26 @@ entries:
     levels: { cleric: 6, druid: 7 }
     school: transmutation
     descriptors: [air]
+    components: { df: required }
   - id: wind-wall
     name: "Wind Wall"
     levels: { cleric: 3, druid: 3, ranger: 2, sorcerer: 3, wizard: 3 }
     school: evocation
     descriptors: [air]
+    components: { df: instead-of-material }
   - id: wish
     name: "Wish"
     levels: { sorcerer: 9, wizard: 9 }
     school: universal
     descriptors: []
+    components: { materials: [{ item: diamond-25000 }] }
   - id: wood-shape
     potion: true
     name: "Wood Shape"
     levels: { druid: 2 }
     school: transmutation
     descriptors: []
+    components: { df: required }
   - id: word-of-chaos
     name: "Word of Chaos"
     levels: { cleric: 7 }
@@ -3271,3 +3480,4 @@ entries:
     levels: { cleric: 2, paladin: 2 }
     school: enchantment
     descriptors: [mind-affecting]
+    components: { df: required }
