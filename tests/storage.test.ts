@@ -236,6 +236,17 @@ describe('versioned character roster', () => {
     expect(await store.create('bad', { ...draft(), homebrew: [bad] } as unknown as CharacterChoices)).toMatchObject({ ok: false, reason: 'error' });
   });
 
+  it('saves homebrew and disabled sources edited through a reactive draft session', async () => {
+    const store = setup().make();
+    await store.create('hero', draft());
+    const session = createDraftSession(store, 'hero', draft(), 1);
+    session.choices.homebrew = [structuredClone(temple)];
+    session.choices.disabledSources = ['hb-sarenrae01'];
+    await session.flush();
+    expect(session.status).toBe('saved');
+    expect(await store.load('hero')).toMatchObject({ status: 'restored', record: { choices: { homebrew: [temple], disabledSources: ['hb-sarenrae01'] } } });
+  });
+
   it('keeps incompatible legacy bytes while listing healthy rows and recovery notice', async () => {
     const { make, indexedDB } = setup();
     await seed(indexedDB, { schemaVersion: 99, id: 'opaque-old', payload: 'preserve' });

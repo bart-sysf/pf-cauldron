@@ -171,7 +171,7 @@ function save() {
   const failure = commitSource(next);
   if (failure) { errors.value = { form: failure }; return; }
   draft.value = undefined;
-  flash(`${form.isNew ? 'Added' : 'Saved'} ${entry.name}`);
+  flash(`${form.isNew ? 'Created' : 'Saved'} ${entry.name}`);
 }
 const removing = ref<HomebrewEntry>();
 function removeEntry() {
