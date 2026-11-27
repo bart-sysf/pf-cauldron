@@ -7,7 +7,7 @@ import {
   domainName, findSpell, heldDomains, isOpposition, metamagicTag, preparationSlots, spontaneousKind, spontaneousSpell,
   type SlotKind,
 } from '../engine/spell-preparation';
-import { slotWarning } from '../engine/spell-components';
+import { componentLine, slotWarning } from '../engine/spell-components';
 import { icons } from '../icons';
 import SavedPreparationsMenu from './SavedPreparationsMenu.vue';
 import type { SpellsApi } from './useSpells';
@@ -55,6 +55,7 @@ const flat = computed(() => levels.value.flatMap(({ rows }) => rows));
 const rovingKey = ref('');
 const rovingIndex = computed(() => Math.max(0, flat.value.findIndex(({ key }) => key === rovingKey.value)));
 const warningFor = (row: Row) => row.entry ? slotWarning(props.catalog, row.entry.spellId, ctx.value.characterClass.id, props.inventory) : undefined;
+const lineFor = (row: Row) => row.entry ? componentLine(props.catalog, row.entry.spellId, ctx.value.characterClass.id, props.inventory) : undefined;
 const slotName = (row: Row) => row.entry ? props.api.spellName(row.entry.spellId) : `an empty level ${row.level} slot`;
 
 function isActive(row: Row) {
@@ -143,7 +144,7 @@ const status = computed(() => props.api.basedOnName.value
               <span v-for="id in row.entry.metamagic ?? []" :key="id" class="mm">{{ metamagicTag(id) }}</span>
               <span v-if="row.double" class="mm">Opposition · 2 slots</span>
               <span v-if="baseLevel(row.entry) !== row.entry.slotLevel" class="slot-note">Level {{ baseLevel(row.entry) }} spell in a level {{ row.entry.slotLevel }} slot</span>
-              <span v-if="warningFor(row)" class="slot-warning"><FontAwesomeIcon :icon="icons.warning" class="button-icon" aria-hidden="true" />{{ warningFor(row) }}</span>
+              <span v-if="lineFor(row)" class="slot-warning" :class="{ 'is-met': !lineFor(row)!.missing }"><FontAwesomeIcon :icon="lineFor(row)!.missing ? icons.warning : icons.check" class="button-icon" aria-hidden="true" />{{ lineFor(row)!.text }}</span>
             </template>
             <span v-else class="slot-empty">{{ emptyLabel(row) }}</span>
           </span>

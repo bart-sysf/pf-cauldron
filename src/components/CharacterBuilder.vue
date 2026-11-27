@@ -635,14 +635,14 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
 
 <template>
   <CharacterHeader v-if="phase === 'character' && active" :name="characterName(choices.name)" :identity="identityLine"
-    :status="saveState.label" :status-tone="saveState.tone" :status-action="saveState.action" :heading="view.mode === 'dashboard'"
+    :status="saveState.label" :status-tone="saveState.tone" :status-action="saveState.action" :heading="false"
     :settings-href="characterHref({ mode: 'settings' }, activeId)"
     :sync-status="activeSyncStatus" @sync="openSyncDialog" @sync-status="openSyncStatus"
     @retry="save()" @reload="showLocation({ reload: true })" @delete="openDelete" @export="exportCharacter" />
   <header v-else class="app-header">
     <div class="app-shell app-header-inner">
       <div class="app-brand">
-        <span class="brand-lockup"><a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" />Cauldron</a><span class="preview-badge" title="Cauldron is in preview and may still have bugs">Preview</span></span>
+        <span class="brand-lockup"><a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" /><span class="wordmark-stack"><span class="preview-badge" title="Cauldron is in preview and may still have bugs">Preview</span><span class="wordmark-text">Cauldron</span></span></a></span>
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="ruleset-label" aria-label="Pathfinder 1e character workbench">Pathfinder 1e<span class="ruleset-extra"> character workbench</span></span>
       </div>
@@ -754,7 +754,10 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
         <h1 id="character-view-heading" tabindex="-1">{{ sectionLabels[section] }}</h1>
       </div>
     </div>
-    <a v-else class="action-jump sheet-action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to character actions</a>
+    <template v-else>
+      <a class="action-jump sheet-action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to character actions</a>
+      <div class="editor-heading"><div><h1 id="character-view-heading" tabindex="-1">Dashboard</h1></div></div>
+    </template>
     <InstallHint v-if="!section" class="app-shell" />
     <div class="character-workspace">
       <DashboardStats v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" @toggle-state="toggleState" />

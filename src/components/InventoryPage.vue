@@ -119,7 +119,7 @@ function remove(kind: 'sell' | 'discard', entry: InventoryEntry) {
 /** The Set uses… form: which entry, and the numbers typed so far. */
 const settingUses = ref<{ key: string; left: number | string; total: number | string }>();
 const usesError = ref('');
-const panel = ref<'carried' | 'equipped' | 'stored'>('carried');
+const panel = ref<'carried' | 'equipped' | 'stored' | 'log'>('carried');
 const usesName = computed(() => {
   const entry = inventory.value?.entries.find(({ key }) => key === settingUses.value?.key);
   return entry ? customName(props.catalog, entry) : '';
@@ -184,6 +184,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
       <button type="button" :aria-pressed="panel === 'carried'" @click="panel = 'carried'">Carried</button>
       <button type="button" :aria-pressed="panel === 'equipped'" @click="panel = 'equipped'">Equipped</button>
       <button type="button" :aria-pressed="panel === 'stored'" @click="panel = 'stored'">Stored</button>
+      <button type="button" :aria-pressed="panel === 'log'" @click="panel = 'log'">Log</button>
     </div>
   </div>
   <div v-if="inventory" class="equipment-columns" :class="`panels-${panel}`">

@@ -102,9 +102,11 @@ p, li { text-wrap: pretty; }
   gap: 1rem;
 }
 .app-brand { display: flex; align-items: center; gap: 1rem; min-width: 0; }
-.wordmark { display: inline-flex; align-items: center; gap: .45rem; font-size: 1.55rem; color: inherit; text-decoration: none; white-space: nowrap; }
-.brand-lockup { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; }
-.preview-badge { flex-shrink: 0; padding: .1rem .4rem; border: 1px solid var(--bar-line); border-radius: 999px; font: 650 .625rem/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--on-bar); }
+.wordmark { display: inline-flex; align-items: center; gap: .55rem; font-size: 1.55rem; color: inherit; text-decoration: none; white-space: nowrap; }
+.brand-lockup { display: inline-flex; align-items: center; min-width: 0; }
+.wordmark-stack { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; line-height: 1; }
+.wordmark-stack .wordmark-text { line-height: 1.1; }
+.preview-badge { flex-shrink: 0; padding: .05rem .4rem; border: 1px solid var(--bar-line); border-radius: 999px; font: 650 .5625rem/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--on-bar); }
 .wordmark-icon { font-size: 1em; color: var(--on-bar-strong); }
 .brand-divider { width: 1px; height: 1.4rem; background: var(--bar-line); }
 .ruleset-label { font-size: .875rem; color: var(--on-bar); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -249,6 +251,7 @@ input[type="checkbox"]:disabled { cursor: default; }
 .stat-grid { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .stat-grid > div { border-bottom: 1px solid var(--line); padding: .7rem .5rem .55rem 0; }
 .stat-grid dt { color: var(--muted); font-size: .8125rem; line-height: 1.25; }
+.stat-note { display: block; color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
 .stat-grid dd { margin: .125rem 0 0; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .review-sheet { max-width: 62rem; }
 .review-body { padding-inline: clamp(1rem, 3vw, 2.25rem); }
@@ -798,14 +801,17 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .panel-switch { display: none; }
 @media (max-width: 52rem) {
   .panel-switch { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
-  .panels-carried :is(.panel-equipped, .panel-stored),
-  .panels-equipped :is(.panel-carried, .panel-stored),
-  .panels-stored :is(.panel-carried, .panel-equipped),
-  .panels-shop .panel-owned,
-  .panels-owned .panel-shop { display: none; }
+  .panels-carried :is(.panel-equipped, .panel-stored, .panel-log),
+  .panels-equipped :is(.panel-carried, .panel-stored, .panel-log),
+  .panels-stored :is(.panel-carried, .panel-equipped, .panel-log),
+  .panels-log :is(.panel-carried, .panel-equipped, .panel-stored),
+  .panels-shop :is(.panel-owned, .panel-gold),
+  .panels-owned :is(.panel-shop, .panel-gold),
+  .panels-gold :is(.panel-shop, .panel-owned) { display: none; }
+  .shop-columns > .equipment-side { display: contents; }
   .equipment-columns:not(.shop-columns)[class*="panels-"] > .equipment-main { display: contents; }
   .panel-carried, .panel-stored, .panel-equipped { order: 1; }
-  .panel-log { order: 2; }
+  .panel-log { order: 1; }
 }
 .panel-balance { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .panel-balance.negative { color: var(--error); }
@@ -883,6 +889,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .slot-body { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; flex: 1 1 10rem; min-width: 0; }
 .slot-name { font-weight: 650; overflow-wrap: anywhere; }
 .slot-note { flex-basis: 100%; font-size: .75rem; color: var(--muted); }
+.slot-warning.is-met { color: var(--green); }
 .slot-warning { display: flex; align-items: center; gap: .35rem; flex-basis: 100%; font-size: .8125rem; color: var(--error); }
 .slot-empty { font-size: .875rem; }
 .mm { display: inline-block; padding: .05rem .4rem; border-radius: .375rem; background: var(--mark); color: var(--ink); font-size: .75rem; }
@@ -950,10 +957,10 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 /* The spell list scrolls inside its own block; the selected spell and its Prepare button stay in view below it. */
 @media (min-width: 52.01rem) {
   .spells-columns .equipment-side:has(.spell-picker-stack) { overflow: hidden; }
-  .equipment-side .spell-picker-stack { max-block-size: calc(100dvh - 2rem); grid-template-rows: minmax(10rem, 1fr) auto; }
+  .equipment-side .spell-picker-stack { max-block-size: calc(100dvh - 2rem); grid-template-rows: minmax(18rem, 1fr) auto; }
   .equipment-side .spell-picker { display: flex; flex-direction: column; min-height: 0; }
-  .equipment-side .picker-results { flex: 1 1 auto; max-block-size: none; min-height: 5rem; }
-  .equipment-side .spell-selected { overflow: auto; max-block-size: 50dvh; }
+  .equipment-side .picker-results { flex: 1 1 auto; max-block-size: none; min-height: 14rem; }
+  .equipment-side .spell-selected { overflow: auto; max-block-size: 36dvh; }
 }
 
 .equipment-tag-inline { margin-inline-start: .35rem; vertical-align: baseline; }
