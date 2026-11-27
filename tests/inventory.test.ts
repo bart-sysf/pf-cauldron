@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
 import {
-  acquire, adjustGold, discard, equip, putIn, sameStack, sell, setAllowDebt, setLocation, setSellPercent, startInventory, takeOut,
+  acquire, adjustGold, discard, equip, putIn, removeEntry, sameStack, sell, setAllowDebt, setLocation, setSellPercent, startInventory, takeOut,
   undoLast, unequip, unitPrice, unitWeight, wear, equipAt, slotOccupants, suggestedLocation, swapTarget, scribe, scribeCost, spellbookIds, spellbookPages, pageProblem,
   startingGold, rollStartingGold, wealthByLevel, use, setUses, payCrafting,
 } from '../src/engine/inventory';
@@ -571,5 +571,20 @@ describe('crafting in the inventory', () => {
     const made = buy(start(), 'potion', 1, { crafted: true, cursed: true, spell: { spellId: 'cure-light-wounds', casterLevel: 1 } });
     expect(ok(sell(made, coreCatalog, made.entries[0].key, 1, ids())).inventory.entries).toHaveLength(0);
     expect(ok(discard(made, coreCatalog, made.entries[0].key, 1, ids())).inventory.entries).toHaveLength(0);
+  });
+});
+
+describe('removing an entry whose item is gone', () => {
+  it('removes it, frees its contents and undo puts it back', () => {
+    const entry = { itemId: 'hb-gone000001', quantity: 1, size: 'medium' as const, location: 'equipped' as const };
+    const held = { key: 'held', itemId: 'trail-rations', quantity: 1, size: 'medium' as const, location: 'carried' as const, container: 'gone' };
+    const inventory: Inventory = { coins: 5, log: [], entries: [{ key: 'gone', ...entry }, held] };
+    const removed = removeEntry(inventory, 'gone', 'Lost Amulet', '2026-11-27T10:00:00Z', 'x1');
+    expect(removed.entries).toEqual([{ key: 'held', itemId: 'trail-rations', quantity: 1, size: 'medium', location: 'carried' }]);
+    expect(removed.log.at(-1)).toMatchObject({ kind: 'discard', label: 'Removed Lost Amulet', cp: 0, key: 'gone', released: ['held'] });
+    const back = ok(undoLast(removed, coreCatalog)).inventory;
+    expect(back.entries.find(({ key }) => key === 'gone')).toMatchObject({ itemId: 'hb-gone000001' });
+    expect(back.entries.find(({ key }) => key === 'held')?.container).toBe('gone');
+    expect(back.coins).toBe(5);
   });
 });

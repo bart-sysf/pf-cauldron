@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const builderPage = /^(?:index\.html|(?:dashboard|companion|craft|equipment|inventory|level-up|settings|shop|spells|table)\/index\.html|(?:create|edit)\/[^/]+\/index\.html)$/;
+const builderPage = /^(?:index\.html|(?:dashboard|companion|craft|equipment|inventory|level-up|settings|homebrew|shop|spells|table)\/index\.html|(?:create|edit)\/[^/]+\/index\.html)$/;
 const guidePage = /^guide\/(?:[^/]+\/)?index\.html$/;
 
 // The worker lists a page by its route (`guide/sync`), not by its file name.

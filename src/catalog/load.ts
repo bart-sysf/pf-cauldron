@@ -56,7 +56,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     else documents.set(key, [file]);
   }
   const manifests: Manifest[] = [];
-  const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind'> = {
+  const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind' | 'sourceIdByKind'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
     spellGrants: { domains: {}, bloodlines: {} },
     choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [], materials: [], itemAbilities: [], conditions: [], companions: [],
@@ -66,17 +66,28 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const grantLocations = new Map<string, string>();
   const sourceById = new Map<string, string>();
   const typedSources = new Map<string, Map<string, string>>();
+  const manifestIds = new Map<string, Map<string, string>>();
+  let currentManifest = '';
+  function recordManifest(kind: string, id: string) {
+    const byKind = manifestIds.get(kind) ?? new Map<string, string>();
+    byKind.set(id, currentManifest);
+    manifestIds.set(kind, byKind);
+  }
   const spellGrantLocations = { domains: new Map<string, string>(), bloodlines: new Map<string, string>() };
   function addEntity(kind: string, entry: Entity, location: string, source: string) {
+    if (entry.id.startsWith('hb-')) fail(location, 'IDs starting with hb- are reserved for homebrew');
     const byKind = typedSources.get(kind) ?? new Map<string, string>();
     const key = `${kind}:${entry.id}`;
     if (entities.has(key)) fail(location, `duplicate ID ${entry.id}; first declared at ${entities.get(key)}`);
     entities.set(key, location);
     byKind.set(entry.id, source);
     typedSources.set(kind, byKind);
+    recordManifest(kind, entry.id);
     if (!sourceById.has(entry.id)) sourceById.set(entry.id, source);
   }
   function addGrant(grant: ChoiceGrant, location: string) {
+    if (grant.id.startsWith('hb-')) fail(location, 'IDs starting with hb- are reserved for homebrew');
+    recordManifest('choice-grants', grant.id);
     register(grantLocations, grant.id, location, 'slot ID');
     catalog.choiceGrants.push(grant);
   }
@@ -95,6 +106,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (manifestFile.document.kind !== 'manifest') continue;
     const { kind: _kind, ...manifest } = manifestFile.document;
     const source = manifest.book ?? manifest.name;
+    currentManifest = manifest.id;
     addEntity('manifest', manifest, `${manifestFile.path}: id`, source);
     manifests.push(manifest);
 
@@ -105,6 +117,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
           for (const [id, rows] of Object.entries(document[key])) {
             register(spellGrantLocations[key], id, `${file}: ${key}.${id}`, 'spell grant');
             catalog.spellGrants[key][id] = rows;
+            recordManifest(`spell-grants:${key}`, id);
           }
         }
         continue;
@@ -398,5 +411,6 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   catalog.choiceGrants.sort((a, b) => a.id.localeCompare(b.id));
   return { manifest, manifests, ...catalog, sourceById: Object.fromEntries(sourceById),
     sourceByKind: Object.fromEntries([...typedSources].map(([kind, sources]) => [kind, Object.fromEntries(sources)])),
+    sourceIdByKind: Object.fromEntries([...manifestIds].map(([kind, ids]) => [kind, Object.fromEntries(ids)])),
   };
 }

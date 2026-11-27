@@ -26,6 +26,8 @@ function snapshot(draft: CharacterChoices): CharacterChoices {
     ...(draft.favoriteSkills ? { favoriteSkills: [...draft.favoriteSkills] } : {}),
     ...(draft.spells ? { spells: JSON.parse(JSON.stringify(draft.spells)) as typeof draft.spells } : {}),
     ...(draft.companion ? { companion: JSON.parse(JSON.stringify(draft.companion)) as typeof draft.companion } : {}),
+    ...(draft.homebrew ? { homebrew: JSON.parse(JSON.stringify(draft.homebrew)) as typeof draft.homebrew } : {}),
+    ...(draft.disabledSources ? { disabledSources: [...draft.disabledSources] } : {}),
     ...(draft.crafting ? { crafting: JSON.parse(JSON.stringify(draft.crafting)) as typeof draft.crafting } : {}),
     advancement: draft.advancement.map((entry) => ({
       ...entry, skillRanks: { ...entry.skillRanks },

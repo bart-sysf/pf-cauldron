@@ -1,10 +1,11 @@
 import { computed, ref, type Ref } from 'vue';
+import type { CharacterCatalog } from '../catalog/character-catalog';
 import type { Catalog, Item, Wondrous } from '../catalog/types';
 import type { CharacterChoices, evaluateCharacter, InventoryEntry } from '../engine/character';
 import { formatCoins, parseCoins } from '../engine/coins';
 import { customName, customPrice, isBasicAmmo, entryWeight as customWeight } from '../engine/customization';
 import {
-  adjustGold, rollStartingGold, setAllowDebt, setSellPercent, startInventory, startingGold, undoLast, wealthByLevel,
+  adjustGold, removeEntry, rollStartingGold, setAllowDebt, setSellPercent, startInventory, startingGold, undoLast, wealthByLevel,
   type Ids, type Outcome, type WornSlot,
 } from '../engine/inventory';
 import { isWeaponProficient } from '../engine/proficiency';
@@ -121,6 +122,16 @@ export function useInventory(props: InventoryProps) {
     const item = catalogItem(entry.itemId);
     return item ? [{ entry, item }] : [];
   }));
+  /** Entries whose item is not in this character's catalog: a turned-off source or a deleted homebrew entry. */
+  const unavailable = computed(() => (inventory.value?.entries ?? []).filter((entry) => !catalogItem(entry.itemId)).map((entry) => {
+    const off = (props.catalog as Partial<CharacterCatalog>).turnedOff?.[`items:${entry.itemId}`];
+    return { entry, name: off?.name ?? 'Removed item', source: off?.source };
+  }));
+  function removeUnavailable(key: string, name: string) {
+    if (!inventory.value) return;
+    const { id, at } = ids();
+    commitWithUndo({ ok: true, inventory: removeEntry(inventory.value, key, name, at, id) });
+  }
   const entryWeight = (entry: InventoryEntry) => Math.round(customWeight(props.catalog, entry) * entry.quantity * 100) / 100;
   const entryValue = (entry: InventoryEntry) => customPrice(props.catalog, entry) * entry.quantity;
   const salePrice = (entry: InventoryEntry) => {
@@ -166,7 +177,7 @@ export function useInventory(props: InventoryProps) {
   return {
     inventory, size, looting: looting as Ref<boolean>, error, goldText, goldError, startText, startError, characterName,
     catalogItem, commit, commitWithUndo, undoTransaction, notProficient, starting, takeAverage, rollGold, enterStart, applyGold, balance, debt, sellPercent, sellMode, toggleDebt,
-    chooseSell, rows, entryWeight, entryValue, salePrice, displayName, abilityNotes, wealth, wealthReference, log, undoable,
+    chooseSell, rows, unavailable, removeUnavailable, entryWeight, entryValue, salePrice, displayName, abilityNotes, wealth, wealthReference, log, undoable,
     undo, when, amount, load, loadText,
   };
 }

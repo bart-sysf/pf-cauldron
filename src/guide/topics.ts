@@ -10,6 +10,7 @@ export const guideTopics: readonly GuideTopic[] = [
   { slug: 'spells', title: 'Spells', summary: 'Preparing and casting spells, the spellbook and costly components.' },
   { slug: 'at-the-table', title: 'At the table', summary: 'The play sheet: hit points, conditions, combat, rounds, resting and house rules.' },
   { slug: 'crafting', title: 'Crafting', summary: 'Brew potions, scribe scrolls, craft wands and make alchemical items.' },
+  { slug: 'homebrew', title: 'Sources and homebrew', summary: 'Turn rules sources on or off per character, and add your own items and boons.' },
   { slug: 'sync', title: 'Sync, sharing and backups', summary: 'Use a character on several devices, share a read-only sheet, export and import.' },
   { slug: 'your-data', title: 'Install, offline and your data', summary: 'Install Cauldron, use it offline and understand where characters are saved.' },
 ];

@@ -4,6 +4,8 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, shallowRef, toRaw, watch } from 'vue';
 import { registerSW } from 'virtual:pwa-register';
 import type { Catalog } from '../catalog/types';
+import { characterCatalog } from '../catalog/character-catalog';
+import { download } from './download';
 import {
   applyChoice, characterSteps, createCharacter, evaluateCharacter, favoredAfterClassChange, rulesetVersion, withSecondFavored,
   type CharacterChoices, type CharacterStep,
@@ -44,13 +46,15 @@ import SpellsPage from './SpellsPage.vue';
 import TablePage from './TablePage.vue';
 import InstallHint from './InstallHint.vue';
 import SettingsPage from './SettingsPage.vue';
+import HomebrewPage from './HomebrewPage.vue';
+import type { HomebrewPeer } from '../engine/homebrew';
 import SyncConflictSheet from './SyncConflictSheet.vue';
 import SyncDialog from './SyncDialog.vue';
 
-const { catalog } = defineProps<{ catalog: Catalog }>();
+const { baseCatalog } = defineProps<{ baseCatalog: Catalog }>();
 const storage = createCharacterStorage({
   rulesetVersion,
-  sourceVersions: Object.fromEntries(catalog.manifests.map((manifest) => [manifest.id, manifest.version])),
+  sourceVersions: Object.fromEntries(baseCatalog.manifests.map((manifest) => [manifest.id, manifest.version])),
   onCommitted: (id, revision) => sync.committed(id, revision),
 });
 const sync = createSyncService({ storage, client: createSyncClient(), reactiveMap: () => reactive(new Map()) as never });
@@ -69,6 +73,7 @@ const phase = ref<'loading' | 'roster' | 'missing' | 'error' | 'character'>('loa
 const view = ref<CharacterView>({ mode: 'dashboard' });
 const editLevel = ref<number>();
 const focusField = ref<string>();
+const homebrewSourceId = ref<string>();
 const destination = ref<CharacterView>({ mode: 'dashboard' });
 const roster = shallowRef<RosterResult>();
 const accessMessage = ref('');
@@ -85,7 +90,8 @@ const deityId = computed({
   get: () => choices.value.deityId ?? '',
   set: (id: string) => { choices.value.deityId = id; },
 });
-const current = computed(() => evaluateCharacter(catalog, choices.value));
+const catalog = computed(() => characterCatalog(baseCatalog, choices.value));
+const current = computed(() => evaluateCharacter(catalog.value, choices.value));
 const activeId = computed(() => active.value?.id ?? '');
 const activeLink = computed(() => links.value.get(activeId.value));
 const activeSyncStatus = computed(() => activeLink.value ? sync.status.get(activeId.value) ?? 'synced' : undefined);
@@ -103,7 +109,7 @@ const deleteError = ref('');
 const issue = (field: string) => [...current.value.issues, ...current.value.optionalConflicts].find((entry) => entry.field === field)?.message;
 const committed = computed(() => choices.value.advancement.length > 0);
 const lockedSection = computed(() => committed.value && section.value === 'abilities');
-const favoredCount = computed(() => catalog.races.find(({ id }) => id === choices.value.raceId)?.favoredClassCount ?? 1);
+const favoredCount = computed(() => catalog.value.races.find(({ id }) => id === choices.value.raceId)?.favoredClassCount ?? 1);
 const dashboardHref = computed(() => characterHref({ mode: 'dashboard' }, activeId.value));
 const resumeHref = computed(() => {
   const unresolved = current.value.mechanicalIssues.map(({ field }) => sectionForField(field, current.value.choiceGroups));
@@ -135,10 +141,10 @@ watch(
   { immediate: true },
 );
 const casts = computed(() => current.value.progression.classHistory.some(({ casting }) => casting && casting.casterLevel >= 1));
-const companion = computed(() => evaluateCompanion(catalog, choices.value, current.value));
+const companion = computed(() => evaluateCompanion(catalog.value, choices.value, current.value));
 const levelUpHref = computed(() => characterHref({ mode: 'level-up' }, activeId.value));
 const actionList = computed(() => dashboardActions(current.value));
-const reminders = computed(() => readinessReminders(catalog, choices.value, current.value));
+const reminders = computed(() => readinessReminders(catalog.value, choices.value, current.value));
 const primaryAction = computed(() => choosePrimary({
   creationStep: choices.value.creationStep, advancement: choices.value.advancement.length,
   openActions: current.value.mechanicalIssues.length, firstAction: actionList.value[0], resumeHref: resumeHref.value,
@@ -152,7 +158,7 @@ const identityLine = computed(() => [
 const editorLabel = computed(() => section.value
   ? `${sectionLabels[section.value]}${view.value.mode === 'create' ? ` · Step ${stepIndex.value + 1} of ${characterSteps.length}` : ''}` : undefined);
 const destinationTitle = computed(() => destination.value.mode === 'dashboard' ? 'Dashboard'
-  : destination.value.mode === 'settings' ? 'Choose a character'
+  : destination.value.mode === 'settings' || destination.value.mode === 'homebrew' ? 'Choose a character'
   : destination.value.mode === 'table' ? 'Choose a character for the table'
   : destination.value.mode === 'level-up' ? 'Choose a character to level up'
     : destination.value.mode === 'shop' ? 'Choose a character for the shop'
@@ -174,10 +180,19 @@ const appearance = [
 ] as const;
 
 const characterName = (name: string) => name.trim() || 'Unnamed character';
+/** Other characters in this browser that hold homebrew, read each time Settings opens. */
+const peers = shallowRef<HomebrewPeer[]>([]);
+watch(() => phase.value === 'character' && view.value.mode === 'settings' ? activeId.value : '', async (id) => {
+  if (!id) return;
+  const list = await storage.list();
+  if (list.status !== 'listed' || activeId.value !== id) return;
+  peers.value = list.characters.filter((entry) => entry.id !== id && entry.choices.homebrew?.length)
+    .map((entry) => ({ id: entry.id, name: characterName(entry.choices.name), homebrew: structuredClone(toRaw(entry.choices.homebrew!)) }));
+}, { immediate: true });
 const rosterRows = computed(() => {
   if (roster.value?.status !== 'listed') return [];
   return roster.value.characters.map(({ id, choices }) => {
-    const { race, totalLevel, classBreakdown, issues } = evaluateCharacter(catalog, choices);
+    const { race, totalLevel, classBreakdown, issues } = evaluateCharacter(characterCatalog(baseCatalog, choices), choices);
     const classes = classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / ');
     return {
       id, name: characterName(choices.name),
@@ -271,10 +286,11 @@ async function showLocation({ journey, focus = true, reload = false }: {
     view.value = route.view;
     editLevel.value = route.level;
     focusField.value = route.field;
+    homebrewSourceId.value = route.source;
     phase.value = 'character';
     if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
     if (journey === 'finish') session.choices.creationStep = null;
-    title(route.view.mode === 'level-up' ? (route.level ? `Edit level ${route.level}` : 'Level up') : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'craft' ? 'Craft' : route.view.mode === 'companion' ? (companion.value?.label ?? 'Companion') : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    title(route.view.mode === 'level-up' ? (route.level ? `Edit level ${route.level}` : 'Level up') : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'homebrew' ? 'Homebrew' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'craft' ? 'Craft' : route.view.mode === 'companion' ? (companion.value?.label ?? 'Companion') : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
     await nextTick();
     if (navigation !== routeSequence) return;
     if (route.field) {
@@ -387,17 +403,6 @@ function openNew() {
   navigate(sectionHref('create', 'information', id));
 }
 
-function download(text: string, fileName: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = fileName;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 function exportCharacter() {
   const session = active.value;
   if (!session) return;
@@ -458,6 +463,7 @@ function stepHref(step: CharacterStep) {
 
 function editHref(field: string) {
   if (field.startsWith('spells:')) return characterHref({ mode: 'spells' }, activeId.value, field);
+  if (field.startsWith('inventory:')) return characterHref({ mode: 'inventory' }, activeId.value, field);
   return sectionHref('edit', sectionForField(field, current.value.choiceGroups), activeId.value, field);
 }
 
@@ -485,7 +491,7 @@ const secondFavored = computed(() => {
 const legacyFavored = computed(() => {
   const ids = choices.value.favoredClassIds;
   if (favoredCount.value > 1 || !ids.length || (ids.length === 1 && ids[0] === choices.value.classId)) return undefined;
-  return catalog.classes.find(({ id }) => id === ids[0])?.name ?? ids[0];
+  return catalog.value.classes.find(({ id }) => id === ids[0])?.name ?? ids[0];
 });
 
 function levelApplied() {
@@ -497,7 +503,7 @@ function levelApplied() {
 function toggleSkill(id: string) {
   const session = active.value;
   if (!session || session.status === 'conflict') return;
-  const ranks = toggleSkillRank(catalog, toRaw(session.choices), id);
+  const ranks = toggleSkillRank(catalog.value, toRaw(session.choices), id);
   if (ranks) session.choices.skillRanks = ranks;
 }
 
@@ -714,7 +720,13 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   </main>
 
   <main v-else-if="active && view.mode === 'settings'" class="editor editor-sheet">
-    <SettingsPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :character-id="activeId" />
+    <SettingsPage :key="activeId" :catalog="catalog" :base-catalog="baseCatalog" :peers="peers" :choices="choices" :result="current"
+      :session="active" :character-id="activeId" @navigate="navigate" />
+  </main>
+
+  <main v-else-if="active && view.mode === 'homebrew'" class="editor editor-sheet">
+    <HomebrewPage :key="`${activeId}:${homebrewSourceId}`" :catalog="catalog" :choices="choices" :result="current" :session="active"
+      :character-id="activeId" :source-id="homebrewSourceId" />
   </main>
 
   <main v-else-if="active && view.mode === 'shop'" class="editor editor-sheet">

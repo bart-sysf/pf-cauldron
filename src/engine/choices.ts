@@ -2,6 +2,7 @@ import {
   abilityNames, standardGroups, type AbilityId, type Catalog, type CharacterClass, type ChoiceEffect, type Effect,
   type ChoiceGrant, type ChoicePool, type GrantOwner, type Prerequisite, type Race, type StatTarget,
 } from '../catalog/types';
+import { turnedOffMessage, type CharacterCatalog } from '../catalog/character-catalog';
 import { extraAllowance, extraChoiceSources, sameAllowance, type ExtraAllowance, type OwnedEffect } from './effects';
 import type { SourcedEffect } from './features';
 import { firstPrerequisite, type RuleContext } from './prerequisites';
@@ -292,6 +293,11 @@ export function optionDetail(catalog: Catalog, option: { name: string; effects: 
   ...(option.note ? [option.note] : [])];
 }
 
+export function turnedOffName(catalog: Catalog, id: string) {
+  const turnedOff = (catalog as Partial<CharacterCatalog>).turnedOff;
+  return (turnedOff?.[`feats:${id}`] ?? turnedOff?.[`choice-options:${id}`])?.name;
+}
+
 function fieldId(slotId: string) {
   const safeId = slotId.replace(/[^a-z0-9:-]/gi, (character) => `_${character.charCodeAt(0).toString(16)}_`);
   return `choice:${safeId}`;
@@ -318,14 +324,14 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
   const byId = new Map(candidates.map((option) => [option.id, option]));
   const selected: SelectedChoice[] = picks.map((optionId, index) => {
     const option = byId.get(optionId);
-    const reason = !option ? 'This option is unavailable in the current catalog.'
+    const reason = !option ? turnedOffMessage(catalog, ['feats', 'choice-options'], optionId) ?? 'This option is unavailable in the current catalog.'
       : option.automatic ? option.blocked
         : definition.reason ?? overageReason ?? option.blocked ?? duplicate(optionId);
     const target = `${field}:${index}`;
     if (reason) addIssue(target, reason);
     else if (option) effects.push(...option.effects.map((effect) => ({ effect, source: option.name })));
     return {
-      id: optionId, name: option?.name ?? optionId, source: option?.source, detail: option?.detail ?? [],
+      id: optionId, name: option?.name ?? turnedOffName(catalog, optionId) ?? optionId, source: option?.source, detail: option?.detail ?? [],
       field: target, reason, effective: !reason, index,
     };
   });
@@ -359,11 +365,11 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
 function unavailableSlot(catalog: Catalog, id: string, picks: string[]) {
   const groupId = catalog.choiceGroups.find(({ id }) => id === standardGroups.levelFeat)?.id ?? catalog.choiceGroups[0].id;
   const field = fieldId(id);
-  const reason = 'This slot is unavailable in the current catalog.';
+  const reason = turnedOffMessage(catalog, ['choice-grants'], id.split(':')[0]) ?? 'This slot is unavailable in the current catalog.';
   const selected: SelectedChoice[] = picks.map((optionId, index) => {
     const option = [...catalog.feats, ...catalog.choiceOptions, ...catalog.languages].find(({ id }) => id === optionId);
     return {
-      id: optionId, name: option?.name ?? optionId, source: option && catalog.sourceById[option.id],
+      id: optionId, name: option?.name ?? turnedOffName(catalog, optionId) ?? optionId, source: option && catalog.sourceById[option.id],
       field: `${field}:${index}`, reason, effective: false, index, detail: [],
     };
   });

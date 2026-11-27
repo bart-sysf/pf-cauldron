@@ -29,16 +29,20 @@ const {
   sellPercent, rows, wealth, wealthReference,
 } = state;
 
-const categories = [
+const baseCategories = [
   { id: 'weapon', label: 'Weapons' }, { id: 'ammunition', label: 'Ammunition' }, { id: 'armor', label: 'Armor' },
   { id: 'shield', label: 'Shields' }, { id: 'adventuring', label: 'Adventuring gear' }, { id: 'substance', label: 'Substances' }, { id: 'component', label: 'Spell components' },
   { id: 'tool', label: 'Tools and kits' }, { id: 'clothing', label: 'Clothing' }, { id: 'wondrous', label: 'Magic items' },
   { id: 'spell-item', label: 'Potions, scrolls and wands' },
 ] as const;
-const categoryOf = (item: Item) => item.type === 'gear' ? item.section : item.type;
+type CategoryId = typeof baseCategories[number]['id'] | 'homebrew';
+/** The Homebrew category is listed last, and only when the character's catalog has such items. */
+const categories = computed<readonly { id: CategoryId; label: string }[]>(() =>
+  props.catalog.items.some(({ id }) => id.startsWith('hb-')) ? [...baseCategories, { id: 'homebrew', label: 'Homebrew' }] : baseCategories);
+const categoryOf = (item: Item): CategoryId => item.id.startsWith('hb-') ? 'homebrew' : item.type === 'gear' ? item.section : item.type;
 
 const search = ref('');
-const category = ref<typeof categories[number]['id']>('weapon');
+const category = ref<CategoryId>('weapon');
 const quantities = reactive<Record<string, number>>({});
 const ratings = reactive<Record<string, number>>({});
 const picks = reactive<Record<string, string[]>>({});
@@ -131,7 +135,7 @@ function sellStack(key: string, quantity: number) {
     ? `Unequipped and sold ${state.displayName(entry)} for ${formatCoins(state.salePrice({ ...entry, quantity }))}` : undefined);
 }
 /** Your gear grouped by type, in the shop's category order, each group sorted by name. */
-const gearGroups = computed(() => categories.flatMap(({ id, label }) => {
+const gearGroups = computed(() => categories.value.flatMap(({ id, label }) => {
   const entries = rows.value.filter(({ item }) => categoryOf(item) === id)
     .sort((a, b) => state.displayName(a.entry).localeCompare(state.displayName(b.entry)));
   return entries.length ? [{ id, label, entries }] : [];

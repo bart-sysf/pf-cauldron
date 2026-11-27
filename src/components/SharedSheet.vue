@@ -2,6 +2,7 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import type { Catalog } from '../catalog/types';
+import { characterCatalog } from '../catalog/character-catalog';
 import { evaluateCharacter } from '../engine/character';
 import { characterHref } from '../engine/character-sections';
 import { icons } from '../icons';
@@ -15,8 +16,8 @@ import DashboardStats from './DashboardStats.vue';
 import FlashNotices from './FlashNotices.vue';
 import { flash } from './useFlash';
 
-const { catalog } = defineProps<{ catalog: Catalog }>();
-const storage = createAppStorage(catalog);
+const props = defineProps<{ catalog: Catalog }>();
+const storage = createAppStorage(props.catalog);
 const client = createSyncClient();
 
 const record = shallowRef<CharacterRecord>();
@@ -28,7 +29,8 @@ const now = ref(new Date());
 const link = typeof location === 'undefined' ? null : parseLinkFragment(location.hash);
 
 const choices = computed(() => record.value?.choices);
-const result = computed(() => choices.value ? evaluateCharacter(catalog, choices.value) : undefined);
+const catalog = computed(() => characterCatalog(props.catalog, choices.value ?? {}));
+const result = computed(() => choices.value ? evaluateCharacter(catalog.value, choices.value) : undefined);
 const name = computed(() => choices.value?.name.trim() || 'Unnamed character');
 const identity = computed(() => {
   const current = result.value;

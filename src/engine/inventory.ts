@@ -204,6 +204,18 @@ export const sell = (inventory: Inventory, catalog: Catalog, key: string, quanti
 export const discard = (inventory: Inventory, catalog: Catalog, key: string, quantity: number, ids: Ids) =>
   remove(inventory, catalog, key, quantity, 'discard', ids);
 
+/** Removes an entry whose item is not in the catalog (for example a turned-off source). Undo puts it back. */
+export function removeEntry(inventory: Inventory, key: string, label: string, now: string, id: string): Inventory {
+  const entry = inventory.entries.find((candidate) => candidate.key === key);
+  if (!entry) return inventory;
+  const released = inventory.entries.filter((candidate) => candidate.container === key).map(({ key: held }) => held);
+  const entries = inventory.entries.filter((candidate) => candidate.key !== key)
+    .map((candidate) => candidate.container === key ? withoutContainer(candidate) : candidate);
+  return log({ ...inventory, entries }, {
+    id, at: now, kind: 'discard', label: `Removed ${label}`, cp: 0, key, entry, ...(released.length ? { released } : {}),
+  });
+}
+
 const isConsumable = (item: Item) => item.type === 'ammunition' || item.consumable === true;
 
 /** Spends one unit of a consumable, or one use of an item with uses. An entry with uses stays at 0. */

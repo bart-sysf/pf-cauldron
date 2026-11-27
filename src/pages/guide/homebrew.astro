@@ -1,0 +1,25 @@
+---
+export const prerender = true;
+import GuidePage from '../../layouts/GuidePage.astro';
+---
+<GuidePage slug="homebrew">
+  <p>Every character chooses which rules sources it uses and can carry its own homebrew: roleplay items and boons that grant real effects, such as an amulet that gives a cleric a third domain. Both live in <strong>Settings</strong>, under <strong>Sources</strong>.</p>
+
+  <h2>Turn a source on or off</h2>
+  <p>The Core Rulebook is always on. Every other book and every homebrew source has a switch. Turning a source off takes effect at once: its races, classes, feats, items and choices disappear from the pickers and stop counting.</p>
+  <p>Anything this character already chose from that source becomes an open action on the Dashboard. A feat or class option shows why it no longer counts. An inventory item shows up under <strong>Not available</strong> on the Inventory page with a <strong>Remove</strong> button, and Undo brings it back. Turn the source back on and the choices work again, so nothing is lost unless you remove it.</p>
+
+  <h2>Make a homebrew source</h2>
+  <p>Choose <strong>New homebrew source</strong>, name it and add entries. A source belongs to the character and is never shared through sync outside that character's own record. It can hold up to 100 entries.</p>
+  <ul>
+    <li><strong>Items</strong> are worn in a slot or carried. A worn item works only while it is equipped. An item that is not worn works while you carry it, but not while it is stored. Add one to the inventory from the source page, or buy it from the Homebrew category in the Shop at the price you set.</li>
+    <li><strong>Boons</strong> are always on, with an optional number of uses per day. They appear with your features, and the table counts their uses and restores them on a rest.</li>
+  </ul>
+  <p>Each entry can carry up to eight effects: a bonus to a statistic, a skill or an ability score, an extra pick (such as a third cleric domain), a class skill, a language, a bonus feat, a proficiency, or a defense or sense. An effect that points at something this character does not have shows <em>Not available for this character</em> and does nothing.</p>
+
+  <h2>Export and import</h2>
+  <p><strong>Export</strong> saves a source as a file. <strong>Import file…</strong> adds it to another character. If the character already has that source and the content differs, Cauldron asks before replacing it and lists the entries that would disappear.</p>
+
+  <h2>Copy from another character</h2>
+  <p>When another character in this browser has a homebrew source this one lacks, Settings offers <strong>Import from</strong> that character. When both have the same source with different content, it offers <strong>Update from</strong> that character, which replaces the entries and keeps their ids, so items already in your inventory keep working.</p>
+</GuidePage>

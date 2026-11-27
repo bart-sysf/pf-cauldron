@@ -95,6 +95,8 @@ export function activeFeatures(catalog: Catalog, input: ActivationInput): Active
       if (source.raceId === input.raceId) level = input.totalLevel;
     } else if (source.kind === 'feat') {
       if (input.feats.has(source.featId)) level = input.totalLevel;
+    } else if (source.kind === 'homebrew') {
+      level = input.totalLevel;
     } else if (source.optionIds.some((id) => input.selected.has(id))) {
       level = source.levelOf.length ? Math.max(...source.levelOf.map((id) => input.classLevels.get(id) ?? 0)) : input.totalLevel;
     }
@@ -524,6 +526,7 @@ export function evaluateSheet(input: SheetInput) {
           'featureId' in source ? featureRow(catalog, source.classId, source.featureId) ?? 1 : source.level]
         : source.kind === 'feat'
           ? [1000, catalog.feats.find(({ id }) => id === source.featId)?.name ?? source.featId, 0]
+          : source.kind === 'homebrew' ? [3000, source.sourceName, 0]
           : [2000, optionName(source.optionIds) ?? feature.name, feature.minLevel ?? 0];
     const mine = modifiers_.filter(({ effect }) => effect.features.includes(feature.id));
     const adjustments: string[] = [];

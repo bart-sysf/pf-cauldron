@@ -210,7 +210,8 @@ export type FeatureSource =
   | { kind: 'class'; classId: string; level: number }
   | { kind: 'race'; raceId: string }
   | { kind: 'feat'; featId: string }
-  | { kind: 'option'; optionIds: string[]; levelOf: string[] };
+  | { kind: 'option'; optionIds: string[]; levelOf: string[] }
+  | { kind: 'homebrew'; sourceId: string; sourceName: string };
 export interface FeatureValue {
   label: string;
   amount?: Amount;
@@ -428,6 +429,8 @@ export interface Catalog {
   manifests: Manifest[];
   sourceById: Record<string, string>;
   sourceByKind: Record<string, Record<string, string>>;
+  /** Same keys as `sourceByKind`, plus `choice-grants` and `spell-grants:*`. Values are manifest ids. */
+  sourceIdByKind: Record<string, Record<string, string>>;
   choiceGroups: ChoiceGroup[];
   choiceGrants: ChoiceGrant[];
   choiceOptions: ChoiceOption[];

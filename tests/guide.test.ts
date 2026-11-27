@@ -3,12 +3,12 @@ import { describe, expect, it } from 'vitest';
 import { guideNeighbours, guideTopics } from '../src/guide/topics';
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const slugs = ['getting-started', 'building', 'gear', 'spells', 'at-the-table', 'crafting', 'sync', 'your-data'];
+const slugs = ['getting-started', 'building', 'gear', 'spells', 'at-the-table', 'crafting', 'homebrew', 'sync', 'your-data'];
 
 describe('guide topics', () => {
-  it('lists eight unique slugs in reading order', () => {
+  it('lists nine unique slugs in reading order', () => {
     expect(guideTopics.map((topic) => topic.slug)).toEqual(slugs);
-    expect(new Set(slugs).size).toBe(8);
+    expect(new Set(slugs).size).toBe(9);
   });
 
   it('links each topic to its neighbours and the index at both ends', () => {
