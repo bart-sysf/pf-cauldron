@@ -1,0 +1,22 @@
+---
+export const prerender = true;
+import GuidePage from '../../layouts/GuidePage.astro';
+import { guideHref, guideTopics } from '../../guide/topics';
+---
+
+<GuidePage>
+  <p>Cauldron is a free Pathfinder First Edition character workbench. These pages show how to build, play and keep your characters.</p>
+  <ul class="guide-topics">
+    {guideTopics.map((topic) => (
+      <li><a href={guideHref(topic.slug)}>{topic.title}</a> <span>{topic.summary}</span></li>
+    ))}
+  </ul>
+  <h2>Other documentation</h2>
+  <ul>
+    <li><a href="/features/">App features</a></li>
+    <li><a href="/sources/">Rules sources and license</a></li>
+    <li><a href="/privacy/">Privacy Policy</a></li>
+    <li><a href="/disclaimer/">Disclaimer</a></li>
+  </ul>
+  <p><a class="button button-primary" href="/">Start a character</a></p>
+</GuidePage>

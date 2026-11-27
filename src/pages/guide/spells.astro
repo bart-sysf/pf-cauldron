@@ -1,0 +1,20 @@
+---
+export const prerender = true;
+import GuidePage from '../../layouts/GuidePage.astro';
+---
+<GuidePage slug="spells">
+  <h2>Prepare for the day</h2>
+  <p>Casters who prepare spells pick them in the <strong>Spells</strong> tab. Star your favorite spells to find them faster, and save a set of prepared spells to load again later. A wizard prepares from the spellbook. Spontaneous casters, such as sorcerers and bards, cast from the spells they know and do not prepare.</p>
+
+  <h2>Cast and take back</h2>
+  <p>On the At the table screen, tick a prepared spell or cast a known one. If you cast by mistake, restore the spell to take it back. See <a href="/guide/at-the-table/">At the table</a> for the full play sheet.</p>
+
+  <h2>Spell components</h2>
+  <p>Spells with a costly material component, a costly focus or a divine focus check your Inventory before they are cast. Components are items in the <strong>Spell components</strong> Shop category, one item per material and value, such as Gold dust (25 gp). Cheap components are covered by the spell component pouch.</p>
+  <ul>
+    <li><strong>What counts.</strong> Only equipped and carried items count, including items inside a container. Stored items never do. Materials are used up by the cast. A focus and a divine focus (a holy symbol for clerics and paladins, holly and mistletoe for druids and rangers) only have to be carried.</li>
+    <li><strong>Casting.</strong> Each spell shows a line such as <em>Uses Gold dust (25 gp)</em> or <em>Missing Gold dust (25 gp)</em>. When something is missing, <strong>Cast anyway</strong> lets you go on if your GM allows it. It still uses up the materials you carry. A spell that scales with a count, such as Animate dead, or has two costs, such as Restoration, asks for the count or the cost first.</li>
+    <li><strong>Restoring.</strong> Restoring a cast spell offers <strong>Return components</strong>, ticked by default. The setting <strong>Return components when you restore a spell</strong> on the Settings page changes that default for the character. <strong>Undo</strong> on At the table puts everything back, including the materials. Resting forgets what a cast used.</li>
+    <li><strong>Crafting.</strong> A potion, scroll or wand uses the component items you carry first, and you pay coins only for the rest.</li>
+  </ul>
+</GuidePage>

@@ -1,0 +1,29 @@
+---
+export const prerender = true;
+import GuidePage from '../../layouts/GuidePage.astro';
+---
+<GuidePage slug="crafting">
+  <p>The <strong>Craft</strong> tab follows the Core Rulebook. It tracks one project at a time, pays the raw materials when you start and puts the finished item in your Inventory. Cauldron has no calendar, so it trusts you on the rule of one magic item per day. It never rolls dice. Roll at the table and enter your check total, or choose <strong>Take 10</strong>.</p>
+
+  <h2>Potions, scrolls and wands</h2>
+  <p>You need the Brew Potion, Scribe Scroll or Craft Wand feat. Pick a spell your class can cast (a wizard needs it in the spellbook, a sorcerer or bard needs to know it) and a caster level. Cauldron works out the market price, the materials (half the price plus costly material components, and times 50 for a wand), the time and the check DC before you start.</p>
+  <ul>
+    <li>A potion or scroll of 250 gp or less takes 2 hours. Anything else takes 8 hours for every 1,000 gp.</li>
+    <li><strong>Accelerate</strong> adds 5 to the DC and halves the time.</li>
+    <li>If the spell has a fixed costly material component, the cost is filled in for you and you can change it. Components you carry are used first, and you pay coins only for the rest.</li>
+  </ul>
+
+  <h2>Log your work</h2>
+  <p>Log 8 hours for a day of downtime or 2 hours for a day on the road. Each day uses up the spell, from a prepared slot or a spontaneous one, as if you had cast it. When the hours are done, record your check:</p>
+  <ul>
+    <li>Meeting the DC makes the item.</li>
+    <li>Missing by 1 to 4 wastes the materials.</li>
+    <li>Missing by 5 or more makes a cursed item, which your GM describes.</li>
+  </ul>
+
+  <h2>Alchemy</h2>
+  <p>With Craft (alchemy) you make acid, alchemist's fire, smokesticks, tindertwigs, antitoxin, sunrods, tanglefoot bags and thunderstones, in batches of up to 99. Record a weekly or daily check, optionally at +10 DC for faster progress. Progress is your total check results added up against the DC. A check that misses by 5 or more ruins half the materials, and you pay for them again.</p>
+
+  <h2>Undo and history</h2>
+  <p>Every crafting action has one step of <strong>Undo</strong>, and finished projects go into a short history. Abandoning a project loses its materials.</p>
+</GuidePage>

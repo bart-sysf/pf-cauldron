@@ -1,0 +1,25 @@
+---
+export const prerender = true;
+import GuidePage from '../../layouts/GuidePage.astro';
+---
+<GuidePage slug="sync">
+  <p>Sync keeps one character up to date on several devices. No account or personal details are involved. See the <a href="/privacy/">Privacy Policy</a> for what is stored and for how long.</p>
+
+  <h2>Turn on sync</h2>
+  <p>Open a character's menu, choose <strong>Sync to another device</strong>, then <strong>Turn on sync</strong>. Cauldron stores the character under a secret link and shows it as a QR code, with <strong>Copy link</strong> and, where your device supports it, <strong>Share</strong>.</p>
+
+  <h2>Open the edit link on another device</h2>
+  <p>Open the link on your other device and the character joins that browser's roster and is linked. From then on both devices send their changes after a short delay and fetch the other's changes when the app opens, becomes visible or comes back online. Anyone with the edit link can change the character, so share it only with yourself.</p>
+
+  <h2>When both devices changed</h2>
+  <p>A sheet asks which version to keep. Nothing is overwritten silently.</p>
+
+  <h2>Stop syncing</h2>
+  <p><strong>Stop syncing</strong> deletes the synced copy and revokes every link. Deleting a linked character offers to delete the synced copy too. To get a new link, stop syncing and turn it on again.</p>
+
+  <h2>Share a read-only link</h2>
+  <p>A read-only link shows the sheet without any edit controls, which is handy for your GM. The person who opens it can choose <strong>Save a copy to this device</strong> to keep an unlinked copy.</p>
+
+  <h2>Back up and restore</h2>
+  <p>On the home page, <strong>Export all characters</strong> downloads one backup file. <strong>Import characters</strong> accepts that file and single character exports. Neither includes sync links.</p>
+</GuidePage>
