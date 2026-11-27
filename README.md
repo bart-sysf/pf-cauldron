@@ -20,7 +20,7 @@ pnpm run build
 pnpm run preview --background
 ```
 
-Open [the built preview](http://localhost:4321) after stopping the development server. Use `pnpm exec astro preview stop` to stop the preview. Cauldron runs as a static site and requires no remote API.
+Open [the built preview](http://localhost:4321) after stopping the development server. Use `pnpm exec astro preview stop` to stop the preview. Cauldron serves prerendered pages from a Node server (`@astrojs/node`, standalone). Only the sync API routes run on demand, and without a server store configured the app works fully offline with sync off.
 
 The browser saves your character roster in IndexedDB. Use the same browser, host and port to reopen a bookmark. For example, `localhost:4321` and `127.0.0.1:4321` have separate rosters. Clearing this site’s browser data removes that roster.
 
@@ -65,13 +65,35 @@ Spells with a costly material component, a costly focus or a divine focus (DF) c
 - **Crafting.** A potion, scroll or wand uses carried component items first and prefills the **Costly material components** coins only for the rest. For a spell with a count or two costs, crafting uses the base quantity and the first cost, and the extra goes in the coin field.
 - **Catalog.** A spell's optional `components` holds `df`, `materials`, `foci`, `variants` and a `note`. Item ids are checked when the catalog loads. `df` follows the spell's Components line.
 
+## Sync and share
+
+Sync keeps one character up to date on several devices. No account or personal details are involved.
+
+- **Turn on sync.** In a character's menu, choose **Sync to another device**, then **Turn on sync**. Cauldron stores the character on its server under a secret link and shows it as a QR code, with **Copy link** and, where the device supports it, **Share**.
+- **Open the edit link.** `/link/#c=<id>&k=<secret>` puts the character in that browser's roster and links it. The secrets stay in the URL fragment, which browsers never send to a server. Both devices then push their changes after a short delay and pull the other's when the app opens, becomes visible or comes back online.
+- **Conflicts.** When both devices changed, a sheet asks which version to keep. Nothing is overwritten silently.
+- **Stop syncing.** **Stop syncing** deletes the synced copy and revokes every link. Deleting a linked character offers to delete the synced copy too. To rotate a link, stop syncing and turn it on again.
+- **Read-only link.** `/view/#c=<id>&r=<token>` shows the sheet without edit controls. **Save a copy to this device** keeps an unlinked copy.
+- **Export all characters.** The roster's **Export all characters** downloads one `cauldron-roster-<date>.json` file. **Import characters** accepts it and single character exports. Neither includes sync links.
+
+Server settings, read at request time:
+
+| Variable | Purpose |
+| --- | --- |
+| `AWS_BUCKET` | S3 bucket for synced characters. Without it, sync answers 503 (in `pnpm dev`, an in-memory store is used instead). |
+| `AWS_REGION` or `AWS_DEFAULT_REGION` | Region, default `eu-central-1`. |
+| `AWS_ENDPOINT` | Optional S3-compatible endpoint (path-style addressing). |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Credentials from the AWS SDK default chain. |
+
+Each character is one object, `characters/<id>-<readToken>.json`, where the read token is the base64url SHA-256 of the write secret. Objects are capped at 256 KB. The bucket's lifecycle rule (set up outside this repository) expires them 365 days after the last change. Rate limiting belongs to the ingress.
+
 ## Rules sources
 
 Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.
 
 ## Package and release
 
-Build the static site before packaging it so Docker uses the checked output.
+Build the site before packaging it so Docker uses the checked output. The build writes `dist/client` (static files and the service worker) and `dist/server/entry.mjs`, which is bundled to run without `node_modules`.
 
 ```sh
 pnpm run build
@@ -79,9 +101,11 @@ docker build --target production -t pf-featforge:local .
 docker run --rm --read-only --tmpfs /tmp -p 127.0.0.1:4387:8080 pf-featforge:local
 ```
 
+The image runs `node dist/server/entry.mjs` as the `node` user. `pnpm run check:offline` checks the precache in `dist/client`, and `pnpm run check:server` starts the built server from a copy without `node_modules` and checks its main routes.
+
 Open [the local image](http://localhost:4387/). The same image serves the roster, dashboard, section URLs, rules sources and generated assets. To check the character flow in an isolated headless Firefox profile, run `node scripts/acceptance.mjs http://localhost:4387/`.
 
-Pull requests check types, tests, static output and HTTP responses from the image. A qualifying merge into `main` publishes a GitHub release and the image `ghcr.io/bart-sysf/pf-featforge:<version>`. Semantic-release selects the version. `breaking:` requests a major bump, `feat:` a minor bump, and `fix:` or `chore:` a patch bump. The Git tag, `VERSION` and `CHANGELOG.md` come from that release. A Trivy scan reports fixable high and critical findings after the image publishes.
+Pull requests check types, tests, the built output, the server smoke test and HTTP responses from the image. A qualifying merge into `main` publishes a GitHub release and the image `ghcr.io/bart-sysf/pf-featforge:<version>`. Semantic-release selects the version. `breaking:` requests a major bump, `feat:` a minor bump, and `fix:` or `chore:` a patch bump. The Git tag, `VERSION` and `CHANGELOG.md` come from that release. A Trivy scan reports fixable high and critical findings after the image publishes.
 
 GHCR controls package visibility separately from repository visibility. The first publish creates a private package by default. Sign in to GHCR with package read access before inspecting or pulling a private image.
 
