@@ -7,6 +7,7 @@ import MovementPanel from './MovementPanel.vue';
 import OptionsPanel from './OptionsPanel.vue';
 import SpecialAttacksPanel from './SpecialAttacksPanel.vue';
 import SpellsPanel from './SpellsPanel.vue';
+import TableCompanion from './TableCompanion.vue';
 import TableInventory from './TableInventory.vue';
 import TableSaves from './TableSaves.vue';
 import TableStatus from './TableStatus.vue';
@@ -29,6 +30,7 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
     </div>
     <aside class="equipment-side" aria-label="Defense and status">
       <TableStatus v-bind="shared" />
+      <TableCompanion v-bind="shared" />
       <DefensePanel v-bind="full" />
       <TableSaves v-bind="shared" />
       <MovementPanel v-bind="shared" />
@@ -37,6 +39,7 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
   </div>
   <div v-else class="table-stack">
     <TableStatus v-bind="shared" />
+    <TableCompanion v-bind="shared" />
     <AttacksPanel v-bind="full" />
     <OptionsPanel v-bind="full" />
     <SpecialAttacksPanel v-bind="full" />

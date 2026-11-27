@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import type { PreparedSpell } from '../engine/character';
+import { evaluateCompanion } from '../engine/companion';
 import { customName } from '../engine/customization';
 import { materialList, returnComponents } from '../engine/spell-components';
 import { castPrepared, restorePrepared } from '../engine/spell-casting';
@@ -119,6 +120,12 @@ const preset = ref('night');
 const healed = ref<number | string>(0);
 const error = ref('');
 const fullHp = computed(() => props.choices.house?.fullHpRest === true);
+const companion = computed(() => evaluateCompanion(props.catalog, props.choices, props.result));
+/** What rest heals the companion: all of it with the full-HP house rule, otherwise its hit dice. */
+const companionHealing = computed(() => {
+  const damage = state.value.companion?.damage ?? 0;
+  return companion.value && damage > 0 ? Math.min(damage, fullHp.value ? damage : companion.value.hd) : 0;
+});
 function openRest() {
   preset.value = 'night';
   healed.value = fullHp.value ? fullRestHealing(state.value) : presets.value[0]!.hp;
@@ -139,6 +146,8 @@ const changes = computed(() => {
   const healing = Math.min(amount, session.damage);
   const lines: string[] = [session.damage > 0 ? `Heal ${healing} HP${fullHp.value && healing === session.damage ? ' (back to full)' : ''}` : 'HP already full'];
   if (session.nonlethal) lines.push(`Clear ${session.nonlethal} nonlethal damage`);
+  if (companionHealing.value > 0 && companion.value) lines.push(`${companion.value.name} heals ${companionHealing.value} hit points`);
+  if (session.mounted) lines.push('Dismount');
   if (session.temp) lines.push('Temporary HP ends');
   const slotsSpent = Object.values(session.slotsUsed).some((used) => used.some((count) => count > 0));
   const castCount = Object.values(props.choices.spells?.classes ?? {}).some(({ prepared }) => prepared.some(({ cast }) => cast));
@@ -160,7 +169,7 @@ function applyRest() {
     return;
   }
   if (locked.value) return;
-  const next = rest(props.catalog, props.choices, amount);
+  const next = rest(props.catalog, props.choices, amount, companionHealing.value);
   props.session.choices.session = next.session;
   if (next.spells) props.session.choices.spells = next.spells;
   if (next.inventory) props.session.choices.inventory = next.inventory;

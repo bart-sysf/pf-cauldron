@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import CombatView from './CombatView.vue';
 import MovementPanel from './MovementPanel.vue';
 import TableAbilities from './TableAbilities.vue';
+import TableCompanion from './TableCompanion.vue';
 import TableInventory from './TableInventory.vue';
 import TableLanguages from './TableLanguages.vue';
 import TableNotes from './TableNotes.vue';
@@ -36,13 +37,13 @@ onMounted(() => {
 onUnmounted(() => query?.removeEventListener('change', onQuery));
 
 const sections = {
-  status: TableStatus, skills: TableSkills, abilities: TableAbilities, movement: MovementPanel, today: TableToday,
+  status: TableStatus, companion: TableCompanion, skills: TableSkills, abilities: TableAbilities, movement: MovementPanel, today: TableToday,
   inventory: TableInventory, languages: TableLanguages, notes: TableNotes,
 } as const;
 type Key = keyof typeof sections;
-const phone: Key[] = ['status', 'skills', 'abilities', 'movement', 'today', 'inventory', 'languages', 'notes'];
+const phone: Key[] = ['status', 'companion', 'skills', 'abilities', 'movement', 'today', 'inventory', 'languages', 'notes'];
 const main: Key[] = ['skills', 'abilities', 'movement', 'inventory', 'languages'];
-const side: Key[] = ['status', 'today', 'notes'];
+const side: Key[] = ['status', 'companion', 'today', 'notes'];
 </script>
 
 <template>

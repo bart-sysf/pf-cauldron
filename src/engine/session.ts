@@ -55,6 +55,27 @@ export function applyTemp(session: TableSession, amount: number): TableSession {
   return { ...session, temp: Math.max(session.temp, amount) };
 }
 
+type CompanionHp = NonNullable<TableSession['companion']>;
+export const companionStateNames = { disabled: 'Disabled', dying: 'Dying', dead: 'Dead' } as const;
+
+/** Damage to the companion. Its hit points are `max - damage`, like the character's. */
+export function applyCompanionDamage(companion: CompanionHp | undefined, amount: number): CompanionHp {
+  return { nonlethal: companion?.nonlethal ?? 0, damage: (companion?.damage ?? 0) + amount };
+}
+export function applyCompanionNonlethal(companion: CompanionHp | undefined, amount: number, max: number): CompanionHp {
+  return { damage: companion?.damage ?? 0, nonlethal: Math.min(Math.max(0, max), (companion?.nonlethal ?? 0) + amount) };
+}
+/** Healing lowers nonlethal damage by the same amount, as for the character. */
+export function applyCompanionHeal(companion: CompanionHp | undefined, amount: number): CompanionHp {
+  return { damage: Math.max(0, (companion?.damage ?? 0) - amount), nonlethal: Math.max(0, (companion?.nonlethal ?? 0) - amount) };
+}
+/** Disabled at 0 hit points, dying below, dead at or below minus the Constitution score. */
+export function companionHpState(max: number, companion: CompanionHp | undefined, con: number): keyof typeof companionStateNames | undefined {
+  const current = max - (companion?.damage ?? 0);
+  if (current > 0) return undefined;
+  return current <= -con ? 'dead' : current < 0 ? 'dying' : 'disabled';
+}
+
 /** Removes an effect with its duration and per-turn amount. */
 function dropEffect(session: TableSession, id: string): TableSession {
   const { [id]: _rounds, ...rounds } = session.rounds ?? {};
@@ -139,8 +160,10 @@ const clearCombat = (session: TableSession): TableSession => {
 };
 
 /** Settles a rest: heals, clears temporary effects, restores uses, and ends buffs and fatigue. */
-export function rest(catalog: Catalog, choices: CharacterChoices, healed: number): CharacterChoices {
+export function rest(catalog: Catalog, choices: CharacterChoices, healed: number, companionHealed = 0): CharacterChoices {
   const session = choices.session ?? emptySession();
+  const { companion, mounted: _mounted, ...combatless } = clearCombat(session);
+  const companionDamage = Math.max(0, (companion?.damage ?? 0) - Math.max(0, companionHealed));
   const buffs = new Set(catalog.conditions.filter(({ category }) => category === 'buff').map(({ id }) => id));
   const kept = session.effects.filter((id) => !buffs.has(id) && id !== 'fatigued' && id !== 'exhausted' && id !== 'flat-footed');
   const effects = session.effects.includes('exhausted') ? [...kept, 'fatigued'] : kept;
@@ -149,7 +172,8 @@ export function rest(catalog: Catalog, choices: CharacterChoices, healed: number
   const next: CharacterChoices = {
     ...choices,
     session: {
-      ...clearCombat(session), damage: Math.max(0, session.damage - Math.max(0, healed)), nonlethal: 0, temp: 0,
+      ...combatless, damage: Math.max(0, session.damage - Math.max(0, healed)), nonlethal: 0, temp: 0,
+      ...(companionDamage > 0 ? { companion: { damage: companionDamage, nonlethal: 0 } } : {}),
       effects, rounds, amounts: Object.fromEntries(Object.entries(session.amounts ?? {}).filter(([id]) => effects.includes(id))),
       spentUses: {}, slotsUsed: {},
     },
@@ -314,6 +338,12 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
     }
   }
   session = { ...session, reminders };
+
+  // The mount's move belongs to one turn.
+  if (session.mounted?.move) {
+    const { move: _move, ...mounted } = session.mounted;
+    session = { ...session, mounted };
+  }
 
   // 3. This-turn options end.
   for (const [id, state] of Object.entries(session.options ?? {})) {

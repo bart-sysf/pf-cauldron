@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
 import { createCharacter, emptySession, evaluateCharacter, type CharacterChoices, type CustomModifier, type TableSession } from '../src/engine/character';
 import {
-  addCustom, addOngoing, applyDamage, applyHeal, applyNonlethal, applyTemp, endEncounter, endState, fullRestHealing, hpState, removeCustom,
+  addCustom, addOngoing, applyCompanionDamage, applyCompanionHeal, applyCompanionNonlethal, applyDamage, applyHeal, applyNonlethal, applyTemp, endEncounter, endState, fullRestHealing, companionHpState, hpState, removeCustom,
   removeOngoing, rest, restPresets, sessionEffects, setAmount, setRounds, setTrackTurns, spendUse, startEncounter, startState, startTurn,
   stateBlocked, toggleEffect, useSlot,
 } from '../src/engine/session';
@@ -424,5 +424,51 @@ describe('Rest with the new session state', () => {
     expect(fullRestHealing(session)).toBe(7);
     const next = rest(coreCatalog, { ...barbarianSeed(), session }, fullRestHealing(session));
     expect(sessionOf(next)).toMatchObject({ damage: 0, nonlethal: 0 });
+  });
+});
+
+describe('companion hit points and the mount', () => {
+  it('tracks damage, nonlethal damage and healing', () => {
+    let state = applyCompanionDamage(undefined, 5);
+    expect(state).toEqual({ damage: 5, nonlethal: 0 });
+    state = applyCompanionNonlethal(state, 3, 10);
+    expect(state).toEqual({ damage: 5, nonlethal: 3 });
+    state = applyCompanionNonlethal(state, 30, 10);
+    expect(state.nonlethal).toBe(10);
+    state = applyCompanionHeal(state, 4);
+    expect(state).toEqual({ damage: 1, nonlethal: 6 });
+    expect(applyCompanionHeal(state, 99)).toEqual({ damage: 0, nonlethal: 0 });
+  });
+  it('names the state at 0 hit points or fewer', () => {
+    expect(companionHpState(13, { damage: 12, nonlethal: 0 }, 15)).toBeUndefined();
+    expect(companionHpState(13, { damage: 13, nonlethal: 0 }, 15)).toBe('disabled');
+    expect(companionHpState(13, { damage: 14, nonlethal: 0 }, 15)).toBe('dying');
+    expect(companionHpState(13, { damage: 28, nonlethal: 0 }, 15)).toBe('dead');
+    expect(companionHpState(13, undefined, 15)).toBeUndefined();
+  });
+  it('rest heals the companion by the given amount, clears nonlethal damage and dismounts', () => {
+    const choices = withSeedSession(barbarianSeed(), { damage: 7, companion: { damage: 9, nonlethal: 2 }, mounted: { mount: 'companion', move: 'run' } });
+    const next = sessionOf(rest(coreCatalog, choices, 3, 5));
+    expect(next.companion).toEqual({ damage: 4, nonlethal: 0 });
+    expect(next.mounted).toBeUndefined();
+  });
+  it('rest removes the companion record when nothing is left, and heals all of it with a large amount', () => {
+    const choices = withSeedSession(barbarianSeed(), { companion: { damage: 9, nonlethal: 2 } });
+    expect(sessionOf(rest(coreCatalog, choices, 0, 9))).not.toHaveProperty('companion');
+    expect(sessionOf(rest(coreCatalog, choices, 0, 50))).not.toHaveProperty('companion');
+    expect(sessionOf(rest(coreCatalog, withSeedSession(barbarianSeed(), { companion: { damage: 0, nonlethal: 3 } }), 0))).not.toHaveProperty('companion');
+  });
+  it('leaves a character without a companion alone', () => {
+    const next = sessionOf(rest(coreCatalog, withSeedSession(barbarianSeed(), { damage: 3 }), 1, 4));
+    expect(next).not.toHaveProperty('companion');
+    expect(next).not.toHaveProperty('mounted');
+  });
+  it('starting a turn ends the mount move but keeps the mount', () => {
+    const choices = inCombat(withSeedSession(barbarianSeed(), { mounted: { mount: 'companion', move: 'run' } }));
+    expect(sessionOf(turn(choices).choices).mounted).toEqual({ mount: 'companion' });
+  });
+  it('rest dismounts a rider who has no companion', () => {
+    const choices = withSeedSession(barbarianSeed(), { mounted: { mount: 'other', speed: 60 }, options: { charge: 'turn' } });
+    expect(sessionOf(rest(coreCatalog, choices, 0)).mounted).toBeUndefined();
   });
 });
