@@ -103,6 +103,10 @@ describe('prepared casting', () => {
     const restored = restorePrepared(coreCatalog, cure, 'cleric', 2, { endBuff: false });
     expect(spellsOf(restored)[2]).toEqual({ slotLevel: 1, spellId: 'command', slot: 'regular' });
   });
+  it('Restore drops the components a cast used', () => {
+    const cast = prepared([regular('bless', 1, { cast: true, components: [{ itemId: 'holy-water', quantity: 1 }] })]);
+    expect(spellsOf(restorePrepared(coreCatalog, cast, 'cleric', 0, { endBuff: false }))[0]).toEqual({ slotLevel: 1, spellId: 'bless', slot: 'regular' });
+  });
   it('Restore with the box checked ends the buff and its rounds; unchecked leaves it', () => {
     const cast = withSession(castPrepared(list(), 'cleric', 0), { effects: ['bless'], rounds: { bless: 28 } });
     const ended = restorePrepared(coreCatalog, cast, 'cleric', 0, { endBuff: true });

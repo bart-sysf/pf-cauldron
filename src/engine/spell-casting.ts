@@ -89,7 +89,7 @@ export function restorePrepared(catalog: Catalog, choices: CharacterChoices, cla
   const spell = choices.spells?.classes[classId]?.prepared[index];
   const next = withPrepared(choices, classId, (list) => list.map((entry, at) => {
     if (at !== index) return entry;
-    const { cast: _cast, castAs: _castAs, ...rest } = entry;
+    const { cast: _cast, castAs: _castAs, components: _components, ...rest } = entry;
     return rest;
   }));
   if (!endBuff || !spell || spell.castAs) return next;

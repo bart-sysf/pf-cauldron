@@ -541,6 +541,7 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
   const transaction = inventory.log[index];
   if (transaction.kind === 'start') return refuse("Starting gold can't be undone. Use the gold field to correct it.");
   if (transaction.kind === 'craft' || transaction.kind === 'crafted') return refuse('Undo crafting on the Craft page.');
+  if (transaction.kind === 'component') return refuse('Undo spell components on the At the table page.');
   const coins = inventory.coins - transaction.cp;
   if (coins < 0 && !inventory.allowDebt) return refuse(`Undoing this would leave you with ${formatCoins(coins)}.`);
   let entries = inventory.entries;
