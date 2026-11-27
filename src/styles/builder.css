@@ -111,6 +111,9 @@ p, li { text-wrap: pretty; }
 @media (max-width: 30rem) { .ruleset-extra { display: none; } }
 .entry { padding-block: clamp(3rem, 10vw, 7rem); }
 .entry-card { max-width: 43rem; padding: clamp(1.5rem, 5vw, 3.5rem); border: 1px solid var(--line); border-radius: .875rem; background: var(--paper); }
+.entry-roster { max-width: none; }
+.entry:has(> .entry-roster) { width: 100%; }
+.entry-guide-below { margin-block: 1.5rem 0; }
 .entry-intro { font-size: 1.125rem; margin-block: 1rem 1.25rem; color: var(--muted); max-width: 32rem; }
 .entry > p, .entry-card > p:not(.entry-intro) { margin-block-start: .75rem; }
 

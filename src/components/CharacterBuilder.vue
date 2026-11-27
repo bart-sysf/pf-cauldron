@@ -659,10 +659,9 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   </main>
 
   <main v-else-if="phase === 'roster'" class="app-shell entry">
-    <div class="entry-card">
+    <div class="entry-card entry-roster">
       <h1 id="character-view-heading" tabindex="-1">{{ destinationTitle }}</h1>
       <p v-if="destination.mode === 'dashboard'" class="entry-intro">Create a Pathfinder First Edition character or reopen a saved one. Characters are saved in this browser.</p>
-      <p v-if="destination.mode === 'dashboard'" class="entry-guide"><a href="/guide/">Getting started with Cauldron and other documentation</a></p>
       <h2 v-if="destination.mode === 'dashboard'" class="roster-heading">Saved characters</h2>
       <InstallHint />
       <p v-if="roster?.status === 'error'" class="feedback error" role="alert">{{ roster.message }}</p>
@@ -694,6 +693,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
         <input id="import-characters" ref="importInput" type="file" accept=".json,application/json" multiple hidden @change="onImport" />
         <button v-if="roster?.status === 'error'" type="button" class="button button-secondary" @click="showLocation()">Retry loading</button>
       </div>
+      <p v-if="destination.mode === 'dashboard'" class="entry-guide entry-guide-below"><a href="/guide/">Getting started with Cauldron and other documentation</a></p>
     </div>
   </main>
 
