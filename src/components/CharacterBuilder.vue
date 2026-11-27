@@ -274,7 +274,7 @@ async function showLocation({ journey, focus = true, reload = false }: {
     phase.value = 'character';
     if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
     if (journey === 'finish') session.choices.creationStep = null;
-    title(route.view.mode === 'level-up' ? (route.level ? `Edit level ${route.level}` : 'Level up') : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'craft' ? 'Craft' : route.view.mode === 'companion' ? (companion?.label ?? 'Companion') : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    title(route.view.mode === 'level-up' ? (route.level ? `Edit level ${route.level}` : 'Level up') : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'craft' ? 'Craft' : route.view.mode === 'companion' ? (companion.value?.label ?? 'Companion') : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
     await nextTick();
     if (navigation !== routeSequence) return;
     if (route.field) {
