@@ -48,7 +48,7 @@ entries:
     pool: { kind: options }
     required: true
     trigger: { kind: class-level, classId: druid, levels: [1] }
-    prerequisites: [{ kind: class-feature, id: druid-bond-companion }]
+    prerequisites: [{ kind: class-feature, id: druid-bond-companion }, { kind: without-class-feature, ids: [ranger-bond-animal] }]
   - id: fighter-weapon-training
     name: "Weapon training group"
     groupId: class-features
@@ -115,7 +115,7 @@ entries:
     pool: { kind: options }
     required: true
     trigger: { kind: class-level, classId: ranger, levels: [4] }
-    prerequisites: [{ kind: class-feature, id: ranger-bond-animal }]
+    prerequisites: [{ kind: class-feature, id: ranger-bond-animal }, { kind: without-class-feature, ids: [druid-bond-companion] }]
   - id: ranger-favored-enemy
     name: "Favored enemy"
     groupId: class-features
@@ -236,7 +236,7 @@ entries:
     pool: { kind: options }
     required: true
     trigger: { kind: class-level, classId: sorcerer, levels: [1] }
-    prerequisites: [{ kind: class-feature, id: sorcerer-bond-familiar }]
+    prerequisites: [{ kind: class-feature, id: sorcerer-bond-familiar }, { kind: without-class-feature, ids: [wizard-bond-familiar] }]
   - id: sorcerer-school-power
     name: "Arcane bloodline school power"
     groupId: class-features
@@ -271,7 +271,7 @@ entries:
     pool: { kind: options }
     required: true
     trigger: { kind: class-level, classId: wizard, levels: [1] }
-    prerequisites: [{ kind: class-feature, id: wizard-bond-familiar }]
+    prerequisites: [{ kind: class-feature, id: wizard-bond-familiar }, { kind: without-class-feature, ids: [sorcerer-bond-familiar] }]
   - id: wizard-opposition
     name: "Opposition schools"
     groupId: class-features

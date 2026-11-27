@@ -66,6 +66,11 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
     case 'class-feature':
       if (!context.features?.has(rule.id)) return `Requires ${catalog.choiceOptions.find(({ id }) => id === rule.id)?.name ?? rule.id.replaceAll('-', ' ')}.`;
       break;
+    case 'without-class-feature': {
+      const owned = rule.ids.find((id) => context.features?.has(id));
+      if (owned) return `Already covered by ${catalog.choiceOptions.find(({ id }) => id === owned)?.name ?? owned.replaceAll('-', ' ')}.`;
+      break;
+    }
     case 'proficiency':
       if (rule.id === 'ray' || rule.id === 'grapple' || rule.id === 'unarmed-strike'
         || isWeaponProficient(catalog, rule.id, context)) break;

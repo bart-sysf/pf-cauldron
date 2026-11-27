@@ -211,3 +211,59 @@ describe('companion rules details', () => {
     expect(companionDamageText(undefined, 2)).toBeNull();
   });
 });
+
+describe('companions shared by two classes (R4)', () => {
+  type Taken = [classId: string, picks?: Record<string, string[]>];
+  /** Levels in order; the first is the starting class and its picks are the level 1 picks. */
+  function multi(taken: Taken[], companion?: CharacterChoices['companion']): CharacterChoices {
+    const [[classId, first = {}], ...rest] = taken;
+    return {
+      ...createCharacter(), generation: { method: 'manual' }, creationStep: null, raceId: 'human', classId, favoredClassIds: [classId],
+      baseScores: scores, picks: first,
+      advancement: rest.map(([next, picks = {}]): AdvancementEntry => ({ classId: next, hitDieResult: 1, skillRanks: {}, picks, replacements: [] })),
+      ...(companion ? { companion } : {}),
+    };
+  }
+  const repeat = (count: number, ...entry: Taken): Taken[] => Array.from({ length: count }, () => entry);
+  const sheetOf = (choices: CharacterChoices) => {
+    const result = evaluateCharacter(coreCatalog, choices);
+    return { result, companion: evaluateCompanion(coreCatalog, choices, result)! };
+  };
+  const issues = (result: Result) => result.issues.map(({ message }) => message);
+  const wolf = { 'druid-bond:druid:1': ['druid-bond-companion'], 'druid-companion:druid:1': ['druid-companion-wolf'] };
+  const rangerBond = { 'ranger-bond:ranger:4': ['ranger-bond-animal'] };
+  const arcane = {
+    'sorcerer-bloodline:sorcerer:1': ['sorcerer-bloodline-arcane'],
+    'sorcerer-arcane-class-skill:sorcerer:1': ['sorcerer-arcane-class-skill-arcana'],
+    'sorcerer-arcane-bond:sorcerer:1': ['sorcerer-bond-familiar'],
+  };
+
+  it('stacks druid 4 and ranger 4 into one level 5 wolf', () => {
+    const { result, companion } = sheetOf(multi([['druid', wolf], ...repeat(3, 'druid'), ...repeat(3, 'ranger'), ['ranger', rangerBond]]));
+    expect(companion).toMatchObject({ level: 5, hd: 5, bab: 3, className: 'Druid', levelParts: ['Druid 4', 'Ranger 4'] });
+    expect(issues(result).filter((message) => message.includes('animal companion'))).toEqual([]);
+  });
+
+  it('keeps the ranger companion when ranger levels come first', () => {
+    const rangerFirst: Taken[] = [['ranger'], ...repeat(2, 'ranger'), ['ranger', {
+      'ranger-bond:ranger:4': ['ranger-bond-animal'], 'ranger-companion:ranger:4': ['ranger-companion-wolf'],
+    }], ['druid', { 'druid-bond:druid:1': ['druid-bond-companion'] }]];
+    const { result, companion } = sheetOf(multi(rangerFirst));
+    expect(companion).toMatchObject({ level: 2, hd: 3, bab: 2, className: 'Ranger', levelParts: ['Ranger 4', 'Druid 1'] });
+    expect(issues(result).filter((message) => message.includes('animal companion'))).toEqual([]);
+  });
+
+  it('stacks wizard 3 and sorcerer 2 into one level 5 familiar', () => {
+    const { result, companion } = sheetOf(multi([
+      ['wizard', { 'wizard-bond:wizard:1': ['wizard-bond-familiar'], 'wizard-familiar:wizard:1': ['wizard-familiar-cat'] }],
+      ...repeat(2, 'wizard'), ['sorcerer', arcane], ['sorcerer'],
+    ]));
+    expect(companion).toMatchObject({ kind: 'familiar', level: 5, hd: 5, levelParts: ['Wizard 3', 'Sorcerer 2'] });
+    expect(companion.abilities.int.score).toBe(8);
+    expect(issues(result).filter((message) => message.includes('Arcane bond familiar'))).toEqual([]);
+  });
+
+  it('keeps a single ranger at level 1', () => {
+    expect(ranger('wolf', 4).levelParts).toEqual(['Ranger 4']);
+  });
+});

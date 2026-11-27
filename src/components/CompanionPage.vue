@@ -27,8 +27,11 @@ const allowance = computed(() => view.value?.allowance);
 const subLine = computed(() => {
   const companion = view.value;
   if (!companion) return '';
-  const parts = [companion.species, companion.subLabel, `${companion.className} ${companion.classLevel}`];
-  if (companion.kind !== 'familiar' && companion.classId !== 'druid') parts.push(`as a level ${companion.level} druid companion`);
+  const parts = [companion.species, companion.subLabel, companion.levelParts.join(' + ')];
+  if (companion.kind !== 'familiar' && (companion.classId !== 'druid' || companion.levelParts.length > 1)) {
+    parts.push(`as a level ${companion.level} druid companion`);
+  }
+  if (companion.kind === 'familiar' && companion.levelParts.length > 1) parts.push(`familiar level ${companion.level}`);
   return parts.join(' · ');
 });
 
