@@ -90,6 +90,8 @@ export function createSyncService({ storage, client, now = () => new Date(), deb
         status.set(id, 'syncing');
         const response = await client.put(id, link.writeSecret, link.serverRevision, local.record);
         if (response.kind === 'ok') {
+          // Stop syncing or a delete may have removed the link meanwhile; don't bring it back.
+          if (!(await storage.getSync(id))) return;
           await storage.putSync({ ...link, serverRevision: response.body.revision, syncedLocalRevision: local.revision, lastSyncedAt: stamp() });
           status.set(id, again.has(id) ? 'syncing' : 'synced');
         } else if (response.kind === 'http' && response.status === 409) {
@@ -101,6 +103,7 @@ export function createSyncService({ storage, client, now = () => new Date(), deb
           return;
         } else {
           status.set(id, failureStatus(response));
+          if (response.kind === 'http' && response.status === 413) noticeHandler('This character is too large to sync.');
           return;
         }
       } while (again.has(id));
@@ -150,11 +153,14 @@ export function createSyncService({ storage, client, now = () => new Date(), deb
     push,
 
     async pull(id: string): Promise<PullResult> {
+      const first = await storage.getSync(id);
+      if (!first || running.has(id) || conflicts.has(id)) return 'unchanged';
+      const response = await client.get(id, first.writeSecret);
+      // Decide from what is stored now: a save or push may have happened during the request.
+      if (running.has(id) || conflicts.has(id)) return 'unchanged';
       const link = await storage.getSync(id);
-      if (!link || running.has(id) || conflicts.has(id)) return 'unchanged';
       const local = await stored(id);
-      if (!local) return 'failed';
-      const response = await client.get(id, link.writeSecret);
+      if (!link || !local) return 'failed';
       if (response.kind === 'http' && response.status === 404) { await dropLink(id); return 'removed'; }
       if (response.kind !== 'ok') { status.set(id, failureStatus(response)); return 'failed'; }
       const remote = readRemote(id, response.body);
@@ -216,7 +222,9 @@ export function createSyncService({ storage, client, now = () => new Date(), deb
       if (await storage.getSync(id)) return (await service.pull(id)) === 'conflict' ? 'conflict' : 'linked';
       const equal = JSON.stringify(loaded.record.choices) === JSON.stringify(remote.record.choices);
       const link: SyncLink = {
-        id, writeSecret: secret, readToken, serverRevision: remote.revision,
+        id, writeSecret: secret, readToken,
+        // Different content: stay one revision behind so the next pull on this device opens the conflict.
+        serverRevision: equal ? remote.revision : remote.revision - 1,
         syncedLocalRevision: equal ? loaded.revision : 0, lastSyncedAt: equal ? stamp() : null,
       };
       await storage.putSync(link);

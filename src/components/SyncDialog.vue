@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { renderSVG } from 'uqr';
 import { icons } from '../icons';
 import type { SyncLink } from '../storage/character-storage';
@@ -21,6 +21,7 @@ const emit = defineEmits<{ enable: []; stop: []; close: [] }>();
 
 const confirming = ref(false);
 const notice = ref('');
+watch(() => props.link === undefined, () => { confirming.value = false; });
 const inputs = ref<Record<string, HTMLInputElement | null>>({});
 const origin = typeof location === 'undefined' ? '' : location.origin;
 

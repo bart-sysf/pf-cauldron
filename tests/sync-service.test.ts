@@ -251,6 +251,18 @@ describe('sync service', () => {
       expect(await b.storage.load(id)).toMatchObject({ record: { choices: { name: 'Hero' } } });
     });
 
+    it('opens the conflict again on the next device session instead of overwriting', async () => {
+      const store = createMemoryStore();
+      const { secret, remote } = await remoteFor(store, 'Hero');
+      const b = device(store);
+      await b.storage.create(id, draft('Different'));
+      await b.service.attach(id, secret, remote);
+      // A fresh service on the same database stands in for the dashboard after the redirect.
+      const next = createSyncService({ storage: b.storage, client: createSyncClient(serverFetch(store)) });
+      expect(await next.pull(id)).toBe('conflict');
+      expect((await serverRecord(store, b)).body.record.choices.name).toBe('Hero');
+    });
+
     it('pulls when the character is already linked', async () => {
       const store = createMemoryStore();
       const { secret, remote } = await remoteFor(store, 'Hero');
