@@ -14,7 +14,7 @@ import {
 import type { ChoiceCommand } from '../engine/choices';
 import { dashboardActions, primaryAction as choosePrimary } from '../engine/dashboard-actions';
 import { levelCap } from '../engine/progression';
-import { exportDocument, exportFileName } from '../engine/export-file';
+import { exportDocument, exportFileName, rosterDocument, rosterFileName } from '../engine/export-file';
 import { readinessReminders } from '../engine/readiness';
 import { toggleFavoriteSkill, toggleSkillRank } from '../engine/skill-allocation';
 import { icons } from '../icons';
@@ -379,21 +379,37 @@ function openNew() {
   navigate(sectionHref('create', 'information', id));
 }
 
+function download(text: string, fileName: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function exportCharacter() {
   const session = active.value;
   if (!session) return;
   const now = new Date();
   const record = storage.exportRecord(session.id, toRaw(session.choices));
-  const text = `${JSON.stringify(exportDocument(record, __APP_VERSION__, now), null, 2)}\n`;
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = exportFileName(session.choices.name, now);
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  download(`${JSON.stringify(exportDocument(record, __APP_VERSION__, now), null, 2)}\n`, exportFileName(session.choices.name, now));
   flash(`Exported ${characterName(session.choices.name)}`);
+}
+
+function exportRoster() {
+  if (roster.value?.status !== 'listed') return;
+  const choicesById = new Map(roster.value.characters.map((entry) => [entry.id, entry.choices]));
+  const records = rosterRows.value.flatMap(({ id }) => {
+    const entry = choicesById.get(id);
+    return entry ? [storage.exportRecord(id, toRaw(entry))] : [];
+  });
+  if (!records.length) return;
+  const now = new Date();
+  download(`${JSON.stringify(rosterDocument(records, __APP_VERSION__, now), null, 2)}\n`, rosterFileName(now));
+  flash(`Exported ${records.length} ${records.length === 1 ? 'character' : 'characters'}`);
 }
 
 const importInput = ref<HTMLInputElement>();
@@ -402,14 +418,19 @@ async function importFiles(files: File[]) {
   importErrors.value = [];
   const imported: string[] = [];
   for (const file of files) {
-    const parsed = storage.readImport(await file.text());
+    const parsed = storage.readImportFile(await file.text());
     if (!parsed.ok) {
       importErrors.value.push(`${file.name}: ${parsed.message}`);
       continue;
     }
-    const created = await storage.create(newId(), parsed.choices);
-    if (created.ok) imported.push(characterName(parsed.choices.name));
-    else importErrors.value.push(`${file.name}: ${created.message}`);
+    for (const position of parsed.skipped) {
+      importErrors.value.push(`${file.name}: character ${position} uses a format or rules this version of Cauldron can't read.`);
+    }
+    for (const choices of parsed.characters) {
+      const created = await storage.create(newId(), choices);
+      if (created.ok) imported.push(characterName(choices.name));
+      else importErrors.value.push(`${file.name}: ${created.message}`);
+    }
   }
   roster.value = await storage.list();
   if (imported.length && !importErrors.value.length) {
@@ -654,6 +675,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
       <div class="actions">
         <button id="new-character" type="button" class="button button-primary" @click="openNew">New character</button>
         <button type="button" class="button button-secondary" @click="importInput?.click()"><FontAwesomeIcon :icon="icons.upload" class="button-icon" />Import characters</button>
+        <button v-if="rosterRows.length" type="button" class="button button-secondary" @click="exportRoster"><FontAwesomeIcon :icon="icons.fileDown" class="button-icon" />Export all characters</button>
         <input id="import-characters" ref="importInput" type="file" accept=".json,application/json" multiple hidden @change="onImport" />
         <button v-if="roster?.status === 'error'" type="button" class="button button-secondary" @click="showLocation()">Retry loading</button>
       </div>
