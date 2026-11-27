@@ -26,7 +26,6 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
     <div class="equipment-main">
       <AttacksPanel v-bind="full" />
       <OptionsPanel v-bind="full" />
-    <MountedPanel v-bind="shared" />
       <MountedPanel v-bind="shared" />
       <SpecialAttacksPanel v-bind="full" />
       <SpellsPanel v-bind="full" />
@@ -45,6 +44,7 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
     <TableCompanion v-bind="shared" />
     <AttacksPanel v-bind="full" />
     <OptionsPanel v-bind="full" />
+    <MountedPanel v-bind="shared" />
     <SpecialAttacksPanel v-bind="full" />
     <SpellsPanel v-bind="full" />
     <DefensePanel v-bind="full" />

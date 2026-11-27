@@ -51,9 +51,11 @@ function adjust(kind: 'damage' | 'nonlethal' | 'heal') {
       <span v-if="tag" class="state-tag" :class="tag === 'disabled' ? 'warn' : 'danger'">{{ companionStateNames[tag] }}</span>
     </p>
     <div class="companion-adjust">
-      <label class="visually-hidden" for="companion-amount">Companion hit point amount</label>
-      <input id="companion-amount" v-model="amount" type="number" inputmode="numeric" min="1" max="999" step="1" :disabled="session.status === 'conflict'"
-        :aria-invalid="error ? true : undefined" :aria-describedby="error ? 'companion-amount-error' : undefined" />
+      <div class="field companion-amount">
+        <label class="visually-hidden" for="companion-amount">Companion hit point amount</label>
+        <input id="companion-amount" v-model="amount" type="number" inputmode="numeric" min="1" max="999" step="1" :disabled="session.status === 'conflict'"
+          :aria-invalid="error ? true : undefined" :aria-describedby="error ? 'companion-amount-error' : undefined" />
+      </div>
       <button type="button" class="button button-secondary" :disabled="session.status === 'conflict'" @click="adjust('damage')">Damage</button>
       <button type="button" class="button button-secondary" :disabled="session.status === 'conflict'" @click="adjust('nonlethal')">Nonlethal</button>
       <button type="button" class="button button-primary" :disabled="session.status === 'conflict'" @click="adjust('heal')">Heal</button>

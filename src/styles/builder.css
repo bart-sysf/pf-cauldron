@@ -1268,7 +1268,8 @@ summary.sync-link-heading { cursor: pointer; }
 .table-companion .panel-heading h2 { margin-block-end: 0; overflow-wrap: anywhere; }
 .companion-card-sub { margin: .1rem 0 0; }
 .companion-adjust { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.companion-adjust input { inline-size: 5rem; }
+.companion-amount { inline-size: 5.5rem; margin: 0; }
+.companion-amount input { text-align: center; }
 .companion-card-lines { gap: .25rem; font-size: .9375rem; }
 
 /* Mounted */
