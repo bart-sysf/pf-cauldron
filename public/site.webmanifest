@@ -1,6 +1,7 @@
 {
   "name": "Cauldron",
   "short_name": "Cauldron",
+  "description": "Build, play and sync Pathfinder First Edition characters.",
   "id": "/",
   "start_url": "/",
   "display": "standalone",
