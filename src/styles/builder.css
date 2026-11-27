@@ -103,6 +103,8 @@ p, li { text-wrap: pretty; }
 }
 .app-brand { display: flex; align-items: center; gap: 1rem; min-width: 0; }
 .wordmark { display: inline-flex; align-items: center; gap: .45rem; font-size: 1.55rem; color: inherit; text-decoration: none; white-space: nowrap; }
+.brand-lockup { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; }
+.preview-badge { flex-shrink: 0; padding: .1rem .4rem; border: 1px solid var(--bar-line); border-radius: 999px; font: 650 .625rem/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--on-bar); }
 .wordmark-icon { font-size: 1em; color: var(--on-bar-strong); }
 .brand-divider { width: 1px; height: 1.4rem; background: var(--bar-line); }
 .ruleset-label { font-size: .875rem; color: var(--on-bar); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -782,6 +784,20 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 @media (max-width: 52rem) {
   .equipment-columns { grid-template-columns: minmax(0, 1fr); }
 }
+.panel-switch { display: none; }
+@media (max-width: 52rem) {
+  .panel-switch { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+  .panels-carried :is(.panel-equipped, .panel-stored),
+  .panels-equipped :is(.panel-carried, .panel-stored),
+  .panels-stored :is(.panel-carried, .panel-equipped),
+  .panels-shop .panel-owned,
+  .panels-owned .panel-shop { display: none; }
+  .equipment-columns:not(.shop-columns)[class*="panels-"] > .equipment-main { display: contents; }
+  .panel-carried, .panel-stored, .panel-equipped { order: 1; }
+  .panel-log { order: 2; }
+}
+.panel-balance { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.panel-balance.negative { color: var(--error); }
 
 .gear-group { margin: 1.25rem 0 0; font: 700 .9375rem/1.3 'Bitter Variable', Georgia, serif; color: var(--heading); }
 .gear-group:first-of-type { margin-top: .5rem; }
@@ -856,6 +872,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .slot-body { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; flex: 1 1 10rem; min-width: 0; }
 .slot-name { font-weight: 650; overflow-wrap: anywhere; }
 .slot-note { flex-basis: 100%; font-size: .75rem; color: var(--muted); }
+.slot-warning { display: flex; align-items: center; gap: .35rem; flex-basis: 100%; font-size: .8125rem; color: var(--error); }
 .slot-empty { font-size: .875rem; }
 .mm { display: inline-block; padding: .05rem .4rem; border-radius: .375rem; background: var(--mark); color: var(--ink); font-size: .75rem; }
 .row-tools { display: inline-flex; align-items: center; gap: .25rem; margin-inline-start: auto; }
@@ -886,7 +903,11 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .spell-level-tag { margin-inline-start: .35rem; font-size: .75rem; font-weight: 400; color: var(--muted); }
 .spell-reason, .spell-note { font-size: .8125rem; color: var(--muted); }
 .spell-row.is-unavailable .spell-pick-name { color: var(--muted); font-weight: 500; }
-.spell-detail { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.spell-picker-stack { display: grid; gap: 1rem; min-width: 0; }
+.picker-results { max-block-size: min(26rem, 45dvh); overflow: auto; overscroll-behavior: contain; margin-inline: -.25rem; padding-inline: .25rem; }
+.equipment-side .spell-block { border: 1px solid var(--line); border-radius: .875rem; background: var(--paper); min-width: 0; }
+.spell-selected { padding: 1rem; }
+.spell-sheet .spell-selected { border-block-start: 1px solid var(--line); }
 .spell-prepare { display: grid; gap: .5rem; margin-top: .75rem; justify-items: start; }
 .metamagic { border: 1px solid var(--line); border-radius: .375rem; padding: .25rem .6rem; margin: 0; }
 .metamagic legend { font-size: .8125rem; color: var(--muted); padding-inline: .25rem; }
@@ -1067,6 +1088,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
   .table-backdrop { align-items: center; justify-content: center; }
   .table-sheet { inline-size: min(32rem, calc(100vw - 2rem)); border-radius: .875rem; border: 1px solid var(--field-line); }
 }
+@media (min-width: 52.01rem) { .table-sheet-wide { inline-size: min(40rem, calc(100vw - 2rem)); } }
 .appearance { padding: .5rem .75rem; border-block-end: 1px solid var(--line); display: grid; gap: .35rem; }
 .appearance .seg { display: flex; }
 .appearance .seg button { flex: 1; min-height: 2.5rem; padding-inline: .4rem; }
@@ -1095,14 +1117,15 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 /* Sources and homebrew */
 .source-actions, .source-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .4rem; }
 .source-buttons { margin-block-start: .9rem; }
-.homebrew-form { display: grid; gap: .9rem; min-width: 0; }
+.homebrew-form { min-width: 0; }
 .homebrew-effects { display: grid; gap: .6rem; min-width: 0; margin: 0; padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; }
 .homebrew-effects legend { padding-inline: .35rem; font-weight: 650; }
-.effect-row { display: flex; flex-wrap: wrap; gap: .4rem .5rem; align-items: center; padding-block: .5rem; border-top: 1px solid var(--line); min-width: 0; }
-.effect-row > strong { flex: 1 1 100%; font-size: .875rem; }
-.effect-row select, .effect-row input { min-block-size: 2.75rem; max-inline-size: 100%; min-width: 0; padding: .35rem .5rem; border: 1px solid var(--field-line); border-radius: .375rem; background: var(--field-bg); color: var(--ink); font: inherit; }
-.effect-row input[type="number"] { inline-size: 5rem; }
-.effect-row .error { flex: 1 1 100%; margin: 0; }
+.homebrew-effect-row { display: flex; flex-wrap: wrap; gap: .4rem .5rem; align-items: center; padding-block: .5rem; border-top: 1px solid var(--line); min-width: 0; }
+.homebrew-effect-row > strong { flex: 1 1 100%; font-size: .875rem; }
+.homebrew-effect-row select, .homebrew-effect-row input { min-block-size: 2.75rem; max-inline-size: 100%; min-width: 0; padding: .35rem .5rem; border: 1px solid var(--field-line); border-radius: .375rem; background: var(--field-bg); color: var(--ink); font: inherit; }
+.homebrew-effect-row input[type="number"] { inline-size: 5rem; }
+.homebrew-effect-row input:not([type="number"]) { flex: 1 1 10rem; }
+.homebrew-effect-row .error { flex: 1 1 100%; margin: 0; }
 .effect-add { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .effect-add label { font-weight: 650; font-size: .875rem; }
 .effect-add select { min-block-size: 2.75rem; max-inline-size: 100%; min-width: 0; padding: .35rem .5rem; border: 1px solid var(--field-line); border-radius: .375rem; background: var(--field-bg); color: var(--ink); font: inherit; }

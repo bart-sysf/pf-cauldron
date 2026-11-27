@@ -86,17 +86,15 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
 
     <div class="equipment-columns spells-columns">
       <div class="equipment-main">
-        <SpellPreparation v-if="caster.prepares && view === 'prepared'" ref="board" :catalog="catalog" :api="api" :channel-href="channelHref" :compact="narrow" />
+        <SpellPreparation v-if="caster.prepares && view === 'prepared'" ref="board" :catalog="catalog" :api="api" :channel-href="channelHref" :compact="narrow" :inventory="choices.inventory" />
         <SpellbookView v-else-if="caster.prepares" :catalog="catalog" :api="api" :inspected="inspected" :log="choices.inventory?.log ?? []"
           @inspect="inspected = $event" @add="scribeDialog?.open($event)" />
-        <KnownSpells v-else :catalog="catalog" :api="api" :inspected="inspected" @inspect="inspected = $event" />
+        <KnownSpells v-else :catalog="catalog" :api="api" :inspected="inspected" :inventory="choices.inventory" @inspect="inspected = $event" />
       </div>
 
       <aside class="equipment-side" aria-label="Spell details">
         <template v-if="caster.prepares && view === 'prepared'">
-          <section v-if="!narrow && active" class="form-section equipment-block spell-side">
-            <SpellPicker :catalog="catalog" :api="api" :inventory="choices.inventory" />
-          </section>
+          <SpellPicker v-if="!narrow && active" :catalog="catalog" :api="api" :inventory="choices.inventory" />
           <section v-else-if="!narrow" class="form-section equipment-block spell-side">
             <h2>Spells</h2>
             <p class="section-note">Choose a slot on the board to see the spells that fit it.</p>

@@ -119,6 +119,7 @@ function remove(kind: 'sell' | 'discard', entry: InventoryEntry) {
 /** The Set uses… form: which entry, and the numbers typed so far. */
 const settingUses = ref<{ key: string; left: number | string; total: number | string }>();
 const usesError = ref('');
+const panel = ref<'carried' | 'equipped' | 'stored'>('carried');
 const usesName = computed(() => {
   const entry = inventory.value?.entries.find(({ key }) => key === settingUses.value?.key);
   return entry ? customName(props.catalog, entry) : '';
@@ -178,7 +179,14 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
     </form>
   </section>
 
-  <div v-else class="equipment-columns">
+  <div v-if="inventory" class="view-switch panel-switch">
+    <div class="seg" role="group" aria-label="Inventory panel">
+      <button type="button" :aria-pressed="panel === 'carried'" @click="panel = 'carried'">Carried</button>
+      <button type="button" :aria-pressed="panel === 'equipped'" @click="panel = 'equipped'">Equipped</button>
+      <button type="button" :aria-pressed="panel === 'stored'" @click="panel = 'stored'">Stored</button>
+    </div>
+  </div>
+  <div v-if="inventory" class="equipment-columns" :class="`panels-${panel}`">
     <div class="equipment-main">
       <section v-if="settingUses" class="form-section equipment-block" aria-labelledby="uses-heading">
         <h2 id="uses-heading">Set uses for {{ usesName }}</h2>
@@ -207,7 +215,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
         </ul>
       </section>
 
-      <section class="form-section equipment-block" aria-labelledby="carried-heading">
+      <section class="form-section equipment-block panel-carried" aria-labelledby="carried-heading">
         <h2 id="carried-heading">Carried</h2>
         <p v-if="!carried.length" class="section-note">Nothing carried.</p>
         <ul v-else class="equipment-list">
@@ -260,7 +268,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
         <p class="section-note equipment-load">Load: {{ state.loadText.value }}</p>
       </section>
 
-      <section class="form-section equipment-block" aria-labelledby="stored-heading">
+      <section class="form-section equipment-block panel-stored" aria-labelledby="stored-heading">
         <h2 id="stored-heading">Stored</h2>
         <p class="section-note">Left at home, in camp or with a mount. Stored items don't count toward your load, and you can't use them in an encounter: their bonuses don't apply until you carry them again.</p>
         <p v-if="!stored.length" class="section-note">Nothing stored.</p>
@@ -281,7 +289,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
         </ul>
       </section>
 
-      <section class="form-section equipment-block" aria-labelledby="log-heading">
+      <section class="form-section equipment-block panel-log" aria-labelledby="log-heading">
         <h2 id="log-heading">Transaction log</h2>
         <p v-if="!log.length" class="section-note">No transactions yet.</p>
         <ol v-else class="equipment-list log-list">
@@ -295,7 +303,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
       </section>
     </div>
 
-    <aside class="equipment-side" aria-label="Equipped gear">
+    <aside class="equipment-side panel-equipped" aria-label="Equipped gear">
       <section class="form-section equipment-block" aria-labelledby="equipped-heading">
         <h2 id="equipped-heading">Equipped</h2>
         <h3 class="group-heading">Hands</h3>

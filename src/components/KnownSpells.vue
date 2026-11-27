@@ -1,16 +1,21 @@
 <script setup lang="ts">
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed } from 'vue';
 import type { Catalog, Spell } from '../catalog/types';
+import type { Inventory } from '../engine/character';
+import { slotWarning } from '../engine/spell-components';
 import type { PrepContext } from '../engine/spell-preparation';
+import { icons } from '../icons';
 import type { SpellsApi } from './useSpells';
 
-const props = defineProps<{ catalog: Catalog; api: SpellsApi; inspected: string }>();
+const props = defineProps<{ catalog: Catalog; api: SpellsApi; inspected: string; inventory?: Inventory }>();
 const emit = defineEmits<{ inspect: [id: string] }>();
 const ctx = computed(() => props.api.ctx.value as PrepContext);
 const modifier = computed(() => ctx.value.abilityScore === null ? null : Math.floor((ctx.value.abilityScore - 10) / 2));
 const abbreviation = computed(() => ctx.value.casting.ability.charAt(0).toUpperCase() + ctx.value.casting.ability.slice(1));
 const bloodline = computed(() => new Set(ctx.value.casting.granted.map(({ id }) => id)));
 
+const warningFor = (spell: Spell) => slotWarning(props.catalog, spell.id, ctx.value.characterClass.id, props.inventory);
 const levels = computed(() => ctx.value.casting.slots.filter((slot) => slot.accessible).map((slot) => {
   const classId = ctx.value.characterClass.id;
   const known = [...new Map([...ctx.value.casting.granted, ...ctx.value.casting.learned].map((spell) => [spell.id, spell])).values()]
@@ -38,6 +43,7 @@ const levels = computed(() => ctx.value.casting.slots.filter((slot) => slot.acce
           </button>
           <button type="button" class="spell-pick" :aria-current="inspected === spell.id ? 'true' : undefined" @click="emit('inspect', spell.id)">
             <span class="spell-pick-name">{{ spell.name }} <span v-if="bloodline.has(spell.id) && ctx.characterClass.id === 'sorcerer'" class="mm">Bloodline</span></span>
+            <span v-if="warningFor(spell)" class="slot-warning"><FontAwesomeIcon :icon="icons.warning" class="button-icon" aria-hidden="true" />{{ warningFor(spell) }}</span>
           </button>
         </li>
       </ul>

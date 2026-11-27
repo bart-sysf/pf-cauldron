@@ -241,8 +241,8 @@ const bonusLabel = (type: BonusType) => type === 'natural-enhancement' ? 'Natura
     </section>
   </div>
 
-  <SheetDialog v-if="draft" :title="`${draft.isNew ? 'Add' : 'Edit'} ${draft.kind === 'item' ? 'item' : 'boon'}`" label-id="homebrew-entry-title" @close="draft = undefined">
-    <form class="homebrew-form" @submit.prevent="save">
+  <SheetDialog v-if="draft" :title="`${draft.isNew ? 'Add' : 'Edit'} ${draft.kind === 'item' ? 'item' : 'boon'}`" label-id="homebrew-entry-title" wide @close="draft = undefined">
+    <form class="sheet-form homebrew-form" @submit.prevent="save">
       <div class="field">
         <label for="entry-name">Name</label>
         <input id="entry-name" v-model="draft.name" type="text" maxlength="80" autocomplete="off" data-autofocus />
@@ -281,7 +281,7 @@ const bonusLabel = (type: BonusType) => type === 'natural-enhancement' ? 'Natura
       <fieldset class="homebrew-effects">
         <legend>Effects</legend>
         <p v-if="!draft.effects.length" class="section-note">No effects. The entry is for roleplay only.</p>
-        <div v-for="(effect, index) in draft.effects" :key="index" class="effect-row" role="group" :aria-label="`Effect ${index + 1}: ${kinds.find(({ id }) => id === effect.kind)?.label}`">
+        <div v-for="(effect, index) in draft.effects" :key="index" class="homebrew-effect-row" role="group" :aria-label="`Effect ${index + 1}: ${kinds.find(({ id }) => id === effect.kind)?.label}`">
           <strong>{{ kinds.find(({ id }) => id === effect.kind)?.label }}</strong>
           <template v-if="effect.kind === 'stat-modifier'">
             <select v-model="effect.stat" aria-label="Statistic"><option v-for="stat in statTargets" :key="stat" :value="stat">{{ stats[stat] }}</option></select>
@@ -347,7 +347,7 @@ const bonusLabel = (type: BonusType) => type === 'natural-enhancement' ? 'Natura
   </SheetDialog>
 
   <SheetDialog v-if="removing" :title="`Delete ${removing.name}?`" label-id="homebrew-delete-title" @close="removing = undefined">
-    <p>Delete {{ removing.name }}? Inventory items made from it will need to be removed.</p>
+    <div class="sheet-form"><p>Delete {{ removing.name }}? Inventory items made from it will need to be removed.</p></div>
     <template #footer>
       <div class="actions">
         <button type="button" class="button button-secondary" data-autofocus @click="removing = undefined">Cancel</button>

@@ -333,7 +333,7 @@ function chooseTaps(id: 'cycle' | 'turn' | 'kept') {
   </div>
 
   <SheetDialog v-if="deleting" :title="`Delete ${deleting.name}?`" label-id="delete-source-title" @close="deleting = undefined">
-    <p>Delete {{ deleting.name }}? Its {{ deleting.entries.length }} {{ deleting.entries.length === 1 ? 'entry is' : 'entries are' }} removed from this character.<template v-if="deletingItems"> {{ deletingItems }} inventory {{ deletingItems === 1 ? 'item' : 'items' }} from it will need to be removed.</template></p>
+    <div class="sheet-form"><p>Delete {{ deleting.name }}? Its {{ deleting.entries.length }} {{ deleting.entries.length === 1 ? 'entry is' : 'entries are' }} removed from this character.<template v-if="deletingItems"> {{ deletingItems }} inventory {{ deletingItems === 1 ? 'item' : 'items' }} from it will need to be removed.</template></p></div>
     <template #footer>
       <div class="actions">
         <button type="button" class="button button-secondary" data-autofocus @click="deleting = undefined">Cancel</button>
@@ -342,11 +342,13 @@ function chooseTaps(id: 'cycle' | 'turn' | 'kept') {
     </template>
   </SheetDialog>
   <SheetDialog v-if="replacing" title="Replace homebrew source" label-id="replace-source-title" @close="replacing = undefined">
+    <div class="sheet-form">
     <p>Replace {{ replacing.source.name }} with the version in {{ replacing.from ? `${replacing.from}'s character` : 'this file' }}?</p>
     <template v-if="replacing.removed.length">
       <p>These entries disappear:</p>
       <ul><li v-for="entry in replacing.removed" :key="entry">{{ entry }}</li></ul>
     </template>
+    </div>
     <template #footer>
       <div class="actions">
         <button type="button" class="button button-secondary" data-autofocus @click="replacing = undefined">Cancel</button>
