@@ -1,3 +1,15 @@
+# [1.17.0](https://github.com/bart-sysf/pf-featforge/compare/v1.16.0...v1.17.0) (2026-11-27)
+
+
+### Bug Fixes
+
+* match the service worker's precache entry format in the offline check ([f8ccf9a](https://github.com/bart-sysf/pf-featforge/commit/f8ccf9a35da4e1546f39eddf052e2f267acdff96))
+
+
+### Features
+
+* add an in-app guide ([07b5127](https://github.com/bart-sysf/pf-featforge/commit/07b51274cf98b3f1154396bee62ce558a5a9c1be))
+
 # [1.16.0](https://github.com/bart-sysf/pf-featforge/compare/v1.15.0...v1.16.0) (2026-11-27)
 
 
