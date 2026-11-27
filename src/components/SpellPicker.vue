@@ -2,6 +2,7 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, ref, watch } from 'vue';
 import type { Catalog, Spell } from '../catalog/types';
+import type { Inventory } from '../engine/character';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
 import {
   effectiveLevel, heldDomains, metamagicFor, prepare, spellAvailability, type Availability, type PrepareOptions,
@@ -10,7 +11,7 @@ import { icons } from '../icons';
 import SpellInspector from './SpellInspector.vue';
 import type { SpellsApi } from './useSpells';
 
-const props = defineProps<{ catalog: Catalog; api: SpellsApi }>();
+const props = defineProps<{ catalog: Catalog; api: SpellsApi; inventory?: Inventory }>();
 const emit = defineEmits<{ prepared: [] }>();
 
 const ctx = computed(() => props.api.ctx.value!);
@@ -196,7 +197,7 @@ watch(target, (slot) => {
     </section>
 
     <div v-if="spell" class="spell-detail">
-      <SpellInspector :spell="spell" :text="text" :catalog="catalog" :failed="api.textsFailed.value">
+      <SpellInspector :spell="spell" :text="text" :catalog="catalog" :failed="api.textsFailed.value" :class-id="ctx.characterClass.id" :inventory="inventory">
         <div class="spell-prepare">
           <template v-if="owned.length && !unavailableReason">
             <fieldset class="metamagic">

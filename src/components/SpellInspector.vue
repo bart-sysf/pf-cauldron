@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed } from 'vue';
 import type { Catalog, Spell } from '../catalog/types';
+import type { Inventory } from '../engine/character';
+import { componentStatus } from '../engine/spell-components';
+import { icons } from '../icons';
 import type { SpellText } from '../catalog/spell-texts';
 import { domainName } from '../engine/spell-preparation';
 
-const props = defineProps<{ spell: Spell; text?: SpellText; catalog: Catalog; failed?: boolean }>();
+const props = defineProps<{ spell: Spell; text?: SpellText; catalog: Catalog; failed?: boolean; classId?: string; inventory?: Inventory }>();
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
 const subline = computed(() => {
@@ -15,6 +19,7 @@ const subline = computed(() => {
     Object.entries(rows).filter(([, id]) => id === props.spell.id).map(([level]) => `${domainName(props.catalog, domain)} domain ${level}`));
   return [school, [...classes, ...domains].join(' · ')].filter(Boolean).join(' · ');
 });
+const status = computed(() => props.classId ? componentStatus(props.catalog, props.spell.id, props.classId, props.inventory) : []);
 const fields = computed(() => (<[string, string | undefined][]>[
   ['Casting time', props.text?.castingTime], ['Components', props.text?.components], ['Range', props.text?.range],
   ['Target', props.text?.target], ['Area', props.text?.area], ['Effect', props.text?.effect], ['Duration', props.text?.duration],
@@ -25,6 +30,12 @@ const fields = computed(() => (<[string, string | undefined][]>[
 <template>
   <article class="spell-inspector" :aria-label="spell.name">
     <h3>{{ spell.name }}</h3>
+    <ul v-if="status.length" class="component-status" aria-label="Components">
+      <li v-for="row in status" :key="row.label" :class="row.ok ? 'is-ok' : 'is-missing'">
+        <FontAwesomeIcon :icon="row.ok ? icons.check : icons.warning" aria-hidden="true" />
+        <span v-if="!row.ok" class="visually-hidden">Missing: </span> {{ row.label }} · {{ row.detail }}
+      </li>
+    </ul>
     <p class="spell-subline">{{ subline }}</p>
     <p v-if="failed" class="section-note">Spell details couldn't load. Reload the page to try again.</p>
     <p v-else-if="!text" class="section-note" role="status">Loading spell details…</p>

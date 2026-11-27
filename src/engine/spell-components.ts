@@ -162,6 +162,34 @@ export function returnComponents(inventory: Inventory | undefined, catalog: Cata
   return { ...inventory, entries, log: [...inventory.log, ...log] };
 }
 
+export interface ComponentStatus { kind: Need['kind']; label: string; detail: string; needed: number; have: number; ok: boolean }
+
+/** What the spell needs, with how much of it the character carries. Spells that ask for a count show the smallest cast. */
+export function componentStatus(catalog: Catalog, spellId: string, classId: string, inventory: Inventory | undefined): ComponentStatus[] {
+  const found = lists(catalog, spellId, classId);
+  if (!found) return [];
+  const uses = [...found.materials, ...found.foci, ...(found.variants?.flatMap(({ materials }) => materials) ?? [])];
+  const row = (need: Need, prefix = ''): ComponentStatus => {
+    const have = need.itemIds.reduce((sum, itemId) => sum + carried(inventory, itemId), 0);
+    const ok = have >= need.quantity;
+    const divineFocus = need.kind === 'divine-focus';
+    const per = uses.find((use) => use.item === need.itemIds[0])?.per;
+    const state = ok ? (divineFocus ? 'Carried' : `${have} carried`) : have === 0 ? 'Not carried' : `${have} of ${need.quantity} carried`;
+    const label = divineFocus ? (need.itemIds[0] === 'holly-and-mistletoe' ? 'Holly and mistletoe' : 'Holy symbol') : itemName(catalog, need.itemIds[0]!);
+    return {
+      kind: need.kind, label: prefix + label, detail: `${per && !divineFocus ? `${per.quantity} per ${per.label} · ` : ''}${state}`,
+      needed: need.quantity, have, ok,
+    };
+  };
+  if (!found.variants) return componentNeeds(catalog, spellId, classId).needs.map((need) => row(need));
+  const rest = componentNeeds(catalog, spellId, classId).needs.filter(({ kind }) => kind !== 'material');
+  return [
+    ...found.variants.flatMap(({ label }, variant) => componentNeeds(catalog, spellId, classId, { variant }).needs
+      .filter(({ kind }) => kind === 'material').map((need) => row(need, `${label}: `))),
+    ...rest.map((need) => row(need)),
+  ];
+}
+
 const craftRate = { potion: 1, scroll: 1, wand: 50 } as const;
 
 /** What a potion, scroll or wand takes from carried components, and the coins for the rest. */

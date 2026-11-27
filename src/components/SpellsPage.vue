@@ -95,7 +95,7 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
       <aside class="equipment-side" aria-label="Spell details">
         <template v-if="caster.prepares && view === 'prepared'">
           <section v-if="!narrow && active" class="form-section equipment-block spell-side">
-            <SpellPicker :catalog="catalog" :api="api" />
+            <SpellPicker :catalog="catalog" :api="api" :inventory="choices.inventory" />
           </section>
           <section v-else-if="!narrow" class="form-section equipment-block spell-side">
             <h2>Spells</h2>
@@ -103,7 +103,7 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
           </section>
         </template>
         <section v-else-if="inspectedSpell" class="form-section equipment-block spell-side">
-          <SpellInspector :spell="inspectedSpell" :text="api.texts.value?.get(inspected)" :catalog="catalog" :failed="api.textsFailed.value" />
+          <SpellInspector :spell="inspectedSpell" :text="api.texts.value?.get(inspected)" :catalog="catalog" :failed="api.textsFailed.value" :class-id="caster.id" :inventory="choices.inventory" />
         </section>
         <section v-else class="form-section equipment-block spell-side">
           <h2>Spells</h2>
@@ -114,7 +114,7 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
 
     <div v-if="narrow && api.sheetOpen.value && active && caster.prepares" class="sheet-backdrop" @click.self="closeSheet">
       <div ref="sheet" class="spell-sheet" role="dialog" aria-modal="true" aria-label="Choose a spell" @keydown="trap">
-        <div class="sheet-scroll"><SpellPicker :catalog="catalog" :api="api" @prepared="closeSheet" /></div>
+        <div class="sheet-scroll"><SpellPicker :catalog="catalog" :api="api" :inventory="choices.inventory" @prepared="closeSheet" /></div>
         <div class="sheet-footer">
           <SavedPreparationsMenu :api="api" />
           <button type="button" class="button button-secondary" :disabled="!api.fillable.value" @click="api.fillSlots">Fill empty slots</button>
