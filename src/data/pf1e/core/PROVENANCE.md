@@ -47,6 +47,15 @@ a GM-approved divine concept with compatible domains.
 - Alignment uses the lawful, neutral and chaotic axis and the good, neutral and
   evil axis, with Neutral at the center. [Alignment](https://legacy.aonprd.com/coreRulebook/additionalRules.html#alignment)
 
+## Companions
+
+`companions.yaml` holds the 18 Core animal companions (including the ranger's
+dire rat) and the 11 Core familiars. Each entry is the base stat block; the
+engine derives hit dice, saves, natural armor and attacks from the owner's
+level. Sources (Open Game Content): the Core Rulebook animal companion and
+familiar rules and the Bestiary stat blocks for the familiars and the dire rat.
+[Animal companions](https://www.d20pfsrd.com/classes/core-classes/druid/animal-companions/) · [Familiars](https://www.d20pfsrd.com/classes/core-classes/wizard/familiar/) · [Bestiary animals](https://www.d20pfsrd.com/bestiary/monster-listings/animals/)
+
 ## Class and choice sources
 
 Class progressions and the class-owned choice pools and prerequisites come from

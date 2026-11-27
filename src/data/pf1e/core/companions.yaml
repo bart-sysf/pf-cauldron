@@ -1,0 +1,480 @@
+# Copy to repos/astro/pf-featforge/src/data/pf1e/core/companions.yaml unchanged.
+# Sources (OGL, Pathfinder RPG Core Rulebook animal companions and familiars; Bestiary stat blocks for familiars and the dire rat):
+#   https://www.d20pfsrd.com/classes/core-classes/druid/animal-companions/
+#   https://www.d20pfsrd.com/classes/core-classes/wizard/familiar/
+#   https://www.d20pfsrd.com/bestiary/monster-listings/animals/ (bat, cat, birds/hawk, lizard/lizard-common, primates/primate-monkey,
+#     owl, rat/rat-common, rat/dire-rat, raven, toad, snake/snake-viper, weasel)
+# `{dc}` in a note is replaced by 10 + floor(HD / 2) + Con modifier.
+kind: companions
+entries:
+  # Animal companions (druid nature bond, ranger hunter's bond, paladin divine bond mount)
+  - id: ape
+    name: "Ape"
+    type: animal
+    optionIds: [druid-companion-ape]
+    size: medium
+    speed: { land: 30, climb: 30 }
+    naturalArmor: 1
+    abilities: { str: 13, dex: 17, con: 10, int: 2, wis: 12, cha: 7 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+      - { name: "Claw", count: 2, damage: "1d4" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6" }
+        - { name: "Claw", count: 2, damage: "1d6" }
+  - id: badger
+    name: "Badger (Wolverine)"
+    type: animal
+    optionIds: [druid-companion-badger-wolverine, ranger-companion-badger]
+    size: small
+    speed: { land: 30, burrow: 10, climb: 10 }
+    naturalArmor: 2
+    abilities: { str: 10, dex: 17, con: 15, int: 2, wis: 12, cha: 10 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+      - { name: "Claw", count: 2, damage: "1d3" }
+    special: ["Rage (as a barbarian, 6 rounds a day)", "Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6" }
+        - { name: "Claw", count: 2, damage: "1d4" }
+  - id: bear
+    name: "Bear"
+    type: animal
+    optionIds: [druid-companion-bear]
+    size: small
+    speed: { land: 40 }
+    naturalArmor: 2
+    abilities: { str: 15, dex: 15, con: 13, int: 2, wis: 12, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+      - { name: "Claw", count: 2, damage: "1d3" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6" }
+        - { name: "Claw", count: 2, damage: "1d4" }
+  - id: bird
+    name: "Bird (Eagle, Hawk or Owl)"
+    type: animal
+    optionIds: [druid-companion-bird-eagle-hawk-or-owl, ranger-companion-bird]
+    size: small
+    speed: { land: 10, fly: 80, flyManeuver: average }
+    naturalArmor: 1
+    abilities: { str: 10, dex: 15, con: 12, int: 2, wis: 14, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+      - { name: "Talon", count: 2, damage: "1d4" }
+    special: ["Low-light vision"]
+    advancement:
+      level: 4
+      abilities: { str: 2, con: 2 }
+  - id: boar
+    name: "Boar"
+    type: animal
+    optionIds: [druid-companion-boar, paladin-mount-boar]
+    size: small
+    speed: { land: 40 }
+    naturalArmor: 6
+    abilities: { str: 13, dex: 12, con: 15, int: 2, wis: 13, cha: 4 }
+    attacks:
+      - { name: "Gore", count: 1, damage: "1d6" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Gore", count: 1, damage: "1d8" }
+      special: ["Ferocity"]
+  - id: camel
+    name: "Camel"
+    type: animal
+    optionIds: [druid-companion-camel, ranger-companion-camel, paladin-mount-camel]
+    size: large
+    speed: { land: 50 }
+    naturalArmor: 1
+    abilities: { str: 18, dex: 16, con: 14, int: 2, wis: 11, cha: 4 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+      - { name: "Spit", count: 1, ranged: true, touch: true, or: true, note: "range 10 ft., target is sickened for 1d4 rounds" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      abilities: { str: 2, con: 2 }
+  - id: cat-big
+    name: "Cat, Big (Lion or Tiger)"
+    type: animal
+    optionIds: [druid-companion-cat-big-lion-or-tiger]
+    size: medium
+    speed: { land: 40 }
+    naturalArmor: 1
+    abilities: { str: 13, dex: 17, con: 13, int: 2, wis: 15, cha: 10 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+      - { name: "Claw", count: 2, damage: "1d4" }
+    special: ["Rake (1d4)", "Low-light vision", "Scent"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8" }
+        - { name: "Claw", count: 2, damage: "1d6" }
+      special: ["Grab", "Pounce", "Rake (1d6)"]
+      replaces: ["Rake (1d4)"]
+  - id: cat-small
+    name: "Cat, Small (Cheetah or Leopard)"
+    type: animal
+    optionIds: [druid-companion-cat-small-cheetah-or-leopard, ranger-companion-cat-small]
+    size: small
+    speed: { land: 50 }
+    naturalArmor: 1
+    abilities: { str: 12, dex: 21, con: 13, int: 2, wis: 12, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4", note: "plus trip" }
+      - { name: "Claw", count: 2, damage: "1d2" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6", note: "plus trip" }
+        - { name: "Claw", count: 2, damage: "1d3" }
+      special: ["Sprint"]
+  - id: crocodile
+    name: "Crocodile (Alligator)"
+    type: animal
+    optionIds: [druid-companion-crocodile-alligator]
+    size: small
+    speed: { land: 20, swim: 30 }
+    naturalArmor: 4
+    abilities: { str: 15, dex: 14, con: 15, int: 1, wis: 12, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6", note: "plus grab" }
+    special: ["Hold breath", "Low-light vision"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8" }
+        - { name: "Tail slap", count: 1, damage: "1d12", or: true }
+      special: ["Death roll", "Sprint"]
+  - id: dinosaur
+    name: "Dinosaur (Deinonychus or Velociraptor)"
+    type: animal
+    optionIds: [druid-companion-dinosaur-deinonychus-or-velociraptor]
+    size: small
+    speed: { land: 60 }
+    naturalArmor: 1
+    abilities: { str: 11, dex: 17, con: 17, int: 2, wis: 12, cha: 14 }
+    attacks:
+      - { name: "Talon", count: 2, damage: "1d6" }
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 7
+      size: medium
+      naturalArmor: 2
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Talon", count: 2, damage: "1d8" }
+        - { name: "Bite", count: 1, damage: "1d6" }
+        - { name: "Foreclaw", count: 2, damage: "1d4", secondary: true }
+      special: ["Pounce"]
+  - id: dire-rat
+    name: "Dire Rat"
+    type: animal
+    optionIds: [ranger-companion-dire-rat]
+    size: small
+    speed: { land: 40, climb: 20, swim: 20 }
+    naturalArmor: 0
+    abilities: { str: 10, dex: 17, con: 12, int: 2, wis: 12, cha: 4 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      abilities: { str: 2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d4", note: "plus disease (filth fever: Fort DC {dc}, onset 1d3 days, 1/day, 1d3 Dex and 1d3 Con damage, cure 2 consecutive saves)" }
+  - id: dog
+    name: "Dog"
+    type: animal
+    optionIds: [druid-companion-dog, ranger-companion-dog, paladin-mount-dog]
+    size: small
+    speed: { land: 40 }
+    naturalArmor: 2
+    abilities: { str: 13, dex: 17, con: 15, int: 2, wis: 12, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6" }
+  - id: horse
+    name: "Horse"
+    type: animal
+    optionIds: [druid-companion-horse, ranger-companion-horse, paladin-mount-heavy-horse]
+    size: large
+    speed: { land: 50 }
+    naturalArmor: 4
+    abilities: { str: 16, dex: 13, con: 15, int: 2, wis: 12, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+      - { name: "Hoof", count: 2, damage: "1d6", secondary: true }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      abilities: { str: 2, con: 2 }
+      special: ["Combat trained"]
+  - id: pony
+    name: "Pony"
+    type: animal
+    optionIds: [druid-companion-pony, ranger-companion-pony, paladin-mount-pony]
+    size: medium
+    speed: { land: 40 }
+    naturalArmor: 2
+    abilities: { str: 13, dex: 13, con: 12, int: 2, wis: 11, cha: 4 }
+    attacks:
+      - { name: "Hoof", count: 2, damage: "1d3", secondary: true }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      abilities: { str: 2, con: 2 }
+      special: ["Combat trained"]
+  - id: shark
+    name: "Shark"
+    type: animal
+    optionIds: [druid-companion-shark, ranger-companion-shark]
+    size: small
+    speed: { land: 0, swim: 60 }
+    naturalArmor: 4
+    abilities: { str: 13, dex: 15, con: 15, int: 1, wis: 12, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6" }
+      special: ["Blindsense 30 ft."]
+  - id: snake-constrictor
+    name: "Snake, Constrictor"
+    type: animal
+    optionIds: [druid-companion-snake-constrictor, ranger-companion-snake-constrictor]
+    size: medium
+    speed: { land: 20, climb: 20, swim: 20 }
+    naturalArmor: 2
+    abilities: { str: 15, dex: 17, con: 13, int: 1, wis: 12, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3", note: "plus grab" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      size: large
+      naturalArmor: 1
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d4", note: "plus grab" }
+      special: ["Constrict (1d4)"]
+  - id: snake-viper
+    name: "Snake, Viper"
+    type: animal
+    optionIds: [druid-companion-snake-viper, ranger-companion-snake-viper]
+    size: small
+    speed: { land: 20, climb: 20, swim: 20 }
+    naturalArmor: 2
+    abilities: { str: 8, dex: 17, con: 11, int: 1, wis: 12, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3", note: "plus poison (Fort DC {dc}, 1/round for 6 rounds, 1 Con damage, cure 1 save)" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d4", note: "plus poison (Fort DC {dc}, 1/round for 6 rounds, 1 Con damage, cure 1 save)" }
+  - id: wolf
+    name: "Wolf"
+    type: animal
+    optionIds: [druid-companion-wolf, ranger-companion-wolf]
+    size: medium
+    speed: { land: 50 }
+    naturalArmor: 2
+    abilities: { str: 13, dex: 15, con: 15, int: 2, wis: 12, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6", note: "plus trip" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8", note: "plus trip" }
+
+  # Familiars (wizard arcane bond, arcane-bloodline sorcerer). `skills` are the stat-block totals, `racial` the racial bonuses in them.
+  - id: bat
+    name: "Bat"
+    type: familiar
+    optionIds: [wizard-familiar-bat, sorcerer-familiar-bat]
+    size: diminutive
+    speed: { land: 5, fly: 40, flyManeuver: good }
+    naturalArmor: 0
+    abilities: { str: 1, dex: 15, con: 6, int: 2, wis: 14, cha: 5 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Blindsense 20 ft.", "Low-light vision"]
+    skills: { fly: 16, perception: 6 }
+    racial: { perception: 4 }
+  - id: cat
+    name: "Cat"
+    type: familiar
+    optionIds: [wizard-familiar-cat, sorcerer-familiar-cat]
+    size: tiny
+    speed: { land: 30 }
+    naturalArmor: 0
+    abilities: { str: 3, dex: 15, con: 8, int: 2, wis: 12, cha: 7 }
+    attacks:
+      - { name: "Claw", count: 2, damage: "1d2" }
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision", "Scent"]
+    skills: { climb: 6, perception: 5, stealth: 14 }
+    racial: { climb: 4, stealth: 4 }
+  - id: hawk
+    name: "Hawk"
+    type: familiar
+    optionIds: [wizard-familiar-hawk, sorcerer-familiar-hawk]
+    size: tiny
+    speed: { land: 10, fly: 60, flyManeuver: average }
+    naturalArmor: 0
+    abilities: { str: 6, dex: 17, con: 11, int: 2, wis: 14, cha: 7 }
+    attacks:
+      - { name: "Talon", count: 2, damage: "1d4" }
+    special: ["Low-light vision"]
+    skills: { fly: 7, perception: 14 }
+    racial: { perception: 8 }
+  - id: lizard
+    name: "Lizard"
+    type: familiar
+    optionIds: [wizard-familiar-lizard, sorcerer-familiar-lizard]
+    size: tiny
+    speed: { land: 20, climb: 20 }
+    naturalArmor: 0
+    abilities: { str: 3, dex: 15, con: 8, int: 1, wis: 12, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Low-light vision"]
+    skills: { acrobatics: 10, climb: 10, stealth: 14 }
+    racial: { acrobatics: 8 }
+  - id: monkey
+    name: "Monkey"
+    type: familiar
+    optionIds: [wizard-familiar-monkey, sorcerer-familiar-monkey]
+    size: tiny
+    speed: { land: 30, climb: 30 }
+    naturalArmor: 0
+    abilities: { str: 3, dex: 15, con: 10, int: 2, wis: 12, cha: 5 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision"]
+    skills: { acrobatics: 10, climb: 10, perception: 5 }
+    racial: { acrobatics: 8 }
+  - id: owl
+    name: "Owl"
+    type: familiar
+    optionIds: [wizard-familiar-owl, sorcerer-familiar-owl]
+    size: tiny
+    speed: { land: 10, fly: 60, flyManeuver: average }
+    naturalArmor: 0
+    abilities: { str: 6, dex: 17, con: 11, int: 2, wis: 15, cha: 6 }
+    attacks:
+      - { name: "Talon", count: 2, damage: "1d4" }
+    special: ["Low-light vision"]
+    skills: { fly: 7, perception: 10, stealth: 15 }
+    racial: { perception: 4, stealth: 4 }
+  - id: rat
+    name: "Rat"
+    type: familiar
+    optionIds: [wizard-familiar-rat, sorcerer-familiar-rat]
+    size: tiny
+    speed: { land: 15, climb: 15, swim: 15 }
+    naturalArmor: 0
+    abilities: { str: 2, dex: 15, con: 11, int: 2, wis: 13, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision", "Scent"]
+    skills: { climb: 10, stealth: 18, swim: 10 }
+    racial: { stealth: 4 }
+  - id: raven
+    name: "Raven"
+    type: familiar
+    optionIds: [wizard-familiar-raven, sorcerer-familiar-raven]
+    size: tiny
+    speed: { land: 10, fly: 40, flyManeuver: average }
+    naturalArmor: 0
+    abilities: { str: 2, dex: 15, con: 8, int: 2, wis: 15, cha: 7 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision", "Speaks one language of the master's choice"]
+    skills: { fly: 6, perception: 6 }
+    racial: {}
+  - id: toad
+    name: "Toad"
+    type: familiar
+    optionIds: [wizard-familiar-toad, sorcerer-familiar-toad]
+    size: diminutive
+    speed: { land: 5 }
+    naturalArmor: 0
+    abilities: { str: 1, dex: 12, con: 6, int: 1, wis: 15, cha: 4 }
+    attacks: []
+    special: ["Low-light vision", "Scent"]
+    skills: { perception: 5, stealth: 21 }
+    racial: { stealth: 4 }
+  - id: viper
+    name: "Viper"
+    type: familiar
+    optionIds: [wizard-familiar-viper, sorcerer-familiar-viper]
+    size: tiny
+    speed: { land: 20, climb: 20, swim: 20 }
+    naturalArmor: 1
+    abilities: { str: 4, dex: 17, con: 8, int: 1, wis: 13, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d2", note: "plus poison (Fort DC {dc}, 1/round for 6 rounds, 1d2 Con damage, cure 1 save)" }
+    special: ["Low-light vision", "Scent"]
+    skills: { climb: 11, perception: 9, stealth: 15, swim: 11 }
+    racial: { perception: 4, stealth: 4 }
+  - id: weasel
+    name: "Weasel"
+    type: familiar
+    optionIds: [wizard-familiar-weasel, sorcerer-familiar-weasel]
+    size: tiny
+    speed: { land: 20, climb: 20 }
+    naturalArmor: 1
+    abilities: { str: 3, dex: 15, con: 10, int: 2, wis: 12, cha: 5 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3", note: "plus attach" }
+    special: ["Attach", "Low-light vision", "Scent"]
+    skills: { acrobatics: 10, climb: 10, "escape-artist": 3, stealth: 14 }
+    racial: { acrobatics: 8, stealth: 4 }

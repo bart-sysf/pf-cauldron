@@ -231,6 +231,29 @@ entries:
       expect(() => loadCatalog(input)).toThrow(/spells.yaml.*components.materials.0.item.*unknown reference no-such-dust/);
     });
   });
+  describe('companions', () => {
+    const companions = loadCatalog(files()).companions;
+    it('loads 18 animal companions and 11 familiars', () => {
+      expect(companions).toHaveLength(29);
+      expect(companions.filter(({ type }) => type === 'animal')).toHaveLength(18);
+      expect(companions.filter(({ type }) => type === 'familiar')).toHaveLength(11);
+    });
+    it('maps every companion class choice option to exactly one entry', () => {
+      const grants = ['druid-companion', 'ranger-companion', 'paladin-mount', 'wizard-familiar', 'sorcerer-familiar'];
+      const options = coreCatalog.choiceOptions.filter(({ grantId }) => grantId && grants.includes(grantId));
+      for (const option of options) expect(companions.filter(({ optionIds }) => optionIds.includes(option.id))).toHaveLength(1);
+    });
+    it('rejects an unknown option reference', () => {
+      const input = files();
+      input['companions.yaml'] = input['companions.yaml']!.replace('druid-companion-ape', 'druid-companion-nope');
+      expect(() => loadCatalog(input)).toThrow(/companions.yaml.*(nope|druid-companion-ape)/);
+    });
+    it('rejects an unknown skill reference', () => {
+      const input = files();
+      input['companions.yaml'] = input['companions.yaml']!.replace(/skills: \{ ([a-z-]+):/, 'skills: { no-such-skill:');
+      expect(() => loadCatalog(input)).toThrow(/companions.yaml.*no-such-skill/);
+    });
+  });
   it('marks metamagic feats with their slot increase', () => {
     const metamagic = Object.fromEntries(coreCatalog.feats.filter((feat) => feat.metamagic).map((feat) => [feat.id, feat.metamagic]));
     expect(metamagic).toEqual({

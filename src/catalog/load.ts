@@ -59,7 +59,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
     spellGrants: { domains: {}, bloodlines: {} },
-    choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [], materials: [], itemAbilities: [], conditions: [],
+    choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [], materials: [], itemAbilities: [], conditions: [], companions: [],
   };
   const entities = new Map<string, string>();
   const groupLocations = new Map<string, string>();
@@ -161,6 +161,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         case 'item-materials': catalog.materials.push(...document.entries); break;
         case 'item-abilities': catalog.itemAbilities.push(...document.entries); break;
         case 'conditions': catalog.conditions.push(...document.entries); break;
+        case 'companions': catalog.companions.push(...document.entries); break;
         case 'deities': catalog.deities.push(...document.entries); break;
         case 'languages': catalog.languages.push(...document.entries); break;
         case 'choice-groups': catalog.choiceGroups.push(...document.entries); break;
@@ -265,6 +266,26 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     references(`${location}.replaces`, condition.replaces ?? [], conditionIds);
     if (condition.replaces?.includes(condition.id)) fail(`${location}.replaces`, 'a condition cannot replace itself');
     checkEffects(`${location}.effects`, condition.effects);
+  }
+  const companionOptionGrants = ['druid-companion', 'ranger-companion', 'paladin-mount', 'wizard-familiar', 'sorcerer-familiar'];
+  const companionByOption = new Map<string, string>();
+  for (const entry of catalog.companions) {
+    const location = entryLocation('companions', entry.id);
+    references(`${location}.optionIds`, entry.optionIds, optionIds);
+    references(`${location}.skills`, Object.keys(entry.skills ?? {}), skills);
+    references(`${location}.racial`, Object.keys(entry.racial ?? {}), skills);
+    for (const optionId of entry.optionIds) {
+      const other = companionByOption.get(optionId);
+      if (other) fail(`${location}.optionIds`, `option ${optionId} is also used by ${other}`);
+      companionByOption.set(optionId, entry.id);
+    }
+  }
+  if (catalog.companions.length) {
+    for (const option of catalog.choiceOptions) {
+      if (option.grantId && companionOptionGrants.includes(option.grantId) && !companionByOption.has(option.id)) {
+        fail('companions.yaml', `no companion entry for option ${option.id}`);
+      }
+    }
   }
   const spellIds = new Set(catalog.spells.map(({ id }) => id));
   for (const condition of catalog.conditions) {

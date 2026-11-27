@@ -438,6 +438,32 @@ const deity = z.strictObject({
   allowedAlignments: z.array(alignment).min(1)
     .refine((entries) => new Set(entries).size === entries.length, 'Alignments must be unique.'),
 });
+const companionSize = z.enum(['diminutive', 'tiny', 'small', 'medium', 'large']);
+const companionAttack = z.strictObject({
+  name: z.string().min(1), count: z.number().int().min(1).max(4),
+  damage: z.string().regex(/^\d+d\d+$/).optional(),
+  secondary: z.literal(true).optional(), ranged: z.literal(true).optional(), touch: z.literal(true).optional(),
+  or: z.literal(true).optional(), note: z.string().optional(),
+});
+const companionScores = z.strictObject({
+  str: z.number().int(), dex: z.number().int(), con: z.number().int(),
+  int: z.number().int(), wis: z.number().int(), cha: z.number().int(),
+});
+const companion = z.strictObject({
+  ...entity, type: z.enum(['animal', 'familiar']), optionIds: z.array(id).min(1), size: companionSize,
+  speed: z.strictObject({
+    land: z.number().int().min(0), climb: z.number().int().optional(), swim: z.number().int().optional(),
+    burrow: z.number().int().optional(), fly: z.number().int().optional(),
+    flyManeuver: z.enum(['clumsy', 'poor', 'average', 'good', 'perfect']).optional(),
+  }),
+  naturalArmor: z.number().int().min(0), abilities: companionScores, attacks: z.array(companionAttack), special: z.array(z.string()),
+  skills: z.record(id, z.number().int()).optional(), racial: z.record(id, z.number().int()).optional(),
+  advancement: z.strictObject({
+    level: z.union([z.literal(4), z.literal(7)]), size: companionSize.optional(),
+    naturalArmor: z.number().int().optional(), abilities: companionScores.partial(), attacks: z.array(companionAttack).optional(),
+    special: z.array(z.string()).optional(), replaces: z.array(z.string()).optional(),
+  }).optional(),
+});
 const language = z.strictObject({ ...entity, secret: z.boolean().optional() });
 const manifest = z.strictObject({
   kind: z.literal('manifest'),
@@ -466,5 +492,6 @@ export const documentSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('item-materials'), entries: z.array(material) }),
   z.strictObject({ kind: z.literal('item-abilities'), entries: z.array(itemAbility) }),
   z.strictObject({ kind: z.literal('conditions'), entries: z.array(condition) }),
+  z.strictObject({ kind: z.literal('companions'), entries: z.array(companion) }),
   z.strictObject({ kind: z.literal('spell-grants'), domains: spellGrantMap, bloodlines: spellGrantMap }),
 ]);
