@@ -1,3 +1,13 @@
+# [1.15.0](https://github.com/bart-sysf/pf-featforge/compare/v1.14.1...v1.15.0) (2026-11-27)
+
+
+### Features
+
+* add spell component items and catalog data ([04f464f](https://github.com/bart-sysf/pf-featforge/commit/04f464f85949f60bd565e5f00a9951b090d08d86))
+* add the spell components engine ([fcba18f](https://github.com/bart-sysf/pf-featforge/commit/fcba18f7aa0ff1f04c19a4e050f265b309e38257))
+* check, spend and return spell components when casting and crafting ([408064a](https://github.com/bart-sysf/pf-featforge/commit/408064a0b4a92c2cd6f157fd34e78ae720e7dac7))
+* store spell components on prepared spells and add the return setting ([40e4f38](https://github.com/bart-sysf/pf-featforge/commit/40e4f3810e3cb9fa882975c31bee31a3b71934ad))
+
 ## [1.14.1](https://github.com/bart-sysf/pf-featforge/compare/v1.14.0...v1.14.1) (2026-11-27)
 
 # [1.14.0](https://github.com/bart-sysf/pf-featforge/compare/v1.13.2...v1.14.0) (2026-11-26)
