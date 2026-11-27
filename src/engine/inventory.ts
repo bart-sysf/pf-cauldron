@@ -92,7 +92,7 @@ const withoutCustom = (entry: InventoryEntry): InventoryEntry => {
 /** Market price in cp for one unit of an entry. */
 export const entryPrice = (catalog: Catalog, entry: InventoryEntry) => customPrice(catalog, entry);
 
-function merge(entries: InventoryEntry[], added: InventoryEntry, holders: ReadonlySet<string> = holdersOf(entries)): InventoryEntry[] {
+export function merge(entries: InventoryEntry[], added: InventoryEntry, holders: ReadonlySet<string> = holdersOf(entries)): InventoryEntry[] {
   const index = entries.findIndex((entry) => sameStack(entry, added, holders));
   if (index < 0) return [...entries, added];
   return entries.map((entry, at) => at === index ? { ...entry, quantity: entry.quantity + added.quantity } : entry);
