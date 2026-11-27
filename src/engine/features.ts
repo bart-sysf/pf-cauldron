@@ -131,7 +131,7 @@ export interface SheetInput {
   equipment?: {
     inventory?: Inventory; proficiencies: ReadonlySet<string>; iterativeAttacks: number[];
     /** The Combat view: carried weapons, option damage, blocked reasons, ammunition and the two-weapon card. */
-    combat?: { options: TableSession['options']; includeCarried: boolean; freeAmmo: boolean };
+    combat?: { options: TableSession['options']; includeCarried: boolean; freeAmmo: boolean; mounted?: boolean };
   };
 }
 
@@ -438,7 +438,7 @@ export function evaluateSheet(input: SheetInput) {
     ...(combat ? {
       combat: {
         bab: bab ?? 0, feats: input.feats, options: combat.options, flags: combatFlags, includeCarried: combat.includeCarried,
-        freeAmmo: combat.freeAmmo, attackPenalty,
+        freeAmmo: combat.freeAmmo, mounted: combat.mounted ?? false, attackPenalty,
         attackParts: {
           melee: partsOf([...byStat.get('attack') ?? [], ...byStat.get('melee') ?? []]),
           ranged: partsOf([...byStat.get('attack') ?? [], ...byStat.get('ranged') ?? []]),

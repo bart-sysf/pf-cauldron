@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { combatSummary } from '../engine/progression';
 import AttacksPanel from './AttacksPanel.vue';
 import DefensePanel from './DefensePanel.vue';
+import MountedPanel from './MountedPanel.vue';
 import MovementPanel from './MovementPanel.vue';
 import OptionsPanel from './OptionsPanel.vue';
 import SpecialAttacksPanel from './SpecialAttacksPanel.vue';
@@ -25,6 +26,8 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
     <div class="equipment-main">
       <AttacksPanel v-bind="full" />
       <OptionsPanel v-bind="full" />
+    <MountedPanel v-bind="shared" />
+      <MountedPanel v-bind="shared" />
       <SpecialAttacksPanel v-bind="full" />
       <SpellsPanel v-bind="full" />
     </div>

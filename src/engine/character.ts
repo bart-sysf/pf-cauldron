@@ -110,9 +110,9 @@ export interface CustomModifier {
   bonusType: BonusType;
 }
 export type CombatOptionId = 'power-attack' | 'combat-expertise' | 'deadly-aim' | 'rapid-shot' | 'point-blank-shot'
-  | 'flanking' | 'fighting-defensively' | 'total-defense' | 'charge';
+  | 'flanking' | 'fighting-defensively' | 'total-defense' | 'charge' | 'higher-ground';
 export const combatOptionIds: readonly CombatOptionId[] = ['power-attack', 'combat-expertise', 'deadly-aim', 'rapid-shot',
-  'point-blank-shot', 'flanking', 'fighting-defensively', 'total-defense', 'charge'];
+  'point-blank-shot', 'flanking', 'fighting-defensively', 'total-defense', 'charge', 'higher-ground'];
 /** `amount` is a whole number or dice such as `2d4` or `1d6+1`. */
 export interface OngoingDamage { id: string; label: string; amount: string }
 export interface Reminder { id: string; label: string; amount: string }

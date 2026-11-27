@@ -538,7 +538,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const sheetInput: SheetInput = {
     catalog, race: catalog.races.find(({ id }) => id === choices.raceId), classLevels: state.classes, totalLevel,
     selected: state.selected, feats: context.feats ?? new Set(), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
-    scores: state.scores, activeStates: choices.activeStates ?? [], sourcedEffects: [...state.effects, ...sessionEffects(catalog, session, { bab: basis.bab, acrobaticsRanks: state.ranks.acrobatics ?? 0 })], base: basis,
+    scores: state.scores, activeStates: choices.activeStates ?? [], sourcedEffects: [...state.effects, ...sessionEffects(catalog, session, { bab: basis.bab, acrobaticsRanks: state.ranks.acrobatics ?? 0, mountedArchery: context.feats?.has('mounted-archery') ?? false })], base: basis,
     hasClass: Boolean(startingEntry), hitDice,
     favoredHp: choices.advancement.filter(({ classId, favoredBenefit }) => favoredBenefit === 'hp' && favored.includes(classId)).length,
     ranks: state.ranks, classSkills,
@@ -548,7 +548,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     },
     equipment: {
       inventory: choices.inventory, proficiencies: context.proficiencies ?? new Set(), iterativeAttacks,
-      ...(combat ? { combat: { options: session.options, includeCarried: true, freeAmmo: choices.house?.freeAmmo === true } } : {}),
+      ...(combat ? { combat: { options: session.options, includeCarried: true, freeAmmo: choices.house?.freeAmmo === true, mounted: session.mounted !== undefined } } : {}),
     },
   };
   const sheet = evaluateSheet(sheetInput);

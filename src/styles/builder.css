@@ -1270,3 +1270,14 @@ summary.sync-link-heading { cursor: pointer; }
 .companion-adjust { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .companion-adjust input { inline-size: 5rem; }
 .companion-card-lines { gap: .25rem; font-size: .9375rem; }
+
+/* Mounted */
+.mounted-row { margin-block-start: .5rem; }
+.mount-choice { border: 0; margin: .75rem 0 0; padding: 0; min-width: 0; display: grid; gap: .1rem; }
+.mount-choice legend { font-weight: 650; font-size: .875rem; padding: 0; margin-block-end: .1rem; }
+.mount-speed { margin-inline-start: 1.6rem; }
+.mount-speed input { inline-size: 5rem; }
+.mount-move { display: grid; gap: .35rem; margin-block-start: .75rem; }
+.mount-move-label { font-weight: 650; font-size: .875rem; }
+.mounted-panel .companion-list { gap: .5rem; }
+.weapon-multiplier { font-weight: 700; }

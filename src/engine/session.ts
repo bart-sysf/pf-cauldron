@@ -25,7 +25,7 @@ export function sessionEffects(catalog: Catalog, session: TableSession, options?
 }
 
 export const hasSessionEffects = (session: TableSession | undefined) =>
-  Boolean(session && (session.effects.length || session.custom.length || Object.keys(session.options ?? {}).length));
+  Boolean(session && (session.effects.length || session.custom.length || Object.keys(session.options ?? {}).length || session.mounted?.move));
 
 /** Current HP is `max - damage`. Con is the current Constitution score. */
 export function hpState(max: number, session: TableSession, con: number): HpState | undefined {

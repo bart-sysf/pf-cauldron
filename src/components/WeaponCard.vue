@@ -37,13 +37,13 @@ const unavailable = computed(() => props.line.blocked !== undefined);
       <span class="weapon-name">{{ line.name }}<small>{{ sub }}</small></span>
       <template v-if="carried">
         <span class="weapon-quiet">
-          <span :class="attackTone">{{ unavailable ? 'Unavailable' : signed(line.hit) }}</span> · <span :class="damageTone">{{ line.damage }}</span>
+          <span :class="attackTone">{{ unavailable ? 'Unavailable' : signed(line.hit) }}</span> · <span :class="damageTone">{{ line.damage }}</span><template v-if="line.multiplier"> ×{{ line.multiplier }}</template>
         </span>
         <small class="weapon-sub-line">{{ details }}</small>
       </template>
       <template v-else>
         <span class="weapon-attack" :class="attackTone">{{ unavailable ? 'Unavailable' : attackText }}</span>
-        <span class="weapon-damage"><span :class="damageTone">{{ line.damage }}</span> · {{ details }}</span>
+        <span class="weapon-damage"><span :class="damageTone">{{ line.damage }}</span><template v-if="line.multiplier"> ×{{ line.multiplier }}</template> · {{ details }}</span>
       </template>
     </button>
     <button v-if="carried" type="button" class="button button-secondary draw-button" :aria-label="`Draw ${line.name}`" @click="emit('draw')">Draw</button>

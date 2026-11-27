@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { combatSummary } from '../src/engine/progression';
-import { barbarian, cleric, coreCatalog, evaluate, rogue, withSession } from './seeds';
+import { barbarian, cleric, coreCatalog, entry, evaluate, inventory, rogue, withSession, worn } from './seeds';
 import type { CharacterChoices } from '../src/engine/character';
 
 const view = (choices: CharacterChoices) => combatSummary(coreCatalog, choices, evaluate(choices).progression);
@@ -120,5 +120,50 @@ describe('cleric', () => {
     const result = view(cleric());
     expect(result.equipment.weapons[0]).toMatchObject({ name: 'Heavy mace', hit: 3, damage: '1d8+1', critical: '×2' });
     expect(result.stats).toMatchObject({ ac: 18, touchAc: 10, speed: 20 });
+  });
+});
+
+describe('mounted combat', () => {
+  const rider = (weapon: string, withSpirited = true, changes: Partial<CharacterChoices> = {}) => barbarian({
+    skillRanks: { ride: 1 },
+    picks: { 'human-adjustment': ['racial-str'], 'level-one': ['mounted-combat'], 'human-bonus': ['ride-by-attack'] },
+    advancement: [entry('barbarian'), entry('barbarian', withSpirited ? { 'level-feat:character:3': ['spirited-charge'] } : {})],
+    inventory: inventory([worn('chain-shirt'), worn(weapon, 'two-handed')]), ...changes,
+  });
+  const mountedCharge = (choices: CharacterChoices, charge = true, mounted = true) =>
+    withSession(choices, { ...(mounted ? { mounted: { mount: 'companion' as const } } : {}), ...(charge ? { options: { charge: 'turn' as const } } : {}) });
+  const first = (choices: CharacterChoices) => view(choices).equipment.weapons[0]!;
+
+  it('has the feats the tests rely on', () => {
+    const result = evaluate(rider('lance'));
+    for (const id of ['mounted-combat', 'ride-by-attack', 'spirited-charge']) expect(result.progression.ownedFeatIds.has(id)).toBe(true);
+  });
+  it('triples lance damage on a mounted charge with Spirited Charge', () => {
+    const lance = first(mountedCharge(rider('lance')));
+    expect(lance.multiplier).toBe(3);
+    expect(lance.notes).toContain('Mounted charge: ×3 damage');
+  });
+  it('doubles lance damage on a mounted charge without Spirited Charge', () => {
+    expect(first(mountedCharge(rider('lance', false))).multiplier).toBe(2);
+  });
+  it('doubles other melee weapons only with Spirited Charge', () => {
+    expect(first(mountedCharge(rider('greatsword'))).multiplier).toBe(2);
+    expect(first(mountedCharge(rider('greatsword', false))).multiplier).toBeUndefined();
+  });
+  it('leaves unmounted lines and mounted lines without a charge unchanged', () => {
+    expect(first(mountedCharge(rider('lance'), true, false)).multiplier).toBeUndefined();
+    expect(first(mountedCharge(rider('lance'), false, true)).multiplier).toBeUndefined();
+    expect(first(rider('lance')).notes.some((note) => note.startsWith('Mounted charge'))).toBe(false);
+  });
+  it('Higher ground adds +1 to the lance attack', () => {
+    const plain = first(withSession(rider('lance'), { options: { 'higher-ground': 'turn' } }));
+    expect(plain.hit - first(rider('lance')).hit).toBe(1);
+  });
+  it('a running mount costs the ranged attack 8, and the plain line shows the difference', () => {
+    const choices = withSession(barbarian(), { mounted: { mount: 'other', speed: 60, move: 'run' } });
+    const result = view(choices);
+    const bow = result.equipment.weapons.find(({ name }) => name === 'Longbow')!;
+    expect(bow.hit).toBe(5 - 8);
+    expect(result.plain.weapons.find(({ name }) => name === 'Longbow')!.hit).toBe(5);
   });
 });

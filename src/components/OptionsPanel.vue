@@ -41,6 +41,7 @@ const effectText = computed<Record<CombatOptionId, string>>(() => {
     'fighting-defensively': `−4 attacks, ${dodge(2)}`,
     'total-defense': `${dodge(4)}, no attacks`,
     charge: '+2 melee, −2 AC',
+    'higher-ground': '+1 melee',
   };
 });
 const tiles = computed(() => availableOptions(props.result.progression.ownedFeatIds).map((id) => ({
