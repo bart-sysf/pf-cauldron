@@ -70,9 +70,10 @@ const known = computed(() => new Set([...props.choices.advancement.map(({ classI
 const grantOptions = computed(() => props.catalog.choiceGrants.filter(({ pool, owner }) => pool.kind !== 'ability-adjustments'
   && (!owner || owner.kind === 'any-class' || (owner.kind === 'race' ? owner.id === props.choices.raceId : known.value.has(owner.id))))
   .map((grant) => {
-    const owner = grant.owner?.kind === 'race' ? props.catalog.races.find(({ id }) => id === grant.owner!.id)
-      : grant.owner?.kind === 'class' ? props.catalog.classes.find(({ id }) => id === grant.owner!.id) : undefined;
-    return { id: grant.id, label: `${grant.name}${owner ? ` (${owner.name})` : ''}` };
+    const { owner } = grant;
+    const named = owner?.kind === 'race' ? props.catalog.races.find(({ id }) => id === owner.id)
+      : owner?.kind === 'class' ? props.catalog.classes.find(({ id }) => id === owner.id) : undefined;
+    return { id: grant.id, label: `${grant.name}${named ? ` (${named.name})` : ''}` };
   }).sort((a, b) => a.label.localeCompare(b.label)));
 const languages = computed(() => props.catalog.languages.filter(({ secret }) => !secret));
 const weapons = computed(() => props.catalog.items.filter(({ type }) => type === 'weapon'));
