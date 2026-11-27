@@ -8,7 +8,7 @@ import { AstroPWAIntegration } from '@vite-pwa/astro';
 // CI passes the release version; a local build is `<VERSION>-dev`.
 const appVersion = process.env.APP_VERSION || `${readFileSync(new URL('./VERSION', import.meta.url), 'utf8').trim()}-dev`;
 // Workbox matches the allowlist against pathname + search.
-const builderPages = /^\/(?:dashboard|table|spells|shop|inventory|craft|equipment|settings|level-up)\/?(?:\?|$)/;
+const builderPages = /^\/(?:dashboard|table|spells|shop|inventory|craft|companion|equipment|settings|level-up)\/?(?:\?|$)/;
 const sectionPages = /^\/(?:create|edit)\/(?:information|abilities|class|skills|languages|feats)\/?(?:\?|$)/;
 
 // Bundle the server so dist/server runs without node_modules.
@@ -34,7 +34,7 @@ export default defineConfig({
       cacheId: 'cauldron',
       globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest}'],
       // Every builder page is the same shell as index.html, so only that copy is cached.
-      globIgnores: ['create/**', 'edit/**', 'craft/**', 'dashboard/**', 'equipment/**', 'inventory/**', 'level-up/**', 'settings/**', 'shop/**', 'spells/**', 'table/**', 'link/**', 'view/**'],
+      globIgnores: ['create/**', 'edit/**', 'companion/**', 'craft/**', 'dashboard/**', 'equipment/**', 'inventory/**', 'level-up/**', 'settings/**', 'shop/**', 'spells/**', 'table/**', 'link/**', 'view/**'],
       navigateFallback: '/index.html',
       navigateFallbackDenylist: [/^\/api\//],
       navigateFallbackAllowlist: [builderPages, sectionPages],

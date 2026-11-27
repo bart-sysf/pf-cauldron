@@ -12,6 +12,7 @@ describe('character page URLs', () => {
     { mode: 'shop' },
     { mode: 'inventory' },
     { mode: 'craft' },
+    { mode: 'companion' },
     { mode: 'spells' },
     { mode: 'table' },
     { mode: 'settings' },
@@ -33,6 +34,12 @@ describe('character page URLs', () => {
     expect(characterRoute(new URL('/craft/?character=a', origin))).toEqual({ kind: 'character', view: { mode: 'craft' }, id: 'a' });
     expect(characterRoute(new URL('/craft/', origin))).toEqual({ kind: 'choose', view: { mode: 'craft' } });
     expect(characterHref({ mode: 'spells' }, 'abc')).toBe('/spells/?character=abc');
+  });
+
+  it('routes the Companion page', () => {
+    expect(characterHref({ mode: 'companion' }, 'abc')).toBe('/companion/?character=abc');
+    expect(characterRoute(new URL('/companion/?character=a', origin))).toEqual({ kind: 'character', view: { mode: 'companion' }, id: 'a' });
+    expect(characterRoute(new URL('/companion/', origin))).toEqual({ kind: 'choose', view: { mode: 'companion' } });
   });
 
   it('routes the At the table page', () => {
