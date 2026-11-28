@@ -1,3 +1,15 @@
+# [1.28.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.27.0...v1.28.0) (2026-11-28)
+
+
+### Bug Fixes
+
+* keep trait skill choices readable on narrow screens ([6bd4d4e](https://github.com/bart-sysf/pf-cauldron/commit/6bd4d4eddc0ef30ace9599703a40d283349e919d))
+
+
+### Features
+
+* add character traits and Carrion Crown campaign traits ([ddeac65](https://github.com/bart-sysf/pf-cauldron/commit/ddeac65e59752b0a5617e9d6416f22f4e4e1536a))
+
 # [1.27.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.26.0...v1.27.0) (2026-11-28)
 
 
