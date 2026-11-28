@@ -11,6 +11,7 @@ const yamlFiles = (directory: URL, prefix = '') => Object.fromEntries(
 const files = () => yamlFiles(root);
 const apgRoot = new URL('../src/data/pf1e/apg/', import.meta.url);
 const ueRoot = new URL('../src/data/pf1e/ue/', import.meta.url);
+const ucRoot = new URL('../src/data/pf1e/uc/', import.meta.url);
 const coreBook = 'Pathfinder RPG Core Rulebook';
 const isCore = (kind: 'spells' | 'feats', id: string) => coreCatalog.sourceByKind[kind][id] === coreBook;
 const extension = () => yamlFiles(new URL('./fixtures/catalog/extension/', import.meta.url), 'extension/');
@@ -33,7 +34,7 @@ describe('catalog', () => {
       'Iomedae', 'Irori', 'Lamashtu', 'Nethys', 'Norgorber', 'Pharasma', 'Rovagug', 'Sarenrae',
       'Shelyn', 'Torag', 'Urgathoa', 'Zon-Kuthon',
     ]);
-    expect(coreCatalog).toEqual(loadCatalog({ ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/') }));
+    expect(coreCatalog).toEqual(loadCatalog({ ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'), ...yamlFiles(ucRoot, 'uc/') }));
     expect(catalog.manifests.map(({ id }) => id)).toEqual(['core']);
     expect(JSON.parse(JSON.stringify(catalog))).toEqual(catalog);
   });
@@ -224,7 +225,7 @@ entries:
   });
   it('has a spell text for every APG spell and no others', () => {
     const texts = parseSpellTexts('texts/spells.yaml', readFileSync(new URL('texts/spells.yaml', apgRoot), 'utf8'));
-    const ids = coreCatalog.spells.filter(({ id }) => !isCore('spells', id)).map(({ id }) => id);
+    const ids = coreCatalog.spells.filter(({ id }) => coreCatalog.sourceIdByKind.spells[id] === 'apg').map(({ id }) => id);
     expect(ids).toHaveLength(235);
     expect(texts.size).toBe(235);
     expect(ids.filter((id) => !texts.has(id))).toEqual([]);
@@ -255,7 +256,7 @@ entries:
     }
     it('sets df from every Components line', () => {
       const all = texts();
-      for (const spell of coreCatalog.spells) {
+      for (const spell of coreCatalog.spells.filter(({ id }) => coreCatalog.sourceIdByKind.spells[id] !== 'uc')) {
         // Mass Castigate inherits the components of Castigate from its text.
         const text = all.get(spell.id === 'castigate-mass' ? 'castigate' : spell.id);
         expect([spell.id, spell.components?.df]).toEqual([spell.id, expectedDf(text?.components ?? '')]);
@@ -437,5 +438,47 @@ describe('inquisitor catalog extensions', () => {
       'state: { id: rage,', 'state: { id: rage, choices: [{ id: a-choice, name: First }, { id: a-choice, name: Second }], ',
     );
     expect(() => loadCatalog(input)).toThrow(/duplicate state ID a-choice/);
+  });
+});
+
+describe('style catalog validation', () => {
+  it('checks feat references inside prerequisite alternatives', () => {
+    const input = files();
+    input['feats.yaml'] += `
+  - id: invalid-alternatives
+    name: Invalid alternatives
+    category: combat
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: feat, id: missing-feat }, { kind: minimum-bab, value: 2 }] }
+    effects: []
+`;
+    expect(() => loadCatalog(input)).toThrow(/feats.yaml.*prerequisites.0.rules.0.*unknown reference missing-feat/);
+  });
+
+  it('checks each id in a list of effect gates', () => {
+    const input = files();
+    input['feats.yaml'] += `
+  - id: invalid-gates
+    name: Invalid gates
+    category: combat
+    prerequisites: []
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, when: [fighting-defensively, missing-gate] }
+`;
+    expect(() => loadCatalog(input)).toThrow(/feats.yaml.*when.*unknown state missing-gate/);
+  });
+
+  it('rejects stances that belong to a class feature', () => {
+    const input = files();
+    input['features-invalid.yaml'] = `kind: features
+entries:
+  - id: invalid-stance
+    name: Invalid stance
+    source: { kind: class, classId: fighter, level: 1 }
+    summary: Invalid stance
+    state: { id: invalid-stance, name: Invalid stance, stance: true }
+    effects: []
+`;
+    expect(() => loadCatalog(input)).toThrow(/features-invalid.yaml.*stances belong to a feat and have no uses or choices/);
   });
 });

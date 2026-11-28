@@ -286,10 +286,23 @@ export function startState(catalog: Catalog, choices: CharacterChoices, featureI
   };
 }
 
+export const stanceViews = (states: readonly StateView[]) => states.filter(({ stanceLimit }) => stanceLimit !== undefined);
+
 /** Toggles a state or choice. The active ids preserve the order in which choices were turned on. */
 export function toggleStateIds(states: readonly StateView[], active: readonly string[], id: string): { active: string[]; note: string } {
   const view = states.find((state) => state.id === id);
   if (!view) return { active: [...active], note: '' };
+  if (view.stanceLimit !== undefined) {
+    const stances = new Map(stanceViews(states).map(({ id, name }) => [id, name]));
+    const effective = [...new Set(active.filter((key) => stances.has(key)))].slice(-view.stanceLimit);
+    const current = active.filter((key) => !stances.has(key) || effective.includes(key));
+    if (effective.includes(id)) return { active: current.filter((key) => key !== id), note: `${view.name} ended` };
+    const oldest = effective.length === view.stanceLimit ? effective[0] : undefined;
+    return {
+      active: [...current.filter((key) => key !== oldest), id],
+      note: oldest ? `${view.name} replaces ${stances.get(oldest)}` : view.name,
+    };
+  }
   if (!view.parent) {
     if (!active.includes(id)) {
       return { active: [...active.filter((key) => !states.some((state) => state.parent === id && state.id === key)), id], note: view.name };

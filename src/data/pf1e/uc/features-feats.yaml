@@ -1,0 +1,116 @@
+# Ultimate Combat style stances. One feature per style feat; its state is the stance the combat Options panel toggles.
+# Collected 2026-11-28 from the legacy PRD (https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html), Open Game Content under the OGL 1.0a.
+kind: features
+entries:
+  - id: boar-style
+    name: "Boar Style"
+    source: { kind: feat, featId: boar-style }
+    summary: "You can deal bludgeoning damage or slashing damage with your unarmed strikes—changing damage type is a free action. While using this style, once per round when you hit a single foe with two or more unarmed strikes, you can tear flesh. When you do, you deal 2d6 extra points of damage with the attack."
+    state: { id: boar-style, name: "Boar Style", encounter: true, stance: true }
+    combatNote: "Tear flesh: +2d6 when two unarmed strikes hit one foe"
+    effects: []
+  - id: crane-style
+    name: "Crane Style"
+    source: { kind: feat, featId: crane-style }
+    summary: "You take only a –2 penalty on attack rolls for fighting defensively. While using this style and fighting defensively or using the total defense action, you gain an additional +1 dodge bonus to your Armor Class."
+    state: { id: crane-style, name: "Crane Style", encounter: true, stance: true }
+    combatNote: "Fighting defensively: -2 attack, +1 extra dodge AC"
+    effects: []
+  - id: djinni-style
+    name: "Djinni Style"
+    source: { kind: feat, featId: djinni-style }
+    summary: "You gain one additional Elemental Fist (Advanced Player's Guide 158) attempt per day. While you are in this style you must use Elemental Fist to deal electricity damage and you gain a bonus on electricity damage rolls equal to your Wisdom bonus. Further, while you are using this style and have remaining Elemental Fist attempts, you also gain a +2 dodge bonus to Armor Class against attacks of opportunity. A condition that makes you lose your Dexterity bonus to AC also makes you lose this dodge bonus."
+    state: { id: djinni-style, name: "Djinni Style", encounter: true, stance: true }
+    combatNote: "Electricity Elemental Fist, +Wis damage"
+    effects: []
+  - id: dragon-style
+    name: "Dragon Style"
+    source: { kind: feat, featId: dragon-style }
+    summary: "While using this style, you gain a +2 bonus on saving throws against sleep effects, paralysis effects, and stunning effects. You ignore difficult terrain when you charge, run, or withdraw. You can also charge through squares that contain allies. Further, you can add 1-1/2 times your Strength bonus on the damage roll for your first unarmed strike on a given round."
+    state: { id: dragon-style, name: "Dragon Style", encounter: true, stance: true }
+    combatNote: "+2 saves vs sleep, paralysis and stun"
+    effects: []
+  - id: earth-child-style
+    name: "Earth Child Style"
+    source: { kind: feat, featId: earth-child-style }
+    summary: "While using this style, your defensive training dodge bonus to AC increases to +6. Further, against creatures of the giant subtype, you can add your Wisdom bonus on your unarmed strike damage rolls."
+    state: { id: earth-child-style, name: "Earth Child Style", encounter: true, stance: true }
+    combatNote: "Defensive training +6 vs giants"
+    effects: []
+  - id: efreeti-style
+    name: "Efreeti Style"
+    source: { kind: feat, featId: efreeti-style }
+    summary: "You gain one additional Elemental Fist (Advanced Player's Guide 158) attempt per day. While using this style and Elemental Fist to deal fire damage, you gain a bonus on fire damage rolls equal to your Wisdom bonus. Further, if your Elemental Fist melee attack misses while you are using it to deal fire damage, you still deal 1d6 points of fire damage to your target."
+    state: { id: efreeti-style, name: "Efreeti Style", encounter: true, stance: true }
+    combatNote: "Fire Elemental Fist, +Wis damage"
+    effects: []
+  - id: janni-style
+    name: "Janni Style"
+    source: { kind: feat, featId: janni-style }
+    summary: "While using this style, you take only a –1 penalty to AC for charging. Further, opponents that flank you gain only a +1 bonus on attack rolls against you."
+    state: { id: janni-style, name: "Janni Style", encounter: true, stance: true }
+    combatNote: "-1 AC when charging; flankers get only +1"
+    effects: []
+  - id: kirin-style
+    name: "Kirin Style"
+    source: { kind: feat, featId: kirin-style }
+    summary: "While using this style, you can spend a swift action to make a Knowledge check to identify a single creature (DC 15 + the creature's CR for this purpose). If you succeed at the check, while using this style, you gain a +2 bonus on saving throws against that creature's attacks, as well as a +2 dodge bonus to AC against that creature's attacks of opportunity. These bonuses last for as long as you use this style. If you cease combat with the creature during this time and resume it later, you can attempt the check again."
+    state: { id: kirin-style, name: "Kirin Style", encounter: true, stance: true }
+    combatNote: "Swift: identify a foe for +2 saves and AC vs it"
+    effects: []
+  - id: mantis-style
+    name: "Mantis Style"
+    source: { kind: feat, featId: mantis-style }
+    summary: "You gain one additional Stunning Fist attempt per day. While using this style, you gain a +2 bonus to the DC of effects you deliver with your Stunning Fist."
+    state: { id: mantis-style, name: "Mantis Style", encounter: true, stance: true }
+    combatNote: "+2 Stunning Fist DC"
+    effects: []
+  - id: marid-style
+    name: "Marid Style"
+    source: { kind: feat, featId: marid-style }
+    summary: "You gain one additional Elemental Fist (Advanced Player's Guide 158) attempt per day. While using this style and Elemental Fist to deal cold damage, you gain a bonus on cold damage rolls equal to your Wisdom modifier, and your reach with your unarmed strike increases by 5 feet."
+    state: { id: marid-style, name: "Marid Style", encounter: true, stance: true }
+    combatNote: "Cold Elemental Fist, +Wis damage, +5 ft. reach"
+    effects: []
+  - id: monkey-style
+    name: "Monkey Style"
+    source: { kind: feat, featId: monkey-style }
+    summary: "You add your Wisdom bonus on Acrobatics checks. While using this style, you take no penalty on melee attack rolls or to AC while prone. Further, you can crawl and stand up from lying prone without provoking attacks of opportunity, and you can stand up as a swift action if you succeed at a DC 20 Acrobatics check."
+    state: { id: monkey-style, name: "Monkey Style", encounter: true, stance: true }
+    combatNote: "No prone penalties; stand up as a swift action"
+    effects: []
+  - id: panther-style
+    name: "Panther Style"
+    source: { kind: feat, featId: panther-style }
+    summary: "While using this style, when an opponent makes an attack of opportunity against you for moving through a threatened square, you can spend a swift action to make a retaliatory unarmed strike attack against that opponent. Your attack is resolved after the triggering attack of opportunity."
+    state: { id: panther-style, name: "Panther Style", encounter: true, stance: true }
+    combatNote: "Swift: strike back when a foe makes an AoO"
+    effects: []
+  - id: shaitan-style
+    name: "Shaitan Style"
+    source: { kind: feat, featId: shaitan-style }
+    summary: "You gain one additional Elemental Fist (Advanced Player's Guide 158) attempt per day. While using the Shaitan Style and Elemental Fist feats to deal acid damage, you gain a bonus on acid damage rolls equal to your Wisdom bonus. Further, if your Elemental Fist melee attack misses while you are using it to deal acid damage, you still deal 1d6 points of acid damage to your target."
+    state: { id: shaitan-style, name: "Shaitan Style", encounter: true, stance: true }
+    combatNote: "Acid Elemental Fist, +Wis damage"
+    effects: []
+  - id: snake-style
+    name: "Snake Style"
+    source: { kind: feat, featId: snake-style }
+    summary: "You gain a +2 bonus on Sense Motive checks, and you can deal piercing damage with your unarmed strikes. While using the Snake Style feat, when an opponent targets you with a melee or ranged attack, you can spend an immediate action to make a Sense Motive check. You can use the result as your AC or touch AC against that attack. You must be aware of the attack and not flat-footed."
+    state: { id: snake-style, name: "Snake Style", encounter: true, stance: true }
+    combatNote: "Immediate: Sense Motive check as your AC"
+    effects: []
+  - id: snapping-turtle-style
+    name: "Snapping Turtle Style"
+    source: { kind: feat, featId: snapping-turtle-style }
+    summary: "While using the Snapping Turtle Style feat with at least one hand free, you gain a +1 shield bonus to AC."
+    state: { id: snapping-turtle-style, name: "Snapping Turtle Style", encounter: true, stance: true }
+    combatNote: "+1 shield AC with a free hand"
+    effects: []
+  - id: tiger-style
+    name: "Tiger Style"
+    source: { kind: feat, featId: tiger-style }
+    summary: "While using this style, you gain a +2 bonus to your CMD against bull rush, overrun, and trip maneuvers. You can also deal slashing damage with your unarmed strikes. Whenever you score a critical hit with your slashing unarmed strike, your opponent also takes 1d4 points of bleed damage at the start of his next two turns."
+    state: { id: tiger-style, name: "Tiger Style", encounter: true, stance: true }
+    combatNote: "+2 CMD vs bull rush, overrun and trip"
+    effects: []

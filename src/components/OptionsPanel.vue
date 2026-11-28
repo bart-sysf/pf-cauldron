@@ -7,6 +7,7 @@ import {
 import { setOption } from '../engine/session';
 import DayStateBlock from './DayStateBlock.vue';
 import RageBlock from './RageBlock.vue';
+import StanceBlock from './StanceBlock.vue';
 import type { CombatProps } from './useCombat';
 import { flash } from './useFlash';
 import { signed, useTable } from './useTable';
@@ -28,6 +29,7 @@ const mainWeapon = computed(() => props.combat.equipment.weapons.find(({ inHand,
 const ranks = computed(() => props.result.skills.find(({ id }) => id === 'acrobatics')?.rank ?? 0);
 const effectText = computed<Record<CombatOptionId, string>>(() => {
   const p = optionPenalty(bab.value);
+  const defensivePenalty = props.result.progression.ownedFeatIds.has('crane-style') ? -2 : -4;
   const dodge = (base: number) => `+${ranks.value >= 3 ? base + 1 : base} dodge AC`;
   const grip = mainWeapon.value?.grip ?? 'main';
   const light = mainWeapon.value ? mainWeapon.value.category === 'light' || mainWeapon.value.category === 'unarmed' : false;
@@ -39,7 +41,7 @@ const effectText = computed<Record<CombatOptionId, string>>(() => {
     'rapid-shot': '-2 ranged, one extra shot',
     'point-blank-shot': '+1 ranged attack and damage within 30 ft',
     flanking: '+2 melee attack',
-    'fighting-defensively': `-4 attacks, ${dodge(2)}`,
+    'fighting-defensively': `${defensivePenalty} attacks, ${dodge(2)}`,
     'total-defense': `${dodge(4)}, no attacks`,
     charge: '+2 melee, -2 AC',
     'higher-ground': '+1 melee',
@@ -103,6 +105,7 @@ const stateLabel = (value: OptionState) => value === 'turn' ? 'on this turn' : v
     </div>
     <RageBlock :catalog="props.catalog" :choices="props.choices" :result="props.result" :session="props.session" />
     <DayStateBlock :catalog="props.catalog" :choices="props.choices" :result="props.result" :session="props.session" />
+    <StanceBlock :catalog="props.catalog" :choices="props.choices" :result="props.result" :session="props.session" />
     <ul class="option-grid">
       <li v-for="tile in tiles" :key="tile.id">
         <button type="button" class="option-tile" :class="tile.state" :aria-pressed="Boolean(tile.state)" :aria-disabled="tile.disabled ? true : undefined"

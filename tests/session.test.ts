@@ -530,3 +530,32 @@ describe('day-spending states', () => {
     }
   });
 });
+
+describe('style stances', () => {
+  const views = (stanceLimit: number) => [
+    { id: 'crane', name: 'Crane Style', active: true, stanceLimit },
+    { id: 'tiger', name: 'Tiger Style', active: false, stanceLimit },
+    { id: 'turtle', name: 'Snapping Turtle Style', active: false, stanceLimit },
+  ];
+
+  it('adds, replaces and ends a stance without disturbing other states', () => {
+    expect(toggleStateIds(views(1), ['rage'], 'crane')).toEqual({
+      active: ['rage', 'crane'], note: 'Crane Style',
+    });
+    expect(toggleStateIds(views(1), ['rage', 'crane'], 'tiger')).toEqual({
+      active: ['rage', 'tiger'], note: 'Tiger Style replaces Crane Style',
+    });
+    expect(toggleStateIds(views(1), ['rage', 'crane'], 'crane')).toEqual({
+      active: ['rage'], note: 'Crane Style ended',
+    });
+  });
+
+  it('keeps two styles and replaces the oldest at the higher limit', () => {
+    expect(toggleStateIds(views(2), ['crane'], 'tiger')).toEqual({
+      active: ['crane', 'tiger'], note: 'Tiger Style',
+    });
+    expect(toggleStateIds(views(2), ['crane', 'tiger'], 'turtle')).toEqual({
+      active: ['tiger', 'turtle'], note: 'Snapping Turtle Style replaces Crane Style',
+    });
+  });
+});

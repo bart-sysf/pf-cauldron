@@ -1,0 +1,129 @@
+# Ultimate Combat teamwork feats for the inquisitor's teamwork feat grant (Advanced Player's Guide).
+# Each option carries the feat's own prerequisites. Collected 2026-11-28 from the legacy PRD, Open Game Content under the OGL 1.0a.
+kind: choice-options
+entries:
+  - id: inquisitor-teamwork-back-to-back
+    name: "Back to Back"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: skill-ranks, id: perception, value: 3 }
+    effects: [{ kind: grant-feat, id: back-to-back }]
+  - id: inquisitor-teamwork-broken-wing-gambit
+    name: "Broken Wing Gambit"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: skill-ranks, id: bluff, value: 5 }
+    effects: [{ kind: grant-feat, id: broken-wing-gambit }]
+  - id: inquisitor-teamwork-cavalry-formation
+    name: "Cavalry Formation"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: feat, id: mounted-combat }
+    effects: [{ kind: grant-feat, id: cavalry-formation }]
+  - id: inquisitor-teamwork-combat-medic
+    name: "Combat Medic"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: skill-ranks, id: heal, value: 5 }
+    effects: [{ kind: grant-feat, id: combat-medic }]
+  - id: inquisitor-teamwork-coordinated-charge
+    name: "Coordinated Charge"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: feat-count, ids: [allied-spellcaster, back-to-back, broken-wing-gambit, cavalry-formation, combat-medic, coordinated-defense, coordinated-maneuvers, duck-and-cover, enfilading-fire, escape-route, feint-partner, improved-back-to-back, improved-feint-partner, lookout, outflank, pack-attack, paired-opportunists, precise-strike, seize-the-moment, shake-it-off, shield-wall, shielded-caster, stealth-synergy, swap-places, tandem-trip, target-of-opportunity, team-pickpocketing], count: 2, label: "other teamwork feats" }
+      - { kind: minimum-bab, value: 10 }
+    effects: [{ kind: grant-feat, id: coordinated-charge }]
+  - id: inquisitor-teamwork-enfilading-fire
+    name: "Enfilading Fire"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: feat, id: point-blank-shot }
+      - { kind: feat, id: precise-shot }
+      - { kind: feat-count, ids: [allied-spellcaster, back-to-back, broken-wing-gambit, cavalry-formation, combat-medic, coordinated-charge, coordinated-defense, coordinated-maneuvers, duck-and-cover, escape-route, feint-partner, improved-back-to-back, improved-feint-partner, lookout, outflank, pack-attack, paired-opportunists, precise-strike, seize-the-moment, shake-it-off, shield-wall, shielded-caster, stealth-synergy, swap-places, tandem-trip, target-of-opportunity, team-pickpocketing], count: 1, label: "other teamwork feat" }
+    effects: [{ kind: grant-feat, id: enfilading-fire }]
+  - id: inquisitor-teamwork-escape-route
+    name: "Escape Route"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: escape-route }]
+  - id: inquisitor-teamwork-feint-partner
+    name: "Feint Partner"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: skill-ranks, id: bluff, value: 1 }
+    effects: [{ kind: grant-feat, id: feint-partner }]
+  - id: inquisitor-teamwork-improved-back-to-back
+    name: "Improved Back to Back"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: feat, id: back-to-back }
+      - { kind: skill-ranks, id: perception, value: 5 }
+    effects: [{ kind: grant-feat, id: improved-back-to-back }]
+  - id: inquisitor-teamwork-improved-feint-partner
+    name: "Improved Feint Partner"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: skill-ranks, id: bluff, value: 1 }
+      - { kind: feat, id: combat-reflexes }
+      - { kind: feat, id: feint-partner }
+      - { kind: minimum-bab, value: 6 }
+    effects: [{ kind: grant-feat, id: improved-feint-partner }]
+  - id: inquisitor-teamwork-pack-attack
+    name: "Pack Attack"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects: [{ kind: grant-feat, id: pack-attack }]
+  - id: inquisitor-teamwork-seize-the-moment
+    name: "Seize the Moment"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: feat, id: combat-reflexes }
+      - { kind: feat, id: improved-critical }
+    effects: [{ kind: grant-feat, id: seize-the-moment }]
+  - id: inquisitor-teamwork-shake-it-off
+    name: "Shake It Off"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: shake-it-off }]
+  - id: inquisitor-teamwork-stealth-synergy
+    name: "Stealth Synergy"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: stealth-synergy }]
+  - id: inquisitor-teamwork-tandem-trip
+    name: "Tandem Trip"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: tandem-trip }]
+  - id: inquisitor-teamwork-target-of-opportunity
+    name: "Target of Opportunity"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: feat, id: point-blank-shot }
+      - { kind: minimum-bab, value: 6 }
+    effects: [{ kind: grant-feat, id: target-of-opportunity }]
+  - id: inquisitor-teamwork-team-pickpocketing
+    name: "Team Pickpocketing"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: skill-ranks, id: bluff, value: 1 }
+      - { kind: skill-ranks, id: sleight-of-hand, value: 1 }
+    effects: [{ kind: grant-feat, id: team-pickpocketing }]

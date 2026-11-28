@@ -1,3 +1,4 @@
+import { turnedOffUcSpell } from '../catalog/character-catalog';
 import { abilityNames, type Catalog, type CharacterClass, type Spell } from '../catalog/types';
 import type { CharacterChoices, PreparedSpell, SavedPreparation } from './character';
 import { spellbookIds } from './inventory';
@@ -299,9 +300,13 @@ export function preparationIssues(prepared: PreparedSpell[], ctx: PrepContext): 
     if (over > 0) issues.push({ field: `spells:${classId}:${level}`, message: `Level ${level} has ${over} spell${over === 1 ? '' : 's'} more than its slots` });
   }
   for (const entry of prepared) {
-    const spell = findSpell(ctx.catalog, entry.spellId);
-    if (!spell) continue;
     const field = `spells:${classId}:${entry.slotLevel}`;
+    const spell = findSpell(ctx.catalog, entry.spellId);
+    if (!spell) {
+      const disabledSpell = turnedOffUcSpell(ctx.catalog, entry.spellId, 'Remove it from your prepared spells');
+      if (disabledSpell) issues.push({ field, message: disabledSpell.message });
+      continue;
+    }
     const availability = spellAvailability(spell, ctx, { level: entry.slotLevel, slot: entry.slot });
     if (!availability.ok) issues.push({ field, message: `${spell.name} can't be prepared: ${availability.reason}` });
     for (const id of entry.metamagic ?? []) {

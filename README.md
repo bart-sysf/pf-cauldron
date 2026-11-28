@@ -1,6 +1,6 @@
 # Cauldron
 
-Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), the inquisitor class, alternate racial traits, favored class options, feats and spells from the Advanced Player's Guide and, from Ultimate Equipment, weapons, armor, special materials, special abilities, gear, kits and services. It also supports crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
+Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), the inquisitor class, alternate racial traits, favored class options, feats and spells from the Advanced Player's Guide and, from Ultimate Equipment, weapons, armor, special materials, special abilities, gear, kits and services and, from Ultimate Combat, feats with style stances and spells. It also supports crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
 
 ## Develop locally
 
@@ -43,7 +43,7 @@ Production runs on the SyS-F K3s cluster from sysf-orchestrator `k3s/apps/pf-fea
 
 ## Rules sources
 
-Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md), the [Advanced Player's Guide provenance](src/data/pf1e/apg/PROVENANCE.md), the [Ultimate Equipment provenance](src/data/pf1e/ue/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.
+Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md), the [Advanced Player's Guide provenance](src/data/pf1e/apg/PROVENANCE.md), the [Ultimate Equipment provenance](src/data/pf1e/ue/PROVENANCE.md), the [Ultimate Combat provenance](src/data/pf1e/uc/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.
 
 ## Package and release
 
@@ -99,6 +99,16 @@ Gear such as `earplugs` sets `wornOnly: true` to apply its effects only while th
 A `services` document defines payments that only appear in the gold log. For example, `common-inn-stay` costs 50 cp per night. A service with `spellcasting: true` calculates the price from the selected spell, caster level and costly components.
 
 A `spell-levels` document adds class levels to spells defined elsewhere. APG lists `{ spell: cure-light-wounds, levels: { inquisitor: 1 } }` to add the spell to the inquisitor list. The loader checks that the spell and class exist and that the spell has no level for that class yet.
+
+An `any-of` prerequisite passes when one of its `rules` passes. Crane Style uses `{ kind: any-of, rules: [{ kind: minimum-bab, value: 2 }, { kind: minimum-class-level, id: monk, value: 1 }] }`.
+
+A `feat-count` prerequisite checks whether the character has at least `count` of the listed feat `ids`. The `label` names the group of feats in the requirement message.
+
+A stat or skill modifier with a `when` list applies while every listed gate is on. Crane Style's extra dodge AC while fighting defensively uses `when: [crane-style, fighting-defensively]`.
+
+The `fighting-defensively` and `total-defense` gates follow the corresponding combat options.
+
+Set `state.stance: true` on a feat feature to add a style toggle. Stances spend no uses. The usual limit is one active style, or two with Combat Style Master. Set `state.encounter: true` to end the stance when the encounter ends or the character rests.
 
 ### Add a race or class choice
 

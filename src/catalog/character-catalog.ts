@@ -99,10 +99,21 @@ export function characterCatalog(base: Catalog, choices: Choices): CharacterCata
   return result;
 }
 
+function inactiveSourceMessage(entry: TurnedOff, action: string) {
+  return `${entry.name} comes from ${entry.source}, which is turned off for this character. ${action}, or turn ${entry.source} back on in Settings.`;
+}
+
 export function turnedOffMessage(catalog: Catalog, kinds: string[], id: string, action = 'Remove or change it'): string | undefined {
   const turnedOff = (catalog as Partial<CharacterCatalog>).turnedOff;
   for (const kind of kinds) {
     const entry = turnedOff?.[`${kind}:${id}`];
-    if (entry) return `${entry.name} comes from ${entry.source}, which is turned off for this character. ${action}, or turn ${entry.source} back on in Settings.`;
+    if (entry) return inactiveSourceMessage(entry, action);
   }
+}
+
+/** Saved UC spell selections become open actions while their source is disabled. */
+export function turnedOffUcSpell(catalog: Catalog, id: string, action = 'Remove or change it') {
+  if (catalog.sourceIdByKind.spells?.[id] !== 'uc') return;
+  const entry = (catalog as Partial<CharacterCatalog>).turnedOff?.[`spells:${id}`];
+  if (entry) return { ...entry, message: inactiveSourceMessage(entry, action) };
 }

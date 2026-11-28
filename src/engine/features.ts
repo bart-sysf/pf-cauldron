@@ -1,4 +1,4 @@
-import { weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, type FeatureValue, type Race, type Skill } from '../catalog/types';
+import { combatOptionGates, gateIds, weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, type FeatureValue, type Race, type Skill } from '../catalog/types';
 import type { Inventory, TableSession } from './character';
 import {
   buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, type TwoWeapon, type WeaponEffect, type WeaponLine,
@@ -52,7 +52,7 @@ export interface FeatureView {
   summary: string;
   state?: { id: string; name: string; active: boolean };
 }
-export interface StateView { id: string; name: string; active: boolean; parent?: string; choose?: number }
+export interface StateView { id: string; name: string; active: boolean; parent?: string; choose?: number; stanceLimit?: number }
 export interface Conditional { target: string; value: number; vs: string; sources: string[]; bonusType?: BonusType }
 export interface DefenseView { kind: string; label: string; sources: string[] }
 
@@ -138,6 +138,7 @@ export interface SheetInput {
   purchasedFeats: ReadonlySet<string>;
   scores: Scores;
   activeStates: readonly string[];
+  options?: TableSession['options'];
   sourcedEffects: readonly SourcedEffect[];
   base: { bab: number; fort: number; ref: number; will: number };
   hasClass: boolean;
@@ -152,7 +153,7 @@ export interface SheetInput {
   equipment?: {
     inventory?: Inventory; proficiencies: ReadonlySet<string>; iterativeAttacks: number[];
     /** The Combat view: carried weapons, option damage, blocked reasons, ammunition and the two-weapon card. */
-    combat?: { options: TableSession['options']; includeCarried: boolean; freeAmmo: boolean; mounted?: boolean };
+    combat?: { includeCarried: boolean; freeAmmo: boolean; mounted?: boolean };
   };
 }
 
@@ -267,13 +268,16 @@ export function evaluateSheet(input: SheetInput) {
     raceId: race?.id ?? '', classLevels, totalLevel, selected: input.selected, feats: input.feats, replaced: input.replaced,
   });
   const baseModifiers = Object.fromEntries(abilityIds.map((id) => [id, input.scores[id].modifier])) as Modifiers;
+  const stanceLimit = input.feats.has('combat-style-master') ? 2 : 1;
+  const ownedStances = new Set(active.flatMap(({ feature }) => feature.state?.stance ? [feature.state.id] : []));
+  const activeStances = new Set([...new Set(input.activeStates.filter((id) => ownedStances.has(id)))].slice(-stanceLimit));
   const states: StateView[] = [];
   const stateChoices: StateView[] = [];
   for (const { feature, level } of active) {
     const state = feature.state;
     if (!state) continue;
-    const on = input.activeStates.includes(state.id);
-    const parent: StateView = { id: state.id, name: state.name, active: on };
+    const on = state.stance ? activeStances.has(state.id) : input.activeStates.includes(state.id);
+    const parent: StateView = { id: state.id, name: state.name, active: on, ...(state.stance ? { stanceLimit } : {}) };
     states.push(parent);
     if (!state.choices) continue;
     const choose = evaluateScale(state.choose ?? 1, { level, totalLevel, modifiers: baseModifiers }) ?? 1;
@@ -298,10 +302,10 @@ export function evaluateSheet(input: SheetInput) {
     ...input.sourcedEffects.map(({ effect, source, classId, pickLevel, session }) => ({ effect, source, level: levelOf(classId), pickLevel, session })),
   ];
   const gatesFor = (states: ReadonlySet<string>) => (entry: Entry) => {
-    const effect = entry.effect as { when?: string; minLevel?: number; maxLevel?: number };
+    const effect = entry.effect as { when?: string | string[]; minLevel?: number; maxLevel?: number };
     return !(effect.minLevel !== undefined && entry.level < effect.minLevel)
       && !(effect.maxLevel !== undefined && entry.level > effect.maxLevel)
-      && !(effect.when !== undefined && !states.has(effect.when));
+      && gateIds(effect.when).every((id) => states.has(id));
   };
   const equipment = input.equipment;
   const inventory = equipment?.inventory;
@@ -332,7 +336,8 @@ export function evaluateSheet(input: SheetInput) {
     ...(gear.armor?.category !== 'heavy' && (load.category === 'light' || load.category === 'medium') ? ['equipment-not-heavy'] : []),
   ];
   const itemEntries = itemEffects.filter(({ effect }) => effect.kind !== 'ability-bonus');
-  const entries = [...raw, ...itemEntries].filter(gatesFor(new Set([...activeStates, ...equipmentStates])));
+  const optionStates = combatOptionGates.filter((id) => input.options?.[id]);
+  const entries = [...raw, ...itemEntries].filter(gatesFor(new Set([...activeStates, ...equipmentStates, ...optionStates])));
 
   interface Modifier extends TypedValue { source: string; session?: true }
   const byStat = new Map<string, Modifier[]>();
@@ -371,7 +376,8 @@ export function evaluateSheet(input: SheetInput) {
     }
   }
   if (gear.armor) byStat.set('ac', [...byStat.get('ac') ?? [], { value: gear.armor.bonus, bonusType: 'armor', source: gear.armor.name }]);
-  if (gear.shield) byStat.set('ac', [...byStat.get('ac') ?? [], { value: gear.shield.bonus, bonusType: 'shield', source: gear.shield.name }]);
+  const wornShield: Modifier | undefined = gear.shield && { value: gear.shield.bonus, bonusType: 'shield', source: gear.shield.name };
+  if (wornShield) byStat.set('ac', [wornShield, ...byStat.get('ac') ?? []]);
   const stat = (...targets: string[]) => stack(targets.flatMap((target) => byStat.get(target) ?? []));
   const flatFootedKept = entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'uncanny-dodge');
   const combatFlags = new Set<CombatFlag>(entries.flatMap(({ effect }) => effect.kind === 'combat-flag' ? [effect.flag] : []));
@@ -485,7 +491,7 @@ export function evaluateSheet(input: SheetInput) {
       ? { damage: unarmedFeature && unarmedRows ? pickRow(unarmedRows, unarmedFeature.level) : undefined } : undefined,
     ...(combat ? {
       combat: {
-        bab: bab ?? 0, feats: input.feats, options: combat.options, flags: combatFlags, includeCarried: combat.includeCarried,
+        bab: bab ?? 0, feats: input.feats, options: input.options, flags: combatFlags, includeCarried: combat.includeCarried,
         freeAmmo: combat.freeAmmo, mounted: combat.mounted ?? false, attackPenalty,
         attackParts: {
           melee: partsOf([...byStat.get('attack') ?? [], ...byStat.get('melee') ?? []]),
@@ -500,7 +506,8 @@ export function evaluateSheet(input: SheetInput) {
   // What makes up AC and speed, for the Combat view.
   const acParts: { label: string; value: number }[] = [
     ...(gear.armor ? [{ label: gear.armor.name, value: gear.armor.bonus }] : []),
-    ...(gear.shield ? [{ label: gear.shield.name, value: gear.shield.bonus }] : []),
+    ...partsOf(acModifiers.filter(({ bonusType }) => bonusType === 'shield'))
+      .filter(({ ignored }) => !ignored).map(({ source, value }) => ({ label: source, value })),
     ...(dexToAc !== null && !(deniedDex && dexToAc > 0) ? [{ label: 'Dex', value: dexToAc }] : []),
     ...(sizeModifier ? [{ label: 'Size', value: sizeModifier }] : []),
     ...partsOf(acModifiers.filter(({ bonusType }) => bonusType !== 'armor' && bonusType !== 'shield'))

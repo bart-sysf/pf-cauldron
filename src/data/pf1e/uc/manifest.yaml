@@ -1,0 +1,8 @@
+kind: manifest
+id: uc
+name: Ultimate Combat catalog
+book: Pathfinder RPG Ultimate Combat
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html

@@ -24,7 +24,8 @@ const slot = (result: ReturnType<typeof sheet>, id: string) =>
 it('loads Inquisitor and its spells only with APG enabled', () => {
   const classes = coreCatalog.classes.map(({ name }) => name);
   expect(classes.slice(classes.indexOf('Fighter'), classes.indexOf('Fighter') + 3)).toEqual(['Fighter', 'Inquisitor', 'Monk']);
-  const spells = coreCatalog.spells.filter(({ levels }) => levels.inquisitor !== undefined);
+  const spells = coreCatalog.spells.filter(({ id, levels }) =>
+    levels.inquisitor !== undefined && coreCatalog.sourceIdByKind.spells[id] !== 'uc');
   expect(spells).toHaveLength(201);
   expect(Object.fromEntries(spells.map(({ id, levels }) => [id, levels.inquisitor]))).toMatchObject({
     'cure-light-wounds': 1, 'geas-quest': 5, 'magic-weapon-greater': 3, bloodhound: 2, brand: 0, 'fester-mass': 6,
@@ -84,7 +85,7 @@ it('enforces teamwork prerequisites', () => {
   const choices = inquisitor(2, { picks: { 'level-one': ['lookout'] } });
   const third = evaluateAdvancement(coreCatalog, choices, evaluateCharacter(coreCatalog, choices), advance());
   const teamwork = third.groups.flatMap(({ slots }) => slots).find(({ id }) => id === 'inquisitor-teamwork-feat:inquisitor:3')!;
-  expect(teamwork.options).toHaveLength(11);
+  expect(teamwork.options.filter(({ id }) => coreCatalog.sourceIdByKind['choice-options'][id] === 'apg')).toHaveLength(11);
   expect(teamwork.options.find(({ id }) => id === 'inquisitor-teamwork-lookout')?.reason).toBe('Already selected.');
   expect(teamwork.options.find(({ id }) => id === 'inquisitor-teamwork-outflank')?.reason).toBe('Requires base attack bonus +4.');
 });
