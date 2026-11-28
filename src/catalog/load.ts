@@ -1,4 +1,5 @@
 import { parseDocument } from 'yaml';
+import { spellItemBasis } from '../engine/spell-items';
 import { documentSchema } from './schema';
 import {
   abilityNames, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
@@ -59,7 +60,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind' | 'sourceIdByKind'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
     spellGrants: { domains: {}, bloodlines: {} },
-    choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [], materials: [], itemAbilities: [], conditions: [], companions: [],
+    choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], conditions: [], companions: [],
   };
   const entities = new Map<string, string>();
   const groupLocations = new Map<string, string>();
@@ -172,6 +173,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         case 'feats': catalog.feats.push(...document.entries); break;
         case 'spells': catalog.spells.push(...document.entries); break;
         case 'items': catalog.items.push(...document.entries); break;
+        case 'services': catalog.services.push(...document.entries); break;
         case 'item-materials': catalog.materials.push(...document.entries); break;
         case 'item-abilities': catalog.itemAbilities.push(...document.entries); break;
         case 'conditions': catalog.conditions.push(...document.entries); break;
@@ -454,8 +456,26 @@ export function loadCatalog(files: Record<string, string>): Catalog {
 
   catalog.choiceGroups.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
   catalog.choiceGrants.sort((a, b) => a.id.localeCompare(b.id));
-  return { manifest, manifests, ...catalog, sourceById: Object.fromEntries(sourceById),
+  const loaded: Catalog = { manifest, manifests, ...catalog, sourceById: Object.fromEntries(sourceById),
     sourceByKind: Object.fromEntries([...typedSources].map(([kind, sources]) => [kind, Object.fromEntries(sources)])),
     sourceIdByKind: Object.fromEntries([...manifestIds].map(([kind, ids]) => [kind, Object.fromEntries(ids)])),
   };
+  const spells = new Map(loaded.spells.map((spell) => [spell.id, spell]));
+  for (const entry of loaded.items) {
+    if (entry.type !== 'gear' || !entry.kit) continue;
+    for (const [index, part] of entry.kit.entries()) {
+      const at = `${entryLocation('items', entry.id)}.kit.${index}`;
+      const content = itemIds.get(part.item) ?? fail(`${at}.item`, `unknown reference ${part.item}`);
+      if (content.type === 'gear' && content.kit) fail(`${at}.item`, 'kit contents must be individual items');
+      if (part.spell !== undefined) {
+        const spell = spells.get(part.spell) ?? fail(`${at}.spell`, `unknown reference ${part.spell}`);
+        if (content.type !== 'spell-item' || content.form !== 'potion' || !spellItemBasis(loaded, spell, 'potion')) {
+          fail(`${at}.spell`, 'kit spells must be available as potions');
+        }
+      } else if (content.type === 'spell-item') {
+        fail(`${at}.spell`, 'a kit potion requires a spell');
+      }
+    }
+  }
+  return loaded;
 }

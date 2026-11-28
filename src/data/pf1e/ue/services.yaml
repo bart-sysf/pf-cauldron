@@ -1,0 +1,124 @@
+kind: services
+entries:
+  - id: cold-bath
+    name: "Bath (cold)"
+    price: 2
+    note: "Usually someone else's used bath water."
+  - id: hot-bath
+    name: "Bath (hot)"
+    price: 6
+    note: "A washtub filled one pot at a time."
+  - id: public-bath
+    name: "Bath (public)"
+    price: 20
+    priceRange: { min: 20, max: 100 }
+    note: "Hot water, soap and perfume; some require membership."
+  - id: companion
+    name: "Companion"
+    price: 5
+    priceRange: { min: 5, max: 1000 }
+    per: hour
+    note: "Plus the price of a room."
+  - id: doctor
+    name: "Doctor"
+    price: 100
+    note: "A 3rd-level expert in Heal; experienced doctors charge 5 to 10 times as much."
+  - id: footman
+    name: "Footman"
+    price: 50
+    per: day
+    note: "A house servant who runs ahead to make arrangements."
+  - id: untrained-hireling
+    name: "Hireling (untrained)"
+    price: 10
+    per: day
+    note: "A crier, laborer, maid, porter or other menial worker."
+  - id: trained-hireling
+    name: "Hireling (trained)"
+    price: 30
+    per: day
+    note: "A mason, mercenary, carpenter, smith, cook, scribe, teamster and so on."
+  - id: poor-inn-stay
+    name: "Inn stay (poor)"
+    price: 20
+    per: night
+    note: "A place on the floor near the hearth."
+  - id: common-inn-stay
+    name: "Inn stay (common)"
+    price: 50
+    per: night
+    note: "A place on a heated floor with a blanket and pillow."
+  - id: good-inn-stay
+    name: "Inn stay (good)"
+    price: 200
+    per: night
+    note: "A small private room with one bed."
+  - id: small-inn-suite
+    name: "Inn suite (small)"
+    price: 400
+    per: night
+    note: "A bedroom and private room with a fireplace and a good lock."
+  - id: average-inn-suite
+    name: "Inn suite (average)"
+    price: 1600
+    per: night
+    note: "A fireplace, a superior lock and two bedrooms or one large one."
+  - id: luxurious-inn-suite
+    name: "Inn suite (luxurious)"
+    price: 3200
+    priceRange: { min: 3200 }
+    per: night
+    note: "Several bedrooms and servants on call."
+  - id: laundry
+    name: "Laundry"
+    price: 10
+    note: "Up to four items, ready the next day; 3 cp per extra item."
+  - id: magic-laundry
+    name: "Laundry (magic)"
+    price: 100
+    note: "Cleaned instantly with prestidigitation."
+  - id: novice-lawyer
+    name: "Lawyer (novice)"
+    price: 50
+    per: day
+  - id: competent-lawyer
+    name: "Lawyer (competent)"
+    price: 300
+    per: day
+  - id: experienced-lawyer
+    name: "Lawyer (experienced)"
+    price: 1000
+    per: day
+  - id: messenger
+    name: "Messenger"
+    price: 2
+    per: mile
+    note: "Carries a short message; 5 sp for a long verbal one."
+  - id: nurse
+    name: "Nurse"
+    price: 70
+    per: day
+    note: "A 1st-level expert in Heal."
+  - id: road-or-gate-toll
+    name: "Road or gate toll"
+    price: 1
+  - id: text-scribe
+    name: "Scribe (text)"
+    price: 100
+    per: day
+    note: "You provide ink and paper; can't copy magical writing."
+  - id: map-scribe
+    name: "Scribe (map)"
+    price: 1000
+    per: day
+    note: "Copies maps accurately."
+  - id: spellcasting
+    name: "Spellcasting"
+    price: 0
+    spellcasting: true
+    note: "Caster level × spell level × 10 gp, plus costly material components. Above 3,000 gp a spell is not generally available."
+  - id: valet
+    name: "Valet"
+    price: 100
+    per: day
+    note: "A butler, steward, secretary or similar trusted servant."

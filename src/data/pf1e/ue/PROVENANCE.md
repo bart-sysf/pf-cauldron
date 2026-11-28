@@ -25,6 +25,14 @@ Taylor). The book is listed in Section 15 of the
   special abilities the Core Rulebook lacks. Firearm-only abilities (dry load,
   lucky, reliable) are left out.
   [Weapon special abilities](https://legacy.aonprd.com/ultimateEquipment/magicArmsAndArmor/weaponSpecialAbilities.html) · [Armor special abilities](https://legacy.aonprd.com/ultimateEquipment/magicArmsAndArmor/armorSpecialAbilities.html)
+- `items-gear.yaml` holds the 437 gear entries the Core Rulebook lacks: adventuring
+  gear, 28 kits that unpack into their contents, alchemical remedies, tools and
+  weapons, clothing, food and drink, entertainment, trade goods and tools and skill
+  kits. Firearm gear (gunslinger's kit, gunsmith's kit, powder horn) is left out.
+  [Adventuring gear](https://legacy.aonprd.com/ultimateEquipment/gear/adventuringGear.html) · [Alchemical remedies](https://legacy.aonprd.com/ultimateEquipment/gear/alchemicalRemedies.html) · [Alchemical tools](https://legacy.aonprd.com/ultimateEquipment/gear/alchemicalTools.html) · [Alchemical weapons](https://legacy.aonprd.com/ultimateEquipment/gear/alchemicalWeapons.html) · [Clothing](https://legacy.aonprd.com/ultimateEquipment/gear/clothing.html) · [Entertainment and trade goods](https://legacy.aonprd.com/ultimateEquipment/gear/entertainmentAndTradeGoods.html) · [Food and drink](https://legacy.aonprd.com/ultimateEquipment/gear/foodAndDrink.html) · [Tools and skill kits](https://legacy.aonprd.com/ultimateEquipment/gear/toolsAndSkillKits.html)
+- `services.yaml` holds the 26 lodging and services entries, which are paid for
+  rather than carried.
+  [Lodging and services](https://legacy.aonprd.com/ultimateEquipment/gear/lodgingAndServices.html)
 
 The sheet computes the bonuses it has a statistic for. The rest of each rule is
 shown as text.
@@ -32,3 +40,10 @@ shown as text.
 Corrections to the source: the PRD weapons table gives the taiaha 1d8/1d4
 (Small) and 1d10/1d6 (Medium). Its description gives 1d8 for a Medium club end,
 so the catalog uses 1d6/1d3 and 1d8/1d4.
+
+More corrections to the source: the PRD gives a poor inn stay as 2 gp, more than a
+common one; the catalog uses the Core Rulebook's 2 sp. The trade goods table lists
+cloves and saffron twice (1 gp and 2 gp, and 15 gp); the catalog keeps the Core
+Rulebook's 15 gp. The shaving kit is 15 sp in the table and 15 gp in its
+description; the catalog uses the table. Trade good pelts have no listed weight
+and weigh 0, as does livestock, which is not carried.

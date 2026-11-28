@@ -22,6 +22,7 @@ export interface Customization {
 }
 export interface CustomEntry extends Customization {
   itemId: string;
+  paid?: number;
   spellId?: string;
   casterLevel?: number;
   spellKind?: 'arcane' | 'divine';
@@ -293,6 +294,7 @@ function materialCost(price: MaterialPrice | undefined, item: Item, base: number
 export function customPrice(catalog: Catalog, entry: CustomEntry): number {
   const item = find(catalog, entry.itemId);
   if (!item) return 0;
+  if (item.type === 'gear' && item.priceRange && entry.paid !== undefined) return entry.paid;
   if (item.type === 'spell-item') return spellItemEntryPrice(catalog, item.form, entry);
   const base = unitPrice(item, entry.strengthRating);
   const kind = customKind(item);

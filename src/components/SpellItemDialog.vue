@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import type { Catalog, Item, SpellItem } from '../catalog/types';
+import type { Catalog, Item, Service, SpellItem } from '../catalog/types';
 import { formatCoins } from '../engine/coins';
 import { scrollKinds, spellItemBasis, spellItemPrice, wandCharges, type SpellKind } from '../engine/spell-items';
+import { spellcastingQuote, type ServicePayment } from '../engine/services';
 import SearchableSelect from './SearchableSelect.vue';
 
 export interface SpellItemPurchase {
@@ -13,20 +14,28 @@ export interface SpellItemPurchase {
 }
 
 const props = defineProps<{ catalog: Catalog; balance: number; looting: boolean; debt?: boolean }>();
-const emit = defineEmits<{ submit: [purchase: SpellItemPurchase] }>();
+const emit = defineEmits<{ submit: [purchase: SpellItemPurchase]; pay: [payment: ServicePayment] }>();
 
 const dialog = ref<HTMLDialogElement>();
 const item = ref<SpellItem>();
+const service = ref<Service>();
 const spellId = ref('');
 const kind = ref<SpellKind>('arcane');
 const casterLevel = ref(1);
 const charges = ref(wandCharges);
 const quantity = ref(1);
 
-/** Opens the dialog for a Potion, Scroll or Wand item. */
-function open(target: Item) {
-  if (target.type !== 'spell-item') return;
-  item.value = target;
+/** Opens the spell picker for a spell item or a spellcasting service. */
+function open(target: Item | Service) {
+  if ('type' in target) {
+    if (target.type !== 'spell-item') return;
+    item.value = target;
+    service.value = undefined;
+  } else {
+    if (!target.spellcasting) return;
+    item.value = undefined;
+    service.value = target;
+  }
   spellId.value = '';
   kind.value = 'arcane';
   casterLevel.value = 1;
@@ -39,6 +48,7 @@ defineExpose({ open });
 const form = computed(() => item.value?.form);
 const formName = computed(() => form.value ? form.value[0]!.toUpperCase() + form.value.slice(1) : '');
 const eligible = computed(() => {
+  if (service.value) return [...props.catalog.spells].sort((a, b) => a.name.localeCompare(b.name));
   const current = form.value;
   if (!current) return [];
   return props.catalog.spells.filter((spell) => spellItemBasis(props.catalog, spell, current) !== undefined || current === 'scroll' && scrollKinds(spell).length)
@@ -48,7 +58,11 @@ const options = computed(() => eligible.value.map((spell) => ({ value: spell.id,
 const spell = computed(() => props.catalog.spells.find(({ id }) => id === spellId.value));
 const kinds = computed(() => form.value === 'scroll' && spell.value ? scrollKinds(spell.value) : []);
 const activeKind = computed<SpellKind | undefined>(() => form.value !== 'scroll' ? undefined : kinds.value.includes(kind.value) ? kind.value : kinds.value[0]);
-const basis = computed(() => spell.value && form.value ? spellItemBasis(props.catalog, spell.value, form.value, activeKind.value) : undefined);
+const basis = computed(() => {
+  if (!spell.value) return undefined;
+  if (service.value) return spellcastingQuote(props.catalog, spell.value.id);
+  if (form.value) return spellItemBasis(props.catalog, spell.value, form.value, activeKind.value);
+});
 const minCl = computed(() => basis.value?.minCl ?? 1);
 /** Keeps the caster level in range when the spell or kind changes the minimum. */
 const level = computed({
@@ -57,13 +71,23 @@ const level = computed({
 });
 const count = computed(() => form.value === 'wand' ? 1 : Math.max(1, Math.floor(quantity.value) || 1));
 const chargeCount = computed(() => Math.min(wandCharges, Math.max(1, Math.floor(charges.value) || 1)));
-const unit = computed(() => basis.value && form.value
-  ? spellItemPrice(form.value, basis.value.level, level.value, form.value === 'wand' ? chargeCount.value : undefined) : 0);
-const cost = computed(() => props.looting ? 0 : unit.value * count.value);
+const quote = computed(() => service.value && spell.value ? spellcastingQuote(props.catalog, spell.value.id, level.value) : undefined);
+const unit = computed(() => {
+  if (quote.value) return quote.value.cp;
+  return basis.value && form.value
+    ? spellItemPrice(form.value, basis.value.level, level.value, form.value === 'wand' ? chargeCount.value : undefined) : 0;
+});
+const cost = computed(() => service.value ? unit.value : props.looting ? 0 : unit.value * count.value);
 const afford = computed(() => cost.value <= props.balance || Boolean(props.debt));
 const kindLabel = { arcane: 'Arcane', divine: 'Divine' } as const;
 
 function submit(loot = false) {
+  if (service.value) {
+    if (!spell.value || !quote.value || !afford.value) return;
+    emit('pay', { serviceId: service.value.id, units: 1, spell: { spellId: spell.value.id, casterLevel: quote.value.casterLevel } });
+    dialog.value?.close();
+    return;
+  }
   if (!item.value || !spell.value || !basis.value || (!loot && !afford.value)) return;
   emit('submit', {
     itemId: item.value.id, quantity: count.value, loot: loot || undefined,
@@ -78,8 +102,8 @@ function submit(loot = false) {
 
 <template>
   <dialog ref="dialog" class="customizer-dialog" aria-labelledby="spell-item-heading">
-    <form v-if="item" method="dialog" @submit.prevent="submit()">
-      <h2 id="spell-item-heading">{{ formName }} of…</h2>
+    <form v-if="item || service" method="dialog" @submit.prevent="submit()">
+      <h2 id="spell-item-heading">{{ service?.name ?? `${formName} of…` }}</h2>
       <div class="customizer-fields spell-item-fields">
         <div class="field spell-item-wide">
           <label for="spell-item-spell">Spell</label>
@@ -105,7 +129,7 @@ function submit(loot = false) {
           <label for="spell-item-charges">Charges</label>
           <input id="spell-item-charges" v-model.number="charges" type="number" min="1" max="50" step="1" inputmode="numeric" />
         </div>
-        <div v-else class="field">
+        <div v-else-if="!service" class="field">
           <label for="spell-item-quantity">Quantity</label>
           <input id="spell-item-quantity" v-model.number="quantity" type="number" min="1" step="1" inputmode="numeric" />
         </div>
@@ -113,13 +137,14 @@ function submit(loot = false) {
       <dl class="customizer-summary">
         <div><dt>Price</dt><dd data-testid="spell-item-price">{{ basis ? formatCoins(unit) : '—' }}<template v-if="basis && count > 1"> each</template></dd></div>
       </dl>
-      <p class="section-note">Costly material components are not included in the price.</p>
+      <p v-if="!service" class="section-note">Costly material components are not included in the price.</p>
+      <p v-if="quote && quote.cp > 300000" class="section-note" data-testid="spellcasting-warning">Spells above 3,000 gp are not generally available.</p>
       <p v-if="basis && !afford" class="error" role="alert">Costs {{ formatCoins(cost) }}; you have {{ formatCoins(balance) }}.</p>
       <div class="actions">
         <button type="button" class="button button-secondary" @click="dialog?.close()">Cancel</button>
-        <button type="submit" class="button button-primary" :disabled="!basis || !afford">{{ looting ? 'Take' : 'Buy' }}</button>
+        <button type="submit" class="button button-primary" :disabled="service ? !quote || !afford : !basis || !afford">{{ service ? (quote ? `Pay ${formatCoins(unit)}` : 'Pay') : looting ? 'Take' : 'Buy' }}</button>
       </div>
-      <p v-if="basis && !afford" class="loot-note">
+      <p v-if="!service && basis && !afford" class="loot-note">
         <button type="button" class="link-button" @click="submit(true)">Treat as loot</button>
       </p>
     </form>

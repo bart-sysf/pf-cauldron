@@ -1,0 +1,3721 @@
+kind: items
+entries:
+  - id: air-bladder
+    name: "Air bladder"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 0.5
+    note: "Holds enough air for a Medium creature to breathe for 1 round (Small: 2 rounds)."
+  - id: animal-glue
+    name: "Animal glue"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 0.5
+    consumable: true
+    note: "Heat to liquefy; covers 1 sq. ft. or about 20 small applications."
+  - id: area-map
+    name: "Area map"
+    type: gear
+    section: adventuring
+    price: 5000
+    weight: 2
+    note: "+1 circumstance bonus on Survival to navigate the mapped wilderness, or Knowledge (dungeoneering) to navigate underground."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 1, bonusType: circumstance, vs: "to navigate in the mapped area" }
+      - { kind: skill-modifier, skill: knowledge-dungeoneering, value: 1, bonusType: circumstance, vs: "to navigate the mapped area underground" }
+  - id: astrolabe
+    name: "Astrolabe"
+    type: gear
+    section: adventuring
+    price: 100000
+    weight: 6
+    note: "Shows the night sky at its preset latitude; with a sextant, +4 on Survival to avoid getting lost."
+  - id: masterwork-backpack
+    name: "Backpack, masterwork"
+    type: gear
+    section: adventuring
+    price: 5000
+    weight: 4
+    smallWeight: quarter
+    container: { volume: "about 2 cubic feet" }
+    note: "Many pockets and padded straps. Your Strength counts as 1 higher for carrying capacity."
+  - id: bandolier
+    name: "Bandolier"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 0
+    wear: chest
+    container: { volume: "8 small objects" }
+    note: "Holds eight flask- or dagger-sized objects; retrieve one as a move action. Wear at most two."
+  - id: banner
+    name: "Banner"
+    type: gear
+    section: adventuring
+    price: 100
+    priceRange: { min: 100, max: 2000 }
+    weight: 2
+    note: "Simple 1 gp, two to four colors 5 gp, detailed 20 gp."
+  - id: barbed-vest
+    name: "Barbed vest"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 4
+    wear: chest
+    note: "A creature that hurts you with a natural or unarmed attack takes 1 damage (Reflex DC 15 negates); a swallower takes 1 per round."
+  - id: bell-net
+    name: "Bell net"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 2
+    note: "Covers gear; disturbing it without a sound takes a DC 25 Sleight of Hand check."
+  - id: blue-book
+    name: "Blue book"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 1
+    note: "After an hour of reading: +2 on Knowledge (local), Bluff and Diplomacy to gather or use information in its city for 24 hours."
+  - id: book-of-letters
+    name: "Book of letters"
+    type: gear
+    section: adventuring
+    price: 5000
+    weight: 3
+    note: "+2 circumstance bonus on Diplomacy with city officials and on Linguistics to create forgeries."
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 2, bonusType: circumstance, vs: "with city officials" }
+      - { kind: skill-modifier, skill: linguistics, value: 2, bonusType: circumstance, vs: "to create forgeries" }
+  - id: breakaway-chains
+    name: "Breakaway chains"
+    type: gear
+    section: adventuring
+    price: 6500
+    weight: 2
+    note: "Look like normal chains (Perception DC 25); a DC 10 Strength check breaks them."
+  - id: common-buoy
+    name: "Buoy, common"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 16
+    note: "Float, 200 ft. of twine and a 15-lb. anchor stone."
+  - id: superior-buoy
+    name: "Buoy, superior"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 30
+    note: "Metal float, chain and metal anchor."
+  - id: butterfly-net
+    name: "Butterfly net"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 2
+    smallWeight: quarter
+    note: "Sift sand or water, or catch Fine or Diminutive creatures as a net."
+  - id: camouflage-netting
+    name: "Camouflage netting"
+    type: gear
+    section: adventuring
+    price: 2000
+    weight: 5
+    note: "Made for one terrain: +4 circumstance on Stealth while immobile and prone under it there."
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: 4, bonusType: circumstance, vs: "while prone and still under it in its terrain" }
+  - id: candle-lamp
+    name: "Candle lamp"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 1
+    note: "Holds a candle and can be shuttered to light 1 to 3 adjacent squares."
+  - id: candlestick
+    name: "Candlestick"
+    type: gear
+    section: adventuring
+    price: 1
+    weight: 0.5
+  - id: canteen
+    name: "Canteen"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 1
+    note: "Holds liquid like a waterskin; resists punctures and cuts."
+  - id: cauldron
+    name: "Cauldron"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 5
+    note: "Holds about a gallon, a meal for four."
+  - id: mithral-cauldron
+    name: "Cauldron, mithral"
+    type: gear
+    section: adventuring
+    price: 125100
+    weight: 2.5
+    note: "Lighter; food rarely sticks to it."
+  - id: small-chest
+    name: "Chest, small"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 25
+    container: { volume: "2 cubic feet" }
+    note: "1 hp, break DC 17."
+  - id: medium-chest
+    name: "Chest, medium"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 50
+    container: { volume: "4 cubic feet" }
+    note: "15 hp, break DC 23."
+  - id: large-chest
+    name: "Chest, large"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 100
+    container: { volume: "6 cubic feet" }
+    note: "30 hp, break DC 29."
+  - id: huge-chest
+    name: "Chest, huge"
+    type: gear
+    section: adventuring
+    price: 2500
+    weight: 250
+    container: { volume: "8 cubic feet" }
+    note: "50 hp, break DC 35."
+  - id: clay
+    name: "Clay"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 1
+    note: "A pound of clay in a watertight container."
+  - id: chalkboard
+    name: "Chalkboard"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 2
+  - id: coffee-pot
+    name: "Coffee pot"
+    type: gear
+    section: adventuring
+    price: 300
+    weight: 4
+    note: "Brews up to 4 cups."
+  - id: common-coffin
+    name: "Coffin, common"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 30
+    smallWeight: quarter
+  - id: ornate-coffin
+    name: "Coffin, ornate"
+    type: gear
+    section: adventuring
+    price: 10000
+    weight: 50
+    smallWeight: quarter
+  - id: collapsible-bathtub
+    name: "Collapsible bathtub"
+    type: gear
+    section: adventuring
+    price: 1500
+    weight: 20
+    smallWeight: quarter
+    note: "Assembles in 10 minutes."
+  - id: collapsible-plank
+    name: "Collapsible plank"
+    type: gear
+    section: adventuring
+    price: 40
+    weight: 10
+    note: "A 10-ft. plank that holds 250 lbs. and folds as a standard action."
+  - id: compass
+    name: "Compass"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 0.5
+    note: "+2 circumstance bonus on Survival to avoid getting lost, or Knowledge (dungeoneering) to navigate underground."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 2, bonusType: circumstance, vs: "to avoid getting lost" }
+      - { kind: skill-modifier, skill: knowledge-dungeoneering, value: 2, bonusType: circumstance, vs: "to navigate underground" }
+  - id: cot
+    name: "Cot"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 30
+    smallWeight: quarter
+  - id: cypher-books
+    name: "Cypher books"
+    type: gear
+    section: adventuring
+    price: 15000
+    weight: 2
+    note: "An identical pair. Without the book, deciphering a coded message takes a –10 penalty on Linguistics."
+  - id: drill
+    name: "Drill"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 1
+    note: "Bores a 1-inch hole as a standard action; hearing it is DC 15 Perception."
+  - id: ear-trumpet
+    name: "Ear trumpet"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 2
+    note: "Reduces the Perception DC penalty for listening through a door or wall by 5."
+  - id: earplugs
+    name: "Earplugs"
+    type: gear
+    section: adventuring
+    price: 3
+    weight: 0
+    wear: other
+    wornOnly: true
+    note: "While worn: +2 circumstance on saves against effects that require hearing, –5 on hearing-based Perception."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: circumstance, vs: "against effects that require hearing" }
+      - { kind: skill-modifier, skill: perception, value: -5, vs: "based on hearing" }
+  - id: fake-footprint-shoes
+    name: "Fake footprint shoes"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 2
+    wear: feet
+    note: "Leave tracks of another creature; your Survival check sets the DC to see through them."
+  - id: false-manacles
+    name: "False manacles"
+    type: gear
+    section: adventuring
+    price: 6500
+    weight: 2
+    note: "Masterwork manacles with a secret catch (Perception DC 25); the wearer can open them as a standard action."
+  - id: false-bottomed-chest
+    name: "False-bottomed chest"
+    type: gear
+    section: adventuring
+    price: 5200
+    weight: 25
+    container: { volume: "2 cubic feet" }
+    note: "A 1-inch secret compartment (Perception DC 20)."
+  - id: false-bottomed-cup
+    name: "False-bottomed cup"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0
+    note: "Hides a small item or substance (Perception DC 15)."
+  - id: false-bottomed-scabbard
+    name: "False-bottomed scabbard"
+    type: gear
+    section: adventuring
+    price: 4500
+    weight: 1
+    note: "Hides a potion flask (Perception DC 25)."
+  - id: familiar-satchel
+    name: "Familiar satchel"
+    type: gear
+    section: adventuring
+    price: 2500
+    weight: 6
+    note: "Gives total cover to a Tiny or smaller creature inside."
+  - id: filter-hood
+    name: "Filter hood"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 4
+    smallWeight: quarter
+    wear: head
+    wornOnly: true
+    note: "Uses the head slot. While moist and worn: +2 resistance on saves against inhaled poisons and airborne attacks, –2 on sight and hearing Perception."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: resistance, vs: "against inhaled poisons and airborne attacks" }
+      - { kind: skill-modifier, skill: perception, value: -2, vs: "based on sight or hearing" }
+  - id: folding-chair
+    name: "Folding chair"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 10
+    smallWeight: quarter
+  - id: folding-ladder
+    name: "Folding ladder"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 16
+    note: "A 10-ft. ladder that folds as a standard action."
+  - id: folding-pole
+    name: "Folding pole"
+    type: gear
+    section: adventuring
+    price: 20
+    weight: 10
+    note: "A 10-ft. pole that collapses to 3 ft.; too weak for vaulting."
+  - id: folding-table
+    name: "Folding table"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 20
+  - id: glass-cutter
+    name: "Glass cutter"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 0
+    note: "Breaks glass quietly with a DC 15 Sleight of Hand check."
+  - id: glue-paper
+    name: "Glue paper"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 0
+    consumable: true
+    note: "Catches the pieces of a broken window; single use."
+  - id: grappling-arrow
+    name: "Grappling arrow"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0.5
+    note: "Fired from a bow with a silk rope; range increment 30 ft."
+  - id: mithral-grappling-hook
+    name: "Grappling hook, mithral"
+    type: gear
+    section: adventuring
+    price: 100100
+    weight: 2
+    note: "Thrown with a range increment of 10 ft."
+  - id: hammock
+    name: "Hammock"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 3
+    smallWeight: quarter
+  - id: harrow-deck
+    name: "Harrow deck"
+    type: gear
+    section: adventuring
+    price: 10000
+    weight: 0
+    note: "A fortune-telling deck."
+  - id: helmet-candle
+    name: "Helmet candle"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 4
+    wear: head
+    note: "Holds a candle on your head."
+  - id: heritage-book
+    name: "Heritage book"
+    type: gear
+    section: adventuring
+    price: 5000
+    weight: 2
+    note: "+2 circumstance bonus on Knowledge (nobility) checks."
+    effects:
+      - { kind: skill-modifier, skill: knowledge-nobility, value: 2, bonusType: circumstance }
+  - id: hip-flask
+    name: "Hip flask"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0.5
+    smallWeight: quarter
+    note: "Holds 8 ounces."
+  - id: hollowed-pommel
+    name: "Hollowed pommel"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 0
+    note: "A weapon pommel that hides a flask or rolled paper (Perception DC 15)."
+  - id: iron-holy-symbol
+    name: "Holy symbol, iron"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 1
+  - id: gold-holy-symbol
+    name: "Holy symbol, gold"
+    type: gear
+    section: adventuring
+    price: 10000
+    weight: 1
+  - id: platinum-holy-symbol
+    name: "Holy symbol, platinum"
+    type: gear
+    section: adventuring
+    price: 50000
+    weight: 1
+  - id: compartment-holy-symbol
+    name: "Holy symbol, compartment"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 0
+    note: "Add-on to a holy symbol: a secret compartment for a potion vial (Perception DC 20)."
+  - id: flask-holy-symbol
+    name: "Holy symbol, flask"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 0
+    note: "Add-on to a holy symbol: a watertight compartment for 1 pint, such as holy water (Perception DC 10)."
+  - id: tattoo-holy-symbol
+    name: "Holy symbol, tattoo"
+    type: gear
+    section: adventuring
+    price: 10000
+    weight: 0
+    note: "A holy symbol on your skin; works as a divine focus while visible."
+  - id: holy-text
+    name: "Holy text"
+    type: gear
+    section: adventuring
+    price: 100
+    priceRange: { min: 100, max: 10000 }
+    weight: 1
+    note: "A cheap copy costs 1 gp; a durable illustrated one about 25 gp and 2 lbs."
+  - id: six-second-hourglass
+    name: "Hourglass (6 seconds)"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 0
+  - id: one-minute-hourglass
+    name: "Hourglass (1 minute)"
+    type: gear
+    section: adventuring
+    price: 2000
+    weight: 0.5
+  - id: iron-spike
+    name: "Iron spike"
+    type: gear
+    section: adventuring
+    price: 5
+    weight: 1
+    note: "Holds doors or ropes; hammering it in is DC 5 Perception to hear."
+  - id: iron-vial
+    name: "Iron vial"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 1
+    note: "A metal potion bottle: hardness 5, 3 hp, break DC 14."
+  - id: journal
+    name: "Journal"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 1
+    note: "50 blank paper pages."
+  - id: magnet
+    name: "Magnet"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 0.5
+    note: "Lifts up to 3 lbs. of iron."
+  - id: mithral-manacles
+    name: "Manacles, mithral"
+    type: gear
+    section: adventuring
+    price: 100000
+    weight: 2
+  - id: marbles
+    name: "Marbles"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 2
+    consumable: true
+    note: "A bag covers a 5-ft. square: DC 10 Reflex or fall prone when entering it."
+  - id: mess-kit
+    name: "Mess kit"
+    type: gear
+    section: adventuring
+    price: 20
+    weight: 1
+    note: "Plate, bowl, cup, fork, knife and spoon."
+  - id: mock-armor
+    name: "Mock armor"
+    type: gear
+    section: adventuring
+    price: 9000
+    weight: 10
+    smallWeight: quarter
+    wear: body
+    note: "Passes as full plate (Perception DC 20); gives no AC and no penalties."
+  - id: perfume
+    name: "Perfume/cologne"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 0
+    consumable: true
+    note: "At the GM's discretion, +1 circumstance on some Charisma-based checks."
+  - id: periscope
+    name: "Periscope"
+    type: gear
+    section: adventuring
+    price: 2000
+    weight: 4
+    note: "Look over obstacles; the end counts as a Diminutive object."
+  - id: poison-pill-ring
+    name: "Poison pill ring"
+    type: gear
+    section: adventuring
+    price: 2000
+    weight: 0
+    note: "Add-on to a ring: a hidden compartment; open it as a move action (unseen: DC 20 Sleight of Hand)."
+  - id: poisoning-sheath
+    name: "Poisoning sheath"
+    type: gear
+    section: adventuring
+    price: 5000
+    weight: 1
+    smallWeight: quarter
+    note: "Holds a dose of poison for 4 hours; the next weapon drawn from it is poisoned."
+  - id: portable-bridge
+    name: "Portable bridge"
+    type: gear
+    section: adventuring
+    price: 20000
+    weight: 60
+    note: "Spans a 30-ft. gap and holds 1,500 lbs. when staked with eight pitons."
+  - id: mithral-pot
+    name: "Pot, mithral"
+    type: gear
+    section: adventuring
+    price: 100100
+    weight: 2
+    note: "Lighter; food rarely sticks to it."
+  - id: powder
+    name: "Powder"
+    type: gear
+    section: adventuring
+    price: 1
+    weight: 0.5
+    consumable: true
+    note: "Thrown into a square (AC 5) or spread on the floor to reveal invisible creatures."
+  - id: prosthetic-arm
+    name: "Prosthetic (arm)"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 3
+    smallWeight: quarter
+    wear: other
+    note: "Can hold a shield in place or hide 1–2 lbs."
+  - id: prosthetic-foot
+    name: "Prosthetic (foot)"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 2
+    smallWeight: quarter
+    wear: other
+    note: "Can hide a tiny object."
+  - id: prosthetic-hand
+    name: "Prosthetic (hand)"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 1
+    smallWeight: quarter
+    wear: other
+    note: "Can hide a tiny object."
+  - id: prosthetic-leg
+    name: "Prosthetic (leg)"
+    type: gear
+    section: adventuring
+    price: 2000
+    weight: 6
+    smallWeight: quarter
+    wear: other
+    note: "Lets a legless person walk at half speed; can hide 1–2 lbs."
+  - id: pyrography-kit
+    name: "Pyrography kit"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 2
+    note: "Burns drawings into wood or leather."
+  - id: rice-paper
+    name: "Rice paper (sheet)"
+    type: gear
+    section: adventuring
+    price: 5
+    weight: 0
+  - id: common-riding-kit
+    name: "Riding kit, common"
+    type: gear
+    section: adventuring
+    price: 1600
+    weight: 54
+    note: "Bit and bridle, saddle, saddle blanket, saddlebags and 2 days of feed (10 lbs.)."
+  - id: exotic-riding-kit
+    name: "Riding kit, exotic mount"
+    type: gear
+    section: adventuring
+    price: 3600
+    weight: 59
+    note: "Bit and bridle, saddle, saddle blanket, saddlebags and 2 days of feed (10 lbs.), for an exotic mount."
+  - id: saw
+    name: "Saw"
+    type: gear
+    section: adventuring
+    price: 4
+    weight: 2
+    note: "Cuts wooden bars: 5 + Str damage per full-round action; hearing it is DC 10 Perception."
+  - id: sawback-sword
+    name: "Sawback sword"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 0
+    note: "Add-on to a light or heavy blade: a saw on the back for crude carpentry."
+  - id: scrivener-kit
+    name: "Scrivener's kit"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 1
+    note: "Ink vial, pen and nibs, pigment, quill knife, blotter and ruler."
+  - id: scroll-box
+    name: "Scroll box"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 1
+    container: { volume: "10 scrolls" }
+    note: "Watertight; holds 10 scrolls; retrieve one as a move action."
+  - id: sentry-mannequin
+    name: "Sentry mannequin"
+    type: gear
+    section: adventuring
+    price: 3000
+    weight: 35
+    smallWeight: quarter
+    note: "Looks like a guard to anyone more than 30 ft. away (Perception DC 10)."
+  - id: sextant
+    name: "Sextant"
+    type: gear
+    section: adventuring
+    price: 50000
+    weight: 2
+    note: "With an astrolabe, +4 circumstance on Survival to avoid getting lost."
+  - id: shaving-kit
+    name: "Shaving kit"
+    type: gear
+    section: adventuring
+    price: 150
+    weight: 0.5
+    note: "Razor, whetstone, mirror, brush, cup and 50 shaves of powder."
+  - id: shield-sconce
+    name: "Shield sconce"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0.5
+    note: "Holds a torch on the front of a light, heavy or tower shield."
+  - id: folding-shovel
+    name: "Shovel, folding"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 12
+    note: "Folds to fit in a backpack (2 full-round actions)."
+  - id: signal-horn
+    name: "Signal horn"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 2
+    smallWeight: quarter
+    note: "Heard up to half a mile away (DC 10 Perform (wind instruments) to signal)."
+  - id: silent-whistle
+    name: "Silent whistle"
+    type: gear
+    section: adventuring
+    price: 90
+    weight: 0
+    note: "Only creatures with keen hearing can hear it."
+  - id: skeleton-key
+    name: "Skeleton key"
+    type: gear
+    section: adventuring
+    price: 8500
+    weight: 0
+    note: "Tries any standard key lock once with Disable Device +10."
+  - id: common-skillet
+    name: "Skillet, common"
+    type: gear
+    section: adventuring
+    price: 80
+    weight: 4
+  - id: mithral-skillet
+    name: "Skillet, mithral"
+    type: gear
+    section: adventuring
+    price: 100100
+    weight: 2
+    note: "Lighter; food rarely sticks to it."
+  - id: smoked-goggles
+    name: "Smoked goggles"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 0
+    wear: eyes
+    wornOnly: true
+    note: "While worn: always averting your gaze, +8 circumstance on saves against visual attacks, –4 on Perception, opponents have concealment."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 8, bonusType: circumstance, vs: "against visual attacks" }
+      - { kind: skill-modifier, skill: perception, value: -4 }
+  - id: common-snorkel
+    name: "Snorkel, common"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 0
+    note: "Breathe while swimming face down."
+  - id: masterwork-snorkel
+    name: "Snorkel, masterwork"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 0
+    note: "Has a valve that keeps water out when submerged."
+  - id: spiders-silk-rope
+    name: "Spider's silk rope (50 ft.)"
+    type: gear
+    section: adventuring
+    price: 10000
+    weight: 4
+    note: "6 hp; DC 25 Strength to break."
+  - id: stationery
+    name: "Stationery"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0
+  - id: common-stilts
+    name: "Stilts, common"
+    type: gear
+    section: adventuring
+    price: 20
+    weight: 10
+    smallWeight: quarter
+    note: "Speed 30 becomes 20 (20 becomes 15); both hands needed; DC 5 Acrobatics per move."
+  - id: masterwork-stilts
+    name: "Stilts, masterwork"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 10
+    smallWeight: quarter
+    note: "Speed 30 becomes 20 (20 becomes 15); both hands needed."
+  - id: stove-can
+    name: "Stove can"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 1
+    consumable: true
+    note: "Cooking heat for 5 hours (about 10 meals)."
+  - id: string-or-twine
+    name: "String or twine (50 ft.)"
+    type: gear
+    section: adventuring
+    price: 1
+    weight: 0.5
+  - id: swarmsuit
+    name: "Swarmsuit"
+    type: gear
+    section: adventuring
+    price: 2000
+    weight: 10
+    smallWeight: quarter
+    wear: body
+    note: "Halves your speed; DR 10/— against swarms of Fine creatures and 5/— against Diminutive swarms."
+  - id: tattoo
+    name: "Tattoo"
+    type: gear
+    section: adventuring
+    price: 1
+    priceRange: { min: 1, max: 2000 }
+    weight: 0
+    note: "A coin-sized tattoo costs 1 cp, a hand-sized one 1 sp, a full back 10 gp."
+  - id: teapot
+    name: "Teapot"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 1
+    note: "Makes four cups."
+  - id: medium-tent
+    name: "Tent, medium"
+    type: gear
+    section: adventuring
+    price: 1500
+    weight: 30
+    smallWeight: quarter
+    note: "Sleeps two; 30 minutes to assemble."
+  - id: large-tent
+    name: "Tent, large"
+    type: gear
+    section: adventuring
+    price: 3000
+    weight: 40
+    smallWeight: quarter
+    note: "Sleeps four; 45 minutes to assemble."
+  - id: pavilion-tent
+    name: "Tent, pavilion"
+    type: gear
+    section: adventuring
+    price: 10000
+    weight: 50
+    smallWeight: quarter
+    note: "Sleeps ten, with room for a small fire; 90 minutes to assemble."
+  - id: thurible
+    name: "Thurible"
+    type: gear
+    section: adventuring
+    price: 5000
+    weight: 3
+    note: "With 2 sp of coal and herbs, smoke in 30 ft. for 1 hour gives +2 circumstance on Fortitude saves against inhaled diseases."
+  - id: travelers-dictionary
+    name: "Traveler's dictionary"
+    type: gear
+    section: adventuring
+    price: 5000
+    weight: 2
+    note: "Phrases and words for one language and Common."
+  - id: common-waffle-iron
+    name: "Waffle iron, common"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 5
+  - id: mithral-waffle-iron
+    name: "Waffle iron, mithral"
+    type: gear
+    section: adventuring
+    price: 126000
+    weight: 2.5
+    note: "Lighter; food rarely sticks to it."
+  - id: waterproof-bag
+    name: "Waterproof bag"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 0.5
+    note: "Keeps contents dry for 10 rounds underwater."
+  - id: waterproof-lantern
+    name: "Waterproof lantern"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 0
+    note: "Add-on to a lantern: resists wind one step better and burns 5 rounds underwater."
+  - id: wax-key-blank
+    name: "Wax key blank"
+    type: gear
+    section: adventuring
+    price: 1500
+    weight: 0.5
+    note: "Takes an impression of a key; doing it unseen is DC 25 Sleight of Hand."
+  - id: weapon-cord
+    name: "Weapon cord"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 0
+    note: "Recover a dropped or disarmed weapon as a swift action."
+  - id: wire
+    name: "Wire"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 0.5
+    note: "6 ft. of copper wire; makes a tripwire with two pitons."
+  - id: common-wire-saw
+    name: "Wire saw, common"
+    type: gear
+    section: adventuring
+    price: 3000
+    weight: 0
+    note: "Cuts a 2-inch bar of wood or 1-inch iron bar in 10 minutes; 5 uses before rewiring (25 gp)."
+  - id: adamantine-wire-saw
+    name: "Wire saw, adamantine"
+    type: gear
+    section: adventuring
+    price: 15000
+    weight: 0
+    note: "Twice as fast; cuts hardness up to 20; rewiring costs 145 gp."
+  - id: wrist-sheath
+    name: "Wrist sheath"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 1
+    smallWeight: quarter
+    wear: wrists
+    note: "Holds a dagger, wand or five arrows under the sleeve; drop it into your hand as a move action."
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 2, vs: "to hide items in the sheath" }
+  - id: alchemists-kit
+    name: "Alchemist's kit"
+    type: gear
+    section: adventuring
+    price: 4000
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: alchemy-crafting-kit }
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: flint-and-steel }
+      - { item: ink }
+      - { item: inkpen }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: soap }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: barbarians-kit
+    name: "Barbarian's kit"
+    type: gear
+    section: adventuring
+    price: 900
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: belt-pouch }
+      - { item: winter-blanket }
+      - { item: flint-and-steel }
+      - { item: iron-pot }
+      - { item: hemp-rope }
+      - { item: soap }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: bards-kit
+    name: "Bard's kit"
+    type: gear
+    section: adventuring
+    price: 4100
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: common-musical-instrument }
+      - { item: flint-and-steel }
+      - { item: ink }
+      - { item: inkpen }
+      - { item: iron-pot }
+      - { item: journal }
+      - { item: mess-kit }
+      - { item: steel-mirror }
+      - { item: hemp-rope }
+      - { item: soap }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: campsite-kit
+    name: "Campsite kit"
+    type: gear
+    section: adventuring
+    price: 1200
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: bedroll, quantity: 4 }
+      - { item: winter-blanket, quantity: 4 }
+      - { item: firewood }
+      - { item: flint-and-steel }
+      - { item: tindertwig }
+      - { item: mess-kit, quantity: 4 }
+      - { item: cooking-kit }
+      - { item: trail-rations, quantity: 8 }
+  - id: cavaliers-kit
+    name: "Cavalier's kit"
+    type: gear
+    section: adventuring
+    price: 2300
+    weight: 0
+    note: "Unpacks into its contents. Not included as items: animal feed (5 days), bit and bridle, riding saddle."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: flint-and-steel }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: hemp-rope }
+      - { item: saddlebags }
+      - { item: soap }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: chirurgeons-kit
+    name: "Chirurgeon's kit"
+    type: gear
+    section: adventuring
+    price: 40000
+    weight: 0
+    note: "Unpacks into its contents. Not included as items: leather pouch, bottle of strong brandy."
+    kit:
+      - { item: healers-kit }
+      - { item: smelling-salts }
+      - { item: alchemists-kindness, quantity: 2 }
+      - { item: antiplague, quantity: 2 }
+      - { item: antitoxin, quantity: 2 }
+      - { item: bloodblock, quantity: 2 }
+      - { item: soothe-syrup, quantity: 2 }
+      - { item: potion, quantity: 1, spell: cure-light-wounds }
+  - id: chroniclers-kit
+    name: "Chronicler's kit"
+    type: gear
+    section: adventuring
+    price: 4000
+    weight: 0
+    note: "Unpacks into its contents. Not included as items: a pound of fine powder for drying ink, 20-ft. measuring cord."
+    kit:
+      - { item: map-case }
+      - { item: ink, quantity: 2 }
+      - { item: inkpen, quantity: 2 }
+      - { item: paper, quantity: 10 }
+      - { item: journal, quantity: 2 }
+  - id: clerics-kit
+    name: "Cleric's kit"
+    type: gear
+    section: adventuring
+    price: 1600
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: candle, quantity: 10 }
+      - { item: holy-text }
+      - { item: flint-and-steel }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: hemp-rope }
+      - { item: soap }
+      - { item: spell-component-pouch }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+      - { item: wooden-holy-symbol }
+  - id: dragonslayers-kit
+    name: "Dragonslayer's kit"
+    type: gear
+    section: adventuring
+    price: 48500
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: potion, quantity: 1, spell: cure-moderate-wounds }
+      - { item: potion, quantity: 1, spell: bless-weapon }
+      - { item: long-spear }
+      - { item: backpack }
+      - { item: sack, quantity: 3 }
+      - { item: sunrod }
+      - { item: tower-shield }
+      - { item: alchemists-fire, quantity: 5 }
+  - id: druids-kit
+    name: "Druid's kit"
+    type: gear
+    section: adventuring
+    price: 1400
+    weight: 0
+    note: "Unpacks into its contents. Not included as items: animal feed (5 days)."
+    kit:
+      - { item: backpack }
+      - { item: belt-pouch }
+      - { item: winter-blanket }
+      - { item: flint-and-steel }
+      - { item: holly-and-mistletoe }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: soap }
+      - { item: spell-component-pouch }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: common-dungeoneering-kit
+    name: "Dungeoneering kit, common"
+    type: gear
+    section: adventuring
+    price: 1500
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: candle, quantity: 2 }
+      - { item: chalk }
+      - { item: hammer }
+      - { item: piton, quantity: 4 }
+      - { item: hemp-rope }
+      - { item: hooded-lantern }
+      - { item: oil, quantity: 5 }
+      - { item: sack, quantity: 2 }
+      - { item: torch, quantity: 2 }
+      - { item: tindertwig, quantity: 4 }
+  - id: deluxe-dungeoneering-kit
+    name: "Dungeoneering kit, deluxe"
+    type: gear
+    section: adventuring
+    price: 13000
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: candle, quantity: 2 }
+      - { item: chalk }
+      - { item: hammer }
+      - { item: piton, quantity: 4 }
+      - { item: silk-rope }
+      - { item: sack, quantity: 2 }
+      - { item: sunrod, quantity: 3 }
+      - { item: tindertwig, quantity: 4 }
+      - { item: everburning-torch }
+  - id: fighters-kit
+    name: "Fighter's kit"
+    type: gear
+    section: adventuring
+    price: 900
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: flint-and-steel }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: hemp-rope }
+      - { item: soap }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: inquisitors-kit
+    name: "Inquisitor's kit"
+    type: gear
+    section: adventuring
+    price: 3000
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: candle, quantity: 10 }
+      - { item: holy-text }
+      - { item: flint-and-steel }
+      - { item: iron-pot }
+      - { item: manacles }
+      - { item: mess-kit }
+      - { item: hemp-rope }
+      - { item: soap }
+      - { item: spell-component-pouch }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+      - { item: wooden-holy-symbol }
+  - id: magus-kit
+    name: "Magus's kit"
+    type: gear
+    section: adventuring
+    price: 2200
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: flint-and-steel }
+      - { item: ink }
+      - { item: inkpen }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: hemp-rope }
+      - { item: soap }
+      - { item: spell-component-pouch }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: monks-kit
+    name: "Monk's kit"
+    type: gear
+    section: adventuring
+    price: 800
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: belt-pouch }
+      - { item: winter-blanket }
+      - { item: hemp-rope }
+      - { item: soap }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: oracles-kit
+    name: "Oracle's kit"
+    type: gear
+    section: adventuring
+    price: 900
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: candle, quantity: 10 }
+      - { item: flint-and-steel }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: hemp-rope }
+      - { item: soap }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: paladins-kit
+    name: "Paladin's kit"
+    type: gear
+    section: adventuring
+    price: 1100
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: holy-text }
+      - { item: flint-and-steel }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: hemp-rope }
+      - { item: soap }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+      - { item: wooden-holy-symbol }
+  - id: pathfinders-kit
+    name: "Pathfinder's kit"
+    type: gear
+    section: adventuring
+    price: 1200
+    weight: 0
+    note: "Unpacks into its contents. Not included as items: 50 ft. of thread."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: clay-mug }
+      - { item: dagger }
+      - { item: fishhook, quantity: 2 }
+      - { item: flint-and-steel }
+      - { item: sewing-needle }
+      - { item: signal-whistle }
+      - { item: string-or-twine }
+      - { item: waterskin }
+      - { item: trail-rations, quantity: 7 }
+      - { item: whetstone }
+  - id: rangers-kit
+    name: "Ranger's kit"
+    type: gear
+    section: adventuring
+    price: 900
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: flint-and-steel }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: hemp-rope }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: rogues-kit
+    name: "Rogue's kit"
+    type: gear
+    section: adventuring
+    price: 5000
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: caltrops }
+      - { item: chalk, quantity: 10 }
+      - { item: flint-and-steel }
+      - { item: grappling-hook }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: steel-mirror }
+      - { item: piton, quantity: 10 }
+      - { item: hemp-rope }
+      - { item: soap }
+      - { item: thieves-tools }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: sorcerers-kit
+    name: "Sorcerer's kit"
+    type: gear
+    section: adventuring
+    price: 800
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: flint-and-steel }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: soap }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: spelunking-kit
+    name: "Spelunking kit"
+    type: gear
+    section: adventuring
+    price: 17400
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: hooded-lantern }
+      - { item: oil, quantity: 4 }
+      - { item: hammer }
+      - { item: piton, quantity: 8 }
+      - { item: silk-rope, quantity: 2 }
+      - { item: grappling-hook }
+      - { item: climbers-kit }
+  - id: summoners-kit
+    name: "Summoner's kit"
+    type: gear
+    section: adventuring
+    price: 800
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: flint-and-steel }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: soap }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: troll-slayers-kit
+    name: "Troll slayer's kit"
+    type: gear
+    section: adventuring
+    price: 300
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: alchemists-fire }
+      - { item: acid }
+      - { item: torch, quantity: 10 }
+      - { item: tindertwig }
+      - { item: oil, quantity: 5 }
+  - id: undead-slayers-kit
+    name: "Undead slayer's kit"
+    type: gear
+    section: adventuring
+    price: 40200
+    weight: 0
+    note: "Unpacks into its contents. Not included as items: necklace of garlic bulbs."
+    kit:
+      - { item: wooden-holy-symbol }
+      - { item: hammer }
+      - { item: wooden-stake }
+      - { item: holy-water, quantity: 2 }
+      - { item: sunrod }
+      - { item: potion, quantity: 1, spell: restoration-lesser }
+      - { item: potion, quantity: 1, spell: protection-from-evil }
+  - id: witchs-kit
+    name: "Witch's kit"
+    type: gear
+    section: adventuring
+    price: 2100
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: candle, quantity: 10 }
+      - { item: chalk, quantity: 10 }
+      - { item: flint-and-steel }
+      - { item: ink }
+      - { item: inkpen }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: soap }
+      - { item: spell-component-pouch }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: wizards-kit
+    name: "Wizard's kit"
+    type: gear
+    section: adventuring
+    price: 2100
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: flint-and-steel }
+      - { item: ink }
+      - { item: inkpen }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: soap }
+      - { item: spell-component-pouch }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+  - id: cooking-kit
+    name: "Cooking kit"
+    type: gear
+    section: adventuring
+    price: 300
+    weight: 16
+    note: "Iron pot and skillet, ladle, skewer, cutting board and knife, tripod, tinder and seasonings."
+  - id: entertainers-kit
+    name: "Entertainer's kit"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 3
+    note: "Juggling balls, handkerchiefs, playing cards, makeup and simple props."
+  - id: fishing-kit
+    name: "Fishing kit"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 3
+    note: "A fishing pole and a box of tackle."
+  - id: common-gamblers-kit
+    name: "Gambler's kit, common"
+    type: gear
+    section: adventuring
+    price: 7500
+    weight: 5
+    note: "Cards, a betting wheel, chips and gear for many games of chance."
+  - id: cheating-gamblers-kit
+    name: "Gambler's kit, cheating"
+    type: gear
+    section: adventuring
+    price: 30000
+    weight: 5
+    note: "Marked cards and rigged games: +4 circumstance on Profession (gambler) with it (DC 25 Perception to expose)."
+    effects:
+      - { kind: skill-modifier, skill: profession-gambler, value: 4, bonusType: circumstance, vs: "using this kit" }
+  - id: gear-maintenance-kit
+    name: "Gear maintenance kit"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 2
+    note: "Polish, file, paring knife, leather oil, cloths, straps, needle and buttons."
+  - id: grooming-kit
+    name: "Grooming kit"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 2
+    smallWeight: quarter
+    note: "Comb, scissors, nail file, sponge, brush, small mirror, soap and tooth powder."
+  - id: common-survival-kit
+    name: "Survival kit, common"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 4
+    note: "Flint and steel, mess kit, two waterskins, basic maps and a utility knife."
+  - id: masterwork-survival-kit
+    name: "Survival kit, masterwork"
+    type: gear
+    section: adventuring
+    price: 5000
+    weight: 5
+    note: "+2 circumstance on Survival to get along in the wild, endure weather, avoid getting lost and natural hazards, and predict the weather."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 2, bonusType: circumstance, vs: "to get along in the wild, endure weather, avoid getting lost or hazards, or predict the weather" }
+  - id: alchemical-grease
+    name: "Alchemical grease"
+    type: gear
+    section: substance
+    price: 500
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    note: "Coat yourself: +5 alchemical bonus on Escape Artist, checks to escape a grapple and CMD against grapples for 4 hours."
+  - id: alchemists-kindness
+    name: "Alchemist's kindness"
+    type: gear
+    section: substance
+    price: 100
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Cures a hangover within 10 minutes."
+  - id: antiplague
+    name: "Antiplague"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Drink for +5 alchemical on Fortitude saves against disease for 1 hour; if infected, roll two saves that day and take the better."
+  - id: bladeguard
+    name: "Bladeguard"
+    type: gear
+    section: substance
+    price: 4000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    note: "A weapon is immune to oozes, rust monsters and similar corrosion for 24 hours."
+  - id: fire-ward-gel
+    name: "Fire ward gel"
+    type: gear
+    section: substance
+    price: 15000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Fire resistance 5 until it absorbs 20 fire damage. Applying it takes 1 minute."
+  - id: frost-ward-gel
+    name: "Frost ward gel"
+    type: gear
+    section: substance
+    price: 15000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Cold resistance 5 until it absorbs 20 cold damage. Applying it takes 1 minute."
+  - id: meditation-tea
+    name: "Meditation tea"
+    type: gear
+    section: substance
+    price: 3000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "+2 alchemical on saves against mind-affecting effects for 10 minutes; once per day, a new save against one affecting you."
+  - id: padzahr
+    name: "Padzahr"
+    type: gear
+    section: substance
+    price: 8000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Drink and rest 1 hour to heal 1 point of Constitution damage."
+  - id: smelling-salts
+    name: "Smelling salts"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "A new save against an effect that made you unconscious or staggered; a dying creature wakes staggered."
+  - id: soothe-syrup
+    name: "Soothe syrup"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 0.5
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    note: "+5 alchemical on saves against nausea and sickness for 1 hour."
+  - id: soul-stimulant
+    name: "Soul stimulant"
+    type: gear
+    section: substance
+    price: 30000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 30 }
+    note: "Negates the penalties of a negative level for 12 hours."
+  - id: troll-oil
+    name: "Troll oil"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 30 }
+    note: "For 1 hour you stabilize automatically below 0 hp and have a 50% chance each round to end bleeding."
+  - id: twitch-tonic
+    name: "Twitch tonic"
+    type: gear
+    section: substance
+    price: 4500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "+2 alchemical on saves against sleep, paralysis and staggering for 1 hour; once per day, a new save against one affecting you."
+  - id: vermin-repellent
+    name: "Vermin repellent"
+    type: gear
+    section: substance
+    price: 500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Fine vermin avoid you; vermin swarms need DC 15 Fortitude to enter your square."
+  - id: wismuth-salix
+    name: "Wismuth salix"
+    type: gear
+    section: substance
+    price: 3000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Drink the vial for +2 alchemical on Fortitude against nausea and sickness for 1 hour."
+  - id: alchemical-cement
+    name: "Alchemical cement"
+    type: gear
+    section: substance
+    price: 500
+    weight: 2
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    note: "Mix with water and sand to form stone-like material that cures in hours."
+  - id: alchemical-glue
+    name: "Alchemical glue"
+    type: gear
+    section: substance
+    price: 2000
+    weight: 0.5
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Two-part glue for 1 sq. ft.; cures in 1 hour."
+  - id: alchemical-glue-accelerant
+    name: "Alchemical glue accelerant"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "20 doses that cure glue in 1 minute."
+  - id: alchemical-solvent
+    name: "Alchemical solvent"
+    type: gear
+    section: substance
+    price: 2000
+    weight: 0.5
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Dissolves adhesives in a 5-ft. square, including tanglefoot bags (1d4+1 rounds)."
+  - id: armor-ointment
+    name: "Armor ointment"
+    type: gear
+    section: substance
+    price: 3000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    note: "Reduces your armor check penalty by 1 (to a minimum of –1) for 8 hours."
+  - id: blackfire-clay
+    name: "Blackfire clay"
+    type: gear
+    section: substance
+    price: 2000
+    weight: 10
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Worked in the hands, +4 alchemical on saves against cold weather; five blocks make a campfire."
+  - id: bloodblock
+    name: "Bloodblock"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "+5 alchemical on Heal for first aid and wounds; ends a bleed effect as a DC 15 Heal check."
+  - id: buoyant-balloon
+    name: "Buoyant balloon"
+    type: gear
+    section: substance
+    price: 1000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    note: "Inflates as a move action and lifts up to 20 lbs. at 60 ft. per round."
+  - id: candlerod
+    name: "Candlerod"
+    type: gear
+    section: substance
+    price: 100
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Glows like a candle for 12 hours."
+  - id: casting-plaster
+    name: "Casting plaster"
+    type: gear
+    section: substance
+    price: 50
+    weight: 5
+    consumable: true
+    note: "Makes casts of tracks or broken bones; hardens in an hour."
+  - id: chill-cream
+    name: "Chill cream"
+    type: gear
+    section: substance
+    price: 1500
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    note: "+2 alchemical on saves against hot weather for 1 hour (+4 in bright light)."
+  - id: defoliant
+    name: "Defoliant"
+    type: gear
+    section: substance
+    price: 3000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Kills light brush and small trees in fifty 5-ft. squares."
+  - id: embalming-fluid
+    name: "Embalming fluid"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 10
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Preserves a corpse (DC 25 Heal); it decays at half the normal rate."
+  - id: foaming-powder
+    name: "Foaming powder"
+    type: gear
+    section: substance
+    price: 1000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "With a gallon of water, fills squares with foam that counts as difficult terrain for 1 hour."
+  - id: glowing-ink
+    name: "Glowing ink"
+    type: gear
+    section: substance
+    price: 500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    note: "Readable in normal darkness; +2 on Perception to find marked objects."
+  - id: impact-foam
+    name: "Impact foam"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "A 10-ft. foam sheet that ignores the first 1d6 falling damage; can be thrown as a splash weapon."
+  - id: simple-invisible-ink
+    name: "Invisible ink (simple)"
+    type: gear
+    section: substance
+    price: 200
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    note: "Revealed by one common trigger; DC 20 Craft (alchemy) to reveal without it."
+  - id: average-invisible-ink
+    name: "Invisible ink (average)"
+    type: gear
+    section: substance
+    price: 1000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Revealed by two common triggers or one uncommon trigger; DC 25 Craft (alchemy) without it."
+  - id: good-invisible-ink
+    name: "Invisible ink (good)"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Revealed by a rare trigger; DC 30 Craft (alchemy) without it."
+  - id: superior-invisible-ink
+    name: "Invisible ink (superior)"
+    type: gear
+    section: substance
+    price: 7500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Revealed by a very rare trigger; DC 35 Craft (alchemy) without it."
+  - id: light-detector
+    name: "Light detector"
+    type: gear
+    section: substance
+    price: 100
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 10 }
+    note: "Darkens when exposed to light, showing whether light passed recently."
+  - id: marker-dye
+    name: "Marker dye"
+    type: gear
+    section: substance
+    price: 1500
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    note: "A splash weapon that leaves a stain for 2 weeks (unwashable for 72 hours)."
+  - id: mending-paste
+    name: "Mending paste"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 0.5
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "With a DC 20 Craft check, a broken metal item loses the broken condition but becomes fragile."
+  - id: nushadir
+    name: "Nushadir"
+    type: gear
+    section: substance
+    price: 1000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Neutralizes a cubic foot of acid in 1 minute."
+  - id: rusting-powder
+    name: "Rusting powder"
+    type: gear
+    section: substance
+    price: 6000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 30 }
+    note: "+5 alchemical on Disable Device against a metal lock or trap; 75% chance to destroy the mechanism."
+  - id: scent-cloak
+    name: "Scent cloak"
+    type: gear
+    section: substance
+    price: 2000
+    weight: 2
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Tracking you by scent is DC +10 for 24 hours."
+  - id: smoke-pellet
+    name: "Smoke pellet"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Fills a 5-ft. square with smoke for 1 round; thrown as a ranged touch attack (10 ft.)."
+  - id: water-purification-sponge
+    name: "Water purification sponge"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 15 }
+    uses: { count: 25 }
+    note: "Purifies a pint of water per squeeze; 25 uses."
+  - id: adamantine-weapon-blanch
+    name: "Weapon blanch (adamantine)"
+    type: gear
+    section: substance
+    price: 10000
+    weight: 0.5
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Coats one weapon or 10 ammunition to bypass adamantine DR until the next successful attack."
+  - id: cold-iron-weapon-blanch
+    name: "Weapon blanch (cold iron)"
+    type: gear
+    section: substance
+    price: 2000
+    weight: 0.5
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Coats one weapon or 10 ammunition to bypass cold iron DR until the next successful attack."
+  - id: silver-weapon-blanch
+    name: "Weapon blanch (silver)"
+    type: gear
+    section: substance
+    price: 500
+    weight: 0.5
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Coats one weapon or 10 ammunition to bypass silver DR until the next successful attack."
+  - id: liquid-blade
+    name: "Liquid blade"
+    type: gear
+    section: substance
+    price: 4000
+    weight: 2
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Becomes a fragile short sword for 10 minutes (1d6, 19–20/×2, piercing)."
+  - id: flame-fountain-firework
+    name: "Flame fountain firework"
+    type: gear
+    section: substance
+    price: 10000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Wielded like a heavy mace for melee touch attacks: 1d8 fire, no Strength bonus; sheds torchlight."
+  - id: alkali-flask
+    name: "Alkali flask"
+    type: gear
+    section: substance
+    price: 1500
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Splash weapon, 10 ft.: as acid, double damage against oozes and acid-based creatures."
+  - id: banshee-ballerina-firework
+    name: "Banshee ballerina firework"
+    type: gear
+    section: substance
+    price: 7500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Thrown at an intersection: creatures within 5 ft. are deafened for 1d4+1 rounds."
+  - id: bottled-lightning
+    name: "Bottled lightning"
+    type: gear
+    section: substance
+    price: 4000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Ranged touch, 20 ft.: 1d8 electricity, and 1 sonic to each creature on the line."
+  - id: burst-jar
+    name: "Burst jar"
+    type: gear
+    section: substance
+    price: 3500
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Splash weapon: next round, 1 sonic, deafened 1d4 rounds, DC 12 Fortitude or stunned 1 round."
+  - id: flash-powder
+    name: "Flash powder"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "10-ft. burst: blinded 1 round (Fortitude DC 13 negates)."
+  - id: fuse-grenade
+    name: "Fuse grenade"
+    type: gear
+    section: substance
+    price: 10000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "1d3 rounds after lighting: 2d6 bludgeoning and 1d6 fire in a 10-ft. burst (Reflex DC 15 half)."
+  - id: ghast-retch-flask
+    name: "Ghast retch flask"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Splash weapon: nauseated 1 round and sickened 3 rounds (DC 12 Fortitude avoids the nausea)."
+  - id: itching-powder
+    name: "Itching powder"
+    type: gear
+    section: substance
+    price: 6000
+    weight: 2
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Splash weapon: DC 12 Fortitude (8 adjacent) or –2 on attacks, saves, skill and ability checks until washed off."
+  - id: keros-oil
+    name: "Keros oil"
+    type: gear
+    section: substance
+    price: 500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Spit past a flame: ranged touch, 5 ft., 1d3 fire; on a natural 1 you take 1d6 fire and are nauseated."
+  - id: liquid-ice
+    name: "Liquid ice"
+    type: gear
+    section: substance
+    price: 4000
+    weight: 2
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Splash weapon, 10 ft.: 1d6 cold on a direct hit, 1 cold splash; can freeze liquids."
+  - id: paper-candle-firework
+    name: "Paper candle firework"
+    type: gear
+    section: substance
+    price: 100
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Explodes 1 round after lighting: DC 15 Fortitude or dazzled 1d4 rounds in its square."
+  - id: iron-pellet-grenade
+    name: "Pellet grenade, iron"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "1d6 bludgeoning, 1d6 piercing and 1d6 fire in a 10-ft. burst (Reflex DC 15 half)."
+  - id: silver-pellet-grenade
+    name: "Pellet grenade, silver"
+    type: gear
+    section: substance
+    price: 7000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "1d6 bludgeoning, 1d6 piercing and 1d6 fire in a 10-ft. burst (Reflex DC 15 half); bypasses silver DR."
+  - id: cold-iron-pellet-grenade
+    name: "Pellet grenade, cold iron"
+    type: gear
+    section: substance
+    price: 10000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "1d6 bludgeoning, 1d6 piercing and 1d6 fire in a 10-ft. burst (Reflex DC 15 half); bypasses cold iron DR."
+  - id: adamantine-pellet-grenade
+    name: "Pellet grenade, adamantine"
+    type: gear
+    section: substance
+    price: 15000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "1d6 bludgeoning, 1d6 piercing and 1d6 fire in a 10-ft. burst (Reflex DC 15 half); bypasses adamantine DR."
+  - id: shard-gel
+    name: "Shard gel"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Splash weapon: 1d4 piercing, and the area works as caltrops for 5 rounds."
+  - id: skyrocket-firework
+    name: "Skyrocket firework"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Flies for 1d6 rounds, then 2d6 fire in a 10-ft. burst (Reflex DC 15 half); damaged creatures are blinded or deafened."
+  - id: sneezing-powder
+    name: "Sneezing powder"
+    type: gear
+    section: substance
+    price: 6000
+    weight: 2
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Splash weapon: sneezing for 1d4+1 rounds; DC 10 Fortitude each round or staggered."
+  - id: star-candle-firework
+    name: "Star candle firework"
+    type: gear
+    section: substance
+    price: 500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Fires a candle each round for 4 rounds: ranged touch, 5 ft., 1 fire and 1 nonlethal; blinds on a critical hit."
+  - id: starfountain-firework
+    name: "Starfountain firework"
+    type: gear
+    section: substance
+    price: 50000
+    weight: 100
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "After 1d6 rounds, 4 rounds of sparks; indoors 1d6 fire per round in a 20-ft. spread."
+  - id: tangleburn-bag
+    name: "Tangleburn bag"
+    type: gear
+    section: substance
+    price: 15000
+    weight: 5
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "A tanglefoot bag that also deals 1d6 fire; DC 20 Reflex or catch fire."
+  - id: brooch
+    name: "Brooch"
+    type: gear
+    section: clothing
+    price: 0
+    priceRange: { min: 0 }
+    weight: 0
+    smallWeight: quarter
+    wear: other
+    note: "Price varies with the materials."
+  - id: caul
+    name: "Caul"
+    type: gear
+    section: clothing
+    price: 1000
+    priceRange: { min: 1000, max: 10000 }
+    weight: 0
+    smallWeight: quarter
+    wear: head
+    note: "An ornate jeweled hairnet."
+  - id: cleats
+    name: "Cleats"
+    type: gear
+    section: clothing
+    price: 500
+    weight: 2
+    smallWeight: quarter
+    wear: feet
+    note: "Halve the movement penalty for slick surfaces."
+  - id: decorative-trim
+    name: "Decorative trim"
+    type: gear
+    section: clothing
+    price: 10
+    priceRange: { min: 10, max: 5000 }
+    weight: 0
+    smallWeight: quarter
+    wear: other
+    note: "Collars, cuffs and trim to match local fashion."
+  - id: diving-suit
+    name: "Diving suit"
+    type: gear
+    section: clothing
+    price: 1000
+    weight: 2
+    smallWeight: quarter
+    wear: body
+    wornOnly: true
+    note: "+1 circumstance on Swim when worn as the outermost layer."
+    effects:
+      - { kind: skill-modifier, skill: swim, value: 1, bonusType: circumstance, vs: "when worn as the outer layer" }
+  - id: fire-resistant-boots
+    name: "Fire-resistant boots"
+    type: gear
+    section: clothing
+    price: 2000
+    weight: 2
+    smallWeight: quarter
+    wear: feet
+    note: "Fire resistance 2 against fire at or under your feet."
+  - id: furs
+    name: "Furs"
+    type: gear
+    section: clothing
+    price: 1200
+    weight: 5
+    smallWeight: quarter
+    wear: other
+    wornOnly: true
+    note: "+2 on Fortitude saves against cold weather."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 2, vs: "against cold weather" }
+  - id: hat
+    name: "Hat"
+    type: gear
+    section: clothing
+    price: 10
+    priceRange: { min: 10, max: 5000 }
+    weight: 0.5
+    smallWeight: quarter
+    wear: head
+    note: "A utilitarian hat such as a tricorne costs 2 sp."
+  - id: hennin
+    name: "Hennin"
+    type: gear
+    section: clothing
+    price: 1000
+    priceRange: { min: 1000, max: 10000 }
+    weight: 1
+    smallWeight: quarter
+    wear: head
+    note: "A tall conical headpiece."
+  - id: hot-weather-outfit
+    name: "Hot weather outfit"
+    type: gear
+    section: clothing
+    price: 800
+    weight: 4
+    smallWeight: quarter
+    wear: body
+    wornOnly: true
+    note: "+2 on Fortitude saves against hot weather."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 2, vs: "against hot weather" }
+  - id: ice-skates
+    name: "Ice skates"
+    type: gear
+    section: clothing
+    price: 100
+    weight: 2
+    smallWeight: quarter
+    wear: feet
+    note: "Normal speed on ice with DC 5 Acrobatics; half speed elsewhere."
+  - id: jewelry
+    name: "Jewelry"
+    type: gear
+    section: clothing
+    price: 0
+    priceRange: { min: 0 }
+    weight: 0
+    smallWeight: quarter
+    wear: other
+    note: "A commoner's ornaments are worth a few copper, a noble's 100 gp or more."
+  - id: kilt
+    name: "Kilt"
+    type: gear
+    section: clothing
+    price: 20
+    weight: 1
+    smallWeight: quarter
+    wear: body
+  - id: mask
+    name: "Mask"
+    type: gear
+    section: clothing
+    price: 10
+    priceRange: { min: 10, max: 5000 }
+    weight: 1
+    smallWeight: quarter
+    wear: head
+  - id: monster-mask
+    name: "Monster mask"
+    type: gear
+    section: clothing
+    price: 500
+    priceRange: { min: 500, max: 1000 }
+    weight: 1
+    smallWeight: quarter
+    wear: head
+    note: "Resembles one kind of humanoid monster."
+  - id: patchwork-cloak
+    name: "Patchwork cloak"
+    type: gear
+    section: clothing
+    price: 500
+    weight: 0.5
+    smallWeight: quarter
+    wear: shoulders
+  - id: pickpockets-outfit
+    name: "Pickpocket's outfit"
+    type: gear
+    section: clothing
+    price: 500
+    weight: 3
+    smallWeight: quarter
+    wear: body
+    wornOnly: true
+    note: "+2 when hiding small objects on your person."
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 2, vs: "to hide small objects on you" }
+  - id: pocketed-scarf
+    name: "Pocketed scarf"
+    type: gear
+    section: clothing
+    price: 800
+    weight: 0.5
+    smallWeight: quarter
+    wear: neck
+    wornOnly: true
+    note: "+4 on Sleight of Hand to hide objects on your body."
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 4, vs: "to hide objects on you" }
+  - id: poncho
+    name: "Poncho"
+    type: gear
+    section: clothing
+    price: 50
+    weight: 2
+    smallWeight: quarter
+    wear: shoulders
+  - id: reinforced-scarf
+    name: "Reinforced scarf"
+    type: gear
+    section: clothing
+    price: 1000
+    weight: 1
+    smallWeight: quarter
+    wear: neck
+    note: "Works like a short chain: hardness 10, 4 hp, DC 24 Strength to burst."
+  - id: reversible-cloak
+    name: "Reversible cloak"
+    type: gear
+    section: clothing
+    price: 20
+    priceRange: { min: 20, max: 10000 }
+    weight: 1
+    smallWeight: quarter
+    wear: shoulders
+    note: "Two colors for a quick change of appearance."
+  - id: scarf
+    name: "Scarf"
+    type: gear
+    section: clothing
+    price: 10
+    priceRange: { min: 10, max: 500 }
+    weight: 0.5
+    smallWeight: quarter
+    wear: neck
+  - id: skis
+    name: "Skis"
+    type: gear
+    section: clothing
+    price: 500
+    weight: 20
+    smallWeight: quarter
+    wear: feet
+    note: "Normal speed on snow and ice; 5 ft. elsewhere."
+  - id: snowshoes
+    name: "Snowshoes"
+    type: gear
+    section: clothing
+    price: 500
+    weight: 4
+    smallWeight: quarter
+    wear: feet
+    note: "Halve the movement penalty for heavy snow."
+  - id: soldiers-uniform
+    name: "Soldier's uniform"
+    type: gear
+    section: clothing
+    price: 100
+    weight: 5
+    smallWeight: quarter
+    wear: body
+  - id: tabard
+    name: "Tabard"
+    type: gear
+    section: clothing
+    price: 500
+    weight: 1
+    smallWeight: quarter
+    wear: chest
+    note: "Worn over armor to show insignia."
+  - id: tear-away-clothing
+    name: "Tear-away clothing"
+    type: gear
+    section: clothing
+    price: 500
+    weight: 0
+    smallWeight: quarter
+    wear: body
+    note: "Add-on to an outfit: remove it as a standard action to reveal clothes underneath."
+  - id: wig
+    name: "Wig"
+    type: gear
+    section: clothing
+    price: 500
+    priceRange: { min: 500, max: 50000 }
+    weight: 0.5
+    smallWeight: quarter
+    wear: head
+  - id: glass-of-absinthe
+    name: "Absinthe (glass)"
+    type: gear
+    section: food
+    price: 300
+    weight: 0
+    consumable: true
+  - id: bottle-of-absinthe
+    name: "Absinthe (bottle)"
+    type: gear
+    section: food
+    price: 3000
+    weight: 1.5
+    consumable: true
+  - id: mug-of-ale
+    name: "Ale (mug)"
+    type: gear
+    section: food
+    price: 4
+    weight: 1
+    consumable: true
+  - id: gallon-of-ale
+    name: "Ale (gallon)"
+    type: gear
+    section: food
+    price: 20
+    weight: 8
+    consumable: true
+  - id: mug-of-applejack
+    name: "Applejack (mug)"
+    type: gear
+    section: food
+    price: 8
+    weight: 1
+    consumable: true
+  - id: gallon-of-applejack
+    name: "Applejack (gallon)"
+    type: gear
+    section: food
+    price: 40
+    weight: 8
+    consumable: true
+  - id: bottle-of-baijiu
+    name: "Baijiu (bottle)"
+    type: gear
+    section: food
+    price: 1000
+    weight: 2
+    consumable: true
+  - id: banquet
+    name: "Banquet (per person)"
+    type: gear
+    section: food
+    price: 1000
+    weight: 0
+    consumable: true
+  - id: bread
+    name: "Bread"
+    type: gear
+    section: food
+    price: 2
+    weight: 0.5
+    consumable: true
+  - id: gourd-of-cauim
+    name: "Cauim (gourd)"
+    type: gear
+    section: food
+    price: 100
+    weight: 2
+    consumable: true
+  - id: caviar
+    name: "Caviar"
+    type: gear
+    section: food
+    price: 5000
+    weight: 0
+    consumable: true
+  - id: cheese
+    name: "Cheese"
+    type: gear
+    section: food
+    price: 10
+    weight: 0.5
+    consumable: true
+  - id: chocolate-bar
+    name: "Chocolate (bar)"
+    type: gear
+    section: food
+    price: 500
+    weight: 0.5
+    consumable: true
+  - id: cup-of-coffee
+    name: "Coffee (cup)"
+    type: gear
+    section: food
+    price: 1
+    weight: 0.5
+    consumable: true
+  - id: mug-of-dwarven-stout
+    name: "Dwarven stout (mug)"
+    type: gear
+    section: food
+    price: 4
+    weight: 0.5
+    consumable: true
+  - id: fortune-cookie
+    name: "Fortune cookie"
+    type: gear
+    section: food
+    price: 1
+    weight: 0
+    consumable: true
+  - id: mug-of-grog
+    name: "Grog (mug)"
+    type: gear
+    section: food
+    price: 2
+    weight: 0.5
+    consumable: true
+  - id: haggis
+    name: "Haggis"
+    type: gear
+    section: food
+    price: 10
+    weight: 1.5
+    consumable: true
+  - id: jar-of-honey
+    name: "Honey (jar)"
+    type: gear
+    section: food
+    price: 100
+    weight: 0.5
+    consumable: true
+  - id: ice-cream
+    name: "Ice cream"
+    type: gear
+    section: food
+    price: 10
+    weight: 0
+    consumable: true
+  - id: cup-of-jungle-coffee
+    name: "Jungle coffee (cup)"
+    type: gear
+    section: food
+    price: 3
+    weight: 0.5
+    consumable: true
+  - id: cup-of-kahve
+    name: "Kahve (cup)"
+    type: gear
+    section: food
+    price: 2
+    weight: 0.5
+    consumable: true
+  - id: wineskin-of-kumis
+    name: "Kumis (wineskin)"
+    type: gear
+    section: food
+    price: 50
+    weight: 1.5
+    consumable: true
+  - id: jar-of-maple-syrup
+    name: "Maple syrup (jar)"
+    type: gear
+    section: food
+    price: 100
+    weight: 0.5
+    consumable: true
+  - id: mug-of-mead
+    name: "Mead (mug)"
+    type: gear
+    section: food
+    price: 5
+    weight: 0.5
+    consumable: true
+  - id: gallon-of-mead
+    name: "Mead (gallon)"
+    type: gear
+    section: food
+    price: 200
+    weight: 8
+    consumable: true
+  - id: poor-meal
+    name: "Meal, poor (per day)"
+    type: gear
+    section: food
+    price: 10
+    weight: 0
+    consumable: true
+  - id: common-meal
+    name: "Meal, common (per day)"
+    type: gear
+    section: food
+    price: 30
+    weight: 0
+    consumable: true
+  - id: good-meal
+    name: "Meal, good (per day)"
+    type: gear
+    section: food
+    price: 50
+    weight: 0
+    consumable: true
+  - id: meat
+    name: "Meat"
+    type: gear
+    section: food
+    price: 30
+    weight: 0.5
+    consumable: true
+  - id: milk
+    name: "Milk"
+    type: gear
+    section: food
+    price: 5
+    weight: 0.5
+    consumable: true
+  - id: bottle-of-oldlaw-whiskey
+    name: "Oldlaw whiskey (bottle)"
+    type: gear
+    section: food
+    price: 2000
+    weight: 1
+    consumable: true
+  - id: powdered-milk
+    name: "Powdered milk"
+    type: gear
+    section: food
+    price: 10
+    weight: 1
+    consumable: true
+  - id: cup-of-pulque
+    name: "Pulque (cup)"
+    type: gear
+    section: food
+    price: 10
+    weight: 0.5
+    consumable: true
+  - id: wineskin-of-pulque
+    name: "Pulque (wineskin)"
+    type: gear
+    section: food
+    price: 40
+    weight: 2
+    consumable: true
+  - id: cup-of-rumboozle
+    name: "Rumboozle (cup)"
+    type: gear
+    section: food
+    price: 10
+    weight: 0.5
+    consumable: true
+  - id: bottle-of-sealord-wine
+    name: "Sealord wine (bottle)"
+    type: gear
+    section: food
+    price: 1500
+    weight: 0.5
+    consumable: true
+  - id: street-meat
+    name: "Street meat"
+    type: gear
+    section: food
+    price: 1
+    weight: 0.5
+    consumable: true
+  - id: cup-of-tea
+    name: "Tea (cup)"
+    type: gear
+    section: food
+    price: 2
+    weight: 0.5
+    consumable: true
+  - id: cup-of-ceremonial-tea
+    name: "Tea, ceremonial (cup)"
+    type: gear
+    section: food
+    price: 4
+    weight: 0.5
+    consumable: true
+  - id: cup-of-tepache
+    name: "Tepache (cup)"
+    type: gear
+    section: food
+    price: 5
+    weight: 0.5
+    consumable: true
+  - id: travel-cake-mix
+    name: "Travel cake mix"
+    type: gear
+    section: food
+    price: 10
+    weight: 1
+    consumable: true
+  - id: cup-of-whiskey
+    name: "Whiskey (cup)"
+    type: gear
+    section: food
+    price: 10
+    weight: 0.5
+    consumable: true
+  - id: pitcher-of-common-wine
+    name: "Wine, common (pitcher)"
+    type: gear
+    section: food
+    price: 20
+    weight: 6
+    consumable: true
+  - id: bottle-of-fine-wine
+    name: "Wine, fine (bottle)"
+    type: gear
+    section: food
+    price: 1000
+    weight: 1.5
+    consumable: true
+  - id: yogurt
+    name: "Yogurt"
+    type: gear
+    section: food
+    price: 10
+    weight: 0.5
+    consumable: true
+  - id: jug-of-bufo
+    name: "Bufo (jug)"
+    type: gear
+    section: food
+    price: 100
+    weight: 2
+    consumable: true
+    note: "Toad-poisoned beer favored by goblins and boggards."
+  - id: dwarven-trail-rations
+    name: "Dwarven trail rations"
+    type: gear
+    section: food
+    price: 200
+    weight: 1.5
+    smallWeight: quarter
+    consumable: true
+    note: "A dwarf who eats only these for a week can hustle or force-march an extra hour per day."
+  - id: elven-trail-rations
+    name: "Elven trail rations"
+    type: gear
+    section: food
+    price: 200
+    weight: 1
+    smallWeight: quarter
+    consumable: true
+    note: "An elf who eats only these for a week gets +2 on checks and saves that Endurance improves."
+  - id: gnome-trail-rations
+    name: "Gnome trail rations"
+    type: gear
+    section: food
+    price: 200
+    weight: 1
+    smallWeight: quarter
+    consumable: true
+    note: "A gnome who eats only these for a week counts as 1 Hit Die higher against Hit Dice-based spells."
+  - id: halfling-trail-rations
+    name: "Halfling trail rations"
+    type: gear
+    section: food
+    price: 200
+    weight: 0.5
+    smallWeight: quarter
+    consumable: true
+    note: "A halfling who eats only these for a week reduces the penalty for the shaken condition."
+  - id: orc-trail-rations
+    name: "Orc trail rations"
+    type: gear
+    section: food
+    price: 100
+    weight: 1
+    smallWeight: quarter
+    consumable: true
+    note: "An orc or half-orc who eats only these for a week adds +2 to the DC to resist their Intimidate checks."
+  - id: wandermeal
+    name: "Wandermeal (per day)"
+    type: gear
+    section: food
+    price: 1
+    weight: 0.5
+    smallWeight: quarter
+    consumable: true
+    note: "After a week of only wandermeal, a daily Fortitude save (DC 15 + 1 per day) or sickened."
+  - id: tea-ceremony-set
+    name: "Tea ceremony set"
+    type: gear
+    section: tool
+    price: 2500
+    weight: 5
+    note: "Tray, teapot, whisk, bowl and four cups; the ceremony takes DC 15 Knowledge (nobility)."
+  - id: small-ball
+    name: "Ball (2 in.)"
+    type: gear
+    section: entertainment
+    price: 8
+    weight: 0
+  - id: medium-ball
+    name: "Ball (5 in.)"
+    type: gear
+    section: entertainment
+    price: 20
+    weight: 0
+  - id: large-ball
+    name: "Ball (10 in.)"
+    type: gear
+    section: entertainment
+    price: 600
+    weight: 1
+  - id: billiards-gear
+    name: "Billiards gear"
+    type: gear
+    section: entertainment
+    price: 50
+    weight: 8
+  - id: board-game
+    name: "Board game"
+    type: gear
+    section: entertainment
+    price: 10
+    priceRange: { min: 10, max: 1000 }
+    weight: 2
+  - id: bowling-set
+    name: "Bowling set"
+    type: gear
+    section: entertainment
+    price: 50
+    priceRange: { min: 50, max: 1000 }
+    weight: 15
+  - id: cards
+    name: "Cards"
+    type: gear
+    section: entertainment
+    price: 10
+    priceRange: { min: 10, max: 10000 }
+    weight: 1
+  - id: croquet-set
+    name: "Croquet set"
+    type: gear
+    section: entertainment
+    price: 50
+    weight: 10
+  - id: crossword
+    name: "Crossword"
+    type: gear
+    section: entertainment
+    price: 1
+    priceRange: { min: 1, max: 10 }
+    weight: 0
+  - id: dartboard-set
+    name: "Dartboard set"
+    type: gear
+    section: entertainment
+    price: 50
+    weight: 10
+  - id: dice
+    name: "Dice"
+    type: gear
+    section: entertainment
+    price: 10
+    weight: 0
+  - id: dominos
+    name: "Dominos"
+    type: gear
+    section: entertainment
+    price: 10
+    priceRange: { min: 10, max: 2500 }
+    weight: 1
+  - id: horseshoes-game
+    name: "Horseshoes game"
+    type: gear
+    section: entertainment
+    price: 50
+    weight: 3
+  - id: kite
+    name: "Kite"
+    type: gear
+    section: entertainment
+    price: 10
+    priceRange: { min: 10, max: 200000 }
+    weight: 1
+  - id: polo-gear
+    name: "Polo gear"
+    type: gear
+    section: entertainment
+    price: 50
+    weight: 5
+  - id: puzzle-box
+    name: "Puzzle box"
+    type: gear
+    section: entertainment
+    price: 100
+    priceRange: { min: 100, max: 100000 }
+    weight: 1
+  - id: rounders-gear
+    name: "Rounders gear"
+    type: gear
+    section: entertainment
+    price: 10
+    weight: 0.5
+  - id: tennis-gear
+    name: "Tennis gear"
+    type: gear
+    section: entertainment
+    price: 30
+    weight: 3
+  - id: average-loaded-dice
+    name: "Loaded dice, average"
+    type: gear
+    section: entertainment
+    price: 1000
+    weight: 0
+    note: "Spotted with DC 15 Appraise or Perception."
+  - id: superior-loaded-dice
+    name: "Loaded dice, superior"
+    type: gear
+    section: entertainment
+    price: 5000
+    weight: 0
+    note: "Spotted with DC 20 to 30 Appraise or Perception."
+  - id: marked-cards
+    name: "Marked cards"
+    type: gear
+    section: entertainment
+    price: 100
+    weight: 1
+    note: "Spotted with DC 25 Perception or DC 20 Profession (gambler)."
+  - id: trade-guinea-pig
+    name: "Guinea pig"
+    type: gear
+    section: trade
+    price: 1
+    weight: 0
+    tradeGood: true
+    note: "Livestock: not carried."
+  - id: trade-rat
+    name: "Rat"
+    type: gear
+    section: trade
+    price: 1
+    weight: 0
+    tradeGood: true
+    note: "Livestock: not carried."
+  - id: trade-wheat
+    name: "Wheat (1 lb.)"
+    type: gear
+    section: trade
+    price: 1
+    weight: 1
+    tradeGood: true
+  - id: trade-beans
+    name: "Beans (1 lb.)"
+    type: gear
+    section: trade
+    price: 2
+    weight: 1
+    tradeGood: true
+  - id: trade-cheese
+    name: "Cheese (1 lb.)"
+    type: gear
+    section: trade
+    price: 2
+    weight: 1
+    tradeGood: true
+  - id: trade-chicken
+    name: "Chicken"
+    type: gear
+    section: trade
+    price: 2
+    weight: 0
+    tradeGood: true
+    note: "Livestock: not carried."
+  - id: trade-flour
+    name: "Flour (1 lb.)"
+    type: gear
+    section: trade
+    price: 2
+    weight: 1
+    tradeGood: true
+  - id: trade-potatoes
+    name: "Potatoes (1 lb.)"
+    type: gear
+    section: trade
+    price: 2
+    weight: 1
+    tradeGood: true
+  - id: trade-turnips
+    name: "Turnips (1 lb.)"
+    type: gear
+    section: trade
+    price: 2
+    weight: 1
+    tradeGood: true
+  - id: trade-charcoal
+    name: "Charcoal (20 lbs.)"
+    type: gear
+    section: trade
+    price: 3
+    weight: 20
+    tradeGood: true
+  - id: trade-citrus
+    name: "Citrus (1 lb.)"
+    type: gear
+    section: trade
+    price: 3
+    weight: 1
+    tradeGood: true
+  - id: trade-nuts
+    name: "Nuts (1 lb.)"
+    type: gear
+    section: trade
+    price: 3
+    weight: 1
+    tradeGood: true
+  - id: trade-peat
+    name: "Peat (20 lbs.)"
+    type: gear
+    section: trade
+    price: 3
+    weight: 20
+    tradeGood: true
+  - id: trade-coffee-beans
+    name: "Coffee beans (1 lb.)"
+    type: gear
+    section: trade
+    price: 5
+    weight: 1
+    tradeGood: true
+  - id: trade-coal
+    name: "Coal (20 lbs.)"
+    type: gear
+    section: trade
+    price: 5
+    weight: 20
+    tradeGood: true
+  - id: trade-masonry-stone
+    name: "Masonry stone (1 lb.)"
+    type: gear
+    section: trade
+    price: 5
+    weight: 1
+    tradeGood: true
+  - id: trade-sugar
+    name: "Sugar (1 lb.)"
+    type: gear
+    section: trade
+    price: 5
+    weight: 1
+    tradeGood: true
+  - id: trade-iron
+    name: "Iron (1 lb.)"
+    type: gear
+    section: trade
+    price: 10
+    weight: 1
+    tradeGood: true
+  - id: trade-copper
+    name: "Copper (1 lb.)"
+    type: gear
+    section: trade
+    price: 50
+    weight: 1
+    tradeGood: true
+  - id: trade-garlic
+    name: "Garlic (1 lb.)"
+    type: gear
+    section: trade
+    price: 50
+    weight: 1
+    tradeGood: true
+  - id: trade-mint
+    name: "Mint (1 lb.)"
+    type: gear
+    section: trade
+    price: 50
+    weight: 1
+    tradeGood: true
+  - id: trade-mustard
+    name: "Mustard (1 lb.)"
+    type: gear
+    section: trade
+    price: 50
+    weight: 1
+    tradeGood: true
+  - id: trade-oregano
+    name: "Oregano (1 lb.)"
+    type: gear
+    section: trade
+    price: 50
+    weight: 1
+    tradeGood: true
+  - id: trade-thin-leather
+    name: "Thin leather (1 sq. yd.)"
+    type: gear
+    section: trade
+    price: 50
+    weight: 1
+    tradeGood: true
+  - id: trade-tobacco
+    name: "Tobacco (1 lb.)"
+    type: gear
+    section: trade
+    price: 50
+    weight: 1
+    tradeGood: true
+  - id: trade-allspice
+    name: "Allspice (1 lb.)"
+    type: gear
+    section: trade
+    price: 100
+    weight: 1
+    tradeGood: true
+  - id: trade-basil
+    name: "Basil (1 lb.)"
+    type: gear
+    section: trade
+    price: 100
+    weight: 1
+    tradeGood: true
+  - id: trade-cinnamon
+    name: "Cinnamon (1 lb.)"
+    type: gear
+    section: trade
+    price: 100
+    weight: 1
+    tradeGood: true
+  - id: trade-dill
+    name: "Dill (1 lb.)"
+    type: gear
+    section: trade
+    price: 100
+    weight: 1
+    tradeGood: true
+  - id: trade-glass
+    name: "Glass (1 lb.)"
+    type: gear
+    section: trade
+    price: 100
+    weight: 1
+    tradeGood: true
+  - id: trade-goat
+    name: "Goat"
+    type: gear
+    section: trade
+    price: 100
+    weight: 0
+    tradeGood: true
+    note: "Livestock: not carried."
+  - id: trade-honey
+    name: "Honey (1 lb.)"
+    type: gear
+    section: trade
+    price: 100
+    weight: 1
+    tradeGood: true
+  - id: trade-maple-syrup
+    name: "Maple syrup (1 lb.)"
+    type: gear
+    section: trade
+    price: 100
+    weight: 1
+    tradeGood: true
+  - id: trade-nutmeg
+    name: "Nutmeg (1 lb.)"
+    type: gear
+    section: trade
+    price: 100
+    weight: 1
+    tradeGood: true
+  - id: trade-rosemary
+    name: "Rosemary (1 lb.)"
+    type: gear
+    section: trade
+    price: 100
+    weight: 1
+    tradeGood: true
+  - id: trade-beaver-pelt
+    name: "Beaver pelt"
+    type: gear
+    section: trade
+    price: 200
+    weight: 0
+    tradeGood: true
+    note: "The source lists no weight."
+  - id: trade-chilies
+    name: "Chilies (1 lb.)"
+    type: gear
+    section: trade
+    price: 200
+    weight: 1
+    tradeGood: true
+  - id: trade-cardamom
+    name: "Cardamom (1 lb.)"
+    type: gear
+    section: trade
+    price: 200
+    weight: 1
+    tradeGood: true
+  - id: trade-cumin
+    name: "Cumin (1 lb.)"
+    type: gear
+    section: trade
+    price: 200
+    weight: 1
+    tradeGood: true
+  - id: trade-fennel
+    name: "Fennel (1 lb.)"
+    type: gear
+    section: trade
+    price: 200
+    weight: 1
+    tradeGood: true
+  - id: trade-ginger
+    name: "Ginger (1 lb.)"
+    type: gear
+    section: trade
+    price: 200
+    weight: 1
+    tradeGood: true
+  - id: trade-pepper
+    name: "Pepper (1 lb.)"
+    type: gear
+    section: trade
+    price: 200
+    weight: 1
+    tradeGood: true
+  - id: trade-sheep
+    name: "Sheep"
+    type: gear
+    section: trade
+    price: 200
+    weight: 0
+    tradeGood: true
+    note: "Livestock: not carried."
+  - id: trade-vanilla
+    name: "Vanilla (1 lb.)"
+    type: gear
+    section: trade
+    price: 200
+    weight: 1
+    tradeGood: true
+  - id: trade-fox-pelt
+    name: "Fox pelt"
+    type: gear
+    section: trade
+    price: 300
+    weight: 0
+    tradeGood: true
+    note: "The source lists no weight."
+  - id: trade-mink-pelt
+    name: "Mink pelt"
+    type: gear
+    section: trade
+    price: 300
+    weight: 0
+    tradeGood: true
+    note: "The source lists no weight."
+  - id: trade-pig
+    name: "Pig"
+    type: gear
+    section: trade
+    price: 300
+    weight: 0
+    tradeGood: true
+    note: "Livestock: not carried."
+  - id: trade-thick-leather
+    name: "Thick leather (1 sq. yd.)"
+    type: gear
+    section: trade
+    price: 300
+    weight: 1
+    tradeGood: true
+  - id: trade-ermine-pelt
+    name: "Ermine pelt"
+    type: gear
+    section: trade
+    price: 400
+    weight: 0
+    tradeGood: true
+    note: "The source lists no weight."
+  - id: trade-linen
+    name: "Linen (1 sq. yd.)"
+    type: gear
+    section: trade
+    price: 400
+    weight: 1
+    tradeGood: true
+  - id: trade-marble
+    name: "Marble (1 lb.)"
+    type: gear
+    section: trade
+    price: 500
+    weight: 1
+    tradeGood: true
+  - id: trade-salt
+    name: "Salt (1 lb.)"
+    type: gear
+    section: trade
+    price: 500
+    weight: 1
+    tradeGood: true
+  - id: trade-seal-pelt
+    name: "Seal pelt"
+    type: gear
+    section: trade
+    price: 500
+    weight: 0
+    tradeGood: true
+    note: "The source lists no weight."
+  - id: trade-silver
+    name: "Silver (1 lb.)"
+    type: gear
+    section: trade
+    price: 500
+    weight: 1
+    tradeGood: true
+  - id: trade-wool
+    name: "Wool (1 lb. or 1 sq. yd.)"
+    type: gear
+    section: trade
+    price: 600
+    weight: 1
+    tradeGood: true
+  - id: trade-cotton
+    name: "Cotton (1 lb. or 1 sq. yd.)"
+    type: gear
+    section: trade
+    price: 800
+    weight: 1
+    tradeGood: true
+  - id: trade-chocolate
+    name: "Chocolate (1 lb.)"
+    type: gear
+    section: trade
+    price: 1000
+    weight: 1
+    tradeGood: true
+  - id: trade-cow
+    name: "Cow"
+    type: gear
+    section: trade
+    price: 1000
+    weight: 0
+    tradeGood: true
+    note: "Livestock: not carried."
+  - id: trade-darkwood
+    name: "Darkwood (1 lb.)"
+    type: gear
+    section: trade
+    price: 1000
+    weight: 1
+    tradeGood: true
+  - id: trade-silk
+    name: "Silk (1 sq. yd.)"
+    type: gear
+    section: trade
+    price: 1000
+    weight: 1
+    tradeGood: true
+  - id: trade-cloves
+    name: "Cloves (1 lb.)"
+    type: gear
+    section: trade
+    price: 1500
+    weight: 1
+    tradeGood: true
+  - id: trade-ox
+    name: "Ox"
+    type: gear
+    section: trade
+    price: 1500
+    weight: 0
+    tradeGood: true
+    note: "Livestock: not carried."
+  - id: trade-saffron
+    name: "Saffron (1 lb.)"
+    type: gear
+    section: trade
+    price: 1500
+    weight: 1
+    tradeGood: true
+  - id: trade-cold-iron
+    name: "Cold iron (1 lb.)"
+    type: gear
+    section: trade
+    price: 5000
+    weight: 1
+    tradeGood: true
+  - id: trade-gold
+    name: "Gold (1 lb.)"
+    type: gear
+    section: trade
+    price: 5000
+    weight: 1
+    tradeGood: true
+  - id: trade-adamantine
+    name: "Adamantine (1 lb.)"
+    type: gear
+    section: trade
+    price: 30000
+    weight: 1
+    tradeGood: true
+  - id: trade-mithral
+    name: "Mithral (1 lb.)"
+    type: gear
+    section: trade
+    price: 50000
+    weight: 1
+    tradeGood: true
+  - id: trade-platinum
+    name: "Platinum (1 lb.)"
+    type: gear
+    section: trade
+    price: 50000
+    weight: 1
+    tradeGood: true
+  - id: abacus
+    name: "Abacus"
+    type: gear
+    section: tool
+    price: 200
+    weight: 2
+  - id: alchemy-crafting-kit
+    name: "Alchemy crafting kit"
+    type: gear
+    section: tool
+    price: 2500
+    weight: 50
+    note: "An alchemist with it has the material components for extracts, mutagens and bombs that have no listed cost."
+  - id: antidote-kit
+    name: "Antidote kit"
+    type: gear
+    section: tool
+    price: 10000
+    weight: 3
+    uses: { count: 10 }
+    note: "+3 circumstance bonus on Heal to treat poison; 10 uses."
+    effects:
+      - { kind: skill-modifier, skill: heal, value: 3, bonusType: circumstance, vs: "to treat poison" }
+  - id: anvil
+    name: "Anvil"
+    type: gear
+    section: tool
+    price: 500
+    weight: 10
+    note: "A jeweler's anvil weighs 10 lbs., a farrier's 50 lbs. and a blacksmith's 100 lbs."
+  - id: balancing-pole
+    name: "Balancing pole"
+    type: gear
+    section: tool
+    price: 80
+    weight: 12
+    note: "+1 circumstance on Acrobatics to cross narrow surfaces."
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 1, bonusType: circumstance, vs: "to cross a narrow surface" }
+  - id: bear-trap
+    name: "Bear trap"
+    type: gear
+    section: tool
+    price: 200
+    weight: 10
+    note: "CR 1 trap: +10 melee, 2d6+3, halves speed or holds the creature; DC 20 Disable Device, DC 22 Escape Artist or DC 26 Strength to escape."
+  - id: bellows
+    name: "Bellows"
+    type: gear
+    section: tool
+    price: 100
+    weight: 3
+    note: "+1 circumstance on Survival to start or maintain fires."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 1, bonusType: circumstance, vs: "to start or maintain a fire" }
+  - id: footprint-book
+    name: "Footprint book"
+    type: gear
+    section: tool
+    price: 5000
+    weight: 3
+    note: "+2 circumstance on Survival to identify a creature by its tracks."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 2, bonusType: circumstance, vs: "to identify a creature by its tracks" }
+  - id: forgers-kit
+    name: "Forger's kit"
+    type: gear
+    section: tool
+    price: 20000
+    weight: 6
+    note: "+2 circumstance bonus on Linguistics to make forgeries."
+    effects:
+      - { kind: skill-modifier, skill: linguistics, value: 2, bonusType: circumstance, vs: "to make forgeries" }
+  - id: formula-book
+    name: "Formula book"
+    type: gear
+    section: tool
+    price: 1500
+    weight: 3
+    note: "100 pages; an extract formula takes one page per level."
+  - id: common-fortune-tellers-deck
+    name: "Fortune-teller's deck, common"
+    type: gear
+    section: tool
+    price: 100
+    weight: 0.5
+  - id: quality-fortune-tellers-deck
+    name: "Fortune-teller's deck, quality"
+    type: gear
+    section: tool
+    price: 2500
+    weight: 1
+    note: "A focus for augury; +1 circumstance on Profession checks to tell fortunes."
+  - id: masterwork-fortune-tellers-deck
+    name: "Fortune-teller's deck, masterwork"
+    type: gear
+    section: tool
+    price: 5000
+    weight: 1
+    note: "A focus for augury; +2 circumstance on Profession checks to tell fortunes."
+  - id: jugglers-kit
+    name: "Juggler's kit"
+    type: gear
+    section: tool
+    price: 1500
+    weight: 10
+    smallWeight: quarter
+    note: "+1 on Perform (act or comedy) and checks involving juggling."
+    effects:
+      - { kind: skill-modifier, skill: perform-act, value: 1 }
+      - { kind: skill-modifier, skill: perform-comedy, value: 1 }
+  - id: leeching-kit
+    name: "Leeching kit"
+    type: gear
+    section: tool
+    price: 500
+    weight: 5
+    note: "+2 circumstance on Heal to treat poison."
+    effects:
+      - { kind: skill-modifier, skill: heal, value: 2, bonusType: circumstance, vs: "to treat poison" }
+  - id: mapmakers-kit
+    name: "Mapmaker's kit"
+    type: gear
+    section: tool
+    price: 1000
+    weight: 2
+    note: "+2 circumstance on Survival to avoid getting lost while you map."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 2, bonusType: circumstance, vs: "to avoid getting lost while mapping" }
+  - id: midwifes-kit
+    name: "Midwife's kit"
+    type: gear
+    section: tool
+    price: 1000
+    weight: 2
+    note: "+4 circumstance on Heal for humanoid pregnancies and births."
+    effects:
+      - { kind: skill-modifier, skill: heal, value: 4, bonusType: circumstance, vs: "for pregnancy and childbirth" }
+  - id: parasol
+    name: "Parasol"
+    type: gear
+    section: tool
+    price: 100
+    weight: 2
+    note: "In strong sun, +1 circumstance on Fortitude saves against heat and 1 less damage from a failed save."
+  - id: umbrella
+    name: "Parasol (umbrella)"
+    type: gear
+    section: tool
+    price: 200
+    weight: 3
+    note: "A waterproof parasol."
+  - id: portable-alchemists-lab
+    name: "Portable alchemist's lab"
+    type: gear
+    section: tool
+    price: 7500
+    weight: 20
+    note: "+1 circumstance bonus on Craft (alchemy) checks."
+    effects:
+      - { kind: skill-modifier, skill: craft-alchemy, value: 1, bonusType: circumstance }
+  - id: portable-altar
+    name: "Portable altar"
+    type: gear
+    section: tool
+    price: 25000
+    weight: 40
+    note: "A carved altar for one religion with storage inside."
+  - id: portrait-book
+    name: "Portrait book"
+    type: gear
+    section: tool
+    price: 1000
+    weight: 3
+    note: "Face drawings of the Core races for making likenesses."
+  - id: stretcher
+    name: "Stretcher"
+    type: gear
+    section: tool
+    price: 100
+    weight: 10
+    note: "Two people share a load of up to 300 lbs."
+  - id: surgeons-tools
+    name: "Surgeon's tools"
+    type: gear
+    section: tool
+    price: 2000
+    weight: 5
+    smallWeight: quarter
+    note: "With a healer's kit, the kit's bonus to treat wounds or deadly wounds becomes +3."
+  - id: symptom-kit
+    name: "Symptom kit"
+    type: gear
+    section: tool
+    price: 2500
+    weight: 5
+    uses: { count: 10 }
+    note: "+5 circumstance on Disguise to simulate illness; 10 uses."
+    effects:
+      - { kind: skill-modifier, skill: disguise, value: 5, bonusType: circumstance, vs: "to simulate illness" }
+  - id: traveling-formula-book
+    name: "Traveling formula book"
+    type: gear
+    section: tool
+    price: 1000
+    weight: 1
+    note: "50 pages."
+  - id: traveling-spellbook
+    name: "Traveling spellbook"
+    type: gear
+    section: tool
+    price: 1000
+    weight: 1
+    note: "50 pages; a spell takes one page per level."
+  - id: veterinarians-kit
+    name: "Veterinarian's kit"
+    type: gear
+    section: tool
+    price: 1000
+    weight: 20
+    uses: { count: 10 }
+    note: "+3 circumstance on Heal to treat animals, +1 on other creatures; 10 uses."
+    effects:
+      - { kind: skill-modifier, skill: heal, value: 1, bonusType: circumstance }
+      - { kind: skill-modifier, skill: heal, value: 3, bonusType: circumstance, vs: "to treat animals" }

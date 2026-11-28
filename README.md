@@ -1,6 +1,6 @@
 # Cauldron
 
-Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), alternate racial traits, favored class options, feats and spells from the Advanced Player's Guide and, from Ultimate Equipment, weapons, armor, special materials and special abilities. It also supports crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
+Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), alternate racial traits, favored class options, feats and spells from the Advanced Player's Guide and, from Ultimate Equipment, weapons, armor, special materials, special abilities, gear, kits and services. It also supports crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
 
 ## Develop locally
 
@@ -89,6 +89,14 @@ entries:
 The loader includes this file in the next build. An existing rule operation needs only YAML. A new operation needs corresponding schema and engine support. Run `pnpm test` and `pnpm run build` to validate the catalog. See the [expansion fixture](tests/fixtures/catalog/extension/feats.yaml) and [rules provenance](src/data/pf1e/core/PROVENANCE.md) for examples and the [Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for distribution terms.
 
 Weapons, ammunition, armor and shields carry a `made` list describing their composition. Material entries define their `fits` rules, `price` parts, `weight` and changes to `armor`, `shield` or `weapon` statistics. They can also specify a `penalty`, a `fragile` quality and optional `strengthened` rules. [Bone](src/data/pf1e/ue/item-materials.yaml) is half price and fragile, reduces weapon damage or the item's armor or shield bonus, and can be magically strengthened to remove those drawbacks.
+
+Gear such as `fighters-kit` can define a `kit` list. Each part references an `item`, defaults to a quantity of one and can include a `spell` for a potion. The shop unpacks the kit into inventory items and logs one transaction that can be undone together.
+
+Gear and services can set a `priceRange` in copper pieces. The entry's `price` equals the minimum, and the maximum is optional. For example, `banner` accepts 1–20 gp. The inventory records the paid unit price and uses it to calculate resale value.
+
+Gear such as `earplugs` sets `wornOnly: true` to apply its effects only while the item occupies a worn slot.
+
+A `services` document defines payments that only appear in the gold log. For example, `common-inn-stay` costs 50 cp per night. A service with `spellcasting: true` calculates the price from the selected spell, caster level and costly components.
 
 ### Add a race or class choice
 

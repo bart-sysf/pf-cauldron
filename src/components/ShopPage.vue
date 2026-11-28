@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue';
-import { abilityNames, type Catalog, type Item, type Wondrous } from '../catalog/types';
+import { abilityNames, type Catalog, type Gear, type Item, type Service, type Wondrous } from '../catalog/types';
 import { formatCoins } from '../engine/coins';
 import type { Customization } from '../engine/customization';
 import { isCustomizable } from '../engine/customization';
 import { effectDescription } from '../engine/choices';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
-import { acquire, isBasicAmmo, ownedCount, sell, unitPrice, unitWeight } from '../engine/inventory';
+import { acquire, isBasicAmmo, ownedCount, priceRangeProblem, sell, unitPrice, unitWeight } from '../engine/inventory';
+import { payService, type ServicePayment } from '../engine/services';
 import { icons } from '../icons';
 import ItemCustomizer from './ItemCustomizer.vue';
 import SpellItemDialog, { type SpellItemPurchase } from './SpellItemDialog.vue';
@@ -32,7 +33,9 @@ const {
 const baseCategories = [
   { id: 'weapon', label: 'Weapons' }, { id: 'ammunition', label: 'Ammunition' }, { id: 'armor', label: 'Armor' },
   { id: 'shield', label: 'Shields' }, { id: 'adventuring', label: 'Adventuring gear' }, { id: 'substance', label: 'Substances' }, { id: 'component', label: 'Spell components' },
-  { id: 'tool', label: 'Tools and kits' }, { id: 'clothing', label: 'Clothing' }, { id: 'wondrous', label: 'Magic items' },
+  { id: 'tool', label: 'Tools and kits' }, { id: 'clothing', label: 'Clothing' },
+  { id: 'food', label: 'Food and drink' }, { id: 'entertainment', label: 'Entertainment' }, { id: 'trade', label: 'Trade goods' },
+  { id: 'service', label: 'Lodging and services' }, { id: 'wondrous', label: 'Magic items' },
   { id: 'spell-item', label: 'Potions, scrolls and wands' },
 ] as const;
 type CategoryId = typeof baseCategories[number]['id'] | 'homebrew';
@@ -46,6 +49,10 @@ const panel = ref<'shop' | 'owned' | 'gold'>('shop');
 const owned = computed(() => new Map([...new Set((inventory.value?.entries ?? []).map(({ itemId }) => itemId))].map((id) => [id, ownedCount(inventory.value, id)])));
 const category = ref<CategoryId>('weapon');
 const quantities = reactive<Record<string, number>>({});
+const serviceQuantities = reactive<Record<string, number>>({});
+const itemPrices = reactive<Record<string, number>>({});
+const servicePrices = reactive<Record<string, number>>({});
+const serviceQuantityLabels = { night: 'Nights', day: 'Days', mile: 'Miles', hour: 'Hours' } as const;
 const ratings = reactive<Record<string, number>>({});
 const picks = reactive<Record<string, string[]>>({});
 const customizer = ref<InstanceType<typeof ItemCustomizer>>();
@@ -59,6 +66,18 @@ function takeSpellItem(purchase: SpellItemPurchase) {
   state.commitWithUndo(outcome);
 }
 
+function pay(payment: ServicePayment) {
+  if (inventory.value) state.commitWithUndo(payService(inventory.value, props.catalog, payment, ids()));
+}
+function takeService(service: Service) {
+  if (service.spellcasting) spellDialog.value?.open(service);
+  else pay({
+    serviceId: service.id,
+    units: serviceQuantities[service.id] ?? 1,
+    price: service.priceRange ? Math.round((servicePrices[service.id] ?? service.price / 100) * 100) : undefined,
+  });
+}
+
 const itemsByCategory = computed(() => props.catalog.items.filter((item) => categoryOf(item) === category.value)
   .sort((a, b) => a.name.localeCompare(b.name)));
 const shopRows = computed(() => {
@@ -69,14 +88,38 @@ const shopRows = computed(() => {
     source: props.catalog.sourceIdByKind.items?.[item.id] === 'core' ? undefined : props.catalog.sourceByKind.items?.[item.id],
   }));
 });
+const sortedServices = computed(() => [...props.catalog.services].sort((a, b) => a.name.localeCompare(b.name)));
+const serviceRows = computed(() => {
+  const query = search.value.trim();
+  if (!query && category.value !== 'service') return [];
+  return fuzzyFilter(sortedServices.value, query, (service) => service.name).map(({ item: service, match }) => ({
+    service, parts: highlightParts(service.name, match.indices),
+  }));
+});
+const itemById = computed(() => new Map(props.catalog.items.map((item) => [item.id, item])));
+const spellById = computed(() => new Map(props.catalog.spells.map((spell) => [spell.id, spell])));
+const kitItemNames: Record<string, string> = {
+  backpack: 'backpack', 'belt-pouch': 'belt pouch', 'hemp-rope': 'hemp rope', 'iron-pot': 'iron pot',
+  soap: 'soap', 'trail-rations': 'trail rations', 'wooden-holy-symbol': 'wooden holy symbol',
+};
+function kitContents(kit: NonNullable<Gear['kit']>) {
+  return kit.map(({ item, quantity = 1, spell }) => {
+    const name = spell ? `potion of ${spellById.value.get(spell)?.name ?? spell}`
+      : item === 'torch' && quantity > 1 ? 'torches' : kitItemNames[item] ?? itemById.value.get(item)?.name ?? item;
+    return `${name.toLowerCase()}${quantity > 1 ? ` ×${quantity}` : ''}`;
+  }).join(', ');
+}
 const quantityOf = (item: Item) => quantities[item.id] ?? item.bundle ?? 1;
 const ratingOf = (item: Item) => ratings[item.id] ?? 0;
 const rated = (item: Item) => item.id === 'composite-longbow' || item.id === 'composite-shortbow';
 /** Basic ammunition is free under the house rule. */
 const isFree = (item: Item) => props.choices.house?.freeAmmo === true && isBasicAmmo({}, item);
 const priceOf = (item: Item) => isFree(item) ? 0 : unitPrice(item, rated(item) ? ratingOf(item) : undefined);
-const costOf = (item: Item) => priceOf(item) * Math.max(1, Math.floor(quantityOf(item)));
-const short = (item: Item) => !looting.value && !debt.value && costOf(item) > balance.value;
+const purchasePrice = (item: Item) => item.type === 'gear' && item.priceRange
+  ? Math.round((itemPrices[item.id] ?? item.price / 100) * 100) : undefined;
+const costOf = (item: Item) => (purchasePrice(item) ?? priceOf(item)) * Math.max(1, Math.floor(quantityOf(item)));
+const short = (item: Item) => !looting.value && !debt.value && costOf(item) > balance.value
+  && !(item.type === 'gear' && item.priceRange && priceRangeProblem(purchasePrice(item)!, item.priceRange));
 const { notProficient } = state;
 const pickedAbilities = (item: Item) => item.type === 'wondrous' && item.abilityChoice
   ? picks[item.id] ?? item.abilityChoice.from.slice(0, 2) : [];
@@ -95,6 +138,7 @@ function take(item: Item, custom?: Customization, asLoot = false, withDebt = fal
   const held = inventory.value;
   const outcome = acquire(withDebt ? { ...held, allowDebt: true } : held, props.catalog, {
     itemId: item.id, quantity, size: size.value, strengthRating: rated(item) ? ratingOf(item) : undefined, free,
+    price: purchasePrice(item),
     freeAmmo: props.choices.house?.freeAmmo === true,
     custom: custom ?? (choices ? { choices } : undefined),
   }, ids());
@@ -195,14 +239,14 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
     <section class="form-section equipment-block equipment-main panel-shop" aria-labelledby="shop-heading">
       <h2 id="shop-heading">Items</h2>
       <div class="field">
-        <label for="shop-search">Search items</label>
+        <label for="shop-search">Search items and services</label>
         <input id="shop-search" v-model="search" type="search" autocomplete="off" />
       </div>
       <div v-if="!search.trim()" class="equipment-tabs" role="group" aria-label="Item categories">
         <button v-for="entry in categories" :key="entry.id" type="button" class="button button-secondary"
           :aria-pressed="category === entry.id" @click="category = entry.id">{{ entry.label }}</button>
       </div>
-      <p v-if="!shopRows.length" class="section-note">No matching items.</p>
+      <p v-if="!shopRows.length && !serviceRows.length" class="section-note">{{ category === 'service' && !search.trim() ? 'No services available.' : 'No matching items.' }}</p>
       <ul class="equipment-list shop-list">
         <li v-for="{ item, parts, source } in shopRows" :key="item.id" class="inventory-row">
           <div class="equipment-name">
@@ -213,6 +257,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
             <span v-if="item.type === 'gear' && item.container?.volume" class="section-note">Holds {{ item.container.volume }}</span>
             <span v-if="item.type === 'wondrous'" class="section-note">{{ slotNames[item.slot] }} slot · {{ effectSummary(item) }}</span>
             <span v-if="item.note" class="section-note">{{ item.note }}</span>
+            <p v-if="item.type === 'gear' && item.kit" class="section-note" :data-testid="`kit-${item.id}`">Contents: {{ kitContents(item.kit) }}.</p>
             <span v-if="source" class="section-note">{{ source }}</span>
           </div>
           <div class="shop-actions">
@@ -236,10 +281,39 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
             <label :for="`buy-${item.id}`" class="visually-hidden">Quantity</label>
             <input v-if="!item.uses" :id="`buy-${item.id}`" :value="quantityOf(item)" type="number" min="1" step="1" class="equipment-quantity"
               @input="quantities[item.id] = Number(($event.target as HTMLInputElement).value)" />
+            <template v-if="item.type === 'gear' && item.priceRange">
+              <label :for="`price-${item.id}`" class="section-note">Price <span class="visually-hidden">in gp</span></label>
+              <input :id="`price-${item.id}`" :value="itemPrices[item.id] ?? item.price / 100" type="number" step="0.01"
+                :min="item.priceRange.min / 100" :max="item.priceRange.max === undefined ? undefined : item.priceRange.max / 100"
+                class="equipment-quantity" @input="itemPrices[item.id] = ($event.target as HTMLInputElement).valueAsNumber" />
+            </template>
             <button type="button" class="button button-primary" :disabled="short(item) || Boolean(pickProblem(item))" @click="take(item)">{{ looting ? 'Loot' : 'Buy' }}</button>
             </template>
            </div>
            <p v-if="item.type !== 'spell-item' && short(item)" class="loot-row"><button type="button" class="link-button" @click="take(item, undefined, true)">Treat as loot</button> · <button type="button" class="link-button" @click="take(item, undefined, false, true)">Buy with debt</button></p>
+          </div>
+        </li>
+        <li v-for="{ service, parts } in serviceRows" :key="`service-${service.id}`" class="inventory-row">
+          <div class="equipment-name">
+            <strong><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
+            <span class="section-note">{{ service.spellcasting ? 'Varies' : formatCoins(service.price) }}<template v-if="service.per"> per {{ service.per }}</template></span>
+            <span v-if="service.note" class="section-note">{{ service.note }}</span>
+          </div>
+          <div class="shop-actions">
+            <div class="equipment-actions">
+              <template v-if="!service.spellcasting">
+                <label :for="`service-${service.id}`" class="visually-hidden">{{ service.per ? serviceQuantityLabels[service.per] : 'Times' }}</label>
+                <input :id="`service-${service.id}`" :value="serviceQuantities[service.id] ?? 1" type="number" min="1" step="1"
+                  class="equipment-quantity" @input="serviceQuantities[service.id] = ($event.target as HTMLInputElement).valueAsNumber" />
+              </template>
+              <template v-if="service.priceRange">
+                <label :for="`price-${service.id}`" class="section-note">Price <span class="visually-hidden">in gp</span></label>
+                <input :id="`price-${service.id}`" :value="servicePrices[service.id] ?? service.price / 100" type="number" step="0.01"
+                  :min="service.priceRange.min / 100" :max="service.priceRange.max === undefined ? undefined : service.priceRange.max / 100"
+                  class="equipment-quantity" @input="servicePrices[service.id] = ($event.target as HTMLInputElement).valueAsNumber" />
+              </template>
+              <button type="button" class="button button-primary" :data-testid="`pay-${service.id}`" @click="takeService(service)">Pay</button>
+            </div>
           </div>
         </li>
       </ul>
@@ -291,5 +365,5 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
     </aside>
   </div>
   <ItemCustomizer ref="customizer" :catalog="catalog" :balance="balance" :looting="looting" :debt="debt" @submit="applyCustom" />
-  <SpellItemDialog ref="spellDialog" :catalog="catalog" :balance="balance" :looting="looting" :debt="debt" @submit="takeSpellItem" />
+  <SpellItemDialog ref="spellDialog" :catalog="catalog" :balance="balance" :looting="looting" :debt="debt" @submit="takeSpellItem" @pay="pay" />
 </template>

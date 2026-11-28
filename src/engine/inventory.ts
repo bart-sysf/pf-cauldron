@@ -1,4 +1,4 @@
-import type { Catalog, Item, Slot, Spell, Weapon } from '../catalog/types';
+import type { Catalog, Gear, Item, PriceRange, Slot, Spell, Weapon } from '../catalog/types';
 import { scrollKinds, spellItemBasis, spellItemPrice, wandCharges, type SpellKind } from './spell-items';
 import type { CharacterChoices, Inventory, InventoryEntry, InventoryTransaction } from './character';
 import { formatCoins } from './coins';
@@ -18,6 +18,11 @@ export const wornSlots: readonly WornSlot[] = ['head', 'headband', 'eyes', 'neck
 
 const safe = (value: number) => Number.isSafeInteger(value) && value <= 1e12;
 const refuse = (message: string): { ok: false; message: string } => ({ ok: false, message });
+export function priceRangeProblem(price: number, { min, max }: PriceRange): string | undefined {
+  if (Number.isSafeInteger(price) && price >= min && (max === undefined || price <= max)) return;
+  return max === undefined ? `Enter a price of at least ${formatCoins(min)}.`
+    : `Enter a price from ${formatCoins(min)} to ${formatCoins(max)}.`;
+}
 const find = (catalog: Catalog, id: string): Item | undefined => catalog.items.find((item) => item.id === id);
 export const isContainer = (item: Item | undefined): item is Extract<Item, { type: 'gear' }> & { container: object } =>
   item?.type === 'gear' && item.container !== undefined;
@@ -30,7 +35,8 @@ export function allowedGrips(item: Weapon): Grip[] {
 }
 
 /** Mundane gear that can be worn on a body slot. */
-export const isWearable = (item: Item | undefined) => item?.type === 'gear' && item.section !== 'substance' && item.section !== 'component' && !isContainer(item);
+export const isWearable = (item: Item | undefined) => item?.type === 'gear' && !isContainer(item)
+  && !['substance', 'component', 'food', 'entertainment', 'trade'].includes(item.section);
 
 /** Drops what only means something while equipped. */
 const withoutUse = ({ grip: _grip, worn: _worn, ...rest }: InventoryEntry): InventoryEntry => rest;
@@ -64,9 +70,20 @@ export function adjustGold(inventory: Inventory, cp: number, ids: Ids): Outcome 
 
 /** Pays crafting materials. Refuses when coins are short, like gold spending. */
 export function payCrafting(inventory: Inventory, cp: number, label: string, ids: Ids): Outcome {
+  return payExpense(inventory, cp, { kind: 'craft', label, id: ids.id, at: ids.at });
+}
+
+export function payExpense(inventory: Inventory, cp: number, transaction: Omit<InventoryTransaction, 'cp'>): Outcome {
   if (!Number.isInteger(cp) || cp < 0 || !safe(cp)) return refuse('That amount is too large.');
-  if (cp > inventory.coins && !inventory.allowDebt) return refuse(`Costs ${formatCoins(cp)}; you have ${formatCoins(inventory.coins)}.`);
-  return { ok: true, inventory: log({ ...inventory, coins: inventory.coins - cp }, { id: ids.id, at: ids.at, kind: 'craft', label, cp: 0 - cp }) };
+  const problem = purchaseBalanceProblem(inventory, cp);
+  if (problem) return refuse(problem);
+  return { ok: true, inventory: log({ ...inventory, coins: inventory.coins - cp }, { ...transaction, cp: 0 - cp }) };
+}
+
+function purchaseBalanceProblem(inventory: Inventory, cost: number): string | undefined {
+  if (cost > inventory.coins && !inventory.allowDebt) {
+    return `Costs ${formatCoins(cost)}; you have ${formatCoins(inventory.coins)}.`;
+  }
 }
 
 /** Keys of entries that hold other entries. They never merge, since the contents point at their key. */
@@ -79,6 +96,7 @@ export function ownedCount(inventory: Inventory | undefined, itemId: string): nu
 
 export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders: ReadonlySet<string> = new Set()) =>
   entry.itemId === other.itemId && entry.size === other.size
+  && entry.paid === other.paid
   // Entries with uses count down on their own, so they never merge.
   && entry.usesTotal === undefined && other.usesTotal === undefined
   && entry.spellId === other.spellId && entry.casterLevel === other.casterLevel && entry.spellKind === other.spellKind
@@ -105,6 +123,7 @@ export function merge(entries: InventoryEntry[], added: InventoryEntry, holders:
 
 export interface Purchase {
   itemId: string; quantity: number; size: 'small' | 'medium'; strengthRating?: number; free?: boolean; custom?: Customization;
+  price?: number;
   /** The house rule: basic ammunition costs nothing. */
   freeAmmo?: boolean;
   /** Potions, scrolls and wands: the spell, and for a wand its charges (1 to 50, default 50). */
@@ -115,11 +134,53 @@ export interface Purchase {
   cursed?: true;
 }
 
+function acquireKit(inventory: Inventory, catalog: Catalog, kit: Gear & { kit: NonNullable<Gear['kit']> },
+  purchase: Purchase, ids: Ids, price: number): Outcome {
+  const { quantity, size, free } = purchase;
+  const cost = free ? 0 : price * quantity;
+  if (!safe(cost) || !safe(quantity * kit.kit.length)) return refuse('That quantity is too large.');
+  const problem = purchaseBalanceProblem(inventory, cost);
+  if (problem) return refuse(problem);
+
+  let unpacked = inventory;
+  const parts: NonNullable<InventoryTransaction['parts']> = [];
+  for (let copy = 0; copy < quantity; copy += 1) {
+    for (const content of kit.kit) {
+      const spell = content.spell && catalog.spells.find(({ id }) => id === content.spell);
+      const basis = spell ? spellItemBasis(catalog, spell, 'potion') : undefined;
+      if (content.spell && !basis) return refuse('A kit spell is not in the catalog.');
+      const suffix = `-k${parts.length + 1}`;
+      const result = acquire(unpacked, catalog, {
+        itemId: content.item, quantity: content.quantity ?? 1, size, free: true,
+        ...(spell && basis ? { spell: { spellId: spell.id, casterLevel: basis.minCl } } : {}),
+      }, { key: ids.key + suffix, id: ids.id + suffix, at: ids.at });
+      if (!result.ok) return result;
+      const transaction = result.inventory.log.at(-1)!;
+      parts.push({ key: transaction.key!, quantity: transaction.quantity! });
+      unpacked = { ...unpacked, entries: result.inventory.entries };
+    }
+  }
+  const extras = kit.note?.split('Not included as items: ')[1]?.replace(/\.$/, '');
+  const label = `${free ? 'Looted' : 'Bought'} ${quantity > 1 ? `${quantity} ` : ''}${kit.name}${extras ? `; not included as items: ${extras}` : ''}`;
+  return payExpense(unpacked, cost, {
+    id: ids.id, at: ids.at, itemId: kit.id, kind: free ? 'loot' : 'buy', label, quantity, parts,
+  });
+}
+
 export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purchase, ids: Ids): Outcome {
   const item = find(catalog, purchase.itemId);
   if (!item) return refuse('That item is not in the catalog.');
   if (!Number.isInteger(purchase.quantity) || purchase.quantity < 1) return refuse('Enter a quantity of at least 1.');
   if (item.uses && purchase.quantity !== 1) return refuse(`${item.name} is bought one at a time.`);
+  let paid: number | undefined;
+  if (item.type === 'gear') {
+    if (item.priceRange) {
+      paid = purchase.price ?? item.priceRange.min;
+      const problem = priceRangeProblem(paid, item.priceRange);
+      if (problem) return refuse(problem);
+    }
+    if (item.kit) return acquireKit(inventory, catalog, { ...item, kit: item.kit }, purchase, ids, paid ?? item.price);
+  }
   const rated = item.id === 'composite-longbow' || item.id === 'composite-shortbow';
   const strengthRating = rated ? purchase.strengthRating ?? 0 : undefined;
   const custom = normalizeCustom(catalog, purchase.custom ?? {});
@@ -149,13 +210,15 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   const unit = item.type === 'spell-item' && item.form === 'wand' && spellFields.spellId
     ? spellItemPrice('wand', spellItemBasis(catalog, catalog.spells.find(({ id }) => id === spellFields.spellId)!, 'wand')!.level,
       spellFields.casterLevel!, charges)
-    : customPrice(catalog, wanted);
+    : customPrice(catalog, { ...wanted, paid });
   const cost = purchase.free || purchase.crafted || (purchase.freeAmmo && isBasicAmmo(wanted, item)) ? 0 : unit * purchase.quantity;
   const held = inventory.entries.filter((entry) => entry.itemId === item.id).reduce((sum, entry) => sum + entry.quantity, 0);
   if (!safe(purchase.quantity + held) || !safe(cost)) return refuse('That quantity is too large.');
-  if (cost > inventory.coins && !inventory.allowDebt) return refuse(`Costs ${formatCoins(cost)}; you have ${formatCoins(inventory.coins)}.`);
+  const balanceProblem = purchaseBalanceProblem(inventory, cost);
+  if (balanceProblem) return refuse(balanceProblem);
   const added: InventoryEntry = {
     key: ids.key, itemId: item.id, quantity: purchase.quantity, location: 'carried', size: purchase.size,
+    ...(paid === undefined ? {} : { paid }),
     ...(strengthRating === undefined ? {} : { strengthRating }),
     ...(item.type === 'wondrous' ? (purchase.custom?.choices ? { choices: purchase.custom.choices } : {}) : custom),
     ...spellFields,
@@ -565,12 +628,22 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
   if (coins < 0 && !inventory.allowDebt) return refuse(`Undoing this would leave you with ${formatCoins(coins)}.`);
   let entries = inventory.entries;
   if (transaction.kind === 'buy' || transaction.kind === 'loot') {
-    const entry = entries.find((candidate) => candidate.key === transaction.key);
-    const quantity = transaction.quantity ?? 0;
-    if (!entry || entry.quantity < quantity) return refuse('The purchased items are no longer in your inventory.');
-    entries = entry.quantity === quantity
-      ? entries.filter((candidate) => candidate !== entry)
-      : entries.map((candidate) => candidate === entry ? { ...candidate, quantity: candidate.quantity - quantity } : candidate);
+    const quantities = new Map<string, number>();
+    for (const { key, quantity } of transaction.parts ?? [{ key: transaction.key ?? '', quantity: transaction.quantity ?? 0 }]) {
+      quantities.set(key, (quantities.get(key) ?? 0) + quantity);
+    }
+    const byKey = new Map(entries.map((entry) => [entry.key, entry]));
+    for (const [key, quantity] of quantities) {
+      const entry = byKey.get(key);
+      if (!entry || entry.quantity < quantity) return refuse('The purchased items are no longer in your inventory.');
+    }
+    entries = entries.flatMap((entry) => {
+      const quantity = quantities.get(entry.key);
+      if (quantity === undefined) return [entry];
+      return entry.quantity === quantity ? [] : [{ ...entry, quantity: entry.quantity - quantity }];
+    });
+    const remaining = new Set(entries.map(({ key }) => key));
+    entries = entries.map((entry) => entry.container && !remaining.has(entry.container) ? withoutContainer(entry) : entry);
   } else if (transaction.kind === 'upgrade') {
     const previous = transaction.entry;
     const current = entries.find((candidate) => candidate.key === transaction.key);
@@ -605,7 +678,7 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
     }
   }
   const marked = inventory.log.map((entry, at) => at === index ? { ...entry, undone: true } : entry);
-  return { ok: true, inventory: { coins, entries, log: marked } };
+  return { ok: true, inventory: { ...inventory, coins, entries, log: marked } };
 }
 
 export const startingWealth: Record<string, number> = {

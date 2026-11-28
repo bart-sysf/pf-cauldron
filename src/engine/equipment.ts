@@ -70,6 +70,7 @@ export function inventoryEffects(inventory: Inventory | undefined, catalog: Cata
     if (item.type === 'armor' || item.type === 'shield') {
       return equipped ? gearEffects(catalog, item, entry).map((effect) => ({ effect, source: customName(catalog, entry) })) : [];
     }
+    if (item.type === 'gear' && item.wornOnly && (!equipped || !entry.worn)) return [];
     return (item.effects ?? []).map((effect) => ({ effect: effect as Effect, source: item.name }));
   });
 }
