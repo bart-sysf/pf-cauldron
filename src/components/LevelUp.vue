@@ -6,6 +6,7 @@ import type { AbilityId, Catalog } from '../catalog/types';
 import { abilities, abilityNames, evaluateCharacter, type AdvancementEntry, type CharacterChoices } from '../engine/character';
 import { changePicks, type ChoiceCommand } from '../engine/choices';
 import { evaluateAdvancement, rollHitDie } from '../engine/progression';
+import { favoredOptions } from '../engine/favored';
 import { evaluateLevelEdit, levelRows } from '../engine/level-edit';
 import { newClassPreview } from '../engine/class-preview';
 import { flash } from './useFlash';
@@ -288,8 +289,9 @@ async function apply() {
           <div v-if="evaluation.favoredDue" class="field">
             <label for="advance-favored">Favored class benefit</label>
             <SearchableSelect id="advance-favored" :model-value="draft.favoredBenefit ?? ''" search-label="Search benefits"
-              placeholder="Choose a benefit" :options="[{ value: 'hp', label: '+1 maximum HP' }, { value: 'skill', label: '+1 skill rank' }]"
-              @update:model-value="draft.favoredBenefit = ($event || undefined) as typeof draft.favoredBenefit" />
+              placeholder="Choose a benefit" :options="[{ value: 'hp', label: '+1 maximum HP' }, { value: 'skill', label: '+1 skill rank' },
+                ...favoredOptions(catalog, choices.raceId, evaluation.entry.id).map((option) => ({ value: option.id, label: option.name }))]"
+              @update:model-value="draft.favoredBenefit = $event || undefined" />
           </div>
         </div>
         <p v-if="!evaluation.favoredDue" class="section-note">{{ evaluation.entry.name }} is not a favored class, so this level gives no favored class benefit.</p>

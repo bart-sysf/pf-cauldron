@@ -24,6 +24,7 @@ entries:
     name: Gnome Obsessive skill
     groupId: gnome-obsessive
     owner: { kind: race, id: gnome }
+    trait: gnome-obsessive
     allowance: { kind: fixed, count: 1 }
     pool: { kind: options }
     required: true
@@ -31,6 +32,7 @@ entries:
     name: Half-Elf Adaptability skill
     groupId: half-elf-adaptability
     owner: { kind: race, id: half-elf }
+    trait: half-elf-adaptability
     allowance: { kind: fixed, count: 1 }
     pool: { kind: options }
     required: true

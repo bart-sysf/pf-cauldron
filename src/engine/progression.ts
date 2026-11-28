@@ -7,6 +7,8 @@ import { emptySession } from './character';
 import { hasSessionEffects, sessionEffects } from './session';
 import { evaluateGrants, featPool, levelGrants, type LevelGrant } from './level-grants';
 import { classEligibility, firstPrerequisite, ruleId, type RuleContext } from './prerequisites';
+import { alternateTraits } from './racial-traits';
+import { favoredEffects, favoredOptions, favoredViews } from './favored';
 import { classCasting, spellChoices, spellReplacement } from './spell-progression';
 
 export const levelCap = 20;
@@ -112,7 +114,8 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
     if (parameter) feats.add(parameter.baseId);
   };
   for (const id of featIds) addFeat(id);
-  const activation = () => activeFeatures(catalog, { raceId: choices.raceId, classLevels: classes, totalLevel: level, selected, feats });
+  const replaced = new Set(alternateTraits(catalog, choices.raceId, choices.picks).replaced.keys());
+  const activation = () => activeFeatures(catalog, { raceId: choices.raceId, classLevels: classes, totalLevel: level, selected, feats, replaced });
   const ownedNow = (active: ReturnType<typeof activation>) => ownedEffects(catalog, {
     activeFeatures: active, selectedOptionIds: selected, featIds: feats, inventory: choices.inventory,
   });
@@ -126,6 +129,7 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
     for (const { effect } of owned) if (effect.kind === 'grant-feat') addFeat(effect.id);
   }
   const proficiencies = new Set(catalog.classes.filter(({ id }) => classes.has(id)).flatMap(({ proficiencies }) => proficiencies ?? []));
+  for (const { feature } of active) if (feature.source.kind === 'race') features.add(feature.id);
   for (const { effect } of owned) {
     if (effect.kind === 'rule-feature') features.add(effect.id);
     if (effect.kind === 'proficiency') proficiencies.add(effect.id);
@@ -287,12 +291,13 @@ function detachedState(initial: ProgressState): ProgressState {
   };
 }
 
-function startingState(choices: CharacterChoices, starting: StartingState,
+function startingState(catalog: Catalog, choices: CharacterChoices, starting: StartingState,
   grants: ReturnType<typeof startingLevelGrants>) {
   const selected = new Set<string>();
   const learned = new Set<string>();
   const purchasedFeats = starting.featSlots.map(({ id, grantId }) => ({ id, grantId, totalLevel: 1, classLevel: 1 }));
   const effects = [...starting.effects];
+  for (const id of alternateTraits(catalog, choices.raceId, choices.picks).optionIds) selected.add(id);
   for (const { grant, option } of grants.selected) {
     if (grant.id.startsWith('spells:')) learned.add(option.id);
     else selected.add(option.id);
@@ -391,7 +396,9 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
   else if (abilityDue || draft.abilityIncrease) add('ability-increase', abilityDue ? 'Choose one ability to increase.' : 'This level has no ability increase.');
 
   const favoredDue = favoredClasses(choices).includes(entry.id);
-  if (favoredDue && draft.favoredBenefit !== 'hp' && draft.favoredBenefit !== 'skill') add('favored-benefit', 'Choose a favored class benefit.');
+  const favoredChoice = draft.favoredBenefit === 'hp' || draft.favoredBenefit === 'skill'
+    || favoredOptions(catalog, choices.raceId, entry.id).some(({ id }) => id === draft.favoredBenefit);
+  if (favoredDue && !favoredChoice) add('favored-benefit', 'Choose a favored class benefit.');
   if (!favoredDue && draft.favoredBenefit) add('favored-benefit', 'The selected class is not a favored class.');
   const validDie = Number.isInteger(draft.hitDieResult) && draft.hitDieResult >= 1 && draft.hitDieResult <= entry.hitDie;
   if (!validDie) add('hit-die', `Enter a whole number from 1 to ${entry.hitDie}.`);
@@ -485,7 +492,7 @@ interface ReplacementChoice {
 
 export function characterProgression(catalog: Catalog, choices: CharacterChoices, starting: StartingState,
   grants: ReturnType<typeof startingLevelGrants>) {
-  let state: ProgressState = startingState(choices, starting, grants);
+  let state: ProgressState = startingState(catalog, choices, starting, grants);
   for (const [index, entry] of choices.advancement.entries()) {
     const evaluated = applyEntry(catalog, choices, state, choices.advancement.slice(0, index), entry, false);
     state = evaluated.next;
@@ -535,9 +542,10 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const iterativeAttacks = startingEntry ? [basis.bab] : [];
   for (let attack = basis.bab - 5; attack > 0; attack -= 5) iterativeAttacks.push(attack);
   const session = choices.session ?? emptySession();
+  state = { ...state, effects: [...state.effects, ...favoredEffects(catalog, choices)] };
   const sheetInput: SheetInput = {
     catalog, race: catalog.races.find(({ id }) => id === choices.raceId), classLevels: state.classes, totalLevel,
-    selected: state.selected, feats: context.feats ?? new Set(), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
+    selected: state.selected, feats: context.feats ?? new Set(), replaced: new Set(alternateTraits(catalog, choices.raceId, choices.picks).replaced.keys()), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
     scores: state.scores, activeStates: choices.activeStates ?? [], sourcedEffects: [...state.effects, ...sessionEffects(catalog, session, { bab: basis.bab, acrobaticsRanks: state.ranks.acrobatics ?? 0, mountedArchery: context.feats?.has('mounted-archery') ?? false })], base: basis,
     hasClass: Boolean(startingEntry), hitDice,
     favoredHp: choices.advancement.filter(({ classId, favoredBenefit }) => favoredBenefit === 'hp' && favored.includes(classId)).length,
@@ -580,7 +588,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const automaticLanguages = [...new Set((context.owned ?? []).flatMap(({ effect }) => effect.kind === 'language' ? [effect.id] : []))];
   return {
     totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures,
-    conditionals: sheet.conditionals, defenses: sheet.defenses, features: sheet.features, states: sheet.states,
+    conditionals: sheet.conditionals, defenses: sheet.defenses, features: [...sheet.features, ...favoredViews(catalog, choices)], states: sheet.states,
     baseSaves: { fort: basis.fort, ref: basis.ref, will: basis.will },
     currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, saveParts: sheet.saveParts,
     baseline: { stats: baseline.stats, scores: baseline.scores, skills: baseline.skills, saveParts: baseline.saveParts },

@@ -1,0 +1,404 @@
+# Advanced Player's Guide alternate racial traits. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/advancedRaces.html), Open Game Content under the OGL 1.0a.
+kind: choice-options
+entries:
+  - id: apg-dwarf-ancient-enmity
+    name: Ancient Enmity
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-hatred]
+    note: "Hit humanoids of the elf subtype more reliably."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: apg-dwarf-craftsman
+    name: Craftsman
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-greed]
+    note: "+2 racial bonus on Craft or Profession checks that create objects from metal or stone."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: apg-dwarf-deep-warrior
+    name: Deep Warrior
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-defensive-training]
+    note: "Dodge aberrations more easily and grapple them better."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: apg-dwarf-lorekeeper
+    name: Lorekeeper
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-greed]
+    note: "Knowledge (history) about dwarves and their enemies, usable untrained."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: apg-dwarf-magic-resistant
+    name: Magic Resistant
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-hardy]
+    note: "Spell resistance 5 + character level, lowered for 1 round as a standard action. -2 on concentration checks for arcane spells."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: apg-dwarf-relentless
+    name: Relentless
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-stability]
+    note: "Better at bull rushing and overrunning while both of you stand on the ground."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: apg-dwarf-stonesinger
+    name: Stonesinger
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-stonecunning]
+    note: "Treated as 1 level higher for earth spells, the Earth domain powers and earth elemental bloodline powers."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: apg-dwarf-stubborn
+    name: Stubborn
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-hardy]
+    note: "Resist charm and compulsion, with a second save 1 round after failing."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: apg-elf-desert-runner
+    name: Desert Runner
+    groupId: alternate-racial-traits
+    grantId: apg-elf-alternate-traits
+    replaces: [elf-elven-magic]
+    note: "Endure heat, cold, thirst and long marches."
+    prerequisites: [{ kind: race, id: elf }]
+    effects: []
+  - id: apg-elf-dreamspeaker
+    name: Dreamspeaker
+    groupId: alternate-racial-traits
+    grantId: apg-elf-alternate-traits
+    replaces: [elf-elven-immunities]
+    note: "+1 to the DCs of your divination spells and sleep effects. With Charisma 15 or higher, cast dream once per day as a spell-like ability."
+    prerequisites: [{ kind: race, id: elf }]
+    effects: []
+  - id: apg-elf-eternal-grudge
+    name: Eternal Grudge
+    groupId: alternate-racial-traits
+    grantId: apg-elf-alternate-traits
+    replaces: [elf-elven-magic]
+    note: "Hit humanoids of the dwarf and orc subtypes more reliably."
+    prerequisites: [{ kind: race, id: elf }]
+    effects: []
+  - id: apg-elf-lightbringer
+    name: Lightbringer
+    groupId: alternate-racial-traits
+    grantId: apg-elf-alternate-traits
+    replaces: [elf-elven-immunities, elf-elven-magic]
+    note: "Immune to light-based blindness and dazzle. Treated as 1 level higher for light effects. With Intelligence 10 or higher, cast light at will."
+    prerequisites: [{ kind: race, id: elf }]
+    effects: []
+  - id: apg-elf-silent-hunter
+    name: Silent Hunter
+    groupId: alternate-racial-traits
+    grantId: apg-elf-alternate-traits
+    replaces: [elf-elven-magic]
+    note: "Reduce the Stealth penalty for moving by 5, and make Stealth checks while running at -20."
+    prerequisites: [{ kind: race, id: elf }]
+    effects: []
+  - id: apg-elf-spirit-of-the-waters
+    name: Spirit of the Waters
+    groupId: alternate-racial-traits
+    grantId: apg-elf-alternate-traits
+    replaces: [elf-elven-magic, elf-weapon-familiarity]
+    note: "+4 racial bonus on Swim, always take 10 while swimming, Aquan as a bonus language, proficient with longspear, trident and net."
+    prerequisites: [{ kind: race, id: elf }]
+    effects: []
+  - id: apg-elf-woodcraft
+    name: Woodcraft
+    groupId: alternate-racial-traits
+    grantId: apg-elf-alternate-traits
+    replaces: [elf-elven-magic]
+    note: "+1 on Knowledge (nature) and Survival, +2 in forests."
+    prerequisites: [{ kind: race, id: elf }]
+    effects: []
+  - id: apg-gnome-academician
+    name: Academician
+    groupId: alternate-racial-traits
+    grantId: apg-gnome-alternate-traits
+    replaces: [gnome-obsessive]
+    note: "+2 bonus on one Knowledge skill."
+    prerequisites: [{ kind: race, id: gnome }]
+    effects: []
+  - id: apg-gnome-eternal-hope
+    name: Eternal Hope
+    groupId: alternate-racial-traits
+    grantId: apg-gnome-alternate-traits
+    replaces: [gnome-defensive-training, gnome-hatred]
+    note: "Resist fear and despair. Once per day, reroll a natural 1 on a d20 and use the second result."
+    prerequisites: [{ kind: race, id: gnome }]
+    effects: []
+  - id: apg-gnome-gift-of-tongues
+    name: Gift of Tongues
+    groupId: alternate-racial-traits
+    grantId: apg-gnome-alternate-traits
+    replaces: [gnome-defensive-training, gnome-hatred]
+    note: "+1 on Bluff and Diplomacy. Learn one more language for every rank in Linguistics."
+    prerequisites: [{ kind: race, id: gnome }]
+    effects: []
+  - id: apg-gnome-magical-linguist
+    name: Magical Linguist
+    groupId: alternate-racial-traits
+    grantId: apg-gnome-alternate-traits
+    replaces: [gnome-gnome-magic, gnome-illusion-resistance]
+    note: "+1 to the DC of your language-dependent spells and magical writings, +2 on saves against them. With Charisma 11 or higher: arcane mark, comprehend languages, message and read magic once per day each."
+    prerequisites: [{ kind: race, id: gnome }]
+    effects: []
+  - id: apg-gnome-master-tinker
+    name: Master Tinker
+    groupId: alternate-racial-traits
+    grantId: apg-gnome-alternate-traits
+    replaces: [gnome-defensive-training, gnome-hatred]
+    note: "+1 on Disable Device and Knowledge (engineering). Proficient with any weapon you crafted yourself."
+    prerequisites: [{ kind: race, id: gnome }]
+    effects: []
+  - id: apg-gnome-pyromaniac
+    name: Pyromaniac
+    groupId: alternate-racial-traits
+    grantId: apg-gnome-alternate-traits
+    replaces: [gnome-gnome-magic, gnome-illusion-resistance]
+    note: "Treated as 1 level higher for fire spells, the Fire domain powers and fire elemental bloodline powers. With Charisma 11 or higher: dancing lights, flare, prestidigitation and produce flame once per day each."
+    prerequisites: [{ kind: race, id: gnome }]
+    effects: []
+  - id: apg-gnome-warden-of-nature
+    name: Warden of Nature
+    groupId: alternate-racial-traits
+    grantId: apg-gnome-alternate-traits
+    replaces: [gnome-defensive-training, gnome-hatred]
+    note: "Fight aberrations, oozes and vermin."
+    prerequisites: [{ kind: race, id: gnome }]
+    effects: []
+  - id: apg-half-elf-ancestral-arms
+    name: Ancestral Arms
+    groupId: alternate-racial-traits
+    grantId: apg-half-elf-alternate-traits
+    replaces: [half-elf-adaptability]
+    note: "Martial or Exotic Weapon Proficiency with one weapon as a bonus feat."
+    prerequisites: [{ kind: race, id: half-elf }]
+    effects: []
+  - id: apg-half-elf-arcane-training
+    name: Arcane Training
+    groupId: alternate-racial-traits
+    grantId: apg-half-elf-alternate-traits
+    replaces: [half-elf-multitalented]
+    note: "One favored class, which must be an arcane spellcasting class. Use its spell trigger and spell completion items as if 1 level higher."
+    prerequisites: [{ kind: race, id: half-elf }]
+    effects: []
+  - id: apg-half-elf-dual-minded
+    name: Dual Minded
+    groupId: alternate-racial-traits
+    grantId: apg-half-elf-alternate-traits
+    replaces: [half-elf-adaptability]
+    note: "+2 bonus on all Will saves."
+    prerequisites: [{ kind: race, id: half-elf }]
+    effects: []
+  - id: apg-half-elf-integrated
+    name: Integrated
+    groupId: alternate-racial-traits
+    grantId: apg-half-elf-alternate-traits
+    replaces: [half-elf-adaptability]
+    note: "+1 on Bluff, Disguise and Knowledge (local)."
+    prerequisites: [{ kind: race, id: half-elf }]
+    effects: []
+  - id: apg-half-elf-sociable
+    name: Sociable
+    groupId: alternate-racial-traits
+    grantId: apg-half-elf-alternate-traits
+    replaces: [half-elf-adaptability]
+    note: "After failing a Diplomacy check to change an attitude by 5 or more, try again without waiting 24 hours."
+    prerequisites: [{ kind: race, id: half-elf }]
+    effects: []
+  - id: apg-half-elf-water-child
+    name: Water Child
+    groupId: alternate-racial-traits
+    grantId: apg-half-elf-alternate-traits
+    replaces: [half-elf-adaptability, half-elf-multitalented]
+    note: "+4 racial bonus on Swim, always take 10 while swimming, Aquan as a bonus language."
+    prerequisites: [{ kind: race, id: half-elf }]
+    effects: []
+  - id: apg-half-orc-beastmaster
+    name: Beastmaster
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-orc-ferocity]
+    note: "Treat whip and net as martial weapons. +2 on Handle Animal."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: apg-half-orc-bestial
+    name: Bestial
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-orc-ferocity]
+    note: "+2 racial bonus on Perception."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: apg-half-orc-cavewight
+    name: Cavewight
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-intimidating]
+    note: "+1 on Knowledge (dungeoneering) and Survival underground."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: apg-half-orc-chain-fighter
+    name: Chain Fighter
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-weapon-familiarity]
+    note: "Proficient with flails and heavy flails, and treat dire flails and spiked chains as martial weapons."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: apg-half-orc-gatecrasher
+    name: Gatecrasher
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-orc-ferocity]
+    note: "+2 on Strength checks to break objects and on sunder attempts."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: apg-half-orc-plagueborn
+    name: Plagueborn
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-intimidating, half-orc-orc-ferocity]
+    note: "Resist disease, ingested poison, nausea and sickness."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: apg-half-orc-rock-climber
+    name: Rock Climber
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-intimidating]
+    note: "+1 on Acrobatics and Climb."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: apg-half-orc-sacred-tattoo
+    name: Sacred Tattoo
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-orc-ferocity]
+    note: "+1 luck bonus on all saving throws."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: apg-half-orc-scavenger
+    name: Scavenger
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-intimidating]
+    note: "+2 racial bonus on Appraise, and on Perception to find hidden objects, spot spoiled food or identify a potion by taste."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: apg-half-orc-toothy
+    name: Toothy
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-orc-ferocity]
+    note: "A primary bite attack that deals 1d4 piercing damage."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: apg-halfling-craven
+    name: Craven
+    groupId: alternate-racial-traits
+    grantId: apg-halfling-alternate-traits
+    replaces: [halfling-fearless, halfling-halfling-luck]
+    note: "+1 initiative and +1 to hit when flanking. -2 on saves against fear and no morale bonus on them. While afraid, +10 ft. base speed and +1 dodge bonus to AC."
+    prerequisites: [{ kind: race, id: halfling }]
+    effects: []
+  - id: apg-halfling-low-blow
+    name: Low Blow
+    groupId: alternate-racial-traits
+    grantId: apg-halfling-alternate-traits
+    replaces: [halfling-keen-senses]
+    note: "+1 on critical confirmation rolls against larger opponents."
+    prerequisites: [{ kind: race, id: halfling }]
+    effects: []
+  - id: apg-halfling-outrider
+    name: Outrider
+    groupId: alternate-racial-traits
+    grantId: apg-halfling-alternate-traits
+    replaces: [halfling-sure-footed]
+    note: "+2 on Handle Animal and Ride."
+    prerequisites: [{ kind: race, id: halfling }]
+    effects: []
+  - id: apg-halfling-practicality
+    name: Practicality
+    groupId: alternate-racial-traits
+    grantId: apg-halfling-alternate-traits
+    replaces: [halfling-fearless, halfling-sure-footed]
+    note: "+2 on one Craft or Profession skill, on Sense Motive and on saves against illusions."
+    prerequisites: [{ kind: race, id: halfling }]
+    effects: []
+  - id: apg-halfling-swift-as-shadows
+    name: Swift as Shadows
+    groupId: alternate-racial-traits
+    grantId: apg-halfling-alternate-traits
+    replaces: [halfling-sure-footed]
+    note: "Reduce the Stealth penalty for moving by 5 and for sniping by 10."
+    prerequisites: [{ kind: race, id: halfling }]
+    effects: []
+  - id: apg-halfling-underfoot
+    name: Underfoot
+    groupId: alternate-racial-traits
+    grantId: apg-halfling-alternate-traits
+    replaces: [halfling-halfling-luck]
+    note: "+1 dodge bonus to AC against larger foes and +1 on Reflex saves against trample."
+    prerequisites: [{ kind: race, id: halfling }]
+    effects: []
+  - id: apg-halfling-wanderlust
+    name: Wanderlust
+    groupId: alternate-racial-traits
+    grantId: apg-halfling-alternate-traits
+    replaces: [halfling-fearless, halfling-halfling-luck]
+    note: "+2 on Knowledge (geography) and Survival. Caster level +1 for spells and abilities that provide or enhance movement."
+    prerequisites: [{ kind: race, id: halfling }]
+    effects: []
+  - id: apg-halfling-warslinger
+    name: Warslinger
+    groupId: alternate-racial-traits
+    grantId: apg-halfling-alternate-traits
+    replaces: [halfling-sure-footed]
+    note: "Reload a sling as a free action."
+    prerequisites: [{ kind: race, id: halfling }]
+    effects: []
+  - id: apg-human-eye-for-talent
+    name: Eye for Talent
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-bonus-feat]
+    note: "+2 on Sense Motive. An animal companion, bonded mount, cohort or familiar gains +2 to one ability score of your choice."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []
+  - id: apg-human-heart-of-the-fields
+    name: Heart of the Fields
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-skilled]
+    note: "Half your character level as a bonus on one Craft or Profession skill. Once per day, ignore an effect that would make you fatigued or exhausted."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []
+  - id: apg-human-heart-of-the-streets
+    name: Heart of the Streets
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-skilled]
+    note: "+1 on Reflex saves and +1 dodge bonus to AC when adjacent to at least two allies. Crowds are not difficult terrain for you."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []
+  - id: apg-human-heart-of-the-wilderness
+    name: Heart of the Wilderness
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-skilled]
+    note: "Half your character level on Survival, +5 on Constitution checks to stabilize, and half your character level added to Constitution for the negative hit points that kill you."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []

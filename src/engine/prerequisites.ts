@@ -32,6 +32,17 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
     case 'race':
       if (context.raceId !== rule.id) return `Requires ${catalog.races.find(({ id }) => id === rule.id)?.name ?? rule.id} as your race.`;
       break;
+    case 'races':
+      if (!context.raceId || !rule.ids.includes(context.raceId)) {
+        const names = rule.ids.map((id) => catalog.races.find((race) => race.id === id)?.name ?? id);
+        return `Requires ${names.join(', ').replace(/, ([^,]*)$/, ' or $1')} as your race.`;
+      }
+      break;
+    case 'racial-trait':
+      if (!rule.ids.some((id) => context.features?.has(id))) {
+        return `Requires the ${catalog.features.find(({ id }) => id === rule.ids[0])?.name.toLowerCase() ?? rule.ids[0]} racial trait.`;
+      }
+      break;
     case 'class':
       if (context.classId !== rule.id && !context.classLevels?.has(rule.id)) {
         return `Requires ${catalog.classes.find(({ id }) => id === rule.id)?.name ?? rule.id} as your class.`;

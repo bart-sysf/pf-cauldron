@@ -1,0 +1,85 @@
+# Advanced Player's Guide alternate racial traits. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/advancedRaces.html), Open Game Content under the OGL 1.0a.
+kind: choice-grants
+entries:
+  - id: apg-dwarf-alternate-traits
+    name: Dwarf alternate racial traits
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: dwarf }
+    allowance: { kind: fixed, count: 6 }
+    pool: { kind: options }
+    required: false
+  - id: apg-elf-alternate-traits
+    name: Elf alternate racial traits
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: elf }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: false
+  - id: apg-gnome-alternate-traits
+    name: Gnome alternate racial traits
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: gnome }
+    allowance: { kind: fixed, count: 3 }
+    pool: { kind: options }
+    required: false
+  - id: apg-half-elf-alternate-traits
+    name: Half-Elf alternate racial traits
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: half-elf }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: false
+  - id: apg-half-orc-alternate-traits
+    name: Half-Orc alternate racial traits
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: half-orc }
+    allowance: { kind: fixed, count: 3 }
+    pool: { kind: options }
+    required: false
+  - id: apg-halfling-alternate-traits
+    name: Halfling alternate racial traits
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: halfling }
+    allowance: { kind: fixed, count: 3 }
+    pool: { kind: options }
+    required: false
+  - id: apg-human-alternate-traits
+    name: Human alternate racial traits
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: human }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: false
+  - id: apg-gnome-academician
+    name: Academician skill
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: gnome }
+    requiresOption: apg-gnome-academician
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: apg-half-elf-ancestral-arms
+    name: Ancestral Arms weapon
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: half-elf }
+    requiresOption: apg-half-elf-ancestral-arms
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: apg-halfling-practicality
+    name: Practicality skill
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: halfling }
+    requiresOption: apg-halfling-practicality
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: apg-human-heart-of-the-fields
+    name: Heart of the Fields skill
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: human }
+    requiresOption: apg-human-heart-of-the-fields
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true

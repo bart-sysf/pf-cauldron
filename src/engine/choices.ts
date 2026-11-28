@@ -6,6 +6,7 @@ import { turnedOffMessage, type CharacterCatalog } from '../catalog/character-ca
 import { extraAllowance, extraChoiceSources, sameAllowance, type ExtraAllowance, type OwnedEffect } from './effects';
 import type { SourcedEffect } from './features';
 import { firstPrerequisite, type RuleContext } from './prerequisites';
+import type { AlternateTraits } from './racial-traits';
 
 export interface EvaluatedChoiceOption {
   id: string;
@@ -74,9 +75,11 @@ export interface CharacterIssue {
 
 type Picks = Record<string, string[]>;
 type FinalScores = Record<AbilityId, { score: number | null; modifier: number | null }>;
-type Identity = { race?: Race; characterClass?: CharacterClass; favoredAtStart?: boolean };
+type Identity = { race?: Race; characterClass?: CharacterClass; favoredAtStart?: boolean; traits?: AlternateTraits };
 type Context = Identity & { scores?: FinalScores; rules?: RuleContext };
-type Option = Omit<EvaluatedChoiceOption, 'reason'> & { effects: ChoiceEffect[]; blocked?: string };
+type Option = Omit<EvaluatedChoiceOption, 'reason'> & {
+  effects: ChoiceEffect[]; blocked?: string; replaces?: string[]; favored?: boolean;
+};
 
 interface SlotDefinition {
   id: string;
@@ -210,6 +213,13 @@ function slotDefinitions(catalog: Catalog, picks: Picks, context: Context,
     }
     const owner = ownerName(catalog, grant.owner, context);
     let reason = grant.owner && conditionReason(catalog, grant.owner, context);
+    const replacedBy = grant.trait ? context.traits?.replaced.get(grant.trait) : undefined;
+    const needs = grant.requiresOption && !context.traits?.optionIds.includes(grant.requiresOption)
+      ? catalog.choiceOptions.find(({ id }) => id === grant.requiresOption)?.name ?? grant.requiresOption : undefined;
+    if (replacedBy || needs) {
+      if (!Object.keys(picks).some((id) => (id === grant.id || id.startsWith(`${grant.id}:`)) && picks[id].length)) return [];
+      reason ??= replacedBy ? `Replaced by ${replacedBy}. Clear this choice.` : `Requires ${needs}. Clear this choice.`;
+    }
     if (grant.id === 'favored-benefit' && context.favoredAtStart === false && context.characterClass) {
       reason ??= 'The starting class is not a favored class.';
     }
@@ -277,13 +287,28 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
       };
     });
   }
+  const picked = new Set(definition.picks);
   return catalog.choiceOptions.filter((option) => option.groupId === grant.groupId
-    && (!option.grantId || option.grantId === grant.id)).map((option) => ({
-    id: option.id, name: option.name, source: option.source,
-    effects: option.effects,
-    detail: optionDetail(catalog, option),
-    blocked: firstBlocked(catalog, option.prerequisites, context),
-  }));
+    && (!option.grantId || option.grantId === grant.id)).flatMap((option) => {
+    const blocked = firstBlocked(catalog, option.prerequisites, context)
+      ?? (option.replaces && !picked.has(option.id) ? replacedAlready(catalog, option.replaces, context) : undefined);
+    // Favored class options for another race or class are left out unless they are picked.
+    if (option.favored && !picked.has(option.id)
+      && firstBlocked(catalog, option.prerequisites.filter(({ kind }) => kind === 'race' || kind === 'class'), context)) return [];
+    return [{
+      id: option.id, name: option.name, source: option.source,
+      effects: option.effects, replaces: option.replaces, favored: Boolean(option.favored),
+      detail: optionDetail(catalog, option),
+      blocked,
+    }];
+  });
+}
+
+function replacedAlready(catalog: Catalog, replaces: string[], context: Context) {
+  const shared = replaces.find((id) => context.traits?.replaced.has(id));
+  if (!shared) return;
+  const name = catalog.features.find(({ id }) => id === shared)?.name ?? shared;
+  return `Replaces ${name}, which ${context.traits!.replaced.get(shared)} already replaces.`;
 }
 
 /** The lines a class choice tile shows for an option: its effects, then its note. */
@@ -319,6 +344,7 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
     }
   }
 
+  const conflicts = context.traits?.conflicts ?? new Map<string, string>();
   const candidates = candidateOptions(catalog, definition, context).sort((a, b) =>
     a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
   const byId = new Map(candidates.map((option) => [option.id, option]));
@@ -326,10 +352,10 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
     const option = byId.get(optionId);
     const reason = !option ? turnedOffMessage(catalog, ['feats', 'choice-options'], optionId) ?? 'This option is unavailable in the current catalog.'
       : option.automatic ? option.blocked
-        : definition.reason ?? overageReason ?? option.blocked ?? duplicate(optionId);
+        : definition.reason ?? overageReason ?? conflicts.get(optionId) ?? option.blocked ?? duplicate(optionId);
     const target = `${field}:${index}`;
     if (reason) addIssue(target, reason);
-    else if (option) effects.push(...option.effects.map((effect) => ({ effect, source: option.name })));
+    else if (option && !option.favored) effects.push(...option.effects.map((effect) => ({ effect, source: option.name })));
     return {
       id: optionId, name: option?.name ?? turnedOffName(catalog, optionId) ?? optionId, source: option?.source, detail: option?.detail ?? [],
       field: target, reason, effective: !reason, index,

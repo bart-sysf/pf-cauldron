@@ -1,0 +1,383 @@
+# Advanced Player's Guide favored class options for the Core races and classes. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/advancedRaces.html), Open Game Content under the OGL 1.0a.
+# `favored.perPicks`: the effects apply once for every that many picks, rounded down.
+kind: choice-options
+entries:
+  - id: apg-favored-dwarf-barbarian
+    name: "+1 rage round"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add 1 to the dwarf's total number of rage rounds per day."
+    prerequisites: [{ kind: race, id: dwarf }, { kind: class, id: barbarian }]
+    effects:
+      - { kind: feature-modifier, features: [barbarian-rage], uses: 1 }
+  - id: apg-favored-dwarf-cleric
+    name: "+1/2 use of a 1st-level domain power"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Select one domain power granted at 1st level that is normally usable for a number of times per day equal to 3 + the cleric's Wisdom modifier. The cleric adds 1/2 to the number of uses per day of that domain power."
+    prerequisites: [{ kind: race, id: dwarf }, { kind: class, id: cleric }]
+    effects: []
+  - id: apg-favored-dwarf-fighter
+    name: "+1 CMD against bull rush or trip"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1 to the fighter's CMD when resisting a bull rush or trip."
+    prerequisites: [{ kind: race, id: dwarf }, { kind: class, id: fighter }]
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against bull rush or trip" }
+  - id: apg-favored-dwarf-paladin
+    name: "+1 concentration for paladin spells"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add a +1 bonus on concentration checks when casting paladin spells."
+    prerequisites: [{ kind: race, id: dwarf }, { kind: class, id: paladin }]
+    effects: []
+  - id: apg-favored-dwarf-ranger
+    name: "+1/2 wild empathy underground"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add a +1/2 bonus on wild empathy checks to influence animals and magical beasts that live underground."
+    prerequisites: [{ kind: race, id: dwarf }, { kind: class, id: ranger }]
+    effects: []
+  - id: apg-favored-dwarf-rogue
+    name: "+1/2 Disable Device and trap sense for stone traps"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 2 }
+    note: "Add a +1/2 bonus on Disable Device checks regarding stone traps and a +1/2 bonus to trap sense regarding stone traps."
+    prerequisites: [{ kind: race, id: dwarf }, { kind: class, id: rogue }]
+    effects:
+      - { kind: skill-modifier, skill: disable-device, value: 1, vs: "regarding stone traps" }
+  - id: apg-favored-elf-barbarian
+    name: "+1 ft. fast movement"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 5 }
+    note: "Add 1 to the elf's base speed. In combat this has no effect unless the elf has selected this reward 5 times (or another increment of 5); a speed of 34 feet is effectively the same as a speed of 30 feet, for example. This bonus stacks with a class's fast movement feature and applies only under the same conditions as that ability."
+    prerequisites: [{ kind: race, id: elf }, { kind: class, id: barbarian }]
+    effects:
+      - { kind: stat-modifier, stat: speed, value: 5, vs: "while fast movement applies" }
+  - id: apg-favored-elf-bard
+    name: "+1 CMD against disarm or sunder"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1 to the elf's CMD when resisting a disarm or sunder attempt."
+    prerequisites: [{ kind: race, id: elf }, { kind: class, id: bard }]
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against disarm or sunder" }
+  - id: apg-favored-elf-fighter
+    name: "+1 CMD against disarm or sunder"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1 to the elf's CMD when resisting a disarm or sunder attempt."
+    prerequisites: [{ kind: race, id: elf }, { kind: class, id: fighter }]
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against disarm or sunder" }
+  - id: apg-favored-elf-ranger
+    name: "+1/2 critical confirmation with an elven weapon"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Choose a weapon from the following list: longbow, longsword, rapier, shortbow, short sword, or any weapon with \"elven\" in its name. Add a +1/2 circumstance bonus on critical hit confirmation rolls with that weapon (maximum bonus of +4). This bonus does not stack with Critical Focus."
+    prerequisites: [{ kind: race, id: elf }, { kind: class, id: ranger }]
+    effects: []
+  - id: apg-favored-elf-sorcerer
+    name: "+1/2 use of a 1st-level bloodline power"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Select one bloodline power at 1st level that is normally usable a number of times per day equal to 3 + the sorcerer's Charisma modifier. The sorcerer adds +1/2 to the number of uses per day of that bloodline power."
+    prerequisites: [{ kind: race, id: elf }, { kind: class, id: sorcerer }]
+    effects: []
+  - id: apg-favored-elf-wizard
+    name: "+1/2 use of a 1st-level school power"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Select one arcane school power at 1st level that is normally usable a number of times per day equal to 3 + the wizard's Intelligence modifier. The wizard adds +1/2 to the number of uses per day of that arcane school power."
+    prerequisites: [{ kind: race, id: elf }, { kind: class, id: wizard }]
+    effects: []
+  - id: apg-favored-gnome-bard
+    name: "+1 bardic performance round"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add 1 to the gnome's total number of bardic performance rounds per day."
+    prerequisites: [{ kind: race, id: gnome }, { kind: class, id: bard }]
+    effects:
+      - { kind: feature-modifier, features: [bard-bardic-performance], uses: 1 }
+  - id: apg-favored-gnome-druid
+    name: "+1 energy resistance"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Gain energy resistance 1 against acid, cold, electricity, or fire. Each time the druid selects this reward, increase her resistance to one of these energy types by 1 (maximum 10 for any one type)."
+    prerequisites: [{ kind: race, id: gnome }, { kind: class, id: druid }]
+    effects: []
+  - id: apg-favored-gnome-ranger
+    name: "+1/2 DR/magic for the animal companion"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add DR 1/magic to the ranger's animal companion. Each time the ranger selects this benefit, the DR/magic increases by +1/2 (maximum DR 10/magic). If the gnome ever replaces his animal companion, the new companion gains this DR."
+    prerequisites: [{ kind: race, id: gnome }, { kind: class, id: ranger }]
+    effects: []
+  - id: apg-favored-gnome-rogue
+    name: "+1 Disable Device and Use Magic Device for magical writings"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Gnome rogues gain a +1 bonus on Disable Device and Use Magic Device checks related to glyphs, symbols, scrolls, and other magical writings each time they gain a level of rogue."
+    prerequisites: [{ kind: race, id: gnome }, { kind: class, id: rogue }]
+    effects:
+      - { kind: skill-modifier, skill: disable-device, value: 1, vs: "related to glyphs, symbols, scrolls and other magical writings" }
+      - { kind: skill-modifier, skill: use-magic-device, value: 1, vs: "related to glyphs, symbols, scrolls and other magical writings" }
+  - id: apg-favored-gnome-wizard
+    name: "+1/2 use of 1st-level school powers"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1/2 to the number of uses per day of arcane school powers. This increase only applies to arcane school powers available at 1st level and normally usable a number of times per day equal to 3 + the wizard's Intelligence modifier."
+    prerequisites: [{ kind: race, id: gnome }, { kind: class, id: wizard }]
+    effects: []
+  - id: apg-favored-half-elf-bard
+    name: "+1 bardic performance round"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add 1 to the half-elf's total number of bardic performance rounds per day."
+    prerequisites: [{ kind: race, id: half-elf }, { kind: class, id: bard }]
+    effects:
+      - { kind: feature-modifier, features: [bard-bardic-performance], uses: 1 }
+  - id: apg-favored-half-elf-druid
+    name: "+1/2 domain power use or +1 companion skill rank"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Select one cleric domain power at 1st level that is normally usable a number of times per day equal to 3 + the druid's Wisdom modifier. The druid adds 1/2 to the number of uses per day of that domain power. For half-elf druids whose nature bond gives them an animal companion, add +1 skill rank to the animal companion. If the half-elf ever replaces her animal companion, the new companion gains these bonus skill ranks."
+    prerequisites: [{ kind: race, id: half-elf }, { kind: class, id: druid }]
+    effects: []
+  - id: apg-favored-half-elf-fighter
+    name: "+1 CMD against disarm or overrun"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1 to the fighter's CMD when resisting a disarm or overrun."
+    prerequisites: [{ kind: race, id: half-elf }, { kind: class, id: fighter }]
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against disarm or overrun" }
+  - id: apg-favored-half-elf-ranger
+    name: "+1 skill rank for the animal companion"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1 skill rank to the ranger's animal companion. If the half-elf ever replaces his companion, the new companion gains these bonus skill ranks."
+    prerequisites: [{ kind: race, id: half-elf }, { kind: class, id: ranger }]
+    effects: []
+  - id: apg-favored-half-elf-rogue
+    name: "+1/2 Bluff to feint and Diplomacy to gather information"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 2 }
+    note: "Add a +1/2 bonus on Bluff checks to feint and Diplomacy checks to gather information."
+    prerequisites: [{ kind: race, id: half-elf }, { kind: class, id: rogue }]
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 1, vs: "to feint" }
+      - { kind: skill-modifier, skill: diplomacy, value: 1, vs: "to gather information" }
+  - id: apg-favored-half-orc-barbarian
+    name: "+1 rage round"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add 1 to the half-orc's total number of rage rounds per day."
+    prerequisites: [{ kind: race, id: half-orc }, { kind: class, id: barbarian }]
+    effects:
+      - { kind: feature-modifier, features: [barbarian-rage], uses: 1 }
+  - id: apg-favored-half-orc-fighter
+    name: "+2 to stabilize"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +2 on rolls to stabilize when dying."
+    prerequisites: [{ kind: race, id: half-orc }, { kind: class, id: fighter }]
+    effects: []
+  - id: apg-favored-half-orc-ranger
+    name: "+1 HP for the animal companion"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1 hit point to the ranger's animal companion. If the half-orc ever replaces his animal companion, the new animal companion gains these bonus hit points."
+    prerequisites: [{ kind: race, id: half-orc }, { kind: class, id: ranger }]
+    effects: []
+  - id: apg-favored-half-orc-sorcerer
+    name: "+1/2 fire spell damage"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1/2 to fire spell damage."
+    prerequisites: [{ kind: race, id: half-orc }, { kind: class, id: sorcerer }]
+    effects: []
+  - id: apg-favored-halfling-bard
+    name: "+1/2 Bluff, Diplomacy and Disguise for secret work"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 2 }
+    note: "Add +1/2 on Bluff checks to pass secret messages, +1/2 on Diplomacy checks to gather information, and +1/2 on Disguise checks to appear as an elven, half-elven, or human child."
+    prerequisites: [{ kind: race, id: halfling }, { kind: class, id: bard }]
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 1, vs: "to pass secret messages" }
+      - { kind: skill-modifier, skill: diplomacy, value: 1, vs: "to gather information" }
+      - { kind: skill-modifier, skill: disguise, value: 1, vs: "to appear as an elven, half-elven or human child" }
+  - id: apg-favored-halfling-cleric
+    name: "+1/2 use of a 1st-level domain power"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Select one domain power granted at 1st level that is normally usable for a number of times per day equal to 3 + the cleric's Wisdom modifier. The cleric adds 1/2 to the number of uses per day of that domain power."
+    prerequisites: [{ kind: race, id: halfling }, { kind: class, id: cleric }]
+    effects: []
+  - id: apg-favored-halfling-fighter
+    name: "+1 CMD against grapple or trip"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1 to the fighter's CMD when resisting a grapple or trip."
+    prerequisites: [{ kind: race, id: halfling }, { kind: class, id: fighter }]
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against grapple or trip" }
+  - id: apg-favored-halfling-monk
+    name: "+1 CMD against grapple and +1/2 stunning attack"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1 to the monk's CMD when resisting a grapple and +1/2 to the number of stunning attacks he can attempt per day."
+    prerequisites: [{ kind: race, id: halfling }, { kind: class, id: monk }]
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against grapple" }
+  - id: apg-favored-halfling-paladin
+    name: "+1/2 HP for lay on hands"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1/2 hp to the paladin's lay on hands ability (whether using it to heal or harm)."
+    prerequisites: [{ kind: race, id: halfling }, { kind: class, id: paladin }]
+    effects: []
+  - id: apg-favored-halfling-ranger
+    name: "+1/3 dodge AC against favored enemies"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 3 }
+    note: "Add +1/3 dodge bonus to Armor Class against the halfling's favored enemies."
+    prerequisites: [{ kind: race, id: halfling }, { kind: class, id: ranger }]
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: dodge, vs: "against your favored enemies" }
+  - id: apg-favored-halfling-rogue
+    name: "+1/2 critical confirmation with a halfling weapon"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Choose a weapon from the following list: sling, dagger, or any weapon with \"halfling\" in its name. Add a +1/2 circumstance bonus on critical hit confirmation rolls with that weapon (maximum bonus of +4). This bonus does not stack with Critical Focus."
+    prerequisites: [{ kind: race, id: halfling }, { kind: class, id: rogue }]
+    effects: []
+  - id: apg-favored-human-barbarian
+    name: "+1/2 trap sense"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 2 }
+    note: "Add a +1/2 bonus to trap sense. (The superstitious rage power option is not in this catalog yet.)"
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: barbarian }]
+    effects:
+      - { kind: stat-modifier, stat: ref, value: 1, vs: "against traps" }
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: dodge, vs: "against attacks made by traps" }
+  - id: apg-favored-human-bard
+    name: "+1 bard spell known"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add one spell known from the bard spell list. This spell must be at least one level below the highest spell level the bard can cast."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: bard }]
+    effects: []
+  - id: apg-favored-human-cleric
+    name: "+1 caster level against outsider spell resistance"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1 on caster level checks made to overcome the spell resistance of outsiders."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: cleric }]
+    effects: []
+  - id: apg-favored-human-druid
+    name: "+1/2 Diplomacy and Intimidate to change attitudes"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 2 }
+    note: "Add a +1/2 bonus on Diplomacy and Intimidate checks to change a creature's attitude."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: druid }]
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 1, vs: "to change a creature's attitude" }
+      - { kind: skill-modifier, skill: intimidate, value: 1, vs: "to change a creature's attitude" }
+  - id: apg-favored-human-fighter
+    name: "+1 CMD against two chosen maneuvers"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1 to the fighter's CMD when resisting two combat maneuvers of the character's choice."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: fighter }]
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against your two chosen combat maneuvers" }
+  - id: apg-favored-human-monk
+    name: "+1/4 ki point"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 4 }
+    note: "Add +1/4 to the monk's ki pool."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: monk }]
+    effects:
+      - { kind: feature-modifier, features: [monk-ki-pool], uses: 1 }
+  - id: apg-favored-human-paladin
+    name: "+1 energy resistance"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1 to the paladin's energy resistance to one kind of energy (maximum +10)."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: paladin }]
+    effects: []
+  - id: apg-favored-human-ranger
+    name: "+1 HP or skill rank for the animal companion"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1 hit point or +1 skill rank to the ranger's animal companion. If the ranger ever replaces his companion, the new companion gains these bonus hit points or skill ranks."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: ranger }]
+    effects: []
+  - id: apg-favored-human-rogue
+    name: "+1/6 rogue talent"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "The human gains +1/6 of a new rogue talent."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: rogue }]
+    effects: []
+  - id: apg-favored-human-sorcerer
+    name: "+1 sorcerer spell known"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add one spell known from the sorcerer spell list. This spell must be at least one level below the highest spell level the sorcerer can cast."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: sorcerer }]
+    effects: []
+  - id: apg-favored-human-wizard
+    name: "+1 spell in the spellbook"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add one spell from the wizard spell list to the wizard's spellbook. This spell must be at least one level below the highest spell level he can cast."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: wizard }]
+    effects: []

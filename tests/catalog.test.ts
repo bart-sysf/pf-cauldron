@@ -9,6 +9,9 @@ const yamlFiles = (directory: URL, prefix = '') => Object.fromEntries(
     .map((path) => [prefix + path, readFileSync(new URL(path, directory), 'utf8')]),
 );
 const files = () => yamlFiles(root);
+const apgRoot = new URL('../src/data/pf1e/apg/', import.meta.url);
+const coreBook = 'Pathfinder RPG Core Rulebook';
+const isCore = (kind: 'spells' | 'feats', id: string) => coreCatalog.sourceByKind[kind][id] === coreBook;
 const extension = () => yamlFiles(new URL('./fixtures/catalog/extension/', import.meta.url), 'extension/');
 
 describe('catalog', () => {
@@ -29,7 +32,8 @@ describe('catalog', () => {
       'Iomedae', 'Irori', 'Lamashtu', 'Nethys', 'Norgorber', 'Pharasma', 'Rovagug', 'Sarenrae',
       'Shelyn', 'Torag', 'Urgathoa', 'Zon-Kuthon',
     ]);
-    expect(coreCatalog).toEqual(catalog);
+    expect(coreCatalog).toEqual(loadCatalog({ ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/') }));
+    expect(catalog.manifests.map(({ id }) => id)).toEqual(['core']);
     expect(JSON.parse(JSON.stringify(catalog))).toEqual(catalog);
   });
   it('keeps class feature names free of leftover sentences', () => {
@@ -193,14 +197,43 @@ entries:
 
   it('has a spell text for every catalog spell and no others', () => {
     const texts = parseSpellTexts('texts/spells.yaml', readFileSync(new URL('texts/spells.yaml', root), 'utf8'));
-    const ids = new Set(coreCatalog.spells.map(({ id }) => id));
+    const ids = new Set(coreCatalog.spells.filter(({ id }) => isCore('spells', id)).map(({ id }) => id));
     expect(texts.size).toBe(623);
     expect([...ids].filter((id) => !texts.has(id))).toEqual([]);
     expect([...texts.keys()].filter((id) => !ids.has(id))).toEqual([]);
     expect(texts.get('acid-arrow')?.description.length).toBeGreaterThan(0);
   });
+  describe('APG schema support', () => {
+    const withOption = (change: (text: string) => string) => ({ ...yamlFiles(root, 'core/'), ...Object.fromEntries(Object.entries(yamlFiles(apgRoot, 'apg/'))
+      .map(([path, text]) => [path, path === 'apg/alternate-racial-traits.yaml' ? change(text) : text])) });
+    it('rejects an unknown replaces id', () => {
+      expect(() => loadCatalog(withOption((text) => text.replace('replaces: [dwarf-hatred]', 'replaces: [dwarf-nope]'))))
+        .toThrow(/alternate-racial-traits.yaml.*replaces.*dwarf-nope/);
+    });
+    it('rejects a favored option with a scaling value', () => {
+      const input = yamlFiles(apgRoot, 'apg/');
+      input['apg/favored-class-options.yaml'] = input['apg/favored-class-options.yaml'].replace('{ kind: stat-modifier, stat: cmd, value: 1,', '{ kind: stat-modifier, stat: cmd, value: { base: 1 },');
+      expect(() => loadCatalog({ ...yamlFiles(root, 'core/'), ...input })).toThrow(/favored options take numeric stat, skill or feature-use effects/);
+    });
+    it('rejects a races prerequisite with one id', () => {
+      const input = yamlFiles(apgRoot, 'apg/');
+      input['apg/feats.yaml'] = input['apg/feats.yaml'].replace('ids: ["elf", "half-elf", "gnome"]', 'ids: ["elf"]');
+      expect(() => loadCatalog({ ...yamlFiles(root, 'core/'), ...input })).toThrow(/feats.yaml.*prerequisites.*ids/);
+    });
+  });
+  it('has a spell text for every APG spell and no others', () => {
+    const texts = parseSpellTexts('texts/spells.yaml', readFileSync(new URL('texts/spells.yaml', apgRoot), 'utf8'));
+    const ids = coreCatalog.spells.filter(({ id }) => !isCore('spells', id)).map(({ id }) => id);
+    expect(ids).toHaveLength(215);
+    expect(texts.size).toBe(215);
+    expect(ids.filter((id) => !texts.has(id))).toEqual([]);
+    expect(texts.get('feather-step')?.description.length).toBeGreaterThan(0);
+  });
   describe('spell components', () => {
-    const texts = () => parseSpellTexts('texts/spells.yaml', readFileSync(new URL('texts/spells.yaml', root), 'utf8'));
+    const texts = () => new Map([
+      ...parseSpellTexts('texts/spells.yaml', readFileSync(new URL('texts/spells.yaml', root), 'utf8')),
+      ...parseSpellTexts('texts/spells.yaml', readFileSync(new URL('texts/spells.yaml', apgRoot), 'utf8')),
+    ]);
     function expectedDf(line: string) {
       const tokens: string[] = [];
       let depth = 0, current = '';
@@ -224,11 +257,11 @@ entries:
       for (const spell of coreCatalog.spells) {
         expect([spell.id, spell.components?.df]).toEqual([spell.id, expectedDf(all.get(spell.id)?.components ?? '')]);
       }
-      expect(coreCatalog.spells.filter((spell) => spell.components?.df)).toHaveLength(149);
+      expect(coreCatalog.spells.filter((spell) => isCore('spells', spell.id) && spell.components?.df)).toHaveLength(149);
     });
     it('lists costly components for exactly the spells whose text names gp', () => {
       const all = texts();
-      const costly = new Set([...all].filter(([, text]) => /\bgp\b/.test(text.components ?? '')).map(([id]) => id));
+      const costly = new Set([...all].filter(([id, text]) => isCore('spells', id) && /\bgp\b/.test(text.components ?? '')).map(([id]) => id));
       const modelled = new Set(coreCatalog.spells.filter(({ components }) =>
         components?.materials || components?.foci || components?.variants).map(({ id }) => id));
       expect(costly.size).toBe(78);
@@ -268,7 +301,11 @@ entries:
     expect(metamagic).toEqual({
       'empower-spell': 2, 'enlarge-spell': 1, 'extend-spell': 1, 'heighten-spell': 'heighten', 'maximize-spell': 3,
       'quicken-spell': 4, 'silent-spell': 1, 'still-spell': 1, 'widen-spell': 3,
+      'bouncing-spell': 1, 'dazing-spell': 3, 'disruptive-spell': 1, 'ectoplasmic-spell': 1, 'elemental-spell': 1,
+      'focused-spell': 1, 'intensified-spell': 1, 'lingering-spell': 1, 'persistent-spell': 2, 'reach-spell': 1,
+      'selective-spell': 1, 'sickening-spell': 2, 'thundering-spell': 2,
     });
+    expect(coreCatalog.feats.find(({ id }) => id === 'merciful-spell')?.metamagic).toBe(0);
   });
   describe('table content', () => {
     const conditions = loadCatalog(files()).conditions;

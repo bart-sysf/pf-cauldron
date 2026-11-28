@@ -144,6 +144,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
               groupId: owner.kind === 'race' ? standardGroups.racialFeats : standardGroups.classFeats,
               allowance: { kind: 'fixed', count: effect.count },
               pool: { kind: 'feats', category: effect.category },
+              ...('trait' in effect && effect.trait ? { trait: effect.trait } : {}),
             }, `${effectLocation}.id`);
           }
           if (effect.kind === 'ability-adjustment' && effect.ability === 'chosen') {
@@ -193,6 +194,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (predicate.kind === 'skill-ranks') references(location, [predicate.id], skills);
     if (predicate.kind === 'feat') references(location, [predicate.id], feats);
     if (predicate.kind === 'without-class-feature') references(`${location}.ids`, predicate.ids, optionIds);
+    if (predicate.kind === 'races') references(`${location}.ids`, predicate.ids, races);
+    if (predicate.kind === 'racial-trait') references(`${location}.ids`, predicate.ids, raceFeatureIds);
   }
 
   const races = new Set(catalog.races.map(({ id }) => id));
@@ -215,6 +218,13 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     ...catalog.feats.flatMap(({ parameter }) => parameter?.kind === 'weapon' ? [parameter.target] : []), 'unarmed-strike',
   ]);
   const featureIds = new Set(catalog.features.map(({ id }) => id));
+  const raceFeatureRaces = new Map(catalog.features.flatMap(({ id, source }) => source.kind === 'race' ? [[id, source.raceId] as const] : []));
+  const raceFeatureIds = new Set(raceFeatureRaces.keys());
+  function checkTrait(location: string, trait: string | undefined, raceId: string | undefined) {
+    if (trait === undefined) return;
+    references(location, [trait], raceFeatureIds);
+    if (raceId !== undefined && raceFeatureRaces.get(trait) !== raceId) fail(location, `${trait} is not a trait of ${raceId}`);
+  }
   const grantIds = new Set(catalog.choiceGrants.map(({ id }) => id));
   function checkEffects(location: string, effects: Effect[]) {
     effects.forEach((effect, index) => {
@@ -331,6 +341,10 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   for (const race of catalog.races) {
     const location = entryLocation('races', race.id);
     checkEffects(`${location}.effects`, race.effects);
+    checkTrait(`${location}.favoredClassTrait`, race.favoredClassTrait, race.id);
+    race.effects.forEach((effect, index) => {
+      if ('trait' in effect) checkTrait(`${location}.effects.${index}.trait`, effect.trait, race.id);
+    });
     references(`${location}.languages`, race.languages, languages);
     references(`${location}.bonusLanguages`, race.bonusLanguages, languages);
     if (race.bonusLanguages.some((id) => race.languages.includes(id))) {
@@ -371,6 +385,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     const location = grantLocations.get(grant.id)!;
     if (!groupLocations.has(grant.groupId)) fail(location, `unknown group ${grant.groupId}`);
     if (grant.owner) checkOwner(`${location}.owner`, grant.owner);
+    checkTrait(`${location}.trait`, grant.trait, grant.owner?.kind === 'race' ? grant.owner.id : undefined);
+    if (grant.requiresOption) references(`${location}.requiresOption`, [grant.requiresOption], optionIds);
     grant.prerequisites?.forEach((predicate, index) => checkOwner(`${location}.prerequisites.${index}`, predicate));
     if (grant.trigger?.kind === 'class-level') {
       const trigger = grant.trigger;
@@ -405,6 +421,21 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     }
     checkEffects(`${location}.effects`, option.effects);
     option.prerequisites.forEach((predicate, index) => checkOwner(`${location}.prerequisites.${index}`, predicate));
+    if (option.replaces) {
+      references(`${location}.replaces`, option.replaces, raceFeatureIds);
+      const raceRule = option.prerequisites.find((rule) => rule.kind === 'race');
+      const raceId = raceRule && 'id' in raceRule ? raceRule.id : undefined;
+      if (raceId) {
+        for (const [index, id] of option.replaces.entries()) checkTrait(`${location}.replaces.${index}`, id, raceId);
+      }
+    }
+    if (option.favored) {
+      const numeric = option.effects.every((effect) =>
+        (effect.kind === 'stat-modifier' || effect.kind === 'skill-modifier') && typeof effect.value === 'number'
+        || effect.kind === 'feature-modifier' && typeof effect.uses === 'number');
+      if (option.groupId !== standardGroups.favored) fail(`${location}.favored`, 'favored options belong to the favored-benefit group');
+      if (!numeric) fail(`${location}.favored`, 'favored options take numeric stat, skill or feature-use effects');
+    }
   }
 
   catalog.choiceGroups.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));

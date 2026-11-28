@@ -1,0 +1,316 @@
+# Advanced Player's Guide alternate racial traits. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/advancedRaces.html), Open Game Content under the OGL 1.0a.
+kind: features
+entries:
+  - id: dwarf-ancient-enmity
+    name: Ancient enmity
+    source: { kind: option, optionIds: [apg-dwarf-ancient-enmity], levelOf: [] }
+    summary: "Hit humanoids of the elf subtype more reliably."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, vs: "humanoids of the elf subtype" }
+  - id: dwarf-craftsman
+    name: Craftsman
+    source: { kind: option, optionIds: [apg-dwarf-craftsman], levelOf: [] }
+    summary: "+2 racial bonus on Craft or Profession checks that create objects from metal or stone."
+    effects: []
+  - id: dwarf-deep-warrior
+    name: Deep warrior
+    source: { kind: option, optionIds: [apg-dwarf-deep-warrior], levelOf: [] }
+    summary: "Dodge aberrations more easily and grapple them better."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: dodge, vs: "monsters of the aberration type" }
+      - { kind: stat-modifier, stat: cmb, value: 2, bonusType: racial, vs: "to grapple aberrations or continue such a grapple" }
+  - id: dwarf-lorekeeper
+    name: Lorekeeper
+    source: { kind: option, optionIds: [apg-dwarf-lorekeeper], levelOf: [] }
+    summary: "Knowledge (history) about dwarves and their enemies, usable untrained."
+    effects:
+      - { kind: skill-modifier, skill: knowledge-history, value: 2, bonusType: racial, vs: "that pertain to dwarves or their enemies" }
+      - { kind: untrained-skill, skill: knowledge-history }
+  - id: dwarf-magic-resistant
+    name: Magic resistant
+    source: { kind: option, optionIds: [apg-dwarf-magic-resistant], levelOf: [] }
+    summary: "Spell resistance 5 + character level, lowered for 1 round as a standard action. -2 on concentration checks for arcane spells."
+    effects:
+      - { kind: defense, defense: sr, label: Spell resistance, value: { base: 5, level: {}, levelBasis: character } }
+  - id: dwarf-relentless
+    name: Relentless
+    source: { kind: option, optionIds: [apg-dwarf-relentless], levelOf: [] }
+    summary: "Better at bull rushing and overrunning while both of you stand on the ground."
+    effects:
+      - { kind: stat-modifier, stat: cmb, value: 2, vs: "to bull rush or overrun while you and your opponent stand on the ground" }
+  - id: dwarf-stonesinger
+    name: Stonesinger
+    source: { kind: option, optionIds: [apg-dwarf-stonesinger], levelOf: [] }
+    summary: "Treated as 1 level higher for earth spells, the Earth domain powers and earth elemental bloodline powers."
+    effects: []
+  - id: dwarf-stubborn
+    name: Stubborn
+    source: { kind: option, optionIds: [apg-dwarf-stubborn], levelOf: [] }
+    summary: "Resist charm and compulsion, with a second save 1 round after failing."
+    effects:
+      - { kind: stat-modifier, stat: will, value: 2, bonusType: racial, vs: "against enchantment (charm) and enchantment (compulsion) spells and spell-like abilities" }
+  - id: elf-desert-runner
+    name: Desert runner
+    source: { kind: option, optionIds: [apg-elf-desert-runner], levelOf: [] }
+    summary: "Endure heat, cold, thirst and long marches."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 4, bonusType: racial, vs: "to avoid fatigue, exhaustion or ill effects from running, forced marches, starvation, thirst, or hot or cold environments (also Constitution checks)" }
+  - id: elf-dreamspeaker
+    name: Dreamspeaker
+    source: { kind: option, optionIds: [apg-elf-dreamspeaker], levelOf: [] }
+    summary: "+1 to the DCs of your divination spells and sleep effects. With Charisma 15 or higher, cast dream once per day as a spell-like ability."
+    effects: []
+  - id: elf-eternal-grudge
+    name: Eternal grudge
+    source: { kind: option, optionIds: [apg-elf-eternal-grudge], levelOf: [] }
+    summary: "Hit humanoids of the dwarf and orc subtypes more reliably."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, vs: "humanoids of the dwarf and orc subtypes" }
+  - id: elf-lightbringer
+    name: Lightbringer
+    source: { kind: option, optionIds: [apg-elf-lightbringer], levelOf: [] }
+    summary: "Immune to light-based blindness and dazzle. Treated as 1 level higher for light effects. With Intelligence 10 or higher, cast light at will."
+    effects:
+      - { kind: defense, defense: immunity, label: light-based blindness and dazzle effects }
+  - id: elf-silent-hunter
+    name: Silent hunter
+    source: { kind: option, optionIds: [apg-elf-silent-hunter], levelOf: [] }
+    summary: "Reduce the Stealth penalty for moving by 5, and make Stealth checks while running at -20."
+    effects: []
+  - id: elf-spirit-of-the-waters
+    name: Spirit of the waters
+    source: { kind: option, optionIds: [apg-elf-spirit-of-the-waters], levelOf: [] }
+    summary: "+4 racial bonus on Swim, always take 10 while swimming, Aquan as a bonus language, proficient with longspear, trident and net."
+    effects:
+      - { kind: skill-modifier, skill: swim, value: 4, bonusType: racial }
+      - { kind: proficiency, id: long-spear }
+      - { kind: proficiency, id: trident }
+      - { kind: proficiency, id: net }
+  - id: elf-woodcraft
+    name: Woodcraft
+    source: { kind: option, optionIds: [apg-elf-woodcraft], levelOf: [] }
+    summary: "+1 on Knowledge (nature) and Survival, +2 in forests."
+    effects:
+      - { kind: skill-modifier, skill: knowledge-nature, value: 1 }
+      - { kind: skill-modifier, skill: survival, value: 1 }
+      - { kind: skill-modifier, skill: knowledge-nature, value: 1, vs: "in forest terrain" }
+      - { kind: skill-modifier, skill: survival, value: 1, vs: "in forest terrain" }
+  - id: gnome-academician
+    name: Academician
+    source: { kind: option, optionIds: [apg-gnome-academician], levelOf: [] }
+    summary: "+2 bonus on one Knowledge skill."
+    effects: []
+  - id: gnome-eternal-hope
+    name: Eternal hope
+    source: { kind: option, optionIds: [apg-gnome-eternal-hope], levelOf: [] }
+    summary: "Resist fear and despair. Once per day, reroll a natural 1 on a d20 and use the second result."
+    uses: { amount: 1, per: day }
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: "against fear and despair effects" }
+  - id: gnome-gift-of-tongues
+    name: Gift of tongues
+    source: { kind: option, optionIds: [apg-gnome-gift-of-tongues], levelOf: [] }
+    summary: "+1 on Bluff and Diplomacy. Learn one more language for every rank in Linguistics."
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 1 }
+      - { kind: skill-modifier, skill: diplomacy, value: 1 }
+  - id: gnome-magical-linguist
+    name: Magical linguist
+    source: { kind: option, optionIds: [apg-gnome-magical-linguist], levelOf: [] }
+    summary: "+1 to the DC of your language-dependent spells and magical writings, +2 on saves against them. With Charisma 11 or higher: arcane mark, comprehend languages, message and read magic once per day each."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: "against language-dependent spells and spells that create glyphs, symbols or other magical writings" }
+  - id: gnome-master-tinker
+    name: Master tinker
+    source: { kind: option, optionIds: [apg-gnome-master-tinker], levelOf: [] }
+    summary: "+1 on Disable Device and Knowledge (engineering). Proficient with any weapon you crafted yourself."
+    effects:
+      - { kind: skill-modifier, skill: disable-device, value: 1 }
+      - { kind: skill-modifier, skill: knowledge-engineering, value: 1 }
+  - id: gnome-pyromaniac
+    name: Pyromaniac
+    source: { kind: option, optionIds: [apg-gnome-pyromaniac], levelOf: [] }
+    summary: "Treated as 1 level higher for fire spells, the Fire domain powers and fire elemental bloodline powers. With Charisma 11 or higher: dancing lights, flare, prestidigitation and produce flame once per day each."
+    effects: []
+  - id: gnome-warden-of-nature
+    name: Warden of nature
+    source: { kind: option, optionIds: [apg-gnome-warden-of-nature], levelOf: [] }
+    summary: "Fight aberrations, oozes and vermin."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: dodge, vs: "aberrations, oozes and vermin" }
+      - { kind: stat-modifier, stat: attack, value: 1, vs: "aberrations, oozes and vermin" }
+  - id: half-elf-ancestral-arms
+    name: Ancestral arms
+    source: { kind: option, optionIds: [apg-half-elf-ancestral-arms], levelOf: [] }
+    summary: "Martial or Exotic Weapon Proficiency with one weapon as a bonus feat."
+    effects: []
+  - id: half-elf-arcane-training
+    name: Arcane training
+    source: { kind: option, optionIds: [apg-half-elf-arcane-training], levelOf: [] }
+    summary: "One favored class, which must be an arcane spellcasting class. Use its spell trigger and spell completion items as if 1 level higher."
+    effects: []
+  - id: half-elf-dual-minded
+    name: Dual minded
+    source: { kind: option, optionIds: [apg-half-elf-dual-minded], levelOf: [] }
+    summary: "+2 bonus on all Will saves."
+    effects:
+      - { kind: stat-modifier, stat: will, value: 2 }
+  - id: half-elf-integrated
+    name: Integrated
+    source: { kind: option, optionIds: [apg-half-elf-integrated], levelOf: [] }
+    summary: "+1 on Bluff, Disguise and Knowledge (local)."
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 1 }
+      - { kind: skill-modifier, skill: disguise, value: 1 }
+      - { kind: skill-modifier, skill: knowledge-local, value: 1 }
+  - id: half-elf-sociable
+    name: Sociable
+    source: { kind: option, optionIds: [apg-half-elf-sociable], levelOf: [] }
+    summary: "After failing a Diplomacy check to change an attitude by 5 or more, try again without waiting 24 hours."
+    effects: []
+  - id: half-elf-water-child
+    name: Water child
+    source: { kind: option, optionIds: [apg-half-elf-water-child], levelOf: [] }
+    summary: "+4 racial bonus on Swim, always take 10 while swimming, Aquan as a bonus language."
+    effects:
+      - { kind: skill-modifier, skill: swim, value: 4, bonusType: racial }
+  - id: half-orc-beastmaster
+    name: Beastmaster
+    source: { kind: option, optionIds: [apg-half-orc-beastmaster], levelOf: [] }
+    summary: "Treat whip and net as martial weapons. +2 on Handle Animal."
+    effects:
+      - { kind: skill-modifier, skill: handle-animal, value: 2 }
+  - id: half-orc-bestial
+    name: Bestial
+    source: { kind: option, optionIds: [apg-half-orc-bestial], levelOf: [] }
+    summary: "+2 racial bonus on Perception."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial }
+  - id: half-orc-cavewight
+    name: Cavewight
+    source: { kind: option, optionIds: [apg-half-orc-cavewight], levelOf: [] }
+    summary: "+1 on Knowledge (dungeoneering) and Survival underground."
+    effects:
+      - { kind: skill-modifier, skill: knowledge-dungeoneering, value: 1, vs: "underground" }
+      - { kind: skill-modifier, skill: survival, value: 1, vs: "underground" }
+  - id: half-orc-chain-fighter
+    name: Chain fighter
+    source: { kind: option, optionIds: [apg-half-orc-chain-fighter], levelOf: [] }
+    summary: "Proficient with flails and heavy flails, and treat dire flails and spiked chains as martial weapons."
+    effects:
+      - { kind: proficiency, id: flail }
+      - { kind: proficiency, id: heavy-flail }
+  - id: half-orc-gatecrasher
+    name: Gatecrasher
+    source: { kind: option, optionIds: [apg-half-orc-gatecrasher], levelOf: [] }
+    summary: "+2 on Strength checks to break objects and on sunder attempts."
+    effects:
+      - { kind: stat-modifier, stat: cmb, value: 2, vs: "to sunder" }
+  - id: half-orc-plagueborn
+    name: Plagueborn
+    source: { kind: option, optionIds: [apg-half-orc-plagueborn], levelOf: [] }
+    summary: "Resist disease, ingested poison, nausea and sickness."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: "against disease, ingested poisons, and becoming nauseated or sickened" }
+  - id: half-orc-rock-climber
+    name: Rock climber
+    source: { kind: option, optionIds: [apg-half-orc-rock-climber], levelOf: [] }
+    summary: "+1 on Acrobatics and Climb."
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 1 }
+      - { kind: skill-modifier, skill: climb, value: 1 }
+  - id: half-orc-sacred-tattoo
+    name: Sacred tattoo
+    source: { kind: option, optionIds: [apg-half-orc-sacred-tattoo], levelOf: [] }
+    summary: "+1 luck bonus on all saving throws."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 1, bonusType: luck }
+  - id: half-orc-scavenger
+    name: Scavenger
+    source: { kind: option, optionIds: [apg-half-orc-scavenger], levelOf: [] }
+    summary: "+2 racial bonus on Appraise, and on Perception to find hidden objects, spot spoiled food or identify a potion by taste."
+    effects:
+      - { kind: skill-modifier, skill: appraise, value: 2, bonusType: racial }
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial, vs: "to find hidden objects, determine if food is spoiled, or identify a potion by taste" }
+  - id: half-orc-toothy
+    name: Toothy
+    source: { kind: option, optionIds: [apg-half-orc-toothy], levelOf: [] }
+    summary: "A primary bite attack that deals 1d4 piercing damage."
+    effects: []
+  - id: halfling-craven
+    name: Craven
+    source: { kind: option, optionIds: [apg-halfling-craven], levelOf: [] }
+    summary: "+1 initiative and +1 to hit when flanking. -2 on saves against fear and no morale bonus on them. While afraid, +10 ft. base speed and +1 dodge bonus to AC."
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 1 }
+      - { kind: stat-modifier, stat: attack, value: 1, vs: "when flanking" }
+      - { kind: stat-modifier, stat: saves, value: -2, vs: "against fear" }
+  - id: halfling-low-blow
+    name: Low blow
+    source: { kind: option, optionIds: [apg-halfling-low-blow], levelOf: [] }
+    summary: "+1 on critical confirmation rolls against larger opponents."
+    effects: []
+  - id: halfling-outrider
+    name: Outrider
+    source: { kind: option, optionIds: [apg-halfling-outrider], levelOf: [] }
+    summary: "+2 on Handle Animal and Ride."
+    effects:
+      - { kind: skill-modifier, skill: handle-animal, value: 2 }
+      - { kind: skill-modifier, skill: ride, value: 2 }
+  - id: halfling-practicality
+    name: Practicality
+    source: { kind: option, optionIds: [apg-halfling-practicality], levelOf: [] }
+    summary: "+2 on one Craft or Profession skill, on Sense Motive and on saves against illusions."
+    effects:
+      - { kind: skill-modifier, skill: sense-motive, value: 2 }
+      - { kind: stat-modifier, stat: saves, value: 2, vs: "against illusions" }
+  - id: halfling-swift-as-shadows
+    name: Swift as shadows
+    source: { kind: option, optionIds: [apg-halfling-swift-as-shadows], levelOf: [] }
+    summary: "Reduce the Stealth penalty for moving by 5 and for sniping by 10."
+    effects: []
+  - id: halfling-underfoot
+    name: Underfoot
+    source: { kind: option, optionIds: [apg-halfling-underfoot], levelOf: [] }
+    summary: "+1 dodge bonus to AC against larger foes and +1 on Reflex saves against trample."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: dodge, vs: "against foes larger than you" }
+      - { kind: stat-modifier, stat: ref, value: 1, vs: "to avoid trample attacks" }
+  - id: halfling-wanderlust
+    name: Wanderlust
+    source: { kind: option, optionIds: [apg-halfling-wanderlust], levelOf: [] }
+    summary: "+2 on Knowledge (geography) and Survival. Caster level +1 for spells and abilities that provide or enhance movement."
+    effects:
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2 }
+      - { kind: skill-modifier, skill: survival, value: 2 }
+  - id: halfling-warslinger
+    name: Warslinger
+    source: { kind: option, optionIds: [apg-halfling-warslinger], levelOf: [] }
+    summary: "Reload a sling as a free action."
+    effects: []
+  - id: human-eye-for-talent
+    name: Eye for talent
+    source: { kind: option, optionIds: [apg-human-eye-for-talent], levelOf: [] }
+    summary: "+2 on Sense Motive. An animal companion, bonded mount, cohort or familiar gains +2 to one ability score of your choice."
+    effects:
+      - { kind: skill-modifier, skill: sense-motive, value: 2 }
+  - id: human-heart-of-the-fields
+    name: Heart of the fields
+    source: { kind: option, optionIds: [apg-human-heart-of-the-fields], levelOf: [] }
+    summary: "Half your character level as a bonus on one Craft or Profession skill. Once per day, ignore an effect that would make you fatigued or exhausted."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: human-heart-of-the-streets
+    name: Heart of the streets
+    source: { kind: option, optionIds: [apg-human-heart-of-the-streets], levelOf: [] }
+    summary: "+1 on Reflex saves and +1 dodge bonus to AC when adjacent to at least two allies. Crowds are not difficult terrain for you."
+    effects:
+      - { kind: stat-modifier, stat: ref, value: 1, vs: "when adjacent to at least two allies" }
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: dodge, vs: "when adjacent to at least two allies" }
+  - id: human-heart-of-the-wilderness
+    name: Heart of the wilderness
+    source: { kind: option, optionIds: [apg-human-heart-of-the-wilderness], levelOf: [] }
+    summary: "Half your character level on Survival, +5 on Constitution checks to stabilize, and half your character level added to Constitution for the negative hit points that kill you."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: { level: { divisor: 2 }, levelBasis: character } }

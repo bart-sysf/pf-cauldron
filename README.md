@@ -1,6 +1,6 @@
 # Cauldron
 
-Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), gear, spells, crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
+Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing) and, from the Advanced Player's Guide, alternate racial traits, favored class options, feats and spells, gear, spells, crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
 
 ## Develop locally
 
@@ -43,7 +43,7 @@ Production runs on the SyS-F K3s cluster from sysf-orchestrator `k3s/apps/pf-fea
 
 ## Rules sources
 
-Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.
+Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md), the [Advanced Player's Guide provenance](src/data/pf1e/apg/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.
 
 ## Package and release
 
@@ -95,6 +95,14 @@ Put each bundled source in its own directory under `src/data/pf1e/`, with one `m
 A `choice-groups` entry sets the category name and its order. A `choice-grants` entry gives that group an allowance, a pool and an optional owner. The owner can require a named race or class, or any class. A fixed allowance takes one to ten picks. Language grants use the final Intelligence modifier and the race's `bonusLanguages` list. Feat grants specify `general` or `combat`. A fixed feat allowance creates one slot per pick and uses the grant ID for the first, then appends `:2`, `:3`, and so on. Existing `extra-feat` race and class effects produce the same slots.
 
 A `choice-options` entry can join an existing group or target one grant using `grantId`. Requirements can name a `race` or `class`, require `any-class`, or check a `minimum-ability` against the final ability score. Options can modify a statistic or add skill ranks. An ability adjustment pool takes one pick and accepts explicit ability adjustments with identity-based requirements. This lets adjustments count toward later qualifications.
+
+An alternate racial trait is a `choice-options` entry in an `alternate-racial-traits` grant owned by a race. `replaces` lists the race feature IDs it removes. The entry's effects live on a `features` entry whose source is that option. For example, the dwarf Ancient Enmity option has `replaces: [dwarf-hatred]` and `prerequisites: [{ kind: race, id: dwarf }]`.
+
+A choice grant with `trait` belongs to that race feature and disappears when the trait is replaced. A grant with `requiresOption` exists only while that option is an effective pick. Race effects of kind `extra-feat` and `skill-ranks` take a `trait` too, and a race's `favoredClassTrait` names the trait that gives its second favored class.
+
+A favored class option is a `choice-options` entry in `favored-benefit` with `favored: { perPicks: n }`. Its numeric stat, skill or feature-use effects apply once for every `n` picks, rounded down, multiplied by that count. The dwarf fighter option is the example.
+
+The `races` prerequisite (`ids` of at least two races) passes for any listed race. The `racial-trait` prerequisite passes while any listed race feature is active, so a replaced trait fails it. A metamagic feat can set `metamagic: 0` for no level increase.
 
 The test-only Training source adds [Stone hall practice and Drill routine](tests/fixtures/catalog/extension/grants.yaml) for Dwarves and Fighters. Its [options](tests/fixtures/catalog/extension/options.yaml) also add Extra Training to Core's favored class benefit category. A grant points to the race or class that provides the allowance. The manifest identifies the source book for each option.
 

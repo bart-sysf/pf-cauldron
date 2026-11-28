@@ -1,0 +1,1141 @@
+# Advanced Player's Guide spells with at least one Core-class level. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/advancedSpellLists.html), Open Game Content under the OGL 1.0a.
+# Levels list Core classes only; the APG class specs add their own levels.
+kind: spells
+entries:
+  - id: accelerate-poison
+    name: "Accelerate Poison"
+    levels: { druid: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: acid-pit
+    name: "Acid Pit"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: conjuration
+    descriptors: [acid]
+  - id: allfood
+    name: "Allfood"
+    levels: { ranger: 2 }
+    school: transmutation
+    descriptors: []
+  - id: alter-winds
+    name: "Alter Winds"
+    levels: { druid: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: [air]
+  - id: ant-haul
+    name: "Ant Haul"
+    levels: { cleric: 1, druid: 1, ranger: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: aqueous-orb
+    name: "Aqueous Orb"
+    levels: { druid: 3, sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: [water]
+  - id: arcane-concordance
+    name: "Arcane Concordance"
+    levels: { bard: 3 }
+    school: evocation
+    descriptors: []
+  - id: arrow-eruption
+    name: "Arrow Eruption"
+    levels: { ranger: 2, sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: []
+  - id: aspect-of-the-bear
+    name: "Aspect of the Bear"
+    levels: { druid: 2, ranger: 2 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: aspect-of-the-falcon
+    name: "Aspect of the Falcon"
+    levels: { druid: 1, ranger: 1 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: aspect-of-the-stag
+    name: "Aspect of the Stag"
+    levels: { druid: 4, ranger: 3 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: aspect-of-the-wolf
+    name: "Aspect of the Wolf"
+    levels: { druid: 5, ranger: 4 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: aura-of-greater-courage
+    name: "Aura of Greater Courage"
+    levels: { paladin: 2 }
+    school: abjuration
+    descriptors: []
+    components: { df: required }
+  - id: ball-lightning
+    name: "Ball Lightning"
+    levels: { druid: 4, sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [air, electricity]
+    components: { df: instead-of-material }
+  - id: bard-s-escape
+    name: "Bard's Escape"
+    levels: { bard: 5 }
+    school: conjuration
+    descriptors: []
+  - id: beguiling-gift
+    name: "Beguiling Gift"
+    levels: { bard: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: bestow-grace
+    name: "Bestow Grace"
+    levels: { paladin: 2 }
+    school: abjuration
+    descriptors: []
+    components: { df: required }
+  - id: blaze-of-glory
+    name: "Blaze of Glory"
+    levels: { paladin: 4 }
+    school: conjuration
+    descriptors: [good, mind-affecting]
+  - id: blessing-of-courage-and-life
+    name: "Blessing of Courage and Life"
+    levels: { cleric: 2, paladin: 2 }
+    school: conjuration
+    descriptors: []
+    components: { df: required }
+  - id: blessing-of-fervor
+    name: "Blessing of Fervor"
+    levels: { cleric: 4 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: blessing-of-the-salamander
+    name: "Blessing of the Salamander"
+    levels: { druid: 5, ranger: 4 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: blood-biography
+    name: "Blood Biography"
+    levels: { bard: 2, cleric: 3, sorcerer: 3, wizard: 3 }
+    school: divination
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: bloodhound
+    name: "Bloodhound"
+    levels: { ranger: 2 }
+    school: transmutation
+    descriptors: []
+  - id: bloody-claws
+    name: "Bloody Claws"
+    levels: { druid: 4, ranger: 3 }
+    school: necromancy
+    descriptors: []
+    components: { df: required }
+  - id: borrow-fortune
+    name: "Borrow Fortune"
+    levels: { cleric: 3 }
+    school: evocation
+    descriptors: []
+  - id: borrow-skill
+    name: "Borrow Skill"
+    levels: { bard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: bow-spirit
+    name: "Bow Spirit"
+    levels: { ranger: 4 }
+    school: conjuration
+    descriptors: []
+    components: { df: required }
+  - id: break
+    name: "Break"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: brilliant-inspiration
+    name: "Brilliant Inspiration"
+    levels: { bard: 6 }
+    school: evocation
+    descriptors: [language-dependent]
+  - id: bristle
+    name: "Bristle"
+    levels: { druid: 1 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: burning-gaze
+    name: "Burning Gaze"
+    levels: { druid: 2, sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [fire]
+    components: { df: instead-of-material }
+  - id: cacophonous-call
+    name: "Cacophonous Call"
+    levels: { bard: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: cacophonous-call-mass
+    name: "Cacophonous Call, Mass"
+    levels: { bard: 5 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: calcific-touch
+    name: "Calcific Touch"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: [earth]
+  - id: call-animal
+    name: "Call Animal"
+    levels: { druid: 1, ranger: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: campfire-wall
+    name: "Campfire Wall"
+    levels: { bard: 3, druid: 2, ranger: 2, sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [fire, light]
+    components: { df: instead-of-material }
+  - id: challenge-evil
+    name: "Challenge Evil"
+    levels: { paladin: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+    components: { df: required }
+  - id: chameleon-stride
+    name: "Chameleon Stride"
+    levels: { ranger: 2 }
+    school: illusion
+    descriptors: []
+    components: { df: required }
+  - id: clashing-rocks
+    name: "Clashing Rocks"
+    levels: { druid: 9, sorcerer: 9, wizard: 9 }
+    school: conjuration
+    descriptors: [earth]
+  - id: cleanse
+    name: "Cleanse"
+    levels: { cleric: 5 }
+    school: evocation
+    descriptors: []
+    components: { df: required }
+  - id: cloak-of-dreams
+    name: "Cloak of Dreams"
+    levels: { bard: 5, sorcerer: 6, wizard: 6 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: cloak-of-shade
+    name: "Cloak of Shade"
+    levels: { druid: 1, ranger: 1 }
+    school: abjuration
+    descriptors: []
+  - id: cloak-of-winds
+    name: "Cloak of Winds"
+    levels: { druid: 3, ranger: 3, sorcerer: 3, wizard: 3 }
+    school: abjuration
+    descriptors: [air]
+  - id: contagious-flame
+    name: "Contagious Flame"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: evocation
+    descriptors: [fire]
+  - id: coordinated-effort
+    name: "Coordinated Effort"
+    levels: { bard: 3 }
+    school: divination
+    descriptors: []
+  - id: corruption-resistance
+    name: "Corruption Resistance"
+    levels: { paladin: 2 }
+    school: abjuration
+    descriptors: [chaotic, evil, good, lawful]
+    components: { df: required }
+  - id: crafter-s-curse
+    name: "Crafter's Curse"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: crafter-s-fortune
+    name: "Crafter's Fortune"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: create-pit
+    name: "Create Pit"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: []
+  - id: create-treasure-map
+    name: "Create Treasure Map"
+    levels: { bard: 2, druid: 3, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: divination
+    descriptors: []
+  - id: cup-of-dust
+    name: "Cup of Dust"
+    levels: { druid: 3 }
+    school: transmutation
+    descriptors: []
+  - id: dancing-lantern
+    name: "Dancing Lantern"
+    levels: { bard: 1, cleric: 1, ranger: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: [fire, light]
+  - id: deadly-finale
+    name: "Deadly Finale"
+    levels: { bard: 6 }
+    school: evocation
+    descriptors: [sonic]
+  - id: deafening-song-bolt
+    name: "Deafening Song Bolt"
+    levels: { bard: 5 }
+    school: evocation
+    descriptors: [sonic]
+  - id: deflection
+    name: "Deflection"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: abjuration
+    descriptors: [force]
+  - id: denounce
+    name: "Denounce"
+    levels: { bard: 4 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+  - id: detect-aberration
+    name: "Detect Aberration"
+    levels: { druid: 1, ranger: 1 }
+    school: divination
+    descriptors: []
+  - id: detonate
+    name: "Detonate"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [acid, cold, electricity, fire]
+  - id: devolution
+    name: "Devolution"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: discordant-blast
+    name: "Discordant Blast"
+    levels: { bard: 4 }
+    school: evocation
+    descriptors: [sonic]
+  - id: divine-transfer
+    name: "Divine Transfer"
+    levels: { paladin: 3 }
+    school: necromancy
+    descriptors: []
+  - id: divine-vessel
+    name: "Divine Vessel"
+    levels: { cleric: 8 }
+    school: transmutation
+    descriptors: [chaotic, evil, good, lawful]
+  - id: draconic-reservoir
+    name: "Draconic Reservoir"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [acid, cold, electricity, fire]
+  - id: dragon-s-breath
+    name: "Dragon's Breath"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [acid, cold, electricity, fire]
+  - id: dust-of-twilight
+    name: "Dust of Twilight"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: [darkness]
+  - id: eagle-eye
+    name: "Eagle Eye"
+    levels: { druid: 2, ranger: 2 }
+    school: divination
+    descriptors: []
+  - id: elemental-aura
+    name: "Elemental Aura"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [acid, cold, electricity, fire]
+  - id: elemental-speech
+    name: "Elemental Speech"
+    levels: { bard: 3, cleric: 3, druid: 2, sorcerer: 2, wizard: 2 }
+    school: divination
+    descriptors: [air, earth, fire, water]
+  - id: elemental-touch
+    name: "Elemental Touch"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [acid, cold, electricity, fire]
+  - id: enemy-hammer
+    name: "Enemy Hammer"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: enter-image
+    name: "Enter Image"
+    levels: { bard: 2, cleric: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: euphoric-tranquility
+    name: "Euphoric Tranquility"
+    levels: { bard: 6, cleric: 8, druid: 8, sorcerer: 8, wizard: 8 }
+    school: enchantment
+    descriptors: [mind-affecting]
+    components: { df: instead-of-material }
+  - id: expeditious-excavation
+    name: "Expeditious Excavation"
+    levels: { druid: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: [earth]
+  - id: expend
+    name: "Expend"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: abjuration
+    descriptors: []
+  - id: feast-of-ashes
+    name: "Feast of Ashes"
+    levels: { druid: 2 }
+    school: transmutation
+    descriptors: []
+  - id: feather-step
+    name: "Feather Step"
+    levels: { bard: 1, druid: 1, ranger: 1 }
+    school: transmutation
+    descriptors: []
+  - id: feather-step-mass
+    name: "Feather Step, Mass"
+    levels: { bard: 3, druid: 3, ranger: 3 }
+    school: transmutation
+    descriptors: []
+  - id: fiery-body
+    name: "Fiery Body"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: transmutation
+    descriptors: [fire]
+  - id: fire-breath
+    name: "Fire Breath"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [fire]
+  - id: fire-of-entanglement
+    name: "Fire of Entanglement"
+    levels: { paladin: 2 }
+    school: evocation
+    descriptors: []
+  - id: fire-of-judgment
+    name: "Fire of Judgment"
+    levels: { paladin: 3 }
+    school: evocation
+    descriptors: []
+  - id: fire-of-vengeance
+    name: "Fire of Vengeance"
+    levels: { paladin: 4 }
+    school: evocation
+    descriptors: [fire]
+  - id: fire-snake
+    name: "Fire Snake"
+    levels: { druid: 5, sorcerer: 5, wizard: 5 }
+    school: evocation
+    descriptors: [fire]
+  - id: firebrand
+    name: "Firebrand"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: [fire]
+  - id: firefall
+    name: "Firefall"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: [fire]
+  - id: flare-burst
+    name: "Flare Burst"
+    levels: { bard: 1, druid: 1, sorcerer: 1, wizard: 1 }
+    school: evocation
+    descriptors: []
+  - id: fluid-form
+    name: "Fluid Form"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: [water]
+  - id: fly-mass
+    name: "Fly, Mass"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: foe-to-friend
+    name: "Foe to Friend"
+    levels: { bard: 5 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: fool-s-forbiddance
+    name: "Fool's Forbiddance"
+    levels: { bard: 6 }
+    school: abjuration
+    descriptors: [mind-affecting]
+  - id: forced-repentance
+    name: "Forced Repentance"
+    levels: { paladin: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+    components: { df: required }
+  - id: frozen-note
+    name: "Frozen Note"
+    levels: { bard: 5 }
+    school: enchantment
+    descriptors: [mind-affecting, sonic]
+  - id: gallant-inspiration
+    name: "Gallant Inspiration"
+    levels: { bard: 2 }
+    school: divination
+    descriptors: []
+  - id: getaway
+    name: "Getaway"
+    levels: { bard: 6, sorcerer: 6, wizard: 6 }
+    school: conjuration
+    descriptors: []
+  - id: geyser
+    name: "Geyser"
+    levels: { druid: 4, sorcerer: 5, wizard: 5 }
+    school: conjuration
+    descriptors: [fire, water]
+    components: { df: instead-of-material }
+  - id: ghostbane-dirge
+    name: "Ghostbane Dirge"
+    levels: { bard: 2, cleric: 2, paladin: 1 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: ghostbane-dirge-mass
+    name: "Ghostbane Dirge, Mass"
+    levels: { bard: 4, cleric: 5, paladin: 3 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: glide
+    name: "Glide"
+    levels: { druid: 2, ranger: 1, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: grace
+    name: "Grace"
+    levels: { cleric: 2, paladin: 1 }
+    school: abjuration
+    descriptors: []
+  - id: gravity-bow
+    name: "Gravity Bow"
+    levels: { ranger: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: grove-of-respite
+    name: "Grove of Respite"
+    levels: { druid: 4, ranger: 4 }
+    school: conjuration
+    descriptors: []
+  - id: guiding-star
+    name: "Guiding Star"
+    levels: { cleric: 3, ranger: 2 }
+    school: divination
+    descriptors: []
+  - id: hero-s-defiance
+    name: "Hero's Defiance"
+    levels: { paladin: 1 }
+    school: conjuration
+    descriptors: []
+  - id: heroic-finale
+    name: "Heroic Finale"
+    levels: { bard: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: hidden-speech
+    name: "Hidden Speech"
+    levels: { bard: 2 }
+    school: transmutation
+    descriptors: [language-dependent]
+    components: { df: instead-of-material }
+  - id: hide-campsite
+    name: "Hide Campsite"
+    levels: { druid: 3, ranger: 2 }
+    school: illusion
+    descriptors: []
+  - id: holy-whisper
+    name: "Holy Whisper"
+    levels: { paladin: 3 }
+    school: evocation
+    descriptors: [good]
+  - id: honeyed-tongue
+    name: "Honeyed Tongue"
+    levels: { bard: 2, paladin: 1 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: hunter-s-eye
+    name: "Hunter's Eye"
+    levels: { ranger: 2 }
+    school: divination
+    descriptors: []
+    components: { df: required }
+  - id: hunter-s-howl
+    name: "Hunter's Howl"
+    levels: { ranger: 1 }
+    school: necromancy
+    descriptors: [fear, mind-affecting]
+  - id: hydraulic-push
+    name: "Hydraulic Push"
+    levels: { druid: 1, sorcerer: 1, wizard: 1 }
+    school: evocation
+    descriptors: [water]
+  - id: hydraulic-torrent
+    name: "Hydraulic Torrent"
+    levels: { druid: 3, sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [water]
+  - id: innocence
+    name: "Innocence"
+    levels: { bard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: instant-armor
+    name: "Instant Armor"
+    levels: { cleric: 2, paladin: 2 }
+    school: conjuration
+    descriptors: [force]
+    components: { df: required }
+  - id: instant-enemy
+    name: "Instant Enemy"
+    levels: { ranger: 3 }
+    school: enchantment
+    descriptors: []
+  - id: invigorate
+    name: "Invigorate"
+    levels: { bard: 1 }
+    school: illusion
+    descriptors: []
+  - id: invigorate-mass
+    name: "Invigorate, Mass"
+    levels: { bard: 3 }
+    school: illusion
+    descriptors: []
+  - id: jester-s-jaunt
+    name: "Jester's Jaunt"
+    levels: { bard: 3 }
+    school: conjuration
+    descriptors: []
+  - id: keen-senses
+    name: "Keen Senses"
+    levels: { druid: 1, ranger: 1 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: king-s-castle
+    name: "King's Castle"
+    levels: { paladin: 4 }
+    school: conjuration
+    descriptors: []
+    components: { df: required }
+  - id: knight-s-calling
+    name: "Knight's Calling"
+    levels: { paladin: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+    components: { df: required }
+  - id: lead-blades
+    name: "Lead Blades"
+    levels: { ranger: 1 }
+    school: transmutation
+    descriptors: []
+  - id: life-bubble
+    name: "Life Bubble"
+    levels: { cleric: 5, druid: 4, ranger: 3, sorcerer: 5, wizard: 5 }
+    school: abjuration
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: light-lance
+    name: "Light Lance"
+    levels: { paladin: 2 }
+    school: evocation
+    descriptors: [good, light]
+  - id: lily-pad-stride
+    name: "Lily Pad Stride"
+    levels: { druid: 3 }
+    school: transmutation
+    descriptors: []
+  - id: lockjaw
+    name: "Lockjaw"
+    levels: { druid: 2, ranger: 2 }
+    school: transmutation
+    descriptors: []
+  - id: marks-of-forbiddance
+    name: "Marks Of Forbiddance"
+    levels: { paladin: 3 }
+    school: abjuration
+    descriptors: [mind-affecting]
+  - id: memory-lapse
+    name: "Memory Lapse"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: moonstruck
+    name: "Moonstruck"
+    levels: { druid: 4, sorcerer: 4, wizard: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: nap-stack
+    name: "Nap Stack"
+    levels: { cleric: 3 }
+    school: necromancy
+    descriptors: []
+  - id: natural-rhythm
+    name: "Natural Rhythm"
+    levels: { druid: 2 }
+    school: transmutation
+    descriptors: []
+  - id: nature-s-exile
+    name: "Nature's Exile"
+    levels: { druid: 3 }
+    school: transmutation
+    descriptors: []
+  - id: negate-aroma
+    name: "Negate Aroma"
+    levels: { druid: 1, ranger: 1 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: oath-of-peace
+    name: "Oath of Peace"
+    levels: { paladin: 4 }
+    school: abjuration
+    descriptors: []
+  - id: oracle-s-burden
+    name: "Oracle's Burden"
+    levels: { cleric: 2 }
+    school: necromancy
+    descriptors: []
+  - id: pain-strike
+    name: "Pain Strike"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [evil]
+  - id: pain-strike-mass
+    name: "Pain Strike, Mass"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: evocation
+    descriptors: [evil]
+  - id: paladin-s-sacrifice
+    name: "Paladin's Sacrifice"
+    levels: { paladin: 2 }
+    school: abjuration
+    descriptors: []
+    components: { df: required }
+  - id: perceive-cues
+    name: "Perceive Cues"
+    levels: { ranger: 2 }
+    school: transmutation
+    descriptors: []
+  - id: phantasmal-revenge
+    name: "Phantasmal Revenge"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: illusion
+    descriptors: [fear, mind-affecting]
+  - id: phantasmal-web
+    name: "Phantasmal Web"
+    levels: { bard: 5, sorcerer: 5, wizard: 5 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: pied-piping
+    name: "Pied Piping"
+    levels: { bard: 6 }
+    school: enchantment
+    descriptors: [mind-affecting, sonic]
+  - id: pillar-of-life
+    name: "Pillar of Life"
+    levels: { cleric: 5 }
+    school: conjuration
+    descriptors: [light]
+    components: { df: required }
+  - id: planar-adaptation
+    name: "Planar Adaptation"
+    levels: { cleric: 4, sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: planar-adaptation-mass
+    name: "Planar Adaptation, Mass"
+    levels: { cleric: 6, sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: pox-pustules
+    name: "Pox Pustules"
+    levels: { druid: 2 }
+    school: necromancy
+    descriptors: []
+  - id: protective-spirit
+    name: "Protective Spirit"
+    levels: { ranger: 2 }
+    school: conjuration
+    descriptors: []
+    components: { df: required }
+  - id: purging-finale
+    name: "Purging Finale"
+    levels: { bard: 3 }
+    school: conjuration
+    descriptors: []
+  - id: rally-point
+    name: "Rally Point"
+    levels: { paladin: 1 }
+    school: enchantment
+    descriptors: [good, mind-affecting]
+    components: { df: required }
+  - id: rampart
+    name: "Rampart"
+    levels: { druid: 7, sorcerer: 7, wizard: 7 }
+    school: conjuration
+    descriptors: [earth]
+  - id: residual-tracking
+    name: "Residual Tracking"
+    levels: { ranger: 1 }
+    school: divination
+    descriptors: []
+  - id: resounding-blow
+    name: "Resounding Blow"
+    levels: { paladin: 4 }
+    school: evocation
+    descriptors: [sonic]
+  - id: rest-eternal
+    name: "Rest Eternal"
+    levels: { cleric: 4, druid: 5 }
+    school: necromancy
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: restful-sleep
+    name: "Restful Sleep"
+    levels: { bard: 1 }
+    school: necromancy
+    descriptors: []
+  - id: reviving-finale
+    name: "Reviving Finale"
+    levels: { bard: 3 }
+    school: conjuration
+    descriptors: []
+  - id: righteous-vigor
+    name: "Righteous Vigor"
+    levels: { paladin: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+    components: { df: required }
+  - id: river-of-wind
+    name: "River of Wind"
+    levels: { druid: 4, sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [air]
+  - id: sacred-bond
+    name: "Sacred Bond"
+    levels: { cleric: 3, paladin: 2 }
+    school: conjuration
+    descriptors: []
+  - id: sacrificial-oath
+    name: "Sacrificial Oath"
+    levels: { paladin: 4 }
+    school: abjuration
+    descriptors: []
+    components: { df: required }
+  - id: saddle-surge
+    name: "Saddle Surge"
+    levels: { paladin: 2 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: sanctify-armor
+    name: "Sanctify Armor"
+    levels: { paladin: 3 }
+    school: abjuration
+    descriptors: [good]
+  - id: saving-finale
+    name: "Saving Finale"
+    levels: { bard: 1 }
+    school: evocation
+    descriptors: [mind-affecting]
+  - id: scent-trail
+    name: "Scent Trail"
+    levels: { druid: 2 }
+    school: transmutation
+    descriptors: []
+  - id: sculpt-corpse
+    name: "Sculpt Corpse"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: necromancy
+    descriptors: []
+  - id: seamantle
+    name: "Seamantle"
+    levels: { druid: 8, sorcerer: 8, wizard: 8 }
+    school: conjuration
+    descriptors: [water]
+  - id: seek-thoughts
+    name: "Seek Thoughts"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: divination
+    descriptors: [mind-affecting]
+  - id: shadow-projection
+    name: "Shadow Projection"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: necromancy
+    descriptors: [evil]
+  - id: share-language
+    name: "Share Language"
+    levels: { bard: 1, cleric: 2, druid: 2, sorcerer: 2, wizard: 2 }
+    school: divination
+    descriptors: []
+  - id: share-senses
+    name: "Share Senses"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: divination
+    descriptors: []
+  - id: shifting-sand
+    name: "Shifting Sand"
+    levels: { druid: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: [earth]
+  - id: sift
+    name: "Sift"
+    levels: { bard: 0 }
+    school: divination
+    descriptors: []
+  - id: sirocco
+    name: "Sirocco"
+    levels: { druid: 6, sorcerer: 6, wizard: 6 }
+    school: evocation
+    descriptors: [air, fire]
+    components: { df: instead-of-material }
+  - id: slipstream
+    name: "Slipstream"
+    levels: { druid: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: [water]
+    components: { df: instead-of-material }
+  - id: snake-staff
+    name: "Snake Staff"
+    levels: { cleric: 5, druid: 5 }
+    school: transmutation
+    descriptors: []
+  - id: solid-note
+    name: "Solid Note"
+    levels: { bard: 1 }
+    school: conjuration
+    descriptors: []
+  - id: spark
+    name: "Spark"
+    levels: { bard: 0, cleric: 0, druid: 0, sorcerer: 0, wizard: 0 }
+    school: evocation
+    descriptors: [fire]
+  - id: spiked-pit
+    name: "Spiked Pit"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: []
+  - id: spiritual-ally
+    name: "Spiritual Ally"
+    levels: { cleric: 4 }
+    school: evocation
+    descriptors: [force]
+    components: { df: required }
+  - id: stay-the-hand
+    name: "Stay the Hand"
+    levels: { paladin: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+    components: { df: required }
+  - id: stone-call
+    name: "Stone Call"
+    levels: { druid: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: [earth]
+    components: { df: required }
+  - id: stone-fist
+    name: "Stone Fist"
+    levels: { druid: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: [earth]
+  - id: stormbolts
+    name: "Stormbolts"
+    levels: { cleric: 8, druid: 8, sorcerer: 8, wizard: 8 }
+    school: evocation
+    descriptors: [electricity]
+    components: { df: instead-of-material }
+  - id: strong-jaw
+    name: "Strong Jaw"
+    levels: { druid: 4, ranger: 3 }
+    school: transmutation
+    descriptors: []
+  - id: stumble-gap
+    name: "Stumble Gap"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: []
+  - id: stunning-finale
+    name: "Stunning Finale"
+    levels: { bard: 5 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: suffocation
+    name: "Suffocation"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: necromancy
+    descriptors: []
+  - id: suffocation-mass
+    name: "Suffocation, Mass"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: necromancy
+    descriptors: []
+  - id: swarm-skin
+    name: "Swarm Skin"
+    levels: { druid: 6 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: thorn-body
+    name: "Thorn Body"
+    levels: { druid: 4 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: threefold-aspect
+    name: "Threefold Aspect"
+    levels: { druid: 5 }
+    school: transmutation
+    descriptors: []
+  - id: thundering-drums
+    name: "Thundering Drums"
+    levels: { bard: 3 }
+    school: evocation
+    descriptors: [sonic]
+  - id: timely-inspiration
+    name: "Timely Inspiration"
+    levels: { bard: 1 }
+    school: divination
+    descriptors: []
+  - id: tireless-pursuers
+    name: "Tireless Pursuers"
+    levels: { ranger: 3 }
+    school: transmutation
+    descriptors: []
+  - id: tireless-pursuit
+    name: "Tireless Pursuit"
+    levels: { ranger: 1 }
+    school: transmutation
+    descriptors: []
+  - id: touch-of-gracelessness
+    name: "Touch of Gracelessness"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: touch-of-the-sea
+    name: "Touch of the Sea"
+    levels: { druid: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: treasure-stitching
+    name: "Treasure Stitching"
+    levels: { bard: 4, cleric: 5, sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: true-form
+    name: "True Form"
+    levels: { druid: 4, sorcerer: 4, wizard: 4 }
+    school: abjuration
+    descriptors: []
+  - id: tsunami
+    name: "Tsunami"
+    levels: { druid: 9, sorcerer: 9, wizard: 9 }
+    school: conjuration
+    descriptors: [water]
+  - id: twilight-knife
+    name: "Twilight Knife"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [force]
+  - id: unwilling-shield
+    name: "Unwilling Shield"
+    levels: { bard: 5, sorcerer: 6, wizard: 6 }
+    school: necromancy
+    descriptors: []
+  - id: unwitting-ally
+    name: "Unwitting Ally"
+    levels: { bard: 0 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: vanish
+    name: "Vanish"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: illusion
+    descriptors: []
+  - id: veil-of-positive-energy
+    name: "Veil of Positive Energy"
+    levels: { paladin: 1 }
+    school: abjuration
+    descriptors: [good]
+    components: { df: required }
+  - id: venomous-bolt
+    name: "Venomous Bolt"
+    levels: { ranger: 3 }
+    school: necromancy
+    descriptors: []
+  - id: versatile-weapon
+    name: "Versatile Weapon"
+    levels: { bard: 2, ranger: 2, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: vortex
+    name: "Vortex"
+    levels: { druid: 7, sorcerer: 7, wizard: 7 }
+    school: evocation
+    descriptors: [water]
+    components: { df: instead-of-material }
+  - id: wake-of-light
+    name: "Wake of Light"
+    levels: { paladin: 2 }
+    school: evocation
+    descriptors: [good]
+    components: { df: required }
+  - id: wall-of-lava
+    name: "Wall of Lava"
+    levels: { druid: 8, sorcerer: 8, wizard: 8 }
+    school: conjuration
+    descriptors: [earth, fire]
+    components: { df: instead-of-material }
+  - id: wall-of-suppression
+    name: "Wall of Suppression"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: abjuration
+    descriptors: []
+  - id: wandering-star-motes
+    name: "Wandering Star Motes"
+    levels: { bard: 4, sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: [light, mind-affecting]
+  - id: weapon-of-awe
+    name: "Weapon of Awe"
+    levels: { cleric: 2, paladin: 2 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: winds-of-vengeance
+    name: "Winds of Vengeance"
+    levels: { cleric: 9, druid: 9, sorcerer: 9, wizard: 9 }
+    school: evocation
+    descriptors: [air]
+    components: { df: required }
+  - id: world-wave
+    name: "World Wave"
+    levels: { druid: 9, sorcerer: 9, wizard: 9 }
+    school: transmutation
+    descriptors: [earth, water]
+    components: { df: required }
+  - id: wrathful-mantle
+    name: "Wrathful Mantle"
+    levels: { cleric: 3, paladin: 3 }
+    school: evocation
+    descriptors: [force, light]
+    components: { df: required }
