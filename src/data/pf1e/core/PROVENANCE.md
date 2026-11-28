@@ -110,3 +110,5 @@ Core spells come from the Core Rulebook spell pages on the legacy PRD at
 legacy.aonprd.com (https://legacy.aonprd.com/coreRulebook/spellIndex.html),
 collected 2026-11-25. Open Game Content under the OGL 1.0a. The file loads on the
 Spells tab only and is not part of the eager catalog.
+
+The Core race traits Obsessive, Adaptability, Bonus feat and Skilled are listed as features so alternate racial traits can replace them.

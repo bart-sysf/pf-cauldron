@@ -4,6 +4,7 @@ import { extraAllowance, sameAllowance } from './effects';
 import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from './ability-generation';
 import { characterProgression, favoredClasses, oldLevelPicks, startingLevelGrants, startingRuleContext, type StartingState } from './progression';
 import { classEligibility } from './prerequisites';
+import { alternateTraits, favoredClassLimit, raceEffects } from './racial-traits';
 import { spellIssues } from './spell-preparation';
 import { inventoryIssues } from './source-issues';
 import { turnedOffMessage } from '../catalog/character-catalog';
@@ -28,7 +29,8 @@ export interface AdvancementEntry {
   classId: string;
   hitDieResult: number;
   abilityIncrease?: AbilityId;
-  favoredBenefit?: 'hp' | 'skill';
+  /** `'hp'`, `'skill'` or a favored-benefit option id with `favored`. */
+  favoredBenefit?: string;
   skillRanks: Record<string, number>;
   picks: Record<string, string[]>;
   replacements: { grantId: string; previousId: string; optionId: string }[];
@@ -366,7 +368,8 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   if (!characterClass) issue('class', choices.classId ? turnedOffMessage(catalog, ['classes'], choices.classId) ?? 'Choose a class from the current catalog.' : 'Choose a class.');
 
   const favored = favoredClasses(choices);
-  const favoredLimit = race?.favoredClassCount ?? 1;
+  const traits = alternateTraits(catalog, choices.raceId, choices.picks);
+  const favoredLimit = favoredClassLimit(race, traits.replaced);
   const namedFavored = favored.filter((id) => catalog.classes.some((entry) => entry.id === id));
   if (characterClass && (namedFavored.length !== favoredLimit || new Set(namedFavored).size !== favoredLimit)) {
     issue('favored-classes', favoredLimit === 1 ? 'Choose a favored class.' : 'Choose a second favored class.');
@@ -376,10 +379,10 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     if (restriction) issues.push(restriction);
   }
   const choiceEvaluator = makeChoiceEvaluator(catalog, oldLevelPicks(choices), {
-    race, characterClass, favoredAtStart: Boolean(characterClass && favored.includes(characterClass.id)),
+    race, characterClass, favoredAtStart: Boolean(characterClass && favored.includes(characterClass.id)), traits,
   });
   const automaticEffects: SourcedEffect[] = [
-    ...(race?.effects ?? []).map((effect) => ({ effect, source: race!.name })),
+    ...raceEffects(race, traits.replaced).map((effect) => ({ effect, source: race!.name })),
     ...(characterClass?.effects ?? []).map((effect) => ({ effect, source: characterClass!.name })),
   ];
   const adjustments = [...automaticEffects.map(({ effect }) => effect), ...choiceEvaluator.adjustments].filter(

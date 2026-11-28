@@ -1,0 +1,6 @@
+# Advanced Player's Guide alternate racial traits. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/advancedRaces.html), Open Game Content under the OGL 1.0a.
+kind: choice-groups
+entries:
+  - { id: alternate-racial-traits, name: Alternate racial traits, order: 45 }
+  - { id: alternate-trait-choices, name: Alternate trait choices, order: 46 }

@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { abilities, abilityNames, type CharacterChoices, type CharacterStep, type evaluateCharacter } from '../engine/character';
 import { choiceGroupsForSection, levelEditHref, sectionHref, sectionLabels } from '../engine/character-sections';
 import { classLevelRows, levelRows } from '../engine/level-edit';
+import { alternateTraits, raceTraitNames } from '../engine/racial-traits';
 import CharacterFeatures from './CharacterFeatures.vue';
 import HeartIcon from './HeartIcon.vue';
 import type { Catalog } from '../catalog/types';
@@ -176,7 +177,7 @@ function choiceEntries(group: Group) {
             <summary>Level history</summary>
             <div v-if="result.race" class="feature-group">
               <h3>{{ result.race.name }}</h3>
-              <p>{{ result.race.features.join(', ') }}</p>
+              <p>{{ raceTraitNames(catalog, result.race, alternateTraits(catalog, choices.raceId, choices.picks).replaced).join(', ') }}</p>
             </div>
             <div v-for="entry in result.progression.classHistory" :key="entry.id" class="feature-group">
               <h3>{{ entry.name }} {{ entry.level }}</h3>

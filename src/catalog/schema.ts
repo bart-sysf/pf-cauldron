@@ -133,6 +133,8 @@ const prerequisite = z.discriminatedUnion('kind', [
   ...(['feat', 'class-feature', 'proficiency'] as const)
     .map((kind) => z.strictObject({ kind: z.literal(kind), id })),
   z.strictObject({ kind: z.literal('without-class-feature'), ids: z.array(id).min(1) }),
+  z.strictObject({ kind: z.literal('races'), ids: z.array(id).min(2) }),
+  z.strictObject({ kind: z.literal('racial-trait'), ids: z.array(id).min(1) }),
   z.strictObject({ kind: z.literal('deity-domain'), id }),
   z.strictObject({ kind: z.literal('alignment-domain'), component: z.enum(['Lawful', 'Chaotic', 'Good', 'Evil']) }),
   z.strictObject({ kind: z.literal('special'), note: z.string().trim().min(1) }),
@@ -164,12 +166,20 @@ const choiceGrant = z.strictObject({
   prerequisites: z.array(prerequisite).optional(),
   allowRepeat: z.boolean().optional(),
   ignorePrerequisites: z.boolean().optional(),
+  /** Race feature id; the grant belongs to that trait and disappears when the trait is replaced. */
+  trait: id.optional(),
+  /** Option id; the grant exists only while that option is an effective pick. */
+  requiresOption: id.optional(),
 });
 const choiceOption = z.strictObject({
   ...entity,
   groupId: id,
   grantId: id.optional(),
   note: z.string().trim().min(1).optional(),
+  /** Race feature ids this option replaces (alternate racial traits). */
+  replaces: z.array(id).min(1).optional(),
+  /** Favored class option: its effects apply once for every `perPicks` picks. */
+  favored: z.strictObject({ perPicks: z.number().int().min(1).max(6).optional() }).optional(),
   prerequisites: z.array(prerequisite),
   effects: z.array(z.discriminatedUnion('kind', [
     abilityAdjustment.extend({ ability }), skillRanks, statModifier, skillModifier, skillFocus, grantFeat, proficiency,
@@ -184,7 +194,11 @@ const race = z.strictObject({
   size: z.enum(['small', 'medium']),
   speed: z.number().int().min(5).max(120),
   favoredClassCount: z.number().int().min(1).max(3).optional(),
-  effects: z.array(z.discriminatedUnion('kind', [abilityAdjustment, extraFeat, skillRanks])),
+  /** Race feature id; replacing it lowers the favored class count to 1. */
+  favoredClassTrait: id.optional(),
+  effects: z.array(z.discriminatedUnion('kind', [
+    abilityAdjustment, extraFeat.extend({ trait: id.optional() }), skillRanks.extend({ trait: id.optional() }),
+  ])),
   languages: z.array(id),
   bonusLanguages: z.array(id),
   openBonusLanguages: z.boolean().optional(),
@@ -241,7 +255,7 @@ const feat = z.strictObject({
   effects: z.array(characterEffect),
   parameter: z.strictObject({ kind: z.enum(['skill', 'weapon', 'school']), baseId: id, target: id }).optional(),
   /** Metamagic feats: spell levels added to the slot, or 'heighten' for a chosen level. */
-  metamagic: z.union([z.number().int().min(1).max(4), z.literal('heighten')]).optional(),
+  metamagic: z.union([z.number().int().min(0).max(4), z.literal('heighten')]).optional(),
   spends: id.optional(),
   combat: powerCombat.optional(),
 });

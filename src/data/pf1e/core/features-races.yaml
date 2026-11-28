@@ -139,6 +139,11 @@ entries:
     summary: "Proficient with the gnome hooked hammer, and treats gnome weapons as martial."
     effects:
       - { kind: proficiency, id: gnome-hooked-hammer }
+  - id: gnome-obsessive
+    name: Obsessive
+    source: { kind: race, raceId: gnome }
+    summary: "+2 racial bonus on one Craft or Profession skill of your choice."
+    effects: []
   # Half-elf
   - id: half-elf-low-light-vision
     name: Low-light vision
@@ -169,6 +174,11 @@ entries:
     name: Multitalented
     source: { kind: race, raceId: half-elf }
     summary: "Two favored classes instead of one."
+    effects: []
+  - id: half-elf-adaptability
+    name: Adaptability
+    source: { kind: race, raceId: half-elf }
+    summary: "Skill Focus as a bonus feat at 1st level."
     effects: []
   # Half-orc
   - id: half-orc-darkvision
@@ -234,3 +244,14 @@ entries:
     summary: "Proficient with slings, and treats halfling weapons as martial."
     effects:
       - { kind: proficiency, id: sling }
+  # Human
+  - id: human-bonus-feat
+    name: Bonus feat
+    source: { kind: race, raceId: human }
+    summary: "One extra feat at 1st level."
+    effects: []
+  - id: human-skilled
+    name: Skilled
+    source: { kind: race, raceId: human }
+    summary: "One additional skill rank at every level."
+    effects: []

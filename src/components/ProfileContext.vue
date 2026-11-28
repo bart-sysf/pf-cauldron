@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { abilityNames, type Alignment, type Catalog } from '../catalog/types';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { alignmentNotes } from '../engine/alignment-notes';
+import { alternateTraits, raceTraitNames } from '../engine/racial-traits';
 
 const props = defineProps<{ catalog: Catalog; result: ReturnType<typeof evaluateCharacter>; choices: CharacterChoices; section: string }>();
 
@@ -10,7 +11,11 @@ const humanize = (id: string) => id.replaceAll('-', ' ').replace(/^./, (char) =>
 const raceAdjustments = computed(() => props.result.race?.effects.flatMap((effect) =>
   effect.kind === 'ability-adjustment'
     ? [`${effect.value >= 0 ? '+' : ''}${effect.value} ${effect.ability === 'chosen' ? 'to one ability score' : abilityNames[effect.ability]}`] : []) ?? []);
-const raceFeatures = computed(() => props.catalog.features.filter(({ source }) => source.kind === 'race' && source.raceId === props.result.race?.id));
+const traits = computed(() => alternateTraits(props.catalog, props.choices.raceId, props.choices.picks));
+const raceFeatures = computed(() => props.catalog.features.filter(({ id, source }) =>
+  (source.kind === 'race' && source.raceId === props.result.race?.id && !traits.value.replaced.has(id))
+  || (source.kind === 'option' && source.optionIds.some((option) => traits.value.optionIds.includes(option)))));
+const traitNames = computed(() => props.result.race ? raceTraitNames(props.catalog, props.result.race, traits.value.replaced) : []);
 const raceLanguages = computed(() => props.result.race?.languages.map(humanize) ?? []);
 const deityDomains = computed(() => props.result.deity?.domains?.map((id) =>
   props.catalog.choiceOptions.find((option) => option.id === `cleric-domain-${id}`)?.name ?? humanize(id)) ?? []);
@@ -32,7 +37,7 @@ const showClass = computed(() => props.section === 'class');
         <template v-if="result.race">
           <p v-if="raceAdjustments.length"><strong>Ability adjustments</strong> {{ raceAdjustments.join(', ') }}</p>
           <p v-else-if="result.race.id === 'human'"><strong>Ability adjustments</strong> +2 to one ability of your choice</p>
-          <p v-if="result.race.features.length"><strong>Traits</strong> {{ result.race.features.join(', ') }}</p>
+          <p v-if="traitNames.length"><strong>Traits</strong> {{ traitNames.join(', ') }}</p>
           <ul v-if="raceFeatures.length">
             <li v-for="feature in raceFeatures" :key="feature.id"><strong>{{ feature.name }}</strong> {{ feature.summary }}</li>
           </ul>

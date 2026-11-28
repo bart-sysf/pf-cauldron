@@ -77,6 +77,8 @@ interface ActivationInput {
   totalLevel: number;
   selected: ReadonlySet<string>;
   feats: ReadonlySet<string>;
+  /** Race feature ids replaced by alternate racial traits. */
+  replaced: ReadonlySet<string>;
 }
 
 /** Features whose source is present and whose level basis reaches `minLevel`. */
@@ -92,7 +94,7 @@ export function activeFeatures(catalog: Catalog, input: ActivationInput): Active
       if (unlock === undefined || classLevel < unlock) continue;
       level = classLevel;
     } else if (source.kind === 'race') {
-      if (source.raceId === input.raceId) level = input.totalLevel;
+      if (source.raceId === input.raceId && !input.replaced.has(feature.id)) level = input.totalLevel;
     } else if (source.kind === 'feat') {
       if (input.feats.has(source.featId)) level = input.totalLevel;
     } else if (source.kind === 'homebrew') {
@@ -116,6 +118,8 @@ export interface SheetInput {
   totalLevel: number;
   selected: ReadonlySet<string>;
   feats: ReadonlySet<string>;
+  /** Race feature ids replaced by alternate racial traits. */
+  replaced: ReadonlySet<string>;
   /** Feats taken through a slot; their effects arrive in `sourcedEffects`. Feats granted by features are added here. */
   purchasedFeats: ReadonlySet<string>;
   scores: Scores;
@@ -244,7 +248,7 @@ export function evaluateSheet(input: SheetInput) {
   const size = race?.size ?? 'medium';
   const small = size === 'small';
   const active = activeFeatures(catalog, {
-    raceId: race?.id ?? '', classLevels, totalLevel, selected: input.selected, feats: input.feats,
+    raceId: race?.id ?? '', classLevels, totalLevel, selected: input.selected, feats: input.feats, replaced: input.replaced,
   });
   const stateNames = new Map(active.flatMap(({ feature }) => feature.state ? [[feature.state.id, feature.state.name] as const] : []));
   const activeStates = new Set(input.activeStates.filter((id) => stateNames.has(id)));
@@ -519,8 +523,11 @@ export function evaluateSheet(input: SheetInput) {
   };
   const views = active.map(({ feature, level }) => {
     const { source } = feature;
+    const alternate = source.kind === 'option' && source.optionIds.some((id) =>
+      catalog.choiceOptions.find((option) => option.id === id)?.groupId === 'alternate-racial-traits');
     const [rank, group, unlock] = source.kind === 'race'
       ? [0, race?.name ?? source.raceId, 0]
+      : alternate ? [0, race?.name ?? '', 0]
       : source.kind === 'class'
         ? [1 + classOrder.indexOf(source.classId), catalog.classes.find(({ id }) => id === source.classId)?.name ?? source.classId,
           'featureId' in source ? featureRow(catalog, source.classId, source.featureId) ?? 1 : source.level]

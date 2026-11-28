@@ -5,8 +5,8 @@ entries:
     size: medium
     speed: 30
     effects:
-      - { kind: extra-feat, id: human-bonus, category: general, count: 1 }
-      - { kind: skill-ranks, value: 1, perLevel: true }
+      - { kind: extra-feat, id: human-bonus, category: general, count: 1, trait: human-bonus-feat }
+      - { kind: skill-ranks, value: 1, perLevel: true, trait: human-skilled }
     features: [Bonus feat, Skilled]
     languages: [common]
     openBonusLanguages: true
@@ -49,6 +49,7 @@ entries:
     size: medium
     speed: 30
     favoredClassCount: 2
+    favoredClassTrait: half-elf-multitalented
     effects:
       - { kind: ability-adjustment, ability: chosen, value: 2 }
     features: [Low-light vision, Adaptability, Elf blood, Elven immunities, Keen senses, Multitalented]

@@ -61,8 +61,8 @@ export interface PowerCombat {
 
 export type Effect =
   | { kind: 'ability-adjustment'; ability: AbilityId | 'chosen'; value: number }
-  | { kind: 'extra-feat'; id: string; category: 'general' | 'combat'; count: number }
-  | { kind: 'skill-ranks'; value: number; perLevel?: boolean }
+  | { kind: 'extra-feat'; id: string; category: 'general' | 'combat'; count: number; trait?: string }
+  | { kind: 'skill-ranks'; value: number; perLevel?: boolean; trait?: string }
   | ({ kind: 'skill-modifier'; skill: SkillTarget; value: Amount } & Qualifiers)
   | { kind: 'skill-focus'; skill: string }
   | { kind: 'grant-feat'; id: string }
@@ -108,6 +108,7 @@ export type Prerequisite =
   | { kind: 'skill-ranks'; id: string; value: number }
   | { kind: 'feat' | 'class-feature' | 'proficiency'; id: string }
   | { kind: 'without-class-feature'; ids: string[] }
+  | { kind: 'races' | 'racial-trait'; ids: string[] }
   | { kind: 'deity-domain'; id: string }
   | { kind: 'alignment-domain'; component: 'Lawful' | 'Chaotic' | 'Good' | 'Evil' }
   | { kind: 'special'; note: string };
@@ -121,6 +122,8 @@ export interface Race extends Entity {
   size: 'small' | 'medium';
   speed: number;
   favoredClassCount?: number;
+  /** Race feature id; replacing it lowers the favored class count to 1. */
+  favoredClassTrait?: string;
   effects: Effect[];
   features: string[];
   situational?: string[];
@@ -279,6 +282,10 @@ export interface ChoiceGrant extends Entity {
   prerequisites?: Prerequisite[];
   allowRepeat?: boolean;
   ignorePrerequisites?: boolean;
+  /** Race feature id; the grant belongs to that trait and disappears when the trait is replaced. */
+  trait?: string;
+  /** Option id; the grant exists only while that option is an effective pick. */
+  requiresOption?: string;
 }
 
 
@@ -289,6 +296,10 @@ export interface ChoiceOption extends Entity {
   prerequisites: Prerequisite[];
   effects: ChoiceEffect[];
   note?: string;
+  /** Race feature ids this option replaces (alternate racial traits). */
+  replaces?: string[];
+  /** Favored class option: its effects apply once for every `perPicks` picks. */
+  favored?: { perPicks?: number };
 }
 
 export const standardGroups = {

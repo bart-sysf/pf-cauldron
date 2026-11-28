@@ -17,6 +17,7 @@ import type { ChoiceCommand } from '../engine/choices';
 import { dashboardActions, primaryAction as choosePrimary } from '../engine/dashboard-actions';
 import { evaluateCompanion } from '../engine/companion';
 import { levelCap } from '../engine/progression';
+import { alternateTraits, favoredClassLimit } from '../engine/racial-traits';
 import { exportDocument, exportFileName, rosterDocument, rosterFileName } from '../engine/export-file';
 import { readinessReminders } from '../engine/readiness';
 import { toggleFavoriteSkill, toggleSkillRank } from '../engine/skill-allocation';
@@ -109,7 +110,8 @@ const deleteError = ref('');
 const issue = (field: string) => [...current.value.issues, ...current.value.optionalConflicts].find((entry) => entry.field === field)?.message;
 const committed = computed(() => choices.value.advancement.length > 0);
 const lockedSection = computed(() => committed.value && section.value === 'abilities');
-const favoredCount = computed(() => catalog.value.races.find(({ id }) => id === choices.value.raceId)?.favoredClassCount ?? 1);
+const favoredCount = computed(() => favoredClassLimit(catalog.value.races.find(({ id }) => id === choices.value.raceId),
+  alternateTraits(catalog.value, choices.value.raceId, choices.value.picks).replaced));
 const dashboardHref = computed(() => characterHref({ mode: 'dashboard' }, activeId.value));
 const resumeHref = computed(() => {
   const unresolved = current.value.mechanicalIssues.map(({ field }) => sectionForField(field, current.value.choiceGroups));

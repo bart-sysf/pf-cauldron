@@ -1,0 +1,81 @@
+import { standardGroups, type Catalog, type ChoiceOption, type Effect } from '../catalog/types';
+import type { CharacterChoices } from './character';
+import { effectDescription } from './choices';
+import type { FeatureView, SourcedEffect } from './features';
+import { favoredClasses } from './progression';
+
+export const favoredGroupName = 'Favored class benefits';
+
+const forRace = (option: ChoiceOption, raceId: string, classId: string) =>
+  option.prerequisites.every((rule) => rule.kind === 'race' ? rule.id === raceId : rule.kind === 'class' ? rule.id === classId : true);
+
+/** FCOs for a race and the class that takes the level, in name order. */
+export function favoredOptions(catalog: Catalog, raceId: string, classId: string): ChoiceOption[] {
+  if (!raceId || !classId) return [];
+  return catalog.choiceOptions
+    .filter((option) => option.favored && option.groupId === standardGroups.favored && forRace(option, raceId, classId))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+}
+
+/** Option id -> pick count, from the level-1 pick and the favored benefit of every later favored level. */
+export function favoredPicks(catalog: Catalog, choices: CharacterChoices): Map<string, number> {
+  const counts = new Map<string, number>();
+  const favored = favoredClasses(choices);
+  const add = (id: string, classId: string) => {
+    if (!favored.includes(classId)) return;
+    if (!favoredOptions(catalog, choices.raceId, classId).some((option) => option.id === id)) return;
+    counts.set(id, (counts.get(id) ?? 0) + 1);
+  };
+  if (choices.classId) {
+    const picks = Object.hasOwn(choices.picks, standardGroups.favored) ? choices.picks[standardGroups.favored] : [];
+    for (const id of picks) add(id, choices.classId);
+  }
+  for (const { classId, favoredBenefit } of choices.advancement) if (favoredBenefit) add(favoredBenefit, classId);
+  return counts;
+}
+
+function steps(option: ChoiceOption, count: number) {
+  return Math.floor(count / (option.favored?.perPicks ?? 1));
+}
+
+function scaled(effect: Effect, factor: number): Effect {
+  if (effect.kind === 'stat-modifier' || effect.kind === 'skill-modifier') {
+    return { ...effect, value: (effect.value as number) * factor };
+  }
+  if (effect.kind === 'feature-modifier') return { ...effect, uses: (effect.uses as number) * factor };
+  return effect;
+}
+
+/** Each effect multiplied by the whole steps earned; none while no step is reached. */
+export function favoredEffects(catalog: Catalog, choices: CharacterChoices): SourcedEffect[] {
+  const result: SourcedEffect[] = [];
+  for (const [id, count] of favoredPicks(catalog, choices)) {
+    const option = catalog.choiceOptions.find((candidate) => candidate.id === id);
+    const factor = option ? steps(option, count) : 0;
+    if (!option || !factor) continue;
+    for (const effect of option.effects) result.push({ effect: scaled(effect, factor), source: option.name });
+  }
+  return result;
+}
+
+/** One Features list entry per favored class option with at least one pick. */
+export function favoredViews(catalog: Catalog, choices: CharacterChoices): FeatureView[] {
+  const views: FeatureView[] = [];
+  for (const [id, count] of favoredPicks(catalog, choices)) {
+    const option = catalog.choiceOptions.find((candidate) => candidate.id === id);
+    if (!option) continue;
+    const factor = steps(option, count);
+    const bonuses = factor
+      ? option.effects.map((effect) => effectDescription(scaled(effect, factor), 'skill' in effect
+        ? catalog.skills.find(({ id: skill }) => skill === effect.skill)?.name : undefined, catalog)).join('; ')
+      : '';
+    const needed = option.favored?.perPicks ?? 1;
+    const parts = [
+      `Picked ${count} ${count === 1 ? 'time' : 'times'}.`,
+      option.effects.length ? (factor ? `${bonuses}.` : `No bonus until ${needed} picks.`) : '',
+      option.note ?? '',
+    ].filter(Boolean);
+    views.push({ id, name: option.name, group: favoredGroupName, adjustments: [], values: [], summary: parts.join(' ') });
+  }
+  return views.sort((a, b) => a.name.localeCompare(b.name));
+}

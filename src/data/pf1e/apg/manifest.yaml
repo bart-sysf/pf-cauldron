@@ -1,0 +1,8 @@
+kind: manifest
+id: apg
+name: Advanced Player's Guide catalog
+book: Pathfinder RPG Advanced Player's Guide
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://legacy.aonprd.com/advancedPlayersGuide/advancedRaces.html
