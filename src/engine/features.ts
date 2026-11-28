@@ -1,3 +1,4 @@
+import { traitGrant } from './character-traits';
 import { combatOptionGates, gateIds, weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, type FeatureValue, type Race, type Skill } from '../catalog/types';
 import type { Inventory, TableSession } from './character';
 import {
@@ -583,9 +584,12 @@ export function evaluateSheet(input: SheetInput) {
     const { source } = feature;
     const alternate = source.kind === 'option' && source.optionIds.some((id) =>
       catalog.choiceOptions.find((option) => option.id === id)?.groupId === 'alternate-racial-traits');
+    const trait = source.kind === 'option' && source.optionIds.some((id) =>
+      catalog.choiceOptions.find((option) => option.id === id)?.groupId === traitGrant);
     const [rank, group, unlock] = source.kind === 'race'
       ? [0, race?.name ?? source.raceId, 0]
       : alternate ? [0, race?.name ?? '', 0]
+      : trait ? [1500, 'Traits', 0]
       : source.kind === 'class'
         ? [1 + classOrder.indexOf(source.classId), catalog.classes.find(({ id }) => id === source.classId)?.name ?? source.classId,
           'featureId' in source ? featureRow(catalog, source.classId, source.featureId) ?? 1 : source.level]

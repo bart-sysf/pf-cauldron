@@ -1,6 +1,6 @@
 # Cauldron
 
-Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), the inquisitor class, alternate racial traits, favored class options, feats and spells from the Advanced Player's Guide and, from Ultimate Equipment, weapons, armor, special materials, special abilities, gear, kits and services and, from Ultimate Combat, feats with style stances and spells. It also supports crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
+Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), the inquisitor class, character traits, alternate racial traits, favored class options, feats and spells from the Advanced Player's Guide and, from Ultimate Equipment, weapons, armor, special materials, special abilities, gear, kits and services and, from Ultimate Combat, feats with style stances and spells. Optional Carrion Crown campaign traits can be enabled per character. It also supports crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
 
 ## Develop locally
 
@@ -43,7 +43,7 @@ Production runs on the SyS-F K3s cluster from sysf-orchestrator `k3s/apps/pf-fea
 
 ## Rules sources
 
-Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md), the [Advanced Player's Guide provenance](src/data/pf1e/apg/PROVENANCE.md), the [Ultimate Equipment provenance](src/data/pf1e/ue/PROVENANCE.md), the [Ultimate Combat provenance](src/data/pf1e/uc/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.
+Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md), the [Advanced Player's Guide provenance](src/data/pf1e/apg/PROVENANCE.md), the [Ultimate Equipment provenance](src/data/pf1e/ue/PROVENANCE.md), the [Ultimate Combat provenance](src/data/pf1e/uc/PROVENANCE.md), the [Carrion Crown Player's Guide provenance](src/data/pf1e/carrion-crown/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.
 
 ## Package and release
 

@@ -12,7 +12,7 @@ export type SkillTarget = string;
 
 export type BonusType = 'untyped' | 'dodge' | 'morale' | 'enhancement' | 'deflection' | 'natural' | 'racial'
   | 'insight' | 'luck' | 'sacred' | 'profane' | 'competence' | 'resistance' | 'inherent' | 'circumstance' | 'size'
-  | 'armor' | 'shield' | 'natural-enhancement' | 'alchemical';
+  | 'armor' | 'shield' | 'natural-enhancement' | 'alchemical' | 'trait';
 export interface Scale {
   base?: number;
   level?: { multiplier?: number; divisor?: number; offset?: number };
@@ -84,7 +84,8 @@ export type Effect =
   | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' }
   | { kind: 'combat-flag'; flag: CombatFlag; when?: string }
   | { kind: 'feature-modifier'; features: string[]; uses?: Amount; dc?: Amount; value?: string; amount?: Amount; note?: string; minLevel?: number }
-  | { kind: 'extra-choice'; grant: string; count: number };
+  | { kind: 'extra-choice'; grant: string; count: number }
+  | { kind: 'starting-wealth'; gp: number; fixed?: true };
 
 export const abilityNames: Record<AbilityId, string> = {
   str: 'Strength',
@@ -112,7 +113,7 @@ type BasePrerequisite =
   | { kind: 'feat' | 'class-feature' | 'proficiency'; id: string }
   | { kind: 'without-class-feature'; ids: string[] }
   | { kind: 'races' | 'racial-trait'; ids: string[] }
-  | { kind: 'deity-domain'; id: string }
+  | { kind: 'deity-domain' | 'deity'; id: string }
   | { kind: 'alignment-domain'; component: 'Lawful' | 'Chaotic' | 'Good' | 'Evil' }
   | { kind: 'special'; note: string }
   | { kind: 'feat-count'; ids: string[]; count: number; label: string };
@@ -273,6 +274,7 @@ export interface Manifest extends Entity {
   license: string;
   sourceUrl: string;
   book?: string;
+  defaultOff?: true;
 }
 
 export interface ChoiceGroup extends Entity {
@@ -303,9 +305,12 @@ export interface ChoiceGrant extends Entity {
 }
 
 
+export type TraitList = 'combat' | 'faith' | 'magic' | 'social' | 'race' | 'regional' | 'religion' | 'campaign';
+
 export interface ChoiceOption extends Entity {
   groupId: string;
   grantId?: string;
+  traitList?: TraitList;
   source: string;
   prerequisites: Prerequisite[];
   effects: ChoiceEffect[];

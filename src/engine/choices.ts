@@ -1,3 +1,4 @@
+import { traitGrant, traitListHolders } from './character-traits';
 import {
   abilityNames, standardGroups, type AbilityId, type Catalog, type CharacterClass, type ChoiceEffect, type Effect,
   type ChoiceGrant, type ChoicePool, type GrantOwner, type Prerequisite, type Race, type StatTarget,
@@ -117,6 +118,7 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
     case 'skill-focus': return `+3 ${skillName ?? effect.skill} (+6 at 10 ranks)`;
     case 'skill-modifier': return `${amountText(effect.value)} ${skillName ?? effect.skill}${vs}`;
     case 'stat-modifier': return `${amountText(effect.value)} ${stats[effect.stat]}${vs}`;
+    case 'starting-wealth': return effect.fixed ? `Starting wealth ${effect.gp} gp` : `+${effect.gp} gp starting wealth`;
     case 'skill-ranks': return `+${effect.value} skill ${effect.value === 1 ? 'rank' : 'ranks'}`;
     case 'ability-adjustment': return `${effect.value >= 0 ? '+' : ''}${effect.value} ${effect.ability === 'chosen' ? 'chosen ability' : abilityNames[effect.ability]}`;
     case 'ability-bonus': return `${amountText(effect.value)} ${abilityNames[effect.ability]}`;
@@ -205,7 +207,8 @@ function effectGrants(catalog: Catalog, owned: readonly OwnedEffect[]): ChoiceGr
 }
 
 function slotDefinitions(catalog: Catalog, picks: Picks, context: Context,
-  extra: ReadonlyMap<string, ExtraAllowance> = new Map(), owned: readonly OwnedEffect[] = []) {
+  extra: ReadonlyMap<string, ExtraAllowance> = new Map(), owned: readonly OwnedEffect[] = [],
+  effectiveTraits: ReadonlySet<string> = new Set()) {
   return [...catalog.choiceGrants, ...effectGrants(catalog, owned)].flatMap((grant): SlotDefinition[] => {
     if (grant.trigger) return [];
     if (foreignOwner(grant.owner, context) && !Object.keys(picks).some((id) => (id === grant.id || id.startsWith(`${grant.id}:`)) && picks[id].length)) {
@@ -215,6 +218,7 @@ function slotDefinitions(catalog: Catalog, picks: Picks, context: Context,
     let reason = grant.owner && conditionReason(catalog, grant.owner, context);
     const replacedBy = grant.trait ? context.traits?.replaced.get(grant.trait) : undefined;
     const needs = grant.requiresOption && !context.traits?.optionIds.includes(grant.requiresOption)
+      && !effectiveTraits.has(grant.requiresOption)
       ? catalog.choiceOptions.find(({ id }) => id === grant.requiresOption)?.name ?? grant.requiresOption : undefined;
     if (replacedBy || needs) {
       if (!Object.keys(picks).some((id) => (id === grant.id || id.startsWith(`${grant.id}:`)) && picks[id].length)) return [];
@@ -288,9 +292,17 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
     });
   }
   const picked = new Set(definition.picks);
+  const holders = grant.id === traitGrant ? traitListHolders(catalog, definition.picks) : undefined;
+  const adopted = holders !== undefined && picked.has('apg-trait-adopted');
   return catalog.choiceOptions.filter((option) => option.groupId === grant.groupId
     && (!option.grantId || option.grantId === grant.id)).flatMap((option) => {
-    const blocked = firstBlocked(catalog, option.prerequisites, context)
+    const list = option.traitList;
+    const holder = list && holders?.get(list);
+    const holderName = holder && holder !== option.id ? catalog.choiceOptions.find(({ id }) => id === holder)?.name : undefined;
+    const prerequisites = adopted && list === 'race'
+      ? option.prerequisites.filter(({ kind }) => kind !== 'race') : option.prerequisites;
+    const blocked = firstBlocked(catalog, prerequisites, context)
+      ?? (holderName ? `You already have a ${list} trait: ${holderName}.` : undefined)
       ?? (option.replaces && !picked.has(option.id) ? replacedAlready(catalog, option.replaces, context) : undefined);
     // Favored class options for another race or class are left out unless they are picked.
     if (option.favored && !picked.has(option.id)
@@ -298,7 +310,7 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
     return [{
       id: option.id, name: option.name, source: option.source,
       effects: option.effects, replaces: option.replaces, favored: Boolean(option.favored),
-      detail: optionDetail(catalog, option),
+      detail: [...(list ? [`${capital(list)} trait`] : []), ...optionDetail(catalog, option)],
       blocked,
     }];
   });
@@ -451,10 +463,15 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, identity: Id
         if (sameAllowance(extra, next)) break;
         extra = next;
       }
+      const traitDefinition = definitions.find(({ id }) => id === traitGrant);
+      const traits = traitDefinition && evaluate(traitDefinition, context, featSlots);
+      const effectiveTraits = new Set(traits?.slot.selected.filter(({ effective }) => effective).map(({ id }) => id));
+      if (effectiveTraits.size) definitions = slotDefinitions(catalog, picks, context, extra, outside, effectiveTraits);
       const knownSlots = new Set(definitions.map(({ id }) => id));
       const slots = [
         ...adjustments,
-        ...definitions.filter(({ grant }) => grant.pool.kind !== 'ability-adjustments').map((slot) => evaluate(slot, context, featSlots)),
+        ...definitions.filter(({ grant }) => grant.pool.kind !== 'ability-adjustments')
+          .map((slot) => slot.id === traitGrant && traits ? traits : evaluate(slot, context, featSlots)),
         ...Object.entries(picks)
           .filter(([id, entries]) => entries.length && !knownSlots.has(id))
           .map(([id, entries]) => unavailableSlot(catalog, id, entries)),

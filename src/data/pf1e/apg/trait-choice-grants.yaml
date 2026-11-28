@@ -1,0 +1,102 @@
+# Advanced Player's Guide character traits (pp. 326-333). Mechanics collected 2026-11-28 from Archives of Nethys
+# (https://aonprd.com/Traits.aspx), Open Game Content under the OGL 1.0a. Flavor text is left out.
+kind: choice-grants
+entries:
+  - id: "apg-trait-child-of-the-temple-choice"
+    name: "Child of the Temple class skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-child-of-the-temple"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "apg-trait-devotee-of-the-green-choice"
+    name: "Devotee of the Green class skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-devotee-of-the-green"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "apg-trait-scholar-of-the-great-beyond-choice"
+    name: "Scholar of the Great Beyond class skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-scholar-of-the-great-beyond"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "apg-trait-mathematical-prodigy-choice"
+    name: "Mathematical Prodigy class skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-mathematical-prodigy"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "apg-trait-scholar-of-ruins-choice"
+    name: "Scholar of Ruins class skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-scholar-of-ruins"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "apg-trait-well-informed-choice"
+    name: "Well-Informed class skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-well-informed"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "apg-trait-world-traveler-choice"
+    name: "World Traveler skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-world-traveler"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "apg-trait-calistrian-courtesan-choice"
+    name: "Calistrian Courtesan class skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-calistrian-courtesan"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "apg-trait-ear-for-music-choice"
+    name: "Ear for Music Perform skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-ear-for-music"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "apg-trait-guardian-of-the-forge-choice"
+    name: "Guardian of the Forge class skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-guardian-of-the-forge"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "apg-trait-wisdom-in-the-flesh-choice"
+    name: "Wisdom in the Flesh skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-wisdom-in-the-flesh"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "apg-trait-militia-veteran-choice"
+    name: "Militia Veteran skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-militia-veteran"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "apg-trait-savanna-child-choice"
+    name: "Savanna Child skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-savanna-child"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "apg-trait-vagabond-child-choice"
+    name: "Vagabond Child skill"
+    groupId: "character-trait-choices"
+    requiresOption: "apg-trait-vagabond-child"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true

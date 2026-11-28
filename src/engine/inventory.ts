@@ -2,6 +2,7 @@ import type { Catalog, Gear, Item, PriceRange, Slot, Spell, Weapon } from '../ca
 import { scrollKinds, spellItemBasis, spellItemPrice, wandCharges, type SpellKind } from './spell-items';
 import type { CharacterChoices, Inventory, InventoryEntry, InventoryTransaction } from './character';
 import { formatCoins } from './coins';
+import type { OwnedEffect } from './effects';
 import {
   customKey, customName, customPrice, entryWeight, isBasicAmmo, isCustomizable, normalizeCustom, unitPrice, unitWeight, validateCustomization,
   type Customization,
@@ -690,6 +691,20 @@ export function startingGold(catalog: Catalog, classId: string) {
   if (dice === undefined || !catalog.classes.some(({ id }) => id === classId)) return undefined;
   return { dice, averageCp: Math.round(dice * 3.5 * 10) * 100 };
 }
+export function startingWealthAdjustment(owned: readonly OwnedEffect[]) {
+  let bonusCp = 0;
+  let fixedCp: number | undefined;
+  const sources = new Set<string>();
+  for (const { effect, source } of owned) {
+    if (effect.kind !== 'starting-wealth') continue;
+    const cp = effect.gp * 100;
+    if (effect.fixed) fixedCp = Math.max(fixedCp ?? 0, cp);
+    else bonusCp += cp;
+    sources.add(source);
+  }
+  return { bonusCp, fixedCp, sources: [...sources] };
+}
+
 export function rollStartingGold(dice: number, random: () => number = Math.random) {
   let total = 0;
   for (let index = 0; index < dice; index += 1) total += Math.floor(random() * 6) + 1;

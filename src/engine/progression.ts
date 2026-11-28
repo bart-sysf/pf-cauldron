@@ -29,6 +29,7 @@ export interface StartingState {
   effects: SourcedEffect[];
   skillRanks: Record<string, number>;
   featSlots: { id: string; grantId: string }[];
+  traitIds: string[];
 }
 
 function startingClass(catalog: Catalog, choices: CharacterChoices) {
@@ -297,7 +298,7 @@ function detachedState(initial: ProgressState): ProgressState {
 
 function startingState(catalog: Catalog, choices: CharacterChoices, starting: StartingState,
   grants: ReturnType<typeof startingLevelGrants>) {
-  const selected = new Set<string>();
+  const selected = new Set(starting.traitIds);
   const learned = new Set<string>();
   const purchasedFeats = starting.featSlots.map(({ id, grantId }) => ({ id, grantId, totalLevel: 1, classLevel: 1 }));
   const effects = [...starting.effects];

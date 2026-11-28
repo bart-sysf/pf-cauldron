@@ -166,8 +166,11 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
     <h2 id="starting-heading">Starting gold</h2>
     <p class="section-note">Choose how much gold {{ characterName }} starts with. You can adjust the balance later.</p>
     <div v-if="starting" class="equipment-actions">
-      <button type="button" class="button button-primary" @click="state.takeAverage">Take average ({{ formatCoins(starting.averageCp) }})</button>
-      <button type="button" class="button button-secondary" @click="state.rollGold">Roll {{ starting.dice }}d6 × 10 gp</button>
+      <button type="button" class="button button-primary" @click="state.takeAverage">{{ starting.fixedCp === undefined ? 'Take average' : 'Take fixed amount' }} ({{ formatCoins(starting.averageCp) }})</button>
+      <button v-if="starting.dice !== undefined" type="button" class="button button-secondary" @click="state.rollGold">
+        <template v-if="starting.fixedCp !== undefined">Roll ({{ formatCoins(starting.averageCp) }} fixed)</template>
+        <template v-else>Roll {{ starting.dice }}d6 × 10 gp<template v-if="starting.bonusCp"> + {{ formatCoins(starting.bonusCp) }}</template></template>
+      </button>
     </div>
     <form class="equipment-form" @submit.prevent="state.enterStart">
       <label for="starting-amount">Enter amount</label>

@@ -14,8 +14,8 @@ All files were collected on 2026-11-28 from the legacy PRD on Archives of Nethys
   and Core class pairs, and the 2 for the inquisitor (half-orc, human). Options for
   the other APG base classes arrive with those classes.
   [Advanced races](https://legacy.aonprd.com/advancedPlayersGuide/advancedRaces.html)
-- `feats.yaml` holds the 154 feats a Core character can take. Feats that need an
-  APG class feature or the traits system are left out until those land.
+- `feats.yaml` holds the 155 feats a Core character can take, including Additional Traits. Feats that need an
+  APG class feature are left out until those land.
   [APG feats](https://legacy.aonprd.com/advancedPlayersGuide/advancedFeats.html)
 - `spells.yaml` holds the 215 spells with at least one Core-class level and the
   20 inquisitor-only spells, with Core class and inquisitor levels (43 APG spells
@@ -32,3 +32,13 @@ All files were collected on 2026-11-28 from the legacy PRD on Archives of Nethys
 
 The sheet computes the bonuses it has a statistic for. The rest of each rule is
 shown as text.
+
+- `character-traits.yaml`, `features-traits.yaml`, `trait-choice-grants.yaml` and `trait-choice-options.yaml`
+  hold 76 character traits from APG pp. 326–333 and their sub-choices.
+  [Combat](https://aonprd.com/Traits.aspx?Type=Basic%20(Combat)),
+  [faith](https://aonprd.com/Traits.aspx?Type=Basic%20(Faith)),
+  [magic](https://aonprd.com/Traits.aspx?Type=Basic%20(Magic)),
+  [social](https://aonprd.com/Traits.aspx?Type=Basic%20(Social)),
+  [race](https://aonprd.com/Traits.aspx?Type=Race),
+  [religion](https://aonprd.com/Traits.aspx?Type=Religion),
+  [regional](https://aonprd.com/Traits.aspx?Type=Region).

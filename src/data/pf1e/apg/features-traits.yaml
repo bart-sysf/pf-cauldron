@@ -1,0 +1,472 @@
+# Advanced Player's Guide character traits (pp. 326-333). Mechanics collected 2026-11-28 from Archives of Nethys
+# (https://aonprd.com/Traits.aspx), Open Game Content under the OGL 1.0a. Flavor text is left out.
+kind: features
+entries:
+  - id: "trait-anatomist"
+    name: "Anatomist"
+    source: { kind: "option", optionIds: ["apg-trait-anatomist"], levelOf: [] }
+    summary: "+1 trait bonus on rolls to confirm critical hits."
+    effects:
+      - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "trait", vs: "to confirm critical hits" }
+  - id: "trait-armor-expert"
+    name: "Armor Expert"
+    source: { kind: "option", optionIds: ["apg-trait-armor-expert"], levelOf: [] }
+    summary: "Reduce the armor check penalty of armor you wear by 1, to a minimum of 0."
+    effects: []
+  - id: "trait-bullied"
+    name: "Bullied"
+    source: { kind: "option", optionIds: ["apg-trait-bullied"], levelOf: [] }
+    summary: "+1 trait bonus on attacks of opportunity made with unarmed strikes."
+    effects:
+      - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "trait", vs: "on attacks of opportunity with unarmed strikes" }
+  - id: "trait-courageous"
+    name: "Courageous"
+    source: { kind: "option", optionIds: ["apg-trait-courageous"], levelOf: [] }
+    summary: "+2 trait bonus on saving throws against fear effects."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "trait", vs: "fear effects" }
+  - id: "trait-deft-dodger"
+    name: "Deft Dodger"
+    source: { kind: "option", optionIds: ["apg-trait-deft-dodger"], levelOf: [] }
+    summary: "+1 trait bonus on Reflex saves."
+    effects:
+      - { kind: "stat-modifier", stat: "ref", value: 1, bonusType: "trait" }
+  - id: "trait-dirty-fighter"
+    name: "Dirty Fighter"
+    source: { kind: "option", optionIds: ["apg-trait-dirty-fighter"], levelOf: [] }
+    summary: "+1 trait bonus on damage when you hit a foe you are flanking. Multiplied on a critical hit."
+    effects:
+      - { kind: "stat-modifier", stat: "damage", value: 1, bonusType: "trait", vs: "when you hit a foe you are flanking" }
+  - id: "trait-fencer"
+    name: "Fencer"
+    source: { kind: "option", optionIds: ["apg-trait-fencer"], levelOf: [] }
+    summary: "+1 trait bonus on attacks of opportunity made with daggers, swords and similar bladed weapons."
+    effects:
+      - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "trait", vs: "on attacks of opportunity with daggers, swords and similar blades" }
+  - id: "trait-killer"
+    name: "Killer"
+    source: { kind: "option", optionIds: ["apg-trait-killer"], levelOf: [] }
+    summary: "On a critical hit, add damage equal to the weapon's critical multiplier as a trait bonus. This damage is added after the multiplication."
+    effects: []
+  - id: "trait-reactionary"
+    name: "Reactionary"
+    source: { kind: "option", optionIds: ["apg-trait-reactionary"], levelOf: [] }
+    summary: "+2 trait bonus on initiative checks."
+    effects:
+      - { kind: "stat-modifier", stat: "initiative", value: 2, bonusType: "trait" }
+  - id: "trait-resilient"
+    name: "Resilient"
+    source: { kind: "option", optionIds: ["apg-trait-resilient"], levelOf: [] }
+    summary: "+1 trait bonus on Fortitude saves."
+    effects:
+      - { kind: "stat-modifier", stat: "fort", value: 1, bonusType: "trait" }
+  - id: "trait-birthmark"
+    name: "Birthmark"
+    source: { kind: "option", optionIds: ["apg-trait-birthmark"], levelOf: [] }
+    summary: "+2 trait bonus on saving throws against charm and compulsion effects."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "trait", vs: "charm and compulsion effects" }
+  - id: "trait-caretaker"
+    name: "Caretaker"
+    source: { kind: "option", optionIds: ["apg-trait-caretaker"], levelOf: [] }
+    summary: "+1 trait bonus on Heal checks. Heal is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "heal", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "heal" }
+  - id: "trait-child-of-the-temple"
+    name: "Child of the Temple"
+    source: { kind: "option", optionIds: ["apg-trait-child-of-the-temple"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (nobility) and Knowledge (religion). One of them is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-nobility", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "knowledge-religion", value: 1, bonusType: "trait" }
+  - id: "trait-devotee-of-the-green"
+    name: "Devotee of the Green"
+    source: { kind: "option", optionIds: ["apg-trait-devotee-of-the-green"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (geography) and Knowledge (nature). One of them is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-geography", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "knowledge-nature", value: 1, bonusType: "trait" }
+  - id: "trait-ease-of-faith"
+    name: "Ease of Faith"
+    source: { kind: "option", optionIds: ["apg-trait-ease-of-faith"], levelOf: [] }
+    summary: "+1 bonus on Diplomacy checks. Diplomacy is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "diplomacy", value: 1, bonusType: "untyped" }
+      - { kind: "class-skill", skill: "diplomacy" }
+  - id: "trait-history-of-heresy"
+    name: "History of Heresy"
+    source: { kind: "option", optionIds: ["apg-trait-history-of-heresy"], levelOf: [] }
+    summary: "+1 trait bonus on saving throws against divine spells while you have no levels in a divine spellcasting class."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "trait", vs: "divine spells, while you have no divine spellcasting class levels" }
+  - id: "trait-indomitable-faith"
+    name: "Indomitable Faith"
+    source: { kind: "option", optionIds: ["apg-trait-indomitable-faith"], levelOf: [] }
+    summary: "+1 trait bonus on Will saves."
+    effects:
+      - { kind: "stat-modifier", stat: "will", value: 1, bonusType: "trait" }
+  - id: "trait-sacred-conduit"
+    name: "Sacred Conduit"
+    source: { kind: "option", optionIds: ["apg-trait-sacred-conduit"], levelOf: [] }
+    summary: "+1 trait bonus to the save DC of your channeled energy."
+    effects: []
+  - id: "trait-sacred-touch"
+    name: "Sacred Touch"
+    source: { kind: "option", optionIds: ["apg-trait-sacred-touch"], levelOf: [] }
+    summary: "As a standard action, automatically stabilize a dying creature by touching it."
+    effects: []
+  - id: "trait-scholar-of-the-great-beyond"
+    name: "Scholar of the Great Beyond"
+    source: { kind: "option", optionIds: ["apg-trait-scholar-of-the-great-beyond"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (history) and Knowledge (planes). One of them is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-history", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "knowledge-planes", value: 1, bonusType: "trait" }
+  - id: "trait-classically-schooled"
+    name: "Classically Schooled"
+    source: { kind: "option", optionIds: ["apg-trait-classically-schooled"], levelOf: [] }
+    summary: "+1 trait bonus on Spellcraft checks. Spellcraft is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "spellcraft", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "spellcraft" }
+  - id: "trait-dangerously-curious"
+    name: "Dangerously Curious"
+    source: { kind: "option", optionIds: ["apg-trait-dangerously-curious"], levelOf: [] }
+    summary: "+1 bonus on Use Magic Device checks. Use Magic Device is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "use-magic-device", value: 1, bonusType: "untyped" }
+      - { kind: "class-skill", skill: "use-magic-device" }
+  - id: "trait-focused-mind"
+    name: "Focused Mind"
+    source: { kind: "option", optionIds: ["apg-trait-focused-mind"], levelOf: [] }
+    summary: "+2 trait bonus on concentration checks."
+    effects: []
+  - id: "trait-gifted-adept"
+    name: "Gifted Adept"
+    source: { kind: "option", optionIds: ["apg-trait-gifted-adept"], levelOf: [] }
+    summary: "Choose one spell. You cast it at +1 caster level."
+    effects: []
+  - id: "trait-hedge-magician"
+    name: "Hedge Magician"
+    source: { kind: "option", optionIds: ["apg-trait-hedge-magician"], levelOf: [] }
+    summary: "Reduce the gp cost of crafting magic items by 5%."
+    effects: []
+  - id: "trait-magical-knack"
+    name: "Magical Knack"
+    source: { kind: "option", optionIds: ["apg-trait-magical-knack"], levelOf: [] }
+    summary: "Choose a class. +2 trait bonus to your caster level in that class, up to your Hit Dice."
+    effects: []
+  - id: "trait-magical-lineage"
+    name: "Magical Lineage"
+    source: { kind: "option", optionIds: ["apg-trait-magical-lineage"], levelOf: [] }
+    summary: "Choose one spell. When you apply metamagic that adds at least 1 level to it, treat its level as 1 lower for the final adjusted level."
+    effects: []
+  - id: "trait-magical-talent"
+    name: "Magical Talent"
+    source: { kind: "option", optionIds: ["apg-trait-magical-talent"], levelOf: [] }
+    summary: "Choose a 0-level spell. Cast it once per day as a spell-like ability at your highest caster level (caster level 1 if you have none). The save DC is Charisma-based."
+    effects: []
+  - id: "trait-mathematical-prodigy"
+    name: "Mathematical Prodigy"
+    source: { kind: "option", optionIds: ["apg-trait-mathematical-prodigy"], levelOf: [] }
+    summary: "+1 bonus on Knowledge (arcana) and Knowledge (engineering). One of them is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-arcana", value: 1, bonusType: "untyped" }
+      - { kind: "skill-modifier", skill: "knowledge-engineering", value: 1, bonusType: "untyped" }
+  - id: "trait-skeptic"
+    name: "Skeptic"
+    source: { kind: "option", optionIds: ["apg-trait-skeptic"], levelOf: [] }
+    summary: "+2 trait bonus on saving throws against illusions."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "trait", vs: "illusions" }
+  - id: "trait-adopted"
+    name: "Adopted"
+    source: { kind: "option", optionIds: ["apg-trait-adopted"], levelOf: [] }
+    summary: "You can take a race trait of your adoptive parents' race: race traits ignore their race requirement for you."
+    effects: []
+  - id: "trait-bully"
+    name: "Bully"
+    source: { kind: "option", optionIds: ["apg-trait-bully"], levelOf: [] }
+    summary: "+1 trait bonus on Intimidate checks. Intimidate is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "intimidate", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "intimidate" }
+  - id: "trait-canter"
+    name: "Canter"
+    source: { kind: "option", optionIds: ["apg-trait-canter"], levelOf: [] }
+    summary: "+5 trait bonus on Sense Motive checks to intercept secret messages. Anyone who uses Bluff to send you a secret message gets +5 on the check."
+    effects:
+      - { kind: "skill-modifier", skill: "sense-motive", value: 5, bonusType: "trait", vs: "to intercept secret messages" }
+  - id: "trait-charming"
+    name: "Charming"
+    source: { kind: "option", optionIds: ["apg-trait-charming"], levelOf: [] }
+    summary: "+1 trait bonus on Bluff and Diplomacy checks against characters attracted to you, and +1 trait bonus to the save DC of language-dependent spells you cast on them."
+    effects:
+      - { kind: "skill-modifier", skill: "bluff", value: 1, bonusType: "trait", vs: "against characters attracted to you" }
+      - { kind: "skill-modifier", skill: "diplomacy", value: 1, bonusType: "trait", vs: "against characters attracted to you" }
+  - id: "trait-child-of-the-streets"
+    name: "Child of the Streets"
+    source: { kind: "option", optionIds: ["apg-trait-child-of-the-streets"], levelOf: [] }
+    summary: "+1 trait bonus on Sleight of Hand checks. Sleight of Hand is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "sleight-of-hand", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "sleight-of-hand" }
+  - id: "trait-fast-talker"
+    name: "Fast-Talker"
+    source: { kind: "option", optionIds: ["apg-trait-fast-talker"], levelOf: [] }
+    summary: "+1 trait bonus on Bluff checks. Bluff is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "bluff", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "bluff" }
+  - id: "trait-natural-born-leader"
+    name: "Natural-Born Leader"
+    source: { kind: "option", optionIds: ["apg-trait-natural-born-leader"], levelOf: [] }
+    summary: "Cohorts, followers and creatures you summon get +1 morale bonus on Will saves against mind-affecting effects. +1 trait bonus to your Leadership score if you take Leadership."
+    effects: []
+  - id: "trait-poverty-stricken"
+    name: "Poverty-Stricken"
+    source: { kind: "option", optionIds: ["apg-trait-poverty-stricken"], levelOf: [] }
+    summary: "+1 bonus on Survival checks. Survival is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "survival", value: 1, bonusType: "untyped" }
+      - { kind: "class-skill", skill: "survival" }
+  - id: "trait-rich-parents"
+    name: "Rich Parents"
+    source: { kind: "option", optionIds: ["apg-trait-rich-parents"], levelOf: [] }
+    summary: "Your starting wealth is 900 gp."
+    effects:
+      - { kind: "starting-wealth", gp: 900, fixed: true }
+  - id: "trait-suspicious"
+    name: "Suspicious"
+    source: { kind: "option", optionIds: ["apg-trait-suspicious"], levelOf: [] }
+    summary: "+1 trait bonus on Sense Motive checks. Sense Motive is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "sense-motive", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "sense-motive" }
+  - id: "trait-animal-friend"
+    name: "Animal Friend"
+    source: { kind: "option", optionIds: ["apg-trait-animal-friend"], levelOf: [] }
+    summary: "+1 trait bonus on Will saves while an animal of Tiny size or larger that is at least indifferent to you is within 30 feet. Handle Animal is always a class skill."
+    effects:
+      - { kind: "stat-modifier", stat: "will", value: 1, bonusType: "trait", vs: "while a friendly or indifferent animal of Tiny size or larger is within 30 feet" }
+      - { kind: "class-skill", skill: "handle-animal" }
+  - id: "trait-brute"
+    name: "Brute"
+    source: { kind: "option", optionIds: ["apg-trait-brute"], levelOf: [] }
+    summary: "+1 trait bonus on Intimidate checks. Intimidate is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "intimidate", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "intimidate" }
+  - id: "trait-elven-reflexes"
+    name: "Elven Reflexes"
+    source: { kind: "option", optionIds: ["apg-trait-elven-reflexes"], levelOf: [] }
+    summary: "+2 trait bonus on initiative checks."
+    effects:
+      - { kind: "stat-modifier", stat: "initiative", value: 2, bonusType: "trait" }
+  - id: "trait-failed-apprentice"
+    name: "Failed Apprentice"
+    source: { kind: "option", optionIds: ["apg-trait-failed-apprentice"], levelOf: [] }
+    summary: "+1 trait bonus on saving throws against arcane spells."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "trait", vs: "arcane spells" }
+  - id: "trait-forlorn"
+    name: "Forlorn"
+    source: { kind: "option", optionIds: ["apg-trait-forlorn"], levelOf: [] }
+    summary: "+1 trait bonus on Fortitude saves."
+    effects:
+      - { kind: "stat-modifier", stat: "fort", value: 1, bonusType: "trait" }
+  - id: "trait-freedom-fighter"
+    name: "Freedom Fighter"
+    source: { kind: "option", optionIds: ["apg-trait-freedom-fighter"], levelOf: [] }
+    summary: "+1 trait bonus on skill checks and attack rolls made while escaping capture or helping a slave escape. Escape Artist is always a class skill."
+    effects:
+      - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "trait", vs: "while escaping capture or helping a slave escape" }
+      - { kind: "class-skill", skill: "escape-artist" }
+  - id: "trait-goldsniffer"
+    name: "Goldsniffer"
+    source: { kind: "option", optionIds: ["apg-trait-goldsniffer"], levelOf: [] }
+    summary: "+2 trait bonus on Perception checks to find metals, jewels and gems."
+    effects:
+      - { kind: "skill-modifier", skill: "perception", value: 2, bonusType: "trait", vs: "to find metals, jewels and gems" }
+  - id: "trait-outcast"
+    name: "Outcast"
+    source: { kind: "option", optionIds: ["apg-trait-outcast"], levelOf: [] }
+    summary: "+1 trait bonus on Survival checks. Survival is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "survival", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "survival" }
+  - id: "trait-rapscallion"
+    name: "Rapscallion"
+    source: { kind: "option", optionIds: ["apg-trait-rapscallion"], levelOf: [] }
+    summary: "+1 trait bonus on Escape Artist checks and initiative checks."
+    effects:
+      - { kind: "skill-modifier", skill: "escape-artist", value: 1, bonusType: "trait" }
+      - { kind: "stat-modifier", stat: "initiative", value: 1, bonusType: "trait" }
+  - id: "trait-scholar-of-ruins"
+    name: "Scholar of Ruins"
+    source: { kind: "option", optionIds: ["apg-trait-scholar-of-ruins"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (dungeoneering) and Knowledge (geography). One of them is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-dungeoneering", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "knowledge-geography", value: 1, bonusType: "trait" }
+  - id: "trait-tunnel-fighter"
+    name: "Tunnel Fighter"
+    source: { kind: "option", optionIds: ["apg-trait-tunnel-fighter"], levelOf: [] }
+    summary: "While underground, +2 trait bonus on initiative checks and +1 trait bonus on weapon damage rolls for critical hits (multiplied on the critical hit)."
+    effects:
+      - { kind: "stat-modifier", stat: "initiative", value: 2, bonusType: "trait", vs: "while underground" }
+  - id: "trait-warrior-of-old"
+    name: "Warrior of Old"
+    source: { kind: "option", optionIds: ["apg-trait-warrior-of-old"], levelOf: [] }
+    summary: "+2 trait bonus on initiative checks."
+    effects:
+      - { kind: "stat-modifier", stat: "initiative", value: 2, bonusType: "trait" }
+  - id: "trait-well-informed"
+    name: "Well-Informed"
+    source: { kind: "option", optionIds: ["apg-trait-well-informed"], levelOf: [] }
+    summary: "+1 trait bonus on Diplomacy checks to gather information and on Knowledge (local) checks. One of them is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "diplomacy", value: 1, bonusType: "trait", vs: "to gather information" }
+      - { kind: "skill-modifier", skill: "knowledge-local", value: 1, bonusType: "trait" }
+  - id: "trait-world-traveler"
+    name: "World Traveler"
+    source: { kind: "option", optionIds: ["apg-trait-world-traveler"], levelOf: [] }
+    summary: "Choose Diplomacy, Knowledge (local) or Sense Motive: +1 trait bonus on it, and it is always a class skill."
+    effects: []
+  - id: "trait-asmodean-demon-hunter"
+    name: "Asmodean Demon Hunter"
+    source: { kind: "option", optionIds: ["apg-trait-asmodean-demon-hunter"], levelOf: [] }
+    summary: "+3 trait bonus on Knowledge (planes) checks about demons and +2 trait bonus on Will saves against mind-affecting spells and effects from demons."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-planes", value: 3, bonusType: "trait", vs: "about demons" }
+      - { kind: "stat-modifier", stat: "will", value: 2, bonusType: "trait", vs: "mind-affecting spells and effects from demons" }
+  - id: "trait-calistrian-courtesan"
+    name: "Calistrian Courtesan"
+    source: { kind: "option", optionIds: ["apg-trait-calistrian-courtesan"], levelOf: [] }
+    summary: "+1 trait bonus on Sense Motive checks and on Diplomacy checks to gather information. One of them is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "sense-motive", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "diplomacy", value: 1, bonusType: "trait", vs: "to gather information" }
+  - id: "trait-child-of-nature"
+    name: "Child of Nature"
+    source: { kind: "option", optionIds: ["apg-trait-child-of-nature"], levelOf: [] }
+    summary: "+2 trait bonus on Survival checks. Survival is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "survival", value: 2, bonusType: "trait" }
+      - { kind: "class-skill", skill: "survival" }
+  - id: "trait-divine-warrior"
+    name: "Divine Warrior"
+    source: { kind: "option", optionIds: ["apg-trait-divine-warrior"], levelOf: [] }
+    summary: "When you cast a divine spell that affects melee weapons, one weapon it affects gets a +1 trait bonus on damage for the spell's duration."
+    effects: []
+  - id: "trait-ear-for-music"
+    name: "Ear for Music"
+    source: { kind: "option", optionIds: ["apg-trait-ear-for-music"], levelOf: [] }
+    summary: "+1 trait bonus on one Perform skill, and +2 trait bonus on Knowledge (local) checks about the local art and music scene."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-local", value: 2, bonusType: "trait", vs: "about the local art and music scene" }
+  - id: "trait-eyes-and-ears-of-the-city"
+    name: "Eyes and Ears of the City"
+    source: { kind: "option", optionIds: ["apg-trait-eyes-and-ears-of-the-city"], levelOf: [] }
+    summary: "+1 trait bonus on Perception checks. Perception is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "perception", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "perception" }
+  - id: "trait-flame-of-the-dawnflower"
+    name: "Flame of the Dawnflower"
+    source: { kind: "option", optionIds: ["apg-trait-flame-of-the-dawnflower"], levelOf: [] }
+    summary: "On a critical hit with a scimitar, deal 2 extra points of fire damage."
+    effects: []
+  - id: "trait-fortified-drinker"
+    name: "Fortified Drinker"
+    source: { kind: "option", optionIds: ["apg-trait-fortified-drinker"], levelOf: [] }
+    summary: "For 1 hour after you drink alcohol, +2 trait bonus on saving throws against mind-affecting effects."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "trait", vs: "mind-affecting effects for 1 hour after drinking alcohol" }
+  - id: "trait-guardian-of-the-forge"
+    name: "Guardian of the Forge"
+    source: { kind: "option", optionIds: ["apg-trait-guardian-of-the-forge"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (engineering) and Knowledge (history). One of them is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-engineering", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "knowledge-history", value: 1, bonusType: "trait" }
+  - id: "trait-magic-is-life"
+    name: "Magic Is Life"
+    source: { kind: "option", optionIds: ["apg-trait-magic-is-life"], levelOf: [] }
+    summary: "While a spell is affecting you, +2 trait bonus on saving throws against death effects, and you automatically succeed on stabilization checks if reduced to negative hit points."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "trait", vs: "death effects while a spell is affecting you" }
+  - id: "trait-patient-optimist"
+    name: "Patient Optimist"
+    source: { kind: "option", optionIds: ["apg-trait-patient-optimist"], levelOf: [] }
+    summary: "+2 trait bonus on Diplomacy checks to influence hostile or unfriendly creatures. You can retry a failed attempt once."
+    effects:
+      - { kind: "skill-modifier", skill: "diplomacy", value: 2, bonusType: "trait", vs: "to influence hostile or unfriendly creatures" }
+  - id: "trait-starchild"
+    name: "Starchild"
+    source: { kind: "option", optionIds: ["apg-trait-starchild"], levelOf: [] }
+    summary: "You always know where true north is, and get a +4 trait bonus on Survival checks to avoid becoming lost."
+    effects:
+      - { kind: "skill-modifier", skill: "survival", value: 4, bonusType: "trait", vs: "to avoid becoming lost" }
+  - id: "trait-undead-slayer"
+    name: "Undead Slayer"
+    source: { kind: "option", optionIds: ["apg-trait-undead-slayer"], levelOf: [] }
+    summary: "+1 trait bonus on weapon damage rolls against undead."
+    effects:
+      - { kind: "stat-modifier", stat: "damage", value: 1, bonusType: "trait", vs: "undead" }
+  - id: "trait-veteran-of-battle"
+    name: "Veteran of Battle"
+    source: { kind: "option", optionIds: ["apg-trait-veteran-of-battle"], levelOf: [] }
+    summary: "+1 trait bonus on initiative checks. In a surprise round where you can act, you can draw a weapon (not a potion or magic item) as a free action."
+    effects:
+      - { kind: "stat-modifier", stat: "initiative", value: 1, bonusType: "trait" }
+  - id: "trait-wisdom-in-the-flesh"
+    name: "Wisdom in the Flesh"
+    source: { kind: "option", optionIds: ["apg-trait-wisdom-in-the-flesh"], levelOf: [] }
+    summary: "Choose a Strength-, Dexterity- or Constitution-based skill. You use your Wisdom modifier for it instead, and it is always a class skill."
+    effects: []
+  - id: "trait-desert-child"
+    name: "Desert Child"
+    source: { kind: "option", optionIds: ["apg-trait-desert-child"], levelOf: [] }
+    summary: "Home terrain: desert. +4 trait bonus on saving throws against hot conditions and +1 trait bonus on saving throws against fire effects."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 4, bonusType: "trait", vs: "hot conditions" }
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "trait", vs: "fire effects" }
+  - id: "trait-highlander"
+    name: "Highlander"
+    source: { kind: "option", optionIds: ["apg-trait-highlander"], levelOf: [] }
+    summary: "Home terrain: hills or mountains. +1 trait bonus on Stealth checks, +2 in hilly or rocky areas. Stealth is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "stealth", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "stealth" }
+  - id: "trait-log-roller"
+    name: "Log Roller"
+    source: { kind: "option", optionIds: ["apg-trait-log-roller"], levelOf: [] }
+    summary: "Home terrain: forest. +1 trait bonus on Acrobatics checks and +1 trait bonus to CMB to resist trip attacks."
+    effects:
+      - { kind: "skill-modifier", skill: "acrobatics", value: 1, bonusType: "trait" }
+      - { kind: "stat-modifier", stat: "cmb", value: 1, bonusType: "trait", vs: "to resist trip attacks" }
+  - id: "trait-militia-veteran"
+    name: "Militia Veteran"
+    source: { kind: "option", optionIds: ["apg-trait-militia-veteran"], levelOf: [] }
+    summary: "Home: any town or village. Choose Profession (soldier), Ride or Survival: +1 trait bonus on it, and it is always a class skill."
+    effects: []
+  - id: "trait-river-rat"
+    name: "River Rat"
+    source: { kind: "option", optionIds: ["apg-trait-river-rat"], levelOf: [] }
+    summary: "Home terrain: marsh or river. +1 trait bonus on damage rolls with a dagger and +1 trait bonus on Swim checks. Swim is always a class skill."
+    effects:
+      - { kind: "stat-modifier", stat: "damage", value: 1, bonusType: "trait", weapon: "dagger" }
+      - { kind: "skill-modifier", skill: "swim", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "swim" }
+  - id: "trait-savanna-child"
+    name: "Savanna Child"
+    source: { kind: "option", optionIds: ["apg-trait-savanna-child"], levelOf: [] }
+    summary: "Home terrain: plains. Choose Handle Animal, Knowledge (nature) or Ride: +1 trait bonus on it, and it is always a class skill."
+    effects: []
+  - id: "trait-vagabond-child"
+    name: "Vagabond Child"
+    source: { kind: "option", optionIds: ["apg-trait-vagabond-child"], levelOf: [] }
+    summary: "Home: urban. Choose Disable Device, Escape Artist or Sleight of Hand: +1 trait bonus on it, and it is always a class skill."
+    effects: []

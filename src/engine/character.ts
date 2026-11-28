@@ -1,3 +1,4 @@
+import { traitGrant } from './character-traits';
 import { abilityNames, alignmentNames, type AbilityId, type BonusType, type Catalog, type Slot } from '../catalog/types';
 import { changePicks, makeChoiceEvaluator, type CharacterIssue, type ChoiceCommand } from './choices';
 import { extraAllowance, sameAllowance } from './effects';
@@ -298,7 +299,8 @@ export interface PreparedSpell {
 }
 export interface SavedPreparation { id: string; name: string; prepared: PreparedSpell[] }
 
-export function createCharacter(): CharacterChoices {
+export function createCharacter(catalog?: Pick<Catalog, 'manifests'>): CharacterChoices {
+  const disabledSources = catalog?.manifests.filter(({ defaultOff }) => defaultOff).map(({ id }) => id) ?? [];
   return {
     name: '',
     gender: '',
@@ -323,6 +325,7 @@ export function createCharacter(): CharacterChoices {
     skillRanks: {},
     picks: {},
     activeStates: [],
+    ...(disabledSources.length ? { disabledSources } : {}),
   };
 }
 
@@ -440,7 +443,9 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     const featSlots = evaluated.choiceGroups.flatMap(({ slots }) => slots.flatMap((slot) =>
       slot.featCategory ? slot.selected.filter(({ effective }) => effective).map(({ id }) => ({ id, grantId: slot.id })) : [],
     ));
-    const starting: StartingState = { abilities: scores, effects, skillRanks: validRanks, featSlots };
+    const traitIds = evaluated.choiceGroups.find(({ id }) => id === traitGrant)?.slots
+      .find(({ id }) => id === traitGrant)?.selected.filter(({ effective }) => effective).map(({ id }) => id) ?? [];
+    const starting: StartingState = { abilities: scores, effects, skillRanks: validRanks, featSlots, traitIds };
     const grants = startingLevelGrants(catalog, choices, starting, pass ? outside : []);
     const progression = characterProgression(catalog, choices, starting, grants);
     if (pass < 2 && !sameAllowance(extraAllowance(outside), extraAllowance(progression.owned))) {
