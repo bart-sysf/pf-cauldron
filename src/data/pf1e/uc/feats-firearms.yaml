@@ -1,0 +1,2518 @@
+# Ultimate Combat firearm feats: Gunsmithing, Exotic Weapon Proficiency (firearms), Rapid Reload for each firearm, and the
+# Core one-weapon feats for each firearm (written like the Core entries for the longbow). Collected 2026-11-28 from the
+# legacy PRD (https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html), Open Game Content under the OGL 1.0a.
+kind: feats
+entries:
+  - id: gunsmithing
+    name: "Gunsmithing"
+    category: general
+    note: "Benefit: If you have access to a gunsmith's kit, you can create and restore firearms, craft bullets, and mix black powder for all types of firearms. You do not need to make a Craft check to create firearms and ammunition or to restore firearms. Crafting Firearms: You can craft any early firearm for a cost in raw materials equal to half the price of the firearm. At your GM's discretion, you can craft advanced firearms for a cost in raw materials equal to half the price of the firearm. Crafting a firearm in this way takes 1 day of work for every 1,000 gp of the firearm's price (minimum 1 day). Crafting Ammunition: You can craft bullets, pellets, and black powder for a cost in raw materials equal to 10% of the price. If you have at least 1 rank in Craft (alchemy), you can craft alchemical cartridges for a cost in raw materials equal to half the price of the cartridge. At your GM's discretion, you can craft metal cartridges for a cost in raw materials equal to half the cost of the cartridge. Crafting bullets, black powder, or cartridges takes 1 day of work for every 1,000 gp of ammunition (minimum 1 day). Restoring a Broken Firearm: Each day, with an hour's worth of work, you can use this feat to repair a single firearm with the broken condition. You can take time during a rest period to restore a broken firearm with this feat."
+    prerequisites: []
+    effects: []
+  - id: exotic-weapon-proficiency-firearms
+    name: "Firearms"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: firearms }
+    note: "Proficient with all firearms. Feats that modify one type of weapon, such as Weapon Focus or Rapid Reload, still apply to one type of firearm. Prerequisites: Base attack bonus +1."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: firearms }
+  - id: weapon-focus-buckler-gun
+    name: "Buckler gun"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: buckler-gun }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Buckler gun. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: buckler-gun }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: buckler-gun }
+  - id: weapon-focus-pepperbox
+    name: "Pepperbox"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: pepperbox }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pepperbox. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: pepperbox }
+  - id: weapon-focus-pistol
+    name: "Pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: pistol }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pistol. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: pistol }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: pistol }
+  - id: weapon-focus-coat-pistol
+    name: "Coat pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: coat-pistol }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Coat pistol. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: coat-pistol }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: coat-pistol }
+  - id: weapon-focus-dagger-pistol
+    name: "Dagger pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: dagger-pistol }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dagger pistol. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: dagger-pistol }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dagger-pistol }
+  - id: weapon-focus-double-barreled-pistol
+    name: "Double-barreled pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: double-barreled-pistol }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled pistol. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-pistol }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: double-barreled-pistol }
+  - id: weapon-focus-dragon-pistol
+    name: "Dragon pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: dragon-pistol }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dragon pistol. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: dragon-pistol }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dragon-pistol }
+  - id: weapon-focus-sword-cane-pistol
+    name: "Sword cane pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: sword-cane-pistol }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sword cane pistol. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: sword-cane-pistol }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sword-cane-pistol }
+  - id: weapon-focus-blunderbuss
+    name: "Blunderbuss"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: blunderbuss }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Blunderbuss. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: blunderbuss }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: blunderbuss }
+  - id: weapon-focus-culverin
+    name: "Culverin"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: culverin }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Culverin. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: culverin }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: culverin }
+  - id: weapon-focus-double-hackbut
+    name: "Double hackbut"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: double-hackbut }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double hackbut. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: double-hackbut }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: double-hackbut }
+  - id: weapon-focus-fire-lance
+    name: "Fire lance"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: fire-lance }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Fire lance. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: fire-lance }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: fire-lance }
+  - id: weapon-focus-musket
+    name: "Musket"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: musket }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Musket. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: musket }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: musket }
+  - id: weapon-focus-axe-musket
+    name: "Axe musket"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: axe-musket }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Axe musket. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: axe-musket }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: axe-musket }
+  - id: weapon-focus-double-barreled-musket
+    name: "Double-barreled musket"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: double-barreled-musket }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled musket. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-musket }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: double-barreled-musket }
+  - id: weapon-focus-warhammer-musket
+    name: "Warhammer musket"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: warhammer-musket }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Warhammer musket. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: warhammer-musket }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: warhammer-musket }
+  - id: weapon-focus-revolver
+    name: "Revolver"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: revolver }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Revolver. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: revolver }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: revolver }
+  - id: weapon-focus-rifle
+    name: "Rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: rifle }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Rifle. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: rifle }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: rifle }
+  - id: weapon-focus-pepperbox-rifle
+    name: "Pepperbox rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: pepperbox-rifle }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pepperbox rifle. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox-rifle }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: pepperbox-rifle }
+  - id: weapon-focus-shotgun
+    name: "Shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: shotgun }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Shotgun. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: shotgun }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: shotgun }
+  - id: weapon-focus-double-barreled-shotgun
+    name: "Double-barreled shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: double-barreled-shotgun }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled shotgun. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-shotgun }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: double-barreled-shotgun }
+  - id: greater-weapon-focus-buckler-gun
+    name: "Buckler gun"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: buckler-gun }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Buckler gun."
+    prerequisites:
+      - { kind: proficiency, id: buckler-gun }
+      - { kind: feat, id: weapon-focus-buckler-gun }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: buckler-gun }
+  - id: greater-weapon-focus-pepperbox
+    name: "Pepperbox"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: pepperbox }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pepperbox."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox }
+      - { kind: feat, id: weapon-focus-pepperbox }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: pepperbox }
+  - id: greater-weapon-focus-pistol
+    name: "Pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: pistol }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pistol."
+    prerequisites:
+      - { kind: proficiency, id: pistol }
+      - { kind: feat, id: weapon-focus-pistol }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: pistol }
+  - id: greater-weapon-focus-coat-pistol
+    name: "Coat pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: coat-pistol }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Coat pistol."
+    prerequisites:
+      - { kind: proficiency, id: coat-pistol }
+      - { kind: feat, id: weapon-focus-coat-pistol }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: coat-pistol }
+  - id: greater-weapon-focus-dagger-pistol
+    name: "Dagger pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: dagger-pistol }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dagger pistol."
+    prerequisites:
+      - { kind: proficiency, id: dagger-pistol }
+      - { kind: feat, id: weapon-focus-dagger-pistol }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dagger-pistol }
+  - id: greater-weapon-focus-double-barreled-pistol
+    name: "Double-barreled pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: double-barreled-pistol }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled pistol."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-pistol }
+      - { kind: feat, id: weapon-focus-double-barreled-pistol }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: double-barreled-pistol }
+  - id: greater-weapon-focus-dragon-pistol
+    name: "Dragon pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: dragon-pistol }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dragon pistol."
+    prerequisites:
+      - { kind: proficiency, id: dragon-pistol }
+      - { kind: feat, id: weapon-focus-dragon-pistol }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dragon-pistol }
+  - id: greater-weapon-focus-sword-cane-pistol
+    name: "Sword cane pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: sword-cane-pistol }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sword cane pistol."
+    prerequisites:
+      - { kind: proficiency, id: sword-cane-pistol }
+      - { kind: feat, id: weapon-focus-sword-cane-pistol }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sword-cane-pistol }
+  - id: greater-weapon-focus-blunderbuss
+    name: "Blunderbuss"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: blunderbuss }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Blunderbuss."
+    prerequisites:
+      - { kind: proficiency, id: blunderbuss }
+      - { kind: feat, id: weapon-focus-blunderbuss }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: blunderbuss }
+  - id: greater-weapon-focus-culverin
+    name: "Culverin"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: culverin }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Culverin."
+    prerequisites:
+      - { kind: proficiency, id: culverin }
+      - { kind: feat, id: weapon-focus-culverin }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: culverin }
+  - id: greater-weapon-focus-double-hackbut
+    name: "Double hackbut"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: double-hackbut }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double hackbut."
+    prerequisites:
+      - { kind: proficiency, id: double-hackbut }
+      - { kind: feat, id: weapon-focus-double-hackbut }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: double-hackbut }
+  - id: greater-weapon-focus-fire-lance
+    name: "Fire lance"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: fire-lance }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Fire lance."
+    prerequisites:
+      - { kind: proficiency, id: fire-lance }
+      - { kind: feat, id: weapon-focus-fire-lance }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: fire-lance }
+  - id: greater-weapon-focus-musket
+    name: "Musket"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: musket }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Musket."
+    prerequisites:
+      - { kind: proficiency, id: musket }
+      - { kind: feat, id: weapon-focus-musket }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: musket }
+  - id: greater-weapon-focus-axe-musket
+    name: "Axe musket"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: axe-musket }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Axe musket."
+    prerequisites:
+      - { kind: proficiency, id: axe-musket }
+      - { kind: feat, id: weapon-focus-axe-musket }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: axe-musket }
+  - id: greater-weapon-focus-double-barreled-musket
+    name: "Double-barreled musket"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: double-barreled-musket }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled musket."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-musket }
+      - { kind: feat, id: weapon-focus-double-barreled-musket }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: double-barreled-musket }
+  - id: greater-weapon-focus-warhammer-musket
+    name: "Warhammer musket"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: warhammer-musket }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Warhammer musket."
+    prerequisites:
+      - { kind: proficiency, id: warhammer-musket }
+      - { kind: feat, id: weapon-focus-warhammer-musket }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: warhammer-musket }
+  - id: greater-weapon-focus-revolver
+    name: "Revolver"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: revolver }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Revolver."
+    prerequisites:
+      - { kind: proficiency, id: revolver }
+      - { kind: feat, id: weapon-focus-revolver }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: revolver }
+  - id: greater-weapon-focus-rifle
+    name: "Rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: rifle }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Rifle."
+    prerequisites:
+      - { kind: proficiency, id: rifle }
+      - { kind: feat, id: weapon-focus-rifle }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: rifle }
+  - id: greater-weapon-focus-pepperbox-rifle
+    name: "Pepperbox rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: pepperbox-rifle }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pepperbox rifle."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox-rifle }
+      - { kind: feat, id: weapon-focus-pepperbox-rifle }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: pepperbox-rifle }
+  - id: greater-weapon-focus-shotgun
+    name: "Shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: shotgun }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Shotgun."
+    prerequisites:
+      - { kind: proficiency, id: shotgun }
+      - { kind: feat, id: weapon-focus-shotgun }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: shotgun }
+  - id: greater-weapon-focus-double-barreled-shotgun
+    name: "Double-barreled shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: double-barreled-shotgun }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled shotgun."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-shotgun }
+      - { kind: feat, id: weapon-focus-double-barreled-shotgun }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: double-barreled-shotgun }
+  - id: weapon-specialization-buckler-gun
+    name: "Buckler gun"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: buckler-gun }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Buckler gun. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: buckler-gun }
+      - { kind: feat, id: weapon-focus-buckler-gun }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: buckler-gun }
+  - id: weapon-specialization-pepperbox
+    name: "Pepperbox"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: pepperbox }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pepperbox. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox }
+      - { kind: feat, id: weapon-focus-pepperbox }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: pepperbox }
+  - id: weapon-specialization-pistol
+    name: "Pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: pistol }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pistol. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: pistol }
+      - { kind: feat, id: weapon-focus-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: pistol }
+  - id: weapon-specialization-coat-pistol
+    name: "Coat pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: coat-pistol }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Coat pistol. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: coat-pistol }
+      - { kind: feat, id: weapon-focus-coat-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: coat-pistol }
+  - id: weapon-specialization-dagger-pistol
+    name: "Dagger pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: dagger-pistol }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dagger pistol. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: dagger-pistol }
+      - { kind: feat, id: weapon-focus-dagger-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dagger-pistol }
+  - id: weapon-specialization-double-barreled-pistol
+    name: "Double-barreled pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: double-barreled-pistol }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled pistol. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-pistol }
+      - { kind: feat, id: weapon-focus-double-barreled-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: double-barreled-pistol }
+  - id: weapon-specialization-dragon-pistol
+    name: "Dragon pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: dragon-pistol }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dragon pistol. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: dragon-pistol }
+      - { kind: feat, id: weapon-focus-dragon-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dragon-pistol }
+  - id: weapon-specialization-sword-cane-pistol
+    name: "Sword cane pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: sword-cane-pistol }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sword cane pistol. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: sword-cane-pistol }
+      - { kind: feat, id: weapon-focus-sword-cane-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sword-cane-pistol }
+  - id: weapon-specialization-blunderbuss
+    name: "Blunderbuss"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: blunderbuss }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Blunderbuss. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: blunderbuss }
+      - { kind: feat, id: weapon-focus-blunderbuss }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: blunderbuss }
+  - id: weapon-specialization-culverin
+    name: "Culverin"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: culverin }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Culverin. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: culverin }
+      - { kind: feat, id: weapon-focus-culverin }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: culverin }
+  - id: weapon-specialization-double-hackbut
+    name: "Double hackbut"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: double-hackbut }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double hackbut. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: double-hackbut }
+      - { kind: feat, id: weapon-focus-double-hackbut }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: double-hackbut }
+  - id: weapon-specialization-fire-lance
+    name: "Fire lance"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: fire-lance }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Fire lance. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: fire-lance }
+      - { kind: feat, id: weapon-focus-fire-lance }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: fire-lance }
+  - id: weapon-specialization-musket
+    name: "Musket"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: musket }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Musket. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: musket }
+      - { kind: feat, id: weapon-focus-musket }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: musket }
+  - id: weapon-specialization-axe-musket
+    name: "Axe musket"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: axe-musket }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Axe musket. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: axe-musket }
+      - { kind: feat, id: weapon-focus-axe-musket }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: axe-musket }
+  - id: weapon-specialization-double-barreled-musket
+    name: "Double-barreled musket"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: double-barreled-musket }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled musket. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-musket }
+      - { kind: feat, id: weapon-focus-double-barreled-musket }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: double-barreled-musket }
+  - id: weapon-specialization-warhammer-musket
+    name: "Warhammer musket"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: warhammer-musket }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Warhammer musket. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: warhammer-musket }
+      - { kind: feat, id: weapon-focus-warhammer-musket }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: warhammer-musket }
+  - id: weapon-specialization-revolver
+    name: "Revolver"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: revolver }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Revolver. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: revolver }
+      - { kind: feat, id: weapon-focus-revolver }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: revolver }
+  - id: weapon-specialization-rifle
+    name: "Rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: rifle }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Rifle. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: rifle }
+      - { kind: feat, id: weapon-focus-rifle }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: rifle }
+  - id: weapon-specialization-pepperbox-rifle
+    name: "Pepperbox rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: pepperbox-rifle }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pepperbox rifle. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox-rifle }
+      - { kind: feat, id: weapon-focus-pepperbox-rifle }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: pepperbox-rifle }
+  - id: weapon-specialization-shotgun
+    name: "Shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: shotgun }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Shotgun. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: shotgun }
+      - { kind: feat, id: weapon-focus-shotgun }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: shotgun }
+  - id: weapon-specialization-double-barreled-shotgun
+    name: "Double-barreled shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: double-barreled-shotgun }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled shotgun. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-shotgun }
+      - { kind: feat, id: weapon-focus-double-barreled-shotgun }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: double-barreled-shotgun }
+  - id: greater-weapon-specialization-buckler-gun
+    name: "Buckler gun"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: buckler-gun }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Buckler gun."
+    prerequisites:
+      - { kind: proficiency, id: buckler-gun }
+      - { kind: feat, id: greater-weapon-focus-buckler-gun }
+      - { kind: feat, id: weapon-focus-buckler-gun }
+      - { kind: feat, id: weapon-specialization-buckler-gun }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: buckler-gun }
+  - id: greater-weapon-specialization-pepperbox
+    name: "Pepperbox"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: pepperbox }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pepperbox."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox }
+      - { kind: feat, id: greater-weapon-focus-pepperbox }
+      - { kind: feat, id: weapon-focus-pepperbox }
+      - { kind: feat, id: weapon-specialization-pepperbox }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: pepperbox }
+  - id: greater-weapon-specialization-pistol
+    name: "Pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: pistol }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pistol."
+    prerequisites:
+      - { kind: proficiency, id: pistol }
+      - { kind: feat, id: greater-weapon-focus-pistol }
+      - { kind: feat, id: weapon-focus-pistol }
+      - { kind: feat, id: weapon-specialization-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: pistol }
+  - id: greater-weapon-specialization-coat-pistol
+    name: "Coat pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: coat-pistol }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Coat pistol."
+    prerequisites:
+      - { kind: proficiency, id: coat-pistol }
+      - { kind: feat, id: greater-weapon-focus-coat-pistol }
+      - { kind: feat, id: weapon-focus-coat-pistol }
+      - { kind: feat, id: weapon-specialization-coat-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: coat-pistol }
+  - id: greater-weapon-specialization-dagger-pistol
+    name: "Dagger pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: dagger-pistol }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dagger pistol."
+    prerequisites:
+      - { kind: proficiency, id: dagger-pistol }
+      - { kind: feat, id: greater-weapon-focus-dagger-pistol }
+      - { kind: feat, id: weapon-focus-dagger-pistol }
+      - { kind: feat, id: weapon-specialization-dagger-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dagger-pistol }
+  - id: greater-weapon-specialization-double-barreled-pistol
+    name: "Double-barreled pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: double-barreled-pistol }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled pistol."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-pistol }
+      - { kind: feat, id: greater-weapon-focus-double-barreled-pistol }
+      - { kind: feat, id: weapon-focus-double-barreled-pistol }
+      - { kind: feat, id: weapon-specialization-double-barreled-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: double-barreled-pistol }
+  - id: greater-weapon-specialization-dragon-pistol
+    name: "Dragon pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: dragon-pistol }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dragon pistol."
+    prerequisites:
+      - { kind: proficiency, id: dragon-pistol }
+      - { kind: feat, id: greater-weapon-focus-dragon-pistol }
+      - { kind: feat, id: weapon-focus-dragon-pistol }
+      - { kind: feat, id: weapon-specialization-dragon-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dragon-pistol }
+  - id: greater-weapon-specialization-sword-cane-pistol
+    name: "Sword cane pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: sword-cane-pistol }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sword cane pistol."
+    prerequisites:
+      - { kind: proficiency, id: sword-cane-pistol }
+      - { kind: feat, id: greater-weapon-focus-sword-cane-pistol }
+      - { kind: feat, id: weapon-focus-sword-cane-pistol }
+      - { kind: feat, id: weapon-specialization-sword-cane-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sword-cane-pistol }
+  - id: greater-weapon-specialization-blunderbuss
+    name: "Blunderbuss"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: blunderbuss }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Blunderbuss."
+    prerequisites:
+      - { kind: proficiency, id: blunderbuss }
+      - { kind: feat, id: greater-weapon-focus-blunderbuss }
+      - { kind: feat, id: weapon-focus-blunderbuss }
+      - { kind: feat, id: weapon-specialization-blunderbuss }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: blunderbuss }
+  - id: greater-weapon-specialization-culverin
+    name: "Culverin"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: culverin }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Culverin."
+    prerequisites:
+      - { kind: proficiency, id: culverin }
+      - { kind: feat, id: greater-weapon-focus-culverin }
+      - { kind: feat, id: weapon-focus-culverin }
+      - { kind: feat, id: weapon-specialization-culverin }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: culverin }
+  - id: greater-weapon-specialization-double-hackbut
+    name: "Double hackbut"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: double-hackbut }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double hackbut."
+    prerequisites:
+      - { kind: proficiency, id: double-hackbut }
+      - { kind: feat, id: greater-weapon-focus-double-hackbut }
+      - { kind: feat, id: weapon-focus-double-hackbut }
+      - { kind: feat, id: weapon-specialization-double-hackbut }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: double-hackbut }
+  - id: greater-weapon-specialization-fire-lance
+    name: "Fire lance"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: fire-lance }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Fire lance."
+    prerequisites:
+      - { kind: proficiency, id: fire-lance }
+      - { kind: feat, id: greater-weapon-focus-fire-lance }
+      - { kind: feat, id: weapon-focus-fire-lance }
+      - { kind: feat, id: weapon-specialization-fire-lance }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: fire-lance }
+  - id: greater-weapon-specialization-musket
+    name: "Musket"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: musket }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Musket."
+    prerequisites:
+      - { kind: proficiency, id: musket }
+      - { kind: feat, id: greater-weapon-focus-musket }
+      - { kind: feat, id: weapon-focus-musket }
+      - { kind: feat, id: weapon-specialization-musket }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: musket }
+  - id: greater-weapon-specialization-axe-musket
+    name: "Axe musket"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: axe-musket }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Axe musket."
+    prerequisites:
+      - { kind: proficiency, id: axe-musket }
+      - { kind: feat, id: greater-weapon-focus-axe-musket }
+      - { kind: feat, id: weapon-focus-axe-musket }
+      - { kind: feat, id: weapon-specialization-axe-musket }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: axe-musket }
+  - id: greater-weapon-specialization-double-barreled-musket
+    name: "Double-barreled musket"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: double-barreled-musket }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled musket."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-musket }
+      - { kind: feat, id: greater-weapon-focus-double-barreled-musket }
+      - { kind: feat, id: weapon-focus-double-barreled-musket }
+      - { kind: feat, id: weapon-specialization-double-barreled-musket }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: double-barreled-musket }
+  - id: greater-weapon-specialization-warhammer-musket
+    name: "Warhammer musket"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: warhammer-musket }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Warhammer musket."
+    prerequisites:
+      - { kind: proficiency, id: warhammer-musket }
+      - { kind: feat, id: greater-weapon-focus-warhammer-musket }
+      - { kind: feat, id: weapon-focus-warhammer-musket }
+      - { kind: feat, id: weapon-specialization-warhammer-musket }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: warhammer-musket }
+  - id: greater-weapon-specialization-revolver
+    name: "Revolver"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: revolver }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Revolver."
+    prerequisites:
+      - { kind: proficiency, id: revolver }
+      - { kind: feat, id: greater-weapon-focus-revolver }
+      - { kind: feat, id: weapon-focus-revolver }
+      - { kind: feat, id: weapon-specialization-revolver }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: revolver }
+  - id: greater-weapon-specialization-rifle
+    name: "Rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: rifle }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Rifle."
+    prerequisites:
+      - { kind: proficiency, id: rifle }
+      - { kind: feat, id: greater-weapon-focus-rifle }
+      - { kind: feat, id: weapon-focus-rifle }
+      - { kind: feat, id: weapon-specialization-rifle }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: rifle }
+  - id: greater-weapon-specialization-pepperbox-rifle
+    name: "Pepperbox rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: pepperbox-rifle }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pepperbox rifle."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox-rifle }
+      - { kind: feat, id: greater-weapon-focus-pepperbox-rifle }
+      - { kind: feat, id: weapon-focus-pepperbox-rifle }
+      - { kind: feat, id: weapon-specialization-pepperbox-rifle }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: pepperbox-rifle }
+  - id: greater-weapon-specialization-shotgun
+    name: "Shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: shotgun }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Shotgun."
+    prerequisites:
+      - { kind: proficiency, id: shotgun }
+      - { kind: feat, id: greater-weapon-focus-shotgun }
+      - { kind: feat, id: weapon-focus-shotgun }
+      - { kind: feat, id: weapon-specialization-shotgun }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: shotgun }
+  - id: greater-weapon-specialization-double-barreled-shotgun
+    name: "Double-barreled shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: double-barreled-shotgun }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled shotgun."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-shotgun }
+      - { kind: feat, id: greater-weapon-focus-double-barreled-shotgun }
+      - { kind: feat, id: weapon-focus-double-barreled-shotgun }
+      - { kind: feat, id: weapon-specialization-double-barreled-shotgun }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: double-barreled-shotgun }
+  - id: improved-critical-buckler-gun
+    name: "Buckler gun"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: buckler-gun }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Buckler gun. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: buckler-gun }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: buckler-gun }
+  - id: improved-critical-pepperbox
+    name: "Pepperbox"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: pepperbox }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pepperbox. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: pepperbox }
+  - id: improved-critical-pistol
+    name: "Pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: pistol }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pistol. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: pistol }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: pistol }
+  - id: improved-critical-coat-pistol
+    name: "Coat pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: coat-pistol }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Coat pistol. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: coat-pistol }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: coat-pistol }
+  - id: improved-critical-dagger-pistol
+    name: "Dagger pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: dagger-pistol }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dagger pistol. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: dagger-pistol }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: dagger-pistol }
+  - id: improved-critical-double-barreled-pistol
+    name: "Double-barreled pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: double-barreled-pistol }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled pistol. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-pistol }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: double-barreled-pistol }
+  - id: improved-critical-dragon-pistol
+    name: "Dragon pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: dragon-pistol }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dragon pistol. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: dragon-pistol }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: dragon-pistol }
+  - id: improved-critical-sword-cane-pistol
+    name: "Sword cane pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: sword-cane-pistol }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sword cane pistol. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: sword-cane-pistol }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: sword-cane-pistol }
+  - id: improved-critical-blunderbuss
+    name: "Blunderbuss"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: blunderbuss }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Blunderbuss. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: blunderbuss }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: blunderbuss }
+  - id: improved-critical-culverin
+    name: "Culverin"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: culverin }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Culverin. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: culverin }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: culverin }
+  - id: improved-critical-double-hackbut
+    name: "Double hackbut"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: double-hackbut }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double hackbut. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: double-hackbut }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: double-hackbut }
+  - id: improved-critical-fire-lance
+    name: "Fire lance"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: fire-lance }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Fire lance. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: fire-lance }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: fire-lance }
+  - id: improved-critical-musket
+    name: "Musket"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: musket }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Musket. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: musket }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: musket }
+  - id: improved-critical-axe-musket
+    name: "Axe musket"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: axe-musket }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Axe musket. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: axe-musket }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: axe-musket }
+  - id: improved-critical-double-barreled-musket
+    name: "Double-barreled musket"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: double-barreled-musket }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled musket. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-musket }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: double-barreled-musket }
+  - id: improved-critical-warhammer-musket
+    name: "Warhammer musket"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: warhammer-musket }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Warhammer musket. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: warhammer-musket }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: warhammer-musket }
+  - id: improved-critical-revolver
+    name: "Revolver"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: revolver }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Revolver. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: revolver }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: revolver }
+  - id: improved-critical-rifle
+    name: "Rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: rifle }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Rifle. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: rifle }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: rifle }
+  - id: improved-critical-pepperbox-rifle
+    name: "Pepperbox rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: pepperbox-rifle }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Pepperbox rifle. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox-rifle }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: pepperbox-rifle }
+  - id: improved-critical-shotgun
+    name: "Shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: shotgun }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Shotgun. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: shotgun }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: shotgun }
+  - id: improved-critical-double-barreled-shotgun
+    name: "Double-barreled shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: double-barreled-shotgun }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Double-barreled shotgun. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-shotgun }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: double-barreled-shotgun }
+  - id: dazzling-display-buckler-gun
+    name: "Buckler gun"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: buckler-gun }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Buckler gun. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: buckler-gun }
+      - { kind: feat, id: weapon-focus-buckler-gun }
+    effects: []
+  - id: dazzling-display-pepperbox
+    name: "Pepperbox"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: pepperbox }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Pepperbox. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox }
+      - { kind: feat, id: weapon-focus-pepperbox }
+    effects: []
+  - id: dazzling-display-pistol
+    name: "Pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: pistol }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Pistol. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: pistol }
+      - { kind: feat, id: weapon-focus-pistol }
+    effects: []
+  - id: dazzling-display-coat-pistol
+    name: "Coat pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: coat-pistol }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Coat pistol. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: coat-pistol }
+      - { kind: feat, id: weapon-focus-coat-pistol }
+    effects: []
+  - id: dazzling-display-dagger-pistol
+    name: "Dagger pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: dagger-pistol }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Dagger pistol. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: dagger-pistol }
+      - { kind: feat, id: weapon-focus-dagger-pistol }
+    effects: []
+  - id: dazzling-display-double-barreled-pistol
+    name: "Double-barreled pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: double-barreled-pistol }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Double-barreled pistol. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-pistol }
+      - { kind: feat, id: weapon-focus-double-barreled-pistol }
+    effects: []
+  - id: dazzling-display-dragon-pistol
+    name: "Dragon pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: dragon-pistol }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Dragon pistol. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: dragon-pistol }
+      - { kind: feat, id: weapon-focus-dragon-pistol }
+    effects: []
+  - id: dazzling-display-sword-cane-pistol
+    name: "Sword cane pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: sword-cane-pistol }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Sword cane pistol. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: sword-cane-pistol }
+      - { kind: feat, id: weapon-focus-sword-cane-pistol }
+    effects: []
+  - id: dazzling-display-blunderbuss
+    name: "Blunderbuss"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: blunderbuss }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Blunderbuss. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: blunderbuss }
+      - { kind: feat, id: weapon-focus-blunderbuss }
+    effects: []
+  - id: dazzling-display-culverin
+    name: "Culverin"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: culverin }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Culverin. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: culverin }
+      - { kind: feat, id: weapon-focus-culverin }
+    effects: []
+  - id: dazzling-display-double-hackbut
+    name: "Double hackbut"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: double-hackbut }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Double hackbut. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: double-hackbut }
+      - { kind: feat, id: weapon-focus-double-hackbut }
+    effects: []
+  - id: dazzling-display-fire-lance
+    name: "Fire lance"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: fire-lance }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Fire lance. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: fire-lance }
+      - { kind: feat, id: weapon-focus-fire-lance }
+    effects: []
+  - id: dazzling-display-musket
+    name: "Musket"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: musket }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Musket. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: musket }
+      - { kind: feat, id: weapon-focus-musket }
+    effects: []
+  - id: dazzling-display-axe-musket
+    name: "Axe musket"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: axe-musket }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Axe musket. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: axe-musket }
+      - { kind: feat, id: weapon-focus-axe-musket }
+    effects: []
+  - id: dazzling-display-double-barreled-musket
+    name: "Double-barreled musket"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: double-barreled-musket }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Double-barreled musket. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-musket }
+      - { kind: feat, id: weapon-focus-double-barreled-musket }
+    effects: []
+  - id: dazzling-display-warhammer-musket
+    name: "Warhammer musket"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: warhammer-musket }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Warhammer musket. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: warhammer-musket }
+      - { kind: feat, id: weapon-focus-warhammer-musket }
+    effects: []
+  - id: dazzling-display-revolver
+    name: "Revolver"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: revolver }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Revolver. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: revolver }
+      - { kind: feat, id: weapon-focus-revolver }
+    effects: []
+  - id: dazzling-display-rifle
+    name: "Rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: rifle }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Rifle. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: rifle }
+      - { kind: feat, id: weapon-focus-rifle }
+    effects: []
+  - id: dazzling-display-pepperbox-rifle
+    name: "Pepperbox rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: pepperbox-rifle }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Pepperbox rifle. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox-rifle }
+      - { kind: feat, id: weapon-focus-pepperbox-rifle }
+    effects: []
+  - id: dazzling-display-shotgun
+    name: "Shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: shotgun }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Shotgun. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: shotgun }
+      - { kind: feat, id: weapon-focus-shotgun }
+    effects: []
+  - id: dazzling-display-double-barreled-shotgun
+    name: "Double-barreled shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: double-barreled-shotgun }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Double-barreled shotgun. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-shotgun }
+      - { kind: feat, id: weapon-focus-double-barreled-shotgun }
+    effects: []
+  - id: deadly-stroke-buckler-gun
+    name: "Buckler gun"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: buckler-gun }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Buckler gun. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: buckler-gun }
+      - { kind: feat, id: dazzling-display-buckler-gun }
+      - { kind: feat, id: greater-weapon-focus-buckler-gun }
+      - { kind: feat, id: shatter-defenses-buckler-gun }
+      - { kind: feat, id: weapon-focus-buckler-gun }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-pepperbox
+    name: "Pepperbox"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: pepperbox }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Pepperbox. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox }
+      - { kind: feat, id: dazzling-display-pepperbox }
+      - { kind: feat, id: greater-weapon-focus-pepperbox }
+      - { kind: feat, id: shatter-defenses-pepperbox }
+      - { kind: feat, id: weapon-focus-pepperbox }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-pistol
+    name: "Pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: pistol }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Pistol. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: pistol }
+      - { kind: feat, id: dazzling-display-pistol }
+      - { kind: feat, id: greater-weapon-focus-pistol }
+      - { kind: feat, id: shatter-defenses-pistol }
+      - { kind: feat, id: weapon-focus-pistol }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-coat-pistol
+    name: "Coat pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: coat-pistol }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Coat pistol. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: coat-pistol }
+      - { kind: feat, id: dazzling-display-coat-pistol }
+      - { kind: feat, id: greater-weapon-focus-coat-pistol }
+      - { kind: feat, id: shatter-defenses-coat-pistol }
+      - { kind: feat, id: weapon-focus-coat-pistol }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-dagger-pistol
+    name: "Dagger pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: dagger-pistol }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Dagger pistol. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: dagger-pistol }
+      - { kind: feat, id: dazzling-display-dagger-pistol }
+      - { kind: feat, id: greater-weapon-focus-dagger-pistol }
+      - { kind: feat, id: shatter-defenses-dagger-pistol }
+      - { kind: feat, id: weapon-focus-dagger-pistol }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-double-barreled-pistol
+    name: "Double-barreled pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: double-barreled-pistol }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Double-barreled pistol. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-pistol }
+      - { kind: feat, id: dazzling-display-double-barreled-pistol }
+      - { kind: feat, id: greater-weapon-focus-double-barreled-pistol }
+      - { kind: feat, id: shatter-defenses-double-barreled-pistol }
+      - { kind: feat, id: weapon-focus-double-barreled-pistol }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-dragon-pistol
+    name: "Dragon pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: dragon-pistol }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Dragon pistol. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: dragon-pistol }
+      - { kind: feat, id: dazzling-display-dragon-pistol }
+      - { kind: feat, id: greater-weapon-focus-dragon-pistol }
+      - { kind: feat, id: shatter-defenses-dragon-pistol }
+      - { kind: feat, id: weapon-focus-dragon-pistol }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-sword-cane-pistol
+    name: "Sword cane pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: sword-cane-pistol }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Sword cane pistol. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: sword-cane-pistol }
+      - { kind: feat, id: dazzling-display-sword-cane-pistol }
+      - { kind: feat, id: greater-weapon-focus-sword-cane-pistol }
+      - { kind: feat, id: shatter-defenses-sword-cane-pistol }
+      - { kind: feat, id: weapon-focus-sword-cane-pistol }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-blunderbuss
+    name: "Blunderbuss"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: blunderbuss }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Blunderbuss. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: blunderbuss }
+      - { kind: feat, id: dazzling-display-blunderbuss }
+      - { kind: feat, id: greater-weapon-focus-blunderbuss }
+      - { kind: feat, id: shatter-defenses-blunderbuss }
+      - { kind: feat, id: weapon-focus-blunderbuss }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-culverin
+    name: "Culverin"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: culverin }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Culverin. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: culverin }
+      - { kind: feat, id: dazzling-display-culverin }
+      - { kind: feat, id: greater-weapon-focus-culverin }
+      - { kind: feat, id: shatter-defenses-culverin }
+      - { kind: feat, id: weapon-focus-culverin }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-double-hackbut
+    name: "Double hackbut"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: double-hackbut }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Double hackbut. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: double-hackbut }
+      - { kind: feat, id: dazzling-display-double-hackbut }
+      - { kind: feat, id: greater-weapon-focus-double-hackbut }
+      - { kind: feat, id: shatter-defenses-double-hackbut }
+      - { kind: feat, id: weapon-focus-double-hackbut }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-fire-lance
+    name: "Fire lance"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: fire-lance }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Fire lance. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: fire-lance }
+      - { kind: feat, id: dazzling-display-fire-lance }
+      - { kind: feat, id: greater-weapon-focus-fire-lance }
+      - { kind: feat, id: shatter-defenses-fire-lance }
+      - { kind: feat, id: weapon-focus-fire-lance }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-musket
+    name: "Musket"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: musket }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Musket. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: musket }
+      - { kind: feat, id: dazzling-display-musket }
+      - { kind: feat, id: greater-weapon-focus-musket }
+      - { kind: feat, id: shatter-defenses-musket }
+      - { kind: feat, id: weapon-focus-musket }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-axe-musket
+    name: "Axe musket"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: axe-musket }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Axe musket. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: axe-musket }
+      - { kind: feat, id: dazzling-display-axe-musket }
+      - { kind: feat, id: greater-weapon-focus-axe-musket }
+      - { kind: feat, id: shatter-defenses-axe-musket }
+      - { kind: feat, id: weapon-focus-axe-musket }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-double-barreled-musket
+    name: "Double-barreled musket"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: double-barreled-musket }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Double-barreled musket. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-musket }
+      - { kind: feat, id: dazzling-display-double-barreled-musket }
+      - { kind: feat, id: greater-weapon-focus-double-barreled-musket }
+      - { kind: feat, id: shatter-defenses-double-barreled-musket }
+      - { kind: feat, id: weapon-focus-double-barreled-musket }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-warhammer-musket
+    name: "Warhammer musket"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: warhammer-musket }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Warhammer musket. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: warhammer-musket }
+      - { kind: feat, id: dazzling-display-warhammer-musket }
+      - { kind: feat, id: greater-weapon-focus-warhammer-musket }
+      - { kind: feat, id: shatter-defenses-warhammer-musket }
+      - { kind: feat, id: weapon-focus-warhammer-musket }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-revolver
+    name: "Revolver"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: revolver }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Revolver. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: revolver }
+      - { kind: feat, id: dazzling-display-revolver }
+      - { kind: feat, id: greater-weapon-focus-revolver }
+      - { kind: feat, id: shatter-defenses-revolver }
+      - { kind: feat, id: weapon-focus-revolver }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-rifle
+    name: "Rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: rifle }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Rifle. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: rifle }
+      - { kind: feat, id: dazzling-display-rifle }
+      - { kind: feat, id: greater-weapon-focus-rifle }
+      - { kind: feat, id: shatter-defenses-rifle }
+      - { kind: feat, id: weapon-focus-rifle }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-pepperbox-rifle
+    name: "Pepperbox rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: pepperbox-rifle }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Pepperbox rifle. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox-rifle }
+      - { kind: feat, id: dazzling-display-pepperbox-rifle }
+      - { kind: feat, id: greater-weapon-focus-pepperbox-rifle }
+      - { kind: feat, id: shatter-defenses-pepperbox-rifle }
+      - { kind: feat, id: weapon-focus-pepperbox-rifle }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-shotgun
+    name: "Shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: shotgun }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Shotgun. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: shotgun }
+      - { kind: feat, id: dazzling-display-shotgun }
+      - { kind: feat, id: greater-weapon-focus-shotgun }
+      - { kind: feat, id: shatter-defenses-shotgun }
+      - { kind: feat, id: weapon-focus-shotgun }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-double-barreled-shotgun
+    name: "Double-barreled shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: double-barreled-shotgun }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Double-barreled shotgun. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-shotgun }
+      - { kind: feat, id: dazzling-display-double-barreled-shotgun }
+      - { kind: feat, id: greater-weapon-focus-double-barreled-shotgun }
+      - { kind: feat, id: shatter-defenses-double-barreled-shotgun }
+      - { kind: feat, id: weapon-focus-double-barreled-shotgun }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: penetrating-strike-buckler-gun
+    name: "Buckler gun"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: buckler-gun }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Buckler gun. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: buckler-gun }
+      - { kind: feat, id: weapon-focus-buckler-gun }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-pepperbox
+    name: "Pepperbox"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: pepperbox }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Pepperbox. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox }
+      - { kind: feat, id: weapon-focus-pepperbox }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-pistol
+    name: "Pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: pistol }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Pistol. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: pistol }
+      - { kind: feat, id: weapon-focus-pistol }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-coat-pistol
+    name: "Coat pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: coat-pistol }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Coat pistol. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: coat-pistol }
+      - { kind: feat, id: weapon-focus-coat-pistol }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-dagger-pistol
+    name: "Dagger pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: dagger-pistol }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Dagger pistol. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dagger-pistol }
+      - { kind: feat, id: weapon-focus-dagger-pistol }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-double-barreled-pistol
+    name: "Double-barreled pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: double-barreled-pistol }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Double-barreled pistol. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-pistol }
+      - { kind: feat, id: weapon-focus-double-barreled-pistol }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-dragon-pistol
+    name: "Dragon pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: dragon-pistol }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Dragon pistol. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dragon-pistol }
+      - { kind: feat, id: weapon-focus-dragon-pistol }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-sword-cane-pistol
+    name: "Sword cane pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: sword-cane-pistol }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Sword cane pistol. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: sword-cane-pistol }
+      - { kind: feat, id: weapon-focus-sword-cane-pistol }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-blunderbuss
+    name: "Blunderbuss"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: blunderbuss }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Blunderbuss. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: blunderbuss }
+      - { kind: feat, id: weapon-focus-blunderbuss }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-culverin
+    name: "Culverin"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: culverin }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Culverin. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: culverin }
+      - { kind: feat, id: weapon-focus-culverin }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-double-hackbut
+    name: "Double hackbut"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: double-hackbut }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Double hackbut. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: double-hackbut }
+      - { kind: feat, id: weapon-focus-double-hackbut }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-fire-lance
+    name: "Fire lance"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: fire-lance }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Fire lance. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: fire-lance }
+      - { kind: feat, id: weapon-focus-fire-lance }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-musket
+    name: "Musket"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: musket }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Musket. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: musket }
+      - { kind: feat, id: weapon-focus-musket }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-axe-musket
+    name: "Axe musket"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: axe-musket }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Axe musket. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: axe-musket }
+      - { kind: feat, id: weapon-focus-axe-musket }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-double-barreled-musket
+    name: "Double-barreled musket"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: double-barreled-musket }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Double-barreled musket. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-musket }
+      - { kind: feat, id: weapon-focus-double-barreled-musket }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-warhammer-musket
+    name: "Warhammer musket"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: warhammer-musket }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Warhammer musket. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: warhammer-musket }
+      - { kind: feat, id: weapon-focus-warhammer-musket }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-revolver
+    name: "Revolver"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: revolver }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Revolver. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: revolver }
+      - { kind: feat, id: weapon-focus-revolver }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-rifle
+    name: "Rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: rifle }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Rifle. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: rifle }
+      - { kind: feat, id: weapon-focus-rifle }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-pepperbox-rifle
+    name: "Pepperbox rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: pepperbox-rifle }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Pepperbox rifle. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox-rifle }
+      - { kind: feat, id: weapon-focus-pepperbox-rifle }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-shotgun
+    name: "Shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: shotgun }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Shotgun. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: shotgun }
+      - { kind: feat, id: weapon-focus-shotgun }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-double-barreled-shotgun
+    name: "Double-barreled shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: double-barreled-shotgun }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Double-barreled shotgun. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-shotgun }
+      - { kind: feat, id: weapon-focus-double-barreled-shotgun }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: greater-penetrating-strike-buckler-gun
+    name: "Buckler gun"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: buckler-gun }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Buckler gun. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: buckler-gun }
+      - { kind: feat, id: penetrating-strike-buckler-gun }
+      - { kind: feat, id: weapon-focus-buckler-gun }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-pepperbox
+    name: "Pepperbox"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: pepperbox }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Pepperbox. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox }
+      - { kind: feat, id: penetrating-strike-pepperbox }
+      - { kind: feat, id: weapon-focus-pepperbox }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-pistol
+    name: "Pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: pistol }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Pistol. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: pistol }
+      - { kind: feat, id: penetrating-strike-pistol }
+      - { kind: feat, id: weapon-focus-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-coat-pistol
+    name: "Coat pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: coat-pistol }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Coat pistol. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: coat-pistol }
+      - { kind: feat, id: penetrating-strike-coat-pistol }
+      - { kind: feat, id: weapon-focus-coat-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-dagger-pistol
+    name: "Dagger pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: dagger-pistol }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Dagger pistol. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: dagger-pistol }
+      - { kind: feat, id: penetrating-strike-dagger-pistol }
+      - { kind: feat, id: weapon-focus-dagger-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-double-barreled-pistol
+    name: "Double-barreled pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: double-barreled-pistol }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Double-barreled pistol. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-pistol }
+      - { kind: feat, id: penetrating-strike-double-barreled-pistol }
+      - { kind: feat, id: weapon-focus-double-barreled-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-dragon-pistol
+    name: "Dragon pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: dragon-pistol }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Dragon pistol. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: dragon-pistol }
+      - { kind: feat, id: penetrating-strike-dragon-pistol }
+      - { kind: feat, id: weapon-focus-dragon-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-sword-cane-pistol
+    name: "Sword cane pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: sword-cane-pistol }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Sword cane pistol. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: sword-cane-pistol }
+      - { kind: feat, id: penetrating-strike-sword-cane-pistol }
+      - { kind: feat, id: weapon-focus-sword-cane-pistol }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-blunderbuss
+    name: "Blunderbuss"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: blunderbuss }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Blunderbuss. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: blunderbuss }
+      - { kind: feat, id: penetrating-strike-blunderbuss }
+      - { kind: feat, id: weapon-focus-blunderbuss }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-culverin
+    name: "Culverin"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: culverin }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Culverin. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: culverin }
+      - { kind: feat, id: penetrating-strike-culverin }
+      - { kind: feat, id: weapon-focus-culverin }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-double-hackbut
+    name: "Double hackbut"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: double-hackbut }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Double hackbut. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: double-hackbut }
+      - { kind: feat, id: penetrating-strike-double-hackbut }
+      - { kind: feat, id: weapon-focus-double-hackbut }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-fire-lance
+    name: "Fire lance"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: fire-lance }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Fire lance. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: fire-lance }
+      - { kind: feat, id: penetrating-strike-fire-lance }
+      - { kind: feat, id: weapon-focus-fire-lance }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-musket
+    name: "Musket"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: musket }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Musket. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: musket }
+      - { kind: feat, id: penetrating-strike-musket }
+      - { kind: feat, id: weapon-focus-musket }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-axe-musket
+    name: "Axe musket"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: axe-musket }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Axe musket. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: axe-musket }
+      - { kind: feat, id: penetrating-strike-axe-musket }
+      - { kind: feat, id: weapon-focus-axe-musket }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-double-barreled-musket
+    name: "Double-barreled musket"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: double-barreled-musket }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Double-barreled musket. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-musket }
+      - { kind: feat, id: penetrating-strike-double-barreled-musket }
+      - { kind: feat, id: weapon-focus-double-barreled-musket }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-warhammer-musket
+    name: "Warhammer musket"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: warhammer-musket }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Warhammer musket. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: warhammer-musket }
+      - { kind: feat, id: penetrating-strike-warhammer-musket }
+      - { kind: feat, id: weapon-focus-warhammer-musket }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-revolver
+    name: "Revolver"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: revolver }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Revolver. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: revolver }
+      - { kind: feat, id: penetrating-strike-revolver }
+      - { kind: feat, id: weapon-focus-revolver }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-rifle
+    name: "Rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: rifle }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Rifle. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: rifle }
+      - { kind: feat, id: penetrating-strike-rifle }
+      - { kind: feat, id: weapon-focus-rifle }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-pepperbox-rifle
+    name: "Pepperbox rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: pepperbox-rifle }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Pepperbox rifle. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox-rifle }
+      - { kind: feat, id: penetrating-strike-pepperbox-rifle }
+      - { kind: feat, id: weapon-focus-pepperbox-rifle }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-shotgun
+    name: "Shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: shotgun }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Shotgun. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: shotgun }
+      - { kind: feat, id: penetrating-strike-shotgun }
+      - { kind: feat, id: weapon-focus-shotgun }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-double-barreled-shotgun
+    name: "Double-barreled shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: double-barreled-shotgun }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Double-barreled shotgun. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-shotgun }
+      - { kind: feat, id: penetrating-strike-double-barreled-shotgun }
+      - { kind: feat, id: weapon-focus-double-barreled-shotgun }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: shatter-defenses-buckler-gun
+    name: "Buckler gun"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: buckler-gun }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Buckler gun. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: buckler-gun }
+      - { kind: feat, id: weapon-focus-buckler-gun }
+      - { kind: feat, id: dazzling-display-buckler-gun }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-pepperbox
+    name: "Pepperbox"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: pepperbox }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Pepperbox. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox }
+      - { kind: feat, id: weapon-focus-pepperbox }
+      - { kind: feat, id: dazzling-display-pepperbox }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-pistol
+    name: "Pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: pistol }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Pistol. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: pistol }
+      - { kind: feat, id: weapon-focus-pistol }
+      - { kind: feat, id: dazzling-display-pistol }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-coat-pistol
+    name: "Coat pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: coat-pistol }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Coat pistol. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: coat-pistol }
+      - { kind: feat, id: weapon-focus-coat-pistol }
+      - { kind: feat, id: dazzling-display-coat-pistol }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-dagger-pistol
+    name: "Dagger pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: dagger-pistol }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Dagger pistol. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dagger-pistol }
+      - { kind: feat, id: weapon-focus-dagger-pistol }
+      - { kind: feat, id: dazzling-display-dagger-pistol }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-double-barreled-pistol
+    name: "Double-barreled pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: double-barreled-pistol }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Double-barreled pistol. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-pistol }
+      - { kind: feat, id: weapon-focus-double-barreled-pistol }
+      - { kind: feat, id: dazzling-display-double-barreled-pistol }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-dragon-pistol
+    name: "Dragon pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: dragon-pistol }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Dragon pistol. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dragon-pistol }
+      - { kind: feat, id: weapon-focus-dragon-pistol }
+      - { kind: feat, id: dazzling-display-dragon-pistol }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-sword-cane-pistol
+    name: "Sword cane pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: sword-cane-pistol }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Sword cane pistol. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: sword-cane-pistol }
+      - { kind: feat, id: weapon-focus-sword-cane-pistol }
+      - { kind: feat, id: dazzling-display-sword-cane-pistol }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-blunderbuss
+    name: "Blunderbuss"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: blunderbuss }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Blunderbuss. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: blunderbuss }
+      - { kind: feat, id: weapon-focus-blunderbuss }
+      - { kind: feat, id: dazzling-display-blunderbuss }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-culverin
+    name: "Culverin"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: culverin }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Culverin. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: culverin }
+      - { kind: feat, id: weapon-focus-culverin }
+      - { kind: feat, id: dazzling-display-culverin }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-double-hackbut
+    name: "Double hackbut"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: double-hackbut }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Double hackbut. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: double-hackbut }
+      - { kind: feat, id: weapon-focus-double-hackbut }
+      - { kind: feat, id: dazzling-display-double-hackbut }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-fire-lance
+    name: "Fire lance"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: fire-lance }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Fire lance. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: fire-lance }
+      - { kind: feat, id: weapon-focus-fire-lance }
+      - { kind: feat, id: dazzling-display-fire-lance }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-musket
+    name: "Musket"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: musket }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Musket. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: musket }
+      - { kind: feat, id: weapon-focus-musket }
+      - { kind: feat, id: dazzling-display-musket }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-axe-musket
+    name: "Axe musket"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: axe-musket }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Axe musket. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: axe-musket }
+      - { kind: feat, id: weapon-focus-axe-musket }
+      - { kind: feat, id: dazzling-display-axe-musket }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-double-barreled-musket
+    name: "Double-barreled musket"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: double-barreled-musket }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Double-barreled musket. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-musket }
+      - { kind: feat, id: weapon-focus-double-barreled-musket }
+      - { kind: feat, id: dazzling-display-double-barreled-musket }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-warhammer-musket
+    name: "Warhammer musket"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: warhammer-musket }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Warhammer musket. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: warhammer-musket }
+      - { kind: feat, id: weapon-focus-warhammer-musket }
+      - { kind: feat, id: dazzling-display-warhammer-musket }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-revolver
+    name: "Revolver"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: revolver }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Revolver. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: revolver }
+      - { kind: feat, id: weapon-focus-revolver }
+      - { kind: feat, id: dazzling-display-revolver }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-rifle
+    name: "Rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: rifle }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Rifle. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: rifle }
+      - { kind: feat, id: weapon-focus-rifle }
+      - { kind: feat, id: dazzling-display-rifle }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-pepperbox-rifle
+    name: "Pepperbox rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: pepperbox-rifle }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Pepperbox rifle. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox-rifle }
+      - { kind: feat, id: weapon-focus-pepperbox-rifle }
+      - { kind: feat, id: dazzling-display-pepperbox-rifle }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-shotgun
+    name: "Shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: shotgun }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Shotgun. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: shotgun }
+      - { kind: feat, id: weapon-focus-shotgun }
+      - { kind: feat, id: dazzling-display-shotgun }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-double-barreled-shotgun
+    name: "Double-barreled shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: double-barreled-shotgun }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Double-barreled shotgun. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-shotgun }
+      - { kind: feat, id: weapon-focus-double-barreled-shotgun }
+      - { kind: feat, id: dazzling-display-double-barreled-shotgun }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: rapid-reload-buckler-gun
+    name: "Buckler gun"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: buckler-gun }
+    note: "Choose this firearm: Buckler gun. Loading it takes a move action per barrel (normally a standard action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: buckler-gun }
+    effects: []
+  - id: rapid-reload-pepperbox
+    name: "Pepperbox"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: pepperbox }
+    note: "Choose this firearm: Pepperbox. Loading it takes a move action per barrel (normally a standard action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox }
+    effects: []
+  - id: rapid-reload-pistol
+    name: "Pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: pistol }
+    note: "Choose this firearm: Pistol. Loading it takes a move action per barrel (normally a standard action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: pistol }
+    effects: []
+  - id: rapid-reload-coat-pistol
+    name: "Coat pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: coat-pistol }
+    note: "Choose this firearm: Coat pistol. Loading it takes a move action per barrel (normally a standard action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: coat-pistol }
+    effects: []
+  - id: rapid-reload-dagger-pistol
+    name: "Dagger pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: dagger-pistol }
+    note: "Choose this firearm: Dagger pistol. Loading it takes a move action per barrel (normally a standard action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: dagger-pistol }
+    effects: []
+  - id: rapid-reload-double-barreled-pistol
+    name: "Double-barreled pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: double-barreled-pistol }
+    note: "Choose this firearm: Double-barreled pistol. Loading it takes a move action per barrel (normally a standard action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-pistol }
+    effects: []
+  - id: rapid-reload-dragon-pistol
+    name: "Dragon pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: dragon-pistol }
+    note: "Choose this firearm: Dragon pistol. Loading it takes a move action per barrel (normally a standard action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: dragon-pistol }
+    effects: []
+  - id: rapid-reload-sword-cane-pistol
+    name: "Sword cane pistol"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: sword-cane-pistol }
+    note: "Choose this firearm: Sword cane pistol. Loading it takes a move action per barrel (normally a standard action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: sword-cane-pistol }
+    effects: []
+  - id: rapid-reload-blunderbuss
+    name: "Blunderbuss"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: blunderbuss }
+    note: "Choose this firearm: Blunderbuss. Loading it takes a standard action per barrel (normally a full-round action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: blunderbuss }
+    effects: []
+  - id: rapid-reload-culverin
+    name: "Culverin"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: culverin }
+    note: "Choose this firearm: Culverin. Loading it takes a standard action per barrel (normally a full-round action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: culverin }
+    effects: []
+  - id: rapid-reload-double-hackbut
+    name: "Double hackbut"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: double-hackbut }
+    note: "Choose this firearm: Double hackbut. Loading it takes a standard action per barrel (normally a full-round action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: double-hackbut }
+    effects: []
+  - id: rapid-reload-fire-lance
+    name: "Fire lance"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: fire-lance }
+    note: "Choose this firearm: Fire lance. Loading it takes a standard action per barrel (normally a full-round action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: fire-lance }
+    effects: []
+  - id: rapid-reload-musket
+    name: "Musket"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: musket }
+    note: "Choose this firearm: Musket. Loading it takes a standard action per barrel (normally a full-round action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: musket }
+    effects: []
+  - id: rapid-reload-axe-musket
+    name: "Axe musket"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: axe-musket }
+    note: "Choose this firearm: Axe musket. Loading it takes a standard action per barrel (normally a full-round action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: axe-musket }
+    effects: []
+  - id: rapid-reload-double-barreled-musket
+    name: "Double-barreled musket"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: double-barreled-musket }
+    note: "Choose this firearm: Double-barreled musket. Loading it takes a standard action per barrel (normally a full-round action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-musket }
+    effects: []
+  - id: rapid-reload-warhammer-musket
+    name: "Warhammer musket"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: warhammer-musket }
+    note: "Choose this firearm: Warhammer musket. Loading it takes a standard action per barrel (normally a full-round action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: warhammer-musket }
+    effects: []
+  - id: rapid-reload-revolver
+    name: "Revolver"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: revolver }
+    note: "Choose this firearm: Revolver. Loading it takes a free action (normally a move action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: revolver }
+    effects: []
+  - id: rapid-reload-rifle
+    name: "Rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: rifle }
+    note: "Choose this firearm: Rifle. Loading it takes a free action (normally a move action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: rifle }
+    effects: []
+  - id: rapid-reload-pepperbox-rifle
+    name: "Pepperbox rifle"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: pepperbox-rifle }
+    note: "Choose this firearm: Pepperbox rifle. Loading it takes a free action (normally a move action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox-rifle }
+    effects: []
+  - id: rapid-reload-shotgun
+    name: "Shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: shotgun }
+    note: "Choose this firearm: Shotgun. Loading it takes a free action (normally a move action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: shotgun }
+    effects: []
+  - id: rapid-reload-double-barreled-shotgun
+    name: "Double-barreled shotgun"
+    category: combat
+    parameter: { kind: weapon, baseId: rapid-reload, target: double-barreled-shotgun }
+    note: "Choose this firearm: Double-barreled shotgun. Loading it takes a free action (normally a move action). Loading still provokes attacks of opportunity. Prerequisites: Exotic Weapon Proficiency (firearms)."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-shotgun }
+    effects: []

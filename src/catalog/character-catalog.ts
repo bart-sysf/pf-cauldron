@@ -7,7 +7,7 @@ export interface CharacterCatalog extends Catalog {
   /** `${kind}:${id}` → the entry's name and source label, for entries removed because their source is off. */
   turnedOff: Record<string, TurnedOff>;
 }
-type Choices = Pick<CharacterChoices, 'disabledSources' | 'homebrew'>;
+type Choices = Pick<CharacterChoices, 'disabledSources' | 'homebrew' | 'house'>;
 
 /** Catalog list → the key kind used in `sourceIdByKind` and `turnedOff`. */
 const lists = {
@@ -20,7 +20,7 @@ const plain = new WeakMap<Catalog, CharacterCatalog>();
 const cached = new WeakMap<Catalog, Map<string, CharacterCatalog>>();
 const keep = 8;
 
-function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[]): CharacterCatalog {
+function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[], rarity: 'commonplace' | 'everywhere' | undefined): CharacterCatalog {
   const turnedOff: Record<string, TurnedOff> = {};
   const labels = new Map(base.manifests.map((manifest) => [manifest.id, manifest.book ?? manifest.name]));
   const catalog: Catalog = { ...base, spellGrants: { domains: { ...base.spellGrants.domains }, bloodlines: { ...base.spellGrants.bloodlines } } };
@@ -69,14 +69,33 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[])
       sourceByKind[kind][entry.id] = source.name;
     }
   }
-  return { ...catalog, items, features, sourceById, sourceByKind, turnedOff };
+  const factor = (kind: 'early' | 'advanced') => rarity === 'everywhere' ? 0.1 : rarity === 'commonplace' && kind === 'early' ? 0.25 : 1;
+  const priced = rarity === undefined ? items : items.map((item) => {
+    if (item.type === 'weapon' && item.firearm) {
+      return { ...item, price: Math.round(item.price * factor(item.firearm.kind)), proficiency: rarity === 'everywhere' ? 'simple' as const : 'martial' as const };
+    }
+    if (item.type === 'ammunition' && item.firearm) return { ...item, price: Math.round(item.price * factor(item.firearm.kind)) };
+    return item;
+  });
+  // A kit whose contents are missing is not for sale: its source or one of its items' sources is off.
+  const have = new Set(priced.map(({ id }) => id));
+  const kept = priced.filter((item) => {
+    if (item.type !== 'gear' || !item.kit) return true;
+    const missing = item.kit.find(({ item: id }) => !have.has(id));
+    if (!missing) return true;
+    const manifest = base.sourceIdByKind.items?.[missing.item];
+    turnedOff[`items:${item.id}`] = { name: item.name, source: (manifest && labels.get(manifest)) ?? missing.item };
+    return false;
+  });
+  return { ...catalog, items: kept, features, sourceById, sourceByKind, turnedOff };
 }
 
 /** The catalog one character plays with: the bundled one minus turned-off sources, plus its enabled homebrew. */
 export function characterCatalog(base: Catalog, choices: Choices): CharacterCatalog {
   const disabled = new Set((choices.disabledSources ?? []).filter((id) => id !== 'core'));
   const homebrew = choices.homebrew ?? [];
-  if (!homebrew.length && !disabled.size) {
+  const rarity = choices.house?.firearms;
+  if (!homebrew.length && !disabled.size && rarity === undefined) {
     let result = plain.get(base);
     if (!result) {
       result = { ...base, turnedOff: {} };
@@ -84,7 +103,7 @@ export function characterCatalog(base: Catalog, choices: Choices): CharacterCata
     }
     return result;
   }
-  const key = JSON.stringify({ d: [...disabled].sort(), h: homebrew });
+  const key = JSON.stringify({ d: [...disabled].sort(), h: homebrew, f: rarity ?? null });
   let byKey = cached.get(base);
   if (!byKey) cached.set(base, byKey = new Map());
   let result = byKey.get(key);
@@ -93,7 +112,7 @@ export function characterCatalog(base: Catalog, choices: Choices): CharacterCata
     byKey.set(key, result);
     return result;
   }
-  result = build(base, disabled, homebrew);
+  result = build(base, disabled, homebrew, rarity);
   byKey.set(key, result);
   while (byKey.size > keep) byKey.delete(byKey.keys().next().value!);
   return result;

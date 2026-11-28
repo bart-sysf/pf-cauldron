@@ -274,7 +274,7 @@ entries:
     name: "Conserving"
     appliesTo: [ranged]
     price: { bonus: 1 }
-    requires: { projectile: true }
+    requires: { projectile: true, notFirearm: true }
     note: "Ammunition that misses teleports back to its quiver."
   - id: designating-lesser
     name: "Designating, lesser"

@@ -149,7 +149,8 @@ function isUses(value: Record<string, unknown>): boolean {
     && (value.casterLevel === undefined
       || (Number.isInteger(value.casterLevel) && (value.casterLevel as number) >= 1 && (value.casterLevel as number) <= 20))
     && (value.spellKind === undefined || value.spellKind === 'arcane' || value.spellKind === 'divine')
-    && (value.cursed === undefined || value.cursed === true);
+    && (value.cursed === undefined || value.cursed === true)
+    && (value.broken === undefined || value.broken === true);
 }
 function isInventoryEntry(value: unknown): boolean {
   return object(value) && typeof value.key === 'string' && value.key.length > 0 && typeof value.itemId === 'string'
@@ -241,7 +242,8 @@ function isMounted(value: unknown): boolean {
 }
 function isHouse(value: unknown): boolean {
   return object(value) && (value.freeAmmo === undefined || typeof value.freeAmmo === 'boolean')
-    && (value.fullHpRest === undefined || typeof value.fullHpRest === 'boolean');
+    && (value.fullHpRest === undefined || typeof value.fullHpRest === 'boolean')
+    && (value.firearms === undefined || value.firearms === 'commonplace' || value.firearms === 'everywhere');
 }
 function isSession(value: unknown): boolean {
   return object(value) && isCombatSession(value) && count(value.damage) && count(value.nonlethal) && count(value.temp)
@@ -265,6 +267,10 @@ function isCraftProject(value: unknown): boolean {
   if (value.kind === 'alchemy') {
     return typeof value.itemId === 'string' && whole(value.quantity, 1, 99) && whole(value.targetCp, 0)
       && whole(value.progressCp, 0) && whole(value.originalMaterialsCp, 0) && whole(value.materialsCp, 0) && whole(value.checks, 0);
+  }
+  if (value.kind === 'gunsmithing') {
+    return typeof value.itemId === 'string' && whole(value.quantity, 1, 999) && whole(value.materialsCp, 0)
+      && whole(value.daysNeeded, 1) && whole(value.daysDone, 0);
   }
   return value.kind === 'magic' && ['potion', 'scroll', 'wand'].includes(value.form as string)
     && typeof value.classId === 'string' && typeof value.spellId === 'string'

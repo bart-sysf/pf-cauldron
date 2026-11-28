@@ -60,7 +60,7 @@ export function customKind(item: Item | undefined): CustomKind | undefined {
   if (item.type === 'ammunition' || item.type === 'armor' || item.type === 'shield') return item.type;
   return undefined;
 }
-export const isCustomizable = (item: Item | undefined) => customKind(item) !== undefined;
+export const isCustomizable = (item: Item | undefined) => customKind(item) !== undefined && !(item?.type === 'ammunition' && item.firearm?.powder);
 export const isDouble = (item: Item | undefined) => item?.type === 'weapon' && item.special.includes('double');
 
 function hasComposition(item: Item, made: NonNullable<MaterialFit['made']>) {
@@ -135,6 +135,9 @@ export function abilityProblem(catalog: Catalog, ability: ItemAbility, item: Ite
   if (requires.notLight && (!weapon || lightWeapon(weapon))) return `${name} needs a melee weapon that isn't light.`;
   if (requires.finesse && !(weapon && (weapon.finesse || lightWeapon(weapon)))) return `${name} needs a weapon usable with Weapon Finesse.`;
   if (requires.projectile && !weapon?.ammo) return `${name} needs a weapon that fires ammunition.`;
+  if (requires.firearm && !weapon?.firearm) return `${name} needs a firearm.`;
+  if (requires.cartridge && !(item.type === 'ammunition' && item.firearm?.cartridge)) return `${name} needs an alchemical or metal cartridge.`;
+  if (requires.notFirearm && weapon?.firearm) return `${name} can't go on a firearm.`;
   if (requires.items && !requires.items.includes(item.id)) {
     const names = requires.items.map((id) => find(catalog, id)?.name.toLowerCase() ?? id);
     return `${name} needs a ${names.join(' or ')}.`;
@@ -421,6 +424,8 @@ export interface WeaponCustom {
   materialDamage?: MaterialDamage;
   notes: string[];
   adaptive: boolean;
+  /** Change to a firearm's misfire value: 0, -1 or -4. */
+  misfire: number;
 }
 
 export function weaponCustom(catalog: Catalog, item: Weapon, entry: CustomEntry): WeaponCustom {
@@ -450,11 +455,12 @@ export function weaponCustom(catalog: Catalog, item: Weapon, entry: CustomEntry)
     materialDamage,
     notes: [...(note ? [note] : []), ...(material?.fragile && !strengthened ? ['fragile'] : [])],
     adaptive: all.some(({ weapon }) => weapon?.adaptive),
+    misfire: all.reduce((sum, { weapon }) => sum + (weapon?.misfire ?? 0), 0),
   };
 }
 
 /** Plain ammunition eligible for the free ammunition house rule. */
 export function isBasicAmmo(entry: Customization, item: Item): boolean {
-  return item.type === 'ammunition' && !item.notFree && !isCustomized(entry)
+  return item.type === 'ammunition' && !item.firearm && !item.notFree && !isCustomized(entry)
     && !Object.keys(entry.choices ?? {}).length && !entry.second;
 }

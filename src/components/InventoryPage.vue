@@ -7,7 +7,7 @@ import { formatCoins } from '../engine/coins';
 import { isCustomizable, type Customization } from '../engine/customization';
 import {
   customize, discard, equipAt, isContainer, isWearable, putIn, sell, setLocation, suggestedLocation, swapTarget, takeOut, unequip,
-  setUses, wornSlots, type EquipLocation, type WornSlot,
+  setBroken, setUses, wornSlots, type EquipLocation, type WornSlot,
 } from '../engine/inventory';
 import { customName } from '../engine/customization';
 import { allowedGrips } from '../engine/inventory';
@@ -140,6 +140,13 @@ function saveUses() {
   settingUses.value = undefined;
   state.commit(outcome, 'Uses saved');
 }
+const isFirearm = (item: Item) => item.type === 'weapon' && Boolean(item.firearm);
+function toggleBroken(entry: InventoryEntry, event?: Event) {
+  (event?.target as HTMLElement | undefined)?.closest('details')?.removeAttribute('open');
+  if (!inventory.value) return;
+  const broken = !entry.broken;
+  state.commit(setBroken(inventory.value, props.catalog, entry.key, broken, ids()), `${state.displayName(entry)} is ${broken ? 'broken' : 'repaired'}`);
+}
 const usesText = (entry: InventoryEntry) => entry.usesTotal === undefined ? '' : ` · ${entry.usesLeft}/${entry.usesTotal} uses`;
 function out(entry: InventoryEntry) {
   if (inventory.value) state.commit(takeOut(inventory.value, entry.key));
@@ -227,6 +234,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
             <li class="inventory-row">
               <div class="equipment-name">
                 <strong>{{ state.displayName(entry) }}</strong>
+                <span v-if="entry.broken" class="section-note">Broken</span>
                 <span v-if="state.notProficient(item)" class="equipment-tag">Not proficient</span>
                 <span class="section-note">× {{ entry.quantity }}{{ usesText(entry) }} · {{ state.entryWeight(entry) }} lb · {{ formatCoins(state.entryValue(entry)) }}</span>
                 <span v-for="note in state.abilityNotes(entry)" :key="note" class="section-note">{{ note }}</span>
@@ -247,6 +255,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                   <summary :aria-label="`More actions for ${state.displayName(entry)}`"><FontAwesomeIcon :icon="icons.ellipsis" /></summary>
                   <div class="row-menu-panel">
                     <button v-if="isCustomizable(item)" type="button" class="button button-secondary" @click="openCustomizer(entry, item)">Customize</button>
+                    <button v-if="isFirearm(item)" type="button" class="button button-secondary" @click="toggleBroken(entry, $event)">{{ entry.broken ? 'Mark repaired' : 'Mark broken' }}</button>
                     <button v-if="entry.usesTotal !== undefined" type="button" class="button button-secondary" @click="openUses(entry, $event)">Set uses…</button>
                     <template v-if="entry.quantity > 1">
                       <label :for="`qty-${entry.key}`" class="visually-hidden">Quantity to sell or discard</label>
@@ -280,10 +289,12 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
           <li v-for="{ entry, item } in stored" :key="entry.key" class="inventory-row">
             <div class="equipment-name">
               <strong>{{ state.displayName(entry) }}</strong>
+              <span v-if="entry.broken" class="section-note">Broken</span>
               <span v-if="state.notProficient(item)" class="equipment-tag">Not proficient</span>
               <span class="section-note">× {{ entry.quantity }}{{ usesText(entry) }} · {{ formatCoins(state.entryValue(entry)) }}</span>
             </div>
             <div class="equipment-actions">
+              <button v-if="isFirearm(item)" type="button" class="button button-secondary" @click="toggleBroken(entry)">{{ entry.broken ? 'Mark repaired' : 'Mark broken' }}</button>
               <button v-if="entry.usesTotal !== undefined" type="button" class="button button-secondary" @click="openUses(entry)">Set uses…</button>
               <button type="button" class="button button-secondary" @click="relocate(entry, 'carried')">Carry</button>
               <button type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>
@@ -315,14 +326,14 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
         <ul class="equipped-list">
           <li><span class="slot-label">Main hand</span>
             <template v-if="main">
-              <span class="equipment-name"><strong>{{ state.displayName(main.entry) }}</strong><span v-if="main.entry.grip === 'two-handed'" class="section-note">Both hands</span><span v-if="state.notProficient(main.item)" class="equipment-tag">Not proficient</span></span>
+              <span class="equipment-name"><strong>{{ state.displayName(main.entry) }}</strong><span v-if="main.entry.broken" class="section-note">Broken</span><span v-if="main.entry.grip === 'two-handed'" class="section-note">Both hands</span><span v-if="state.notProficient(main.item)" class="equipment-tag">Not proficient</span></span>
               <button type="button" class="button-icon-only" :aria-label="`Unequip ${state.displayName(main.entry)}`" title="Unequip" @click="relocate(main.entry, 'carried')"><FontAwesomeIcon :icon="icons.unequip" /></button>
             </template>
             <em v-else class="empty">Empty</em></li>
           <li><span class="slot-label">Off hand</span>
             <template v-if="main?.entry.grip === 'two-handed'"><em class="empty">Both hands</em></template>
             <template v-else-if="off">
-              <span class="equipment-name"><strong>{{ state.displayName(off.entry) }}</strong><span v-if="state.notProficient(off.item)" class="equipment-tag">Not proficient</span></span>
+              <span class="equipment-name"><strong>{{ state.displayName(off.entry) }}</strong><span v-if="off.entry.broken" class="section-note">Broken</span><span v-if="state.notProficient(off.item)" class="equipment-tag">Not proficient</span></span>
               <button type="button" class="button-icon-only" :aria-label="`Unequip ${state.displayName(off.entry)}`" title="Unequip" @click="relocate(off.entry, 'carried')"><FontAwesomeIcon :icon="icons.unequip" /></button>
             </template>
             <em v-else class="empty">Empty</em></li>

@@ -67,6 +67,8 @@ export interface InventoryEntry extends Customization {
   spellKind?: 'arcane' | 'divine';
   /** Spell items from a failed crafting check. */
   cursed?: true;
+  /** A firearm with the broken condition. */
+  broken?: true;
 }
 export interface InventoryTransaction {
   id: string;
@@ -206,7 +208,19 @@ export interface AlchemyProject {
   materialsCp: number;
   checks: number;
 }
-export type CraftProject = MagicProject | AlchemyProject;
+export interface GunsmithingProject {
+  kind: 'gunsmithing';
+  id: string;
+  startedAt: string;
+  itemId: string;
+  /** 1 to 999. */
+  quantity: number;
+  /** cp paid at the start. */
+  materialsCp: number;
+  daysNeeded: number;
+  daysDone: number;
+}
+export type CraftProject = MagicProject | AlchemyProject | GunsmithingProject;
 export interface CraftRecord { id: string; at: string; label: string; outcome: 'crafted' | 'failed' | 'cursed' | 'abandoned' }
 export interface Crafting { project?: CraftProject; history: CraftRecord[] }
 
@@ -254,7 +268,7 @@ export interface CharacterChoices {
   /** Picks for the animal companion or mount. */
   companion?: CompanionChoices;
   /** Rules this table plays differently, saved with the character. */
-  house?: { freeAmmo?: boolean; fullHpRest?: boolean };
+  house?: { freeAmmo?: boolean; fullHpRest?: boolean; firearms?: 'commonplace' | 'everywhere' };
   /** What a tap on a combat option does. Absent means `cycle`. */
   optionTaps?: 'cycle' | 'turn' | 'kept';
   /** Absent means on. */

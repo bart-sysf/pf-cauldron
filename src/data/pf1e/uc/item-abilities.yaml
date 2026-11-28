@@ -1,0 +1,40 @@
+# Ultimate Combat firearm special abilities. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/ultimateCombat/combat/firearms.html, https://legacy.aonprd.com/ultimateEquipment/magicArmsAndArmor/weaponSpecialAbilities.html), Open Game Content under the OGL 1.0a.
+kind: item-abilities
+entries:
+  - id: dry-load
+    name: "Dry load"
+    appliesTo: [ammunition]
+    price: { gp: 1500 }
+    requires: { cartridge: true }
+    note: "The cartridge can be loaded and fired underwater or without air. The air bubble lasts 3 minutes after loading or until fired."
+  - id: lucky
+    name: "Lucky"
+    appliesTo: [ranged]
+    price: { bonus: 1 }
+    requires: { firearm: true }
+    excludes: [lucky-greater]
+    note: "Holds 1 grit point, refreshed each day: spend it to reroll an attack that would misfire, and take the second result."
+  - id: lucky-greater
+    name: "Lucky, greater"
+    appliesTo: [ranged]
+    price: { bonus: 3 }
+    requires: { firearm: true }
+    excludes: [lucky]
+    note: "Holds 3 grit points, refreshed each day: spend one to reroll an attack that would misfire, and take the second result."
+  - id: reliable
+    name: "Reliable"
+    appliesTo: [ranged]
+    price: { bonus: 1 }
+    requires: { firearm: true }
+    excludes: [reliable-greater]
+    note: "Misfire value −1 (minimum 0), after every increase."
+    weapon: { misfire: -1 }
+  - id: reliable-greater
+    name: "Reliable, greater"
+    appliesTo: [ranged]
+    price: { bonus: 3 }
+    requires: { firearm: true }
+    excludes: [reliable]
+    note: "Misfire value −4 (minimum 0), after every increase."
+    weapon: { misfire: -4 }

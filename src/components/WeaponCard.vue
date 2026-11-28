@@ -12,7 +12,7 @@ const props = defineProps<{
   /** A carried weapon: compact, with a Draw button. */
   carried?: boolean;
 }>();
-const emit = defineEmits<{ draw: [] }>();
+const emit = defineEmits<{ draw: []; broken: [on: boolean] }>();
 const open = ref(false);
 
 const categoryNames = { unarmed: 'Unarmed', light: 'Light', 'one-handed': 'One-handed', 'two-handed': 'Two-handed', ranged: 'Ranged' } as const;
@@ -29,6 +29,7 @@ const ammo = computed(() => {
   return entry.quantity === 'free' ? `${entry.name}: free (house rule)` : entry.quantity === 0 ? `${entry.name}: none carried` : `${entry.name} ×${entry.quantity}`;
 });
 const unavailable = computed(() => props.line.blocked !== undefined);
+const f = computed(() => props.line.firearm);
 </script>
 
 <template>
@@ -50,6 +51,19 @@ const unavailable = computed(() => props.line.blocked !== undefined);
     <p v-if="unavailable" class="weapon-note">{{ line.blocked }}</p>
     <p v-else-if="without" class="weapon-note">{{ without }}</p>
     <p v-if="ammo" class="weapon-note">{{ ammo }}</p>
+    <div v-if="f" class="weapon-firearm" data-testid="weapon-firearm">
+      <p class="weapon-note">Misfire {{ f.misfire }} · Capacity {{ f.capacity }}</p>
+      <p v-if="f.range" class="weapon-note">{{ f.range }}</p>
+      <p class="weapon-note">{{ f.load }}</p>
+      <ul v-if="f.loads.length" class="weapon-note-list">
+        <li v-for="row in f.loads" :key="row.name">{{ row.name }} ×{{ row.quantity }} · misfire {{ row.misfire }}<template v-if="row.load"> · {{ row.load }}</template></li>
+      </ul>
+      <p v-else-if="f.usesAmmo" class="weapon-note">No firearm ammunition carried</p>
+      <p v-if="f.powder" class="weapon-note">Black powder: {{ f.powder.doses }} doses ({{ f.powder.shots }} shots)</p>
+      <ul v-if="f.notes.length" class="weapon-note-list"><li v-for="note in f.notes" :key="note">{{ note }}</li></ul>
+      <button type="button" class="button button-secondary" data-testid="weapon-broken" :aria-pressed="f.broken"
+        @click="emit('broken', !f.broken)">Broken</button>
+    </div>
     <p v-if="sneak" class="weapon-note">{{ sneak }}</p>
     <ul v-if="line.notes.length && !carried" class="weapon-note-list"><li v-for="note in line.notes" :key="note">{{ note }}</li></ul>
     <div v-if="open" class="weapon-breakdown">

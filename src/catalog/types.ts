@@ -29,11 +29,11 @@ export interface Scale {
 export type Amount = number | Scale;
 
 export type WeaponGroup = 'axes' | 'heavy-blades' | 'light-blades' | 'bows' | 'close' | 'crossbows' | 'double' | 'flails'
-  | 'hammers' | 'monk' | 'natural' | 'pole-arms' | 'spears' | 'thrown';
+  | 'hammers' | 'monk' | 'natural' | 'pole-arms' | 'spears' | 'thrown' | 'firearms';
 export const weaponGroupNames: Record<WeaponGroup, string> = {
   axes: 'Axes', 'heavy-blades': 'Heavy Blades', 'light-blades': 'Light Blades', bows: 'Bows', close: 'Close',
   crossbows: 'Crossbows', double: 'Double', flails: 'Flails', hammers: 'Hammers', monk: 'Monk', natural: 'Natural',
-  'pole-arms': 'Pole Arms', spears: 'Spears', thrown: 'Thrown',
+  'pole-arms': 'Pole Arms', spears: 'Spears', thrown: 'Thrown', firearms: 'Firearms',
 };
 
 export const gateIds = (when: string | string[] | undefined) => when === undefined ? [] : [when].flat();
@@ -356,6 +356,27 @@ type WeaponMade = 'metal' | 'wood' | 'haft';
 type ArmorMade = 'metal' | 'metal-parts' | 'wood' | 'leather' | 'hide' | 'cloth' | 'bone' | 'stone';
 type DamageLetter = 'P' | 'S' | 'B';
 export type CustomKind = 'melee' | 'ranged' | 'ammunition' | 'armor' | 'shield';
+export interface FirearmWeapon {
+  kind: 'early' | 'advanced';
+  /** Top of the misfire range: 2 means 1–2. */
+  misfire: number;
+  burst?: 5 | 10;
+  capacity: number;
+  powder?: number;
+  scatter?: { cone?: 15 | 30 };
+  melee?: string;
+  buckler?: true;
+  normalAc?: true;
+  alwaysBroken?: true;
+}
+export interface FirearmAmmo {
+  kind: 'early' | 'advanced';
+  cartridge?: true;
+  powder?: true;
+  misfire?: number;
+  scatterMisfire?: number;
+  scatterOnly?: true;
+}
 export interface Weapon extends ItemBase {
   type: 'weapon';
   proficiency: 'simple' | 'martial' | 'exotic';
@@ -372,9 +393,10 @@ export interface Weapon extends ItemBase {
   groups: WeaponGroup[];
   made: WeaponMade[];
   finesse?: boolean;
+  firearm?: FirearmWeapon;
 }
 export interface Ammunition extends ItemBase {
-  type: 'ammunition'; bundle: number; made: WeaponMade[]; countsAs?: string; notFree?: true;
+  type: 'ammunition'; bundle: number; made: WeaponMade[]; countsAs?: string; notFree?: true; firearm?: FirearmAmmo;
 }
 export interface Armor extends ItemBase {
   type: 'armor'; category: 'light' | 'medium' | 'heavy'; bonus: number; maxDex?: number; checkPenalty: number;
@@ -486,13 +508,14 @@ export interface ItemAbility extends Entity {
   requires?: {
     damageTypes?: DamageLetter[]; thrown?: boolean; noRange?: boolean; notTower?: boolean; shieldsOnly?: ('light' | 'heavy')[];
     rangedThrown?: true; nonlethal?: true; notLight?: true; finesse?: true; projectile?: true; notBuckler?: true;
+    firearm?: true; cartridge?: true; notFirearm?: true;
     items?: string[]; groups?: WeaponGroup[]; armorCategories?: Armor['category'][]; made?: ArmorMade[];
   };
   choice?: 'creature-type' | 'energy' | 'element';
   excludes?: string[];
   note: string;
   effects?: AbilityEffect[];
-  weapon?: { damage?: string; critical?: string; keen?: true; speed?: true; throwing?: true; tag?: string; adaptive?: true };
+  weapon?: { damage?: string; critical?: string; keen?: true; speed?: true; throwing?: true; tag?: string; adaptive?: true; misfire?: number };
 }
 
 export type CompanionSize = 'diminutive' | 'tiny' | 'small' | 'medium' | 'large';

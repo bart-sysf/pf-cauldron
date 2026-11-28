@@ -1,0 +1,498 @@
+# Ultimate Combat firearms and firearm ammunition. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/ultimateCombat/combat/firearms.html), Open Game Content under the OGL 1.0a.
+# Prices are for emerging guns; the per-character firearm rarity setting changes them.
+kind: items
+entries:
+  - id: buckler-gun
+    name: "Buckler gun"
+    type: weapon
+    price: 75000
+    weight: 6
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 10
+    damageType: "B and P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 1, burst: 5, capacity: 2, buckler: true }
+    note: "Also a buckler: equipped in the off hand, it gives the buckler's shield bonus. Fires one barrel at a time. Remove the buckler to reload."
+  - id: pepperbox
+    name: "Pepperbox"
+    type: weapon
+    price: 300000
+    weight: 5
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 20
+    damageType: "B and P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 2, burst: 5, capacity: 6 }
+    note: "Rotate the barrels as a free action with one free hand between shots."
+  - id: pistol
+    name: "Pistol"
+    type: weapon
+    price: 100000
+    weight: 4
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 20
+    damageType: "B and P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 1, burst: 5, capacity: 1 }
+  - id: coat-pistol
+    name: "Coat pistol"
+    type: weapon
+    price: 75000
+    weight: 1
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 10
+    damageType: "B and P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 1, burst: 5, capacity: 1 }
+    note: "+2 on Sleight of Hand checks to conceal it on your body."
+  - id: dagger-pistol
+    name: "Dagger pistol"
+    type: weapon
+    price: 74000
+    weight: 1
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 10
+    damageType: "B and P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 1, burst: 5, capacity: 1, melee: dagger }
+    note: "Also a dagger. Counts as a double weapon for masterwork and magic. A misfire breaks both parts."
+  - id: double-barreled-pistol
+    name: "Double-barreled pistol"
+    type: weapon
+    price: 175000
+    weight: 5
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 20
+    damageType: "B and P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 2, burst: 5, capacity: 2 }
+    note: "Fire both barrels at once at the same target: −4 on each shot."
+  - id: dragon-pistol
+    name: "Dragon pistol"
+    type: weapon
+    price: 100000
+    weight: 3
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 20
+    damageType: "B and P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 2, burst: 5, capacity: 1, scatter: { cone: 15 } }
+    note: "Fires pellets in a 15-ft. cone or a bullet."
+  - id: sword-cane-pistol
+    name: "Sword cane pistol"
+    type: weapon
+    price: 77500
+    weight: 1
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 10
+    damageType: "B and P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 1, burst: 5, capacity: 1, melee: sword-cane }
+    note: "Also a sword cane. DC 15 Perception to notice it is a weapon (DC 5 when handled). Draw the sword to load the pistol."
+  - id: blunderbuss
+    name: "Blunderbuss"
+    type: weapon
+    price: 200000
+    weight: 8
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "B and P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 2, burst: 10, capacity: 1, scatter: { cone: 15 } }
+    note: "Fires pellets in a 15-ft. cone or a bullet with a 10-ft. range increment."
+  - id: culverin
+    name: "Culverin"
+    type: weapon
+    price: 400000
+    weight: 40
+    proficiency: exotic
+    category: ranged
+    damage: { small: "2d6", medium: "2d8" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 30
+    damageType: "B and P"
+    special: []
+    hands: 2
+    strength: none
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 1, burst: 10, capacity: 1, scatter: {}, powder: 4 }
+    note: "Uses 4 doses of black powder and grapeshot. Without support (a wall, window or stand): −4 on attack rolls and you are knocked prone."
+  - id: double-hackbut
+    name: "Double hackbut"
+    type: weapon
+    price: 400000
+    weight: 18
+    proficiency: exotic
+    category: ranged
+    damage: { small: "2d10", medium: "2d12" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 50
+    damageType: "B and P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 2, burst: 5, capacity: 2 }
+    note: "Fire it mounted on its carriage (set up as a full-round action), or take −4 on attack rolls and be knocked prone."
+  - id: fire-lance
+    name: "Fire lance"
+    type: weapon
+    price: 2500
+    weight: 4
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 10
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: none
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 4, burst: 5, capacity: 1, normalAc: true, alwaysBroken: true, powder: 2 }
+    note: "Uses a javelin and 2 doses of black powder. Targets normal AC. Always counts as broken when it misfires."
+  - id: musket
+    name: "Musket"
+    type: weapon
+    price: 150000
+    weight: 9
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d10", medium: "1d12" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 40
+    damageType: "B and P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 2, burst: 5, capacity: 1 }
+  - id: axe-musket
+    name: "Axe musket"
+    type: weapon
+    price: 160000
+    weight: 6
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 30
+    damageType: "B and P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 2, burst: 5, capacity: 1, melee: battleaxe }
+    note: "Also a battleaxe. Counts as a double weapon for masterwork and magic. A misfire breaks both parts."
+  - id: double-barreled-musket
+    name: "Double-barreled musket"
+    type: weapon
+    price: 250000
+    weight: 11
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d10", medium: "1d12" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 40
+    damageType: "B and P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 3, burst: 5, capacity: 2 }
+    note: "Fire both barrels at once at the same target as one attack action: −4 on each shot."
+  - id: warhammer-musket
+    name: "Warhammer musket"
+    type: weapon
+    price: 160000
+    weight: 6
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 30
+    damageType: "B and P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: firearm-bullet
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: early, misfire: 2, burst: 5, capacity: 1, melee: warhammer }
+    note: "Also a warhammer. Counts as a double weapon for masterwork and magic. A misfire breaks both parts."
+  - id: revolver
+    name: "Revolver"
+    type: weapon
+    price: 400000
+    weight: 4
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 20
+    damageType: "B and P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: metal-cartridge
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: advanced, misfire: 1, capacity: 6 }
+    note: "The cylinder turns to the next chamber by itself after each shot."
+  - id: rifle
+    name: "Rifle"
+    type: weapon
+    price: 500000
+    weight: 12
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 80
+    damageType: "B and P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: metal-cartridge
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: advanced, misfire: 1, capacity: 1 }
+  - id: pepperbox-rifle
+    name: "Pepperbox rifle"
+    type: weapon
+    price: 700000
+    weight: 15
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 4 }
+    range: 80
+    damageType: "B and P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: metal-cartridge
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: advanced, misfire: 2, capacity: 4 }
+    note: "Rotate the barrels as a free action between shots."
+  - id: shotgun
+    name: "Shotgun"
+    type: weapon
+    price: 500000
+    weight: 12
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 20
+    damageType: "B and P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: metal-cartridge
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: advanced, misfire: 2, capacity: 1, scatter: { cone: 30 } }
+    note: "Fires pellets in a 30-ft. cone or a slug."
+  - id: double-barreled-shotgun
+    name: "Double-barreled shotgun"
+    type: weapon
+    price: 700000
+    weight: 15
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 20
+    damageType: "B and P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: metal-cartridge
+    groups: [firearms]
+    made: [metal, wood]
+    firearm: { kind: advanced, misfire: 2, capacity: 2, scatter: { cone: 30 } }
+    note: "Fires pellets in a 30-ft. cone or a slug. Both barrels as one attack with slugs: −4 on both, and each barrel deals 2d6 (Small) or 2d8 (Medium)."
+  - id: firearm-bullet
+    name: "Firearm bullets"
+    type: ammunition
+    price: 100
+    weight: 0.0167
+    bundle: 30
+    made: [metal]
+    firearm: { kind: early }
+    note: "Needs a dose of black powder per shot. Destroyed when fired."
+  - id: pitted-firearm-bullet
+    name: "Pitted firearm bullet"
+    type: ammunition
+    price: 500
+    weight: 0
+    bundle: 1
+    made: [metal]
+    firearm: { kind: early }
+    note: "Holds a poison compound (poison cost + 20 gp, not included); the poison DC drops by 2. Can't be used in an alchemical cartridge."
+  - id: silver-firearm-bullet
+    name: "Silver firearm bullet"
+    type: ammunition
+    price: 2500
+    weight: 0
+    bundle: 1
+    made: [metal]
+    firearm: { kind: early }
+    note: "Automatically confirms critical threats against lycanthropes. −1 damage (minimum 1)."
+  - id: pellets
+    name: "Pellets"
+    type: ammunition
+    price: 100
+    weight: 0.0167
+    bundle: 30
+    made: [metal]
+    firearm: { kind: early, scatterOnly: true }
+    note: "A handful per scatter shot, with a dose of black powder."
+  - id: black-powder
+    name: "Black powder"
+    type: ammunition
+    price: 1000
+    weight: 0
+    bundle: 1
+    made: [metal]
+    firearm: { kind: early, powder: true }
+    note: "One dose powers one shot. Explodes when exposed to fire, electricity or a misfire explosion unless kept in a powder horn."
+  - id: paper-cartridge
+    name: "Paper cartridge"
+    type: ammunition
+    price: 1200
+    weight: 0
+    bundle: 1
+    made: [metal]
+    firearm: { kind: early, cartridge: true, misfire: 1 }
+    note: "Powder and a bullet or pellets."
+  - id: dragons-breath-cartridge
+    name: "Dragon's breath cartridge"
+    type: ammunition
+    price: 4000
+    weight: 0
+    bundle: 1
+    made: [metal]
+    firearm: { kind: early, cartridge: true, scatterOnly: true }
+    note: "Scatter weapons only: a cone of fire deals 2d6 fire damage (DC 15 Reflex half) instead of an attack. Misfires when a damage die rolls 1."
+  - id: entangling-shot-cartridge
+    name: "Entangling shot cartridge"
+    type: ammunition
+    price: 4000
+    weight: 0
+    bundle: 1
+    made: [metal]
+    firearm: { kind: early, cartridge: true, scatterOnly: true, misfire: 2 }
+    note: "Scatter weapons only: half damage, and creatures hit are entangled for 2d4 rounds (DC 15 Reflex negates)."
+  - id: flare-cartridge
+    name: "Flare cartridge"
+    type: ammunition
+    price: 1000
+    weight: 0
+    bundle: 1
+    made: [metal]
+    firearm: { kind: early, cartridge: true, misfire: 2, scatterMisfire: 1 }
+    note: "Half damage; the target is blinded for 1 round (DC 15 Fortitude: dazzled) and creatures within 20 ft. are dazzled for 1 round (DC 15 Fortitude negates). Single targets only."
+  - id: salt-shot-cartridge
+    name: "Salt shot cartridge"
+    type: ammunition
+    price: 1200
+    weight: 0
+    bundle: 1
+    made: [metal]
+    firearm: { kind: early, cartridge: true, scatterOnly: true, misfire: 1 }
+    note: "Scatter cone attacks only: deals nonlethal damage."
+  - id: metal-cartridge
+    name: "Metal cartridges"
+    type: ammunition
+    price: 1500
+    weight: 0
+    bundle: 1
+    made: [metal]
+    firearm: { kind: advanced, cartridge: true }
+    note: "Holds a bullet or pellets for an advanced firearm."

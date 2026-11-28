@@ -11,7 +11,7 @@ the [Open Game License](../core/OGL-1.0a.txt). All files were collected on
 
 - `feats.yaml` holds the 224 feats a Core or Advanced Player's Guide character
   can take, including the style, teamwork, critical and performance feats.
-  Grit, firearm, vehicle and siege feats, and feats that need a class or
+  Grit, vehicle and siege feats, and feats that need a class or
   archetype Cauldron doesn't have yet, are left out until those land.
   [UC feats](https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html)
 - `features-feats.yaml` holds one stance per style feat. The combat Options
@@ -23,6 +23,25 @@ the [Open Game License](../core/OGL-1.0a.txt). All files were collected on
   descriptors from the spell they extend. `texts/spells.yaml` holds their stat
   lines and descriptions and loads on the Spells tab only.
   [UC spell lists](https://legacy.aonprd.com/ultimateCombat/ultimateCombatSpellLists.html) · [UC spell index](https://legacy.aonprd.com/ultimateCombat/ultimateCombatSpellIndex.html)
+- `items-firearms.yaml` holds the 21 firearms (16 early, 5 advanced) and 11
+  kinds of firearm ammunition from the firearms chapter, at emerging-guns
+  prices. Siege firearms come with vehicles and siege engines. The adamantine
+  bullet is the adamantine material on firearm bullets (1 gp + 60 gp, the
+  book's 61 gp), and the black powder keg is 100 doses. The dragon pistol uses
+  the table's 20-ft. range increment; its description says 10 ft.
+  [UC firearms](https://legacy.aonprd.com/ultimateCombat/combat/firearms.html)
+- `items-gear.yaml` holds the gunsmith's kit, the powder horn and the
+  gunslinger's kit from Ultimate Equipment.
+  [UE adventuring gear](https://legacy.aonprd.com/ultimateEquipment/gear/adventuringGear.html)
+- `item-abilities.yaml` holds the firearm special abilities: dry load, lucky,
+  greater lucky, reliable and greater reliable.
+  [UE weapon special abilities](https://legacy.aonprd.com/ultimateEquipment/magicArmsAndArmor/weaponSpecialAbilities.html)
+- `feats-firearms.yaml` holds Gunsmithing, Exotic Weapon Proficiency
+  (firearms), Rapid Reload for each firearm, and the Core one-weapon feats
+  (Weapon Focus through Shatter Defenses) for each firearm, written like the
+  Core entries for the longbow.
+- `class-choice-options-firearms.yaml` adds Firearms to the fighter's weapon
+  training groups.
 
 The sheet computes the bonuses it has a statistic for. The rest of each rule is
 shown as text.

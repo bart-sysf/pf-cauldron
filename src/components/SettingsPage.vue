@@ -36,9 +36,22 @@ function setHouse(rule: 'freeAmmo' | 'fullHpRest', on: boolean, messages: [strin
   save();
   flash(messages[on ? 0 : 1]);
 }
+const rarities = [
+  { id: 'emerging', name: 'Emerging guns', detail: "Exotic weapons at full price. The book's default." },
+  { id: 'commonplace', name: 'Commonplace guns', detail: "Martial weapons. Early firearms and their ammunition cost 25%." },
+  { id: 'everywhere', name: 'Guns everywhere', detail: 'Simple weapons. All firearms and their ammunition cost 10%.' },
+] as const;
+const rarity = computed(() => props.choices.house?.firearms ?? 'emerging');
+function chooseRarity(id: (typeof rarities)[number]['id']) {
+  if (locked.value) return;
+  const { firearms: _firearms, ...rest } = house.value ?? {};
+  props.session.choices.house = id === 'emerging' ? rest : { ...rest, firearms: id };
+  save();
+  flash(`Firearms: ${rarities.find((mode) => mode.id === id)!.name}`);
+}
 const rules = [
   { id: 'freeAmmo', name: 'Basic ammunition is free',
-    hint: "Plain arrows, bolts and bullets cost nothing in the Shop and aren't used up. Magic, masterwork and special-material ammunition still count.",
+    hint: "Plain arrows, bolts and bullets cost nothing in the Shop and aren't used up. Magic, masterwork and special-material ammunition still count. Firearm ammunition always counts.",
     messages: ['Basic ammunition is free', 'Basic ammunition counts again'] as [string, string] },
   { id: 'fullHpRest', name: 'Resting restores full HP',
     hint: 'Rest heals all damage instead of 1 HP per level. The Rest sheet skips the choice of rest.',
@@ -281,6 +294,15 @@ function chooseTaps(id: 'cycle' | 'turn' | 'kept') {
           <button type="button" class="switch" :aria-pressed="returnComponents" aria-labelledby="rule-return-components" @click="toggleReturnComponents">{{ returnComponents ? 'On' : 'Off' }}</button>
         </li>
       </ul>
+      <template v-if="!disabled.has('uc')">
+        <p id="firearms-intro" class="section-note taps-intro">Firearms: how common guns are in your campaign.</p>
+        <div class="tap-modes" role="radiogroup" aria-labelledby="firearms-intro">
+          <label v-for="mode in rarities" :key="mode.id" class="tap-mode" :class="{ on: rarity === mode.id }">
+            <input type="radio" name="firearm-rarity" :value="mode.id" :checked="rarity === mode.id" @change="chooseRarity(mode.id)" />
+            <span><strong>{{ mode.name }}</strong><small>{{ mode.detail }}</small></span>
+          </label>
+        </div>
+      </template>
       <template v-if="trackTurns">
         <p class="section-note taps-intro" id="taps-intro">What a tap on Power Attack, Flanking or Charge does.</p>
         <div class="tap-modes" role="radiogroup" aria-labelledby="taps-intro">
