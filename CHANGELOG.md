@@ -1,3 +1,10 @@
+# [1.24.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.23.0...v1.24.0) (2026-11-28)
+
+
+### Features
+
+* add Ultimate Equipment gear, kits and services ([a11d0e5](https://github.com/bart-sysf/pf-cauldron/commit/a11d0e50c3b7d5ac5f13212bc2df66ed76917afd))
+
 # [1.23.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.22.0...v1.23.0) (2026-11-28)
 
 
