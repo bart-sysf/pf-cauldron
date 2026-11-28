@@ -1,3 +1,10 @@
+# [1.26.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.25.0...v1.26.0) (2026-11-28)
+
+
+### Features
+
+* add Ultimate Combat feats, spells and style stances ([2cf17f0](https://github.com/bart-sysf/pf-cauldron/commit/2cf17f04e94bf8b08d1eea54c9fe396bc3d2ca59))
+
 # [1.25.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.24.0...v1.25.0) (2026-11-28)
 
 
