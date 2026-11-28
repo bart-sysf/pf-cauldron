@@ -1,0 +1,1550 @@
+kind: items
+entries:
+  - id: battle-aspergillum
+    name: "Battle aspergillum"
+    type: weapon
+    price: 500
+    weight: 4
+    proficiency: simple
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: []
+    hands: 1
+    strength: full
+    groups: [hammers]
+    made: [metal]
+    note: "Holds holy water for 5 hits: +1 holy water damage to creatures it harms. Refill as a standard action."
+  - id: brass-knuckles
+    name: "Brass knuckles"
+    type: weapon
+    price: 100
+    weight: 1
+    proficiency: simple
+    category: light
+    damage: { small: "1d2", medium: "1d3" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [monk]
+    hands: 1
+    strength: full
+    groups: [close, monk]
+    made: [metal]
+    note: "Unarmed strikes deal lethal damage. Can't be disarmed. Somatic spells need a concentration check (DC 10 + spell level)."
+  - id: cestus
+    name: "Cestus"
+    type: weapon
+    price: 500
+    weight: 1
+    proficiency: simple
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "B or P"
+    special: [monk]
+    hands: 1
+    strength: full
+    groups: [monk]
+    made: [metal]
+    note: "Unarmed strikes deal lethal damage, bludgeoning or piercing. –2 on precision tasks with that hand. Can't be disarmed."
+  - id: wooden-stake
+    name: "Wooden stake"
+    type: weapon
+    price: 0
+    weight: 1
+    proficiency: simple
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [close]
+    made: [wood]
+  - id: mere-club
+    name: "Mere club"
+    type: weapon
+    price: 200
+    weight: 2
+    proficiency: simple
+    category: one-handed
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B or P"
+    special: [fragile]
+    hands: 1
+    strength: full
+    groups: [close, hammers]
+    made: []
+  - id: bayonet
+    name: "Bayonet"
+    type: weapon
+    price: 500
+    weight: 1
+    proficiency: simple
+    category: two-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: full
+    groups: [light-blades, close]
+    made: [metal]
+    note: "Fits a crossbow or firearm, which can't shoot while it is attached. Attach or remove as a move action."
+  - id: boar-spear
+    name: "Boar spear"
+    type: weapon
+    price: 500
+    weight: 8
+    proficiency: simple
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "P"
+    special: [brace]
+    hands: 2
+    strength: full
+    groups: [spears]
+    made: [metal, wood]
+    note: "Readied against a charge and hits: +2 shield bonus to AC against that creature until your next turn."
+  - id: underwater-heavy-crossbow
+    name: "Underwater heavy crossbow"
+    type: weapon
+    price: 10000
+    weight: 8
+    proficiency: simple
+    category: ranged
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 120
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: crossbow-bolts
+    groups: [crossbows]
+    made: []
+    note: "Range increment 20 ft. underwater. Counts as a heavy crossbow."
+  - id: underwater-light-crossbow
+    name: "Underwater light crossbow"
+    type: weapon
+    price: 7000
+    weight: 4
+    proficiency: simple
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 80
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: crossbow-bolts
+    groups: [crossbows]
+    made: []
+    note: "Range increment 20 ft. underwater. Counts as a light crossbow."
+  - id: butterfly-sword
+    name: "Butterfly sword"
+    type: weapon
+    price: 1000
+    weight: 0.5
+    bundle: 2
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: [monk]
+    hands: 1
+    strength: full
+    groups: [light-blades, monk]
+    made: [metal]
+    note: "Sold as a pair; price and weight are per sword."
+  - id: dogslicer
+    name: "Dogslicer"
+    type: weapon
+    price: 800
+    weight: 1
+    proficiency: martial
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: [fragile]
+    hands: 1
+    strength: full
+    groups: [light-blades]
+    made: [metal]
+  - id: gladius
+    name: "Gladius"
+    type: weapon
+    price: 1500
+    weight: 3
+    proficiency: martial
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "P or S"
+    special: [performance]
+    hands: 1
+    strength: full
+    groups: [light-blades]
+    made: [metal]
+    note: "Feats and abilities for shortswords apply."
+  - id: iron-brush
+    name: "Iron brush"
+    type: weapon
+    price: 200
+    weight: 0
+    proficiency: martial
+    category: light
+    damage: { small: "1d2", medium: "1d3" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [close]
+    made: [metal]
+    note: "+2 Sleight of Hand to conceal it."
+  - id: jutte
+    name: "Jutte"
+    type: weapon
+    price: 800
+    weight: 1
+    proficiency: martial
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [disarm, monk]
+    hands: 1
+    strength: full
+    groups: [monk]
+    made: [metal]
+  - id: kerambit
+    name: "Kerambit"
+    type: weapon
+    price: 200
+    weight: 0
+    proficiency: martial
+    category: light
+    damage: { small: "1d2", medium: "1d3" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [light-blades]
+    made: [metal]
+    note: "+2 Sleight of Hand to conceal it."
+  - id: lungchuan-tamo
+    name: "Lungchuan tamo"
+    type: weapon
+    price: 500
+    weight: 1
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "P or S"
+    special: [monk]
+    hands: 1
+    strength: full
+    groups: [monk]
+    made: [metal]
+  - id: shang-gou
+    name: "Shang gou"
+    type: weapon
+    price: 600
+    weight: 1
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S"
+    special: [disarm, monk, trip]
+    hands: 1
+    strength: full
+    groups: [monk]
+    made: [metal]
+  - id: tonfa
+    name: "Tonfa"
+    type: weapon
+    price: 100
+    weight: 1
+    proficiency: martial
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [blocking, monk]
+    hands: 1
+    strength: full
+    groups: [close, monk]
+    made: [wood]
+  - id: wushu-dart
+    name: "Wushu dart"
+    type: weapon
+    price: 20
+    weight: 0
+    proficiency: martial
+    category: light
+    damage: { small: "1d2", medium: "1d3" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "P"
+    special: [monk]
+    hands: 1
+    strength: full
+    groups: [close, monk, thrown]
+    made: [wood]
+  - id: double-chicken-saber
+    name: "Double chicken saber"
+    type: weapon
+    price: 1200
+    weight: 3
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: [disarm, monk]
+    hands: 1
+    strength: full
+    groups: [heavy-blades, monk]
+    made: [metal]
+  - id: nine-ring-broadsword
+    name: "Nine-ring broadsword"
+    type: weapon
+    price: 1500
+    weight: 4
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: [monk]
+    hands: 1
+    strength: full
+    groups: [heavy-blades, monk]
+    made: [metal]
+  - id: scizore
+    name: "Scizore"
+    type: weapon
+    price: 2000
+    weight: 3
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "P"
+    special: [performance]
+    hands: 1
+    strength: full
+    groups: [close]
+    made: [metal]
+    note: "+1 shield bonus to AC, lost in a round you attack with it (also –1 attack). +10 CMD against disarm."
+  - id: sibat
+    name: "Sibat"
+    type: weapon
+    price: 200
+    weight: 2
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 10
+    damageType: "P or S"
+    special: [grapple]
+    hands: 1
+    strength: full
+    groups: [spears]
+    made: [metal, wood]
+  - id: sword-cane
+    name: "Sword cane"
+    type: weapon
+    price: 4500
+    weight: 4
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [light-blades]
+    made: [metal]
+    finesse: true
+    note: "Draw as a swift action. DC 20 Perception to notice it is a weapon. Can't be wielded two-handed."
+  - id: terbutje
+    name: "Terbutje"
+    type: weapon
+    price: 500
+    weight: 2
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: [fragile]
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+    made: [wood]
+  - id: bardiche
+    name: "Bardiche"
+    type: weapon
+    price: 1300
+    weight: 14
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: [brace, reach]
+    hands: 2
+    strength: full
+    groups: [axes, pole-arms]
+    made: [metal, haft]
+    note: "+2 CMD against sunder attempts on the bardiche."
+  - id: bec-de-corbin
+    name: "Bec de corbin"
+    type: weapon
+    price: 1500
+    weight: 12
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "B or P"
+    special: [brace, reach]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+    made: [metal, haft]
+    note: "+2 on sunder checks against medium or heavy armor."
+  - id: bill
+    name: "Bill"
+    type: weapon
+    price: 1100
+    weight: 11
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: [brace, disarm, reach]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+    made: [metal, haft]
+    note: "Fighting defensively or total defense: +1 shield bonus to AC. A mounted target it hits takes –1 on Ride to stay mounted."
+  - id: earth-breaker
+    name: "Earth breaker"
+    type: weapon
+    price: 4000
+    weight: 14
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d10", medium: "2d6" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "B"
+    special: []
+    hands: 2
+    strength: full
+    groups: [hammers]
+    made: [metal, haft]
+  - id: glaive-guisarme
+    name: "Glaive-guisarme"
+    type: weapon
+    price: 1200
+    weight: 10
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: [brace, reach]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+    made: [metal, haft]
+    note: "A mounted target it hits takes –2 on Ride to stay mounted."
+  - id: hooked-lance
+    name: "Hooked lance"
+    type: weapon
+    price: 300
+    weight: 10
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 4 }
+    damageType: "P"
+    special: [reach, trip]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+    made: [metal, wood]
+    note: "Can't be wielded one-handed while mounted and deals no extra mounted damage."
+  - id: horsechopper
+    name: "Horsechopper"
+    type: weapon
+    price: 1000
+    weight: 12
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P or S"
+    special: [reach, trip]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+    made: [metal, haft]
+  - id: lucerne-hammer
+    name: "Lucerne hammer"
+    type: weapon
+    price: 1500
+    weight: 12
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d10", medium: "1d12" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B or P"
+    special: [brace, reach]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+    made: [metal, haft]
+    note: "+2 on sunder checks against medium or heavy armor."
+  - id: mattock
+    name: "Mattock"
+    type: weapon
+    price: 1200
+    weight: 12
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d6", medium: "2d4" }
+    critical: { threat: 20, multiplier: 4 }
+    damageType: "P"
+    special: [fragile]
+    hands: 2
+    strength: full
+    groups: [axes]
+    made: [metal, haft]
+  - id: monks-spade
+    name: "Monk's spade"
+    type: weapon
+    price: 2000
+    weight: 12
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d4", medium: "1d6" }
+    secondDamage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B or P or S"
+    special: [double, monk]
+    hands: 2
+    strength: full
+    groups: [monk, pole-arms]
+    made: [metal, haft]
+  - id: naginata
+    name: "Naginata"
+    type: weapon
+    price: 3500
+    weight: 9
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 4 }
+    damageType: "S"
+    special: [reach]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+    made: [metal, haft]
+  - id: nodachi
+    name: "Nodachi"
+    type: weapon
+    price: 6000
+    weight: 8
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "S or P"
+    special: [brace]
+    hands: 2
+    strength: full
+    groups: [heavy-blades, pole-arms]
+    made: [metal]
+  - id: ogre-hook
+    name: "Ogre hook"
+    type: weapon
+    price: 2400
+    weight: 10
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P"
+    special: [trip]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+    made: [metal]
+  - id: rhomphaia
+    name: "Rhomphaia"
+    type: weapon
+    price: 1500
+    weight: 10
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d6", medium: "2d4" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P or S"
+    special: [brace, fragile, reach]
+    hands: 2
+    strength: full
+    groups: []
+    made: [metal, haft]
+  - id: sansetsukon
+    name: "Sansetsukon"
+    type: weapon
+    price: 800
+    weight: 3
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "B"
+    special: [blocking, disarm, monk]
+    hands: 2
+    strength: full
+    groups: [flails, monk]
+    made: [wood]
+  - id: tepoztopilli
+    name: "Tepoztopilli"
+    type: weapon
+    price: 800
+    weight: 8
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "P or S"
+    special: [fragile, reach]
+    hands: 2
+    strength: full
+    groups: []
+    made: [wood]
+  - id: tiger-fork
+    name: "Tiger fork"
+    type: weapon
+    price: 500
+    weight: 8
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "P"
+    special: [brace, monk]
+    hands: 2
+    strength: full
+    groups: [monk, pole-arms, spears]
+    made: [metal, haft]
+  - id: tri-point-double-edged-sword
+    name: "Tri-point double-edged sword"
+    type: weapon
+    price: 1200
+    weight: 14
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P"
+    special: [reach]
+    hands: 2
+    strength: full
+    groups: [monk]
+    made: [metal, haft]
+  - id: atlatl
+    name: "Atlatl"
+    type: weapon
+    price: 200
+    weight: 2
+    proficiency: martial
+    category: ranged
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 50
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    ammo: atlatl-darts
+    groups: [thrown]
+    made: [wood]
+    note: "Fire with one hand; loading takes a move action and two hands."
+  - id: chakram
+    name: "Chakram"
+    type: weapon
+    price: 100
+    weight: 1
+    proficiency: martial
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 30
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [heavy-blades, thrown]
+    made: [metal]
+    note: "In melee: –1 attack and a DC 15 Reflex save or cut yourself (no save in heavy armor)."
+  - id: hunga-munga
+    name: "Hunga munga"
+    type: weapon
+    price: 400
+    weight: 3
+    proficiency: martial
+    category: ranged
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 15
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [light-blades, thrown]
+    made: [metal]
+  - id: pilum
+    name: "Pilum"
+    type: weapon
+    price: 500
+    weight: 4
+    proficiency: martial
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 20
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [spears]
+    made: [metal, wood]
+    note: "Destroyed on a hit. A shield it hits gives no AC until the bearer pries it out (standard action)."
+  - id: poisoned-sand-tube
+    name: "Poisoned sand tube"
+    type: weapon
+    price: 100
+    weight: 1
+    proficiency: martial
+    category: ranged
+    damage: null
+    critical: null
+    damageType: "—"
+    special: []
+    hands: 1
+    strength: none
+    groups: [thrown]
+    made: [wood]
+    note: "15-ft. cone: 1 dose of the loaded poison to each creature, or DC 12 Fortitude or dazzled 1 round with plain sand. Repack as a full-round action."
+  - id: tube-arrow-shooter
+    name: "Tube arrow shooter"
+    type: weapon
+    price: 300
+    weight: 0.5
+    proficiency: martial
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 40
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: bamboo-shaft-arrows
+    groups: [crossbows]
+    made: [metal]
+    note: "+2 Sleight of Hand to conceal it. Reload as a full-round action."
+  - id: aklys
+    name: "Aklys"
+    type: weapon
+    price: 500
+    weight: 2
+    proficiency: exotic
+    category: light
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 20
+    damageType: "B"
+    special: [performance, trip]
+    hands: 1
+    strength: full
+    groups: [hammers, thrown]
+    made: [wood]
+  - id: dan-bong
+    name: "Dan bong"
+    type: weapon
+    price: 10
+    weight: 0
+    proficiency: exotic
+    category: light
+    damage: { small: "1d2", medium: "1d3" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 10
+    damageType: "B"
+    special: [blocking, monk]
+    hands: 1
+    strength: full
+    groups: [close, monk]
+    made: [wood]
+    note: "+2 on combat maneuver checks to grapple."
+  - id: emei-piercer
+    name: "Emei piercer"
+    type: weapon
+    price: 300
+    weight: 0
+    proficiency: exotic
+    category: light
+    damage: { small: "1d2", medium: "1d3" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [close, monk]
+    made: [metal]
+    note: "Unarmed strikes become piercing. Can't be disarmed."
+  - id: fighting-fan
+    name: "Fighting fan"
+    type: weapon
+    price: 500
+    weight: 0
+    proficiency: exotic
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P"
+    special: [distracting, monk]
+    hands: 1
+    strength: full
+    groups: [close, monk]
+    made: [metal]
+  - id: knuckle-axe
+    name: "Knuckle axe"
+    type: weapon
+    price: 900
+    weight: 2
+    proficiency: exotic
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: [monk, performance]
+    hands: 1
+    strength: full
+    groups: [axes]
+    made: [metal]
+    note: "You can't cast spells with that hand."
+  - id: pata
+    name: "Pata"
+    type: weapon
+    price: 1400
+    weight: 3
+    proficiency: exotic
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P"
+    special: [performance]
+    hands: 1
+    strength: full
+    groups: [axes, light-blades]
+    made: [metal]
+    note: "+10 CMD against disarm. You can't use that hand for anything else."
+  - id: quadrens
+    name: "Quadrens"
+    type: weapon
+    price: 800
+    weight: 2
+    proficiency: exotic
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "P"
+    special: [performance]
+    hands: 1
+    strength: full
+    groups: [light-blades]
+    made: [metal]
+    note: "A critical hit also deals 1 bleed."
+  - id: scorpion-whip
+    name: "Scorpion whip"
+    type: weapon
+    price: 500
+    weight: 3
+    proficiency: exotic
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S"
+    special: [performance]
+    hands: 1
+    strength: full
+    groups: [flails]
+    made: [metal]
+    note: "Deals lethal damage even to armored creatures. Usable as a whip with whip proficiency."
+  - id: sica
+    name: "Sica"
+    type: weapon
+    price: 1000
+    weight: 2
+    proficiency: exotic
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S"
+    special: [performance]
+    hands: 1
+    strength: full
+    groups: [light-blades]
+    made: [metal]
+    note: "+1 attack against opponents with a buckler, light or heavy shield."
+  - id: swordbreaker-dagger
+    name: "Swordbreaker dagger"
+    type: weapon
+    price: 1000
+    weight: 3
+    proficiency: exotic
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S"
+    special: [disarm]
+    hands: 1
+    strength: full
+    groups: [light-blades]
+    made: [metal]
+    note: "+4 on disarm and sunder checks against bladed weapons if proficient."
+  - id: tekko-kagi
+    name: "Tekko-kagi"
+    type: weapon
+    price: 200
+    weight: 0
+    proficiency: exotic
+    category: light
+    damage: { small: "1d2", medium: "1d3" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "P"
+    special: [disarm]
+    hands: 1
+    strength: full
+    groups: [close]
+    made: [metal]
+    note: "+2 on disarm and sunder checks against slender blades. Disarm without provoking."
+  - id: wakizashi
+    name: "Wakizashi"
+    type: weapon
+    price: 3500
+    weight: 2
+    proficiency: exotic
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "P or S"
+    special: [deadly]
+    hands: 1
+    strength: full
+    groups: [light-blades]
+    made: [metal]
+  - id: falcata
+    name: "Falcata"
+    type: weapon
+    price: 1800
+    weight: 4
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 3 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+    made: [metal]
+  - id: great-terbutje
+    name: "Great terbutje"
+    type: weapon
+    price: 1200
+    weight: 4
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: [fragile]
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+    made: [wood]
+    note: "Martial weapon when used two-handed."
+  - id: hooked-axe
+    name: "Hooked axe"
+    type: weapon
+    price: 2000
+    weight: 7
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: [disarm, performance, trip]
+    hands: 1
+    strength: full
+    groups: [axes]
+    made: [metal, haft]
+    note: "Martial weapon (as a battleaxe) without the exotic proficiency."
+  - id: katana
+    name: "Katana"
+    type: weapon
+    price: 5000
+    weight: 6
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "S"
+    special: [deadly]
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+    made: [metal]
+    note: "Martial weapon when used two-handed."
+  - id: khopesh
+    name: "Khopesh"
+    type: weapon
+    price: 2000
+    weight: 8
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: [trip]
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+    made: [metal]
+  - id: nine-section-whip
+    name: "Nine-section whip"
+    type: weapon
+    price: 800
+    weight: 3
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "B"
+    special: [blocking, distracting, monk, trip]
+    hands: 1
+    strength: full
+    groups: [flails, monk]
+    made: [metal]
+  - id: rhoka-sword
+    name: "Rhoka sword"
+    type: weapon
+    price: 2500
+    weight: 6
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+    made: [metal]
+  - id: sawtooth-sabre
+    name: "Sawtooth sabre"
+    type: weapon
+    price: 3500
+    weight: 2
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+    made: [metal]
+    note: "Martial weapon (as a longsword) without the exotic proficiency. Light for two-weapon fighting if proficient."
+  - id: shotel
+    name: "Shotel"
+    type: weapon
+    price: 3000
+    weight: 3
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P"
+    special: [performance]
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+    made: [metal]
+    note: "+1 attack against opponents with a buckler, light or heavy shield."
+  - id: taiaha
+    name: "Taiaha"
+    type: weapon
+    price: 1000
+    weight: 8
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    secondDamage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2, secondMultiplier: 3 }
+    damageType: "B or P"
+    special: [double]
+    hands: 1
+    strength: full
+    groups: [hammers]
+    made: [wood]
+    note: "Martial weapon dealing 1d8 bludgeoning (×2) without the exotic proficiency."
+  - id: temple-sword
+    name: "Temple sword"
+    type: weapon
+    price: 3000
+    weight: 3
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: [monk, trip]
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+    made: [metal]
+  - id: urumi
+    name: "Urumi"
+    type: weapon
+    price: 3000
+    weight: 6
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "S"
+    special: [distracting]
+    hands: 1
+    strength: full
+    groups: [flails, monk]
+    made: [metal]
+  - id: wahaika
+    name: "Wahaika"
+    type: weapon
+    price: 300
+    weight: 3
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "B"
+    special: [disarm]
+    hands: 1
+    strength: full
+    groups: [hammers]
+    made: [wood]
+    note: "Treat as a club without the exotic proficiency. Club feats apply."
+  - id: bo-staff
+    name: "Bo staff"
+    type: weapon
+    price: 100
+    weight: 3
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [blocking, double, monk]
+    hands: 2
+    strength: full
+    groups: [double, monk]
+    made: [wood]
+  - id: chain-spear
+    name: "Chain spear"
+    type: weapon
+    price: 1500
+    weight: 13
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d4", medium: "1d6" }
+    secondDamage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "P and S"
+    special: [trip]
+    hands: 2
+    strength: full
+    groups: [flails]
+    made: [metal, wood]
+    note: "If a trip fails by 10 or more, drop the chain spear to avoid being tripped."
+  - id: double-walking-stick-katana
+    name: "Double walking stick katana"
+    type: weapon
+    price: 5000
+    weight: 6
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d4", medium: "1d6" }
+    secondDamage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "B"
+    special: [double]
+    hands: 2
+    strength: full
+    groups: [heavy-blades, double]
+    made: [metal]
+    note: "When sheathed, it can be used as a quarterstaff."
+  - id: double-chained-kama
+    name: "Double-chained kama"
+    type: weapon
+    price: 800
+    weight: 4
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d4", medium: "1d6" }
+    secondDamage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S"
+    special: [double, monk, reach, trip]
+    hands: 2
+    strength: full
+    groups: [double, flails, monk]
+    made: [metal]
+    note: "Use as a kama in each hand or a single reach attack. Retrieve a dropped kama as a free action."
+  - id: flying-blade
+    name: "Flying blade"
+    type: weapon
+    price: 4000
+    weight: 12
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d10", medium: "1d12" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: [performance, reach]
+    hands: 2
+    strength: full
+    groups: [flails]
+    made: [metal]
+    note: "–2 attack, but +2 on attacks of opportunity provoked by movement."
+  - id: harpoon
+    name: "Harpoon"
+    type: weapon
+    price: 500
+    weight: 16
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 10
+    damageType: "P"
+    special: [grapple]
+    hands: 2
+    strength: full
+    groups: [spears, thrown]
+    made: [metal, wood]
+    note: "Grappling weapon if proficient; otherwise treat it as a spear. Weight includes 50 ft. of rope."
+  - id: kusarigama
+    name: "Kusarigama"
+    type: weapon
+    price: 1200
+    weight: 3
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d2", medium: "1d3" }
+    secondDamage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S or B"
+    special: [double, grapple, monk, reach, trip]
+    hands: 2
+    strength: full
+    groups: [double, flails, monk]
+    made: [metal]
+    note: "Sickle in the off hand and a weighted ball on a 10-ft. chain."
+  - id: kyoketsu-shoge
+    name: "Kyoketsu shoge"
+    type: weapon
+    price: 600
+    weight: 1
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 20
+    damageType: "S or P"
+    special: [disarm, grapple, monk, reach]
+    hands: 2
+    strength: full
+    groups: [flails, monk]
+    made: [metal]
+  - id: mancatcher
+    name: "Mancatcher"
+    type: weapon
+    price: 1500
+    weight: 10
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1", medium: "1d2" }
+    critical: null
+    damageType: "P"
+    special: [reach]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+    made: [metal, haft]
+    note: "Touch attack, then a grapple check without the –4 two-hands penalty. Only works on one size category."
+  - id: meteor-hammer
+    name: "Meteor hammer"
+    type: weapon
+    price: 1000
+    weight: 10
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [reach, trip]
+    hands: 2
+    strength: full
+    groups: [flails]
+    made: [metal]
+    note: "Meteor mode: double weapon. Fortress mode: reach and +1 shield bonus to AC. A successful trip can pull the target 5 ft. instead."
+  - id: seven-branched-sword
+    name: "Seven-branched sword"
+    type: weapon
+    price: 5000
+    weight: 7
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: [disarm, monk]
+    hands: 2
+    strength: full
+    groups: [heavy-blades, monk]
+    made: [metal]
+    note: "A successful trip can leave the target flat-footed instead of prone."
+  - id: tetsubo
+    name: "Tetsubo"
+    type: weapon
+    price: 2000
+    weight: 10
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 4 }
+    damageType: "B"
+    special: []
+    hands: 2
+    strength: full
+    groups: [hammers]
+    made: [metal, wood]
+  - id: boomerang
+    name: "Boomerang"
+    type: weapon
+    price: 300
+    weight: 3
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 30
+    damageType: "B"
+    special: []
+    hands: 1
+    strength: full
+    groups: [thrown]
+    made: [wood]
+  - id: double-crossbow
+    name: "Double crossbow"
+    type: weapon
+    price: 30000
+    weight: 18
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 80
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: none
+    ammo: crossbow-bolts
+    groups: [crossbows]
+    made: []
+    note: "–4 attack (–8 if not proficient); a hit deals damage from both bolts, precision damage to the first only. Reload one bolt as a standard action."
+  - id: kestros
+    name: "Kestros"
+    type: weapon
+    price: 100
+    weight: 1
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 50
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    ammo: kestros-darts
+    groups: [thrown]
+    made: []
+    note: "Fire with one hand; loading takes a move action and two hands. Halflings treat it as martial."
+  - id: lasso
+    name: "Lasso"
+    type: weapon
+    price: 10
+    weight: 5
+    proficiency: exotic
+    category: ranged
+    damage: null
+    critical: null
+    damageType: "—"
+    special: []
+    hands: 1
+    strength: none
+    groups: [thrown]
+    made: []
+    note: "Entangles like a net. Escape Artist DC 15; break DC 23. Reset the loop as a standard action."
+  - id: repeating-hand-crossbow
+    name: "Repeating hand crossbow"
+    type: weapon
+    price: 80000
+    weight: 4
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 30
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: repeating-crossbow-bolts
+    groups: [crossbows]
+    made: []
+    note: "Holds 5 bolts; cock it as a free action. Reload the case as a full-round action."
+  - id: rope-dart
+    name: "Rope dart"
+    type: weapon
+    price: 100
+    weight: 0
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 20
+    damageType: "P"
+    special: [blocking, distracting, monk]
+    hands: 1
+    strength: full
+    groups: [monk, thrown]
+    made: [metal]
+  - id: snag-net
+    name: "Snag net"
+    type: weapon
+    price: 3000
+    weight: 10
+    proficiency: exotic
+    category: ranged
+    damage: null
+    critical: null
+    range: 10
+    damageType: "P"
+    special: [trip]
+    hands: 1
+    strength: none
+    groups: [thrown]
+    made: []
+    note: "Works as a net with trip. While holding the rope: trip or 1 piercing damage instead of a melee attack. Escape Artist DC 22."
+  - id: atlatl-darts
+    name: "Atlatl darts"
+    type: ammunition
+    price: 100
+    weight: 2
+    bundle: 1
+    made: [metal, wood]
+    note: "Thrown without an atlatl, treat it as a javelin."
+  - id: bamboo-shaft-arrows
+    name: "Bamboo shaft arrows"
+    type: ammunition
+    price: 10
+    weight: 0.05
+    bundle: 10
+    made: [wood]
+    note: "In melee: improvised, damage as a spiked gauntlet."
+  - id: blunt-arrows
+    name: "Blunt arrows"
+    type: ammunition
+    price: 10
+    weight: 0.15
+    bundle: 20
+    made: [wood]
+    countsAs: arrows
+    note: "Deal bludgeoning damage."
+  - id: flight-arrows
+    name: "Flight arrows"
+    type: ammunition
+    price: 10
+    weight: 0.15
+    bundle: 20
+    made: [metal, wood]
+    countsAs: arrows
+    note: "+20 ft. range with longbows, +10 ft. with shortbows; damage as one size smaller."
+  - id: kestros-darts
+    name: "Kestros darts"
+    type: ammunition
+    price: 50
+    weight: 0.5
+    bundle: 10
+    made: [metal, wood]
+    note: "In melee: light improvised weapon, damage as a dagger (×2)."
+  - id: smoke-arrow
+    name: "Smoke arrow"
+    type: ammunition
+    price: 1000
+    weight: 0
+    bundle: 1
+    made: [wood]
+    countsAs: arrows
+    notFree: true
+    note: "Creates a 5-ft. cube of smoke where it hits."
+  - id: whistling-arrows
+    name: "Whistling arrows"
+    type: ammunition
+    price: 10
+    weight: 0.15
+    bundle: 20
+    made: [metal, wood]
+    countsAs: arrows
+    note: "Audible within 500 ft. of the flight path."

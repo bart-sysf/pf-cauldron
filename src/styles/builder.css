@@ -574,6 +574,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .customizer-dialog::backdrop { background: var(--scrim); }
 .customizer-dialog .actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; margin-block-start: 1rem; }
 .customizer-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; margin-block: .75rem; }
+.customizer-material-note { grid-column: 1 / -1; margin: 0; }
 .spell-item-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); align-items: start; }
 .spell-item-wide { grid-column: 1 / -1; }
 .spell-item-fields > .section-note { margin: 0; }

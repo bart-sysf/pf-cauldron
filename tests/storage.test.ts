@@ -769,6 +769,17 @@ describe('versioned character roster', () => {
       const loaded = await make().load('custom');
       expect(loaded.status === 'restored' && loaded.record.choices.inventory).toEqual(custom);
     });
+    it('round-trips a strengthened material even when its source is off', async () => {
+      const { make } = setup();
+      const base = inventory();
+      const custom = {
+        ...base, entries: [{ ...base.entries[0], itemId: 'light-mace', material: 'bone', strengthened: true }, ...base.entries.slice(1)],
+      };
+      const choices = { ...draft(), disabledSources: ['ue'], inventory: custom } as unknown as CharacterChoices;
+      expect(await make().create('bone', choices)).toMatchObject({ ok: true });
+      const loaded = await make().load('bone');
+      expect(loaded.status === 'restored' && loaded.record.choices.inventory).toEqual(custom);
+    });
     it('round-trips debt, a sell rate and a container entry, and loads older saves without them', async () => {
       const { make } = setup();
       const richer = { ...inventory(), coins: -3500, allowDebt: true, sellPercent: 100,
@@ -826,7 +837,8 @@ describe('versioned character roster', () => {
       ['a strength rating above 5', { ...inventory(), entries: [{ ...inventory().entries[1], strengthRating: 6 }] }],
       ['an unknown transaction kind', { ...inventory(), log: [{ ...inventory().log[0], kind: 'steal' }] }],
       ['an enhancement above 5', { ...inventory(), entries: [{ ...inventory().entries[0], enhancement: 6 }] }],
-      ['an unknown material', { ...inventory(), entries: [{ ...inventory().entries[0], material: 'unobtanium' }] }],
+      ['a material ID over 64 characters', { ...inventory(), entries: [{ ...inventory().entries[0], material: 'm'.repeat(65) }] }],
+      ['a nonboolean strengthening flag', { ...inventory(), entries: [{ ...inventory().entries[0], strengthened: 'true' }] }],
       ['abilities that are not a list', { ...inventory(), entries: [{ ...inventory().entries[0], abilities: 'flaming' }] }],
       ['a second end with a bad enhancement', { ...inventory(), entries: [{ ...inventory().entries[0], second: { enhancement: 0.5 } }] }],
     ])('keeps a record with %s for recovery', async (_name, broken) => {

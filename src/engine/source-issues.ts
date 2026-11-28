@@ -3,12 +3,28 @@ import type { Catalog } from '../catalog/types';
 import type { CharacterChoices } from './character';
 import type { CharacterIssue } from './choices';
 
-/** Inventory entries whose item is no longer in the character's catalog. */
+/** The first catalog issue for each inventory entry, including its customizations. */
 export function inventoryIssues(catalog: Catalog, choices: Pick<CharacterChoices, 'inventory'>): CharacterIssue[] {
-  const known = new Set(catalog.items.map(({ id }) => id));
-  return (choices.inventory?.entries ?? []).filter(({ itemId }) => !known.has(itemId)).map(({ key, itemId }) => ({
-    field: `inventory:${key}`,
-    message: turnedOffMessage(catalog, ['items'], itemId, 'Remove it from the inventory')
-      ?? 'This item is no longer in the catalog or its homebrew source. Remove it from the inventory.',
-  }));
+  const items = new Set(catalog.items.map(({ id }) => id));
+  const materials = new Set(catalog.materials.map(({ id }) => id));
+  const abilities = new Set(catalog.itemAbilities.map(({ id }) => id));
+  return (choices.inventory?.entries ?? []).flatMap(({ key, itemId, material, abilities: first, second }) => {
+    const field = `inventory:${key}`;
+    if (!items.has(itemId)) return [{
+      field,
+      message: turnedOffMessage(catalog, ['items'], itemId, 'Remove it from the inventory')
+        ?? 'This item is no longer in the catalog or its homebrew source. Remove it from the inventory.',
+    }];
+    if (material && !materials.has(material)) return [{
+      field,
+      message: turnedOffMessage(catalog, ['item-materials'], material, 'Change its material')
+        ?? 'This material is no longer in the catalog. Change its material.',
+    }];
+    const ability = [...(first ?? []), ...(second?.abilities ?? [])].find((id) => !abilities.has(id));
+    return ability ? [{
+      field,
+      message: turnedOffMessage(catalog, ['item-abilities'], ability, 'Remove the ability')
+        ?? 'This ability is no longer in the catalog. Remove the ability.',
+    }] : [];
+  });
 }

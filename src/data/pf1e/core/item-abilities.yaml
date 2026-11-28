@@ -199,7 +199,7 @@ entries:
     note: "Once per day, reflect a spell back at its caster, as spell turning."
   - id: bane
     name: "Bane"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 1 }
     choice: creature-type
     note: "Against {type}: +2 enhancement bonus on attack and damage rolls and +2d6 damage."
@@ -210,25 +210,25 @@ entries:
     note: "Move enhancement bonus from attack to AC each round."
   - id: flaming
     name: "Flaming"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 1 }
     note: "Deals +1d6 fire damage; shed light on command."
     weapon: { damage: "1d6 fire" }
   - id: frost
     name: "Frost"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 1 }
     note: "Deals +1d6 cold damage."
     weapon: { damage: "1d6 cold" }
   - id: shock
     name: "Shock"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 1 }
     note: "Deals +1d6 electricity damage."
     weapon: { damage: "1d6 electricity" }
   - id: ghost-touch
     name: "Ghost touch"
-    appliesTo: [melee]
+    appliesTo: [melee, ammunition]
     price: { bonus: 1 }
     note: "Strikes incorporeal creatures as if it had no miss chance."
   - id: keen
@@ -245,7 +245,7 @@ entries:
     note: "A monk can use ki abilities through this weapon."
   - id: merciful
     name: "Merciful"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 1 }
     note: "Deals +1d6 nonlethal damage and removes it on command."
     weapon: { damage: "1d6 nonlethal" }
@@ -268,7 +268,7 @@ entries:
     weapon: { throwing: true }
   - id: thundering
     name: "Thundering"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 1 }
     note: "+1d8 sonic damage on a critical hit (×3: 2d8, ×4: 3d8); may deafen."
   - id: vicious
@@ -279,13 +279,13 @@ entries:
     weapon: { damage: "2d6 (1d6 to you)" }
   - id: anarchic
     name: "Anarchic"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 2 }
     note: "+2d6 damage against lawful creatures; the weapon counts as chaotic."
     weapon: { tag: "chaotic" }
   - id: axiomatic
     name: "Axiomatic"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 2 }
     note: "+2d6 damage against chaotic creatures; the weapon counts as lawful."
     weapon: { tag: "lawful" }
@@ -297,34 +297,34 @@ entries:
     note: "Destroys undead on a failed DC 14 Will save."
   - id: flaming-burst
     name: "Flaming burst"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 2 }
     excludes: [flaming]
     note: "Deals +1d6 fire, and +1d10 fire more on a critical hit."
     weapon: { damage: "1d6 fire", critical: "+1d10 fire on a critical hit (×3: 2d10, ×4: 3d10)" }
   - id: icy-burst
     name: "Icy burst"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 2 }
     excludes: [frost]
     note: "Deals +1d6 cold, and +1d10 cold more on a critical hit."
     weapon: { damage: "1d6 cold", critical: "+1d10 cold on a critical hit (×3: 2d10, ×4: 3d10)" }
   - id: holy
     name: "Holy"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 2 }
     note: "+2d6 damage against evil creatures; the weapon counts as good."
     weapon: { tag: "good" }
   - id: shocking-burst
     name: "Shocking burst"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 2 }
     excludes: [shock]
     note: "Deals +1d6 electricity, and +1d10 electricity more on a critical hit."
     weapon: { damage: "1d6 electricity", critical: "+1d10 electricity on a critical hit (×3: 2d10, ×4: 3d10)" }
   - id: unholy
     name: "Unholy"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 2 }
     note: "+2d6 damage against good creatures; the weapon counts as evil."
     weapon: { tag: "evil" }
@@ -341,7 +341,7 @@ entries:
     weapon: { speed: true }
   - id: brilliant-energy
     name: "Brilliant energy"
-    appliesTo: [melee, ranged]
+    appliesTo: [melee, ranged, ammunition]
     price: { bonus: 4 }
     note: "Ignores nonliving matter; the weapon sheds light."
   - id: dancing
@@ -368,6 +368,6 @@ entries:
     note: "A thrown weapon flies back to the thrower."
   - id: seeking
     name: "Seeking"
-    appliesTo: [ranged]
+    appliesTo: [ranged, ammunition]
     price: { bonus: 1 }
     note: "Ranged attacks ignore the miss chance from concealment."

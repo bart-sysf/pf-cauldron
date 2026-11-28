@@ -1,6 +1,6 @@
 # Cauldron
 
-Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing) and, from the Advanced Player's Guide, alternate racial traits, favored class options, feats and spells, gear, spells, crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
+Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), alternate racial traits, favored class options, feats and spells from the Advanced Player's Guide and, from Ultimate Equipment, weapons, armor, special materials and special abilities. It also supports crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
 
 ## Develop locally
 
@@ -43,7 +43,7 @@ Production runs on the SyS-F K3s cluster from sysf-orchestrator `k3s/apps/pf-fea
 
 ## Rules sources
 
-Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md), the [Advanced Player's Guide provenance](src/data/pf1e/apg/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.
+Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md), the [Advanced Player's Guide provenance](src/data/pf1e/apg/PROVENANCE.md), the [Ultimate Equipment provenance](src/data/pf1e/ue/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.
 
 ## Package and release
 
@@ -87,6 +87,8 @@ entries:
 ```
 
 The loader includes this file in the next build. An existing rule operation needs only YAML. A new operation needs corresponding schema and engine support. Run `pnpm test` and `pnpm run build` to validate the catalog. See the [expansion fixture](tests/fixtures/catalog/extension/feats.yaml) and [rules provenance](src/data/pf1e/core/PROVENANCE.md) for examples and the [Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for distribution terms.
+
+Weapons, ammunition, armor and shields carry a `made` list describing their composition. Material entries define their `fits` rules, `price` parts, `weight` and changes to `armor`, `shield` or `weapon` statistics. They can also specify a `penalty`, a `fragile` quality and optional `strengthened` rules. [Bone](src/data/pf1e/ue/item-materials.yaml) is half price and fragile, reduces weapon damage or the item's armor or shield bonus, and can be magically strengthened to remove those drawbacks.
 
 ### Add a race or class choice
 

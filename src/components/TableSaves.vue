@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { vsText } from '../engine/features';
+import { conditionalAmount, vsText } from '../engine/features';
 import { signed, type TableProps } from './useTable';
 
 const props = defineProps<TableProps>();
@@ -23,7 +23,7 @@ const saves = computed(() => (['fort', 'ref', 'will'] as const).map((id) => {
 }));
 const situational = computed(() => props.result.conditionals
   .filter(({ target }) => ['fort', 'ref', 'will', 'saves'].includes(target))
-  .map(({ value, vs, sources }) => `${signed(value)} ${vsText(vs)} · ${sources.join(', ')}`));
+  .map((entry) => `${conditionalAmount(entry)} ${vsText(entry.vs)} · ${entry.sources.join(', ')}`));
 const evasion = computed(() => props.result.features.some(({ id }) => id === 'rogue-evasion'));
 </script>
 

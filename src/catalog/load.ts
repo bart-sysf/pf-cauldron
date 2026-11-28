@@ -36,7 +36,7 @@ function register(locations: Map<string, string>, id: string, location: string, 
   locations.set(id, location);
 }
 
-function references(location: string, values: string[], valid: Set<string>) {
+function references(location: string, values: string[], valid: { has(id: string): boolean }) {
   const seen = new Set<string>();
   for (const [index, value] of values.entries()) {
     if (!valid.has(value)) fail(`${location}.${index}`, `unknown reference ${value}`);
@@ -275,12 +275,26 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (entry.ammo && itemIds.get(entry.ammo)?.type !== 'ammunition') fail(`${location}.ammo`, `unknown reference ${entry.ammo}`);
       references(`${location}.groups`, entry.groups, groupIds);
     }
+    if (entry.type === 'ammunition' && entry.countsAs && itemIds.get(entry.countsAs)?.type !== 'ammunition') {
+      fail(`${location}.countsAs`, `unknown reference ${entry.countsAs}`);
+    }
     if (entry.effects) checkEffects(`${location}.effects`, entry.effects);
+  }
+  for (const material of catalog.materials) {
+    const location = entryLocation('item-materials', material.id);
+    for (const [index, rule] of material.fits.entries()) references(`${location}.fits.${index}.items`, rule.items ?? [], itemIds);
+    for (const [index, rule] of (material.strengthened?.fits ?? []).entries()) {
+      references(`${location}.strengthened.fits.${index}.items`, rule.items ?? [], itemIds);
+    }
+    references(`${location}.armor.checkPenaltyItems`, Object.keys(material.armor?.checkPenaltyItems ?? {}), itemIds);
+    if (material.armor?.effects) checkEffects(`${location}.armor.effects`, material.armor.effects);
+    if (material.shield?.effects) checkEffects(`${location}.shield.effects`, material.shield.effects);
   }
   const abilityIds = new Set(catalog.itemAbilities.map(({ id }) => id));
   for (const ability of catalog.itemAbilities) {
     const location = entryLocation('item-abilities', ability.id);
     references(`${location}.excludes`, ability.excludes ?? [], abilityIds);
+    references(`${location}.requires.items`, ability.requires?.items ?? [], itemIds);
     if (ability.excludes?.includes(ability.id)) fail(`${location}.excludes`, 'an ability cannot exclude itself');
     if (ability.effects) checkEffects(`${location}.effects`, ability.effects);
   }

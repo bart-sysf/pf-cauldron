@@ -2,7 +2,7 @@
 export const prerender = true;
 import '@fontsource-variable/bitter';
 import '../styles/builder.css';
-import { apgProvenance, openGameLicense, provenance } from '../catalog/notices';
+import { apgProvenance, openGameLicense, provenance, ueProvenance } from '../catalog/notices';
 import AppIcons from '../components/AppIcons.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import Wordmark from '../components/Wordmark.astro';
@@ -25,7 +25,7 @@ import SiteFooter from '../components/SiteFooter.astro';
     </header>
     <main class="app-shell sources-page">
       <h1>Rules sources and license</h1>
-      <p>Core Rulebook and Advanced Player's Guide catalogs for Pathfinder First Edition.</p>
+      <p>Core Rulebook, Advanced Player's Guide and Ultimate Equipment catalogs for Pathfinder First Edition.</p>
       <section class="community-use-notice" aria-labelledby="community-use-heading">
         <h2 id="community-use-heading">Paizo Community Use Policy</h2>
         <p>
@@ -41,6 +41,8 @@ import SiteFooter from '../components/SiteFooter.astro';
       <pre>{provenance}</pre>
       <h2>Advanced Player's Guide</h2>
       <pre>{apgProvenance}</pre>
+      <h2>Ultimate Equipment</h2>
+      <pre>{ueProvenance}</pre>
       <details>
         <summary>Open Game License Version 1.0a</summary>
         <pre>{openGameLicense}</pre>

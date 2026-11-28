@@ -70,7 +70,7 @@ describe('validation', () => {
   });
   it('refuses abilities of the wrong item kind', () => {
     expect(check('longsword', { enhancement: 1, abilities: ['shadow'] })).toBe('Shadow only fits armor.');
-    expect(check('scale-mail', { enhancement: 1, abilities: ['flaming'] })).toBe('Flaming only fits weapons.');
+    expect(check('scale-mail', { enhancement: 1, abilities: ['flaming'] })).toBe('Flaming only fits weapons and ammunition.');
   });
   it('limits spikes to armor and light or heavy shields', () => {
     expect(check('longsword', { spikes: true })).toBe('Spikes need armor or a light or heavy shield.');
@@ -117,7 +117,8 @@ describe('names and weight', () => {
 describe('catalog loading', () => {
   const files = () => ({ ...import.meta.glob<string>('../src/data/pf1e/*/*.yaml', { query: '?raw', import: 'default', eager: true }) });
   it('loads the materials, abilities and magic items', () => {
-    expect(coreCatalog.materials.map(({ id }) => id).sort()).toEqual(['adamantine', 'alchemical-silver', 'cold-iron', 'darkwood', 'dragonhide', 'mithral']);
+    expect(coreCatalog.materials.filter(({ id }) => coreCatalog.sourceIdByKind['item-materials'][id] === 'core').map(({ id }) => id).sort())
+      .toEqual(['adamantine', 'alchemical-silver', 'cold-iron', 'darkwood', 'dragonhide', 'mithral']);
     expect(coreCatalog.itemAbilities.length).toBeGreaterThan(50);
     expect(coreCatalog.items.some(({ id }) => id === 'ring-of-protection-1')).toBe(true);
     expect(coreCatalog.items.some(({ id }) => id === 'locked-gauntlet')).toBe(true);

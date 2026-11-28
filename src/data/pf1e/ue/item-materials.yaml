@@ -1,0 +1,231 @@
+kind: item-materials
+entries:
+  - id: angelskin
+    name: "Angelskin"
+    masterwork: included
+    fits:
+      - { kinds: [armor], items: [leather, hide, studded-leather] }
+    fitsText: "Angelskin needs leather, hide or studded leather armor."
+    price: { light: 100000, medium: 200000 }
+    note: "The wearer's evil aura detects as 10 Hit Dice weaker. Alignment-based effects have a 20% chance to treat an evil wearer as neutral."
+  - id: blood-crystal
+    name: "Blood crystal"
+    masterwork: none
+    fits:
+      - { kinds: [melee, ranged, ammunition], made: [metal], damage: [P, S] }
+    fitsText: "Blood crystal needs a piercing or slashing weapon with metal parts."
+    price: { ammunition: 3000, weapon: 150000 }
+    weapon: { note: "+1 damage against bleeding targets" }
+    note: "Piercing and slashing hits deal +1 damage to a creature that has a bleed effect. Half the weapon's hit points."
+  - id: darkleaf-cloth
+    name: "Darkleaf cloth"
+    masterwork: included
+    fits:
+      - { kinds: [armor], items: [padded, leather, studded-leather, hide] }
+    fitsText: "Darkleaf cloth needs padded, leather, studded leather or hide armor."
+    price: { light: 75000, medium: 150000 }
+    weight: 0.5
+    armor: { checkPenalty: 3, maxDex: 2, spellFailure: -10, spellFailureMin: 5 }
+    note: "Half weight. Spell failure –10% (minimum 5%), maximum Dexterity +2, armor check penalty 3 better."
+  - id: eel-hide
+    name: "Eel hide"
+    masterwork: included
+    fits:
+      - { kinds: [armor], items: [leather, hide, studded-leather] }
+    fitsText: "Eel hide needs leather, hide or studded leather armor."
+    price: { light: 120000, medium: 180000 }
+    armor:
+      checkPenalty: 1
+      maxDex: 1
+      effects:
+        - { kind: defense, defense: resist, label: "electricity", value: 2 }
+    note: "Armor check penalty 1 better, maximum Dexterity +1, electricity resistance 2."
+  - id: elysian-bronze
+    name: "Elysian bronze"
+    masterwork: none
+    fits:
+      - { kinds: [melee, ranged, ammunition, armor], made: [metal] }
+    fitsText: "Elysian bronze needs a metal weapon, ammunition or armor."
+    price: { ammunition: 2000, weapon: 100000, light: 100000, medium: 200000, heavy: 300000 }
+    weapon: { note: "+1 damage against magical beasts and monstrous humanoids" }
+    armor: { dr: "— against magical beasts and monstrous humanoids" }
+    note: "Weapons deal +1 damage to magical beasts and monstrous humanoids. Armor gives DR 1/—, 2/— or 3/— against their natural weapons and unarmed strikes."
+  - id: fire-forged-steel
+    name: "Fire-forged steel"
+    masterwork: included
+    fits:
+      - { kinds: [melee, ranged, ammunition, armor], made: [metal] }
+    fitsText: "Fire-forged steel needs a metal weapon, ammunition or armor."
+    price: { ammunition: 1500, weapon: 60000, light: 100000, medium: 250000, heavy: 300000 }
+    weapon: { note: "+1d4 fire for 2 rounds after taking 10 fire damage" }
+    armor:
+      effects:
+        - { kind: defense, defense: resist, label: "fire", value: 2 }
+    note: "Armor gives fire resistance 2. A weapon exposed to 10 fire damage deals +1d4 fire for 2 rounds (1d6 for 4 rounds with fire-forged armor)."
+  - id: frost-forged-steel
+    name: "Frost-forged steel"
+    masterwork: included
+    fits:
+      - { kinds: [melee, ranged, ammunition, armor], made: [metal] }
+    fitsText: "Frost-forged steel needs a metal weapon, ammunition or armor."
+    price: { ammunition: 1500, weapon: 60000, light: 100000, medium: 250000, heavy: 300000 }
+    weapon: { note: "+1d4 cold for 2 rounds after taking 10 cold damage" }
+    armor:
+      effects:
+        - { kind: defense, defense: resist, label: "cold", value: 2 }
+    note: "Armor gives cold resistance 2. A weapon exposed to 10 cold damage deals +1d4 cold for 2 rounds (1d6 for 4 rounds with frost-forged armor)."
+  - id: greenwood
+    name: "Greenwood"
+    masterwork: added
+    fits:
+      - { kinds: [melee, ranged, shield], made: [wood] }
+    fitsText: "Greenwood needs a wooden item."
+    price: { perPound: 5000 }
+    note: "Heals 1 hit point per hour when watered and on fertile soil. Takes a quarter damage from fire."
+  - id: griffon-mane
+    name: "Griffon mane"
+    masterwork: none
+    fits:
+      - { kinds: [armor], items: [padded, quilted-cloth] }
+    fitsText: "Griffon mane needs padded or quilted cloth armor."
+    price: { light: 20000 }
+    armor:
+      effects:
+        - { kind: skill-modifier, skill: fly, value: 2, bonusType: competence }
+    note: "+2 competence bonus on Fly checks."
+  - id: living-steel
+    name: "Living steel"
+    masterwork: none
+    fits:
+      - { kinds: [melee, ranged, ammunition, armor, shield], made: [metal] }
+    fitsText: "Living steel needs a metal item."
+    price: { ammunition: 1000, weapon: 50000, light: 50000, medium: 100000, heavy: 150000, shield: 10000 }
+    note: "Repairs 2 hit points per day. A metal weapon that rolls a natural 1 against living steel armor or shields must save (DC 20) or break."
+  - id: viridium
+    name: "Viridium"
+    masterwork: none
+    fits:
+      - { kinds: [melee, ranged, ammunition] }
+    fitsText: "Viridium needs a weapon or ammunition."
+    price: { ammunition: 2000, weapon: 20000 }
+    fragile: true
+    strengthened: { price: { ammunition: 2000, weapon: 100000 } }
+    weapon: { note: "Leprosy on a hit (Fortitude DC 12)" }
+    note: "A hit gives leprosy (Fortitude DC 12); a critical hit also acts as greenblood oil (DC 13). The carrier must save every day unless it is sheathed in lead. Half hardness."
+  - id: whipwood
+    name: "Whipwood"
+    masterwork: none
+    fits:
+      - { kinds: [melee, ranged], made: [wood, haft] }
+    fitsText: "Whipwood needs a wooden weapon or a weapon with a wooden haft."
+    price: { weapon: 50000 }
+    weapon: { note: "+2 CMD against sunder of this weapon" }
+    note: "+2 CMD against sunder attempts on the weapon; +5 hit points."
+  - id: wyroot-1
+    name: "Wyroot (1 life point)"
+    label: "wyroot"
+    masterwork: none
+    fits:
+      - { kinds: [melee], made: [wood, haft] }
+    fitsText: "Wyroot needs a wooden melee weapon or one with a wooden haft."
+    price: { weapon: 100000 }
+    weapon: { note: "Stores 1 life point on a confirmed critical hit" }
+    note: "A confirmed critical hit stores a life point (up to 1). With a ki or arcane pool, absorb it as a swift action for 1 point. Unspent points fade at dusk."
+  - id: wyroot-2
+    name: "Wyroot (2 life points)"
+    label: "wyroot"
+    masterwork: none
+    fits:
+      - { kinds: [melee], made: [wood, haft] }
+    fitsText: "Wyroot needs a wooden melee weapon or one with a wooden haft."
+    price: { weapon: 200000 }
+    weapon: { note: "Stores up to 2 life points on confirmed critical hits" }
+    note: "A confirmed critical hit stores a life point (up to 2). With a ki or arcane pool, absorb one as a swift action for 1 point. Unspent points fade at dusk."
+  - id: wyroot-3
+    name: "Wyroot (3 life points)"
+    label: "wyroot"
+    masterwork: none
+    fits:
+      - { kinds: [melee], made: [wood, haft] }
+    fitsText: "Wyroot needs a wooden melee weapon or one with a wooden haft."
+    price: { weapon: 400000 }
+    weapon: { note: "Stores up to 3 life points on confirmed critical hits" }
+    note: "A confirmed critical hit stores a life point (up to 3). With a ki or arcane pool, absorb one as a swift action for 1 point. Unspent points fade at dusk."
+  - id: bone
+    name: "Bone"
+    masterwork: none
+    fits:
+      - { kinds: [melee], categories: [unarmed, light, one-handed] }
+      - { kinds: [melee], categories: [two-handed], damageOnly: [B] }
+      - { kinds: [melee], categories: [two-handed], made: [wood, haft] }
+      - { kinds: [ammunition], items: [arrows, blunt-arrows, flight-arrows, whistling-arrows] }
+      - { kinds: [armor], items: [studded-leather, scale-mail, breastplate] }
+      - { kinds: [shield], made: [wood] }
+    fitsText: "Bone needs a light or one-handed melee weapon, a bludgeoning or hafted two-handed weapon, arrows, studded leather, scale mail, a breastplate or a wooden shield."
+    price: { times: 0.5 }
+    fragile: true
+    penalty: { bonus: -1, damage: { value: -2, label: "Bone", note: "bone: -2 damage, minimum 1" } }
+    armor: { checkPenaltyItems: { studded-leather: 1 } }
+    strengthened: { price: { perPound: 10000 } }
+    note: "Half price. Fragile. Weapons take –2 on damage rolls; armor and shields give 1 less AC (bone studded leather also has 1 better armor check penalty). Strengthening removes the fragile quality and penalties."
+  - id: bronze
+    name: "Bronze"
+    masterwork: none
+    fits:
+      - { kinds: [melee, ranged], categories: [unarmed, light, one-handed], made: [metal] }
+      - { kinds: [melee, ranged], made: [metal], groups: [spears, axes], notGroups: [pole-arms] }
+      - { kinds: [melee], items: [rhomphaia] }
+      - { kinds: [ammunition], items: [arrows, flight-arrows, whistling-arrows] }
+      - { kinds: [armor], categories: [light, medium], made: [metal, metal-parts] }
+    fitsText: "Bronze needs a light or one-handed metal weapon, a spear or axe, arrows, or light or medium armor with metal."
+    strengthened:
+      price: { perPound: 10000 }
+      fits:
+        - { kinds: [armor], made: [metal, metal-parts] }
+    fragile: true
+    note: "Same price, weight and damage as steel, but fragile. Strengthened bronze isn't fragile and can be heavy armor."
+  - id: gold
+    name: "Gold"
+    masterwork: none
+    fits:
+      - { kinds: [melee, ranged], categories: [unarmed, light], damage: [P, S], made: [metal] }
+      - { kinds: [armor], categories: [light, medium], made: [metal] }
+    fitsText: "Gold needs a light piercing or slashing metal weapon, or light or medium metal armor."
+    strengthened:
+      price: { perPound: 10000 }
+      fits:
+        - { kinds: [melee, ranged, ammunition, armor, shield], made: [metal] }
+    price: { times: 10 }
+    weight: 1.5
+    fragile: true
+    penalty: { bonus: -2, checkPenalty: -2, damage: { value: -2, label: "Gold", note: "gold: -2 damage, minimum 1" } }
+    note: "Ten times the price and 50% heavier. Fragile. Weapons take –2 on damage rolls; armor gives 2 less AC and a 2 worse armor check penalty. Strengthened gold works like steel."
+  - id: obsidian
+    name: "Obsidian"
+    masterwork: none
+    fits:
+      - { kinds: [melee, ranged], categories: [unarmed, light, one-handed], damage: [P, S] }
+      - { kinds: [melee, ranged], groups: [spears] }
+      - { kinds: [ammunition], items: [arrows, flight-arrows, whistling-arrows] }
+    fitsText: "Obsidian needs a light or one-handed piercing or slashing weapon, a spear or arrows."
+    strengthened:
+      price: { perPound: 10000 }
+      fits:
+        - { kinds: [melee, ranged], categories: [unarmed, light, one-handed], damageOnly: [B] }
+    price: { times: 0.5 }
+    weight: 0.75
+    fragile: true
+    note: "Half price, three-quarters weight, fragile, half hardness. Strengthened obsidian isn't fragile and can also make what stone can."
+  - id: stone
+    name: "Stone"
+    masterwork: none
+    fits:
+      - { kinds: [melee, ranged], categories: [unarmed, light, one-handed], damageOnly: [B] }
+      - { kinds: [melee, ranged], groups: [spears] }
+      - { kinds: [ammunition], items: [arrows, flight-arrows, whistling-arrows] }
+    fitsText: "Stone needs a light or one-handed bludgeoning weapon, a spear or arrows."
+    strengthened: { price: { perPound: 10000 } }
+    price: { times: 0.25 }
+    weight: 0.75
+    fragile: true
+    note: "A quarter of the price, three-quarters weight, fragile, half hardness. Strengthened stone isn't fragile."

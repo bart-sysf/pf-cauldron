@@ -66,6 +66,7 @@ const shopRows = computed(() => {
   const pool = query ? props.catalog.items : itemsByCategory.value;
   return fuzzyFilter(pool, query, (item) => item.name).map(({ item, match }) => ({
     item, parts: highlightParts(item.name, match.indices),
+    source: props.catalog.sourceIdByKind.items?.[item.id] === 'core' ? undefined : props.catalog.sourceByKind.items?.[item.id],
   }));
 });
 const quantityOf = (item: Item) => quantities[item.id] ?? item.bundle ?? 1;
@@ -203,7 +204,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
       </div>
       <p v-if="!shopRows.length" class="section-note">No matching items.</p>
       <ul class="equipment-list shop-list">
-        <li v-for="{ item, parts } in shopRows" :key="item.id" class="inventory-row">
+        <li v-for="{ item, parts, source } in shopRows" :key="item.id" class="inventory-row">
           <div class="equipment-name">
             <strong><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
             <span v-if="item.type === 'spell-item'" class="section-note">Priced from the spell and caster level<span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
@@ -212,6 +213,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
             <span v-if="item.type === 'gear' && item.container?.volume" class="section-note">Holds {{ item.container.volume }}</span>
             <span v-if="item.type === 'wondrous'" class="section-note">{{ slotNames[item.slot] }} slot · {{ effectSummary(item) }}</span>
             <span v-if="item.note" class="section-note">{{ item.note }}</span>
+            <span v-if="source" class="section-note">{{ source }}</span>
           </div>
           <div class="shop-actions">
            <div class="equipment-actions">

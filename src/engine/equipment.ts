@@ -67,8 +67,8 @@ export function inventoryEffects(inventory: Inventory | undefined, catalog: Cata
         : [];
       return [...item.effects, ...chosen].map((effect) => ({ effect, source: item.name }));
     }
-    if ((item.type === 'armor' || item.type === 'shield') && equipped) {
-      return gearEffects(catalog, item, entry).map((effect) => ({ effect, source: customName(catalog, entry) }));
+    if (item.type === 'armor' || item.type === 'shield') {
+      return equipped ? gearEffects(catalog, item, entry).map((effect) => ({ effect, source: customName(catalog, entry) })) : [];
     }
     return (item.effects ?? []).map((effect) => ({ effect: effect as Effect, source: item.name }));
   });
@@ -95,7 +95,7 @@ export const loadCheckPenalty = (category: LoadCategory) => category === 'light'
 export const unarmedStrike: Weapon = {
   id: 'unarmed-strike', name: 'Unarmed strike', type: 'weapon', price: 0, weight: 0, proficiency: 'simple', category: 'unarmed',
   damage: { small: '1d2', medium: '1d3' }, critical: { threat: 20, multiplier: 2 }, damageType: 'B', special: [], hands: 1,
-  strength: 'full', groups: ['close', 'monk', 'natural'],
+  strength: 'full', groups: ['close', 'monk', 'natural'], made: [],
 };
 
 export interface BreakdownPart { label: string; value: number; /** Same-type bonus that does not stack, so it is not counted. */ ignored?: true }
@@ -239,11 +239,16 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   };
   const ammoLine = (weapon: Weapon) => {
     if (!weapon.ammo || !combat) return undefined;
-    const item = catalog.items.find(({ id }) => id === weapon.ammo);
-    const entries = (input.inventory?.entries ?? []).filter((entry) => entry.itemId === weapon.ammo && entry.location !== 'stored');
-    const counted = combat.freeAmmo && item ? entries.filter((entry) => !isBasicAmmo(entry, item)) : entries;
-    const quantity = counted.reduce((sum, entry) => sum + entry.quantity, 0);
-    return { name: item?.name ?? weapon.ammo, quantity: combat.freeAmmo && quantity === 0 ? 'free' as const : quantity };
+    const compatible = catalog.items.filter((item) => item.type === 'ammunition' && (item.id === weapon.ammo || item.countsAs === weapon.ammo));
+    const base = compatible.find(({ id }) => id === weapon.ammo);
+    let quantity = 0;
+    for (const entry of input.inventory?.entries ?? []) {
+      if (entry.location === 'stored') continue;
+      const item = compatible.find(({ id }) => id === entry.itemId);
+      if (item && !(combat.freeAmmo && isBasicAmmo(entry, item))) quantity += entry.quantity;
+    }
+    const free = combat.freeAmmo && quantity === 0 && base && isBasicAmmo({}, base);
+    return { name: base?.name ?? weapon.ammo, quantity: free ? 'free' as const : quantity };
   };
   const blockedReason = (weapon: Weapon, grip: NonNullable<InventoryEntry['grip']>, mode: 'melee' | 'thrown' | 'ranged') => {
     if (!combat) return undefined;
@@ -299,7 +304,8 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       notes.push('Wrong size (-2)');
       attackParts.push({ label: 'Wrong size', value: -2 });
     }
-    if (weapon.strength === 'composite' && (entry.strengthRating ?? 0) > strength) {
+    const adaptive = weapon.strength === 'composite' && custom?.adaptive;
+    if (!adaptive && weapon.strength === 'composite' && (entry.strengthRating ?? 0) > strength) {
       total -= 2;
       notes.push('Strength below bow rating (-2)');
       attackParts.push({ label: 'Strength below bow rating', value: -2 });
@@ -310,7 +316,9 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       notes.push(`Other end: ${signed(total + endBonus(second) - endBonus(custom!.enhancement[0]))}`);
     }
     for (const tag of custom?.tags ?? []) notes.push(tag);
-    if (custom?.silver) notes.push('silver: -1 damage, minimum 1');
+    const materialDamage = custom?.materialDamage;
+    if (materialDamage) notes.push(materialDamage.note);
+    notes.push(...(custom?.notes ?? []));
     for (const text of custom?.critical ?? []) notes.push(text);
     // A mounted charge multiplies damage: a lance doubles it, or triples it with Spirited Charge; other melee weapons need Spirited Charge.
     const spirited = combat?.feats.has('spirited-charge') ?? false;
@@ -318,10 +326,11 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       ? weapon.id === 'lance' ? (spirited ? 3 : 2) : spirited ? 2 : undefined : undefined;
     if (multiplier) notes.push(`Mounted charge: ×${multiplier} damage`);
 
-    const strengthPart = strengthDamage(weapon, mode, damageGrip, strength, entry.strengthRating);
+    const rating = adaptive ? Math.max(0, strength) : entry.strengthRating;
+    const strengthPart = strengthDamage(weapon, mode, damageGrip, strength, rating);
     const optionPart = combat ? optionDamage({ options: combat.options } as TableSession, combat.bab, mode, damageGrip, isLight(weapon)) : 0;
     const weaponDamage = effectTotal(weapon, 'damage');
-    const flat = strengthPart + weaponDamage + input.alwaysDamage + (custom?.silver ? -1 : 0) + optionPart;
+    const flat = strengthPart + weaponDamage + input.alwaysDamage + (materialDamage?.value ?? 0) + optionPart;
     if (combat) {
       damageParts.push({ label: strengthLabel(weapon, mode, damageGrip, strength), value: strengthPart });
       if (optionPart) {
@@ -335,7 +344,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
         damageParts.push({ label: part.source, value: part.ignored ? 0 : part.value, ...(part.ignored ? { ignored: true as const } : {}) });
       }
       if (weaponDamage) damageParts.push({ label: 'Weapon bonus', value: weaponDamage });
-      if (custom?.silver) damageParts.push({ label: 'Silver', value: -1 });
+      if (materialDamage) damageParts.push({ label: materialDamage.label, value: materialDamage.value });
     }
     const dice = unarmed?.damage ?? weapon.damage?.[entry.size];
     const secondDice = weapon.secondDamage?.[entry.size];
@@ -351,6 +360,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       ...(combat?.options?.['rapid-shot'] && mode === 'ranged' ? [total] : []),
       ...(custom?.speed ? [total] : []),
     ];
+    const ammo = ammoLine(weapon);
     return {
       key, name: key.endsWith(':thrown') ? `${customName(catalog, { ...entry, itemId: weapon.id })} (thrown)`
         : custom ? customName(catalog, { ...entry, itemId: weapon.id }) : weapon.name,
@@ -363,7 +373,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       category: weapon.category, damageType: weapon.damageType, ...(weapon.range ? { range: weapon.range } : {}),
       ...(multiplier ? { multiplier } : {}),
       ...(blockedReason(weapon, grip, mode) ? { blocked: blockedReason(weapon, grip, mode) } : {}),
-      breakdown: { attack: attackParts, damage: damageParts }, ...(ammoLine(weapon) ? { ammo: ammoLine(weapon) } : {}),
+      breakdown: { attack: attackParts, damage: damageParts }, ...(ammo ? { ammo } : {}),
     };
   };
 

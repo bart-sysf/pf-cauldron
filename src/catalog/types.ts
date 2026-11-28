@@ -329,6 +329,10 @@ interface ItemBase extends Entity {
 }
 export type ItemEffect = CharacterEffect;
 export type AbilityEffect = ItemEffect;
+type WeaponMade = 'metal' | 'wood' | 'haft';
+type ArmorMade = 'metal' | 'metal-parts' | 'wood' | 'leather' | 'hide' | 'cloth' | 'bone' | 'stone';
+type DamageLetter = 'P' | 'S' | 'B';
+export type CustomKind = 'melee' | 'ranged' | 'ammunition' | 'armor' | 'shield';
 export interface Weapon extends ItemBase {
   type: 'weapon';
   proficiency: 'simple' | 'martial' | 'exotic';
@@ -343,16 +347,19 @@ export interface Weapon extends ItemBase {
   strength: 'full' | 'penalty' | 'composite' | 'none';
   ammo?: string;
   groups: WeaponGroup[];
+  made: WeaponMade[];
   finesse?: boolean;
 }
-export interface Ammunition extends ItemBase { type: 'ammunition'; bundle: number }
+export interface Ammunition extends ItemBase {
+  type: 'ammunition'; bundle: number; made: WeaponMade[]; countsAs?: string; notFree?: true;
+}
 export interface Armor extends ItemBase {
-  type: 'armor'; category: 'light' | 'medium' | 'heavy'; bonus: number; maxDex: number; checkPenalty: number;
-  spellFailure: number; proficiency: 'light-armor' | 'medium-armor' | 'heavy-armor'; material: 'steel' | 'wood' | 'leather' | 'cloth';
+  type: 'armor'; category: 'light' | 'medium' | 'heavy'; bonus: number; maxDex?: number; checkPenalty: number;
+  spellFailure: number; proficiency: 'light-armor' | 'medium-armor' | 'heavy-armor'; made: ArmorMade[]; speed?: 'half';
 }
 export interface Shield extends ItemBase {
   type: 'shield'; bonus: number; maxDex?: number; checkPenalty: number; spellFailure: number;
-  proficiency: 'shields' | 'tower-shields'; attackPenalty?: number; handsFree?: boolean; material: 'steel' | 'wood';
+  proficiency: 'shields' | 'tower-shields'; attackPenalty?: number; handsFree?: boolean; made: ArmorMade[];
 }
 export interface Gear extends ItemBase {
   type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component';
@@ -390,25 +397,66 @@ export interface Condition extends Entity {
   duration?: { perLevel?: number; rounds?: number };
 }
 
-export type MaterialId = 'adamantine' | 'darkwood' | 'dragonhide' | 'cold-iron' | 'mithral' | 'alchemical-silver';
+export type MaterialId = string;
+export interface MaterialFit {
+  kinds: CustomKind[];
+  made?: (WeaponMade | ArmorMade)[];
+  categories?: (Weapon['category'] | Armor['category'])[];
+  damage?: DamageLetter[];
+  damageOnly?: DamageLetter[];
+  groups?: WeaponGroup[];
+  notGroups?: WeaponGroup[];
+  items?: string[];
+}
+export interface MaterialPrice {
+  ammunition?: number;
+  weapon?: number;
+  light?: number;
+  medium?: number;
+  heavy?: number;
+  shield?: number;
+  perPound?: number;
+  times?: number;
+  masterworkTimes?: number;
+  enhanced?: { weapon: number; ammunition: number };
+  byHands?: { light: number; one: number; two: number };
+}
+export interface MaterialDamage { value: number; label: string; note: string; damageTypes?: DamageLetter[] }
+interface MaterialGear { checkPenalty?: number; spellFailure?: number; effects?: ItemEffect[] }
 export interface Material extends Entity {
   id: MaterialId;
-  /** The item is always masterwork. */
-  automaticMasterwork: boolean;
-  /** The material cost already includes the masterwork price. */
-  masterworkPriceIncluded: boolean;
+  label?: string;
+  /** Whether the material requires masterwork, and whether its cost includes it. */
+  masterwork: 'included' | 'added' | 'none';
+  fits: MaterialFit[];
+  fitsText: string;
+  price?: MaterialPrice;
+  weight?: number;
+  armor?: MaterialGear & {
+    maxDex?: number; spellFailureMin?: number; lighter?: true; dr?: string;
+    checkPenaltyItems?: Record<string, number>;
+  };
+  shield?: MaterialGear;
+  weapon?: { tag?: string; note?: string; damage?: MaterialDamage };
+  penalty?: { bonus?: number; checkPenalty?: number; damage?: MaterialDamage };
+  fragile?: true;
+  strengthened?: { price: MaterialPrice; fits?: MaterialFit[] };
+  note: string;
 }
 
 export interface ItemAbility extends Entity {
-  /** `melee` is every melee weapon, `ranged` every ranged weapon and ammunition. */
-  appliesTo: ('armor' | 'shield' | 'melee' | 'ranged')[];
+  appliesTo: CustomKind[];
   price: { bonus: number } | { gp: number };
-  requires?: { damageTypes?: ('P' | 'S' | 'B')[]; thrown?: boolean; noRange?: boolean; notTower?: boolean; shieldsOnly?: ('light' | 'heavy')[] };
-  choice?: 'creature-type' | 'energy';
+  requires?: {
+    damageTypes?: DamageLetter[]; thrown?: boolean; noRange?: boolean; notTower?: boolean; shieldsOnly?: ('light' | 'heavy')[];
+    rangedThrown?: true; nonlethal?: true; notLight?: true; finesse?: true; projectile?: true; notBuckler?: true;
+    items?: string[]; groups?: WeaponGroup[]; armorCategories?: Armor['category'][]; made?: ArmorMade[];
+  };
+  choice?: 'creature-type' | 'energy' | 'element';
   excludes?: string[];
   note: string;
   effects?: AbilityEffect[];
-  weapon?: { damage?: string; critical?: string; keen?: true; speed?: true; throwing?: true; tag?: string };
+  weapon?: { damage?: string; critical?: string; keen?: true; speed?: true; throwing?: true; tag?: string; adaptive?: true };
 }
 
 export type CompanionSize = 'diminutive' | 'tiny' | 'small' | 'medium' | 'large';

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { abilities as abilityIds, abilityNames, type evaluateCharacter } from '../engine/character';
-import { vsText } from '../engine/features';
+import { conditionalAmount, vsText } from '../engine/features';
 
 type Result = ReturnType<typeof evaluateCharacter>;
 const props = defineProps<{
@@ -24,8 +24,8 @@ const targetLabels: Record<string, string> = {
   saves: 'Saves', ac: 'AC', fort: 'Fortitude', ref: 'Reflex', will: 'Will', attack: 'Attack', melee: 'Melee attack',
   ranged: 'Ranged attack', damage: 'Damage', cmb: 'CMB', cmd: 'CMD', speed: 'Speed', initiative: 'Initiative', hp: 'HP',
 };
-const lines = computed(() => props.conditionals.filter(({ target }) => !target.startsWith('skill:')).map(({ target, value, vs, sources }) =>
-  `${targetLabels[target] ?? target} ${signed(value)}${vs === 'always' ? '' : ` ${vsText(vs)}`} (${sources.join(', ')})`));
+const lines = computed(() => props.conditionals.filter(({ target }) => !target.startsWith('skill:')).map((entry) =>
+  `${targetLabels[entry.target] ?? entry.target} ${conditionalAmount(entry)}${entry.vs === 'always' ? '' : ` ${vsText(entry.vs)}`} (${entry.sources.join(', ')})`));
 const abilityCells = computed<[string, string | number, string?][]>(() => props.abilities ? abilityIds.map((id) => {
   const ability = props.abilities![id];
   return [abilityNames[id], ability.score ?? '—', signed(ability.modifier)];
