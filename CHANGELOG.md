@@ -1,3 +1,10 @@
+# [1.22.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.21.0...v1.22.0) (2026-11-28)
+
+
+### Features
+
+* add the Advanced Player's Guide source with alternate racial traits and favored class options ([17dff74](https://github.com/bart-sysf/pf-cauldron/commit/17dff740da915a1a2a6fddf4408818686b01518b))
+
 # [1.21.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.20.0...v1.21.0) (2026-11-28)
 
 
