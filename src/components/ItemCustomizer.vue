@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue';
-import type { Catalog, Item } from '../catalog/types';
+import { computed, reactive, ref, watch } from 'vue';
+import type { Catalog, Item, ItemAbility } from '../catalog/types';
 import type { InventoryEntry } from '../engine/character';
 import { formatCoins } from '../engine/coins';
 import {
-  applicableAbilities, applicableMaterials, creatureTypes, customName, customPrice, energyTypes, entryWeight, isDouble,
+  applicableAbilities, applicableMaterials, creatureTypes, customName, customPrice, elementTypes, energyTypes, entryWeight, isDouble,
   isMasterwork, materialOf, normalizeCustom, validateCustomization, type Customization,
 } from '../engine/customization';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
@@ -23,6 +23,7 @@ const first = reactive<EndState>({ enhancement: 0, abilities: [] });
 const second = reactive<EndState>({ enhancement: 0, abilities: [] });
 const masterwork = ref(false);
 const material = ref('');
+const strengthened = ref(false);
 const spikes = ref(false);
 const choices = reactive<Record<string, string>>({});
 const abilitySearch = ref('');
@@ -45,6 +46,7 @@ function open(target: { item: Item; size: 'small' | 'medium'; strengthRating?: n
   fill(second, entry?.second);
   masterwork.value = Boolean(entry?.masterwork);
   material.value = entry?.material ?? '';
+  strengthened.value = Boolean(entry?.strengthened && materialOf(props.catalog, entry.material)?.strengthened);
   spikes.value = Boolean(entry?.spikes);
   abilitySearch.value = '';
   for (const key of Object.keys(choices)) delete choices[key];
@@ -54,18 +56,23 @@ function open(target: { item: Item; size: 'small' | 'medium'; strengthRating?: n
 defineExpose({ open });
 
 const materials = computed(() => item.value ? applicableMaterials(props.catalog, item.value) : []);
+const selectedMaterial = computed(() => materialOf(props.catalog, material.value));
+watch(selectedMaterial, (selected) => {
+  if (!selected?.strengthened) strengthened.value = false;
+});
 const abilities = computed(() => item.value ? applicableAbilities(props.catalog, item.value) : []);
 const abilityMatches = computed(() => new Map(fuzzyFilter(abilities.value, abilitySearch.value.trim(), (ability) => ability.name)
   .map(({ item, match }) => [item.id, highlightParts(item.name, match.indices)] as const)));
 /** Abilities that match the search, plus any already checked on this end. */
 const visibleAbilities = (end: EndState) => abilities.value.filter((ability) => abilityMatches.value.has(ability.id) || end.abilities.includes(ability.id))
   .map((ability) => ({ ability, parts: abilityMatches.value.get(ability.id) ?? [{ text: ability.name, mark: false }] }));
+const unavailableAbilities = (end: EndState) => end.abilities.filter((id) => !abilities.value.some((ability) => ability.id === id));
 const double = computed(() => isDouble(item.value));
 const canSpike = computed(() => item.value?.type === 'armor' || (item.value?.type === 'shield' && item.value.id !== 'tower-shield' && item.value.id !== 'buckler'));
 const ammunition = computed(() => item.value?.type === 'ammunition');
 
 const custom = computed<Customization>(() => normalizeCustom(props.catalog, {
-  masterwork: masterwork.value, material: (material.value || undefined) as Customization['material'],
+  masterwork: masterwork.value, material: material.value || undefined, strengthened: strengthened.value,
   enhancement: first.enhancement, abilities: first.abilities, choices,
   second: double.value ? { enhancement: second.enhancement, abilities: second.abilities } : undefined, spikes: spikes.value,
 }));
@@ -91,8 +98,11 @@ function toggle(state: EndState, id: string, on: boolean) {
   state.abilities = on ? [...state.abilities, id] : state.abilities.filter((other) => other !== id);
   if (!on && !first.abilities.includes(id) && !second.abilities.includes(id)) delete choices[id];
 }
-const choiceValues = (kind: 'creature-type' | 'energy') => kind === 'energy' ? energyTypes : creatureTypes;
-const materialName = (id: string) => materialOf(props.catalog, id)?.name ?? id;
+function removeUnavailable(end: EndState) {
+  for (const id of unavailableAbilities(end)) toggle(end, id, false);
+}
+const choiceValues = (kind: NonNullable<ItemAbility['choice']>) =>
+  kind === 'creature-type' ? creatureTypes : kind === 'element' ? elementTypes : energyTypes;
 
 function submit(loot = false) {
   if (problem.value || (!loot && !afford.value)) return;
@@ -114,11 +124,17 @@ function submit(loot = false) {
         </div>
         <div class="field">
           <label for="customizer-material">Material</label>
-          <select id="customizer-material" v-model="material">
+          <select id="customizer-material" v-model="material" :aria-describedby="selectedMaterial ? 'customizer-material-note' : undefined">
             <option value="">None</option>
-            <option v-for="entry in materials" :key="entry.id" :value="entry.id">{{ materialName(entry.id) }}</option>
+            <option v-for="entry in materials" :key="entry.id" :value="entry.id">{{ entry.name }}</option>
           </select>
         </div>
+        <div v-if="selectedMaterial?.strengthened" class="field customizer-check">
+          <span class="check-spacer" aria-hidden="true">&nbsp;</span>
+          <label class="check-row"><input id="customizer-strengthened" v-model="strengthened" type="checkbox" /> Magically strengthened</label>
+        </div>
+        <p v-if="selectedMaterial" id="customizer-material-note" class="section-note customizer-material-note"
+          data-testid="customizer-material-note">{{ selectedMaterial.note }}</p>
         <div class="field">
           <label for="customizer-enhancement">{{ double ? 'Enhancement, first end' : 'Enhancement' }}</label>
           <select id="customizer-enhancement" v-model.number="first.enhancement">
@@ -142,9 +158,10 @@ function submit(loot = false) {
         <input id="customizer-ability-search" v-model="abilitySearch" type="search" autocomplete="off" />
       </div>
       <template v-for="(end, index) in (double ? [first, second] : [first])" :key="index">
-        <fieldset v-if="abilities.length" class="customizer-abilities">
+        <fieldset v-if="abilities.length || unavailableAbilities(end).length" class="customizer-abilities">
           <legend>{{ double ? (index ? 'Special abilities, second end' : 'Special abilities, first end') : 'Special abilities' }}</legend>
-          <p v-if="!visibleAbilities(end).length" class="section-note" role="status">No matching special abilities.</p>
+          <button v-if="unavailableAbilities(end).length" class="button button-secondary" type="button" @click="removeUnavailable(end)">Remove unavailable abilities</button>
+          <p v-if="abilities.length && !visibleAbilities(end).length" class="section-note" role="status">No matching special abilities.</p>
           <div v-for="{ ability, parts } in visibleAbilities(end)" :key="ability.id" class="customizer-ability">
             <label :for="`ability-${index}-${ability.id}`">
               <input :id="`ability-${index}-${ability.id}`" type="checkbox" :checked="end.abilities.includes(ability.id)"

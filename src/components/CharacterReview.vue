@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { abilities, abilityNames, type CharacterChoices, type CharacterStep, type evaluateCharacter } from '../engine/character';
 import { choiceGroupsForSection, levelEditHref, sectionHref, sectionLabels } from '../engine/character-sections';
+import { conditionalAmount } from '../engine/features';
 import { classLevelRows, levelRows } from '../engine/level-edit';
 import { alternateTraits, raceTraitNames } from '../engine/racial-traits';
 import CharacterFeatures from './CharacterFeatures.vue';
@@ -57,7 +58,7 @@ function signed(value: number | null) {
 
 function skillLines(id: string) {
   return props.result.conditionals.filter(({ target }) => target === `skill:${id}`)
-    .map(({ value, vs, sources }) => `${signed(value)} ${vs} (${sources.join(', ')})`);
+    .map((entry) => `${conditionalAmount(entry)} ${entry.vs} (${entry.sources.join(', ')})`);
 }
 
 function editLink(section: CharacterStep) {

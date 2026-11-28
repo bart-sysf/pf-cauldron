@@ -1,0 +1,8 @@
+kind: manifest
+id: ue
+name: Ultimate Equipment catalog
+book: Pathfinder RPG Ultimate Equipment
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://legacy.aonprd.com/ultimateEquipment/armsAndArmor/weapons.html

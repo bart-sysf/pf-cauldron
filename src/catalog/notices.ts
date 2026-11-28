@@ -2,4 +2,5 @@
 import openGameLicense from '../data/pf1e/core/OGL-1.0a.txt?raw';
 import provenance from '../data/pf1e/core/PROVENANCE.md?raw';
 import apgProvenance from '../data/pf1e/apg/PROVENANCE.md?raw';
-export { openGameLicense, provenance, apgProvenance };
+import ueProvenance from '../data/pf1e/ue/PROVENANCE.md?raw';
+export { openGameLicense, provenance, apgProvenance, ueProvenance };

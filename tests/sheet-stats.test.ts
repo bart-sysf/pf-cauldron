@@ -68,8 +68,8 @@ describe('Worked example 2: Gnome Rogue 1', () => {
   it('adds trapfinding and lists conditional lines', () => {
     expect(skill(result, 'disable-device').total).toBe(2 + 1 + 3 + 1);
     expect(result.conditionals).toContainEqual({ target: 'skill:perception', value: 1, vs: 'to find traps', sources: ['Trapfinding'] });
-    expect(result.conditionals).toContainEqual({ target: 'ac', value: 4, vs: 'monsters of the giant subtype', sources: ['Defensive training'] });
-    expect(result.conditionals).toContainEqual({ target: 'saves', value: 2, vs: 'illusion spells and effects', sources: ['Illusion resistance'] });
+    expect(result.conditionals).toContainEqual({ target: 'ac', value: 4, vs: 'monsters of the giant subtype', sources: ['Defensive training'], bonusType: 'dodge' });
+    expect(result.conditionals).toContainEqual({ target: 'saves', value: 2, vs: 'illusion spells and effects', sources: ['Illusion resistance'], bonusType: 'racial' });
   });
 });
 

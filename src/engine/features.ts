@@ -53,7 +53,7 @@ export interface FeatureView {
   state?: { id: string; name: string; active: boolean };
 }
 export interface StateView { id: string; name: string; active: boolean }
-export interface Conditional { target: string; value: number; vs: string; sources: string[] }
+export interface Conditional { target: string; value: number; vs: string; sources: string[]; bonusType?: BonusType }
 export interface DefenseView { kind: string; label: string; sources: string[] }
 
 const rowLevels = new WeakMap<Catalog, Map<string, number>>();
@@ -145,6 +145,8 @@ export interface SheetInput {
 interface Entry { effect: Effect; source: string; level: number; pickLevel?: number; session?: true }
 const acCmdTypes = new Set<BonusType>(['circumstance', 'deflection', 'dodge', 'insight', 'luck', 'morale', 'profane', 'sacred']);
 const signed = (value: number) => value >= 0 ? `+${value}` : String(value);
+export const conditionalAmount = ({ value, bonusType }: Conditional) =>
+  `${signed(value)}${bonusType ? ` ${bonusType.replaceAll('-', ' ')}` : ''}`;
 const modifierOf = (score: number | null) => score === null ? null : Math.floor((score - 10) / 2);
 
 function pickRow<T>(table: readonly [number, T][], level: number) {
@@ -240,7 +242,7 @@ function defenseText(kind: string, label: string, value: number | undefined) {
   if (kind === 'sr') return `SR ${value}`;
   if (value === undefined) return label;
   const [, head, tail = ''] = /^(.*?)( \(.*\))?$/.exec(label) ?? [];
-  return `${head} ${value} ft${tail}`;
+  return `${head} ${value} ${kind === 'movement' ? 'ft.' : 'ft'}${tail}`;
 }
 
 export function evaluateSheet(input: SheetInput) {
@@ -373,9 +375,13 @@ export function evaluateSheet(input: SheetInput) {
     : input.hitDice.reduce((sum, die) => sum + Math.max(1, die + con), 0) + input.favoredHp + stat('hp');
   const baseSpeed = race ? race.speed + stat('speed') : null;
   const steady = entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'steady-speed');
-  const slowed = gear.armor?.category === 'medium' || gear.armor?.category === 'heavy'
+  const halfSpeed = gear.armor?.speed === 'half';
+  const slowed = halfSpeed || gear.armor?.category === 'medium' || gear.armor?.category === 'heavy'
     || load.category !== 'light';
-  const speed = baseSpeed !== null && slowed && !steady ? Math.ceil(baseSpeed * 2 / 3 / 5) * 5 : baseSpeed;
+  let speed = baseSpeed;
+  if (baseSpeed !== null && slowed && !steady) {
+    speed = halfSpeed ? Math.floor(baseSpeed / 2 / 5) * 5 : Math.ceil(baseSpeed * 2 / 3 / 5) * 5;
+  }
   const stats = {
     hp,
     initiative: dex === null ? null : dex + stat('initiative'),
@@ -423,9 +429,11 @@ export function evaluateSheet(input: SheetInput) {
   const saveParts = Object.fromEntries((['fort', 'ref', 'will'] as const).map((save) =>
     [save, partsOf([...byStat.get(save) ?? [], ...byStat.get('saves') ?? []])])) as Record<'fort' | 'ref' | 'will', ModifierPart[]>;
   const substitutes = entries.flatMap(({ effect }) => effect.kind === 'skill-substitute' ? [effect] : []);
-  const conditionals: Conditional[] = [...conditionalGroups.values()].map(({ target, vs, items }) => ({
-    target, vs, value: stack(items), sources: unique(items.map(({ source }) => source)),
-  })).filter(({ value }) => value !== 0);
+  const conditionals: Conditional[] = [...conditionalGroups.values()].map(({ target, vs, items }) => {
+    const bonusType = items[0]?.bonusType;
+    const sameType = bonusType && bonusType !== 'untyped' && items.every((item) => item.bonusType === bonusType);
+    return { target, vs, value: stack(items), sources: unique(items.map(({ source }) => source)), ...(sameType ? { bonusType } : {}) };
+  }).filter(({ value }) => value !== 0);
   const always = conditionalGroups.get('damage\u0000always');
   const unarmedFeature = active.find(({ feature }) => feature.id === 'monk-unarmed-strike');
   const unarmedRows = unarmedFeature?.feature.values?.find((value) => value.bySize)?.bySize?.[size];
@@ -470,7 +478,7 @@ export function evaluateSheet(input: SheetInput) {
     base: race?.speed ?? null,
     parts: partsOf(byStat.get('speed') ?? []).filter(({ ignored }) => !ignored),
     slowed: baseSpeed !== null && speed !== null && speed < baseSpeed
-      ? { source: gear.armor && gear.armor.category !== 'light' ? gear.armor.name : 'Load', amount: speed - baseSpeed } : undefined,
+      ? { source: gear.armor && (halfSpeed || gear.armor.category !== 'light') ? gear.armor.name : 'Load', amount: speed - baseSpeed } : undefined,
   };
   const equipmentView = {
     load,

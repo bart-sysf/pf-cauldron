@@ -3,7 +3,8 @@ import { coreCatalog } from '../src/catalog/core';
 import { loadCatalog } from '../src/catalog/load';
 
 describe('equipment catalog', () => {
-  const count = (predicate: (item: typeof coreCatalog.items[number]) => boolean) => coreCatalog.items.filter(predicate).length;
+  const coreItems = coreCatalog.items.filter(({ id }) => coreCatalog.sourceIdByKind.items[id] === 'core');
+  const count = (predicate: (item: typeof coreItems[number]) => boolean) => coreItems.filter(predicate).length;
   it('has the Core goods', () => {
     expect(count(({ type }) => type === 'weapon')).toBe(71);
     expect(count(({ type }) => type === 'ammunition')).toBe(6);
@@ -37,6 +38,17 @@ describe('equipment catalog', () => {
 
 describe('item loading', () => {
   const files = () => import.meta.glob<string>('../src/data/pf1e/*/*.yaml', { query: '?raw', import: 'default', eager: true });
+  it.each([
+    ['items-weapons', 'countsAs: arrows', 'countsAs: longsword', /countsAs.*unknown reference longsword/],
+    ['item-materials', 'items: [arrows, blunt-arrows', 'items: [missing-item, blunt-arrows', /fits.*items.*unknown reference missing-item/],
+    ['item-materials', 'checkPenaltyItems: { studded-leather:', 'checkPenaltyItems: { missing-item:', /checkPenaltyItems.*unknown reference missing-item/],
+    ['item-abilities', 'items: [composite-longbow,', 'items: [missing-item,', /requires.items.*unknown reference missing-item/],
+  ] as const)('validates item references in %s', (file, original, replacement, error) => {
+    const input = { ...files() };
+    const key = Object.keys(input).find((path) => path.endsWith(`/ue/${file}.yaml`))!;
+    input[key] = input[key].replace(original, replacement);
+    expect(() => loadCatalog(input)).toThrow(error);
+  });
   it('rejects an unknown ammunition reference', () => {
     const input = { ...files() };
     const key = Object.keys(input).find((path) => path.endsWith('items-weapons.yaml'))!;

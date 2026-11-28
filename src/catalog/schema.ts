@@ -316,6 +316,9 @@ const itemBase = {
 const diceText = z.string().regex(/^\d+(?:d\d+)?$/);
 const dicePair = z.strictObject({ small: diceText, medium: diceText });
 const multiplier = z.union([z.literal(2), z.literal(3), z.literal(4)]);
+const weaponMade = z.array(z.enum(['metal', 'wood', 'haft']));
+const armorMade = z.array(z.enum(['metal', 'metal-parts', 'wood', 'leather', 'hide', 'cloth', 'bone', 'stone'])).min(1);
+const armorCategory = z.enum(['light', 'medium', 'heavy']);
 const weapon = z.strictObject({
   ...itemBase,
   type: z.literal('weapon'),
@@ -333,19 +336,24 @@ const weapon = z.strictObject({
   strength: z.enum(['full', 'penalty', 'composite', 'none']),
   ammo: id.optional(),
   groups: z.array(weaponGroup),
+  made: weaponMade,
   finesse: z.boolean().optional(),
 });
-const ammunition = z.strictObject({ ...itemBase, type: z.literal('ammunition'), bundle: z.number().int().min(1).max(1000) });
+const ammunition = z.strictObject({
+  ...itemBase, type: z.literal('ammunition'), bundle: z.number().int().min(1).max(1000),
+  made: weaponMade, countsAs: id.optional(), notFree: z.literal(true).optional(),
+});
 const armor = z.strictObject({
   ...itemBase,
   type: z.literal('armor'),
-  category: z.enum(['light', 'medium', 'heavy']),
+  category: armorCategory,
   bonus: z.number().int().min(0).max(20),
-  maxDex: z.number().int().min(0).max(20),
+  maxDex: z.number().int().min(0).max(20).optional(),
   checkPenalty: z.number().int().min(-20).max(0),
   spellFailure: z.number().int().min(0).max(100),
   proficiency: z.enum(['light-armor', 'medium-armor', 'heavy-armor']),
-  material: z.enum(['steel', 'wood', 'leather', 'cloth']),
+  made: armorMade,
+  speed: z.literal('half').optional(),
 });
 const shield = z.strictObject({
   ...itemBase,
@@ -357,7 +365,7 @@ const shield = z.strictObject({
   proficiency: z.enum(['shields', 'tower-shields']),
   attackPenalty: z.number().int().min(-20).max(0).optional(),
   handsFree: z.boolean().optional(),
-  material: z.enum(['steel', 'wood']),
+  made: armorMade,
 });
 const gear = z.strictObject({
   ...itemBase,
@@ -378,24 +386,78 @@ const wondrous = z.strictObject({
 });
 const spellItem = z.strictObject({ ...itemBase, type: z.literal('spell-item'), form: z.enum(['potion', 'scroll', 'wand']) });
 const item = z.discriminatedUnion('type', [weapon, ammunition, armor, shield, gear, wondrous, spellItem]);
+const customKind = z.enum(['melee', 'ranged', 'ammunition', 'armor', 'shield']);
+const damageLetter = z.enum(['P', 'S', 'B']);
+const fitRule = z.strictObject({
+  kinds: z.array(customKind).min(1),
+  made: z.array(z.union([weaponMade.element, armorMade.element])).min(1).optional(),
+  categories: z.array(z.enum(['unarmed', 'light', 'one-handed', 'two-handed', 'ranged', 'medium', 'heavy'])).min(1).optional(),
+  damage: z.array(damageLetter).min(1).optional(),
+  damageOnly: z.array(damageLetter).min(1).optional(),
+  groups: z.array(weaponGroup).min(1).optional(),
+  notGroups: z.array(weaponGroup).min(1).optional(),
+  items: z.array(id).min(1).optional(),
+});
+const cp = z.number().int().min(0).max(100_000_000);
+const materialPrice = z.strictObject({
+  ammunition: cp.optional(), weapon: cp.optional(), light: cp.optional(), medium: cp.optional(),
+  heavy: cp.optional(), shield: cp.optional(), perPound: cp.optional(),
+  times: z.number().positive().max(10).optional(), masterworkTimes: z.number().int().min(1).max(4).optional(),
+  enhanced: z.strictObject({ weapon: cp, ammunition: cp }).optional(),
+  byHands: z.strictObject({ light: cp, one: cp, two: cp }).optional(),
+});
+const materialDamage = z.strictObject({
+  value: z.number().int().min(-5).max(-1), label: z.string().min(1), note: z.string().min(1),
+  damageTypes: z.array(damageLetter).optional(),
+});
 const material = z.strictObject({
-  id: z.enum(['adamantine', 'darkwood', 'dragonhide', 'cold-iron', 'mithral', 'alchemical-silver']),
-  name: entity.name,
-  automaticMasterwork: z.boolean(),
-  masterworkPriceIncluded: z.boolean(),
+  ...entity,
+  label: z.string().trim().min(1).optional(),
+  masterwork: z.enum(['included', 'added', 'none']),
+  fits: z.array(fitRule).min(1),
+  fitsText: z.string().trim().min(1),
+  price: materialPrice.optional(),
+  weight: z.number().positive().max(2).optional(),
+  armor: z.strictObject({
+    checkPenalty: z.number().int().optional(), maxDex: z.number().int().optional(), spellFailure: z.number().int().optional(),
+    spellFailureMin: z.number().int().optional(), lighter: z.literal(true).optional(), dr: z.string().min(1).optional(),
+    checkPenaltyItems: z.record(id, z.number().int()).optional(), effects: z.array(characterEffect).optional(),
+  }).optional(),
+  shield: z.strictObject({
+    checkPenalty: z.number().int().optional(), spellFailure: z.number().int().optional(), effects: z.array(characterEffect).optional(),
+  }).optional(),
+  weapon: z.strictObject({
+    tag: z.string().min(1).optional(), note: z.string().min(1).optional(), damage: materialDamage.optional(),
+  }).optional(),
+  penalty: z.strictObject({
+    bonus: z.number().int().optional(), checkPenalty: z.number().int().optional(), damage: materialDamage.optional(),
+  }).optional(),
+  fragile: z.literal(true).optional(),
+  strengthened: z.strictObject({ price: materialPrice, fits: z.array(fitRule).min(1).optional() }).optional(),
+  note: z.string().trim().min(1),
 });
 const itemAbility = z.strictObject({
   ...entity,
-  appliesTo: z.array(z.enum(['armor', 'shield', 'melee', 'ranged'])).min(1),
+  appliesTo: z.array(customKind).min(1),
   price: z.union([z.strictObject({ bonus: z.number().int().min(1).max(10) }), z.strictObject({ gp: z.number().int().min(1).max(1_000_000) })]),
   requires: z.strictObject({
-    damageTypes: z.array(z.enum(['P', 'S', 'B'])).min(1).optional(),
+    damageTypes: z.array(damageLetter).min(1).optional(),
     thrown: z.boolean().optional(),
     noRange: z.boolean().optional(),
     notTower: z.boolean().optional(),
     shieldsOnly: z.array(z.enum(['light', 'heavy'])).min(1).optional(),
+    rangedThrown: z.literal(true).optional(),
+    nonlethal: z.literal(true).optional(),
+    notLight: z.literal(true).optional(),
+    finesse: z.literal(true).optional(),
+    projectile: z.literal(true).optional(),
+    notBuckler: z.literal(true).optional(),
+    items: z.array(id).min(1).optional(),
+    groups: z.array(weaponGroup).min(1).optional(),
+    armorCategories: z.array(armorCategory).min(1).optional(),
+    made: z.array(armorMade.element).min(1).optional(),
   }).optional(),
-  choice: z.enum(['creature-type', 'energy']).optional(),
+  choice: z.enum(['creature-type', 'energy', 'element']).optional(),
   excludes: z.array(id).optional(),
   note: z.string().trim().min(1),
   effects: z.array(characterEffect).optional(),
@@ -405,6 +467,7 @@ const itemAbility = z.strictObject({
     keen: z.literal(true).optional(),
     speed: z.literal(true).optional(),
     throwing: z.literal(true).optional(),
+    adaptive: z.literal(true).optional(),
     tag: z.string().trim().min(1).optional(),
   }).optional(),
 });

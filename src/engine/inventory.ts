@@ -88,7 +88,7 @@ export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders:
   && entry.container === other.container && !holders.has(entry.key) && !holders.has(other.key)
   && customKey(entry) === customKey(other);
 
-const customNames = ['masterwork', 'material', 'enhancement', 'abilities', 'choices', 'second', 'spikes'] as const;
+const customNames = ['masterwork', 'material', 'strengthened', 'enhancement', 'abilities', 'choices', 'second', 'spikes'] as const;
 const withoutCustom = (entry: InventoryEntry): InventoryEntry => {
   const copy = { ...entry };
   for (const name of customNames) delete copy[name];
@@ -144,7 +144,7 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   }
   const wanted = { itemId: item.id, size: purchase.size, strengthRating, ...spellFields,
     ...(item.type === 'wondrous' ? { choices: purchase.custom?.choices } : custom) };
-  const problem = validateCustomization(catalog, wanted);
+  const problem = validateCustomization(catalog, { ...wanted, strengthened: purchase.custom?.strengthened });
   if (problem) return refuse(problem);
   const unit = item.type === 'spell-item' && item.form === 'wand' && spellFields.spellId
     ? spellItemPrice('wand', spellItemBasis(catalog, catalog.spells.find(({ id }) => id === spellFields.spellId)!, 'wand')!.level,
@@ -342,7 +342,9 @@ export function customize(inventory: Inventory, catalog: Catalog, key: string, c
   if (!entry || !item) return refuse('That item is no longer in your inventory.');
   if (!isCustomizable(item)) return refuse(`${item.name} can't be customized.`);
   const next = normalizeCustom(catalog, custom);
-  const problem = validateCustomization(catalog, { itemId: item.id, size: entry.size, strengthRating: entry.strengthRating, ...next });
+  const problem = validateCustomization(catalog, {
+    itemId: item.id, size: entry.size, strengthRating: entry.strengthRating, ...next, strengthened: custom.strengthened,
+  });
   if (problem) return refuse(problem);
   const wholeStack = item.type === 'ammunition';
   const quantity = wholeStack ? entry.quantity : 1;

@@ -1,8 +1,61 @@
 kind: item-materials
 entries:
-  - { id: adamantine, name: "Adamantine", automaticMasterwork: true, masterworkPriceIncluded: true }
-  - { id: darkwood, name: "Darkwood", automaticMasterwork: true, masterworkPriceIncluded: false }
-  - { id: dragonhide, name: "Dragonhide", automaticMasterwork: true, masterworkPriceIncluded: false }
-  - { id: cold-iron, name: "Cold iron", automaticMasterwork: false, masterworkPriceIncluded: false }
-  - { id: mithral, name: "Mithral", automaticMasterwork: true, masterworkPriceIncluded: true }
-  - { id: alchemical-silver, name: "Alchemical silver", automaticMasterwork: false, masterworkPriceIncluded: false }
+  - id: adamantine
+    name: "Adamantine"
+    masterwork: included
+    fits:
+      - { kinds: [melee, ranged, ammunition, armor, shield], made: [metal] }
+    fitsText: "Adamantine needs a metal item."
+    price: { ammunition: 6000, weapon: 300000, light: 500000, medium: 1000000, heavy: 1500000, shield: 500000 }
+    weapon: { tag: "adamantine" }
+    armor: { dr: "—" }
+    note: "Bypasses hardness below 20. Armor gives DR 1/— (light), 2/— (medium) or 3/— (heavy)."
+  - id: darkwood
+    name: "Darkwood"
+    masterwork: added
+    fits:
+      - { kinds: [melee, ranged, shield], made: [wood] }
+    fitsText: "Darkwood needs a wooden item."
+    price: { perPound: 1000 }
+    weight: 0.5
+    shield: { checkPenalty: 1 }
+    note: "Half weight. A darkwood shield's armor check penalty improves by 2."
+  - id: dragonhide
+    name: "Dragonhide"
+    masterwork: added
+    fits:
+      - { kinds: [armor], items: [hide, banded-mail, half-plate, breastplate, full-plate] }
+      - { kinds: [shield], items: [light-wooden-shield, light-steel-shield, heavy-wooden-shield, heavy-steel-shield] }
+    fitsText: "Dragonhide needs hide, banded mail, half-plate, breastplate, full plate, or a light or heavy shield."
+    price: { times: 2, masterworkTimes: 2 }
+    note: "Twice the price of masterwork armor of its type. Not metal, so druids can wear it."
+  - id: cold-iron
+    name: "Cold iron"
+    masterwork: none
+    fits:
+      - { kinds: [melee, ranged, ammunition], made: [metal] }
+    fitsText: "Cold iron needs a metal weapon or ammunition."
+    price: { times: 2, enhanced: { weapon: 200000, ammunition: 4000 } }
+    weapon: { tag: "cold iron" }
+    note: "Twice the normal price; +2,000 gp the first time it is enhanced."
+  - id: mithral
+    name: "Mithral"
+    masterwork: included
+    fits:
+      - { kinds: [melee, ranged, armor, shield], made: [metal] }
+    fitsText: "Mithral needs a metal item."
+    price: { light: 100000, medium: 400000, heavy: 900000, shield: 100000, perPound: 50000 }
+    weight: 0.5
+    armor: { checkPenalty: 3, maxDex: 2, spellFailure: -10, lighter: true }
+    shield: { checkPenalty: 3, spellFailure: -10 }
+    weapon: { tag: "mithral (silver)" }
+    note: "Half weight. Armor counts as one category lighter, except for proficiency."
+  - id: alchemical-silver
+    name: "Alchemical silver"
+    masterwork: none
+    fits:
+      - { kinds: [melee, ranged, ammunition], made: [metal] }
+    fitsText: "Alchemical silver needs a metal weapon or ammunition."
+    price: { ammunition: 200, byHands: { light: 2000, one: 9000, two: 18000 } }
+    weapon: { tag: "silver", damage: { value: -1, label: "Silver", note: "silver: -1 damage, minimum 1", damageTypes: [P, S] } }
+    note: "Slashing and piercing weapons take –1 on damage rolls (minimum 1)."

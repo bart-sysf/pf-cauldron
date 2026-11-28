@@ -14,6 +14,7 @@ entries:
     hands: 1
     strength: full
     groups: [close]
+    made: [metal]
   - id: dagger
     name: "Dagger"
     type: weapon
@@ -29,6 +30,7 @@ entries:
     hands: 1
     strength: full
     groups: [light-blades, thrown]
+    made: [metal]
   - id: punching-dagger
     name: "Punching dagger"
     type: weapon
@@ -43,6 +45,7 @@ entries:
     hands: 1
     strength: full
     groups: [close]
+    made: [metal]
   - id: spiked-gauntlet
     name: "Spiked gauntlet"
     type: weapon
@@ -57,6 +60,7 @@ entries:
     hands: 1
     strength: full
     groups: [close]
+    made: [metal]
   - id: light-mace
     name: "Light mace"
     type: weapon
@@ -71,6 +75,7 @@ entries:
     hands: 1
     strength: full
     groups: [hammers]
+    made: [metal]
   - id: sickle
     name: "Sickle"
     type: weapon
@@ -85,6 +90,7 @@ entries:
     hands: 1
     strength: full
     groups: [light-blades]
+    made: [metal]
   - id: club
     name: "Club"
     type: weapon
@@ -100,6 +106,7 @@ entries:
     hands: 1
     strength: full
     groups: [hammers, thrown]
+    made: [wood]
   - id: heavy-mace
     name: "Heavy mace"
     type: weapon
@@ -114,6 +121,7 @@ entries:
     hands: 1
     strength: full
     groups: [hammers]
+    made: [metal]
   - id: morningstar
     name: "Morningstar"
     type: weapon
@@ -128,6 +136,7 @@ entries:
     hands: 1
     strength: full
     groups: [flails]
+    made: [metal]
   - id: short-spear
     name: "Shortspear"
     type: weapon
@@ -143,6 +152,7 @@ entries:
     hands: 1
     strength: full
     groups: [spears, thrown]
+    made: [metal, wood]
   - id: long-spear
     name: "Longspear"
     type: weapon
@@ -157,6 +167,7 @@ entries:
     hands: 2
     strength: full
     groups: [spears]
+    made: [metal, wood]
   - id: quarterstaff
     name: "Quarterstaff"
     type: weapon
@@ -172,6 +183,7 @@ entries:
     hands: 2
     strength: full
     groups: [double, monk]
+    made: [wood]
   - id: spear
     name: "Spear"
     type: weapon
@@ -187,6 +199,7 @@ entries:
     hands: 2
     strength: full
     groups: [spears, thrown]
+    made: [metal, wood]
   - id: blowgun
     name: "Blowgun"
     type: weapon
@@ -203,6 +216,7 @@ entries:
     strength: none
     ammo: blowgun-darts
     groups: [thrown]
+    made: [wood]
   - id: heavy-crossbow
     name: "Heavy crossbow"
     type: weapon
@@ -219,6 +233,7 @@ entries:
     strength: none
     ammo: crossbow-bolts
     groups: [crossbows]
+    made: [wood]
   - id: light-crossbow
     name: "Light crossbow"
     type: weapon
@@ -235,6 +250,7 @@ entries:
     strength: none
     ammo: crossbow-bolts
     groups: [crossbows]
+    made: [wood]
   - id: dart
     name: "Dart"
     type: weapon
@@ -250,6 +266,7 @@ entries:
     hands: 1
     strength: full
     groups: [thrown]
+    made: [metal]
   - id: javelin
     name: "Javelin"
     type: weapon
@@ -265,6 +282,7 @@ entries:
     hands: 1
     strength: full
     groups: [spears, thrown]
+    made: [metal, wood]
   - id: sling
     name: "Sling"
     type: weapon
@@ -281,6 +299,7 @@ entries:
     strength: full
     ammo: sling-bullets
     groups: [thrown]
+    made: []
   - id: throwing-axe
     name: "Throwing axe"
     type: weapon
@@ -296,6 +315,7 @@ entries:
     hands: 1
     strength: full
     groups: [axes, thrown]
+    made: [metal, haft]
   - id: light-hammer
     name: "Light hammer"
     type: weapon
@@ -311,6 +331,7 @@ entries:
     hands: 1
     strength: full
     groups: [hammers, thrown]
+    made: [metal, haft]
   - id: handaxe
     name: "Handaxe"
     type: weapon
@@ -325,6 +346,7 @@ entries:
     hands: 1
     strength: full
     groups: [axes]
+    made: [metal, haft]
   - id: kukri
     name: "Kukri"
     type: weapon
@@ -339,6 +361,7 @@ entries:
     hands: 1
     strength: full
     groups: [light-blades]
+    made: [metal]
   - id: light-pick
     name: "Light pick"
     type: weapon
@@ -353,6 +376,7 @@ entries:
     hands: 1
     strength: full
     groups: [axes]
+    made: [metal, haft]
   - id: sap
     name: "Sap"
     type: weapon
@@ -367,6 +391,7 @@ entries:
     hands: 1
     strength: full
     groups: [close]
+    made: [metal]
   - id: starknife
     name: "Starknife"
     type: weapon
@@ -382,6 +407,7 @@ entries:
     hands: 1
     strength: full
     groups: [light-blades, thrown]
+    made: [metal]
   - id: short-sword
     name: "Short sword"
     type: weapon
@@ -396,6 +422,7 @@ entries:
     hands: 1
     strength: full
     groups: [light-blades]
+    made: [metal]
   - id: battleaxe
     name: "Battleaxe"
     type: weapon
@@ -410,6 +437,7 @@ entries:
     hands: 1
     strength: full
     groups: [axes]
+    made: [metal, haft]
   - id: flail
     name: "Flail"
     type: weapon
@@ -424,6 +452,7 @@ entries:
     hands: 1
     strength: full
     groups: [flails]
+    made: [metal]
   - id: longsword
     name: "Longsword"
     type: weapon
@@ -438,6 +467,7 @@ entries:
     hands: 1
     strength: full
     groups: [heavy-blades]
+    made: [metal]
   - id: heavy-pick
     name: "Heavy pick"
     type: weapon
@@ -452,6 +482,7 @@ entries:
     hands: 1
     strength: full
     groups: [axes]
+    made: [metal, haft]
   - id: rapier
     name: "Rapier"
     type: weapon
@@ -466,6 +497,7 @@ entries:
     hands: 1
     strength: full
     groups: [light-blades]
+    made: [metal]
     finesse: true
   - id: scimitar
     name: "Scimitar"
@@ -481,6 +513,7 @@ entries:
     hands: 1
     strength: full
     groups: [heavy-blades]
+    made: [metal]
   - id: trident
     name: "Trident"
     type: weapon
@@ -496,6 +529,7 @@ entries:
     hands: 1
     strength: full
     groups: [spears, thrown]
+    made: [metal, haft]
   - id: warhammer
     name: "Warhammer"
     type: weapon
@@ -510,6 +544,7 @@ entries:
     hands: 1
     strength: full
     groups: [hammers]
+    made: [metal, haft]
   - id: falchion
     name: "Falchion"
     type: weapon
@@ -524,6 +559,7 @@ entries:
     hands: 2
     strength: full
     groups: [heavy-blades]
+    made: [metal]
   - id: glaive
     name: "Glaive"
     type: weapon
@@ -538,6 +574,7 @@ entries:
     hands: 2
     strength: full
     groups: [pole-arms]
+    made: [metal, haft]
   - id: greataxe
     name: "Greataxe"
     type: weapon
@@ -552,6 +589,7 @@ entries:
     hands: 2
     strength: full
     groups: [axes]
+    made: [metal, haft]
   - id: greatclub
     name: "Greatclub"
     type: weapon
@@ -566,6 +604,7 @@ entries:
     hands: 2
     strength: full
     groups: [hammers]
+    made: [wood]
   - id: heavy-flail
     name: "Heavy flail"
     type: weapon
@@ -580,6 +619,7 @@ entries:
     hands: 2
     strength: full
     groups: [flails]
+    made: [metal]
   - id: greatsword
     name: "Greatsword"
     type: weapon
@@ -594,6 +634,7 @@ entries:
     hands: 2
     strength: full
     groups: [heavy-blades]
+    made: [metal]
   - id: guisarme
     name: "Guisarme"
     type: weapon
@@ -608,6 +649,7 @@ entries:
     hands: 2
     strength: full
     groups: [pole-arms]
+    made: [metal, haft]
   - id: halberd
     name: "Halberd"
     type: weapon
@@ -622,6 +664,7 @@ entries:
     hands: 2
     strength: full
     groups: [pole-arms]
+    made: [metal, haft]
   - id: lance
     name: "Lance"
     type: weapon
@@ -636,6 +679,7 @@ entries:
     hands: 2
     strength: full
     groups: [spears]
+    made: [metal, wood]
   - id: ranseur
     name: "Ranseur"
     type: weapon
@@ -650,6 +694,7 @@ entries:
     hands: 2
     strength: full
     groups: [pole-arms]
+    made: [metal, haft]
   - id: scythe
     name: "Scythe"
     type: weapon
@@ -664,6 +709,7 @@ entries:
     hands: 2
     strength: full
     groups: [heavy-blades]
+    made: [metal, haft]
   - id: longbow
     name: "Longbow"
     type: weapon
@@ -680,6 +726,7 @@ entries:
     strength: penalty
     ammo: arrows
     groups: [bows]
+    made: [wood]
   - id: composite-longbow
     name: "Composite longbow"
     type: weapon
@@ -696,6 +743,7 @@ entries:
     strength: composite
     ammo: arrows
     groups: [bows]
+    made: [wood]
   - id: shortbow
     name: "Shortbow"
     type: weapon
@@ -712,6 +760,7 @@ entries:
     strength: penalty
     ammo: arrows
     groups: [bows]
+    made: [wood]
   - id: composite-shortbow
     name: "Composite shortbow"
     type: weapon
@@ -728,6 +777,7 @@ entries:
     strength: composite
     ammo: arrows
     groups: [bows]
+    made: [wood]
   - id: kama
     name: "Kama"
     type: weapon
@@ -742,6 +792,7 @@ entries:
     hands: 1
     strength: full
     groups: [light-blades, monk]
+    made: [metal]
   - id: nunchaku
     name: "Nunchaku"
     type: weapon
@@ -756,6 +807,7 @@ entries:
     hands: 1
     strength: full
     groups: [flails, monk]
+    made: [metal]
   - id: sai
     name: "Sai"
     type: weapon
@@ -770,6 +822,7 @@ entries:
     hands: 1
     strength: full
     groups: [monk]
+    made: [metal]
   - id: siangham
     name: "Siangham"
     type: weapon
@@ -784,6 +837,7 @@ entries:
     hands: 1
     strength: full
     groups: [monk]
+    made: [metal]
   - id: bastard-sword
     name: "Bastard sword"
     type: weapon
@@ -798,6 +852,7 @@ entries:
     hands: 1
     strength: full
     groups: [heavy-blades]
+    made: [metal]
   - id: dwarven-waraxe
     name: "Dwarven waraxe"
     type: weapon
@@ -812,6 +867,7 @@ entries:
     hands: 1
     strength: full
     groups: [axes]
+    made: [metal, haft]
   - id: whip
     name: "Whip"
     type: weapon
@@ -826,6 +882,7 @@ entries:
     hands: 1
     strength: full
     groups: [flails]
+    made: []
     finesse: true
   - id: orc-double-axe
     name: "Orc double axe"
@@ -842,6 +899,7 @@ entries:
     hands: 2
     strength: full
     groups: [axes, double]
+    made: [metal, haft]
   - id: spiked-chain
     name: "Spiked chain"
     type: weapon
@@ -856,6 +914,7 @@ entries:
     hands: 2
     strength: full
     groups: [flails]
+    made: [metal]
     finesse: true
   - id: elven-curve-blade
     name: "Elven curve blade"
@@ -871,6 +930,7 @@ entries:
     hands: 2
     strength: full
     groups: [heavy-blades]
+    made: [metal]
   - id: dire-flail
     name: "Dire flail"
     type: weapon
@@ -886,6 +946,7 @@ entries:
     hands: 2
     strength: full
     groups: [double, flails]
+    made: [metal]
   - id: gnome-hooked-hammer
     name: "Gnome hooked hammer"
     type: weapon
@@ -901,6 +962,7 @@ entries:
     hands: 2
     strength: full
     groups: [double]
+    made: [metal, haft]
   - id: two-bladed-sword
     name: "Two-bladed sword"
     type: weapon
@@ -916,6 +978,7 @@ entries:
     hands: 2
     strength: full
     groups: [heavy-blades, double]
+    made: [metal]
   - id: dwarven-urgrosh
     name: "Dwarven urgrosh"
     type: weapon
@@ -931,6 +994,7 @@ entries:
     hands: 2
     strength: full
     groups: [double]
+    made: [metal, haft]
   - id: bolas
     name: "Bolas"
     type: weapon
@@ -946,6 +1010,7 @@ entries:
     hands: 1
     strength: full
     groups: [thrown]
+    made: []
   - id: hand-crossbow
     name: "Hand crossbow"
     type: weapon
@@ -962,6 +1027,7 @@ entries:
     strength: none
     ammo: hand-crossbow-bolts
     groups: [crossbows]
+    made: [wood]
   - id: heavy-repeating-crossbow
     name: "Repeating heavy crossbow"
     type: weapon
@@ -978,6 +1044,7 @@ entries:
     strength: none
     ammo: repeating-crossbow-bolts
     groups: [crossbows]
+    made: [wood]
   - id: light-repeating-crossbow
     name: "Repeating light crossbow"
     type: weapon
@@ -994,6 +1061,7 @@ entries:
     strength: none
     ammo: repeating-crossbow-bolts
     groups: [crossbows]
+    made: [wood]
   - id: net
     name: "Net"
     type: weapon
@@ -1009,6 +1077,7 @@ entries:
     hands: 1
     strength: none
     groups: [thrown]
+    made: []
   - id: shuriken
     name: "Shuriken"
     type: weapon
@@ -1025,6 +1094,7 @@ entries:
     hands: 1
     strength: full
     groups: [monk, thrown]
+    made: [metal]
   - id: halfling-sling-staff
     name: "Halfling sling staff"
     type: weapon
@@ -1041,39 +1111,46 @@ entries:
     strength: full
     ammo: sling-bullets
     groups: [thrown]
+    made: [wood]
   - id: arrows
     name: "Arrows"
     type: ammunition
     price: 5
     weight: 0.15
     bundle: 20
+    made: [metal, wood]
   - id: crossbow-bolts
     name: "Crossbow bolts"
     type: ammunition
     price: 10
     weight: 0.1
     bundle: 10
+    made: [metal, wood]
   - id: hand-crossbow-bolts
     name: "Hand crossbow bolts"
     type: ammunition
     price: 10
     weight: 0.1
     bundle: 10
+    made: [metal, wood]
   - id: repeating-crossbow-bolts
     name: "Repeating crossbow bolts"
     type: ammunition
     price: 20
     weight: 0.2
     bundle: 5
+    made: [metal, wood]
   - id: sling-bullets
     name: "Sling bullets"
     type: ammunition
     price: 1
     weight: 0.5
     bundle: 10
+    made: [metal]
   - id: blowgun-darts
     name: "Blowgun darts"
     type: ammunition
     price: 5
     weight: 0
     bundle: 10
+    made: [wood]

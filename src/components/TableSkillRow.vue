@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { evaluateCharacter } from '../engine/character';
+import { conditionalAmount } from '../engine/features';
 import HeartIcon from './HeartIcon.vue';
 import { signed } from './useTable';
 
@@ -22,7 +23,7 @@ const tone = computed(() => {
   return total < props.baseline ? 'lower' : 'higher';
 });
 const lines = computed(() => props.conditionals.filter(({ target }) => target === `skill:${props.skill.id}`)
-  .map(({ value, vs, sources }) => `${signed(value)} ${vs} (${sources.join(', ')})`));
+  .map((entry) => `${conditionalAmount(entry)} ${entry.vs} (${entry.sources.join(', ')})`));
 const detail = computed(() => {
   const { skill } = props;
   const { bits } = skill;

@@ -1,0 +1,525 @@
+kind: item-abilities
+entries:
+  - id: impervious
+    name: "Impervious"
+    appliesTo: [melee, ranged]
+    price: { gp: 3000 }
+    note: "Can't rust, rot or warp. Double the enhancement bonus to hardness and hit points; +2× enhancement to break DC and CMD against sunder."
+  - id: glamered-weapon
+    name: "Glamered"
+    appliesTo: [melee, ranged]
+    price: { gp: 4000 }
+    note: "On command it takes the form of another object of similar size; suppressed for 1 minute after it attacks."
+  - id: allying
+    name: "Allying"
+    appliesTo: [melee, ranged]
+    price: { bonus: 1 }
+    note: "At the start of your turn, transfer some or all of its enhancement bonus to an ally's weapon you can see."
+  - id: benevolent
+    name: "Benevolent"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Aid another on attack rolls adds the weapon's enhancement bonus."
+  - id: called
+    name: "Called"
+    appliesTo: [melee, ranged]
+    price: { bonus: 1 }
+    note: "Teleport it to your hand from within 100 ft. as a swift action after 24 hours of possession."
+  - id: conductive
+    name: "Conductive"
+    appliesTo: [melee, ranged, ammunition]
+    price: { bonus: 1 }
+    note: "Spend two uses of a touch-attack spell-like or supernatural ability to channel it through a hit, once per round."
+  - id: corrosive
+    name: "Corrosive"
+    appliesTo: [melee, ranged, ammunition]
+    price: { bonus: 1 }
+    note: "+1d6 acid damage on a hit."
+    weapon: { damage: "1d6 acid" }
+  - id: countering
+    name: "Countering"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "+2 CMD against disarm and sunder of this weapon; after a failed attempt, try the same maneuver back without provoking."
+  - id: courageous
+    name: "Courageous"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Morale bonus on saves against fear equal to its enhancement bonus; other morale bonuses increase by half that (minimum 1)."
+  - id: cruel
+    name: "Cruel"
+    appliesTo: [melee, ranged, ammunition]
+    price: { bonus: 1 }
+    note: "A frightened, shaken or panicked target it hits is sickened 1 round. Killing or knocking out a creature gives 5 temporary hit points for 10 minutes."
+  - id: cunning
+    name: "Cunning"
+    appliesTo: [melee, ranged, ammunition]
+    price: { bonus: 1 }
+    note: "+2 to confirm critical hits with 5 ranks in the Knowledge skill for the target's creature type."
+  - id: deadly
+    name: "Deadly"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    requires: { nonlethal: true }
+    note: "Deals lethal damage, even to creatures with armor or natural armor. Suppress on command."
+  - id: dispelling
+    name: "Dispelling"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    excludes: [spell-storing, dispelling-burst]
+    note: "Stores dispel magic like spell storing; the dispel check adds its enhancement bonus."
+  - id: furious
+    name: "Furious"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Its enhancement bonus is +2 higher while you rage. Rage power skill bonuses apply while it is in hand."
+  - id: grayflame
+    name: "Grayflame"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Channel energy through it as a swift action: +1 enhancement and +1d6 damage for 1 round per channel die."
+  - id: grounding
+    name: "Grounding"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "+1d6 damage against air creatures. +2 competence on saves against air and electricity effects."
+  - id: guardian
+    name: "Guardian"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "At the start of your turn, move some or all of its enhancement bonus to your saving throws."
+  - id: heartseeker
+    name: "Heartseeker"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Ignores concealment miss chance against most living targets."
+  - id: huntsman
+    name: "Huntsman"
+    appliesTo: [melee, ranged]
+    price: { bonus: 1 }
+    note: "Enhancement bonus on Survival to track creatures it damaged today; +1d6 damage to creatures you tracked today."
+  - id: jurist
+    name: "Jurist"
+    appliesTo: [melee, ranged]
+    price: { bonus: 1 }
+    note: "While an inquisitor uses judgment: +1 Perception and CMD, rising by 1 each round to +3."
+  - id: limning
+    name: "Limning"
+    appliesTo: [melee, ranged, ammunition]
+    price: { bonus: 1 }
+    note: "A hit on a magically concealed creature outlines it in faerie fire for 1 round."
+  - id: menacing
+    name: "Menacing"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Allies flanking a creature adjacent to you get +2 more on attack rolls."
+  - id: mimetic
+    name: "Mimetic"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Damaging a creature gives resist 10 to one energy type it resists, for 1 round (stacks to 30)."
+  - id: neutralizing
+    name: "Neutralizing"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "+1d6 damage against earth creatures. +2 competence on saves against acid and earth effects."
+  - id: ominous
+    name: "Ominous"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Adds its enhancement bonus on Intimidate. A critical hit shakes the target for 1 minute (Will DC 13)."
+  - id: planar
+    name: "Planar"
+    appliesTo: [melee, ranged, ammunition]
+    price: { bonus: 1 }
+    note: "Ignores 5 points of an outsider's damage reduction."
+  - id: quenching
+    name: "Quenching"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "+1d6 damage against fire creatures. +2 competence on saves against fire effects."
+  - id: seaborne
+    name: "Seaborne"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Swim bonus of twice its enhancement bonus; no attack or damage penalties underwater."
+  - id: thawing
+    name: "Thawing"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "+1d6 damage against cold creatures. +2 competence on saves against ice effects."
+  - id: valiant
+    name: "Valiant"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "+1d6 damage against a cavalier's challenged foe; +2 to disarm or sunder its weapon, +4 CMD against its disarm and sunder."
+  - id: advancing
+    name: "Advancing"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    note: "Once per round after damaging a creature, take a 5-ft. step as a swift action; –2 on attacks until your next turn."
+  - id: anchoring
+    name: "Anchoring"
+    appliesTo: [melee, ranged]
+    price: { bonus: 2 }
+    requires: { rangedThrown: true }
+    excludes: [repositioning]
+    note: "Fix it in place like an immovable rod as a swift action, or anchor a creature it hits (DC 30 Strength to move)."
+  - id: corrosive-burst
+    name: "Corrosive burst"
+    appliesTo: [melee, ranged, ammunition]
+    price: { bonus: 2 }
+    excludes: [corrosive]
+    note: "+1d6 acid on a hit and extra acid on a critical hit."
+    weapon: { damage: "1d6 acid", critical: "+1d10 acid on a critical hit (×3: 2d10, ×4: 3d10)" }
+  - id: defiant
+    name: "Defiant"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    note: "Stays in hand even when you are panicked, stunned or unconscious. Adds its enhancement bonus to stabilize and to saves to end ongoing conditions."
+  - id: dispelling-burst
+    name: "Dispelling burst"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    excludes: [spell-storing, dispelling]
+    note: "Stores dispel magic or greater dispel magic and can release it on a confirmed critical hit as a free action."
+  - id: furyborn
+    name: "Furyborn"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    note: "Each time it damages an opponent, its enhancement bonus against that opponent rises by 1 (to +5 total)."
+  - id: glorious
+    name: "Glorious"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    note: "Sheds daylight. Creatures you attack in melee are dazzled; a critical hit blinds (Will DC 14)."
+  - id: igniting
+    name: "Igniting"
+    appliesTo: [melee, ranged, ammunition]
+    price: { bonus: 2 }
+    excludes: [flaming]
+    note: "Works as flaming; a critical hit sets the target on fire."
+    weapon: { damage: "1d6 fire", critical: "Target catches fire on a critical hit" }
+  - id: impact
+    name: "Impact"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    requires: { notLight: true }
+    note: "Deals damage as one size category larger. Bull rush checks add its enhancement bonus."
+  - id: invigorating
+    name: "Invigorating"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    note: "Dropping a living foe removes fatigue (exhausted becomes fatigued), or gives +2 morale on attacks and +10 ft. movement until your next turn."
+  - id: ki-intensifying
+    name: "Ki intensifying"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    note: "Use ki attacks and Stunning Fist through it; their DCs rise by half its enhancement bonus. Spend 1 ki after a hit for a free bull rush, disarm, reposition or trip."
+  - id: lifesurge
+    name: "Lifesurge"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    note: "Adds its enhancement bonus on saves against necromancy and to temporary hit points you receive."
+  - id: negating
+    name: "Negating"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    note: "Reduces a damaged foe's DR/alignment or DR/magic by 5 for 1 round."
+  - id: phase-locking
+    name: "Phase locking"
+    appliesTo: [melee, ranged, ammunition]
+    price: { bonus: 2 }
+    note: "A creature it damages is affected by dimensional anchor for 1 round."
+  - id: stalking
+    name: "Stalking"
+    appliesTo: [melee, ranged]
+    price: { bonus: 2 }
+    note: "Study a creature as a standard action; the first hit deals +1d6 precision damage per round studied (up to its enhancement bonus)."
+  - id: nullifying
+    name: "Nullifying"
+    appliesTo: [melee]
+    price: { bonus: 3 }
+    note: "Each damaging hit lowers the target's spell resistance by 1 for 1 minute, or by the critical multiplier on a critical hit."
+  - id: repositioning
+    name: "Repositioning"
+    appliesTo: [melee]
+    price: { bonus: 3 }
+    excludes: [anchoring]
+    note: "+2 enhancement on reposition checks; a confirmed critical hit allows a free reposition attempt."
+  - id: spellstealing
+    name: "Spellstealing"
+    appliesTo: [melee]
+    price: { bonus: 3 }
+    note: "On a critical threat, skip the confirmation to learn the target's active effects and try to steal one."
+  - id: transformative
+    name: "Transformative"
+    appliesTo: [melee]
+    price: { gp: 10000 }
+    note: "Changes into any other melee weapon of the same handedness on command."
+  - id: dueling
+    name: "Dueling"
+    appliesTo: [melee]
+    price: { gp: 14000 }
+    requires: { finesse: true }
+    note: "While drawn: +4 enhancement on initiative, +2 on disarm and feint checks, +2 CMD against disarm, +2 to the DC to feint you."
+  - id: adaptive
+    name: "Adaptive"
+    appliesTo: [ranged]
+    price: { gp: 1000 }
+    requires: { items: [composite-longbow, composite-shortbow] }
+    note: "Acts as a bow with a strength rating equal to your Strength bonus."
+    weapon: { adaptive: true }
+  - id: conserving
+    name: "Conserving"
+    appliesTo: [ranged]
+    price: { bonus: 1 }
+    requires: { projectile: true }
+    note: "Ammunition that misses teleports back to its quiver."
+  - id: designating-lesser
+    name: "Designating, lesser"
+    appliesTo: [ranged, ammunition]
+    price: { bonus: 2 }
+    excludes: [designating-greater]
+    note: "A creature it hits is designated: allies get +2 morale on melee attack and damage rolls against it for 1 round."
+  - id: endless-ammunition
+    name: "Endless ammunition"
+    appliesTo: [ranged]
+    price: { bonus: 2 }
+    requires: { groups: [bows, crossbows] }
+    note: "Creates a nonmagical arrow or bolt each time it is nocked."
+  - id: designating-greater
+    name: "Designating, greater"
+    appliesTo: [ranged, ammunition]
+    price: { bonus: 4 }
+    excludes: [designating-lesser]
+    note: "A creature it hits is designated: allies get +4 morale on melee attack rolls and +6 on melee damage rolls against it for 1 round."
+  - id: nimble-shot
+    name: "Nimble shot"
+    appliesTo: [ranged]
+    price: { bonus: 4 }
+    note: "Firing it doesn't provoke attacks of opportunity."
+  - id: second-chance
+    name: "Second chance"
+    appliesTo: [ranged]
+    price: { bonus: 4 }
+    requires: { groups: [bows] }
+    note: "Once per round, a missed shot can try to hit the same target again at the same attack bonus."
+  - id: benevolent-armor
+    name: "Benevolent"
+    appliesTo: [armor]
+    price: { gp: 2000 }
+    note: "Aid another to improve an ally's AC also adds the armor's enhancement bonus."
+  - id: poison-resistant
+    name: "Poison-resistant"
+    appliesTo: [armor, shield]
+    price: { gp: 2250 }
+    note: "+3 resistance bonus on saves against poison."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 3, bonusType: resistance, vs: "against poison" }
+  - id: balanced
+    name: "Balanced"
+    appliesTo: [armor]
+    price: { bonus: 1 }
+    requires: { armorCategories: [light, medium] }
+    note: "+4 CMD against overrun and trip and on Acrobatics to keep your balance. Dropping prone is a move action."
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 4, vs: "against overrun and trip" }
+  - id: bitter
+    name: "Bitter"
+    appliesTo: [armor]
+    price: { bonus: 1 }
+    note: "A creature that grapples you with its mouth must save (Fortitude DC 14) or end the grapple; swallowing you forces a save each round."
+  - id: bolstering
+    name: "Bolstering"
+    appliesTo: [armor, shield]
+    price: { bonus: 1 }
+    requires: { armorCategories: [medium, heavy], notBuckler: true }
+    note: "After you damage a creature, +2 competence on saves against its abilities until your next turn."
+  - id: brawling
+    name: "Brawling"
+    appliesTo: [armor]
+    price: { bonus: 1 }
+    requires: { armorCategories: [light] }
+    note: "+2 on unarmed attack and damage rolls and grapple checks; unarmed strikes count as magic."
+    effects:
+      - { kind: stat-modifier, stat: attack, weapon: unarmed-strike, value: 2 }
+      - { kind: stat-modifier, stat: damage, weapon: unarmed-strike, value: 2 }
+  - id: champion
+    name: "Champion"
+    appliesTo: [armor]
+    price: { bonus: 1 }
+    note: "For a good wearer with challenge or smite evil: +2 sacred bonus to AC against the chosen foe."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: sacred, vs: "against your challenged or smitten foe" }
+  - id: clangorous
+    name: "Clangorous"
+    appliesTo: [shield]
+    price: { bonus: 1 }
+    note: "When hit, create a thunderstone bang as an immediate action (a sound burst on a critical hit, Fortitude DC 13)."
+  - id: dastard
+    name: "Dastard"
+    appliesTo: [armor]
+    price: { bonus: 1 }
+    note: "For an evil wearer with challenge or smite good: +2 profane bonus to AC against the chosen foe."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: profane, vs: "against your challenged or smitten foe" }
+  - id: deathless
+    name: "Deathless"
+    appliesTo: [armor]
+    price: { bonus: 1 }
+    note: "Absorbs the first 10 points of positive or negative energy damage per attack; 25% chance to ignore negative levels."
+    effects:
+      - { kind: defense, defense: resist, label: "positive and negative energy", value: 10 }
+  - id: defiant-armor
+    name: "Defiant"
+    appliesTo: [armor, shield]
+    price: { bonus: 1 }
+    choice: creature-type
+    note: "Against a chosen creature type, its enhancement bonus is 2 higher and it gives DR 2/—."
+  - id: grinding
+    name: "Grinding"
+    appliesTo: [armor, shield]
+    price: { bonus: 1 }
+    note: "A creature that grapples you takes damage equal to its enhancement bonus. Counts as armor spikes for grapple attacks."
+  - id: impervious-armor
+    name: "Impervious"
+    appliesTo: [armor, shield]
+    price: { bonus: 1 }
+    note: "Double the enhancement bonus to hardness, hit points and break DC; adds its enhancement bonus on saves against direct attacks."
+  - id: mirrored
+    name: "Mirrored"
+    appliesTo: [armor, shield]
+    price: { bonus: 1 }
+    requires: { made: [metal] }
+    note: "Averting your eyes, roll the gaze miss chance twice. Precision damage works against targets concealed from you."
+  - id: spell-storing-armor
+    name: "Spell storing"
+    appliesTo: [armor]
+    price: { bonus: 1 }
+    note: "Stores a touch spell up to 3rd level; cast it on a creature that hits you in melee as a swift action."
+  - id: stanching
+    name: "Stanching"
+    appliesTo: [armor]
+    price: { bonus: 1 }
+    note: "Reduces bleed damage and drain by its enhancement bonus; adds it on Constitution checks to stabilize."
+  - id: warding
+    name: "Warding"
+    appliesTo: [armor]
+    price: { bonus: 1 }
+    note: "Once per day as an immediate action, end all challenge, judgment and smite effects on you."
+  - id: ramming
+    name: "Ramming"
+    appliesTo: [shield]
+    price: { bonus: 1 }
+    requires: { shieldsOnly: [light, heavy] }
+    note: "A shield bash on a charge adds its enhancement bonus to attack and damage; a hit allows a bull rush as a swift action."
+  - id: merging
+    name: "Merging"
+    appliesTo: [shield]
+    price: { bonus: 2 }
+    note: "Meld with a held light or one-handed weapon; each round choose to attack or defend."
+  - id: jousting
+    name: "Jousting"
+    appliesTo: [armor]
+    price: { gp: 3750 }
+    note: "+5 competence bonus on Ride checks."
+    effects:
+      - { kind: skill-modifier, skill: ride, value: 5, bonusType: competence }
+  - id: expeditious
+    name: "Expeditious"
+    appliesTo: [armor]
+    price: { gp: 4000 }
+    note: "Three times per day as a swift action, +10 ft. enhancement bonus to all speeds for 1 round."
+  - id: creeping
+    name: "Creeping"
+    appliesTo: [armor]
+    price: { gp: 5000 }
+    note: "Its armor check penalty doesn't apply to Stealth. Once per day, add its enhancement bonus on Stealth for 1 minute."
+  - id: rallying
+    name: "Rallying"
+    appliesTo: [armor, shield]
+    price: { gp: 5000 }
+    note: "Allies within 30 ft. get +4 morale on saves against fear (more with your own fear-save aura)."
+  - id: wyrmsbreath
+    name: "Wyrmsbreath"
+    appliesTo: [shield]
+    price: { gp: 5000 }
+    choice: element
+    note: "Stores charges from damage of its energy type; spend 1 to 5 for a 15-ft. cone of 1d4 per charge."
+  - id: adhesive
+    name: "Adhesive"
+    appliesTo: [armor]
+    price: { gp: 7000 }
+    excludes: [slick, improved-slick, greater-slick]
+    note: "10 rounds per day: climb speed 20 ft. and +2 on natural or unarmed disarm, grapple, reposition, steal and trip."
+  - id: hosteling
+    name: "Hosteling"
+    appliesTo: [armor, shield]
+    price: { gp: 7500 }
+    note: "Store a bonded animal (companion, familiar or mount) as an emblem on the armor."
+  - id: radiant
+    name: "Radiant"
+    appliesTo: [armor, shield]
+    price: { gp: 7500 }
+    note: "Sheds light like a torch; once per day, daylight for 1 hour."
+  - id: delving
+    name: "Delving"
+    appliesTo: [armor]
+    price: { gp: 10000 }
+    note: "Burrow speed 10 ft. through soil; +4 on saves against landslides and collapses."
+    effects:
+      - { kind: defense, defense: movement, label: Burrow, value: 10 }
+  - id: putrid
+    name: "Putrid"
+    appliesTo: [armor]
+    price: { gp: 10000 }
+    note: "Living creatures within 10 ft. are sickened 5 rounds (Fortitude DC 14)."
+  - id: titanic
+    name: "Titanic"
+    appliesTo: [armor]
+    price: { bonus: 3 }
+    note: "Counts as one size larger for size-based attacks; enlarge person once per day."
+  - id: harmonizing
+    name: "Harmonizing"
+    appliesTo: [armor]
+    price: { gp: 15000 }
+    note: "+5 competence on Perform, –5 on Stealth, vulnerable to sonic damage."
+    effects:
+      - { kind: skill-modifier, skill: perform, value: 5, bonusType: competence }
+      - { kind: skill-modifier, skill: stealth, value: -5 }
+  - id: martyring
+    name: "Martyring"
+    appliesTo: [armor]
+    price: { gp: 18000 }
+    excludes: [light-fortification, moderate-fortification, heavy-fortification]
+    note: "Once per day when a foe confirms a critical hit on you, heal up to nine allies within 30 ft. as mass cure light wounds."
+  - id: righteous
+    name: "Righteous"
+    appliesTo: [armor]
+    price: { gp: 27000 }
+    excludes: [unbound, unrighteous, vigilant]
+    note: "Once per day, righteous might (good) for 10 rounds. An evil wearer gains a negative level."
+  - id: unbound
+    name: "Unbound"
+    appliesTo: [armor]
+    price: { gp: 27000 }
+    excludes: [righteous, unrighteous, vigilant]
+    note: "Once per day, righteous might with DR 5/lawful for 10 rounds. A lawful wearer gains a negative level."
+  - id: unrighteous
+    name: "Unrighteous"
+    appliesTo: [armor]
+    price: { gp: 27000 }
+    excludes: [righteous, unbound, vigilant]
+    note: "Once per day, righteous might (evil) for 10 rounds. A good wearer gains a negative level."
+  - id: vigilant
+    name: "Vigilant"
+    appliesTo: [armor]
+    price: { gp: 27000 }
+    excludes: [righteous, unbound, unrighteous]
+    note: "Once per day, righteous might with DR 5/chaotic for 10 rounds. A chaotic wearer gains a negative level."
+  - id: determination
+    name: "Determination"
+    appliesTo: [armor, shield]
+    price: { gp: 30000 }
+    note: "Once per day at 0 hit points or fewer, it casts breath of life on you."

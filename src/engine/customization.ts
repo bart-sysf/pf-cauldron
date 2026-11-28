@@ -1,12 +1,15 @@
 import type {
-  AbilityId, Armor, Catalog, Effect, Item, ItemAbility, Material, MaterialId, Shield, Weapon, Wondrous,
+  AbilityId, Armor, Catalog, CustomKind, Effect, Item, ItemAbility, Material, MaterialDamage, MaterialFit, MaterialId,
+  MaterialPrice, Shield, Weapon, Wondrous,
 } from '../catalog/types';
+import { weaponGroupNames } from '../catalog/types';
 import { spellItemEntryPrice, spellItemName } from './spell-items';
 
 /** Fields a customized weapon, armor, shield or piece of ammunition stores; all optional so plain entries stay small. */
 export interface Customization {
   masterwork?: boolean;
   material?: MaterialId;
+  strengthened?: boolean;
   /** 1 to 5. */
   enhancement?: number;
   /** ItemAbility IDs. */
@@ -28,7 +31,8 @@ export interface CustomEntry extends Customization {
   strengthRating?: number;
 }
 
-export const energyTypes = ['acid', 'cold', 'electricity', 'fire', 'sonic'] as const;
+export const elementTypes = ['acid', 'cold', 'electricity', 'fire'] as const;
+export const energyTypes = [...elementTypes, 'sonic'] as const;
 export const creatureTypes = [
   'aberration', 'animal', 'construct', 'dragon', 'fey', 'humanoid', 'magical beast', 'monstrous humanoid', 'ooze', 'outsider',
   'plant', 'undead', 'vermin',
@@ -48,7 +52,7 @@ export function unitWeight(item: Item, size: 'small' | 'medium') {
   return item.weight / 2;
 }
 
-export type CustomKind = 'melee' | 'ranged' | 'ammunition' | 'armor' | 'shield';
+export type { CustomKind } from '../catalog/types';
 export function customKind(item: Item | undefined): CustomKind | undefined {
   if (!item) return undefined;
   if (item.type === 'weapon') return item.category === 'ranged' ? 'ranged' : 'melee';
@@ -58,72 +62,95 @@ export function customKind(item: Item | undefined): CustomKind | undefined {
 export const isCustomizable = (item: Item | undefined) => customKind(item) !== undefined;
 export const isDouble = (item: Item | undefined) => item?.type === 'weapon' && item.special.includes('double');
 
-const nonMetalWeapons = new Set([
-  'club', 'quarterstaff', 'greatclub', 'sling', 'halfling-sling-staff', 'blowgun', 'bolas', 'net', 'whip', 'longbow', 'shortbow',
-  'composite-longbow', 'composite-shortbow', 'heavy-crossbow', 'light-crossbow', 'hand-crossbow', 'heavy-repeating-crossbow',
-  'light-repeating-crossbow',
-]);
-const woodenWeapons = new Set([
-  'quarterstaff', 'club', 'greatclub', 'longbow', 'shortbow', 'composite-longbow', 'composite-shortbow', 'long-spear', 'short-spear',
-  'spear', 'javelin', 'blowgun', 'heavy-crossbow', 'light-crossbow', 'hand-crossbow', 'heavy-repeating-crossbow',
-  'light-repeating-crossbow', 'lance', 'halfling-sling-staff',
-]);
-const dragonhideArmor = new Set(['hide', 'banded-mail', 'half-plate', 'breastplate', 'full-plate']);
-const dragonhideShields = new Set(['light-wooden-shield', 'light-steel-shield', 'heavy-wooden-shield', 'heavy-steel-shield']);
+function hasComposition(item: Item, made: NonNullable<MaterialFit['made']>) {
+  return 'made' in item && item.made.some((part) => made.includes(part));
+}
 
-const isMetal = (item: Item) => item.type === 'weapon' ? !nonMetalWeapons.has(item.id)
-  : item.type === 'ammunition' ? item.id !== 'blowgun-darts'
-    : (item.type === 'armor' || item.type === 'shield') && item.material === 'steel';
+function damageLetters(weapon: Weapon): string[] {
+  return weapon.damageType.match(/\b[PSB]\b/g) ?? [];
+}
 
-/** Why a material can't be used on an item, or undefined when it fits. */
-function materialProblem(material: Material, item: Item): string | undefined {
+function ruleFits(rule: MaterialFit, item: Item): boolean {
   const kind = customKind(item);
-  const fits = (() => {
-    switch (material.id) {
-      case 'adamantine': return isMetal(item);
-      case 'mithral': return isMetal(item) && kind !== 'ammunition';
-      case 'cold-iron': case 'alchemical-silver': return (kind === 'melee' || kind === 'ranged' || kind === 'ammunition') && isMetal(item);
-      case 'darkwood': return (item.type === 'weapon' && woodenWeapons.has(item.id)) || (item.type === 'shield' && item.material === 'wood');
-      case 'dragonhide': return (item.type === 'armor' && dragonhideArmor.has(item.id)) || (item.type === 'shield' && dragonhideShields.has(item.id));
-    }
-  })();
-  if (fits) return undefined;
-  if (material.id === 'darkwood') return 'Darkwood needs a wooden item.';
-  if (material.id === 'dragonhide') return 'Dragonhide needs hide, banded mail, half-plate, breastplate, full plate, or a light or heavy shield.';
-  if (material.id === 'cold-iron' || material.id === 'alchemical-silver') return `${material.name} needs a metal weapon or ammunition.`;
-  return `${material.name} needs a metal item.`;
+  if (!kind || !rule.kinds.includes(kind)) return false;
+  if (rule.items && !rule.items.includes(item.id)) return false;
+  if (rule.made && !hasComposition(item, rule.made)) return false;
+  if (rule.categories && (!(item.type === 'weapon' || item.type === 'armor') || !rule.categories.includes(item.category))) return false;
+  const weapon = item.type === 'weapon' ? item : undefined;
+  const letters = weapon ? damageLetters(weapon) : [];
+  const { damage, damageOnly, groups, notGroups } = rule;
+  if (damage && !damage.some((letter) => letters.includes(letter))) return false;
+  if (damageOnly && (!letters.length || !letters.every((letter) => damageOnly.some((allowed) => allowed === letter)))) return false;
+  if (groups && !groups.some((group) => weapon?.groups.includes(group))) return false;
+  if (notGroups && (!weapon || notGroups.some((group) => weapon.groups.includes(group)))) return false;
+  return true;
+}
+
+function materialProblem(material: Material, item: Item, strengthened = false): string | undefined {
+  if (strengthened && !material.strengthened) return `${material.name} can't be magically strengthened.`;
+  if (material.fits.some((rule) => ruleFits(rule, item))) return undefined;
+  if (material.strengthened?.fits?.some((rule) => ruleFits(rule, item))) {
+    return strengthened ? undefined : `${material.name} needs magical strengthening for this item.`;
+  }
+  return material.fitsText;
 }
 
 const appliesText = (appliesTo: ItemAbility['appliesTo']) => {
   const set = new Set(appliesTo);
-  if (set.has('armor') && set.has('shield')) return 'armor and shields';
-  if (set.has('armor')) return 'armor';
-  if (set.has('shield')) return 'shields';
-  if (set.has('melee') && set.has('ranged')) return 'weapons';
-  return set.has('melee') ? 'melee weapons' : 'ranged weapons';
+  const types: string[] = [];
+  if (set.has('armor')) types.push('armor');
+  if (set.has('shield')) types.push('shields');
+  if (set.has('melee') && set.has('ranged')) types.push('weapons');
+  else if (set.has('melee')) types.push('melee weapons');
+  else if (set.has('ranged')) types.push('ranged weapons');
+  if (set.has('ammunition')) types.push('ammunition');
+  return types.join(' and ');
 };
-const damageWords: Record<string, string> = { P: 'piercing', S: 'slashing', B: 'bludgeoning' };
+const damageWords = { P: 'piercing', S: 'slashing', B: 'bludgeoning' };
+const lightWeapon = (weapon: Weapon) => weapon.category === 'light' || weapon.category === 'unarmed';
 
 /** Whether an ability may go on an item, as a message, or undefined when it fits. */
-export function abilityProblem(ability: ItemAbility, item: Item): string | undefined {
-  const kind = customKind(item);
-  const target = kind === 'ammunition' ? 'ranged' : kind;
-  if (ability.requires?.noRange && (item.type !== 'weapon' || item.category === 'ranged' || item.range !== undefined)) {
-    return `${ability.name} needs a melee weapon without a range increment.`;
-  }
-  if (!target || !ability.appliesTo.includes(target)) return `${ability.name} only fits ${appliesText(ability.appliesTo)}.`;
-  const { requires } = ability;
-  if (!requires) return undefined;
+export function abilityProblem(catalog: Catalog, ability: ItemAbility, item: Item): string | undefined {
+  const target = customKind(item);
+  const { name, requires } = ability;
   const weapon = item.type === 'weapon' ? item : undefined;
-  if (requires.damageTypes) {
-    const matches = weapon && requires.damageTypes.some((letter) => new RegExp(`\\b${letter}\\b`).test(weapon.damageType));
-    if (!matches) return `${ability.name} needs a ${requires.damageTypes.map((letter) => damageWords[letter]).join(' or ')} weapon.`;
+  const thrown = weapon && weapon.range !== undefined && !weapon.ammo;
+  if (requires?.noRange && (target !== 'melee' || weapon?.range !== undefined)) {
+    return `${name} needs a melee weapon without a range increment.`;
   }
-  if (requires.thrown && !weapon?.range) return `${ability.name} needs a thrown weapon.`;
-  if (requires.noRange && (!weapon || weapon.range !== undefined)) return `${ability.name} needs a melee weapon without a range increment.`;
-  if (requires.notTower && item.id === 'tower-shield') return `${ability.name} needs a shield that is not a tower shield.`;
+  if (!(requires?.thrown && thrown) && (!target || !ability.appliesTo.includes(target))) {
+    return `${name} only fits ${appliesText(ability.appliesTo)}.`;
+  }
+  if (!requires) return undefined;
+  if (requires.damageTypes) {
+    const letters = weapon ? damageLetters(weapon) : [];
+    if (!requires.damageTypes.some((letter) => letters.includes(letter))) {
+      return `${name} needs a ${requires.damageTypes.map((letter) => damageWords[letter]).join(' or ')} weapon.`;
+    }
+  }
+  if (requires.thrown && !thrown) return `${name} needs a thrown weapon.`;
+  if (requires.rangedThrown && target !== 'melee' && !thrown) return `${name} needs a melee or thrown weapon.`;
+  if (requires.nonlethal && !weapon?.special.includes('nonlethal')) return `${name} needs a weapon that deals nonlethal damage.`;
+  if (requires.notLight && (!weapon || lightWeapon(weapon))) return `${name} needs a melee weapon that isn't light.`;
+  if (requires.finesse && !(weapon && (weapon.finesse || lightWeapon(weapon)))) return `${name} needs a weapon usable with Weapon Finesse.`;
+  if (requires.projectile && !weapon?.ammo) return `${name} needs a weapon that fires ammunition.`;
+  if (requires.items && !requires.items.includes(item.id)) {
+    const names = requires.items.map((id) => find(catalog, id)?.name.toLowerCase() ?? id);
+    return `${name} needs a ${names.join(' or ')}.`;
+  }
+  if (requires.groups && !requires.groups.some((group) => weapon?.groups.includes(group))) {
+    return `${name} needs a weapon from the ${requires.groups.map((group) => weaponGroupNames[group]).join(' or ')} group.`;
+  }
+  if (requires.armorCategories && item.type === 'armor' && !requires.armorCategories.includes(item.category)) {
+    return `${name} needs ${requires.armorCategories.join(' or ')} armor.`;
+  }
+  if (requires.notBuckler && item.type === 'shield' && item.id === 'buckler') {
+    return `${name} needs a shield that is not a buckler.`;
+  }
+  if (requires.made && !hasComposition(item, requires.made)) return `${name} needs metal armor or a metal shield.`;
+  if (requires.notTower && item.id === 'tower-shield') return `${name} needs a shield that is not a tower shield.`;
   if (requires.shieldsOnly && !(item.type === 'shield' && requires.shieldsOnly.some((word) => item.id.startsWith(`${word}-`)))) {
-    return `${ability.name} needs a light or heavy shield.`;
+    return `${name} needs a light or heavy shield.`;
   }
   return undefined;
 }
@@ -135,19 +162,21 @@ export const abilityFlatCost = (ability: ItemAbility) => 'gp' in ability.price ?
 
 /** Materials that fit an item. */
 export const applicableMaterials = (catalog: Catalog, item: Item) =>
-  isCustomizable(item) ? catalog.materials.filter((material) => !materialProblem(material, item)) : [];
+  isCustomizable(item) ? catalog.materials.filter((material) => !materialProblem(material, item, Boolean(material.strengthened))) : [];
 /** Abilities that fit an item, in catalog order. */
 export const applicableAbilities = (catalog: Catalog, item: Item) =>
-  isCustomizable(item) ? catalog.itemAbilities.filter((ability) => !abilityProblem(ability, item)) : [];
+  isCustomizable(item) ? catalog.itemAbilities.filter((ability) => !abilityProblem(catalog, ability, item)) : [];
 
 export const isCustomized = (entry: Customization) =>
-  Boolean(entry.masterwork || entry.material || entry.enhancement || entry.abilities?.length || entry.spikes
+  Boolean(entry.masterwork || entry.material || entry.strengthened || entry.enhancement || entry.abilities?.length || entry.spikes
     || entry.second?.enhancement || entry.second?.abilities?.length);
+
+const materialForcesMasterwork = (material: Material | undefined) => Boolean(material && material.masterwork !== 'none');
 
 /** The item is masterwork on its own, through enhancement, or through its material. */
 export function isMasterwork(catalog: Catalog, entry: Customization) {
   return Boolean(entry.masterwork) || (entry.enhancement ?? 0) >= 1 || (entry.second?.enhancement ?? 0) >= 1
-    || Boolean(materialOf(catalog, entry.material)?.automaticMasterwork);
+    || materialForcesMasterwork(materialOf(catalog, entry.material));
 }
 
 interface End { enhancement: number; abilities: ItemAbility[] }
@@ -173,8 +202,10 @@ export function validateCustomization(catalog: Catalog, entry: CustomEntry): str
   if (entry.material) {
     const material = materialOf(catalog, entry.material);
     if (!material) return 'That material is not in the catalog.';
-    const problem = materialProblem(material, item);
+    const problem = materialProblem(material, item, entry.strengthened);
     if (problem) return problem;
+  } else if (entry.strengthened) {
+    return 'Choose a material to magically strengthen.';
   }
   if (entry.second && !isDouble(item)) return 'Only a double weapon has a second end.';
   const groups: [string[] | undefined, number][] = [[entry.abilities, entry.enhancement ?? 0]];
@@ -185,17 +216,18 @@ export function validateCustomization(catalog: Catalog, entry: CustomEntry): str
       const ability = abilityOf(catalog, id);
       if (!ability) return `Unknown ability ${id}.`;
       if (abilities.some(({ id: other }) => other === id)) return `${ability.name} can't be applied twice.`;
-      const problem = abilityProblem(ability, item);
+      const problem = abilityProblem(catalog, ability, item);
       if (problem) return problem;
       if (ability.choice) {
         const value = entry.choices?.[id];
-        const list: readonly string[] = ability.choice === 'energy' ? energyTypes : creatureTypes;
-        if (!value || !list.includes(value)) return `${ability.name} needs ${ability.choice === 'energy' ? 'an energy type' : 'a creature type'}.`;
+        const creature = ability.choice === 'creature-type';
+        const list: readonly string[] = creature ? creatureTypes : ability.choice === 'element' ? elementTypes : energyTypes;
+        if (!value || !list.includes(value)) return `${ability.name} needs ${creature ? 'a creature type' : 'an energy type'}.`;
       }
       abilities.push(ability);
     }
     for (const ability of abilities) {
-      const clash = abilities.find((other) => ability.excludes?.includes(other.id) || other.excludes?.includes(ability.id));
+      const clash = abilities.find((other) => ability.excludes?.includes(other.id));
       if (clash) return `${ability.name} can't be combined with ${clash.name}.`;
     }
     if (abilities.length && enhanced < 1) return 'Special abilities need at least a +1 enhancement.';
@@ -222,9 +254,11 @@ export function normalizeCustom(catalog: Catalog, custom: Customization): Custom
   const result: Customization = {};
   const enhancement = custom.enhancement ?? 0;
   const secondEnhancement = custom.second?.enhancement ?? 0;
-  const forced = enhancement >= 1 || secondEnhancement >= 1 || Boolean(materialOf(catalog, custom.material)?.automaticMasterwork);
+  const material = materialOf(catalog, custom.material);
+  const forced = enhancement >= 1 || secondEnhancement >= 1 || materialForcesMasterwork(material);
   if (custom.masterwork && !forced) result.masterwork = true;
   if (custom.material) result.material = custom.material;
+  if (custom.strengthened && material?.strengthened) result.strengthened = true;
   if (enhancement >= 1) result.enhancement = enhancement;
   if (abilities.length) result.abilities = abilities;
   if (secondEnhancement >= 1 || secondAbilities.length) {
@@ -238,11 +272,22 @@ export function normalizeCustom(catalog: Catalog, custom: Customization): Custom
 }
 
 export const customFields = (entry: Customization): Customization => {
-  const { masterwork, material, enhancement, abilities, choices, second, spikes } = entry;
-  return Object.fromEntries(Object.entries({ masterwork, material, enhancement, abilities, choices, second, spikes })
+  const { masterwork, material, strengthened, enhancement, abilities, choices, second, spikes } = entry;
+  return Object.fromEntries(Object.entries({ masterwork, material, strengthened, enhancement, abilities, choices, second, spikes })
     .filter(([, value]) => value !== undefined)) as Customization;
 };
 export const customKey = (entry: Customization) => JSON.stringify(customFields(entry));
+
+/** Material surcharge in cp, before rounding; the base price is accounted for separately. */
+function materialCost(price: MaterialPrice | undefined, item: Item, base: number, enhanced: boolean) {
+  if (!price || !('made' in item)) return 0;
+  const kind = item.type === 'armor' ? item.category : item.type;
+  const flat = price.byHands && item.type === 'weapon'
+    ? price.byHands[lightWeapon(item) ? 'light' : isDouble(item) || item.hands === 2 ? 'two' : 'one']
+    : price[kind] ?? (price.perPound ?? 0) * item.weight;
+  const extra = enhanced ? price.enhanced?.[kind === 'ammunition' ? 'ammunition' : 'weapon'] ?? 0 : 0;
+  return base * ((price.times ?? 1) - 1) + flat + extra;
+}
 
 /** Market price in cp for one unit; ammunition is priced per piece. */
 export function customPrice(catalog: Catalog, entry: CustomEntry): number {
@@ -257,32 +302,12 @@ export function customPrice(catalog: Catalog, entry: CustomEntry): number {
   const ends = endsOf(catalog, entry, item);
   const enhanced = ends.some(({ enhancement }) => enhancement >= 1);
   const material = materialOf(catalog, entry.material);
-  const weight = item.weight;
-  let total = base;
-  if (material) {
-    const armorCategory = item.type === 'armor' ? item.category : 'light';
-    switch (material.id) {
-      case 'adamantine':
-        total += ammunition ? 6000 : kind === 'melee' || kind === 'ranged' ? 300000
-          : { light: 500000, medium: 1000000, heavy: 1500000 }[armorCategory];
-        break;
-      case 'mithral':
-        total += kind === 'shield' ? 100000 : kind === 'armor' ? { light: 100000, medium: 400000, heavy: 900000 }[armorCategory] : 50000 * weight;
-        break;
-      case 'darkwood': total += 1000 * weight; break;
-      case 'dragonhide': total = 2 * (base + 15000); break;
-      case 'cold-iron':
-        total += base + (enhanced ? (ammunition ? 4000 : 200000) : 0);
-        break;
-      case 'alchemical-silver': {
-        const light = item.type === 'weapon' && (item.category === 'light' || item.category === 'unarmed');
-        total += ammunition ? 200 : light ? 2000 : double || (item.type === 'weapon' && item.hands === 2) ? 18000 : 9000;
-        break;
-      }
-    }
-  }
-  if (isMasterwork(catalog, entry) && !(material && (material.masterworkPriceIncluded || material.id === 'dragonhide'))) {
-    total += ammunition ? 600 : kind === 'melee' || kind === 'ranged' ? (double ? 60000 : 30000) : 15000;
+  const surcharge = materialCost(material?.price, item, base, enhanced)
+    + (entry.strengthened ? materialCost(material?.strengthened?.price, item, base, enhanced) : 0);
+  let total = base + Math.round(surcharge);
+  if (isMasterwork(catalog, entry) && material?.masterwork !== 'included') {
+    const masterwork = ammunition ? 600 : item.type === 'weapon' ? (double ? 60000 : 30000) : 15000;
+    total += masterwork * (material?.price?.masterworkTimes ?? 1);
   }
   const rate = kind === 'armor' || kind === 'shield' ? 100000 : 200000;
   for (const end of ends) {
@@ -298,8 +323,7 @@ export function customPrice(catalog: Catalog, entry: CustomEntry): number {
 export function entryWeight(catalog: Catalog, entry: CustomEntry): number {
   const item = find(catalog, entry.itemId);
   if (!item) return 0;
-  let weight = unitWeight(item, entry.size);
-  if (entry.material === 'mithral' || entry.material === 'darkwood') weight /= 2;
+  let weight = unitWeight(item, entry.size) * (materialOf(catalog, entry.material)?.weight ?? 1);
   if (entry.spikes) weight += (item.type === 'armor' ? 10 : 5) * (entry.size === 'small' ? 0.5 : 1);
   return weight;
 }
@@ -330,9 +354,9 @@ export function customName(catalog: Catalog, entry: CustomEntry): string {
   const abilities = catalog.itemAbilities.filter(({ id }) => ids.includes(id)).map((ability) => abilityLabel(ability, entry.choices));
   const words = [
     ...(enhanced ? [differs ? `+${first}/+${other}` : `+${Math.max(first, other)}`]
-      : entry.masterwork && !material?.automaticMasterwork ? ['masterwork'] : []),
+      : entry.masterwork && !materialForcesMasterwork(material) ? ['masterwork'] : []),
     ...abilities,
-    ...(material ? [material.name.toLowerCase()] : []),
+    ...(material ? [`${entry.strengthened && material.strengthened ? 'strengthened ' : ''}${material.label ?? material.name.toLowerCase()}`] : []),
     ...(entry.spikes ? ['spiked'] : []),
     item.name[0].toLowerCase() + item.name.slice(1),
   ];
@@ -343,33 +367,39 @@ export function customName(catalog: Catalog, entry: CustomEntry): string {
 /** Armor or shield with enhancement, masterwork and material applied; proficiency stays with the base item. */
 export function effectiveGear<T extends Armor | Shield>(catalog: Catalog, item: T, entry: CustomEntry): T {
   if (!isCustomized(entry)) return item;
-  const mithral = entry.material === 'mithral';
-  const darkwood = entry.material === 'darkwood';
-  const checkPenalty = Math.min(0, item.checkPenalty + (isMasterwork(catalog, entry) ? 1 : 0) + (mithral ? 3 : 0)
-    + (darkwood && item.type === 'shield' ? 1 : 0));
+  const material = materialOf(catalog, entry.material);
+  const changes = material?.[item.type];
+  const armor = item.type === 'armor' ? material?.armor : undefined;
+  const penalty = entry.strengthened && material?.strengthened ? undefined : material?.penalty;
+  const checkPenalty = Math.min(0, item.checkPenalty + (isMasterwork(catalog, entry) ? 1 : 0)
+    + (changes?.checkPenalty ?? 0) + (armor?.checkPenaltyItems?.[item.id] ?? 0) + (penalty?.checkPenalty ?? 0));
   const result = {
-    ...item, name: customName(catalog, entry), bonus: item.bonus + (entry.enhancement ?? 0), checkPenalty,
-    spellFailure: mithral ? Math.max(0, item.spellFailure - 10) : item.spellFailure,
+    ...item, name: customName(catalog, entry),
+    bonus: Math.max(0, item.bonus + (entry.enhancement ?? 0) + (penalty?.bonus ?? 0)),
+    checkPenalty,
+    spellFailure: Math.max(armor?.spellFailureMin ?? 0, item.spellFailure + (changes?.spellFailure ?? 0)),
   };
-  if (item.maxDex !== undefined && mithral && item.type === 'armor') result.maxDex = item.maxDex + 2;
-  if (item.type === 'armor' && mithral) (result as Armor).category = item.category === 'heavy' ? 'medium' : 'light';
+  if (item.maxDex !== undefined && armor?.maxDex !== undefined) result.maxDex = item.maxDex + armor.maxDex;
+  if (item.type === 'armor' && armor?.lighter) (result as Armor).category = item.category === 'heavy' ? 'medium' : 'light';
   return result;
 }
 
 const withEnergy = (effect: Effect, choice: string | undefined): Effect =>
   effect.kind === 'defense' && choice ? { ...effect, label: effect.label.replace('{energy}', choice) } : effect;
 
-/** Effects an equipped armor or shield brings through its abilities and material. */
+/** Effects of a worn item, including its abilities and material. */
 export function gearEffects(catalog: Catalog, item: Armor | Shield, entry: CustomEntry): Effect[] {
-  if (!isCustomized(entry)) return [];
-  const effects: Effect[] = [];
+  const effects: Effect[] = [...(item.effects ?? [])];
   for (const end of endsOf(catalog, entry, item)) {
     for (const ability of end.abilities) {
       for (const effect of ability.effects ?? []) effects.push(withEnergy(effect, entry.choices?.[ability.id]));
     }
   }
-  if (entry.material === 'adamantine' && item.type === 'armor') {
-    effects.push({ kind: 'defense', defense: 'dr', label: '—', value: { light: 1, medium: 2, heavy: 3 }[item.category] });
+  const material = materialOf(catalog, entry.material);
+  effects.push(...(material?.[item.type]?.effects ?? []));
+  const dr = material?.armor?.dr;
+  if (item.type === 'armor' && dr) {
+    effects.push({ kind: 'defense', defense: 'dr', label: dr, value: { light: 1, medium: 2, heavy: 3 }[item.category] });
   }
   return effects;
 }
@@ -386,18 +416,24 @@ export interface WeaponCustom {
   /** Extra damage dice per end, for example `1d6 fire`. */
   damage: [string[], string[]];
   critical: string[];
-  silver: boolean;
+  materialDamage?: MaterialDamage;
+  notes: string[];
+  adaptive: boolean;
 }
-
-const materialTags: Partial<Record<MaterialId, string>> = {
-  adamantine: 'adamantine', 'cold-iron': 'cold iron', 'alchemical-silver': 'silver', mithral: 'mithral (silver)',
-};
 
 export function weaponCustom(catalog: Catalog, item: Weapon, entry: CustomEntry): WeaponCustom {
   const ends = endsOf(catalog, entry, item);
   const all = ends.flatMap((end) => end.abilities);
-  const tags = [...(entry.material && materialTags[entry.material] ? [materialTags[entry.material]!] : []),
-    ...all.flatMap(({ weapon }) => weapon?.tag ? [weapon.tag] : [])];
+  const material = materialOf(catalog, entry.material);
+  const strengthened = entry.strengthened && material?.strengthened;
+  const damage = material?.weapon?.damage;
+  const letters = damageLetters(item);
+  const materialDamage = damage && (!damage.damageTypes || damage.damageTypes.some((letter) => letters.includes(letter)))
+    ? damage
+    : strengthened ? undefined : material?.penalty?.damage;
+  const tag = material?.weapon?.tag;
+  const tags = [...(tag ? [tag] : []), ...all.flatMap(({ weapon }) => weapon?.tag ? [weapon.tag] : [])];
+  const note = material?.weapon?.note;
   return {
     enhancement: [ends[0].enhancement, ends[1]?.enhancement],
     masterwork: isMasterwork(catalog, entry),
@@ -409,12 +445,14 @@ export function weaponCustom(catalog: Catalog, item: Weapon, entry: CustomEntry)
     damage: [ends[0].abilities.flatMap(({ weapon }) => weapon?.damage ? [weapon.damage] : []),
       (ends[1]?.abilities ?? []).flatMap(({ weapon }) => weapon?.damage ? [weapon.damage] : [])],
     critical: [...new Set(all.flatMap(({ weapon }) => weapon?.critical ? [weapon.critical] : []))],
-    silver: entry.material === 'alchemical-silver' && /\b[PS]\b/.test(item.damageType),
+    materialDamage,
+    notes: [...(note ? [note] : []), ...(material?.fragile && !strengthened ? ['fragile'] : [])],
+    adaptive: all.some(({ weapon }) => weapon?.adaptive),
   };
 }
 
-/** Ammunition with no masterwork, material, enhancement or ability. */
-export function isBasicAmmo(entry: Customization, item: { type: string }): boolean {
-  return item.type === 'ammunition' && !entry.masterwork && !entry.material && !entry.enhancement
-    && !(entry.abilities?.length) && !(entry.choices && Object.keys(entry.choices).length) && !entry.second && !entry.spikes;
+/** Plain ammunition eligible for the free ammunition house rule. */
+export function isBasicAmmo(entry: Customization, item: Item): boolean {
+  return item.type === 'ammunition' && !item.notFree && !isCustomized(entry)
+    && !Object.keys(entry.choices ?? {}).length && !entry.second;
 }

@@ -123,12 +123,12 @@ function isAdvancement(value: unknown): boolean {
 }
 const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe', 'use', 'craft', 'crafted', 'component'];
 const scribeSources = ['scroll', 'spellbook', 'other'];
-const materialIds = ['adamantine', 'darkwood', 'dragonhide', 'cold-iron', 'mithral', 'alchemical-silver'];
 const enhancementValue = (value: unknown) => Number.isInteger(value) && (value as number) >= 1 && (value as number) <= 5;
 function isCustomization(value: Record<string, unknown>): boolean {
   const second = value.second;
   return (value.masterwork === undefined || typeof value.masterwork === 'boolean')
-    && (value.material === undefined || materialIds.includes(value.material as string))
+    && (value.material === undefined || (typeof value.material === 'string' && value.material.length <= 64))
+    && (value.strengthened === undefined || typeof value.strengthened === 'boolean')
     && (value.enhancement === undefined || enhancementValue(value.enhancement))
     && (value.abilities === undefined || (stringList(value.abilities) && (value.abilities as string[]).length <= 12))
     && (value.choices === undefined || (object(value.choices) && Object.values(value.choices).every((entry) => typeof entry === 'string')))
