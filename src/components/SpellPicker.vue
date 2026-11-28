@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import type { Catalog, Spell } from '../catalog/types';
 import type { Inventory } from '../engine/character';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
@@ -125,6 +125,7 @@ const unavailableReason = computed(() => {
 
 function inspect(id: string) {
   inspected.value = id;
+  void nextTick(() => document.querySelector('.spell-selected')?.scrollIntoView({ block: 'nearest' }));
   problem.value = '';
   const found = props.api.spell(id);
   const slot = target.value;
@@ -159,7 +160,8 @@ watch(target, (slot) => {
 </script>
 
 <template>
-  <section class="spell-picker" aria-labelledby="picker-heading">
+  <div class="spell-picker-stack">
+  <section class="spell-picker spell-block" aria-labelledby="picker-heading">
     <h2 id="picker-heading">{{ heading }}</h2>
     <div class="field">
       <label for="spell-search">Search spells</label>
@@ -176,6 +178,7 @@ watch(target, (slot) => {
     </div>
     <label class="switch-row"><input v-model="showUnavailable" type="checkbox" role="switch" />
       <span><strong>Show unavailable ({{ unavailableCount }})</strong></span></label>
+    <div class="picker-results">
     <p v-if="!groups.length" class="section-note" role="status">No matching spells.</p>
     <section v-for="group in groups" :key="group.id" :aria-labelledby="`picker-group-${group.id}`">
       <h3 :id="`picker-group-${group.id}`" class="group-heading">{{ group.label }}</h3>
@@ -195,8 +198,11 @@ watch(target, (slot) => {
         </li>
       </ul>
     </section>
+    </div>
+  </section>
 
-    <div v-if="spell" class="spell-detail">
+  <section class="spell-block spell-selected" aria-label="Selected spell">
+    <template v-if="spell">
       <SpellInspector :spell="spell" :text="text" :catalog="catalog" :failed="api.textsFailed.value" :class-id="ctx.characterClass.id" :inventory="inventory">
         <div class="spell-prepare">
           <template v-if="owned.length && !unavailableReason">
@@ -230,6 +236,8 @@ watch(target, (slot) => {
           </template>
         </div>
       </SpellInspector>
-    </div>
+    </template>
+    <p v-else class="section-note">Choose a spell in the list to read its rules and prepare it.</p>
   </section>
+  </div>
 </template>

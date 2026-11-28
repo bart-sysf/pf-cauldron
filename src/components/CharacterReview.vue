@@ -105,24 +105,18 @@ function choiceEntries(group: Group) {
         <dl v-if="identity.length" class="identity-grid compact-identity-grid">
           <div v-for="[label, value] in identity" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
         </dl>
-        <details v-if="choices.bio.trim() || optional.length || result.optionalDetails.length || result.optionalConflicts.length"
-          class="dashboard-details optional-profile">
-          <summary>Optional details</summary>
+        <div v-if="choices.bio.trim() || optional.length || result.optionalConflicts.length" class="dashboard-details optional-profile">
           <p v-if="choices.bio.trim()" class="bio-summary">{{ choices.bio }}</p>
           <dl v-if="optional.length" class="identity-grid">
             <div v-for="[label, value] in optional" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
           </dl>
-          <ul v-if="result.optionalDetails.length || result.optionalConflicts.length" class="optional-prompts">
+          <ul v-if="result.optionalConflicts.length" class="optional-prompts">
             <li v-for="item in result.optionalConflicts" :key="item.field" class="error">
               <template v-if="readonly">{{ item.message }}</template>
               <a v-else class="issue-link" :href="editHref(item.field)">{{ item.message }}</a>
             </li>
-            <li v-for="item in result.optionalDetails" :key="item.field">
-              <template v-if="readonly">{{ item.message }}</template>
-              <a v-else class="issue-link" :href="editHref(item.field)">{{ item.message }}</a>
-            </li>
           </ul>
-        </details>
+        </div>
       </section>
       <section v-for="section in sections" :key="section.id" class="review-section" :aria-labelledby="`${section.id}-review-heading`">
         <div class="review-section-heading">

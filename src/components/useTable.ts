@@ -15,7 +15,7 @@ export interface TableProps {
 export const signed = (value: number | null | undefined) =>
   value === null || value === undefined ? '—' : value >= 0 ? `+${value}` : `-${-value}`;
 
-export const saveNames = { fort: 'Fortitude', ref: 'Reflex', will: 'Will', saves: 'All saves' } as const;
+export const saveNames = { fort: 'Fortitude (CON)', ref: 'Reflex (DEX)', will: 'Will (WIS)', saves: 'All saves' } as const;
 
 /** State and actions every At the table section shares. `session.ts` stays the only place that decides the rules. */
 export function useTable(props: TableProps) {

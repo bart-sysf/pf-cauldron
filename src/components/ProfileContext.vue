@@ -19,7 +19,7 @@ const skillNames = computed(() => props.result.characterClass?.classSkills.map((
   props.catalog.skills.find((skill) => skill.id === id)?.name ?? humanize(id)) ?? []);
 const attackBonus = computed(() => ({ fast: 'Full', medium: 'Three-quarters', slow: 'Half' })[props.result.characterClass?.progression?.bab ?? 'slow']);
 const goodSaves = computed(() => (props.result.characterClass?.progression?.goodSaves ?? [])
-  .map((save) => ({ fort: 'Fortitude', ref: 'Reflex', will: 'Will' })[save]).join(', ') || 'None');
+  .map((save) => ({ fort: 'Fortitude (CON)', ref: 'Reflex (DEX)', will: 'Will (WIS)' })[save]).join(', ') || 'None');
 const showProfile = computed(() => props.section === 'information');
 const showClass = computed(() => props.section === 'class');
 </script>

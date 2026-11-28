@@ -7,7 +7,7 @@ import type { Customization } from '../engine/customization';
 import { isCustomizable } from '../engine/customization';
 import { effectDescription } from '../engine/choices';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
-import { acquire, isBasicAmmo, sell, unitPrice, unitWeight } from '../engine/inventory';
+import { acquire, isBasicAmmo, ownedCount, sell, unitPrice, unitWeight } from '../engine/inventory';
 import { icons } from '../icons';
 import ItemCustomizer from './ItemCustomizer.vue';
 import SpellItemDialog, { type SpellItemPurchase } from './SpellItemDialog.vue';
@@ -42,6 +42,8 @@ const categories = computed<readonly { id: CategoryId; label: string }[]>(() =>
 const categoryOf = (item: Item): CategoryId => item.id.startsWith('hb-') ? 'homebrew' : item.type === 'gear' ? item.section : item.type;
 
 const search = ref('');
+const panel = ref<'shop' | 'owned' | 'gold'>('shop');
+const owned = computed(() => new Map([...new Set((inventory.value?.entries ?? []).map(({ itemId }) => itemId))].map((id) => [id, ownedCount(inventory.value, id)])));
 const category = ref<CategoryId>('weapon');
 const quantities = reactive<Record<string, number>>({});
 const ratings = reactive<Record<string, number>>({});
@@ -180,8 +182,16 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
     </form>
   </section>
 
-  <div v-else class="equipment-columns shop-columns">
-    <section class="form-section equipment-block equipment-main" aria-labelledby="shop-heading">
+  <div v-if="inventory" class="view-switch panel-switch">
+    <div class="seg" role="group" aria-label="Shop panel">
+      <button type="button" :aria-pressed="panel === 'shop'" @click="panel = 'shop'">Shop</button>
+      <button type="button" :aria-pressed="panel === 'owned'" @click="panel = 'owned'">Owned</button>
+      <button type="button" :aria-pressed="panel === 'gold'" @click="panel = 'gold'">Gold</button>
+    </div>
+    <span class="panel-balance" :class="{ negative: balance < 0 }">Balance {{ formatCoins(balance) }}<template v-if="looting"> · Loot mode</template></span>
+  </div>
+  <div v-if="inventory" class="equipment-columns shop-columns" :class="`panels-${panel}`">
+    <section class="form-section equipment-block equipment-main panel-shop" aria-labelledby="shop-heading">
       <h2 id="shop-heading">Items</h2>
       <div class="field">
         <label for="shop-search">Search items</label>
@@ -196,9 +206,9 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
         <li v-for="{ item, parts } in shopRows" :key="item.id" class="inventory-row">
           <div class="equipment-name">
             <strong><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
-            <span v-if="item.type === 'spell-item'" class="section-note">Priced from the spell and caster level</span>
+            <span v-if="item.type === 'spell-item'" class="section-note">Priced from the spell and caster level<span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
             <span v-else class="section-note">{{ isFree(item) ? 'Free (house rule)' : formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template>
-              <span v-if="notProficient(item)" class="equipment-tag equipment-tag-inline">Not proficient</span></span>
+              <span v-if="notProficient(item)" class="equipment-tag equipment-tag-inline">Not proficient</span><span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
             <span v-if="item.type === 'gear' && item.container?.volume" class="section-note">Holds {{ item.container.volume }}</span>
             <span v-if="item.type === 'wondrous'" class="section-note">{{ slotNames[item.slot] }} slot · {{ effectSummary(item) }}</span>
             <span v-if="item.note" class="section-note">{{ item.note }}</span>
@@ -234,7 +244,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
     </section>
 
     <aside class="equipment-side" aria-label="Gold and gear">
-      <section class="form-section equipment-block" aria-labelledby="gold-heading">
+      <section class="form-section equipment-block panel-gold" aria-labelledby="gold-heading">
         <h2 id="gold-heading">Gold</h2>
         <dl class="equipment-wealth">
           <div><dt>Balance</dt><dd data-testid="balance" :class="{ negative: balance < 0 }">{{ formatCoins(balance) }}</dd></div>
@@ -260,7 +270,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
         <p class="section-note shop-settings-note">{{ debt ? 'Debt allowed' : 'No debt' }} · Gear sells for {{ sellRate }}. <a :href="settingsHref">Change in Settings</a></p>
       </section>
 
-      <section class="form-section equipment-block" aria-labelledby="gear-heading">
+      <section class="form-section equipment-block panel-owned" aria-labelledby="gear-heading">
         <h2 id="gear-heading">Your gear</h2>
         <p v-if="!rows.length" class="section-note">Nothing owned yet.</p>
         <template v-else>

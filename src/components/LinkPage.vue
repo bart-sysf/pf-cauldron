@@ -52,7 +52,7 @@ onMounted(async () => {
 
 <template>
   <header class="app-header">
-    <div class="app-shell app-header-inner"><a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" />Cauldron</a></div>
+    <div class="app-shell app-header-inner"><span class="brand-lockup"><a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" /><span class="wordmark-stack"><span class="preview-badge" title="Cauldron is in preview and may still have bugs">Preview</span><span class="wordmark-text">Cauldron</span></span></a></span></div>
   </header>
   <main class="app-shell entry">
     <div class="entry-card">

@@ -153,7 +153,6 @@ const primaryAction = computed(() => choosePrimary({
 const identityLine = computed(() => [
   current.value.race?.name,
   current.value.classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / '),
-  choices.value.alignment, current.value.deity?.name,
 ].filter(Boolean).join(' · '));
 const editorLabel = computed(() => section.value
   ? `${sectionLabels[section.value]}${view.value.mode === 'create' ? ` · Step ${stepIndex.value + 1} of ${characterSteps.length}` : ''}` : undefined);
@@ -636,14 +635,14 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
 
 <template>
   <CharacterHeader v-if="phase === 'character' && active" :name="characterName(choices.name)" :identity="identityLine"
-    :status="saveState.label" :status-tone="saveState.tone" :status-action="saveState.action" :heading="view.mode === 'dashboard'"
+    :status="saveState.label" :status-tone="saveState.tone" :status-action="saveState.action" :heading="false"
     :settings-href="characterHref({ mode: 'settings' }, activeId)"
     :sync-status="activeSyncStatus" @sync="openSyncDialog" @sync-status="openSyncStatus"
     @retry="save()" @reload="showLocation({ reload: true })" @delete="openDelete" @export="exportCharacter" />
   <header v-else class="app-header">
     <div class="app-shell app-header-inner">
       <div class="app-brand">
-        <a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" />Cauldron</a>
+        <span class="brand-lockup"><a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" /><span class="wordmark-stack"><span class="preview-badge" title="Cauldron is in preview and may still have bugs">Preview</span><span class="wordmark-text">Cauldron</span></span></a></span>
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="ruleset-label" aria-label="Pathfinder 1e character workbench">Pathfinder 1e<span class="ruleset-extra"> character workbench</span></span>
       </div>
@@ -660,10 +659,9 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   </main>
 
   <main v-else-if="phase === 'roster'" class="app-shell entry">
-    <div class="entry-card">
+    <div class="entry-card entry-roster">
       <h1 id="character-view-heading" tabindex="-1">{{ destinationTitle }}</h1>
       <p v-if="destination.mode === 'dashboard'" class="entry-intro">Create a Pathfinder First Edition character or reopen a saved one. Characters are saved in this browser.</p>
-      <p v-if="destination.mode === 'dashboard'" class="entry-guide"><a href="/guide/">Getting started with Cauldron and other documentation</a></p>
       <h2 v-if="destination.mode === 'dashboard'" class="roster-heading">Saved characters</h2>
       <InstallHint />
       <p v-if="roster?.status === 'error'" class="feedback error" role="alert">{{ roster.message }}</p>
@@ -695,6 +693,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
         <input id="import-characters" ref="importInput" type="file" accept=".json,application/json" multiple hidden @change="onImport" />
         <button v-if="roster?.status === 'error'" type="button" class="button button-secondary" @click="showLocation()">Retry loading</button>
       </div>
+      <p v-if="destination.mode === 'dashboard'" class="entry-guide entry-guide-below"><a href="/guide/">Getting started with Cauldron and other documentation</a></p>
     </div>
   </main>
 
@@ -755,7 +754,10 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
         <h1 id="character-view-heading" tabindex="-1">{{ sectionLabels[section] }}</h1>
       </div>
     </div>
-    <a v-else class="action-jump sheet-action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to character actions</a>
+    <template v-else>
+      <a class="action-jump sheet-action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to character actions</a>
+      <div class="editor-heading"><div><h1 id="character-view-heading" tabindex="-1">Dashboard</h1></div></div>
+    </template>
     <InstallHint v-if="!section" class="app-shell" />
     <div class="character-workspace">
       <DashboardStats v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" @toggle-state="toggleState" />
@@ -911,7 +913,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
 
   <SyncDialog v-if="syncOpen && phase === 'character' && active" :name="characterName(choices.name)" :link="activeLink"
     :status="activeSyncStatus" :last-synced-at="activeLink?.lastSyncedAt ?? null" :busy="syncBusy" :error="syncError"
-    @enable="enableSync" @stop="stopSync" @close="syncOpen = false" />
+    :save-label="saveState.label" :save-tone="saveState.tone" @enable="enableSync" @stop="stopSync" @close="syncOpen = false" />
   <SyncConflictSheet v-if="conflictOpen && activeConflict && phase === 'character'" :catalog="catalog" :conflict="activeConflict"
     :busy="syncBusy" @resolve="resolveConflict" @close="conflictOpen = false" />
 

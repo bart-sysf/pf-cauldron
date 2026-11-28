@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { evaluateCharacter } from '../engine/character';
+import { abilities as abilityIds, abilityNames, type evaluateCharacter } from '../engine/character';
 import { vsText } from '../engine/features';
 
 type Result = ReturnType<typeof evaluateCharacter>;
 const props = defineProps<{
   stats: Result['stats'];
+  abilities?: Result['abilities'];
   iterativeAttacks: number[];
   conditionals: Result['conditionals'];
   defenses: Result['defenses'];
@@ -25,15 +26,20 @@ const targetLabels: Record<string, string> = {
 };
 const lines = computed(() => props.conditionals.filter(({ target }) => !target.startsWith('skill:')).map(({ target, value, vs, sources }) =>
   `${targetLabels[target] ?? target} ${signed(value)}${vs === 'always' ? '' : ` ${vsText(vs)}`} (${sources.join(', ')})`));
+const abilityCells = computed<[string, string | number, string?][]>(() => props.abilities ? abilityIds.map((id) => {
+  const ability = props.abilities![id];
+  return [abilityNames[id], ability.score ?? '—', signed(ability.modifier)];
+}) : []);
 const groups = computed(() => [
+  ...(abilityCells.value.length ? [{ name: 'Abilities', cells: abilityCells.value }] : []),
   { name: 'Defense', cells: [
     ['Max HP', props.stats.hp ?? '—'],
     ['AC', props.stats.ac ?? '—'],
     ['Touch AC', props.stats.touchAc ?? '—'],
     ['Flat-footed AC', props.stats.flatFootedAc ?? '—'],
-    ['Fortitude', signed(props.stats.fort)],
-    ['Reflex', signed(props.stats.ref)],
-    ['Will', signed(props.stats.will)],
+    ['Fortitude (CON)', signed(props.stats.fort)],
+    ['Reflex (DEX)', signed(props.stats.ref)],
+    ['Will (WIS)', signed(props.stats.will)],
   ] },
   { name: 'Offense', cells: [
     ['Initiative', signed(props.stats.initiative)],
@@ -48,20 +54,18 @@ const groups = computed(() => [
     ['Size', props.stats.size === 'small' ? 'Small' : 'Medium'],
     ...(props.spellFailure ? [['Arcane spell failure', `${props.spellFailure}%`]] : []),
   ] },
-] as { name: string; cells: [string, string | number][] }[]);
+] as { name: string; cells: [string, string | number, string?][] }[]);
 
 const attackText = (attacks: number[]) => attacks.map(signed).join('/');
-const armorLine = computed(() => {
+const gearCells = computed<[string, string | number][]>(() => {
   const worn = props.equipment?.worn;
-  if (!worn) return '';
-  const names = [props.equipment?.armor?.name, props.equipment?.shield?.name].filter(Boolean).join(', ');
-  return `${names} · check penalty ${worn.checkPenalty < 0 ? `-${-worn.checkPenalty}` : 0}${worn.maxDex === undefined ? '' : ` · max Dex +${worn.maxDex}`}`;
-});
-const loadLine = computed(() => {
   const load = props.equipment?.load;
-  if (!load || !(load.weight || load.limits.light)) return '';
-  if (load.category === 'over') return `Load: Over the heavy load limit (${load.limit} lb)`;
-  return `Load: ${load.category[0].toUpperCase()}${load.category.slice(1)} · ${load.weight} of ${load.limit} lb`;
+  return [
+    ...(load && (load.weight || load.limits.light) ? [['Load', load.category === 'over' ? 'Over heavy load'
+      : `${load.category[0].toUpperCase()}${load.category.slice(1)}`] as [string, string]] : []),
+    ...(worn ? [['Armor check penalty', worn.checkPenalty < 0 ? `-${-worn.checkPenalty}` : 0] as [string, number]] : []),
+    ...(worn?.maxDex === undefined ? [] : [['Max Dex bonus', `+${worn.maxDex}`] as [string, string]]),
+  ];
 });
 </script>
 
@@ -76,12 +80,16 @@ const loadLine = computed(() => {
     <section v-for="group in groups" :key="group.name" class="stat-group" :aria-label="group.name">
       <h3 class="stat-subhead">{{ group.name }}</h3>
       <dl class="stat-grid">
-        <div v-for="[label, value] in group.cells" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+        <div v-for="[label, value, note] in group.cells" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd><small v-if="note" class="stat-note">{{ note }}</small></div>
+      </dl>
+    </section>
+    <section v-if="gearCells.length" class="stat-group" aria-label="Gear">
+      <h3 class="stat-subhead">Gear</h3>
+      <dl class="stat-grid">
+        <div v-for="[label, value] in gearCells" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
       </dl>
     </section>
     <p v-if="equipment?.bardSpellFailure !== undefined" class="defense-line">Bard spells: {{ equipment.bardSpellFailure }}% (light armor ignored)</p>
-    <p v-if="armorLine" class="defense-line"><strong>Armor:</strong> {{ armorLine }}</p>
-    <p v-if="loadLine" class="defense-line">{{ loadLine }}</p>
     <div v-if="equipment?.weapons.length" class="weapon-lines">
       <h3>Weapons</h3>
       <ul class="conditional-list weapon-list">

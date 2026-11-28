@@ -381,7 +381,8 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     if (throwing) lines.push(make(`${entry.key}:thrown`, weapon, entry, 'main', 'thrown', true));
   }
   if (input.unarmed) lines.push(make('unarmed-strike', unarmedStrike, { size, strengthRating: undefined }, 'main', 'melee', true, input.unarmed));
-  if (combat?.includeCarried) {
+  {
+    // Weapons that are carried count like equipped ones: they are swapped in and out, so they show everywhere and their weight counts.
     for (const entry of input.inventory?.entries ?? []) {
       if (entry.location !== 'carried') continue;
       const weapon = catalog.items.find(({ id }) => id === entry.itemId);

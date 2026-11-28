@@ -2,16 +2,17 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, ref } from 'vue';
 import type { Catalog } from '../catalog/types';
-import type { PreparedSpell } from '../engine/character';
+import type { Inventory, PreparedSpell } from '../engine/character';
 import {
   domainName, findSpell, heldDomains, isOpposition, metamagicTag, preparationSlots, spontaneousKind, spontaneousSpell,
   type SlotKind,
 } from '../engine/spell-preparation';
+import { componentLine, slotWarning } from '../engine/spell-components';
 import { icons } from '../icons';
 import SavedPreparationsMenu from './SavedPreparationsMenu.vue';
 import type { SpellsApi } from './useSpells';
 
-const props = defineProps<{ catalog: Catalog; api: SpellsApi; channelHref: string; compact: boolean }>();
+const props = defineProps<{ catalog: Catalog; api: SpellsApi; channelHref: string; compact: boolean; inventory?: Inventory }>();
 const ctx = computed(() => props.api.ctx.value!);
 const prepared = computed(() => props.api.prepared.value);
 const domains = computed(() => heldDomains(ctx.value));
@@ -53,6 +54,8 @@ const levels = computed(() => {
 const flat = computed(() => levels.value.flatMap(({ rows }) => rows));
 const rovingKey = ref('');
 const rovingIndex = computed(() => Math.max(0, flat.value.findIndex(({ key }) => key === rovingKey.value)));
+const warningFor = (row: Row) => row.entry ? slotWarning(props.catalog, row.entry.spellId, ctx.value.characterClass.id, props.inventory) : undefined;
+const lineFor = (row: Row) => row.entry ? componentLine(props.catalog, row.entry.spellId, ctx.value.characterClass.id, props.inventory) : undefined;
 const slotName = (row: Row) => row.entry ? props.api.spellName(row.entry.spellId) : `an empty level ${row.level} slot`;
 
 function isActive(row: Row) {
@@ -127,7 +130,7 @@ const status = computed(() => props.api.basedOnName.value
         </li>
         <li v-for="row in group.rows" :id="`slot-${row.key}`" :key="row.key" class="slot-row" :class="{ 'is-empty': !row.entry, 'is-active': isActive(row) }"
           :tabindex="flat[rovingIndex]?.key === row.key ? 0 : -1" :aria-current="isActive(row) ? 'true' : undefined"
-          :aria-label="row.entry ? `${slotName(row)}, level ${row.level} ${row.kind} slot` : `${emptyLabel(row)}, ${row.kind} slot`"
+          :aria-label="row.entry ? `${slotName(row)}, level ${row.level} ${row.kind} slot${warningFor(row) ? `, ${warningFor(row)}` : ''}` : `${emptyLabel(row)}, ${row.kind} slot`"
           @focus="rovingKey = row.key" @keydown="onKey($event, row, flat.indexOf(row))" @click="activate(row, $event)">
           <span class="slot-kind" aria-hidden="true">{{ row.kind === 'domain' ? 'DOM' : row.kind === 'school' ? 'SCH' : '' }}</span>
           <span v-if="row.kind === 'domain' && domains.length > 1 && row.entry" class="seg domain-toggle" role="group"
@@ -141,6 +144,7 @@ const status = computed(() => props.api.basedOnName.value
               <span v-for="id in row.entry.metamagic ?? []" :key="id" class="mm">{{ metamagicTag(id) }}</span>
               <span v-if="row.double" class="mm">Opposition · 2 slots</span>
               <span v-if="baseLevel(row.entry) !== row.entry.slotLevel" class="slot-note">Level {{ baseLevel(row.entry) }} spell in a level {{ row.entry.slotLevel }} slot</span>
+              <span v-if="lineFor(row)" class="slot-warning" :class="{ 'is-met': !lineFor(row)!.missing }"><FontAwesomeIcon :icon="lineFor(row)!.missing ? icons.warning : icons.check" class="button-icon" aria-hidden="true" />{{ lineFor(row)!.text }}</span>
             </template>
             <span v-else class="slot-empty">{{ emptyLabel(row) }}</span>
           </span>

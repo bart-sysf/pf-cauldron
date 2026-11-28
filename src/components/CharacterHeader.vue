@@ -2,7 +2,7 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { onUnmounted, ref } from 'vue';
 import { icons } from '../icons';
-import { syncStatusLabels } from '../sync/relative-time';
+import { hidesLocalSave, syncStatusLabels } from '../sync/relative-time';
 import type { SyncStatus } from '../sync/sync-service';
 import { useTheme, type Theme } from './useTheme';
 
@@ -45,7 +45,7 @@ onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
 <template>
   <header class="app-header character-header">
     <div class="app-shell app-header-inner">
-      <a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" />Cauldron</a>
+      <span class="brand-lockup"><a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" /><span class="wordmark-stack"><span class="preview-badge" title="Cauldron is in preview and may still have bugs">Preview</span><span class="wordmark-text">Cauldron</span></span></a></span>
       <span class="brand-divider" aria-hidden="true"></span>
       <div class="character-identity">
         <h1 v-if="heading" id="character-view-heading" tabindex="-1" class="character-name">{{ name }}</h1>
@@ -56,7 +56,7 @@ onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
         <button v-if="syncStatus" type="button" class="sync-status" :data-state="syncStatus" @click="emit('syncStatus')">
           <FontAwesomeIcon :icon="syncStatus === 'synced' ? icons.cloudCheck : syncStatus === 'offline' ? icons.cloudSlash : icons.sync" class="button-icon" :spin="syncStatus === 'syncing'" />{{ syncStatusLabels[syncStatus] }}
         </button>
-        <span class="sheet-status" :data-tone="statusTone" role="status">{{ status }}</span>
+        <span v-if="!hidesLocalSave(syncStatus, statusTone)" class="sheet-status" :data-tone="statusTone" role="status">{{ status }}</span>
         <button v-if="statusAction === 'retry'" type="button" class="button button-quiet sheet-action" @click="emit('retry')">Retry</button>
         <button v-else-if="statusAction === 'reload'" type="button" class="button button-quiet sheet-action" @click="emit('reload')">Reload saved character</button>
         <details ref="menu" class="sheet-menu" @toggle="onToggle" @keydown.esc="closeMenu(true)" @focusout="onFocusOut">

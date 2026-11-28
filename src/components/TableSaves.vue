@@ -6,7 +6,7 @@ import { signed, type TableProps } from './useTable';
 const props = defineProps<TableProps>();
 
 const saveAbility = { fort: 'con', ref: 'dex', will: 'wis' } as const;
-const saveNames = { fort: 'Fortitude', ref: 'Reflex', will: 'Will' } as const;
+const saveNames = { fort: 'Fortitude (CON)', ref: 'Reflex (DEX)', will: 'Will (WIS)' } as const;
 const saves = computed(() => (['fort', 'ref', 'will'] as const).map((id) => {
   const total = props.result.stats[id];
   const before = props.result.baseline.stats[id];

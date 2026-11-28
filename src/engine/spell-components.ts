@@ -117,6 +117,12 @@ export function componentLine(catalog: Catalog, spellId: string, classId: string
   return { text: parts.join(' · '), missing: false };
 }
 
+/** The warning a spell slot shows: the componentLine text when something it needs is not carried, otherwise undefined. */
+export function slotWarning(catalog: Catalog, spellId: string, classId: string, inventory: Inventory | undefined): string | undefined {
+  const line = componentLine(catalog, spellId, classId, inventory);
+  return line?.missing ? line.text : undefined;
+}
+
 const unitLabel = (catalog: Catalog, verb: string, itemId: string, quantity: number, preposition: string, name: string) =>
   `${verb} ${quantity > 1 ? `${quantity} ` : ''}${itemName(catalog, itemId)} ${preposition} ${name}`;
 const entryLog = (label: string, itemId: string, quantity: number, ids: Ids): InventoryTransaction =>

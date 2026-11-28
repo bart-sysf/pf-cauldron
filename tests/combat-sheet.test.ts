@@ -39,8 +39,8 @@ describe('barbarian', () => {
     });
     expect(weapons.find(({ name }) => name === 'Javelin')).toMatchObject({ hit: 5, damage: '1d6+3', critical: '×2', range: 30, grip: 'main' });
   });
-  it('the Dashboard path keeps today’s lines: no carried weapons and no breakdown extras', () => {
-    expect(evaluate(barbarian()).equipment.weapons.map(({ name }) => name)).toEqual(['Greatsword']);
+  it('the Dashboard path lists carried weapons like equipped ones', () => {
+    expect(evaluate(barbarian()).equipment.weapons.map(({ name }) => name)).toEqual(['Greatsword', 'Longbow', 'Javelin']);
   });
   it('shows free ammunition under the house rule only without special ammunition', () => {
     const free = barbarian({ house: { freeAmmo: true } });

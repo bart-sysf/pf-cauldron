@@ -23,7 +23,7 @@ describe('new class preview (R5)', () => {
   it('shows what Rogue adds to a Fighter 2', () => {
     const rogue = preview('rogue', choices);
     expect(rogue).toMatchObject({
-      name: 'Rogue', hitDie: 8, skillRanks: 8, attack: 'Three-quarters', goodSaves: 'Reflex',
+      name: 'Rogue', hitDie: 8, skillRanks: 8, attack: 'Three-quarters', goodSaves: 'Reflex (DEX)',
       features: ['Sneak attack +1d6', 'trapfinding'], proficiencies: ['Hand crossbow'],
     });
     expect(rogue.classSkills).toHaveLength(15);

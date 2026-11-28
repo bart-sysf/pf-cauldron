@@ -38,7 +38,6 @@ const identity = computed(() => {
   return [
     current.race?.name,
     current.classBreakdown.map(({ name: className, level }) => `${className} ${level}`).join(' / '),
-    choices.value.alignment, current.deity?.name,
   ].filter(Boolean).join(' · ');
 });
 
@@ -92,7 +91,7 @@ const noEdit = () => '';
 <template>
   <header class="app-header character-header">
     <div class="app-shell app-header-inner">
-      <a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" />Cauldron</a>
+      <span class="brand-lockup"><a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" /><span class="wordmark-stack"><span class="preview-badge" title="Cauldron is in preview and may still have bugs">Preview</span><span class="wordmark-text">Cauldron</span></span></a></span>
       <span class="brand-divider" aria-hidden="true"></span>
       <div class="character-identity">
         <h1 v-if="record" id="character-view-heading" class="character-name">{{ name }}</h1>

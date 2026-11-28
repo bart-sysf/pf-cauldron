@@ -3,7 +3,7 @@ import { nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { sheetClosed, sheetOpened } from './useFlash';
 import { trapFocus } from './useFocusTrap';
 
-const props = defineProps<{ title: string; labelId: string }>();
+const props = defineProps<{ title: string; labelId: string; wide?: boolean }>();
 const emit = defineEmits<{ close: [] }>();
 const sheet = ref<HTMLElement>();
 let opener: Element | null = null;
@@ -23,7 +23,7 @@ const close = () => emit('close');
 
 <template>
   <div class="sheet-backdrop table-backdrop" @click.self="close">
-    <div ref="sheet" class="spell-sheet table-sheet" role="dialog" aria-modal="true" :aria-labelledby="props.labelId"
+    <div ref="sheet" class="spell-sheet table-sheet" :class="{ 'table-sheet-wide': props.wide }" role="dialog" aria-modal="true" :aria-labelledby="props.labelId"
       @keydown="trapFocus($event, sheet, close)">
       <div class="sheet-heading">
         <h2 :id="props.labelId">{{ title }}</h2>

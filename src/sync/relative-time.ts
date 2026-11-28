@@ -1,3 +1,5 @@
+import type { SyncStatus } from './sync-service';
+
 /** "just now", "5 min ago", "2 h ago", "3 days ago". An unknown or future time reads as "just now". */
 export function relativeTime(iso: string | null | undefined, now: Date): string {
   const then = iso ? Date.parse(iso) : NaN;
@@ -19,3 +21,7 @@ export const syncStatusLabels = {
   conflict: 'Sync conflict',
   unavailable: 'Sync unavailable',
 } as const;
+
+/** True when the header leaves out the local save label because sync already says the character is safe. */
+export const hidesLocalSave = (syncStatus: SyncStatus | undefined, tone: 'ok' | 'busy' | 'error') =>
+  tone === 'ok' && (syncStatus === 'synced' || syncStatus === 'syncing');

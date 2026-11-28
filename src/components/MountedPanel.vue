@@ -7,7 +7,7 @@ const props = defineProps<TableProps>();
 const mounted = computed(() => props.choices.session?.mounted !== undefined);
 const ride = computed(() => props.result.skills.find(({ id }) => id === 'ride')?.total);
 const has = (id: string) => props.result.progression.ownedFeatIds.has(id);
-const lance = computed(() => (props.choices.inventory?.entries ?? []).some((entry) => entry.itemId === 'lance' && entry.location === 'equipped'));
+const lance = computed(() => (props.choices.inventory?.entries ?? []).some((entry) => entry.itemId === 'lance' && entry.location !== 'stored'));
 
 const reminders = computed(() => [
   'Full attack only if your mount moves 5 feet or less.',
