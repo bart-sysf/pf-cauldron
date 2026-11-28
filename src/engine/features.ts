@@ -140,6 +140,7 @@ export interface SheetInput {
   scores: Scores;
   activeStates: readonly string[];
   options?: TableSession['options'];
+  mounted?: boolean;
   sourcedEffects: readonly SourcedEffect[];
   base: { bab: number; fort: number; ref: number; will: number };
   hasClass: boolean;
@@ -154,7 +155,7 @@ export interface SheetInput {
   equipment?: {
     inventory?: Inventory; proficiencies: ReadonlySet<string>; iterativeAttacks: number[];
     /** The Combat view: carried weapons, option damage, blocked reasons, ammunition and the two-weapon card. */
-    combat?: { includeCarried: boolean; freeAmmo: boolean; mounted?: boolean };
+    combat?: { includeCarried: boolean; freeAmmo: boolean };
   };
 }
 
@@ -337,7 +338,7 @@ export function evaluateSheet(input: SheetInput) {
     ...(gear.armor?.category !== 'heavy' && (load.category === 'light' || load.category === 'medium') ? ['equipment-not-heavy'] : []),
   ];
   const itemEntries = itemEffects.filter(({ effect }) => effect.kind !== 'ability-bonus');
-  const optionStates = combatOptionGates.filter((id) => input.options?.[id]);
+  const optionStates = [...combatOptionGates.filter((id) => input.options?.[id]), ...(input.mounted ? ['mounted'] : [])];
   const entries = [...raw, ...itemEntries].filter(gatesFor(new Set([...activeStates, ...equipmentStates, ...optionStates])));
 
   interface Modifier extends TypedValue { source: string; session?: true }
@@ -366,7 +367,8 @@ export function evaluateSheet(input: SheetInput) {
       }
       continue;
     }
-    const vs = effect.vs ?? (effect.kind === 'stat-modifier' && effect.stat === 'damage' ? 'always' : undefined);
+    const damage = effect.kind === 'stat-modifier' && (effect.stat === 'damage' || effect.stat === 'melee-damage');
+    const vs = effect.vs ?? (damage ? 'always' : undefined);
     if (effect.kind === 'stat-modifier') {
       if (vs) addConditional(effect.stat, vs, item);
       else byStat.set(effect.stat, [...byStat.get(effect.stat) ?? [], item]);
@@ -482,7 +484,8 @@ export function evaluateSheet(input: SheetInput) {
     const sameType = bonusType && bonusType !== 'untyped' && items.every((item) => item.bonusType === bonusType);
     return { target, vs, value: stack(items), sources: unique(items.map(({ source }) => source)), ...(sameType ? { bonusType } : {}) };
   }).filter(({ value }) => value !== 0);
-  const always = conditionalGroups.get('damage\u0000always');
+  const alwaysDamage = conditionalGroups.get('damage\u0000always')?.items ?? [];
+  const meleeDamage = [...alwaysDamage, ...conditionalGroups.get('melee-damage\u0000always')?.items ?? []];
   const unarmedFeature = active.find(({ feature }) => feature.id === 'monk-unarmed-strike');
   const unarmedRows = unarmedFeature?.feature.values?.find((value) => value.bySize)?.bySize?.[size];
   const combat = equipment?.combat;
@@ -492,7 +495,7 @@ export function evaluateSheet(input: SheetInput) {
   };
   const weaponView = equipment ? buildWeaponView({
     catalog, inventory, size, strength: str, dexterity: dex, melee: stats.melee, ranged: stats.ranged, shield: gear.shield,
-    iterativeAttacks: equipment.iterativeAttacks, effects: weaponEffects, alwaysDamage: always ? stack(always.items) : 0,
+    iterativeAttacks: equipment.iterativeAttacks, effects: weaponEffects, alwaysDamage: stack(alwaysDamage), alwaysMeleeDamage: stack(meleeDamage),
     criticalWeapons: new Set(entries.flatMap(({ effect }) => effect.kind === 'weapon-critical' ? [effect.weapon] : [])),
     finesse: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'weapon-finesse'),
     proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies },
@@ -501,12 +504,14 @@ export function evaluateSheet(input: SheetInput) {
     ...(combat ? {
       combat: {
         bab: bab ?? 0, feats: input.feats, options: input.options, flags: combatFlags, includeCarried: combat.includeCarried,
-        freeAmmo: combat.freeAmmo, mounted: combat.mounted ?? false, attackPenalty,
+        freeAmmo: combat.freeAmmo, mounted: input.mounted ?? false, attackPenalty,
+        mightyCharge: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'mighty-charge'),
+        supremeCharge: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'supreme-charge'),
         attackParts: {
           melee: partsOf([...byStat.get('attack') ?? [], ...byStat.get('melee') ?? []]),
           ranged: partsOf([...byStat.get('attack') ?? [], ...byStat.get('ranged') ?? []]),
         },
-        damageParts: partsOf(always?.items ?? []),
+        damageParts: partsOf(alwaysDamage), meleeDamageParts: partsOf(meleeDamage),
         abilityLabels: { str: scoreLabel('str', 'Str'), dex: scoreLabel('dex', 'Dex') },
       },
     } : {}),

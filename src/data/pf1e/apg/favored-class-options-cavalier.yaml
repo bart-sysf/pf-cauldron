@@ -1,0 +1,20 @@
+# Advanced Player's Guide favored class options for the cavalier. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/advancedRaces.html), Open Game Content under the OGL 1.0a.
+kind: choice-options
+entries:
+  - id: apg-favored-elf-cavalier
+    name: "+1 hit point for your mount"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1 hit point to the cavalier's mount. If the elf replaces the mount, the new mount gains these hit points."
+    prerequisites: [{ kind: race, id: elf }, { kind: class, id: cavalier }]
+    effects: []
+  - id: apg-favored-human-cavalier
+    name: "+1/4 banner bonus"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add +1/4 to the cavalier's banner bonus."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: cavalier }]
+    effects: []

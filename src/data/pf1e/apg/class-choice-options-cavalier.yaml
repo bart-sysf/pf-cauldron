@@ -1,0 +1,283 @@
+# Advanced Player's Guide cavalier choice options. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/cavalier.html), Open Game Content under the OGL 1.0a.
+# The samurai options for the six APG orders and the samurai mounted mastery feats live here because they need the APG orders;
+# their grants are in the Ultimate Combat source. `featuresOf`: a samurai order turns on the cavalier order features at samurai level.
+# `companion`: the companion entry (core/companions.yaml) this mount option uses.
+kind: choice-options
+entries:
+  - id: cavalier-order-cockatrice
+    name: "Order of the Cockatrice"
+    groupId: class-features
+    grantId: cavalier-order
+    note: "Edicts: put your own interests first; always accept payment, rewards and at least an equal share of treasure; raise your own stature, prestige and power."
+    prerequisites: []
+    effects: []
+  - id: cavalier-order-dragon
+    name: "Order of the Dragon"
+    groupId: class-features
+    grantId: cavalier-order
+    note: "Edicts: stay loyal to your allies and further the goals of the group; protect your allies from harm and defend their honor."
+    prerequisites: []
+    effects: []
+  - id: cavalier-order-lion
+    name: "Order of the Lion"
+    groupId: class-features
+    grantId: cavalier-order
+    note: "Edicts: protect your sovereign's life and lands at all costs; obey your sovereign; work to expand the power and prestige of the realm."
+    prerequisites: []
+    effects: []
+  - id: cavalier-order-shield
+    name: "Order of the Shield"
+    groupId: class-features
+    grantId: cavalier-order
+    note: "Edicts: protect the common folk; give charity and aid where needed; cause no harm to those who cannot defend themselves."
+    prerequisites: []
+    effects: []
+  - id: cavalier-order-star
+    name: "Order of the Star"
+    groupId: class-features
+    grantId: cavalier-order
+    note: "Edicts: protect and serve your faith and its followers; uphold its tenets and further its cause."
+    prerequisites: []
+    effects: []
+  - id: cavalier-order-sword
+    name: "Order of the Sword"
+    groupId: class-features
+    grantId: cavalier-order
+    note: "Edicts: show courage, mercy and charity; be honorable and just; defend your honor and that of those you serve."
+    prerequisites: []
+    effects: []
+  - id: samurai-order-cockatrice
+    name: "Order of the Cockatrice"
+    groupId: class-features
+    grantId: samurai-order
+    featuresOf: cavalier-order-cockatrice
+    note: "Edicts: put your own interests first; always accept payment, rewards and at least an equal share of treasure; raise your own stature, prestige and power."
+    prerequisites: []
+    effects: []
+  - id: samurai-order-dragon
+    name: "Order of the Dragon"
+    groupId: class-features
+    grantId: samurai-order
+    featuresOf: cavalier-order-dragon
+    note: "Edicts: stay loyal to your allies and further the goals of the group; protect your allies from harm and defend their honor."
+    prerequisites: []
+    effects: []
+  - id: samurai-order-lion
+    name: "Order of the Lion"
+    groupId: class-features
+    grantId: samurai-order
+    featuresOf: cavalier-order-lion
+    note: "Edicts: protect your sovereign's life and lands at all costs; obey your sovereign; work to expand the power and prestige of the realm."
+    prerequisites: []
+    effects: []
+  - id: samurai-order-shield
+    name: "Order of the Shield"
+    groupId: class-features
+    grantId: samurai-order
+    featuresOf: cavalier-order-shield
+    note: "Edicts: protect the common folk; give charity and aid where needed; cause no harm to those who cannot defend themselves."
+    prerequisites: []
+    effects: []
+  - id: samurai-order-star
+    name: "Order of the Star"
+    groupId: class-features
+    grantId: samurai-order
+    featuresOf: cavalier-order-star
+    note: "Edicts: protect and serve your faith and its followers; uphold its tenets and further its cause."
+    prerequisites: []
+    effects: []
+  - id: samurai-order-sword
+    name: "Order of the Sword"
+    groupId: class-features
+    grantId: samurai-order
+    featuresOf: cavalier-order-sword
+    note: "Edicts: show courage, mercy and charity; be honorable and just; defend your honor and that of those you serve."
+    prerequisites: []
+    effects: []
+  - id: cavalier-mount-camel
+    name: "Camel"
+    groupId: class-features
+    grantId: cavalier-mount
+    companion: camel
+    note: "A mount for a Medium rider."
+    prerequisites: [{ kind: races, ids: [dwarf, elf, half-elf, half-orc, human] }]
+    effects: []
+  - id: cavalier-mount-horse
+    name: "Horse"
+    groupId: class-features
+    grantId: cavalier-mount
+    companion: horse
+    note: "A mount for a Medium rider."
+    prerequisites: [{ kind: races, ids: [dwarf, elf, half-elf, half-orc, human] }]
+    effects: []
+  - id: cavalier-mount-pony
+    name: "Pony"
+    groupId: class-features
+    grantId: cavalier-mount
+    companion: pony
+    note: "A mount for a Small rider."
+    prerequisites: [{ kind: races, ids: [gnome, halfling] }]
+    effects: []
+  - id: cavalier-mount-wolf
+    name: "Wolf"
+    groupId: class-features
+    grantId: cavalier-mount
+    companion: wolf
+    note: "A mount for a Small rider."
+    prerequisites: [{ kind: races, ids: [gnome, halfling] }]
+    effects: []
+  - id: cavalier-mount-boar
+    name: "Boar"
+    groupId: class-features
+    grantId: cavalier-mount
+    companion: boar
+    note: "A mount for a Small rider, from cavalier level 4."
+    prerequisites: [{ kind: races, ids: [gnome, halfling] }, { kind: minimum-class-level, id: cavalier, value: 4 }]
+    effects: []
+  - id: cavalier-mount-dog
+    name: "Dog"
+    groupId: class-features
+    grantId: cavalier-mount
+    companion: dog
+    note: "A mount for a Small rider, from cavalier level 4."
+    prerequisites: [{ kind: races, ids: [gnome, halfling] }, { kind: minimum-class-level, id: cavalier, value: 4 }]
+    effects: []
+  - id: cavalier-teamwork-allied-spellcaster
+    name: "Allied Spellcaster"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: allied-spellcaster }]
+  - id: cavalier-teamwork-coordinated-defense
+    name: "Coordinated Defense"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: coordinated-defense }]
+  - id: cavalier-teamwork-coordinated-maneuvers
+    name: "Coordinated Maneuvers"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: coordinated-maneuvers }]
+  - id: cavalier-teamwork-duck-and-cover
+    name: "Duck and Cover"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: duck-and-cover }]
+  - id: cavalier-teamwork-lookout
+    name: "Lookout"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: lookout }]
+  - id: cavalier-teamwork-outflank
+    name: "Outflank"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: outflank }]
+  - id: cavalier-teamwork-paired-opportunists
+    name: "Paired Opportunists"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: paired-opportunists }]
+  - id: cavalier-teamwork-precise-strike
+    name: "Precise Strike"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: precise-strike }]
+  - id: cavalier-teamwork-shield-wall
+    name: "Shield Wall"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: shield-wall }]
+  - id: cavalier-teamwork-shielded-caster
+    name: "Shielded Caster"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: shielded-caster }]
+  - id: cavalier-teamwork-swap-places
+    name: "Swap Places"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: swap-places }]
+  - id: cavalier-mounted-mastery-mounted-combat
+    name: "Mounted Combat"
+    groupId: class-features
+    grantId: cavalier-mounted-mastery
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: mounted-combat }]
+  - id: cavalier-mounted-mastery-ride-by-attack
+    name: "Ride-By Attack"
+    groupId: class-features
+    grantId: cavalier-mounted-mastery
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: ride-by-attack }]
+  - id: cavalier-mounted-mastery-skill-focus-ride
+    name: "Skill Focus (Ride)"
+    groupId: class-features
+    grantId: cavalier-mounted-mastery
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: skill-focus-ride }]
+  - id: cavalier-mounted-mastery-spirited-charge
+    name: "Spirited Charge"
+    groupId: class-features
+    grantId: cavalier-mounted-mastery
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: spirited-charge }]
+  - id: cavalier-mounted-mastery-trample
+    name: "Trample"
+    groupId: class-features
+    grantId: cavalier-mounted-mastery
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: trample }]
+  - id: cavalier-mounted-mastery-unseat
+    name: "Unseat"
+    groupId: class-features
+    grantId: cavalier-mounted-mastery
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: unseat }]
+  - id: samurai-mounted-mastery-mounted-combat
+    name: "Mounted Combat"
+    groupId: class-features
+    grantId: samurai-mounted-mastery
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: mounted-combat }]
+  - id: samurai-mounted-mastery-ride-by-attack
+    name: "Ride-By Attack"
+    groupId: class-features
+    grantId: samurai-mounted-mastery
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: ride-by-attack }]
+  - id: samurai-mounted-mastery-skill-focus-ride
+    name: "Skill Focus (Ride)"
+    groupId: class-features
+    grantId: samurai-mounted-mastery
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: skill-focus-ride }]
+  - id: samurai-mounted-mastery-spirited-charge
+    name: "Spirited Charge"
+    groupId: class-features
+    grantId: samurai-mounted-mastery
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: spirited-charge }]
+  - id: samurai-mounted-mastery-trample
+    name: "Trample"
+    groupId: class-features
+    grantId: samurai-mounted-mastery
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: trample }]
+  - id: samurai-mounted-mastery-unseat
+    name: "Unseat"
+    groupId: class-features
+    grantId: samurai-mounted-mastery
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: unseat }]

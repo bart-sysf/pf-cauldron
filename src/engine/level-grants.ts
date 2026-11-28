@@ -3,7 +3,7 @@ import type { CharacterChoices } from './character';
 import { turnedOffMessage, turnedOffUcSpell } from '../catalog/character-catalog';
 import { effectDescription, turnedOffName, type CharacterIssue, type EvaluatedChoiceGroup, type EvaluatedChoiceSlot } from './choices';
 import type { ExtraAllowance } from './effects';
-import { firstPrerequisite, type RuleContext } from './prerequisites';
+import { featSubject, firstPrerequisite, type RuleContext } from './prerequisites';
 
 export interface LevelOption {
   id: string;
@@ -12,7 +12,9 @@ export interface LevelOption {
   detail: string[];
   effects: ChoiceEffect[];
   prerequisites: Prerequisite[];
+  companion?: string;
   featId?: string;
+  featSubject?: ReturnType<typeof featSubject>;
   restriction?: string;
   repeat?: boolean;
 }
@@ -34,7 +36,7 @@ function featToOption(catalog: Catalog, feat: Feat, ignorePrerequisites = false)
   return {
     id: feat.id, name: feat.name, source: catalog.sourceByKind.feats[feat.id], featId: feat.id,
     detail: [...(feat.note ? [feat.note] : []), ...feat.effects.map((effect) => effectDescription(effect, undefined, catalog))],
-    effects: feat.effects, prerequisites: ignorePrerequisites ? [] : feat.prerequisites,
+    effects: feat.effects, featSubject: featSubject(feat), prerequisites: ignorePrerequisites ? [] : feat.prerequisites,
   };
 }
 
@@ -67,12 +69,12 @@ function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOption[] 
         id: option.id, name: option.name, source: option.source,
         detail: option.note ? [option.note] : [],
         effects: option.effects.filter((effect) => effect.kind !== 'grant-feat'),
-        prerequisites: option.prerequisites, repeat: option.id === 'rogue-talent-skill-mastery',
+        prerequisites: option.prerequisites, companion: option.companion, repeat: option.id === 'rogue-talent-skill-mastery',
       };
       const granted = option.effects.find((effect) => effect.kind === 'grant-feat');
       if (!granted || granted.kind !== 'grant-feat') return [base];
       return featOption(catalog, granted.id, grant.ignorePrerequisites).map((feat) => ({
-        ...base, featId: feat.id,
+        ...base, featId: feat.id, featSubject: feat.featSubject,
         id: feat.id === granted.id ? base.id : `${base.id}:${feat.id}`,
         name: feat.id === granted.id ? base.name : feat.name,
         detail: [...base.detail, ...feat.detail],
@@ -136,11 +138,19 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
     grant, key, index, option: grant.options.find(({ id }) => id === key),
   })));
   const grantReason = (grant: LevelGrant) => firstPrerequisite(catalog, grant.prerequisites ?? [], context);
+  // A mount can be replaced once the rider reaches the option's minimum class level.
+  const mountLevels = new Map(context.classLevels);
+  if (grants.some(({ options }) => options.some(({ companion }) => companion))) {
+    const recorded = new Map<string, number>();
+    if (choices.classId) recorded.set(choices.classId, 1);
+    for (const { classId } of choices.advancement) recorded.set(classId, (recorded.get(classId) ?? 0) + 1);
+    for (const [classId, level] of recorded) mountLevels.set(classId, Math.max(level, mountLevels.get(classId) ?? 0));
+  }
   function optionReason(grant: LevelGrant, option: LevelOption) {
     return grantReason(grant)
       ?? (validateProfile ? classRestriction(catalog, choices, option.id, context) : undefined)
       ?? option.restriction
-      ?? firstPrerequisite(catalog, option.prerequisites, context);
+      ?? firstPrerequisite(catalog, option.prerequisites, option.companion ? { ...context, classLevels: mountLevels } : context, option.featSubject);
   }
   for (let progress = true; progress;) {
     progress = false;

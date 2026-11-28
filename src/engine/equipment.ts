@@ -249,6 +249,7 @@ export interface WeaponLineInput {
   criticalWeapons: ReadonlySet<string>;
   /** Total of damage conditionals that always apply. */
   alwaysDamage: number;
+  alwaysMeleeDamage: number;
   finesse: boolean;
   proficiency: ProficiencyContext;
   /** Present when the character fights with Improved Unarmed Strike. */
@@ -263,10 +264,13 @@ export interface WeaponLineInput {
     freeAmmo: boolean;
     /** The rider is mounted. */
     mounted: boolean;
+    mightyCharge: boolean;
+    supremeCharge: boolean;
     /** Attack modifiers from features, feats and session effects. */
     attackParts: { melee: ModifierPart[]; ranged: ModifierPart[] };
     /** Damage modifiers that always apply, with their sources. */
     damageParts: ModifierPart[];
+    meleeDamageParts: ModifierPart[];
     /** Armor and shield penalties already inside `melee` and `ranged`. */
     attackPenalty: number;
     abilityLabels: { str: string; dex: string };
@@ -408,10 +412,10 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     if (materialDamage) notes.push(materialDamage.note);
     notes.push(...(custom?.notes ?? []));
     for (const text of custom?.critical ?? []) notes.push(text);
-    // A mounted charge multiplies damage: a lance doubles it, or triples it with Spirited Charge; other melee weapons need Spirited Charge.
-    const spirited = combat?.feats.has('spirited-charge') ?? false;
-    const multiplier: 2 | 3 | undefined = combat?.mounted && combat.options?.charge && mode === 'melee'
-      ? weapon.id === 'lance' ? (spirited ? 3 : 2) : spirited ? 2 : undefined : undefined;
+    const mountedCharge = combat?.mounted && combat.options?.charge && mode === 'melee';
+    const enhancedCharge = combat?.feats.has('spirited-charge') || combat?.supremeCharge;
+    const multiplier: 2 | 3 | undefined = mountedCharge
+      ? weapon.id === 'lance' ? (enhancedCharge ? 3 : 2) : enhancedCharge ? 2 : undefined : undefined;
     if (multiplier) notes.push(`Mounted charge: ×${multiplier} damage`);
 
     const rating = adaptive ? Math.max(0, strength) : entry.strengthRating;
@@ -419,7 +423,8 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const optionPart = combat ? optionDamage({ options: combat.options } as TableSession, combat.bab, mode, damageGrip, isLight(weapon)) : 0;
     const weaponDamage = effectTotal(weapon, 'damage');
     const brokenDamage = entry.broken ? -2 : 0;
-    const flat = strengthPart + weaponDamage + input.alwaysDamage + (materialDamage?.value ?? 0) + optionPart + brokenDamage;
+    const sheetDamage = mode === 'melee' ? input.alwaysMeleeDamage : input.alwaysDamage;
+    const flat = strengthPart + weaponDamage + sheetDamage + (materialDamage?.value ?? 0) + optionPart + brokenDamage;
     if (combat) {
       damageParts.push({ label: strengthLabel(weapon, mode, damageGrip, strength), value: strengthPart });
       if (optionPart) {
@@ -429,7 +434,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
         const ratio = mode === 'melee' && damageGrip === 'two-handed' && !isLight(weapon) ? ' ×1.5' : mode === 'melee' && damageGrip === 'off' ? ' ×½' : '';
         damageParts.push({ label: `${name}${ratio}`, value: optionPart });
       }
-      for (const part of combat.damageParts) {
+      for (const part of mode === 'melee' ? combat.meleeDamageParts : combat.damageParts) {
         damageParts.push({ label: part.source, value: part.ignored ? 0 : part.value, ...(part.ignored ? { ignored: true as const } : {}) });
       }
       if (weaponDamage) damageParts.push({ label: 'Weapon bonus', value: weaponDamage });
@@ -460,7 +465,8 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       damage: dice === undefined ? '—' : secondDice
         ? `${text(dice, enhancement, custom?.damage[0] ?? [])}/${text(secondDice, custom?.enhancement[1] ?? 0, custom?.damage[1] ?? [])}`
         : text(dice, enhancement, custom?.damage[0] ?? []),
-      critical: criticalText(weapon, input.criticalWeapons.has(weapon.id) || Boolean(custom?.keen), Boolean(entry.broken)),
+      critical: criticalText(weapon, input.criticalWeapons.has(weapon.id) || Boolean(custom?.keen)
+        || Boolean(mountedCharge && combat?.mightyCharge), Boolean(entry.broken)),
       notes, hit: total, dice: dice ?? '—', damageBonus: flat + enhancement, inHand, grip, kind: mode,
       category: weapon.category, damageType: weapon.damageType, ...(weapon.range ? { range: weapon.range } : {}),
       ...(multiplier ? { multiplier } : {}),

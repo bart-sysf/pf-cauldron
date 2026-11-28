@@ -6,7 +6,7 @@ export const alignmentNames = [
 export type Alignment = typeof alignmentNames[number];
 
 export type StatId = 'hp' | 'initiative' | 'ac' | 'fort' | 'ref' | 'will';
-export type StatTarget = StatId | 'saves' | 'attack' | 'melee' | 'ranged' | 'damage' | 'cmb' | 'cmd' | 'speed';
+export type StatTarget = StatId | 'saves' | 'attack' | 'melee' | 'ranged' | 'damage' | 'melee-damage' | 'cmb' | 'cmd' | 'speed';
 /** A skill ID, `knowledge` (every Knowledge skill) or `all`. */
 export type SkillTarget = string;
 
@@ -37,7 +37,8 @@ export const weaponGroupNames: Record<WeaponGroup, string> = {
 };
 
 export const gateIds = (when: string | string[] | undefined) => when === undefined ? [] : [when].flat();
-export const combatOptionGates = ['fighting-defensively', 'total-defense'] as const;
+export const combatOptionGates = ['fighting-defensively', 'total-defense', 'charge'] as const;
+export const sessionGates = ['mounted'] as const;
 
 interface Qualifiers {
   bonusType?: BonusType;
@@ -81,7 +82,7 @@ export type Effect =
   | { kind: 'language'; id: string }
   | { kind: 'cmb-class-level'; classId: string }
   | { kind: 'weapon-critical'; weapon: string }
-  | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' }
+  | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' | 'mighty-charge' | 'supreme-charge' }
   | { kind: 'combat-flag'; flag: CombatFlag; when?: string }
   | { kind: 'feature-modifier'; features: string[]; uses?: Amount; dc?: Amount; value?: string; amount?: Amount; note?: string; minLevel?: number }
   | { kind: 'extra-choice'; grant: string; count: number }
@@ -183,6 +184,7 @@ export interface Spell extends Entity {
 export type SpellGrantMap = Record<string, Record<string, string>>;
 
 export interface CharacterClass extends Entity {
+  alternateOf?: string;
   hitDie: number;
   skillRanks: number;
   bab: number;
@@ -319,6 +321,7 @@ export interface ChoiceOption extends Entity {
   replaces?: string[];
   /** Option whose features this choice also activates. */
   featuresOf?: string;
+  companion?: string;
   /** Favored class option: its effects apply once for every `perPicks` picks. */
   favored?: { perPicks?: number };
 }

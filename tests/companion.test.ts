@@ -267,3 +267,32 @@ describe('companions shared by two classes (R4)', () => {
     expect(ranger('wolf', 4).levelParts).toEqual(['Ranger 4']);
   });
 });
+
+const cavalierHorse = {
+  'cavalier-order:cavalier:1': ['cavalier-order-lion'],
+  'cavalier-mount:cavalier:1': ['cavalier-mount-horse'],
+};
+
+it('H: cavalier 1 horse', () => {
+  const horse = view('cavalier', 1, { 1: cavalierHorse });
+  expect(horse).toMatchObject({
+    label: 'Mount', subLabel: 'Cavalier mount', level: 1, hd: 2, bab: 1, hp: 13, ac: 14, cmb: 5, cmd: 16,
+    saves: { fort: 5, ref: 4, will: 1 }, abilities: { int: { score: 2 } },
+  });
+  expect(attacks(horse)).toEqual(['Bite +3 (1d4+3)', '2 hooves -2 (1d6+1)']);
+  expect(horse.special).toEqual(expect.arrayContaining(['Link', 'Combat trained', 'Light Armor Proficiency']));
+  expect(horse.special).not.toContain('Share spells');
+});
+
+it('I: cavalier 4 / fighter 2 with Horse Master', () => {
+  const choices = build('cavalier', 4, { 1: cavalierHorse }, { skillRanks: { ride: 1 } });
+  const fighter = { classId: 'fighter', hitDieResult: 5, skillRanks: { ride: 1 }, picks: {}, replacements: [] };
+  choices.advancement = [...choices.advancement.map((entry) => ({ ...entry, skillRanks: { ride: 1 } })), fighter, {
+    ...fighter, picks: { 'fighter-bonus:fighter:2': ['horse-master'] },
+  }];
+  const result = evaluateCharacter(coreCatalog, choices);
+  expect(result.progression.ownedFeatIds.has('horse-master')).toBe(true);
+  const horse = evaluateCompanion(coreCatalog, choices, result);
+  expect(horse).toMatchObject({ level: 6, hd: 6, bab: 4 });
+  expect(horse?.special.filter((entry) => entry === 'Combat trained')).toHaveLength(1);
+});

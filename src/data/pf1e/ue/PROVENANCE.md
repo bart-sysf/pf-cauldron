@@ -47,3 +47,6 @@ cloves and saffron twice (1 gp and 2 gp, and 15 gp); the catalog keeps the Core
 Rulebook's 15 gp. The shaving kit is 15 sp in the table and 15 gp in its
 description; the catalog uses the table. Trade good pelts have no listed weight
 and weigh 0, as does livestock, which is not carried.
+
+- `feats.yaml` adds 930 weapon-specific feats for the 93 Ultimate Equipment weapons from the Core longbow feat entries. [Core feats](https://legacy.aonprd.com/coreRulebook/feats.html)
+- `class-choice-options-samurai.yaml` adds weapon expertise for the katana, naginata and wakizashi. [Samurai](https://legacy.aonprd.com/ultimateCombat/classes/samurai.html)

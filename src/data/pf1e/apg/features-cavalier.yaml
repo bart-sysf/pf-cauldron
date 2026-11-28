@@ -1,0 +1,358 @@
+# Advanced Player's Guide cavalier class features and order abilities. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/cavalier.html), Open Game Content under the OGL 1.0a.
+# Order features belong to the cavalier order option; samurai order options borrow them through `featuresOf`.
+kind: features
+entries:
+  - id: cavalier-challenge
+    name: "Challenge"
+    source: { kind: class, classId: cavalier, featureId: challenge }
+    type: Ex
+    summary: "As a swift action, challenge one foe you can see. Your melee attacks against it deal extra damage equal to your cavalier level, and you take a -2 penalty to AC against everyone else. The challenge lasts until the target is dead or unconscious or the combat ends. Your order adds a second effect."
+    uses: { amount: { level: { offset: 2, divisor: 3 } }, per: day }
+    state: { id: challenge, name: "Challenging", encounter: true }
+    values:
+      - { label: "Extra damage", amount: { level: {} }, format: bonus, text: "on melee damage against the target" }
+    effects:
+      - { kind: stat-modifier, stat: melee-damage, value: { level: {} }, when: challenge }
+      - { kind: stat-modifier, stat: ac, value: -2, when: challenge }
+      - { kind: stat-modifier, stat: ac, value: 2, vs: "against your challenge target", when: challenge }
+  - id: cavalier-mount
+    name: "Mount"
+    source: { kind: class, classId: cavalier, featureId: mount }
+    type: Ex
+    summary: "Gain a combat-trained mount that works like a druid's animal companion, using your cavalier level as the druid level. It gains Light Armor Proficiency as a bonus feat but not share spells. You take no armor check penalty on Ride checks while riding it. A new mount can be found after a week of mourning."
+    effects: []
+  - id: cavalier-order
+    name: "Order"
+    source: { kind: class, classId: cavalier, featureId: order }
+    type: Ex
+    summary: "Pledge yourself to an order. It grants class skills, a bonus while you challenge, abilities at 2nd, 8th and 15th level, and edicts. Breaking an edict costs the order's challenge bonus for 24 hours. Changing orders takes a full level of following the new order's edicts without its benefits."
+    effects: []
+  - id: cavalier-banner
+    name: "Banner"
+    source: { kind: class, classId: cavalier, featureId: banner }
+    type: Ex
+    summary: "While your banner is clearly visible, you and your allies within 60 feet gain a morale bonus on saving throws against fear and on attack rolls made as part of a charge. The banner must be Small or larger and carried or displayed by you or your mount."
+    values:
+      - { label: "Fear saves", amount: { base: 1, level: { divisor: 5 } }, format: bonus, text: morale }
+      - { label: "Charge attacks", amount: { level: { divisor: 5 } }, format: bonus, text: morale }
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { base: 1, level: { divisor: 5 } }, bonusType: morale, vs: "against fear" }
+      - { kind: stat-modifier, stat: melee, value: { level: { divisor: 5 } }, bonusType: morale, when: charge }
+  - id: cavalier-bonus-feat
+    name: "Bonus feat"
+    source: { kind: class, classId: cavalier, featureId: bonus-feat }
+    type: Ex
+    summary: "At 6th level and every six levels after, gain a bonus combat feat. You must meet its prerequisites."
+    effects: []
+  - id: cavalier-demanding-challenge
+    name: "Demanding challenge"
+    source: { kind: class, classId: cavalier, featureId: demanding-challenge }
+    type: Ex
+    summary: "While the target of your challenge is in your threatened area, it takes a -2 penalty to AC against attacks made by anyone other than you."
+    effects: []
+  - id: cavalier-greater-banner
+    name: "Greater banner"
+    source: { kind: class, classId: cavalier, featureId: greater-banner }
+    type: Ex
+    summary: "Your banner also grants allies within 60 feet a +2 morale bonus on saving throws against charm and compulsion. As a standard action, wave it to give each ally within 60 feet another saving throw against one spell or effect targeting them, at the original DC; each ally benefits once per day."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: morale, vs: "against charm and compulsion" }
+  - id: cavalier-tactician
+    name: "Tactician"
+    source: { kind: class, classId: cavalier, featureId: tactician }
+    type: Ex
+    summary: "Gain a teamwork feat as a bonus feat. As a standard action, grant it to allies within 30 feet who can see and hear you; they need not meet its prerequisites."
+    uses: { amount: { base: 1, level: { divisor: 5 } }, per: day }
+    values:
+      - { label: "Duration", amount: { base: 3, level: { divisor: 2 } }, text: rounds }
+    effects: []
+  - id: cavalier-charge
+    name: "Cavalier's charge"
+    source: { kind: class, classId: cavalier, featureId: cavaliers-charge }
+    type: Ex
+    summary: "On a mounted charge, you get +4 on the melee attack roll instead of +2, and you take no AC penalty."
+    effects:
+      - { kind: stat-modifier, stat: melee, value: 2, when: [charge, mounted] }
+      - { kind: stat-modifier, stat: ac, value: 2, when: [charge, mounted] }
+  - id: cavalier-expert-trainer
+    name: "Expert trainer"
+    source: { kind: class, classId: cavalier, featureId: expert-trainer }
+    type: Ex
+    summary: "Add half your cavalier level on Handle Animal checks with your mount. You can train it in 1 day per week of normal training time at +5 DC, and train several mounts at once at +2 DC each."
+    effects:
+      - { kind: skill-modifier, skill: handle-animal, value: { level: { divisor: 2 } }, vs: "with your mount" }
+  - id: cavalier-greater-tactician
+    name: "Greater tactician"
+    source: { kind: class, classId: cavalier, featureId: greater-tactician }
+    type: Ex
+    summary: "Gain another teamwork feat as a bonus feat. You can grant it with tactician, and tactician becomes a swift action."
+    effects: []
+  - id: cavalier-mighty-charge
+    name: "Mighty charge"
+    source: { kind: class, classId: cavalier, featureId: mighty-charge }
+    type: Ex
+    summary: "On a mounted charge, your weapon's threat range doubles (this doesn't stack with other threat range increases). After a hit, make a free bull rush, disarm, sunder or trip that doesn't provoke."
+    effects:
+      - { kind: flag, flag: mighty-charge }
+  - id: cavalier-master-tactician
+    name: "Master tactician"
+    source: { kind: class, classId: cavalier, featureId: master-tactician }
+    type: Ex
+    summary: "Gain another teamwork feat as a bonus feat. With tactician, grant any two teamwork feats you know."
+    effects: []
+  - id: cavalier-supreme-charge
+    name: "Supreme charge"
+    source: { kind: class, classId: cavalier, featureId: supreme-charge }
+    type: Ex
+    summary: "A mounted charge deals double damage, or triple with a lance. A confirmed critical hit on it stuns the target for 1d4 rounds (Will DC 10 + your base attack bonus: staggered for 1d4 rounds instead)."
+    effects:
+      - { kind: flag, flag: supreme-charge }
+  - id: cavalier-order-cockatrice-challenge
+    name: "Order challenge"
+    source: { kind: option, optionIds: [cavalier-order-cockatrice], levelOf: [cavalier] }
+    type: Ex
+    summary: "+1 morale bonus on melee damage against your challenge target while you alone threaten it (not counting your mount), +1 per four levels."
+    effects:
+      - { kind: stat-modifier, stat: melee-damage, value: { base: 1, level: { divisor: 4 } }, bonusType: morale, vs: "against your challenge target when you alone threaten it", when: challenge }
+  - id: cavalier-order-cockatrice-skills
+    name: "Order skills"
+    source: { kind: option, optionIds: [cavalier-order-cockatrice], levelOf: [cavalier] }
+    type: Ex
+    summary: "Appraise and Perform are class skills. Add your Charisma modifier to the DC to demoralize you with Intimidate."
+    effects:
+      - { kind: class-skill, skill: appraise }
+      - { kind: class-skill, skill: perform }
+  - id: cavalier-order-cockatrice-braggart
+    name: "Braggart"
+    source: { kind: option, optionIds: [cavalier-order-cockatrice], levelOf: [cavalier] }
+    minLevel: 2
+    type: Ex
+    summary: "As a standard action, extol your deeds to demoralize foes; you gain Dazzling Display as a bonus feat and need no weapon for it. +2 morale bonus on melee attack rolls against demoralized targets."
+    effects:
+      - { kind: stat-modifier, stat: melee, value: 2, bonusType: morale, vs: "against demoralized targets" }
+  - id: cavalier-order-cockatrice-steal-glory
+    name: "Steal glory"
+    source: { kind: option, optionIds: [cavalier-order-cockatrice], levelOf: [cavalier] }
+    minLevel: 8
+    type: Ex
+    summary: "When an ally scores a critical hit against a target you threaten, make an attack of opportunity against that target."
+    effects: []
+  - id: cavalier-order-cockatrice-moment-of-triumph
+    name: "Moment of triumph"
+    source: { kind: option, optionIds: [cavalier-order-cockatrice], levelOf: [cavalier] }
+    minLevel: 15
+    type: Ex
+    summary: "As a free action, gain a competence bonus equal to your Charisma modifier on ability checks, attack rolls, damage rolls, saving throws, skill checks and AC for 1 round, and automatically confirm critical threats."
+    uses: { amount: 1, per: day }
+    values:
+      - { label: "Bonus", amount: { ability: cha }, format: bonus }
+    effects: []
+  - id: cavalier-order-dragon-challenge
+    name: "Order challenge"
+    source: { kind: option, optionIds: [cavalier-order-dragon], levelOf: [cavalier] }
+    type: Ex
+    summary: "Allies gain a +1 circumstance bonus on melee attack rolls against your challenge target while you threaten it, +1 per four levels."
+    values:
+      - { label: "Allies' attack bonus", amount: { base: 1, level: { divisor: 4 } }, format: bonus, text: "circumstance, against your challenge target" }
+    effects: []
+  - id: cavalier-order-dragon-skills
+    name: "Order skills"
+    source: { kind: option, optionIds: [cavalier-order-dragon], levelOf: [cavalier] }
+    type: Ex
+    summary: "Perception and Survival are class skills. Add half your level (minimum +1) on Survival checks to provide food, water or shelter for your allies."
+    effects:
+      - { kind: class-skill, skill: perception }
+      - { kind: class-skill, skill: survival }
+      - { kind: skill-modifier, skill: survival, value: { level: { divisor: 2 }, min: 1 }, vs: "to provide food, water or shelter for allies" }
+  - id: cavalier-order-dragon-aid-allies
+    name: "Aid allies"
+    source: { kind: option, optionIds: [cavalier-order-dragon], levelOf: [cavalier] }
+    minLevel: 2
+    type: Ex
+    summary: "When you aid another, the ally gets a larger bonus to AC, an attack roll, a saving throw or a skill check."
+    values:
+      - { label: "Aid another bonus", amount: { table: [[2, 3], [8, 4], [14, 5], [20, 6]] }, format: bonus }
+    effects: []
+  - id: cavalier-order-dragon-strategy
+    name: "Strategy"
+    source: { kind: option, optionIds: [cavalier-order-dragon], levelOf: [cavalier] }
+    minLevel: 8
+    type: Ex
+    summary: "As a standard action, allies within 30 feet who can see or hear you choose +2 dodge to AC for 1 round, +2 morale on attack rolls for 1 round, or an immediate move up to their speed. Each ally benefits once per combat."
+    effects: []
+  - id: cavalier-order-dragon-act-as-one
+    name: "Act as one"
+    source: { kind: option, optionIds: [cavalier-order-dragon], levelOf: [cavalier] }
+    minLevel: 15
+    type: Ex
+    summary: "Once per combat, as a standard action, move up to your speed and make a melee attack; allies within 30 feet can do the same as an immediate action. Everyone gets +2 on these attacks and +2 dodge to AC for 1 round."
+    effects: []
+  - id: cavalier-order-lion-challenge
+    name: "Order challenge"
+    source: { kind: option, optionIds: [cavalier-order-lion], levelOf: [cavalier] }
+    type: Ex
+    summary: "+1 dodge bonus to AC against attacks by your challenge target, +1 per four levels."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: { base: 1, level: { divisor: 4 } }, bonusType: dodge, vs: "against your challenge target", when: challenge }
+  - id: cavalier-order-lion-skills
+    name: "Order skills"
+    source: { kind: option, optionIds: [cavalier-order-lion], levelOf: [cavalier] }
+    type: Ex
+    summary: "Knowledge (local) and Knowledge (nobility) are class skills. You can make Knowledge (nobility) checks untrained, and with ranks you add half your level (minimum +1) on checks about your sovereign."
+    effects:
+      - { kind: class-skill, skill: knowledge-local }
+      - { kind: class-skill, skill: knowledge-nobility }
+      - { kind: untrained-skill, skill: knowledge-nobility }
+      - { kind: skill-modifier, skill: knowledge-nobility, value: { level: { divisor: 2 }, min: 1 }, vs: "about your sovereign" }
+  - id: cavalier-order-lion-lions-call
+    name: "Lion's call"
+    source: { kind: option, optionIds: [cavalier-order-lion], levelOf: [cavalier] }
+    minLevel: 2
+    type: Ex
+    summary: "As a standard action, allies within 60 feet gain a competence bonus equal to your Charisma modifier on saves against fear and +1 competence on attack rolls for 1 round per level. An ally under fear can save again."
+    values:
+      - { label: "Fear saves", amount: { ability: cha }, format: bonus }
+      - { label: "Duration", amount: { level: {} }, text: rounds }
+    effects: []
+  - id: cavalier-order-lion-for-the-king
+    name: "For the king"
+    source: { kind: option, optionIds: [cavalier-order-lion], levelOf: [cavalier] }
+    minLevel: 8
+    type: Ex
+    summary: "Once per combat, as a swift action, allies within 30 feet gain a competence bonus equal to your Charisma modifier on attack and damage rolls for 1 round."
+    values:
+      - { label: "Bonus", amount: { ability: cha }, format: bonus }
+    effects: []
+  - id: cavalier-order-lion-shield-of-the-liege
+    name: "Shield of the liege"
+    source: { kind: option, optionIds: [cavalier-order-lion], levelOf: [cavalier] }
+    minLevel: 15
+    type: Ex
+    summary: "Adjacent allies gain a +2 shield bonus to AC. As an immediate action, redirect an attack against an adjacent creature to yourself; it's made against your AC."
+    effects: []
+  - id: cavalier-order-shield-challenge
+    name: "Order challenge"
+    source: { kind: option, optionIds: [cavalier-order-shield], levelOf: [cavalier] }
+    type: Ex
+    summary: "+1 morale bonus on attack rolls against your challenge target for 1 minute after it attacks someone other than you, +1 per four levels."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 } }, bonusType: morale, vs: "against your challenge target after it attacks someone else", when: challenge }
+  - id: cavalier-order-shield-skills
+    name: "Order skills"
+    source: { kind: option, optionIds: [cavalier-order-shield], levelOf: [cavalier] }
+    type: Ex
+    summary: "Heal and Knowledge (local) are class skills. Add half your level (minimum +1) on Heal checks on others."
+    effects:
+      - { kind: class-skill, skill: heal }
+      - { kind: class-skill, skill: knowledge-local }
+      - { kind: skill-modifier, skill: heal, value: { level: { divisor: 2 }, min: 1 }, vs: "on others" }
+  - id: cavalier-order-shield-resolute
+    name: "Resolute"
+    source: { kind: option, optionIds: [cavalier-order-shield], levelOf: [cavalier] }
+    minLevel: 2
+    type: Ex
+    summary: "While wearing heavy armor, convert some lethal damage from each melee or ranged hit into nonlethal damage (not ability or energy damage)."
+    values:
+      - { label: "Damage converted", amount: { table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]] }, text: "per hit, in heavy armor" }
+    effects: []
+  - id: cavalier-order-shield-stem-the-tide
+    name: "Stem the tide"
+    source: { kind: option, optionIds: [cavalier-order-shield], levelOf: [cavalier] }
+    minLevel: 8
+    type: Ex
+    summary: "Gain Stand Still as a bonus feat, even without its prerequisites. You can make a normal attack instead of the combat maneuver; if it hits and deals damage, the target stops moving."
+    effects:
+      - { kind: grant-feat, id: stand-still }
+  - id: cavalier-order-shield-protect-the-meek
+    name: "Protect the meek"
+    source: { kind: option, optionIds: [cavalier-order-shield], levelOf: [cavalier] }
+    minLevel: 15
+    type: Ex
+    summary: "As an immediate action, move up to your speed (or your mount's) and make a melee attack, ending adjacent to an enemy. You are staggered on your next turn and can't use this again for 1 round."
+    effects: []
+  - id: cavalier-order-star-challenge
+    name: "Order challenge"
+    source: { kind: option, optionIds: [cavalier-order-star], levelOf: [cavalier] }
+    type: Ex
+    summary: "+1 morale bonus on all saving throws while you threaten your challenge target, +1 per four levels."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { base: 1, level: { divisor: 4 } }, bonusType: morale, when: challenge }
+  - id: cavalier-order-star-skills
+    name: "Order skills"
+    source: { kind: option, optionIds: [cavalier-order-star], levelOf: [cavalier] }
+    type: Ex
+    summary: "Heal and Knowledge (religion) are class skills. You can make Knowledge (religion) checks untrained, and with ranks you add half your level (minimum +1) on checks about your faith."
+    effects:
+      - { kind: class-skill, skill: heal }
+      - { kind: class-skill, skill: knowledge-religion }
+      - { kind: untrained-skill, skill: knowledge-religion }
+      - { kind: skill-modifier, skill: knowledge-religion, value: { level: { divisor: 2 }, min: 1 }, vs: "about your faith" }
+  - id: cavalier-order-star-calling
+    name: "Calling"
+    source: { kind: option, optionIds: [cavalier-order-star], levelOf: [cavalier] }
+    minLevel: 2
+    type: Ex
+    summary: "After a standard-action prayer, add a competence bonus equal to your Charisma modifier on one roll or check within the next minute, once per type of check. Add half your level to paladin or cleric levels for channel energy and lay on hands."
+    uses: { amount: 4, per: day }
+    values:
+      - { label: "Bonus", amount: { ability: cha }, format: bonus }
+    effects: []
+  - id: cavalier-order-star-for-the-faith
+    name: "For the faith"
+    source: { kind: option, optionIds: [cavalier-order-star], levelOf: [cavalier] }
+    minLevel: 8
+    type: Ex
+    summary: "As a free action, gain a morale bonus equal to your Charisma modifier on attack rolls for 1 round; allies of your faith within 30 feet get half (minimum +1)."
+    uses: { amount: { table: [[8, 1], [12, 2], [16, 3], [20, 4]] }, per: day }
+    values:
+      - { label: "Attack bonus", amount: { ability: cha }, format: bonus }
+    effects: []
+  - id: cavalier-order-star-retribution
+    name: "Retribution"
+    source: { kind: option, optionIds: [cavalier-order-star], levelOf: [cavalier] }
+    minLevel: 15
+    type: Ex
+    summary: "Once per round, when an enemy hits you or an adjacent ally of your faith in melee, make an attack of opportunity against it with +2 morale. If its hit was a critical hit, treat it as your challenge target for this attack."
+    effects: []
+  - id: cavalier-order-sword-challenge
+    name: "Order challenge"
+    source: { kind: option, optionIds: [cavalier-order-sword], levelOf: [cavalier] }
+    type: Ex
+    summary: "+1 morale bonus on attack rolls against your challenge target while you are mounted, +1 per four levels."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 } }, bonusType: morale, when: [challenge, mounted] }
+  - id: cavalier-order-sword-skills
+    name: "Order skills"
+    source: { kind: option, optionIds: [cavalier-order-sword], levelOf: [cavalier] }
+    type: Ex
+    summary: "Knowledge (nobility) and Knowledge (religion) are class skills. Add a competence bonus of half your level (minimum +1) on Sense Motive checks to oppose Bluff."
+    effects:
+      - { kind: class-skill, skill: knowledge-nobility }
+      - { kind: class-skill, skill: knowledge-religion }
+      - { kind: skill-modifier, skill: sense-motive, value: { level: { divisor: 2 }, min: 1 }, bonusType: competence, vs: "to oppose Bluff" }
+  - id: cavalier-order-sword-by-my-honor
+    name: "By my honor"
+    source: { kind: option, optionIds: [cavalier-order-sword], levelOf: [cavalier] }
+    minLevel: 2
+    type: Ex
+    summary: "Choose an alignment. While you keep it, gain a +2 morale bonus on one saving throw of your choice."
+    effects: []
+  - id: cavalier-order-sword-mounted-mastery
+    name: "Mounted mastery"
+    source: { kind: option, optionIds: [cavalier-order-sword], levelOf: [cavalier] }
+    minLevel: 8
+    type: Ex
+    summary: "Ignore armor check penalties on Ride checks. On a mounted charge, gain +4 dodge to AC against attacks made during the charge and add your mount's Strength modifier to damage. Gain one bonus feat: Mounted Combat, Ride-By Attack, Skill Focus (Ride), Spirited Charge, Trample or Unseat."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 4, bonusType: dodge, when: [charge, mounted] }
+  - id: cavalier-order-sword-knights-challenge
+    name: "Knight's challenge"
+    source: { kind: option, optionIds: [cavalier-order-sword], levelOf: [cavalier] }
+    minLevel: 15
+    type: Ex
+    summary: "Make a challenge that also adds your Charisma bonus on attack and damage rolls against the target and +4 circumstance on rolls to confirm critical hits against it."
+    uses: { amount: 1, per: day }
+    values:
+      - { label: "Bonus", amount: { ability: cha, abilityPositive: true }, format: bonus }
+    effects: []

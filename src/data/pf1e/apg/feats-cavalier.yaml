@@ -1,0 +1,12 @@
+# Advanced Player's Guide cavalier feat. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/advancedFeats.html), Open Game Content under the OGL 1.0a.
+kind: feats
+entries:
+  - id: practiced-tactician
+    name: "Practiced Tactician"
+    category: general
+    note: "Benefit: You can use your tactician ability to grant allies a teamwork feat one additional time per day. Special: You can gain Practiced Tactician multiple times. Its effects stack. Prerequisite: Tactician class feature."
+    prerequisites:
+      - { kind: class-feature, id: tactician }
+    effects:
+      - { kind: feature-modifier, features: [cavalier-tactician], uses: 1 }

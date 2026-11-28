@@ -54,22 +54,45 @@ export const companionProgression: readonly ReturnType<typeof row>[] = [
   row(15, 11, 9, 9, 5, 15, 8, 12, 6, 7), row(16, 12, 10, 10, 5, 16, 8, 12, 6, 7),
 ];
 
-const sources = [
-  { grantId: 'druid-companion', kind: 'animal', classId: 'druid', offset: 0 },
-  { grantId: 'ranger-companion', kind: 'animal', classId: 'ranger', offset: -3 },
-  { grantId: 'paladin-mount', kind: 'mount', classId: 'paladin', offset: 0 },
-  { grantId: 'wizard-familiar', kind: 'familiar', classId: 'wizard', offset: 0 },
-  { grantId: 'sorcerer-familiar', kind: 'familiar', classId: 'sorcerer', offset: 0 },
-] as const;
-/** Classes whose levels add up for one companion, with the option that proves the class has the bond. */
-const contributions: Record<CompanionKind, { classId: string; bondId: string; offset: number }[]> = {
-  animal: [{ classId: 'druid', bondId: 'druid-bond-companion', offset: 0 }, { classId: 'ranger', bondId: 'ranger-bond-animal', offset: -3 }],
-  familiar: [{ classId: 'wizard', bondId: 'wizard-bond-familiar', offset: 0 }, { classId: 'sorcerer', bondId: 'sorcerer-bond-familiar', offset: 0 }],
-  mount: [{ classId: 'paladin', bondId: 'paladin-bond-mount', offset: 0 }],
-};
+interface Contribution { classId: string; bondId?: string; offset: number }
+interface CompanionSource {
+  grantId: string;
+  kind: CompanionKind;
+  classId: string;
+  contributions: readonly Contribution[];
+  subLabel?: string;
+  divine?: true;
+}
+
+const animalContributions = [
+  { classId: 'druid', bondId: 'druid-bond-companion', offset: 0 },
+  { classId: 'ranger', bondId: 'ranger-bond-animal', offset: -3 },
+];
+const familiarContributions = [
+  { classId: 'wizard', bondId: 'wizard-bond-familiar', offset: 0 },
+  { classId: 'sorcerer', bondId: 'sorcerer-bond-familiar', offset: 0 },
+];
+const sources: readonly CompanionSource[] = [
+  { grantId: 'druid-companion', kind: 'animal', classId: 'druid', contributions: animalContributions },
+  { grantId: 'ranger-companion', kind: 'animal', classId: 'ranger', contributions: animalContributions },
+  {
+    grantId: 'paladin-mount', kind: 'mount', classId: 'paladin', subLabel: 'Divine bond mount', divine: true,
+    contributions: [{ classId: 'paladin', bondId: 'paladin-bond-mount', offset: 0 }],
+  },
+  { grantId: 'wizard-familiar', kind: 'familiar', classId: 'wizard', contributions: familiarContributions },
+  { grantId: 'sorcerer-familiar', kind: 'familiar', classId: 'sorcerer', contributions: familiarContributions },
+  {
+    grantId: 'cavalier-mount', kind: 'mount', classId: 'cavalier', subLabel: 'Cavalier mount',
+    contributions: [{ classId: 'cavalier', offset: 0 }],
+  },
+  {
+    grantId: 'samurai-mount', kind: 'mount', classId: 'samurai', subLabel: 'Samurai mount',
+    contributions: [{ classId: 'samurai', offset: 0 }],
+  },
+];
 const kindLabels: Record<CompanionKind, { label: string; subLabel: string }> = {
   animal: { label: 'Companion', subLabel: 'Animal companion' },
-  mount: { label: 'Mount', subLabel: 'Divine bond mount' },
+  mount: { label: 'Mount', subLabel: 'Mount' },
   familiar: { label: 'Familiar', subLabel: 'Familiar' },
 };
 const abilityOrder: AbilityId[] = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
@@ -187,9 +210,11 @@ function companionSource(catalog: Catalog, result: Result) {
     if (!option) continue;
     const entry = catalog.companions.find(({ optionIds }) => optionIds.includes(option.id));
     const classLevel = result.classBreakdown.find(({ id }) => id === source.classId)?.level ?? 0;
+    const horseMaster = source.classId === 'cavalier' && result.progression.ownedFeatIds.has('horse-master');
     const parts = result.classBreakdown.flatMap(({ id, name, level: classLevel }) => {
-      const share = contributions[source.kind].find(({ classId }) => classId === id);
-      const value = share && owned.has(share.bondId) ? Math.max(0, classLevel + share.offset) : 0;
+      const share = source.contributions.find(({ classId }) => classId === id);
+      const value = horseMaster ? classLevel
+        : share && (!share.bondId || owned.has(share.bondId)) ? Math.max(0, classLevel + share.offset) : 0;
       return value > 0 ? [{ name, classLevel, value }] : [];
     });
     const level = Math.min(20, parts.reduce((sum, { value }) => sum + value, 0));
@@ -207,7 +232,8 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
   const className = result.classBreakdown.find(({ id }) => id === source.classId)?.name ?? source.classId;
   const picks = choices.companion ?? {};
   const base = {
-    entryId: entry.id, optionId: option.id, kind, ...kindLabels[kind], name: picks.name?.trim() || entry.name, species: entry.name,
+    entryId: entry.id, optionId: option.id, kind, label: kindLabels[kind].label, subLabel: source.subLabel ?? kindLabels[kind].subLabel,
+    name: picks.name?.trim() || entry.name, species: entry.name,
     classId: source.classId, className, classLevel, level, levelParts,
   };
   const maneuver = entry.speed.flyManeuver ?? 'average';
@@ -277,7 +303,7 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
   scores.str += progression.strDex;
   scores.dex += progression.strDex;
   for (const id of requested.slice(0, increaseCount)) scores[id] += 1;
-  if (kind === 'mount') scores.int = Math.max(scores.int, 6);
+  if (source.divine) scores.int = Math.max(scores.int, 6);
   const abilities = toAbilities(scores);
   const size = block.size;
   const hd = progression.hd;
@@ -318,9 +344,13 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
       }),
     };
   });
-  const special = [...block.special, ...progressionSpecials(level)];
+  const nonDivineMount = kind === 'mount' && !source.divine;
+  const special = nonDivineMount
+    ? [...new Set([...block.special, ...progressionSpecials(level).filter((entry) => entry !== 'Share spells'),
+      'Combat trained', 'Light Armor Proficiency'])]
+    : [...block.special, ...progressionSpecials(level)];
   let sr: number | undefined;
-  if (kind === 'mount') {
+  if (source.divine) {
     if (classLevel >= 11) {
       const resist = hd >= 11 ? 15 : 10;
       const reduction = hd >= 11 ? '10/evil' : '5/evil';

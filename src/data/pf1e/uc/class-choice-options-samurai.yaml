@@ -1,0 +1,192 @@
+# Ultimate Combat samurai choice options, the order of the warrior and ronin for cavaliers and samurai, and the UC teamwork
+# feats for the cavalier's teamwork feat grant (Advanced Player's Guide). Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/ultimateCombat/classes/samurai.html), Open Game Content under the OGL 1.0a.
+kind: choice-options
+entries:
+  - id: cavalier-order-warrior
+    name: "Order of the Warrior"
+    groupId: class-features
+    grantId: cavalier-order
+    note: "Edicts: protect your lord's life and lands with your own; be truthful, courageous, respectful to elders and masters, and loyal to friends and liege; act with honor and dignity."
+    prerequisites: []
+    effects: []
+  - id: cavalier-order-ronin
+    name: "Ronin"
+    groupId: class-features
+    grantId: cavalier-order
+    note: "Edicts: at least three of your own, approved by your GM. Cavaliers who choose this order are called knights errant."
+    prerequisites: []
+    effects: []
+  - id: samurai-order-warrior
+    name: "Order of the Warrior"
+    groupId: class-features
+    grantId: samurai-order
+    featuresOf: cavalier-order-warrior
+    note: "Edicts: protect your lord's life and lands with your own; be truthful, courageous, respectful to elders and masters, and loyal to friends and liege; act with honor and dignity."
+    prerequisites: []
+    effects: []
+  - id: samurai-order-ronin
+    name: "Ronin"
+    groupId: class-features
+    grantId: samurai-order
+    featuresOf: cavalier-order-ronin
+    note: "Edicts: at least three of your own, approved by your GM. Cavaliers who choose this order are called knights errant."
+    prerequisites: []
+    effects: []
+  - id: samurai-mount-camel
+    name: "Camel"
+    groupId: class-features
+    grantId: samurai-mount
+    companion: camel
+    note: "A mount for a Medium rider."
+    prerequisites: [{ kind: races, ids: [dwarf, elf, half-elf, half-orc, human] }]
+    effects: []
+  - id: samurai-mount-horse
+    name: "Horse"
+    groupId: class-features
+    grantId: samurai-mount
+    companion: horse
+    note: "A mount for a Medium rider."
+    prerequisites: [{ kind: races, ids: [dwarf, elf, half-elf, half-orc, human] }]
+    effects: []
+  - id: samurai-mount-pony
+    name: "Pony"
+    groupId: class-features
+    grantId: samurai-mount
+    companion: pony
+    note: "A mount for a Small rider."
+    prerequisites: [{ kind: races, ids: [gnome, halfling] }]
+    effects: []
+  - id: samurai-mount-wolf
+    name: "Wolf"
+    groupId: class-features
+    grantId: samurai-mount
+    companion: wolf
+    note: "A mount for a Small rider."
+    prerequisites: [{ kind: races, ids: [gnome, halfling] }]
+    effects: []
+  - id: samurai-mount-boar
+    name: "Boar"
+    groupId: class-features
+    grantId: samurai-mount
+    companion: boar
+    note: "A mount for a Small rider, from samurai level 4."
+    prerequisites: [{ kind: races, ids: [gnome, halfling] }, { kind: minimum-class-level, id: samurai, value: 4 }]
+    effects: []
+  - id: samurai-mount-dog
+    name: "Dog"
+    groupId: class-features
+    grantId: samurai-mount
+    companion: dog
+    note: "A mount for a Small rider, from samurai level 4."
+    prerequisites: [{ kind: races, ids: [gnome, halfling] }, { kind: minimum-class-level, id: samurai, value: 4 }]
+    effects: []
+  - id: samurai-weapon-expertise-longbow
+    name: "Longbow"
+    groupId: class-features
+    grantId: samurai-weapon-expertise
+    note: "Draw the longbow as a free action, +2 on critical confirmation rolls with it, and samurai levels count as fighter levels for feats that select it."
+    prerequisites: []
+    effects: []
+  - id: cavalier-teamwork-back-to-back
+    name: "Back to Back"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: [{ kind: skill-ranks, id: perception, value: 3 }]
+    effects: [{ kind: grant-feat, id: back-to-back }]
+  - id: cavalier-teamwork-broken-wing-gambit
+    name: "Broken Wing Gambit"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: [{ kind: skill-ranks, id: bluff, value: 5 }]
+    effects: [{ kind: grant-feat, id: broken-wing-gambit }]
+  - id: cavalier-teamwork-cavalry-formation
+    name: "Cavalry Formation"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: [{ kind: feat, id: mounted-combat }]
+    effects: [{ kind: grant-feat, id: cavalry-formation }]
+  - id: cavalier-teamwork-combat-medic
+    name: "Combat Medic"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: [{ kind: skill-ranks, id: heal, value: 5 }]
+    effects: [{ kind: grant-feat, id: combat-medic }]
+  - id: cavalier-teamwork-coordinated-charge
+    name: "Coordinated Charge"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: [{ kind: feat-count, ids: [allied-spellcaster, back-to-back, broken-wing-gambit, cavalry-formation, combat-medic, coordinated-defense, coordinated-maneuvers, duck-and-cover, enfilading-fire, escape-route, feint-partner, improved-back-to-back, improved-feint-partner, lookout, outflank, pack-attack, paired-opportunists, precise-strike, seize-the-moment, shake-it-off, shield-wall, shielded-caster, stealth-synergy, swap-places, tandem-trip, target-of-opportunity, team-pickpocketing], count: 2, label: "other teamwork feats" }, { kind: minimum-bab, value: 10 }]
+    effects: [{ kind: grant-feat, id: coordinated-charge }]
+  - id: cavalier-teamwork-enfilading-fire
+    name: "Enfilading Fire"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: [{ kind: feat, id: point-blank-shot }, { kind: feat, id: precise-shot }, { kind: feat-count, ids: [allied-spellcaster, back-to-back, broken-wing-gambit, cavalry-formation, combat-medic, coordinated-charge, coordinated-defense, coordinated-maneuvers, duck-and-cover, escape-route, feint-partner, improved-back-to-back, improved-feint-partner, lookout, outflank, pack-attack, paired-opportunists, precise-strike, seize-the-moment, shake-it-off, shield-wall, shielded-caster, stealth-synergy, swap-places, tandem-trip, target-of-opportunity, team-pickpocketing], count: 1, label: "other teamwork feat" }]
+    effects: [{ kind: grant-feat, id: enfilading-fire }]
+  - id: cavalier-teamwork-escape-route
+    name: "Escape Route"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: escape-route }]
+  - id: cavalier-teamwork-feint-partner
+    name: "Feint Partner"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: [{ kind: skill-ranks, id: bluff, value: 1 }]
+    effects: [{ kind: grant-feat, id: feint-partner }]
+  - id: cavalier-teamwork-improved-back-to-back
+    name: "Improved Back to Back"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: [{ kind: feat, id: back-to-back }, { kind: skill-ranks, id: perception, value: 5 }]
+    effects: [{ kind: grant-feat, id: improved-back-to-back }]
+  - id: cavalier-teamwork-improved-feint-partner
+    name: "Improved Feint Partner"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: [{ kind: skill-ranks, id: bluff, value: 1 }, { kind: feat, id: combat-reflexes }, { kind: feat, id: feint-partner }, { kind: minimum-bab, value: 6 }]
+    effects: [{ kind: grant-feat, id: improved-feint-partner }]
+  - id: cavalier-teamwork-pack-attack
+    name: "Pack Attack"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: [{ kind: minimum-bab, value: 1 }]
+    effects: [{ kind: grant-feat, id: pack-attack }]
+  - id: cavalier-teamwork-seize-the-moment
+    name: "Seize the Moment"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: [{ kind: feat, id: combat-reflexes }, { kind: feat, id: improved-critical }]
+    effects: [{ kind: grant-feat, id: seize-the-moment }]
+  - id: cavalier-teamwork-shake-it-off
+    name: "Shake It Off"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: shake-it-off }]
+  - id: cavalier-teamwork-stealth-synergy
+    name: "Stealth Synergy"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: stealth-synergy }]
+  - id: cavalier-teamwork-tandem-trip
+    name: "Tandem Trip"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: tandem-trip }]
+  - id: cavalier-teamwork-target-of-opportunity
+    name: "Target of Opportunity"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: [{ kind: feat, id: point-blank-shot }, { kind: minimum-bab, value: 6 }]
+    effects: [{ kind: grant-feat, id: target-of-opportunity }]
+  - id: cavalier-teamwork-team-pickpocketing
+    name: "Team Pickpocketing"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: [{ kind: skill-ranks, id: bluff, value: 1 }, { kind: skill-ranks, id: sleight-of-hand, value: 1 }]
+    effects: [{ kind: grant-feat, id: team-pickpocketing }]

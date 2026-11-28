@@ -6,7 +6,7 @@ import {
 import { turnedOffMessage, type CharacterCatalog } from '../catalog/character-catalog';
 import { extraAllowance, extraChoiceSources, sameAllowance, type ExtraAllowance, type OwnedEffect } from './effects';
 import type { SourcedEffect } from './features';
-import { firstPrerequisite, type RuleContext } from './prerequisites';
+import { featSubject, firstPrerequisite, type RuleContext } from './prerequisites';
 import type { AlternateTraits } from './racial-traits';
 
 export interface EvaluatedChoiceOption {
@@ -97,7 +97,7 @@ interface SlotDefinition {
 const stats: Record<StatTarget, string> = {
   hp: 'maximum HP', initiative: 'initiative', ac: 'AC', fort: 'Fortitude save',
   ref: 'Reflex save', will: 'Will save', saves: 'saves', attack: 'attack rolls', melee: 'melee attack rolls',
-  ranged: 'ranged attack rolls', damage: 'damage', cmb: 'CMB', cmd: 'CMD', speed: 'speed',
+  ranged: 'ranged attack rolls', damage: 'damage', 'melee-damage': 'melee damage', cmb: 'CMB', cmd: 'CMD', speed: 'speed',
 };
 
 const quietEffects = new Set<ChoiceEffect['kind']>(['rule-feature', 'skill-substitute', 'class-skill', 'defense', 'language', 'weapon-critical', 'flag']);
@@ -173,10 +173,10 @@ function conditionReason(catalog: Catalog, condition: Prerequisite, context: Con
   }
 }
 
-function firstBlocked(catalog: Catalog, conditions: Prerequisite[], context: Context) {
+function firstBlocked(catalog: Catalog, conditions: Prerequisite[], context: Context, subject?: ReturnType<typeof featSubject>) {
   return firstPrerequisite(catalog, conditions, {
     raceId: context.race?.id, classId: context.characterClass?.id, abilities: context.scores, ...context.rules,
-  });
+  }, subject);
 }
 
 /** A grant of another race or class is hidden; it shows only while it still holds a pick, so the pick can be cleared. */
@@ -276,7 +276,7 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
       ],
       effects: feat.effects,
       blocked: pool.category === 'combat' && feat.category !== 'combat'
-        ? 'This slot requires a combat feat.' : firstBlocked(catalog, feat.prerequisites, context),
+        ? 'This slot requires a combat feat.' : firstBlocked(catalog, feat.prerequisites, context, featSubject(feat)),
     }));
   }
   if (pool.kind === 'languages') {
@@ -451,7 +451,7 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, identity: Id
             const candidate = slot.picks.length === 1 ? catalog.feats.find(({ id }) => id === slot.picks[0]) : undefined;
             if (!candidate || feats.has(candidate.id) || (slot.grant.pool.kind === 'feats' && slot.grant.pool.category === 'combat' && candidate.category !== 'combat')
               || featSlots.some((other) => other !== slot && other.picks.includes(candidate.id))
-              || firstBlocked(catalog, candidate.prerequisites, context)) continue;
+              || firstBlocked(catalog, candidate.prerequisites, context, featSubject(candidate))) continue;
             if (candidate.parameter) feats.add(candidate.parameter.baseId);
             for (const effect of candidate.effects) if (effect.kind === 'proficiency') proficiencies.add(effect.id);
             owned.push(...candidate.effects.map((effect): OwnedEffect => ({ effect, source: candidate.name, origin: 'feat' })));

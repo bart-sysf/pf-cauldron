@@ -1,0 +1,25 @@
+# Ultimate Combat samurai weapon expertise choices for the Ultimate Equipment katana, naginata and wakizashi. They live in
+# the UE source so they disappear when UE is off. Collected 2026-11-28 from the legacy PRD (https://legacy.aonprd.com/ultimateCombat/classes/samurai.html), Open Game Content under the OGL 1.0a.
+kind: choice-options
+entries:
+  - id: samurai-weapon-expertise-katana
+    name: "Katana"
+    groupId: class-features
+    grantId: samurai-weapon-expertise
+    note: "Draw the katana as a free action, +2 on critical confirmation rolls with it, and samurai levels count as fighter levels for feats that select it."
+    prerequisites: []
+    effects: []
+  - id: samurai-weapon-expertise-naginata
+    name: "Naginata"
+    groupId: class-features
+    grantId: samurai-weapon-expertise
+    note: "Draw the naginata as a free action, +2 on critical confirmation rolls with it, and samurai levels count as fighter levels for feats that select it."
+    prerequisites: []
+    effects: []
+  - id: samurai-weapon-expertise-wakizashi
+    name: "Wakizashi"
+    groupId: class-features
+    grantId: samurai-weapon-expertise
+    note: "Draw the wakizashi as a free action, +2 on critical confirmation rolls with it, and samurai levels count as fighter levels for feats that select it."
+    prerequisites: []
+    effects: []

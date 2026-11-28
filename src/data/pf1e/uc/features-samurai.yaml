@@ -1,0 +1,183 @@
+# Ultimate Combat samurai class features and the order of the warrior and ronin abilities. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/ultimateCombat/classes/samurai.html), Open Game Content under the OGL 1.0a.
+# The samurai challenge shares the `challenge` state with the cavalier (alternate class), so order bonuses gated on it work for both.
+kind: features
+entries:
+  - id: samurai-challenge
+    name: "Challenge"
+    source: { kind: class, classId: samurai, featureId: challenge }
+    type: Ex
+    summary: "As a swift action, challenge one foe you can see. Your melee attacks against it deal extra damage equal to your samurai level, and you take a -2 penalty to AC against everyone else. The challenge lasts until the target is dead or unconscious or the combat ends. Your order adds a second effect."
+    uses: { amount: { level: { offset: 2, divisor: 3 } }, per: day }
+    state: { id: challenge, name: "Challenging", encounter: true }
+    values:
+      - { label: "Extra damage", amount: { level: {} }, format: bonus, text: "on melee damage against the target" }
+    effects:
+      - { kind: stat-modifier, stat: melee-damage, value: { level: {} }, when: challenge }
+      - { kind: stat-modifier, stat: ac, value: -2, when: challenge }
+      - { kind: stat-modifier, stat: ac, value: 2, vs: "against your challenge target", when: challenge }
+  - id: samurai-mount
+    name: "Mount"
+    source: { kind: class, classId: samurai, featureId: mount }
+    type: Ex
+    summary: "Gain a combat-trained mount that works like a druid's animal companion, using your samurai level as the druid level. It gains Light Armor Proficiency as a bonus feat but not share spells. You take no armor check penalty on Ride checks while riding it. A new mount can be found after a week of mourning."
+    effects: []
+  - id: samurai-order
+    name: "Order"
+    source: { kind: class, classId: samurai, featureId: order }
+    type: Ex
+    summary: "Pledge yourself to an order. It grants class skills, a bonus while you challenge, abilities at 2nd, 8th and 15th level, and edicts. Breaking an edict costs the order's challenge bonus for 24 hours. Changing orders takes a full level of following the new order's edicts without its benefits, except that a samurai can become a ronin at once."
+    effects: []
+  - id: samurai-banner
+    name: "Banner"
+    source: { kind: class, classId: samurai, featureId: banner }
+    type: Ex
+    summary: "While your banner is clearly visible, you and your allies within 60 feet gain a morale bonus on saving throws against fear and on attack rolls made as part of a charge. The banner must be Small or larger and carried or displayed by you or your mount."
+    values:
+      - { label: "Fear saves", amount: { base: 1, level: { divisor: 5 } }, format: bonus, text: morale }
+      - { label: "Charge attacks", amount: { level: { divisor: 5 } }, format: bonus, text: morale }
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { base: 1, level: { divisor: 5 } }, bonusType: morale, vs: "against fear" }
+      - { kind: stat-modifier, stat: melee, value: { level: { divisor: 5 } }, bonusType: morale, when: charge }
+  - id: samurai-bonus-feat
+    name: "Bonus feat"
+    source: { kind: class, classId: samurai, featureId: bonus-feat }
+    type: Ex
+    summary: "At 6th level and every six levels after, gain a bonus combat feat. You must meet its prerequisites."
+    effects: []
+  - id: samurai-demanding-challenge
+    name: "Demanding challenge"
+    source: { kind: class, classId: samurai, featureId: demanding-challenge }
+    type: Ex
+    summary: "While the target of your challenge is in your threatened area, it takes a -2 penalty to AC against attacks made by anyone other than you."
+    effects: []
+  - id: samurai-greater-banner
+    name: "Greater banner"
+    source: { kind: class, classId: samurai, featureId: greater-banner }
+    type: Ex
+    summary: "Your banner also grants allies within 60 feet a +2 morale bonus on saving throws against charm and compulsion. As a standard action, wave it to give each ally within 60 feet another saving throw against one spell or effect targeting them, at the original DC; each ally benefits once per day."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: morale, vs: "against charm and compulsion" }
+  - id: samurai-resolve
+    name: "Resolve"
+    source: { kind: class, classId: samurai, featureId: resolve }
+    type: Ex
+    summary: "Spend a use to: remove fatigued, shaken or sickened as a standard action (from 8th level also exhausted, frightened, nauseated or staggered); roll a Fortitude or Will save twice and take the better result (immediate action); or stabilize and stay conscious below 0 hit points, staggered (immediate action). Defeating your challenge target regains one use."
+    uses: { amount: { level: { offset: 1, divisor: 2 } }, per: day }
+    effects: []
+  - id: samurai-weapon-expertise
+    name: "Weapon expertise"
+    source: { kind: class, classId: samurai, featureId: weapon-expertise }
+    type: Ex
+    summary: "Choose the katana, longbow, naginata or wakizashi. Draw it as a free action as if with Quick Draw, gain +2 on critical confirmation rolls with it, and count your samurai levels as fighter levels for feats that select it, such as Weapon Specialization."
+    effects: []
+  - id: samurai-mounted-archer
+    name: "Mounted archer"
+    source: { kind: class, classId: samurai, featureId: mounted-archer }
+    type: Ex
+    summary: "Your ranged attack penalty is only -2 while your mount takes a double move, and -4 while it runs."
+    effects: []
+  - id: samurai-greater-resolve
+    name: "Greater resolve"
+    source: { kind: class, classId: samurai, featureId: greater-resolve }
+    type: Ex
+    summary: "When a critical hit is confirmed against you, spend a use of resolve as an immediate action to treat it as a normal hit. Effects that trigger only on a critical hit do not trigger."
+    effects: []
+  - id: samurai-honorable-stand
+    name: "Honorable stand"
+    source: { kind: class, classId: samurai, featureId: honorable-stand }
+    type: Ex
+    summary: "As a swift action, make an honorable stand against your challenge target. You are immune to shaken, frightened and panicked, you don't fall unconscious below 0 hit points, and once per day you can spend a use of resolve to reroll a failed save. Retreating from the foe costs you your challenge for 24 hours."
+    uses: { amount: { table: [[11, 1], [16, 2]] }, per: day }
+    effects: []
+  - id: samurai-true-resolve
+    name: "True resolve"
+    source: { kind: class, classId: samurai, featureId: true-resolve }
+    type: Ex
+    summary: "With at least two uses of resolve left, spend all of them to avoid death from any source. You are left alive at -1 hit points (or lower), unconscious and stable."
+    effects: []
+  - id: samurai-last-stand
+    name: "Last stand"
+    source: { kind: class, classId: samurai, featureId: last-stand }
+    type: Ex
+    summary: "When you issue a challenge, make a last stand. Weapon attacks deal you only minimum damage (except criticals), you stay conscious and unstaggered below 0 hit points, and only the target's weapons can kill you. It ends when the challenge ends or you attack another creature."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: cavalier-order-warrior-challenge
+    name: "Order challenge"
+    source: { kind: option, optionIds: [cavalier-order-warrior], levelOf: [cavalier] }
+    type: Ex
+    summary: "DR 1/— against attacks by your challenge target, +1 per four levels."
+    effects:
+      - { kind: defense, defense: dr, label: "— against your challenge target", value: { base: 1, level: { divisor: 4 } }, when: challenge }
+  - id: cavalier-order-warrior-skills
+    name: "Order skills"
+    source: { kind: option, optionIds: [cavalier-order-warrior], levelOf: [cavalier] }
+    type: Ex
+    summary: "Knowledge (history) and Knowledge (nobility) are class skills. You can make Knowledge (nobility) checks untrained, and with ranks you add half your level (minimum +1) on checks about nobility or politics in your land."
+    effects:
+      - { kind: class-skill, skill: knowledge-history }
+      - { kind: class-skill, skill: knowledge-nobility }
+      - { kind: untrained-skill, skill: knowledge-nobility }
+      - { kind: skill-modifier, skill: knowledge-nobility, value: { level: { divisor: 2 }, min: 1 }, vs: "about nobility or politics in your land" }
+  - id: cavalier-order-warrior-honor-in-all-things
+    name: "Honor in all things"
+    source: { kind: option, optionIds: [cavalier-order-warrior], levelOf: [cavalier] }
+    minLevel: 2
+    type: Ex
+    summary: "As a free action, add a +4 morale bonus on one skill check or saving throw."
+    uses: { amount: { table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]] }, per: day }
+    effects: []
+  - id: cavalier-order-warrior-way-of-the-samurai
+    name: "Way of the samurai"
+    source: { kind: option, optionIds: [cavalier-order-warrior], levelOf: [cavalier] }
+    minLevel: 8
+    type: Ex
+    summary: "As a standard action, spend a use of resolve. Once in the next minute, roll an attack roll, skill check or saving throw three times and take the best result."
+    effects: []
+  - id: cavalier-order-warrior-strike-true
+    name: "Strike true"
+    source: { kind: option, optionIds: [cavalier-order-warrior], levelOf: [cavalier] }
+    minLevel: 15
+    type: Ex
+    summary: "Make an attack that is a critical threat if it hits. Confirm it normally; it deals maximum damage (extra dice are rolled), ignores damage reduction, and blinds, deafens, sickens or staggers the target for 1d4 rounds."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: cavalier-order-ronin-challenge
+    name: "Order challenge"
+    source: { kind: option, optionIds: [cavalier-order-ronin], levelOf: [cavalier] }
+    type: Ex
+    summary: "When a creature targets you with a challenge, smite, quarry or similar effect and you challenge it in return, gain a +1 morale bonus on attack rolls against it and +1 dodge to AC against its attacks, +1 per four levels (maximum +6)."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 } }, bonusType: morale, vs: "against your challenge target if it targeted you first", when: challenge }
+      - { kind: stat-modifier, stat: ac, value: { base: 1, level: { divisor: 4 } }, bonusType: dodge, vs: "against your challenge target if it targeted you first", when: challenge }
+  - id: cavalier-order-ronin-skills
+    name: "Order skills"
+    source: { kind: option, optionIds: [cavalier-order-ronin], levelOf: [cavalier] }
+    type: Ex
+    summary: "Knowledge (local) and Survival are class skills."
+    effects:
+      - { kind: class-skill, skill: knowledge-local }
+      - { kind: class-skill, skill: survival }
+  - id: cavalier-order-ronin-self-reliant
+    name: "Self reliant"
+    source: { kind: option, optionIds: [cavalier-order-ronin], levelOf: [cavalier] }
+    minLevel: 2
+    type: Ex
+    summary: "After failing a Will save against an effect lasting longer than 1 round, save again at the end of the second round. When you drop below 0 hit points, roll twice to stabilize on your next turn and take the better result."
+    effects: []
+  - id: cavalier-order-ronin-without-master
+    name: "Without master"
+    source: { kind: option, optionIds: [cavalier-order-ronin], levelOf: [cavalier] }
+    minLevel: 8
+    type: Ex
+    summary: "Once per combat, as an immediate action: go to 1 hit point and stay conscious after an attack drops you below 0 without killing you; reroll a critical confirmation roll; or take 10 on a skill check."
+    effects: []
+  - id: cavalier-order-ronin-chosen-destiny
+    name: "Chosen destiny"
+    source: { kind: option, optionIds: [cavalier-order-ronin], levelOf: [cavalier] }
+    minLevel: 15
+    type: Ex
+    summary: "Roll twice on saving throws against charm and compulsion and take the better result. Once per day, treat one d20 roll as a natural 20, declared before rolling."
+    uses: { amount: 1, per: day }
+    effects: []

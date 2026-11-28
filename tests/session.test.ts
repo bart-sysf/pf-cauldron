@@ -559,3 +559,14 @@ describe('style stances', () => {
     });
   });
 });
+
+it.each(['cavalier', 'samurai'])('spends the %s Challenge use and clears Challenge at encounter end or rest', (classId) => {
+  const choices = { ...createCharacter(), classId, session: startEncounter(emptySession()) };
+  const result = evaluateCharacter(coreCatalog, choices);
+  const featureId = `${classId}-challenge`;
+  const started = startDayState(coreCatalog, choices, featureId, result, result.states);
+  expect(started.choices.activeStates).toContain('challenge');
+  expect(started.choices.session?.spentUses).toEqual({ [featureId]: 1 });
+  expect(endEncounter(coreCatalog, started.choices, {}).choices.activeStates).not.toContain('challenge');
+  expect(rest(coreCatalog, started.choices, 0).activeStates).not.toContain('challenge');
+});

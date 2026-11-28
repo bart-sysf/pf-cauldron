@@ -1,6 +1,6 @@
 # Cauldron
 
-Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), the inquisitor class, character traits, alternate racial traits, favored class options, feats and spells from the Advanced Player's Guide and, from Ultimate Equipment, weapons, armor, special materials, special abilities, gear, kits and services and, from Ultimate Combat, feats with style stances, spells and firearms. Optional Carrion Crown campaign traits can be enabled per character. It also supports crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
+Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), the cavalier and inquisitor classes, character traits, alternate racial traits, favored class options, feats and spells from the Advanced Player's Guide and, from Ultimate Equipment, weapons, armor, special materials, special abilities, gear, kits and services and, from Ultimate Combat, the samurai class, feats with style stances, spells and firearms. Optional Carrion Crown campaign traits can be enabled per character. It also supports crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
 
 ## Develop locally
 
@@ -42,6 +42,8 @@ Each character is one object, `characters/<id>-<readToken>.json`, where the read
 Production runs on the SyS-F K3s cluster from sysf-orchestrator `k3s/apps/pf-featforge` at `cauldron.sysf.app`. Flux deploys each released image in the 1.x range. The pod maps the `/k3s/s3/pf-cauldron` parameter (`S3_*` keys) to the `AWS_*` variables above.
 
 ## Rules sources
+
+The cavalier and samurai class rules come from the legacy PRD. [Cavalier](https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/cavalier.html) · [Samurai](https://legacy.aonprd.com/ultimateCombat/classes/samurai.html)
 
 Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md), the [Advanced Player's Guide provenance](src/data/pf1e/apg/PROVENANCE.md), the [Ultimate Equipment provenance](src/data/pf1e/ue/PROVENANCE.md), the [Ultimate Combat provenance](src/data/pf1e/uc/PROVENANCE.md), the [Carrion Crown Player's Guide provenance](src/data/pf1e/carrion-crown/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.
 
@@ -117,6 +119,12 @@ Put each bundled source in its own directory under `src/data/pf1e/`, with one `m
 A `choice-groups` entry sets the category name and its order. A `choice-grants` entry gives that group an allowance, a pool and an optional owner. The owner can require a named race or class, or any class. A fixed allowance takes one to ten picks. Language grants use the final Intelligence modifier and the race's `bonusLanguages` list. Feat grants specify `general` or `combat`. A fixed feat allowance creates one slot per pick and uses the grant ID for the first, then appends `:2`, `:3`, and so on. Existing `extra-feat` race and class effects produce the same slots.
 
 A `choice-options` entry can join an existing group or target one grant using `grantId`. Requirements can name a `race` or `class`, require `any-class`, or check a `minimum-ability` against the final ability score. Options can modify a statistic or add skill ranks. An ability adjustment pool takes one pick and accepts explicit ability adjustments with identity-based requirements. This lets adjustments count toward later qualifications.
+
+A class can set `alternateOf` to its parent class ID. The samurai sets `alternateOf: cavalier` so a character cannot advance in both classes.
+
+A choice option can set `companion` to the ID of its companion entry. For example, `cavalier-mount-horse` sets `companion: horse`.
+
+An effect can use the `charge` gate for the Charge option and the `mounted` gate for a mounted rider. Cavalier's charge uses `when: [charge, mounted]` so its attack and AC adjustments apply together on a mounted charge.
 
 An option in a class-owned grant can use `featuresOf` to activate the features of another option at the owning class level. An inquisitor's War domain uses `featuresOf: cleric-domain-war`. If the character also holds War as a cleric, both class levels count for its powers.
 

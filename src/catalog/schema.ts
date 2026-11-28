@@ -61,7 +61,7 @@ const abilityAdjustment = z.strictObject({
 });
 const statModifier = z.strictObject({
   kind: z.literal('stat-modifier'),
-  stat: z.enum(['hp', 'initiative', 'ac', 'fort', 'ref', 'will', 'saves', 'attack', 'melee', 'ranged', 'damage', 'cmb', 'cmd', 'speed']),
+  stat: z.enum(['hp', 'initiative', 'ac', 'fort', 'ref', 'will', 'saves', 'attack', 'melee', 'ranged', 'damage', 'melee-damage', 'cmb', 'cmd', 'speed']),
   value: amount,
   weapon: id.optional(),
   weaponGroup: weaponGroup.optional(),
@@ -88,7 +88,7 @@ const defense = z.strictObject({
 const ruleFeature = z.strictObject({ kind: z.literal('rule-feature'), id });
 const languageEffect = z.strictObject({ kind: z.literal('language'), id });
 const cmbClassLevel = z.strictObject({ kind: z.literal('cmb-class-level'), classId: id });
-const flag = z.strictObject({ kind: z.literal('flag'), flag: z.enum(['uncanny-dodge', 'weapon-finesse', 'steady-speed']) });
+const flag = z.strictObject({ kind: z.literal('flag'), flag: z.enum(['uncanny-dodge', 'weapon-finesse', 'steady-speed', 'mighty-charge', 'supreme-charge']) });
 const combatFlagId = z.enum(['flat-footed', 'denied-dex', 'half-speed', 'no-run', 'no-move', 'prone', 'no-two-hands', 'no-actions', 'extra-attack']);
 const combatFlag = z.strictObject({ kind: z.literal('combat-flag'), flag: combatFlagId, when: id.optional() });
 const weaponCritical = z.strictObject({ kind: z.literal('weapon-critical'), weapon: id });
@@ -198,6 +198,7 @@ const choiceOption = z.strictObject({
   /** Race feature ids this option replaces (alternate racial traits). */
   replaces: z.array(id).min(1).optional(),
   featuresOf: id.optional(),
+  companion: id.optional(),
   /** Favored class option: its effects apply once for every `perPicks` picks. */
   favored: z.strictObject({ perPicks: z.number().int().min(1).max(6).optional() }).optional(),
   prerequisites: z.array(prerequisite),
@@ -249,6 +250,7 @@ const classProgression = z.strictObject({
 const characterClass = z.strictObject({
   ...entity,
   ...descriptions,
+  alternateOf: id.optional(),
   hitDie: z.union([z.literal(6), z.literal(8), z.literal(10), z.literal(12)]),
   skillRanks: z.number().int().min(1).max(20),
   bab: z.number().int().min(0).max(1),

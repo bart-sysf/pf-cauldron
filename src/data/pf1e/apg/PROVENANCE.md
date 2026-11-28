@@ -42,3 +42,10 @@ shown as text.
   [race](https://aonprd.com/Traits.aspx?Type=Race),
   [religion](https://aonprd.com/Traits.aspx?Type=Religion),
   [regional](https://aonprd.com/Traits.aspx?Type=Region).
+
+- `classes-cavalier.yaml` defines the cavalier and its 20 levels. [Cavalier](https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/cavalier.html)
+- `features-cavalier.yaml` defines the cavalier’s features and the six APG orders. [Cavalier](https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/cavalier.html)
+- `class-choice-grants-cavalier.yaml` defines the slots for orders, mounts, teamwork feats, combat feats and Mounted Mastery. [Cavalier](https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/cavalier.html)
+- `class-choice-options-cavalier.yaml` defines the APG order, mount, teamwork and Mounted Mastery picks, including the shared samurai orders. [Cavalier](https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/cavalier.html)
+- `favored-class-options-cavalier.yaml` defines the elf and human cavalier favored class benefits. [Advanced races](https://legacy.aonprd.com/advancedPlayersGuide/advancedRaces.html)
+- `feats-cavalier.yaml` defines Practiced Tactician. [APG feats](https://legacy.aonprd.com/advancedPlayersGuide/advancedFeats.html)
