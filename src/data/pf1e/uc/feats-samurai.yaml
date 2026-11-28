@@ -1,0 +1,12 @@
+# Ultimate Combat cavalier feat. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html), Open Game Content under the OGL 1.0a.
+kind: feats
+entries:
+  - id: horse-master
+    name: "Horse Master"
+    category: combat
+    note: "Benefit: Use your character level to determine your effective druid level for determining the powers and abilities of your mount. Normal: You use your cavalier level to determine your effective druid level for determining the powers and abilities of your mount. Prerequisites: Expert trainer class feature, Ride 6 ranks."
+    prerequisites:
+      - { kind: class-feature, id: expert-trainer }
+      - { kind: skill-ranks, id: ride, value: 6 }
+    effects: []

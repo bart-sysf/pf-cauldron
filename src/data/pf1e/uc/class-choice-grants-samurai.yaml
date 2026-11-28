@@ -1,0 +1,36 @@
+# Ultimate Combat samurai choices. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/ultimateCombat/classes/samurai.html), Open Game Content under the OGL 1.0a.
+kind: choice-grants
+entries:
+  - id: samurai-order
+    name: "Samurai order"
+    groupId: class-features
+    owner: { kind: class, id: samurai }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: samurai, levels: [1] }
+  - id: samurai-mount
+    name: "Samurai mount"
+    groupId: class-features
+    owner: { kind: class, id: samurai }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: samurai, levels: [1] }
+  - id: samurai-weapon-expertise
+    name: "Weapon expertise"
+    groupId: class-features
+    owner: { kind: class, id: samurai }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: samurai, levels: [3] }
+  - id: samurai-bonus-feat
+    name: "Samurai bonus feat"
+    groupId: class-features
+    owner: { kind: class, id: samurai }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: feats, category: combat }
+    required: true
+    trigger: { kind: class-level, classId: samurai, levels: [6, 12, 18] }

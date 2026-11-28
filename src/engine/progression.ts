@@ -6,7 +6,7 @@ import { activeFeatures, evaluateSheet, type SheetInput, type SourcedEffect } fr
 import { emptySession } from './character';
 import { hasSessionEffects, sessionEffects } from './session';
 import { evaluateGrants, featPool, levelGrants, type LevelGrant } from './level-grants';
-import { classEligibility, firstPrerequisite, ruleId, type RuleContext } from './prerequisites';
+import { classEligibility, featSubject, firstPrerequisite, ruleId, type RuleContext } from './prerequisites';
 import { alternateTraits } from './racial-traits';
 import { favoredEffects, favoredOptions, favoredViews } from './favored';
 import { alignedCasters, opposedSpellReason } from './spell-preparation';
@@ -393,8 +393,14 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
       favoredDue: false, hpGain: null, rankBudget: null, replacementChoices: [] as ReplacementChoice[] };
   }
   const alignmentIssue = classEligibility(catalog, entry, choices.alignment, choices.deityId, choices.divineConcept);
-  if (validateAlignment && alignmentIssue) {
-    issues.push(alignmentIssue);
+  const parent = entry.alternateOf && next.classes.has(entry.alternateOf)
+    ? catalog.classes.find(({ id }) => id === entry.alternateOf) : undefined;
+  const alternate = parent ? entry : catalog.classes.find(({ id, alternateOf }) => alternateOf === entry.id && next.classes.has(id));
+  const classIssue = alternate
+    ? { field: 'class', message: `A character can't have levels in both ${(parent ?? entry).name} and ${alternate.name}.` }
+    : validateAlignment ? alignmentIssue : undefined;
+  if (classIssue) {
+    issues.push(classIssue);
     return { next, issues, entry, classLevel, totalLevel, abilityDue, groups: [] as EvaluatedChoiceGroup[],
       favoredDue: false, hpGain: null, rankBudget: null, replacementChoices: [] as ReplacementChoice[] };
   }
@@ -448,7 +454,7 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
       const remaining = next.purchasedFeats.filter((option) => option !== feat);
       const nextContext = makeRuleContext(catalog, choices, next.classes, next.scores, next.ranks, next.selected, remaining.map(({ id }) => id));
       const options = featPool(catalog, 'combat').filter((option) => !nextContext.feats?.has(option.id)
-        && option.id !== feat.id && !firstPrerequisite(catalog, option.prerequisites, nextContext));
+        && option.id !== feat.id && !firstPrerequisite(catalog, option.prerequisites, nextContext, option.featSubject));
       if (options.length) replacements.push({ kind: 'feat', grantId: fighterId, previousId: feat.id, options: options.map(({ id }) => id) });
     }
   }
@@ -475,7 +481,7 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
       const other = catalog.feats.find((candidate) => candidate.id === id);
       return other?.prerequisites.some((rule) => rule.kind === 'feat'
         && (rule.id === oldFeat.id || rule.id === oldFeat.parameter?.baseId)
-        && firstPrerequisite(catalog, [rule], replaced));
+        && firstPrerequisite(catalog, [rule], replaced, featSubject(other)));
     });
     if (stranded) {
       add('replacement', `This would invalidate ${catalog.feats.find(({ id }) => id === stranded.id)?.name ?? stranded.id}.`);
@@ -553,7 +559,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const sheetInput: SheetInput = {
     catalog, race: catalog.races.find(({ id }) => id === choices.raceId), classLevels: state.classes, totalLevel,
     selected: state.selected, feats: context.feats ?? new Set(), replaced: new Set(alternateTraits(catalog, choices.raceId, choices.picks).replaced.keys()), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
-    scores: state.scores, activeStates: choices.activeStates ?? [], options: session.options, sourcedEffects: [...state.effects, ...sessionEffects(catalog, session, { bab: basis.bab, acrobaticsRanks: state.ranks.acrobatics ?? 0, mountedArchery: context.feats?.has('mounted-archery') ?? false })], base: basis,
+    scores: state.scores, activeStates: choices.activeStates ?? [], options: session.options, mounted: session.mounted !== undefined, sourcedEffects: [...state.effects, ...sessionEffects(catalog, session, { bab: basis.bab, acrobaticsRanks: state.ranks.acrobatics ?? 0, mountedArchery: Boolean(context.feats?.has('mounted-archery') || context.features?.has('mounted-archer')) })], base: basis,
     hasClass: Boolean(startingEntry), hitDice,
     favoredHp: choices.advancement.filter(({ classId, favoredBenefit }) => favoredBenefit === 'hp' && favored.includes(classId)).length,
     ranks: state.ranks, classSkills,
@@ -563,17 +569,17 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     },
     equipment: {
       inventory: choices.inventory, proficiencies: context.proficiencies ?? new Set(), iterativeAttacks,
-      ...(combat ? { combat: { includeCarried: true, freeAmmo: choices.house?.freeAmmo === true, mounted: session.mounted !== undefined } } : {}),
+      ...(combat ? { combat: { includeCarried: true, freeAmmo: choices.house?.freeAmmo === true } } : {}),
     },
   };
   const sheet = evaluateSheet(sheetInput);
   // Only a session with effects needs a second pass to show what the effects change.
   const baseline = hasSessionEffects(session)
-    ? evaluateSheet({ ...sheetInput, options: undefined, sourcedEffects: state.effects })
+    ? evaluateSheet({ ...sheetInput, options: undefined, mounted: false, sourcedEffects: state.effects })
     : sheet;
   // The Combat view compares against the character with no states and no table effects at all.
   const plain = combat && (hasSessionEffects(session) || (choices.activeStates ?? []).length)
-    ? evaluateSheet({ ...sheetInput, activeStates: [], options: undefined, sourcedEffects: state.effects })
+    ? evaluateSheet({ ...sheetInput, activeStates: [], options: undefined, mounted: false, sourcedEffects: state.effects })
     : baseline === sheet || !combat ? sheet : baseline;
   const { stats, skills } = sheet;
   const selectedFeatures = [...state.selected].flatMap((id) => {

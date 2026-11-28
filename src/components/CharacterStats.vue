@@ -22,7 +22,7 @@ function signed(value: number | null) {
 
 const targetLabels: Record<string, string> = {
   saves: 'Saves', ac: 'AC', fort: 'Fortitude', ref: 'Reflex', will: 'Will', attack: 'Attack', melee: 'Melee attack',
-  ranged: 'Ranged attack', damage: 'Damage', cmb: 'CMB', cmd: 'CMD', speed: 'Speed', initiative: 'Initiative', hp: 'HP',
+  ranged: 'Ranged attack', damage: 'Damage', 'melee-damage': 'Melee damage', cmb: 'CMB', cmd: 'CMD', speed: 'Speed', initiative: 'Initiative', hp: 'HP',
 };
 const lines = computed(() => props.conditionals.filter(({ target }) => !target.startsWith('skill:')).map((entry) =>
   `${targetLabels[entry.target] ?? entry.target} ${conditionalAmount(entry)}${entry.vs === 'always' ? '' : ` ${vsText(entry.vs)}`} (${entry.sources.join(', ')})`));

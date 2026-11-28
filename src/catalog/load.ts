@@ -2,7 +2,7 @@ import { parseDocument } from 'yaml';
 import { spellItemBasis } from '../engine/spell-items';
 import { documentSchema } from './schema';
 import {
-  abilityNames, combatOptionGates, gateIds, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
+  abilityNames, combatOptionGates, gateIds, sessionGates, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
   type Entity, type Effect, type GrantOwner, type Manifest, type Prerequisite,
 } from './types';
 
@@ -223,24 +223,36 @@ export function loadCatalog(files: Record<string, string>): Catalog {
 
   const races = new Set(catalog.races.map(({ id }) => id));
   const deities = new Set(catalog.deities.map(({ id }) => id));
-  const classes = new Set(catalog.classes.map(({ id }) => id));
+  const classes = new Map(catalog.classes.map((entry) => [entry.id, entry]));
   const feats = new Set(catalog.feats.map(({ id, parameter }) => parameter?.baseId ?? id).concat(catalog.feats.map(({ id }) => id)));
   const skills = new Set(catalog.skills.map(({ id }) => id));
   const languages = new Set(catalog.languages.map(({ id }) => id));
   const entryLocation = (kind: string, id: string) => entities.get(`${kind}:${id}`)!.replace(/\.id$/, '');
   const optionIds = new Set(catalog.choiceOptions.map(({ id }) => id));
   const stateLocations = new Map<string, string>();
+  const stateOwners = new Map<string, { classId: string; name: string; encounter?: boolean }>();
   for (const feature of catalog.features) {
     if (!feature.state) continue;
+    const { id, name, encounter } = feature.state;
     const location = `${entryLocation('features', feature.id)}.state.id`;
-    register(stateLocations, feature.state.id, location, 'state ID');
+    const classId = feature.source.kind === 'class' ? feature.source.classId : undefined;
+    const previous = stateOwners.get(id);
+    const related = classId && previous && (classes.get(classId)?.alternateOf === previous.classId
+      || classes.get(previous.classId)?.alternateOf === classId);
+    if (related && previous.name === name && previous.encounter === encounter) {
+      // Allow one pair of alternate classes to share a state, with the original location retained for errors.
+      stateOwners.delete(id);
+    } else {
+      register(stateLocations, id, location, 'state ID');
+      if (classId) stateOwners.set(id, { classId, name, encounter });
+    }
     feature.state.choices?.forEach(({ id }, index) => {
       register(stateLocations, id, `${entryLocation('features', feature.id)}.state.choices.${index}.id`, 'state ID');
     });
   }
   const skillTargets = new Set([...skills, 'knowledge', 'craft', 'perform', 'all']);
   const equipmentStates = new Set(['equipment-unarmored', 'equipment-not-heavy']);
-  const optionGates = new Set<string>(combatOptionGates);
+  const optionGates = new Set<string>([...combatOptionGates, ...sessionGates]);
   const weaponTargets = new Set([
     ...catalog.items.filter(({ type }) => type === 'weapon').map(({ id }) => id),
     ...catalog.feats.flatMap(({ parameter }) => parameter?.kind === 'weapon' ? [parameter.target] : []), 'unarmed-strike',
@@ -284,6 +296,10 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   for (const entry of catalog.classes) {
     const location = entryLocation('classes', entry.id);
+    if (entry.alternateOf) {
+      const parent = classes.get(entry.alternateOf) ?? fail(`${location}.alternateOf`, `unknown reference ${entry.alternateOf}`);
+      if (parent.alternateOf) fail(`${location}.alternateOf`, `${parent.id} cannot itself be an alternate class`);
+    }
     references(`${location}.classSkills`, entry.classSkills, skills);
     const progression = entry.progression;
     if (!progression) continue;
@@ -354,7 +370,17 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (condition.replaces?.includes(condition.id)) fail(`${location}.replaces`, 'a condition cannot replace itself');
     checkEffects(`${location}.effects`, condition.effects);
   }
-  const companionOptionGrants = ['druid-companion', 'ranger-companion', 'paladin-mount', 'wizard-familiar', 'sorcerer-familiar'];
+  const companionIndexes = new Map(catalog.companions.map(({ id }, index) => [id, index]));
+  for (const option of catalog.choiceOptions) {
+    if (!option.companion) continue;
+    const location = `${entryLocation('choice-options', option.id)}.companion`;
+    const index = companionIndexes.get(option.companion) ?? fail(location, `unknown reference ${option.companion}`);
+    const entry = catalog.companions[index];
+    if (entry.optionIds.includes(option.id)) fail(location, `${option.id} is already listed by ${entry.id}`);
+    catalog.companions[index] = { ...entry, optionIds: [...entry.optionIds, option.id] };
+  }
+  const companionOptionGrants = ['druid-companion', 'ranger-companion', 'paladin-mount', 'wizard-familiar', 'sorcerer-familiar',
+    'cavalier-mount', 'samurai-mount'];
   const companionByOption = new Map<string, string>();
   for (const entry of catalog.companions) {
     const location = entryLocation('companions', entry.id);

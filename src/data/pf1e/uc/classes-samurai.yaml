@@ -1,0 +1,207 @@
+# Ultimate Combat samurai, an alternate class of the cavalier. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/ultimateCombat/classes/samurai.html), Open Game Content under the OGL 1.0a.
+kind: classes
+entries:
+  - id: samurai
+    name: Samurai
+    alternateOf: cavalier
+    hitDie: 10
+    skillRanks: 4
+    bab: 1
+    fort: 2
+    ref: 0
+    will: 0
+    classSkills:
+      - bluff
+      - climb
+      - craft-alchemy
+      - craft-armor
+      - craft-baskets
+      - craft-books
+      - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
+      - craft-clothing
+      - craft-glass
+      - craft-jewelry
+      - craft-leather
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
+      - craft-traps
+      - craft-weapons
+      - diplomacy
+      - handle-animal
+      - intimidate
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
+      - profession-farmer
+      - profession-fisherman
+      - profession-gambler
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
+      - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
+      - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
+      - profession-warden
+      - profession-woodcutter
+      - ride
+      - sense-motive
+      - swim
+    effects: []
+    features:
+      - "Challenge 1/day"
+      - "Mount"
+      - "Order"
+      - "Resolve"
+      - "Weapon and armor proficiency"
+    proficiencies:
+      - simple-weapons
+      - martial-weapons
+      - katana
+      - naginata
+      - wakizashi
+      - light-armor
+      - medium-armor
+      - heavy-armor
+      - shields
+    progression:
+      bab: fast
+      goodSaves:
+        - fort
+      levels:
+        - level: 1
+          features:
+            - "Challenge 1/day"
+            - "Mount"
+            - "Order"
+            - "Resolve"
+          featureIds:
+            - challenge
+            - mount
+            - order
+            - resolve
+        - level: 2
+          features:
+            - "Order ability"
+          featureIds:
+            - order-ability
+        - level: 3
+          features:
+            - "Weapon expertise"
+          featureIds:
+            - weapon-expertise
+        - level: 4
+          features:
+            - "Challenge 2/day"
+            - "Mounted archer"
+          featureIds:
+            - challenge
+            - mounted-archer
+        - level: 5
+          features:
+            - "Banner"
+          featureIds:
+            - banner
+        - level: 6
+          features:
+            - "Bonus feat"
+          featureIds:
+            - bonus-feat
+        - level: 7
+          features:
+            - "Challenge 3/day"
+          featureIds:
+            - challenge
+        - level: 8
+          features:
+            - "Order ability"
+          featureIds:
+            - order-ability
+        - level: 9
+          features:
+            - "Greater resolve"
+          featureIds:
+            - greater-resolve
+        - level: 10
+          features:
+            - "Challenge 4/day"
+          featureIds:
+            - challenge
+        - level: 11
+          features:
+            - "Honorable stand"
+          featureIds:
+            - honorable-stand
+        - level: 12
+          features:
+            - "Bonus feat"
+            - "Demanding challenge"
+          featureIds:
+            - bonus-feat
+            - demanding-challenge
+        - level: 13
+          features:
+            - "Challenge 5/day"
+          featureIds:
+            - challenge
+        - level: 14
+          features:
+            - "Greater banner"
+          featureIds:
+            - greater-banner
+        - level: 15
+          features:
+            - "Order ability"
+          featureIds:
+            - order-ability
+        - level: 16
+          features:
+            - "Challenge 6/day"
+          featureIds:
+            - challenge
+        - level: 17
+          features:
+            - "True resolve"
+          featureIds:
+            - true-resolve
+        - level: 18
+          features:
+            - "Bonus feat"
+          featureIds:
+            - bonus-feat
+        - level: 19
+          features:
+            - "Challenge 7/day"
+          featureIds:
+            - challenge
+        - level: 20
+          features:
+            - "Last stand"
+          featureIds:
+            - last-stand

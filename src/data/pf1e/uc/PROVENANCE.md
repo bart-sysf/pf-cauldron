@@ -45,3 +45,9 @@ the [Open Game License](../core/OGL-1.0a.txt). All files were collected on
 
 The sheet computes the bonuses it has a statistic for. The rest of each rule is
 shown as text.
+
+- `classes-samurai.yaml` defines the samurai and its 20 levels. [Samurai](https://legacy.aonprd.com/ultimateCombat/classes/samurai.html)
+- `features-samurai.yaml` defines samurai, Ronin and Order of the Warrior features. [Samurai](https://legacy.aonprd.com/ultimateCombat/classes/samurai.html)
+- `class-choice-grants-samurai.yaml` defines slots for the samurai’s order, mount, weapon expertise and bonus feats. [Samurai](https://legacy.aonprd.com/ultimateCombat/classes/samurai.html)
+- `class-choice-options-samurai.yaml` defines the UC order, samurai mount, longbow expertise and cavalier teamwork picks. [Samurai](https://legacy.aonprd.com/ultimateCombat/classes/samurai.html) · [UC feats](https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html)
+- `feats-samurai.yaml` defines Horse Master. [UC feats](https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html)

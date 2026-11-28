@@ -1,6 +1,6 @@
 import type { OwnedEffect } from './effects';
 import { isWeaponProficient } from './proficiency';
-import { abilityNames, type AbilityId, type Catalog, type CharacterClass, type Prerequisite } from '../catalog/types';
+import { abilityNames, type AbilityId, type Catalog, type CharacterClass, type Feat, type Prerequisite } from '../catalog/types';
 
 export interface RuleContext {
   raceId?: string;
@@ -27,7 +27,14 @@ function domainName(catalog: Catalog, id: string) {
     ?? id.replaceAll('-', ' ').replace(/^./, (char) => char.toUpperCase());
 }
 
-export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context: RuleContext): string | undefined {
+type FeatSubject = { weapon?: string };
+
+export function featSubject(feat: Feat): FeatSubject | undefined {
+  const { parameter } = feat;
+  return parameter?.kind === 'weapon' ? { weapon: parameter.target } : undefined;
+}
+
+export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context: RuleContext, subject?: FeatSubject): string | undefined {
   switch (rule.kind) {
     case 'race':
       if (context.raceId !== rule.id) return `Requires ${catalog.races.find(({ id }) => id === rule.id)?.name ?? rule.id} as your race.`;
@@ -66,9 +73,13 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
     case 'minimum-caster-level':
       if ((context.casterLevel ?? 0) < rule.value) return `Requires caster level ${rule.value}.`;
       break;
-    case 'minimum-class-level':
-      if ((context.classLevels?.get(rule.id) ?? 0) < rule.value) return `Requires ${catalog.classes.find(({ id }) => id === rule.id)?.name ?? rule.id} level ${rule.value}.`;
+    case 'minimum-class-level': {
+      const expertise = rule.id === 'fighter' && subject?.weapon
+        && context.features?.has(`samurai-weapon-expertise-${subject.weapon}`);
+      const level = (context.classLevels?.get(rule.id) ?? 0) + (expertise ? context.classLevels?.get('samurai') ?? 0 : 0);
+      if (level < rule.value) return `Requires ${catalog.classes.find(({ id }) => id === rule.id)?.name ?? rule.id} level ${rule.value}.`;
       break;
+    }
     case 'skill-ranks':
       if ((context.skillRanks?.[rule.id] ?? 0) < rule.value) {
         return `Requires ${rule.value} ${rule.value === 1 ? 'rank' : 'ranks'} in ${catalog.skills.find(({ id }) => id === rule.id)?.name ?? rule.id}.`;
@@ -83,7 +94,7 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
     case 'any-of': {
       const reasons: string[] = [];
       for (const child of rule.rules) {
-        const reason = prerequisiteReason(catalog, child, context);
+        const reason = prerequisiteReason(catalog, child, context, subject);
         if (reason === undefined) return;
         reasons.push(reason.replace(/^Requires /, '').replace(/\.$/, ''));
       }
@@ -117,9 +128,9 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
   }
 }
 
-export function firstPrerequisite(catalog: Catalog, rules: Prerequisite[], context: RuleContext) {
+export function firstPrerequisite(catalog: Catalog, rules: Prerequisite[], context: RuleContext, subject?: FeatSubject) {
   for (const rule of rules) {
-    const reason = prerequisiteReason(catalog, rule, context);
+    const reason = prerequisiteReason(catalog, rule, context, subject);
     if (reason) return reason;
   }
 }

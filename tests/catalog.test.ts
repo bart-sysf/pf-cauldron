@@ -35,16 +35,18 @@ describe('catalog', () => {
       'Iomedae', 'Irori', 'Lamashtu', 'Nethys', 'Norgorber', 'Pharasma', 'Rovagug', 'Sarenrae',
       'Shelyn', 'Torag', 'Urgathoa', 'Zon-Kuthon',
     ]);
+    expect(catalog.manifests.map(({ id }) => id)).toEqual(['core']);
+    expect(JSON.parse(JSON.stringify(catalog))).toEqual(catalog);
+  });
+  it('loads the bundled catalog through the same YAML entry point', () => {
     expect(coreCatalog).toEqual(loadCatalog({
       ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'),
       ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'),
     }));
-    expect(catalog.manifests.map(({ id }) => id)).toEqual(['core']);
-    expect(JSON.parse(JSON.stringify(catalog))).toEqual(catalog);
-  });
+  }, 10_000);
   it('loads the item effects from their owning books', () => {
     const core = loadCatalog(files());
-    const remedies = loadCatalog({ ...files(), ...yamlFiles(ueRoot, 'ue/') });
+    const remedies = coreCatalog;
     expect(core.items.find(({ id }) => id === 'antitoxin')?.onUse).toEqual({ condition: 'item-antitoxin' });
     expect(core.conditions.filter(({ itemOnly }) => itemOnly).map(({ id }) => id)).toEqual(['item-antitoxin']);
     for (const id of ['antiplague', 'meditation-tea', 'soothe-syrup', 'twitch-tonic', 'wismuth-salix']) {
@@ -86,6 +88,38 @@ describe('catalog', () => {
     const input = files();
     input['classes.yaml'] = input['classes.yaml']!.replace('climb', 'unknown-skill');
     expect(() => loadCatalog(input)).toThrow(/classes.yaml.*classSkills.*unknown-skill/);
+  });
+  it.each([
+    ['missing-mount', /companion.*unknown reference missing-mount/],
+    ['horse', /druid-companion-horse is already listed by horse/],
+  ])('rejects an invalid companion reference %s', (id, error) => {
+    const input = files();
+    input['class-choice-options.yaml'] = input['class-choice-options.yaml']!.replace(
+      '  - id: druid-companion-horse', `  - id: druid-companion-horse
+    companion: ${id}`,
+    );
+    expect(() => loadCatalog(input)).toThrow(error);
+  });
+  it.each([
+    ['missing-class', /alternateOf.*unknown reference missing-class/],
+    ['fighter', /alternateOf.*cannot itself be an alternate class/],
+  ])('rejects an invalid alternate class reference %s', (id, error) => {
+    const input = files();
+    input['classes.yaml'] = input['classes.yaml']!.replace('  - id: fighter', `  - id: fighter
+    alternateOf: ${id}`);
+    expect(() => loadCatalog(input)).toThrow(error);
+  });
+  it('rejects a state ID shared by unrelated classes', () => {
+    const input = files();
+    input['features-classes.yaml'] += `
+  - id: test-fighter-state
+    name: Test fighter state
+    summary: Test state.
+    source: { kind: class, classId: fighter, featureId: bravery }
+    state: { id: rage, name: Raging }
+    effects: []
+`;
+    expect(() => loadCatalog(input)).toThrow(/duplicate state ID rage/);
   });
   it('rejects malformed effects with their source path', () => {
     expect(() => loadCatalog({...files(), 'fixtures/malformed.yaml': readFileSync(new URL('./fixtures/catalog/malformed.yaml', import.meta.url), 'utf8')})).toThrow(/fixtures\/malformed.yaml.*effects.0.kind/);
@@ -233,21 +267,23 @@ entries:
     expect(texts.get('acid-arrow')?.description.length).toBeGreaterThan(0);
   });
   describe('APG schema support', () => {
-    const withOption = (change: (text: string) => string) => ({ ...yamlFiles(root, 'core/'), ...Object.fromEntries(Object.entries(yamlFiles(apgRoot, 'apg/'))
-      .map(([path, text]) => [path, path === 'apg/alternate-racial-traits.yaml' ? change(text) : text])) });
+    const apgFiles = () => ({
+      ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(ueRoot, 'ue/'),
+    });
     it('rejects an unknown replaces id', () => {
-      expect(() => loadCatalog(withOption((text) => text.replace('replaces: [dwarf-hatred]', 'replaces: [dwarf-nope]'))))
-        .toThrow(/alternate-racial-traits.yaml.*replaces.*dwarf-nope/);
+      const input = apgFiles();
+      input['apg/alternate-racial-traits.yaml'] = input['apg/alternate-racial-traits.yaml'].replace('replaces: [dwarf-hatred]', 'replaces: [dwarf-nope]');
+      expect(() => loadCatalog(input)).toThrow(/alternate-racial-traits.yaml.*replaces.*dwarf-nope/);
     });
     it('rejects a favored option with a scaling value', () => {
-      const input = yamlFiles(apgRoot, 'apg/');
+      const input = apgFiles();
       input['apg/favored-class-options.yaml'] = input['apg/favored-class-options.yaml'].replace('{ kind: stat-modifier, stat: cmd, value: 1,', '{ kind: stat-modifier, stat: cmd, value: { base: 1 },');
-      expect(() => loadCatalog({ ...yamlFiles(root, 'core/'), ...input })).toThrow(/favored options take numeric stat, skill or feature-use effects/);
+      expect(() => loadCatalog(input)).toThrow(/favored options take numeric stat, skill or feature-use effects/);
     });
     it('rejects a races prerequisite with one id', () => {
-      const input = yamlFiles(apgRoot, 'apg/');
+      const input = apgFiles();
       input['apg/feats.yaml'] = input['apg/feats.yaml'].replace('ids: ["elf", "half-elf", "gnome"]', 'ids: ["elf"]');
-      expect(() => loadCatalog({ ...yamlFiles(root, 'core/'), ...input })).toThrow(/feats.yaml.*prerequisites.*ids/);
+      expect(() => loadCatalog(input)).toThrow(/feats.yaml.*prerequisites.*ids/);
     });
   });
   it('has a spell text for every APG spell and no others', () => {

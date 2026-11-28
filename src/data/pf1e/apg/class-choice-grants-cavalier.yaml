@@ -1,0 +1,55 @@
+# Advanced Player's Guide cavalier choices. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/cavalier.html), Open Game Content under the OGL 1.0a.
+# `samurai-mounted-mastery` belongs to the Ultimate Combat samurai but depends on the APG order of the sword, so it lives here.
+kind: choice-grants
+entries:
+  - id: cavalier-order
+    name: "Cavalier order"
+    groupId: class-features
+    owner: { kind: class, id: cavalier }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: cavalier, levels: [1] }
+  - id: cavalier-mount
+    name: "Cavalier mount"
+    groupId: class-features
+    owner: { kind: class, id: cavalier }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: cavalier, levels: [1] }
+  - id: cavalier-teamwork-feat
+    name: "Cavalier teamwork feat"
+    groupId: class-features
+    owner: { kind: class, id: cavalier }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: cavalier, levels: [1, 9, 17] }
+  - id: cavalier-bonus-feat
+    name: "Cavalier bonus feat"
+    groupId: class-features
+    owner: { kind: class, id: cavalier }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: feats, category: combat }
+    required: true
+    trigger: { kind: class-level, classId: cavalier, levels: [6, 12, 18] }
+  - id: cavalier-mounted-mastery
+    name: "Mounted mastery feat"
+    groupId: class-features
+    owner: { kind: class, id: cavalier }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: cavalier, levels: [8] }
+    prerequisites: [{ kind: class-feature, id: cavalier-order-sword }]
+  - id: samurai-mounted-mastery
+    name: "Mounted mastery feat"
+    groupId: class-features
+    owner: { kind: class, id: samurai }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: samurai, levels: [8] }
+    prerequisites: [{ kind: class-feature, id: samurai-order-sword }]

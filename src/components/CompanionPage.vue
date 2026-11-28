@@ -3,6 +3,8 @@ import { computed } from 'vue';
 import type { Catalog } from '../catalog/types';
 import { abilityNames, type CharacterChoices, type CompanionChoices, type evaluateCharacter } from '../engine/character';
 import { characterHref } from '../engine/character-sections';
+import { changePicks } from '../engine/choices';
+import { evaluateGrants, levelGrants } from '../engine/level-grants';
 import { companionTricks, evaluateCompanion } from '../engine/companion';
 import type { DraftSession } from '../storage/draft-session';
 import RankStepper from './RankStepper.vue';
@@ -23,6 +25,39 @@ const view = computed(() => evaluateCompanion(props.catalog, props.choices, prop
 const picks = computed<CompanionChoices>(() => props.choices.companion ?? {});
 const classHref = computed(() => characterHref({ mode: 'edit', section: 'class' }, props.characterId));
 const allowance = computed(() => view.value?.allowance);
+const mountChoice = computed(() => {
+  const { catalog, choices, result } = props;
+  const rider = result.classBreakdown.find(({ id }) => id === 'cavalier' || id === 'samurai');
+  if (!rider || (view.value && view.value.classId !== rider.id)) return;
+  const slotId = `${rider.id}-mount:${rider.id}:1`;
+  let groups = result.choiceGroups;
+  const index = choices.classId === rider.id ? -1 : choices.advancement.findIndex(({ classId }) => classId === rider.id);
+  const entry = index < 0 ? undefined : choices.advancement[index];
+  const currentPicks = entry?.picks ?? choices.picks;
+  if (entry) {
+    const riderClass = catalog.classes.find(({ id }) => id === rider.id);
+    const grant = riderClass && levelGrants(catalog, riderClass, 1, 1).find(({ id }) => id === slotId);
+    if (!grant) return;
+    groups = evaluateGrants(catalog, choices, [grant], { [slotId]: currentPicks[slotId] ?? [] }, {
+      raceId: choices.raceId, classId: rider.id, classLevels: new Map(result.classBreakdown.map(({ id, level }) => [id, level])),
+    }).groups;
+  }
+  const slot = groups.flatMap(({ slots }) => slots).find(({ id }) => id === slotId);
+  return slot && { slot, groups, currentPicks, index };
+});
+const mountOptions = computed(() => mountChoice.value?.slot.options.map(({ id, name, reason }) =>
+  ({ value: id, label: name, disabled: Boolean(reason), title: reason })) ?? []);
+
+function chooseMount(id: string) {
+  const choice = mountChoice.value;
+  if (!choice || props.session.status === 'conflict') return;
+  const { slot, groups, currentPicks, index } = choice;
+  const next = changePicks(currentPicks, groups, { slotId: slot.id, optionId: id });
+  if (!next) return;
+  if (index < 0) props.session.choices.picks = next;
+  else props.session.choices.advancement = props.choices.advancement.map((entry, at) => at === index ? { ...entry, picks: next } : entry);
+  void props.session.flush();
+}
 
 const subLine = computed(() => {
   const companion = view.value;
@@ -104,15 +139,23 @@ function stepRank(id: string, name: string, delta: number) {
 
 <template>
   <div class="editor-heading">
-    <div><h1 id="character-view-heading" tabindex="-1">{{ view?.label ?? 'Companion' }}</h1></div>
+    <div><h1 id="character-view-heading" tabindex="-1">{{ view?.label ?? (mountChoice ? 'Mount' : 'Companion') }}</h1></div>
   </div>
 
-  <section v-if="!view" class="form-section companion-empty">
+  <section v-if="mountChoice" class="form-section" aria-labelledby="mount-choice-label">
+    <div class="field">
+      <label id="mount-choice-label" for="mount-choice">{{ mountChoice.slot.name }}</label>
+      <SearchableSelect id="mount-choice" :model-value="mountChoice.currentPicks[mountChoice.slot.id]?.[0] ?? ''" :options="mountOptions"
+        search-label="Search mounts" placeholder="Choose a mount" @update:model-value="chooseMount" />
+    </div>
+  </section>
+
+  <section v-if="!view && !mountChoice" class="form-section companion-empty">
     <p>This character has no companion. Druids, rangers from level 4 (hunter's bond), paladins from level 5 (divine bond), wizards and arcane-bloodline sorcerers choose one in their class features.</p>
     <p><a class="button button-secondary" :href="classHref">Choose class features</a></p>
   </section>
 
-  <template v-else>
+  <template v-if="view">
     <section class="form-section companion-identity" aria-labelledby="companion-name-heading">
       <h2 id="companion-name-heading" class="visually-hidden">{{ view.label }} name</h2>
       <div class="field companion-name">

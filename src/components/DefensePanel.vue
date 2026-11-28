@@ -32,6 +32,9 @@ const situational = computed(() => {
   for (const { value, vs, sources } of props.result.conditionals.filter(({ target, vs }) => target === 'ac' && !vs.startsWith('against '))) {
     lines.push(`${signed(value)} AC ${vsText(vs)} · ${sources.join(', ')}`);
   }
+  for (const { kind, label } of props.combat.defenses) {
+    if (kind === 'dr' && label.endsWith('against your challenge target')) lines.push(label);
+  }
   if (denied.value) lines.push('You lose your Dex bonus to AC and Dodge');
   return lines;
 });
