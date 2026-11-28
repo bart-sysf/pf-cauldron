@@ -1,0 +1,9 @@
+kind: manifest
+id: carrion-crown
+name: Carrion Crown campaign traits
+book: Carrion Crown Player's Guide
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://downloads.paizo.com/CarrionCrown_PlayersGuide.pdf
+defaultOff: true

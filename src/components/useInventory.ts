@@ -5,7 +5,7 @@ import type { CharacterChoices, evaluateCharacter, InventoryEntry } from '../eng
 import { formatCoins, parseCoins } from '../engine/coins';
 import { customName, customPrice, isBasicAmmo, entryWeight as customWeight } from '../engine/customization';
 import {
-  adjustGold, removeEntry, rollStartingGold, setAllowDebt, setSellPercent, startInventory, startingGold, undoLast, wealthByLevel,
+  adjustGold, removeEntry, rollStartingGold, setAllowDebt, setSellPercent, startInventory, startingGold, startingWealthAdjustment, undoLast, wealthByLevel,
   type Ids, type Outcome, type WornSlot,
 } from '../engine/inventory';
 import { isWeaponProficient } from '../engine/proficiency';
@@ -76,15 +76,26 @@ export function useInventory(props: InventoryProps) {
     commit(undoLast(inventory.value, props.catalog), `Undid: ${latest.label}`);
   }
 
-  const starting = computed(() => startingGold(props.catalog, props.choices.classId));
+  const starting = computed(() => {
+    const base = startingGold(props.catalog, props.choices.classId);
+    const adjustment = startingWealthAdjustment(props.result.progression.owned);
+    const averageCp = adjustment.fixedCp ?? base?.averageCp;
+    if (averageCp === undefined) return;
+    return { ...adjustment, dice: base?.dice, averageCp: averageCp + adjustment.bonusCp };
+  });
   const begin = (cp: number, label: string) => commit(startInventory(cp, label, ids()));
+  function beginStartingGold(cp: number, sources: string[]) {
+    const label = sources.length ? ` (${sources.join(', ')})` : '';
+    begin(cp, `Starting gold: ${formatCoins(cp)}${label}`);
+  }
   function takeAverage() {
-    if (starting.value) begin(starting.value.averageCp, `Starting gold: ${formatCoins(starting.value.averageCp)}`);
+    if (starting.value) beginStartingGold(starting.value.averageCp, starting.value.sources);
   }
   function rollGold() {
     if (!starting.value) return;
-    const cp = rollStartingGold(starting.value.dice);
-    begin(cp, `Starting gold: ${formatCoins(cp)}`);
+    const { fixedCp, dice, bonusCp, sources } = starting.value;
+    const rolledCp = fixedCp ?? (dice === undefined ? undefined : rollStartingGold(dice));
+    if (rolledCp !== undefined) beginStartingGold(rolledCp + bonusCp, sources);
   }
   function enterStart() {
     const parsed = parseCoins(startText.value);

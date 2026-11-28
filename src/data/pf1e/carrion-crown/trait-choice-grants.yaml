@@ -1,0 +1,12 @@
+# Carrion Crown Player's Guide campaign traits (p. 12). Mechanics collected 2026-11-28 from the free Paizo PDF
+# (https://downloads.paizo.com/CarrionCrown_PlayersGuide.pdf), Open Game Content under the OGL 1.0a.
+# Product Identity (proper names, backstory text) is left out.
+kind: choice-grants
+entries:
+  - id: "cc-trait-teachers-pet-choice"
+    name: "Teacher's Pet skill"
+    groupId: "character-trait-choices"
+    requiresOption: "cc-trait-teachers-pet"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true

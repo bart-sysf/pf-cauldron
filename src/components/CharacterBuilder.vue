@@ -399,7 +399,7 @@ function newId() {
 
 function openNew() {
   const id = newId();
-  const session = createDraftSession(storage, id, createCharacter(), null);
+  const session = createDraftSession(storage, id, createCharacter(baseCatalog), null);
   sessions.set(id, session);
   void session.flush();
   navigate(sectionHref('create', 'information', id));

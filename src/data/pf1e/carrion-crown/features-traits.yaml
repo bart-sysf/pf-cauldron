@@ -1,0 +1,38 @@
+# Carrion Crown Player's Guide campaign traits (p. 12). Mechanics collected 2026-11-28 from the free Paizo PDF
+# (https://downloads.paizo.com/CarrionCrown_PlayersGuide.pdf), Open Game Content under the OGL 1.0a.
+# Product Identity (proper names, backstory text) is left out.
+kind: features
+entries:
+  - id: "trait-chance-savior"
+    name: "Chance Savior"
+    source: { kind: "option", optionIds: ["cc-trait-chance-savior"], levelOf: [] }
+    summary: "+2 trait bonus on initiative checks."
+    effects:
+      - { kind: "stat-modifier", stat: "initiative", value: 2, bonusType: "trait" }
+  - id: "trait-inspired-by-greatness"
+    name: "Inspired by Greatness"
+    source: { kind: "option", optionIds: ["cc-trait-inspired-by-greatness"], levelOf: [] }
+    summary: "Choose one spell you can cast. You always cast it at +1 caster level."
+    effects: []
+  - id: "trait-making-good-on-promises"
+    name: "Making Good on Promises"
+    source: { kind: "option", optionIds: ["cc-trait-making-good-on-promises"], levelOf: [] }
+    summary: "+2 trait bonus on saving throws against fear effects."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "trait", vs: "fear effects" }
+  - id: "trait-on-the-payroll"
+    name: "On the Payroll"
+    source: { kind: "option", optionIds: ["cc-trait-on-the-payroll"], levelOf: [] }
+    summary: "+150 gp starting wealth."
+    effects:
+      - { kind: "starting-wealth", gp: 150 }
+  - id: "trait-subject-of-study"
+    name: "Subject of Study"
+    source: { kind: "option", optionIds: ["cc-trait-subject-of-study"], levelOf: [] }
+    summary: "Choose a non-humanoid creature type (and subtype for outsiders). +1 bonus on damage rolls against creatures of that type."
+    effects: []
+  - id: "trait-teachers-pet"
+    name: "Teacher's Pet"
+    source: { kind: "option", optionIds: ["cc-trait-teachers-pet"], levelOf: [] }
+    summary: "+2 trait bonus on one Knowledge skill, and it is always a class skill."
+    effects: []

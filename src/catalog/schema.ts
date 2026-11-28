@@ -9,7 +9,7 @@ const entity = { id, name: z.string().trim().min(1) };
 const descriptions = { features: z.array(z.string().min(1)), situational: z.array(z.string().min(1)).optional() };
 const bonusType = z.enum([
   'untyped', 'dodge', 'morale', 'enhancement', 'deflection', 'natural', 'racial', 'insight', 'luck', 'sacred',
-  'profane', 'competence', 'resistance', 'inherent', 'circumstance', 'size', 'armor', 'shield', 'natural-enhancement',
+  'profane', 'competence', 'resistance', 'inherent', 'circumstance', 'size', 'armor', 'shield', 'natural-enhancement', 'trait',
 ]);
 const scaleNumber = z.number().int().min(-1000).max(1000);
 const scale = z.strictObject({
@@ -113,10 +113,15 @@ const extraChoice = z.strictObject({
   grant: id,
   count: z.number().int().min(1).max(10),
 });
+const startingWealth = z.strictObject({
+  kind: z.literal('starting-wealth'),
+  gp: z.number().int().min(1).max(100_000),
+  fixed: z.literal(true).optional(),
+});
 const characterEffect = z.discriminatedUnion('kind', [
   skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
-  extraFeat, featureModifier, extraChoice,
+  extraFeat, featureModifier, extraChoice, startingWealth,
 ]);
 
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });
@@ -137,6 +142,7 @@ const basePrerequisites = [
   z.strictObject({ kind: z.literal('races'), ids: z.array(id).min(2) }),
   z.strictObject({ kind: z.literal('racial-trait'), ids: z.array(id).min(1) }),
   z.strictObject({ kind: z.literal('deity-domain'), id }),
+  z.strictObject({ kind: z.literal('deity'), id }),
   z.strictObject({ kind: z.literal('alignment-domain'), component: z.enum(['Lawful', 'Chaotic', 'Good', 'Evil']) }),
   z.strictObject({ kind: z.literal('special'), note: z.string().trim().min(1) }),
   z.strictObject({
@@ -187,6 +193,7 @@ const choiceOption = z.strictObject({
   ...entity,
   groupId: id,
   grantId: id.optional(),
+  traitList: z.enum(['combat', 'faith', 'magic', 'social', 'race', 'regional', 'religion', 'campaign']).optional(),
   note: z.string().trim().min(1).optional(),
   /** Race feature ids this option replaces (alternate racial traits). */
   replaces: z.array(id).min(1).optional(),
@@ -591,6 +598,7 @@ const manifest = z.strictObject({
   license: z.literal('OGL-1.0a'),
   sourceUrl: z.url(),
   book: z.string().trim().min(1).optional(),
+  defaultOff: z.literal(true).optional(),
 });
 
 export const documentSchema = z.discriminatedUnion('kind', [

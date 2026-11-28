@@ -12,6 +12,7 @@ const files = () => yamlFiles(root);
 const apgRoot = new URL('../src/data/pf1e/apg/', import.meta.url);
 const ueRoot = new URL('../src/data/pf1e/ue/', import.meta.url);
 const ucRoot = new URL('../src/data/pf1e/uc/', import.meta.url);
+const carrionCrownRoot = new URL('../src/data/pf1e/carrion-crown/', import.meta.url);
 const coreBook = 'Pathfinder RPG Core Rulebook';
 const isCore = (kind: 'spells' | 'feats', id: string) => coreCatalog.sourceByKind[kind][id] === coreBook;
 const extension = () => yamlFiles(new URL('./fixtures/catalog/extension/', import.meta.url), 'extension/');
@@ -34,7 +35,10 @@ describe('catalog', () => {
       'Iomedae', 'Irori', 'Lamashtu', 'Nethys', 'Norgorber', 'Pharasma', 'Rovagug', 'Sarenrae',
       'Shelyn', 'Torag', 'Urgathoa', 'Zon-Kuthon',
     ]);
-    expect(coreCatalog).toEqual(loadCatalog({ ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'), ...yamlFiles(ucRoot, 'uc/') }));
+    expect(coreCatalog).toEqual(loadCatalog({
+      ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'),
+      ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'),
+    }));
     expect(catalog.manifests.map(({ id }) => id)).toEqual(['core']);
     expect(JSON.parse(JSON.stringify(catalog))).toEqual(catalog);
   });

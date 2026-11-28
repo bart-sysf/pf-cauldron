@@ -1,0 +1,53 @@
+# Carrion Crown Player's Guide campaign traits (p. 12). Mechanics collected 2026-11-28 from the free Paizo PDF
+# (https://downloads.paizo.com/CarrionCrown_PlayersGuide.pdf), Open Game Content under the OGL 1.0a.
+# Product Identity (proper names, backstory text) is left out.
+kind: choice-options
+entries:
+  - id: "cc-trait-chance-savior"
+    name: "Chance Savior"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "campaign"
+    note: "+2 trait bonus on initiative checks."
+    prerequisites: []
+    effects: []
+  - id: "cc-trait-inspired-by-greatness"
+    name: "Inspired by Greatness"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "campaign"
+    note: "Choose one spell you can cast. You always cast it at +1 caster level."
+    prerequisites: []
+    effects: []
+  - id: "cc-trait-making-good-on-promises"
+    name: "Making Good on Promises"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "campaign"
+    note: "+2 trait bonus on saving throws against fear effects."
+    prerequisites: []
+    effects: []
+  - id: "cc-trait-on-the-payroll"
+    name: "On the Payroll"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "campaign"
+    note: "+150 gp starting wealth."
+    prerequisites: []
+    effects: []
+  - id: "cc-trait-subject-of-study"
+    name: "Subject of Study"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "campaign"
+    note: "Choose a non-humanoid creature type (and subtype for outsiders). +1 bonus on damage rolls against creatures of that type."
+    prerequisites: []
+    effects: []
+  - id: "cc-trait-teachers-pet"
+    name: "Teacher's Pet"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "campaign"
+    note: "+2 trait bonus on one Knowledge skill, and it is always a class skill."
+    prerequisites: []
+    effects: []

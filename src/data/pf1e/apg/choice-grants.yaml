@@ -83,3 +83,9 @@ entries:
     allowance: { kind: fixed, count: 1 }
     pool: { kind: options }
     required: true
+  - id: character-traits
+    name: Character traits
+    groupId: character-traits
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: false

@@ -210,6 +210,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   function checkOwner(location: string, predicate: GrantOwner | Prerequisite) {
     if (predicate.kind === 'race') references(location, [predicate.id], races);
+    if (predicate.kind === 'deity') references(location, [predicate.id], deities);
     if (predicate.kind === 'class' || predicate.kind === 'minimum-class-level') references(location, [predicate.id], classes);
     if (predicate.kind === 'skill-ranks') references(location, [predicate.id], skills);
     if (predicate.kind === 'feat') references(location, [predicate.id], feats);
@@ -221,6 +222,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
 
   const races = new Set(catalog.races.map(({ id }) => id));
+  const deities = new Set(catalog.deities.map(({ id }) => id));
   const classes = new Set(catalog.classes.map(({ id }) => id));
   const feats = new Set(catalog.feats.map(({ id, parameter }) => parameter?.baseId ?? id).concat(catalog.feats.map(({ id }) => id)));
   const skills = new Set(catalog.skills.map(({ id }) => id));

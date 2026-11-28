@@ -1,0 +1,612 @@
+# Advanced Player's Guide character traits (pp. 326-333). Mechanics collected 2026-11-28 from Archives of Nethys
+# (https://aonprd.com/Traits.aspx), Open Game Content under the OGL 1.0a. Flavor text is left out.
+kind: choice-options
+entries:
+  - id: "apg-trait-anatomist"
+    name: "Anatomist"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on rolls to confirm critical hits."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-armor-expert"
+    name: "Armor Expert"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "Reduce the armor check penalty of armor you wear by 1, to a minimum of 0."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-bullied"
+    name: "Bullied"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on attacks of opportunity made with unarmed strikes."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-courageous"
+    name: "Courageous"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+2 trait bonus on saving throws against fear effects."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-deft-dodger"
+    name: "Deft Dodger"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on Reflex saves."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-dirty-fighter"
+    name: "Dirty Fighter"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on damage when you hit a foe you are flanking. Multiplied on a critical hit."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-fencer"
+    name: "Fencer"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on attacks of opportunity made with daggers, swords and similar bladed weapons."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-killer"
+    name: "Killer"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "On a critical hit, add damage equal to the weapon's critical multiplier as a trait bonus. This damage is added after the multiplication."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-reactionary"
+    name: "Reactionary"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+2 trait bonus on initiative checks."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-resilient"
+    name: "Resilient"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on Fortitude saves."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-birthmark"
+    name: "Birthmark"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+2 trait bonus on saving throws against charm and compulsion effects."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-caretaker"
+    name: "Caretaker"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+1 trait bonus on Heal checks. Heal is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-child-of-the-temple"
+    name: "Child of the Temple"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+1 trait bonus on Knowledge (nobility) and Knowledge (religion). One of them is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-devotee-of-the-green"
+    name: "Devotee of the Green"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+1 trait bonus on Knowledge (geography) and Knowledge (nature). One of them is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-ease-of-faith"
+    name: "Ease of Faith"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+1 bonus on Diplomacy checks. Diplomacy is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-history-of-heresy"
+    name: "History of Heresy"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+1 trait bonus on saving throws against divine spells while you have no levels in a divine spellcasting class."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-indomitable-faith"
+    name: "Indomitable Faith"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+1 trait bonus on Will saves."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-sacred-conduit"
+    name: "Sacred Conduit"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+1 trait bonus to the save DC of your channeled energy."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-sacred-touch"
+    name: "Sacred Touch"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "As a standard action, automatically stabilize a dying creature by touching it."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-scholar-of-the-great-beyond"
+    name: "Scholar of the Great Beyond"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+1 trait bonus on Knowledge (history) and Knowledge (planes). One of them is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-classically-schooled"
+    name: "Classically Schooled"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 trait bonus on Spellcraft checks. Spellcraft is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-dangerously-curious"
+    name: "Dangerously Curious"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 bonus on Use Magic Device checks. Use Magic Device is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-focused-mind"
+    name: "Focused Mind"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+2 trait bonus on concentration checks."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-gifted-adept"
+    name: "Gifted Adept"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Choose one spell. You cast it at +1 caster level."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-hedge-magician"
+    name: "Hedge Magician"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Reduce the gp cost of crafting magic items by 5%."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-magical-knack"
+    name: "Magical Knack"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Choose a class. +2 trait bonus to your caster level in that class, up to your Hit Dice."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-magical-lineage"
+    name: "Magical Lineage"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Choose one spell. When you apply metamagic that adds at least 1 level to it, treat its level as 1 lower for the final adjusted level."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-magical-talent"
+    name: "Magical Talent"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Choose a 0-level spell. Cast it once per day as a spell-like ability at your highest caster level (caster level 1 if you have none). The save DC is Charisma-based."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-mathematical-prodigy"
+    name: "Mathematical Prodigy"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 bonus on Knowledge (arcana) and Knowledge (engineering). One of them is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-skeptic"
+    name: "Skeptic"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+2 trait bonus on saving throws against illusions."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-adopted"
+    name: "Adopted"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "You can take a race trait of your adoptive parents' race: race traits ignore their race requirement for you."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-bully"
+    name: "Bully"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Intimidate checks. Intimidate is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-canter"
+    name: "Canter"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+5 trait bonus on Sense Motive checks to intercept secret messages. Anyone who uses Bluff to send you a secret message gets +5 on the check."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-charming"
+    name: "Charming"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Bluff and Diplomacy checks against characters attracted to you, and +1 trait bonus to the save DC of language-dependent spells you cast on them."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-child-of-the-streets"
+    name: "Child of the Streets"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Sleight of Hand checks. Sleight of Hand is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-fast-talker"
+    name: "Fast-Talker"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Bluff checks. Bluff is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-natural-born-leader"
+    name: "Natural-Born Leader"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "Cohorts, followers and creatures you summon get +1 morale bonus on Will saves against mind-affecting effects. +1 trait bonus to your Leadership score if you take Leadership."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-poverty-stricken"
+    name: "Poverty-Stricken"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 bonus on Survival checks. Survival is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-rich-parents"
+    name: "Rich Parents"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "Your starting wealth is 900 gp."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-suspicious"
+    name: "Suspicious"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Sense Motive checks. Sense Motive is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-animal-friend"
+    name: "Animal Friend"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+1 trait bonus on Will saves while an animal of Tiny size or larger that is at least indifferent to you is within 30 feet. Handle Animal is always a class skill."
+    prerequisites: [{ kind: "race", id: "gnome" }]
+    effects: []
+  - id: "apg-trait-brute"
+    name: "Brute"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+1 trait bonus on Intimidate checks. Intimidate is always a class skill."
+    prerequisites: [{ kind: "race", id: "half-orc" }]
+    effects: []
+  - id: "apg-trait-elven-reflexes"
+    name: "Elven Reflexes"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+2 trait bonus on initiative checks."
+    prerequisites: [{ kind: "race", id: "half-elf" }]
+    effects: []
+  - id: "apg-trait-failed-apprentice"
+    name: "Failed Apprentice"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+1 trait bonus on saving throws against arcane spells."
+    prerequisites: [{ kind: "race", id: "half-elf" }]
+    effects: []
+  - id: "apg-trait-forlorn"
+    name: "Forlorn"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+1 trait bonus on Fortitude saves."
+    prerequisites: [{ kind: "race", id: "elf" }]
+    effects: []
+  - id: "apg-trait-freedom-fighter"
+    name: "Freedom Fighter"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+1 trait bonus on skill checks and attack rolls made while escaping capture or helping a slave escape. Escape Artist is always a class skill."
+    prerequisites: [{ kind: "race", id: "halfling" }]
+    effects: []
+  - id: "apg-trait-goldsniffer"
+    name: "Goldsniffer"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+2 trait bonus on Perception checks to find metals, jewels and gems."
+    prerequisites: [{ kind: "race", id: "dwarf" }]
+    effects: []
+  - id: "apg-trait-outcast"
+    name: "Outcast"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+1 trait bonus on Survival checks. Survival is always a class skill."
+    prerequisites: [{ kind: "race", id: "half-orc" }]
+    effects: []
+  - id: "apg-trait-rapscallion"
+    name: "Rapscallion"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+1 trait bonus on Escape Artist checks and initiative checks."
+    prerequisites: [{ kind: "race", id: "gnome" }]
+    effects: []
+  - id: "apg-trait-scholar-of-ruins"
+    name: "Scholar of Ruins"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+1 trait bonus on Knowledge (dungeoneering) and Knowledge (geography). One of them is always a class skill."
+    prerequisites: [{ kind: "race", id: "human" }]
+    effects: []
+  - id: "apg-trait-tunnel-fighter"
+    name: "Tunnel Fighter"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "While underground, +2 trait bonus on initiative checks and +1 trait bonus on weapon damage rolls for critical hits (multiplied on the critical hit)."
+    prerequisites: [{ kind: "race", id: "dwarf" }]
+    effects: []
+  - id: "apg-trait-warrior-of-old"
+    name: "Warrior of Old"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+2 trait bonus on initiative checks."
+    prerequisites: [{ kind: "race", id: "elf" }]
+    effects: []
+  - id: "apg-trait-well-informed"
+    name: "Well-Informed"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+1 trait bonus on Diplomacy checks to gather information and on Knowledge (local) checks. One of them is always a class skill."
+    prerequisites: [{ kind: "race", id: "halfling" }]
+    effects: []
+  - id: "apg-trait-world-traveler"
+    name: "World Traveler"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "Choose Diplomacy, Knowledge (local) or Sense Motive: +1 trait bonus on it, and it is always a class skill."
+    prerequisites: [{ kind: "race", id: "human" }]
+    effects: []
+  - id: "apg-trait-asmodean-demon-hunter"
+    name: "Asmodean Demon Hunter"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "+3 trait bonus on Knowledge (planes) checks about demons and +2 trait bonus on Will saves against mind-affecting spells and effects from demons."
+    prerequisites: [{ kind: "deity", id: "asmodeus" }]
+    effects: []
+  - id: "apg-trait-calistrian-courtesan"
+    name: "Calistrian Courtesan"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "+1 trait bonus on Sense Motive checks and on Diplomacy checks to gather information. One of them is always a class skill."
+    prerequisites: [{ kind: "deity", id: "calistria" }]
+    effects: []
+  - id: "apg-trait-child-of-nature"
+    name: "Child of Nature"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "+2 trait bonus on Survival checks. Survival is always a class skill."
+    prerequisites: [{ kind: "deity", id: "gozreh" }]
+    effects: []
+  - id: "apg-trait-divine-warrior"
+    name: "Divine Warrior"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "When you cast a divine spell that affects melee weapons, one weapon it affects gets a +1 trait bonus on damage for the spell's duration."
+    prerequisites: [{ kind: "deity", id: "iomedae" }]
+    effects: []
+  - id: "apg-trait-ear-for-music"
+    name: "Ear for Music"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "+1 trait bonus on one Perform skill, and +2 trait bonus on Knowledge (local) checks about the local art and music scene."
+    prerequisites: [{ kind: "deity", id: "shelyn" }]
+    effects: []
+  - id: "apg-trait-eyes-and-ears-of-the-city"
+    name: "Eyes and Ears of the City"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "+1 trait bonus on Perception checks. Perception is always a class skill."
+    prerequisites: [{ kind: "deity", id: "abadar" }]
+    effects: []
+  - id: "apg-trait-flame-of-the-dawnflower"
+    name: "Flame of the Dawnflower"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "On a critical hit with a scimitar, deal 2 extra points of fire damage."
+    prerequisites: [{ kind: "deity", id: "sarenrae" }]
+    effects: []
+  - id: "apg-trait-fortified-drinker"
+    name: "Fortified Drinker"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "For 1 hour after you drink alcohol, +2 trait bonus on saving throws against mind-affecting effects."
+    prerequisites: [{ kind: "deity", id: "cayden-cailean" }]
+    effects: []
+  - id: "apg-trait-guardian-of-the-forge"
+    name: "Guardian of the Forge"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "+1 trait bonus on Knowledge (engineering) and Knowledge (history). One of them is always a class skill."
+    prerequisites: [{ kind: "deity", id: "torag" }]
+    effects: []
+  - id: "apg-trait-magic-is-life"
+    name: "Magic Is Life"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "While a spell is affecting you, +2 trait bonus on saving throws against death effects, and you automatically succeed on stabilization checks if reduced to negative hit points."
+    prerequisites: [{ kind: "deity", id: "nethys" }]
+    effects: []
+  - id: "apg-trait-patient-optimist"
+    name: "Patient Optimist"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "+2 trait bonus on Diplomacy checks to influence hostile or unfriendly creatures. You can retry a failed attempt once."
+    prerequisites: [{ kind: "deity", id: "erastil" }]
+    effects: []
+  - id: "apg-trait-starchild"
+    name: "Starchild"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "You always know where true north is, and get a +4 trait bonus on Survival checks to avoid becoming lost."
+    prerequisites: [{ kind: "deity", id: "desna" }]
+    effects: []
+  - id: "apg-trait-undead-slayer"
+    name: "Undead Slayer"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "+1 trait bonus on weapon damage rolls against undead."
+    prerequisites: [{ kind: "deity", id: "pharasma" }]
+    effects: []
+  - id: "apg-trait-veteran-of-battle"
+    name: "Veteran of Battle"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "+1 trait bonus on initiative checks. In a surprise round where you can act, you can draw a weapon (not a potion or magic item) as a free action."
+    prerequisites: [{ kind: "deity", id: "gorum" }]
+    effects: []
+  - id: "apg-trait-wisdom-in-the-flesh"
+    name: "Wisdom in the Flesh"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "Choose a Strength-, Dexterity- or Constitution-based skill. You use your Wisdom modifier for it instead, and it is always a class skill."
+    prerequisites: [{ kind: "deity", id: "irori" }]
+    effects: []
+  - id: "apg-trait-desert-child"
+    name: "Desert Child"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "regional"
+    note: "Home terrain: desert. +4 trait bonus on saving throws against hot conditions and +1 trait bonus on saving throws against fire effects."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-highlander"
+    name: "Highlander"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "regional"
+    note: "Home terrain: hills or mountains. +1 trait bonus on Stealth checks, +2 in hilly or rocky areas. Stealth is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-log-roller"
+    name: "Log Roller"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "regional"
+    note: "Home terrain: forest. +1 trait bonus on Acrobatics checks and +1 trait bonus to CMB to resist trip attacks."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-militia-veteran"
+    name: "Militia Veteran"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "regional"
+    note: "Home: any town or village. Choose Profession (soldier), Ride or Survival: +1 trait bonus on it, and it is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-river-rat"
+    name: "River Rat"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "regional"
+    note: "Home terrain: marsh or river. +1 trait bonus on damage rolls with a dagger and +1 trait bonus on Swim checks. Swim is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-savanna-child"
+    name: "Savanna Child"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "regional"
+    note: "Home terrain: plains. Choose Handle Animal, Knowledge (nature) or Ride: +1 trait bonus on it, and it is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "apg-trait-vagabond-child"
+    name: "Vagabond Child"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "regional"
+    note: "Home: urban. Choose Disable Device, Escape Artist or Sleight of Hand: +1 trait bonus on it, and it is always a class skill."
+    prerequisites: []
+    effects: []
