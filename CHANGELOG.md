@@ -1,3 +1,10 @@
+# [1.29.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.28.0...v1.29.0) (2026-11-28)
+
+
+### Features
+
+* add Ultimate Combat firearms ([00eef16](https://github.com/bart-sysf/pf-cauldron/commit/00eef16a88bb7ea4cd7fb1dc4c7ee63a4df4643d))
+
 # [1.28.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.27.0...v1.28.0) (2026-11-28)
 
 
