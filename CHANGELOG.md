@@ -1,3 +1,10 @@
+# [1.27.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.26.0...v1.27.0) (2026-11-28)
+
+
+### Features
+
+* apply supported item effects at the table ([e441ad7](https://github.com/bart-sysf/pf-cauldron/commit/e441ad72681d18d443df69c702a1e3a01da010d9))
+
 # [1.26.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.25.0...v1.26.0) (2026-11-28)
 
 
