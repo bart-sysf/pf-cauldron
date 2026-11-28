@@ -1,3 +1,10 @@
+# [1.23.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.22.0...v1.23.0) (2026-11-28)
+
+
+### Features
+
+* add Ultimate Equipment arms and armor ([7005037](https://github.com/bart-sysf/pf-cauldron/commit/70050378cb9fa946d013f89b703b387fbc7b8428))
+
 # [1.22.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.21.0...v1.22.0) (2026-11-28)
 
 
