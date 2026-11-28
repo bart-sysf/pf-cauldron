@@ -42,6 +42,8 @@ export interface InventoryEntry extends Customization {
   itemId: string;
   /** Integer of at least 1. */
   quantity: number;
+  /** Unit price paid in copper for gear with a price range. */
+  paid?: number;
   location: 'equipped' | 'carried' | 'stored';
   /** Weapons with location `equipped` only. */
   grip?: 'main' | 'off' | 'two-handed';
@@ -69,13 +71,15 @@ export interface InventoryTransaction {
   id: string;
   /** ISO timestamp. */
   at: string;
-  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade' | 'scribe' | 'use' | 'craft' | 'crafted' | 'component';
+  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade' | 'scribe' | 'use' | 'craft' | 'crafted' | 'component' | 'service';
   label: string;
   /** Signed change to the balance in copper pieces. */
   cp: number;
   key?: string;
   itemId?: string;
   quantity?: number;
+  /** Kit purchases record the quantities added to their target stacks. */
+  parts?: { key: string; quantity: number }[];
   /** Sell and discard: the removed units, for undo. Upgrade and use: the units before the change. */
   entry?: InventoryEntry;
   /** Sell and discard of a container: keys of the contents it released, for undo. */

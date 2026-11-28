@@ -362,13 +362,24 @@ export interface Shield extends ItemBase {
   proficiency: 'shields' | 'tower-shields'; attackPenalty?: number; handsFree?: boolean; made: ArmorMade[];
 }
 export interface Gear extends ItemBase {
-  type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component';
+  type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component' | 'food' | 'entertainment' | 'trade';
+  priceRange?: PriceRange;
+  wornOnly?: true;
+  kit?: { item: string; quantity?: number; spell?: string }[];
   /** A container; `volume` is guide text, `pounds` an enforced capacity. */
   container?: { volume?: string; pounds?: number };
   /** Where this gear is worn. */
   wear?: Slot | 'other';
   /** Craft (alchemy) check DC for items a character can make. */
   craft?: { skill: 'craft-alchemy'; dc: number };
+}
+export interface PriceRange { min: number; max?: number }
+export interface Service extends Entity {
+  price: number;
+  priceRange?: PriceRange;
+  per?: 'hour' | 'day' | 'night' | 'mile';
+  spellcasting?: true;
+  note?: string;
 }
 export type Slot = 'belt' | 'body' | 'chest' | 'eyes' | 'feet' | 'hands' | 'head' | 'headband' | 'neck' | 'ring' | 'shoulders' | 'wrists';
 export interface Wondrous extends Omit<ItemBase, 'effects'> {
@@ -503,6 +514,7 @@ export interface Catalog {
   spellGrants: { domains: SpellGrantMap; bloodlines: SpellGrantMap };
   languages: (Entity & { secret?: boolean })[];
   items: Item[];
+  services: Service[];
   materials: Material[];
   itemAbilities: ItemAbility[];
   conditions: Condition[];

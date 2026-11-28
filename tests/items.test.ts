@@ -18,7 +18,7 @@ describe('equipment catalog', () => {
   });
 
   it('gives the eight Core alchemical items their Craft (alchemy) DC', () => {
-    const dcs = Object.fromEntries(coreCatalog.items.flatMap((item) => item.type === 'gear' && item.craft ? [[item.id, item.craft.dc]] : []));
+    const dcs = Object.fromEntries(coreItems.flatMap((item) => item.type === 'gear' && item.craft ? [[item.id, item.craft.dc]] : []));
     expect(dcs).toEqual({
       acid: 15, 'alchemists-fire': 20, smokestick: 20, tindertwig: 20,
       antitoxin: 25, sunrod: 25, 'tanglefoot-bag': 25, thunderstone: 25,
@@ -43,6 +43,9 @@ describe('item loading', () => {
     ['item-materials', 'items: [arrows, blunt-arrows', 'items: [missing-item, blunt-arrows', /fits.*items.*unknown reference missing-item/],
     ['item-materials', 'checkPenaltyItems: { studded-leather:', 'checkPenaltyItems: { missing-item:', /checkPenaltyItems.*unknown reference missing-item/],
     ['item-abilities', 'items: [composite-longbow,', 'items: [missing-item,', /requires.items.*unknown reference missing-item/],
+    ['items-gear', '{ item: backpack }', '{ item: missing-item }', /kit\.\d+\.item.*unknown reference missing-item/],
+    ['items-gear', 'spell: cure-light-wounds', 'spell: missing-spell', /kit\..*\.spell.*unknown reference missing-spell/],
+    ['items-gear', 'spell: cure-light-wounds', 'spell: raise-dead', /kit\..*\.spell.*available as potions/],
   ] as const)('validates item references in %s', (file, original, replacement, error) => {
     const input = { ...files() };
     const key = Object.keys(input).find((path) => path.endsWith(`/ue/${file}.yaml`))!;
@@ -70,7 +73,8 @@ describe('item loading', () => {
   });
 
   it('says where worn gear goes', () => {
-    const gear = coreCatalog.items.filter((item) => item.type === 'gear');
+    const gear = coreCatalog.items.filter(({ id }) => coreCatalog.sourceIdByKind.items[id] === 'core')
+      .filter((item) => item.type === 'gear');
     for (const item of gear.filter((entry) => entry.section === 'clothing')) expect(item.wear, item.id).toBe('body');
     expect(Object.fromEntries(gear.filter((item) => item.wear && item.section !== 'clothing').map((item) => [item.id, item.wear]))).toEqual({
       'wooden-holy-symbol': 'neck', 'silver-holy-symbol': 'neck', 'signal-whistle': 'neck', 'signet-ring': 'ring', 'locked-gauntlet': 'hands',

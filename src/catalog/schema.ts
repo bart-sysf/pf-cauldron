@@ -301,9 +301,10 @@ const feature = z.strictObject({
   combat: powerCombat.optional(),
   effects: z.array(characterEffect),
 });
+const cp = z.number().int().min(0).max(100_000_000);
 const itemBase = {
   ...entity,
-  price: z.number().int().min(0).max(100_000_000),
+  price: cp,
   weight: z.number().min(0).max(10_000),
   smallWeight: z.enum(['half', 'quarter']).optional(),
   bundle: z.number().int().min(1).max(1000).optional(),
@@ -367,16 +368,36 @@ const shield = z.strictObject({
   handsFree: z.boolean().optional(),
   made: armorMade,
 });
+const priceRange = z.strictObject({ min: cp, max: cp.optional() });
+const validPriceRange = ({ price, priceRange }: { price: number; priceRange?: { min: number; max?: number } }) =>
+  !priceRange || (price === priceRange.min && (priceRange.max === undefined || priceRange.max >= priceRange.min));
+const priceRangeIssue = { path: ['priceRange'], message: 'price must equal the minimum and the maximum must be at least the minimum' };
 const gear = z.strictObject({
   ...itemBase,
   type: z.literal('gear'),
-  section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component']),
+  section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component', 'food', 'entertainment', 'trade']),
+  priceRange: priceRange.optional(),
+  wornOnly: z.literal(true).optional(),
+  kit: z.array(z.strictObject({
+    item: id, quantity: z.number().int().min(1).max(100).optional(), spell: id.optional(),
+  })).min(1).optional(),
   container: z.strictObject({ volume: z.string().trim().min(1).optional(), pounds: z.number().min(1).max(10_000).optional() }).optional(),
   /** Where this gear is worn. Clothing and items worn in one obvious place carry it. */
   wear: z.enum(['belt', 'body', 'chest', 'eyes', 'feet', 'hands', 'head', 'headband', 'neck', 'ring', 'shoulders', 'wrists', 'other']).optional(),
   /** Craft (alchemy) check DC for items a character can make. */
   craft: z.strictObject({ skill: z.literal('craft-alchemy'), dc: z.number().int().min(5).max(40) }).optional(),
-});
+}).refine(validPriceRange, priceRangeIssue).refine(
+  (gear) => !gear.kit || (gear.weight === 0 && !gear.container && !gear.uses && !gear.wornOnly),
+  { path: ['kit'], message: 'kit must have zero weight and cannot have container, uses or wornOnly' },
+);
+const service = z.strictObject({
+  ...entity,
+  price: cp,
+  priceRange: priceRange.optional(),
+  per: z.enum(['hour', 'day', 'night', 'mile']).optional(),
+  spellcasting: z.literal(true).optional(),
+  note: z.string().trim().min(1).optional(),
+}).refine(validPriceRange, priceRangeIssue);
 const wondrous = z.strictObject({
   ...itemBase,
   type: z.literal('wondrous'),
@@ -398,7 +419,6 @@ const fitRule = z.strictObject({
   notGroups: z.array(weaponGroup).min(1).optional(),
   items: z.array(id).min(1).optional(),
 });
-const cp = z.number().int().min(0).max(100_000_000);
 const materialPrice = z.strictObject({
   ammunition: cp.optional(), weapon: cp.optional(), light: cp.optional(), medium: cp.optional(),
   heavy: cp.optional(), shield: cp.optional(), perPound: cp.optional(),
@@ -568,6 +588,7 @@ export const documentSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('languages'), entries: z.array(language) }),
   z.strictObject({ kind: z.literal('spells'), entries: z.array(spell) }),
   z.strictObject({ kind: z.literal('items'), entries: z.array(item) }),
+  z.strictObject({ kind: z.literal('services'), entries: z.array(service) }),
   z.strictObject({ kind: z.literal('item-materials'), entries: z.array(material) }),
   z.strictObject({ kind: z.literal('item-abilities'), entries: z.array(itemAbility) }),
   z.strictObject({ kind: z.literal('conditions'), entries: z.array(condition) }),

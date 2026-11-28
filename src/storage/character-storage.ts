@@ -121,7 +121,7 @@ function isAdvancement(value: unknown): boolean {
     ),
   );
 }
-const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe', 'use', 'craft', 'crafted', 'component'];
+const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe', 'use', 'craft', 'crafted', 'component', 'service'];
 const scribeSources = ['scroll', 'spellbook', 'other'];
 const enhancementValue = (value: unknown) => Number.isInteger(value) && (value as number) >= 1 && (value as number) <= 5;
 function isCustomization(value: Record<string, unknown>): boolean {
@@ -154,6 +154,7 @@ function isUses(value: Record<string, unknown>): boolean {
 function isInventoryEntry(value: unknown): boolean {
   return object(value) && typeof value.key === 'string' && value.key.length > 0 && typeof value.itemId === 'string'
     && Number.isSafeInteger(value.quantity) && (value.quantity as number) >= 1
+    && (value.paid === undefined || (Number.isSafeInteger(value.paid) && (value.paid as number) >= 0))
     && ['equipped', 'carried', 'stored'].includes(value.location as string)
     && (value.grip === undefined || ['main', 'off', 'two-handed'].includes(value.grip as string))
     && (value.worn === undefined || (value.location === 'equipped' && wornIds.includes(value.worn as string)))
@@ -178,6 +179,8 @@ function isInventory(value: unknown): boolean {
     && (entry.key === undefined || typeof entry.key === 'string')
     && (entry.itemId === undefined || typeof entry.itemId === 'string')
     && (entry.quantity === undefined || Number.isSafeInteger(entry.quantity))
+    && (entry.parts === undefined || (Array.isArray(entry.parts) && entry.parts.every((part) =>
+      object(part) && typeof part.key === 'string' && Number.isSafeInteger(part.quantity) && (part.quantity as number) >= 1)))
     && (entry.entry === undefined || isInventoryEntry(entry.entry))
     && (entry.released === undefined || (Array.isArray(entry.released) && entry.released.every((key) => typeof key === 'string')))
     && (entry.undone === undefined || typeof entry.undone === 'boolean')
