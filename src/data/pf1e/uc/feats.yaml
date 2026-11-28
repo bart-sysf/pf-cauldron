@@ -1,6 +1,6 @@
 # Ultimate Combat feats a Core or APG character can take. Collected 2026-11-28 from the legacy PRD
 # (https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html), Open Game Content under the OGL 1.0a.
-# Left out until their rules land: grit, firearm, vehicle and siege feats, and feats that need a class or archetype Cauldron lacks.
+# Left out until their rules land: grit, vehicle and siege feats, and feats that need a class or archetype Cauldron lacks.
 kind: feats
 entries:
   - id: adept-champion

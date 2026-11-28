@@ -1,10 +1,10 @@
-import type { Catalog, Spell } from '../catalog/types';
+import type { Ammunition, Catalog, Spell, Weapon } from '../catalog/types';
 import {
   emptySession, type AlchemyProject, type CharacterChoices, type CraftForm, type CraftProject, type CraftRecord, type Crafting,
-  type evaluateCharacter, type MagicProject,
+  type evaluateCharacter, type GunsmithingProject, type MagicProject,
 } from './character';
 import { formatCoins } from './coins';
-import { acquire, payCrafting, spellbookIds, type Ids } from './inventory';
+import { acquire, payCrafting, setBroken, spellbookIds, type Ids } from './inventory';
 import { useSlot } from './session';
 import { castPrepared } from './spell-casting';
 import { consumeComponents, craftComponents } from './spell-components';
@@ -128,6 +128,26 @@ export function alchemyQuote(catalog: Catalog, itemId: string, quantity: number)
 export const alchemyItems = (catalog: Catalog) => catalog.items.flatMap((item) => item.type === 'gear' && item.craft ? [item] : [])
   .sort((a, b) => a.name.localeCompare(b.name));
 
+export const kitMessage = "You need a gunsmith's kit in your inventory.";
+/** Firearms and firearm ammunition the character can make with Gunsmithing. */
+export const gunsmithingItems = (catalog: Catalog): (Weapon | Ammunition)[] =>
+  catalog.items.flatMap((item) => (item.type === 'weapon' || item.type === 'ammunition') && item.firearm ? [item] : [])
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+/** Price, raw materials and time of making firearms or firearm ammunition, with the character catalog's prices. */
+export function gunsmithingQuote(catalog: Catalog, itemId: string, quantity: number) {
+  const item = catalog.items.find(({ id }) => id === itemId);
+  if ((item?.type !== 'weapon' && item?.type !== 'ammunition') || !item.firearm) return undefined;
+  const priceCp = item.price * quantity;
+  const ammunition = item.type === 'ammunition' ? item.firearm : undefined;
+  const cheap = Boolean(ammunition && !ammunition.cartridge && ammunition.kind !== 'advanced');
+  const alchemical = Boolean(ammunition?.cartridge && ammunition.kind === 'early');
+  return {
+    priceCp, materialsCp: Math.floor(cheap ? priceCp / 10 : priceCp / 2), days: Math.max(1, Math.ceil(priceCp / 100000)),
+    discretion: item.firearm.kind === 'advanced', needsAlchemy: alchemical,
+  };
+}
+
 export function projectLabel(catalog: Catalog, project: CraftProject): string {
   if (project.kind === 'magic') {
     return spellItemName(catalog, project.form, { spellId: project.spellId, casterLevel: project.casterLevel, spellKind: project.spellKind });
@@ -212,6 +232,66 @@ export function startAlchemy(catalog: Catalog, choices: CharacterChoices, input:
   const paid = payCrafting(inventory, quote.materialsCp, `Materials for ${label}`, ids);
   if (!paid.ok) return paid;
   return { ok: true, message: `Started ${label}`, choices: crafted(choices, { inventory: paid.inventory, crafting: { project, history: choices.crafting?.history ?? [] } }) };
+}
+
+const hasKit = (choices: CharacterChoices) => Boolean(choices.inventory?.entries.some(({ itemId }) => itemId === 'gunsmiths-kit'));
+
+export interface GunsmithingInput { itemId: string; quantity: number }
+export function startGunsmithing(catalog: Catalog, choices: CharacterChoices, result: Evaluated, input: GunsmithingInput, ids: Ids): CraftOutcome {
+  const blocked = busy(catalog, choices);
+  if (blocked) return blocked;
+  if (!Number.isInteger(input.quantity) || input.quantity < 1 || input.quantity > 999) return refuse('Choose a quantity from 1 to 999.');
+  if (!result.progression.ownedFeatIds.has('gunsmithing')) return refuse('You need the Gunsmithing feat.');
+  if (!hasKit(choices)) return refuse(kitMessage);
+  const quote = gunsmithingQuote(catalog, input.itemId, input.quantity);
+  if (!quote) return refuse("That item can't be made with Gunsmithing.");
+  if (quote.needsAlchemy && (result.skills.find(({ id }) => id === 'craft-alchemy')?.rank ?? 0) < 1) {
+    return refuse('Alchemical cartridges need 1 rank in Craft (alchemy).');
+  }
+  const inventory = choices.inventory;
+  if (!inventory) return refuse(noInventoryMessage);
+  const project: GunsmithingProject = {
+    kind: 'gunsmithing', id: ids.key, startedAt: ids.at, itemId: input.itemId, quantity: input.quantity,
+    materialsCp: quote.materialsCp, daysNeeded: quote.days, daysDone: 0,
+  };
+  const label = projectLabel(catalog, project);
+  const paid = payCrafting(inventory, quote.materialsCp, `Materials for ${label}`, ids);
+  if (!paid.ok) return paid;
+  return { ok: true, message: `Started ${label}`, choices: crafted(choices, { inventory: paid.inventory, crafting: { project, history: choices.crafting?.history ?? [] } }) };
+}
+
+export function logGunsmithingDay(catalog: Catalog, choices: CharacterChoices, ids: Ids): CraftOutcome {
+  const project = active(choices);
+  if (project?.kind !== 'gunsmithing') return refuse('There is no Gunsmithing project in progress.');
+  const label = projectLabel(catalog, project);
+  const daysDone = project.daysDone + 1;
+  if (daysDone < project.daysNeeded) {
+    return {
+      ok: true, message: `Logged a day on ${label} · ${project.daysNeeded - daysDone} days left`,
+      choices: crafted(choices, { crafting: { project: { ...project, daysDone }, history: choices.crafting?.history ?? [] } }),
+    };
+  }
+  const inventory = choices.inventory;
+  if (!inventory) return refuse(noInventoryMessage);
+  const made = acquire(inventory, catalog, { itemId: project.itemId, quantity: project.quantity, size: 'medium', crafted: true }, ids);
+  if (!made.ok) return made;
+  return {
+    ok: true, message: `Crafted ${label}`,
+    choices: crafted(choices, { inventory: made.inventory, crafting: { history: withHistory(choices.crafting, record(catalog, project, 'crafted', ids)) } }),
+  };
+}
+
+/** Repairs a broken firearm; it needs the Gunsmithing feat and a gunsmith's kit, and works while a project runs. */
+export function repairFirearm(catalog: Catalog, choices: CharacterChoices, result: Evaluated, key: string, ids: Ids): CraftOutcome {
+  if (!result.progression.ownedFeatIds.has('gunsmithing')) return refuse('You need the Gunsmithing feat.');
+  if (!hasKit(choices)) return refuse(kitMessage);
+  const inventory = choices.inventory;
+  const entry = inventory?.entries.find((candidate) => candidate.key === key);
+  if (!inventory || !entry?.broken) return refuse('That firearm is not broken.');
+  const repaired = setBroken(inventory, catalog, key, false, ids);
+  if (!repaired.ok) return repaired;
+  const name = catalog.items.find(({ id }) => id === entry.itemId)?.name ?? entry.itemId;
+  return { ok: true, message: `Repaired ${name}`, choices: crafted(choices, { inventory: repaired.inventory }) };
 }
 
 const spellName = (catalog: Catalog, spellId: string) => catalog.spells.find(({ id }) => id === spellId)?.name ?? spellId;

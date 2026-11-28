@@ -46,6 +46,12 @@ export function equippedGear(inventory: Inventory | undefined, catalog: Catalog)
     if (item?.type === 'armor') gear.armor = effectiveGear(catalog, item, entry);
     if (item?.type === 'shield') gear.shield = effectiveGear(catalog, item, entry);
   }
+  // An equipped buckler gun is also a buckler, unless another shield is in use.
+  if (!gear.shield && inventory?.entries.some((entry) => entry.location === 'equipped'
+    && (catalog.items.find(({ id }) => id === entry.itemId) as Weapon | undefined)?.firearm?.buckler)) {
+    const buckler = catalog.items.find(({ id }) => id === 'buckler');
+    if (buckler?.type === 'shield') gear.shield = effectiveGear(catalog, buckler, { itemId: buckler.id, size: 'medium' });
+  }
   return gear;
 }
 
@@ -128,6 +134,80 @@ export interface WeaponLine {
   blocked?: string;
   breakdown: { attack: BreakdownPart[]; damage: BreakdownPart[] };
   ammo?: { name: string; quantity: number | 'free' };
+  /** Firearms only: misfire, capacity, range, loading and the ammunition carried. */
+  firearm?: FirearmLine;
+}
+
+export interface FirearmLine {
+  /** Misfire text for the header, for example `1–2 (5 ft.)`. */
+  misfire: string;
+  capacity: number;
+  range?: string;
+  load: string;
+  broken: boolean;
+  /** False for the culverin and fire lance, which have no `ammo`. */
+  usesAmmo: boolean;
+  loads: { name: string; quantity: number; misfire: string; load?: string }[];
+  powder?: { doses: number; shots: number };
+  notes: string[];
+}
+
+const loadSteps = ['full-round action', 'standard action', 'move action', 'free action'];
+
+/** The firearm part of a weapon line: misfire values, loading, range and the ammunition carried. */
+export function firearmLine(catalog: Catalog, weapon: Weapon, entry: Partial<CustomEntry> & Pick<InventoryEntry, 'size'> & { broken?: true },
+  inventory: Inventory | undefined, proficient: boolean, feats: ReadonlySet<string>, misfireChange: number): FirearmLine {
+  const gun = weapon.firearm!;
+  const early = gun.kind === 'early';
+  const broken = Boolean(entry.broken);
+  const value = (base: number, increase: number) =>
+    Math.max(0, base + increase + (broken ? 4 : 0) + (proficient ? 0 : 4) + misfireChange);
+  const text = (amount: number) => {
+    if (amount === 0) return 'none';
+    const range = amount === 1 ? '1' : `1–${amount}`;
+    return early && gun.burst ? `${range} (${gun.burst} ft.)` : range;
+  };
+  const carried = (inventory?.entries ?? []).filter(({ location }) => location !== 'stored');
+  const ammoItems = carried.flatMap((held) => {
+    const item = catalog.items.find(({ id }) => id === held.itemId);
+    return item?.type === 'ammunition' && item.firearm ? [{ held, item }] : [];
+  });
+  const start = Math.min(3, (early ? (weapon.hands === 2 ? 0 : 1) : 2) + (feats.has(`rapid-reload-${weapon.id}`) ? 1 : 0));
+  const suffix = early ? ' per barrel' : ' to full capacity';
+  const rows = new Map<string, FirearmLine['loads'][number]>();
+  if (weapon.ammo) {
+    for (const { held, item } of ammoItems) {
+      const info = item.firearm!;
+      if (info.kind !== gun.kind || info.powder || (info.scatterOnly && !gun.scatter)) continue;
+      const increase = gun.scatter && info.scatterMisfire !== undefined ? info.scatterMisfire : info.misfire ?? 0;
+      const name = customName(catalog, held);
+      const step = early && info.cartridge ? Math.min(3, start + 1) : start;
+      const existing = rows.get(name);
+      rows.set(name, {
+        name, quantity: (existing?.quantity ?? 0) + held.quantity, misfire: text(value(gun.misfire, increase)),
+        ...(step !== start ? { load: `loads as a ${loadSteps[step]}` } : {}),
+      });
+    }
+  }
+  const metal = catalog.items.find(({ id }) => id === 'metal-cartridge');
+  const headerLoad = early || metal?.type !== 'ammunition' ? 0 : metal.firearm?.misfire ?? 0;
+  const notes: string[] = [];
+  if (gun.scatter) notes.push(gun.scatter.cone ? `Scatter: ${gun.scatter.cone}-ft. cone with pellets, −2 on each attack roll` : 'Scatter');
+  if (weapon.hands === 2) notes.push('One hand: −4 on attack rolls');
+  if (early && (broken || gun.alwaysBroken)) {
+    notes.push(`A misfire makes it explode: ${gun.burst}-ft. burst, damage as a hit, DC 12 Reflex half`);
+  }
+  const increment = weapon.range ?? 0;
+  const doses = early ? ammoItems.reduce((sum, { held, item }) => item.firearm!.powder ? sum + held.quantity : sum, 0) : 0;
+  return {
+    misfire: text(value(gun.misfire, headerLoad)), capacity: gun.capacity,
+    ...(increment ? { range: gun.normalAc ? `Max range ${increment * 5} ft.`
+      : early ? `Touch AC within ${increment} ft. · Max range ${increment * 5} ft.`
+        : `Touch AC within ${increment * 5} ft. · Max range ${increment * 10} ft.` } : {}),
+    load: `Load: ${loadSteps[start]}${suffix}`, broken, usesAmmo: Boolean(weapon.ammo), loads: [...rows.values()],
+    ...(early ? { powder: { doses, shots: Math.floor(doses / (gun.powder ?? 1)) } } : {}),
+    notes,
+  };
 }
 
 export interface TwoWeapon {
@@ -195,8 +275,9 @@ export interface WeaponLineInput {
 
 const signed = (value: number) => value < 0 ? `-${-value}` : `+${value}`;
 
-function criticalText(weapon: Weapon, doubled: boolean) {
+function criticalText(weapon: Weapon, doubled: boolean, broken = false) {
   if (!weapon.critical) return '—';
+  if (broken) return '×2';
   const { multiplier, secondMultiplier } = weapon.critical;
   const threat = doubled ? 21 - 2 * (21 - weapon.critical.threat) : weapon.critical.threat;
   const times = `×${multiplier}${secondMultiplier ? `/×${secondMultiplier}` : ''}`;
@@ -262,7 +343,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     return undefined;
   };
   /** One weapon's line. `damageGrip` is the grip that decides Strength damage. */
-  const make = (key: string, weapon: Weapon, entry: Pick<InventoryEntry, 'size' | 'strengthRating'> & Partial<CustomEntry>,
+  const make = (key: string, weapon: Weapon, entry: Pick<InventoryEntry, 'size' | 'strengthRating' | 'broken'> & Partial<CustomEntry>,
     grip: NonNullable<InventoryEntry['grip']>, mode: 'melee' | 'thrown' | 'ranged', inHand: boolean,
     unarmed?: { damage?: string }, damageGrip: NonNullable<InventoryEntry['grip']> = grip): WeaponLine => {
     const notes: string[] = [];
@@ -295,10 +376,16 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       if (weaponBonus) attackParts.push({ label: 'Weapon bonus', value: weaponBonus });
       if (enhancementBonus) attackParts.push({ label: custom?.enhancement[0] ? 'Enhancement' : 'Masterwork', value: enhancementBonus });
     }
-    if (!unarmed && !isWeaponProficient(catalog, weapon.id, input.proficiency)) {
+    const proficient = Boolean(unarmed) || isWeaponProficient(catalog, weapon.id, input.proficiency);
+    if (!proficient) {
       total -= 4;
       notes.push('Not proficient');
       attackParts.push({ label: 'Not proficient', value: -4 });
+    }
+    if (entry.broken) {
+      total -= 2;
+      notes.push('Broken');
+      attackParts.push({ label: 'Broken', value: -2 });
     }
     if (entry.size !== size) {
       total -= 2;
@@ -331,7 +418,8 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const strengthPart = strengthDamage(weapon, mode, damageGrip, strength, rating);
     const optionPart = combat ? optionDamage({ options: combat.options } as TableSession, combat.bab, mode, damageGrip, isLight(weapon)) : 0;
     const weaponDamage = effectTotal(weapon, 'damage');
-    const flat = strengthPart + weaponDamage + input.alwaysDamage + (materialDamage?.value ?? 0) + optionPart;
+    const brokenDamage = entry.broken ? -2 : 0;
+    const flat = strengthPart + weaponDamage + input.alwaysDamage + (materialDamage?.value ?? 0) + optionPart + brokenDamage;
     if (combat) {
       damageParts.push({ label: strengthLabel(weapon, mode, damageGrip, strength), value: strengthPart });
       if (optionPart) {
@@ -346,6 +434,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       }
       if (weaponDamage) damageParts.push({ label: 'Weapon bonus', value: weaponDamage });
       if (materialDamage) damageParts.push({ label: materialDamage.label, value: materialDamage.value });
+      if (brokenDamage) damageParts.push({ label: 'Broken', value: brokenDamage });
     }
     const dice = unarmed?.damage ?? weapon.damage?.[entry.size];
     const secondDice = weapon.secondDamage?.[entry.size];
@@ -361,7 +450,9 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       ...(combat?.options?.['rapid-shot'] && mode === 'ranged' ? [total] : []),
       ...(custom?.speed ? [total] : []),
     ];
-    const ammo = ammoLine(weapon);
+    const ammo = weapon.firearm ? undefined : ammoLine(weapon);
+    const firearm = weapon.firearm
+      ? firearmLine(catalog, weapon, entry, input.inventory, proficient, combat?.feats ?? new Set<string>(), custom?.misfire ?? 0) : undefined;
     return {
       key, name: key.endsWith(':thrown') ? `${customName(catalog, { ...entry, itemId: weapon.id })} (thrown)`
         : custom ? customName(catalog, { ...entry, itemId: weapon.id }) : weapon.name,
@@ -369,13 +460,22 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       damage: dice === undefined ? '—' : secondDice
         ? `${text(dice, enhancement, custom?.damage[0] ?? [])}/${text(secondDice, custom?.enhancement[1] ?? 0, custom?.damage[1] ?? [])}`
         : text(dice, enhancement, custom?.damage[0] ?? []),
-      critical: criticalText(weapon, input.criticalWeapons.has(weapon.id) || Boolean(custom?.keen)),
+      critical: criticalText(weapon, input.criticalWeapons.has(weapon.id) || Boolean(custom?.keen), Boolean(entry.broken)),
       notes, hit: total, dice: dice ?? '—', damageBonus: flat + enhancement, inHand, grip, kind: mode,
       category: weapon.category, damageType: weapon.damageType, ...(weapon.range ? { range: weapon.range } : {}),
       ...(multiplier ? { multiplier } : {}),
       ...(blockedReason(weapon, grip, mode) ? { blocked: blockedReason(weapon, grip, mode) } : {}),
-      breakdown: { attack: attackParts, damage: damageParts }, ...(ammo ? { ammo } : {}),
+      breakdown: { attack: attackParts, damage: damageParts }, ...(ammo ? { ammo } : {}), ...(firearm ? { firearm } : {}),
     };
+  };
+
+  /** The melee half of a combination firearm, which shares the entry's customization, grip and broken state. */
+  const meleeLine = (entry: InventoryEntry, weapon: Weapon, grip: NonNullable<InventoryEntry['grip']>, inHand: boolean): WeaponLine | undefined => {
+    const id = weapon.firearm?.melee;
+    const melee = id ? catalog.items.find((candidate) => candidate.id === id) : undefined;
+    if (melee?.type !== 'weapon') return undefined;
+    const line = make(`${entry.key}:melee`, melee, entry, grip, 'melee', inHand);
+    return { ...line, name: `${customName(catalog, entry)} (${melee.name.toLowerCase()})` };
   };
 
   const equipped: { entry: InventoryEntry; weapon: Weapon }[] = [];
@@ -390,6 +490,8 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     lines.push(make(entry.key, weapon, entry, entry.grip!, mode, true, undefined, combat && entry.grip === 'off' ? 'main' : entry.grip!));
     const throwing = weapon.category !== 'ranged' && (weapon.range || weaponCustom(catalog, weapon, entry).throwing);
     if (throwing) lines.push(make(`${entry.key}:thrown`, weapon, entry, 'main', 'thrown', true));
+    const melee = meleeLine(entry, weapon, entry.grip!, true);
+    if (melee) lines.push(melee);
   }
   if (input.unarmed) lines.push(make('unarmed-strike', unarmedStrike, { size, strengthRating: undefined }, 'main', 'melee', true, input.unarmed));
   {
@@ -402,6 +504,8 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       lines.push(make(entry.key, weapon, entry, grip, weapon.category === 'ranged' ? 'ranged' : 'melee', false));
       const throwing = weapon.category !== 'ranged' && (weapon.range || weaponCustom(catalog, weapon, entry).throwing);
       if (throwing) lines.push(make(`${entry.key}:thrown`, weapon, entry, 'main', 'thrown', false));
+      const melee = meleeLine(entry, weapon, grip, false);
+      if (melee) lines.push(melee);
     }
   }
 

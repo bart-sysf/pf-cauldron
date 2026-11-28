@@ -16,6 +16,7 @@ export function isWeaponProficient(catalog: Catalog, weaponId: string, context: 
   if (!proficiencies) return false;
   if (proficiencies.has(weaponId)) return true;
   const item = catalog.items.find(({ id }) => id === weaponId);
+  if (item?.type === 'weapon' && item.firearm && proficiencies.has('firearms')) return true;
   if (item?.type === 'weapon') {
     if (item.proficiency === 'simple') return proficiencies.has('simple-weapons');
     if (item.proficiency === 'martial') return proficiencies.has('martial-weapons');

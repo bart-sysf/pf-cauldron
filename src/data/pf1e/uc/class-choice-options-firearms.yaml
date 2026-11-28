@@ -1,0 +1,14 @@
+# Fighter weapon training for the Ultimate Combat firearms weapon group. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/ultimateCombat/combat/firearms.html: "All firearms are part of the same weapon group"), Open Game Content under the OGL 1.0a.
+kind: choice-options
+entries:
+  - id: fighter-weapon-training-firearms
+    name: "Firearms"
+    groupId: class-features
+    grantId: fighter-weapon-training
+    note: "Gain +1 on corresponding weapon attacks, damage, and applicable maneuver checks. Further weapon training raises the bonus for earlier groups."
+    prerequisites: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: firearms, vs: "with Firearms weapons" }
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: firearms, vs: "with Firearms weapons" }
+      - { kind: stat-modifier, stat: cmb, value: { base: 1, level: { divisor: 4 }, levelBasis: since-pick }, weaponGroup: firearms, vs: "with Firearms weapons" }

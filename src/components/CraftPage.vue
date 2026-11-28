@@ -7,8 +7,9 @@ import { characterHref } from '../engine/character-sections';
 import { formatCoins, parseCoins } from '../engine/coins';
 import {
   abandonProject, alchemyCheck, alchemyItems, alchemyQuote, checkOptions, checkSkills, craftingClasses, dayBlocker, dayHours,
-  defaultComponentCp, eligibleSpells, finishMagic, formVerbs, logMagicDay, magicQuote, noAbilityMessage, ownedForms, projectLabel,
-  startAlchemy, startMagic, unparsedComponentCost, type CraftOutcome,
+  defaultComponentCp, eligibleSpells, finishMagic, formVerbs, gunsmithingItems, gunsmithingQuote, kitMessage, logGunsmithingDay, logMagicDay,
+  magicQuote, noAbilityMessage, ownedForms, projectLabel, repairFirearm, startAlchemy, startGunsmithing, startMagic, unparsedComponentCost,
+  type CraftOutcome,
 } from '../engine/crafting';
 import { craftComponents, materialList } from '../engine/spell-components';
 import { minCasterLevel } from '../engine/spell-items';
@@ -144,6 +145,39 @@ function startAlchemyProject() {
   run(startAlchemy(props.catalog, props.choices, { itemId: item.value.id, quantity: quantityValue.value }, ids()));
 }
 
+// Gunsmithing
+const ownsGunsmithing = computed(() => props.result.progression.ownedFeatIds.has('gunsmithing'));
+const hasKit = computed(() => Boolean(inventory.value?.entries.some(({ itemId }) => itemId === 'gunsmiths-kit')));
+const gunItems = computed(() => gunsmithingItems(props.catalog));
+const gunId = ref('');
+const gunQuantity = ref(1);
+const gun = computed(() => gunItems.value.find(({ id }) => id === gunId.value) ?? gunItems.value[0]);
+const gunQuantityOk = computed(() => Number.isInteger(gunQuantity.value) && gunQuantity.value >= 1 && gunQuantity.value <= 999);
+const gunQuote = computed(() => gun.value && gunQuantityOk.value ? gunsmithingQuote(props.catalog, gun.value.id, gunQuantity.value) : undefined);
+const alchemyRanks = computed(() => alchemySkill.value?.rank ?? 0);
+const gunReason = computed(() => {
+  if (!inventory.value) return noInventoryText;
+  if (!hasKit.value) return kitMessage;
+  if (!gunQuantityOk.value) return 'Choose a quantity from 1 to 999.';
+  if (!gunQuote.value) return '';
+  if (gunQuote.value.needsAlchemy && alchemyRanks.value < 1) return 'Alchemical cartridges need 1 rank in Craft (alchemy).';
+  return shortCoins(gunQuote.value.materialsCp);
+});
+function startGunProject() {
+  if (!gun.value || gunReason.value) return;
+  run(startGunsmithing(props.catalog, props.choices, props.result, { itemId: gun.value.id, quantity: gunQuantity.value }, ids()));
+}
+const gunProject = computed(() => project.value?.kind === 'gunsmithing' ? project.value : undefined);
+function logGunDay() {
+  run(logGunsmithingDay(props.catalog, props.choices, ids()));
+}
+const brokenGuns = computed(() => (inventory.value?.entries ?? []).filter(({ broken }) => broken).map((entry) => ({
+  entry, name: props.catalog.items.find(({ id }) => id === entry.itemId)?.name ?? entry.itemId,
+})));
+function repair(key: string) {
+  run(repairFirearm(props.catalog, props.choices, props.result, key, ids()));
+}
+
 // The active project
 const magic = computed(() => project.value?.kind === 'magic' ? project.value : undefined);
 const alchemyProject = computed(() => project.value?.kind === 'alchemy' ? project.value : undefined);
@@ -245,6 +279,16 @@ const when = (at: string) => new Date(at).toLocaleDateString();
           <button id="craft-record" type="submit" class="button button-primary">Record check</button>
         </div>
       </form>
+    </template>
+    <template v-else-if="gunProject">
+      <p class="craft-progress-text">{{ gunProject.daysDone }} of {{ gunProject.daysNeeded }} days</p>
+      <progress :value="gunProject.daysDone" :max="gunProject.daysNeeded" :aria-label="`Progress on ${label}`" />
+      <dl class="customizer-summary">
+        <div><dt>Materials paid</dt><dd>{{ materialsPaid }}</dd></div>
+      </dl>
+      <div class="equipment-actions">
+        <button id="craft-log-gun-day" type="button" class="button button-primary" @click="logGunDay">Log a day of work</button>
+      </div>
     </template>
     <template v-else-if="alchemyProject">
       <p class="craft-progress-text">{{ formatCoins(alchemyProject.progressCp) }} of {{ formatCoins(alchemyProject.targetCp) }}</p>
@@ -356,6 +400,44 @@ const when = (at: string) => new Date(at).toLocaleDateString();
       </form>
     </section>
   </template>
+
+  <section v-if="ownsGunsmithing" class="form-section equipment-block" aria-labelledby="craft-gunsmithing-heading">
+    <h2 id="craft-gunsmithing-heading">Gunsmithing</h2>
+    <form v-if="!project" class="craft-form" @submit.prevent="startGunProject">
+      <div class="field">
+        <label for="craft-gun-item">Item</label>
+        <select id="craft-gun-item" v-model="gunId">
+          <option v-for="option in gunItems" :key="option.id" :value="option.id">{{ option.name }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="craft-gun-quantity">Quantity</label>
+        <input id="craft-gun-quantity" v-model.number="gunQuantity" type="number" min="1" max="999" step="1" inputmode="numeric" />
+      </div>
+      <dl class="customizer-summary">
+        <div><dt>Price</dt><dd>{{ gunQuote ? formatCoins(gunQuote.priceCp) : '—' }}</dd></div>
+        <div><dt>Materials</dt><dd>{{ gunQuote ? formatCoins(gunQuote.materialsCp) : '—' }}</dd></div>
+        <div><dt>Time</dt><dd>{{ gunQuote ? (gunQuote.discretion ? "At your GM's discretion." : `${gunQuote.days} ${gunQuote.days === 1 ? 'day' : 'days'}`) : '—' }}</dd></div>
+      </dl>
+      <p v-if="gunQuote?.discretion" class="section-note">Advanced firearms and metal cartridges are made at your GM's discretion.</p>
+      <p v-if="gunReason" class="section-note craft-reason">{{ gunReason }}</p>
+      <div class="equipment-actions">
+        <button id="craft-start-gun" type="submit" class="button button-primary" :disabled="!!gunReason">
+          Start<template v-if="gunQuote"> · pay {{ formatCoins(gunQuote.materialsCp) }}</template>
+        </button>
+      </div>
+    </form>
+    <h3 class="group-heading">Repair a broken firearm</h3>
+    <p v-if="!brokenGuns.length" class="section-note">No broken firearms.</p>
+    <ul v-else class="equipment-list">
+      <li v-for="{ entry, name } in brokenGuns" :key="entry.key" class="inventory-row">
+        <div class="equipment-name"><strong>{{ name }}</strong><span class="section-note">× {{ entry.quantity }}</span></div>
+        <button :id="`craft-repair-${entry.key}`" type="button" class="button button-secondary" :disabled="!hasKit"
+          @click="repair(entry.key)">Repair</button>
+      </li>
+    </ul>
+    <p v-if="brokenGuns.length && !hasKit" class="section-note craft-reason">{{ kitMessage }}</p>
+  </section>
 
   <section v-if="history.length" class="form-section equipment-block craft-history" aria-labelledby="craft-history-heading">
     <h2 id="craft-history-heading">Finished projects</h2>

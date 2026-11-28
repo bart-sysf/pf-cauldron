@@ -29,6 +29,7 @@ export const isContainer = (item: Item | undefined): item is Extract<Item, { typ
   item?.type === 'gear' && item.container !== undefined;
 
 export function allowedGrips(item: Weapon): Grip[] {
+  if (item.firearm?.buckler) return ['off'];
   if (item.category === 'two-handed') return ['two-handed'];
   if (item.category === 'one-handed') return ['main', 'off', 'two-handed'];
   if (item.category === 'ranged') return item.hands === 2 ? ['two-handed'] : ['main', 'off'];
@@ -101,7 +102,7 @@ export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders:
   // Entries with uses count down on their own, so they never merge.
   && entry.usesTotal === undefined && other.usesTotal === undefined
   && entry.spellId === other.spellId && entry.casterLevel === other.casterLevel && entry.spellKind === other.spellKind
-  && entry.cursed === other.cursed
+  && entry.cursed === other.cursed && entry.broken === other.broken
   && entry.strengthRating === other.strengthRating && entry.location === other.location && !entry.grip && !other.grip
   && entry.worn === other.worn
   && entry.container === other.container && !holders.has(entry.key) && !holders.has(other.key)
@@ -310,6 +311,36 @@ export function use(inventory: Inventory, catalog: Catalog, key: string, ids: Id
       id: ids.id, at: ids.at, kind: 'use', label, cp: 0, key, itemId: item.id, quantity: 1, entry,
     }),
   };
+}
+
+/** Sets or clears the broken condition of a firearm; one unit of a stack is split off. Writes no log entry. */
+export function setBroken(inventory: Inventory, catalog: Catalog, key: string, broken: boolean, ids: Ids): Outcome {
+  const entry = inventory.entries.find((candidate) => candidate.key === key);
+  const item = entry && find(catalog, entry.itemId);
+  if (!entry || item?.type !== 'weapon' || !item.firearm) return refuse('Only firearms can be broken.');
+  if (Boolean(entry.broken) === broken) return { ok: true, inventory };
+  const flagged = (value: InventoryEntry): InventoryEntry => {
+    const { broken: _flag, ...rest } = value;
+    return broken ? { ...rest, broken: true } : rest;
+  };
+  const split = entry.quantity > 1;
+  const changed = split ? flagged({ ...entry, key: ids.key, quantity: 1 }) : flagged(entry);
+  const others = inventory.entries.filter((candidate) => candidate !== entry);
+  const holders = holdersOf(inventory.entries);
+  const twin = others.find((candidate) => sameStack(candidate, changed, holders));
+  if (twin) {
+    const entries = inventory.entries.flatMap((candidate): InventoryEntry[] => {
+      if (candidate === twin) return [{ ...twin, quantity: twin.quantity + 1 }];
+      if (candidate === entry) return split ? [{ ...entry, quantity: entry.quantity - 1 }] : [];
+      return [candidate];
+    });
+    return { ok: true, inventory: { ...inventory, entries } };
+  }
+  const entries = inventory.entries.flatMap((candidate): InventoryEntry[] => {
+    if (candidate !== entry) return [candidate];
+    return split ? [{ ...entry, quantity: entry.quantity - 1 }, changed] : [changed];
+  });
+  return { ok: true, inventory: { ...inventory, entries } };
 }
 
 /** Sets the remaining and total uses of an entry that has uses. Writes no log entry. */

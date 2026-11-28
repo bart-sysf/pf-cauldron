@@ -31,7 +31,7 @@ const amount = z.union([scaleNumber, scale]);
 const effectLevel = z.number().int().min(1).max(20);
 const weaponGroup = z.enum([
   'axes', 'heavy-blades', 'light-blades', 'bows', 'close', 'crossbows', 'double', 'flails', 'hammers', 'monk', 'natural',
-  'pole-arms', 'spears', 'thrown',
+  'pole-arms', 'spears', 'thrown', 'firearms',
 ]);
 const gate = z.union([id, z.array(id).min(2)]);
 const qualifiers = {
@@ -347,6 +347,31 @@ const multiplier = z.union([z.literal(2), z.literal(3), z.literal(4)]);
 const weaponMade = z.array(z.enum(['metal', 'wood', 'haft']));
 const armorMade = z.array(z.enum(['metal', 'metal-parts', 'wood', 'leather', 'hide', 'cloth', 'bone', 'stone'])).min(1);
 const armorCategory = z.enum(['light', 'medium', 'heavy']);
+const firearmWeapon = z.strictObject({
+  kind: z.enum(['early', 'advanced']),
+  /** Top of the misfire range: 2 means 1–2. */
+  misfire: z.number().int().min(0).max(20),
+  /** Early firearms only: the explosion burst in feet. */
+  burst: z.union([z.literal(5), z.literal(10)]).optional(),
+  capacity: z.number().int().min(1).max(10),
+  /** Doses of black powder per shot when not 1. */
+  powder: z.number().int().min(1).max(10).optional(),
+  scatter: z.strictObject({ cone: z.union([z.literal(15), z.literal(30)]).optional() }).optional(),
+  /** Combination firearm: the melee weapon it also is. */
+  melee: id.optional(),
+  buckler: z.literal(true).optional(),
+  normalAc: z.literal(true).optional(),
+  alwaysBroken: z.literal(true).optional(),
+});
+const firearmAmmo = z.strictObject({
+  kind: z.enum(['early', 'advanced']),
+  cartridge: z.literal(true).optional(),
+  /** Black powder itself. */
+  powder: z.literal(true).optional(),
+  misfire: z.number().int().min(1).max(4).optional(),
+  scatterMisfire: z.number().int().min(0).max(4).optional(),
+  scatterOnly: z.literal(true).optional(),
+});
 const weapon = z.strictObject({
   ...itemBase,
   type: z.literal('weapon'),
@@ -366,10 +391,12 @@ const weapon = z.strictObject({
   groups: z.array(weaponGroup),
   made: weaponMade,
   finesse: z.boolean().optional(),
+  firearm: firearmWeapon.optional(),
 });
 const ammunition = z.strictObject({
   ...itemBase, type: z.literal('ammunition'), bundle: z.number().int().min(1).max(1000),
   made: weaponMade, countsAs: id.optional(), notFree: z.literal(true).optional(),
+  firearm: firearmAmmo.optional(),
 });
 const armor = z.strictObject({
   ...itemBase,
@@ -502,6 +529,9 @@ const itemAbility = z.strictObject({
     finesse: z.literal(true).optional(),
     projectile: z.literal(true).optional(),
     notBuckler: z.literal(true).optional(),
+    firearm: z.literal(true).optional(),
+    cartridge: z.literal(true).optional(),
+    notFirearm: z.literal(true).optional(),
     items: z.array(id).min(1).optional(),
     groups: z.array(weaponGroup).min(1).optional(),
     armorCategories: z.array(armorCategory).min(1).optional(),
@@ -519,6 +549,7 @@ const itemAbility = z.strictObject({
     throwing: z.literal(true).optional(),
     adaptive: z.literal(true).optional(),
     tag: z.string().trim().min(1).optional(),
+    misfire: z.number().int().min(-4).max(-1).optional(),
   }).optional(),
 });
 const componentUse = z.strictObject({

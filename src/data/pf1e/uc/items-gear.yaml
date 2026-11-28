@@ -1,0 +1,38 @@
+# Ultimate Combat firearm gear and the Ultimate Equipment gunslinger's kit. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/ultimateCombat/combat/firearms.html, https://legacy.aonprd.com/ultimateEquipment/gear/adventuringGear.html), Open Game Content under the OGL 1.0a.
+kind: items
+entries:
+  - id: gunsmiths-kit
+    name: "Gunsmith's kit"
+    type: gear
+    section: tool
+    price: 1500
+    weight: 2
+    note: "Tools to create, repair and restore firearms. Needed for the Gunsmithing feat."
+  - id: powder-horn
+    name: "Powder horn"
+    type: gear
+    section: adventuring
+    price: 300
+    weight: 1
+    note: "Holds 10 doses of black powder and protects them from fire, electricity, misfires and water."
+  - id: gunslingers-kit
+    name: "Gunslinger's kit"
+    type: gear
+    section: adventuring
+    price: 2600
+    weight: 0
+    note: "Unpacks into its contents."
+    kit:
+      - { item: backpack }
+      - { item: bedroll }
+      - { item: belt-pouch }
+      - { item: flint-and-steel }
+      - { item: gunsmiths-kit }
+      - { item: iron-pot }
+      - { item: mess-kit }
+      - { item: powder-horn }
+      - { item: hemp-rope }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }

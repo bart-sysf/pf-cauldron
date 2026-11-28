@@ -306,6 +306,20 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (entry.type === 'weapon') {
       if (entry.ammo && itemIds.get(entry.ammo)?.type !== 'ammunition') fail(`${location}.ammo`, `unknown reference ${entry.ammo}`);
       references(`${location}.groups`, entry.groups, groupIds);
+      const gun = entry.firearm;
+      if (gun) {
+        if (gun.melee) {
+          const melee = itemIds.get(gun.melee);
+          if (melee?.type !== 'weapon' || melee.firearm) fail(`${location}.firearm.melee`, `unknown reference ${gun.melee}`);
+        }
+        if (entry.ammo) {
+          const ammo = itemIds.get(entry.ammo);
+          if (ammo?.type !== 'ammunition' || ammo.firearm?.kind !== gun.kind) {
+            fail(`${location}.ammo`, 'ammo must be firearm ammunition of the same kind');
+          }
+        }
+        if (gun.burst && gun.kind === 'advanced') fail(`${location}.firearm.burst`, 'burst is for early firearms');
+      }
     }
     if (entry.type === 'ammunition' && entry.countsAs && itemIds.get(entry.countsAs)?.type !== 'ammunition') {
       fail(`${location}.countsAs`, `unknown reference ${entry.countsAs}`);
