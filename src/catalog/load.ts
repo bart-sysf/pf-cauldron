@@ -2,7 +2,7 @@ import { parseDocument } from 'yaml';
 import { spellItemBasis } from '../engine/spell-items';
 import { documentSchema } from './schema';
 import {
-  abilityNames, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
+  abilityNames, combatOptionGates, gateIds, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
   type Entity, type Effect, type GrantOwner, type Manifest, type Prerequisite,
 } from './types';
 
@@ -213,6 +213,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (predicate.kind === 'class' || predicate.kind === 'minimum-class-level') references(location, [predicate.id], classes);
     if (predicate.kind === 'skill-ranks') references(location, [predicate.id], skills);
     if (predicate.kind === 'feat') references(location, [predicate.id], feats);
+    if (predicate.kind === 'feat-count') references(`${location}.ids`, predicate.ids, feats);
+    if (predicate.kind === 'any-of') predicate.rules.forEach((rule, index) => checkOwner(`${location}.rules.${index}`, rule));
     if (predicate.kind === 'without-class-feature') references(`${location}.ids`, predicate.ids, optionIds);
     if (predicate.kind === 'races') references(`${location}.ids`, predicate.ids, races);
     if (predicate.kind === 'racial-trait') references(`${location}.ids`, predicate.ids, raceFeatureIds);
@@ -236,6 +238,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   const skillTargets = new Set([...skills, 'knowledge', 'craft', 'perform', 'all']);
   const equipmentStates = new Set(['equipment-unarmored', 'equipment-not-heavy']);
+  const optionGates = new Set<string>(combatOptionGates);
   const weaponTargets = new Set([
     ...catalog.items.filter(({ type }) => type === 'weapon').map(({ id }) => id),
     ...catalog.feats.flatMap(({ parameter }) => parameter?.kind === 'weapon' ? [parameter.target] : []), 'unarmed-strike',
@@ -263,8 +266,12 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       }
       if (effect.kind === 'skill-unavailable') references(`${at}.except`, effect.except, skills);
       else if ('skill' in effect) references(`${at}.skill`, [effect.skill], effect.kind === 'skill-focus' ? skills : skillTargets);
-      if ('when' in effect && effect.when && !stateLocations.has(effect.when) && !equipmentStates.has(effect.when)) {
-        fail(`${at}.when`, `unknown state ${effect.when}`);
+      if ('when' in effect) {
+        for (const gate of gateIds(effect.when)) {
+          if (!stateLocations.has(gate) && !equipmentStates.has(gate) && !optionGates.has(gate)) {
+            fail(`${at}.when`, `unknown state ${gate}`);
+          }
+        }
       }
       if (effect.kind === 'ability-bonus' && effect.when?.startsWith('equipment-')) {
         fail(`${at}.when`, 'ability bonuses cannot depend on equipment states');
@@ -391,6 +398,9 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   for (const feature of catalog.features) {
     const location = entryLocation('features', feature.id);
     const { source } = feature;
+    if (feature.state?.stance && (source.kind !== 'feat' || feature.uses || feature.state.choices)) {
+      fail(`${location}.state`, 'stances belong to a feat and have no uses or choices');
+    }
     if (source.kind === 'class') {
       references(`${location}.source.classId`, [source.classId], classes);
       if ('featureId' in source) {

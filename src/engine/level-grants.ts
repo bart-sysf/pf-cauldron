@@ -1,6 +1,6 @@
 import { standardGroups, type Catalog, type CharacterClass, type ChoiceEffect, type ChoiceGrant, type Feat, type Prerequisite } from '../catalog/types';
 import type { CharacterChoices } from './character';
-import { turnedOffMessage } from '../catalog/character-catalog';
+import { turnedOffMessage, turnedOffUcSpell } from '../catalog/character-catalog';
 import { effectDescription, turnedOffName, type CharacterIssue, type EvaluatedChoiceGroup, type EvaluatedChoiceSlot } from './choices';
 import type { ExtraAllowance } from './effects';
 import { firstPrerequisite, type RuleContext } from './prerequisites';
@@ -185,11 +185,12 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
       selected: values.map(({ key, index, option }) => {
         const target = `${field}:${index}`;
         const effective = selected.has(`${grant.id}:${index}`);
+        const disabledSpell = !option && grant.id.startsWith('spells:') ? turnedOffUcSpell(catalog, key) : undefined;
         const reason = effective ? undefined
-          : !option ? turnedOffMessage(catalog, ['feats', 'choice-options'], key) ?? 'This option is unavailable. Enable its source or clear the selection.'
+          : !option ? disabledSpell?.message ?? turnedOffMessage(catalog, ['feats', 'choice-options'], key) ?? 'This option is unavailable. Enable its source or clear the selection.'
             : optionReason(grant, option) ?? (index >= grant.count ? overage ?? 'This grant has no remaining choices.' : 'This choice is already selected.');
         if (reason) addIssue(target, reason);
-        return { id: key, name: option?.name ?? turnedOffName(catalog, key) ?? key, field: target, detail: option?.detail ?? [], effective, index, reason, source: option?.source };
+        return { id: key, name: option?.name ?? disabledSpell?.name ?? turnedOffName(catalog, key) ?? key, field: target, detail: option?.detail ?? [], effective, index, reason, source: option?.source };
       }),
       options: grant.options.map((option) => ({
         ...option,

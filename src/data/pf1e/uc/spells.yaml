@@ -1,0 +1,730 @@
+# Ultimate Combat spells with at least one Core-class or inquisitor level. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/ultimateCombat/ultimateCombatSpellLists.html), Open Game Content under the OGL 1.0a.
+# Levels list Core classes and the inquisitor; later class specs add their own levels.
+# Communal spells take their school and descriptors from the spell they extend.
+kind: spells
+entries:
+  - id: ablative-barrier
+    name: "Ablative Barrier"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: [force]
+  - id: absorb-toxicity
+    name: "Absorb Toxicity"
+    levels: { druid: 4, sorcerer: 5, wizard: 5 }
+    school: necromancy
+    descriptors: []
+  - id: abundant-ammunition
+    name: "Abundant Ammunition"
+    levels: { bard: 1, cleric: 1, ranger: 1, sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: adjuring-step
+    name: "Adjuring Step"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: abjuration
+    descriptors: []
+  - id: adoration
+    name: "Adoration"
+    levels: { bard: 1, sorcerer: 2, wizard: 2 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: air-bubble
+    name: "Air Bubble"
+    levels: { cleric: 1, druid: 1, ranger: 1, sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: air-walk-communal
+    name: "Air Walk, Communal"
+    levels: { cleric: 5, druid: 5 }
+    school: transmutation
+    descriptors: [air]
+    components: { df: required }
+  - id: animal-aspect
+    name: "Animal Aspect"
+    levels: { druid: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: animal-aspect-greater
+    name: "Animal Aspect, Greater"
+    levels: { druid: 3, ranger: 3, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: ant-haul-communal
+    name: "Ant Haul, Communal"
+    levels: { cleric: 2, druid: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: arcane-cannon
+    name: "Arcane Cannon"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: bestow-weapon-proficiency
+    name: "Bestow Weapon Proficiency"
+    levels: { cleric: 2, inquisitor: 2, paladin: 2, sorcerer: 2, wizard: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: blistering-invective
+    name: "Blistering Invective"
+    levels: { bard: 2, inquisitor: 2 }
+    school: evocation
+    descriptors: [fire, language-dependent]
+  - id: bowstaff
+    name: "Bowstaff"
+    levels: { inquisitor: 1, paladin: 1, ranger: 1 }
+    school: transmutation
+    descriptors: []
+  - id: brow-gasher
+    name: "Brow Gasher"
+    levels: { inquisitor: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: necromancy
+    descriptors: []
+  - id: bullet-shield
+    name: "Bullet Shield"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: []
+  - id: burst-of-speed
+    name: "Burst of Speed"
+    levels: { inquisitor: 3, paladin: 3, ranger: 3 }
+    school: transmutation
+    descriptors: []
+  - id: certain-grip
+    name: "Certain Grip"
+    levels: { druid: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: chain-of-perdition
+    name: "Chain of Perdition"
+    levels: { cleric: 3, sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [force]
+    components: { df: instead-of-material }
+  - id: companion-mind-link
+    name: "Companion Mind Link"
+    levels: { druid: 3, ranger: 3 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: compel-hostility
+    name: "Compel Hostility"
+    levels: { bard: 1, cleric: 1, inquisitor: 1, paladin: 1, ranger: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: damp-powder
+    name: "Damp Powder"
+    levels: { druid: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: darkvision-communal
+    name: "Darkvision, Communal"
+    levels: { ranger: 4, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: daybreak-arrow
+    name: "Daybreak Arrow"
+    levels: { cleric: 3, inquisitor: 3, paladin: 3 }
+    school: evocation
+    descriptors: [light]
+  - id: deadeye-s-lore
+    name: "Deadeye's Lore"
+    levels: { bard: 1, cleric: 1, druid: 1, inquisitor: 1, ranger: 1 }
+    school: divination
+    descriptors: []
+  - id: deadly-juggernaut
+    name: "Deadly Juggernaut"
+    levels: { cleric: 3, inquisitor: 3, paladin: 3 }
+    school: necromancy
+    descriptors: [death]
+  - id: debilitating-portent
+    name: "Debilitating Portent"
+    levels: { cleric: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+    components: { df: required }
+  - id: delay-poison-communal
+    name: "Delay Poison, Communal"
+    levels: { bard: 3, cleric: 3, druid: 3, inquisitor: 3, paladin: 3, ranger: 3 }
+    school: conjuration
+    descriptors: []
+    components: { df: required }
+  - id: destabilize-powder
+    name: "Destabilize Powder"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: discovery-torch
+    name: "Discovery Torch"
+    levels: { bard: 2, cleric: 3, inquisitor: 2 }
+    school: evocation
+    descriptors: [light]
+  - id: divine-arrow
+    name: "Divine Arrow"
+    levels: { paladin: 2 }
+    school: transmutation
+    descriptors: [good]
+  - id: dust-form
+    name: "Dust Form"
+    levels: { cleric: 6, druid: 6 }
+    school: transmutation
+    descriptors: []
+  - id: effortless-armor
+    name: "Effortless Armor"
+    levels: { cleric: 2, inquisitor: 2, paladin: 2, ranger: 2 }
+    school: transmutation
+    descriptors: []
+  - id: endure-elements-communal
+    name: "Endure Elements, Communal"
+    levels: { cleric: 2, druid: 2, paladin: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: []
+  - id: energy-siege-shot
+    name: "Energy Siege Shot"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: [variable]
+  - id: energy-siege-shot-greater
+    name: "Energy Siege Shot, Greater"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: [variable]
+  - id: fabricate-bullets
+    name: "Fabricate Bullets"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: fiery-shuriken
+    name: "Fiery Shuriken"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: [fire]
+  - id: find-quarry
+    name: "Find Quarry"
+    levels: { inquisitor: 4, ranger: 4 }
+    school: divination
+    descriptors: []
+    components: { df: required }
+  - id: flash-fire
+    name: "Flash Fire"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: forest-friend
+    name: "Forest Friend"
+    levels: { druid: 2, ranger: 2 }
+    school: abjuration
+    descriptors: []
+  - id: frightful-aspect
+    name: "Frightful Aspect"
+    levels: { cleric: 8, druid: 8, sorcerer: 8, wizard: 8 }
+    school: transmutation
+    descriptors: []
+  - id: frost-fall
+    name: "Frost Fall"
+    levels: { druid: 2, sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: []
+  - id: haunted-fey-aspect
+    name: "Haunted Fey Aspect"
+    levels: { bard: 0, sorcerer: 0, wizard: 0 }
+    school: illusion
+    descriptors: []
+  - id: healing-thief
+    name: "Healing Thief"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: necromancy
+    descriptors: []
+  - id: heroic-invocation
+    name: "Heroic Invocation"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: hostile-juxtaposition
+    name: "Hostile Juxtaposition"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: conjuration
+    descriptors: []
+  - id: hostile-juxtaposition-greater
+    name: "Hostile Juxtaposition, Greater"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: conjuration
+    descriptors: []
+  - id: hostile-levitation
+    name: "Hostile Levitation"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: illusion-of-calm
+    name: "Illusion of Calm"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: illusion
+    descriptors: []
+  - id: instrument-of-agony
+    name: "Instrument of Agony"
+    levels: { cleric: 2, inquisitor: 2 }
+    school: transmutation
+    descriptors: []
+  - id: jolting-portent
+    name: "Jolting Portent"
+    levels: { cleric: 7 }
+    school: evocation
+    descriptors: []
+    components: { df: required }
+  - id: judgment-light
+    name: "Judgment Light"
+    levels: { inquisitor: 4 }
+    school: evocation
+    descriptors: [light]
+  - id: jury-rig
+    name: "Jury-Rig"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: kinetic-reverberation
+    name: "Kinetic Reverberation"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: liberating-command
+    name: "Liberating Command"
+    levels: { bard: 1, cleric: 1, druid: 1, paladin: 1, ranger: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: litany-of-defense
+    name: "Litany of Defense"
+    levels: { inquisitor: 2, paladin: 2 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: litany-of-eloquence
+    name: "Litany of Eloquence"
+    levels: { inquisitor: 3, paladin: 2 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+    components: { df: required }
+  - id: litany-of-entanglement
+    name: "Litany of Entanglement"
+    levels: { inquisitor: 3, paladin: 2 }
+    school: conjuration
+    descriptors: [language-dependent]
+    components: { df: required }
+  - id: litany-of-escape
+    name: "Litany of Escape"
+    levels: { inquisitor: 4, paladin: 3 }
+    school: conjuration
+    descriptors: [language-dependent]
+    components: { df: required }
+  - id: litany-of-madness
+    name: "Litany of Madness"
+    levels: { inquisitor: 6 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+    components: { df: required }
+  - id: litany-of-righteousness
+    name: "Litany of Righteousness"
+    levels: { inquisitor: 3, paladin: 2 }
+    school: evocation
+    descriptors: [good, language-dependent]
+    components: { df: required }
+  - id: litany-of-sight
+    name: "Litany of Sight"
+    levels: { inquisitor: 4, paladin: 3 }
+    school: divination
+    descriptors: []
+    components: { df: required }
+  - id: litany-of-sloth
+    name: "Litany of Sloth"
+    levels: { inquisitor: 1, paladin: 1 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+    components: { df: required }
+  - id: litany-of-thunder
+    name: "Litany of Thunder"
+    levels: { inquisitor: 5, paladin: 4 }
+    school: evocation
+    descriptors: [language-dependent, sonic]
+    components: { df: required }
+  - id: litany-of-vengeance
+    name: "Litany of Vengeance"
+    levels: { inquisitor: 5, paladin: 4 }
+    school: transmutation
+    descriptors: [language-dependent]
+    components: { df: required }
+  - id: litany-of-warding
+    name: "Litany of Warding"
+    levels: { inquisitor: 3, paladin: 2 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: litany-of-weakness
+    name: "Litany of Weakness"
+    levels: { inquisitor: 1 }
+    school: necromancy
+    descriptors: [language-dependent]
+    components: { df: required }
+  - id: locate-weakness
+    name: "Locate Weakness"
+    levels: { inquisitor: 3, ranger: 2, sorcerer: 3, wizard: 3 }
+    school: divination
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: lock-gaze
+    name: "Lock Gaze"
+    levels: { bard: 1, inquisitor: 1, sorcerer: 1, wizard: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: longshot
+    name: "Longshot"
+    levels: { inquisitor: 1, paladin: 1, ranger: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: magic-siege-engine
+    name: "Magic Siege Engine"
+    levels: { cleric: 2, inquisitor: 2, paladin: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: magic-siege-engine-greater
+    name: "Magic Siege Engine, Greater"
+    levels: { cleric: 5, inquisitor: 4, paladin: 4, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: mind-blank-communal
+    name: "Mind Blank, Communal"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: abjuration
+    descriptors: []
+  - id: mirror-strike
+    name: "Mirror Strike"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: moment-of-greatness
+    name: "Moment of Greatness"
+    levels: { bard: 1, cleric: 1, sorcerer: 1, wizard: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+    components: { df: instead-of-material }
+  - id: mount-communal
+    name: "Mount, Communal"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: []
+  - id: named-bullet
+    name: "Named Bullet"
+    levels: { inquisitor: 4, ranger: 3, sorcerer: 4, wizard: 4 }
+    school: divination
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: named-bullet-greater
+    name: "Named Bullet, Greater"
+    levels: { inquisitor: 6, ranger: 4, sorcerer: 6, wizard: 6 }
+    school: divination
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: negative-reaction
+    name: "Negative Reaction"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: illusion
+    descriptors: []
+  - id: nondetection-communal
+    name: "Nondetection, Communal"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: abjuration
+    descriptors: []
+  - id: obsidian-flow
+    name: "Obsidian Flow"
+    levels: { druid: 4, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: [earth, fire]
+    components: { df: instead-of-material }
+  - id: peacebond
+    name: "Peacebond"
+    levels: { inquisitor: 1, sorcerer: 1, wizard: 1 }
+    school: abjuration
+    descriptors: []
+  - id: pellet-blast
+    name: "Pellet Blast"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: []
+  - id: phantom-chariot
+    name: "Phantom Chariot"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: conjuration
+    descriptors: []
+  - id: phantom-driver
+    name: "Phantom Driver"
+    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: []
+  - id: phantom-steed-communal
+    name: "Phantom Steed, Communal"
+    levels: { bard: 4, sorcerer: 4, wizard: 4 }
+    school: conjuration
+    descriptors: []
+  - id: pilfering-hand
+    name: "Pilfering Hand"
+    levels: { bard: 2, cleric: 2, sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [force]
+  - id: protection-from-arrows-communal
+    name: "Protection from Arrows, Communal"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: abjuration
+    descriptors: []
+  - id: protection-from-chaos-communal
+    name: "Protection from Chaos, Communal"
+    levels: { cleric: 2, inquisitor: 2, paladin: 2, sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: [lawful]
+  - id: protection-from-energy-communal
+    name: "Protection from Energy, Communal"
+    levels: { cleric: 4, druid: 4, inquisitor: 4, ranger: 3, sorcerer: 4, wizard: 4 }
+    school: abjuration
+    descriptors: []
+    components: { df: required }
+  - id: protection-from-evil-communal
+    name: "Protection from Evil, Communal"
+    levels: { cleric: 2, inquisitor: 2, paladin: 2, sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: [good]
+    components: { df: instead-of-material }
+  - id: protection-from-good-communal
+    name: "Protection from Good, Communal"
+    levels: { cleric: 2, inquisitor: 2, sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: [evil]
+  - id: protection-from-law-communal
+    name: "Protection from Law, Communal"
+    levels: { cleric: 2, inquisitor: 2, sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: [chaotic]
+  - id: pup-shape
+    name: "Pup Shape"
+    levels: { druid: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: qualm
+    name: "Qualm"
+    levels: { bard: 2, inquisitor: 2, sorcerer: 2, wizard: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: recoil-fire
+    name: "Recoil Fire"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: reinforce-armaments
+    name: "Reinforce Armaments"
+    levels: { cleric: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: reinforce-armaments-communal
+    name: "Reinforce Armaments, Communal"
+    levels: { cleric: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: reloading-hands
+    name: "Reloading Hands"
+    levels: { ranger: 2, sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: []
+  - id: resinous-skin
+    name: "Resinous Skin"
+    levels: { druid: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: resist-energy-communal
+    name: "Resist Energy, Communal"
+    levels: { cleric: 3, druid: 3, inquisitor: 3, paladin: 3, ranger: 3, sorcerer: 3, wizard: 3 }
+    school: abjuration
+    descriptors: []
+    components: { df: required }
+  - id: returning-weapon
+    name: "Returning Weapon"
+    levels: { bard: 2, cleric: 2, inquisitor: 1, ranger: 1, sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: []
+  - id: returning-weapon-communal
+    name: "Returning Weapon, Communal"
+    levels: { bard: 3, cleric: 3, inquisitor: 2, ranger: 2, sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: []
+  - id: ricochet-shot
+    name: "Ricochet Shot"
+    levels: { ranger: 2, sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: []
+  - id: see-alignment
+    name: "See Alignment"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: divination
+    descriptors: []
+  - id: share-language-communal
+    name: "Share Language, Communal"
+    levels: { bard: 2, cleric: 3, druid: 3, sorcerer: 3, wizard: 3 }
+    school: divination
+    descriptors: []
+  - id: shock-shield
+    name: "Shock Shield"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: abjuration
+    descriptors: [electricity, force]
+  - id: shocking-image
+    name: "Shocking Image"
+    levels: { bard: 4, sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: [electricity]
+  - id: siege-of-trees
+    name: "Siege of Trees"
+    levels: { druid: 7 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: siege-of-trees-greater
+    name: "Siege of Trees, Greater"
+    levels: { druid: 9 }
+    school: transmutation
+    descriptors: []
+  - id: spell-immunity-communal
+    name: "Spell Immunity, Communal"
+    levels: { cleric: 5, inquisitor: 5 }
+    school: abjuration
+    descriptors: []
+    components: { df: required }
+  - id: spell-immunity-greater-communal
+    name: "Spell Immunity, Greater Communal"
+    levels: { cleric: 9 }
+    school: abjuration
+    descriptors: []
+  - id: spider-climb-communal
+    name: "Spider Climb, Communal"
+    levels: { druid: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: spontaneous-immolation
+    name: "Spontaneous Immolation"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [fire]
+  - id: stabilize-powder
+    name: "Stabilize Powder"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: stoneskin-communal
+    name: "Stoneskin, Communal"
+    levels: { druid: 6, inquisitor: 5, sorcerer: 5, wizard: 5 }
+    school: abjuration
+    descriptors: []
+  - id: summoner-conduit
+    name: "Summoner Conduit"
+    levels: { cleric: 4, sorcerer: 5, wizard: 5 }
+    school: necromancy
+    descriptors: []
+  - id: sun-metal
+    name: "Sun Metal"
+    levels: { cleric: 1, paladin: 1, ranger: 1 }
+    school: transmutation
+    descriptors: [fire]
+  - id: symbol-of-striking
+    name: "Symbol of Striking"
+    levels: { cleric: 5, sorcerer: 5, wizard: 5 }
+    school: illusion
+    descriptors: []
+  - id: tactical-acumen
+    name: "Tactical Acumen"
+    levels: { bard: 2, inquisitor: 2, paladin: 1, sorcerer: 2, wizard: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+    components: { df: instead-of-material }
+  - id: tar-pool
+    name: "Tar Pool"
+    levels: { druid: 6, sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: [earth, fire]
+    components: { df: instead-of-material }
+  - id: telekinetic-assembly
+    name: "Telekinetic Assembly"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: telekinetic-charge
+    name: "Telekinetic Charge"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [force]
+  - id: terrain-bond
+    name: "Terrain Bond"
+    levels: { ranger: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: thunder-fire
+    name: "Thunder Fire"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: tongues-communal
+    name: "Tongues, Communal"
+    levels: { bard: 3, cleric: 5, sorcerer: 4, wizard: 4 }
+    school: divination
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: touch-injection
+    name: "Touch Injection"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: twisted-space
+    name: "Twisted Space"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: unerring-weapon
+    name: "Unerring Weapon"
+    levels: { inquisitor: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: walk-through-space
+    name: "Walk through Space"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: conjuration
+    descriptors: []
+  - id: warding-weapon
+    name: "Warding Weapon"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: []
+  - id: water-walk-communal
+    name: "Water Walk, Communal"
+    levels: { cleric: 2, ranger: 2 }
+    school: transmutation
+    descriptors: [water]
+    components: { df: required }
+  - id: weaken-powder
+    name: "Weaken Powder"
+    levels: { druid: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: wilderness-soldiers
+    name: "Wilderness Soldiers"
+    levels: { druid: 2, ranger: 2 }
+    school: transmutation
+    descriptors: []
+  - id: wreath-of-blades
+    name: "Wreath of Blades"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: abjuration
+    descriptors: []

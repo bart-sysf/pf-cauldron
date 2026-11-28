@@ -74,6 +74,18 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
     case 'feat':
       if (!context.feats?.has(rule.id)) return `Requires ${catalog.feats.find(({ id }) => id === rule.id)?.name ?? rule.id}.`;
       break;
+    case 'feat-count':
+      if (rule.ids.filter((id) => context.feats?.has(id)).length < rule.count) return `Requires ${rule.count} ${rule.label}.`;
+      break;
+    case 'any-of': {
+      const reasons: string[] = [];
+      for (const child of rule.rules) {
+        const reason = prerequisiteReason(catalog, child, context);
+        if (reason === undefined) return;
+        reasons.push(reason.replace(/^Requires /, '').replace(/\.$/, ''));
+      }
+      return `Requires ${rule.label ?? reasons.join(' or ')}.`;
+    }
     case 'class-feature':
       if (!context.features?.has(rule.id)) return `Requires ${catalog.choiceOptions.find(({ id }) => id === rule.id)?.name ?? rule.id.replaceAll('-', ' ')}.`;
       break;

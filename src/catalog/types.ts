@@ -36,12 +36,15 @@ export const weaponGroupNames: Record<WeaponGroup, string> = {
   'pole-arms': 'Pole Arms', spears: 'Spears', thrown: 'Thrown',
 };
 
+export const gateIds = (when: string | string[] | undefined) => when === undefined ? [] : [when].flat();
+export const combatOptionGates = ['fighting-defensively', 'total-defense'] as const;
+
 interface Qualifiers {
   bonusType?: BonusType;
   vs?: string;
   weapon?: string;
   weaponGroup?: WeaponGroup;
-  when?: string;
+  when?: string | string[];
   minLevel?: number;
   maxLevel?: number;
 }
@@ -99,7 +102,7 @@ export type ChoiceEffect =
   | CharacterEffect;
 export type FeatEffect = CharacterEffect;
 
-export type Prerequisite =
+type BasePrerequisite =
   | { kind: 'minimum-ability'; ability: AbilityId; value: number }
   | { kind: 'race' | 'class'; id: string }
   | { kind: 'any-class' }
@@ -111,7 +114,10 @@ export type Prerequisite =
   | { kind: 'races' | 'racial-trait'; ids: string[] }
   | { kind: 'deity-domain'; id: string }
   | { kind: 'alignment-domain'; component: 'Lawful' | 'Chaotic' | 'Good' | 'Evil' }
-  | { kind: 'special'; note: string };
+  | { kind: 'special'; note: string }
+  | { kind: 'feat-count'; ids: string[]; count: number; label: string };
+
+export type Prerequisite = BasePrerequisite | { kind: 'any-of'; rules: BasePrerequisite[]; label?: string };
 
 export interface Entity {
   id: string;
@@ -236,6 +242,8 @@ export interface Feature extends Entity {
     id: string; name: string;
     /** The state ends with the encounter. */
     encounter?: true;
+    /** A style stance: no uses, limited to one active (two with Combat Style Master). */
+    stance?: true;
     /** Choice ids gate effects while their parent state is active. */
     choices?: { id: string; name: string }[];
     /** Maximum active choices, defaulting to one. */

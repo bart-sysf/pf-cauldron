@@ -33,8 +33,9 @@ const weaponGroup = z.enum([
   'axes', 'heavy-blades', 'light-blades', 'bows', 'close', 'crossbows', 'double', 'flails', 'hammers', 'monk', 'natural',
   'pole-arms', 'spears', 'thrown',
 ]);
+const gate = z.union([id, z.array(id).min(2)]);
 const qualifiers = {
-  bonusType: bonusType.optional(), vs: z.string().trim().min(1).optional(), when: id.optional(),
+  bonusType: bonusType.optional(), vs: z.string().trim().min(1).optional(), when: gate.optional(),
   minLevel: effectLevel.optional(), maxLevel: effectLevel.optional(),
 };
 
@@ -124,7 +125,7 @@ const anyClass = z.strictObject({ kind: z.literal('any-class') });
 const owner = z.discriminatedUnion('kind', [raceOwner, classOwner, anyClass]);
 const level = z.number().int().min(1).max(20);
 const progressionValue = z.number().int().min(0).max(20);
-const prerequisite = z.discriminatedUnion('kind', [
+const basePrerequisites = [
   minimumAbility, raceOwner, classOwner, anyClass,
   ...(['minimum-bab', 'minimum-character-level', 'minimum-caster-level'] as const)
     .map((kind) => z.strictObject({ kind: z.literal(kind), value: level })),
@@ -138,6 +139,17 @@ const prerequisite = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('deity-domain'), id }),
   z.strictObject({ kind: z.literal('alignment-domain'), component: z.enum(['Lawful', 'Chaotic', 'Good', 'Evil']) }),
   z.strictObject({ kind: z.literal('special'), note: z.string().trim().min(1) }),
+  z.strictObject({
+    kind: z.literal('feat-count'), ids: z.array(id).min(2), count: z.number().int().min(1).max(10),
+    label: z.string().trim().min(1),
+  }),
+] as const;
+const basePrerequisite = z.discriminatedUnion('kind', basePrerequisites);
+const prerequisite = z.discriminatedUnion('kind', [
+  ...basePrerequisites,
+  z.strictObject({
+    kind: z.literal('any-of'), rules: z.array(basePrerequisite).min(2), label: z.string().trim().min(1).optional(),
+  }),
 ]);
 const triggerLevels = z.array(level).min(1)
   .refine((values) => new Set(values).size === values.length, 'Trigger levels must be unique.');
@@ -296,6 +308,7 @@ const feature = z.strictObject({
   state: z.strictObject({
     id, name: z.string().trim().min(1),
     encounter: z.literal(true).optional(),
+    stance: z.literal(true).optional(),
     choices: z.array(z.strictObject({ id, name: z.string().trim().min(1) })).min(2).optional(),
     choose: amount.optional(),
     blockedBy: z.array(id).min(1).optional(),
