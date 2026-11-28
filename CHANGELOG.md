@@ -1,3 +1,23 @@
+# [1.21.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.20.0...v1.21.0) (2026-11-28)
+
+
+### Bug Fixes
+
+* ability stat boxes show only the score and modifier ([43c631b](https://github.com/bart-sysf/pf-cauldron/commit/43c631b896a3d9f7d4d66f8bcc900251b9722ccd))
+* full-width roster page with the guide link below the characters ([c884108](https://github.com/bart-sysf/pf-cauldron/commit/c884108dfbdd1d298125804bcbf1b570d174d21d))
+* line up Craft blocks with other pages and show only race and class in the header ([932d6a7](https://github.com/bart-sysf/pf-cauldron/commit/932d6a78f14810f92b558be591feb6e7b58e77ee))
+* sync dialog shows local save and QR on demand, rest with moon icon logs a crafting day, steadier spell picker ([b09c300](https://github.com/bart-sysf/pf-cauldron/commit/b09c300d1a454fffe42c7ab8d8096e9edd6c0e07))
+
+
+### Features
+
+* ability stat boxes, Dashboard title, Preview above the wordmark, Log and Gold phone panels, component status in slots ([06b5906](https://github.com/bart-sysf/pf-cauldron/commit/06b59064e12a457d15bcc19eaef09b935ebd17d5))
+* dashboard gear stat boxes, always-open profile details without unset prompts ([003c61d](https://github.com/bart-sysf/pf-cauldron/commit/003c61d1d318e03d35cbb8411c20cafc80ac0a70))
+* narrow header keeps the wordmark icon, guide and design notes for round 4 ([734be6a](https://github.com/bart-sysf/pf-cauldron/commit/734be6ae03557a2d2dad0cdc7415ad35f1625e91))
+* save abilities in parentheses, carried weapons listed like equipped ones, taller spell picker ([7eed976](https://github.com/bart-sysf/pf-cauldron/commit/7eed9765a0b19528e1ab4aaff4abcc7bbc425d31))
+* slot warnings, selected spell block, homebrew padding, phone panels, owned tag, preview badge ([051e4db](https://github.com/bart-sysf/pf-cauldron/commit/051e4db3c856bfd89428b0726e7237ff55cec953))
+* slotWarning, ownedCount and hidesLocalSave helpers ([270fc35](https://github.com/bart-sysf/pf-cauldron/commit/270fc35ddc32735417ba868a6e387d0f2b23b559))
+
 # [1.20.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.19.0...v1.20.0) (2026-11-27)
 
 
