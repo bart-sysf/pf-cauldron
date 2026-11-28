@@ -4,9 +4,9 @@ import { createCharacter, emptySession, evaluateCharacter, type CharacterChoices
 import {
   addCustom, addOngoing, applyCompanionDamage, applyCompanionHeal, applyCompanionNonlethal, applyDamage, applyHeal, applyNonlethal, applyTemp, endEncounter, endState, fullRestHealing, companionHpState, hpState, removeCustom,
   removeOngoing, rest, restPresets, sessionEffects, setAmount, setRounds, setTrackTurns, spendUse, startEncounter, startState, startTurn,
-  stateBlocked, toggleEffect, useSlot,
+  stateBlocked, startDayState, toggleEffect, toggleStateIds, useSlot,
 } from '../src/engine/session';
-import { barbarian as barbarianSeed, evaluate as evaluateSeed, withSession as withSeedSession } from './seeds';
+import { barbarian as barbarianSeed, evaluate as evaluateSeed, inventory, worn, withSession as withSeedSession } from './seeds';
 
 const ranks = (names: Record<string, number>) => names;
 // Human bard 3, Cha 16 after the racial bonus. 8 ranks per level.
@@ -378,7 +378,7 @@ describe('Track turns and rounds', () => {
     }),
   });
   it('turning it off clears rounds, ongoing damage, reminders and the encounter', () => {
-    const next = setTrackTurns(busy(), false);
+    const next = setTrackTurns(coreCatalog, busy(), false);
     expect(next.trackTurns).toBe(false);
     expect(sessionOf(next)).toMatchObject({
       effects: ['bless', 'bleed'], rounds: {}, amounts: { bleed: 2 }, ongoing: [], reminders: [], stateRounds: {},
@@ -388,20 +388,20 @@ describe('Track turns and rounds', () => {
     expect(next.activeStates).toEqual(['rage']);
   });
   it('ending rage with turns off adds Fatigued with no duration and spends nothing', () => {
-    const off = setTrackTurns(busy(), false);
+    const off = setTrackTurns(coreCatalog, busy(), false);
     const ended = endState(coreCatalog, off, 'rage');
     expect(sessionOf(ended.choices).effects).toContain('fatigued');
     expect(sessionOf(ended.choices).rounds).toEqual({});
     expect(ended.note).toBe('Rage ended · Fatigued until you remove it');
   });
   it('starting rage with turns off spends nothing', () => {
-    const off = setTrackTurns(barbarianSeed(), false);
+    const off = setTrackTurns(coreCatalog, barbarianSeed(), false);
     const started = startState(coreCatalog, off, 'barbarian-rage', { features: evaluateSeed(off).features });
     expect(sessionOf(started.choices).spentUses).toEqual({});
     expect(started.note).toBe('Raging · spend rounds with - as you go');
   });
   it('turning it back on starts clean', () => {
-    const next = setTrackTurns(setTrackTurns(busy(), false), true);
+    const next = setTrackTurns(coreCatalog, setTrackTurns(coreCatalog, busy(), false), true);
     expect(next.trackTurns).not.toBe(false);
     expect(sessionOf(next).encounter).toBeUndefined();
     expect(sessionOf(next).rounds ?? {}).toEqual({});
@@ -470,5 +470,63 @@ describe('companion hit points and the mount', () => {
   it('rest dismounts a rider who has no companion', () => {
     const choices = withSeedSession(barbarianSeed(), { mounted: { mount: 'other', speed: 60 }, options: { charge: 'turn' } });
     expect(sessionOf(rest(coreCatalog, choices, 0)).mounted).toBeUndefined();
+  });
+});
+
+describe('day-spending states', () => {
+  const states = [
+    { id: 'judgment', name: 'Judging', active: true, choose: 1 },
+    { id: 'judgment-justice', name: 'Justice', parent: 'judgment', active: true },
+    { id: 'judgment-protection', name: 'Protection', parent: 'judgment', active: false },
+  ];
+  const justice = ['judgment', 'judgment-justice'];
+
+  it('replaces the oldest judgment and applies the replacement to the sheet', () => {
+    const result = toggleStateIds(states, justice, 'judgment-protection');
+    expect(result).toEqual({ active: ['judgment', 'judgment-protection'], note: 'Protection replaces Justice' });
+    const options = { ...createCharacter(), classId: 'inquisitor', raceId: 'human',
+      baseScores: { str: 14, dex: 13, con: 12, int: 10, wis: 14, cha: 8 },
+      advancement: Array.from({ length: 4 }, () => ({ classId: 'inquisitor', hitDieResult: 5, skillRanks: {}, picks: {}, replacements: [] })) };
+    const before = evaluateCharacter(coreCatalog, { ...options, activeStates: justice });
+    const after = evaluateCharacter(coreCatalog, { ...options, activeStates: result.active });
+    expect(before.stats.melee).toBe(7);
+    expect(after.stats.melee).toBe(5);
+    expect(after.stats.ac).toBe(before.stats.ac! + 2);
+    expect(toggleStateIds([{ ...states[0], choose: 2 }, ...states.slice(1)], justice, 'judgment-protection').active)
+      .toEqual([...justice, 'judgment-protection']);
+  });
+
+  it('spends one use, blocks another start at zero, and ends both states at encounter end', () => {
+    const choices = { ...createCharacter(), activeStates: ['smite-evil'], session: startEncounter(emptySession()) };
+    const ctx = { features: [{ id: 'inquisitor-judgment', usesMax: 1 }] };
+    const started = startDayState(coreCatalog, choices, 'inquisitor-judgment', ctx, states, 'judgment-justice');
+    expect(started.choices.activeStates).toEqual(['smite-evil', ...justice]);
+    expect(started.choices.session?.spentUses['inquisitor-judgment']).toBe(1);
+    expect(started.note).toBe('Judging · Justice · 0 of 1 uses left today');
+    const ended = endEncounter(coreCatalog, started.choices, {});
+    expect(ended.choices.activeStates).toEqual([]);
+    expect(startDayState(coreCatalog, ended.choices, 'inquisitor-judgment', ctx, states).choices).toBe(ended.choices);
+  });
+
+  it('clears encounter-bound states when resting or turning off tracking mid-encounter', () => {
+    const choices = {
+      ...createCharacter(), activeStates: ['rage', 'smite-evil', ...justice],
+      session: startEncounter(emptySession()),
+    };
+    expect(rest(coreCatalog, choices, 0).activeStates).toEqual(['rage']);
+    expect(setTrackTurns(coreCatalog, choices, false).activeStates).toEqual(['rage']);
+  });
+
+  it('applies the smite bonuses and skips unknown or negative Charisma', () => {
+    for (const [cha, bonus] of [[16, 3], [8, 0], [null, 0]] as const) {
+      const choices = { ...createCharacter(), raceId: 'human', classId: 'paladin', alignment: 'Lawful Good',
+        baseScores: { str: 14, dex: 10, con: 10, int: 10, wis: 10, cha }, inventory: inventory([worn('longsword', 'main')]) };
+      const base = evaluateCharacter(coreCatalog, choices);
+      const smite = evaluateCharacter(coreCatalog, { ...choices, activeStates: ['smite-evil'] });
+      expect(smite.stats.melee).toBe(base.stats.melee! + bonus);
+      expect(base.equipment.weapons[0]?.damage).toBe('1d8+2');
+      expect(smite.equipment.weapons[0]?.damage).toBe('1d8+3');
+      expect(smite.stats.ac).toBe(base.stats.ac! + bonus);
+    }
   });
 });

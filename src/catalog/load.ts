@@ -74,6 +74,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     byKind.set(id, currentManifest);
     manifestIds.set(kind, byKind);
   }
+  const spellLevels: { spell: string; levels: Record<string, number>; location: string }[] = [];
   const spellGrantLocations = { domains: new Map<string, string>(), bloodlines: new Map<string, string>() };
   function addEntity(kind: string, entry: Entity, location: string, source: string) {
     if (entry.id.startsWith('hb-')) fail(location, 'IDs starting with hb- are reserved for homebrew');
@@ -113,6 +114,12 @@ export function loadCatalog(files: Record<string, string>): Catalog {
 
     for (const { path: file, document } of sourceFiles) {
       if (document.kind === 'manifest') continue;
+      if (document.kind === 'spell-levels') {
+        for (const [index, entry] of document.entries.entries()) {
+          spellLevels.push({ ...entry, location: `${file}: entries.${index}` });
+        }
+        continue;
+      }
       if (document.kind === 'spell-grants') {
         for (const key of ['domains', 'bloodlines'] as const) {
           for (const [id, rows] of Object.entries(document[key])) {
@@ -185,6 +192,17 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     }
   }
 
+  const spellIndexes = new Map(catalog.spells.map(({ id }, index) => [id, index]));
+  for (const { spell: id, levels, location } of spellLevels) {
+    const index = spellIndexes.get(id) ?? fail(`${location}.spell`, `unknown reference ${id}`);
+    const spell = catalog.spells[index];
+    for (const classId of Object.keys(levels)) {
+      if (Object.hasOwn(spell.levels, classId)) fail(`${location}.levels.${classId}`, `${id} already lists ${classId}`);
+    }
+    catalog.spells[index] = { ...spell, levels: { ...spell.levels, ...levels } };
+  }
+  catalog.classes.sort((a, b) => a.name.localeCompare(b.name));
+
   const manifest = manifests.find(({ id }) => id === 'core') ?? manifests[0];
   if (!manifest) fail('catalog', 'missing manifest');
   for (const kind of ['races', 'classes', 'skills', 'feats', 'languages', 'choiceGroups', 'choiceGrants'] as const) {
@@ -212,6 +230,9 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (!feature.state) continue;
     const location = `${entryLocation('features', feature.id)}.state.id`;
     register(stateLocations, feature.state.id, location, 'state ID');
+    feature.state.choices?.forEach(({ id }, index) => {
+      register(stateLocations, id, `${entryLocation('features', feature.id)}.state.choices.${index}.id`, 'state ID');
+    });
   }
   const skillTargets = new Set([...skills, 'knowledge', 'craft', 'perform', 'all']);
   const equipmentStates = new Set(['equipment-unarmored', 'equipment-not-heavy']);
@@ -426,6 +447,12 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       && (!option.grantId || grant.id === option.grantId)
       && (grant.pool.kind === 'options' || grant.pool.kind === 'ability-adjustments'));
     if (!targets.length) fail(`${location}.grantId`, `unknown choice grant ${option.grantId ?? 'for ' + option.groupId}`);
+    if (option.featuresOf) {
+      references(`${location}.featuresOf`, [option.featuresOf], optionIds);
+      if (!targets.some(({ id, owner }) => id === option.grantId && owner?.kind === 'class')) {
+        fail(location, 'featuresOf needs a class-owned grant');
+      }
+    }
     const adjustment = targets.some((grant) => grant.pool.kind === 'ability-adjustments');
     if (adjustment && (
       targets.some((grant) => grant.pool.kind !== 'ability-adjustments')

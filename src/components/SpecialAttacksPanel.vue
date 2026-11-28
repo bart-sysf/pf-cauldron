@@ -29,7 +29,7 @@ const actionLine = (power: PowerCombat) => `${power.action}${power.reach ? ` · 
 const powers = computed(() => props.result.features.flatMap((view) => {
   const owner = props.catalog.features.find(({ id }) => id === view.id);
   if (!owner || view.usesMax === undefined || view.usesPer === undefined || view.usesMax < 1) return [];
-  if (owner.state && owner.uses?.per === 'rounds') return [];
+  if (owner.state) return [];
   const spent = Math.min(view.usesMax, state.value.spentUses[view.id] ?? 0);
   const noun = view.id.includes('channel-energy') ? 'channel' : 'use';
   const alternatives = props.catalog.feats.filter(({ id, spends }) => spends === view.id && props.result.progression.ownedFeatIds.has(id)).map((feat) => ({

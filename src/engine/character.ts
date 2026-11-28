@@ -496,6 +496,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     defenses: progression.defenses,
     features: progression.features,
     states: progression.states,
+    stateChoices: progression.stateChoices,
     startingSkills: { budget: result!.skillBudget, spent: spentRanks },
     skillBudget: progression.skillBudget,
     spentRanks: choices.advancement.length ? progression.spentRanks : spentRanks,

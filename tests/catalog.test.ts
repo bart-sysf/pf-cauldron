@@ -225,8 +225,8 @@ entries:
   it('has a spell text for every APG spell and no others', () => {
     const texts = parseSpellTexts('texts/spells.yaml', readFileSync(new URL('texts/spells.yaml', apgRoot), 'utf8'));
     const ids = coreCatalog.spells.filter(({ id }) => !isCore('spells', id)).map(({ id }) => id);
-    expect(ids).toHaveLength(215);
-    expect(texts.size).toBe(215);
+    expect(ids).toHaveLength(235);
+    expect(texts.size).toBe(235);
     expect(ids.filter((id) => !texts.has(id))).toEqual([]);
     expect(texts.get('feather-step')?.description.length).toBeGreaterThan(0);
   });
@@ -256,7 +256,9 @@ entries:
     it('sets df from every Components line', () => {
       const all = texts();
       for (const spell of coreCatalog.spells) {
-        expect([spell.id, spell.components?.df]).toEqual([spell.id, expectedDf(all.get(spell.id)?.components ?? '')]);
+        // Mass Castigate inherits the components of Castigate from its text.
+        const text = all.get(spell.id === 'castigate-mass' ? 'castigate' : spell.id);
+        expect([spell.id, spell.components?.df]).toEqual([spell.id, expectedDf(text?.components ?? '')]);
       }
       expect(coreCatalog.spells.filter((spell) => isCore('spells', spell.id) && spell.components?.df)).toHaveLength(149);
     });
@@ -408,5 +410,32 @@ entries:
       expect(items.get('wand')).toMatchObject({ type: 'spell-item', form: 'wand', uses: { count: 50 } });
       expect(items.get('potion')).toMatchObject({ form: 'potion', consumable: true });
     });
+  });
+});
+
+describe('inquisitor catalog extensions', () => {
+  it.each([
+    ['missing-spell', 'cleric', /unknown reference missing-spell/],
+    ['magic-missile', 'wizard', /magic-missile already lists wizard/],
+  ])('rejects invalid spell-level entries for %s and %s', (spell, classId, error) => {
+    expect(() => loadCatalog({
+      ...files(), 'spell-levels.yaml': `kind: spell-levels\nentries: [{ spell: ${spell}, levels: { ${classId}: 1 } }]`,
+    })).toThrow(error);
+  });
+
+  it('rejects a featuresOf reference to a missing option', () => {
+    const input = files();
+    input['class-choice-options.yaml'] = input['class-choice-options.yaml'].replace(
+      'grantId: barbarian-rage-power', 'grantId: barbarian-rage-power\n    featuresOf: missing-option',
+    );
+    expect(() => loadCatalog(input)).toThrow(/featuresOf.*unknown reference missing-option/);
+  });
+
+  it('rejects a duplicate state choice id', () => {
+    const input = files();
+    input['features-classes.yaml'] = input['features-classes.yaml'].replace(
+      'state: { id: rage,', 'state: { id: rage, choices: [{ id: a-choice, name: First }, { id: a-choice, name: Second }], ',
+    );
+    expect(() => loadCatalog(input)).toThrow(/duplicate state ID a-choice/);
   });
 });

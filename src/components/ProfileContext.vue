@@ -54,7 +54,7 @@ const showClass = computed(() => props.section === 'class');
           <p v-if="result.deity.favoredWeapon"><strong>Favored weapon</strong> {{ humanize(result.deity.favoredWeapon) }}</p>
           <p><strong>Followers may be</strong> {{ result.deity.allowedAlignments.join(', ') }}</p>
         </template>
-        <p v-else class="section-note">A deity is optional. Clerics who choose one pick their domains from its list.</p>
+        <p v-else class="section-note">A deity is optional. Clerics and inquisitors who choose one pick their domains from its list.</p>
       </section>
       <section class="context-card" aria-labelledby="context-alignment">
         <h3 id="context-alignment">{{ choices.alignment ? `${choices.alignment} · ${alignment?.title}` : 'Alignment' }}</h3>

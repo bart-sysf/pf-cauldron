@@ -576,12 +576,16 @@ entries:
     name: Smite evil
     source: { kind: class, classId: paladin, featureId: smite-evil }
     type: Su
-    summary: "Call down the wrath of your god on an evil foe. Adds your Charisma to attack, your paladin level to damage, and your Charisma to AC against that foe."
+    summary: "Call down the wrath of your god on an evil foe. Adds your Charisma to attack, your paladin level to damage, and your Charisma to AC against that foe. While smiting, the bonuses apply to your attacks, damage and AC; use them against your smite target."
     uses: { amount: { level: { offset: 2, divisor: 3 } }, per: day }
+    state: { id: smite-evil, name: Smiting, encounter: true }
     values:
       - { label: Attack bonus, amount: { ability: cha, abilityPositive: true }, format: bonus }
       - { label: Damage bonus, amount: { level: {} }, format: bonus }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { ability: cha, abilityPositive: true }, when: smite-evil }
+      - { kind: stat-modifier, stat: damage, value: { level: {} }, when: smite-evil }
+      - { kind: stat-modifier, stat: ac, value: { ability: cha, abilityPositive: true }, bonusType: deflection, when: smite-evil }
   - id: paladin-divine-grace
     name: Divine grace
     source: { kind: class, classId: paladin, featureId: divine-grace }

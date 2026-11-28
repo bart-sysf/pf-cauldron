@@ -164,11 +164,12 @@ function setCustom(event: Event) {
 
 function toggleTurns() {
   if (locked.value) return;
-  const next = setTrackTurns(props.choices as CharacterChoices, !trackTurns.value);
+  const next = setTrackTurns(props.catalog, props.choices as CharacterChoices, !trackTurns.value);
   props.session.choices.trackTurns = next.trackTurns;
+  props.session.choices.activeStates = next.activeStates;
   props.session.choices.session = next.session;
   save();
-  flash(next.trackTurns === false ? 'Turns off · everything stays on until you turn it off' : 'Turns and rounds tracked');
+  flash(next.trackTurns === false ? 'Turns off · manage combat options manually' : 'Turns and rounds tracked');
 }
 const returnComponents = computed(() => props.choices.returnComponents !== false);
 function toggleReturnComponents() {
@@ -268,7 +269,7 @@ function chooseTaps(id: 'cycle' | 'turn' | 'kept') {
         <li class="setting-row" :class="{ on: trackTurns }">
           <div class="setting-text">
             <strong id="rule-track-turns">Track turns and rounds</strong>
-            <span class="section-note">Start encounter, Start my turn, durations in rounds and ongoing damage. Off: every option and effect simply stays on until you turn it off.</span>
+            <span class="section-note">Start encounter, Start my turn, durations in rounds and ongoing damage. With tracking off, manage combat options and durations manually.</span>
           </div>
           <button type="button" class="switch" :aria-pressed="trackTurns" aria-labelledby="rule-track-turns" @click="toggleTurns">{{ trackTurns ? 'On' : 'Off' }}</button>
         </li>

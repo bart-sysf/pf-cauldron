@@ -2389,3 +2389,210 @@ entries:
     source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/wrathfulMantle.html#wrathful-mantle"
     description:
       - "A shimmering mantle of light shrouds the subject, casting light like a torch. The subject of the spell gains a +1 resistance bonus on all saving throws per four caster levels (maximum +5 at 20th level). The subject can end the wrathful mantle at any time as a swift action to deal 2d8 points of force damage to all creatures within 5 feet."
+  - id: banish-seeming
+    castingTime: "1 standard action"
+    components: "V, S, M (a cold iron nail)"
+    range: "touch"
+    target: "one creature or object"
+    duration: "instantaneous and 1 round/level; see text"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/banishSeeming.html#banish-seeming"
+    description:
+      - "With a melee touch attack you can dispel an illusion or return a creature to its natural form. This functions as dispel magic directed at the effect in question, except you receive a +2 enhancement bonus on your dispel check and you can only dispel illusions or changes in form created by supernatural effects or spells. If multiple effects are changing the creature's appearance, you can dispel one such effect for every four caster levels you possess, starting with the highest caster level spells and proceeding to spells with lower caster levels. The caster level for supernatural abilities such as change shape is equal to the target creature's Hit Dice. A creature returned to its natural form by banish seeming is prevented from changing its form again for a number of rounds equal to your caster level."
+      - "Banish seeming has no effect on nonmagical means of changing appearance, such as that provided by a disguise or extraordinary ability."
+  - id: brand
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 day/level"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/brand.html#brand"
+    description:
+      - "Brand etches an indelible rune or mark of no more than 6 characters onto a creature, inflicting 1 point of damage. The mark may be placed on any exposed portion of the creature, typically the head or forearm. A brand can be hidden by clothing or removed by scraping it away (causing 1d6 points of damage), though the brand returns if the damage is healed."
+  - id: brand-greater
+    castingTime: "1 round"
+    components: "V, S, DF"
+    range: "touch"
+    target: "creature touched"
+    duration: "permanent"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/brand.html#brand,-greater"
+    description:
+      - "This spell functions like brand, except that it inflicts 1d6 points of damage when applied and cannot be removed, even temporarily. In addition, a greater brand blazes as bright as a torch when brought within 30 feet of a visible symbol of your faith. While the symbol is blazing, the recipient is sickened. Like the effects of bestow curse, a greater brand cannot be dispelled, but it can be removed by any means that removes a mark of justice."
+  - id: burst-bonds
+    castingTime: "1 standard action"
+    components: "V"
+    range: "touch"
+    target: "one object or creature restraining you"
+    duration: "instantaneous"
+    save: "Fortitude half (object)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/burstBonds.html#burst-bonds"
+    description:
+      - "You blast your restraints with divine wrath, dealing 1d6 points of damage per caster level to the target object (maximum 5d6), ignoring hardness of 10 or less. A Fortitude save halves the damage, although only magical restraints receive a saving throw."
+      - "You can also target a creature that is grappling or otherwise restraining you (such as by adhesive or the swallow whole ability) with the spell. You don't need to make a touch attack to use burst bonds against a creature, and you can cast this spell without making a concentration check while grappled or pinned. The creature does not take damage as above. If you are grappled and your target fails its save, you may make an immediate attempt to break the grapple (but not reverse it) as a free action, with a +1 luck bonus to your CMB per caster level (maximum +5). If the target creature fails its save and you are restrained by an ability that originally allowed a saving throw, burst bonds allows a new saving throw with a +1 luck bonus per two caster levels (maximum +5)."
+  - id: cast-out
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "touch"
+    target: "creature touched"
+    duration: "instantaneous"
+    save: "Will partial"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/castOut.html#cast-out"
+    description:
+      - "With a melee touch attack you blast a single creature and disrupt any magic controlling it. The target takes 2d8 points of damage + 1 point per caster level (maximum +15). In addition, you make a dispel check against any magic jar effect (including a ghost's malevolence ability) or enchantment (compulsion) spells on the target creature, starting with the highest level spells and proceeding to lower level spells. Treat this as a targeted dispel magic spell, except cast out can dispel one such spell for every four caster levels you possess. A successful Will save halves the damage and limits the dispelling to a single spell or effect."
+  - id: castigate
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one living creature"
+    duration: "1 round/level or 1 round; see text"
+    save: "Will partial"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/castigate.html#castigate"
+    description:
+      - "You compel the target to beg for forgiveness. On a failed save, the target cowers with fear. On a successful save, it is shaken for 1 round. Each round on its turn, a cowering subject may attempt a new save to end the effect. A creature who worships the same god as you takes a –2 penalty on its saving throw."
+  - id: castigate-mass
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one creature/level, no two of which can be more than 30 ft. apart"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/castigate.html#castigate,-mass"
+    description:
+      - "This spell functions as castigate, except it affects many creatures."
+  - id: confess
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 round"
+    save: "Will partial; see text"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/confess.html#confess"
+    description:
+      - "You ask the target creature a single question. On the subject's next action, it must answer truthfully in the same language as the question or take 1d6 points of damage per two caster levels (maximum 5d6) and be sickened for 2d4 rounds. A successful Will save negates the sickening effect and halves the damage. A creature that is unable to answer still takes damage."
+  - id: coward-s-lament
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one living creature"
+    duration: "1 round/level (D)"
+    save: "Will partial"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/cowardSLament.html#coward's-lament"
+    description:
+      - "You compel an opponent to face you in combat, or suffer for its cowardice. Each round that the target fails to attack you in melee, it receives a cumulative –1 penalty to its Armor Class, attack rolls, and saving throws (maximum penalty –5). Each round at the end of its turn, the target may attempt a Will saving throw to prevent the penalties from increasing for that round. All penalties reset to zero when the target attacks you in melee, but increase again if it stops attacking. If the target is prevented from attacking you by physical restraint, magic, or impassable terrain, the penalties do not increase. If you move away from the target, the spell ends."
+  - id: defile-armor
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "armor touched"
+    duration: "1 minute/level"
+    save: "Will negates (harmless, object)"
+    spellResistance: "yes (harmless, object)"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/defileArmor.html#defile-armor"
+    description:
+      - "As sanctify armor, except you gain DR 5/good when using your judgment or smite ability."
+  - id: fester
+    castingTime: "1 standard action"
+    components: "V, S, M (rotted meat)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one living creature"
+    duration: "1 round/level or 1 round; see text"
+    save: "Fortitude partial"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/fester.html#fester"
+    description:
+      - "Necrotic energy permeates the target, blocking healing abilities. The subject gains spell resistance equal to 12 + your caster level against effects that restore hit points or grant temporary hit points. In addition, any healing provided by effects that ignore spell resistance (such as fast healing, regeneration, and some spells) are halved. If the target succeeds on a Fortitude saving throw, fester lasts only a single round."
+  - id: fester-mass
+    target: "one creature/level, no two of which can be more than 30 ft. apart"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/fester.html#fester,-mass"
+    description:
+      - "This spell functions as fester, except that it affects multiple foes."
+  - id: flames-of-the-faithful
+    castingTime: "1 standard action"
+    components: "V"
+    range: "touch"
+    target: "weapon touched"
+    duration: "1 round/level"
+    save: "Fortitude negates (object, harmless)"
+    spellResistance: "yes (object, harmless)"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/flamesOfTheFaithful.html#flames-of-the-faithful"
+    description:
+      - "With a touch, you cause a glowing rune to appear on a single weapon, granting that weapon the flaming property (and allowing it to cause an extra 1d6 points of fire damage on a successful hit). If you are using the judgment class feature, your weapon gains the flaming burst property instead. The spell functions only for weapons that you wield. If the weapon leaves your hand for any reason, the spell effect ends. The effects of this spell do not stack with any existing flaming or flaming burst weapon property that the target weapon may already possess."
+  - id: follow-aura
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "personal"
+    target: "you"
+    duration: "10 minutes/level (D)"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/followAura.html#follow-aura"
+    description:
+      - "Choose one alignment type: chaotic, evil, good, or lawful. You gain the ability to follow the trail of a strong or overwhelming aura of that alignment (see detect evil, Core Rulebook 266). This is treated as tracking using the scent special quality, except you are following the traces of their aura upon the ground rather than their scent, and you receive no bonus on Perception checks. At 10th level, you can track the trail of creatures with a moderate alignment aura as well."
+      - "When you use this spell to track a given alignment, it gains the descriptor of the opposite alignment. For example, when follow aura is used to track evil, it gains the good descriptor."
+  - id: rebuke
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "20 ft."
+    area: "20-ft.-radius burst centered on you"
+    duration: "instantaneous"
+    save: "Fortitude partial"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/rebuke.html#rebuke"
+    description:
+      - "Your wrathful words cause physical harm to your enemies. Your enemies take 1d8 points of damage per two caster levels (maximum 5d8) and are staggered for 1 round. Half of this damage is sonic damage, but the other half results directly from divine power and is therefore not subject to being reduced by resistance to sonic-based attacks. Rebuke is especially devastating to foes who worship your god, inflicting 1d6 points of damage per caster level (maximum 10d6) and stunning them for 1d4 rounds. A successful Fortitude save halves the damage and negates the staggering or stunning effect."
+      - "Enemies do not need to hear a rebuke to be harmed by it, but it is negated by magical silence."
+  - id: retribution
+    castingTime: "1 standard action"
+    components: "V"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature who has just struck you with an attack"
+    duration: "1 round/level"
+    save: "Fortitude partial"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/retribution.html#retribution"
+    description:
+      - "Retribution blasts those who have the temerity to assault your person. You may target anyone who has just struck you with an attack within the previous round, whether with a melee, ranged, or natural weapon, or a spell that requires an attack roll. The target is wracked with shooting pains that impose a –4 penalty on attack rolls, skills checks, and ability checks. On a successful Fortitude save, the penalty only lasts for 1 round. A target who worships the same god as you takes a –2 penalty on its saving throw."
+  - id: shared-wrath
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "up to one creature/level, no two of which can be more than 30 ft. apart"
+    save: "Will negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/sharedWrath.html#shared-wrath"
+    description:
+      - "This spell functions as wrath, except that you grant multiple creatures the bonuses against your designated foe. All subjects of shared wrath receive their bonuses against the same creature."
+  - id: sleepwalk
+    castingTime: "1 round"
+    components: "V, S, M (a sprig of belladonna worth 100 gp)"
+    range: "touch"
+    target: "unconscious creature touched"
+    duration: "1 hour/level (D)"
+    save: "Will negates; see text"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/sleepwalk.html#sleepwalk"
+    description:
+      - "You compel an unconscious or sleeping creature to rise and move in a half-awake state. The target creature staggers about if led or guided, but remains helpless for all other purposes. The subject moves at half speed and is limited to a single move action each round. It is not capable of moving at a higher rate of speed or taking actions other than movement except by magical assistance, and automatically fails any Dexterity- or Strength-based skill checks. If the creature takes any damage while sleepwalking it must make a new saving throw or the spell ends and the creature awakes (if it has more than 0 hit points). When the spell ends or is dismissed, the target remains unconscious and must be awoken normally. While sleepwalk allows an unconscious creature to move, it does not awaken the creature, nor does it stabilize or otherwise heal them. A disabled creature that moves about while under the effects of this spell does not start dying again as a result of this movement."
+  - id: ward-the-faithful
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "touch"
+    area: "10-ft.-radius emanation from touched creature"
+    duration: "10 minutes/level"
+    save: "Will negates (harmless)"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/wardTheFaithful.html#ward-the-faithful"
+    description:
+      - "All creatures within the area who worship the same god as you gain a +2 deflection bonus to AC and a +2 resistance bonus on all saves. At 12th level, these bonuses increase to +3. At 18th level, the bonuses increase to +4."
+      - "If you do not worship a specific deity, the bonuses apply to those who share your faith. If you do not have a specific faith or religion, the spell provides benefits only to yourself. Enemies gain the benefits of this spell if they worship the same god or share the same faith as you, even if you view them as heretical."
+  - id: wrath
+    castingTime: "1 standard action"
+    components: "V, S, M (a thorny vine)"
+    range: "personal"
+    target: "you"
+    duration: "1 minute"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/wrath.html#wrath"
+    description:
+      - "You focus your anger against an enemy. Choose one enemy creature that you can see. You gain a +1 morale bonus on attack rolls and weapon damage rolls against that designated creature for every three caster levels you have (at least +1, maximum +3). You also receive this bonus on caster level checks made to overcome the creature's spell resistance, if any. At 12th level, you gain the benefits of the Improved Critical feat on attack rolls made against the designated creature. This effect doesn't stack with any other effect that expands the threat range of a weapon."

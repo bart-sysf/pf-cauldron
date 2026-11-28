@@ -1,6 +1,7 @@
-# Advanced Player's Guide spells with at least one Core-class level. Collected 2026-11-28 from the legacy PRD
+# Advanced Player's Guide spells with at least one Core-class or inquisitor level. Collected 2026-11-28 from the legacy PRD
 # (https://legacy.aonprd.com/advancedPlayersGuide/advancedSpellLists.html), Open Game Content under the OGL 1.0a.
-# Levels list Core classes only; the APG class specs add their own levels.
+# Levels list Core classes and the inquisitor; the other APG class specs add their own levels.
+# The inquisitor-only spells are at the end.
 kind: spells
 entries:
   - id: accelerate-poison
@@ -121,13 +122,13 @@ entries:
     components: { df: required }
   - id: blood-biography
     name: "Blood Biography"
-    levels: { bard: 2, cleric: 3, sorcerer: 3, wizard: 3 }
+    levels: { bard: 2, cleric: 3, inquisitor: 3, sorcerer: 3, wizard: 3 }
     school: divination
     descriptors: []
     components: { df: instead-of-material }
   - id: bloodhound
     name: "Bloodhound"
-    levels: { ranger: 2 }
+    levels: { inquisitor: 2, ranger: 2 }
     school: transmutation
     descriptors: []
   - id: bloody-claws
@@ -219,7 +220,7 @@ entries:
     descriptors: [earth]
   - id: cleanse
     name: "Cleanse"
-    levels: { cleric: 5 }
+    levels: { cleric: 5, inquisitor: 6 }
     school: evocation
     descriptors: []
     components: { df: required }
@@ -245,12 +246,12 @@ entries:
     descriptors: [fire]
   - id: coordinated-effort
     name: "Coordinated Effort"
-    levels: { bard: 3 }
+    levels: { bard: 3, inquisitor: 3 }
     school: divination
     descriptors: []
   - id: corruption-resistance
     name: "Corruption Resistance"
-    levels: { paladin: 2 }
+    levels: { inquisitor: 2, paladin: 2 }
     school: abjuration
     descriptors: [chaotic, evil, good, lawful]
     components: { df: required }
@@ -301,7 +302,7 @@ entries:
     descriptors: [force]
   - id: denounce
     name: "Denounce"
-    levels: { bard: 4 }
+    levels: { bard: 4, inquisitor: 4 }
     school: enchantment
     descriptors: [language-dependent, mind-affecting]
   - id: detect-aberration
@@ -478,7 +479,7 @@ entries:
     descriptors: [mind-affecting]
   - id: forced-repentance
     name: "Forced Repentance"
-    levels: { paladin: 4 }
+    levels: { inquisitor: 4, paladin: 4 }
     school: enchantment
     descriptors: [mind-affecting]
     components: { df: required }
@@ -505,13 +506,13 @@ entries:
     components: { df: instead-of-material }
   - id: ghostbane-dirge
     name: "Ghostbane Dirge"
-    levels: { bard: 2, cleric: 2, paladin: 1 }
+    levels: { bard: 2, cleric: 2, inquisitor: 2, paladin: 1 }
     school: transmutation
     descriptors: []
     components: { df: instead-of-material }
   - id: ghostbane-dirge-mass
     name: "Ghostbane Dirge, Mass"
-    levels: { bard: 4, cleric: 5, paladin: 3 }
+    levels: { bard: 4, cleric: 5, inquisitor: 5, paladin: 3 }
     school: transmutation
     descriptors: []
     components: { df: instead-of-material }
@@ -553,7 +554,7 @@ entries:
     descriptors: [mind-affecting]
   - id: hidden-speech
     name: "Hidden Speech"
-    levels: { bard: 2 }
+    levels: { bard: 2, inquisitor: 3 }
     school: transmutation
     descriptors: [language-dependent]
     components: { df: instead-of-material }
@@ -569,13 +570,13 @@ entries:
     descriptors: [good]
   - id: honeyed-tongue
     name: "Honeyed Tongue"
-    levels: { bard: 2, paladin: 1 }
+    levels: { bard: 2, inquisitor: 2, paladin: 1 }
     school: transmutation
     descriptors: []
     components: { df: instead-of-material }
   - id: hunter-s-eye
     name: "Hunter's Eye"
-    levels: { ranger: 2 }
+    levels: { inquisitor: 3, ranger: 2 }
     school: divination
     descriptors: []
     components: { df: required }
@@ -733,7 +734,7 @@ entries:
     components: { df: required }
   - id: perceive-cues
     name: "Perceive Cues"
-    levels: { ranger: 2 }
+    levels: { inquisitor: 2, ranger: 2 }
     school: transmutation
     descriptors: []
   - id: phantasmal-revenge
@@ -801,7 +802,7 @@ entries:
     descriptors: []
   - id: resounding-blow
     name: "Resounding Blow"
-    levels: { paladin: 4 }
+    levels: { inquisitor: 5, paladin: 4 }
     school: evocation
     descriptors: [sonic]
   - id: rest-eternal
@@ -822,7 +823,7 @@ entries:
     descriptors: []
   - id: righteous-vigor
     name: "Righteous Vigor"
-    levels: { paladin: 2 }
+    levels: { inquisitor: 3, paladin: 2 }
     school: enchantment
     descriptors: [mind-affecting]
     components: { df: required }
@@ -833,7 +834,7 @@ entries:
     descriptors: [air]
   - id: sacred-bond
     name: "Sacred Bond"
-    levels: { cleric: 3, paladin: 2 }
+    levels: { cleric: 3, inquisitor: 2, paladin: 2 }
     school: conjuration
     descriptors: []
   - id: sacrificial-oath
@@ -850,7 +851,7 @@ entries:
     components: { df: required }
   - id: sanctify-armor
     name: "Sanctify Armor"
-    levels: { paladin: 3 }
+    levels: { inquisitor: 4, paladin: 3 }
     school: abjuration
     descriptors: [good]
   - id: saving-finale
@@ -875,7 +876,7 @@ entries:
     descriptors: [water]
   - id: seek-thoughts
     name: "Seek Thoughts"
-    levels: { bard: 3, sorcerer: 3, wizard: 3 }
+    levels: { bard: 3, inquisitor: 3, sorcerer: 3, wizard: 3 }
     school: divination
     descriptors: [mind-affecting]
   - id: shadow-projection
@@ -900,7 +901,7 @@ entries:
     descriptors: [earth]
   - id: sift
     name: "Sift"
-    levels: { bard: 0 }
+    levels: { bard: 0, inquisitor: 0 }
     school: divination
     descriptors: []
   - id: sirocco
@@ -1018,12 +1019,12 @@ entries:
     descriptors: []
   - id: tireless-pursuers
     name: "Tireless Pursuers"
-    levels: { ranger: 3 }
+    levels: { inquisitor: 4, ranger: 3 }
     school: transmutation
     descriptors: []
   - id: tireless-pursuit
     name: "Tireless Pursuit"
-    levels: { ranger: 1 }
+    levels: { inquisitor: 1, ranger: 1 }
     school: transmutation
     descriptors: []
   - id: touch-of-gracelessness
@@ -1058,7 +1059,7 @@ entries:
     descriptors: [force]
   - id: unwilling-shield
     name: "Unwilling Shield"
-    levels: { bard: 5, sorcerer: 6, wizard: 6 }
+    levels: { bard: 5, inquisitor: 5, sorcerer: 6, wizard: 6 }
     school: necromancy
     descriptors: []
   - id: unwitting-ally
@@ -1117,7 +1118,7 @@ entries:
     descriptors: [light, mind-affecting]
   - id: weapon-of-awe
     name: "Weapon of Awe"
-    levels: { cleric: 2, paladin: 2 }
+    levels: { cleric: 2, inquisitor: 2, paladin: 2 }
     school: transmutation
     descriptors: []
     components: { df: required }
@@ -1139,3 +1140,113 @@ entries:
     school: evocation
     descriptors: [force, light]
     components: { df: required }
+  - id: banish-seeming
+    name: "Banish Seeming"
+    levels: { inquisitor: 3 }
+    school: abjuration
+    descriptors: []
+  - id: brand
+    name: "Brand"
+    levels: { inquisitor: 0 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: brand-greater
+    name: "Brand, Greater"
+    levels: { inquisitor: 4 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: burst-bonds
+    name: "Burst Bonds"
+    levels: { inquisitor: 1 }
+    school: evocation
+    descriptors: []
+  - id: cast-out
+    name: "Cast Out"
+    levels: { inquisitor: 3 }
+    school: abjuration
+    descriptors: []
+    components: { df: required }
+  - id: castigate
+    name: "Castigate"
+    levels: { inquisitor: 2 }
+    school: enchantment
+    descriptors: [fear, language-dependent, mind-affecting]
+    components: { df: required }
+  - id: castigate-mass
+    name: "Castigate, Mass"
+    levels: { inquisitor: 5 }
+    school: enchantment
+    descriptors: [fear, language-dependent, mind-affecting]
+    components: { df: required }
+  - id: confess
+    name: "Confess"
+    levels: { inquisitor: 2 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+    components: { df: required }
+  - id: coward-s-lament
+    name: "Coward's Lament"
+    levels: { inquisitor: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+    components: { df: required }
+  - id: defile-armor
+    name: "Defile Armor"
+    levels: { inquisitor: 4 }
+    school: abjuration
+    descriptors: [evil]
+  - id: fester
+    name: "Fester"
+    levels: { inquisitor: 3 }
+    school: necromancy
+    descriptors: []
+  - id: fester-mass
+    name: "Fester, Mass"
+    levels: { inquisitor: 6 }
+    school: necromancy
+    descriptors: []
+  - id: flames-of-the-faithful
+    name: "Flames of the Faithful"
+    levels: { inquisitor: 2 }
+    school: transmutation
+    descriptors: [fire]
+  - id: follow-aura
+    name: "Follow Aura"
+    levels: { inquisitor: 2 }
+    school: divination
+    descriptors: []
+    components: { df: required }
+  - id: rebuke
+    name: "Rebuke"
+    levels: { inquisitor: 4 }
+    school: evocation
+    descriptors: [sonic]
+    components: { df: required }
+  - id: retribution
+    name: "Retribution"
+    levels: { inquisitor: 3 }
+    school: necromancy
+    descriptors: [evil]
+  - id: shared-wrath
+    name: "Shared Wrath"
+    levels: { inquisitor: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: sleepwalk
+    name: "Sleepwalk"
+    levels: { inquisitor: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: ward-the-faithful
+    name: "Ward the Faithful"
+    levels: { inquisitor: 3 }
+    school: abjuration
+    descriptors: []
+    components: { df: required }
+  - id: wrath
+    name: "Wrath"
+    levels: { inquisitor: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]

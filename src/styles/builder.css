@@ -274,6 +274,7 @@ input[type="checkbox"]:disabled { cursor: default; }
 .optional-prompts li { margin-block: .25rem; }
 .review-section .stat-grid { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0 .75rem; margin-block-start: .35rem; }
 .state-toggles { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .25rem .5rem; }
+.state-toggles .state-choice[aria-pressed="true"] { background: var(--selected); border-color: var(--green); }
 .conditional-list { margin-block: .75rem 0; padding-inline-start: 1.125rem; font-size: .875rem; color: var(--muted); }
 .conditional-list li + li { margin-block-start: .2rem; }
 .defense-line { margin-block-start: .6rem; font-size: .875rem; }
@@ -1222,7 +1223,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .options-panel, .attacks-panel { container-type: inline-size; }
 .option-tile { display: grid; gap: .15rem; inline-size: 100%; min-block-size: 4.5rem; align-content: start; text-align: start; padding: .55rem .65rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .option-tile.turn, .option-tile.kept { border-color: var(--green); background: var(--selected); }
-.option-tile[aria-disabled="true"] { opacity: .6; cursor: default; }
+.option-tile:disabled, .option-tile[aria-disabled="true"] { opacity: .6; cursor: default; }
 .option-name { font-weight: 650; }
 .option-text { color: var(--muted); font-size: .8125rem; }
 .option-state { display: inline-flex; align-items: center; gap: .3rem; font: 700 .75rem/1 var(--sans); letter-spacing: .06em; color: var(--green); margin-block-start: .15rem; }

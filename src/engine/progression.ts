@@ -9,6 +9,7 @@ import { evaluateGrants, featPool, levelGrants, type LevelGrant } from './level-
 import { classEligibility, firstPrerequisite, ruleId, type RuleContext } from './prerequisites';
 import { alternateTraits } from './racial-traits';
 import { favoredEffects, favoredOptions, favoredViews } from './favored';
+import { alignedCasters, opposedSpellReason } from './spell-preparation';
 import { classCasting, spellChoices, spellReplacement } from './spell-progression';
 
 export const levelCap = 20;
@@ -136,7 +137,7 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
   }
   const deity = catalog.deities.find(({ id }) => id === choices.deityId);
   // Stays in code: the favored weapon comes from the chosen deity, not from catalog features.
-  if (classes.has('cleric') && deity?.favoredWeapon) proficiencies.add(deity.favoredWeapon);
+  if ((classes.has('cleric') || classes.has('inquisitor')) && deity?.favoredWeapon) proficiencies.add(deity.favoredWeapon);
   return {
     raceId: choices.raceId, classId: choices.classId, classLevels: classes, abilities: scores,
     level, skillRanks: ranks,
@@ -146,10 +147,12 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
   };
 }
 
-function spellLevelGrants(catalog: Catalog, entry: CharacterClass, level: number,
+function spellLevelGrants(catalog: Catalog, choices: CharacterChoices, entry: CharacterClass, level: number,
   scores: AbilityScores, features: ReadonlySet<string>, learned: ReadonlySet<string>): LevelGrant[] {
   const casting = entry.progression?.casting;
   if (!casting) return [];
+  const aligned = alignedCasters.includes(entry.id);
+  const deity = aligned ? catalog.deities.find(({ id }) => id === choices.deityId) : undefined;
   const spellIndex = new Map(catalog.spells.map((spell) => [spell.id, spell]));
   const source = catalog.sourceByKind.classes[entry.id];
   return spellChoices(catalog, entry, level, scores[casting.ability].score, features, learned)
@@ -159,6 +162,7 @@ function spellLevelGrants(catalog: Catalog, entry: CharacterClass, level: number
         const spell = spellIndex.get(id);
         return spell ? [{
           id, name: spell.name, source: catalog.sourceByKind.spells[id],
+          ...(aligned ? { restriction: opposedSpellReason(spell, choices.alignment, deity?.alignment, deity?.name) } : {}),
           detail: [`Level ${spell.levels[entry.id]}`, spell.school, ...spell.descriptors], effects: [], prerequisites: [],
         }] : [];
       }),
@@ -237,7 +241,7 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
   for (let pass = 0; ; pass++) {
     const grants = levelGrants(catalog, entry, classLevel, totalLevel, extra);
     const features = evaluateGrants(catalog, choices, grants, featurePicks, context, validateProfile);
-    const spells = spellLevelGrants(catalog, entry, classLevel, scores, features.features, learned);
+    const spells = spellLevelGrants(catalog, choices, entry, classLevel, scores, features.features, learned);
     const secondary = secondaryChoices(catalog, entry, classLevel, features.selected, scores);
     const result = evaluateGrants(catalog, choices, [...grants, ...spells, ...secondary], picks, context, validateProfile);
     const fromPicks = result.selected.flatMap(({ option }) => option.featId
@@ -349,8 +353,10 @@ function replacementOptions(catalog: Catalog, entry: CharacterClass, level: numb
   state: ProgressState, context: RuleContext, previousId: string) {
   const casting = entry.progression?.casting;
   const learned = state.learned.get(entry.id) ?? new Set<string>();
-  return casting ? spellReplacement(catalog, entry, level, state.scores[casting.ability].score, context.features ?? new Set(), learned, previousId)
-    : [];
+  if (!casting) return [];
+  const deity = alignedCasters.includes(entry.id) ? catalog.deities.find(({ id }) => id === context.deityId) : undefined;
+  const alignment = alignedCasters.includes(entry.id) ? { alignment: context.alignment, deityAlignment: deity?.alignment } : undefined;
+  return spellReplacement(catalog, entry, level, state.scores[casting.ability].score, context.features ?? new Set(), learned, previousId, alignment);
 }
 
 function addFeatureChoices(state: ProgressState, entry: CharacterClass, totalLevel: number, classLevel: number,
@@ -588,7 +594,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const automaticLanguages = [...new Set((context.owned ?? []).flatMap(({ effect }) => effect.kind === 'language' ? [effect.id] : []))];
   return {
     totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures,
-    conditionals: sheet.conditionals, defenses: sheet.defenses, features: [...sheet.features, ...favoredViews(catalog, choices)], states: sheet.states,
+    conditionals: sheet.conditionals, defenses: sheet.defenses, features: [...sheet.features, ...favoredViews(catalog, choices)], states: sheet.states, stateChoices: sheet.stateChoices,
     baseSaves: { fort: basis.fort, ref: basis.ref, will: basis.will },
     currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, saveParts: sheet.saveParts,
     baseline: { stats: baseline.stats, scores: baseline.scores, skills: baseline.skills, saveParts: baseline.saveParts },

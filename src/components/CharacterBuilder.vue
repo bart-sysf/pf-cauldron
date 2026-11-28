@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { toggleStateIds } from '../engine/session';
 import SearchableSelect from './SearchableSelect.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, shallowRef, toRaw, watch } from 'vue';
@@ -524,8 +525,8 @@ function save() {
 function toggleState(id: string) {
   const session = active.value;
   if (!session || session.status === 'conflict') return;
-  const states = session.choices.activeStates ?? [];
-  session.choices.activeStates = states.includes(id) ? states.filter((state) => state !== id) : [...states, id];
+  const { states, stateChoices } = current.value;
+  session.choices.activeStates = toggleStateIds([...states, ...stateChoices], session.choices.activeStates ?? [], id).active;
   void session.flush();
 }
 
@@ -823,7 +824,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
                 </p>
               </div>
               <div class="field">
-                <label for="character-divine-concept">Divine concept <span class="section-note">For clerics without a deity</span></label>
+                <label for="character-divine-concept">Divine concept <span class="section-note">For clerics and inquisitors without a deity</span></label>
                 <input id="character-divine-concept" v-model="choices.divineConcept" type="text" autocomplete="off" />
                 <p v-if="issue('divine-concept')" class="error">{{ issue('divine-concept') }}</p>
               </div>

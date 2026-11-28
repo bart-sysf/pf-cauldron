@@ -66,7 +66,7 @@ describe('item loading', () => {
   });
   it('rejects ability bonuses that depend on equipment', () => {
     const input = { ...files() };
-    const key = Object.keys(input).find((path) => path.endsWith('features-classes.yaml'))!;
+    const key = Object.keys(input).find((path) => path.endsWith('core/features-classes.yaml'))!;
     input[key] = input[key].replace('{ kind: ability-bonus, ability: str, value: 4, bonusType: morale, when: rage }',
       '{ kind: ability-bonus, ability: str, value: 4, bonusType: morale, when: equipment-unarmored }');
     expect(() => loadCatalog(input)).toThrow(/ability bonuses cannot depend on equipment states/);
