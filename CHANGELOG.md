@@ -1,3 +1,10 @@
+# [1.25.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.24.0...v1.25.0) (2026-11-28)
+
+
+### Features
+
+* add the APG inquisitor and encounter judgments ([7604c01](https://github.com/bart-sysf/pf-cauldron/commit/7604c01ae3ad99c146a99622e4db0d2de0eb1c46))
+
 # [1.24.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.23.0...v1.24.0) (2026-11-28)
 
 
