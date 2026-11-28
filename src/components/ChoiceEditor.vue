@@ -306,6 +306,7 @@ defineExpose({ focusField });
               <span class="choice-target-sub section-note">{{ [target.owner, targetPicks(target).join(', ')].filter(Boolean).join(' · ') }}</span>
             </button>
           </h3>
+          <h3 v-else-if="group.id === 'character-trait-choices'" class="minor-heading">{{ target.name }}</h3>
           <div v-if="singleSlot || openTargetId === target.id" :id="`choice-target-panel-${target.id}`" class="choice-target-body">
             <p v-if="target.rule" class="section-note">{{ target.rule }}</p>
             <p v-if="target.reason && target.reason !== group.reason" class="section-note">{{ target.reason }}</p>
@@ -313,7 +314,8 @@ defineExpose({ focusField });
               <label :for="`choice-tile-search-${target.id}`">Search {{ target.name }}</label>
               <input :id="`choice-tile-search-${target.id}`" v-model="targetSearch" type="search" autocomplete="off" />
             </div>
-            <div :id="`choice-tiles-${target.id}`" class="choice-tiles" tabindex="-1" :role="target.allowed === 1 ? 'radiogroup' : 'group'" :aria-label="target.name">
+            <div :id="`choice-tiles-${target.id}`" class="choice-tiles" :class="{ 'trait-choice-tiles': group.id === 'character-trait-choices' }"
+              tabindex="-1" :role="target.allowed === 1 ? 'radiogroup' : 'group'" :aria-label="target.name">
               <div v-for="{ tile, indices } in shownTiles" :key="tile.id" class="choice-tile-wrap">
                 <button :id="tileField(target, tile) ? `choice-clear-${tileField(target, tile)}` : undefined" type="button"
                   class="choice-tile" :class="{ 'is-radio': target.allowed === 1 }"

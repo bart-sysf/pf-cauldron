@@ -43,7 +43,7 @@ Production runs on the SyS-F K3s cluster from sysf-orchestrator `k3s/apps/pf-fea
 
 ## Rules sources
 
-Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md), the [Advanced Player's Guide provenance](src/data/pf1e/apg/PROVENANCE.md), the [Ultimate Equipment provenance](src/data/pf1e/ue/PROVENANCE.md), the [Ultimate Combat provenance](src/data/pf1e/uc/PROVENANCE.md) the [Carrion Crown Player's Guide provenance](src/data/pf1e/carrion-crown/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.
+Core deity names and descriptive references use [Paizo’s Community Use Policy](https://paizo.com/licenses/communityuse). The policy notice and maintainer contact appear on the site’s Rules sources and license page at `/sources/`. See the [catalog provenance](src/data/pf1e/core/PROVENANCE.md), the [Advanced Player's Guide provenance](src/data/pf1e/apg/PROVENANCE.md), the [Ultimate Equipment provenance](src/data/pf1e/ue/PROVENANCE.md), the [Ultimate Combat provenance](src/data/pf1e/uc/PROVENANCE.md), the [Carrion Crown Player's Guide provenance](src/data/pf1e/carrion-crown/PROVENANCE.md) and the [included Open Game License](src/data/pf1e/core/OGL-1.0a.txt) for the rules content.
 
 ## Package and release
 

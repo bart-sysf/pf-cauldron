@@ -425,6 +425,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .choice-target-sub:empty { display: none; }
 .choice-target-body { display: grid; gap: .75rem; padding: .75rem .25rem 1rem; }
 .choice-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; }
+.choice-tiles.trait-choice-tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
 .choice-tile-wrap { position: relative; display: flex; min-width: 0; }
 .choice-tile { display: flex; align-items: center; gap: .5rem; flex: 1; min-width: 0; min-height: 2.75rem; padding: .5rem 2.5rem .5rem .6rem; text-align: start; font: 600 .875rem/1.35 var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--field-line); border-radius: .375rem; cursor: pointer; overflow-wrap: anywhere; }
 .choice-tile:hover { border-color: var(--green); }
