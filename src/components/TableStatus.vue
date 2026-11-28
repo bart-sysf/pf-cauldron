@@ -30,8 +30,10 @@ const bar = computed(() => {
   return { good: pct(good), nonlethal: pct(nonlethal), temp: pct(Math.max(temp, state.value.temp ? 0.04 * max : 0)) };
 });
 
-const conditions = computed(() => props.catalog.conditions.filter(({ category }) => category === 'condition'));
-const buffs = computed(() => props.catalog.conditions.filter(({ category }) => category === 'buff'));
+const pickerEffects = computed(() => props.catalog.conditions.filter(({ id, itemOnly }) =>
+  !itemOnly || state.value.effects.includes(id)));
+const conditions = computed(() => pickerEffects.value.filter(({ category }) => category === 'condition'));
+const buffs = computed(() => pickerEffects.value.filter(({ category }) => category === 'buff'));
 const roundsLeft = (key: string) => tracked.value ? state.value.rounds?.[key] : undefined;
 const chips = computed(() => state.value.effects.flatMap((id) => {
   const entry = props.catalog.conditions.find((condition) => condition.id === id);
@@ -128,7 +130,7 @@ async function addFromSearch() {
   field?.scrollIntoView({ block: 'center' });
   field?.focus();
 }
-const bonusTypes: BonusType[] = ['untyped', 'circumstance', 'competence', 'enhancement', 'insight', 'luck', 'morale', 'resistance', 'sacred', 'profane'];
+const bonusTypes: BonusType[] = ['untyped', 'alchemical', 'circumstance', 'competence', 'enhancement', 'insight', 'luck', 'morale', 'resistance', 'sacred', 'profane'];
 function openEffects() {
   customError.value = '';
   ongoingError.value = '';

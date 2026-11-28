@@ -9,7 +9,7 @@ const entity = { id, name: z.string().trim().min(1) };
 const descriptions = { features: z.array(z.string().min(1)), situational: z.array(z.string().min(1)).optional() };
 const bonusType = z.enum([
   'untyped', 'dodge', 'morale', 'enhancement', 'deflection', 'natural', 'racial', 'insight', 'luck', 'sacred',
-  'profane', 'competence', 'resistance', 'inherent', 'circumstance', 'size', 'armor', 'shield', 'natural-enhancement',
+  'profane', 'competence', 'resistance', 'inherent', 'circumstance', 'size', 'armor', 'shield', 'natural-enhancement', 'alchemical',
 ]);
 const scaleNumber = z.number().int().min(-1000).max(1000);
 const scale = z.strictObject({
@@ -331,6 +331,7 @@ const itemBase = {
   tradeGood: z.literal(true).optional(),
   consumable: z.literal(true).optional(),
   uses: z.strictObject({ count: z.number().int().min(1).max(100), per: z.literal('day').optional() }).optional(),
+  onUse: z.strictObject({ condition: id, rounds: z.number().int().min(1).max(1000).optional() }).optional(),
   effects: z.array(characterEffect).optional(),
 };
 const diceText = z.string().regex(/^\d+(?:d\d+)?$/);
@@ -425,7 +426,10 @@ const wondrous = z.strictObject({
   abilityChoice: z.strictObject({ count: z.literal(2), from: z.array(ability).min(2), value: z.number().int().min(1).max(10) }).optional(),
 });
 const spellItem = z.strictObject({ ...itemBase, type: z.literal('spell-item'), form: z.enum(['potion', 'scroll', 'wand']) });
-const item = z.discriminatedUnion('type', [weapon, ammunition, armor, shield, gear, wondrous, spellItem]);
+const item = z.discriminatedUnion('type', [weapon, ammunition, armor, shield, gear, wondrous, spellItem])
+  .refine((entry) => !entry.onUse || entry.consumable || entry.type === 'ammunition' || entry.uses, {
+    path: ['onUse'], message: 'An on-use effect requires a consumable or tracked uses.',
+  });
 const customKind = z.enum(['melee', 'ranged', 'ammunition', 'armor', 'shield']);
 const damageLetter = z.enum(['P', 'S', 'B']);
 const fitRule = z.strictObject({
@@ -537,6 +541,7 @@ const spell = z.strictObject({
 const condition = z.strictObject({
   ...entity,
   category: z.enum(['condition', 'buff']),
+  itemOnly: z.literal(true).optional(),
   summary: z.string().trim().min(1),
   effects: z.array(characterEffect),
   replaces: z.array(id).optional(),

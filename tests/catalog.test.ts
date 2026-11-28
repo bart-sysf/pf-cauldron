@@ -38,6 +38,29 @@ describe('catalog', () => {
     expect(catalog.manifests.map(({ id }) => id)).toEqual(['core']);
     expect(JSON.parse(JSON.stringify(catalog))).toEqual(catalog);
   });
+  it('loads the item effects from their owning books', () => {
+    const core = loadCatalog(files());
+    const remedies = loadCatalog({ ...files(), ...yamlFiles(ueRoot, 'ue/') });
+    expect(core.items.find(({ id }) => id === 'antitoxin')?.onUse).toEqual({ condition: 'item-antitoxin' });
+    expect(core.conditions.filter(({ itemOnly }) => itemOnly).map(({ id }) => id)).toEqual(['item-antitoxin']);
+    for (const id of ['antiplague', 'meditation-tea', 'soothe-syrup', 'twitch-tonic', 'wismuth-salix']) {
+      expect(remedies.items.find((item) => item.id === id)?.onUse).toEqual({ condition: `item-${id}` });
+      expect(remedies.conditions.find((condition) => condition.id === `item-${id}`)).toMatchObject({
+        category: 'buff', itemOnly: true, effects: [{ kind: 'stat-modifier', bonusType: 'alchemical' }],
+      });
+      expect(remedies.sourceIdByKind.conditions?.[`item-${id}`]).toBe('ue');
+    }
+  });
+  it.each([
+    [{ condition: 'missing' }, true, /onUse.condition.*unknown reference missing/],
+    [{ condition: 'item-antitoxin', rounds: 0 }, true, /onUse.rounds/],
+    [{ condition: 'item-antitoxin', rounds: 1.5 }, true, /onUse.rounds/],
+    [{ condition: 'item-antitoxin', rounds: 1001 }, true, /onUse.rounds/],
+    [{ condition: 'item-antitoxin' }, false, /onUse.*requires a consumable or tracked uses/],
+  ] as const)('validates item on-use metadata %j', (onUse, consumable, error) => {
+    const yaml = `kind: items\nentries:\n  - { id: test-item, name: Test, type: gear, section: substance, price: 1, weight: 0${consumable ? ', consumable: true' : ''}, onUse: ${JSON.stringify(onUse)} }\n`;
+    expect(() => loadCatalog({ ...files(), 'test-item.yaml': yaml })).toThrow(error);
+  });
   it('keeps class feature names free of leftover sentences', () => {
     for (const entry of loadCatalog(files()).classes) {
       expect(entry.features.filter((name) => name.includes('\n') || name.endsWith('.')), entry.id).toEqual([]);
@@ -313,12 +336,12 @@ entries:
   });
   describe('table content', () => {
     const conditions = loadCatalog(files()).conditions;
-    it('loads 16 conditions and 16 buffs', () => {
-      expect(conditions).toHaveLength(32);
+    it('loads 16 conditions and 17 buffs', () => {
+      expect(conditions).toHaveLength(33);
       expect(conditions.filter(({ category }) => category === 'condition').map(({ id }) => id)).toEqual([
         'fatigued', 'exhausted', 'shaken', 'frightened', 'sickened', 'dazzled', 'blinded', 'deafened', 'entangled', 'crushing-despair',
         'flat-footed', 'bleed', 'prone', 'grappled', 'pinned', 'stunned']);
-      expect(conditions.filter(({ category }) => category === 'buff')).toHaveLength(16);
+      expect(conditions.filter(({ category }) => category === 'buff')).toHaveLength(17);
     });
     it('loads the nine combat entries with their flags, links and durations', () => {
       const byId = (id: string) => conditions.find((entry) => entry.id === id)!;

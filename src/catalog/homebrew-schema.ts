@@ -6,7 +6,7 @@ const hbId = z.string().regex(/^hb-[a-z0-9]{10}$/);
 const ability = z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha']);
 export const bonusTypes = [
   'untyped', 'dodge', 'morale', 'enhancement', 'deflection', 'natural', 'racial', 'insight', 'luck', 'sacred',
-  'profane', 'competence', 'resistance', 'inherent', 'circumstance', 'size', 'armor', 'shield', 'natural-enhancement',
+  'profane', 'competence', 'resistance', 'inherent', 'circumstance', 'size', 'armor', 'shield', 'natural-enhancement', 'alchemical',
 ] as const;
 export const statTargets = [
   'hp', 'initiative', 'ac', 'fort', 'ref', 'will', 'saves', 'attack', 'melee', 'ranged', 'damage', 'cmb', 'cmd', 'speed',

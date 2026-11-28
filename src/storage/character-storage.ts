@@ -138,7 +138,7 @@ function isCustomization(value: Record<string, unknown>): boolean {
 }
 const wornIds = ['head', 'headband', 'eyes', 'neck', 'shoulders', 'body', 'chest', 'belt', 'wrists', 'hands', 'ring', 'feet', 'other'];
 const bonusTypeIds = ['untyped', 'dodge', 'morale', 'enhancement', 'deflection', 'natural', 'racial', 'insight', 'luck',
-  'sacred', 'profane', 'competence', 'resistance', 'inherent', 'circumstance', 'size', 'armor', 'shield', 'natural-enhancement'];
+  'sacred', 'profane', 'competence', 'resistance', 'inherent', 'circumstance', 'size', 'armor', 'shield', 'natural-enhancement', 'alchemical'];
 function isUses(value: Record<string, unknown>): boolean {
   const left = value.usesLeft;
   const total = value.usesTotal;
@@ -184,6 +184,7 @@ function isInventory(value: unknown): boolean {
     && (entry.entry === undefined || isInventoryEntry(entry.entry))
     && (entry.released === undefined || (Array.isArray(entry.released) && entry.released.every((key) => typeof key === 'string')))
     && (entry.undone === undefined || typeof entry.undone === 'boolean')
+    && (entry.tableEffect === undefined || (entry.kind === 'use' && entry.tableEffect === true))
     && (entry.spellId === undefined || (entry.kind === 'scribe' && typeof entry.spellId === 'string'))
     && (entry.source === undefined || (entry.kind === 'scribe' && scribeSources.includes(entry.source as string))));
 }

@@ -329,6 +329,9 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (ability.effects) checkEffects(`${location}.effects`, ability.effects);
   }
   const conditionIds = new Set(catalog.conditions.map(({ id }) => id));
+  for (const entry of catalog.items) {
+    if (entry.onUse) references(`${entryLocation('items', entry.id)}.onUse.condition`, [entry.onUse.condition], conditionIds);
+  }
   for (const condition of catalog.conditions) {
     const location = entryLocation('conditions', condition.id);
     references(`${location}.replaces`, condition.replaces ?? [], conditionIds);
