@@ -1,0 +1,20 @@
+# Advanced Player's Guide inquisitor choices. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/inquisitor.html), Open Game Content under the OGL 1.0a.
+kind: choice-grants
+entries:
+  - id: inquisitor-domain
+    name: "Inquisitor domain"
+    groupId: class-features
+    owner: { kind: class, id: inquisitor }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: inquisitor, levels: [1] }
+  - id: inquisitor-teamwork-feat
+    name: "Inquisitor teamwork feat"
+    groupId: class-features
+    owner: { kind: class, id: inquisitor }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: inquisitor, levels: [3, 6, 9, 12, 15, 18] }

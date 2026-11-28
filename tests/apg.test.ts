@@ -26,9 +26,9 @@ describe('APG source', () => {
     });
     const apg = (kind: 'feats' | 'spells') => coreCatalog[kind].filter(({ id }) => coreCatalog.sourceByKind[kind][id] === 'Pathfinder RPG Advanced Player\'s Guide');
     expect(apg('feats')).toHaveLength(154);
-    expect(apg('spells')).toHaveLength(215);
+    expect(apg('spells')).toHaveLength(235);
     expect(coreCatalog.choiceOptions.filter(({ replaces }) => replaces)).toHaveLength(50);
-    expect(coreCatalog.choiceOptions.filter(({ favored }) => favored)).toHaveLength(44);
+    expect(coreCatalog.choiceOptions.filter(({ favored }) => favored)).toHaveLength(46);
   });
 
   it('carries the metamagic level increases', () => {

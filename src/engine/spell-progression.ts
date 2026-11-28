@@ -1,4 +1,5 @@
 import type { AbilityId, Catalog, CharacterClass, Spell } from '../catalog/types';
+import { opposedSpellReason } from './spell-preparation';
 
 export interface SpellSlot { level: number; base: number | null; bonus: number; extra: number; atWill: boolean; accessible: boolean }
 const picked = (ids: ReadonlySet<string>, prefix: string) => [...ids].filter(id => id.startsWith(prefix)).map(id => id.slice(prefix.length));
@@ -125,9 +126,10 @@ export function spellChoices(catalog: Catalog, characterClass: CharacterClass, l
   return result;
 }
 
-export function spellReplacement(catalog: Catalog, characterClass: CharacterClass, level: number, score: number | null, featureIds: ReadonlySet<string>, learnedIds: ReadonlySet<string>, previousId: string) {
+export function spellReplacement(catalog: Catalog, characterClass: CharacterClass, level: number, score: number | null, featureIds: ReadonlySet<string>, learnedIds: ReadonlySet<string>, previousId: string,
+  alignment?: { alignment?: string; deityAlignment?: string }) {
   const cls = characterClass.id;
-  const eligibleLevels: Record<string, number[]> = { bard: [5, 8, 11, 14, 17, 20], sorcerer: [4, 6, 8, 10, 12, 14, 16, 18, 20] };
+  const eligibleLevels: Record<string, number[]> = { bard: [5, 8, 11, 14, 17, 20], inquisitor: [5, 8, 11, 14, 17, 20], sorcerer: [4, 6, 8, 10, 12, 14, 16, 18, 20] };
   if (!eligibleLevels[cls]?.includes(level)) return [];
   const prior = catalog.spells.find(s => s.id === previousId);
   if (!prior || !learnedIds.has(previousId)) return [];
@@ -135,7 +137,8 @@ export function spellReplacement(catalog: Catalog, characterClass: CharacterClas
   const granted = new Set(cls === 'sorcerer' ? bloodlineSpells(catalog, level, featureIds) : []);
   if (granted.has(previousId)) return [];
   const oldLevel = prior.levels[cls];
-  if (oldLevel === undefined || (cls === 'bard' && oldLevel >= highest)) return [];
+  if (oldLevel === undefined || ((cls === 'bard' || cls === 'inquisitor') && oldLevel >= highest)) return [];
   return catalog.spells.filter(s => s.levels[cls] === oldLevel && eligible(s, characterClass, highest)
-    && !learnedIds.has(s.id) && !granted.has(s.id)).map(s => s.id);
+    && !learnedIds.has(s.id) && !granted.has(s.id)
+    && (!alignment || !opposedSpellReason(s, alignment.alignment, alignment.deityAlignment))).map(s => s.id);
 }

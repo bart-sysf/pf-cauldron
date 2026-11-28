@@ -73,8 +73,8 @@ const gearCells = computed<[string, string | number][]>(() => {
   <div class="stat-block">
     <div v-if="states.length" class="state-toggles">
       <button v-for="state in states" :key="state.id" class="button button-secondary" type="button"
-        :aria-pressed="state.active" @click="$emit('toggleState', state.id)">
-        {{ state.active ? state.name : `Not ${state.name.toLowerCase()}` }}
+        :class="{ 'state-choice': state.parent }" :aria-pressed="state.active" @click="$emit('toggleState', state.id)">
+        {{ state.parent || state.active ? state.name : `Not ${state.name.toLowerCase()}` }}
       </button>
     </div>
     <section v-for="group in groups" :key="group.name" class="stat-group" :aria-label="group.name">

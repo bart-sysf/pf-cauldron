@@ -128,7 +128,7 @@ export function classEligibility(catalog: Catalog, characterClass: CharacterClas
       const deity = catalog.deities.find(({ id }) => id === deityId);
       if (deityId && !deity) return issue('Choose a supported deity or enter a divine concept.', 'deity');
       if (deity && !deity.allowedAlignments.some((entry) => entry === alignment)) {
-        return issue(`Clerics of ${deity.name} require one of these alignments: ${deity.allowedAlignments.join(', ')}.`);
+        return issue(`${characterClass.name}s of ${deity.name} require one of these alignments: ${deity.allowedAlignments.join(', ')}.`);
       }
       if (!deityId && !divineConcept?.trim()) return issue('Choose a deity or enter a GM-approved divine concept.', 'divine-concept');
       break;

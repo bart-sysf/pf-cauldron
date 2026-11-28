@@ -52,7 +52,7 @@ export interface FeatureView {
   summary: string;
   state?: { id: string; name: string; active: boolean };
 }
-export interface StateView { id: string; name: string; active: boolean }
+export interface StateView { id: string; name: string; active: boolean; parent?: string; choose?: number }
 export interface Conditional { target: string; value: number; vs: string; sources: string[]; bonusType?: BonusType }
 export interface DefenseView { kind: string; label: string; sources: string[] }
 
@@ -83,6 +83,14 @@ interface ActivationInput {
 
 /** Features whose source is present and whose level basis reaches `minLevel`. */
 export function activeFeatures(catalog: Catalog, input: ActivationInput): ActiveFeature[] {
+  const borrowed = new Map<string, number>();
+  for (const option of catalog.choiceOptions) {
+    if (!option.featuresOf || !input.selected.has(option.id)) continue;
+    const owner = catalog.choiceGrants.find(({ id }) => id === option.grantId)?.owner;
+    if (owner?.kind !== 'class') continue;
+    const level = input.classLevels.get(owner.id) ?? 0;
+    borrowed.set(option.featuresOf, (borrowed.get(option.featuresOf) ?? 0) + level);
+  }
   const result: ActiveFeature[] = [];
   for (const feature of catalog.features) {
     const { source } = feature;
@@ -99,8 +107,14 @@ export function activeFeatures(catalog: Catalog, input: ActivationInput): Active
       if (input.feats.has(source.featId)) level = input.totalLevel;
     } else if (source.kind === 'homebrew') {
       level = input.totalLevel;
-    } else if (source.optionIds.some((id) => input.selected.has(id))) {
-      level = source.levelOf.length ? Math.max(...source.levelOf.map((id) => input.classLevels.get(id) ?? 0)) : input.totalLevel;
+    } else {
+      const direct = source.optionIds.some((id) => input.selected.has(id));
+      const extra = source.optionIds.reduce((sum, id) => sum + (borrowed.get(id) ?? 0), 0);
+      if (direct || extra > 0) {
+        const own = !direct ? 0 : source.levelOf.length
+          ? Math.max(...source.levelOf.map((id) => input.classLevels.get(id) ?? 0)) : input.totalLevel;
+        level = own + extra;
+      }
     }
     if (level !== undefined && level >= (feature.minLevel ?? 1)) result.push({ feature, level });
   }
@@ -252,9 +266,28 @@ export function evaluateSheet(input: SheetInput) {
   const active = activeFeatures(catalog, {
     raceId: race?.id ?? '', classLevels, totalLevel, selected: input.selected, feats: input.feats, replaced: input.replaced,
   });
-  const stateNames = new Map(active.flatMap(({ feature }) => feature.state ? [[feature.state.id, feature.state.name] as const] : []));
-  const activeStates = new Set(input.activeStates.filter((id) => stateNames.has(id)));
   const baseModifiers = Object.fromEntries(abilityIds.map((id) => [id, input.scores[id].modifier])) as Modifiers;
+  const states: StateView[] = [];
+  const stateChoices: StateView[] = [];
+  for (const { feature, level } of active) {
+    const state = feature.state;
+    if (!state) continue;
+    const on = input.activeStates.includes(state.id);
+    const parent: StateView = { id: state.id, name: state.name, active: on };
+    states.push(parent);
+    if (!state.choices) continue;
+    const choose = evaluateScale(state.choose ?? 1, { level, totalLevel, modifiers: baseModifiers }) ?? 1;
+    parent.choose = Math.max(0, choose);
+    const ids = new Set(state.choices.map(({ id }) => id));
+    const effective = on ? [...new Set(input.activeStates.filter((id) => ids.has(id)))].slice(0, parent.choose) : [];
+    for (const choice of state.choices) {
+      const view: StateView = { ...choice, active: effective.includes(choice.id), parent: state.id };
+      stateChoices.push(view);
+      if (on) states.push(view);
+    }
+  }
+  const stateNames = new Map([...states, ...stateChoices].map(({ id, name }) => [id, name]));
+  const activeStates = new Set(states.flatMap(({ id, active }) => active ? [id] : []));
 
   const levelOf = (classId?: string) => classId === undefined ? totalLevel : classLevels.get(classId) ?? totalLevel;
   // Feats granted by features, other feats and items; a purchased feat arrives through `sourcedEffects`.
@@ -527,7 +560,9 @@ export function evaluateSheet(input: SheetInput) {
     ? [{ ...entry, effect: entry.effect }] : []);
   const optionName = (ids: string[]) => {
     const id = ids.find((candidate) => input.selected.has(candidate));
-    return catalog.choiceOptions.find((option) => option.id === id)?.name;
+    const direct = catalog.choiceOptions.find((option) => option.id === id);
+    return direct?.name ?? catalog.choiceOptions.find(({ id, featuresOf }) =>
+      featuresOf && ids.includes(featuresOf) && input.selected.has(id))?.name;
   };
   const views = active.map(({ feature, level }) => {
     const { source } = feature;
@@ -601,8 +636,5 @@ export function evaluateSheet(input: SheetInput) {
     .map(({ view }) => view), classSources, [...classLevels].map(([id, level]) => ({
     id, level, name: catalog.classes.find((entry) => entry.id === id)?.name ?? id,
   })));
-  const states: StateView[] = active.flatMap(({ feature }) =>
-    feature.state ? [{ ...feature.state, active: activeStates.has(feature.state.id) }] : []);
-
-  return { stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, saveParts, skills, conditionals, defenses, features, states, active, equipment: equipmentView };
+  return { stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, saveParts, skills, conditionals, defenses, features, states, stateChoices, active, equipment: equipmentView };
 }

@@ -5,6 +5,7 @@ import {
   availableOptions, combatOptionNames, nextOptionState, optionDisabled, optionDamage, optionPenalty, type OptionState, type TapMode,
 } from '../engine/combat';
 import { setOption } from '../engine/session';
+import DayStateBlock from './DayStateBlock.vue';
 import RageBlock from './RageBlock.vue';
 import type { CombatProps } from './useCombat';
 import { flash } from './useFlash';
@@ -101,6 +102,7 @@ const stateLabel = (value: OptionState) => value === 'turn' ? 'on this turn' : v
       <span class="section-note">{{ hint }}</span>
     </div>
     <RageBlock :catalog="props.catalog" :choices="props.choices" :result="props.result" :session="props.session" />
+    <DayStateBlock :catalog="props.catalog" :choices="props.choices" :result="props.result" :session="props.session" />
     <ul class="option-grid">
       <li v-for="tile in tiles" :key="tile.id">
         <button type="button" class="option-tile" :class="tile.state" :aria-pressed="Boolean(tile.state)" :aria-disabled="tile.disabled ? true : undefined"

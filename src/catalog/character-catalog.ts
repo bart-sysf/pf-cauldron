@@ -37,6 +37,12 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[])
       return false;
     });
   }
+  const classIds = new Set(catalog.classes.map(({ id }) => id));
+  catalog.spells = catalog.spells.map((spell) => {
+    const levels = Object.entries(spell.levels);
+    const enabled = levels.filter(([id]) => classIds.has(id));
+    return enabled.length === levels.length ? spell : { ...spell, levels: Object.fromEntries(enabled) };
+  });
   for (const key of ['domains', 'bloodlines'] as const) {
     const kind = `spell-grants:${key}`;
     for (const id of Object.keys(base.spellGrants[key])) {

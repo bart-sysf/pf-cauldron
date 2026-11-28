@@ -178,6 +178,7 @@ const choiceOption = z.strictObject({
   note: z.string().trim().min(1).optional(),
   /** Race feature ids this option replaces (alternate racial traits). */
   replaces: z.array(id).min(1).optional(),
+  featuresOf: id.optional(),
   /** Favored class option: its effects apply once for every `perPicks` picks. */
   favored: z.strictObject({ perPicks: z.number().int().min(1).max(6).optional() }).optional(),
   prerequisites: z.array(prerequisite),
@@ -294,8 +295,13 @@ const feature = z.strictObject({
   values: z.array(featureValue).optional(),
   state: z.strictObject({
     id, name: z.string().trim().min(1),
+    encounter: z.literal(true).optional(),
+    choices: z.array(z.strictObject({ id, name: z.string().trim().min(1) })).min(2).optional(),
+    choose: amount.optional(),
     blockedBy: z.array(id).min(1).optional(),
     after: z.strictObject({ effect: id, roundsPerRound: z.number().int().min(1).max(10) }).optional(),
+  }).refine((state) => state.choose === undefined || state.choices !== undefined, {
+    error: 'choose requires choices', path: ['choose'],
   }).optional(),
   combatNote: z.string().trim().min(1).optional(),
   combat: powerCombat.optional(),
@@ -593,5 +599,9 @@ export const documentSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('item-abilities'), entries: z.array(itemAbility) }),
   z.strictObject({ kind: z.literal('conditions'), entries: z.array(condition) }),
   z.strictObject({ kind: z.literal('companions'), entries: z.array(companion) }),
+  z.strictObject({
+    kind: z.literal('spell-levels'),
+    entries: z.array(z.strictObject({ spell: id, levels: z.record(id, z.number().int().min(0).max(9)) })),
+  }),
   z.strictObject({ kind: z.literal('spell-grants'), domains: spellGrantMap, bloodlines: spellGrantMap }),
 ]);

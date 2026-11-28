@@ -1,6 +1,6 @@
 # Cauldron
 
-Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), alternate racial traits, favored class options, feats and spells from the Advanced Player's Guide and, from Ultimate Equipment, weapons, armor, special materials, special abilities, gear, kits and services. It also supports crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
+Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), the inquisitor class, alternate racial traits, favored class options, feats and spells from the Advanced Player's Guide and, from Ultimate Equipment, weapons, armor, special materials, special abilities, gear, kits and services. It also supports crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
 
 ## Develop locally
 
@@ -98,6 +98,8 @@ Gear such as `earplugs` sets `wornOnly: true` to apply its effects only while th
 
 A `services` document defines payments that only appear in the gold log. For example, `common-inn-stay` costs 50 cp per night. A service with `spellcasting: true` calculates the price from the selected spell, caster level and costly components.
 
+A `spell-levels` document adds class levels to spells defined elsewhere. APG lists `{ spell: cure-light-wounds, levels: { inquisitor: 1 } }` to add the spell to the inquisitor list. The loader checks that the spell and class exist and that the spell has no level for that class yet.
+
 ### Add a race or class choice
 
 Put each bundled source in its own directory under `src/data/pf1e/`, with one `manifest` document. Give entities and options unique IDs across all sources. Group IDs and grant IDs each have their own namespace. Keep them stable because stored drafts refer to grant slots and option IDs.
@@ -105,6 +107,8 @@ Put each bundled source in its own directory under `src/data/pf1e/`, with one `m
 A `choice-groups` entry sets the category name and its order. A `choice-grants` entry gives that group an allowance, a pool and an optional owner. The owner can require a named race or class, or any class. A fixed allowance takes one to ten picks. Language grants use the final Intelligence modifier and the race's `bonusLanguages` list. Feat grants specify `general` or `combat`. A fixed feat allowance creates one slot per pick and uses the grant ID for the first, then appends `:2`, `:3`, and so on. Existing `extra-feat` race and class effects produce the same slots.
 
 A `choice-options` entry can join an existing group or target one grant using `grantId`. Requirements can name a `race` or `class`, require `any-class`, or check a `minimum-ability` against the final ability score. Options can modify a statistic or add skill ranks. An ability adjustment pool takes one pick and accepts explicit ability adjustments with identity-based requirements. This lets adjustments count toward later qualifications.
+
+An option in a class-owned grant can use `featuresOf` to activate the features of another option at the owning class level. An inquisitor's War domain uses `featuresOf: cleric-domain-war`. If the character also holds War as a cleric, both class levels count for its powers.
 
 An alternate racial trait is a `choice-options` entry in an `alternate-racial-traits` grant owned by a race. `replaces` lists the race feature IDs it removes. The entry's effects live on a `features` entry whose source is that option. For example, the dwarf Ancient Enmity option has `replaces: [dwarf-hatred]` and `prerequisites: [{ kind: race, id: dwarf }]`.
 
@@ -166,6 +170,8 @@ entries:
     effects:
       - { kind: stat-modifier, stat: will, value: { table: [[2, 1], [6, 2], [10, 3]] }, vs: fear }
 ```
+
+A feature with `uses.per: day` and a `state` spends one use when activated in Options. Set `encounter: true` to end it automatically when the encounter ends. For Judgment, the state lists `choices` with IDs that effects reference through `when`, and `choose` scales the number of active judgments from one to three.
 
 A feature's `state` can list `blockedBy` condition IDs that stop it starting and an `after` condition with `roundsPerRound` that follows it (rage and fatigue). A feature can add `combatNote` (text after its first dice on attack cards) and `combat` (`action`, `reach`, `attack`, `effect` with `{dice}`, `{amount}` and `{dc}`) for the Special attacks panel; a feat can add `spends` (the feature ID whose uses it spends) and `combat`. The loader rejects an unknown `spell`, `blockedBy`, `after.effect` or `spends` ID, a `duration` with both fields, and an unknown class, race, feat, option, `featureId`, granted feat, language or skill, a `when` that names no state, a duplicate state ID, and a `minLevel` above 20. The test-only Training source adds a [feature with a scaled use count and a state](tests/fixtures/catalog/extension/features.yaml).
 

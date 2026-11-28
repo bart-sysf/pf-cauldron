@@ -176,6 +176,7 @@ function applyRest() {
   }
   if (locked.value) return;
   const next = rest(props.catalog, props.choices, amount, companionHealing.value);
+  props.session.choices.activeStates = next.activeStates;
   props.session.choices.session = next.session;
   if (next.spells) props.session.choices.spells = next.spells;
   if (next.inventory) props.session.choices.inventory = next.inventory;

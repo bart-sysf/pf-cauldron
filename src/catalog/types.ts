@@ -234,6 +234,12 @@ export interface Feature extends Entity {
   values?: FeatureValue[];
   state?: {
     id: string; name: string;
+    /** The state ends with the encounter. */
+    encounter?: true;
+    /** Choice ids gate effects while their parent state is active. */
+    choices?: { id: string; name: string }[];
+    /** Maximum active choices, defaulting to one. */
+    choose?: Amount;
     /** Condition ids that prevent starting the state. */
     blockedBy?: string[];
     /** Condition added when the state ends, lasting `roundsPerRound` × rounds spent. */
@@ -298,6 +304,8 @@ export interface ChoiceOption extends Entity {
   note?: string;
   /** Race feature ids this option replaces (alternate racial traits). */
   replaces?: string[];
+  /** Option whose features this choice also activates. */
+  featuresOf?: string;
   /** Favored class option: its effects apply once for every `perPicks` picks. */
   favored?: { perPicks?: number };
 }

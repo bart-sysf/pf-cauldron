@@ -1,0 +1,154 @@
+# Advanced Player's Guide inquisitor class features. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/inquisitor.html), Open Game Content under the OGL 1.0a.
+kind: features
+entries:
+  - id: inquisitor-domain
+    name: "Domain"
+    source: { kind: class, classId: inquisitor, featureId: domain-inquisitor }
+    summary: "Choose one domain of your deity. You gain its domain powers with your inquisitor level as your cleric level, but not its domain spells or a domain slot. Cleric and inquisitor levels stack for the powers of a domain both classes hold."
+    effects: []
+  - id: inquisitor-judgment
+    name: "Judgment"
+    source: { kind: class, classId: inquisitor, featureId: judgment }
+    type: Su
+    summary: "Pronounce judgment on your foes as a swift action. The bonus lasts until the combat ends, and you can change the judgment as a swift action. Evil inquisitors gain profane bonuses instead of sacred ones."
+    uses: { amount: { level: { offset: 2, divisor: 3 } }, per: day }
+    state:
+      id: judgment
+      name: Judging
+      encounter: true
+      choose: { table: [[1, 1], [8, 2], [16, 3]] }
+      choices:
+        - { id: judgment-destruction, name: Destruction }
+        - { id: judgment-healing, name: Healing }
+        - { id: judgment-justice, name: Justice }
+        - { id: judgment-piercing, name: Piercing }
+        - { id: judgment-protection, name: Protection }
+        - { id: judgment-purity, name: Purity }
+        - { id: judgment-resiliency, name: Resiliency }
+        - { id: judgment-resistance, name: Resistance }
+        - { id: judgment-smiting, name: Smiting }
+    values:
+      - { label: Judgments at once, amount: { table: [[1, 1], [8, 2], [16, 3]] } }
+      - { label: Destruction, amount: { base: 1, level: { divisor: 3 } }, format: bonus, text: "sacred on weapon damage rolls" }
+      - { label: Healing, amount: { base: 1, level: { divisor: 3 } }, text: "hit points each round (fast healing)" }
+      - { label: Justice, amount: { base: 1, level: { divisor: 5 } }, format: bonus, text: "sacred on attack rolls, doubled to confirm critical hits from 10th level" }
+      - { label: Piercing, amount: { base: 1, level: { divisor: 3 } }, format: bonus, text: "sacred on concentration checks and caster level checks against spell resistance" }
+      - { label: Protection, amount: { base: 1, level: { divisor: 5 } }, format: bonus, text: "sacred to AC, doubled against critical confirmation rolls from 10th level" }
+      - { label: Purity, amount: { base: 1, level: { divisor: 5 } }, format: bonus, text: "sacred on saving throws, doubled against curses, diseases and poisons from 10th level" }
+      - { label: Resiliency, table: [[1, "DR 1/magic"], [5, "DR 2/magic"], [10, "DR 3/opposed alignment"], [15, "DR 4/opposed alignment"], [20, "DR 5/opposed alignment"]] }
+      - { label: Resistance, table: [[1, "Resist 2 against one energy type"], [3, "Resist 4 against one energy type"], [6, "Resist 6 against one energy type"], [9, "Resist 8 against one energy type"], [12, "Resist 10 against one energy type"], [15, "Resist 12 against one energy type"], [18, "Resist 14 against one energy type"]] }
+      - { label: Smiting, table: [[1, "Weapons count as magic against DR"], [6, "Weapons count as magic and as one of your alignments against DR"], [10, "Weapons count as magic, one of your alignments and adamantine against DR"]] }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: { base: 1, level: { divisor: 3 } }, bonusType: sacred, when: judgment-destruction }
+      - { kind: stat-modifier, stat: attack, value: { base: 1, level: { divisor: 5 } }, bonusType: sacred, when: judgment-justice }
+      - { kind: stat-modifier, stat: ac, value: { base: 1, level: { divisor: 5 } }, bonusType: sacred, when: judgment-protection }
+      - { kind: stat-modifier, stat: saves, value: { base: 1, level: { divisor: 5 } }, bonusType: sacred, when: judgment-purity }
+      - { kind: defense, defense: dr, label: magic, value: { base: 1, level: { divisor: 5 } }, maxLevel: 9, when: judgment-resiliency }
+      - { kind: defense, defense: dr, label: opposed alignment, value: { base: 1, level: { divisor: 5 } }, minLevel: 10, when: judgment-resiliency }
+      - { kind: defense, defense: resist, label: chosen energy, value: { table: [[1, 2], [3, 4], [6, 6], [9, 8], [12, 10], [15, 12], [18, 14]] }, when: judgment-resistance }
+  - id: inquisitor-monster-lore
+    name: "Monster lore"
+    source: { kind: class, classId: inquisitor, featureId: monster-lore }
+    type: Ex
+    summary: "Add your Wisdom modifier, as well as your Intelligence modifier, on Knowledge checks to identify the abilities and weaknesses of creatures."
+    effects:
+      - { kind: skill-modifier, skill: knowledge, value: { ability: wis }, vs: "to identify creatures" }
+  - id: inquisitor-stern-gaze
+    name: "Stern gaze"
+    source: { kind: class, classId: inquisitor, featureId: stern-gaze }
+    type: Ex
+    summary: "Morale bonus on Intimidate and Sense Motive checks equal to half your inquisitor level (minimum +1)."
+    effects:
+      - { kind: skill-modifier, skill: intimidate, value: { level: { divisor: 2 }, min: 1 }, bonusType: morale }
+      - { kind: skill-modifier, skill: sense-motive, value: { level: { divisor: 2 }, min: 1 }, bonusType: morale }
+  - id: inquisitor-cunning-initiative
+    name: "Cunning initiative"
+    source: { kind: class, classId: inquisitor, featureId: cunning-initiative }
+    type: Ex
+    summary: "Add your Wisdom modifier on initiative checks, in addition to your Dexterity modifier."
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: { ability: wis } }
+  - id: inquisitor-detect-alignment
+    name: "Detect alignment"
+    source: { kind: class, classId: inquisitor, featureId: detect-alignment }
+    type: Sp
+    summary: "At will, use detect chaos, detect evil, detect good or detect law, one at a time."
+    effects: []
+  - id: inquisitor-track
+    name: "Track"
+    source: { kind: class, classId: inquisitor, featureId: track }
+    type: Ex
+    summary: "Add half your inquisitor level on Survival checks made to follow or identify tracks."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: { level: { divisor: 2 } }, vs: "to follow or identify tracks" }
+  - id: inquisitor-solo-tactics
+    name: "Solo tactics"
+    source: { kind: class, classId: inquisitor, featureId: solo-tactics }
+    type: Ex
+    summary: "Your allies count as having your teamwork feats when you check whether you get their bonus. They get no bonus unless they have the feat."
+    effects: []
+  - id: inquisitor-teamwork-feat
+    name: "Teamwork feats"
+    source: { kind: class, classId: inquisitor, featureId: teamwork-feat }
+    summary: "Gain a bonus teamwork feat at 3rd level and every three levels after. As a standard action, you can swap your most recent one for another, a number of times per day equal to your Wisdom modifier."
+    effects: []
+  - id: inquisitor-bane
+    name: "Bane"
+    source: { kind: class, classId: inquisitor, featureId: bane }
+    type: Su
+    summary: "As a swift action, give a weapon you wield the bane special ability against one creature type (and subtype for humanoids and outsiders). You can change the type as a swift action."
+    uses: { amount: { level: {} }, per: rounds }
+    values:
+      - { label: Against the chosen type, table: [[5, "+2 enhancement and +2d6 damage"], [12, "+2 enhancement and +4d6 damage"]] }
+    effects: []
+  - id: inquisitor-discern-lies
+    name: "Discern lies"
+    source: { kind: class, classId: inquisitor, featureId: discern-lies }
+    type: Sp
+    summary: "Discern lies, as the spell, as an immediate action. The rounds don't need to be consecutive."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  - id: inquisitor-second-judgment
+    name: "Second judgment"
+    source: { kind: class, classId: inquisitor, featureId: second-judgment }
+    type: Ex
+    summary: "Each judgment you pronounce applies two different judgments for one use. You can change one of them as a swift action."
+    effects: []
+  - id: inquisitor-stalwart
+    name: "Stalwart"
+    source: { kind: class, classId: inquisitor, featureId: stalwart }
+    type: Ex
+    summary: "When a successful Fortitude or Will save would reduce an effect, you avoid it entirely. Works in light, medium or no armor, and not while helpless."
+    effects: []
+  - id: inquisitor-greater-bane
+    name: "Greater bane"
+    source: { kind: class, classId: inquisitor, featureId: greater-bane }
+    type: Su
+    summary: "Your bane deals 4d6 bonus damage against the chosen type."
+    effects: []
+  - id: inquisitor-exploit-weakness
+    name: "Exploit weakness"
+    source: { kind: class, classId: inquisitor, featureId: exploit-weakness }
+    type: Ex
+    summary: "Your critical hits ignore damage reduction and stop regeneration for a round. Energy damage against a creature vulnerable to it deals +1 per die."
+    effects: []
+  - id: inquisitor-third-judgment
+    name: "Third judgment"
+    source: { kind: class, classId: inquisitor, featureId: third-judgment }
+    type: Ex
+    summary: "Each judgment you pronounce applies three different judgments for one use. You can change one of them as a swift action."
+    effects: []
+  - id: inquisitor-slayer
+    name: "Slayer"
+    source: { kind: class, classId: inquisitor, featureId: slayer }
+    type: Ex
+    summary: "Each time you pronounce judgment, one judgment of your choice works as if you were 5 levels higher, and can't be changed for that judgment. Add the difference as a custom modifier."
+    effects: []
+  - id: inquisitor-true-judgment
+    name: "True judgment"
+    source: { kind: class, classId: inquisitor, featureId: true-judgment }
+    type: Su
+    summary: "While judging, call true judgment on a foe as a swift action and make one attack. On a hit, the foe must make a Fortitude save or die. It is then immune for 24 hours, and you wait 1d4 rounds before using it again."
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []

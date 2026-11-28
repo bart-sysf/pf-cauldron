@@ -1,7 +1,7 @@
 import type { AbilityId, Catalog } from '../catalog/types';
 import { customStatNames, emptySession, type CharacterChoices, type CombatOptionId, type CustomModifier, type TableSession } from './character';
 import { combatOptionNames, optionDisabled, optionEffects, type OptionContext } from './combat';
-import type { FeatureView, SourcedEffect } from './features';
+import type { FeatureView, SourcedEffect, StateView } from './features';
 
 export type HpState = 'dead' | 'dying' | 'disabled' | 'unconscious' | 'staggered';
 export const hpStateNames: Record<HpState, string> = {
@@ -159,6 +159,14 @@ const clearCombat = (session: TableSession): TableSession => {
   return { ...rest, ongoing: [], reminders: [], stateRounds: {}, options };
 };
 
+const encounterStates = (catalog: Catalog) => catalog.features.flatMap(({ state }) => state?.encounter ? [state] : []);
+
+function clearEncounterStates(catalog: Catalog, active: CharacterChoices['activeStates']) {
+  if (!active?.length) return active;
+  const ending = new Set(encounterStates(catalog).flatMap(({ id, choices }) => [id, ...choices?.map(({ id }) => id) ?? []]));
+  return active.filter((id) => !ending.has(id));
+}
+
 /** Settles a rest: heals, clears temporary effects, restores uses, and ends buffs and fatigue. */
 export function rest(catalog: Catalog, choices: CharacterChoices, healed: number, companionHealed = 0): CharacterChoices {
   const session = choices.session ?? emptySession();
@@ -171,6 +179,7 @@ export function rest(catalog: Catalog, choices: CharacterChoices, healed: number
     key.startsWith('custom:') ? true : effects.includes(key)));
   const next: CharacterChoices = {
     ...choices,
+    activeStates: clearEncounterStates(catalog, choices.activeStates),
     session: {
       ...combatless, damage: Math.max(0, session.damage - Math.max(0, healed)), nonlethal: 0, temp: 0,
       ...(companionDamage > 0 ? { companion: { damage: companionDamage, nonlethal: 0 } } : {}),
@@ -243,16 +252,19 @@ const nameOf = (catalog: Catalog, id: string) => catalog.conditions.find((entry)
 
 export interface StateContext { features: readonly Pick<FeatureView, 'id' | 'usesMax'>[] }
 const roundSpenders = (catalog: Catalog) => catalog.features.filter((feature) => feature.state && feature.uses?.per === 'rounds');
-const maxRounds = (ctx: StateContext, featureId: string) => ctx.features.find(({ id }) => id === featureId)?.usesMax ?? 0;
+const maxUses = (ctx: StateContext, featureId: string) => ctx.features.find(({ id }) => id === featureId)?.usesMax ?? 0;
+
+function stateCondition(catalog: Catalog, session: TableSession, featureId: string) {
+  const feature = catalog.features.find(({ id }) => id === featureId);
+  const blocker = feature?.state?.blockedBy?.find((id) => session.effects.includes(id));
+  if (feature && blocker) return `Can't ${lower(feature.name)} while ${lower(nameOf(catalog, blocker))}`;
+}
 
 /** Why a round-spending state can't start now. */
 export function stateBlocked(catalog: Catalog, choices: CharacterChoices, featureId: string, ctx: StateContext): string | undefined {
-  const feature = catalog.features.find(({ id }) => id === featureId);
   const session = choices.session ?? emptySession();
-  const blocker = feature?.state?.blockedBy?.find((id) => session.effects.includes(id));
-  if (feature && blocker) return `Can't ${lower(feature.name)} while ${lower(nameOf(catalog, blocker))}`;
-  if (tracked(choices) && (session.spentUses[featureId] ?? 0) >= maxRounds(ctx, featureId)) return 'No rounds left';
-  return undefined;
+  return stateCondition(catalog, session, featureId)
+    ?? (tracked(choices) && (session.spentUses[featureId] ?? 0) >= maxUses(ctx, featureId) ? 'No rounds left' : undefined);
 }
 
 /** Starts a round-spending state: one round spent, and one round raged. */
@@ -264,7 +276,7 @@ export function startState(catalog: Catalog, choices: CharacterChoices, featureI
   const active = [...(choices.activeStates ?? []).filter((id) => id !== state.id), state.id];
   if (!tracked(choices)) return { choices: { ...choices, activeStates: active }, note: `${state.name} · spend rounds with - as you go` };
   const spent = (session.spentUses[featureId] ?? 0) + 1;
-  const max = maxRounds(ctx, featureId);
+  const max = maxUses(ctx, featureId);
   return {
     choices: {
       ...choices, activeStates: active,
@@ -274,14 +286,72 @@ export function startState(catalog: Catalog, choices: CharacterChoices, featureI
   };
 }
 
-/** Ends a round-spending state and adds the condition that follows it. */
+/** Toggles a state or choice. The active ids preserve the order in which choices were turned on. */
+export function toggleStateIds(states: readonly StateView[], active: readonly string[], id: string): { active: string[]; note: string } {
+  const view = states.find((state) => state.id === id);
+  if (!view) return { active: [...active], note: '' };
+  if (!view.parent) {
+    if (!active.includes(id)) {
+      return { active: [...active.filter((key) => !states.some((state) => state.parent === id && state.id === key)), id], note: view.name };
+    }
+    const removed = new Set([id, ...states.filter(({ parent }) => parent === id).map(({ id }) => id)]);
+    return { active: active.filter((key) => !removed.has(key)), note: `${view.name} ended` };
+  }
+
+  const parent = states.find(({ id }) => id === view.parent);
+  if (!parent || parent.choose === 0) return { active: [...active], note: '' };
+  const siblings = new Map(states.filter((state) => state.parent === parent.id).map(({ id, name }) => [id, name]));
+  const choose = parent.choose ?? 1;
+  const on = active.includes(parent.id);
+  const effective = on ? [...new Set(active.filter((key) => siblings.has(key)))].slice(0, choose) : [];
+  const current = active.filter((key) => !siblings.has(key) || effective.includes(key));
+  if (effective.includes(id)) return { active: current.filter((key) => key !== id), note: `${view.name} off` };
+  if (!on) current.push(parent.id);
+  const oldest = effective.length === choose ? effective[0] : undefined;
+  return {
+    active: [...current.filter((key) => key !== oldest), id],
+    note: oldest ? `${view.name} replaces ${siblings.get(oldest)}` : `${view.name} on`,
+  };
+}
+
+export function dayStateBlocked(catalog: Catalog, choices: CharacterChoices, featureId: string, ctx: StateContext): string | undefined {
+  const session = choices.session ?? emptySession();
+  return stateCondition(catalog, session, featureId)
+    ?? ((session.spentUses[featureId] ?? 0) >= maxUses(ctx, featureId) ? 'No uses left today' : undefined);
+}
+
+export function startDayState(catalog: Catalog, choices: CharacterChoices, featureId: string, ctx: StateContext,
+  states: readonly StateView[], choiceId?: string): { choices: CharacterChoices; note: string } {
+  const feature = catalog.features.find(({ id }) => id === featureId);
+  const state = feature?.state;
+  const active = choices.activeStates ?? [];
+  const parent = states.find(({ id }) => id === state?.id);
+  const choice = choiceId && states.find(({ id, parent }) => id === choiceId && parent === state?.id);
+  if (!state || feature.uses?.per !== 'day' || !parent || active.includes(state.id)
+    || (choiceId && (!choice || parent.choose === 0)) || dayStateBlocked(catalog, choices, featureId, ctx)) {
+    return { choices, note: '' };
+  }
+  const session = choices.session ?? emptySession();
+  const spent = (session.spentUses[featureId] ?? 0) + 1;
+  const max = maxUses(ctx, featureId);
+  return {
+    choices: {
+      ...choices, activeStates: toggleStateIds(states, active, choiceId ?? state.id).active,
+      session: { ...session, spentUses: { ...session.spentUses, [featureId]: spent } },
+    },
+    note: [state.name, ...(choice ? [choice.name] : []), `${max - spent} of ${max} uses left today`].join(' · '),
+  };
+}
+
+/** Ends a state and adds any condition that follows it. */
 export function endState(catalog: Catalog, choices: CharacterChoices, stateId: string): { choices: CharacterChoices; note: string } {
   const feature = roundSpenders(catalog).find(({ state }) => state?.id === stateId)
     ?? catalog.features.find(({ state }) => state?.id === stateId);
   const state = feature?.state;
   const session = choices.session ?? emptySession();
   const { [stateId]: raged = 0, ...stateRounds } = session.stateRounds ?? {};
-  const base: CharacterChoices = { ...choices, activeStates: (choices.activeStates ?? []).filter((id) => id !== stateId), session: { ...session, stateRounds } };
+  const removed = new Set([stateId, ...state?.choices?.map(({ id }) => id) ?? []]);
+  const base: CharacterChoices = { ...choices, activeStates: (choices.activeStates ?? []).filter((id) => !removed.has(id)), session: { ...session, stateRounds } };
   if (!state?.after || session.effects.includes('exhausted') && state.after.effect === 'fatigued') {
     return { choices: base, note: `${feature?.name ?? stateId} ended` };
   }
@@ -372,7 +442,7 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
     const state = feature.state!;
     if (!next.activeStates?.includes(state.id)) continue;
     const spent = next.session!.spentUses[feature.id] ?? 0;
-    const max = maxRounds(ctx, feature.id);
+    const max = maxUses(ctx, feature.id);
     if (spent < max) {
       const current = next.session!;
       next = {
@@ -398,8 +468,10 @@ export function endEncounter(catalog: Catalog, choices: CharacterChoices, { endS
   const rounds = session.encounter?.round ?? 0;
   let next: CharacterChoices = { ...choices, session: { ...clearCombat(dropEffect(session, 'flat-footed')), ongoing: session.ongoing, stateRounds: session.stateRounds } };
   const notes = [`Encounter ended after ${rounds} ${rounds === 1 ? 'round' : 'rounds'}`];
-  if (stateId) {
-    const result = endState(catalog, next, stateId);
+  const ending = encounterStates(catalog).map(({ id }) => id).filter((id) => next.activeStates?.includes(id));
+  if (stateId && !ending.includes(stateId)) ending.push(stateId);
+  for (const id of ending) {
+    const result = endState(catalog, next, id);
     next = result.choices;
     notes.push(result.note);
   }
@@ -407,13 +479,14 @@ export function endEncounter(catalog: Catalog, choices: CharacterChoices, { endS
 }
 
 /** Turns turn-tracking off or on. Off ends any encounter and clears durations; on starts clean. */
-export function setTrackTurns(choices: CharacterChoices, on: boolean): CharacterChoices {
+export function setTrackTurns(catalog: Catalog, choices: CharacterChoices, on: boolean): CharacterChoices {
   const session = choices.session ?? emptySession();
   const cleared = dropEffect(session, 'flat-footed');
   const { encounter: _encounter, ...rest } = cleared;
   const options = Object.fromEntries(Object.entries(session.options ?? {}).map(([id, state]) => [id, state && 'kept']));
   return {
     ...choices, trackTurns: on,
+    activeStates: session.encounter ? clearEncounterStates(catalog, choices.activeStates) : choices.activeStates,
     session: { ...rest, rounds: {}, ongoing: [], reminders: [], stateRounds: {}, options },
   };
 }

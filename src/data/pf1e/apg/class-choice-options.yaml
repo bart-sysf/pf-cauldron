@@ -1,0 +1,335 @@
+# Advanced Player's Guide inquisitor choice options. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/inquisitor.html), Open Game Content under the OGL 1.0a.
+# `featuresOf`: the option turns on the domain powers of that cleric domain option, at inquisitor level.
+kind: choice-options
+entries:
+  - id: inquisitor-domain-air
+    name: "Air"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-air
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: air }]
+    effects: []
+  - id: inquisitor-domain-animal
+    name: "Animal"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-animal
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: animal }]
+    effects: []
+  - id: inquisitor-domain-artifice
+    name: "Artifice"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-artifice
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: artifice }]
+    effects: []
+  - id: inquisitor-domain-chaos
+    name: "Chaos"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-chaos
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: chaos }, { kind: alignment-domain, component: Chaotic }]
+    effects: []
+  - id: inquisitor-domain-charm
+    name: "Charm"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-charm
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: charm }]
+    effects: []
+  - id: inquisitor-domain-community
+    name: "Community"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-community
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: community }]
+    effects: []
+  - id: inquisitor-domain-darkness
+    name: "Darkness"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-darkness
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: darkness }]
+    effects: []
+  - id: inquisitor-domain-death
+    name: "Death"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-death
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: death }]
+    effects: []
+  - id: inquisitor-domain-destruction
+    name: "Destruction"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-destruction
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: destruction }]
+    effects: []
+  - id: inquisitor-domain-earth
+    name: "Earth"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-earth
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: earth }]
+    effects: []
+  - id: inquisitor-domain-evil
+    name: "Evil"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-evil
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: evil }, { kind: alignment-domain, component: Evil }]
+    effects: []
+  - id: inquisitor-domain-fire
+    name: "Fire"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-fire
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: fire }]
+    effects: []
+  - id: inquisitor-domain-glory
+    name: "Glory"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-glory
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: glory }]
+    effects: []
+  - id: inquisitor-domain-good
+    name: "Good"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-good
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: good }, { kind: alignment-domain, component: Good }]
+    effects: []
+  - id: inquisitor-domain-healing
+    name: "Healing"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-healing
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: healing }]
+    effects: []
+  - id: inquisitor-domain-knowledge
+    name: "Knowledge"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-knowledge
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: knowledge }]
+    effects: []
+  - id: inquisitor-domain-law
+    name: "Law"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-law
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: law }, { kind: alignment-domain, component: Lawful }]
+    effects: []
+  - id: inquisitor-domain-liberation
+    name: "Liberation"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-liberation
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: liberation }]
+    effects: []
+  - id: inquisitor-domain-luck
+    name: "Luck"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-luck
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: luck }]
+    effects: []
+  - id: inquisitor-domain-madness
+    name: "Madness"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-madness
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: madness }]
+    effects: []
+  - id: inquisitor-domain-magic
+    name: "Magic"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-magic
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: magic }]
+    effects: []
+  - id: inquisitor-domain-nobility
+    name: "Nobility"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-nobility
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: nobility }]
+    effects: []
+  - id: inquisitor-domain-plant
+    name: "Plant"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-plant
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: plant }]
+    effects: []
+  - id: inquisitor-domain-protection
+    name: "Protection"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-protection
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: protection }]
+    effects: []
+  - id: inquisitor-domain-repose
+    name: "Repose"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-repose
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: repose }]
+    effects: []
+  - id: inquisitor-domain-rune
+    name: "Rune"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-rune
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: rune }]
+    effects: []
+  - id: inquisitor-domain-strength
+    name: "Strength"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-strength
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: strength }]
+    effects: []
+  - id: inquisitor-domain-sun
+    name: "Sun"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-sun
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: sun }]
+    effects: []
+  - id: inquisitor-domain-travel
+    name: "Travel"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-travel
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: travel }]
+    effects: []
+  - id: inquisitor-domain-trickery
+    name: "Trickery"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-trickery
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: trickery }]
+    effects: []
+  - id: inquisitor-domain-war
+    name: "War"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-war
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: war }]
+    effects: []
+  - id: inquisitor-domain-water
+    name: "Water"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-water
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: water }]
+    effects: []
+  - id: inquisitor-domain-weather
+    name: "Weather"
+    groupId: class-features
+    grantId: inquisitor-domain
+    featuresOf: cleric-domain-weather
+    note: "Gain the domain’s powers, but not its spells."
+    prerequisites: [{ kind: deity-domain, id: weather }]
+    effects: []
+  - id: inquisitor-teamwork-allied-spellcaster
+    name: "Allied Spellcaster"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: allied-spellcaster }]
+  - id: inquisitor-teamwork-coordinated-defense
+    name: "Coordinated Defense"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: coordinated-defense }]
+  - id: inquisitor-teamwork-coordinated-maneuvers
+    name: "Coordinated Maneuvers"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: coordinated-maneuvers }]
+  - id: inquisitor-teamwork-duck-and-cover
+    name: "Duck and Cover"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: duck-and-cover }]
+  - id: inquisitor-teamwork-lookout
+    name: "Lookout"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: lookout }]
+  - id: inquisitor-teamwork-outflank
+    name: "Outflank"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: outflank }]
+  - id: inquisitor-teamwork-paired-opportunists
+    name: "Paired Opportunists"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: paired-opportunists }]
+  - id: inquisitor-teamwork-precise-strike
+    name: "Precise Strike"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: precise-strike }]
+  - id: inquisitor-teamwork-shield-wall
+    name: "Shield Wall"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: shield-wall }]
+  - id: inquisitor-teamwork-shielded-caster
+    name: "Shielded Caster"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: shielded-caster }]
+  - id: inquisitor-teamwork-swap-places
+    name: "Swap Places"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: swap-places }]

@@ -1,4 +1,4 @@
-# Advanced Player's Guide favored class options for the Core races and classes. Collected 2026-11-28 from the legacy PRD
+# Advanced Player's Guide favored class options for the Core races with the Core classes and the inquisitor. Collected 2026-11-28 from the legacy PRD
 # (https://legacy.aonprd.com/advancedPlayersGuide/advancedRaces.html), Open Game Content under the OGL 1.0a.
 # `favored.perPicks`: the effects apply once for every that many picks, rounded down.
 kind: choice-options
@@ -380,4 +380,22 @@ entries:
     favored: { perPicks: 1 }
     note: "Add one spell from the wizard spell list to the wizard's spellbook. This spell must be at least one level below the highest spell level he can cast."
     prerequisites: [{ kind: race, id: human }, { kind: class, id: wizard }]
+    effects: []
+  - id: apg-favored-half-orc-inquisitor
+    name: "+1/2 Intimidate and Knowledge to identify creatures"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 2 }
+    note: "Add +1/2 on Intimidate checks and Knowledge checks to identify creatures."
+    prerequisites: [{ kind: race, id: half-orc }, { kind: class, id: inquisitor }]
+    effects:
+      - { kind: skill-modifier, skill: intimidate, value: 1 }
+      - { kind: skill-modifier, skill: knowledge, value: 1, vs: "to identify creatures" }
+  - id: apg-favored-human-inquisitor
+    name: "+1 inquisitor spell known"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add one spell known from the inquisitor spell list. This spell must be at least one level below the highest spell level the inquisitor can cast."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: inquisitor }]
     effects: []

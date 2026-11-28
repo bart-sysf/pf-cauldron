@@ -1,0 +1,556 @@
+# Advanced Player's Guide inquisitor. Collected 2026-11-28 from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/inquisitor.html), Open Game Content under the OGL 1.0a.
+kind: classes
+entries:
+  - id: inquisitor
+    name: Inquisitor
+    hitDie: 8
+    skillRanks: 6
+    bab: 0
+    fort: 2
+    ref: 0
+    will: 2
+    classSkills:
+      - bluff
+      - climb
+      - craft-alchemy
+      - craft-armor
+      - craft-baskets
+      - craft-books
+      - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
+      - craft-clothing
+      - craft-glass
+      - craft-jewelry
+      - craft-leather
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
+      - craft-traps
+      - craft-weapons
+      - diplomacy
+      - disguise
+      - heal
+      - intimidate
+      - knowledge-arcana
+      - knowledge-dungeoneering
+      - knowledge-nature
+      - knowledge-planes
+      - knowledge-religion
+      - perception
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
+      - profession-farmer
+      - profession-fisherman
+      - profession-gambler
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
+      - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
+      - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
+      - profession-warden
+      - profession-woodcutter
+      - ride
+      - sense-motive
+      - spellcraft
+      - stealth
+      - survival
+      - swim
+    effects: []
+    features:
+      - Domain
+      - judgment 1/day
+      - monster lore
+      - stern gaze
+      - Weapon and armor proficiency
+    proficiencies:
+      - simple-weapons
+      - hand-crossbow
+      - longbow
+      - composite-longbow
+      - shortbow
+      - composite-shortbow
+      - light-repeating-crossbow
+      - heavy-repeating-crossbow
+      - light-armor
+      - medium-armor
+      - shields
+    progression:
+      bab: medium
+      goodSaves:
+        - fort
+        - will
+      alignment: cleric
+      levels:
+        - level: 1
+          features:
+            - Domain
+            - judgment 1/day
+            - monster lore
+            - orisons
+            - stern gaze
+          featureIds:
+            - domain-inquisitor
+            - judgment
+            - monster-lore
+            - orisons-inquisitor
+            - stern-gaze
+          slots:
+            - null
+            - 1
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 4
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 2
+          features:
+            - Cunning initiative
+            - detect alignment
+            - track
+          featureIds:
+            - cunning-initiative
+            - detect-alignment
+            - track
+          slots:
+            - null
+            - 2
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 5
+            - 3
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 3
+          features:
+            - Solo tactics
+            - teamwork feat
+          featureIds:
+            - solo-tactics
+            - teamwork-feat
+          slots:
+            - null
+            - 3
+            - null
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 4
+            - null
+            - null
+            - null
+            - null
+            - null
+        - level: 4
+          features:
+            - Judgment 2/day
+          featureIds:
+            - judgment
+          slots:
+            - null
+            - 3
+            - 1
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 4
+            - 2
+            - null
+            - null
+            - null
+            - null
+        - level: 5
+          features:
+            - Bane
+            - discern lies
+          featureIds:
+            - bane
+            - discern-lies
+          slots:
+            - null
+            - 4
+            - 2
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 4
+            - 3
+            - null
+            - null
+            - null
+            - null
+        - level: 6
+          features:
+            - Teamwork feat
+          featureIds:
+            - teamwork-feat
+          slots:
+            - null
+            - 4
+            - 3
+            - null
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 4
+            - 4
+            - null
+            - null
+            - null
+            - null
+        - level: 7
+          features:
+            - Judgment 3/day
+          featureIds:
+            - judgment
+          slots:
+            - null
+            - 4
+            - 3
+            - 1
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 5
+            - 4
+            - 2
+            - null
+            - null
+            - null
+        - level: 8
+          features:
+            - Second judgment
+          featureIds:
+            - second-judgment
+          slots:
+            - null
+            - 4
+            - 4
+            - 2
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 5
+            - 4
+            - 3
+            - null
+            - null
+            - null
+        - level: 9
+          features:
+            - Teamwork feat
+          featureIds:
+            - teamwork-feat
+          slots:
+            - null
+            - 5
+            - 4
+            - 3
+            - null
+            - null
+            - null
+          known:
+            - 6
+            - 5
+            - 4
+            - 4
+            - null
+            - null
+            - null
+        - level: 10
+          features:
+            - Judgment 4/day
+          featureIds:
+            - judgment
+          slots:
+            - null
+            - 5
+            - 4
+            - 3
+            - 1
+            - null
+            - null
+          known:
+            - 6
+            - 5
+            - 5
+            - 4
+            - 2
+            - null
+            - null
+        - level: 11
+          features:
+            - Stalwart
+          featureIds:
+            - stalwart
+          slots:
+            - null
+            - 5
+            - 4
+            - 4
+            - 2
+            - null
+            - null
+          known:
+            - 6
+            - 6
+            - 5
+            - 4
+            - 3
+            - null
+            - null
+        - level: 12
+          features:
+            - Greater bane
+            - teamwork feat
+          featureIds:
+            - greater-bane
+            - teamwork-feat
+          slots:
+            - null
+            - 5
+            - 5
+            - 4
+            - 3
+            - null
+            - null
+          known:
+            - 6
+            - 6
+            - 5
+            - 4
+            - 4
+            - null
+            - null
+        - level: 13
+          features:
+            - Judgment 5/day
+          featureIds:
+            - judgment
+          slots:
+            - null
+            - 5
+            - 5
+            - 4
+            - 3
+            - 1
+            - null
+          known:
+            - 6
+            - 6
+            - 5
+            - 5
+            - 4
+            - 2
+            - null
+        - level: 14
+          features:
+            - Exploit weakness
+          featureIds:
+            - exploit-weakness
+          slots:
+            - null
+            - 5
+            - 5
+            - 4
+            - 4
+            - 2
+            - null
+          known:
+            - 6
+            - 6
+            - 6
+            - 5
+            - 4
+            - 3
+            - null
+        - level: 15
+          features:
+            - Teamwork feat
+          featureIds:
+            - teamwork-feat
+          slots:
+            - null
+            - 5
+            - 5
+            - 5
+            - 4
+            - 3
+            - null
+          known:
+            - 6
+            - 6
+            - 6
+            - 5
+            - 4
+            - 4
+            - null
+        - level: 16
+          features:
+            - Judgment 6/day
+            - third judgment
+          featureIds:
+            - judgment
+            - third-judgment
+          slots:
+            - null
+            - 5
+            - 5
+            - 5
+            - 4
+            - 3
+            - 1
+          known:
+            - 6
+            - 6
+            - 6
+            - 5
+            - 5
+            - 4
+            - 2
+        - level: 17
+          features:
+            - Slayer
+          featureIds:
+            - slayer
+          slots:
+            - null
+            - 5
+            - 5
+            - 5
+            - 4
+            - 4
+            - 2
+          known:
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 4
+            - 3
+        - level: 18
+          features:
+            - Teamwork feat
+          featureIds:
+            - teamwork-feat
+          slots:
+            - null
+            - 5
+            - 5
+            - 5
+            - 5
+            - 4
+            - 3
+          known:
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 4
+            - 4
+        - level: 19
+          features:
+            - Judgment 7/day
+          featureIds:
+            - judgment
+          slots:
+            - null
+            - 5
+            - 5
+            - 5
+            - 5
+            - 5
+            - 4
+          known:
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 5
+            - 4
+        - level: 20
+          features:
+            - True judgment
+          featureIds:
+            - true-judgment
+          slots:
+            - null
+            - 5
+            - 5
+            - 5
+            - 5
+            - 5
+            - 5
+          known:
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 5
+      casting:
+        ability: wis
+        mode: known
+        firstLevel: 1
+        casterLevelOffset: 0
+        atWill: true

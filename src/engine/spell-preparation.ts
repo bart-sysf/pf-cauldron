@@ -104,6 +104,19 @@ function components(alignment: string | undefined): Set<string> {
   for (const word of ['lawful', 'chaotic', 'good', 'evil']) if (text.toLowerCase().includes(word)) found.add(word);
   return found;
 }
+export const alignedCasters = ['cleric', 'druid', 'inquisitor'];
+
+export function opposedSpellReason(spell: Spell, alignment?: string, deityAlignment?: string, deityName?: string): string | undefined {
+  const own = components(alignment);
+  const deity = components(deityAlignment);
+  for (const descriptor of spell.descriptors) {
+    const opposite = opposed[descriptor];
+    if (!opposite) continue;
+    if (own.has(opposite.component)) return `${capitalize(descriptor)} spell: your alignment is ${opposite.word}`;
+    if (deity.has(opposite.component)) return `${capitalize(descriptor)} spell: ${deityName ?? 'your deity'} is ${opposite.word}`;
+  }
+}
+
 /** A plain copy that also works on Vue's reactive proxies. */
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -119,17 +132,9 @@ function spellLevelFor(spell: Spell, ctx: PrepContext, slot: SlotKind): number |
 export function spellAvailability(spell: Spell, ctx: PrepContext, target: Target): Availability {
   const classId = ctx.characterClass.id;
   const level = spellLevelFor(spell, ctx, target.slot);
-  if (classId === 'cleric' || classId === 'druid') {
-    const own = components(ctx.alignment);
-    const deity = components(ctx.deityAlignment);
-    for (const descriptor of spell.descriptors) {
-      const opposite = opposed[descriptor];
-      if (!opposite) continue;
-      if (own.has(opposite.component)) return { ok: false, reason: `${capitalize(descriptor)} spell: your alignment is ${opposite.word}` };
-      if (deity.has(opposite.component)) {
-        return { ok: false, reason: `${capitalize(descriptor)} spell: ${ctx.deityName ?? 'your deity'} is ${opposite.word}` };
-      }
-    }
+  if (alignedCasters.includes(classId)) {
+    const reason = opposedSpellReason(spell, ctx.alignment, ctx.deityAlignment, ctx.deityName);
+    if (reason) return { ok: false, reason };
   }
   if (level !== undefined) {
     if (ctx.abilityScore === null || ctx.abilityScore < 10 + level) {
