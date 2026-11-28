@@ -88,6 +88,8 @@ export interface InventoryTransaction {
   spellId?: string;
   /** Scribe only: where the spell was copied from. */
   source?: 'scroll' | 'spellbook' | 'other';
+  /** Use only: spending the item also changed an effect at the table. */
+  tableEffect?: true;
   undone?: boolean;
 }
 export interface Inventory {

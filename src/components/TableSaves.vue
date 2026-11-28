@@ -6,7 +6,7 @@ import { signed, type TableProps } from './useTable';
 const props = defineProps<TableProps>();
 
 const saveAbility = { fort: 'con', ref: 'dex', will: 'wis' } as const;
-const saveNames = { fort: 'Fortitude (CON)', ref: 'Reflex (DEX)', will: 'Will (WIS)' } as const;
+const saveNames = { fort: 'Fortitude', ref: 'Reflex', will: 'Will' } as const;
 const saves = computed(() => (['fort', 'ref', 'will'] as const).map((id) => {
   const total = props.result.stats[id];
   const before = props.result.baseline.stats[id];
@@ -19,11 +19,14 @@ const saves = computed(() => (['fort', 'ref', 'will'] as const).map((id) => {
     ...props.result.saveParts[id].filter(({ ignored }) => !ignored).map(({ source, value }) => `${source} ${signed(value)}`),
   ];
   const tone = total === null || before === null || total === before ? undefined : total < before ? 'lower' : 'higher';
-  return { id, name: saveNames[id], total, tone, parts: parts.join(' · ') };
+  return { id, name: `${saveNames[id]} (${ability.toUpperCase()})`, total, tone, parts: parts.join(' · ') };
 }));
 const situational = computed(() => props.result.conditionals
   .filter(({ target }) => ['fort', 'ref', 'will', 'saves'].includes(target))
-  .map((entry) => `${conditionalAmount(entry)} ${vsText(entry.vs)} · ${entry.sources.join(', ')}`));
+  .map((entry) => {
+    const prefix = entry.target === 'saves' ? '' : `${saveNames[entry.target as keyof typeof saveNames]} `;
+    return `${prefix}${conditionalAmount(entry)} ${vsText(entry.vs)} · ${entry.sources.join(', ')}`;
+  }));
 const evasion = computed(() => props.result.features.some(({ id }) => id === 'rogue-evasion'));
 </script>
 

@@ -1612,8 +1612,9 @@ entries:
     price: 5000
     weight: 0
     consumable: true
+    onUse: { condition: item-antiplague }
     craft: { skill: craft-alchemy, dc: 25 }
-    note: "Drink for +5 alchemical on Fortitude saves against disease for 1 hour; if infected, roll two saves that day and take the better."
+    note: "Drink for +5 alchemical on Fortitude saves against disease for 1 hour; if already infected, roll two saves that day and take the better. Neither roll gets the +5 bonus."
   - id: bladeguard
     name: "Bladeguard"
     type: gear
@@ -1648,6 +1649,7 @@ entries:
     price: 3000
     weight: 0
     consumable: true
+    onUse: { condition: item-meditation-tea }
     craft: { skill: craft-alchemy, dc: 20 }
     note: "+2 alchemical on saves against mind-affecting effects for 10 minutes; once per day, a new save against one affecting you."
   - id: padzahr
@@ -1675,6 +1677,7 @@ entries:
     price: 2500
     weight: 0.5
     consumable: true
+    onUse: { condition: item-soothe-syrup }
     craft: { skill: craft-alchemy, dc: 15 }
     note: "+5 alchemical on saves against nausea and sickness for 1 hour."
   - id: soul-stimulant
@@ -1702,6 +1705,7 @@ entries:
     price: 4500
     weight: 0
     consumable: true
+    onUse: { condition: item-twitch-tonic }
     craft: { skill: craft-alchemy, dc: 25 }
     note: "+2 alchemical on saves against sleep, paralysis and staggering for 1 hour; once per day, a new save against one affecting you."
   - id: vermin-repellent
@@ -1720,8 +1724,9 @@ entries:
     price: 3000
     weight: 0
     consumable: true
+    onUse: { condition: item-wismuth-salix }
     craft: { skill: craft-alchemy, dc: 20 }
-    note: "Drink the vial for +2 alchemical on Fortitude against nausea and sickness for 1 hour."
+    note: "Drink the vial for +2 alchemical on Fortitude against nausea and sickness for 1 hour. Once per day, you may immediately attempt a new save with this bonus against an effect causing your nausea or sickness."
   - id: alchemical-cement
     name: "Alchemical cement"
     type: gear

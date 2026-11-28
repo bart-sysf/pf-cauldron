@@ -296,9 +296,10 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
         <ol v-else class="equipment-list log-list">
           <li v-for="entry in log" :key="entry.id" :class="{ undone: entry.undone }">
             <span class="equipment-name"><span class="section-note">{{ state.when(entry.at) }}</span> {{ entry.label }}
-              <span v-if="entry.undone" class="equipment-tag">Undone</span></span>
+              <span v-if="entry.undone" class="equipment-tag">Undone</span>
+              <span v-else-if="entry.tableEffect" class="section-note"> Undo is available immediately in At the table.</span></span>
             <span class="log-amount">{{ state.amount(entry.cp) }}</span>
-            <button v-if="entry.id === state.undoable.value" type="button" class="button button-secondary" @click="state.undo">Undo</button>
+            <button v-if="!entry.tableEffect && entry.id === state.undoable.value" type="button" class="button button-secondary" @click="state.undo">Undo</button>
           </li>
         </ol>
       </section>

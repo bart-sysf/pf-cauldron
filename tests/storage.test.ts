@@ -3,7 +3,7 @@ import { reactive } from 'vue';
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { coreCatalog } from '../src/catalog/core';
 import type { AbilityRoll } from '../src/engine/ability-generation';
-import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
+import { createCharacter, emptySession, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 import { createDraftSession } from '../src/storage/draft-session';
 import { createCharacterStorage } from '../src/storage/character-storage';
 import { temple } from './helpers';
@@ -1018,6 +1018,24 @@ describe('sync storage', () => {
     expect(storage.readRecord(record)).toEqual(record);
     expect(storage.readRecord({ schemaVersion: 4, id: 'x' })).toBeUndefined();
     expect(storage.readRecord(undefined)).toBeUndefined();
+  });
+
+  it('round-trips a coupled item use and its effect alongside old use transactions', async () => {
+    const storage = setup().make();
+    const used = { id: 'used', at: '2026-11-28T12:00:00.000Z', kind: 'use' as const, label: 'Used 1 potion', cp: 0 };
+    const choices = {
+      ...draft(),
+      inventory: { coins: 0, entries: [], log: [used, { ...used, id: 'coupled', tableEffect: true as const }] },
+      session: { ...emptySession(), effects: ['haste'], rounds: { haste: 4 } },
+    };
+    expect(await storage.create('hero', choices)).toMatchObject({ ok: true });
+    expect(await storage.load('hero')).toMatchObject({ status: 'restored', record: { choices } });
+    for (const invalid of [{ ...used, tableEffect: false }, { ...used, kind: 'buy', tableEffect: true }]) {
+      const record = storage.exportRecord('hero', choices);
+      expect(storage.readRecord({
+        ...record, choices: { ...choices, inventory: { ...choices.inventory, log: [invalid] } },
+      })).toBeUndefined();
+    }
   });
 
   describe('readImportFile', () => {

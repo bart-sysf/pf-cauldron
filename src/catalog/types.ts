@@ -12,7 +12,7 @@ export type SkillTarget = string;
 
 export type BonusType = 'untyped' | 'dodge' | 'morale' | 'enhancement' | 'deflection' | 'natural' | 'racial'
   | 'insight' | 'luck' | 'sacred' | 'profane' | 'competence' | 'resistance' | 'inherent' | 'circumstance' | 'size'
-  | 'armor' | 'shield' | 'natural-enhancement';
+  | 'armor' | 'shield' | 'natural-enhancement' | 'alchemical';
 export interface Scale {
   base?: number;
   level?: { multiplier?: number; divisor?: number; offset?: number };
@@ -341,6 +341,8 @@ interface ItemBase extends Entity {
   consumable?: true;
   /** A count of uses that is not restored unless `per` is `day`. */
   uses?: { count: number; per?: 'day' };
+  /** An effect started when one unit or use is spent at the table. */
+  onUse?: { condition: string; rounds?: number };
   effects?: ItemEffect[];
 }
 export type ItemEffect = CharacterEffect;
@@ -412,6 +414,8 @@ export type Item = Weapon | Ammunition | Armor | Shield | Gear | Wondrous | Spel
 /** A condition or buff that a player toggles at the table. */
 export interface Condition extends Entity {
   category: 'condition' | 'buff';
+  /** Can be started through item use, and appears in the picker while active. */
+  itemOnly?: true;
   summary: string;
   effects: CharacterEffect[];
   /** Condition ids removed when this one is activated. */
