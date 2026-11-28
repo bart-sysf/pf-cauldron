@@ -3,12 +3,14 @@ import { computed } from 'vue';
 import type { Item } from '../catalog/types';
 import type { InventoryEntry } from '../engine/character';
 import { customName, isBasicAmmo } from '../engine/customization';
-import { use } from '../engine/inventory';
+import { useTableItem } from '../engine/item-use';
 import { ids, useInventory } from './useInventory';
 import type { TableProps } from './useTable';
+import { useTableUndo } from './useTableUndo';
 
 const props = defineProps<TableProps & { quick?: boolean }>();
 const api = useInventory(props);
+const { apply } = useTableUndo(props);
 
 const freeAmmo = computed(() => props.choices.house?.freeAmmo === true);
 /** Basic ammunition isn't counted under the free-ammunition house rule, so it is plain gear. */
@@ -36,9 +38,15 @@ const scrollNote = (entry: InventoryEntry, item: Item) => {
   return entry.casterLevel > Math.max(...levels) ? `Caster level check DC ${entry.casterLevel + 1}` : undefined;
 };
 function useOne(key: string) {
-  const current = props.choices.inventory;
-  if (!current) return;
-  api.commitWithUndo(use(current, props.catalog, key, ids()));
+  if (props.session.status === 'conflict') return;
+  const outcome = useTableItem(props.catalog, props.session.choices, key, ids());
+  if (!outcome.ok || !outcome.session) {
+    api.commitWithUndo(outcome);
+    return;
+  }
+  api.error.value = '';
+  const used = outcome.inventory.log.at(-1)!;
+  apply({ inventory: outcome.inventory, session: outcome.session }, `${used.label} · ${outcome.effectName} active`);
 }
 const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ? 'Equipped' : '';
 </script>

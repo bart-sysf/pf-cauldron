@@ -477,6 +477,14 @@ describe('using items', () => {
     expect(used.entries).toEqual([]);
     expect(ok(undoLast(used, coreCatalog)).inventory.entries).toMatchObject([{ itemId: 'torch', quantity: 1, location: 'carried' }]);
   });
+  it('refuses inventory-only undo when item use also changed a table effect', () => {
+    const used = ok(use(owned('antitoxin'), coreCatalog, 'a', ids())).inventory;
+    const coupled = { ...used, log: [{ ...used.log[0], tableEffect: true as const }] };
+    expect(undoLast(coupled, coreCatalog)).toEqual({
+      ok: false, message: 'Undo this item use immediately on the At the table page.',
+    });
+    expect(ok(undoLast(used, coreCatalog)).inventory.entries).toMatchObject([{ itemId: 'antitoxin', quantity: 1 }]);
+  });
   it('counts down a healer\'s kit', () => {
     const used = ok(use(owned('healers-kit', { usesLeft: 7, usesTotal: 10 }), coreCatalog, 'a', ids())).inventory;
     expect(used.entries[0]!.usesLeft).toBe(6);

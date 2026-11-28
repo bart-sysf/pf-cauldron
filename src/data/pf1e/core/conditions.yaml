@@ -290,3 +290,10 @@ entries:
       - { kind: stat-modifier, stat: attack, value: 1, bonusType: competence }
       - { kind: stat-modifier, stat: damage, value: 1, bonusType: competence }
       - { kind: stat-modifier, stat: saves, value: 1, bonusType: morale, vs: "charm and fear" }
+  - id: item-antitoxin
+    name: "Antitoxin"
+    category: buff
+    itemOnly: true
+    summary: "+5 alchemical on Fortitude saves against poison for 1 hour."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 5, bonusType: alchemical, vs: "poison" }

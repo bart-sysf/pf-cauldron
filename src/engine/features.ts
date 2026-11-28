@@ -469,6 +469,14 @@ export function evaluateSheet(input: SheetInput) {
   const saveParts = Object.fromEntries((['fort', 'ref', 'will'] as const).map((save) =>
     [save, partsOf([...byStat.get(save) ?? [], ...byStat.get('saves') ?? []])])) as Record<'fort' | 'ref' | 'will', ModifierPart[]>;
   const substitutes = entries.flatMap(({ effect }) => effect.kind === 'skill-substitute' ? [effect] : []);
+  const saves = ['fort', 'ref', 'will'];
+  for (const { target, vs, items } of [...conditionalGroups.values()]) {
+    if (target !== 'saves' || !saves.some((save) => conditionalGroups.has(`${save}\u0000${vs}`))) continue;
+    conditionalGroups.delete(`saves\u0000${vs}`);
+    for (const save of saves) {
+      for (const item of items) addConditional(save, vs, item);
+    }
+  }
   const conditionals: Conditional[] = [...conditionalGroups.values()].map(({ target, vs, items }) => {
     const bonusType = items[0]?.bonusType;
     const sameType = bonusType && bonusType !== 'untyped' && items.every((item) => item.bonusType === bonusType);

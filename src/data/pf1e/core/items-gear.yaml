@@ -464,6 +464,7 @@ entries:
     note: "Splash weapon, ranged touch, 10 ft. increment: 1d6 fire, 1 fire splash; burns 1d6 more next round unless extinguished (DC 15 Reflex)."
   - id: antitoxin
     consumable: true
+    onUse: { condition: item-antitoxin }
     name: "Antitoxin (vial)"
     type: gear
     section: substance

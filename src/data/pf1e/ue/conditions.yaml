@@ -1,0 +1,37 @@
+kind: conditions
+entries:
+  - id: item-antiplague
+    name: "Antiplague"
+    category: buff
+    itemOnly: true
+    summary: "+5 alchemical on Fortitude saves against disease for 1 hour."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 5, bonusType: alchemical, vs: "disease" }
+  - id: item-meditation-tea
+    name: "Meditation tea"
+    category: buff
+    itemOnly: true
+    summary: "+2 alchemical on saving throws against mind-affecting effects for 10 minutes."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: alchemical, vs: "mind-affecting effects" }
+  - id: item-soothe-syrup
+    name: "Soothe syrup"
+    category: buff
+    itemOnly: true
+    summary: "+5 alchemical on saving throws against effects that cause nausea or sickness for 1 hour."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 5, bonusType: alchemical, vs: "effects that cause nausea or sickness" }
+  - id: item-twitch-tonic
+    name: "Twitch tonic"
+    category: buff
+    itemOnly: true
+    summary: "+2 alchemical on saving throws against effects that cause sleep, paralysis or staggering for 1 hour."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: alchemical, vs: "effects that cause sleep, paralysis or staggering" }
+  - id: item-wismuth-salix
+    name: "Wismuth salix"
+    category: buff
+    itemOnly: true
+    summary: "+2 alchemical on Fortitude saves against effects that cause nausea or sickness for 1 hour."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 2, bonusType: alchemical, vs: "effects that cause nausea or sickness" }

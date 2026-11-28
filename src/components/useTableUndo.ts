@@ -20,11 +20,10 @@ export function useTableUndo(props: TableProps) {
   const locked = computed(() => props.session.status === 'conflict');
   const snapshot = (): Partial<Undoable> => JSON.parse(JSON.stringify(Object.fromEntries(keys.map((key) => [key, props.session.choices[key]]))));
   function put(values: Partial<Undoable>) {
-    const target = props.session.choices as unknown as Record<string, unknown>;
-    for (const key of keys) {
-      if (values[key] === undefined) delete target[key];
-      else target[key] = values[key];
-    }
+    const choices = { ...props.session.choices, ...values };
+    for (const key of keys) if (values[key] === undefined) delete choices[key];
+    // The draft saves on each change, so publish the entire update together.
+    props.session.choices = choices;
     void props.session.flush();
   }
   function apply(next: Partial<Undoable>, message: string, undoable = true) {
@@ -35,7 +34,17 @@ export function useTableUndo(props: TableProps) {
     for (const key of keys) if (key in next && next[key] === undefined) delete after[key];
     put(after);
     forgetUndo();
-    lastFlash = message ? flash(message, undoable ? { label: 'Undo', run: () => put(before) } : undefined) : undefined;
+    const draft = props.session;
+    const applied = draft.choices;
+    const afterChoices = JSON.stringify(applied);
+    const undo = () => {
+      if (props.session !== draft || locked.value || draft.choices !== applied || JSON.stringify(applied) !== afterChoices) {
+        flash('That change can no longer be undone.');
+        return;
+      }
+      put(before);
+    };
+    lastFlash = message ? flash(message, undoable ? { label: 'Undo', run: undo } : undefined) : undefined;
   }
   return { apply };
 }
