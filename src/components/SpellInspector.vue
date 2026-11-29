@@ -20,6 +20,7 @@ const subline = computed(() => {
     Object.entries(rows).filter(([, id]) => id === props.spell.id).map(([level]) => `${domainName(props.catalog, domain)} domain ${level}`));
   return [school, [...classes, ...domains].join(' · ')].filter(Boolean).join(' · ');
 });
+const source = computed(() => props.catalog.sourceByKind.spells?.[props.spell.id] ?? 'Pathfinder Reference Document');
 const status = computed(() => props.classId ? componentStatus(props.catalog, props.spell.id, props.classId, props.inventory) : []);
 const fields = computed(() => (<[string, string | undefined][]>[
   ['Casting time', props.text?.castingTime], ['Components', props.text?.components], ['Casting', props.silent ? 'Silent' : undefined], ['Range', props.text?.range],
@@ -45,7 +46,7 @@ const fields = computed(() => (<[string, string | undefined][]>[
         <div v-for="[label, value] in fields" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
       </dl>
       <p v-for="(paragraph, index) in text.description" :key="index" class="spell-text">{{ paragraph }}</p>
-      <p class="section-note">Source: <a :href="text.source" target="_blank" rel="noopener">Core Rulebook</a></p>
+      <p class="section-note">Source: <a :href="text.source" target="_blank" rel="noopener">{{ source }}</a></p>
     </template>
     <slot />
   </article>

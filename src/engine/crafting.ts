@@ -1,3 +1,4 @@
+import { turnedOffExpansionSpell } from '../catalog/character-catalog';
 import type { Ammunition, Catalog, Spell, Weapon } from '../catalog/types';
 import {
   emptySession, type AlchemyProject, type CharacterChoices, type CraftForm, type CraftProject, type CraftRecord, type Crafting,
@@ -314,6 +315,8 @@ function preparedIndex(choices: CharacterChoices, project: MagicProject): number
 export function dayBlocker(catalog: Catalog, choices: CharacterChoices, result: Evaluated): string | undefined {
   const project = active(choices);
   if (project?.kind !== 'magic') return undefined;
+  const disabledSpell = turnedOffExpansionSpell(catalog, project.spellId, 'Cancel this project');
+  if (disabledSpell) return disabledSpell.message;
   const characterClass = catalog.classes.find(({ id }) => id === project.classId);
   const crafter = craftingClasses(result).find(({ id }) => id === project.classId);
   if (!characterClass || !crafter) return `You can't cast as ${project.classId} yet.`;

@@ -1,0 +1,2219 @@
+# Ultimate Magic spell stat lines and summaries. See ../PROVENANCE.md.
+kind: spell-texts
+entries:
+  - id: acidic-spray
+    castingTime: "1 standard action"
+    components: "V, S, M (a vial of acid worth 10 gp)"
+    range: "60 ft."
+    effect: "60-ft. line"
+    duration: "instantaneous"
+    save: "Reflex partial (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/acidicSpray.html#acidic-spray"
+    description:
+      - "Spray acid in a line for 1d6 per caster level and leave acid that can deal damage next round."
+  - id: acute-senses
+    castingTime: "1 standard action"
+    components: "V, S, M (a glass lens)"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 minute/level"
+    save: "Will negates (harmless)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/acuteSenses.html#acute-senses"
+    description:
+      - "Sharpen the recipient’s Perception checks."
+  - id: age-resistance
+    components: "V, S"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/ageResistance.html#age-resistance"
+    description:
+      - "Remove the physical penalties for old age for the spell’s duration. See Age Resistance, Lesser for the underlying rules."
+  - id: age-resistance-greater
+    components: "V, S"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/ageResistance.html#age-resistance,-greater"
+    description:
+      - "Remove the physical penalties through venerable age for the spell’s duration. See Age Resistance, Lesser for the underlying rules."
+  - id: age-resistance-lesser
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "24 hours"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/ageResistance.html#age-resistance,-lesser"
+    description:
+      - "Remove the physical penalties for middle age for the spell’s duration."
+  - id: agonize
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one conjured outsider or elemental (see text)"
+    duration: "1 round"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/agonize.html#agonize-"
+    description:
+      - "Use pain to improve your chances of bargaining with a bound outsider."
+  - id: allegro
+    castingTime: "1 standard action"
+    components: "V"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level (D) or until discharged"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/allegro.html#allegro"
+    description:
+      - "Gain the benefits of haste while you sustain a bardic performance."
+  - id: animate-dead-lesser
+    target: "one corpse"
+    duration: "instantaneous"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/animateDead.html#animate-dead,-lesser"
+    description:
+      - "Animate a single skeleton or zombie. See Animate Dead for the underlying rules."
+  - id: anthropomorphic-animal
+    castingTime: "1 standard action"
+    components: "V, S, M (a humanoid thumb bone)"
+    range: "touch"
+    target: "animal touched"
+    duration: "1 hour/level"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/anthropomorphicAnimal.html#anthropomorphic-animal"
+    description:
+      - "Give an animal a humanoid stance and the ability to manipulate things."
+  - id: anticipate-peril
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 minute/level or until activated"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/anticipatePeril.html#anticipate-peril"
+    description:
+      - "Improve the subject’s next initiative roll."
+  - id: arboreal-hammer
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one Huge or larger tree"
+    duration: "1 round/level (D)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/arborealHammer.html#arboreal-hammer"
+    description:
+      - "Animate the branches of a tree to strike nearby enemies."
+  - id: archon-s-aura
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "20 ft."
+    area: "20-ft. radius centered on you"
+    duration: "1 minute/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/archonSAura.html#archon's-aura"
+    description:
+      - "Surround yourself with an aura that can impose penalties to attack rolls and AC on enemies."
+  - id: arrow-of-law
+    castingTime: "1 standard action"
+    components: "V, S, DF (a holy symbol)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "arrow-shaped projectile of lawful energy"
+    duration: "instantaneous (1 round); see text"
+    save: "Will partial (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/arrowOfLaw.html#arrow-of-law"
+    description:
+      - "Damage a chaotic target, with a chance of dazing it."
+  - id: ash-storm
+    castingTime: "1 standard action"
+    components: "V, S, M/DF (a pinch of ash)"
+    range: "long (400 ft. + 40 ft./level)"
+    area: "cylinder (40-ft. radius, 20 ft. high)"
+    duration: "1 round/level"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/ashStorm.html#ash-storm"
+    description:
+      - "Fill the area with ash that impedes movement and sight."
+  - id: astral-projection-lesser
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/astralProjection.html#astral-projection,-lesser"
+    description:
+      - "Project yourself onto the Astral Plane with limits on onward travel. See Astral Projection for the underlying rules."
+  - id: atavism
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one animal"
+    duration: "1 minute/level"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/atavism.html#atavism"
+    description:
+      - "Apply the advanced simple template to an ordinary animal."
+  - id: atavism-mass
+    target: "one animal/level, no two of which can be more than 30 ft. apart"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/atavism.html#atavism,-mass"
+    description:
+      - "Apply atavism to up to one animal for each caster level. See Atavism for the underlying rules."
+  - id: aura-of-doom
+    castingTime: "1 standard action"
+    components: "V, S, M/DF (powdered bone)"
+    range: "personal"
+    area: "20-ft.-radius emanation centered on you"
+    duration: "10 minute/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/auraOfDoom.html#aura-of-doom"
+    description:
+      - "Frighten creatures in the aura into the shaken condition."
+  - id: badger-s-ferocity
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one weapon/3 levels"
+    duration: "concentration"
+    save: "Will negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/badgerSFerocity.html#badger's-ferocity"
+    description:
+      - "Give weapons the keen benefit while you concentrate."
+  - id: battlemind-link
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal and close (25 ft. + 5 ft./2 levels)"
+    target: "you and 1 ally"
+    duration: "1 minute/level"
+    save: "Will negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/battlemindLink.html#battlemind-link"
+    description:
+      - "Link tactics with an ally for coordinated attacks and defense."
+  - id: bestow-grace-of-the-champion
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "touch"
+    target: "lawful good creature touched"
+    duration: "1 round/level (see text)"
+    save: "yes (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/bestowGraceOfTheChampion.html#bestow-grace-of-the-champion"
+    description:
+      - "Temporarily lend a qualifying ally some paladin abilities."
+  - id: blade-of-bright-victory
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "your paladin bonded weapon"
+    duration: "1 minute/level"
+    save: "Will negates (harmless)"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/bladeOfBrightVictory.html#blade-of-bright-victory"
+    description:
+      - "Let a weapon enhanced by divine bond strike incorporeal creatures as a ghost touch weapon."
+  - id: blessing-of-the-mole
+    castingTime: "1 round"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    area: "1 creature/level"
+    duration: "1 minute/level"
+    save: "none (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/blessingOfTheMole.html#blessing-of-the-mole"
+    description:
+      - "Give allies darkvision and a +2 bonus on Stealth checks."
+  - id: blood-crow-strike
+    castingTime: "1 round"
+    components: "V, S"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one creature"
+    duration: "instantaneous"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/bloodCrowStrike.html#blood-crow-strike"
+    description:
+      - "Project unarmed strikes at a distance as crows dealing fire and negative energy damage."
+  - id: blood-mist
+    castingTime: "1 standard action"
+    components: "V, S, M (a pinch of dried red algae)"
+    range: "medium (100ft. +10ft./level)"
+    area: "60-ft. radius"
+    duration: "1 minute/level"
+    save: "Fortitude negates (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/bloodMist.html#blood-mist"
+    description:
+      - "Conjure a red mist that can drain Wisdom and provoke rage."
+  - id: blood-transcription
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "one dead spellcaster"
+    duration: "24 hours"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/bloodTranscription.html#blood-transcription"
+    description:
+      - "A wizard can temporarily learn a spell from the blood of a recently slain caster and copy it by the usual rules."
+  - id: boiling-blood
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one creature per three levels, no two of which may be more than 30 ft. apart"
+    duration: "concentration + 1 round/level (D)"
+    save: "Fortitude negates (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/boilingBlood.html#boiling-blood"
+    description:
+      - "Hurt targets with heat, except that orcs gain Strength."
+  - id: bungle
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one humanoid"
+    duration: "concentration + 2 rounds or until triggered"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/bungle.html#bungle"
+    description:
+      - "Impose a single −20 penalty on the target’s next qualifying roll."
+  - id: burrow
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 minute/level"
+    save: "Will negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/burrow.html#burrow"
+    description:
+      - "Give the subject a burrow speed of 15 feet."
+  - id: burst-of-nettles
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    area: "10-ft.-radius burst"
+    duration: "instantaneous"
+    save: "Reflex half"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/burstOfNettles.html#burst-of-nettles"
+    description:
+      - "Scour targets with stinging nettles that deal physical and acid damage."
+  - id: call-construct
+    castingTime: "10 minutes"
+    components: "V, S, M (a sapphire worth 1,000 or 5,000 gp; see text)"
+    range: "touch"
+    target: "construct touched"
+    duration: "permanent until discharged"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/callConstruct.html#call-construct"
+    description:
+      - "Bring a construct you control to your location."
+  - id: cape-of-wasps
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level (D)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/capeOfWasps.html#cape-of-wasps"
+    description:
+      - "Wrap yourself in wasps that can defend you or carry you."
+  - id: caustic-eruption
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "30 ft"
+    area: "30-ft.-radius burst"
+    duration: "instantaneous and 2 rounds; see text"
+    save: "Reflex half (see text)"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/causticEruption.html#caustic-eruption"
+    description:
+      - "Erupt in acid that deals immediate damage and can continue to burn."
+  - id: chord-of-shards
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "15 ft."
+    area: "cone-shaped burst"
+    duration: "instantaneous"
+    save: "Reflex negates"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/chordOfShards.html#chord-of-shards"
+    description:
+      - "Turn a musical chord into a fan of piercing shards."
+  - id: circle-of-clarity
+    castingTime: "1 standard action"
+    components: "V, S, F (a crystal lens worth 100 gp)"
+    range: "medium (100 ft. + 10 ft./level)"
+    effect: "20-ft.-radius emanation centered on a creature, object or point in space"
+    duration: "1 round/level (D)"
+    save: "Will negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/circleOfClarity.html#circle-of-clarity"
+    description:
+      - "Create a ward that helps creatures see through illusions and notice things hidden in it."
+  - id: cold-ice-strike
+    castingTime: "1 swift action"
+    components: "V, S"
+    range: "30 ft."
+    area: "30-ft. line"
+    duration: "instantaneous"
+    save: "Reflex half"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/coldIceStrike.html#cold-ice-strike"
+    description:
+      - "Cut with a line of flying ice that deals cold damage."
+  - id: compassionate-ally
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 round/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/compassionateAlly.html#compassionate-ally"
+    description:
+      - "Compel the target to aid an injured ally."
+  - id: conjure-black-pudding
+    castingTime: "1 round"
+    components: "V, S, M (a flask of acid worth 10 gp)"
+    range: "close (25 ft. + 5 ft./2 level)"
+    effect: "one summoned black pudding"
+    duration: "1 round/level (D)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/conjureBlackPudding.html#conjure-black-pudding"
+    description:
+      - "Call up a black pudding."
+  - id: contagion-greater
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one living creature"
+    duration: "instantaneous"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/contagion.html#contagion,-greater"
+    description:
+      - "Afflict a target with a severe magical disease."
+  - id: control-construct
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one construct"
+    duration: "concentration"
+    save: "none (see text)"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/controlConstruct.html#control-construct"
+    description:
+      - "Seize control of a construct."
+  - id: control-summoned-creature
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one summoned creature"
+    duration: "1 round/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/controlSummonedCreature.html#control-summoned-creature"
+    description:
+      - "Wrest control of a creature someone else summoned."
+  - id: corrosive-consumption
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "3 rounds"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/corrosiveConsumption.html#corrosive-consumption"
+    description:
+      - "Plant acid on a target, with damage and area increasing as it spreads."
+  - id: corrosive-touch
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature or object touched"
+    duration: "instantaneous"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/corrosiveTouch.html#corrosive-touch"
+    description:
+      - "Deliver acid by touch for 1d4 per caster level."
+  - id: countless-eyes
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 hour/level"
+    save: "Will negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/countlessEyes.html#countless-eyes"
+    description:
+      - "Give creatures eyes on all sides for all-around vision."
+  - id: create-demiplane
+    castingTime: "4 hours"
+    effect: "extradimensional demiplane, up to 10 10-ft. cubes/level (S)"
+    duration: "1 day/level or instantaneous (see text)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/createDemiplane.html#create-demiplane"
+    description:
+      - "Create a larger demiplane with options for setting its traits. See Create Demiplane, Lesser for the underlying rules."
+  - id: create-demiplane-greater
+    castingTime: "6 hours"
+    components: "V, S, F (a forked metal rod worth at least 500 gp)"
+    effect: "extradimensional demiplane, up to 20 10-ft. cubes/level (S)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/createDemiplane.html#create-demiplane,-greater"
+    description:
+      - "Create the largest of the three demiplane variants and choose additional planar traits. See Create Demiplane, Lesser for the underlying rules."
+  - id: create-demiplane-lesser
+    castingTime: "2 hours"
+    components: "V, S, F (a forked metal rod worth at least 500 gp)"
+    range: "0 ft."
+    effect: "extradimensional demiplane, up to three 10-ft. cubes/level (S)"
+    duration: "1 day/level"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/createDemiplane.html#create-demiplane,-lesser"
+    description:
+      - "Create a small extradimensional demiplane."
+  - id: curse-major
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "permanent"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/curse.html#curse,-major"
+    description:
+      - "Place a curse in the manner of bestow curse with more stringent removal rules."
+  - id: curse-of-disgust
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "permanent"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/curseOfDisgust.html#curse-of-disgust"
+    description:
+      - "Associate an object or creature with disgust that can sicken the target."
+  - id: curse-of-magic-negation
+    castingTime: "1 round"
+    components: "V, S, M (powdered lead and platinum worth 250 gp)"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one creature"
+    duration: "10 minute/level"
+    save: "Will negates"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/curseOfMagicNegation.html#curse-of-magic-negation"
+    description:
+      - "Inflict the negated spellblight, interfering with the target’s spellcasting."
+  - id: cursed-earth
+    castingTime: "10 minutes"
+    components: "V, S, M (powdered onyx 10,000 gp), DF"
+    range: "touch"
+    area: "1-mile radius emanating from the touched point"
+    duration: "permanent"
+    save: "none (see text)"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/cursedEarth.html#cursed-earth"
+    description:
+      - "Curse a region to blight plants, spread disease, or animate the interred dead."
+  - id: cushioning-bands
+    castingTime: "1 standard action"
+    components: "V, S,"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 hour/level or until discharged (D)"
+    save: "Will negates (harmless)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/cushioningBands.html#cushioning-bands"
+    description:
+      - "Protect the recipient with rings of force that cushion crushing impacts."
+  - id: dance-of-a-hundred-cuts
+    castingTime: "1 standard action"
+    components: "V"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/danceOfAHundredCuts.html#dance-of-a-hundred-cuts"
+    description:
+      - "Dance to gain combat bonuses tied to caster level."
+  - id: dance-of-a-thousand-cuts
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/danceOfAThousandCuts.html#dance-of-a-thousand-cuts"
+    description:
+      - "Gain the combat benefits of the lesser dance together with haste. See Dance of a Hundred Cuts for the underlying rules."
+  - id: darkvision-greater
+    castingTime: "1 standard action"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/darkvision.html#darkvision,-greater"
+    description:
+      - "Extend darkvision to 120 feet. See Darkvision for the underlying rules."
+  - id: daze-mass
+    components: "V, S"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one or more humanoid creatures, no two of which may be more than 30 ft. apart"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/daze.html#daze,-mass"
+    description:
+      - "Daze multiple qualifying creatures as with daze. See Daze for the underlying rules."
+  - id: decompose-corpse
+    castingTime: "1 standard action"
+    components: "V, S, M (a pinch of dried toadstool)"
+    range: "touch"
+    target: "one corpse or corporeal undead"
+    duration: "instantaneous or 1 minute; see text"
+    save: "Fortitude negates (object)"
+    spellResistance: "yes (object)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/decomposeCorpse.html#decompose-corpse"
+    description:
+      - "Strip soft tissue from a corpse to leave the bones."
+  - id: defensive-shock
+    castingTime: "1 standard action"
+    components: "V, S, M (a hollow metal sphere)"
+    range: "personal"
+    target: "you"
+    duration: "1 minute/level or until discharged"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/defensiveShock.html#defensive-shock"
+    description:
+      - "Surround yourself with electricity that discharges into attackers."
+  - id: delay-pain
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 hour/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/delayPain.html#delay-pain"
+    description:
+      - "Let a subject ignore pain for an hour per caster level."
+  - id: delusional-pride
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 minute"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/delusionalPride.html#delusional-pride"
+    description:
+      - "Make the subject overconfident, penalizing rolls while bolstering saves against charm and compulsion."
+  - id: diagnose-disease
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature, one object, or a 5-ft. cube"
+    duration: "instantaneous"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/diagnoseDisease.html#diagnose-disease"
+    description:
+      - "Determine whether a creature or object carries a disease and identify it."
+  - id: disfiguring-touch
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 day/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/disfiguringTouch.html#disfiguring-touch-"
+    description:
+      - "Twist a touched creature’s appearance."
+  - id: disguise-other
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "10 minute/level (D)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/disguiseOther.html#disguise-other"
+    description:
+      - "Disguise a second creature rather than yourself."
+  - id: distracting-cacophony
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "medium (100 ft. + 10 ft./level)"
+    area: "20-ft. spread"
+    duration: "1 round/level (D)"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/distractingCacophony.html#distracting-cacophony"
+    description:
+      - "Fill an area with noise that can disrupt concentration."
+  - id: distressing-tone
+    castingTime: "1 round"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "1d4 living creatures"
+    duration: "1 round/level"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/distressingTone.html#distressing-tone"
+    description:
+      - "Sicken a small number of creatures with a distressing sound."
+  - id: divine-pursuit
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 minute/level; see text"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/divinePursuit.html#divine-pursuit"
+    description:
+      - "Borrow a movement capability from the creature you are pursuing."
+  - id: dread-bolt
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "arrow-shaped projectile of evil energy"
+    duration: "instantaneous (1d4 rounds)"
+    save: "Will partial (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/dreadBolt.html#dread-bolt"
+    description:
+      - "Damage good creatures and potentially sicken them."
+  - id: eagle-aerie
+    castingTime: "1 round"
+    components: "V, S, DF"
+    range: "long (400 ft. + 40 ft./level)"
+    effect: "summoned eagles"
+    duration: "1 hour/level"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/eagleAerie.html#eagle-aerie"
+    description:
+      - "Call giant eagles, one per three caster levels."
+  - id: ear-piercing-scream
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "instantaneous; see text"
+    save: "Fortitude partial (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/earPiercingScream.html#ear-piercing-scream"
+    description:
+      - "Daze a creature for a round and deal sonic damage scaling to 5d6. A successful Fortitude save removes the daze and halves damage."
+  - id: echolocation
+    castingTime: "1 standard action"
+    components: "V"
+    range: "personal"
+    target: "you"
+    duration: "10 minutes/level"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/echolocation.html#echolocation"
+    description:
+      - "Sense nearby creatures and surfaces with 40-foot blindsight based on sound."
+  - id: eldritch-fever
+    castingTime: "1 standard"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "instantaneous"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/eldritchFever.html#eldritch-fever"
+    description:
+      - "Apply the eldritch ague spellblight."
+  - id: envious-urge
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one creature/level, no two of which can be more than 30 ft. apart"
+    duration: "1 round/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/enviousUrge.html#envious-urge"
+    description:
+      - "Compel creatures to seize possessions from others."
+  - id: epidemic
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "living creature"
+    duration: "instantaneous"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/epidemic.html#epidemic"
+    description:
+      - "Infect the subject with a disease that spreads readily."
+  - id: eruptive-pustules
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 minute/level (D)"
+    save: "Fortitude partial (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/eruptivePustules.html#eruptive-pustules"
+    description:
+      - "Grow acid-filled boils that rupture in response to attacks."
+  - id: excruciating-deformation
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 round/level"
+    save: "Fortitude partial"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/excruciatingDeformation.html#excruciating-deformation"
+    description:
+      - "Warp the target’s body and damage Dexterity and Constitution."
+  - id: exquisite-accompaniment
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    effect: "phantom instrument"
+    duration: "1 round/level (D)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/exquisiteAccompaniment.html#exquisite-accompaniment"
+    description:
+      - "Let an instrument carry on a bardic performance without you maintaining it."
+  - id: false-life-greater
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/falseLife.html#false-life,-greater"
+    description:
+      - "Gain temporary HP equal to 2d10 plus caster level, subject to the spell’s cap. See False Life for the underlying rules."
+  - id: familiar-melding
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "your familiar"
+    duration: "1 hour/level or until you return to your body"
+    save: "Will negates (harmless)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/familiarMelding.html#familiar-melding"
+    description:
+      - "Transfer your awareness into your familiar."
+  - id: fickle-winds
+    castingTime: "1 standard action"
+    target: "one or more Medium creatures/level, no two of which can be more than 30 ft. apart"
+    duration: "1 minute/level (D)"
+    save: "none (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/fickleWinds.html#fickle-winds"
+    description:
+      - "Put protective wind around a creature while letting it act through the wind. See Wind Wall for the underlying rules."
+  - id: fleshworm-infestation
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 round/level (D)"
+    save: "Fortitude partial (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/fleshwormInfestation.html#fleshworm-infestation"
+    description:
+      - "Infest a creature with worms that damage its HP and Dexterity."
+  - id: forbid-action
+    castingTime: "1 standard action"
+    components: "V"
+    range: "close (25 ft. +5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 round"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/forbidAction.html#forbid-action"
+    description:
+      - "For one round, forbid the target from attacking, casting, communicating, drawing, or moving. Choose one category."
+  - id: forbid-action-greater
+    target: "one creature/level, no two of which can be more than 30 ft. apart"
+    duration: "1 round/level"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/forbidAction.html#forbid-action,-greater"
+    description:
+      - "Apply the prohibition to several creatures in range, for one round per caster level. See Forbid Action for the underlying rules."
+  - id: force-punch
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "instantaneous"
+    save: "Fortitude partial"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/forcePunch.html#force-punch"
+    description:
+      - "Strike a creature with force and knock it back."
+  - id: forced-quiet
+    castingTime: "1 standard action"
+    components: "S"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one creature"
+    duration: "1 round/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/forcedQuiet.html#forced-quiet"
+    description:
+      - "Suppress loud sounds the target would otherwise make."
+  - id: frigid-touch
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "instantaneous"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/frigidTouch.html#frigid-touch"
+    description:
+      - "Deal cold damage with a touch that also staggers the target."
+  - id: frostbite
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "instantaneous"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/frostbite.html#frostbite"
+    description:
+      - "Deliver cold damage and fatigue with touches."
+  - id: fumbletongue
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. +5 ft./2 levels)"
+    target: "one creature"
+    duration: "1d4 rounds"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/fumbletongue.html#fumbletongue"
+    description:
+      - "Make coherent speech difficult for the target."
+  - id: fungal-infestation
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "1d3 days"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/fungalInfestation.html#fungal-infestation"
+    description:
+      - "Infect a struck creature with a fungus that can make later wounds bleed."
+  - id: ghostly-disguise
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "10 minute/level (D)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/ghostlyDisguise.html#ghostly-disguise"
+    description:
+      - "Disguise yourself as a ghostly likeness of yourself."
+  - id: haunting-choir
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    area: "30-ft.-radius emanation"
+    duration: "concentration + 2 rounds"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/hauntingChoir.html#haunting-choir"
+    description:
+      - "Cause listeners to suffer pain from a supernatural choir."
+  - id: haunting-mists
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "20 ft."
+    effect: "cloud spreads in 20-ft. radius, 20 ft. high"
+    duration: "1 minute/level (D)"
+    save: "Will partial (see text)"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/hauntingMists.html#haunting-mists"
+    description:
+      - "Create an illusory cloud that blocks sight and can deal Wisdom damage and shake creatures."
+  - id: hex-ward
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 hour/level"
+    save: "Will negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/hexWard.html#hex-ward"
+    description:
+      - "Improve the subject’s saving throws against witch hexes by +4."
+  - id: holy-ice
+    castingTime: "1 standard action"
+    components: "V, S, M (a flask of holy water or 5 pounds of powdered silver worth 25 gp)"
+    range: "medium (100 ft. + 10 ft./level)"
+    effect: "wall of ice or flying ice javelins (see text)"
+    duration: "1 minute/level, instantaneous, or until expended (see text)"
+    save: "Reflex negates or none (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/holyIce.html#holy-ice"
+    description:
+      - "Freeze holy water into a barrier or into projectiles."
+  - id: holy-shield
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "10 minutes/level"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/holyShield.html#holy-shield"
+    description:
+      - "Extend your shield’s protection to an ally."
+  - id: horn-of-pursuit
+    castingTime: "1 standard action"
+    components: "S"
+    range: "personal"
+    effect: "3 peals of a horn"
+    duration: "1 round"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/hornOfPursuit.html#horn-of-pursuit"
+    description:
+      - "Sound a distinctive three-note signal that travels for miles."
+  - id: howling-agony
+    castingTime: "1 standard action"
+    components: "V, S, M (a needle and a dried eyeball)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one living creature/level, no two of which can be more than 30 ft. apart"
+    duration: "1 round/level"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/howlingAgony.html#howling-agony"
+    description:
+      - "Subject a creature to agony that limits how it can act."
+  - id: ice-body
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 minute/level (D)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/iceBody.html#ice-body"
+    description:
+      - "Transform your body into living ice with associated defenses and weaknesses."
+  - id: ice-crystal-teleport
+    castingTime: "1 standard action"
+    components: "V"
+    range: "long (400 ft. + 40 ft./level)"
+    target: "one creature"
+    duration: "1d4 rounds and instantaneous"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/iceCrystalTeleport.html#ice-crystal-teleport"
+    description:
+      - "Encase the subject in ice until it teleports to the designated place."
+  - id: icicle-dagger
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "0 ft."
+    effect: "one icicle"
+    duration: "1 minute/level"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/icicleDagger.html#icicle-dagger"
+    description:
+      - "Create a masterwork dagger made of ice that also deals 1 point of cold damage."
+  - id: icy-prison
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one creature"
+    duration: "1 minute/level; see text"
+    save: "Reflex partial Spell Resistance yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/icyPrison.html#icy-prison"
+    description:
+      - "Encage a creature in ice that harms it with cold."
+  - id: icy-prison-mass
+    target: "one creature/level, no two of which can be more than 30 ft. apart."
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/icyPrison.html#icy-prison,-mass"
+    description:
+      - "Encase multiple creatures in separate icy prisons. See Icy Prison for the underlying rules."
+  - id: imbue-with-aura
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 minute/level"
+    save: "Will negates (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/imbueWithAura.html#imbue-with-aura"
+    description:
+      - "Give a subject an aura corresponding to your cleric’s alignment aura."
+  - id: interplanetary-teleport
+    castingTime: "1 standard action"
+    components: "V"
+    range: "personal and touch"
+    target: "you and touched objects or other touched willing creatures"
+    duration: "instantaneous"
+    save: "none and Will negates (object)"
+    spellResistance: "no and yes (object)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/interplanetaryTeleport.html#interplanetary-teleport"
+    description:
+      - "Teleport to a destination on another world."
+  - id: interrogation
+    castingTime: "1 round"
+    components: "V, S"
+    range: "touch"
+    target: "living creature touched"
+    duration: "1 minute/level"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/interrogation.html#interrogation"
+    description:
+      - "Ask questions under magical compulsion backed by pain."
+  - id: interrogation-greater
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/interrogation.html#interrogation-greater"
+    description:
+      - "Conduct a longer and more painful magical interrogation. See Interrogation for the underlying rules."
+  - id: joyful-rapture
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "60 ft."
+    area: "all allies and opponents within a 60-ft.-radius burst centered on you"
+    duration: "instantaneous"
+    save: "no"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/joyfulRapture.html#joyful-rapture"
+    description:
+      - "Counter certain harmful emotional effects on the recipients."
+  - id: ki-arrow
+    castingTime: "1 standard action"
+    components: "S"
+    range: "touch"
+    target: "1 arrow touched"
+    duration: "instantaneous"
+    save: "Fortitude (object)"
+    spellResistance: "yes (object)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/kiArrow.html#ki-arrow"
+    description:
+      - "Imbue an arrow with the damage of your unarmed strike."
+  - id: ki-leech
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 minute/level (D)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/kiLeech.html#ki-leech"
+    description:
+      - "Recover ki when you confirm a qualifying critical hit."
+  - id: ki-shout
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft + 5 ft./2 levels)"
+    target: "one living creature"
+    duration: "instantaneous"
+    save: "Fortitude partial Spell Resistance yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/kiShout.html#ki-shout"
+    description:
+      - "Damage a target with a sonic shout that can also stun it."
+  - id: know-the-enemy
+    castingTime: "1 minute"
+    components: "S, V, DF"
+    range: "personal"
+    target: "you"
+    duration: "instantaneous"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/knowTheEnemy.html#know-the-enemy"
+    description:
+      - "Gain a +10 bonus on a check to identify a creature with Knowledge."
+  - id: leashed-shackles
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "medium (100 ft. +10 ft./level)"
+    target: "one creature"
+    duration: "1 minute/level"
+    save: "Reflex negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/leashedShackles.html#leashed-shackles"
+    description:
+      - "Entangle the subject and tether it within 30 feet of a designated physical anchor."
+  - id: lend-judgment
+    castingTime: "1 standard action"
+    components: "V, DF"
+    range: "touch"
+    target: "one ally"
+    duration: "1 round/level"
+    save: "Will negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/lendJudgment.html#lend-judgment"
+    description:
+      - "Share the benefit of one active judgment with an ally."
+  - id: lend-judgment-greater
+    castingTime: "1 standard action"
+    components: "V, DF"
+    range: "touch"
+    target: "one ally"
+    duration: "1 round/level"
+    save: "Will negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/lendJudgment.html#lend-judgment,-greater"
+    description:
+      - "Share the benefits of your active judgments with an ally."
+  - id: lightning-arc
+    castingTime: "1 standard action"
+    components: "V, S, M (fur and two glass figurines)"
+    range: "long (400 ft. + 40 ft./level)"
+    target: "s two creatures or objects which must be no more than 60 ft. apart"
+    duration: "instantaneous"
+    save: "Reflex half"
+    spellResistance: "yes (see text)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/lightningArc.html#lightning-arc"
+    description:
+      - "Arc lightning between creatures, harming creatures along its path."
+  - id: loathsome-veil
+    castingTime: "1 standard action"
+    components: "V, S, M (a tangle of multicolored threads)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "transparent pattern 40 ft. long, 20 ft. high"
+    duration: "concentration + 1 round/level (D)"
+    save: "Will negates Spell Resistance yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/loathsomeVeil.html#loathsome-veil"
+    description:
+      - "Sicken or nauseate creatures that see this pattern."
+  - id: lunar-veil
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "long (400 ft. + 40 ft./level)"
+    area: "120-ft.-radius emanation"
+    duration: "10 minute/level"
+    save: "Will negates, see text"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/lunarVeil.html#lunar-veil"
+    description:
+      - "Darken the area and force lycanthropes back into humanoid form."
+  - id: mad-hallucination
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (20 ft.)"
+    target: "one humanoid creature"
+    duration: "5 minute/level (maximum 1 hour)"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/madHallucination.html#mad-hallucination"
+    description:
+      - "Disorient the subject, hampering mental rolls and concentration."
+  - id: mad-monkeys
+    castingTime: "1 round"
+    components: "V, S, DF"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "swarm of monkeys"
+    duration: "1 round/level"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/madMonkeys.html#mad-monkeys"
+    description:
+      - "Call a swarm of monkeys that interferes with enemies."
+  - id: malfunction
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    area: "one construct"
+    duration: "1 round/level (D)"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/malfunction.html#malfunction"
+    description:
+      - "Force erratic behavior on a construct."
+  - id: malicious-spite
+    castingTime: "1 standard action"
+    components: "V, S, M (powdered turquoise worth 150 gp)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 day/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/maliciousSpite.html#malicious-spite"
+    description:
+      - "Fix a creature’s malice on a chosen person."
+  - id: marionette-possession
+    castingTime: "1 standard action"
+    components: "V, S, F (a piece of paper with the target's name)"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one willing creature"
+    duration: "10 minutes/level or until you return to your body"
+    save: "Will negates (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/marionettePossession.html#marionette-possession"
+    description:
+      - "Take control of another body within sight."
+  - id: masterwork-transformation
+    castingTime: "1 hour"
+    components: "V, S, M (see below)"
+    range: "touch"
+    target: "one weapon, suit of armor, shield, tool, or skill kit touched"
+    duration: "instantaneous"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/masterworkTransformation.html#masterwork-transformation"
+    description:
+      - "Pay the relevant material cost to make a mundane item masterwork."
+  - id: miserable-pity
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 round/level and 1 minute; see text"
+    save: "Will negates (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/miserablePity.html#miserable-pity"
+    description:
+      - "Make yourself seem too pitiable to attack."
+  - id: monstrous-physique-i
+    castingTime: "1 standard action"
+    components: "V, S, M (a piece of the creature whose form you plan to assume)"
+    range: "personal"
+    target: "you"
+    duration: "1 minute/level (D)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/monstrousPhysique.html#monstrous-physique-i"
+    description:
+      - "Take the form and selected abilities of a Small or Medium monstrous humanoid."
+  - id: monstrous-physique-ii
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/monstrousPhysique.html#monstrous-physique-ii"
+    description:
+      - "Take a Tiny or Large monstrous humanoid form with additional options. See Monstrous Physique I for the underlying rules."
+  - id: monstrous-physique-iii
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/monstrousPhysique.html#monstrous-physique-iii"
+    description:
+      - "Take a Diminutive or Huge monstrous humanoid form with additional options. See Monstrous Physique II for the underlying rules."
+  - id: monstrous-physique-iv
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/monstrousPhysique.html#monstrous-physique-iv"
+    description:
+      - "Use the forms of monstrous physique III with access to more abilities. See Monstrous Physique III for the underlying rules."
+  - id: murderous-command
+    castingTime: "1 standard action"
+    components: "V"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one living creature"
+    duration: "1 round"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/murderousCommand.html#murderous-command"
+    description:
+      - "Order the subject to attack its nearest ally."
+  - id: oppressive-boredom
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 round/level or until broken (see text)"
+    save: "Will negates (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/oppressiveBoredom.html#oppressive-boredom"
+    description:
+      - "Overwhelm the subject with boredom so it must forfeit an action."
+  - id: orb-of-the-void
+    castingTime: "1 standard action"
+    components: "V, S, M (a black gemstone of any kind worth 50 gp)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "1-ft.-diameter sphere"
+    duration: "1 round/level (D)"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/orbOfTheVoid.html#orb-of-the-void"
+    description:
+      - "Move a sphere that can bestow negative levels."
+  - id: overwhelming-grief
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 round/level"
+    save: "Will negates (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/overwhelmingGrief.html#overwhelming-grief"
+    description:
+      - "Make grief prevent a subject from acting and deny it Dexterity to AC."
+  - id: overwhelming-presence
+    castingTime: "1 standard action"
+    components: "V, S, M (a swan feather)"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one creature/level, no two of which can be more than 30 ft. apart"
+    duration: "1 round/level"
+    save: "Will negates, see text"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/overwhelmingPresence.html#overwhelming-presence"
+    description:
+      - "Induce creatures to bow down before you."
+  - id: pernicious-poison
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "touch"
+    target: "creature touched"
+    duration: "10 minute/level"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/perniciousPoison.html#pernicious-poison"
+    description:
+      - "Make the subject more vulnerable to poison."
+  - id: persuasive-goad
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. +5 ft./2 levels)"
+    target: "one creature"
+    duration: "instantaneous and 1 minute"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/persuasiveGoad.html#persuasive-goad"
+    description:
+      - "Deal nonlethal damage to a subject and improve your ability to intimidate it."
+  - id: piercing-shriek
+    castingTime: "1 standard action"
+    components: "V"
+    range: "medium (100 ft. + 10ft./level)"
+    target: "one creature"
+    duration: "1 round/level"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/piercingShriek.html#piercing-shriek"
+    description:
+      - "Stagger the target with a painful scream."
+  - id: plague-carrier
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 hour/level"
+    save: "Fortitude negates (harmless)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/plagueCarrier.html#plague-carrier"
+    description:
+      - "Let the subject spread filth fever with qualifying attacks."
+  - id: plague-storm
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "medium (100 ft. + 10 ft./level)"
+    effect: "cloud spreads in 20-ft. radius, 20 ft. high"
+    duration: "1 minute/level and instantaneous (see text)"
+    save: "Fortitude negates"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/plagueStorm.html#plague-storm"
+    description:
+      - "Spread disease through a cloud, using contagion’s disease options."
+  - id: play-instrument
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "10 minute/level"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/playInstrument.html#play-instrument"
+    description:
+      - "Gain the ability to perform with a chosen musical instrument."
+  - id: polar-midnight
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "30-ft. spread"
+    duration: "1 round/level"
+    save: "Fortitude partial"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/polarMidnight.html#polar-midnight"
+    description:
+      - "Fill an area with freezing darkness that deals damage and can paralyze creatures."
+  - id: polypurpose-panacea
+    castingTime: "1 standard action"
+    components: "S"
+    range: "personal"
+    target: "you"
+    duration: "see below"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/polypurposePanacea.html#polypurpose-panacea"
+    description:
+      - "Produce a choice of minor physical or emotional effects."
+  - id: possess-object
+    castingTime: "1 standard action"
+    target: "one object; see text"
+    duration: "1 hour/level or until you return to your body"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/possessObject.html#possess-object"
+    description:
+      - "Animate an object and occupy it with your consciousness. See Magic Jar for the underlying rules."
+  - id: prediction-of-failure
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "permanent or 1 round/level (see text)"
+    save: "Will partial"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/predictionOfFailure.html#prediction-of-failure"
+    description:
+      - "Leave the subject shaken and sickened, with possible spellblight for a caster."
+  - id: primal-scream
+    castingTime: "1 standard action"
+    components: "V"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/primalScream.html#primal-scream"
+    description:
+      - "Break certain magical restraints or enchantments with a scream."
+  - id: protective-penumbra
+    castingTime: "1 standard action"
+    components: "V, S,"
+    range: "touch"
+    target: "creature touched"
+    duration: "10 minutes/level"
+    save: "Will negates (harmless)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/protectivePenumbra.html#protective-penumbra"
+    description:
+      - "Shield a light-sensitive creature with protective shade."
+  - id: rain-of-frogs
+    effect: "one swarm of poisonous frogs"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/rainOfFrogs.html#rain-of-frogs"
+    description:
+      - "Conjure a swarm of poisonous frogs. See Summon Swarm for the underlying rules."
+  - id: raise-animal-companion
+    castingTime: "1 minute"
+    components: "V, S, M (a diamond worth 1,000 gp)"
+    range: "touch"
+    target: "dead animal companion or bonded mount"
+    duration: "instantaneous"
+    save: "none, see text"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/raiseAnimalCompanion.html#raise-animal-companion"
+    description:
+      - "Restore a qualifying deceased companion to life."
+  - id: rapid-repair
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "touch"
+    target: "construct touched"
+    duration: "1 round/level"
+    save: "Fortitude negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/rapidRepair.html#rapid-repair"
+    description:
+      - "Give a construct fast healing 5."
+  - id: ray-of-sickening
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/rayOfSickening.html#ray-of-sickening"
+    description:
+      - "Sicken a target with a ray."
+  - id: reckless-infatuation
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 day/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/recklessInfatuation.html#reckless-infatuation"
+    description:
+      - "Compel a subject to seek the company of a chosen creature."
+  - id: remove-sickness
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "s one creature"
+    duration: "10 minutes/level; see text"
+    save: "Fortitude negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/removeSickness.html#remove-sickness"
+    description:
+      - "Temporarily suppress disease and the nauseated or sickened conditions."
+  - id: reprobation
+    castingTime: "1 minute"
+    components: "V, S, DF"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature of your faith"
+    duration: "permanent"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/reprobation.html#reprobation"
+    description:
+      - "Mark someone as a target for your faith’s disapproval."
+  - id: resonating-word
+    castingTime: "1 standard action"
+    components: "V"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one creature"
+    duration: "3 rounds"
+    save: "Fortitude partial"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/resonatingWord.html#resonating-word"
+    description:
+      - "Subject a creature to a resonant word that can damage, stagger, or stun it."
+  - id: restore-corpse
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "corpse touched"
+    duration: "instantaneous"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/restoreCorpse.html#restore-corpse"
+    description:
+      - "Regrow flesh on a skeleton without returning it to life."
+  - id: ride-the-lightning
+    castingTime: "1 swift action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level (D)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/rideTheLightning.html#ride-the-lightning"
+    description:
+      - "Become a bolt of electricity and travel through creatures along the way."
+  - id: ride-the-waves
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 hour/level (D)"
+    save: "Will negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/rideTheWaves.html#ride-the-waves"
+    description:
+      - "Give the recipient a swim speed and the ability to breathe water."
+  - id: sanctify-corpse
+    castingTime: "1 standard action"
+    components: "V, S, DF, M (a pinch of silver dust)"
+    range: "touch"
+    area: "corpse touched"
+    duration: "24 hours"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/sanctifyCorpse.html#sanctify-corpse"
+    description:
+      - "Ward a body against being made undead."
+  - id: sands-of-time
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "touched creature or object"
+    duration: "10 minutes/level or instantaneous (see text)"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/sandsOfTime.html#sands-of-time"
+    description:
+      - "Make the target physically older for a short time."
+  - id: scouring-winds
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "medium (100 ft. + 10 ft./level)"
+    effect: "sandstorm in 20-ft. radius, 20 ft. high"
+    duration: "1 round/level (D)"
+    save: "none"
+    spellResistance: "yes (see text)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/scouringWinds.html#scouring-winds"
+    description:
+      - "Obscure sight with abrasive wind that deals 3d6 damage per round."
+  - id: sculpt-simulacrum
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "simulacrum touched"
+    duration: "instantaneous"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/sculptSimulacrum.html#sculpt-simulacrum-"
+    description:
+      - "Change the appearance of an existing simulacrum."
+  - id: serenity
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one creature/level, no two of which can be more than 30 ft. apart"
+    duration: "1 round/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/serenity.html#serenity"
+    description:
+      - "Impose serenity that punishes violent actions."
+  - id: shadow-step
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "you"
+    duration: "instantaneous"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/shadowStep.html#shadow-step"
+    description:
+      - "Move instantly from one shadow to another."
+  - id: shadow-weapon
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "0 ft."
+    effect: "one shadow weapon"
+    duration: "1 minute/level"
+    save: "Will disbelief (if interacted with)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/shadowWeapon.html#shadow-weapon"
+    description:
+      - "Create a partly real masterwork weapon out of shadow."
+  - id: shadowbard
+    castingTime: "1 standard action"
+    components: "V, S, M"
+    range: "close (25 ft. +5 ft./2 levels)"
+    effect: "phantom singer"
+    duration: "1 round/level (D)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/shadowbard.html#shadowbard"
+    description:
+      - "Conjure a shadow performer that can maintain a performance without spending your rounds."
+  - id: shard-of-chaos
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "dart-shaped projectile of chaotic energy"
+    duration: "instantaneous (1d6 rounds)"
+    save: "Will partial (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/shardOfChaos.html#shard-of-chaos"
+    description:
+      - "Damage lawful creatures and potentially slow them."
+  - id: share-memory
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "you and one creature touched"
+    duration: "instantaneous"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/shareMemory.html#share-memory"
+    description:
+      - "Let another creature experience one of your memories or let you experience one of theirs."
+  - id: silk-to-steel
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "one scarf"
+    duration: "1 round/level"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/silkToSteel.html#silk-to-steel"
+    description:
+      - "Turn a scarf into a defensive aid or a whip."
+  - id: simulacrum-lesser
+    castingTime: "1 hour"
+    components: "V, S, M (an ice sculpture of the target plus powdered rubies worth 50 gp per HD of the simulacrum)"
+    duration: "1 hour/level"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/simulacrum.html#simulacrum,-lesser"
+    description:
+      - "Create a limited duplicate without the ordinary simulacrum’s powers. See Simulacrum for the underlying rules."
+  - id: skinsend
+    castingTime: "1 minute"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 hour/level (D)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/skinsend.html#skinsend"
+    description:
+      - "Detach and animate your skin, then control it separately from your body."
+  - id: smug-narcissism
+    castingTime: "1 standard action"
+    components: "V, S, M (a tiny shard of a mirror)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "10 minute/level (D)"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/smugNarcissism.html#smug-narcissism"
+    description:
+      - "Distract the subject with admiration of itself."
+  - id: snapdragon-fireworks
+    castingTime: "1 standard action"
+    components: "S, V, M (a bundle of sulfur wrapped in cloth)"
+    range: "long (400 ft. + 40 ft./level)"
+    effect: "dragon-shaped fireworks"
+    duration: "1 round/level"
+    save: "Reflex negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/snapdragonFireworks.html#snapdragon-fireworks"
+    description:
+      - "Launch steerable, dragon-shaped fireworks."
+  - id: sonic-thrust
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "long (400 ft. + 40 ft./level)"
+    target: "see text"
+    duration: "instantaneous"
+    save: "Will negates (object) or none (see text)"
+    spellResistance: "yes (object) (see text)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/sonicThrust.html#sonic-thrust"
+    description:
+      - "Hurl creatures or objects with focused sound."
+  - id: soothe-construct
+    castingTime: "1 round"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one construct"
+    duration: "instantaneous"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/sootheConstruct.html#soothe-construct"
+    description:
+      - "Calm a construct that might go berserk."
+  - id: spear-of-purity
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "spear-shaped projectile of good energy"
+    duration: "instantaneous (1 round)"
+    save: "Will partial (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/spearOfPurity.html#spear-of-purity"
+    description:
+      - "Harm evil targets with a chance of blinding them."
+  - id: spit-venom
+    castingTime: "1 standard action"
+    components: "V"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "one stream of venom"
+    duration: "instantaneous; see text"
+    save: "Fortitude partial"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/spitVenom.html#spit-venom"
+    description:
+      - "Spit black adder venom at a target and potentially blind it."
+  - id: steal-voice
+    castingTime: "1 standard action"
+    components: "V"
+    range: "medium (100 ft. + 10 ft./level)"
+    target: "one creature"
+    duration: "permanent (D)"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/stealVoice.html#steal-voice"
+    description:
+      - "Inflict a spellblight that interferes with the target’s voice."
+  - id: strangling-hair
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "concentration, up to 1 round/level"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/stranglingHair.html#strangling-hair"
+    description:
+      - "Make your hair reach and grapple enemies."
+  - id: summon-elder-worm
+    castingTime: "1 round"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "one summoned creature"
+    duration: "1 round/level (D)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/summonElderWorm.html#summon-elder-worm"
+    description:
+      - "Call a giant purple worm."
+  - id: summon-froghemoth
+    castingTime: "1 round"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "one summoned creature"
+    duration: "1 round/level (D)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/summonFroghemoth.html#summon-froghemoth"
+    description:
+      - "Summon a froghemoth."
+  - id: summon-minor-ally
+    castingTime: "1 round"
+    components: "V, S, DF"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "1d3 summoned creatures"
+    duration: "1 round/level (D)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/summonMinorAlly.html#summon-minor-ally"
+    description:
+      - "Summon 1d3 Tiny creatures from the minor nature ally list."
+  - id: summon-minor-monster
+    castingTime: "1 round"
+    components: "V, S, F/DF (a tiny bag and a small candle)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "1d3 summoned creatures"
+    duration: "1 round/level (D)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/summonMinorMonster.html#summon-minor-monster"
+    description:
+      - "Summon 1d3 Tiny creatures from the minor monster list."
+  - id: surmount-affliction
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "you"
+    target: "personal"
+    duration: "1 round/level"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/surmountAffliction.html#surmount-affliction"
+    description:
+      - "Briefly suppress one qualifying condition afflicting the subject."
+  - id: symbol-of-healing
+    components: "V, S, M (mercury and phosphorous, plus powdered diamond and opal worth a total of 500 gp)"
+    save: "Will half (harmless) (see text)"
+    spellResistance: "yes (harmless) (see text)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/symbolOfHealing.html#symbol-of-healing"
+    description:
+      - "Inscribe a triggered rune that restores HP to living creatures. See Symbol of Death for the underlying rules."
+  - id: symbol-of-mirroring
+    components: "V, S, M (mercury and phosphorous, plus powdered diamond and opal worth a total of 100 gp)"
+    duration: "see text"
+    save: "Will partial (harmless)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/symbolOfMirroring.html#symbol-of-mirroring"
+    description:
+      - "Inscribe a triggered rune that gives creatures illusory duplicates. See Symbol of Death for the underlying rules."
+  - id: symbol-of-revelation
+    components: "V, S, M (mercury and phosphorous, plus powdered diamond and opal worth a total of 1,000 gp)"
+    save: "none"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/symbolOfRevelation.html#symbol-of-revelation"
+    description:
+      - "Trigger a rune to reveal hidden or illusory things. See Symbol of Death for the underlying rules."
+  - id: symbol-of-scrying
+    components: "V, S, M (mercury and phosphorous, plus powdered diamond and opal worth a total of 1,000 gp)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/symbolOfScrying.html#symbol-of-scrying"
+    description:
+      - "Inscribe a rune that lets you scry on whoever triggers it. See Symbol of Death for the underlying rules."
+  - id: symbol-of-sealing
+    castingTime: "10 minutes"
+    components: "V, S, M (mercury and phosphorous, plus powdered diamond and opal worth a total of 5,000 gp)"
+    range: "0 ft.; see text"
+    effect: "one symbol"
+    duration: "permanent"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/symbolOfSealing.html#symbol-of-sealing"
+    description:
+      - "Create a rune that can seal a passage with force when activated."
+  - id: symbol-of-slowing
+    components: "V, S, M (mercury and phosphorous, plus powdered diamond and opal worth a total of 1,000 gp)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/symbolOfSlowing.html#symbol-of-slowing"
+    description:
+      - "Trigger a rune that slows creatures in its area. See Symbol of Death for the underlying rules."
+  - id: symbol-of-strife
+    components: "V, S, M (mercury and phosphorous, plus powdered diamond opal worth a total of 15,000 gp)"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/symbolOfStrife.html"
+    description:
+      - "Trigger a rune that drives creatures to attack the nearest conscious creature. See Symbol of Death for the underlying rules."
+  - id: symbol-of-vulnerability
+    components: "V, S, M (mercury and phosphorous, plus powdered diamond opal worth a total of 15,000 gp)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/symbolOfVulnerability.html#symbol-of-vulnerability"
+    description:
+      - "Trigger a rune that weakens several of the affected creatures’ defenses. See Symbol of Death for the underlying rules."
+  - id: tar-ball
+    castingTime: "1 standard action"
+    components: "V, S, M (a tiny ball of bitumen)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "ranged attack"
+    duration: "instantaneous"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/tarBall.html#tar-ball"
+    description:
+      - "Throw burning tar that injures a target and hinders its Dexterity."
+  - id: temporary-resurrection
+    castingTime: "10 minutes"
+    components: "V, S, M (diamond dust worth 500 gp)"
+    range: "touch"
+    target: "dead creature touched"
+    duration: "24 hours"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/temporaryResurrection.html#temporary-resurrection"
+    description:
+      - "Return a dead creature to life for a day."
+  - id: terrible-remorse
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "1 living creature"
+    duration: "1 round/level"
+    save: "Will partial (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/terribleRemorse.html#terrible-remorse"
+    description:
+      - "Compel a creature to turn violence against itself."
+  - id: touch-of-slime
+    castingTime: "1 standard action"
+    components: "V, S, M (a drop of acid and a black glass sphere)"
+    range: "touch"
+    target: "living creature touched"
+    duration: "instantaneous"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/touchOfSlime.html#touch-of-slime"
+    description:
+      - "Infect the touched creature with green slime."
+  - id: toxic-gift
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "living creature touched"
+    duration: "instantaneous; see text"
+    save: "Fortitude negates (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/toxicGift.html#toxic-gift"
+    description:
+      - "Transfer the effects of a poison affecting you to a target."
+  - id: transmute-blood-to-acid
+    castingTime: "1 standard action"
+    components: "V, S, M (a wax doll and a vial of acid worth 10 gp)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one living creature"
+    duration: "concentration (maximum 1 round/5 levels)"
+    save: "Fortitude half"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/transmuteBloodToAcid.html#transmute-blood-to-acid"
+    description:
+      - "Turn the subject’s blood to acid that harms it and splashes nearby attackers."
+  - id: unadulterated-loathing
+    castingTime: "1 standard action"
+    components: "V, S, M"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 day/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/unadulteratedLoathing.html#unadulterated-loathing"
+    description:
+      - "Make the subject avoid a chosen creature."
+  - id: unbreakable-construct
+    castingTime: "1 standard action"
+    components: "V, S, M (powdered adamantine worth 100 gp)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one construct"
+    duration: "1 round/level"
+    save: "Will negates (harmless)"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/unbreakableConstruct.html#unbreakable-construct"
+    description:
+      - "Improve a construct’s damage reduction or hardness."
+  - id: undead-anatomy-i
+    castingTime: "1 standard action"
+    components: "V, S, M (a piece of the creature whose form you plan to assume)"
+    range: "personal"
+    target: "you"
+    duration: "1 minute/level (D)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/undeadAnatomy.html#undead-anatomy-i"
+    description:
+      - "Assume the form and selected abilities of a Small or Medium undead creature."
+  - id: undead-anatomy-ii
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/undeadAnatomy.html#undead-anatomy-ii"
+    description:
+      - "Assume a Tiny or Large undead form with additional abilities. See Undead Anatomy I for the underlying rules."
+  - id: undead-anatomy-iii
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/undeadAnatomy.html#undead-anatomy-iii"
+    description:
+      - "Assume a Diminutive or Huge undead form with additional abilities. See Undead Anatomy II for the underlying rules."
+  - id: undead-anatomy-iv
+    duration: "1 minute/level (D) (see text)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/undeadAnatomy.html#undead-anatomy-iv"
+    description:
+      - "Gain access to more undead abilities than undead anatomy III. See Undead Anatomy III for the underlying rules."
+  - id: unholy-ice
+    castingTime: "1 standard action"
+    components: "V, S, M (a flask of unholy water or 5 pounds of powdered silver worth 25 gp)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/unholyIce.html#unholy-ice"
+    description:
+      - "Freeze unholy water into a barrier or into projectiles."
+  - id: unnatural-lust
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 round"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/unnaturalLust.html#unnatural-lust"
+    description:
+      - "Compel a creature to approach and embrace or kiss a designated target."
+  - id: unprepared-combatant
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 minute/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/unpreparedCombatant.html#unprepared-combatant"
+    description:
+      - "Impose a −4 penalty on the subject’s initiative and Reflex saves."
+  - id: unshakable-chill
+    castingTime: "1 standard action"
+    components: "V, S, M"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "10 minutes/level; see text"
+    save: "Fortitude negates (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/unshakableChill.html#unshakable-chill"
+    description:
+      - "Inflict the effects of severe cold on the target."
+  - id: utter-contempt
+    castingTime: "1 standard action"
+    components: "V, S, M (spittle)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 minute/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/utterContempt.html#utter-contempt"
+    description:
+      - "Worsen the subject’s attitude toward someone by two steps."
+  - id: vengeful-outrage
+    castingTime: "1 round"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 minute/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/vengefulOutrage.html#vengeful-outrage"
+    description:
+      - "Compel the target to pursue vengeance against a designated creature."
+  - id: vermin-shape-i
+    castingTime: "1 standard action"
+    components: "V, S, M (a piece of the creature whose form you plan to assume)"
+    range: "personal"
+    target: "you"
+    duration: "1 minute/level"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/verminShape.html#vermin-shape-i-"
+    description:
+      - "Take a Small or Medium vermin form and gain selected vermin abilities."
+  - id: vermin-shape-ii
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/verminShape.html#vermin-shape-ii"
+    description:
+      - "Take a Tiny or Large vermin form and gain additional abilities. See Vermin Shape I for the underlying rules."
+  - id: vestment-of-the-champion
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "armor or shield touched"
+    duration: "1 minute/level"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/vestmentOfTheChampion.html#vestment-of-the-champion"
+    description:
+      - "Enhance armor or a shield by +1 per four caster levels, up to the spell’s cap."
+  - id: virtuoso-performance
+    castingTime: "1 standard action"
+    components: "V"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/virtuosoPerformance.html#virtuoso-performance"
+    description:
+      - "Run a second bardic performance at the same time as the first."
+  - id: vision-of-hell
+    castingTime: "1 standard action"
+    components: "V, M (a pinch of brimstone)"
+    range: "medium (100 ft. + 10 ft./level)"
+    effect: "50-ft.-radius emanation"
+    duration: "1 minute/level (D)"
+    save: "Will negates"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/visionOfHell.html#vision-of-hell"
+    description:
+      - "Make the area look hellish and shake eligible creatures."
+  - id: vitriolic-mist
+    castingTime: "1 standard action"
+    components: "V, S, M (a piece of lemon rind)"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level (D)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/vitriolicMist.html#vitriolic-mist"
+    description:
+      - "Gain a version of fire shield that retaliates with acid."
+  - id: vocal-alteration
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one humanoid creature"
+    duration: "1 minute/level"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/vocalAlteration.html#vocal-alteration"
+    description:
+      - "Change the sound of the subject’s voice."
+  - id: volcanic-storm
+    castingTime: "1 standard action"
+    components: "V, S, M/DF (obsidian and ash)"
+    range: "long (400 ft. + 40 ft./level)"
+    area: "cylinder (20-ft. radius, 40 ft. high)"
+    duration: "1 round/level (D)"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/volcanicStorm.html#volcanic-storm"
+    description:
+      - "Rain hot debris that deals 5d6 damage and hinders the area."
+  - id: wall-of-sound
+    castingTime: "1 standard action"
+    components: "V, S, M (a tuning fork and a quartz crystal)"
+    range: "medium (100 ft. + 10 ft./level)"
+    effect: "translucent wall of sound up to 20 ft. long/level or a ring of sound with a radius of up to 5 ft./two levels; either form 20 ft. high"
+    duration: "concentration + 1 round/level"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/wallOfSound.html#wall-of-sound"
+    description:
+      - "Create a wall of sound that resists passage and deals sonic damage."
+  - id: wartrain-mount
+    castingTime: "1 minute"
+    components: "V, S, M (a swatch of black cloth)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one indifferent or friendly animal"
+    duration: "1 hour/level"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/wartrainMount.html#wartrain-mount"
+    description:
+      - "Grant an animal the general-purpose combat training package."
+  - id: waves-of-ecstasy
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "30 ft."
+    area: "cone-shaped burst"
+    duration: "1 round/level; see text"
+    save: "Will partial (see text)"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/wavesOfEcstasy.html#waves-of-ecstasy"
+    description:
+      - "Send waves that can stun or stagger creatures."
+  - id: web-shelter
+    castingTime: "1 minute"
+    components: "V, S, DF"
+    range: "close (25 ft. + 5 ft./two levels)"
+    effect: "5 ft.–10 ft. diameter web sphere or 5 ft.–20 ft. hemisphere"
+    duration: "1 hour/level (D)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/webShelter.html#web-shelter"
+    description:
+      - "Spin a temporary protective shelter from webs."
+  - id: witness
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "long (400 ft. + 40 ft./level)"
+    target: "one living creature"
+    duration: "1 minute/level (D)"
+    save: "Will negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/witness.html#witness"
+    description:
+      - "Perceive what a distant subject sees and hears."
+  - id: wooden-phalanx
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "medium (100 ft. + 10 ft./level)"
+    effect: "three or more wood golems, no two of which can be more than 30 ft. apart (see text)"
+    duration: "1 hour/level (D)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/woodenPhalanx.html#wooden-phalanx"
+    description:
+      - "Summon 1d4+2 temporary wood golems."
+  - id: word-of-resolve
+    castingTime: "1 immediate action"
+    components: "V, DF"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one ally"
+    duration: "instantaneous"
+    save: "Will negate (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/wordOfResolve.html#word-of-resolve"
+    description:
+      - "Let an ally reroll a saving throw against charm or fear."
+  - id: youthful-appearance
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "touch"
+    target: "creature touched"
+    duration: "1 hour/level"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/youthfulAppearance.html#youthful-appearance"
+    description:
+      - "Give the recipient the appearance of a younger age."

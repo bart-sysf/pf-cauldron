@@ -1,3 +1,4 @@
+import { turnedOffExpansionSpell } from '../catalog/character-catalog';
 import type { Catalog } from '../catalog/types';
 import { emptySession, type CharacterChoices, type PreparedSpell } from './character';
 import { setRounds, toggleEffect } from './session';
@@ -78,9 +79,10 @@ export const castPrepared = (choices: CharacterChoices, classId: string, index: 
     at === index ? { ...spell, cast: true, ...(components.length ? { components } : {}) } : spell));
 
 /** Indexes of the uncast, non-domain prepared spells of `level` or higher that a cleric can give up for a cure. */
-export function cureCandidates(choices: CharacterChoices, classId: string, level: number): number[] {
+export function cureCandidates(choices: CharacterChoices, classId: string, level: number, catalog?: Catalog): number[] {
   return (choices.spells?.classes[classId]?.prepared ?? []).flatMap((spell, index) =>
-    spell.slotLevel >= level && spell.slot !== 'domain' && !spell.cast ? [index] : []);
+    spell.slotLevel >= level && spell.slot !== 'domain' && !spell.cast
+      && !(catalog && turnedOffExpansionSpell(catalog, spell.spellId)) ? [index] : []);
 }
 
 export const castCure = (choices: CharacterChoices, classId: string, index: number, cureId: string) =>

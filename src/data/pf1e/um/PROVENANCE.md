@@ -1,0 +1,32 @@
+# Ultimate Magic catalog
+
+The Pathfinder First Edition mechanics in this directory are Open Game Content
+under the Open Game License version 1.0a from Pathfinder Roleplaying Game
+Ultimate Magic (© 2011, Paizo Publishing, LLC; Authors: Jason Bulmahn, Tim
+Hitchcock, Colin McComb, Rob McCreary, Jason Nelson, Stephen Radney-MacFarland,
+Sean K Reynolds, Owen K.C. Stephens, and Russ Taylor). See the Ultimate Magic
+entry in Section 15 of the [Open Game License](../core/OGL-1.0a.txt).
+
+The rules baseline is the legacy PRD on Archives of Nethys and Paizo's
+first-to-second printing errata v1.0, dated 2012-03-30.
+[Paizo book and errata](https://store.paizo.com/pathfinder-roleplaying-game-ultimate-magic-ogl-pdf/)
+
+- `spells.yaml` covers 223 spells for Core classes and the inquisitor.
+  Blood Transcription is Wizard 2 only, Haunting Mists includes Bard 2,
+  Cold Ice Strike uses the full entry's 30-foot line, and Oracle's Vessel
+  is omitted because its detailed entry is Oracle-only.
+  [Spell lists](https://legacy.aonprd.com/ultimateMagic/ultimateMagicSpellLists.html) · [Spell index](https://legacy.aonprd.com/ultimateMagic/ultimateMagicSpellIndex.html)
+- `texts/spells.yaml` contains the available spell stat lines, Cauldron's
+  short effect summaries, and individual PRD links. It loads separately
+  when the Spells tab needs it.
+- `feats.yaml` covers 51 feats with prerequisites for supported classes.
+  The sheet applies Extended Bane, Pure Faith and Uncanny Alertness.
+  Piercing Spell adjusts prepared slots. The other metamagic feats display
+  their slot adjustments and rules for use at the table. Toppling Spell
+  follows the full rule for force spells.
+  [Feats](https://legacy.aonprd.com/ultimateMagic/ultimateMagicFeats.html)
+- `class-choice-options.yaml` adds Ensemble to the inquisitor and cavalier
+  teamwork feat choices.
+
+Magus, archetypes, oracle-specific additions and the book's other class
+options and chapter subsystems are outside this release.

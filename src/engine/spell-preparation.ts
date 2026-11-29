@@ -1,4 +1,4 @@
-import { turnedOffUcSpell } from '../catalog/character-catalog';
+import { turnedOffExpansionSpell } from '../catalog/character-catalog';
 import { abilityNames, type Catalog, type CharacterClass, type Spell } from '../catalog/types';
 import type { CharacterChoices, PreparedSpell, SavedPreparation } from './character';
 import { spellbookIds } from './inventory';
@@ -170,7 +170,7 @@ function metamagicOf(ctx: PrepContext, id: string) {
 }
 const tags: Record<string, string> = {
   'empower-spell': 'Empowered', 'enlarge-spell': 'Enlarged', 'extend-spell': 'Extended', 'heighten-spell': 'Heightened',
-  'maximize-spell': 'Maximized', 'quicken-spell': 'Quickened', 'silent-spell': 'Silent', 'still-spell': 'Still', 'widen-spell': 'Widened',
+  'maximize-spell': 'Maximized', 'piercing-spell': 'Piercing', 'quicken-spell': 'Quickened', 'silent-spell': 'Silent', 'still-spell': 'Still', 'widen-spell': 'Widened',
 };
 export const metamagicTag = (featId: string) => tags[featId] ?? featId;
 
@@ -303,7 +303,7 @@ export function preparationIssues(prepared: PreparedSpell[], ctx: PrepContext): 
     const field = `spells:${classId}:${entry.slotLevel}`;
     const spell = findSpell(ctx.catalog, entry.spellId);
     if (!spell) {
-      const disabledSpell = turnedOffUcSpell(ctx.catalog, entry.spellId, 'Remove it from your prepared spells');
+      const disabledSpell = turnedOffExpansionSpell(ctx.catalog, entry.spellId, 'Remove it from your prepared spells');
       if (disabledSpell) issues.push({ field, message: disabledSpell.message });
       continue;
     }

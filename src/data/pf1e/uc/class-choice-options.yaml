@@ -35,7 +35,7 @@ entries:
     groupId: class-features
     grantId: inquisitor-teamwork-feat
     prerequisites:
-      - { kind: feat-count, ids: [allied-spellcaster, back-to-back, broken-wing-gambit, cavalry-formation, combat-medic, coordinated-defense, coordinated-maneuvers, duck-and-cover, enfilading-fire, escape-route, feint-partner, improved-back-to-back, improved-feint-partner, lookout, outflank, pack-attack, paired-opportunists, precise-strike, seize-the-moment, shake-it-off, shield-wall, shielded-caster, stealth-synergy, swap-places, tandem-trip, target-of-opportunity, team-pickpocketing], count: 2, label: "other teamwork feats" }
+      - { kind: feat-count, ids: [allied-spellcaster, back-to-back, broken-wing-gambit, cavalry-formation, combat-medic, coordinated-defense, coordinated-maneuvers, duck-and-cover, enfilading-fire, escape-route, feint-partner, improved-back-to-back, improved-feint-partner, lookout, outflank, pack-attack, paired-opportunists, precise-strike, seize-the-moment, shake-it-off, shield-wall, shielded-caster, stealth-synergy, swap-places, tandem-trip, target-of-opportunity, team-pickpocketing, ensemble], count: 2, label: "other teamwork feats" }
       - { kind: minimum-bab, value: 10 }
     effects: [{ kind: grant-feat, id: coordinated-charge }]
   - id: inquisitor-teamwork-enfilading-fire
@@ -45,7 +45,7 @@ entries:
     prerequisites:
       - { kind: feat, id: point-blank-shot }
       - { kind: feat, id: precise-shot }
-      - { kind: feat-count, ids: [allied-spellcaster, back-to-back, broken-wing-gambit, cavalry-formation, combat-medic, coordinated-charge, coordinated-defense, coordinated-maneuvers, duck-and-cover, escape-route, feint-partner, improved-back-to-back, improved-feint-partner, lookout, outflank, pack-attack, paired-opportunists, precise-strike, seize-the-moment, shake-it-off, shield-wall, shielded-caster, stealth-synergy, swap-places, tandem-trip, target-of-opportunity, team-pickpocketing], count: 1, label: "other teamwork feat" }
+      - { kind: feat-count, ids: [allied-spellcaster, back-to-back, broken-wing-gambit, cavalry-formation, combat-medic, coordinated-charge, coordinated-defense, coordinated-maneuvers, duck-and-cover, escape-route, feint-partner, improved-back-to-back, improved-feint-partner, lookout, outflank, pack-attack, paired-opportunists, precise-strike, seize-the-moment, shake-it-off, shield-wall, shielded-caster, stealth-synergy, swap-places, tandem-trip, target-of-opportunity, team-pickpocketing, ensemble], count: 1, label: "other teamwork feat" }
     effects: [{ kind: grant-feat, id: enfilading-fire }]
   - id: inquisitor-teamwork-escape-route
     name: "Escape Route"

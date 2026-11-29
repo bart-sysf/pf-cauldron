@@ -1,4 +1,5 @@
 import { ref } from 'vue';
+import { turnedOffExpansionSpell } from '../catalog/character-catalog';
 import type { Catalog } from '../catalog/types';
 import type { CharacterChoices, Inventory } from '../engine/character';
 import {
@@ -38,6 +39,7 @@ export function useSpellComponents(props: { catalog: Catalog; choices: Character
    * Otherwise opens the component sheet.
    */
   function begin(spellId: string, classId: string, options: { name: string; anyway: boolean }, finish: (result: CastResult) => void) {
+    if (turnedOffExpansionSpell(props.catalog, spellId)) return;
     const ask = componentAsk(props.catalog, spellId, classId);
     const { needs } = componentNeeds(props.catalog, spellId, classId);
     if (ask || (!options.anyway && missingNeeds(props.choices.inventory, needs).length)) {
@@ -50,6 +52,7 @@ export function useSpellComponents(props: { catalog: Catalog; choices: Character
     const target = pending.value;
     if (!target) return;
     pending.value = undefined;
+    if (turnedOffExpansionSpell(props.catalog, target.spellId)) return;
     target.finish(resolve(target.spellId, target.classId, choice));
   }
   return { pending, lineFor, begin, confirm, resolve, fullName };

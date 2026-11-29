@@ -1,0 +1,8 @@
+kind: manifest
+id: um
+name: Ultimate Magic catalog
+book: Pathfinder RPG Ultimate Magic
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://legacy.aonprd.com/ultimateMagic/ultimateMagicSpellIndex.html
