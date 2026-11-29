@@ -399,3 +399,42 @@ entries:
     note: "Add one spell known from the inquisitor spell list. This spell must be at least one level below the highest spell level the inquisitor can cast."
     prerequisites: [{ kind: race, id: human }, { kind: class, id: inquisitor }]
     effects: []
+  - id: apg-favored-dwarf-oracle
+    name: Reduce a weapon’s nonproficiency penalty
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored:
+      perPicks: 1
+    note: Choose one weapon to reduce its nonproficiency penalty by 1. At four picks for that weapon, gain proficiency.
+    prerequisites:
+      - kind: race
+        id: dwarf
+      - kind: class
+        id: oracle
+    effects: []
+  - id: apg-favored-gnome-oracle
+    name: +1/2 effective curse level
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored:
+      perPicks: 1
+    note: Every two selections increase your effective oracle curse level by 1.
+    prerequisites:
+      - kind: race
+        id: gnome
+      - kind: class
+        id: oracle
+    effects: []
+  - id: apg-favored-human-oracle
+    name: Learn an additional oracle spell
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored:
+      perPicks: 1
+    note: Learn one additional oracle spell at least one spell level below the highest spell level you can cast.
+    prerequisites:
+      - kind: race
+        id: human
+      - kind: class
+        id: oracle
+    effects: []

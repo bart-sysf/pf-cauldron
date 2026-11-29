@@ -1,6 +1,6 @@
 # Cauldron
 
-Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), the cavalier and inquisitor classes, character traits, alternate racial traits, favored class options, feats and spells from the Advanced Player's Guide and, from Ultimate Equipment, weapons, armor, special materials, special abilities, gear, kits and services and, from Ultimate Combat, the samurai class, feats with style stances, spells and firearms. Optional Carrion Crown campaign traits can be enabled per character. It also supports crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
+Cauldron is a free Pathfinder First Edition character workbench at https://cauldron.sysf.app. It covers the full Core Rulebook (7 races, 11 classes, levels 1–20 with multiclassing), plus the cavalier, inquisitor and oracle classes, character traits, alternate racial traits, favored class options, feats and spells from the Advanced Player's Guide. Ultimate Equipment adds weapons, armor, special materials, special abilities, gear, kits and services. Ultimate Combat adds the samurai class, feats with style stances, spells and firearms. Optional Carrion Crown campaign traits can be enabled per character. It also supports crafting, companions and mounts, per-character homebrew items and boons, a play sheet for the table and optional sync between devices. Player documentation lives in the app at `/guide/`.
 
 ## Develop locally
 
@@ -101,6 +101,8 @@ Gear such as `earplugs` sets `wornOnly: true` to apply its effects only while th
 A `services` document defines payments that only appear in the gold log. For example, `common-inn-stay` costs 50 cp per night. A service with `spellcasting: true` calculates the price from the selected spell, caster level and costly components.
 
 A `spell-levels` document adds class levels to spells defined elsewhere. APG lists `{ spell: cure-light-wounds, levels: { inquisitor: 1 } }` to add the spell to the inquisitor list. The loader checks that the spell and class exist and that the spell has no level for that class yet.
+
+Oracle uses the enabled cleric list for ordinary spell choices. APG's `spell-grants-oracle.yaml` lists automatic spells under the mystery or curse option that grants them. Each entry gives the spell ID, Oracle spell level, unlock threshold and whether the threshold uses Oracle or effective curse level. The builder grants cure or inflict spells from the option picked on the first Oracle level. At the table, Oracle spell slots and revelation counters reset on rest. Nature's Bonded Mount is picked on the Mount tab.
 
 An `any-of` prerequisite passes when one of its `rules` passes. Crane Style uses `{ kind: any-of, rules: [{ kind: minimum-bab, value: 2 }, { kind: minimum-class-level, id: monk, value: 1 }] }`.
 

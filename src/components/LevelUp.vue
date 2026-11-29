@@ -7,6 +7,7 @@ import { abilities, abilityNames, evaluateCharacter, type AdvancementEntry, type
 import { changePicks, type ChoiceCommand } from '../engine/choices';
 import { evaluateAdvancement, rollHitDie } from '../engine/progression';
 import { favoredOptions } from '../engine/favored';
+import { spellLevelFor } from '../engine/spell-progression';
 import { evaluateLevelEdit, levelRows } from '../engine/level-edit';
 import { newClassPreview } from '../engine/class-preview';
 import { flash } from './useFlash';
@@ -165,8 +166,13 @@ function updateRanks(id: string, value: string) {
   draft.value.skillRanks = ranks;
 }
 function replacementName(id: string) {
-  return props.catalog.spells.find((entry) => entry.id === id)?.name
-    ?? props.catalog.feats.find((entry) => entry.id === id)?.name ?? id;
+  const spell = props.catalog.spells.find((entry) => entry.id === id);
+  if (spell && draft.value.classId === 'oracle') {
+    const casting = evaluation.value.preview.classHistory.find(({ id }) => id === 'oracle')?.casting;
+    const level = spellLevelFor(spell, 'oracle', casting);
+    return level === undefined ? spell.name : `${spell.name} (level ${level})`;
+  }
+  return spell?.name ?? props.catalog.feats.find((entry) => entry.id === id)?.name ?? id;
 }
 function operation(grantId: string) {
   return draft.value.replacements.find((entry) => entry.grantId === grantId);
@@ -290,7 +296,11 @@ async function apply() {
             <label for="advance-favored">Favored class benefit</label>
             <SearchableSelect id="advance-favored" :model-value="draft.favoredBenefit ?? ''" search-label="Search benefits"
               placeholder="Choose a benefit" :options="[{ value: 'hp', label: '+1 maximum HP' }, { value: 'skill', label: '+1 skill rank' },
-                ...favoredOptions(catalog, choices.raceId, evaluation.entry.id).map((option) => ({ value: option.id, label: option.name }))]"
+                ...favoredOptions(catalog, choices.raceId, evaluation.entry.id).map((option) => ({
+                  value: option.id, label: option.name,
+                  disabled: option.id === 'apg-favored-human-oracle' && !!evaluation.favoredSpellReason,
+                  title: option.id === 'apg-favored-human-oracle' ? evaluation.favoredSpellReason : undefined,
+                }))]"
               @update:model-value="draft.favoredBenefit = $event || undefined" />
           </div>
         </div>

@@ -1,5 +1,5 @@
 import type { AbilityId, Catalog, Companion, CompanionAttack, CompanionSize } from '../catalog/types';
-import type { CharacterChoices, evaluateCharacter } from './character';
+import type { CharacterChoices, CompanionChoices, evaluateCharacter } from './character';
 import { optionDetail } from './choices';
 import { companionTricks } from './companion-tricks';
 
@@ -90,6 +90,13 @@ const sources: readonly CompanionSource[] = [
     contributions: [{ classId: 'samurai', offset: 0 }],
   },
 ];
+const oracleBond = 'oracle-revelation-nature-bonded-mount';
+const oracleSource: CompanionSource = {
+  grantId: 'oracle-bonded-mount', kind: 'mount', classId: 'oracle', subLabel: 'Oracle bonded mount',
+  contributions: [{ classId: 'oracle', offset: 0 }],
+};
+export const oracleMountIds = ['camel', 'horse', 'pony', 'wolf', 'dog', 'boar'] as const satisfies
+  readonly NonNullable<CompanionChoices['oracleMount']>[];
 const kindLabels: Record<CompanionKind, { label: string; subLabel: string }> = {
   animal: { label: 'Companion', subLabel: 'Animal companion' },
   mount: { label: 'Mount', subLabel: 'Mount' },
@@ -224,8 +231,34 @@ function companionSource(catalog: Catalog, result: Result) {
   return null;
 }
 
+export function oracleMountOptions(catalog: Catalog, result: Result) {
+  if (!result.progression.ownedFeatureIds.has(oracleBond) || companionSource(catalog, result)) return [];
+  const level = result.classBreakdown.find(({ id }) => id === 'oracle')?.level ?? 0;
+  if (!level) return [];
+  const species = result.race?.size === 'small'
+    ? [...oracleMountIds.slice(2, 4), ...(level >= 4 ? oracleMountIds.slice(4) : [])]
+    : oracleMountIds.slice(0, 2);
+  return catalog.companions.filter(({ id }) => species.some((candidate) => candidate === id)
+    && catalog.sourceIdByKind.companions[id] === 'core');
+}
+
+export function replaceOracleMount(catalog: Catalog, result: Result, current: CompanionChoices, id: string): CompanionChoices | undefined {
+  const species = oracleMountIds.find((candidate) => candidate === id);
+  if (!species || current.oracleMount === species || !oracleMountOptions(catalog, result).some(({ id }) => id === species)) return;
+  return { ...(current.name ? { name: current.name } : {}), oracleMount: species };
+}
+
+function oracleCompanion(catalog: Catalog, choices: CharacterChoices, result: Result) {
+  const entry = oracleMountOptions(catalog, result).find(({ id }) => id === choices.companion?.oracleMount);
+  const option = catalog.choiceOptions.find(({ id }) => id === oracleBond);
+  const oracle = result.classBreakdown.find(({ id }) => id === 'oracle');
+  return entry && option && oracle ? {
+    source: oracleSource, entry, option, classLevel: oracle.level, level: oracle.level, levelParts: [`${oracle.name} ${oracle.level}`],
+  } : undefined;
+}
+
 export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, result: Result): CompanionView | null {
-  const found = companionSource(catalog, result);
+  const found = companionSource(catalog, result) ?? oracleCompanion(catalog, choices, result);
   if (!found) return null;
   const { source, entry, option, classLevel, level, levelParts } = found;
   const kind: CompanionKind = source.kind;
@@ -303,7 +336,7 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
   scores.str += progression.strDex;
   scores.dex += progression.strDex;
   for (const id of requested.slice(0, increaseCount)) scores[id] += 1;
-  if (source.divine) scores.int = Math.max(scores.int, 6);
+  if (source.divine || source.classId === 'oracle') scores.int = Math.max(scores.int, 6);
   const abilities = toAbilities(scores);
   const size = block.size;
   const hd = progression.hd;
@@ -344,7 +377,7 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
       }),
     };
   });
-  const nonDivineMount = kind === 'mount' && !source.divine;
+  const nonDivineMount = source.classId === 'cavalier' || source.classId === 'samurai';
   const special = nonDivineMount
     ? [...new Set([...block.special, ...progressionSpecials(level).filter((entry) => entry !== 'Share spells'),
       'Combat trained', 'Light Armor Proficiency'])]

@@ -382,9 +382,10 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     }
     const proficient = Boolean(unarmed) || isWeaponProficient(catalog, weapon.id, input.proficiency);
     if (!proficient) {
-      total -= 4;
+      const penalty = -4 + (input.proficiency.nonproficiencyReductions?.get(weapon.id) ?? 0);
+      total += penalty;
       notes.push('Not proficient');
-      attackParts.push({ label: 'Not proficient', value: -4 });
+      attackParts.push({ label: 'Not proficient', value: penalty });
     }
     if (entry.broken) {
       total -= 2;

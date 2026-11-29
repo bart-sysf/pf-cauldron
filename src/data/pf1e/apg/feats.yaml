@@ -1247,3 +1247,12 @@ entries:
     prerequisites:
       - { kind: "race", id: "halfling" }
     effects: []
+  - id: extra-revelation
+    name: Extra Revelation
+    note: Choose an additional revelation for which you qualify from your mystery.
+    category: general
+    repeatable: true
+    prerequisites:
+      - kind: class-feature
+        id: oracle-revelation
+    effects: []

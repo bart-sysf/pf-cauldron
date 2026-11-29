@@ -37,6 +37,7 @@ function featToOption(catalog: Catalog, feat: Feat, ignorePrerequisites = false)
     id: feat.id, name: feat.name, source: catalog.sourceByKind.feats[feat.id], featId: feat.id,
     detail: [...(feat.note ? [feat.note] : []), ...feat.effects.map((effect) => effectDescription(effect, undefined, catalog))],
     effects: feat.effects, featSubject: featSubject(feat), prerequisites: ignorePrerequisites ? [] : feat.prerequisites,
+    repeat: feat.repeatable,
   };
 }
 
@@ -61,7 +62,7 @@ function classRestriction(catalog: Catalog, choices: CharacterChoices, optionId:
   }
 }
 
-function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOption[] {
+export function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOption[] {
   if (grant.pool.kind === 'feats') return featPool(catalog, grant.pool.category);
   return catalog.choiceOptions.filter((option) => option.groupId === grant.groupId && (!option.grantId || option.grantId === grant.id))
     .flatMap((option) => {
@@ -157,7 +158,7 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
     for (const { grant, key, index, option } of selections) {
       const id = `${grant.id}:${index}`;
       if (selected.has(id) || !option || index >= grant.count || optionReason(grant, option)) continue;
-      if ((!grant.allowRepeat && !option.repeat && features.has(key)) || (option.featId && feats.has(option.featId))) continue;
+      if (!option.repeat && ((!grant.allowRepeat && features.has(key)) || (option.featId && feats.has(option.featId)))) continue;
       if (selections.some((entry) => entry.grant === grant && entry.index < index && entry.key === key)) continue;
       selected.set(id, { grant, option });
       features.add(key);
@@ -206,7 +207,7 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
         ...option,
         reason: optionReason(grant, option)
           ?? (values.some(({ key }) => key === option.id) || (!grant.allowRepeat && !option.repeat && features.has(option.id))
-            || (option.featId && feats.has(option.featId)) ? 'Already selected.' : undefined),
+            || (!option.repeat && option.featId && feats.has(option.featId)) ? 'Already selected.' : undefined),
       })),
     };
     if (!active && !values.length) continue;

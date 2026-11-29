@@ -2,6 +2,7 @@ import { pointBuyBudgets, pointBuyCosts, rolledTotal, type AbilityRoll, type Poi
 import { abilities, alignments, characterSteps, combatOptionIds, customStats, handednessOptions, type CharacterChoices } from '../engine/character.ts';
 import type { AbilityId } from '../catalog/types.ts';
 import { companionTricks } from '../engine/companion-tricks.ts';
+import { oracleMountIds } from '../engine/companion';
 import { homebrewSourcesSchema } from '../catalog/homebrew-schema.ts';
 
 const SCHEMA_VERSION = 4;
@@ -288,6 +289,7 @@ function isCrafting(value: unknown): boolean {
 const trickIds: readonly string[] = companionTricks.map(({ id }) => id);
 function isCompanionChoices(value: unknown): boolean {
   return object(value) && (value.name === undefined || (typeof value.name === 'string' && value.name.length <= 40))
+    && (value.oracleMount === undefined || oracleMountIds.some((id) => id === value.oracleMount))
     && (value.increases === undefined || (Array.isArray(value.increases) && value.increases.length <= 4
       && value.increases.every((id) => abilities.includes(id as AbilityId))))
     && (value.feats === undefined || (stringList(value.feats) && (value.feats as string[]).length <= 10))

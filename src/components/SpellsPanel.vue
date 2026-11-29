@@ -4,6 +4,7 @@ import type { PreparedSpell } from '../engine/character';
 import { materialList, returnComponents } from '../engine/spell-components';
 import { concentration, actionLabel, buffForSpell, castCure, castPrepared, cureCandidates, cureDice, cureSpellId, durationLabel, resolveRange, restorePrepared, saveLabel, startBuff } from '../engine/spell-casting';
 import { isPreparedCaster } from '../engine/spell-preparation';
+import { spellLevelFor } from '../engine/spell-progression';
 import { useSlot } from '../engine/session';
 import { loadSpellTexts, type SpellText } from '../catalog/spell-texts';
 import CureSheet, { type CureChoice } from './CureSheet.vue';
@@ -44,7 +45,7 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   const prepares = isPreparedCaster(characterClass);
   const modifier = props.result.currentAbilities[casting.ability].modifier ?? 0;
   const cl = casting.casterLevel;
-  const known = [...casting.granted, ...casting.learned];
+  const known = [...casting.granted, ...casting.learned, ...(casting.castOnly ?? [])];
   const unique = (list: typeof known) => [...new Map(list.map((spell) => [spell.id, spell])).values()];
   const stored = props.choices.spells?.classes[entry.id]?.prepared ?? [];
   const slotLevels = casting.slots.filter(({ level, accessible }) => level >= 1 && accessible);
@@ -59,13 +60,13 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
     const count = prepares ? preparedCount : total;
     return {
       level: slot.level, total, count, left: count - used, dc, defensive: 15 + 2 * slot.level, rows,
-      known: prepares ? [] : unique(known.filter((spell) => spell.levels[entry.id] === slot.level)),
+      known: prepares ? [] : unique(known.filter((spell) => spellLevelFor(spell, entry.id, casting) === slot.level)),
       cure: entry.id === 'cleric' ? cureSpellId(slot.level) : undefined,
     };
   });
   const orisons = prepares
     ? stored.filter(({ slotLevel }) => slotLevel === 0).map(({ spellId }) => spellName(spellId))
-    : unique(known.filter((spell) => spell.levels[entry.id] === 0)).map(({ name }) => sentence(name));
+    : unique(known.filter((spell) => casting.slots[0]?.atWill && spellLevelFor(spell, entry.id, casting) === 0)).map(({ name }) => sentence(name));
   return [{ id: entry.id, name: entry.name, prepares, cl, modifier, levels, orisons, conc: concentration(cl, modifier, combatCasting.value) }];
 }));
 const touchLine = computed(() => `Melee touch ${signed(props.combat.stats.melee)} · Ranged touch ${signed(props.combat.stats.ranged)}`);

@@ -16,7 +16,7 @@ import {
 } from '../engine/character-sections';
 import type { ChoiceCommand } from '../engine/choices';
 import { dashboardActions, primaryAction as choosePrimary } from '../engine/dashboard-actions';
-import { evaluateCompanion } from '../engine/companion';
+import { evaluateCompanion, oracleMountOptions } from '../engine/companion';
 import { levelCap } from '../engine/progression';
 import { alternateTraits, favoredClassLimit } from '../engine/racial-traits';
 import { exportDocument, exportFileName, rosterDocument, rosterFileName } from '../engine/export-file';
@@ -145,6 +145,8 @@ watch(
 );
 const casts = computed(() => current.value.progression.classHistory.some(({ casting }) => casting && casting.casterLevel >= 1));
 const companion = computed(() => evaluateCompanion(catalog.value, choices.value, current.value));
+const companionLabel = computed(() => companion.value?.label
+  ?? (oracleMountOptions(catalog.value, current.value).length ? 'Mount' : undefined));
 const levelUpHref = computed(() => characterHref({ mode: 'level-up' }, activeId.value));
 const actionList = computed(() => dashboardActions(current.value));
 const reminders = computed(() => readinessReminders(catalog.value, choices.value, current.value));
@@ -653,7 +655,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   </header>
   <FlashNotices />
   <CharacterNav v-if="phase === 'character' && active" :view="view" :character-id="activeId"
-    :editor-label="editorLabel" :back-href="dashboardHref" :casts="casts" :companion="companion?.label" />
+    :editor-label="editorLabel" :back-href="dashboardHref" :casts="casts" :companion="companionLabel" />
   <p v-if="phase === 'character' && active?.message" class="error sheet-error app-shell" role="alert">{{ active.message }}</p>
 
   <main v-if="phase === 'loading'" class="app-shell entry" aria-busy="true">

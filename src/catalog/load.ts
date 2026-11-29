@@ -59,7 +59,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const manifests: Manifest[] = [];
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind' | 'sourceIdByKind'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
-    spellGrants: { domains: {}, bloodlines: {} },
+    spellGrants: { domains: {}, bloodlines: {}, oracle: {} },
     choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], conditions: [], companions: [],
   };
   const entities = new Map<string, string>();
@@ -75,7 +75,9 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     manifestIds.set(kind, byKind);
   }
   const spellLevels: { spell: string; levels: Record<string, number>; location: string }[] = [];
-  const spellGrantLocations = { domains: new Map<string, string>(), bloodlines: new Map<string, string>() };
+  const spellGrantLocations = {
+    domains: new Map<string, string>(), bloodlines: new Map<string, string>(), oracle: new Map<string, string>(),
+  };
   function addEntity(kind: string, entry: Entity, location: string, source: string) {
     if (entry.id.startsWith('hb-')) fail(location, 'IDs starting with hb- are reserved for homebrew');
     const byKind = typedSources.get(kind) ?? new Map<string, string>();
@@ -122,11 +124,16 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       }
       if (document.kind === 'spell-grants') {
         for (const key of ['domains', 'bloodlines'] as const) {
-          for (const [id, rows] of Object.entries(document[key])) {
+          for (const [id, rows] of Object.entries(document[key] ?? {})) {
             register(spellGrantLocations[key], id, `${file}: ${key}.${id}`, 'spell grant');
             catalog.spellGrants[key][id] = rows;
             recordManifest(`spell-grants:${key}`, id);
           }
+        }
+        for (const [id, rows] of Object.entries(document.oracle ?? {})) {
+          register(spellGrantLocations.oracle, id, `${file}: oracle.${id}`, 'spell grant');
+          catalog.spellGrants.oracle[id] = rows;
+          recordManifest('spell-grants:oracle', id);
         }
         continue;
       }
@@ -425,6 +432,17 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         if (Number(level) > (key === 'domains' ? 9 : 20)) fail(`${location}.${level}`, 'invalid grant level');
         references(`${location}.${level}`, [spellId], spellIds);
       }
+    }
+  }
+  for (const [id, rows] of Object.entries(catalog.spellGrants.oracle)) {
+    const location = spellGrantLocations.oracle.get(id)!;
+    if (!optionIds.has(id)) fail(location, `unknown choice option ${id}`);
+    const seen = new Set<string>();
+    for (const [index, { spell }] of rows.entries()) {
+      const at = `${location}.${index}.spell`;
+      if (!spellIds.has(spell)) fail(at, `unknown reference ${spell}`);
+      if (seen.has(spell)) fail(at, `duplicate spell ${spell}`);
+      seen.add(spell);
     }
   }
   for (const race of catalog.races) {

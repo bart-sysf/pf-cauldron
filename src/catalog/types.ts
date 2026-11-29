@@ -182,6 +182,12 @@ export interface Spell extends Entity {
   components?: SpellComponents;
 }
 export type SpellGrantMap = Record<string, Record<string, string>>;
+export interface OracleSpellGrant {
+  spell: string;
+  level: number;
+  at: number;
+  basis: 'oracle' | 'curse';
+}
 
 export interface CharacterClass extends Entity {
   alternateOf?: string;
@@ -206,6 +212,7 @@ export interface Skill extends Entity {
 
 export interface Feat extends Entity {
   note?: string;
+  repeatable?: boolean;
   category: 'general' | 'combat';
   prerequisites: Prerequisite[];
   effects: FeatEffect[];
@@ -562,7 +569,7 @@ export interface Catalog {
   feats: Feat[];
   deities: Deity[];
   spells: Spell[];
-  spellGrants: { domains: SpellGrantMap; bloodlines: SpellGrantMap };
+  spellGrants: { domains: SpellGrantMap; bloodlines: SpellGrantMap; oracle: Record<string, OracleSpellGrant[]> };
   languages: (Entity & { secret?: boolean })[];
   items: Item[];
   services: Service[];

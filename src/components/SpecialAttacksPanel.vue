@@ -31,8 +31,12 @@ const powers = computed(() => props.result.features.flatMap((view) => {
   if (!owner || view.usesMax === undefined || view.usesPer === undefined || view.usesMax < 1) return [];
   if (owner.state) return [];
   const spent = Math.min(view.usesMax, state.value.spentUses[view.id] ?? 0);
-  const noun = view.id.includes('channel-energy') ? 'channel' : 'use';
-  const alternatives = props.catalog.feats.filter(({ id, spends }) => spends === view.id && props.result.progression.ownedFeatIds.has(id)).map((feat) => ({
+  const lifeChannel = view.id === 'oracle-revelation-life-channel';
+  const undeadServitude = view.id === 'oracle-revelation-bones-undead-servitude';
+  const noun = view.id.includes('channel-energy') || lifeChannel || undeadServitude ? 'channel' : 'use';
+  const alternatives = props.catalog.feats.filter(({ id, spends }) => props.result.progression.ownedFeatIds.has(id)
+    && (spends === view.id || (lifeChannel && spends === 'cleric-channel-energy' && id !== 'command-undead')
+      || (undeadServitude && id === 'command-undead'))).map((feat) => ({
     id: feat.id, name: feat.name, action: feat.combat ? actionLine(feat.combat) : '', effect: fill(feat.combat?.effect, view),
   }));
   return [{

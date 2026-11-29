@@ -1,0 +1,1300 @@
+# Advanced Player's Guide Oracle. Rules summarized from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/oracle.html), Open Game Content under the OGL 1.0a.
+kind: choice-options
+entries:
+  - id: oracle-mystery-battle
+    name: Battle
+    groupId: class-features
+    grantId: oracle-mystery
+    note: Gain class skills and bonus spells from the battle mystery.
+    prerequisites: []
+    effects:
+      - kind: class-skill
+        skill: intimidate
+      - kind: class-skill
+        skill: knowledge-engineering
+      - kind: class-skill
+        skill: perception
+      - kind: class-skill
+        skill: ride
+  - id: oracle-mystery-bones
+    name: Bones
+    groupId: class-features
+    grantId: oracle-mystery
+    note: Gain class skills and bonus spells from the bones mystery.
+    prerequisites: []
+    effects:
+      - kind: class-skill
+        skill: bluff
+      - kind: class-skill
+        skill: disguise
+      - kind: class-skill
+        skill: intimidate
+      - kind: class-skill
+        skill: stealth
+  - id: oracle-mystery-flame
+    name: Flame
+    groupId: class-features
+    grantId: oracle-mystery
+    note: Gain class skills and bonus spells from the flame mystery.
+    prerequisites: []
+    effects:
+      - kind: class-skill
+        skill: acrobatics
+      - kind: class-skill
+        skill: climb
+      - kind: class-skill
+        skill: intimidate
+      - kind: class-skill
+        skill: perform-act
+      - kind: class-skill
+        skill: perform-comedy
+      - kind: class-skill
+        skill: perform-dance
+      - kind: class-skill
+        skill: perform-keyboard-instruments
+      - kind: class-skill
+        skill: perform-oratory
+      - kind: class-skill
+        skill: perform-percussion-instruments
+      - kind: class-skill
+        skill: perform-sing
+      - kind: class-skill
+        skill: perform-string-instruments
+      - kind: class-skill
+        skill: perform-wind-instruments
+  - id: oracle-mystery-heavens
+    name: Heavens
+    groupId: class-features
+    grantId: oracle-mystery
+    note: Gain class skills and bonus spells from the heavens mystery.
+    prerequisites: []
+    effects:
+      - kind: class-skill
+        skill: fly
+      - kind: class-skill
+        skill: knowledge-arcana
+      - kind: class-skill
+        skill: perception
+      - kind: class-skill
+        skill: survival
+  - id: oracle-mystery-life
+    name: Life
+    groupId: class-features
+    grantId: oracle-mystery
+    note: Gain class skills and bonus spells from the life mystery.
+    prerequisites: []
+    effects:
+      - kind: class-skill
+        skill: handle-animal
+      - kind: class-skill
+        skill: knowledge-nature
+      - kind: class-skill
+        skill: survival
+  - id: oracle-mystery-lore
+    name: Lore
+    groupId: class-features
+    grantId: oracle-mystery
+    note: Gain class skills and bonus spells from the lore mystery.
+    prerequisites: []
+    effects:
+      - kind: class-skill
+        skill: appraise
+      - kind: class-skill
+        skill: knowledge-arcana
+      - kind: class-skill
+        skill: knowledge-dungeoneering
+      - kind: class-skill
+        skill: knowledge-engineering
+      - kind: class-skill
+        skill: knowledge-geography
+      - kind: class-skill
+        skill: knowledge-history
+      - kind: class-skill
+        skill: knowledge-local
+      - kind: class-skill
+        skill: knowledge-nature
+      - kind: class-skill
+        skill: knowledge-nobility
+      - kind: class-skill
+        skill: knowledge-planes
+      - kind: class-skill
+        skill: knowledge-religion
+  - id: oracle-mystery-nature
+    name: Nature
+    groupId: class-features
+    grantId: oracle-mystery
+    note: Gain class skills and bonus spells from the nature mystery.
+    prerequisites: []
+    effects:
+      - kind: class-skill
+        skill: climb
+      - kind: class-skill
+        skill: fly
+      - kind: class-skill
+        skill: knowledge-nature
+      - kind: class-skill
+        skill: ride
+      - kind: class-skill
+        skill: survival
+      - kind: class-skill
+        skill: swim
+  - id: oracle-mystery-stone
+    name: Stone
+    groupId: class-features
+    grantId: oracle-mystery
+    note: Gain class skills and bonus spells from the stone mystery.
+    prerequisites: []
+    effects:
+      - kind: class-skill
+        skill: appraise
+      - kind: class-skill
+        skill: climb
+      - kind: class-skill
+        skill: intimidate
+      - kind: class-skill
+        skill: survival
+  - id: oracle-mystery-waves
+    name: Waves
+    groupId: class-features
+    grantId: oracle-mystery
+    note: Gain class skills and bonus spells from the waves mystery.
+    prerequisites: []
+    effects:
+      - kind: class-skill
+        skill: acrobatics
+      - kind: class-skill
+        skill: escape-artist
+      - kind: class-skill
+        skill: knowledge-nature
+      - kind: class-skill
+        skill: swim
+  - id: oracle-mystery-wind
+    name: Wind
+    groupId: class-features
+    grantId: oracle-mystery
+    note: Gain class skills and bonus spells from the wind mystery.
+    prerequisites: []
+    effects:
+      - kind: class-skill
+        skill: acrobatics
+      - kind: class-skill
+        skill: escape-artist
+      - kind: class-skill
+        skill: fly
+      - kind: class-skill
+        skill: stealth
+  - id: oracle-curse-clouded-vision
+    name: Clouded vision
+    groupId: class-features
+    grantId: oracle-curse
+    note: "Sight limited to 30 ft. with darkvision within that range. At curse level 5: Limit and darkvision 60 ft. At curse level 10: Blindsense 30 ft. At curse level 15: Blindsight 15 ft."
+    prerequisites: []
+    effects: []
+  - id: oracle-curse-deaf
+    name: Deaf
+    groupId: class-features
+    grantId: oracle-curse
+    note: "Deafened, −4 initiative, silent Oracle casting. At curse level 5: −2 initiative, +3 competence to non-hearing Perception. At curse level 10: No curse initiative penalty, scent. At curse level 15: Tremorsense 30 ft."
+    prerequisites: []
+    effects: []
+  - id: oracle-curse-haunted
+    name: Haunted
+    groupId: class-features
+    grantId: oracle-curse
+    note: "Mage Hand and Ghost Sound at level 0. Retrieving stored gear takes at least a standard action. Dropped items land 10 ft. away in a random direction. Drawing a weapon and obtaining material components use their usual actions. At curse level 5: Levitate and Minor Image at level 2. At curse level 10: Telekinesis at level 5. At curse level 15: Reverse Gravity at level 7."
+    prerequisites: []
+    effects: []
+  - id: oracle-curse-lame
+    name: Lame
+    groupId: class-features
+    grantId: oracle-curse
+    note: "Base land speed adjustment and bypass load slowing. At curse level 5: Fatigue immunity. At curse level 10: Bypass armor slowing. At curse level 15: Exhaustion immunity."
+    prerequisites: []
+    effects: []
+  - id: oracle-curse-tongues
+    name: Tongues
+    groupId: class-features
+    grantId: oracle-curse
+    note: "Learn one curse language and speak or understand only it in combat. At curse level 5: Learn a second curse language for combat. At curse level 10: Understand all spoken languages, including in combat. At curse level 15: Speak any language outside combat."
+    prerequisites: []
+    effects: []
+  - id: oracle-curse-wasting
+    name: Wasting
+    groupId: class-features
+    grantId: oracle-curse
+    note: "−4 Charisma skills except Intimidate and +4 competence on saves vs disease. At curse level 5: Sickened immunity. At curse level 10: Disease immunity. At curse level 15: Nauseated immunity."
+    prerequisites: []
+    effects: []
+  - id: oracle-energy-cure
+    name: Cure
+    groupId: class-features
+    grantId: oracle-energy
+    note: Automatically know cure spells as you gain access to their spell levels.
+    prerequisites: []
+    effects: []
+  - id: oracle-energy-inflict
+    name: Inflict
+    groupId: class-features
+    grantId: oracle-energy
+    note: Automatically know inflict spells as you gain access to their spell levels.
+    prerequisites: []
+    effects: []
+  - id: oracle-revelation-battle-battlecry
+    name: Battlecry
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Battlecry gives hearing allies in 100 ft. +1 morale attacks, saves and skills for your Charisma modifier rounds, rising to +2 at oracle level 10.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-battle
+    effects: []
+  - id: oracle-revelation-battle-battlefield-clarity
+    name: Battlefield Clarity
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Battlefield Clarity uses an immediate action to retry a save against blindness, deafness, fright, panic, paralysis, shaken or stun with +4 insight and keeps the new roll.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-battle
+    effects: []
+  - id: oracle-revelation-battle-combat-healer
+    name: Combat Healer
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Spend two spell slots to cast a cure spell as a swift action at its normal spell level.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-battle
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-revelation-battle-iron-skin
+    name: Iron Skin
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Iron Skin works as Stoneskin.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-battle
+      - kind: minimum-class-level
+        id: oracle
+        value: 11
+    effects: []
+  - id: oracle-revelation-battle-maneuver-mastery
+    name: Maneuver Mastery
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Choose a combat maneuver. For that maneuver, your oracle class levels count as full base attack bonus. Gain its improved feat at oracle level 7 and its greater feat at level 11.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-battle
+    effects: []
+  - id: oracle-revelation-battle-resiliency
+    name: Resiliency
+    groupId: class-features
+    grantId: oracle-revelation
+    note: At exactly 0 hit points, avoid being disabled and staggered. Starting at oracle level 11, standard actions while disabled cost no hit points.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-battle
+    effects: []
+  - id: oracle-revelation-battle-skill-at-arms
+    name: Skill at Arms
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Gain proficiency with martial weapons and heavy armor.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-battle
+    effects: []
+  - id: oracle-revelation-battle-surprising-charge
+    name: Surprising Charge
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Surprising Charge moves up to speed as an immediate action.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-battle
+    effects: []
+  - id: oracle-revelation-battle-war-sight
+    name: War Sight
+    groupId: class-features
+    grantId: oracle-revelation
+    note: War Sight rolls initiative twice, or three times at oracle level 11, keeping one result. At oracle level 7 the Oracle can act in surprise rounds, last if unaware.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-battle
+    effects: []
+  - id: oracle-revelation-battle-weapon-mastery
+    name: Weapon Mastery
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Choose a weapon you are proficient with. Gain Weapon Focus for that weapon, Improved Critical at oracle level 8, and Greater Weapon Focus at level 12.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-battle
+    effects: []
+  - id: oracle-revelation-bones-armor-of-bones
+    name: Armor of Bones
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Armor of Bones grants +4 armor, rising by +2 at oracle level 7/11/15/19, with DR 5/bludgeoning at oracle level 13. Spend the reserve in whole hours.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-bones
+    effects: []
+  - id: oracle-revelation-bones-bleeding-wounds
+    name: Bleeding Wounds
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Bleeding Wounds adds 1 plus one per 5 oracle levels bleed to damage from negative energy.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-bones
+    effects: []
+  - id: oracle-revelation-bones-deaths-touch
+    name: Death’s Touch
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Death’s Touch is a melee touch for 1d6 + half your oracle level negative energy, healing undead and granting them +2 channel resistance for one minute.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-bones
+    effects: []
+  - id: oracle-revelation-bones-near-death
+    name: Near Death
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Gain an insight bonus on saves against disease, mind-affecting effects, and poison. At level 7 it also covers death effects, sleep, and stunning. The bonus rises to +4 at level 11.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-bones
+    effects: []
+  - id: oracle-revelation-bones-raise-the-dead
+    name: Raise the Dead
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Raise the Dead summons a base human skeleton or zombie without a corpse for your Charisma modifier rounds and scales it to your oracle level HD, unlocking bloody skeleton/fast zombie at oracle level 7 and advanced at oracle level 15.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-bones
+    effects: []
+  - id: oracle-revelation-bones-resist-life
+    name: Resist Life
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Resist Life makes positive and negative energy interact as for undead without making the Oracle undead.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-bones
+    effects: []
+  - id: oracle-revelation-bones-soul-siphon
+    name: Soul Siphon
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Soul Siphon is a 30 ft. ranged touch that inflicts one negative level for your Charisma modifier minutes and heals the Oracle your oracle level HP on success.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-bones
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-revelation-bones-spirit-walk
+    name: Spirit Walk
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Spirit Walk permits only movement while invisible and incorporeal for up to your oracle level rounds.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-bones
+      - kind: minimum-class-level
+        id: oracle
+        value: 11
+    effects: []
+  - id: oracle-revelation-bones-undead-servitude
+    name: Undead Servitude
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Channel negative energy to command undead using Command Undead and your oracle level. This reserve is limited to commanding undead.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-bones
+    effects: []
+  - id: oracle-revelation-bones-voice-of-the-grave
+    name: Voice of the Grave
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Voice of the Grave works as Speak with Dead with a cumulative −2 to the target’s Will save every five Oracle levels.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-bones
+    effects: []
+  - id: oracle-revelation-flame-burning-magic
+    name: Burning Magic
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Burning Magic ignites creatures that fail a save and take fire damage from the Oracle’s spell. It deals the spell level in fire damage each turn for 1d4 rounds. A move action and Reflex against the spell DC can extinguish it, with +2 if doused and automatic success when immersed.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-flame
+    effects: []
+  - id: oracle-revelation-flame-cinder-dance
+    name: Cinder Dance
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Increase your base land speed by 10 feet. Gain Nimble Moves at oracle level 5 and Acrobatic Steps at level 10.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-flame
+      - kind: without-class-feature
+        ids:
+          - oracle-curse-lame
+    effects: []
+  - id: oracle-revelation-flame-fire-breath
+    name: Fire Breath
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Fire Breath is a 15 ft. cone for 1d4 per oracle level fire, Reflex half.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-flame
+    effects: []
+  - id: oracle-revelation-flame-firestorm
+    name: Firestorm
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Firestorm creates your oracle level connected 10 ft. cubes at the Oracle for your Charisma modifier rounds, dealing 1d6 per oracle level fire, Reflex half.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-flame
+      - kind: minimum-class-level
+        id: oracle
+        value: 11
+    effects: []
+  - id: oracle-revelation-flame-form-of-flame
+    name: Form of Flame
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Form of Flame lasts up to your oracle level hours as Elemental Body I, improving at oracle level 9/11/13 to II/III/IV.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-flame
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-revelation-flame-gaze-of-flames
+    name: Gaze of Flames
+    groupId: class-features
+    grantId: oracle-revelation
+    note: See through fire, fog, and smoke in adequate light. At oracle level 7, use clairvoyance through a flame within 10 feet per oracle level.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-flame
+    effects: []
+  - id: oracle-revelation-flame-heat-aura
+    name: Heat Aura
+    groupId: class-features
+    grantId: oracle-revelation
+    note: As a swift action, deal 1d4 fire damage per two oracle levels in a 10-foot burst (minimum 1d4, Reflex half). You gain 20% concealment until your next turn.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-flame
+    effects: []
+  - id: oracle-revelation-flame-molten-skin
+    name: Molten Skin
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Gain fire resistance 5, rising to 10 at oracle level 5 and 20 at level 11. At level 17, gain fire immunity.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-flame
+    effects: []
+  - id: oracle-revelation-flame-touch-of-flame
+    name: Touch of Flame
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Make a melee touch attack for 1d6 fire damage plus half your oracle level. At level 11, your wielded weapons act as flaming weapons.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-flame
+    effects: []
+  - id: oracle-revelation-flame-wings-of-fire
+    name: Wings of Fire
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Wings of Fire are swift, fly 60 ft. with average maneuverability, and use whole minutes.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-flame
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-revelation-heavens-awesome-display
+    name: Awesome Display
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Awesome Display subtracts a positive your Charisma modifier from targets’ effective HD for illusion patterns.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-heavens
+    effects: []
+  - id: oracle-revelation-heavens-coat-of-many-stars
+    name: Coat of Many Stars
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Conjure starry armor that grants a +4 armor bonus, increasing by 2 at oracle levels 7, 11, 15, and 19. At level 13 it adds DR 5/slashing. Spend the reserve in whole hours.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-heavens
+    effects: []
+  - id: oracle-revelation-heavens-dweller-in-darkness
+    name: Dweller in Darkness
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Dweller in Darkness works as Phantasmal Killer, or as Weird at oracle level 17.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-heavens
+      - kind: minimum-class-level
+        id: oracle
+        value: 11
+    effects: []
+  - id: oracle-revelation-heavens-guiding-star
+    name: Guiding Star
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Guiding Star locates the Oracle under a clear night sky, adds Charisma to Wisdom checks there and grants one outdoors nightly Empower, Extend, Silent or Still without increasing level or time.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-heavens
+    effects: []
+  - id: oracle-revelation-heavens-interstellar-void
+    name: Interstellar Void
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Interstellar Void deals 1d6 per oracle level cold to a target in 30 ft., Fortitude half. Failed saves also fatigue at oracle level 10, or exhaust and stun for one round at oracle level 15.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-heavens
+    effects: []
+  - id: oracle-revelation-heavens-lure-of-the-heavens
+    name: Lure of the Heavens
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Leave no tracks. At oracle level 5, hover 6 inches above surfaces and at level 10 fly in whole minutes.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-heavens
+    effects: []
+  - id: oracle-revelation-heavens-mantle-of-moonlight
+    name: Mantle of Moonlight
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Mantle of Moonlight forces a touched lycanthrope into humanoid form for your oracle level rounds and from oracle level 5 can force Rage on one touched creature with no save.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-heavens
+    effects: []
+  - id: oracle-revelation-heavens-moonlight-bridge
+    name: Moonlight Bridge
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Moonlight Bridge extends 10 feet per oracle level ft., is 10 ft. wide and lasts until crossed or 24 hours. It has Wall of Force durability. Shooting Stars can spend multiple balls in one standard action. Each is a 5 ft. burst within 60 ft. for 1d4 per oracle level fire, Reflex half, with overlapping bursts damaging a creature once.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-heavens
+    effects: []
+  - id: oracle-revelation-heavens-spray-of-shooting-stars
+    name: Spray of Shooting Stars
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Create one or more balls of fire as a standard action, spending one use per ball. Each creates a 5-foot burst within 60 feet for 1d4 fire damage per oracle level, Reflex half. Overlapping bursts damage each creature once.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-heavens
+    effects: []
+  - id: oracle-revelation-heavens-star-chart
+    name: Star Chart
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Star Chart takes 10 minutes and functions as Commune.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-heavens
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-revelation-life-channel
+    name: Channel
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Channel positive energy like a cleric of your oracle level. Spend one use to heal living creatures or harm undead.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-life
+    effects: []
+  - id: oracle-revelation-life-combat-healer
+    name: Combat Healer
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Spend two spell slots to cast a cure spell as a swift action at its normal spell level.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-life
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-revelation-life-delay-affliction
+    name: Delay Affliction
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Delay Affliction uses an immediate action after a failed poison or disease save and delays effects for your oracle level hours.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-life
+    effects: []
+  - id: oracle-revelation-life-energy-body
+    name: Energy Body
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Energy Body sheds light, deals 1d6 + your oracle level positive energy to undead on contact and can heal an ally crossing the Oracle once per round, or the Oracle as a move action. Reach weapons avoid the contact effect.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-life
+    effects: []
+  - id: oracle-revelation-life-enhanced-cures
+    name: Enhanced Cures
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Enhanced Cures uses your oracle level as the cure’s healing bonus cap.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-life
+    effects: []
+  - id: oracle-revelation-life-healing-hands
+    name: Healing Hands
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Healing Hands doubles the number of patients treated and permits self long-term care.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-life
+    effects: []
+  - id: oracle-revelation-life-life-link
+    name: Life Link
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Life Link trades 5 of the Oracle’s HP to heal each bonded creature missing at least 5 HP at the start of the Oracle’s turn. It ends on death, leaving medium range or as an immediate action.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-life
+    effects: []
+  - id: oracle-revelation-life-lifesense
+    name: Lifesense
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Sense living creatures within 30 feet as with blindsight.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-life
+      - kind: minimum-class-level
+        id: oracle
+        value: 11
+    effects: []
+  - id: oracle-revelation-life-safe-curing
+    name: Safe Curing
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Safe Curing removes the attack of opportunity for casting a healing spell.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-life
+    effects: []
+  - id: oracle-revelation-life-spirit-boost
+    name: Spirit Boost
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Spirit Boost converts excess healing to temporary HP capped at your oracle level and lasting your oracle level rounds.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-life
+    effects: []
+  - id: oracle-revelation-lore-arcane-archivist
+    name: Arcane Archivist
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Arcane Archivist casts a sorcerer/wizard spell out of a spellbook for a slot one level higher and erases that entry.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-lore
+      - kind: minimum-class-level
+        id: oracle
+        value: 11
+    effects: []
+  - id: oracle-revelation-lore-automatic-writing
+    name: Automatic Writing
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Automatic Writing takes one hour and gives 90% Augury, 90% Divination from oracle level 5 or component-free Commune from oracle level 8.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-lore
+    effects: []
+  - id: oracle-revelation-lore-brain-drain
+    name: Brain Drain
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Brain Drain deals 1d4 per oracle level to an intelligent target within 100 ft., Will negates, followed by an optional full-round Knowledge check with the target’s bonus within your Charisma modifier rounds.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-lore
+    effects: []
+  - id: oracle-revelation-lore-focused-trance
+    name: Focused Trance
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Focused Trance lasts 1d6 rounds with move actions only and your oracle level as a sonic/gaze save bonus, then grants +20 competence on one Intelligence skill check.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-lore
+    effects: []
+  - id: oracle-revelation-lore-lore-keeper
+    name: Lore Keeper
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Use your Charisma modifier on Knowledge checks when it exceeds your Intelligence modifier.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-lore
+    effects: []
+  - id: oracle-revelation-lore-mental-acuity
+    name: Mental Acuity
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Gain a +1 inherent bonus to Intelligence. Increase it by 1 for every three oracle levels gained after choosing this revelation.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-lore
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects:
+      - kind: ability-bonus
+        ability: int
+        bonusType: inherent
+        value:
+          level:
+            divisor: 3
+          base: 1
+          levelBasis: since-pick
+  - id: oracle-revelation-lore-sidestep-secret
+    name: Sidestep Secret
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Use your Charisma modifier in place of Dexterity for Armor Class and Reflex saves. Armor still caps the modifier to Armor Class.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-lore
+    effects: []
+  - id: oracle-revelation-lore-spontaneous-symbology
+    name: Spontaneous Symbology
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Cast symbol spells using your oracle slots at the same spell level as a cleric, or the lowest listed casting level if there is no cleric level.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-lore
+      - kind: minimum-class-level
+        id: oracle
+        value: 11
+    effects: []
+  - id: oracle-revelation-lore-think-on-it
+    name: Think On It
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Think On It retries a failed Knowledge check at +10 competence.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-lore
+    effects: []
+  - id: oracle-revelation-lore-whirlwind-lesson
+    name: Whirlwind Lesson
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Whirlwind Lesson reads a tome or manual in eight hours and can share it with one other character from oracle level 7 or up to your oracle level other characters from oracle level 15. The students’ benefit lasts your Charisma modifier days.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-lore
+    effects: []
+  - id: oracle-revelation-nature-bonded-mount
+    name: Bonded Mount
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Choose a bonded mount on the Companion page. It advances as an animal companion at your oracle level and has Intelligence of at least 6.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-nature
+    effects: []
+  - id: oracle-revelation-nature-erosion-touch
+    name: Erosion Touch
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Erosion Touch is melee touch for 1d6 per oracle level against constructs or objects, using sunder against an attended object.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-nature
+    effects: []
+  - id: oracle-revelation-nature-friend-to-the-animals
+    name: Friend to the Animals
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Add Summon Nature’s Ally I through IX to your oracle spell list. Animals within 30 feet add your Charisma modifier to their saves.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-nature
+    effects: []
+  - id: oracle-revelation-nature-life-leach
+    name: Life Leach
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Life Leach deals half-level d6s to a living target within 30 ft. and grants temporary HP for your Charisma modifier hours, bounded by target HP plus Constitution. Fortitude halves both.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-nature
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-revelation-nature-natural-divination
+    name: Natural Divination
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Natural Divination’s ten-minute readings grant one later insight save your Charisma modifier, competence skill +10 or insight initiative +4, declared before the roll within 24 hours.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-nature
+    effects: []
+  - id: oracle-revelation-nature-natures-whispers
+    name: Nature’s Whispers
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Use Charisma in place of Dexterity for Armor Class and CMD when it gives a better modifier. Existing restrictions on Dexterity bonuses still apply.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-nature
+    effects: []
+  - id: oracle-revelation-nature-speak-with-animals
+    name: Speak with Animals
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Speak with Animals allows one species plus one per three Oracle levels.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-nature
+    effects: []
+  - id: oracle-revelation-nature-spirit-of-nature
+    name: Spirit of Nature
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Spirit of Nature stabilizes when below 0 HP in natural terrain, gains fast healing 1 for 1d4 rounds at oracle level 5, works anywhere at oracle level 10 and fast healing rises to 3 at oracle level 15.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-nature
+    effects: []
+  - id: oracle-revelation-nature-transcendental-bond
+    name: Transcendental Bond
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Transcendental Bond links up to your Charisma modifier designated allies as Telepathic Bond and can deliver a touch spell remotely from oracle level 10.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-nature
+    effects: []
+  - id: oracle-revelation-nature-undo-artifice
+    name: Undo Artifice
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Undo Artifice reverts a nonliving item to raw materials permanently. Fortitude negates, with magical items gaining +1 per 5,000 gp of value.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-nature
+      - kind: minimum-class-level
+        id: oracle
+        value: 11
+    effects: []
+  - id: oracle-revelation-stone-acid-skin
+    name: Acid Skin
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Gain acid resistance 5, rising to 10 at oracle level 5 and 20 at level 11. At level 17, gain acid immunity.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-stone
+    effects: []
+  - id: oracle-revelation-stone-clobbering-strike
+    name: Clobbering Strike
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Clobbering Strike allows a swift trip after an attack spell crit, without provoking or risking a return trip.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-stone
+    effects: []
+  - id: oracle-revelation-stone-crystal-sight
+    name: Crystal Sight
+    groupId: class-features
+    grantId: oracle-revelation
+    note: See through one foot of stone or earth per oracle level, or one twelfth that thickness of metal. Spend this reserve in rounds.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-stone
+    effects: []
+  - id: oracle-revelation-stone-earth-glide
+    name: Earth Glide
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Earth Glide opens unworked soil or stone at land speed without a tunnel. Activate as a free action in whole minutes, with each passenger costing one additional reserve minute per minute of travel. Move Earth expels the Oracle 30 ft. and can stun for one round (DC 15 Fortitude negates stun).
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-stone
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-revelation-stone-mighty-pebble
+    name: Mighty Pebble
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Mighty Pebble uses a 20 ft. range increment, +1 enhancement per four levels, half-level d6s (minimum 1d6) and adjacent splash at half damage, Reflex negates the splash.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-stone
+    effects: []
+  - id: oracle-revelation-stone-rock-throwing
+    name: Rock Throwing
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Rock Throwing uses +1 racial attack, 20 ft. increments up to five, and Medium 2d4 or Small 2d3 + 1½ Strength.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-stone
+    effects: []
+  - id: oracle-revelation-stone-shard-explosion
+    name: Shard Explosion
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Shard Explosion is a swift 10 ft. burst of half-level d6s (minimum 1d6), Reflex half, with brief difficult terrain.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-stone
+    effects: []
+  - id: oracle-revelation-stone-steelbreaker-skin
+    name: Steelbreaker Skin
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Steelbreaker Skin lasts your oracle level minutes and deals your oracle level damage to a weapon that strikes the Oracle, ignoring 10 hardness from oracle level 15.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-stone
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-revelation-stone-stone-stability
+    name: Stone Stability
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Stone Stability’s +4 CMD applies to bull rush and trip while grounded.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-stone
+    effects: []
+  - id: oracle-revelation-stone-touch-of-acid
+    name: Touch of Acid
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Make a melee touch attack for 1d6 acid damage plus half your oracle level. At level 11 your wielded weapons deal an additional 1d6 acid damage.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-stone
+    effects: []
+  - id: oracle-revelation-waves-blizzard
+    name: Blizzard
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Blizzard creates your oracle level connected 10 ft. cubes at the Oracle, cold damage 1d4 per oracle level with Reflex half, concealment nearby and total concealment beyond 5 ft. It lasts your Charisma modifier rounds and leaves an icy surface.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-waves
+      - kind: minimum-class-level
+        id: oracle
+        value: 11
+    effects: []
+  - id: oracle-revelation-waves-fluid-nature
+    name: Fluid Nature
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Fluid Nature adds +4 CMD against bull rush, drag, grapple, reposition and trip and imposes −4 on enemy crit confirmation.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-waves
+    effects: []
+  - id: oracle-revelation-waves-fluid-travel
+    name: Fluid Travel
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Fluid Travel walks on liquids, adds water breathing and swim 60 ft. at oracle level 7, and uses whole hours.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-waves
+    effects: []
+  - id: oracle-revelation-waves-freezing-spells
+    name: Freezing Spells
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Freezing Spells slows creatures that fail saves against cold damage for one round, 1d4 rounds from oracle level 11.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-waves
+    effects: []
+  - id: oracle-revelation-waves-ice-armor
+    name: Ice Armor
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Conjure ice armor with a +4 armor bonus that increases by 2 at oracle levels 7, 11, 15, and 19. At level 13 it adds DR 5/piercing. Cold or very hot surroundings adjust the armor bonus and DR by 2. Spend the reserve in whole hours.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-waves
+    effects: []
+  - id: oracle-revelation-waves-icy-skin
+    name: Icy Skin
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Gain cold resistance 5, rising to 10 at oracle level 5 and 20 at level 11. At level 17, gain cold immunity.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-waves
+    effects: []
+  - id: oracle-revelation-waves-punitive-transformation
+    name: Punitive Transformation
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Punitive Transformation functions as Baleful Polymorph for your oracle level rounds with one target at a time.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-waves
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-revelation-waves-water-form
+    name: Water Form
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Water Form substitutes water elementals in the Flame form progression.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-waves
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-revelation-waves-water-sight
+    name: Water Sight
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Water Sight sees through mist with adequate light and adds Scrying through a calm pool from oracle level 7, then Greater Scrying at oracle level 15.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-waves
+    effects: []
+  - id: oracle-revelation-waves-wintry-touch
+    name: Wintry Touch
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Make a melee touch attack for 1d6 cold damage plus half your oracle level. At level 11 your wielded weapons act as frost weapons.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-waves
+    effects: []
+  - id: oracle-revelation-wind-air-barrier
+    name: Air Barrier
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Conjure armor of air. Its +4 armor bonus increases by 2 at oracle levels 7, 11, 15, and 19. At level 13, ranged attacks requiring an attack roll have a 50% miss chance. Spend the reserve in whole hours.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-wind
+    effects: []
+  - id: oracle-revelation-wind-gaseous-form
+    name: Gaseous Form
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Gaseous Form uses whole minutes and each passenger costs an additional minute per minute of travel.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-wind
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-revelation-wind-invisibility
+    name: Invisibility
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Invisibility uses whole minutes with Greater Invisibility available at oracle level 9 at one full reserve minute per round.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-wind
+      - kind: minimum-class-level
+        id: oracle
+        value: 3
+    effects: []
+  - id: oracle-revelation-wind-lightning-breath
+    name: Lightning Breath
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Lightning Breath is a 30 ft. line of 1d4 per oracle level electricity, Reflex half.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-wind
+    effects: []
+  - id: oracle-revelation-wind-spark-skin
+    name: Spark Skin
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Gain electricity resistance 5, rising to 10 at oracle level 5 and 20 at level 11. At level 17, gain electricity immunity.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-wind
+    effects: []
+  - id: oracle-revelation-wind-thunderburst
+    name: Thunderburst
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Thunderburst deals 1d6 per oracle level bludgeoning and deafens for an hour within a radius of 20 ft. plus 5 ft. per four Oracle levels past seven, 100 ft. range. Fortitude halves damage and negates deafness.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-wind
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-revelation-wind-touch-of-electricity
+    name: Touch of Electricity
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Make a melee touch attack for 1d6 electricity damage plus half your oracle level. At level 11 your wielded weapons act as shock weapons.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-wind
+    effects: []
+  - id: oracle-revelation-wind-vortex-spells
+    name: Vortex Spells
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Vortex Spells staggers creatures after an attack spell crit for one round, 1d4 rounds from oracle level 11.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-wind
+    effects: []
+  - id: oracle-revelation-wind-wind-sight
+    name: Wind Sight
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Wind Sight offsets the first 100 ft. of distance and wind penalties to Perception and enables clairaudience/clairvoyance through an unobstructed path of air from oracle level 7.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-wind
+    effects: []
+  - id: oracle-revelation-wind-wings-of-air
+    name: Wings of Air
+    groupId: class-features
+    grantId: oracle-revelation
+    note: Wings of Air are swift with 60 ft. good flight, or 90 ft. perfect from oracle level 10, and cost whole minutes.
+    prerequisites:
+      - kind: class-feature
+        id: oracle-mystery-wind
+      - kind: minimum-class-level
+        id: oracle
+        value: 7
+    effects: []
+  - id: oracle-tongues-abyssal
+    name: Abyssal
+    groupId: class-features
+    grantId: oracle-tongues
+    note: Learn this language and speak or understand it in combat.
+    prerequisites: []
+    effects:
+      - kind: language
+        id: abyssal
+  - id: oracle-tongues-aklo
+    name: Aklo
+    groupId: class-features
+    grantId: oracle-tongues
+    note: Learn this language and speak or understand it in combat.
+    prerequisites: []
+    effects:
+      - kind: language
+        id: aklo
+  - id: oracle-tongues-aquan
+    name: Aquan
+    groupId: class-features
+    grantId: oracle-tongues
+    note: Learn this language and speak or understand it in combat.
+    prerequisites: []
+    effects:
+      - kind: language
+        id: aquan
+  - id: oracle-tongues-auran
+    name: Auran
+    groupId: class-features
+    grantId: oracle-tongues
+    note: Learn this language and speak or understand it in combat.
+    prerequisites: []
+    effects:
+      - kind: language
+        id: auran
+  - id: oracle-tongues-celestial
+    name: Celestial
+    groupId: class-features
+    grantId: oracle-tongues
+    note: Learn this language and speak or understand it in combat.
+    prerequisites: []
+    effects:
+      - kind: language
+        id: celestial
+  - id: oracle-tongues-ignan
+    name: Ignan
+    groupId: class-features
+    grantId: oracle-tongues
+    note: Learn this language and speak or understand it in combat.
+    prerequisites: []
+    effects:
+      - kind: language
+        id: ignan
+  - id: oracle-tongues-infernal
+    name: Infernal
+    groupId: class-features
+    grantId: oracle-tongues
+    note: Learn this language and speak or understand it in combat.
+    prerequisites: []
+    effects:
+      - kind: language
+        id: infernal
+  - id: oracle-tongues-terran
+    name: Terran
+    groupId: class-features
+    grantId: oracle-tongues
+    note: Learn this language and speak or understand it in combat.
+    prerequisites: []
+    effects:
+      - kind: language
+        id: terran

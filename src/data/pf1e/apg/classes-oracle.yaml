@@ -1,0 +1,433 @@
+# Advanced Player's Guide Oracle. Rules summarized from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/oracle.html), Open Game Content under the OGL 1.0a.
+kind: classes
+entries:
+  - id: oracle
+    name: Oracle
+    hitDie: 8
+    skillRanks: 4
+    bab: 0
+    fort: 0
+    ref: 0
+    will: 2
+    classSkills:
+      - craft-alchemy
+      - craft-armor
+      - craft-baskets
+      - craft-books
+      - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
+      - craft-clothing
+      - craft-glass
+      - craft-jewelry
+      - craft-leather
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
+      - craft-traps
+      - craft-weapons
+      - diplomacy
+      - heal
+      - knowledge-history
+      - knowledge-planes
+      - knowledge-religion
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
+      - profession-farmer
+      - profession-fisherman
+      - profession-gambler
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
+      - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
+      - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
+      - profession-warden
+      - profession-woodcutter
+      - sense-motive
+      - spellcraft
+    effects: []
+    features:
+      - Mystery
+      - Oracle curse
+      - Orisons
+      - Revelation
+      - Weapon and armor proficiency
+    proficiencies:
+      - simple-weapons
+      - light-armor
+      - medium-armor
+      - shields
+    progression:
+      bab: medium
+      goodSaves:
+        - will
+      casting:
+        ability: cha
+        firstLevel: 1
+        casterLevelOffset: 0
+        mode: known
+        atWill: true
+      levels:
+        - level: 1
+          features:
+            - Mystery
+            - Oracle curse
+            - Orisons
+            - Revelation
+          featureIds:
+            - oracle-mystery
+            - oracle-curse
+            - oracle-orisons
+            - oracle-revelation
+          slots:
+            - 0
+            - 3
+          known:
+            - 4
+            - 2
+        - level: 2
+          features: []
+          slots:
+            - 0
+            - 4
+          known:
+            - 5
+            - 2
+        - level: 3
+          features:
+            - Revelation
+          slots:
+            - 0
+            - 5
+          known:
+            - 5
+            - 3
+        - level: 4
+          features: []
+          slots:
+            - 0
+            - 6
+            - 3
+          known:
+            - 6
+            - 3
+            - 1
+        - level: 5
+          features: []
+          slots:
+            - 0
+            - 6
+            - 4
+          known:
+            - 6
+            - 4
+            - 2
+        - level: 6
+          features: []
+          slots:
+            - 0
+            - 6
+            - 5
+            - 3
+          known:
+            - 7
+            - 4
+            - 2
+            - 1
+        - level: 7
+          features:
+            - Revelation
+          slots:
+            - 0
+            - 6
+            - 6
+            - 4
+          known:
+            - 7
+            - 5
+            - 3
+            - 2
+        - level: 8
+          features: []
+          slots:
+            - 0
+            - 6
+            - 6
+            - 5
+            - 3
+          known:
+            - 8
+            - 5
+            - 3
+            - 2
+            - 1
+        - level: 9
+          features: []
+          slots:
+            - 0
+            - 6
+            - 6
+            - 6
+            - 4
+          known:
+            - 8
+            - 5
+            - 4
+            - 3
+            - 2
+        - level: 10
+          features: []
+          slots:
+            - 0
+            - 6
+            - 6
+            - 6
+            - 5
+            - 3
+          known:
+            - 9
+            - 5
+            - 4
+            - 3
+            - 2
+            - 1
+        - level: 11
+          features:
+            - Revelation
+          slots:
+            - 0
+            - 6
+            - 6
+            - 6
+            - 6
+            - 4
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 3
+            - 2
+        - level: 12
+          features: []
+          slots:
+            - 0
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 3
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 3
+            - 2
+            - 1
+        - level: 13
+          features: []
+          slots:
+            - 0
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 4
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 3
+            - 2
+        - level: 14
+          features: []
+          slots:
+            - 0
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 3
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+        - level: 15
+          features:
+            - Revelation
+          slots:
+            - 0
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 4
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+        - level: 16
+          features: []
+          slots:
+            - 0
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 3
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 4
+            - 3
+            - 2
+            - 1
+        - level: 17
+          features: []
+          slots:
+            - 0
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 4
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+        - level: 18
+          features: []
+          slots:
+            - 0
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 5
+            - 3
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 2
+            - 1
+        - level: 19
+          features:
+            - Revelation
+          slots:
+            - 0
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 4
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 3
+            - 2
+        - level: 20
+          features:
+            - Final revelation
+          featureIds:
+            - oracle-final-revelation
+          slots:
+            - 0
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+            - 6
+          known:
+            - 9
+            - 5
+            - 5
+            - 4
+            - 4
+            - 4
+            - 3
+            - 3
+            - 3
+            - 3

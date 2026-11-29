@@ -71,6 +71,7 @@ const twoOpen = ref(false);
       <h2 id="attacks-heading">Attacks</h2>
       <span class="section-note">{{ subtitle }}</span>
     </div>
+    <p v-if="combat.masteredManeuver" class="section-note">Maneuver mastery · {{ combat.masteredManeuver.name }} CMB {{ signed(combat.masteredManeuver.cmb) }}</p>
     <p v-if="!weapons.length" class="section-note">No weapon in hand. Equip one on the Inventory page.</p>
     <ul class="weapon-list">
       <WeaponCard v-for="line in inHand" :key="line.key" :line="line" :plain="plain(line)" :sneak="sneak(line)" @broken="(on) => setBrokenLine(line, on)" />

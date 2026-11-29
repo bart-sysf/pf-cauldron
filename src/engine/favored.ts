@@ -59,9 +59,11 @@ export function favoredEffects(catalog: Catalog, choices: CharacterChoices): Sou
 }
 
 /** One Features list entry per favored class option with at least one pick. */
-export function favoredViews(catalog: Catalog, choices: CharacterChoices): FeatureView[] {
+export function favoredViews(catalog: Catalog, choices: CharacterChoices,
+  oracle?: { curseRewards: number; weapons: ReadonlyMap<string, number> }): FeatureView[] {
   const views: FeatureView[] = [];
   for (const [id, count] of favoredPicks(catalog, choices)) {
+    if (oracle && (id === 'apg-favored-dwarf-oracle' || id === 'apg-favored-gnome-oracle')) continue;
     const option = catalog.choiceOptions.find((candidate) => candidate.id === id);
     if (!option) continue;
     const factor = steps(option, count);
@@ -76,6 +78,22 @@ export function favoredViews(catalog: Catalog, choices: CharacterChoices): Featu
       option.note ?? '',
     ].filter(Boolean);
     views.push({ id, name: option.name, group: favoredGroupName, adjustments: [], values: [], summary: parts.join(' ') });
+  }
+  if (oracle?.curseRewards) {
+    const whole = Math.floor(oracle.curseRewards / 2);
+    const pending = oracle.curseRewards % 2 ? ' A half step is pending.' : '';
+    views.push({
+      id: 'apg-favored-gnome-oracle', name: 'Oracle curse', group: favoredGroupName, adjustments: [], values: [],
+      summary: `+${whole} effective curse level from ${oracle.curseRewards} favored class picks.${pending}`,
+    });
+  }
+  for (const [id, count] of oracle?.weapons ?? []) {
+    const weapon = catalog.items.find((item) => item.id === id);
+    if (!weapon) continue;
+    views.push({
+      id: `apg-favored-dwarf-oracle-${id}`, name: weapon.name, group: favoredGroupName, adjustments: [], values: [],
+      summary: count >= 4 ? 'Four picks grant proficiency.' : `${count} of 4 picks. Reduce the nonproficiency penalty by ${count}.`,
+    });
   }
   return views.sort((a, b) => a.name.localeCompare(b.name));
 }

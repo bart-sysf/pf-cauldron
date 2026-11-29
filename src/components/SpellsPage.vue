@@ -8,6 +8,7 @@ import ScribeDialog from './ScribeDialog.vue';
 import SavedPreparationsMenu from './SavedPreparationsMenu.vue';
 import SpellbookView from './SpellbookView.vue';
 import SpellInspector from './SpellInspector.vue';
+import { spellLevelFor } from '../engine/spell-progression';
 import SpellPicker from './SpellPicker.vue';
 import SpellPreparation from './SpellPreparation.vue';
 import { trapFocus } from './useFocusTrap';
@@ -101,7 +102,8 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
           </section>
         </template>
         <section v-else-if="inspectedSpell" class="form-section equipment-block spell-side">
-          <SpellInspector :spell="inspectedSpell" :text="api.texts.value?.get(inspected)" :catalog="catalog" :failed="api.textsFailed.value" :class-id="caster.id" :inventory="choices.inventory" />
+          <SpellInspector :spell="inspectedSpell" :text="api.texts.value?.get(inspected)" :catalog="catalog" :failed="api.textsFailed.value" :class-id="caster.id" :inventory="choices.inventory"
+            :resolved-level="spellLevelFor(inspectedSpell, caster.id, api.ctx.value?.casting)" :silent="result.progression.ownedFeatureIds.has('oracle-curse-deaf')" />
         </section>
         <section v-else class="form-section equipment-block spell-side">
           <h2>Spells</h2>

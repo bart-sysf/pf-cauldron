@@ -1,0 +1,399 @@
+# Advanced Player's Guide Oracle. Rules summarized from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/oracle.html), Open Game Content under the OGL 1.0a.
+kind: spell-grants
+oracle:
+  oracle-mystery-battle:
+    - spell: enlarge-person
+      level: 1
+      at: 2
+      basis: oracle
+    - spell: fog-cloud
+      level: 2
+      at: 4
+      basis: oracle
+    - spell: magic-vestment
+      level: 3
+      at: 6
+      basis: oracle
+    - spell: wall-of-fire
+      level: 4
+      at: 8
+      basis: oracle
+    - spell: righteous-might
+      level: 5
+      at: 10
+      basis: oracle
+    - spell: bull-s-strength-mass
+      level: 6
+      at: 12
+      basis: oracle
+    - spell: control-weather
+      level: 7
+      at: 14
+      basis: oracle
+    - spell: earthquake
+      level: 8
+      at: 16
+      basis: oracle
+    - spell: storm-of-vengeance
+      level: 9
+      at: 18
+      basis: oracle
+  oracle-mystery-bones:
+    - spell: cause-fear
+      level: 1
+      at: 2
+      basis: oracle
+    - spell: false-life
+      level: 2
+      at: 4
+      basis: oracle
+    - spell: animate-dead
+      level: 3
+      at: 6
+      basis: oracle
+    - spell: fear
+      level: 4
+      at: 8
+      basis: oracle
+    - spell: slay-living
+      level: 5
+      at: 10
+      basis: oracle
+    - spell: circle-of-death
+      level: 6
+      at: 12
+      basis: oracle
+    - spell: control-undead
+      level: 7
+      at: 14
+      basis: oracle
+    - spell: horrid-wilting
+      level: 8
+      at: 16
+      basis: oracle
+    - spell: wail-of-the-banshee
+      level: 9
+      at: 18
+      basis: oracle
+  oracle-mystery-flame:
+    - spell: burning-hands
+      level: 1
+      at: 2
+      basis: oracle
+    - spell: resist-energy
+      level: 2
+      at: 4
+      basis: oracle
+    - spell: fireball
+      level: 3
+      at: 6
+      basis: oracle
+    - spell: wall-of-fire
+      level: 4
+      at: 8
+      basis: oracle
+    - spell: summon-monster-v
+      level: 5
+      at: 10
+      basis: oracle
+    - spell: fire-seeds
+      level: 6
+      at: 12
+      basis: oracle
+    - spell: fire-storm
+      level: 7
+      at: 14
+      basis: oracle
+    - spell: incendiary-cloud
+      level: 8
+      at: 16
+      basis: oracle
+    - spell: fiery-body
+      level: 9
+      at: 18
+      basis: oracle
+  oracle-mystery-heavens:
+    - spell: color-spray
+      level: 1
+      at: 2
+      basis: oracle
+    - spell: hypnotic-pattern
+      level: 2
+      at: 4
+      basis: oracle
+    - spell: daylight
+      level: 3
+      at: 6
+      basis: oracle
+    - spell: rainbow-pattern
+      level: 4
+      at: 8
+      basis: oracle
+    - spell: overland-flight
+      level: 5
+      at: 10
+      basis: oracle
+    - spell: chain-lightning
+      level: 6
+      at: 12
+      basis: oracle
+    - spell: prismatic-spray
+      level: 7
+      at: 14
+      basis: oracle
+    - spell: sunburst
+      level: 8
+      at: 16
+      basis: oracle
+    - spell: meteor-swarm
+      level: 9
+      at: 18
+      basis: oracle
+  oracle-mystery-life:
+    - spell: detect-undead
+      level: 1
+      at: 2
+      basis: oracle
+    - spell: restoration-lesser
+      level: 2
+      at: 4
+      basis: oracle
+    - spell: neutralize-poison
+      level: 3
+      at: 6
+      basis: oracle
+    - spell: restoration
+      level: 4
+      at: 8
+      basis: oracle
+    - spell: breath-of-life
+      level: 5
+      at: 10
+      basis: oracle
+    - spell: heal
+      level: 6
+      at: 12
+      basis: oracle
+    - spell: restoration-greater
+      level: 7
+      at: 14
+      basis: oracle
+    - spell: heal-mass
+      level: 8
+      at: 16
+      basis: oracle
+    - spell: true-resurrection
+      level: 9
+      at: 18
+      basis: oracle
+  oracle-mystery-lore:
+    - spell: identify
+      level: 1
+      at: 2
+      basis: oracle
+    - spell: tongues
+      level: 2
+      at: 4
+      basis: oracle
+    - spell: locate-object
+      level: 3
+      at: 6
+      basis: oracle
+    - spell: legend-lore
+      level: 4
+      at: 8
+      basis: oracle
+    - spell: contact-other-plane
+      level: 5
+      at: 10
+      basis: oracle
+    - spell: owl-s-wisdom-mass
+      level: 6
+      at: 12
+      basis: oracle
+    - spell: vision
+      level: 7
+      at: 14
+      basis: oracle
+    - spell: moment-of-prescience
+      level: 8
+      at: 16
+      basis: oracle
+    - spell: time-stop
+      level: 9
+      at: 18
+      basis: oracle
+  oracle-mystery-nature:
+    - spell: charm-animal
+      level: 1
+      at: 2
+      basis: oracle
+    - spell: barkskin
+      level: 2
+      at: 4
+      basis: oracle
+    - spell: speak-with-plants
+      level: 3
+      at: 6
+      basis: oracle
+    - spell: grove-of-respite
+      level: 4
+      at: 8
+      basis: oracle
+    - spell: awaken
+      level: 5
+      at: 10
+      basis: oracle
+    - spell: stone-tell
+      level: 6
+      at: 12
+      basis: oracle
+    - spell: creeping-doom
+      level: 7
+      at: 14
+      basis: oracle
+    - spell: animal-shapes
+      level: 8
+      at: 16
+      basis: oracle
+    - spell: world-wave
+      level: 9
+      at: 18
+      basis: oracle
+  oracle-mystery-stone:
+    - spell: magic-stone
+      level: 1
+      at: 2
+      basis: oracle
+    - spell: stone-call
+      level: 2
+      at: 4
+      basis: oracle
+    - spell: meld-into-stone
+      level: 3
+      at: 6
+      basis: oracle
+    - spell: wall-of-stone
+      level: 4
+      at: 8
+      basis: oracle
+    - spell: stoneskin
+      level: 5
+      at: 10
+      basis: oracle
+    - spell: stone-tell
+      level: 6
+      at: 12
+      basis: oracle
+    - spell: statue
+      level: 7
+      at: 14
+      basis: oracle
+    - spell: repel-metal-or-stone
+      level: 8
+      at: 16
+      basis: oracle
+    - spell: clashing-rocks
+      level: 9
+      at: 18
+      basis: oracle
+  oracle-mystery-waves:
+    - spell: touch-of-the-sea
+      level: 1
+      at: 2
+      basis: oracle
+    - spell: slipstream
+      level: 2
+      at: 4
+      basis: oracle
+    - spell: water-breathing
+      level: 3
+      at: 6
+      basis: oracle
+    - spell: wall-of-ice
+      level: 4
+      at: 8
+      basis: oracle
+    - spell: geyser
+      level: 5
+      at: 10
+      basis: oracle
+    - spell: fluid-form
+      level: 6
+      at: 12
+      basis: oracle
+    - spell: vortex
+      level: 7
+      at: 14
+      basis: oracle
+    - spell: seamantle
+      level: 8
+      at: 16
+      basis: oracle
+    - spell: tsunami
+      level: 9
+      at: 18
+      basis: oracle
+  oracle-mystery-wind:
+    - spell: alter-winds
+      level: 1
+      at: 2
+      basis: oracle
+    - spell: gust-of-wind
+      level: 2
+      at: 4
+      basis: oracle
+    - spell: cloak-of-winds
+      level: 3
+      at: 6
+      basis: oracle
+    - spell: river-of-wind
+      level: 4
+      at: 8
+      basis: oracle
+    - spell: control-winds
+      level: 5
+      at: 10
+      basis: oracle
+    - spell: sirocco
+      level: 6
+      at: 12
+      basis: oracle
+    - spell: control-weather
+      level: 7
+      at: 14
+      basis: oracle
+    - spell: whirlwind
+      level: 8
+      at: 16
+      basis: oracle
+    - spell: winds-of-vengeance
+      level: 9
+      at: 18
+      basis: oracle
+  oracle-curse-haunted:
+    - spell: mage-hand
+      level: 0
+      at: 1
+      basis: curse
+    - spell: ghost-sound
+      level: 0
+      at: 1
+      basis: curse
+    - spell: levitate
+      level: 2
+      at: 5
+      basis: curse
+    - spell: minor-image
+      level: 2
+      at: 5
+      basis: curse
+    - spell: telekinesis
+      level: 5
+      at: 10
+      basis: curse
+    - spell: reverse-gravity
+      level: 7
+      at: 15
+      basis: curse
