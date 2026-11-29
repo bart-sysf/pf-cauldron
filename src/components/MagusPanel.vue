@@ -7,7 +7,7 @@ import { emptySession, evaluateCharacter } from '../engine/character';
 import { abilityBonus, customName } from '../engine/customization';
 import {
   candidateKey, enhanceWeapon, enhancementBudget, enhancementProblem, heldWeapons, includesCombat, includesStrike, magusCandidates,
-  magusLevel, magusRolls, magusSpellFailure, magusSpellMode, magusWeapons, magusAbilities, poolRemaining, setEnhancementRounds,
+  magusLevel, magusRolls, magusSpellFailure, magusSpellMode, magusTouchRoll, magusWeapons, magusAbilities, poolRemaining, setEnhancementRounds,
   type MagusAction, type TrueMagusBonus,
 } from '../engine/magus';
 import { combatSummary } from '../engine/progression';
@@ -65,6 +65,7 @@ function openEnhance() {
   enhancing.value = true;
 }
 function confirmEnhance() {
+  if (!enhancing.value || locked.value) return;
   const { choices, catalog, sheet } = latest();
   const outcome = enhanceWeapon(catalog, choices, sheet, pick.value);
   if (!outcome.ok) {
@@ -92,9 +93,12 @@ const penalty = ref<number | string>(0);
 const sameTarget = ref(false);
 const trueBonus = ref<TrueMagusBonus | ''>('');
 const still = ref(false);
+const meleeRay = ref(false);
 const int = computed(() => Math.max(0, props.combat.currentAbilities.int.modifier ?? 0));
 const weapons = computed(() => magusWeapons(props.catalog, props.choices, props.combat, action.value));
-const options = computed(() => magusCandidates(props.catalog, props.choices, props.combat, action.value, texts.value));
+const candidates = computed(() => magusCandidates(props.catalog, props.choices, props.combat, action.value, texts.value, { includeTableOnly: true }));
+const options = computed(() => candidates.value.filter(({ tableOnly }) => !tableOnly));
+const tableOnly = computed(() => texts.value.size ? candidates.value.filter((candidate) => candidate.tableOnly) : []);
 const weapon = computed(() => weapons.value.find(({ key }) => key === weaponKey.value));
 const spell = computed(() => options.value.find((entry) => candidateKey(entry) === spellKey.value));
 const stillId = 'magus-arcana-still-magic';
@@ -105,15 +109,10 @@ const rolls = computed(() => weapon.value && spell.value ? magusRolls(props.comb
 }) : undefined);
 const failure = computed(() => spell.value ? magusSpellFailure(props.combat, spell.value, still.value && Boolean(stillAvailable.value)) : undefined);
 const poolStrike = computed(() => props.combat.features.find(({ id }) => id === 'magus-arcana-pool-strike')?.values[0]?.text);
-const touch = computed(() => {
-  if (!spell.value || !rolls.value || includesStrike(action.value)) return undefined;
-  const text = spell.value.text;
-  const flags = magusSpellMode(text, props.combat.ownedFeatureIds.has('magus-arcana-close-range'));
-  if (!flags.touch && !flags.rangedTouch) return undefined;
-  const melee = /^touch\.?$/i.test(text?.range?.trim() ?? '');
-  const base = melee ? props.combat.stats.melee : props.combat.stats.ranged;
-  return base === null ? undefined : { label: melee ? 'Melee touch' : 'Ranged touch', value: base + rolls.value.attackModifier };
-});
+const canChooseRay = computed(() => !includesStrike(action.value)
+  && magusSpellMode(spell.value?.text, props.combat.ownedFeatureIds.has('magus-arcana-close-range')).rayTouch);
+const touch = computed(() => !includesStrike(action.value) && spell.value && rolls.value
+  ? magusTouchRoll(props.combat, spell.value.text, rolls.value.attackModifier, meleeRay.value) : undefined);
 const results = ref<Record<string, string>>({});
 const castError = ref('');
 watch(level, (current) => { if (current < 2) action.value = 'combat'; });
@@ -121,8 +120,8 @@ watch(weapons, (list) => { if (!list.some(({ key }) => key === weaponKey.value))
 watch(options, (list) => {
   if (!list.some((entry) => candidateKey(entry) === spellKey.value)) spellKey.value = list[0] ? candidateKey(list[0]) : '';
 }, { immediate: true });
-watch([action, weaponKey, spellKey, defensive, penalty, sameTarget, trueBonus], () => { results.value = {}; castError.value = ''; });
-watch(spellKey, () => { still.value = false; });
+watch([action, weaponKey, spellKey, defensive, penalty, sameTarget, trueBonus, meleeRay], () => { results.value = {}; castError.value = ''; });
+watch([action, spellKey], () => { still.value = false; meleeRay.value = false; });
 
 function roll(key: string, modifier: number, dc?: number) {
   const natural = Math.floor(Math.random() * 20) + 1;
@@ -201,6 +200,15 @@ function cast(failed: boolean) {
           <option v-for="mode in level >= 2 ? (['combat', 'strike', 'combined'] as const) : (['combat'] as const)" :key="mode" :value="mode">{{ actions[mode] }}</option>
         </select>
       </div>
+      <details v-if="tableOnly.length">
+        <summary>Spells to resolve at the table</summary>
+        <p class="section-note">Confirm the casting time and range with your table, then use the regular spell controls to record the cast.</p>
+        <ul>
+          <li v-for="entry in tableOnly" :key="candidateKey(entry)">
+            {{ entry.spell.name }} · {{ catalog.classes.find(({ id }) => id === entry.classId)?.name }} level {{ entry.slotLevel }}
+          </li>
+        </ul>
+      </details>
       <div class="field">
         <label for="magus-weapon">Weapon</label>
         <select id="magus-weapon" v-model="weaponKey" :disabled="!weapons.length">
@@ -250,6 +258,7 @@ function cast(failed: boolean) {
         </template>
       </template>
       <label v-else class="check-row"><input v-model="defensive" type="checkbox" /> <span>Cast defensively</span></label>
+      <label v-if="canChooseRay" class="check-row"><input v-model="meleeRay" type="checkbox" /> <span>Use Close Range to deliver one ray as a melee touch</span></label>
       <label v-if="stillAvailable" class="check-row"><input v-model="still" type="checkbox" /> <span>Apply Still Magic to this cast</span></label>
     </div>
     <p v-if="poolStrike && combat.stats.melee !== null" class="section-note">

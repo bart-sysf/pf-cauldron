@@ -515,6 +515,7 @@ export function evaluateSheet(input: SheetInput) {
   const meleeDamage = [...alwaysDamage, ...conditionalGroups.get('melee-damage\u0000always')?.items ?? []];
   const unarmedFeature = active.find(({ feature }) => feature.id === 'monk-unarmed-strike');
   const unarmedRows = unarmedFeature?.feature.values?.find((value) => value.bySize)?.bySize?.[size];
+  const showUnarmed = input.feats.has('improved-unarmed-strike');
   const combat = equipment?.combat;
   const scoreLabel = (id: 'str' | 'dex', name: string) => {
     const sources = abilityEffects[id].map(({ source, value }) => `${source} ${signed(value)}`);
@@ -527,7 +528,7 @@ export function evaluateSheet(input: SheetInput) {
     criticalWeapons: new Set(entries.flatMap(({ effect }) => effect.kind === 'weapon-critical' ? [effect.weapon] : [])),
     finesse: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'weapon-finesse'),
     proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies, nonproficiencyReductions: input.nonproficiencyReductions },
-    unarmed: input.feats.has('improved-unarmed-strike')
+    unarmed: showUnarmed || (combat && magusLevel)
       ? { damage: unarmedFeature && unarmedRows ? pickRow(unarmedRows, unarmedFeature.level) : undefined } : undefined,
     ...(combat ? {
       combat: {
@@ -544,7 +545,8 @@ export function evaluateSheet(input: SheetInput) {
       },
     } : {}),
   }) : { lines: [] as WeaponLine[], twoWeapon: undefined as TwoWeapon | undefined };
-  const weapons = weaponView.lines;
+  const magusUnarmed = magusLevel && combat ? weaponView.lines.find(({ key }) => key === 'unarmed-strike') : undefined;
+  const weapons = magusUnarmed && !showUnarmed ? weaponView.lines.filter((line) => line !== magusUnarmed) : weaponView.lines;
   // What makes up AC and speed, for the Combat view.
   const acParts: { label: string; value: number }[] = [
     ...(gear.armor ? [{ label: gear.armor.name, value: gear.armor.bonus }] : []),
@@ -569,6 +571,7 @@ export function evaluateSheet(input: SheetInput) {
     shield: gear.shield ? { name: gear.shield.name } : undefined,
     bardSpellFailure: gear.armor?.category === 'light' && classLevels.has('bard') ? gear.shield?.spellFailure ?? 0 : undefined,
     magusSpellFailure,
+    magusUnarmed,
     weapons, twoWeapon: weaponView.twoWeapon,
   };
   const skills = skillTotals.map((skill) => ({

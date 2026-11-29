@@ -175,6 +175,8 @@ const changes = computed(() => {
   const slotsSpent = Object.values(session.slotsUsed).some((used) => used.some((count) => count > 0));
   const castCount = Object.values(props.choices.spells?.classes ?? {}).some(({ prepared }) => prepared.some(({ cast }) => cast));
   if (slotsSpent || castCount || Object.values(session.spentUses).some((count) => count > 0)) lines.push('Restore spells and daily uses');
+  if (session.magus?.enhancement) lines.push('Arcane Pool weapon enhancement ends');
+  if (session.magus?.knowledge?.length) lines.push('Knowledge Pool access and temporary preparations end');
   if (session.effects.includes('exhausted')) lines.push('Exhausted becomes Fatigued');
   else if (session.effects.includes('fatigued')) lines.push('Fatigued ends');
   const buffs = session.effects.flatMap((id) => {

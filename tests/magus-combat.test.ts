@@ -4,7 +4,7 @@ import { coreCatalog } from '../src/catalog/core';
 import { loadSpellTexts } from '../src/catalog/spell-texts';
 import { createCharacter, emptySession, evaluateCharacter, type CharacterChoices, type PreparedSpell } from '../src/engine/character';
 import { arcanePoolId, enhanceWeapon, enhancedInventory, enhancementBudget, knowledgePool, magusCandidates, magusRolls,
-  magusSpellFailure, magusWeapons, poolRemaining, recallCost, recallSpell, setEnhancementRounds, useKnowledgePool } from '../src/engine/magus';
+  magusSpellFailure, magusTouchRoll, magusWeapons, poolRemaining, recallCost, recallSpell, setEnhancementRounds, useKnowledgePool } from '../src/engine/magus';
 import { combatSummary } from '../src/engine/progression';
 import { rest, startEncounter, startTurn } from '../src/engine/session';
 import { prepare, prepContext, saveAs } from '../src/engine/spell-preparation';
@@ -71,6 +71,14 @@ it('requires touch or a Close Range ray for Spellstrike, and a standard action f
   const unclear = new Map(texts);
   unclear.set('shocking-grasp', { ...texts.get('shocking-grasp')!, castingTime: '1 swift action' });
   expect(magusCandidates(catalog, choices, combat, 'combined', unclear).map(({ spell }) => spell.id)).toEqual(['scorching-ray']);
+  unclear.set('shocking-grasp', { ...texts.get('shocking-grasp')!, castingTime: 'See text' });
+  expect(magusCandidates(catalog, choices, combat, 'combined', unclear).map(({ spell }) => spell.id)).toEqual(['scorching-ray']);
+  expect(magusCandidates(catalog, choices, combat, 'combined', unclear, { includeTableOnly: true })[0])
+    .toMatchObject({ spell: { id: 'shocking-grasp' }, tableOnly: true });
+  const ray = texts.get('scorching-ray');
+  expect(magusTouchRoll(combat, ray, -2, false)).toEqual({ label: 'Ranged touch', value: combat.stats.ranged! - 2 });
+  expect(magusTouchRoll(combat, ray, -2, true)).toEqual({ label: 'Melee touch', value: combat.stats.melee! - 2 });
+  expect(magusTouchRoll(combat, texts.get('force-hook-charge'), -2, true)?.label).toBe('Ranged touch');
 });
 
 it('uses a Broad Study preparation only while its class choice remains effective', () => {

@@ -158,7 +158,9 @@ export function magusWeapons(catalog: Catalog, choices: CharacterChoices, sheet:
       || sheet.stats.hp === choices.session?.damage))) return [];
   const held = new Set(heldWeapons(catalog, choices.inventory).map(({ entry }) => entry.key));
   const allHands = handsTaken(choices.inventory, catalog);
-  const lines = sheet.equipment.weapons.filter(({ key, grip, inHand, kind, blocked, category }) => {
+  const unarmed = sheet.equipment.magusUnarmed;
+  const weapons = unarmed && !sheet.equipment.weapons.includes(unarmed) ? [...sheet.equipment.weapons, unarmed] : sheet.equipment.weapons;
+  return weapons.filter(({ key, grip, inHand, kind, blocked, category }) => {
     if (!inHand || kind !== 'melee' || blocked) return false;
     if (key === 'unarmed-strike') return includesCombat(mode) ? !allHands.main && !allHands.off : !allHands.main || !allHands.off;
     const entryKey = key.endsWith(':melee') ? key.slice(0, -6) : key;
@@ -168,28 +170,31 @@ export function magusWeapons(catalog: Catalog, choices: CharacterChoices, sheet:
     const otherHands = handsTaken(choices.inventory, catalog, entryKey);
     return !otherHands.main && !otherHands.off;
   });
-  if (!lines.some(({ key }) => key === 'unarmed-strike') && (!includesCombat(mode) ? !(allHands.main && allHands.off) : !allHands.main && !allHands.off)
-    && !sheet.combatFlags.has('no-actions') && !choices.session?.options?.['total-defense'] && sheet.stats.melee !== null) {
-    const hit = sheet.stats.melee;
-    lines.push({
-      key: 'unarmed-strike', name: 'Unarmed Strike', attacks: sheet.iterativeAttacks.map((bab) => hit - (sheet.stats.bab ?? 0) + bab),
-      hit, dice: '1d3', damage: '1d3', damageBonus: 0, critical: '×2', notes: [], inHand: true,
-      grip: allHands.main ? 'off' : 'main', kind: 'melee', category: 'unarmed', damageType: 'B',
-      breakdown: { attack: [], damage: [] },
-    });
-  }
-  return lines;
 }
 
 export function magusSpellMode(text: SpellText | undefined, closeRange: boolean) {
   const prose = [text?.target, text?.area, text?.effect, ...text?.description ?? []].join(' ');
   const rangedTouch = /\branged[ -]touch\b/i.test(prose);
   const ray = /\brays?\b/i.test(prose);
+  const time = text?.castingTime?.trim().replace(/^time\s+/i, '') ?? '';
+  const range = text?.range?.trim() ?? '';
+  const printedTouch = /^touch\.?$/i.test(range);
+  const rayTouch = closeRange && ray && rangedTouch;
   return {
-    standard: /^(?:time\s+)?1 standard action\.?$/i.test(text?.castingTime?.trim() ?? ''),
-    touch: /^touch\.?$/i.test(text?.range?.trim() ?? '') || (closeRange && ray && rangedTouch),
-    rangedTouch,
+    standard: /^1 standard action\.?$/i.test(time),
+    knownAction: /^\d+ (?:(?:standard|swift|immediate|move|full[- ]round) actions?|rounds?|minutes?|hours?|days?)\.?$/i.test(time),
+    knownRange: Boolean(range && !/\b(?:see text|varies|or touch|touch or)\b/i.test(range)),
+    touch: printedTouch || rayTouch,
+    printedTouch, rayTouch, rangedTouch,
   };
+}
+
+export function magusTouchRoll(sheet: Sheet, text: SpellText | undefined, modifier: number, meleeRay: boolean) {
+  const mode = magusSpellMode(text, sheet.ownedFeatureIds.has('magus-arcana-close-range'));
+  if (!mode.touch && !mode.rangedTouch) return undefined;
+  const melee = mode.printedTouch || (mode.rayTouch && meleeRay);
+  const base = melee ? sheet.stats.melee : sheet.stats.ranged;
+  return base === null ? undefined : { label: melee ? 'Melee touch' : 'Ranged touch', value: base + modifier };
 }
 
 export interface MagusCandidate {
@@ -202,12 +207,14 @@ export interface MagusCandidate {
   casterLevel: number;
   modifier: number;
   still: boolean;
+  tableOnly?: true;
   text?: SpellText;
 }
 export const candidateKey = (candidate: MagusCandidate) =>
   `${candidate.classId}:${candidate.index ?? '-'}:${candidate.spell.id}:${candidate.slotLevel}`;
 
-export function magusCandidates(catalog: Catalog, choices: CharacterChoices, sheet: Sheet, mode: MagusAction, texts: ReadonlyMap<string, SpellText>): MagusCandidate[] {
+export function magusCandidates(catalog: Catalog, choices: CharacterChoices, sheet: Sheet, mode: MagusAction,
+  texts: ReadonlyMap<string, SpellText>, options: { includeTableOnly?: boolean } = {}): MagusCandidate[] {
   if (!magusLevel(sheet) || (includesStrike(mode) && magusLevel(sheet) < 2)) return [];
   const classes = sheet.classHistory.filter(({ id }) => id === 'magus' || sheet.ownedFeatureIds.has(`magus-study-${id}`));
   const closeRange = sheet.ownedFeatureIds.has('magus-arcana-close-range');
@@ -218,12 +225,15 @@ export function magusCandidates(catalog: Catalog, choices: CharacterChoices, she
     const make = (spell: Spell, slotLevel: number, total: number, snapshot: string, index?: number, metamagic: string[] = []) => {
       const text = texts.get(spell.id);
       const flags = magusSpellMode(text, closeRange);
-      if ((includesCombat(mode) && (!flags.standard || metamagic.includes('quicken-spell'))) || (includesStrike(mode) && !flags.touch)) return [];
-      if (!text?.castingTime || !text.range) return [];
+      if (includesCombat(mode) && (metamagic.includes('quicken-spell') || (flags.knownAction && !flags.standard))) return [];
+      if (includesStrike(mode) && flags.knownRange && !flags.touch) return [];
+      const tableOnly = !flags.knownAction || !flags.knownRange;
+      if (tableOnly && !options.includeTableOnly) return [];
       return [{
         classId, spell, slotLevel, index, snapshot, total, casterLevel: casting.casterLevel,
         modifier: sheet.currentAbilities[casting.ability].modifier ?? 0,
         still: metamagic.includes('still-spell') || casting.magusSpellOrigins?.[spell.id] === 'greater-spell-access', text,
+        ...(tableOnly ? { tableOnly: true as const } : {}),
       }];
     };
     if (isPreparedCaster(characterClass)) {
