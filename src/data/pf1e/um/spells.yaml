@@ -734,6 +734,7 @@ entries:
     levels: { sorcerer: 5, wizard: 5 }
     school: necromancy
     descriptors: []
+    components: { note: "Focus component, tracked manually: a gem or crystal worth at least 100 gp." }
   - id: prediction-of-failure
     name: "Prediction of Failure"
     levels: { sorcerer: 8, wizard: 8 }
