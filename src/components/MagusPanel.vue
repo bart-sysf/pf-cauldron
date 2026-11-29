@@ -206,6 +206,7 @@ function cast(failed: boolean) {
         <ul>
           <li v-for="entry in tableOnly" :key="candidateKey(entry)">
             {{ entry.spell.name }} · {{ catalog.classes.find(({ id }) => id === entry.classId)?.name }} level {{ entry.slotLevel }}
+            <template v-if="!entry.text?.components"> · {{ magusSpellFailure(combat, entry, false) }}% arcane spell failure if somatic</template>
           </li>
         </ul>
       </details>

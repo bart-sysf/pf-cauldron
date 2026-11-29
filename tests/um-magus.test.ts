@@ -197,10 +197,10 @@ it('round-trips disabled Magus choices with temporary preparations, enhancement 
     spells: { favorites: [], classes: { magus: { prepared: [{ spellId: 'shield', slotLevel: 1, slot: 'regular', knowledgePool: true }], saved: [] } } },
   });
   const storage = createCharacterStorage({ indexedDB: new IDBFactory(), rulesetVersion: 'pf1e:magus-tests', sourceVersions: { um: '1.0.0' } });
-  const read = () => storage.readImport(JSON.stringify(exportDocument(storage.exportRecord('magus', choices), '1', new Date())));
-  expect(read()).toMatchObject({ ok: true, choices });
-  choices.session!.magus!.enhancement!.abilities = ['keen', 'keen'];
-  expect(read()).toMatchObject({ ok: false });
+  const file = exportDocument(storage.exportRecord('magus', choices), '1', new Date());
+  expect(storage.readImport(JSON.stringify(file))).toMatchObject({ ok: true, choices });
+  file.record.choices.session!.magus!.enhancement!.abilities = ['keen', 'keen'];
+  expect(storage.readImport(JSON.stringify(file))).toMatchObject({ ok: false });
 });
 
 it('makes Greater Spell Access choices even without the Intelligence score to cast those spells', () => {
