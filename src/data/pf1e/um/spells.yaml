@@ -1170,3 +1170,13 @@ entries:
     levels: { bard: 1, sorcerer: 1, wizard: 1 }
     school: transmutation
     descriptors: []
+  - id: force-hook-charge
+    name: Force Hook Charge
+    levels: { magus: 3 }
+    school: evocation
+    descriptors: [force]
+  - id: arcana-theft
+    name: Arcana Theft
+    levels: { magus: 4 }
+    school: abjuration
+    descriptors: []

@@ -16,7 +16,7 @@ const props = defineProps<{ catalog: Catalog; api: SpellsApi; channelHref: strin
 const ctx = computed(() => props.api.ctx.value!);
 const prepared = computed(() => props.api.prepared.value);
 const domains = computed(() => heldDomains(ctx.value));
-const orisons = computed(() => ctx.value.characterClass.id === 'wizard' ? 'Cantrips' : 'Orisons');
+const orisons = computed(() => ctx.value.characterClass.progression?.casting?.mode === 'spellbook' ? 'Cantrips' : 'Orisons');
 
 interface Row { key: string; level: number; kind: SlotKind; index?: number; entry?: PreparedSpell; double?: boolean }
 const levels = computed(() => {

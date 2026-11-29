@@ -2217,3 +2217,26 @@ entries:
     source: "https://legacy.aonprd.com/ultimateMagic/spells/youthfulAppearance.html#youthful-appearance"
     description:
       - "Give the recipient the appearance of a younger age."
+  - id: force-hook-charge
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft. per two caster levels)"
+    target: "one creature or object and you"
+    duration: instantaneous
+    save: none
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/forceHookCharge.html"
+    description:
+      - "A ranged touch hit deals 1 force damage per caster level. The hook pulls you adjacent in a straight line even on a miss and provokes as normal. It can cross gaps and changes in elevation, but stops at restraints or openings too small for you and does not ensure a safe landing. Resolve fall damage normally."
+      - "With Spell Combat, attack from your starting or ending position."
+  - id: arcana-theft
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: touch
+    target: "one creature"
+    duration: instantaneous
+    save: none
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/arcanaTheft.html"
+    description:
+      - "On a successful melee touch, attempt a targeted dispel. If it removes a spell, its remaining effect transfers to you as the new target. Accept the effect even if harmful, without a new save or spell resistance check."

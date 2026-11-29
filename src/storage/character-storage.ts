@@ -188,11 +188,13 @@ function isInventory(value: unknown): boolean {
     && (entry.undone === undefined || typeof entry.undone === 'boolean')
     && (entry.tableEffect === undefined || (entry.kind === 'use' && entry.tableEffect === true))
     && (entry.spellId === undefined || (entry.kind === 'scribe' && typeof entry.spellId === 'string'))
+    && (entry.spellbookClass === undefined || (entry.kind === 'scribe' && entry.spellbookClass === 'magus'))
     && (entry.source === undefined || (entry.kind === 'scribe' && scribeSources.includes(entry.source as string))));
 }
 function isPreparedSpell(value: unknown): boolean {
   return object(value) && Number.isInteger(value.slotLevel) && (value.slotLevel as number) >= 0 && (value.slotLevel as number) <= 9
     && typeof value.spellId === 'string' && ['regular', 'domain', 'school'].includes(value.slot as string)
+    && (value.knowledgePool === undefined || value.knowledgePool === true)
     && (value.domain === undefined || typeof value.domain === 'string')
     && (value.metamagic === undefined || stringList(value.metamagic))
     && (value.heightenTo === undefined
@@ -251,7 +253,21 @@ function isSession(value: unknown): boolean {
     && stringList(value.effects) && Array.isArray(value.custom) && value.custom.every(isCustomModifier)
     && object(value.spentUses) && Object.values(value.spentUses).every(count)
     && object(value.slotsUsed) && Object.values(value.slotsUsed).every((used) => Array.isArray(used) && used.every(count))
-    && typeof value.notes === 'string' && value.notes.length <= 10000;
+    && typeof value.notes === 'string' && value.notes.length <= 10000
+    && (value.magus === undefined || isMagusSession(value.magus));
+}
+function uniqueIds(value: unknown, max: number): boolean {
+  return Array.isArray(value) && value.length <= max && stringList(value)
+    && value.every((id) => id.length > 0) && new Set(value).size === value.length;
+}
+function isMagusSession(value: unknown): boolean {
+  if (!object(value) || Object.keys(value).some((key) => key !== 'enhancement' && key !== 'knowledge')) return false;
+  const enhancement = value.enhancement;
+  return (value.knowledge === undefined || uniqueIds(value.knowledge, 20))
+    && (enhancement === undefined || (object(enhancement)
+      && Object.keys(enhancement).every((key) => ['key', 'bonus', 'abilities', 'rounds'].includes(key))
+      && typeof enhancement.key === 'string' && enhancement.key.length > 0
+      && whole(enhancement.bonus, 0, 5) && whole(enhancement.rounds, 1, 10) && uniqueIds(enhancement.abilities, 10)));
 }
 function isSpells(value: unknown): boolean {
   return object(value) && stringList(value.favorites) && object(value.classes) && Object.values(value.classes).every((entry) =>

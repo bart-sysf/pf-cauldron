@@ -74,9 +74,16 @@ const withPrepared = (choices: CharacterChoices, classId: string, change: (list:
 };
 
 /** Marks a prepared spell cast. `components` are the materials it used up, kept for Restore. */
-export const castPrepared = (choices: CharacterChoices, classId: string, index: number, components: { itemId: string; quantity: number }[] = []) =>
-  withPrepared(choices, classId, (list) => list.map((spell, at) =>
+export function castPrepared(choices: CharacterChoices, classId: string, index: number, components: { itemId: string; quantity: number }[] = []) {
+  const row = choices.spells?.classes[classId]?.prepared[index];
+  if (classId === 'magus' && (!row || row.cast || row.slotLevel === 0)) return choices;
+  const next = withPrepared(choices, classId, (list) => list.map((spell, at) =>
     at === index ? { ...spell, cast: true, ...(components.length ? { components } : {}) } : spell));
+  if (classId !== 'magus' || choices.session?.magus?.knowledge !== undefined) return next;
+  const session = choices.session ?? emptySession();
+  // An empty entry records that the first preparation was expended before Knowledge Pool was used.
+  return { ...next, session: { ...session, magus: { ...session.magus, knowledge: [] } } };
+}
 
 /** Indexes of the uncast, non-domain prepared spells of `level` or higher that a cleric can give up for a cure. */
 export function cureCandidates(choices: CharacterChoices, classId: string, level: number, catalog?: Catalog): number[] {

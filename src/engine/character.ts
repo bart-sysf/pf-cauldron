@@ -89,6 +89,8 @@ export interface InventoryTransaction {
   released?: string[];
   /** Scribe only: the spell written into the spellbook. */
   spellId?: string;
+  /** Scribe only: absent for Wizard spellbooks. */
+  spellbookClass?: 'magus';
   /** Scribe only: where the spell was copied from. */
   source?: 'scroll' | 'spellbook' | 'other';
   /** Use only: spending the item also changed an effect at the table. */
@@ -133,6 +135,7 @@ export interface Reminder { id: string; label: string; amount: string }
 
 /** State that changes during play and resets on rest. */
 export interface TableSession {
+  magus?: { enhancement?: { key: string; bonus: number; abilities: string[]; rounds: number }; knowledge?: string[] };
   damage: number;
   nonlethal: number;
   temp: number;
@@ -295,6 +298,8 @@ export interface CharacterChoices {
   };
 }
 export interface PreparedSpell {
+  /** Prepared with one day's access through Knowledge Pool. */
+  knowledgePool?: true;
   /** Spell id cast in this spell's place (a cleric's cure). */
   castAs?: string;
   /** Slot level occupied after metamagic. 0 = orison/cantrip. */

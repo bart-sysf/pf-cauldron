@@ -1,0 +1,294 @@
+# Ultimate Magic Magus. See PROVENANCE.md.
+kind: choice-options
+entries:
+  - id: magus-arcana-arcane-accuracy
+    name: Arcane Accuracy
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Swift. Spend 1 pool point to add your positive Intelligence modifier as an insight bonus on attack rolls through the end of your turn."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-broad-study
+    name: Broad Study
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Choose another casting class you own. Use its own spells, slots and armor rules with Spell Combat and Spellstrike."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 6 }]
+    effects: []
+  - id: magus-arcana-close-range
+    name: Close Range
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Deliver a ranged touch ray as a melee touch spell, including with Spellstrike. Deliver one ray and lose any additional rays."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-concentrate
+    name: Concentrate
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Once per day before the result is resolved, reroll a concentration check with +4 and keep the new roll."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-critical-strike
+    name: Critical Strike
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Once per day after a melee weapon critical, cast a touch spell as a swift action and attempt to deliver it to that creature."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 12 }]
+    effects: []
+  - id: magus-arcana-dispelling-strike
+    name: Dispelling Strike
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Swift. Spend one or more points. Your next qualifying hit within one minute discharges a targeted dispel at your Magus caster level against spells no higher than the points spent."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 9 }]
+    effects: []
+  - id: magus-arcana-empowered-magic
+    name: Empowered Magic
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Once per day, apply Empower Spell without increasing the slot level or casting time."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 6 }]
+    effects: []
+  - id: magus-arcana-familiar
+    name: Familiar
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Choose a familiar that uses your Magus level as effective Wizard level."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-hasted-assault
+    name: Hasted Assault
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Swift. Spend 1 pool point to gain Haste for rounds equal to your positive Intelligence modifier."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 9 }]
+    effects: []
+  - id: magus-arcana-maximized-magic
+    name: Maximized Magic
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Once per day, apply Maximize Spell without increasing the slot level or casting time."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 12 }]
+    effects: []
+  - id: magus-arcana-pool-strike
+    name: Pool Strike
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Standard. Spend 1 pool point and choose acid, cold, electricity or fire. Make a melee touch attack or use Spellstrike. A miss can hold the charge for up to one minute."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-quickened-magic
+    name: Quickened Magic
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Once per day, apply Quicken Spell without increasing the slot level."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 15 }]
+    effects: []
+  - id: magus-arcana-reflection
+    name: Reflection
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Immediate. Spend pool points to reflect a qualifying spell of up to that level as Spell Turning. Otherwise add the points as an insight bonus to the saves the spell allows."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 15 }]
+    effects: []
+  - id: magus-arcana-silent-magic
+    name: Silent Magic
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Once per day, apply Silent Spell without increasing the slot level or casting time."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-spell-blending-one
+    name: Spell Blending (One Spell)
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Add one off-list Wizard spell up to your highest castable Magus spell level."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+    repeatable: true
+  - id: magus-arcana-spell-blending-two
+    name: Spell Blending (Two Spells)
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Add two distinct off-list Wizard spells below your highest castable Magus spell level."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+    repeatable: true
+  - id: magus-arcana-spell-shield
+    name: Spell Shield
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Immediate. Spend 1 pool point to gain your positive Intelligence modifier as a shield bonus through the end of your next turn."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-still-magic
+    name: Still Magic
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Once per day, apply Still Spell without increasing the slot level or casting time. This cast ignores arcane spell failure."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-wand-mastery
+    name: Wand Mastery
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Use your Intelligence modifier in place of the wand’s default ability modifier when calculating the save DC."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-wand-wielder
+    name: Wand Wielder
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Activate a wand or staff in your free hand in place of casting a spell during Spell Combat. Use the normal activation action."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-maneuver-mastery-bull-rush
+    name: Maneuver Mastery (Bull Rush)
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Use your Magus level in place of the Magus BAB contribution when you attempt bull rush."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-maneuver-mastery-dirty-trick
+    name: Maneuver Mastery (Dirty Trick)
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Use your Magus level in place of the Magus BAB contribution when you attempt dirty trick."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-maneuver-mastery-disarm
+    name: Maneuver Mastery (Disarm)
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Use your Magus level in place of the Magus BAB contribution when you attempt disarm."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-maneuver-mastery-drag
+    name: Maneuver Mastery (Drag)
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Use your Magus level in place of the Magus BAB contribution when you attempt drag."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-maneuver-mastery-grapple
+    name: Maneuver Mastery (Grapple)
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Use your Magus level in place of the Magus BAB contribution when you attempt grapple."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-maneuver-mastery-overrun
+    name: Maneuver Mastery (Overrun)
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Use your Magus level in place of the Magus BAB contribution when you attempt overrun."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-maneuver-mastery-reposition
+    name: Maneuver Mastery (Reposition)
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Use your Magus level in place of the Magus BAB contribution when you attempt reposition."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-maneuver-mastery-steal
+    name: Maneuver Mastery (Steal)
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Use your Magus level in place of the Magus BAB contribution when you attempt steal."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-maneuver-mastery-sunder
+    name: Maneuver Mastery (Sunder)
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Use your Magus level in place of the Magus BAB contribution when you attempt sunder."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-arcana-maneuver-mastery-trip
+    name: Maneuver Mastery (Trip)
+    groupId: class-features
+    grantId: magus-arcana
+    note: "Use your Magus level in place of the Magus BAB contribution when you attempt trip."
+    prerequisites: [{ kind: minimum-class-level, id: magus, value: 3 }]
+    effects: []
+  - id: magus-familiar-bat
+    companion: bat
+    name: "Bat"
+    groupId: class-features
+    grantId: magus-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: fly, value: 3 }]
+  - id: magus-familiar-cat
+    companion: cat
+    name: "Cat"
+    groupId: class-features
+    grantId: magus-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: stealth, value: 3 }]
+  - id: magus-familiar-hawk
+    companion: hawk
+    name: "Hawk"
+    groupId: class-features
+    grantId: magus-familiar
+    note: "Gain +3 on sight-based and opposed Perception checks in bright light."
+    prerequisites: []
+    effects: []
+  - id: magus-familiar-lizard
+    companion: lizard
+    name: "Lizard"
+    groupId: class-features
+    grantId: magus-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: climb, value: 3 }]
+  - id: magus-familiar-monkey
+    companion: monkey
+    name: "Monkey"
+    groupId: class-features
+    grantId: magus-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: acrobatics, value: 3 }]
+  - id: magus-familiar-owl
+    companion: owl
+    name: "Owl"
+    groupId: class-features
+    grantId: magus-familiar
+    note: "Gain +3 on sight-based and opposed Perception checks in shadows or darkness."
+    prerequisites: []
+    effects: []
+  - id: magus-familiar-rat
+    companion: rat
+    name: "Rat"
+    groupId: class-features
+    grantId: magus-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: fort, value: 2 }]
+  - id: magus-familiar-raven
+    companion: raven
+    name: "Raven"
+    groupId: class-features
+    grantId: magus-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: appraise, value: 3 }]
+  - id: magus-familiar-toad
+    companion: toad
+    name: "Toad"
+    groupId: class-features
+    grantId: magus-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: hp, value: 3 }]
+  - id: magus-familiar-viper
+    companion: viper
+    name: "Viper"
+    groupId: class-features
+    grantId: magus-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: bluff, value: 3 }]
+  - id: magus-familiar-weasel
+    companion: weasel
+    name: "Weasel"
+    groupId: class-features
+    grantId: magus-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: ref, value: 2 }]

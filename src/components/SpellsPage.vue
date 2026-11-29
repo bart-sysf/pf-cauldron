@@ -4,6 +4,7 @@ import { characterHref, sectionHref } from '../engine/character-sections';
 import { scribe, type ScribeSource } from '../engine/inventory';
 import { formatCoins } from '../engine/coins';
 import KnownSpells from './KnownSpells.vue';
+import MagusKnowledgePool from './MagusKnowledgePool.vue';
 import ScribeDialog from './ScribeDialog.vue';
 import SavedPreparationsMenu from './SavedPreparationsMenu.vue';
 import SpellbookView from './SpellbookView.vue';
@@ -38,7 +39,7 @@ onMounted(() => {
 onUnmounted(() => query?.removeEventListener('change', onQuery));
 
 const mode = computed(() => caster.value?.casting && caster.value.characterClass.progression?.casting?.mode);
-const isWizard = computed(() => caster.value?.id === 'wizard');
+const hasBook = computed(() => mode.value === 'spellbook');
 watch(() => caster.value?.id, () => { view.value = 'prepared'; inspected.value = ''; });
 const inspectedSpell = computed(() => api.spell(inspected.value));
 const channelHref = computed(() => sectionHref('edit', 'class', props.session.id));
@@ -55,8 +56,11 @@ watch(() => api.sheetOpen.value && narrow.value, (open) => {
 
 function addScribed(spellId: string, source: ScribeSource, free: boolean) {
   const current = props.choices.inventory;
-  if (!current) return;
-  const outcome = scribe(current, props.catalog, spellId, source, { free }, ids());
+  const owner = caster.value?.id;
+  const book = ctx.value;
+  if (!current || !book || (owner !== 'wizard' && owner !== 'magus')) return;
+  const outcome = scribe(current, props.catalog, spellId, source,
+    { free, book: book.spellbook, casting: book.casting, abilityScore: book.abilityScore }, ids(), owner);
   const spell = props.catalog.spells.find(({ id }) => id === spellId);
   const paid = outcome.ok ? -(outcome.inventory.log.at(-1)?.cp ?? 0) : 0;
   inventory.commitWithUndo(outcome, `Scribed ${spell?.name} for ${formatCoins(paid)}`);
@@ -79,7 +83,7 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
       <button v-for="entry in casters" :key="entry.id" type="button" :aria-pressed="entry.id === caster.id" @click="api.chooseClass(entry.id)">
         {{ entry.name }} {{ entry.level }}</button>
     </div>
-    <div v-if="isWizard" class="seg sub-tabs" role="group" aria-label="Wizard spells">
+    <div v-if="hasBook" class="seg sub-tabs" role="group" :aria-label="heading">
       <button type="button" :aria-pressed="view === 'prepared'" @click="view = 'prepared'">Prepared</button>
       <button type="button" :aria-pressed="view === 'book'" @click="view = 'book'">Spellbook</button>
     </div>
@@ -87,6 +91,8 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
 
     <div class="equipment-columns spells-columns">
       <div class="equipment-main">
+        <MagusKnowledgePool v-if="caster.id === 'magus' && caster.level >= 7 && view === 'prepared'"
+          :catalog="catalog" :choices="choices" :result="result" :session="session" />
         <SpellPreparation v-if="caster.prepares && view === 'prepared'" ref="board" :catalog="catalog" :api="api" :channel-href="channelHref" :compact="narrow" :inventory="choices.inventory" />
         <SpellbookView v-else-if="caster.prepares" :catalog="catalog" :api="api" :inspected="inspected" :log="choices.inventory?.log ?? []"
           @inspect="inspected = $event" @add="scribeDialog?.open($event)" />
@@ -122,6 +128,6 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
         </div>
       </div>
     </div>
-    <ScribeDialog v-if="isWizard" ref="scribeDialog" :catalog="catalog" :ctx="ctx" :inventory="choices.inventory" :character-id="session.id" @add="addScribed" />
+    <ScribeDialog v-if="hasBook" :key="caster.id" ref="scribeDialog" :catalog="catalog" :ctx="ctx" :inventory="choices.inventory" :character-id="session.id" @add="addScribed" />
   </template>
 </template>

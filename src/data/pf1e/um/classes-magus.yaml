@@ -1,0 +1,163 @@
+# Ultimate Magic Magus. See PROVENANCE.md.
+kind: classes
+entries:
+  - id: magus
+    name: Magus
+    hitDie: 8
+    skillRanks: 2
+    bab: 0
+    fort: 2
+    ref: 0
+    will: 2
+    classSkills:
+      - climb
+      - craft-alchemy
+      - craft-armor
+      - craft-baskets
+      - craft-books
+      - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
+      - craft-clothing
+      - craft-glass
+      - craft-jewelry
+      - craft-leather
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
+      - craft-traps
+      - craft-weapons
+      - fly
+      - intimidate
+      - knowledge-arcana
+      - knowledge-dungeoneering
+      - knowledge-planes
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
+      - profession-farmer
+      - profession-fisherman
+      - profession-gambler
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
+      - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
+      - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
+      - profession-warden
+      - profession-woodcutter
+      - ride
+      - spellcraft
+      - swim
+      - use-magic-device
+    effects: []
+    features: [Arcane Pool, Cantrips, Spell Combat]
+    proficiencies: [simple-weapons, martial-weapons, light-armor]
+    progression:
+      bab: medium
+      goodSaves: [fort, will]
+      casting: { ability: int, firstLevel: 1, casterLevelOffset: 0, mode: spellbook, atWill: true }
+      levels:
+        - level: 1
+          features: [Arcane Pool, Cantrips, Spell Combat]
+          featureIds: [arcane-pool, cantrips, spell-combat]
+          slots: [3, 1, null, null, null, null, null]
+        - level: 2
+          features: [Spellstrike]
+          featureIds: [spellstrike]
+          slots: [4, 2, null, null, null, null, null]
+        - level: 3
+          features: [Magus Arcana]
+          featureIds: [arcana]
+          slots: [4, 3, null, null, null, null, null]
+        - level: 4
+          features: [Spell Recall]
+          featureIds: [spell-recall]
+          slots: [4, 3, 1, null, null, null, null]
+        - level: 5
+          features: [Bonus Feat]
+          featureIds: [bonus-feat]
+          slots: [4, 4, 2, null, null, null, null]
+        - level: 6
+          features: [Magus Arcana]
+          featureIds: [arcana]
+          slots: [5, 4, 3, null, null, null, null]
+        - level: 7
+          features: [Knowledge Pool, Medium Armor]
+          featureIds: [knowledge-pool, medium-armor]
+          slots: [5, 4, 3, 1, null, null, null]
+        - level: 8
+          features: [Improved Spell Combat]
+          featureIds: [improved-spell-combat]
+          slots: [5, 4, 4, 2, null, null, null]
+        - level: 9
+          features: [Magus Arcana]
+          featureIds: [arcana]
+          slots: [5, 5, 4, 3, null, null, null]
+        - level: 10
+          features: [Fighter Training]
+          featureIds: [fighter-training]
+          slots: [5, 5, 4, 3, 1, null, null]
+        - level: 11
+          features: [Bonus Feat, Improved Spell Recall]
+          featureIds: [bonus-feat, improved-spell-recall]
+          slots: [5, 5, 4, 4, 2, null, null]
+        - level: 12
+          features: [Magus Arcana]
+          featureIds: [arcana]
+          slots: [5, 5, 5, 4, 3, null, null]
+        - level: 13
+          features: [Heavy Armor]
+          featureIds: [heavy-armor]
+          slots: [5, 5, 5, 4, 3, 1, null]
+        - level: 14
+          features: [Greater Spell Combat]
+          featureIds: [greater-spell-combat]
+          slots: [5, 5, 5, 4, 4, 2, null]
+        - level: 15
+          features: [Magus Arcana]
+          featureIds: [arcana]
+          slots: [5, 5, 5, 5, 4, 3, null]
+        - level: 16
+          features: [Counterstrike]
+          featureIds: [counterstrike]
+          slots: [5, 5, 5, 5, 4, 3, 1]
+        - level: 17
+          features: [Bonus Feat]
+          featureIds: [bonus-feat]
+          slots: [5, 5, 5, 5, 4, 4, 2]
+        - level: 18
+          features: [Magus Arcana]
+          featureIds: [arcana]
+          slots: [5, 5, 5, 5, 5, 4, 3]
+        - level: 19
+          features: [Greater Spell Access]
+          featureIds: [greater-spell-access]
+          slots: [5, 5, 5, 5, 5, 5, 4]
+        - level: 20
+          features: [True Magus]
+          featureIds: [true-magus]
+          slots: [5, 5, 5, 5, 5, 5, 5]

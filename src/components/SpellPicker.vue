@@ -8,6 +8,7 @@ import {
   effectiveLevel, heldDomains, metamagicFor, prepare, spellAvailability, type Availability, type PrepareOptions,
 } from '../engine/spell-preparation';
 import { icons } from '../icons';
+import { spellLevelFor } from '../engine/spell-progression';
 import SpellInspector from './SpellInspector.vue';
 import type { SpellsApi } from './useSpells';
 
@@ -29,15 +30,15 @@ const problem = ref('');
 const hasDomains = computed(() => heldDomains(ctx.value).length > 0);
 const domainSpellIds = computed(() => new Set(heldDomains(ctx.value).flatMap((domain) => Object.values(props.catalog.spellGrants.domains[domain] ?? {}))));
 const classId = computed(() => ctx.value.characterClass.id);
-const slotLevelOf = (spell: Spell) => spell.levels[classId.value];
-const orisons = computed(() => ctx.value.characterClass.id === 'wizard' ? 'Cantrip' : 'Orison');
+const slotLevelOf = (spell: Spell) => spellLevelFor(spell, classId.value, ctx.value.casting);
+const orisons = computed(() => ctx.value.characterClass.progression?.casting?.mode === 'spellbook' ? 'Cantrip' : 'Orison');
 const heading = computed(() => {
   const slot = target.value;
   if (!slot) return 'Spells';
   const label = slot.level === 0 ? `${orisons.value} slot` : `Level ${slot.level}${slot.slot === 'regular' ? '' : ` ${slot.slot}`} slot`;
   return label;
 });
-const schools = computed(() => [...new Set(props.catalog.spells.filter((spell) => spell.levels[classId.value] !== undefined).map(({ school }) => school))].sort());
+const schools = computed(() => [...new Set(props.catalog.spells.filter((spell) => slotLevelOf(spell) !== undefined).map(({ school }) => school))].sort());
 const owned = computed(() => props.catalog.feats.filter((feat) => feat.metamagic !== undefined && ctx.value.feats.has(feat.id)));
 
 interface Row { spell: Spell; availability: Availability; level: number; viaMetamagic: boolean }
@@ -45,7 +46,7 @@ const rows = computed<Row[]>(() => {
   const slot = target.value;
   if (!slot) return [];
   const query = search.value.trim();
-  const pool = props.catalog.spells.filter((spell) => spell.levels[classId.value] !== undefined || domainSpellIds.value.has(spell.id))
+  const pool = props.catalog.spells.filter((spell) => slotLevelOf(spell) !== undefined || domainSpellIds.value.has(spell.id))
     .sort((a, b) => a.name.localeCompare(b.name));
   const matches = new Set(fuzzyFilter(pool, query, ({ name }) => name).map(({ item }) => item.id));
   const result: Row[] = [];
@@ -53,7 +54,7 @@ const rows = computed<Row[]>(() => {
     const level = slotLevelOf(spell);
     const domainLevel = Object.entries(props.catalog.spellGrants.domains).filter(([domain]) => heldDomains(ctx.value).includes(domain))
       .flatMap(([, grants]) => Object.entries(grants)).find(([, id]) => id === spell.id)?.[0];
-    const forSlot = slot.slot === 'domain' ? (domainLevel === undefined ? undefined : Number(domainLevel)) : spell.levels[classId.value];
+    const forSlot = slot.slot === 'domain' ? (domainLevel === undefined ? undefined : Number(domainLevel)) : level;
     if (!matches.has(spell.id)) continue;
     if (onlyDomain.value && !domainSpellIds.value.has(spell.id)) continue;
     if (onlyFavorites.value && !props.api.favorites.value.includes(spell.id)) continue;
@@ -203,7 +204,8 @@ watch(target, (slot) => {
 
   <section class="spell-block spell-selected" aria-label="Selected spell">
     <template v-if="spell">
-      <SpellInspector :spell="spell" :text="text" :catalog="catalog" :failed="api.textsFailed.value" :class-id="ctx.characterClass.id" :inventory="inventory">
+      <SpellInspector :spell="spell" :text="text" :catalog="catalog" :failed="api.textsFailed.value" :class-id="ctx.characterClass.id"
+        :resolved-level="slotLevelOf(spell)" :inventory="inventory">
         <div class="spell-prepare">
           <template v-if="owned.length && !unavailableReason">
             <fieldset class="metamagic">

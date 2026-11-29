@@ -71,6 +71,7 @@ const animalContributions = [
 const familiarContributions = [
   { classId: 'wizard', bondId: 'wizard-bond-familiar', offset: 0 },
   { classId: 'sorcerer', bondId: 'sorcerer-bond-familiar', offset: 0 },
+  { classId: 'magus', bondId: 'magus-arcana-familiar', offset: 0 },
 ];
 const sources: readonly CompanionSource[] = [
   { grantId: 'druid-companion', kind: 'animal', classId: 'druid', contributions: animalContributions },
@@ -81,6 +82,7 @@ const sources: readonly CompanionSource[] = [
   },
   { grantId: 'wizard-familiar', kind: 'familiar', classId: 'wizard', contributions: familiarContributions },
   { grantId: 'sorcerer-familiar', kind: 'familiar', classId: 'sorcerer', contributions: familiarContributions },
+  { grantId: 'magus-familiar', kind: 'familiar', classId: 'magus', contributions: familiarContributions },
   {
     grantId: 'cavalier-mount', kind: 'mount', classId: 'cavalier', subLabel: 'Cavalier mount',
     contributions: [{ classId: 'cavalier', offset: 0 }],

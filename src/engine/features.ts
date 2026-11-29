@@ -7,6 +7,7 @@ import {
 import { stack, type TypedValue } from './modifiers';
 import { mergeClassFeatures } from './multiclass';
 import { evaluateScale } from './scale';
+import { enhancedInventory } from './magus';
 
 const abilityIds = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
 type Modifiers = Record<AbilityId, number | null>;
@@ -143,6 +144,7 @@ export interface SheetInput {
   scores: Scores;
   activeStates: readonly string[];
   options?: TableSession['options'];
+  magusEnhancement?: NonNullable<TableSession['magus']>['enhancement'];
   mounted?: boolean;
   sourcedEffects: readonly SourcedEffect[];
   base: { bab: number; fort: number; ref: number; will: number };
@@ -336,6 +338,11 @@ export function evaluateSheet(input: SheetInput) {
   const modifiers = Object.fromEntries(abilityIds.map((id) => [id, current[id].modifier])) as Modifiers;
 
   const gear = equippedGear(inventory, catalog);
+  const magusLevel = classLevels.get('magus') ?? 0;
+  const armorThreshold = gear.armor?.category === 'heavy' ? 13 : gear.armor?.category === 'medium' ? 7 : 1;
+  const magusSpellFailure = magusLevel
+    ? (magusLevel < armorThreshold ? gear.armor?.spellFailure ?? 0 : 0) + (gear.shield?.spellFailure ?? 0)
+    : undefined;
   const load = evaluateLoad(inventory, catalog, current.str.score, size);
   const equipmentStates = [
     ...(!gear.armor && !gear.shield && load.category === 'light' ? ['equipment-unarmored'] : []),
@@ -514,7 +521,8 @@ export function evaluateSheet(input: SheetInput) {
     return `${name} ${current[id].score}${sources.length ? ` (${sources.join(', ')})` : ''}`;
   };
   const weaponView = equipment ? buildWeaponView({
-    catalog, inventory, size, strength: str, dexterity: dex, melee: stats.melee, ranged: stats.ranged, shield: gear.shield,
+    catalog, inventory: enhancedInventory(catalog, inventory, magusLevel, input.magusEnhancement),
+    size, strength: str, dexterity: dex, melee: stats.melee, ranged: stats.ranged, shield: gear.shield,
     iterativeAttacks: equipment.iterativeAttacks, effects: weaponEffects, alwaysDamage: stack(alwaysDamage), alwaysMeleeDamage: stack(meleeDamage),
     criticalWeapons: new Set(entries.flatMap(({ effect }) => effect.kind === 'weapon-critical' ? [effect.weapon] : [])),
     finesse: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'weapon-finesse'),
@@ -560,6 +568,7 @@ export function evaluateSheet(input: SheetInput) {
     worn: gear.armor || gear.shield ? { checkPenalty, maxDex } : undefined,
     shield: gear.shield ? { name: gear.shield.name } : undefined,
     bardSpellFailure: gear.armor?.category === 'light' && classLevels.has('bard') ? gear.shield?.spellFailure ?? 0 : undefined,
+    magusSpellFailure,
     weapons, twoWeapon: weaponView.twoWeapon,
   };
   const skills = skillTotals.map((skill) => ({

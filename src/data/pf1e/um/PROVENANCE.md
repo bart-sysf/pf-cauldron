@@ -11,7 +11,7 @@ The rules baseline is the legacy PRD on Archives of Nethys and Paizo's
 first-to-second printing errata v1.0, dated 2012-03-30.
 [Paizo book and errata](https://store.paizo.com/pathfinder-roleplaying-game-ultimate-magic-ogl-pdf/)
 
-- `spells.yaml` covers 223 spells for Core classes and the inquisitor.
+- `spells.yaml` covers 223 spells for Core classes and the inquisitor, plus two Magus spells.
   Blood Transcription is Wizard 2 only, Haunting Mists includes Bard 2,
   Cold Ice Strike uses the full entry's 30-foot line, and Oracle's Vessel
   is omitted because its detailed entry is Oracle-only.
@@ -27,6 +27,10 @@ first-to-second printing errata v1.0, dated 2012-03-30.
   [Feats](https://legacy.aonprd.com/ultimateMagic/ultimateMagicFeats.html)
 - `class-choice-options.yaml` adds Ensemble to the inquisitor and cavalier
   teamwork feat choices.
+- The Magus class, arcana and spell levels follow the Ultimate Magic class
+  chapter (pp. 9–13). Force Hook Charge and Arcana Theft are new base
+  entries. The other Magus spell levels reference existing spell IDs.
+  [Magus class chapter](https://legacy.aonprd.com/ultimateMagic/spellcasters/magus.html) · [Force Hook Charge](https://legacy.aonprd.com/ultimateMagic/spells/forceHookCharge.html) · [Arcana Theft](https://legacy.aonprd.com/ultimateMagic/spells/arcanaTheft.html)
 
-Magus, archetypes, oracle-specific additions and the book's other class
+Archetypes, oracle-specific additions and the book's other class
 options and chapter subsystems are outside this release.

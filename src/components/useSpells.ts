@@ -106,7 +106,7 @@ export function useSpells(props: SpellsProps) {
   }
   const isOpposition = (entry: PreparedSpell) => {
     const spell = findSpell(props.catalog, entry.spellId);
-    return Boolean(spell && ctx.value && ctx.value.features.has(`wizard-opposition-${spell.school}`));
+    return Boolean(spell && ctx.value?.characterClass.id === 'wizard' && ctx.value.features.has(`wizard-opposition-${spell.school}`));
   };
   function removeAt(index: number) {
     const entry = prepared.value[index];

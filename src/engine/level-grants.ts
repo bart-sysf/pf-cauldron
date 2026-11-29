@@ -50,6 +50,13 @@ export function featPool(catalog: Catalog, category: 'general' | 'combat') {
     .map((feat) => featToOption(catalog, feat));
 }
 
+const magusBonusFeats = new Set([
+  'brew-potion', 'craft-magic-arms-and-armor', 'craft-rod', 'craft-staff', 'craft-wand', 'craft-wondrous-item',
+  'forge-ring', 'scribe-scroll', 'create-reliquary-arms-and-shields', 'create-sanguine-elixir',
+  'burning-spell', 'concussive-spell', 'echoing-spell', 'flaring-spell', 'rime-spell', 'thanatopic-spell',
+  'threnodic-spell', 'toppling-spell',
+]);
+
 function classRestriction(catalog: Catalog, choices: CharacterChoices, optionId: string, context: RuleContext) {
   const deity = catalog.deities.find(({ id }) => id === choices.deityId);
   if (optionId.startsWith('cleric-channel-')) {
@@ -59,6 +66,10 @@ function classRestriction(catalog: Catalog, choices: CharacterChoices, optionId:
   }
   if (optionId.startsWith('wizard-opposition-') && context.features?.has(optionId.replace('opposition', 'school'))) {
     return 'Choose an opposition school different from your specialization.';
+  }
+  if (optionId === 'magus-arcana-broad-study' && !catalog.classes.some(({ id, progression }) =>
+    id !== 'magus' && progression?.casting && context.classLevels?.has(id))) {
+    return 'Requires levels in another enabled spellcasting class.';
   }
 }
 
@@ -70,7 +81,8 @@ export function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOp
         id: option.id, name: option.name, source: option.source,
         detail: option.note ? [option.note] : [],
         effects: option.effects.filter((effect) => effect.kind !== 'grant-feat'),
-        prerequisites: option.prerequisites, companion: option.companion, repeat: option.id === 'rogue-talent-skill-mastery',
+        prerequisites: option.prerequisites, companion: option.companion,
+        repeat: option.repeatable ?? (option.id === 'rogue-talent-skill-mastery'),
       };
       const granted = option.effects.find((effect) => effect.kind === 'grant-feat');
       if (!granted || granted.kind !== 'grant-feat') return [base];
@@ -95,10 +107,13 @@ export function levelGrants(catalog: Catalog, characterClass: CharacterClass, cl
     const level = trigger.kind === 'class-level' ? classLevel : totalLevel;
     if (!trigger.levels.includes(level) || (trigger.kind === 'class-level' && trigger.classId !== characterClass.id)) return [];
     const added = grant.pool.kind === 'options' ? extra.get(grant.id) : undefined;
+    const prerequisites: Prerequisite[] = grant.id === 'wizard-familiar' || grant.id === 'sorcerer-familiar'
+      ? [...grant.prerequisites ?? [], { kind: 'without-class-feature', ids: ['magus-arcana-familiar'] }]
+      : grant.prerequisites ?? [];
     return [{
       id: `${grant.id}:${subject}:${level}`, groupId: grant.groupId, name: grant.name, source: grant.source,
       count: (grant.allowance.kind === 'fixed' ? grant.allowance.count : 0) + (added?.count ?? 0), extra: added,
-      optional: !grant.required, prerequisites: grant.prerequisites, allowRepeat: grant.allowRepeat,
+      optional: !grant.required, prerequisites, allowRepeat: grant.allowRepeat,
       options: configuredOptions(catalog, grant),
     }];
   });
@@ -125,6 +140,15 @@ export function levelGrants(catalog: Catalog, characterClass: CharacterClass, cl
     options: featPool(catalog, 'general').filter(({ id }) =>
       id === 'spell-mastery' || /^(brew-potion|craft-|forge-ring|scribe-scroll|empower-spell|enlarge-spell|extend-spell|heighten-spell|maximize-spell|quicken-spell|silent-spell|still-spell|widen-spell)/.test(id)),
   });
+  if (characterClass.id === 'magus' && [5, 11, 17].includes(classLevel)) {
+    const eligible = new Set(catalog.feats.filter(({ id, category, metamagic }) =>
+      category === 'combat' || metamagic !== undefined || magusBonusFeats.has(id)).map(({ id }) => id));
+    result.push({
+      id: `magus-bonus:magus:${classLevel}`, groupId: standardGroups.classFeats,
+      name: 'Magus bonus feat', source: catalog.sourceByKind.classes.magus, count: 1,
+      options: featPool(catalog, 'general').filter(({ id }) => eligible.has(id)),
+    });
+  }
   return result;
 }
 
@@ -149,7 +173,7 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
   }
   function optionReason(grant: LevelGrant, option: LevelOption) {
     return grantReason(grant)
-      ?? (validateProfile ? classRestriction(catalog, choices, option.id, context) : undefined)
+      ?? (validateProfile || option.id === 'magus-arcana-broad-study' ? classRestriction(catalog, choices, option.id, context) : undefined)
       ?? option.restriction
       ?? firstPrerequisite(catalog, option.prerequisites, option.companion ? { ...context, classLevels: mountLevels } : context, option.featSubject);
   }
@@ -196,7 +220,8 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
       selected: values.map(({ key, index, option }) => {
         const target = `${field}:${index}`;
         const effective = selected.has(`${grant.id}:${index}`);
-        const disabledSpell = !option && grant.id.startsWith('spells:') ? turnedOffExpansionSpell(catalog, key) : undefined;
+        const disabledSpell = !option && grant.id.startsWith('spells:')
+          ? turnedOffExpansionSpell(catalog, key, undefined, grant.id.startsWith('spells:magus:') ? 'magus' : undefined) : undefined;
         const reason = effective ? undefined
           : !option ? disabledSpell?.message ?? turnedOffMessage(catalog, ['feats', 'choice-options'], key) ?? 'This option is unavailable. Enable its source or clear the selection.'
             : optionReason(grant, option) ?? (index >= grant.count ? overage ?? 'This grant has no remaining choices.' : 'This choice is already selected.');

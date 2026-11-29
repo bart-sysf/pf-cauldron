@@ -5,6 +5,7 @@ import { cureSpellId } from './spell-casting';
 export interface SpellSlot { level: number; base: number | null; bonus: number; extra: number; atWill: boolean; accessible: boolean }
 export interface OracleSpellContext { curseLevel: number; favoredSpell?: boolean }
 type OracleGrantOrigin = 'mystery' | 'curse' | 'cure' | 'inflict';
+export type MagusSpellOrigin = 'spell-blending' | 'greater-spell-access';
 type SpellLevels = { spellLevels?: Record<string, number> };
 const picked = (ids: ReadonlySet<string>, prefix: string) => [...ids].filter(id => id.startsWith(prefix)).map(id => id.slice(prefix.length));
 export const spellLevelFor = (spell: Spell, classId: string, casting?: SpellLevels | null) =>
@@ -64,7 +65,7 @@ function spellAbilityBonus(score: number, spellLevel: number) {
   return mod >= spellLevel ? Math.floor((mod - spellLevel) / 4) + 1 : 0;
 }
 
-function highestCastableLevel(cls: CharacterClass, level: number, score: number | null) {
+export function highestCastableLevel(cls: CharacterClass, level: number, score: number | null) {
   if (score === null || score < 10) return -1;
   const slots = rowAt(cls, level)?.slots ?? [];
   for (let spellLevel = Math.min(slots.length - 1, score - 10); spellLevel > 0; spellLevel--) {
@@ -82,13 +83,14 @@ function bloodlineSpells(catalog: Catalog, level: number, features: ReadonlySet<
 }
 
 function startingCantrips(catalog: Catalog, classId: string, features: ReadonlySet<string>) {
-  const opposition = new Set(picked(features, 'wizard-opposition-'));
+  const opposition = new Set(classId === 'wizard' ? picked(features, 'wizard-opposition-') : []);
   return catalog.spells.filter((spell) =>
     spellLevelFor(spell, classId) === 0 && (spell.id === 'read-magic' || !opposition.has(spell.school)));
 }
 
 export function classCasting(catalog: Catalog, characterClass: CharacterClass, level: number, score: number | null,
-  featureIds: ReadonlySet<string>, learnedIds: ReadonlySet<string>, oracle?: OracleSpellContext) {
+  featureIds: ReadonlySet<string>, learnedIds: ReadonlySet<string>, oracle?: OracleSpellContext,
+  magusOrigins?: ReadonlyMap<string, MagusSpellOrigin>) {
   const progression = characterClass.progression;
   const casting = progression?.casting;
   if (!casting) return undefined;
@@ -156,12 +158,21 @@ export function classCasting(catalog: Catalog, characterClass: CharacterClass, l
     }
   }
   const granted = catalog.spells.filter(spell => grantedIds.has(spell.id));
-  const learned = catalog.spells.filter(spell => learnedIds.has(spell.id) && eligible(spell, characterClass, maxLevel, featureIds));
-  return { casterLevel, ability: casting.ability as AbilityId, slots, learned, granted, ...oracleCasting };
+  const magusSpellOrigins: Record<string, MagusSpellOrigin> | undefined = characterClass.id === 'magus' && magusOrigins?.size
+    ? Object.fromEntries(magusOrigins) : undefined;
+  const borrowed = magusSpellOrigins && Object.fromEntries(catalog.spells.flatMap((spell) =>
+    Object.hasOwn(magusSpellOrigins, spell.id) ? [[spell.id, spell.levels.wizard]] : []));
+  const learned = catalog.spells.filter(spell => learnedIds.has(spell.id)
+    && (magusOrigins?.has(spell.id) || eligible(spell, characterClass, maxLevel, featureIds)));
+  return {
+    casterLevel, ability: casting.ability as AbilityId, slots, learned, granted, ...oracleCasting,
+    ...(borrowed ? { spellLevels: borrowed, magusSpellOrigins } : {}),
+  };
 }
 
 export function spellChoices(catalog: Catalog, characterClass: CharacterClass, level: number, score: number | null,
-  featureIds: ReadonlySet<string>, learnedIds: ReadonlySet<string>, oracle?: OracleSpellContext) {
+  featureIds: ReadonlySet<string>, learnedIds: ReadonlySet<string>, oracle?: OracleSpellContext,
+  paid: ReadonlySet<string> = new Set()) {
   const casting = characterClass.progression?.casting;
   if (!casting || level < casting.firstLevel) return [];
   const row = rowAt(characterClass, level);
@@ -174,7 +185,8 @@ export function spellChoices(catalog: Catalog, characterClass: CharacterClass, l
   if (casting.mode === 'spellbook') for (const spell of startingCantrips(catalog, characterClass.id, featureIds)) ids.add(spell.id);
   const result: { id: string; name: string; count: number; spellIds: string[]; optional?: boolean }[] = [];
   const add = (spellLevel: number, count: number) => {
-    const spellIds = catalog.spells.filter(spell => learnableSpellLevel(spell, characterClass.id, featureIds) === spellLevel && !ids.has(spell.id)).map(spell => spell.id);
+    const spellIds = catalog.spells.filter(spell =>
+      learnableSpellLevel(spell, characterClass.id, featureIds) === spellLevel && !ids.has(spell.id) && !paid.has(spell.id)).map(spell => spell.id);
     const allowance = Math.min(count, spellIds.length);
     if (allowance > 0) result.push({ id: `spells:${characterClass.id}:${level}:${spellLevel}`, name: spellLevel === 0 ? 'Cantrips' : `Level ${spellLevel} spells`, count: allowance, spellIds });
   };
@@ -185,10 +197,11 @@ export function spellChoices(catalog: Catalog, characterClass: CharacterClass, l
       if (gained) add(sl, gained);
     }
   } else if (casting.mode === 'spellbook') {
-    if (level === 1) {
+    if (level === 1 && (characterClass.id !== 'magus' || max >= 1)) {
       add(1, 3 + Math.max(0, Math.floor(((score ?? 10) - 10) / 2)));
-    } else {
-      const spellIds = catalog.spells.filter((spell) => eligible(spell, characterClass, max, featureIds) && !ids.has(spell.id)).map(({ id }) => id);
+    } else if (level > 1) {
+      const spellIds = catalog.spells.filter((spell) =>
+        eligible(spell, characterClass, max, featureIds) && !ids.has(spell.id) && !paid.has(spell.id)).map(({ id }) => id);
       if (spellIds.length > 0) result.push({
         id: `spells:${characterClass.id}:${level}:book`, name: 'Spellbook additions', count: Math.min(2, spellIds.length), spellIds,
       });

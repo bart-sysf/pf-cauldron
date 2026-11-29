@@ -25,12 +25,12 @@ const spell = (id: string) => coreCatalog.spells.find((entry) => entry.id === id
 const learned = (choices: CharacterChoices) =>
   sheet(choices).progression.classHistory.find(({ id }) => id === choices.classId)?.casting?.learned.map(({ id }) => id);
 
-it('bundles 223 UM spells by default and loads their individual spell texts', async () => {
+it('bundles 225 UM spells by default and loads their individual spell texts', async () => {
   expect(coreCatalog.manifests).toContainEqual(expect.objectContaining({ id: 'um', book }));
   const catalog = characterCatalog(coreCatalog, character('wizard', { disabledSources: ['uc'] }));
   const spells = catalog.spells.filter(({ id }) => catalog.sourceIdByKind.spells[id] === 'um');
-  expect(spells).toHaveLength(223);
-  expect(new Set(spells.map(({ id }) => id)).size).toBe(223);
+  expect(spells).toHaveLength(225);
+  expect(new Set(spells.map(({ id }) => id)).size).toBe(225);
   expect(catalog.spells.some(({ id }) => id === 'litany-of-sloth')).toBe(false);
   const texts = await loadSpellTexts();
   for (const { id, levels } of spells) {
@@ -41,7 +41,7 @@ it('bundles 223 UM spells by default and loads their individual spell texts', as
 });
 
 it('uses the corrected class levels and descriptors', () => {
-  expect(spell('blood-transcription')?.levels).toEqual({ wizard: 2 });
+  expect(spell('blood-transcription')?.levels).toEqual({ wizard: 2, magus: 2 });
   expect(spell('haunting-mists')?.levels.bard).toBe(2);
   expect(spell('oracle-s-vessel')).toBeUndefined();
   expect(spell('ear-piercing-scream')).toMatchObject({

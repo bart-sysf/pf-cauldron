@@ -193,6 +193,7 @@ const choiceOption = z.strictObject({
   ...entity,
   groupId: id,
   grantId: id.optional(),
+  repeatable: z.boolean().optional(),
   traitList: z.enum(['combat', 'faith', 'magic', 'social', 'race', 'regional', 'religion', 'campaign']).optional(),
   note: z.string().trim().min(1).optional(),
   /** Race feature ids this option replaces (alternate racial traits). */

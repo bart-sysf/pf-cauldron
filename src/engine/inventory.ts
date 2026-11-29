@@ -486,9 +486,9 @@ export type EquipLocation =
   | { kind: 'shield' }
   | { kind: 'container' };
 
-function handsTaken(inventory: Inventory, catalog: Catalog, exceptKey: string) {
+export function handsTaken(inventory: Inventory | undefined, catalog: Catalog, exceptKey?: string) {
   const taken = { main: false, off: false };
-  for (const entry of inventory.entries) {
+  for (const entry of inventory?.entries ?? []) {
     if (entry.key === exceptKey) continue;
     const used = handsUsed(entry, find(catalog, entry.itemId));
     taken.main ||= used.main;
@@ -609,40 +609,57 @@ export type ScribeSource = NonNullable<InventoryTransaction['source']>;
 export const scribeCost = (spellLevel: number) => spellLevel === 0 ? 500 : spellLevel * spellLevel * 1000;
 const scribeLabels: Record<ScribeSource, string> = { scroll: 'from a scroll', spellbook: 'from another spellbook', other: 'by research' };
 
-/** Writes a wizard spell into the spellbook. The book is derived from the log, so no entry changes. */
-export function scribe(inventory: Inventory, catalog: Catalog, spellId: string, source: ScribeSource, options: { free?: boolean }, ids: Ids): Outcome {
+export type SpellbookClass = 'wizard' | 'magus';
+type BookLevels = { spellLevels?: Record<string, number> };
+
+/** Writes a spell into the chosen spellbook. The book is derived from the log. */
+export function scribe(inventory: Inventory, catalog: Catalog, spellId: string, source: ScribeSource,
+  options: { free?: boolean; book?: ReadonlySet<string>; casting?: BookLevels; abilityScore?: number | null },
+  ids: Ids, owner: SpellbookClass = 'wizard'): Outcome {
   const spell = catalog.spells.find(({ id }) => id === spellId);
-  const level = spell?.levels.wizard;
-  if (!spell || level === undefined) return refuse('That spell is not on the wizard list.');
+  const level = spell?.levels[owner];
+  if (!spell || level === undefined) return refuse(`That spell is not on the ${owner} list.`);
+  const book = options.book ?? spellbookIds({ inventory }, catalog, undefined, owner);
+  if (book.has(spellId)) return refuse('That spell is already in your spellbook.');
+  if (owner === 'magus' && options.abilityScore !== undefined && (options.abilityScore ?? 0) < 10 + level) {
+    return refuse(`Needs Intelligence ${10 + level} to add that spell.`);
+  }
+  const pages = pageProblem(catalog, book, spellId, owner, options.casting);
+  if (pages) return refuse(pages);
   const cost = options.free ? 0 : scribeCost(level);
   if (cost > inventory.coins && !inventory.allowDebt) return refuse(`Costs ${formatCoins(cost)}; you have ${formatCoins(inventory.coins)}.`);
   return {
     ok: true,
     inventory: log({ ...inventory, coins: inventory.coins - cost }, {
       id: ids.id, at: ids.at, kind: 'scribe', label: `Scribed ${spell.name} ${scribeLabels[source]}`, cp: 0 - cost, spellId, source,
+      ...(owner === 'magus' ? { spellbookClass: owner } : {}),
     }),
   };
 }
 
 export const spellbookCapacity = 100;
-/** Granted (starting cantrips), learned and scribed wizard spells. */
-export function spellbookIds(choices: CharacterChoices, catalog: Catalog, casting: { granted: Spell[]; learned: Spell[] } | undefined): Set<string> {
-  const known = new Set(catalog.spells.map(({ id }) => id));
+/** Granted (starting cantrips), learned and scribed spells of one class. */
+export function spellbookIds(choices: Pick<CharacterChoices, 'inventory'>, catalog: Catalog,
+  casting: { granted: Spell[]; learned: Spell[] } | undefined, owner: SpellbookClass = 'wizard'): Set<string> {
+  const known = new Set(catalog.spells.filter(({ levels }) => levels[owner] !== undefined).map(({ id }) => id));
   const ids = new Set<string>();
   for (const spell of [...casting?.granted ?? [], ...casting?.learned ?? []]) ids.add(spell.id);
   for (const transaction of choices.inventory?.log ?? []) {
-    if (transaction.kind === 'scribe' && !transaction.undone && transaction.spellId && known.has(transaction.spellId)) ids.add(transaction.spellId);
+    if (transaction.kind === 'scribe' && (transaction.spellbookClass ?? 'wizard') === owner
+      && !transaction.undone && transaction.spellId && known.has(transaction.spellId)) ids.add(transaction.spellId);
   }
   return ids;
 }
 /** One page per spell level, a cantrip takes one page. */
-export const spellPages = (catalog: Catalog, spellId: string) =>
-  Math.max(1, catalog.spells.find(({ id }) => id === spellId)?.levels.wizard ?? 1);
-export const spellbookPages = (catalog: Catalog, ids: Iterable<string>) => [...ids].reduce((sum, id) => sum + spellPages(catalog, id), 0);
+export const spellPages = (catalog: Catalog, spellId: string, owner: SpellbookClass = 'wizard', casting?: BookLevels) =>
+  Math.max(1, casting?.spellLevels?.[spellId] ?? catalog.spells.find(({ id }) => id === spellId)?.levels[owner] ?? 1);
+export const spellbookPages = (catalog: Catalog, ids: Iterable<string>, owner: SpellbookClass = 'wizard', casting?: BookLevels) =>
+  [...ids].reduce((sum, id) => sum + spellPages(catalog, id, owner, casting), 0);
 /** A refusal when the spell doesn't fit the pages that are left. */
-export function pageProblem(catalog: Catalog, ids: Iterable<string>, spellId: string): string | undefined {
-  const left = Math.max(0, spellbookCapacity - spellbookPages(catalog, ids));
-  const needs = spellPages(catalog, spellId);
+export function pageProblem(catalog: Catalog, ids: Iterable<string>, spellId: string, owner: SpellbookClass = 'wizard',
+  casting?: BookLevels): string | undefined {
+  const left = Math.max(0, spellbookCapacity - spellbookPages(catalog, ids, owner, casting));
+  const needs = spellPages(catalog, spellId, owner, casting);
   if (needs <= left) return undefined;
   const name = catalog.spells.find(({ id }) => id === spellId)?.name ?? 'That spell';
   return `Your spellbook has room for ${left} more page${left === 1 ? '' : 's'}; ${name} needs ${needs}.`;
@@ -715,7 +732,7 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
 }
 
 export const startingWealth: Record<string, number> = {
-  barbarian: 3, bard: 3, cleric: 4, druid: 2, fighter: 5, monk: 1, oracle: 3, paladin: 5, ranger: 5, rogue: 4, sorcerer: 2, wizard: 2,
+  barbarian: 3, bard: 3, cleric: 4, druid: 2, fighter: 5, magus: 4, monk: 1, oracle: 3, paladin: 5, ranger: 5, rogue: 4, sorcerer: 2, wizard: 2,
 };
 export function startingGold(catalog: Catalog, classId: string) {
   const dice = startingWealth[classId];

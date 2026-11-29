@@ -387,7 +387,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     catalog.companions[index] = { ...entry, optionIds: [...entry.optionIds, option.id] };
   }
   const companionOptionGrants = ['druid-companion', 'ranger-companion', 'paladin-mount', 'wizard-familiar', 'sorcerer-familiar',
-    'cavalier-mount', 'samurai-mount'];
+    'cavalier-mount', 'samurai-mount', 'magus-familiar'];
   const companionByOption = new Map<string, string>();
   for (const entry of catalog.companions) {
     const location = entryLocation('companions', entry.id);

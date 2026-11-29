@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { combatSummary } from '../engine/progression';
 import AttacksPanel from './AttacksPanel.vue';
+import MagusPanel from './MagusPanel.vue';
 import DefensePanel from './DefensePanel.vue';
 import MountedPanel from './MountedPanel.vue';
 import MovementPanel from './MovementPanel.vue';
@@ -28,6 +29,7 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
       <OptionsPanel v-bind="full" />
       <MountedPanel v-bind="shared" />
       <SpecialAttacksPanel v-bind="full" />
+      <MagusPanel v-if="combat.classHistory.some(({ id }) => id === 'magus')" v-bind="full" />
       <SpellsPanel v-bind="full" />
     </div>
     <aside class="equipment-side" aria-label="Defense and status">
@@ -46,6 +48,7 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
     <OptionsPanel v-bind="full" />
     <MountedPanel v-bind="shared" />
     <SpecialAttacksPanel v-bind="full" />
+    <MagusPanel v-if="combat.classHistory.some(({ id }) => id === 'magus')" v-bind="full" />
     <SpellsPanel v-bind="full" />
     <DefensePanel v-bind="full" />
     <TableSaves v-bind="shared" />

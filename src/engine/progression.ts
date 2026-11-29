@@ -1,4 +1,5 @@
 import { type AbilityId, type Catalog, type CharacterClass } from '../catalog/types';
+import { turnedOffMessage } from '../catalog/character-catalog';
 import type { AdvancementEntry, CharacterChoices } from './character';
 import type { CharacterIssue, EvaluatedChoiceGroup } from './choices';
 import { extraAllowance, ownedEffects, sameAllowance, type OwnedEffect } from './effects';
@@ -10,7 +11,7 @@ import { classEligibility, featSubject, firstPrerequisite, ruleId, type RuleCont
 import { alternateTraits } from './racial-traits';
 import { favoredEffects, favoredOptions, favoredViews } from './favored';
 import { alignedCasters, opposedSpellReason } from './spell-preparation';
-import { classCasting, learnableSpellLevel, spellChoices, spellReplacement, type OracleSpellContext } from './spell-progression';
+import { classCasting, highestCastableLevel, learnableSpellLevel, spellChoices, spellReplacement, type MagusSpellOrigin, type OracleSpellContext } from './spell-progression';
 import { isWeaponProficient } from './proficiency';
 import { evaluateScale } from './scale';
 
@@ -192,14 +193,19 @@ interface OracleStep {
 }
 
 function spellLevelGrants(catalog: Catalog, choices: CharacterChoices, entry: CharacterClass, level: number,
-  scores: AbilityScores, features: ReadonlySet<string>, learned: ReadonlySet<string>, oracle: OracleSpellContext): LevelGrant[] {
+  scores: AbilityScores, features: ReadonlySet<string>, learned: ReadonlySet<string>, oracle: OracleSpellContext,
+  picks: Record<string, string[]>): LevelGrant[] {
   const casting = entry.progression?.casting;
   if (!casting) return [];
   const aligned = alignedCasters.includes(entry.id);
   const deity = aligned ? catalog.deities.find(({ id }) => id === choices.deityId) : undefined;
   const spellIndex = new Map(catalog.spells.map((spell) => [spell.id, spell]));
   const source = catalog.sourceByKind.classes[entry.id];
-  return spellChoices(catalog, entry, level, scores[casting.ability].score, features, learned, oracle)
+  const recorded = picks[`spells:magus:${level}:${level === 1 ? '1' : 'book'}`] ?? [];
+  const paid = new Set(entry.id === 'magus' ? choices.inventory?.log.flatMap((transaction) =>
+    transaction.kind === 'scribe' && transaction.spellbookClass === 'magus' && !transaction.undone
+      && transaction.spellId && !recorded.includes(transaction.spellId) ? [transaction.spellId] : []) : []);
+  return spellChoices(catalog, entry, level, scores[casting.ability].score, features, learned, oracle, paid)
     .map((grant) => ({
       id: grant.id, name: grant.name, count: grant.count, optional: grant.optional, groupId: 'class-features', source,
       options: grant.spellIds.flatMap((id) => {
@@ -211,6 +217,50 @@ function spellLevelGrants(catalog: Catalog, choices: CharacterChoices, entry: Ch
         }] : [];
       }),
     }));
+}
+
+function magusChoices(catalog: Catalog, entry: CharacterClass, level: number, context: RuleContext,
+  selected: ReturnType<typeof evaluateGrants>['selected'], score: number | null, learned: ReadonlySet<string>): LevelGrant[] {
+  if (entry.id !== 'magus') return [];
+  const source = catalog.sourceByKind.classes.magus;
+  const groupId = 'class-features';
+  const result: LevelGrant[] = [];
+  const took = (id: string) => selected.some(({ option }) => option.id === `magus-arcana-${id}`);
+  const blending = took('spell-blending-one') || took('spell-blending-two');
+  const available = blending || level === 19 ? catalog.spells.filter(({ id, levels }) =>
+    levels.wizard !== undefined && levels.magus === undefined && !learned.has(id)) : [];
+  const borrow = (suffix: string, name: string, count: number, atLevel: (level: number) => boolean) => {
+    result.push({
+      id: `spells:magus:${level}:${suffix}`, name, source, groupId, count,
+      options: available.filter(({ levels }) => atLevel(levels.wizard)).map(({ id, name, levels, school }) => ({
+        id, name, source: catalog.sourceByKind.spells[id], detail: [`Level ${levels.wizard}`, school], effects: [], prerequisites: [],
+      })),
+    });
+  };
+  if (blending) {
+    const two = took('spell-blending-two');
+    const highest = highestCastableLevel(entry, level, score);
+    borrow('blend', 'Spell Blending', two ? 2 : 1, (spellLevel) => spellLevel <= highest - Number(two));
+  }
+  if (level === 19) {
+    for (let spellLevel = 0; spellLevel <= 6; spellLevel++) {
+      borrow(`access:${spellLevel}`, `Greater Spell Access (Level ${spellLevel})`, 2, (candidate) => candidate === spellLevel);
+    }
+  }
+  if (took('broad-study')) result.push({
+    id: `magus-broad-study:magus:${level}`, name: 'Broad Study class', source, groupId, count: 1,
+    options: catalog.classes.filter(({ id, progression }) =>
+      id !== 'magus' && progression?.casting && context.classLevels?.has(id)).map(({ id, name }) => ({
+        id: `magus-study-${id}`, name, source: catalog.sourceByKind.classes[id], detail: [], effects: [], prerequisites: [],
+      })),
+  });
+  if (took('familiar') && !['wizard-bond-familiar', 'sorcerer-bond-familiar'].some((id) => context.features?.has(id))) {
+    const grant = catalog.choiceGrants.find(({ id }) => id === 'magus-familiar');
+    if (grant) result.push({
+      id: `magus-familiar:magus:${level}`, name: grant.name, source, groupId, count: 1, options: configuredOptions(catalog, grant),
+    });
+  }
+  return result;
 }
 
 // Stays in code: this generates extra choices (spells, talents, feats); it applies no mechanics.
@@ -311,7 +361,7 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
       && favoredOptions(catalog, choices.raceId, entry.id).some(({ id }) => id === humanOracleReward);
     const spells = spellLevelGrants(catalog, choices, entry, classLevel, scores, withOracle.features, learned, {
       ...oracle, favoredSpell: considerHumanReward,
-    });
+    }, picks);
     const favoredSpellId = `spells:oracle:${classLevel}:favored`;
     const favoredSpell = spells.find(({ id }) => id === favoredSpellId);
     const pickedSpells = favoredSpell ? new Set(spells.filter(({ id }) => id !== favoredSpellId).flatMap(({ id, count, options }) =>
@@ -320,6 +370,7 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
       ? 'No eligible new spell below your highest castable spell level.' : undefined;
     const activeSpells = spells.filter(({ id }) => id !== favoredSpellId || (oracle.favoredSpell && !favoredSpellReason));
     const secondary = secondaryChoices(catalog, entry, classLevel, features.selected, scores);
+    secondary.push(...magusChoices(catalog, entry, classLevel, context, features.selected, scores.int.score, learned));
     if (context.classLevels?.has('oracle')) {
       const source = catalog.sourceByKind.classes.oracle;
       const weaponContext = { raceId: choices.raceId, proficiencies: new Set(context.proficiencies) };
@@ -393,6 +444,7 @@ interface ProgressState {
   purchasedFeats: OwnedFeat[];
   selected: Set<string>;
   learned: Map<string, Set<string>>;
+  magusOrigins: Map<string, MagusSpellOrigin>;
   gnomeOracleRewards: number;
   humanOracleRewards: number;
   oracleWeapons: Map<string, number>;
@@ -409,6 +461,7 @@ function detachedState(initial: ProgressState): ProgressState {
     purchasedFeats: [...initial.purchasedFeats],
     selected: new Set(initial.selected),
     learned: new Map([...initial.learned.entries()].map(([id, spells]) => [id, new Set(spells)])),
+    magusOrigins: new Map(initial.magusOrigins),
     gnomeOracleRewards: initial.gnomeOracleRewards,
     humanOracleRewards: initial.humanOracleRewards,
     oracleWeapons: new Map(initial.oracleWeapons),
@@ -437,8 +490,9 @@ function startingState(catalog: Catalog, choices: CharacterChoices, starting: St
   if (grants.features.has('wizard-specialist')) selected.add('wizard-specialist');
   return {
     scores: starting.abilities, ranks: starting.skillRanks, effects, purchasedFeats, selected,
-    classes: new Map(choices.classId ? [[choices.classId, 1]] : []),
+    classes: new Map(startingClass(catalog, choices) ? [[choices.classId, 1]] : []),
     learned: new Map([[choices.classId, learned]]), issues: [], extraApplied: new Set(grants.extraApplied),
+    magusOrigins: new Map<string, MagusSpellOrigin>(),
     gnomeOracleRewards: Number(grants.favored === gnomeOracleReward),
     humanOracleRewards: grants.selected.filter(({ grant }) => grant.id === 'spells:oracle:1:favored').length,
     oracleWeapons,
@@ -508,6 +562,8 @@ function addFeatureChoices(state: ProgressState, entry: CharacterClass, totalLev
     if (grant.id.startsWith('spells:')) {
       learned.add(option.id);
       if (grant.id === `spells:oracle:${classLevel}:favored`) state.humanOracleRewards++;
+      if (grant.id === `spells:magus:${classLevel}:blend`) state.magusOrigins.set(option.id, 'spell-blending');
+      if (grant.id.startsWith('spells:magus:19:access:')) state.magusOrigins.set(option.id, 'greater-spell-access');
     }
     else if (grant.id.startsWith('oracle-favored-weapon:')) state.oracleWeapons.set(option.id, (state.oracleWeapons.get(option.id) ?? 0) + 1);
     else state.selected.add(option.id);
@@ -534,7 +590,8 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
   const abilityDue = totalLevel % 4 === 0;
   if (totalLevel > levelCap) add('class', 'The character level cap is 20.');
   if (!entry || classLevel > (entry.progression?.levels.length ?? 1)) {
-    add('class', draft.classId && !entry ? `The saved class ${draft.classId} is unavailable. Enable its source to restore its rules.`
+    add('class', draft.classId && !entry ? turnedOffMessage(catalog, ['classes'], draft.classId)
+      ?? `The saved class ${draft.classId} is unavailable. Enable its source to restore its rules.`
       : 'Choose a class with progression available for its next level.');
     return { next, issues, entry, classLevel, totalLevel, abilityDue, groups: [] as EvaluatedChoiceGroup[],
       favoredDue: false, favoredSpellReason: undefined, hpGain: null, rankBudget: null, replacementChoices: [] as ReplacementChoice[] };
@@ -698,15 +755,16 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
       detail: adjustedFlurry && detail ? { ...detail, 'Flurry of blows': adjustedFlurry } : detail,
       restriction: classEligibility(catalog, entry, choices.alignment, choices.deityId, choices.divineConcept)?.message,
       casting: casting && classCasting(catalog, entry, level, state.scores[casting.ability].score, context.features ?? new Set(),
-        state.learned.get(entry.id) ?? new Set(), { curseLevel: effectiveCurseLevel(state.classes, state.gnomeOracleRewards) }),
+        state.learned.get(entry.id) ?? new Set(), { curseLevel: effectiveCurseLevel(state.classes, state.gnomeOracleRewards) },
+        id === 'magus' ? state.magusOrigins : undefined),
     }];
   });
   const favored = favoredClasses(choices);
-  const hitDice = startingEntry ? [startingEntry.hitDie, ...choices.advancement.flatMap((entry) => {
+  const hitDice = [...(startingEntry ? [startingEntry.hitDie] : []), ...choices.advancement.flatMap((entry) => {
     const cls = catalog.classes.find(({ id }) => id === entry.classId);
     return cls && Number.isInteger(entry.hitDieResult) && entry.hitDieResult >= 1 && entry.hitDieResult <= cls.hitDie ? [entry.hitDieResult] : [];
-  })] : [];
-  const iterativeAttacks = startingEntry ? [basis.bab] : [];
+  })];
+  const iterativeAttacks = classHistory.length ? [basis.bab] : [];
   for (let attack = basis.bab - 5; attack > 0; attack -= 5) iterativeAttacks.push(attack);
   const session = choices.session ?? emptySession();
   state = { ...state, effects: [...state.effects, ...favoredEffects(catalog, choices)] };
@@ -714,9 +772,10 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     catalog, race: catalog.races.find(({ id }) => id === choices.raceId), classLevels: state.classes, totalLevel,
     selected: state.selected, feats: context.feats ?? new Set(), replaced: new Set(alternateTraits(catalog, choices.raceId, choices.picks).replaced.keys()), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
     oracleCurseLevel: effectiveCurseLevel(state.classes, state.gnomeOracleRewards),
+    magusEnhancement: combat ? session.magus?.enhancement : undefined,
     nonproficiencyReductions: state.oracleWeapons,
     scores: state.scores, activeStates: choices.activeStates ?? [], options: session.options, mounted: session.mounted !== undefined, sourcedEffects: [...state.effects, ...sessionEffects(catalog, session, { bab: basis.bab, acrobaticsRanks: state.ranks.acrobatics ?? 0, mountedArchery: Boolean(context.feats?.has('mounted-archery') || context.features?.has('mounted-archer')) })], base: basis,
-    hasClass: Boolean(startingEntry), hitDice,
+    hasClass: classHistory.length > 0, hitDice,
     favoredHp: choices.advancement.filter(({ classId, favoredBenefit }) => favoredBenefit === 'hp' && favored.includes(classId)).length,
     ranks: state.ranks, classSkills,
     classBab: (classId) => {
@@ -734,8 +793,8 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     ? evaluateSheet({ ...sheetInput, options: undefined, mounted: false, sourcedEffects: state.effects })
     : sheet;
   // The Combat view compares against the character with no states and no table effects at all.
-  const plain = combat && (hasSessionEffects(session) || (choices.activeStates ?? []).length)
-    ? evaluateSheet({ ...sheetInput, activeStates: [], options: undefined, mounted: false, sourcedEffects: state.effects })
+  const plain = combat && (hasSessionEffects(session) || session.magus?.enhancement || (choices.activeStates ?? []).length)
+    ? evaluateSheet({ ...sheetInput, activeStates: [], options: undefined, mounted: false, magusEnhancement: undefined, sourcedEffects: state.effects })
     : baseline === sheet || !combat ? sheet : baseline;
   const { stats, skills } = sheet;
   const selectedFeatures = [...state.selected].flatMap((id) => {
@@ -762,6 +821,10 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const oracleLevel = state.classes.get('oracle') ?? 0;
   const masteredManeuver = mastered && state.selected.has(maneuverMastery) && stats.cmb !== null
     ? { name: mastered.replaceAll('-', ' '), cmb: stats.cmb + Math.ceil(oracleLevel / 4) } : undefined;
+  const magusLevel = state.classes.get('magus') ?? 0;
+  const magusManeuvers = stats.cmb === null ? [] : maneuvers
+    .filter((id) => state.selected.has(`magus-arcana-maneuver-mastery-${id}`))
+    .map((id) => ({ name: id.replaceAll('-', ' '), cmb: stats.cmb! + magusLevel - sheetInput.classBab('magus') }));
   const classSkillBudget = futureRankBudget(catalog, choices, state, choices.advancement, context.owned ?? []);
   const automaticLanguages = [...new Set((context.owned ?? []).flatMap(({ effect }) => effect.kind === 'language' ? [effect.id] : []))];
   return {
@@ -770,7 +833,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
       ...sheet.features, ...favoredViews(catalog, choices, {
         curseRewards: state.gnomeOracleRewards, learnedRewards: state.humanOracleRewards, weapons: state.oracleWeapons,
       }), ...featViews,
-    ], states: sheet.states, stateChoices: sheet.stateChoices, masteredManeuver,
+    ], states: sheet.states, stateChoices: sheet.stateChoices, masteredManeuver, magusManeuvers,
     baseSaves: { fort: basis.fort, ref: basis.ref, will: basis.will },
     currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, saveParts: sheet.saveParts,
     baseline: { stats: baseline.stats, scores: baseline.scores, skills: baseline.skills, saveParts: baseline.saveParts },
@@ -785,7 +848,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
 
 /** The sheet for the Combat view: carried weapons, option damage and a no-effects comparison. */
 export function combatSummary(catalog: Catalog, choices: CharacterChoices, progression: { state: ProgressState }) {
-  return summarize(catalog, choices, progression.state, true);
+  return { ...summarize(catalog, choices, progression.state, true), state: progression.state };
 }
 
 export function evaluateAdvancement(catalog: Catalog, choices: CharacterChoices,

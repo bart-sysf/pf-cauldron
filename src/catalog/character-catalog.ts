@@ -133,9 +133,9 @@ export function turnedOffMessage(catalog: Catalog, kinds: string[], id: string, 
 }
 
 /** Saved Ultimate Combat and Ultimate Magic spell selections become open actions while their source is disabled. */
-export function turnedOffExpansionSpell(catalog: Catalog, id: string, action = 'Remove or change it') {
+export function turnedOffExpansionSpell(catalog: Catalog, id: string, action = 'Remove or change it', classId?: string) {
   const sourceId = catalog.sourceIdByKind.spells?.[id];
-  if (sourceId !== 'uc' && sourceId !== 'um') return;
+  if (sourceId !== 'uc' && sourceId !== 'um' && !(classId === 'magus' && sourceId === 'apg')) return;
   const entry = (catalog as Partial<CharacterCatalog>).turnedOff?.[`spells:${id}`];
   if (entry) return { ...entry, message: inactiveSourceMessage(entry, action) };
 }

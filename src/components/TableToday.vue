@@ -8,11 +8,12 @@ import { customName } from '../engine/customization';
 import { dayHours, logMagicDay, projectLabel } from '../engine/crafting';
 import { materialList, returnComponents } from '../engine/spell-components';
 import { castPrepared, restorePrepared } from '../engine/spell-casting';
-import { isPreparedCaster } from '../engine/spell-preparation';
+import { isPreparedCaster, prepContext, validPreparedInstance } from '../engine/spell-preparation';
 import { spellLevelFor } from '../engine/spell-progression';
 import { fullRestHealing, rest, restPresets, spendUse, useSlot } from '../engine/session';
 import { icons } from '../icons';
 import RestoreSpellSheet from './RestoreSpellSheet.vue';
+import MagusRecall from './MagusRecall.vue';
 import SheetDialog from './SheetDialog.vue';
 import SpellComponentSheet from './SpellComponentSheet.vue';
 import { flash } from './useFlash';
@@ -25,6 +26,13 @@ const props = defineProps<TableProps>();
 const { state, commit, locked } = useTable(props);
 const { apply } = useTableUndo(props);
 const casts = useSpellComponents(props);
+const recalling = ref<number>();
+const canRecall = computed(() => (props.result.progression.classHistory.find(({ id }) => id === 'magus')?.level ?? 0) >= 4);
+function validMagusCast(index: number, choices = props.choices) {
+  const ctx = prepContext(props.catalog, choices, props.result.progression, 'magus');
+  const rows = choices.spells?.classes.magus?.prepared ?? [];
+  return Boolean(ctx && !choices.disabledSources?.includes('um') && !rows[index]?.cast && validPreparedInstance(rows, index, ctx));
+}
 const silent = computed(() => props.result.progression.ownedFeatureIds.has('oracle-curse-deaf'));
 
 const unit = { day: '', rounds: ' rounds', minutes: ' minutes', feet: ' ft', points: ' points' } as const;
@@ -49,7 +57,7 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   if (!casting || !characterClass) return [];
   const prepares = isPreparedCaster(characterClass);
   const known = [...casting.granted, ...casting.learned, ...(casting.castOnly ?? [])];
-  const levels = entry.casting.slots.filter(({ level, accessible }) => level >= 1 && accessible).map((slot) => {
+  const levels = casting.slots.filter(({ level, accessible }) => level >= 1 && accessible).map((slot) => {
     const total = (slot.base ?? 0) + slot.bonus + slot.extra;
     const used = Math.min(total, state.value.slotsUsed[entry.id]?.[slot.level] ?? 0);
     return {
@@ -60,7 +68,7 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   const orisons = [...new Map(known.filter((spell) => casting.slots[0]?.atWill && spellLevelFor(spell, entry.id, casting) === 0).map((spell) => [spell.id, spell])).values()];
   const stored = props.choices.spells?.classes[entry.id]?.prepared ?? [];
   const available = stored.flatMap((spell, index) =>
-    turnedOffExpansionSpell(props.catalog, spell.spellId) ? [] : [{ spell, index }]);
+    turnedOffExpansionSpell(props.catalog, spell.spellId, undefined, entry.id) ? [] : [{ spell, index }]);
   return [{
     id: entry.id, name: entry.name, prepares, levels, orisons,
     prepared: [...new Set(available.filter(({ spell }) => spell.slotLevel >= 1).map(({ spell }) => spell.slotLevel))].sort((a, b) => a - b)
@@ -86,9 +94,14 @@ function setCast(classId: string, index: number, value: boolean, box?: HTMLInput
     const name = spellName(spell.spellId);
     // The box stays unticked until the cast goes through.
     if (box) box.checked = false;
+    const snapshot = JSON.stringify(entry.prepared);
+    if (classId === 'magus' && !validMagusCast(index)) return;
     casts.begin(spell.spellId, classId, { name, anyway: false }, (result) => {
-      const next = castPrepared(props.choices, classId, index, result.used);
-      apply({ spells: next.spells, ...(result.inventory ? { inventory: result.inventory } : {}) }, result.used.length || result.suffix ? `Cast ${name}${result.suffix}` : '', false);
+      const latest = props.session.choices;
+      if (classId === 'magus' && (snapshot !== JSON.stringify(latest.spells?.classes.magus?.prepared) || !validMagusCast(index, latest))) return;
+      const next = castPrepared(latest, classId, index, result.used);
+      apply({ spells: next.spells, ...(classId === 'magus' ? { session: next.session } : {}),
+        ...(result.inventory ? { inventory: result.inventory } : {}) }, result.used.length || result.suffix ? `Cast ${name}${result.suffix}` : '', false);
     });
     return;
   }
@@ -276,9 +289,12 @@ function applyRest() {
             <ul class="cast-list">
               <li v-for="{ spell, index } in group.entries" :key="index">
                 <label class="check-row">
-                  <input type="checkbox" :checked="Boolean(spell.cast)" @change="setCast(caster.id, index, ($event.target as HTMLInputElement).checked, $event.target as HTMLInputElement)" />
+                  <input type="checkbox" :checked="Boolean(spell.cast)" :disabled="caster.id === 'magus' && !spell.cast && !validMagusCast(index)"
+                    @change="setCast(caster.id, index, ($event.target as HTMLInputElement).checked, $event.target as HTMLInputElement)" />
                   <span>{{ spellName(spell.spellId) }}<span v-if="!spell.cast && casts.lineFor(spell.spellId, caster.id)" class="component-line" :class="{ error: casts.lineFor(spell.spellId, caster.id)!.missing }">{{ casts.lineFor(spell.spellId, caster.id)!.text }}</span></span>
                 </label>
+                <button v-if="spell.cast && caster.id === 'magus' && canRecall" type="button" class="button button-secondary"
+                  :aria-label="`Recall ${spellName(spell.spellId)}`" @click="recalling = index">Recall</button>
               </li>
             </ul>
           </div>
@@ -287,6 +303,7 @@ function applyRest() {
     </template>
   </section>
 
+  <MagusRecall v-if="recalling !== undefined" :index="recalling" v-bind="props" @close="recalling = undefined" />
   <SheetDialog v-if="open" title="Rest" label-id="rest-title" @close="open = false">
     <form id="rest-form" class="sheet-form" @submit.prevent="applyRest">
       <p v-if="fullHp" class="rest-house"><strong>Resting restores full HP (house rule)</strong></p>
