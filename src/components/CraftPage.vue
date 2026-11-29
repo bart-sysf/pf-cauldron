@@ -99,7 +99,7 @@ const componentParsed = computed(() => {
 });
 const componentCp = computed(() => componentParsed.value.ok ? componentParsed.value.cp : 0);
 const quote = computed(() => chosen.value && activeForm.value && activeClass.value && !levelProblem.value
-  ? magicQuote(props.catalog, activeForm.value, activeClass.value.id, chosen.value.spell, casterLevel.value, accelerate.value, componentCp.value) : undefined);
+  ? magicQuote(props.catalog, activeForm.value, activeClass.value.id, chosen.value.spell, casterLevel.value, accelerate.value, componentCp.value, chosen.value.level) : undefined);
 const quick = computed(() => quote.value?.hoursNeeded === 2);
 const magicSkills = computed(() => activeForm.value ? checkOptions(props.result, checkSkills[activeForm.value]) : []);
 const skillNames = computed(() => activeForm.value ? checkSkills[activeForm.value].map((id) => props.catalog.skills.find((skill) => skill.id === id)?.name ?? id).join(' or ') : '');

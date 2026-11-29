@@ -1,0 +1,90 @@
+# Advanced Player's Guide Oracle. Rules summarized from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/oracle.html), Open Game Content under the OGL 1.0a.
+kind: choice-grants
+entries:
+  - id: oracle-mystery
+    name: Mystery
+    groupId: class-features
+    owner:
+      kind: class
+      id: oracle
+    allowance:
+      kind: fixed
+      count: 1
+    pool:
+      kind: options
+    required: true
+    trigger:
+      kind: class-level
+      classId: oracle
+      levels:
+        - 1
+  - id: oracle-curse
+    name: Oracle curse
+    groupId: class-features
+    owner:
+      kind: class
+      id: oracle
+    allowance:
+      kind: fixed
+      count: 1
+    pool:
+      kind: options
+    required: true
+    trigger:
+      kind: class-level
+      classId: oracle
+      levels:
+        - 1
+  - id: oracle-energy
+    name: Cure or inflict
+    groupId: class-features
+    owner:
+      kind: class
+      id: oracle
+    allowance:
+      kind: fixed
+      count: 1
+    pool:
+      kind: options
+    required: true
+    trigger:
+      kind: class-level
+      classId: oracle
+      levels:
+        - 1
+  - id: oracle-revelation
+    name: Revelation
+    groupId: class-features
+    owner:
+      kind: class
+      id: oracle
+    allowance:
+      kind: fixed
+      count: 1
+    pool:
+      kind: options
+    required: true
+    trigger:
+      kind: class-level
+      classId: oracle
+      levels:
+        - 1
+        - 3
+        - 7
+        - 11
+        - 15
+        - 19
+  - id: oracle-tongues
+    name: Curse language
+    requiresOption: oracle-curse-tongues
+    groupId: class-features
+    owner:
+      kind: class
+      id: oracle
+    allowance:
+      kind: fixed
+      count: 1
+    pool:
+      kind: options
+    required: true

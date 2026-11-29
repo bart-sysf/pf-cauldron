@@ -3,6 +3,7 @@ import type { Catalog } from '../catalog/types';
 export interface ProficiencyContext {
   raceId?: string;
   proficiencies?: ReadonlySet<string>;
+  nonproficiencyReductions?: ReadonlyMap<string, number>;
 }
 
 const racialFamiliarity: Record<string, string> = {

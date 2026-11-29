@@ -272,6 +272,7 @@ const powerCombat = z.strictObject({
 const feat = z.strictObject({
   ...entity,
   note: z.string().trim().min(1).optional(),
+  repeatable: z.boolean().optional(),
   category,
   prerequisites: z.array(prerequisite),
   effects: z.array(characterEffect),
@@ -591,6 +592,12 @@ const condition = z.strictObject({
     .refine((value) => Object.keys(value).length === 1, 'Give exactly one of perLevel and rounds.').optional(),
 });
 const spellGrantMap = z.record(id, z.record(z.string().regex(/^[1-9][0-9]?$/), id));
+const oracleSpellGrant = z.strictObject({
+  spell: id,
+  level: z.number().int().min(0).max(9),
+  at: z.number().int().min(1).max(20),
+  basis: z.enum(['oracle', 'curse']),
+});
 const alignment = z.enum(alignmentNames);
 const deity = z.strictObject({
   ...entity,
@@ -662,5 +669,12 @@ export const documentSchema = z.discriminatedUnion('kind', [
     kind: z.literal('spell-levels'),
     entries: z.array(z.strictObject({ spell: id, levels: z.record(id, z.number().int().min(0).max(9)) })),
   }),
-  z.strictObject({ kind: z.literal('spell-grants'), domains: spellGrantMap, bloodlines: spellGrantMap }),
+  z.strictObject({
+    kind: z.literal('spell-grants'),
+    domains: spellGrantMap.optional(),
+    bloodlines: spellGrantMap.optional(),
+    oracle: z.record(id, z.array(oracleSpellGrant)).optional(),
+  }).refine(({ domains, bloodlines, oracle }) => domains || bloodlines || oracle, {
+    error: 'Expected at least one of domains, bloodlines, or oracle.',
+  }),
 ]);

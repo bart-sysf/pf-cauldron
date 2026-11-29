@@ -23,7 +23,9 @@ const keep = 8;
 function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[], rarity: 'commonplace' | 'everywhere' | undefined): CharacterCatalog {
   const turnedOff: Record<string, TurnedOff> = {};
   const labels = new Map(base.manifests.map((manifest) => [manifest.id, manifest.book ?? manifest.name]));
-  const catalog: Catalog = { ...base, spellGrants: { domains: { ...base.spellGrants.domains }, bloodlines: { ...base.spellGrants.bloodlines } } };
+  const catalog: Catalog = { ...base, spellGrants: {
+    domains: { ...base.spellGrants.domains }, bloodlines: { ...base.spellGrants.bloodlines }, oracle: { ...base.spellGrants.oracle },
+  } };
   const off = (kind: string, id: string) => {
     const manifest = base.sourceIdByKind[kind]?.[id];
     return manifest !== undefined && disabled.has(manifest) ? manifest : undefined;
@@ -43,7 +45,7 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
     const enabled = levels.filter(([id]) => classIds.has(id));
     return enabled.length === levels.length ? spell : { ...spell, levels: Object.fromEntries(enabled) };
   });
-  for (const key of ['domains', 'bloodlines'] as const) {
+  for (const key of ['domains', 'bloodlines', 'oracle'] as const) {
     const kind = `spell-grants:${key}`;
     for (const id of Object.keys(base.spellGrants[key])) {
       const manifest = off(kind, id);

@@ -77,6 +77,7 @@ interface ActivationInput {
   classLevels: ReadonlyMap<string, number>;
   totalLevel: number;
   selected: ReadonlySet<string>;
+  oracleCurseLevel?: number;
   feats: ReadonlySet<string>;
   /** Race feature ids replaced by alternate racial traits. */
   replaced: ReadonlySet<string>;
@@ -114,7 +115,7 @@ export function activeFeatures(catalog: Catalog, input: ActivationInput): Active
       if (direct || extra > 0) {
         const own = !direct ? 0 : source.levelOf.length
           ? Math.max(...source.levelOf.map((id) => input.classLevels.get(id) ?? 0)) : input.totalLevel;
-        level = own + extra;
+        level = feature.id.startsWith('oracle-curse-') ? input.oracleCurseLevel ?? own : own + extra;
       }
     }
     if (level !== undefined && level >= (feature.minLevel ?? 1)) result.push({ feature, level });
@@ -132,6 +133,8 @@ export interface SheetInput {
   classLevels: ReadonlyMap<string, number>;
   totalLevel: number;
   selected: ReadonlySet<string>;
+  oracleCurseLevel?: number;
+  nonproficiencyReductions?: ReadonlyMap<string, number>;
   feats: ReadonlySet<string>;
   /** Race feature ids replaced by alternate racial traits. */
   replaced: ReadonlySet<string>;
@@ -268,6 +271,7 @@ export function evaluateSheet(input: SheetInput) {
   const small = size === 'small';
   const active = activeFeatures(catalog, {
     raceId: race?.id ?? '', classLevels, totalLevel, selected: input.selected, feats: input.feats, replaced: input.replaced,
+    oracleCurseLevel: input.oracleCurseLevel,
   });
   const baseModifiers = Object.fromEntries(abilityIds.map((id) => [id, input.scores[id].modifier])) as Modifiers;
   const stanceLimit = input.feats.has('combat-style-master') ? 2 : 1;
@@ -390,6 +394,13 @@ export function evaluateSheet(input: SheetInput) {
 
   const str = current.str.modifier;
   const dex = current.dex.modifier;
+  const cha = current.cha.modifier;
+  const sidestep = input.selected.has('oracle-revelation-lore-sidestep-secret');
+  const natureWhispers = input.selected.has('oracle-revelation-nature-natures-whispers') && dex !== null && cha !== null && cha > dex;
+  const loreKeeper = input.selected.has('oracle-revelation-lore-lore-keeper');
+  const acAbility = sidestep || natureWhispers ? cha : dex;
+  const reflexAbility = sidestep ? cha : dex;
+  const cmdAbility = natureWhispers ? cha : dex;
   const con = current.con.modifier;
   const wis = current.wis.modifier;
   const sizeModifier = small ? 1 : 0;
@@ -401,7 +412,7 @@ export function evaluateSheet(input: SheetInput) {
   const shieldBonus = stack(acModifiers.filter(({ bonusType }) => bonusType === 'shield'));
   const maxDexCaps = [gear.armor?.maxDex, gear.shield?.maxDex, loadMaxDex(load.category)].filter((value) => value !== undefined);
   const maxDex = maxDexCaps.length ? Math.min(...maxDexCaps) : undefined;
-  const dexToAc = dex === null ? null : maxDex === undefined ? dex : Math.min(dex, maxDex);
+  const dexToAc = acAbility === null ? null : maxDex === undefined ? acAbility : Math.min(acAbility, maxDex);
   const armorCheck = (gear.armor?.checkPenalty ?? 0) + (gear.shield?.checkPenalty ?? 0);
   const checkPenalty = Math.min(armorCheck, loadCheckPenalty(load.category));
   const proficient = equipment?.proficiencies;
@@ -415,15 +426,22 @@ export function evaluateSheet(input: SheetInput) {
   const natural = stack(acModifiers.filter(({ bonusType }) => bonusType === 'natural' || bonusType === 'natural-enhancement'));
   const hp = con === null || !input.hasClass ? null
     : input.hitDice.reduce((sum, die) => sum + Math.max(1, die + con), 0) + input.favoredHp + stat('hp');
-  const baseSpeed = race ? race.speed + stat('speed') : null;
+  const lame = input.selected.has('oracle-curse-lame');
+  const cinderDance = input.selected.has('oracle-revelation-flame-cinder-dance');
+  const racialSpeed = race ? race.speed - (lame ? race.speed >= 30 ? 10 : 5 : 0) : null;
+  const situationalSpeed = lame || cinderDance ? stat('speed') - (cinderDance ? 10 : 0) : 0;
+  const baseSpeed = racialSpeed === null ? null : racialSpeed + stat('speed') - situationalSpeed;
   const steady = entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'steady-speed');
-  const halfSpeed = gear.armor?.speed === 'half';
-  const slowed = halfSpeed || gear.armor?.category === 'medium' || gear.armor?.category === 'heavy'
-    || load.category !== 'light';
+  const armorSlows = !lame || (input.oracleCurseLevel ?? 0) < 10;
+  const halfSpeed = armorSlows && gear.armor?.speed === 'half';
+  const slowed = halfSpeed || (armorSlows && (gear.armor?.category === 'medium' || gear.armor?.category === 'heavy'))
+    || (!lame && load.category !== 'light');
   let speed = baseSpeed;
   if (baseSpeed !== null && slowed && !steady) {
     speed = halfSpeed ? Math.floor(baseSpeed / 2 / 5) * 5 : Math.ceil(baseSpeed * 2 / 3 / 5) * 5;
   }
+  const slowedSpeed = speed;
+  if (speed !== null) speed += situationalSpeed;
   const stats = {
     hp,
     initiative: dex === null ? null : dex + stat('initiative'),
@@ -432,11 +450,11 @@ export function evaluateSheet(input: SheetInput) {
     flatFootedAc: ac === null || fullAc === null || dexToAc === null ? null : flatFootedKept ? ac : fullAc - Math.max(0, dexToAc) - dodge,
     bab,
     fort: input.hasClass && con !== null ? input.base.fort + con + stat('fort', 'saves') : null,
-    ref: input.hasClass && dex !== null ? input.base.ref + dex + stat('ref', 'saves') : null,
+    ref: input.hasClass && reflexAbility !== null ? input.base.ref + reflexAbility + stat('ref', 'saves') : null,
     will: input.hasClass && wis !== null ? input.base.will + wis + stat('will', 'saves') : null,
     cmb: bab === null || str === null ? null : bab + cmbAdjustment + str + specialSize + stat('cmb'),
-    cmd: bab === null || str === null || dex === null ? null
-      : 10 + bab + str + (deniedDex ? Math.min(0, dex) : dex) + specialSize
+    cmd: bab === null || str === null || cmdAbility === null ? null
+      : 10 + bab + str + (deniedDex ? Math.min(0, cmdAbility) : cmdAbility) + specialSize
         + stack(acModifiers.filter(({ bonusType = 'untyped', value }) =>
           (value < 0 || acCmdTypes.has(bonusType)) && !(deniedDex && bonusType === 'dodge'))) + stat('cmd'),
     melee: bab === null || str === null ? null : bab + str + sizeModifier + stat('attack', 'melee') + attackPenalty,
@@ -452,7 +470,9 @@ export function evaluateSheet(input: SheetInput) {
   const skillTotals = catalog.skills.map((skill: Skill) => {
     const rank = Object.hasOwn(input.ranks, skill.id) ? input.ranks[skill.id] : 0;
     const classSkill = input.classSkills.has(skill.id) || found('class-skill', skill.id);
-    const ability = current[skill.ability].modifier;
+    const ordinary = current[skill.ability].modifier;
+    const useCharisma = loreKeeper && skill.id.startsWith('knowledge-') && cha !== null && ordinary !== null && cha > ordinary;
+    const ability = useCharisma ? cha : ordinary;
     const unavailable = skill.trainedOnly && !rank && !found('untrained-skill', skill.id);
     const passive = stack([...bySkill].filter(([target]) => matchesSkill(target, skill.id)).flatMap(([, list]) => list));
     const focus = entries.some(({ effect }) => effect.kind === 'skill-focus' && effect.skill === skill.id) ? (rank >= 10 ? 6 : 3) : 0;
@@ -463,7 +483,7 @@ export function evaluateSheet(input: SheetInput) {
     const block = blocks.find((effect) => effect.abilities.includes(skill.ability) && !effect.except.includes(skill.id));
     const parts = partsOf([...bySkill].filter(([target]) => matchesSkill(target, skill.id)).flatMap(([, list]) => list));
     return {
-      ...skill, rank, classSkill, unavailable, total, parts,
+      ...skill, ...(useCharisma ? { ability: 'cha' as const } : {}), rank, classSkill, unavailable, total, parts,
       bits: { classBonus: classSkill && rank ? 3 : 0, abilityModifier: ability, focus, size: sizeBonus, penalty },
       blocked: block ? `Unavailable while ${stateNames.get(block.when)}` : undefined,
     };
@@ -498,7 +518,7 @@ export function evaluateSheet(input: SheetInput) {
     iterativeAttacks: equipment.iterativeAttacks, effects: weaponEffects, alwaysDamage: stack(alwaysDamage), alwaysMeleeDamage: stack(meleeDamage),
     criticalWeapons: new Set(entries.flatMap(({ effect }) => effect.kind === 'weapon-critical' ? [effect.weapon] : [])),
     finesse: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'weapon-finesse'),
-    proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies },
+    proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies, nonproficiencyReductions: input.nonproficiencyReductions },
     unarmed: input.feats.has('improved-unarmed-strike')
       ? { damage: unarmedFeature && unarmedRows ? pickRow(unarmedRows, unarmedFeature.level) : undefined } : undefined,
     ...(combat ? {
@@ -522,17 +542,17 @@ export function evaluateSheet(input: SheetInput) {
     ...(gear.armor ? [{ label: gear.armor.name, value: gear.armor.bonus }] : []),
     ...partsOf(acModifiers.filter(({ bonusType }) => bonusType === 'shield'))
       .filter(({ ignored }) => !ignored).map(({ source, value }) => ({ label: source, value })),
-    ...(dexToAc !== null && !(deniedDex && dexToAc > 0) ? [{ label: 'Dex', value: dexToAc }] : []),
+    ...(dexToAc !== null && !(deniedDex && dexToAc > 0) ? [{ label: sidestep || natureWhispers ? 'Cha' : 'Dex', value: dexToAc }] : []),
     ...(sizeModifier ? [{ label: 'Size', value: sizeModifier }] : []),
     ...partsOf(acModifiers.filter(({ bonusType }) => bonusType !== 'armor' && bonusType !== 'shield'))
       .filter(({ ignored, bonusType, value }) => !ignored && !(deniedDex && bonusType === 'dodge' && value > 0))
       .map(({ source, value }) => ({ label: source, value })),
   ].filter(({ value }) => value !== 0);
   const speedInfo = {
-    base: race?.speed ?? null,
+    base: racialSpeed,
     parts: partsOf(byStat.get('speed') ?? []).filter(({ ignored }) => !ignored),
-    slowed: baseSpeed !== null && speed !== null && speed < baseSpeed
-      ? { source: gear.armor && (halfSpeed || gear.armor.category !== 'light') ? gear.armor.name : 'Load', amount: speed - baseSpeed } : undefined,
+    slowed: baseSpeed !== null && slowedSpeed !== null && slowedSpeed < baseSpeed
+      ? { source: gear.armor && armorSlows && (halfSpeed || gear.armor.category !== 'light') ? gear.armor.name : 'Load', amount: slowedSpeed - baseSpeed } : undefined,
   };
   const equipmentView = {
     load,
@@ -551,8 +571,10 @@ export function evaluateSheet(input: SheetInput) {
   }));
 
   interface Defense { kind: string; label: string; value?: number; stacks: boolean; source: string }
+  const cloudedVision = active.find(({ feature }) => feature.id === 'oracle-curse-clouded-vision')?.feature;
   const defenseEntries: Defense[] = entries.flatMap(({ effect, level, pickLevel, source }) => {
     if (effect.kind !== 'defense') return [];
+    if (cloudedVision && effect.defense === 'sense' && effect.label === 'Darkvision' && !cloudedVision.effects.includes(effect)) return [];
     const value = effect.value === undefined ? undefined : evaluateScale(effect.value, { level, pickLevel, modifiers });
     if (value === null || (value === 0 && effect.defense !== 'sense')) return [];
     return [{ kind: effect.defense, label: effect.label, value, stacks: Boolean(effect.stacks), source }];
@@ -602,7 +624,9 @@ export function evaluateSheet(input: SheetInput) {
           ? [1000, catalog.feats.find(({ id }) => id === source.featId)?.name ?? source.featId, 0]
           : source.kind === 'homebrew' ? [3000, source.sourceName, 0]
           : [2000, optionName(source.optionIds) ?? feature.name, feature.minLevel ?? 0];
-    const mine = modifiers_.filter(({ effect }) => effect.features.includes(feature.id));
+    const oracleChannel = feature.id === 'oracle-revelation-life-channel' || feature.id === 'oracle-revelation-bones-undead-servitude';
+    const mine = modifiers_.filter(({ effect }) => effect.features.includes(feature.id)
+      || (oracleChannel && effect.features.includes('cleric-channel-energy') && (effect.uses !== undefined || effect.dc !== undefined)));
     const adjustments: string[] = [];
     const amountOf = (value: Amount, entry: typeof mine[number]) =>
       evaluateScale(value, { level: entry.level, pickLevel: entry.pickLevel, totalLevel, modifiers }) ?? 0;

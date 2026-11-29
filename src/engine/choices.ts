@@ -352,7 +352,7 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
     if (picks.indexOf(optionId) !== picks.lastIndexOf(optionId)) return 'Choose each option only once in this slot.';
     if (grant.pool.kind === 'feats') {
       const other = featSlots.find((slot) => slot.id !== id && slot.picks.includes(optionId));
-      if (other) return `Already selected in ${other.name}.`;
+      if (other && !catalog.feats.some(({ id, repeatable }) => id === optionId && repeatable)) return `Already selected in ${other.name}.`;
     }
   }
 
@@ -450,7 +450,7 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, identity: Id
           for (const slot of featSlots) {
             const candidate = slot.picks.length === 1 ? catalog.feats.find(({ id }) => id === slot.picks[0]) : undefined;
             if (!candidate || feats.has(candidate.id) || (slot.grant.pool.kind === 'feats' && slot.grant.pool.category === 'combat' && candidate.category !== 'combat')
-              || featSlots.some((other) => other !== slot && other.picks.includes(candidate.id))
+              || (!candidate.repeatable && featSlots.some((other) => other !== slot && other.picks.includes(candidate.id)))
               || firstBlocked(catalog, candidate.prerequisites, context, featSubject(candidate))) continue;
             if (candidate.parameter) feats.add(candidate.parameter.baseId);
             for (const effect of candidate.effects) if (effect.kind === 'proficiency') proficiencies.add(effect.id);

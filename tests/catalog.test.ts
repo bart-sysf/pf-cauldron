@@ -18,6 +18,33 @@ const isCore = (kind: 'spells' | 'feats', id: string) => coreCatalog.sourceByKin
 const extension = () => yamlFiles(new URL('./fixtures/catalog/extension/', import.meta.url), 'extension/');
 
 describe('catalog', () => {
+  it('loads the APG Oracle choice roster under the APG manifest', () => {
+    expect(coreCatalog.sourceIdByKind.classes.oracle).toBe('apg');
+    const options = Object.entries(coreCatalog.sourceIdByKind['choice-options'])
+      .filter(([, source]) => source === 'apg').map(([id]) => id);
+    expect(options.filter((id) => id.startsWith('oracle-mystery-'))).toHaveLength(10);
+    expect(options.filter((id) => id.startsWith('oracle-curse-'))).toHaveLength(6);
+    expect(options.filter((id) => id.startsWith('oracle-revelation-'))).toHaveLength(100);
+    const rows = Object.entries(coreCatalog.spellGrants.oracle).filter(([id]) => id.startsWith('oracle-mystery-')).flatMap(([, rows]) => rows);
+    expect(rows).toHaveLength(90);
+    expect(coreCatalog.sourceIdByKind['spell-grants:oracle']['oracle-mystery-life']).toBe('apg');
+  });
+
+  it.each([
+    ['oracle-option-missing', '{ spell: heal, level: 4, at: 8, basis: oracle }', /unknown choice option oracle-option-missing/],
+    ['fighter-weapon-training-axes', '{ spell: spell-missing, level: 4, at: 8, basis: oracle }', /unknown reference spell-missing/],
+    ['fighter-weapon-training-axes', '{ spell: heal, level: 10, at: 8, basis: oracle }', /oracle.*level/],
+    ['fighter-weapon-training-axes', '{ spell: heal, level: 4, at: 0, basis: curse }', /oracle.*at/],
+    ['fighter-weapon-training-axes', '{ spell: heal, level: 4, at: 8, basis: oracle }, { spell: heal, level: 5, at: 9, basis: oracle }', /duplicate spell heal/],
+  ])('validates Oracle spell grants for %s with %s', (option, rows, error) => {
+    expect(() => loadCatalog({ ...files(), 'oracle.yaml': `kind: spell-grants\noracle: { ${option}: [${rows}] }\n` })).toThrow(error);
+  });
+
+  it('rejects a duplicate Oracle spell-grant key across documents', () => {
+    const grant = 'kind: spell-grants\noracle: { fighter-weapon-training-axes: [{ spell: heal, level: 4, at: 8, basis: oracle }] }\n';
+    expect(() => loadCatalog({ ...files(), 'oracle.yaml': grant, 'oracle-duplicate.yaml': grant })).toThrow(/duplicate spell grant fighter-weapon-training-axes/);
+  });
+
   it('loads every Core class, race and skill family', () => {
     const catalog = loadCatalog(files());
     expect(catalog.races.map(({ id }) => id)).toEqual(['human', 'dwarf', 'elf', 'gnome', 'half-elf', 'half-orc', 'halfling']);

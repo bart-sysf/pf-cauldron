@@ -49,3 +49,9 @@ shown as text.
 - `class-choice-options-cavalier.yaml` defines the APG order, mount, teamwork and Mounted Mastery picks, including the shared samurai orders. [Cavalier](https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/cavalier.html)
 - `favored-class-options-cavalier.yaml` defines the elf and human cavalier favored class benefits. [Advanced races](https://legacy.aonprd.com/advancedPlayersGuide/advancedRaces.html)
 - `feats-cavalier.yaml` defines Practiced Tactician. [APG feats](https://legacy.aonprd.com/advancedPlayersGuide/advancedFeats.html)
+
+## Oracle
+
+- `classes-oracle.yaml`, `features-oracle.yaml`, `class-choice-grants-oracle.yaml` and `class-choice-options-oracle.yaml` define the class, ten mysteries, six curses and revelations from APG pp. 42–52, using the second-printing corrections. [Oracle](https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/oracle.html) · [Paizo APG FAQ](https://paizo.com/paizo/faq/v5748nruor1fn)
+- `spell-grants-oracle.yaml` records the mystery and Haunted curse spells at their Oracle spell levels. The grants reuse the Open Game Content spell entries in the enabled sources. [Oracle](https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/oracle.html)
+- `feats.yaml` includes Extra Revelation (APG p. 158). `favored-class-options.yaml` includes the dwarf, gnome and human Oracle rewards. [APG feats](https://legacy.aonprd.com/advancedPlayersGuide/advancedFeats.html) · [Advanced races](https://legacy.aonprd.com/advancedPlayersGuide/advancedRaces.html)

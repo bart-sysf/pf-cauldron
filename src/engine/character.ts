@@ -227,6 +227,7 @@ export interface Crafting { project?: CraftProject; history: CraftRecord[] }
 /** The player's picks for an animal companion or mount. Familiars have none. */
 export interface CompanionChoices {
   name?: string;
+  oracleMount?: 'camel' | 'horse' | 'pony' | 'wolf' | 'dog' | 'boar';
   increases?: AbilityId[];
   feats?: string[];
   tricks?: string[];
@@ -423,12 +424,13 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   const rules = startingRuleContext(catalog, choices, scores);
   // Feats and items can add choices; the final progression knows every owned effect, so settle over a few passes.
   let outside = rules.owned ?? [];
+  let oracleFeatures: ReadonlySet<string> | undefined;
   let result: { evaluated: ReturnType<typeof choiceEvaluator.finish>; skillBudget: number | null; spentRanks: number;
     inactiveSkills: [string, number][]; grants: ReturnType<typeof startingLevelGrants>;
     progression: ReturnType<typeof characterProgression> } | undefined;
   let pass = 0;
   for (;; pass++) {
-    const evaluated = choiceEvaluator.finish(scores, rules, outside);
+    const evaluated = choiceEvaluator.finish(scores, oracleFeatures ? { ...rules, features: oracleFeatures } : rules, outside);
     const effects = [...automaticEffects, ...evaluated.effects];
     const passIssues: CharacterIssue[] = [];
     // A feat arrives through its pick and through the owned list; each effect counts once.
@@ -462,7 +464,10 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     const starting: StartingState = { abilities: scores, effects, skillRanks: validRanks, featSlots, traitIds };
     const grants = startingLevelGrants(catalog, choices, starting, pass ? outside : []);
     const progression = characterProgression(catalog, choices, starting, grants);
-    if (pass < 2 && !sameAllowance(extraAllowance(outside), extraAllowance(progression.owned))) {
+    const oracleChannel = !oracleFeatures && characterClass?.id === 'oracle'
+      && ['oracle-revelation-life-channel', 'oracle-revelation-bones-undead-servitude'].some((id) => grants.features.has(id));
+    if (pass < 2 && (oracleChannel || !sameAllowance(extraAllowance(outside), extraAllowance(progression.owned)))) {
+      if (oracleChannel) oracleFeatures = grants.features;
       outside = progression.owned;
       continue;
     }
@@ -474,6 +479,18 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   const mechanicalIssues = [...issues, ...evaluated.issues, ...grants.issues, ...progression.state.issues,
     ...spellIssues(catalog, choices, progression), ...inventoryIssues(catalog, choices)];
   const groups = new Map(evaluated.choiceGroups.map((group) => [group.id, group]));
+  if (grants.favoredSpellReason) {
+    const favored = groups.get('favored-benefit')?.slots.find(({ id }) => id === 'favored-benefit');
+    for (const option of favored?.options ?? []) {
+      if (option.id === 'apg-favored-human-oracle') option.reason = grants.favoredSpellReason;
+    }
+    for (const option of favored?.selected ?? []) {
+      if (option.id === 'apg-favored-human-oracle') {
+        option.reason = grants.favoredSpellReason;
+        option.effective = false;
+      }
+    }
+  }
   for (const group of grants.groups) {
     const existing = groups.get(group.id);
     groups.set(group.id, existing ? {

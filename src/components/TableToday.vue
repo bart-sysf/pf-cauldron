@@ -8,6 +8,7 @@ import { dayHours, logMagicDay, projectLabel } from '../engine/crafting';
 import { materialList, returnComponents } from '../engine/spell-components';
 import { castPrepared, restorePrepared } from '../engine/spell-casting';
 import { isPreparedCaster } from '../engine/spell-preparation';
+import { spellLevelFor } from '../engine/spell-progression';
 import { fullRestHealing, rest, restPresets, spendUse, useSlot } from '../engine/session';
 import { icons } from '../icons';
 import RestoreSpellSheet from './RestoreSpellSheet.vue';
@@ -23,6 +24,7 @@ const props = defineProps<TableProps>();
 const { state, commit, locked } = useTable(props);
 const { apply } = useTableUndo(props);
 const casts = useSpellComponents(props);
+const silent = computed(() => props.result.progression.ownedFeatureIds.has('oracle-curse-deaf'));
 
 const unit = { day: '', rounds: ' rounds', minutes: ' minutes', feet: ' ft', points: ' points' } as const;
 
@@ -42,18 +44,19 @@ function step(entry: typeof uses.value[number], direction: 1 | -1) {
 
 const casters = computed(() => props.result.progression.classHistory.flatMap((entry) => {
   const characterClass = props.catalog.classes.find(({ id }) => id === entry.id);
-  if (!entry.casting || !characterClass) return [];
+  const casting = entry.casting;
+  if (!casting || !characterClass) return [];
   const prepares = isPreparedCaster(characterClass);
-  const known = [...entry.casting.granted, ...entry.casting.learned];
+  const known = [...casting.granted, ...casting.learned, ...(casting.castOnly ?? [])];
   const levels = entry.casting.slots.filter(({ level, accessible }) => level >= 1 && accessible).map((slot) => {
     const total = (slot.base ?? 0) + slot.bonus + slot.extra;
     const used = Math.min(total, state.value.slotsUsed[entry.id]?.[slot.level] ?? 0);
     return {
       level: slot.level, total, used, left: total - used,
-      spells: prepares ? [] : [...new Map(known.filter((spell) => spell.levels[entry.id] === slot.level).map((spell) => [spell.id, spell])).values()],
+      spells: prepares ? [] : [...new Map(known.filter((spell) => spellLevelFor(spell, entry.id, casting) === slot.level).map((spell) => [spell.id, spell])).values()],
     };
   });
-  const orisons = [...new Map(known.filter((spell) => spell.levels[entry.id] === 0).map((spell) => [spell.id, spell])).values()];
+  const orisons = [...new Map(known.filter((spell) => casting.slots[0]?.atWill && spellLevelFor(spell, entry.id, casting) === 0).map((spell) => [spell.id, spell])).values()];
   const stored = props.choices.spells?.classes[entry.id]?.prepared ?? [];
   const preparedSpells = stored.map((spell, index) => ({ spell, index }));
   return [{
@@ -66,7 +69,7 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
 const spellName = (id: string) => props.catalog.spells.find((spell) => spell.id === id)?.name ?? id;
 function cast(classId: string, level: number, total: number, spellId: string, name: string) {
   casts.begin(spellId, classId, { name, anyway: true }, (result) =>
-    apply({ session: useSlot(state.value, classId, level, 1, total), ...(result.inventory ? { inventory: result.inventory } : {}) }, `Cast ${name}${result.suffix}`));
+    apply({ ...(level ? { session: useSlot(state.value, classId, level, 1, total) } : {}), ...(result.inventory ? { inventory: result.inventory } : {}) }, `Cast ${name}${result.suffix}`));
 }
 function slotPip(classId: string, level: number, total: number, index: number, left: number) {
   commit(useSlot(state.value, classId, level, index < left ? 1 : -1, total));
@@ -233,8 +236,17 @@ function applyRest() {
 
     <template v-for="caster in casters" :key="caster.id">
       <template v-if="caster.levels.length || caster.orisons.length || caster.prepared.length || caster.cantrips.length">
-        <h3 class="skill-heading">{{ caster.name }} spells</h3>
-        <p v-if="caster.orisons.length || caster.cantrips.length" class="section-note">At will: {{ [...caster.orisons.map(({ name }) => name), ...caster.cantrips.map(({ spellId }) => spellName(spellId))].join(', ') }}</p>
+        <h3 class="skill-heading">{{ caster.name }} spells{{ silent ? ' · Silent' : '' }}</h3>
+        <div v-if="caster.id === 'oracle' && caster.orisons.length" class="slot-group">
+          <h4 class="skill-family">Orisons at will</h4>
+          <ul class="cast-list">
+            <li v-for="spell in caster.orisons" :key="spell.id">
+              <span>{{ spell.name }}</span>
+              <button type="button" class="button button-secondary" :aria-label="`Cast ${spell.name}`" @click="cast(caster.id, 0, 0, spell.id, spell.name)">Cast</button>
+            </li>
+          </ul>
+        </div>
+        <p v-else-if="caster.orisons.length || caster.cantrips.length" class="section-note">At will: {{ [...caster.orisons.map(({ name }) => name), ...caster.cantrips.map(({ spellId }) => spellName(spellId))].join(', ') }}</p>
         <template v-if="!caster.prepares">
           <div v-for="slot in caster.levels" :key="slot.level" class="slot-group">
             <div class="slot-head">

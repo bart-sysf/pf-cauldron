@@ -8,20 +8,21 @@ import { icons } from '../icons';
 import type { SpellText } from '../catalog/spell-texts';
 import { domainName } from '../engine/spell-preparation';
 
-const props = defineProps<{ spell: Spell; text?: SpellText; catalog: Catalog; failed?: boolean; classId?: string; inventory?: Inventory }>();
+const props = defineProps<{ spell: Spell; text?: SpellText; catalog: Catalog; failed?: boolean; classId?: string; inventory?: Inventory; resolvedLevel?: number; silent?: boolean }>();
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
 const subline = computed(() => {
   const school = capitalize(props.spell.school) + (props.spell.descriptors.length ? ` [${props.spell.descriptors.join(', ')}]` : '');
   const classes = Object.entries(props.spell.levels).map(([id, level]) =>
     `${props.catalog.classes.find((entry) => entry.id === id)?.name ?? capitalize(id)} ${level}`);
+  if (props.classId === 'oracle' && props.resolvedLevel !== undefined) classes.unshift(`Oracle ${props.resolvedLevel}`);
   const domains = Object.entries(props.catalog.spellGrants.domains).flatMap(([domain, rows]) =>
     Object.entries(rows).filter(([, id]) => id === props.spell.id).map(([level]) => `${domainName(props.catalog, domain)} domain ${level}`));
   return [school, [...classes, ...domains].join(' · ')].filter(Boolean).join(' · ');
 });
 const status = computed(() => props.classId ? componentStatus(props.catalog, props.spell.id, props.classId, props.inventory) : []);
 const fields = computed(() => (<[string, string | undefined][]>[
-  ['Casting time', props.text?.castingTime], ['Components', props.text?.components], ['Range', props.text?.range],
+  ['Casting time', props.text?.castingTime], ['Components', props.text?.components], ['Casting', props.silent ? 'Silent' : undefined], ['Range', props.text?.range],
   ['Target', props.text?.target], ['Area', props.text?.area], ['Effect', props.text?.effect], ['Duration', props.text?.duration],
   ['Save', props.text?.save], ['SR', props.text?.spellResistance],
 ]).filter((row): row is [string, string] => Boolean(row[1])));

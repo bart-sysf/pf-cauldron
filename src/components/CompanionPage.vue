@@ -5,7 +5,7 @@ import { abilityNames, type CharacterChoices, type CompanionChoices, type evalua
 import { characterHref } from '../engine/character-sections';
 import { changePicks } from '../engine/choices';
 import { evaluateGrants, levelGrants } from '../engine/level-grants';
-import { companionTricks, evaluateCompanion } from '../engine/companion';
+import { companionTricks, evaluateCompanion, oracleMountOptions, replaceOracleMount } from '../engine/companion';
 import type { DraftSession } from '../storage/draft-session';
 import RankStepper from './RankStepper.vue';
 import SearchableSelect from './SearchableSelect.vue';
@@ -47,6 +47,16 @@ const mountChoice = computed(() => {
 });
 const mountOptions = computed(() => mountChoice.value?.slot.options.map(({ id, name, reason }) =>
   ({ value: id, label: name, disabled: Boolean(reason), title: reason })) ?? []);
+const bondedOptions = computed(() => oracleMountOptions(props.catalog, props.result).map(({ id, name }) => ({ value: id, label: name })));
+const unavailableBond = computed(() => Boolean(picks.value.oracleMount && !bondedOptions.value.some(({ value }) => value === picks.value.oracleMount)));
+const showBondedPicker = computed(() => bondedOptions.value.length > 0 || (unavailableBond.value && !view.value && !mountChoice.value));
+
+function chooseBondedMount(id: string) {
+  if (props.session.status === 'conflict') return;
+  const next = replaceOracleMount(props.catalog, props.result, picks.value, id);
+  const option = bondedOptions.value.find(({ value }) => value === next?.oracleMount);
+  if (next && option) apply({ companion: next }, `Chose ${option.label} as bonded mount`);
+}
 
 function chooseMount(id: string) {
   const choice = mountChoice.value;
@@ -139,7 +149,7 @@ function stepRank(id: string, name: string, delta: number) {
 
 <template>
   <div class="editor-heading">
-    <div><h1 id="character-view-heading" tabindex="-1">{{ view?.label ?? (mountChoice ? 'Mount' : 'Companion') }}</h1></div>
+    <div><h1 id="character-view-heading" tabindex="-1">{{ view?.label ?? (mountChoice || showBondedPicker ? 'Mount' : 'Companion') }}</h1></div>
   </div>
 
   <section v-if="mountChoice" class="form-section" aria-labelledby="mount-choice-label">
@@ -150,7 +160,16 @@ function stepRank(id: string, name: string, delta: number) {
     </div>
   </section>
 
-  <section v-if="!view && !mountChoice" class="form-section companion-empty">
+  <section v-if="showBondedPicker" class="form-section" aria-labelledby="bonded-mount-label">
+    <div class="field">
+      <label id="bonded-mount-label" for="bonded-mount">Bonded mount</label>
+      <SearchableSelect id="bonded-mount" :model-value="unavailableBond ? '' : picks.oracleMount ?? ''" :options="bondedOptions"
+        search-label="Search mounts" placeholder="Choose a mount" :disabled="!bondedOptions.length" @update:model-value="chooseBondedMount" />
+      <p v-if="unavailableBond" class="section-note">The saved bonded mount is unavailable. {{ bondedOptions.length ? 'Choose another mount to replace it.' : 'Restore access to Bonded Mount to choose a mount.' }}</p>
+    </div>
+  </section>
+
+  <section v-if="!view && !mountChoice && !showBondedPicker" class="form-section companion-empty">
     <p>This character has no companion. Druids, rangers from level 4 (hunter's bond), paladins from level 5 (divine bond), wizards and arcane-bloodline sorcerers choose one in their class features.</p>
     <p><a class="button button-secondary" :href="classHref">Choose class features</a></p>
   </section>

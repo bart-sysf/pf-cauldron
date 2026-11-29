@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
 import { createCharacter, evaluateCharacter, type AdvancementEntry, type CharacterChoices } from '../src/engine/character';
-import { canRide, companionDamageText, evaluateCompanion } from '../src/engine/companion';
+import { canRide, companionDamageText, evaluateCompanion, oracleMountOptions, replaceOracleMount } from '../src/engine/companion';
+import { createCharacterStorage } from '../src/storage/character-storage';
 
 type Result = ReturnType<typeof evaluateCharacter>;
 type PicksByLevel = Record<number, Record<string, string[]>>;
@@ -20,6 +21,54 @@ function build(classId: string, level: number, picks: PicksByLevel = {}, changes
 }
 const sheet = (classId: string, level: number, picks?: PicksByLevel, changes?: Partial<CharacterChoices>): Result =>
   evaluateCharacter(coreCatalog, build(classId, level, picks, changes));
+
+const naturePicks = {
+    'oracle-mystery:oracle:1': ['oracle-mystery-nature'],
+    'oracle-curse:oracle:1': ['oracle-curse-haunted'],
+    'oracle-energy:oracle:1': ['oracle-energy-cure'],
+    'oracle-revelation:oracle:1': ['oracle-revelation-nature-bonded-mount'],
+};
+
+it('evaluates a Nature Oracle’s bonded horse as an animal companion mount', () => {
+  const choices = build('oracle', 7, { 1: naturePicks });
+  choices.companion = { name: 'Rowan', oracleMount: 'horse' };
+  const mount = evaluateCompanion(coreCatalog, choices, evaluateCharacter(coreCatalog, choices));
+  expect(mount).toMatchObject({
+    kind: 'mount', subLabel: 'Oracle bonded mount', name: 'Rowan',
+    entryId: 'horse', level: 7, special: expect.arrayContaining(['Share spells']),
+  });
+  expect(mount?.abilities.int.score).toBeGreaterThanOrEqual(6);
+});
+
+it('gates Small bonded mounts by Oracle level and retains a displaced choice', () => {
+  const choices = build('oracle', 3, { 1: naturePicks }, { raceId: 'halfling', companion: { oracleMount: 'dog' } });
+  choices.advancement.push({ classId: 'fighter', hitDieResult: 5, skillRanks: {}, picks: {}, replacements: [] });
+  const mixed = evaluateCharacter(coreCatalog, choices);
+  expect(oracleMountOptions(coreCatalog, mixed).map(({ id }) => id).sort()).toEqual(['pony', 'wolf']);
+  expect(evaluateCompanion(coreCatalog, choices, mixed)).toBeNull();
+  expect(choices.companion?.oracleMount).toBe('dog');
+  choices.advancement.at(-1)!.classId = 'oracle';
+  const fourth = evaluateCharacter(coreCatalog, choices);
+  expect(oracleMountOptions(coreCatalog, fourth).map(({ id }) => id).sort()).toEqual(['boar', 'dog', 'pony', 'wolf']);
+  expect(evaluateCompanion(coreCatalog, choices, fourth)?.entryId).toBe('dog');
+});
+
+it('resets a replaced mount’s picks and reads the same mount back from an export', () => {
+  const choices = build('oracle', 15, { 1: naturePicks });
+  choices.companion = { oracleMount: 'horse', name: 'Rowan', skillRanks: { perception: 1 }, increases: ['str'], feats: ['dodge'], tricks: ['come'] };
+  const result = evaluateCharacter(coreCatalog, choices);
+  const mount = evaluateCompanion(coreCatalog, choices, result);
+  expect(mount?.sr).toBeUndefined();
+  expect(mount?.special.join(' ')).not.toMatch(/celestial|light armor proficiency/i);
+  const replacement = replaceOracleMount(coreCatalog, result, choices.companion, 'camel');
+  expect(replacement).toEqual({ oracleMount: 'camel', name: 'Rowan' });
+  const storage = createCharacterStorage({ rulesetVersion: 'pf1e:advancement:1', sourceVersions: { core: '2.0.0', apg: '1.0.0' } });
+  const record = storage.exportRecord('oracle', { ...choices, companion: replacement });
+  const wrapper = { format: 'cauldron-character', formatVersion: 1, record };
+  expect(storage.readImport(JSON.stringify(wrapper))).toMatchObject({ ok: true, choices: { companion: replacement } });
+  const invalid = { ...record, choices: { ...record.choices, companion: { oracleMount: 'crocodile' } } };
+  expect(storage.readImport(JSON.stringify({ ...wrapper, record: invalid }))).toMatchObject({ ok: false });
+});
 
 describe('sorcerer arcane bond (R9)', () => {
   const arcane = {

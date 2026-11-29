@@ -1,0 +1,2090 @@
+# Advanced Player's Guide Oracle. Rules summarized from the legacy PRD
+# (https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/oracle.html), Open Game Content under the OGL 1.0a.
+kind: features
+entries:
+  - id: oracle-mystery
+    name: Mystery
+    source:
+      kind: class
+      classId: oracle
+      featureId: oracle-mystery
+    summary: Choose a mystery that provides additional class skills, spells, and revelations.
+    effects: []
+  - id: oracle-curse
+    name: Oracle curse
+    source:
+      kind: class
+      classId: oracle
+      featureId: oracle-curse
+    summary: Choose a curse. Its effects improve with oracle levels and half the levels in other classes.
+    effects: []
+  - id: oracle-orisons
+    name: Orisons
+    source:
+      kind: class
+      classId: oracle
+      featureId: oracle-orisons
+    summary: Cast your known orisons at will.
+    effects: []
+  - id: oracle-revelation
+    name: Revelation
+    source:
+      kind: class
+      classId: oracle
+      featureId: oracle-revelation
+    summary: Choose a revelation from your mystery at oracle levels 1, 3, 7, 11, 15, and 19.
+    effects: []
+  - id: oracle-curse-clouded-vision
+    name: Clouded vision
+    source:
+      kind: option
+      optionIds:
+        - oracle-curse-clouded-vision
+      levelOf:
+        - oracle
+    summary: "Sight limited to 30 ft. with darkvision within that range. At curse level 5: Limit and darkvision 60 ft. At curse level 10: Blindsense 30 ft. At curse level 15: Blindsight 15 ft."
+    effects:
+      - kind: defense
+        defense: sense
+        label: Darkvision
+        value:
+          table:
+            - - 1
+              - 30
+            - - 5
+              - 60
+      - kind: defense
+        defense: sense
+        label: Blindsense
+        value: 30
+        minLevel: 10
+      - kind: defense
+        defense: sense
+        label: Blindsight
+        value: 15
+        minLevel: 15
+  - id: oracle-curse-deaf
+    name: Deaf
+    source:
+      kind: option
+      optionIds:
+        - oracle-curse-deaf
+      levelOf:
+        - oracle
+    summary: "You are deafened and take a −4 initiative penalty. Your spells are silent across all your classes at their usual casting times and slot levels. At curse level 5: −2 initiative, +3 competence to non-hearing Perception. At curse level 10: No curse initiative penalty, scent. At curse level 15: Tremorsense 30 ft."
+    effects:
+      - kind: stat-modifier
+        stat: initiative
+        value:
+          table:
+            - - 1
+              - -4
+            - - 5
+              - -2
+            - - 10
+              - 0
+      - kind: skill-modifier
+        skill: perception
+        value: 3
+        bonusType: competence
+        vs: checks that do not rely on hearing
+        minLevel: 5
+      - kind: defense
+        defense: sense
+        label: Scent
+        minLevel: 10
+      - kind: defense
+        defense: sense
+        label: Tremorsense
+        value: 30
+        minLevel: 15
+  - id: oracle-curse-haunted
+    name: Haunted
+    source:
+      kind: option
+      optionIds:
+        - oracle-curse-haunted
+      levelOf:
+        - oracle
+    summary: "Mage Hand and Ghost Sound at level 0. Retrieving stored gear takes at least a standard action. Dropped items land 10 ft. away in a random direction. Drawing a weapon and obtaining material components use their usual actions. At curse level 5: Levitate and Minor Image at level 2. At curse level 10: Telekinesis at level 5. At curse level 15: Reverse Gravity at level 7."
+    effects: []
+  - id: oracle-curse-lame
+    name: Lame
+    source:
+      kind: option
+      optionIds:
+        - oracle-curse-lame
+      levelOf:
+        - oracle
+    summary: "Base land speed adjustment and bypass load slowing. At curse level 5: Fatigue immunity. At curse level 10: Bypass armor slowing. At curse level 15: Exhaustion immunity."
+    effects:
+      - kind: defense
+        defense: immunity
+        label: fatigue
+        minLevel: 5
+      - kind: defense
+        defense: immunity
+        label: exhaustion
+        minLevel: 15
+  - id: oracle-curse-tongues
+    name: Tongues
+    source:
+      kind: option
+      optionIds:
+        - oracle-curse-tongues
+      levelOf:
+        - oracle
+    summary: "Learn one curse language and speak or understand only it in combat. At curse level 5: Learn a second curse language for combat. At curse level 10: Understand all spoken languages, including in combat. At curse level 15: Speak any language outside combat."
+    effects: []
+  - id: oracle-curse-wasting
+    name: Wasting
+    source:
+      kind: option
+      optionIds:
+        - oracle-curse-wasting
+      levelOf:
+        - oracle
+    summary: "−4 Charisma skills except Intimidate and +4 competence on saves vs disease. At curse level 5: Sickened immunity. At curse level 10: Disease immunity. At curse level 15: Nauseated immunity."
+    effects:
+      - kind: skill-modifier
+        skill: bluff
+        value: -4
+      - kind: skill-modifier
+        skill: diplomacy
+        value: -4
+      - kind: skill-modifier
+        skill: disguise
+        value: -4
+      - kind: skill-modifier
+        skill: handle-animal
+        value: -4
+      - kind: skill-modifier
+        skill: perform-act
+        value: -4
+      - kind: skill-modifier
+        skill: perform-comedy
+        value: -4
+      - kind: skill-modifier
+        skill: perform-dance
+        value: -4
+      - kind: skill-modifier
+        skill: perform-keyboard-instruments
+        value: -4
+      - kind: skill-modifier
+        skill: perform-oratory
+        value: -4
+      - kind: skill-modifier
+        skill: perform-percussion-instruments
+        value: -4
+      - kind: skill-modifier
+        skill: perform-sing
+        value: -4
+      - kind: skill-modifier
+        skill: perform-string-instruments
+        value: -4
+      - kind: skill-modifier
+        skill: perform-wind-instruments
+        value: -4
+      - kind: skill-modifier
+        skill: use-magic-device
+        value: -4
+      - kind: stat-modifier
+        stat: saves
+        value: 4
+        bonusType: competence
+        vs: disease
+      - kind: defense
+        defense: immunity
+        label: sickened
+        minLevel: 5
+      - kind: defense
+        defense: immunity
+        label: disease
+        minLevel: 10
+      - kind: defense
+        defense: immunity
+        label: nauseated
+        minLevel: 15
+  - id: oracle-revelation-battle-battlecry
+    name: Battlecry
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-battle-battlecry
+      levelOf:
+        - oracle
+    summary: Battlecry gives hearing allies in 100 ft. +1 morale attacks, saves and skills for your Charisma modifier rounds, rising to +2 at oracle level 10.
+    effects: []
+    uses: &a4
+      amount:
+        level:
+          divisor: 5
+        base: 1
+      per: day
+  - id: oracle-revelation-battle-battlefield-clarity
+    name: Battlefield Clarity
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-battle-battlefield-clarity
+      levelOf:
+        - oracle
+    summary: Battlefield Clarity uses an immediate action to retry a save against blindness, deafness, fright, panic, paralysis, shaken or stun with +4 insight and keeps the new roll.
+    effects: []
+    uses: &a1
+      amount:
+        table:
+          - - 1
+            - 1
+          - - 7
+            - 2
+          - - 15
+            - 3
+      per: day
+  - id: oracle-revelation-battle-combat-healer
+    name: Combat Healer
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-battle-combat-healer
+      levelOf:
+        - oracle
+    summary: Spend two spell slots to cast a cure spell as a swift action at its normal spell level.
+    effects: []
+    uses: &a2
+      amount:
+        level:
+          divisor: 4
+          offset: -7
+        base: 1
+      per: day
+  - id: oracle-revelation-battle-iron-skin
+    name: Iron Skin
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-battle-iron-skin
+      levelOf:
+        - oracle
+    summary: Iron Skin works as Stoneskin.
+    effects: []
+    uses: &a3
+      amount:
+        table:
+          - - 11
+            - 1
+          - - 15
+            - 2
+      per: day
+  - id: oracle-revelation-battle-maneuver-mastery
+    name: Maneuver Mastery
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-battle-maneuver-mastery
+      levelOf:
+        - oracle
+    summary: Choose a combat maneuver. For that maneuver, your oracle class levels count as full base attack bonus. Gain its improved feat at oracle level 7 and its greater feat at level 11.
+    effects: []
+  - id: oracle-revelation-battle-resiliency
+    name: Resiliency
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-battle-resiliency
+      levelOf:
+        - oracle
+    summary: At exactly 0 hit points, avoid being disabled and staggered. Starting at oracle level 11, standard actions while disabled cost no hit points.
+    effects: []
+  - id: oracle-revelation-battle-resiliency-diehard
+    name: "Resiliency: Diehard"
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-battle-resiliency
+      levelOf:
+        - oracle
+    summary: At exactly 0 hit points, avoid being disabled and staggered. Starting at oracle level 11, standard actions while disabled cost no hit points.
+    effects:
+      - kind: grant-feat
+        id: diehard
+    minLevel: 7
+  - id: oracle-revelation-battle-skill-at-arms
+    name: Skill at Arms
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-battle-skill-at-arms
+      levelOf:
+        - oracle
+    summary: Gain proficiency with martial weapons and heavy armor.
+    effects:
+      - kind: proficiency
+        id: martial-weapons
+      - kind: proficiency
+        id: heavy-armor
+  - id: oracle-revelation-battle-surprising-charge
+    name: Surprising Charge
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-battle-surprising-charge
+      levelOf:
+        - oracle
+    summary: Surprising Charge moves up to speed as an immediate action.
+    effects: []
+    uses: *a1
+  - id: oracle-revelation-battle-war-sight
+    name: War Sight
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-battle-war-sight
+      levelOf:
+        - oracle
+    summary: War Sight rolls initiative twice, or three times at oracle level 11, keeping one result. At oracle level 7 the Oracle can act in surprise rounds, last if unaware.
+    effects: []
+  - id: oracle-revelation-battle-weapon-mastery
+    name: Weapon Mastery
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-battle-weapon-mastery
+      levelOf:
+        - oracle
+    summary: Choose a weapon you are proficient with. Gain Weapon Focus for that weapon, Improved Critical at oracle level 8, and Greater Weapon Focus at level 12.
+    effects: []
+  - id: oracle-final-revelation-battle
+    name: Battle final revelation
+    source:
+      kind: option
+      optionIds:
+        - oracle-mystery-battle
+      levelOf:
+        - oracle
+    summary: As a full-round action you can move and make a full attack. Critical hits ignore damage reduction. You gain +4 insight against critical hit confirmation and die at negative hit points equal to twice your Constitution score.
+    effects:
+      - kind: stat-modifier
+        stat: ac
+        value: 4
+        bonusType: insight
+        vs: critical confirmation
+    minLevel: 20
+  - id: oracle-revelation-bones-armor-of-bones
+    name: Armor of Bones
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-bones-armor-of-bones
+      levelOf:
+        - oracle
+    summary: Armor of Bones grants +4 armor, rising by +2 at oracle level 7/11/15/19, with DR 5/bludgeoning at oracle level 13. Spend the reserve in whole hours.
+    effects: []
+    uses: &a8
+      amount:
+        level:
+          multiplier: 60
+      per: minutes
+    values:
+      - label: Armor bonus
+        amount:
+          table:
+            - - 1
+              - 4
+            - - 7
+              - 6
+            - - 11
+              - 8
+            - - 15
+              - 10
+            - - 19
+              - 12
+        format: bonus
+  - id: oracle-revelation-bones-bleeding-wounds
+    name: Bleeding Wounds
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-bones-bleeding-wounds
+      levelOf:
+        - oracle
+    summary: Bleeding Wounds adds 1 plus one per 5 oracle levels bleed to damage from negative energy.
+    effects: []
+  - id: oracle-revelation-bones-deaths-touch
+    name: Death’s Touch
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-bones-deaths-touch
+      levelOf:
+        - oracle
+    summary: Death’s Touch is a melee touch for 1d6 + half your oracle level negative energy, healing undead and granting them +2 channel resistance for one minute.
+    effects: []
+    uses:
+      amount:
+        ability: cha
+        min: 0
+        base: 3
+      per: day
+    combat:
+      action: Standard
+      reach: Touch
+      attack: melee-touch
+      effect: "{dice} negative energy damage"
+    values: &a7
+      - label: Damage
+        dice:
+          count: 1
+          sides: 6
+          bonus:
+            level:
+              divisor: 2
+  - id: oracle-revelation-bones-near-death
+    name: Near Death
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-bones-near-death
+      levelOf:
+        - oracle
+    summary: Gain an insight bonus on saves against disease, mind-affecting effects, and poison. At level 7 it also covers death effects, sleep, and stunning. The bonus rises to +4 at level 11.
+    effects:
+      - kind: stat-modifier
+        stat: saves
+        value:
+          table:
+            - - 1
+              - 2
+            - - 11
+              - 4
+        bonusType: insight
+        vs: disease, mind-affecting effects, and poison
+      - kind: stat-modifier
+        stat: saves
+        value:
+          table:
+            - - 7
+              - 2
+            - - 11
+              - 4
+        bonusType: insight
+        vs: death effects, sleep, and stunning
+        minLevel: 7
+  - id: oracle-revelation-bones-raise-the-dead
+    name: Raise the Dead
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-bones-raise-the-dead
+      levelOf:
+        - oracle
+    summary: Raise the Dead summons a base human skeleton or zombie without a corpse for your Charisma modifier rounds and scales it to your oracle level HD, unlocking bloody skeleton/fast zombie at oracle level 7 and advanced at oracle level 15.
+    effects: []
+    uses: &a9
+      amount:
+        table:
+          - - 1
+            - 1
+          - - 10
+            - 2
+      per: day
+  - id: oracle-revelation-bones-resist-life
+    name: Resist Life
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-bones-resist-life
+      levelOf:
+        - oracle
+    summary: Resist Life makes positive and negative energy interact as for undead without making the Oracle undead.
+    effects: []
+    values:
+      - label: Channel resistance
+        amount:
+          table:
+            - - 1
+              - 0
+            - - 7
+              - 2
+            - - 11
+              - 4
+            - - 15
+              - 6
+        format: bonus
+  - id: oracle-revelation-bones-soul-siphon
+    name: Soul Siphon
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-bones-soul-siphon
+      levelOf:
+        - oracle
+    summary: Soul Siphon is a 30 ft. ranged touch that inflicts one negative level for your Charisma modifier minutes and heals the Oracle your oracle level HP on success.
+    effects: []
+    uses: *a2
+    combat:
+      action: Standard
+      reach: 30 ft
+      attack: ranged-touch
+  - id: oracle-revelation-bones-spirit-walk
+    name: Spirit Walk
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-bones-spirit-walk
+      levelOf:
+        - oracle
+    summary: Spirit Walk permits only movement while invisible and incorporeal for up to your oracle level rounds.
+    effects: []
+    uses: *a3
+  - id: oracle-revelation-bones-undead-servitude
+    name: Undead Servitude
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-bones-undead-servitude
+      levelOf:
+        - oracle
+    summary: Channel negative energy to command undead using Command Undead and your oracle level. This reserve is limited to commanding undead.
+    effects:
+      - kind: grant-feat
+        id: command-undead
+    uses:
+      amount:
+        ability: cha
+        min: 0
+        base: 3
+      per: day
+    dc: &a5
+      base: 10
+      ability: cha
+      level:
+        divisor: 2
+    values:
+      - label: Channel dice
+        dice:
+          count:
+            level:
+              divisor: 2
+              offset: 1
+          sides: 6
+  - id: oracle-revelation-bones-voice-of-the-grave
+    name: Voice of the Grave
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-bones-voice-of-the-grave
+      levelOf:
+        - oracle
+    summary: Voice of the Grave works as Speak with Dead with a cumulative −2 to the target’s Will save every five Oracle levels.
+    effects: []
+    uses:
+      amount: &a6
+        level:
+          divisor: 1
+      per: rounds
+    dc: { base: 10, ability: cha, level: { divisor: 2 } }
+  - id: oracle-final-revelation-bones
+    name: Bones final revelation
+    source:
+      kind: option
+      optionIds:
+        - oracle-mystery-bones
+      levelOf:
+        - oracle
+    summary: Cast Bleed or Stabilize as a free action once each round. Cast Animate Dead at will without materials, subject to the usual control limit. Once per day, cast Power Word Kill with a cutoff of 150 hit points.
+    effects: []
+    minLevel: 20
+    uses:
+      amount: 1
+      per: day
+  - id: oracle-revelation-flame-burning-magic
+    name: Burning Magic
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-flame-burning-magic
+      levelOf:
+        - oracle
+    summary: Burning Magic ignites creatures that fail a save and take fire damage from the Oracle’s spell. It deals the spell level in fire damage each turn for 1d4 rounds. A move action and Reflex against the spell DC can extinguish it, with +2 if doused and automatic success when immersed.
+    effects: []
+  - id: oracle-revelation-flame-cinder-dance
+    name: Cinder Dance
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-flame-cinder-dance
+      levelOf:
+        - oracle
+    summary: Increase your base land speed by 10 feet. Gain Nimble Moves at oracle level 5 and Acrobatic Steps at level 10.
+    effects:
+      - kind: stat-modifier
+        stat: speed
+        value: 10
+  - id: oracle-revelation-flame-cinder-dance-nimble-moves
+    name: "Cinder Dance: Nimble Moves"
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-flame-cinder-dance
+      levelOf:
+        - oracle
+    summary: Increase your base land speed by 10 feet. Gain Nimble Moves at oracle level 5 and Acrobatic Steps at level 10.
+    effects:
+      - kind: grant-feat
+        id: nimble-moves
+    minLevel: 5
+  - id: oracle-revelation-flame-cinder-dance-acrobatic-steps
+    name: "Cinder Dance: Acrobatic Steps"
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-flame-cinder-dance
+      levelOf:
+        - oracle
+    summary: Increase your base land speed by 10 feet. Gain Nimble Moves at oracle level 5 and Acrobatic Steps at level 10.
+    effects:
+      - kind: grant-feat
+        id: acrobatic-steps
+    minLevel: 10
+  - id: oracle-revelation-flame-fire-breath
+    name: Fire Breath
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-flame-fire-breath
+      levelOf:
+        - oracle
+    summary: Fire Breath is a 15 ft. cone for 1d4 per oracle level fire, Reflex half.
+    effects: []
+    uses: *a4
+    dc: *a5
+    values:
+      - label: Damage
+        dice:
+          count: *a6
+          sides: 4
+  - id: oracle-revelation-flame-firestorm
+    name: Firestorm
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-flame-firestorm
+      levelOf:
+        - oracle
+    summary: Firestorm creates your oracle level connected 10 ft. cubes at the Oracle for your Charisma modifier rounds, dealing 1d6 per oracle level fire, Reflex half.
+    effects: []
+    uses:
+      amount: 1
+      per: day
+    dc: *a5
+    values:
+      - label: Damage
+        dice:
+          count: *a6
+          sides: 6
+  - id: oracle-revelation-flame-form-of-flame
+    name: Form of Flame
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-flame-form-of-flame
+      levelOf:
+        - oracle
+    summary: Form of Flame lasts up to your oracle level hours as Elemental Body I, improving at oracle level 9/11/13 to II/III/IV.
+    effects: []
+    uses:
+      amount: 1
+      per: day
+  - id: oracle-revelation-flame-gaze-of-flames
+    name: Gaze of Flames
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-flame-gaze-of-flames
+      levelOf:
+        - oracle
+    summary: See through fire, fog, and smoke in adequate light. At oracle level 7, use clairvoyance through a flame within 10 feet per oracle level.
+    effects: []
+  - id: oracle-revelation-flame-gaze-of-flames-clairvoyance
+    name: "Gaze of Flames: Clairvoyance"
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-flame-gaze-of-flames
+      levelOf:
+        - oracle
+    summary: See through fire, fog, and smoke in adequate light. At oracle level 7, use clairvoyance through a flame within 10 feet per oracle level.
+    effects: []
+    minLevel: 7
+    uses:
+      amount: *a6
+      per: rounds
+  - id: oracle-revelation-flame-heat-aura
+    name: Heat Aura
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-flame-heat-aura
+      levelOf:
+        - oracle
+    summary: As a swift action, deal 1d4 fire damage per two oracle levels in a 10-foot burst (minimum 1d4, Reflex half). You gain 20% concealment until your next turn.
+    effects: []
+    uses: *a4
+    dc: *a5
+    values:
+      - label: Damage
+        dice:
+          count:
+            level:
+              divisor: 2
+            min: 1
+          sides: 4
+  - id: oracle-revelation-flame-molten-skin
+    name: Molten Skin
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-flame-molten-skin
+      levelOf:
+        - oracle
+    summary: Gain fire resistance 5, rising to 10 at oracle level 5 and 20 at level 11. At level 17, gain fire immunity.
+    effects:
+      - kind: defense
+        defense: resist
+        label: fire
+        value:
+          table:
+            - - 1
+              - 5
+            - - 5
+              - 10
+            - - 11
+              - 20
+        maxLevel: 16
+      - kind: defense
+        defense: immunity
+        label: fire
+        minLevel: 17
+  - id: oracle-revelation-flame-touch-of-flame
+    name: Touch of Flame
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-flame-touch-of-flame
+      levelOf:
+        - oracle
+    summary: Make a melee touch attack for 1d6 fire damage plus half your oracle level. At level 11, your wielded weapons act as flaming weapons.
+    effects: []
+    uses:
+      amount:
+        ability: cha
+        min: 0
+        base: 3
+      per: day
+    combat:
+      action: Standard
+      reach: Touch
+      attack: melee-touch
+      effect: "{dice} fire damage"
+    values: *a7
+  - id: oracle-revelation-flame-wings-of-fire
+    name: Wings of Fire
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-flame-wings-of-fire
+      levelOf:
+        - oracle
+    summary: Wings of Fire are swift, fly 60 ft. with average maneuverability, and use whole minutes.
+    effects: []
+    uses:
+      amount: *a6
+      per: minutes
+  - id: oracle-final-revelation-flame
+    name: Flame final revelation
+    source:
+      kind: option
+      optionIds:
+        - oracle-mystery-flame
+      levelOf:
+        - oracle
+    summary: Apply Enlarge, Extend, Silent, or Still Spell to eligible fire spells without increasing spell level or casting time.
+    effects: []
+    minLevel: 20
+  - id: oracle-revelation-heavens-awesome-display
+    name: Awesome Display
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-heavens-awesome-display
+      levelOf:
+        - oracle
+    summary: Awesome Display subtracts a positive your Charisma modifier from targets’ effective HD for illusion patterns.
+    effects: []
+  - id: oracle-revelation-heavens-coat-of-many-stars
+    name: Coat of Many Stars
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-heavens-coat-of-many-stars
+      levelOf:
+        - oracle
+    summary: Conjure starry armor that grants a +4 armor bonus, increasing by 2 at oracle levels 7, 11, 15, and 19. At level 13 it adds DR 5/slashing. Spend the reserve in whole hours.
+    effects: []
+    uses: *a8
+    values:
+      - label: Armor bonus
+        amount:
+          table:
+            - - 1
+              - 4
+            - - 7
+              - 6
+            - - 11
+              - 8
+            - - 15
+              - 10
+            - - 19
+              - 12
+        format: bonus
+  - id: oracle-revelation-heavens-dweller-in-darkness
+    name: Dweller in Darkness
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-heavens-dweller-in-darkness
+      levelOf:
+        - oracle
+    summary: Dweller in Darkness works as Phantasmal Killer, or as Weird at oracle level 17.
+    effects: []
+    uses:
+      amount: 1
+      per: day
+    dc: { base: 10, ability: cha, level: { divisor: 2 } }
+  - id: oracle-revelation-heavens-guiding-star
+    name: Guiding Star
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-heavens-guiding-star
+      levelOf:
+        - oracle
+    summary: Guiding Star locates the Oracle under a clear night sky, adds Charisma to Wisdom checks there and grants one outdoors nightly Empower, Extend, Silent or Still without increasing level or time.
+    effects: []
+    uses:
+      amount: 1
+      per: day
+  - id: oracle-revelation-heavens-interstellar-void
+    name: Interstellar Void
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-heavens-interstellar-void
+      levelOf:
+        - oracle
+    summary: Interstellar Void deals 1d6 per oracle level cold to a target in 30 ft., Fortitude half. Failed saves also fatigue at oracle level 10, or exhaust and stun for one round at oracle level 15.
+    effects: []
+    uses: *a9
+    dc: *a5
+    values:
+      - label: Damage
+        dice:
+          count: *a6
+          sides: 6
+  - id: oracle-revelation-heavens-lure-of-the-heavens
+    name: Lure of the Heavens
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-heavens-lure-of-the-heavens
+      levelOf:
+        - oracle
+    summary: Leave no tracks. At oracle level 5, hover 6 inches above surfaces and at level 10 fly in whole minutes.
+    effects: []
+  - id: oracle-revelation-heavens-lure-of-the-heavens-flight
+    name: "Lure of the Heavens: Flight"
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-heavens-lure-of-the-heavens
+      levelOf:
+        - oracle
+    summary: Leave no tracks. At oracle level 5, hover 6 inches above surfaces and at level 10 fly in whole minutes.
+    effects: []
+    minLevel: 10
+    uses:
+      amount: *a6
+      per: minutes
+  - id: oracle-revelation-heavens-mantle-of-moonlight
+    name: Mantle of Moonlight
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-heavens-mantle-of-moonlight
+      levelOf:
+        - oracle
+    summary: Mantle of Moonlight forces a touched lycanthrope into humanoid form for your oracle level rounds and from oracle level 5 can force Rage on one touched creature with no save.
+    effects:
+      - kind: defense
+        defense: immunity
+        label: lycanthropy
+  - id: oracle-revelation-heavens-mantle-of-moonlight-rage
+    name: "Mantle of Moonlight: Rage"
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-heavens-mantle-of-moonlight
+      levelOf:
+        - oracle
+    summary: Mantle of Moonlight forces a touched lycanthrope into humanoid form for your oracle level rounds and from oracle level 5 can force Rage on one touched creature with no save.
+    effects: []
+    minLevel: 5
+    uses:
+      amount:
+        level:
+          divisor: 5
+      per: day
+  - id: oracle-revelation-heavens-moonlight-bridge
+    name: Moonlight Bridge
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-heavens-moonlight-bridge
+      levelOf:
+        - oracle
+    summary: Moonlight Bridge extends 10 feet per oracle level ft., is 10 ft. wide and lasts until crossed or 24 hours. It has Wall of Force durability. Shooting Stars can spend multiple balls in one standard action. Each is a 5 ft. burst within 60 ft. for 1d4 per oracle level fire, Reflex half, with overlapping bursts damaging a creature once.
+    effects: []
+    uses:
+      amount:
+        ability: cha
+        min: 0
+      per: day
+    values:
+      - label: Length
+        amount:
+          level:
+            multiplier: 10
+        format: feet
+  - id: oracle-revelation-heavens-spray-of-shooting-stars
+    name: Spray of Shooting Stars
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-heavens-spray-of-shooting-stars
+      levelOf:
+        - oracle
+    summary: Create one or more balls of fire as a standard action, spending one use per ball. Each creates a 5-foot burst within 60 feet for 1d4 fire damage per oracle level, Reflex half. Overlapping bursts damage each creature once.
+    effects: []
+    uses: *a4
+    dc: *a5
+    values:
+      - label: Damage
+        dice:
+          count: *a6
+          sides: 4
+  - id: oracle-revelation-heavens-star-chart
+    name: Star Chart
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-heavens-star-chart
+      levelOf:
+        - oracle
+    summary: Star Chart takes 10 minutes and functions as Commune.
+    effects: []
+    uses:
+      amount: 1
+      per: day
+  - id: oracle-final-revelation-heavens
+    name: Heavens final revelation
+    source:
+      kind: option
+      optionIds:
+        - oracle-mystery-heavens
+      levelOf:
+        - oracle
+    summary: Add Charisma to saves, become immune to fear, and stabilize automatically when dying. Critical confirmation against you takes a penalty equal to Charisma. If killed, your rebirth begins after three days and reaches maturity seven days later.
+    effects:
+      - kind: stat-modifier
+        stat: saves
+        value:
+          ability: cha
+      - kind: defense
+        defense: immunity
+        label: fear
+    minLevel: 20
+  - id: oracle-revelation-life-channel
+    name: Channel
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-life-channel
+      levelOf:
+        - oracle
+    summary: Channel positive energy like a cleric of your oracle level. Spend one use to heal living creatures or harm undead.
+    effects: []
+    uses:
+      amount:
+        ability: cha
+        min: 0
+        base: 1
+      per: day
+    combat:
+      action: Standard
+      reach: 30-ft burst
+      effect: "{dice} healing to the living or {dice} to undead (Will DC {dc} half)"
+    dc: *a5
+    values:
+      - label: Positive energy
+        dice:
+          count:
+            level:
+              divisor: 2
+              offset: 1
+          sides: 6
+  - id: oracle-revelation-life-combat-healer
+    name: Combat Healer
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-life-combat-healer
+      levelOf:
+        - oracle
+    summary: Spend two spell slots to cast a cure spell as a swift action at its normal spell level.
+    effects: []
+    uses: *a2
+  - id: oracle-revelation-life-delay-affliction
+    name: Delay Affliction
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-life-delay-affliction
+      levelOf:
+        - oracle
+    summary: Delay Affliction uses an immediate action after a failed poison or disease save and delays effects for your oracle level hours.
+    effects: []
+    uses: *a1
+  - id: oracle-revelation-life-energy-body
+    name: Energy Body
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-life-energy-body
+      levelOf:
+        - oracle
+    summary: Energy Body sheds light, deals 1d6 + your oracle level positive energy to undead on contact and can heal an ally crossing the Oracle once per round, or the Oracle as a move action. Reach weapons avoid the contact effect.
+    effects: []
+    uses:
+      amount: *a6
+      per: rounds
+  - id: oracle-revelation-life-enhanced-cures
+    name: Enhanced Cures
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-life-enhanced-cures
+      levelOf:
+        - oracle
+    summary: Enhanced Cures uses your oracle level as the cure’s healing bonus cap.
+    effects: []
+  - id: oracle-revelation-life-healing-hands
+    name: Healing Hands
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-life-healing-hands
+      levelOf:
+        - oracle
+    summary: Healing Hands doubles the number of patients treated and permits self long-term care.
+    effects:
+      - kind: skill-modifier
+        skill: heal
+        value: 4
+  - id: oracle-revelation-life-life-link
+    name: Life Link
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-life-life-link
+      levelOf:
+        - oracle
+    summary: Life Link trades 5 of the Oracle’s HP to heal each bonded creature missing at least 5 HP at the start of the Oracle’s turn. It ends on death, leaving medium range or as an immediate action.
+    effects: []
+    values:
+      - label: Maximum active links
+        amount: *a6
+  - id: oracle-revelation-life-lifesense
+    name: Lifesense
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-life-lifesense
+      levelOf:
+        - oracle
+    summary: Sense living creatures within 30 feet as with blindsight.
+    effects:
+      - kind: defense
+        defense: sense
+        label: Lifesense
+        value: 30
+  - id: oracle-revelation-life-safe-curing
+    name: Safe Curing
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-life-safe-curing
+      levelOf:
+        - oracle
+    summary: Safe Curing removes the attack of opportunity for casting a healing spell.
+    effects: []
+  - id: oracle-revelation-life-spirit-boost
+    name: Spirit Boost
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-life-spirit-boost
+      levelOf:
+        - oracle
+    summary: Spirit Boost converts excess healing to temporary HP capped at your oracle level and lasting your oracle level rounds.
+    effects: []
+  - id: oracle-final-revelation-life
+    name: Life final revelation
+    source:
+      kind: option
+      optionIds:
+        - oracle-mystery-life
+      levelOf:
+        - oracle
+    summary: Ability scores cannot be reduced below 1. Automatically succeed against massive damage and die at negative hit points equal to twice your Constitution score. Gain immunity to bleed, death attacks, exhaustion, fatigue, nausea, negative levels, and sickness.
+    effects:
+      - kind: defense
+        defense: immunity
+        label: bleed
+      - kind: defense
+        defense: immunity
+        label: death attacks
+      - kind: defense
+        defense: immunity
+        label: exhaustion
+      - kind: defense
+        defense: immunity
+        label: fatigue
+      - kind: defense
+        defense: immunity
+        label: nausea
+      - kind: defense
+        defense: immunity
+        label: negative levels
+      - kind: defense
+        defense: immunity
+        label: sickness
+    minLevel: 20
+  - id: oracle-revelation-lore-arcane-archivist
+    name: Arcane Archivist
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-lore-arcane-archivist
+      levelOf:
+        - oracle
+    summary: Arcane Archivist casts a sorcerer/wizard spell out of a spellbook for a slot one level higher and erases that entry.
+    effects: []
+    uses:
+      amount: 1
+      per: day
+  - id: oracle-revelation-lore-automatic-writing
+    name: Automatic Writing
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-lore-automatic-writing
+      levelOf:
+        - oracle
+    summary: Automatic Writing takes one hour and gives 90% Augury, 90% Divination from oracle level 5 or component-free Commune from oracle level 8.
+    effects: []
+    uses:
+      amount: 1
+      per: day
+  - id: oracle-revelation-lore-brain-drain
+    name: Brain Drain
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-lore-brain-drain
+      levelOf:
+        - oracle
+    summary: Brain Drain deals 1d4 per oracle level to an intelligent target within 100 ft., Will negates, followed by an optional full-round Knowledge check with the target’s bonus within your Charisma modifier rounds.
+    effects: []
+    uses: *a4
+    dc: *a5
+    values:
+      - label: Damage
+        dice:
+          count: *a6
+          sides: 4
+  - id: oracle-revelation-lore-focused-trance
+    name: Focused Trance
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-lore-focused-trance
+      levelOf:
+        - oracle
+    summary: Focused Trance lasts 1d6 rounds with move actions only and your oracle level as a sonic/gaze save bonus, then grants +20 competence on one Intelligence skill check.
+    effects: []
+    uses:
+      amount:
+        ability: cha
+        min: 0
+      per: day
+  - id: oracle-revelation-lore-lore-keeper
+    name: Lore Keeper
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-lore-lore-keeper
+      levelOf:
+        - oracle
+    summary: Use your Charisma modifier on Knowledge checks when it exceeds your Intelligence modifier.
+    effects: []
+  - id: oracle-revelation-lore-mental-acuity
+    name: Mental Acuity
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-lore-mental-acuity
+      levelOf:
+        - oracle
+    summary: Gain a +1 inherent bonus to Intelligence. Increase it by 1 for every three oracle levels gained after choosing this revelation.
+    effects: []
+  - id: oracle-revelation-lore-sidestep-secret
+    name: Sidestep Secret
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-lore-sidestep-secret
+      levelOf:
+        - oracle
+    summary: Use your Charisma modifier in place of Dexterity for Armor Class and Reflex saves. Armor still caps the modifier to Armor Class.
+    effects: []
+  - id: oracle-revelation-lore-spontaneous-symbology
+    name: Spontaneous Symbology
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-lore-spontaneous-symbology
+      levelOf:
+        - oracle
+    summary: Cast symbol spells using your oracle slots at the same spell level as a cleric, or the lowest listed casting level if there is no cleric level.
+    effects: []
+  - id: oracle-revelation-lore-think-on-it
+    name: Think On It
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-lore-think-on-it
+      levelOf:
+        - oracle
+    summary: Think On It retries a failed Knowledge check at +10 competence.
+    effects: []
+    uses:
+      amount: 1
+      per: day
+  - id: oracle-revelation-lore-whirlwind-lesson
+    name: Whirlwind Lesson
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-lore-whirlwind-lesson
+      levelOf:
+        - oracle
+    summary: Whirlwind Lesson reads a tome or manual in eight hours and can share it with one other character from oracle level 7 or up to your oracle level other characters from oracle level 15. The students’ benefit lasts your Charisma modifier days.
+    effects: []
+  - id: oracle-final-revelation-lore
+    name: Lore final revelation
+    source:
+      kind: option
+      optionIds:
+        - oracle-mystery-lore
+      levelOf:
+        - oracle
+    summary: You can take 20 on Knowledge checks. Once per day, cast Wish without components. It cannot provide ability score bonuses or duplicate spells with expensive materials.
+    effects: []
+    minLevel: 20
+    uses:
+      amount: 1
+      per: day
+  - id: oracle-revelation-nature-bonded-mount
+    name: Bonded Mount
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-nature-bonded-mount
+      levelOf:
+        - oracle
+    summary: Choose a bonded mount on the Companion page. It advances as an animal companion at your oracle level and has Intelligence of at least 6.
+    effects: []
+  - id: oracle-revelation-nature-erosion-touch
+    name: Erosion Touch
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-nature-erosion-touch
+      levelOf:
+        - oracle
+    summary: Erosion Touch is melee touch for 1d6 per oracle level against constructs or objects, using sunder against an attended object.
+    effects: []
+    uses:
+      amount:
+        level:
+          divisor: 3
+        base: 1
+      per: day
+    combat:
+      action: Standard
+      reach: Touch
+      attack: melee-touch
+      effect: "{dice} against a construct or object"
+    values:
+      - label: Damage
+        dice:
+          count: *a6
+          sides: 6
+  - id: oracle-revelation-nature-friend-to-the-animals
+    name: Friend to the Animals
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-nature-friend-to-the-animals
+      levelOf:
+        - oracle
+    summary: Add Summon Nature’s Ally I through IX to your oracle spell list. Animals within 30 feet add your Charisma modifier to their saves.
+    effects: []
+  - id: oracle-revelation-nature-life-leach
+    name: Life Leach
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-nature-life-leach
+      levelOf:
+        - oracle
+    summary: Life Leach deals half-level d6s to a living target within 30 ft. and grants temporary HP for your Charisma modifier hours, bounded by target HP plus Constitution. Fortitude halves both.
+    effects: []
+    uses: *a2
+    dc: *a5
+    values:
+      - label: Damage
+        dice:
+          count:
+            level:
+              divisor: 2
+          sides: 6
+  - id: oracle-revelation-nature-natural-divination
+    name: Natural Divination
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-nature-natural-divination
+      levelOf:
+        - oracle
+    summary: Natural Divination’s ten-minute readings grant one later insight save your Charisma modifier, competence skill +10 or insight initiative +4, declared before the roll within 24 hours.
+    effects: []
+    uses:
+      amount:
+        level:
+          divisor: 4
+        base: 1
+      per: day
+  - id: oracle-revelation-nature-natures-whispers
+    name: Nature’s Whispers
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-nature-natures-whispers
+      levelOf:
+        - oracle
+    summary: Use Charisma in place of Dexterity for Armor Class and CMD when it gives a better modifier. Existing restrictions on Dexterity bonuses still apply.
+    effects: []
+  - id: oracle-revelation-nature-speak-with-animals
+    name: Speak with Animals
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-nature-speak-with-animals
+      levelOf:
+        - oracle
+    summary: Speak with Animals allows one species plus one per three Oracle levels.
+    effects: []
+    values:
+      - label: Species
+        amount:
+          level:
+            divisor: 3
+          base: 1
+  - id: oracle-revelation-nature-spirit-of-nature
+    name: Spirit of Nature
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-nature-spirit-of-nature
+      levelOf:
+        - oracle
+    summary: Spirit of Nature stabilizes when below 0 HP in natural terrain, gains fast healing 1 for 1d4 rounds at oracle level 5, works anywhere at oracle level 10 and fast healing rises to 3 at oracle level 15.
+    effects: []
+  - id: oracle-revelation-nature-transcendental-bond
+    name: Transcendental Bond
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-nature-transcendental-bond
+      levelOf:
+        - oracle
+    summary: Transcendental Bond links up to your Charisma modifier designated allies as Telepathic Bond and can deliver a touch spell remotely from oracle level 10.
+    effects: []
+    uses:
+      amount: *a6
+      per: rounds
+  - id: oracle-revelation-nature-transcendental-bond-remote-touch-spell
+    name: "Transcendental Bond: Remote touch spell"
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-nature-transcendental-bond
+      levelOf:
+        - oracle
+    summary: Transcendental Bond links up to your Charisma modifier designated allies as Telepathic Bond and can deliver a touch spell remotely from oracle level 10.
+    effects: []
+    minLevel: 10
+    uses:
+      amount: 1
+      per: day
+  - id: oracle-revelation-nature-undo-artifice
+    name: Undo Artifice
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-nature-undo-artifice
+      levelOf:
+        - oracle
+    summary: Undo Artifice reverts a nonliving item to raw materials permanently. Fortitude negates, with magical items gaining +1 per 5,000 gp of value.
+    effects: []
+    uses:
+      amount:
+        ability: cha
+        min: 0
+      per: day
+    dc: *a5
+  - id: oracle-final-revelation-nature
+    name: Nature final revelation
+    source:
+      kind: option
+      optionIds:
+        - oracle-mystery-nature
+      levelOf:
+        - oracle
+    summary: Once per day, enter a cocoon as a full-round action. You are helpless for eight hours, after which you may change your type to plant, animal, or humanoid.
+    effects: []
+    minLevel: 20
+    uses:
+      amount: 1
+      per: day
+  - id: oracle-revelation-stone-acid-skin
+    name: Acid Skin
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-stone-acid-skin
+      levelOf:
+        - oracle
+    summary: Gain acid resistance 5, rising to 10 at oracle level 5 and 20 at level 11. At level 17, gain acid immunity.
+    effects:
+      - kind: defense
+        defense: resist
+        label: acid
+        value:
+          table:
+            - - 1
+              - 5
+            - - 5
+              - 10
+            - - 11
+              - 20
+        maxLevel: 16
+      - kind: defense
+        defense: immunity
+        label: acid
+        minLevel: 17
+  - id: oracle-revelation-stone-clobbering-strike
+    name: Clobbering Strike
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-stone-clobbering-strike
+      levelOf:
+        - oracle
+    summary: Clobbering Strike allows a swift trip after an attack spell crit, without provoking or risking a return trip.
+    effects: []
+  - id: oracle-revelation-stone-crystal-sight
+    name: Crystal Sight
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-stone-crystal-sight
+      levelOf:
+        - oracle
+    summary: See through one foot of stone or earth per oracle level, or one twelfth that thickness of metal. Spend this reserve in rounds.
+    effects: []
+    uses:
+      amount: *a6
+      per: rounds
+  - id: oracle-revelation-stone-earth-glide
+    name: Earth Glide
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-stone-earth-glide
+      levelOf:
+        - oracle
+    summary: Earth Glide opens unworked soil or stone at land speed without a tunnel. Activate as a free action in whole minutes, with each passenger costing one additional reserve minute per minute of travel. Move Earth expels the Oracle 30 ft. and can stun for one round (DC 15 Fortitude negates stun).
+    effects: []
+    uses:
+      amount: *a6
+      per: minutes
+  - id: oracle-revelation-stone-mighty-pebble
+    name: Mighty Pebble
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-stone-mighty-pebble
+      levelOf:
+        - oracle
+    summary: Mighty Pebble uses a 20 ft. range increment, +1 enhancement per four levels, half-level d6s (minimum 1d6) and adjacent splash at half damage, Reflex negates the splash.
+    effects: []
+    uses: *a4
+    dc: *a5
+    values:
+      - label: Damage
+        dice:
+          count:
+            level:
+              divisor: 2
+            min: 1
+          sides: 6
+  - id: oracle-revelation-stone-rock-throwing
+    name: Rock Throwing
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-stone-rock-throwing
+      levelOf:
+        - oracle
+    summary: Rock Throwing uses +1 racial attack, 20 ft. increments up to five, and Medium 2d4 or Small 2d3 + 1½ Strength.
+    effects: []
+  - id: oracle-revelation-stone-shard-explosion
+    name: Shard Explosion
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-stone-shard-explosion
+      levelOf:
+        - oracle
+    summary: Shard Explosion is a swift 10 ft. burst of half-level d6s (minimum 1d6), Reflex half, with brief difficult terrain.
+    effects: []
+    uses: *a4
+    dc: *a5
+    values:
+      - label: Damage
+        dice:
+          count:
+            level:
+              divisor: 2
+            min: 1
+          sides: 6
+  - id: oracle-revelation-stone-steelbreaker-skin
+    name: Steelbreaker Skin
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-stone-steelbreaker-skin
+      levelOf:
+        - oracle
+    summary: Steelbreaker Skin lasts your oracle level minutes and deals your oracle level damage to a weapon that strikes the Oracle, ignoring 10 hardness from oracle level 15.
+    effects: []
+    uses:
+      amount: 1
+      per: day
+  - id: oracle-revelation-stone-stone-stability
+    name: Stone Stability
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-stone-stone-stability
+      levelOf:
+        - oracle
+    summary: Stone Stability’s +4 CMD applies to bull rush and trip while grounded.
+    effects:
+      - kind: stat-modifier
+        stat: cmd
+        value: 4
+        vs: bull rush and trip while grounded
+  - id: oracle-revelation-stone-stone-stability-improved-trip
+    name: "Stone Stability: Improved Trip"
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-stone-stone-stability
+      levelOf:
+        - oracle
+    summary: Stone Stability’s +4 CMD applies to bull rush and trip while grounded.
+    effects:
+      - kind: grant-feat
+        id: improved-trip
+    minLevel: 5
+  - id: oracle-revelation-stone-stone-stability-greater-trip
+    name: "Stone Stability: Greater Trip"
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-stone-stone-stability
+      levelOf:
+        - oracle
+    summary: Stone Stability’s +4 CMD applies to bull rush and trip while grounded.
+    effects:
+      - kind: grant-feat
+        id: greater-trip
+    minLevel: 10
+  - id: oracle-revelation-stone-touch-of-acid
+    name: Touch of Acid
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-stone-touch-of-acid
+      levelOf:
+        - oracle
+    summary: Make a melee touch attack for 1d6 acid damage plus half your oracle level. At level 11 your wielded weapons deal an additional 1d6 acid damage.
+    effects: []
+    uses:
+      amount:
+        ability: cha
+        min: 0
+        base: 3
+      per: day
+    combat:
+      action: Standard
+      reach: Touch
+      attack: melee-touch
+      effect: "{dice} acid damage"
+    values: *a7
+  - id: oracle-final-revelation-stone
+    name: Stone final revelation
+    source:
+      kind: option
+      optionIds:
+        - oracle-mystery-stone
+      levelOf:
+        - oracle
+    summary: Apply Enlarge, Extend, Silent, or Still Spell to eligible acid or earth spells without increasing spell level or casting time.
+    effects: []
+    minLevel: 20
+  - id: oracle-revelation-waves-blizzard
+    name: Blizzard
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-waves-blizzard
+      levelOf:
+        - oracle
+    summary: Blizzard creates your oracle level connected 10 ft. cubes at the Oracle, cold damage 1d4 per oracle level with Reflex half, concealment nearby and total concealment beyond 5 ft. It lasts your Charisma modifier rounds and leaves an icy surface.
+    effects: []
+    uses:
+      amount: 1
+      per: day
+    dc: *a5
+    values:
+      - label: Damage
+        dice:
+          count: *a6
+          sides: 4
+  - id: oracle-revelation-waves-fluid-nature
+    name: Fluid Nature
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-waves-fluid-nature
+      levelOf:
+        - oracle
+    summary: Fluid Nature adds +4 CMD against bull rush, drag, grapple, reposition and trip and imposes −4 on enemy crit confirmation.
+    effects:
+      - kind: stat-modifier
+        stat: cmd
+        value: 4
+        vs: bull rush, drag, grapple, reposition, and trip
+      - kind: stat-modifier
+        stat: ac
+        value: 4
+        vs: critical confirmation
+  - id: oracle-revelation-waves-fluid-nature-dodge
+    name: "Fluid Nature: Dodge"
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-waves-fluid-nature
+      levelOf:
+        - oracle
+    summary: Fluid Nature adds +4 CMD against bull rush, drag, grapple, reposition and trip and imposes −4 on enemy crit confirmation.
+    effects:
+      - kind: grant-feat
+        id: dodge
+    minLevel: 5
+  - id: oracle-revelation-waves-fluid-travel
+    name: Fluid Travel
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-waves-fluid-travel
+      levelOf:
+        - oracle
+    summary: Fluid Travel walks on liquids, adds water breathing and swim 60 ft. at oracle level 7, and uses whole hours.
+    effects: []
+    uses: *a8
+  - id: oracle-revelation-waves-freezing-spells
+    name: Freezing Spells
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-waves-freezing-spells
+      levelOf:
+        - oracle
+    summary: Freezing Spells slows creatures that fail saves against cold damage for one round, 1d4 rounds from oracle level 11.
+    effects: []
+  - id: oracle-revelation-waves-ice-armor
+    name: Ice Armor
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-waves-ice-armor
+      levelOf:
+        - oracle
+    summary: Conjure ice armor with a +4 armor bonus that increases by 2 at oracle levels 7, 11, 15, and 19. At level 13 it adds DR 5/piercing. Cold or very hot surroundings adjust the armor bonus and DR by 2. Spend the reserve in whole hours.
+    effects: []
+    uses: *a8
+    values:
+      - label: Armor bonus
+        amount:
+          table:
+            - - 1
+              - 4
+            - - 7
+              - 6
+            - - 11
+              - 8
+            - - 15
+              - 10
+            - - 19
+              - 12
+        format: bonus
+  - id: oracle-revelation-waves-icy-skin
+    name: Icy Skin
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-waves-icy-skin
+      levelOf:
+        - oracle
+    summary: Gain cold resistance 5, rising to 10 at oracle level 5 and 20 at level 11. At level 17, gain cold immunity.
+    effects:
+      - kind: defense
+        defense: resist
+        label: cold
+        value:
+          table:
+            - - 1
+              - 5
+            - - 5
+              - 10
+            - - 11
+              - 20
+        maxLevel: 16
+      - kind: defense
+        defense: immunity
+        label: cold
+        minLevel: 17
+  - id: oracle-revelation-waves-punitive-transformation
+    name: Punitive Transformation
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-waves-punitive-transformation
+      levelOf:
+        - oracle
+    summary: Punitive Transformation functions as Baleful Polymorph for your oracle level rounds with one target at a time.
+    effects: []
+    uses:
+      amount:
+        ability: cha
+        min: 0
+      per: day
+    dc: *a5
+  - id: oracle-revelation-waves-water-form
+    name: Water Form
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-waves-water-form
+      levelOf:
+        - oracle
+    summary: Take the form of a water elemental for up to one hour per oracle level, as Elemental Body I. At oracle levels 9, 11, and 13 this improves to Elemental Body II, III, and IV respectively.
+    effects: []
+    uses:
+      amount: 1
+      per: day
+  - id: oracle-revelation-waves-water-sight
+    name: Water Sight
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-waves-water-sight
+      levelOf:
+        - oracle
+    summary: Water Sight sees through mist with adequate light and adds Scrying through a calm pool from oracle level 7, then Greater Scrying at oracle level 15.
+    effects: []
+  - id: oracle-revelation-waves-water-sight-scrying
+    name: "Water Sight: Scrying"
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-waves-water-sight
+      levelOf:
+        - oracle
+    summary: Water Sight sees through mist with adequate light and adds Scrying through a calm pool from oracle level 7, then Greater Scrying at oracle level 15.
+    effects: []
+    minLevel: 7
+    uses:
+      amount: *a6
+      per: rounds
+  - id: oracle-revelation-waves-wintry-touch
+    name: Wintry Touch
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-waves-wintry-touch
+      levelOf:
+        - oracle
+    summary: Make a melee touch attack for 1d6 cold damage plus half your oracle level. At level 11 your wielded weapons act as frost weapons.
+    effects: []
+    uses:
+      amount:
+        ability: cha
+        min: 0
+        base: 3
+      per: day
+    combat:
+      action: Standard
+      reach: Touch
+      attack: melee-touch
+      effect: "{dice} cold damage"
+    values: *a7
+  - id: oracle-final-revelation-waves
+    name: Waves final revelation
+    source:
+      kind: option
+      optionIds:
+        - oracle-mystery-waves
+      levelOf:
+        - oracle
+    summary: Apply Enlarge, Extend, Silent, or Still Spell to eligible cold or water spells without increasing spell level or casting time.
+    effects: []
+    minLevel: 20
+  - id: oracle-revelation-wind-air-barrier
+    name: Air Barrier
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-wind-air-barrier
+      levelOf:
+        - oracle
+    summary: Conjure armor of air. Its +4 armor bonus increases by 2 at oracle levels 7, 11, 15, and 19. At level 13, ranged attacks requiring an attack roll have a 50% miss chance. Spend the reserve in whole hours.
+    effects: []
+    uses: *a8
+    values:
+      - label: Armor bonus
+        amount:
+          table:
+            - - 1
+              - 4
+            - - 7
+              - 6
+            - - 11
+              - 8
+            - - 15
+              - 10
+            - - 19
+              - 12
+        format: bonus
+  - id: oracle-revelation-wind-gaseous-form
+    name: Gaseous Form
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-wind-gaseous-form
+      levelOf:
+        - oracle
+    summary: Gaseous Form uses whole minutes and each passenger costs an additional minute per minute of travel.
+    effects: []
+    uses:
+      amount: *a6
+      per: minutes
+  - id: oracle-revelation-wind-invisibility
+    name: Invisibility
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-wind-invisibility
+      levelOf:
+        - oracle
+    summary: Invisibility uses whole minutes with Greater Invisibility available at oracle level 9 at one full reserve minute per round.
+    effects: []
+    uses:
+      amount: *a6
+      per: minutes
+  - id: oracle-revelation-wind-lightning-breath
+    name: Lightning Breath
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-wind-lightning-breath
+      levelOf:
+        - oracle
+    summary: Lightning Breath is a 30 ft. line of 1d4 per oracle level electricity, Reflex half.
+    effects: []
+    uses: *a4
+    dc: *a5
+    values:
+      - label: Damage
+        dice:
+          count: *a6
+          sides: 4
+  - id: oracle-revelation-wind-spark-skin
+    name: Spark Skin
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-wind-spark-skin
+      levelOf:
+        - oracle
+    summary: Gain electricity resistance 5, rising to 10 at oracle level 5 and 20 at level 11. At level 17, gain electricity immunity.
+    effects:
+      - kind: defense
+        defense: resist
+        label: electricity
+        value:
+          table:
+            - - 1
+              - 5
+            - - 5
+              - 10
+            - - 11
+              - 20
+        maxLevel: 16
+      - kind: defense
+        defense: immunity
+        label: electricity
+        minLevel: 17
+  - id: oracle-revelation-wind-thunderburst
+    name: Thunderburst
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-wind-thunderburst
+      levelOf:
+        - oracle
+    summary: Thunderburst deals 1d6 per oracle level bludgeoning and deafens for an hour within a radius of 20 ft. plus 5 ft. per four Oracle levels past seven, 100 ft. range. Fortitude halves damage and negates deafness.
+    effects: []
+    uses: *a2
+    dc: *a5
+    values:
+      - label: Damage
+        dice:
+          count: *a6
+          sides: 6
+  - id: oracle-revelation-wind-touch-of-electricity
+    name: Touch of Electricity
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-wind-touch-of-electricity
+      levelOf:
+        - oracle
+    summary: Make a melee touch attack for 1d6 electricity damage plus half your oracle level. At level 11 your wielded weapons act as shock weapons.
+    effects: []
+    uses:
+      amount:
+        ability: cha
+        min: 0
+        base: 3
+      per: day
+    combat:
+      action: Standard
+      reach: Touch
+      attack: melee-touch
+      effect: "{dice} electricity damage"
+    values: *a7
+  - id: oracle-revelation-wind-vortex-spells
+    name: Vortex Spells
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-wind-vortex-spells
+      levelOf:
+        - oracle
+    summary: Vortex Spells staggers creatures after an attack spell crit for one round, 1d4 rounds from oracle level 11.
+    effects: []
+  - id: oracle-revelation-wind-wind-sight
+    name: Wind Sight
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-wind-wind-sight
+      levelOf:
+        - oracle
+    summary: Wind Sight offsets the first 100 ft. of distance and wind penalties to Perception and enables clairaudience/clairvoyance through an unobstructed path of air from oracle level 7.
+    effects: []
+  - id: oracle-revelation-wind-wind-sight-clairaudience-and-clairvoyance
+    name: "Wind Sight: Clairaudience and clairvoyance"
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-wind-wind-sight
+      levelOf:
+        - oracle
+    summary: Wind Sight offsets the first 100 ft. of distance and wind penalties to Perception and enables clairaudience/clairvoyance through an unobstructed path of air from oracle level 7.
+    effects: []
+    minLevel: 7
+    uses:
+      amount: *a6
+      per: rounds
+  - id: oracle-revelation-wind-wings-of-air
+    name: Wings of Air
+    source:
+      kind: option
+      optionIds:
+        - oracle-revelation-wind-wings-of-air
+      levelOf:
+        - oracle
+    summary: Wings of Air are swift with 60 ft. good flight, or 90 ft. perfect from oracle level 10, and cost whole minutes.
+    effects: []
+    uses:
+      amount: *a6
+      per: minutes
+  - id: oracle-final-revelation-wind
+    name: Wind final revelation
+    source:
+      kind: option
+      optionIds:
+        - oracle-mystery-wind
+      levelOf:
+        - oracle
+    summary: Apply Enlarge, Extend, Silent, or Still Spell to eligible air or electricity spells without increasing spell level or casting time.
+    effects: []
+    minLevel: 20

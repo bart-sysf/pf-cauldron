@@ -27,10 +27,12 @@ function domainName(catalog: Catalog, id: string) {
     ?? id.replaceAll('-', ' ').replace(/^./, (char) => char.toUpperCase());
 }
 
-type FeatSubject = { weapon?: string };
+const channelFeats = new Set(['alignment-channel', 'channel-smite', 'command-undead', 'elemental-channel', 'extra-channel', 'improved-channel', 'selective-channeling', 'turn-undead']);
+type FeatSubject = { weapon?: string; channelFeat?: string };
 
 export function featSubject(feat: Feat): FeatSubject | undefined {
   const { parameter } = feat;
+  if (channelFeats.has(feat.id)) return { channelFeat: feat.id };
   return parameter?.kind === 'weapon' ? { weapon: parameter.target } : undefined;
 }
 
@@ -101,6 +103,11 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
       return `Requires ${rule.label ?? reasons.join(' or ')}.`;
     }
     case 'class-feature':
+      if (rule.id === 'channel-energy' && subject?.channelFeat) {
+        const modifier = subject.channelFeat === 'extra-channel' || subject.channelFeat === 'improved-channel';
+        if (context.features?.has('oracle-revelation-life-channel') && subject.channelFeat !== 'command-undead') break;
+        if (context.features?.has('oracle-revelation-bones-undead-servitude') && (modifier || subject.channelFeat === 'command-undead')) break;
+      }
       if (!context.features?.has(rule.id)) return `Requires ${catalog.choiceOptions.find(({ id }) => id === rule.id)?.name ?? rule.id.replaceAll('-', ' ')}.`;
       break;
     case 'without-class-feature': {
