@@ -124,10 +124,15 @@ it.each([[2, false], [4, true]])('applies %i dwarf weapon rewards only to Longsw
     entry.favoredBenefit = reward;
     entry.picks[`oracle-favored-weapon:oracle:${i + 2}`] = ['longsword'];
   });
+  choices.inventory = inventory([worn('longsword', 'main'), worn('rapier', 'off')]);
   const result = evaluateCharacter(coreCatalog, choices);
   expect(result.progression.nonproficiencyReductions.get('longsword')).toBe(level);
-  expect(result.progression.nonproficiencyReductions.has('battleaxe')).toBe(false);
+  expect(result.progression.nonproficiencyReductions.has('rapier')).toBe(false);
   expect(result.progression.ownedFeatIds.has('martial-weapon-proficiency-longsword')).toBe(proficient);
+  const penalty = (name: string) => result.equipment.weapons.find((weapon) => weapon.name === name)
+    ?.breakdown.attack.find(({ label }) => label === 'Not proficient')?.value;
+  expect(penalty('Longsword')).toBe(proficient ? undefined : -2);
+  expect(penalty('Rapier')).toBe(-4);
 });
 
 it.each([
@@ -153,6 +158,17 @@ it('evaluates Life Channel at 7 and the Life final revelation at 20', () => {
   const feature = evaluateCharacter(coreCatalog, seventh).features.find(({ id }) => id === 'oracle-revelation-life-channel');
   expect(feature).toMatchObject({ dc: 17, usesMax: 5, values: [{ label: 'Positive energy', text: '4d6' }] });
   expect(oracle('life', 20).features.map(({ id }) => id)).toContain('oracle-final-revelation-life');
+});
+
+it.each([
+  ['bones', 'voice-of-the-grave', 1, 14],
+  ['heavens', 'dweller-in-darkness', 11, 19],
+])('calculates the %s revelation save DC from Oracle level', (mystery, revelation, level, dc) => {
+  const choices = build(mystery, level);
+  const featureId = `oracle-revelation-${mystery}-${revelation}`;
+  const picks = level === 1 ? choices.picks : choices.advancement.at(-1)!.picks;
+  picks[`oracle-revelation:oracle:${level}`] = [featureId];
+  expect(evaluateCharacter(coreCatalog, choices).features.find(({ id }) => id === featureId)?.dc).toBe(dc);
 });
 
 it('uses Oracle class level for gated revelations and rejects Cinder Dance with Lame', () => {
@@ -202,8 +218,8 @@ it('keeps the Cleric list and slots separate from Life Oracle levels', () => {
 });
 
 it('casts without a divine focus and tracks slots separately per caster', () => {
-  expect(componentStatus(coreCatalog, 'bless', 'oracle')).toEqual([]);
-  expect(componentStatus(coreCatalog, 'bless', 'cleric')).toHaveLength(1);
+  expect(componentStatus(coreCatalog, 'bless', 'oracle', undefined)).toEqual([]);
+  expect(componentStatus(coreCatalog, 'bless', 'cleric', undefined)).toHaveLength(1);
   const used = useSlot(emptySession(), 'oracle', 8, 1, 3);
   expect(used.slotsUsed.oracle[8]).toBe(1);
   expect(used.slotsUsed.cleric).toBeUndefined();

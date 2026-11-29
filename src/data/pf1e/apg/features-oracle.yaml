@@ -71,7 +71,7 @@ entries:
         - oracle-curse-deaf
       levelOf:
         - oracle
-    summary: "Deafened, −4 initiative, silent Oracle casting. At curse level 5: −2 initiative, +3 competence to non-hearing Perception. At curse level 10: No curse initiative penalty, scent. At curse level 15: Tremorsense 30 ft."
+    summary: "You are deafened and take a −4 initiative penalty. Your spells are silent across all your classes at their usual casting times and slot levels. At curse level 5: −2 initiative, +3 competence to non-hearing Perception. At curse level 10: No curse initiative penalty, scent. At curse level 15: Tremorsense 30 ft."
     effects:
       - kind: stat-modifier
         stat: initiative
@@ -583,6 +583,7 @@ entries:
         level:
           divisor: 1
       per: rounds
+    dc: { base: 10, ability: cha, level: { divisor: 2 } }
   - id: oracle-final-revelation-bones
     name: Bones final revelation
     source:
@@ -860,6 +861,7 @@ entries:
     uses:
       amount: 1
       per: day
+    dc: { base: 10, ability: cha, level: { divisor: 2 } }
   - id: oracle-revelation-heavens-guiding-star
     name: Guiding Star
     source:
@@ -1832,7 +1834,7 @@ entries:
         - oracle-revelation-waves-water-form
       levelOf:
         - oracle
-    summary: Water Form substitutes water elementals in the Flame form progression.
+    summary: Take the form of a water elemental for up to one hour per oracle level, as Elemental Body I. At oracle levels 9, 11, and 13 this improves to Elemental Body II, III, and IV respectively.
     effects: []
     uses:
       amount: 1

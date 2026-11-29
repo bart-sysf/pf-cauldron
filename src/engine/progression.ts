@@ -289,9 +289,10 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
     const oracle = { curseLevel, favoredSpell: step.reward === humanOracleReward };
     const oracleGrants: LevelGrant[] = [];
     const oracleGrant = (grantId: string, instance: string, count: number) => {
-      const grant = catalog.choiceGrants.find(({ id }) => id === grantId);
       const id = `${instance}:character:${totalLevel}`;
-      if (!grant || (count <= 0 && !picks[id]?.length)) return;
+      if (count <= 0 && !picks[id]?.length) return;
+      const grant = catalog.choiceGrants.find(({ id }) => id === grantId);
+      if (!grant) return;
       oracleGrants.push({
         id, name: instance === 'oracle-extra-revelation' ? 'Extra Revelation' : grant.name,
         groupId: grant.groupId, source: grant.source, count: Math.max(0, count),
@@ -313,8 +314,8 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
     });
     const favoredSpellId = `spells:oracle:${classLevel}:favored`;
     const favoredSpell = spells.find(({ id }) => id === favoredSpellId);
-    const pickedSpells = new Set(spells.filter(({ id }) => id !== favoredSpellId).flatMap(({ id, count, options }) =>
-      (picks[id] ?? []).slice(0, count).filter((pick) => options.some(({ id, restriction }) => id === pick && !restriction))));
+    const pickedSpells = favoredSpell ? new Set(spells.filter(({ id }) => id !== favoredSpellId).flatMap(({ id, count, options }) =>
+      (picks[id] ?? []).slice(0, count).filter((pick) => options.some(({ id, restriction }) => id === pick && !restriction)))) : new Set<string>();
     const favoredSpellReason = considerHumanReward && !favoredSpell?.options.some(({ id }) => !pickedSpells.has(id))
       ? 'No eligible new spell below your highest castable spell level.' : undefined;
     const activeSpells = spells.filter(({ id }) => id !== favoredSpellId || (oracle.favoredSpell && !favoredSpellReason));
@@ -393,6 +394,7 @@ interface ProgressState {
   selected: Set<string>;
   learned: Map<string, Set<string>>;
   gnomeOracleRewards: number;
+  humanOracleRewards: number;
   oracleWeapons: Map<string, number>;
   issues: CharacterIssue[];
   /** Grants whose extra choices an earlier level already used. */
@@ -408,6 +410,7 @@ function detachedState(initial: ProgressState): ProgressState {
     selected: new Set(initial.selected),
     learned: new Map([...initial.learned.entries()].map(([id, spells]) => [id, new Set(spells)])),
     gnomeOracleRewards: initial.gnomeOracleRewards,
+    humanOracleRewards: initial.humanOracleRewards,
     oracleWeapons: new Map(initial.oracleWeapons),
     issues: [...initial.issues],
     extraApplied: new Set(initial.extraApplied),
@@ -437,6 +440,7 @@ function startingState(catalog: Catalog, choices: CharacterChoices, starting: St
     classes: new Map(choices.classId ? [[choices.classId, 1]] : []),
     learned: new Map([[choices.classId, learned]]), issues: [], extraApplied: new Set(grants.extraApplied),
     gnomeOracleRewards: Number(grants.favored === gnomeOracleReward),
+    humanOracleRewards: grants.selected.filter(({ grant }) => grant.id === 'spells:oracle:1:favored').length,
     oracleWeapons,
   } satisfies ProgressState;
 }
@@ -501,7 +505,10 @@ function addFeatureChoices(state: ProgressState, entry: CharacterClass, totalLev
   const learned = state.learned.get(entry.id) ?? new Set<string>();
   state.learned.set(entry.id, learned);
   for (const { option, grant } of evaluated.selected) {
-    if (grant.id.startsWith('spells:')) learned.add(option.id);
+    if (grant.id.startsWith('spells:')) {
+      learned.add(option.id);
+      if (grant.id === `spells:oracle:${classLevel}:favored`) state.humanOracleRewards++;
+    }
     else if (grant.id.startsWith('oracle-favored-weapon:')) state.oracleWeapons.set(option.id, (state.oracleWeapons.get(option.id) ?? 0) + 1);
     else state.selected.add(option.id);
     if (option.featId) state.purchasedFeats.push({
@@ -760,7 +767,9 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   return {
     totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures,
     conditionals: sheet.conditionals, defenses: sheet.defenses, features: [
-      ...sheet.features, ...favoredViews(catalog, choices, { curseRewards: state.gnomeOracleRewards, weapons: state.oracleWeapons }), ...featViews,
+      ...sheet.features, ...favoredViews(catalog, choices, {
+        curseRewards: state.gnomeOracleRewards, learnedRewards: state.humanOracleRewards, weapons: state.oracleWeapons,
+      }), ...featViews,
     ], states: sheet.states, stateChoices: sheet.stateChoices, masteredManeuver,
     baseSaves: { fort: basis.fort, ref: basis.ref, will: basis.will },
     currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, saveParts: sheet.saveParts,

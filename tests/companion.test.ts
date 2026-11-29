@@ -59,7 +59,7 @@ it('resets a replaced mount’s picks and reads the same mount back from an expo
   const result = evaluateCharacter(coreCatalog, choices);
   const mount = evaluateCompanion(coreCatalog, choices, result);
   expect(mount?.sr).toBeUndefined();
-  expect(mount?.special.join(' ')).not.toMatch(/celestial|combat trained/i);
+  expect(mount?.special.join(' ')).not.toMatch(/celestial|light armor proficiency/i);
   const replacement = replaceOracleMount(coreCatalog, result, choices.companion, 'camel');
   expect(replacement).toEqual({ oracleMount: 'camel', name: 'Rowan' });
   const storage = createCharacterStorage({ rulesetVersion: 'pf1e:advancement:1', sourceVersions: { core: '2.0.0', apg: '1.0.0' } });

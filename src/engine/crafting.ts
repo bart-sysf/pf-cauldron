@@ -63,7 +63,7 @@ export function eligibleSpells(catalog: Catalog, choices: CharacterChoices, resu
       || spellItemBasis(catalog, spell, form, form === 'scroll' ? 'divine' : undefined)?.level !== level)) return [];
     if (form === 'potion' && (spell.potion !== true || level > 3)) return [];
     if (form === 'wand' && level > 4) return [];
-    if (level !== 0 && !casting.slots.some((slot) => slot.level === level && slot.accessible)) return [];
+    if ((level !== 0 || classId === 'oracle') && !casting.slots.some((slot) => slot.level === level && slot.accessible)) return [];
     if (book) { if (!book.has(spell.id)) return []; } else if (!prepared && !known.has(spell.id)) return [];
     return [{ spell, level }];
   }).sort((a, b) => a.level - b.level || a.spell.name.localeCompare(b.spell.name));

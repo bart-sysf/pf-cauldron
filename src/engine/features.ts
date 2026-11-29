@@ -571,8 +571,10 @@ export function evaluateSheet(input: SheetInput) {
   }));
 
   interface Defense { kind: string; label: string; value?: number; stacks: boolean; source: string }
+  const cloudedVision = active.find(({ feature }) => feature.id === 'oracle-curse-clouded-vision')?.feature;
   const defenseEntries: Defense[] = entries.flatMap(({ effect, level, pickLevel, source }) => {
     if (effect.kind !== 'defense') return [];
+    if (cloudedVision && effect.defense === 'sense' && effect.label === 'Darkvision' && !cloudedVision.effects.includes(effect)) return [];
     const value = effect.value === undefined ? undefined : evaluateScale(effect.value, { level, pickLevel, modifiers });
     if (value === null || (value === 0 && effect.defense !== 'sense')) return [];
     return [{ kind: effect.defense, label: effect.label, value, stacks: Boolean(effect.stacks), source }];

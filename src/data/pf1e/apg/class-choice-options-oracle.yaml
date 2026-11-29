@@ -195,7 +195,7 @@ entries:
     name: Deaf
     groupId: class-features
     grantId: oracle-curse
-    note: "Deafened, −4 initiative, silent Oracle casting. At curse level 5: −2 initiative, +3 competence to non-hearing Perception. At curse level 10: No curse initiative penalty, scent. At curse level 15: Tremorsense 30 ft."
+    note: "You are deafened and take a −4 initiative penalty. Your spells are silent across all your classes at their usual casting times and slot levels. At curse level 5: −2 initiative, +3 competence to non-hearing Perception. At curse level 10: No curse initiative penalty, scent. At curse level 15: Tremorsense 30 ft."
     prerequisites: []
     effects: []
   - id: oracle-curse-haunted
@@ -1098,7 +1098,7 @@ entries:
     name: Water Form
     groupId: class-features
     grantId: oracle-revelation
-    note: Water Form substitutes water elementals in the Flame form progression.
+    note: Take the form of a water elemental for up to one hour per oracle level, as Elemental Body I. At oracle levels 9, 11, and 13 this improves to Elemental Body II, III, and IV respectively.
     prerequisites:
       - kind: class-feature
         id: oracle-mystery-waves

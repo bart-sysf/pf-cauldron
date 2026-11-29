@@ -29,6 +29,7 @@ const ordinal = (level: number) => `${level}${level === 1 ? 'st' : level === 2 ?
 const sentence = (name: string) => name.charAt(0) + name.slice(1).toLowerCase();
 const spellName = (id: string) => sentence(props.catalog.spells.find((spell) => spell.id === id)?.name ?? id);
 const combatCasting = computed(() => props.result.progression.ownedFeatIds.has('combat-casting'));
+const silent = computed(() => props.result.progression.ownedFeatureIds.has('oracle-curse-deaf'));
 
 /** Action, range and save of a spell at a caster level and DC. */
 function detail(spellId: string, casterLevel: number, dc: number) {
@@ -162,6 +163,7 @@ const restoreText = computed(() => {
   <section v-if="casters.length" class="table-panel spells-panel" aria-labelledby="spells-heading">
     <div class="panel-heading">
       <h2 id="spells-heading">Spells</h2>
+      <span v-if="silent" class="section-note">Silent casting</span>
     </div>
     <p class="spell-line">{{ touchLine }}<template v-if="casters.length === 1"> · {{ concLine(casters[0]!.conc) }}</template></p>
     <p v-for="caster in casters.length > 1 ? casters : []" :key="caster.id" class="spell-line">{{ caster.name }}: {{ concLine(caster.conc) }}</p>

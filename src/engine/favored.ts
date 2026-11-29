@@ -60,10 +60,12 @@ export function favoredEffects(catalog: Catalog, choices: CharacterChoices): Sou
 
 /** One Features list entry per favored class option with at least one pick. */
 export function favoredViews(catalog: Catalog, choices: CharacterChoices,
-  oracle?: { curseRewards: number; weapons: ReadonlyMap<string, number> }): FeatureView[] {
+  oracle?: { curseRewards: number; learnedRewards: number; weapons: ReadonlyMap<string, number> }): FeatureView[] {
   const views: FeatureView[] = [];
-  for (const [id, count] of favoredPicks(catalog, choices)) {
+  for (const [id, picked] of favoredPicks(catalog, choices)) {
     if (oracle && (id === 'apg-favored-dwarf-oracle' || id === 'apg-favored-gnome-oracle')) continue;
+    const count = id === 'apg-favored-human-oracle' ? oracle?.learnedRewards ?? picked : picked;
+    if (!count) continue;
     const option = catalog.choiceOptions.find((candidate) => candidate.id === id);
     if (!option) continue;
     const factor = steps(option, count);
