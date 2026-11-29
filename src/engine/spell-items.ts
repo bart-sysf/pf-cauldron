@@ -2,7 +2,7 @@ import type { Catalog, Spell } from '../catalog/types';
 
 export type SpellItemForm = 'potion' | 'scroll' | 'wand';
 export type SpellKind = 'arcane' | 'divine';
-export const arcaneClasses = ['bard', 'sorcerer', 'wizard'];
+export const arcaneClasses = ['bard', 'magus', 'sorcerer', 'wizard'];
 export const divineClasses = ['cleric', 'druid', 'inquisitor', 'oracle', 'paladin', 'ranger'];
 const rates: Record<SpellItemForm, number> = { potion: 5000, scroll: 2500, wand: 75000 };
 export const wandCharges = 50;

@@ -49,6 +49,7 @@ function onFocusOut(event: FocusEvent) {
       Saved preparations ▾
     </button>
     <div v-if="open" id="saved-panel" class="saved-panel">
+      <p v-if="api.prepared.value.some(({ knowledgePool }) => knowledgePool)" class="section-note">Saved sets omit temporary Knowledge Pool spells.</p>
       <form class="saved-save" @submit.prevent="save">
         <label for="saved-name">Save as</label>
         <div class="equipment-actions">

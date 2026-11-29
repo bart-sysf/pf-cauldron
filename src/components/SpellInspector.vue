@@ -16,6 +16,7 @@ const subline = computed(() => {
   const classes = Object.entries(props.spell.levels).map(([id, level]) =>
     `${props.catalog.classes.find((entry) => entry.id === id)?.name ?? capitalize(id)} ${level}`);
   if (props.classId === 'oracle' && props.resolvedLevel !== undefined) classes.unshift(`Oracle ${props.resolvedLevel}`);
+  if (props.classId === 'magus' && props.resolvedLevel !== undefined && props.spell.levels.magus === undefined) classes.unshift(`Magus ${props.resolvedLevel}`);
   const domains = Object.entries(props.catalog.spellGrants.domains).flatMap(([domain, rows]) =>
     Object.entries(rows).filter(([, id]) => id === props.spell.id).map(([level]) => `${domainName(props.catalog, domain)} domain ${level}`));
   return [school, [...classes, ...domains].join(' · ')].filter(Boolean).join(' · ');

@@ -28,12 +28,12 @@ function domainName(catalog: Catalog, id: string) {
 }
 
 const channelFeats = new Set(['alignment-channel', 'channel-smite', 'command-undead', 'elemental-channel', 'extra-channel', 'improved-channel', 'selective-channeling', 'turn-undead']);
-type FeatSubject = { weapon?: string; channelFeat?: string };
+type FeatSubject = { feat?: true; weapon?: string; channelFeat?: string };
 
-export function featSubject(feat: Feat): FeatSubject | undefined {
+export function featSubject(feat: Feat): FeatSubject {
   const { parameter } = feat;
-  if (channelFeats.has(feat.id)) return { channelFeat: feat.id };
-  return parameter?.kind === 'weapon' ? { weapon: parameter.target } : undefined;
+  if (channelFeats.has(feat.id)) return { feat: true, channelFeat: feat.id };
+  return parameter?.kind === 'weapon' ? { feat: true, weapon: parameter.target } : { feat: true };
 }
 
 export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context: RuleContext, subject?: FeatSubject): string | undefined {
@@ -78,7 +78,9 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
     case 'minimum-class-level': {
       const expertise = rule.id === 'fighter' && subject?.weapon
         && context.features?.has(`samurai-weapon-expertise-${subject.weapon}`);
-      const level = (context.classLevels?.get(rule.id) ?? 0) + (expertise ? context.classLevels?.get('samurai') ?? 0 : 0);
+      const magus = context.classLevels?.get('magus') ?? 0;
+      const training = rule.id === 'fighter' && subject?.feat && magus >= 10 ? Math.floor(magus / 2) : 0;
+      const level = (context.classLevels?.get(rule.id) ?? 0) + (expertise ? context.classLevels?.get('samurai') ?? 0 : 0) + training;
       if (level < rule.value) return `Requires ${catalog.classes.find(({ id }) => id === rule.id)?.name ?? rule.id} level ${rule.value}.`;
       break;
     }

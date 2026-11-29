@@ -170,7 +170,7 @@ function clearEncounterStates(catalog: Catalog, active: CharacterChoices['active
 /** Settles a rest: heals, clears temporary effects, restores uses, and ends buffs and fatigue. */
 export function rest(catalog: Catalog, choices: CharacterChoices, healed: number, companionHealed = 0): CharacterChoices {
   const session = choices.session ?? emptySession();
-  const { companion, mounted: _mounted, ...combatless } = clearCombat(session);
+  const { companion, mounted: _mounted, magus: _magus, ...combatless } = clearCombat(session);
   const companionDamage = Math.max(0, (companion?.damage ?? 0) - Math.max(0, companionHealed));
   const buffs = new Set(catalog.conditions.filter(({ category }) => category === 'buff').map(({ id }) => id));
   const kept = session.effects.filter((id) => !buffs.has(id) && id !== 'fatigued' && id !== 'exhausted' && id !== 'flat-footed');
@@ -191,7 +191,8 @@ export function rest(catalog: Catalog, choices: CharacterChoices, healed: number
     next.spells = {
       ...choices.spells,
       classes: Object.fromEntries(Object.entries(choices.spells.classes).map(([id, entry]) => [id, {
-        ...entry, prepared: entry.prepared.map(({ cast: _cast, components: _components, ...spell }) => spell),
+        ...entry, prepared: entry.prepared.filter(({ knowledgePool }) => !knowledgePool)
+          .map(({ cast: _cast, components: _components, ...spell }) => spell),
       }])),
     };
   }
@@ -435,6 +436,12 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
   session = { ...session, options: Object.fromEntries(Object.entries(session.options ?? {}).filter(([, state]) => state === 'kept')) };
 
   // 4. Durations count down.
+  if (session.magus?.enhancement) {
+    const { enhancement, ...magus } = session.magus;
+    if (enhancement.rounds === 1) ended.push('Arcane Pool weapon enhancement');
+    session = { ...session, magus: enhancement.rounds > 1
+      ? { ...magus, enhancement: { ...enhancement, rounds: enhancement.rounds - 1 } } : magus };
+  }
   for (const [key, left] of Object.entries(session.rounds ?? {})) {
     if (left > 1) { session = setRounds(session, key, left - 1); continue; }
     if (key.startsWith('custom:')) {

@@ -5,6 +5,7 @@ import type { InventoryEntry } from '../engine/character';
 import { customName, isBasicAmmo } from '../engine/customization';
 import { useTableItem } from '../engine/item-use';
 import { spellLevelFor } from '../engine/spell-progression';
+import { spellItemBasis } from '../engine/spell-items';
 import { ids, useInventory } from './useInventory';
 import type { TableProps } from './useTable';
 import { useTableUndo } from './useTableUndo';
@@ -38,6 +39,13 @@ const scrollNote = (entry: InventoryEntry, item: Item) => {
   if (!levels.length) return 'Not on your list: Use Magic Device';
   return entry.casterLevel > Math.max(...levels) ? `Caster level check DC ${entry.casterLevel + 1}` : undefined;
 };
+function wandMastery(entry: InventoryEntry, item: Item) {
+  if (item.type !== 'spell-item' || item.form !== 'wand'
+    || !props.result.progression.ownedFeatureIds.has('magus-arcana-wand-mastery')) return;
+  const spell = props.catalog.spells.find(({ id }) => id === entry.spellId);
+  const basis = spell && spellItemBasis(props.catalog, spell, 'wand');
+  if (basis) return `Wand Mastery · save DC ${10 + basis.level + (props.result.currentAbilities.int.modifier ?? 0)}`;
+}
 function useOne(key: string) {
   if (props.session.status === 'conflict') return;
   const outcome = useTableItem(props.catalog, props.session.choices, key, ids());
@@ -75,7 +83,8 @@ const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ?
       <h3 class="skill-heading">Uses left</h3>
       <ul class="inv-list">
         <li v-for="{ entry, item } in withUses" :key="entry.key">
-          <span class="inv-main"><strong>{{ name(entry) }}</strong><small v-if="note(item)">{{ note(item) }}</small></span>
+          <span class="inv-main"><strong>{{ name(entry) }}</strong><small v-if="note(item)">{{ note(item) }}</small>
+            <small v-if="wandMastery(entry, item)" class="inv-flag">{{ wandMastery(entry, item) }}</small></span>
           <span class="inv-qty">{{ entry.usesLeft }}/{{ entry.usesTotal }}{{ item.uses?.per === 'day' ? ' today' : '' }}</span>
           <button type="button" class="button button-secondary" :disabled="(entry.usesLeft ?? 0) < 1" :aria-label="`Use one of ${name(entry)}`"
             @click="useOne(entry.key)">Use one</button>

@@ -1,0 +1,18 @@
+# Ultimate Magic Magus. See PROVENANCE.md.
+kind: choice-grants
+entries:
+  - id: magus-arcana
+    name: Magus Arcana
+    groupId: class-features
+    owner: { kind: class, id: magus }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: magus, levels: [3, 6, 9, 12, 15, 18] }
+  - id: magus-familiar
+    name: Familiar
+    groupId: class-features
+    owner: { kind: class, id: magus }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true

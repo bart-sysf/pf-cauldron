@@ -1,0 +1,295 @@
+# Ultimate Magic Magus. See PROVENANCE.md.
+kind: features
+entries:
+  - id: magus-arcane-pool
+    name: Arcane Pool
+    source: { kind: class, classId: magus, featureId: arcane-pool }
+    type: Su
+    summary: "Spend arcane pool points on temporary weapon enhancements, Spell Recall, Knowledge Pool and certain arcana. Your points refresh on daily rest."
+    uses:
+      per: points
+      amount:
+        table: [[1, 1], [4, 2], [6, 3], [8, 4], [10, 5], [12, 6], [14, 7], [16, 8], [18, 9], [20, 10]]
+        ability: int
+        min: 0
+    effects: []
+  - id: magus-cantrips
+    name: Cantrips
+    source: { kind: class, classId: magus, featureId: cantrips }
+    type: Sp
+    summary: "Your spellbook starts with every enabled Magus cantrip. Prepare up to your daily cantrip slots and cast those preparations at will."
+    effects: []
+  - id: magus-spell-combat
+    name: Spell Combat
+    source: { kind: class, classId: magus, featureId: spell-combat }
+    type: Ex
+    summary: "As a full-round action, attack with a light or one-handed melee weapon and cast a Magus spell with your free hand. Take a −2 penalty on the attacks. Cast before or after the attack series."
+    effects: []
+  - id: magus-spellstrike
+    name: Spellstrike
+    source: { kind: class, classId: magus, featureId: spellstrike }
+    type: Su
+    summary: "Deliver a touch spell using a wielded melee weapon at your highest attack bonus. The spell uses the weapon’s threat range and doubles its own damage on a confirmed critical."
+    effects: []
+  - id: magus-spell-recall
+    name: Spell Recall
+    source: { kind: class, classId: magus, featureId: spell-recall }
+    type: Su
+    summary: "Spend arcane pool points equal to the occupied slot level, minimum 1, to ready a spent preparation without returning its materials."
+    effects: []
+  - id: magus-knowledge-pool
+    name: Knowledge Pool
+    source: { kind: class, classId: magus, featureId: knowledge-pool }
+    type: Su
+    summary: "During daily preparation, spend one pool point per spell to gain temporary access to native Magus spells outside your book. You can add up to your Intelligence modifier in spells."
+    effects: []
+  - id: magus-medium-armor
+    name: Medium Armor
+    source: { kind: class, classId: magus, featureId: medium-armor }
+    type: Ex
+    summary: "You are proficient with medium armor. Its spell failure chance does not apply to your Magus spells."
+    effects: [{ kind: proficiency, id: medium-armor }]
+  - id: magus-improved-spell-combat
+    name: Improved Spell Combat
+    source: { kind: class, classId: magus, featureId: improved-spell-combat }
+    type: Ex
+    summary: "Gain a +2 circumstance bonus on defensive concentration checks during Spell Combat."
+    effects: []
+  - id: magus-fighter-training
+    name: Fighter Training
+    source: { kind: class, classId: magus, featureId: fighter-training }
+    type: Ex
+    summary: "Add half your Magus levels, rounded down, to Fighter level when qualifying for feats."
+    effects: []
+  - id: magus-improved-spell-recall
+    name: Improved Spell Recall
+    source: { kind: class, classId: magus, featureId: improved-spell-recall }
+    type: Su
+    summary: "Recall a preparation for half its occupied slot level, rounded down, minimum 1. You can also spend the full slot level, minimum 1, to prepare a different spell of the same level from your book."
+    effects: []
+  - id: magus-heavy-armor
+    name: Heavy Armor
+    source: { kind: class, classId: magus, featureId: heavy-armor }
+    type: Ex
+    summary: "You are proficient with heavy armor. Its spell failure chance does not apply to your Magus spells."
+    effects: [{ kind: proficiency, id: heavy-armor }]
+  - id: magus-greater-spell-combat
+    name: Greater Spell Combat
+    source: { kind: class, classId: magus, featureId: greater-spell-combat }
+    type: Ex
+    summary: "Double the defensive concentration bonus you gain by taking an extra attack penalty during Spell Combat."
+    effects: []
+  - id: magus-counterstrike
+    name: Counterstrike
+    source: { kind: class, classId: magus, featureId: counterstrike }
+    type: Ex
+    summary: "When a foe within reach successfully casts defensively, you can make an attack of opportunity after their spell resolves."
+    effects: []
+  - id: magus-greater-spell-access
+    name: Greater Spell Access
+    source: { kind: class, classId: magus, featureId: greater-spell-access }
+    type: Su
+    summary: "Add two Wizard spells at each level from 0 to 6 to your Magus spellbook. Ignore somatic components when casting these spells as a Magus."
+    effects: []
+  - id: magus-true-magus
+    name: True Magus
+    source: { kind: class, classId: magus, featureId: true-magus }
+    type: Su
+    summary: "During Spell Combat, cast defensively without a check. Against a target of both the spell and attacks, choose +2 spell DC, +2 circumstance to overcome spell resistance, or +2 circumstance on your attacks against that target this turn."
+    effects: []
+  - id: magus-arcana-arcane-accuracy
+    name: Arcane Accuracy
+    source: { kind: option, optionIds: [magus-arcana-arcane-accuracy], levelOf: [magus] }
+    type: Su
+    summary: "Swift. Spend 1 pool point to add your positive Intelligence modifier as an insight bonus on attack rolls through the end of your turn."
+    values:
+      - { label: Insight bonus, amount: { ability: int, abilityPositive: true }, format: bonus }
+    effects: []
+  - id: magus-arcana-broad-study
+    name: Broad Study
+    source: { kind: option, optionIds: [magus-arcana-broad-study], levelOf: [magus] }
+    type: Su
+    summary: "Choose another casting class you own. Use its own spells, slots and armor rules with Spell Combat and Spellstrike."
+    effects: []
+  - id: magus-arcana-close-range
+    name: Close Range
+    source: { kind: option, optionIds: [magus-arcana-close-range], levelOf: [magus] }
+    type: Su
+    summary: "Deliver a ranged touch ray as a melee touch spell, including with Spellstrike. Deliver one ray and lose any additional rays."
+    effects: []
+  - id: magus-arcana-concentrate
+    name: Concentrate
+    source: { kind: option, optionIds: [magus-arcana-concentrate], levelOf: [magus] }
+    type: Su
+    summary: "Once per day before the result is resolved, reroll a concentration check with +4 and keep the new roll."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: magus-arcana-critical-strike
+    name: Critical Strike
+    source: { kind: option, optionIds: [magus-arcana-critical-strike], levelOf: [magus] }
+    type: Su
+    summary: "Once per day after a melee weapon critical, cast a touch spell as a swift action and attempt to deliver it to that creature."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: magus-arcana-dispelling-strike
+    name: Dispelling Strike
+    source: { kind: option, optionIds: [magus-arcana-dispelling-strike], levelOf: [magus] }
+    type: Su
+    summary: "Swift. Spend one or more points. Your next qualifying hit within one minute discharges a targeted dispel at your Magus caster level against spells no higher than the points spent."
+    effects: []
+  - id: magus-arcana-empowered-magic
+    name: Empowered Magic
+    source: { kind: option, optionIds: [magus-arcana-empowered-magic], levelOf: [magus] }
+    type: Su
+    summary: "Once per day, apply Empower Spell without increasing the slot level or casting time."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: magus-arcana-familiar
+    name: Familiar
+    source: { kind: option, optionIds: [magus-arcana-familiar], levelOf: [magus] }
+    type: Su
+    summary: "Choose a familiar that uses your Magus level as effective Wizard level."
+    effects: []
+  - id: magus-arcana-hasted-assault
+    name: Hasted Assault
+    source: { kind: option, optionIds: [magus-arcana-hasted-assault], levelOf: [magus] }
+    type: Su
+    summary: "Swift. Spend 1 pool point to gain Haste for rounds equal to your positive Intelligence modifier."
+    values:
+      - { label: Rounds, amount: { ability: int, abilityPositive: true } }
+    effects: []
+  - id: magus-arcana-maximized-magic
+    name: Maximized Magic
+    source: { kind: option, optionIds: [magus-arcana-maximized-magic], levelOf: [magus] }
+    type: Su
+    summary: "Once per day, apply Maximize Spell without increasing the slot level or casting time."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: magus-arcana-pool-strike
+    name: Pool Strike
+    source: { kind: option, optionIds: [magus-arcana-pool-strike], levelOf: [magus] }
+    type: Su
+    summary: "Standard. Spend 1 pool point and choose acid, cold, electricity or fire. Make a melee touch attack or use Spellstrike. A miss can hold the charge for up to one minute."
+    values:
+      - label: Energy damage
+        dice: { count: { base: 1, level: { divisor: 3 } }, sides: 6 }
+    effects: []
+  - id: magus-arcana-quickened-magic
+    name: Quickened Magic
+    source: { kind: option, optionIds: [magus-arcana-quickened-magic], levelOf: [magus] }
+    type: Su
+    summary: "Once per day, apply Quicken Spell without increasing the slot level."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: magus-arcana-reflection
+    name: Reflection
+    source: { kind: option, optionIds: [magus-arcana-reflection], levelOf: [magus] }
+    type: Su
+    summary: "Immediate. Spend pool points to reflect a qualifying spell of up to that level as Spell Turning. Otherwise add the points as an insight bonus to the saves the spell allows."
+    effects: []
+  - id: magus-arcana-silent-magic
+    name: Silent Magic
+    source: { kind: option, optionIds: [magus-arcana-silent-magic], levelOf: [magus] }
+    type: Su
+    summary: "Once per day, apply Silent Spell without increasing the slot level or casting time."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: magus-arcana-spell-blending-one
+    name: Spell Blending (One Spell)
+    source: { kind: option, optionIds: [magus-arcana-spell-blending-one], levelOf: [magus] }
+    type: Su
+    summary: "Add one off-list Wizard spell up to your highest castable Magus spell level."
+    effects: []
+  - id: magus-arcana-spell-blending-two
+    name: Spell Blending (Two Spells)
+    source: { kind: option, optionIds: [magus-arcana-spell-blending-two], levelOf: [magus] }
+    type: Su
+    summary: "Add two distinct off-list Wizard spells below your highest castable Magus spell level."
+    effects: []
+  - id: magus-arcana-spell-shield
+    name: Spell Shield
+    source: { kind: option, optionIds: [magus-arcana-spell-shield], levelOf: [magus] }
+    type: Su
+    summary: "Immediate. Spend 1 pool point to gain your positive Intelligence modifier as a shield bonus through the end of your next turn."
+    values:
+      - { label: Shield bonus, amount: { ability: int, abilityPositive: true }, format: bonus }
+    effects: []
+  - id: magus-arcana-still-magic
+    name: Still Magic
+    source: { kind: option, optionIds: [magus-arcana-still-magic], levelOf: [magus] }
+    type: Su
+    summary: "Once per day, apply Still Spell without increasing the slot level or casting time. This cast ignores arcane spell failure."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: magus-arcana-wand-mastery
+    name: Wand Mastery
+    source: { kind: option, optionIds: [magus-arcana-wand-mastery], levelOf: [magus] }
+    type: Su
+    summary: "Use your Intelligence modifier in place of the wand’s default ability modifier when calculating the save DC."
+    effects: []
+  - id: magus-arcana-wand-wielder
+    name: Wand Wielder
+    source: { kind: option, optionIds: [magus-arcana-wand-wielder], levelOf: [magus] }
+    type: Su
+    summary: "Activate a wand or staff in your free hand in place of casting a spell during Spell Combat. Use the normal activation action."
+    effects: []
+  - id: magus-arcana-maneuver-mastery-bull-rush
+    name: Maneuver Mastery (Bull Rush)
+    source: { kind: option, optionIds: [magus-arcana-maneuver-mastery-bull-rush], levelOf: [magus] }
+    type: Su
+    summary: "Use your Magus level in place of the Magus BAB contribution when you attempt bull rush."
+    effects: []
+  - id: magus-arcana-maneuver-mastery-dirty-trick
+    name: Maneuver Mastery (Dirty Trick)
+    source: { kind: option, optionIds: [magus-arcana-maneuver-mastery-dirty-trick], levelOf: [magus] }
+    type: Su
+    summary: "Use your Magus level in place of the Magus BAB contribution when you attempt dirty trick."
+    effects: []
+  - id: magus-arcana-maneuver-mastery-disarm
+    name: Maneuver Mastery (Disarm)
+    source: { kind: option, optionIds: [magus-arcana-maneuver-mastery-disarm], levelOf: [magus] }
+    type: Su
+    summary: "Use your Magus level in place of the Magus BAB contribution when you attempt disarm."
+    effects: []
+  - id: magus-arcana-maneuver-mastery-drag
+    name: Maneuver Mastery (Drag)
+    source: { kind: option, optionIds: [magus-arcana-maneuver-mastery-drag], levelOf: [magus] }
+    type: Su
+    summary: "Use your Magus level in place of the Magus BAB contribution when you attempt drag."
+    effects: []
+  - id: magus-arcana-maneuver-mastery-grapple
+    name: Maneuver Mastery (Grapple)
+    source: { kind: option, optionIds: [magus-arcana-maneuver-mastery-grapple], levelOf: [magus] }
+    type: Su
+    summary: "Use your Magus level in place of the Magus BAB contribution when you attempt grapple."
+    effects: []
+  - id: magus-arcana-maneuver-mastery-overrun
+    name: Maneuver Mastery (Overrun)
+    source: { kind: option, optionIds: [magus-arcana-maneuver-mastery-overrun], levelOf: [magus] }
+    type: Su
+    summary: "Use your Magus level in place of the Magus BAB contribution when you attempt overrun."
+    effects: []
+  - id: magus-arcana-maneuver-mastery-reposition
+    name: Maneuver Mastery (Reposition)
+    source: { kind: option, optionIds: [magus-arcana-maneuver-mastery-reposition], levelOf: [magus] }
+    type: Su
+    summary: "Use your Magus level in place of the Magus BAB contribution when you attempt reposition."
+    effects: []
+  - id: magus-arcana-maneuver-mastery-steal
+    name: Maneuver Mastery (Steal)
+    source: { kind: option, optionIds: [magus-arcana-maneuver-mastery-steal], levelOf: [magus] }
+    type: Su
+    summary: "Use your Magus level in place of the Magus BAB contribution when you attempt steal."
+    effects: []
+  - id: magus-arcana-maneuver-mastery-sunder
+    name: Maneuver Mastery (Sunder)
+    source: { kind: option, optionIds: [magus-arcana-maneuver-mastery-sunder], levelOf: [magus] }
+    type: Su
+    summary: "Use your Magus level in place of the Magus BAB contribution when you attempt sunder."
+    effects: []
+  - id: magus-arcana-maneuver-mastery-trip
+    name: Maneuver Mastery (Trip)
+    source: { kind: option, optionIds: [magus-arcana-maneuver-mastery-trip], levelOf: [magus] }
+    type: Su
+    summary: "Use your Magus level in place of the Magus BAB contribution when you attempt trip."
+    effects: []

@@ -55,7 +55,7 @@ export function eligibleSpells(catalog: Catalog, choices: CharacterChoices, resu
   if (!crafter || !characterClass) return [];
   const casting = crafter.casting;
   const prepared = isPreparedCaster(characterClass);
-  const book = classId === 'wizard' ? spellbookIds(choices, catalog, casting) : undefined;
+  const book = classId === 'wizard' || classId === 'magus' ? spellbookIds(choices, catalog, casting, classId) : undefined;
   const known = new Set([...casting.granted, ...casting.learned].map(({ id }) => id));
   return catalog.spells.flatMap((spell) => {
     const level = classId === 'oracle' ? casting.learnableLevels?.[spell.id] : spell.levels[classId];

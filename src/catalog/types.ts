@@ -319,6 +319,7 @@ export type TraitList = 'combat' | 'faith' | 'magic' | 'social' | 'race' | 'regi
 export interface ChoiceOption extends Entity {
   groupId: string;
   grantId?: string;
+  repeatable?: boolean;
   traitList?: TraitList;
   source: string;
   prerequisites: Prerequisite[];

@@ -1,37 +1,47 @@
 <script setup lang="ts">
 import { computed, reactive } from 'vue';
 import type { Catalog } from '../catalog/types';
+import type { InventoryTransaction } from '../engine/character';
 import { formatCoins } from '../engine/coins';
 import { spellbookCapacity, spellPages } from '../engine/inventory';
 import { isOpposition, type PrepContext } from '../engine/spell-preparation';
+import { spellLevelFor } from '../engine/spell-progression';
 import type { SpellsApi } from './useSpells';
 
-const props = defineProps<{ catalog: Catalog; api: SpellsApi; inspected: string; log: { spellId?: string; source?: string; cp: number; kind: string; undone?: boolean }[] }>();
+const props = defineProps<{ catalog: Catalog; api: SpellsApi; inspected: string; log: InventoryTransaction[] }>();
 const emit = defineEmits<{ inspect: [id: string]; add: [] }>();
 const ctx = computed(() => props.api.ctx.value as PrepContext);
 const open = reactive<Record<number, boolean>>({});
 const sourceNames = { scroll: 'Scroll', spellbook: 'Another spellbook', other: 'Research' } as const;
 
 const ids = computed(() => [...(ctx.value.spellbook ?? [])]);
-const pages = computed(() => ids.value.reduce((sum, id) => sum + spellPages(props.catalog, id), 0));
-const scribed = computed(() => new Map(props.log.filter((entry) => entry.kind === 'scribe' && !entry.undone && entry.spellId).map((entry) => [entry.spellId!, entry])));
+const owner = computed(() => ctx.value.characterClass.id === 'magus' ? 'magus' : 'wizard');
+const pagesOf = (id: string) => spellPages(props.catalog, id, owner.value, ctx.value.casting);
+const levelOf = (id: string) => {
+  const spell = props.api.spell(id);
+  return spell ? spellLevelFor(spell, owner.value, ctx.value.casting) ?? 0 : 0;
+};
+const pages = computed(() => ids.value.reduce((sum, id) => sum + pagesOf(id), 0));
+const scribed = computed(() => new Map(props.log.filter((entry) => entry.kind === 'scribe'
+  && (entry.spellbookClass ?? 'wizard') === owner.value && !entry.undone && entry.spellId).map((entry) => [entry.spellId!, entry])));
 const learned = computed(() => new Set(ctx.value.casting.learned.map(({ id }) => id)));
 function sourceOf(id: string) {
   const entry = scribed.value.get(id);
   if (entry) return `${sourceNames[entry.source as keyof typeof sourceNames] ?? 'Scribed'} · ${formatCoins(-entry.cp)}`;
-  const level = props.catalog.spells.find((spell) => spell.id === id)?.levels.wizard ?? 0;
-  return learned.value.has(id) ? `Level ${level ? level : 1} pick` : 'Starting cantrip';
+  const origin = ctx.value.casting.magusSpellOrigins?.[id];
+  if (origin) return origin === 'spell-blending' ? 'Spell Blending' : 'Greater Spell Access';
+  return learned.value.has(id) ? `Level ${Math.max(1, levelOf(id))} pick` : 'Starting cantrip';
 }
 const levels = computed(() => {
   const byLevel = new Map<number, string[]>();
   for (const id of ids.value) {
-    const level = props.catalog.spells.find((spell) => spell.id === id)?.levels.wizard ?? 0;
+    const level = levelOf(id);
     byLevel.set(level, [...byLevel.get(level) ?? [], id]);
   }
   return [...byLevel].sort(([a], [b]) => a - b).map(([level, list]) => ({
     level,
     spells: list.map((id) => props.catalog.spells.find((spell) => spell.id === id)!).sort((a, b) => a.name.localeCompare(b.name)),
-    pages: list.reduce((sum, id) => sum + spellPages(props.catalog, id), 0),
+    pages: list.reduce((sum, id) => sum + pagesOf(id), 0),
   }));
 });
 const collapsed = (group: { level: number; spells: unknown[] }) => !(open[group.level] ?? !(group.level === 0 || group.spells.length > 6));

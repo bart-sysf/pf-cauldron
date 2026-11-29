@@ -53,6 +53,8 @@ const groups = computed(() => [
     ['Speed', props.stats.speed === null ? '—' : `${props.stats.speed} ft`],
     ['Size', props.stats.size === 'small' ? 'Small' : 'Medium'],
     ...(props.spellFailure ? [['Arcane spell failure', `${props.spellFailure}%`]] : []),
+    ...(props.equipment?.magusSpellFailure !== undefined
+      ? [['Magus arcane spell failure', `${props.equipment.magusSpellFailure}% for somatic spells`]] : []),
   ] },
 ] as { name: string; cells: [string, string | number, string?][] }[]);
 

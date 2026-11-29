@@ -17,12 +17,14 @@ const source = ref<ScribeSource>('scroll');
 const free = ref(false);
 let opener: HTMLElement | undefined;
 
-const missing = computed(() => [...props.catalog.spells].filter((spell) => spell.levels.wizard !== undefined && !props.ctx.spellbook?.has(spell.id))
-  .sort((a, b) => (a.levels.wizard - b.levels.wizard) || a.name.localeCompare(b.name)));
+const owner = computed(() => props.ctx.characterClass.id === 'magus' ? 'magus' : 'wizard');
+const levelOf = (spell: Spell) => spell.levels[owner.value];
+const missing = computed(() => props.catalog.spells.filter((spell) => levelOf(spell) !== undefined && !props.ctx.spellbook?.has(spell.id))
+  .sort((a, b) => (levelOf(a) - levelOf(b)) || a.name.localeCompare(b.name)));
 const results = computed(() => fuzzyFilter(missing.value, search.value, ({ name }) => name).slice(0, 40)
   .map(({ item, match }) => ({ spell: item, parts: highlightParts(item.name, match.indices) })));
 const spell = computed<Spell | undefined>(() => props.catalog.spells.find(({ id }) => id === picked.value));
-const level = computed(() => spell.value?.levels.wizard ?? 0);
+const level = computed(() => spell.value ? levelOf(spell.value) : 0);
 const cost = computed(() => free.value ? 0 : scribeCost(level.value));
 const dc = computed(() => 15 + level.value);
 const specialty = computed(() => {
@@ -30,13 +32,14 @@ const specialty = computed(() => {
   return Boolean(spell.value && school && school !== 'universalist' && spell.value.school === school);
 });
 const lateFrom = (found: Spell) => {
-  const availability = spellAvailability(found, { ...props.ctx, spellbook: undefined }, { level: found.levels.wizard, slot: 'regular' });
-  const from = !availability.ok && /wizard level (\d+)$/.exec(availability.reason)?.[1];
-  return from ? `You can prepare this from wizard level ${from}` : '';
+  const availability = spellAvailability(found, { ...props.ctx, spellbook: undefined }, { level: levelOf(found), slot: 'regular' });
+  return !availability.ok && /level \d+$/.test(availability.reason) ? availability.reason : '';
 };
 const problem = computed(() => {
   if (!spell.value || !props.inventory) return '';
-  const pages = pageProblem(props.catalog, props.ctx.spellbook ?? [], spell.value.id);
+  if (!missing.value.includes(spell.value)) return 'That spell is already in your spellbook.';
+  if (owner.value === 'magus' && (props.ctx.abilityScore ?? 0) < 10 + level.value) return `Needs Intelligence ${10 + level.value} to add that spell.`;
+  const pages = pageProblem(props.catalog, props.ctx.spellbook ?? [], spell.value.id, owner.value, props.ctx.casting);
   if (pages) return pages;
   if (cost.value > props.inventory.coins && !props.inventory.allowDebt) return `Costs ${formatCoins(cost.value)}; you have ${formatCoins(props.inventory.coins)}.`;
   return '';
@@ -72,14 +75,14 @@ defineExpose({ open });
     </template>
     <template v-else>
       <div class="field">
-        <label for="scribe-search">Search wizard spells</label>
+        <label for="scribe-search">Search {{ ctx.characterClass.name }} spells</label>
         <input id="scribe-search" v-model="search" type="search" autocomplete="off" />
       </div>
       <ul class="spell-list scribe-list">
         <li v-for="{ spell: option, parts } in results" :key="option.id" class="spell-row" :class="{ 'is-inspected': picked === option.id }">
           <button type="button" class="spell-pick" :aria-pressed="picked === option.id" @click="picked = option.id">
             <span class="spell-pick-name"><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template>
-              <span class="spell-level-tag">L{{ option.levels.wizard }}</span></span>
+              <span class="spell-level-tag">L{{ levelOf(option) }}</span></span>
             <span v-if="lateFrom(option)" class="spell-note">{{ lateFrom(option) }}</span>
           </button>
         </li>

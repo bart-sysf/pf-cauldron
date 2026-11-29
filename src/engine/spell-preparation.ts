@@ -3,7 +3,7 @@ import { abilityNames, type Catalog, type CharacterClass, type Spell } from '../
 import type { CharacterChoices, PreparedSpell, SavedPreparation } from './character';
 import { spellbookIds } from './inventory';
 import type { CharacterIssue } from './choices';
-import type { classCasting } from './spell-progression';
+import { spellLevelFor, type classCasting } from './spell-progression';
 
 export type SlotKind = PreparedSpell['slot'];
 /** Prepared spells, saved sets and the based-on id of one class. */
@@ -23,8 +23,9 @@ export interface PrepContext {
   alignment: string;
   deityName?: string;
   deityAlignment?: string;
-  /** Wizard only: granted, learned and scribed spells. */
+  /** Permanent spellbook contents. */
   spellbook?: ReadonlySet<string>;
+  knowledge?: ReadonlySet<string>;
 }
 export interface LevelSlots { level: number; regular: number; domain: 0 | 1; school: 0 | 1; dc: number | null }
 export type Availability = { ok: true; note?: string } | { ok: false; reason: string };
@@ -123,8 +124,8 @@ const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** The level a class casts the spell at in a slot of this kind. */
-function spellLevelFor(spell: Spell, ctx: PrepContext, slot: SlotKind): number | undefined {
-  const listed = spell.levels[ctx.characterClass.id];
+export function preparationLevel(spell: Spell, ctx: PrepContext, slot: SlotKind): number | undefined {
+  const listed = spellLevelFor(spell, ctx.characterClass.id, ctx.casting);
   const granted = domainLevel(spell.id, ctx)?.level;
   if (slot === 'domain') return granted ?? listed;
   return listed ?? granted;
@@ -132,7 +133,7 @@ function spellLevelFor(spell: Spell, ctx: PrepContext, slot: SlotKind): number |
 
 export function spellAvailability(spell: Spell, ctx: PrepContext, target: Target): Availability {
   const classId = ctx.characterClass.id;
-  const level = spellLevelFor(spell, ctx, target.slot);
+  const level = preparationLevel(spell, ctx, target.slot);
   if (alignedCasters.includes(classId)) {
     const reason = opposedSpellReason(spell, ctx.alignment, ctx.deityAlignment, ctx.deityName);
     if (reason) return { ok: false, reason };
@@ -148,8 +149,11 @@ export function spellAvailability(spell: Spell, ctx: PrepContext, target: Target
       return { ok: false, reason: row ? `Level ${level} spells from ${name} level ${row.level}` : `Level ${level} spells aren't available to a ${name}` };
     }
   }
-  if (classId === 'wizard' && ctx.spellbook && !ctx.spellbook.has(spell.id)) return { ok: false, reason: 'Not in your spellbook' };
-  const onList = spell.levels[classId] !== undefined;
+  if (ctx.characterClass.progression?.casting?.mode === 'spellbook' && ctx.spellbook
+    && spell.id !== 'read-magic' && !ctx.spellbook.has(spell.id) && !ctx.knowledge?.has(spell.id)) {
+    return { ok: false, reason: 'Not in your spellbook' };
+  }
+  const onList = spellLevelFor(spell, classId, ctx.casting) !== undefined;
   const granted = domainLevel(spell.id, ctx);
   if (!onList && granted && target.slot !== 'domain') {
     return { ok: false, reason: `${domainName(ctx.catalog, granted.domain)} domain spell: domain slot only` };
@@ -160,6 +164,7 @@ export function spellAvailability(spell: Spell, ctx: PrepContext, target: Target
   }
   if (target.slot === 'domain' && !granted) return { ok: false, reason: 'Not a domain spell' };
   if (!onList && !granted) return { ok: false, reason: `Not on the ${ctx.characterClass.name.toLowerCase()} spell list` };
+  if (ctx.knowledge?.has(spell.id) && !ctx.spellbook?.has(spell.id)) return { ok: true, note: 'Knowledge Pool · temporary' };
   if (target.slot === 'regular' && isOpposition(spell, ctx)) return { ok: true, note: 'Opposition school · uses 2 slots' };
   return { ok: true };
 }
@@ -203,7 +208,7 @@ export function prepare(prepared: PreparedSpell[], spellId: string, target: Targ
   if (!spell) return { ok: false, message: 'Unknown spell.' };
   const availability = spellAvailability(spell, ctx, target);
   if (!availability.ok) return { ok: false, message: availability.reason };
-  const spellLevel = spellLevelFor(spell, ctx, target.slot) ?? 0;
+  const spellLevel = preparationLevel(spell, ctx, target.slot) ?? 0;
   const effective = effectiveLevel(spellLevel, options, ctx);
   if (!effective.ok) return effective;
   if (effective.level !== target.level) return { ok: false, message: `That fills a level ${effective.level} slot.` };
@@ -216,6 +221,7 @@ export function prepare(prepared: PreparedSpell[], spellId: string, target: Targ
   const domain = target.slot === 'domain' ? domainLevel(spell.id, ctx)?.domain : undefined;
   const entry: PreparedSpell = {
     slotLevel: target.level, spellId, slot: target.slot,
+    ...(ctx.knowledge?.has(spellId) && !ctx.spellbook?.has(spellId) ? { knowledgePool: true as const } : {}),
     ...(domain ? { domain } : {}),
     ...(metamagic ? { metamagic: [...metamagic] } : {}),
     ...(metamagic && options.metamagic?.includes('heighten-spell') && options.heightenTo ? { heightenTo: options.heightenTo } : {}),
@@ -275,7 +281,7 @@ export function fillEmpty(prepared: PreparedSpell[], favorites: string[], ctx: P
   for (const row of preparationSlots(ctx)) {
     for (const spell of named) {
       if (capacity(row, 'regular') - count(result, 'regular', row.level) <= 0) break;
-      if (spell.levels[ctx.characterClass.id] !== row.level) continue;
+      if (preparationLevel(spell, ctx, 'regular') !== row.level) continue;
       if (result.some((entry) => entry.slotLevel === row.level && entry.spellId === spell.id)) continue;
       const next = prepare(result, spell.id, { level: row.level, slot: 'regular' }, {}, ctx);
       if (!next.ok) continue;
@@ -287,6 +293,23 @@ export function fillEmpty(prepared: PreparedSpell[], favorites: string[], ctx: P
   return { prepared: result, filled, open };
 }
 export const clearAll = (prepared: PreparedSpell[]): PreparedSpell[] => prepared.filter((entry) => entry.slot === 'domain');
+
+function validKnowledge(entry: PreparedSpell, ctx: PrepContext) {
+  if (entry.knowledgePool) return ctx.knowledge?.has(entry.spellId) === true;
+  return ctx.characterClass.id !== 'magus' || !ctx.knowledge?.has(entry.spellId) || ctx.spellbook?.has(entry.spellId) === true;
+}
+
+export function validPreparedInstance(prepared: PreparedSpell[], index: number, ctx: PrepContext) {
+  const entry = prepared[index];
+  if (!entry || !validKnowledge(entry, ctx)) return false;
+  const spell = findSpell(ctx.catalog, entry.spellId);
+  const level = spell && preparationLevel(spell, ctx, entry.slot);
+  if (!spell || level === undefined || !spellAvailability(spell, ctx, { level: entry.slotLevel, slot: entry.slot }).ok) return false;
+  const effective = effectiveLevel(level, entry, ctx);
+  const row = preparationSlots(ctx).find((candidate) => candidate.level === entry.slotLevel);
+  return effective.ok && effective.level === entry.slotLevel
+    && count(prepared.slice(0, index + 1), entry.slot, entry.slotLevel) <= capacity(row, entry.slot);
+}
 
 export function preparationIssues(prepared: PreparedSpell[], ctx: PrepContext): CharacterIssue[] {
   const issues: CharacterIssue[] = [];
@@ -303,8 +326,12 @@ export function preparationIssues(prepared: PreparedSpell[], ctx: PrepContext): 
     const field = `spells:${classId}:${entry.slotLevel}`;
     const spell = findSpell(ctx.catalog, entry.spellId);
     if (!spell) {
-      const disabledSpell = turnedOffExpansionSpell(ctx.catalog, entry.spellId, 'Remove it from your prepared spells');
+      const disabledSpell = turnedOffExpansionSpell(ctx.catalog, entry.spellId, 'Remove it from your prepared spells', classId);
       if (disabledSpell) issues.push({ field, message: disabledSpell.message });
+      continue;
+    }
+    if (!validKnowledge(entry, ctx)) {
+      issues.push({ field, message: `${spell.name} needs a matching Knowledge Pool preparation for today` });
       continue;
     }
     const availability = spellAvailability(spell, ctx, { level: entry.slotLevel, slot: entry.slot });
@@ -331,11 +358,12 @@ function checkName(state: ClassSpells, raw: string, except?: string): { ok: true
 export function saveAs(state: ClassSpells, name: string, id: string = crypto.randomUUID()): Change {
   const checked = checkName(state, name);
   if (!checked.ok) return checked;
-  return { ok: true, state: { ...state, saved: [...state.saved, { id, name: checked.name, prepared: clone(state.prepared) }], basedOn: id } };
+  return { ok: true, state: { ...state, saved: [...state.saved, { id, name: checked.name, prepared: clone(permanentPrepared(state.prepared)) }], basedOn: id } };
 }
+const permanentPrepared = (prepared: PreparedSpell[]) => prepared.filter(({ knowledgePool }) => !knowledgePool);
 export function update(state: ClassSpells, id: string): Change {
   if (!state.saved.some((set) => set.id === id)) return { ok: false, message: 'That saved preparation no longer exists.' };
-  return { ok: true, state: { ...state, saved: state.saved.map((set) => set.id === id ? { ...set, prepared: clone(state.prepared) } : set), basedOn: id } };
+  return { ok: true, state: { ...state, saved: state.saved.map((set) => set.id === id ? { ...set, prepared: clone(permanentPrepared(state.prepared)) } : set), basedOn: id } };
 }
 export function load(state: ClassSpells, id: string, ctx: PrepContext): { ok: true; state: ClassSpells; dropped: string[] } | { ok: false; message: string } {
   const set = state.saved.find((candidate) => candidate.id === id);
@@ -345,7 +373,7 @@ export function load(state: ClassSpells, id: string, ctx: PrepContext): { ok: tr
   const rows = preparationSlots(ctx);
   for (const entry of set.prepared) {
     const spell = findSpell(ctx.catalog, entry.spellId);
-    const fits = spell && spellAvailability(spell, ctx, { level: entry.slotLevel, slot: entry.slot }).ok
+    const fits = spell && validKnowledge(entry, ctx) && spellAvailability(spell, ctx, { level: entry.slotLevel, slot: entry.slot }).ok
       && (entry.metamagic ?? []).every((feat) => ctx.feats.has(feat))
       && capacity(rows.find((row) => row.level === entry.slotLevel), entry.slot) - count(kept, entry.slot, entry.slotLevel) > 0;
     if (fits) kept.push(clone(entry));
@@ -369,7 +397,7 @@ const fingerprint = (prepared: PreparedSpell[]) => JSON.stringify(prepared.map((
 /** True when the current preparation differs from the saved set it is based on. */
 export function isChanged(state: ClassSpells): boolean {
   const base = state.saved.find((set) => set.id === state.basedOn);
-  return base ? fingerprint(base.prepared) !== fingerprint(state.prepared) : false;
+  return base ? fingerprint(base.prepared) !== fingerprint(permanentPrepared(state.prepared)) : false;
 }
 
 /** Classes that prepare spells; bard and sorcerer know theirs. */
@@ -393,7 +421,8 @@ export function prepContext(catalog: Catalog, choices: CharacterChoices, progres
     abilityScore: progression.state.scores[entry.casting.ability]?.score ?? null,
     features: progression.ownedFeatureIds, feats: progression.ownedFeatIds, alignment: choices.alignment,
     deityName: deity?.name, deityAlignment: deity?.alignment,
-    ...(characterClass.id === 'wizard' ? { spellbook: spellbookIds(choices, catalog, entry.casting) } : {}),
+    ...(classId === 'wizard' || classId === 'magus' ? { spellbook: spellbookIds(choices, catalog, entry.casting, classId) } : {}),
+    ...(classId === 'magus' && level >= 7 ? { knowledge: new Set(choices.session?.magus?.knowledge) } : {}),
   };
 }
 /** Every issue with the saved preparations of all prepared casters. */

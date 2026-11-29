@@ -7,6 +7,7 @@ import {
 import { stack, type TypedValue } from './modifiers';
 import { mergeClassFeatures } from './multiclass';
 import { evaluateScale } from './scale';
+import { enhancedInventory } from './magus';
 
 const abilityIds = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
 type Modifiers = Record<AbilityId, number | null>;
@@ -143,6 +144,7 @@ export interface SheetInput {
   scores: Scores;
   activeStates: readonly string[];
   options?: TableSession['options'];
+  magusEnhancement?: NonNullable<TableSession['magus']>['enhancement'];
   mounted?: boolean;
   sourcedEffects: readonly SourcedEffect[];
   base: { bab: number; fort: number; ref: number; will: number };
@@ -336,6 +338,11 @@ export function evaluateSheet(input: SheetInput) {
   const modifiers = Object.fromEntries(abilityIds.map((id) => [id, current[id].modifier])) as Modifiers;
 
   const gear = equippedGear(inventory, catalog);
+  const magusLevel = classLevels.get('magus') ?? 0;
+  const armorThreshold = gear.armor?.category === 'heavy' ? 13 : gear.armor?.category === 'medium' ? 7 : 1;
+  const magusSpellFailure = magusLevel
+    ? (magusLevel < armorThreshold ? gear.armor?.spellFailure ?? 0 : 0) + (gear.shield?.spellFailure ?? 0)
+    : undefined;
   const load = evaluateLoad(inventory, catalog, current.str.score, size);
   const equipmentStates = [
     ...(!gear.armor && !gear.shield && load.category === 'light' ? ['equipment-unarmored'] : []),
@@ -508,18 +515,20 @@ export function evaluateSheet(input: SheetInput) {
   const meleeDamage = [...alwaysDamage, ...conditionalGroups.get('melee-damage\u0000always')?.items ?? []];
   const unarmedFeature = active.find(({ feature }) => feature.id === 'monk-unarmed-strike');
   const unarmedRows = unarmedFeature?.feature.values?.find((value) => value.bySize)?.bySize?.[size];
+  const showUnarmed = input.feats.has('improved-unarmed-strike');
   const combat = equipment?.combat;
   const scoreLabel = (id: 'str' | 'dex', name: string) => {
     const sources = abilityEffects[id].map(({ source, value }) => `${source} ${signed(value)}`);
     return `${name} ${current[id].score}${sources.length ? ` (${sources.join(', ')})` : ''}`;
   };
   const weaponView = equipment ? buildWeaponView({
-    catalog, inventory, size, strength: str, dexterity: dex, melee: stats.melee, ranged: stats.ranged, shield: gear.shield,
+    catalog, inventory: enhancedInventory(catalog, inventory, magusLevel, input.magusEnhancement),
+    size, strength: str, dexterity: dex, melee: stats.melee, ranged: stats.ranged, shield: gear.shield,
     iterativeAttacks: equipment.iterativeAttacks, effects: weaponEffects, alwaysDamage: stack(alwaysDamage), alwaysMeleeDamage: stack(meleeDamage),
     criticalWeapons: new Set(entries.flatMap(({ effect }) => effect.kind === 'weapon-critical' ? [effect.weapon] : [])),
     finesse: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'weapon-finesse'),
     proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies, nonproficiencyReductions: input.nonproficiencyReductions },
-    unarmed: input.feats.has('improved-unarmed-strike')
+    unarmed: showUnarmed || (combat && magusLevel)
       ? { damage: unarmedFeature && unarmedRows ? pickRow(unarmedRows, unarmedFeature.level) : undefined } : undefined,
     ...(combat ? {
       combat: {
@@ -536,7 +545,8 @@ export function evaluateSheet(input: SheetInput) {
       },
     } : {}),
   }) : { lines: [] as WeaponLine[], twoWeapon: undefined as TwoWeapon | undefined };
-  const weapons = weaponView.lines;
+  const magusUnarmed = magusLevel && combat ? weaponView.lines.find(({ key }) => key === 'unarmed-strike') : undefined;
+  const weapons = magusUnarmed && !showUnarmed ? weaponView.lines.filter((line) => line !== magusUnarmed) : weaponView.lines;
   // What makes up AC and speed, for the Combat view.
   const acParts: { label: string; value: number }[] = [
     ...(gear.armor ? [{ label: gear.armor.name, value: gear.armor.bonus }] : []),
@@ -560,6 +570,8 @@ export function evaluateSheet(input: SheetInput) {
     worn: gear.armor || gear.shield ? { checkPenalty, maxDex } : undefined,
     shield: gear.shield ? { name: gear.shield.name } : undefined,
     bardSpellFailure: gear.armor?.category === 'light' && classLevels.has('bard') ? gear.shield?.spellFailure ?? 0 : undefined,
+    magusSpellFailure,
+    magusUnarmed,
     weapons, twoWeapon: weaponView.twoWeapon,
   };
   const skills = skillTotals.map((skill) => ({
