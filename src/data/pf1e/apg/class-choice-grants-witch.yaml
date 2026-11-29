@@ -1,0 +1,36 @@
+# Pathfinder RPG Advanced Player's Guide Witch. See PROVENANCE.md.
+kind: choice-grants
+entries:
+  - id: witch-patron
+    name: Patron
+    groupId: class-features
+    owner: { kind: class, id: witch }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: witch, levels: [1] }
+  - id: witch-hex
+    name: Hex
+    groupId: class-features
+    owner: { kind: class, id: witch }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: witch, levels: [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20] }
+  - id: witch-familiar
+    name: Familiar
+    groupId: class-features
+    owner: { kind: class, id: witch }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: witch, levels: [1] }
+  - id: witch-water
+    name: Water patron spell
+    groupId: class-features
+    owner: { kind: class, id: witch }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: witch, levels: [1] }
+    prerequisites: [{ kind: class-feature, id: witch-patron-water }]

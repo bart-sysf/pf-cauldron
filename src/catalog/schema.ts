@@ -308,6 +308,13 @@ const featureSource = z.union([
 const feature = z.strictObject({
   ...entity,
   source: featureSource,
+  witchHex: z.strictObject({
+    tier: z.enum(['basic', 'major', 'grand']),
+    action: z.string().trim().min(1),
+    range: z.string().trim().min(1).optional(),
+    save: z.string().trim().min(1).optional(),
+    cooldown: z.enum(['attempt', 'benefit', 'successful-save']).optional(),
+  }).optional(),
   minLevel: effectLevel.optional(),
   type: z.enum(['Ex', 'Su', 'Sp']).optional(),
   summary: z.string().trim().min(1),
@@ -599,6 +606,13 @@ const oracleSpellGrant = z.strictObject({
   at: z.number().int().min(1).max(20),
   basis: z.enum(['oracle', 'curse']),
 });
+const witchSpellGrant = z.strictObject({
+  spell: id,
+  level: z.number().int().min(1).max(9),
+  at: z.number().int().min(2).max(18),
+  choice: id.optional(),
+  note: z.string().trim().min(1).optional(),
+}).refine(({ at, level }) => at === 2 * level, 'Patron grants unlock at twice their spell level.');
 const alignment = z.enum(alignmentNames);
 const deity = z.strictObject({
   ...entity,
@@ -675,7 +689,8 @@ export const documentSchema = z.discriminatedUnion('kind', [
     domains: spellGrantMap.optional(),
     bloodlines: spellGrantMap.optional(),
     oracle: z.record(id, z.array(oracleSpellGrant)).optional(),
-  }).refine(({ domains, bloodlines, oracle }) => domains || bloodlines || oracle, {
-    error: 'Expected at least one of domains, bloodlines, or oracle.',
+    witch: z.record(id, z.array(witchSpellGrant)).optional(),
+  }).refine(({ domains, bloodlines, oracle, witch }) => domains || bloodlines || oracle || witch, {
+    error: 'Expected at least one of domains, bloodlines, oracle, or witch.',
   }),
 ]);

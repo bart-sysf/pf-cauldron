@@ -1,0 +1,198 @@
+# Pathfinder RPG Witch. See PROVENANCE.md.
+kind: features
+entries:
+  - id: witch-hex-beast-of-ill-omen
+    name: "Beast of Ill-Omen"
+    source: { kind: option, optionIds: [witch-hex-beast-of-ill-omen], levelOf: [witch] }
+    summary: "Enchant your familiar. The nearest eligible enemy within 60 ft. of it triggers Bane. Record the creature that triggers the effect."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "60 ft."
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: witch-hex-child-scent
+    name: "Child-Scent"
+    source: { kind: option, optionIds: [witch-hex-child-scent], levelOf: [witch] }
+    summary: "Use scent to detect children and immature humanoids."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: witch-hex-feral-speech
+    name: "Feral Speech"
+    source: { kind: option, optionIds: [witch-hex-feral-speech], levelOf: [witch] }
+    summary: "Speak with amphibians, birds, fish, mammals or reptiles. At Witch 12 you may also choose vermin."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+    effects: []
+  - id: witch-hex-nails
+    name: "Nails"
+    source: { kind: option, optionIds: [witch-hex-nails], levelOf: [witch] }
+    summary: "Gain secondary claw attacks with your nails. Damage is 1d3 for Medium or 1d2 for Small."
+    witchHex:
+      tier: basic
+      action: "Passive"
+      range: "Melee"
+    effects: []
+  - id: witch-hex-poison-steep
+    name: "Poison Steep"
+    source: { kind: option, optionIds: [witch-hex-poison-steep], levelOf: [witch] }
+    summary: "Requires Cauldron. Resolve making a fictional Poison spell preparation at the table."
+    witchHex:
+      tier: basic
+      action: "1 hour"
+    effects: []
+  - id: witch-hex-prehensile-hair
+    name: "Prehensile Hair"
+    source: { kind: option, optionIds: [witch-hex-prehensile-hair], levelOf: [witch] }
+    summary: "Use the hair with Intelligence in place of its Strength. Its secondary attack deals 1d3 damage for Medium or 1d2 for Small. Use in one-minute increments."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "10 ft."
+    effects: []
+  - id: witch-hex-scar
+    name: "Scar"
+    source: { kind: option, optionIds: [witch-hex-scar], levelOf: [witch] }
+    summary: "Mark up to your positive Intelligence modifier in creatures. Your hexes can affect scarred creatures at up to one mile."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Touch"
+    effects: []
+  - id: witch-hex-swamp-hag
+    name: "Swamp Hag"
+    source: { kind: option, optionIds: [witch-hex-swamp-hag], levelOf: [witch] }
+    summary: "Apply swamp travel and tracking benefits at the table."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: witch-hex-unnerve-beasts
+    name: "Unnerve Beasts"
+    source: { kind: option, optionIds: [witch-hex-unnerve-beasts], levelOf: [witch] }
+    summary: "Unnerve the targets for Intelligence modifier hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      save: "Will negates"
+      cooldown: successful-save
+    effects: []
+  - id: witch-hex-water-lung
+    name: "Water Lung"
+    source: { kind: option, optionIds: [witch-hex-water-lung], levelOf: [witch] }
+    summary: "Provide one minute of water breathing. Apply the sleeping self-use exception at the table."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Touch"
+    effects: []
+  - id: witch-hex-beast-eye
+    name: "Beast Eye"
+    source: { kind: option, optionIds: [witch-hex-beast-eye], levelOf: [witch] }
+    summary: "See through an animal and jump to another within 100 ft. of the current animal. Use in one-minute increments."
+    witchHex:
+      tier: major
+      action: "Standard action"
+      range: "100 ft."
+      save: "Will negates (extraordinary animal)"
+    effects: []
+  - id: witch-hex-cook-people
+    name: "Cook People"
+    source: { kind: option, optionIds: [witch-hex-cook-people], levelOf: [witch] }
+    summary: "Requires Cauldron. Resolve this hex’s fictional crafting and benefits at the table."
+    witchHex:
+      tier: major
+      action: "Standard action"
+    effects: []
+  - id: witch-hex-hidden-home
+    name: "Hidden Home"
+    source: { kind: option, optionIds: [witch-hex-hidden-home], levelOf: [witch] }
+    summary: "Choose one home area for this hex’s concealment effects."
+    witchHex:
+      tier: major
+      action: "Passive"
+    effects: []
+  - id: witch-hex-hoarfrost
+    name: "Hoarfrost"
+    source: { kind: option, optionIds: [witch-hex-hoarfrost], levelOf: [witch] }
+    summary: "Apply the freezing curse. The target can repeat the save each minute."
+    witchHex:
+      tier: major
+      action: "Standard action"
+      save: "Fortitude negates"
+      cooldown: successful-save
+    effects: []
+  - id: witch-hex-ice-tomb
+    name: "Ice Tomb"
+    source: { kind: option, optionIds: [witch-hex-ice-tomb], levelOf: [witch] }
+    summary: "Deal 3d8 cold damage. A failed save traps the target in ice with 20 hp. A freed target is staggered for 1d4 rounds."
+    witchHex:
+      tier: major
+      action: "Standard action"
+      save: "Fortitude half"
+      cooldown: attempt
+    effects: []
+  - id: witch-hex-infected-wounds
+    name: "Infected Wounds"
+    source: { kind: option, optionIds: [witch-hex-infected-wounds], levelOf: [witch] }
+    summary: "Apply the disease effect and resolve its later daily saves at the table."
+    witchHex:
+      tier: major
+      action: "Standard action"
+      range: "Touch"
+      save: "Fortitude negates"
+    effects: []
+  - id: witch-hex-speak-in-dreams
+    name: "Speak in Dreams"
+    source: { kind: option, optionIds: [witch-hex-speak-in-dreams], levelOf: [witch] }
+    summary: "Use Dream. Contact up to your positive Intelligence modifier in distinct creatures per rest. You may contact the same creature again without a new use."
+    witchHex:
+      tier: major
+      action: "Standard action"
+    effects: []
+  - id: witch-hex-witchs-brew
+    name: "Witch’s Brew"
+    source: { kind: option, optionIds: [witch-hex-witchs-brew], levelOf: [witch] }
+    summary: "Requires Cauldron. Double daily potion output at double cost, or triple both from Witch 15. Resolve the extra potions at the table."
+    witchHex:
+      tier: major
+      action: "Passive"
+    effects: []
+  - id: witch-hex-dire-prophecy
+    name: "Dire Prophecy"
+    source: { kind: option, optionIds: [witch-hex-dire-prophecy], levelOf: [witch] }
+    summary: "Apply a persistent –4 penalty. You can end the curse to impose one penalty equal to your Witch caster level instead."
+    witchHex:
+      tier: grand
+      action: "Standard action"
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: witch-hex-summon-spirit
+    name: "Summon Spirit"
+    source: { kind: option, optionIds: [witch-hex-summon-spirit], levelOf: [witch] }
+    summary: "Bargain as with Greater Planar Ally for a humanoid ghost of up to 18 Hit Dice."
+    witchHex:
+      tier: grand
+      action: "Standard action"
+    effects: []
+  - id: witch-hex-witchs-hut
+    name: "Witch’s Hut"
+    source: { kind: option, optionIds: [witch-hex-witchs-hut], levelOf: [witch] }
+    summary: "Animate one structure of up to Huge for up to 24 hours. Choose how it guards, hides or moves at the table."
+    witchHex:
+      tier: grand
+      action: "Standard action"
+    effects: []
+  - id: witch-greensting-scorpion-initiative
+    name: Greensting Scorpion (Ultimate Magic)
+    source:
+      kind: option
+      optionIds: [witch-familiar-greensting-scorpion, wizard-familiar-greensting-scorpion, sorcerer-familiar-greensting-scorpion, magus-familiar-greensting-scorpion]
+      levelOf: [witch, wizard, sorcerer, magus]
+    summary: Gain a +4 bonus on initiative checks.
+    effects: [{ kind: stat-modifier, stat: initiative, value: 4 }]

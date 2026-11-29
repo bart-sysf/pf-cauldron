@@ -34,3 +34,7 @@ first-to-second printing errata v1.0, dated 2012-03-30.
 
 Archetypes, oracle-specific additions and the book's other class
 options and chapter subsystems are outside this release.
+
+## Witch
+
+The [Ultimate Magic Witch chapter](https://legacy.aonprd.com/ultimateMagic/spellcastingClassOptions/witch.html) supplies 13 patrons and 21 hexes. The [Witch spell list](https://legacy.aonprd.com/ultimateMagic/ultimateMagicSpellLists.html#witch-spells), individual spell entries and [Ultimate Magic feats](https://legacy.aonprd.com/ultimateMagic/ultimateMagicFeats.html) supply the Witch list additions and four Witch feats. Cackling Skull has its own spell record and PRD text reference. The Witch overlay omits Blood Transcription because the individual entry lacks a Witch level. The Ultimate Magic familiar rules increase the greensting scorpion’s initiative benefit from +2 to +4.

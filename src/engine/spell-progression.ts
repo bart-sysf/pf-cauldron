@@ -82,6 +82,12 @@ function bloodlineSpells(catalog: Catalog, level: number, features: ReadonlySet<
       .map(([, id]) => id));
 }
 
+export function witchPatronSpells(catalog: Catalog, level: number, features: ReadonlySet<string>) {
+  const patron = [...features].find((id) => id.startsWith('witch-patron-'));
+  return patron ? (catalog.spellGrants.witch[patron] ?? []).filter((row) =>
+    row.at <= level && (!row.choice || features.has(row.choice))) : [];
+}
+
 function startingCantrips(catalog: Catalog, classId: string, features: ReadonlySet<string>) {
   const opposition = new Set(classId === 'wizard' ? picked(features, 'wizard-opposition-') : []);
   return catalog.spells.filter((spell) =>
@@ -157,6 +163,16 @@ export function classCasting(catalog: Catalog, characterClass: CharacterClass, l
       }
     }
   }
+  const witchCasting = characterClass.id === 'witch' ? { spellLevels: {} as Record<string, number>, patronNotes: {} as Record<string, string> } : undefined;
+  if (witchCasting) {
+    for (const row of witchPatronSpells(catalog, level, featureIds)) {
+      const spell = catalog.spells.find(({ id }) => id === row.spell);
+      if (!spell) continue;
+      grantedIds.add(spell.id);
+      witchCasting.spellLevels[spell.id] = Math.min(spell.levels.witch ?? row.level, row.level);
+      if (row.note) witchCasting.patronNotes[spell.id] = row.note;
+    }
+  }
   const granted = catalog.spells.filter(spell => grantedIds.has(spell.id));
   const magusSpellOrigins: Record<string, MagusSpellOrigin> | undefined = characterClass.id === 'magus' && magusOrigins?.size
     ? Object.fromEntries(magusOrigins) : undefined;
@@ -165,7 +181,7 @@ export function classCasting(catalog: Catalog, characterClass: CharacterClass, l
   const learned = catalog.spells.filter(spell => learnedIds.has(spell.id)
     && (magusOrigins?.has(spell.id) || eligible(spell, characterClass, maxLevel, featureIds)));
   return {
-    casterLevel, ability: casting.ability as AbilityId, slots, learned, granted, ...oracleCasting,
+    casterLevel, ability: casting.ability as AbilityId, slots, learned, granted, ...oracleCasting, ...witchCasting,
     ...(borrowed ? { spellLevels: borrowed, magusSpellOrigins } : {}),
   };
 }
@@ -180,6 +196,9 @@ export function spellChoices(catalog: Catalog, characterClass: CharacterClass, l
   const ids = new Set(learnedIds);
   if (characterClass.id === 'oracle') {
     for (const id of oracleAutomaticSpells(catalog, level, highestTableLevel(characterClass, level), featureIds, oracle).keys()) ids.add(id);
+  }
+  if (characterClass.id === 'witch') {
+    for (const { spell } of witchPatronSpells(catalog, level, featureIds)) ids.add(spell);
   }
   if (characterClass.id === 'sorcerer') for (const id of bloodlineSpells(catalog, level, featureIds)) ids.add(id);
   if (casting.mode === 'spellbook') for (const spell of startingCantrips(catalog, characterClass.id, featureIds)) ids.add(spell.id);
@@ -197,13 +216,13 @@ export function spellChoices(catalog: Catalog, characterClass: CharacterClass, l
       if (gained) add(sl, gained);
     }
   } else if (casting.mode === 'spellbook') {
-    if (level === 1 && (characterClass.id !== 'magus' || max >= 1)) {
+    if (level === 1 && (characterClass.id === 'wizard' || max >= 1)) {
       add(1, 3 + Math.max(0, Math.floor(((score ?? 10) - 10) / 2)));
     } else if (level > 1) {
       const spellIds = catalog.spells.filter((spell) =>
         eligible(spell, characterClass, max, featureIds) && !ids.has(spell.id) && !paid.has(spell.id)).map(({ id }) => id);
       if (spellIds.length > 0) result.push({
-        id: `spells:${characterClass.id}:${level}:book`, name: 'Spellbook additions', count: Math.min(2, spellIds.length), spellIds,
+        id: `spells:${characterClass.id}:${level}:book`, name: characterClass.id === 'witch' ? 'Familiar spell additions' : 'Spellbook additions', count: Math.min(2, spellIds.length), spellIds, optional: characterClass.id === 'witch',
       });
     }
   }

@@ -1,0 +1,10 @@
+# Pathfinder RPG Advanced Player's Guide Witch. See PROVENANCE.md.
+kind: items
+entries:
+  - id: rare-inks-250
+    name: Rare inks (250 gp)
+    type: gear
+    section: component
+    consumable: true
+    price: 25000
+    weight: 0

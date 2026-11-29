@@ -102,6 +102,7 @@ const shownTiles = computed(() => {
   if (!tileSearchable.value || !targetSearch.value.trim()) return tiles.map((tile) => ({ tile, indices: [] as number[] }));
   return fuzzyFilter(tiles, targetSearch.value, (tile) => tile.name).map(({ item, match }) => ({ tile: item, indices: match.indices }));
 });
+const inactivePatron = (target: EvaluatedChoiceSlot) => target.id.startsWith('witch-patron:') && target.selected.some(({ effective }) => !effective);
 const targetPicks = (target: EvaluatedChoiceSlot) => target.selected.filter(({ effective }) => effective).map(({ name }) => name);
 const tileField = (target: EvaluatedChoiceSlot, tile: ChoiceTile) =>
   tile.pickIndex === undefined ? undefined : target.selected.find(({ index }) => index === tile.pickIndex)?.field;
@@ -300,10 +301,11 @@ defineExpose({ focusField });
               :class="{ 'is-open': openTargetId === target.id }" :aria-expanded="openTargetId === target.id"
               :aria-controls="`choice-target-panel-${target.id}`" @click="toggleTarget(target.id)">
               <span class="choice-target-name">{{ target.name }}</span>
-              <span class="choice-count-pill" :class="{ 'is-full': target.allowed > 0 && target.used >= target.allowed }">
-                {{ target.used }} / {{ target.allowed }}<template v-if="target.allowed > 0 && target.used >= target.allowed"> <FontAwesomeIcon :icon="icons.check" /></template>
+              <span class="choice-count-pill" :class="{ 'is-full': target.allowed > 0 && target.used >= target.allowed && !inactivePatron(target) }">
+                {{ target.used }} / {{ target.allowed }}<template v-if="target.allowed > 0 && target.used >= target.allowed && !inactivePatron(target)"> <FontAwesomeIcon :icon="icons.check" /></template>
               </span>
               <span class="choice-target-sub section-note">{{ [target.owner, targetPicks(target).join(', ')].filter(Boolean).join(' · ') }}</span>
+              <span v-if="inactivePatron(target)" class="choice-target-sub error">Choose a patron from an enabled source</span>
             </button>
           </h3>
           <h3 v-else-if="group.id === 'character-trait-choices'" class="minor-heading">{{ target.name }}</h3>

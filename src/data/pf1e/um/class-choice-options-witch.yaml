@@ -1,0 +1,228 @@
+# Pathfinder RPG Ultimate Magic Witch. See PROVENANCE.md.
+kind: choice-options
+entries:
+  - id: witch-patron-ancestors
+    name: Ancestors
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-death
+    name: Death
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-enchantment
+    name: Enchantment
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-healing
+    name: Healing
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-insanity
+    name: Insanity
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-light
+    name: Light
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-moon
+    name: Moon
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-occult
+    name: Occult
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-portents
+    name: Portents
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-spirits
+    name: Spirits
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-stars
+    name: Stars
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-time
+    name: Time
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-vengeance
+    name: Vengeance
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-hex-beast-of-ill-omen
+    name: "Beast of Ill-Omen"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Enchant your familiar. The nearest eligible enemy within 60 ft. of it triggers Bane. Record the creature that triggers the effect."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-child-scent
+    name: "Child-Scent"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Use scent to detect children and immature humanoids."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-feral-speech
+    name: "Feral Speech"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Speak with amphibians, birds, fish, mammals or reptiles. At Witch 12 you may also choose vermin."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-nails
+    name: "Nails"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Gain secondary claw attacks with your nails. Damage is 1d3 for Medium or 1d2 for Small."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-poison-steep
+    name: "Poison Steep"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Requires Cauldron. Resolve making a fictional Poison spell preparation at the table."
+    prerequisites: [{ kind: class-feature, id: witch-hex-cauldron }]
+    effects: []
+  - id: witch-hex-prehensile-hair
+    name: "Prehensile Hair"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Use the hair with Intelligence in place of its Strength. Its secondary attack deals 1d3 damage for Medium or 1d2 for Small. Use in one-minute increments."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-scar
+    name: "Scar"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Mark up to your positive Intelligence modifier in creatures. Your hexes can affect scarred creatures at up to one mile."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-swamp-hag
+    name: "Swamp Hag"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Apply swamp travel and tracking benefits at the table."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-unnerve-beasts
+    name: "Unnerve Beasts"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Unnerve the targets for Intelligence modifier hours."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-water-lung
+    name: "Water Lung"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Provide one minute of water breathing. Apply the sleeping self-use exception at the table."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-beast-eye
+    name: "Beast Eye"
+    groupId: class-features
+    grantId: witch-hex
+    note: "See through an animal and jump to another within 100 ft. of the current animal. Use in one-minute increments."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-cook-people
+    name: "Cook People"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Requires Cauldron. Resolve this hex’s fictional crafting and benefits at the table."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }, { kind: class-feature, id: witch-hex-cauldron }]
+    effects: []
+  - id: witch-hex-hidden-home
+    name: "Hidden Home"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Choose one home area for this hex’s concealment effects."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-hoarfrost
+    name: "Hoarfrost"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Apply the freezing curse. The target can repeat the save each minute."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-ice-tomb
+    name: "Ice Tomb"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Deal 3d8 cold damage. A failed save traps the target in ice with 20 hp. A freed target is staggered for 1d4 rounds."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-infected-wounds
+    name: "Infected Wounds"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Apply the disease effect and resolve its later daily saves at the table."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-speak-in-dreams
+    name: "Speak in Dreams"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Use Dream. Contact up to your positive Intelligence modifier in distinct creatures per rest. You may contact the same creature again without a new use."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-witchs-brew
+    name: "Witch’s Brew"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Requires Cauldron. Double daily potion output at double cost, or triple both from Witch 15. Resolve the extra potions at the table."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }, { kind: class-feature, id: witch-hex-cauldron }]
+    effects: []
+  - id: witch-hex-dire-prophecy
+    name: "Dire Prophecy"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Apply a persistent –4 penalty. You can end the curse to impose one penalty equal to your Witch caster level instead."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 18 }]
+    effects: []
+  - id: witch-hex-summon-spirit
+    name: "Summon Spirit"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Bargain as with Greater Planar Ally for a humanoid ghost of up to 18 Hit Dice."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 18 }]
+    effects: []
+  - id: witch-hex-witchs-hut
+    name: "Witch’s Hut"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Animate one structure of up to Huge for up to 24 hours. Choose how it guards, hides or moves at the table."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 18 }]
+    effects: []

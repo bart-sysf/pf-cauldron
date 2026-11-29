@@ -185,6 +185,7 @@ export function rest(catalog: Catalog, choices: CharacterChoices, healed: number
       ...(companionDamage > 0 ? { companion: { damage: companionDamage, nonlethal: 0 } } : {}),
       effects, rounds, amounts: Object.fromEntries(Object.entries(session.amounts ?? {}).filter(([id]) => effects.includes(id))),
       spentUses: {}, slotsUsed: {},
+      ...(session.witchHexes ? { witchHexes: { minute: session.witchHexes.minute, cooldowns: session.witchHexes.cooldowns } } : {}),
     },
   };
   if (choices.spells) {

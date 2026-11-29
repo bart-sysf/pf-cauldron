@@ -28,7 +28,7 @@ const props = defineProps<{
 }>();
 const state = useInventory(props);
 const {
-  inventory, looting, error, startText, startError, characterName, starting, balance, debt, rows, log, unavailable,
+  inventory, looting, error, startText, startError, characterName, starting, needsStartingGold, balance, debt, rows, log, unavailable,
 } = state;
 
 type Row = { entry: InventoryEntry; item: Item };
@@ -169,7 +169,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
   </div>
   <p v-if="error" class="error" role="alert">{{ error }}</p>
 
-  <section v-if="!inventory" class="form-section equipment-block" aria-labelledby="starting-heading">
+  <section v-if="needsStartingGold" class="form-section equipment-block" aria-labelledby="starting-heading">
     <h2 id="starting-heading">Starting gold</h2>
     <p class="section-note">Choose how much gold {{ characterName }} starts with. You can adjust the balance later.</p>
     <div v-if="starting" class="equipment-actions">
@@ -189,7 +189,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
     </form>
   </section>
 
-  <div v-if="inventory" class="view-switch panel-switch">
+  <div v-if="inventory && !needsStartingGold" class="view-switch panel-switch">
     <div class="seg" role="group" aria-label="Inventory panel">
       <button type="button" :aria-pressed="panel === 'carried'" @click="panel = 'carried'">Carried</button>
       <button type="button" :aria-pressed="panel === 'equipped'" @click="panel = 'equipped'">Equipped</button>
@@ -197,7 +197,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
       <button type="button" :aria-pressed="panel === 'log'" @click="panel = 'log'">Log</button>
     </div>
   </div>
-  <div v-if="inventory" class="equipment-columns" :class="`panels-${panel}`">
+  <div v-if="inventory && !needsStartingGold" class="equipment-columns" :class="`panels-${panel}`">
     <div class="equipment-main">
       <section v-if="settingUses" class="form-section equipment-block" aria-labelledby="uses-heading">
         <h2 id="uses-heading">Set uses for {{ usesName }}</h2>

@@ -25,10 +25,11 @@ const casts = useSpellComponents(props);
 const recalling = ref<number>();
 const canRecall = computed(() => (props.combat.classHistory.find(({ id }) => id === 'magus')?.level ?? 0) >= 4);
 
-function validMagusCast(index: number, choices = props.choices) {
-  const ctx = prepContext(props.catalog, choices, props.result.progression, 'magus');
-  const rows = choices.spells?.classes.magus?.prepared ?? [];
-  return Boolean(ctx && !choices.disabledSources?.includes('um') && !rows[index]?.cast && validPreparedInstance(rows, index, ctx));
+const checksPreparation = (id: string) => id === 'magus' || id === 'witch';
+function validClassCast(classId: string, index: number, choices = props.choices) {
+  const ctx = prepContext(props.catalog, choices, props.result.progression, classId);
+  const rows = choices.spells?.classes[classId]?.prepared ?? [];
+  return Boolean(ctx && !rows[index]?.cast && validPreparedInstance(rows, index, ctx));
 }
 
 const texts = ref<Map<string, SpellText>>(new Map());
@@ -61,9 +62,13 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   const stored = props.choices.spells?.classes[entry.id]?.prepared ?? [];
   const available = stored.flatMap((spell, index) => {
     if (turnedOffExpansionSpell(props.catalog, spell.spellId, undefined, entry.id)) return [];
-    const found = entry.id === 'magus' ? findSpell(props.catalog, spell.spellId) : undefined;
+    if (entry.id === 'witch') {
+      const context = prepContext(props.catalog, props.choices, props.result.progression, entry.id);
+      if (!context || !validPreparedInstance(stored, index, context)) return [];
+    }
+    const found = checksPreparation(entry.id) ? findSpell(props.catalog, spell.spellId) : undefined;
     const base = found && spellLevelFor(found, entry.id, casting);
-    const saveLevel = entry.id === 'magus' ? spell.heightenTo ?? base ?? spell.slotLevel : spell.slotLevel;
+    const saveLevel = checksPreparation(entry.id) ? spell.heightenTo ?? base ?? spell.slotLevel : spell.slotLevel;
     return [{ spell, index, dc: 10 + modifier + saveLevel }];
   });
   const slotLevels = casting.slots.filter(({ level, accessible }) => level >= 1 && accessible);
@@ -85,7 +90,7 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   const orisons = prepares
     ? available.filter(({ spell }) => spell.slotLevel === 0).map(({ spell }) => spellName(spell.spellId))
     : unique(known.filter((spell) => casting.slots[0]?.atWill && spellLevelFor(spell, entry.id, casting) === 0)).map(({ name }) => sentence(name));
-  return [{ id: entry.id, name: entry.name, prepares, cl, modifier, levels, orisons, conc: concentration(cl, modifier, combatCasting.value) }];
+  return [{ id: entry.id, name: entry.name, prepares, cl, modifier, levels, orisons, patronNotes: casting.patronNotes, conc: concentration(cl, modifier, combatCasting.value) }];
 }));
 const touchLine = computed(() => `Melee touch ${signed(props.combat.stats.melee)} · Ranged touch ${signed(props.combat.stats.ranged)}`);
 const concLine = (conc: { value: number; defensive?: number }) =>
@@ -96,14 +101,19 @@ function afterCast(next: typeof props.choices, name: string, spellId: string, cl
   const { choices, flash } = startBuff(props.catalog, next, name, spellId, cl);
   apply({ session: choices.session, spells: choices.spells, ...(result?.inventory ? { inventory: result.inventory } : {}) }, flash + (result?.suffix ?? ''));
 }
+function witchFailure(spell: PreparedSpell) {
+  if (spell.metamagic?.includes('still-spell')) return false;
+  const components = texts.value.get(spell.spellId)?.components;
+  return props.combat.stats.spellFailure > 0 && (!components || /(?:^|[,/ ]+)S(?:[,/ ]|$)/.test(components));
+}
 const lineOf = (spellId: string, classId: string) => casts.lineFor(spellId, classId);
 function castRow(classId: string, index: number, spell: PreparedSpell, cl: number) {
   const name = spellName(spell.spellId);
   const snapshot = JSON.stringify(props.choices.spells?.classes[classId]?.prepared);
-  if (classId === 'magus' && !validMagusCast(index)) return;
+  if (checksPreparation(classId) && !validClassCast(classId, index)) return;
   casts.begin(spell.spellId, classId, { name, anyway: true }, (result) => {
     const latest = props.session.choices;
-    if (classId === 'magus' && (snapshot !== JSON.stringify(latest.spells?.classes.magus?.prepared) || !validMagusCast(index, latest))) return;
+    if (checksPreparation(classId) && (snapshot !== JSON.stringify(latest.spells?.classes[classId]?.prepared) || !validClassCast(classId, index, latest))) return;
     afterCast(castPrepared(latest, classId, index, result.used), name, spell.spellId, cl, result);
   });
 }
@@ -203,12 +213,16 @@ const restoreText = computed(() => {
               <div class="spell-text">
                 <strong>{{ spellName(spell.spellId) }}<span v-if="spell.slot === 'domain'" class="pill pill-d" title="Domain slot">D</span></strong>
                 <span class="section-note">{{ detail(spell.spellId, caster.cl, dc).line }}</span>
+                <span v-if="caster.patronNotes?.[spell.spellId]" class="section-note">{{ caster.patronNotes[spell.spellId] }}</span>
                 <span class="section-note">{{ spell.castAs ? `Cast as ${spellName(spell.castAs)}` : spell.cast ? 'Cast' : detail(spell.spellId, caster.cl, level.dc).duration }}</span>
+                <span v-if="!spell.cast && caster.id === 'witch' && witchFailure(spell)" class="section-note">
+                  {{ combat.stats.spellFailure }}% arcane spell failure for somatic spells
+                </span>
                 <span v-if="!spell.cast && lineOf(spell.spellId, caster.id)" class="component-line" :class="{ error: lineOf(spell.spellId, caster.id)!.missing }">{{ lineOf(spell.spellId, caster.id)!.text }}</span>
               </div>
               <button v-if="spell.cast" type="button" class="button button-quiet" :aria-label="`Restore ${spellName(spell.spellId)}`" @click="openRestore(caster.id, index, caster.cl)">Restore</button>
               <button v-else type="button" class="button button-secondary" :aria-label="`Cast ${spellName(spell.spellId)}${lineOf(spell.spellId, caster.id)?.missing ? ' anyway' : ''}`"
-                :disabled="caster.id === 'magus' && !validMagusCast(index)"
+                :disabled="checksPreparation(caster.id) && !validClassCast(caster.id, index)"
                 @click="castRow(caster.id, index, spell, caster.cl)">{{ lineOf(spell.spellId, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
               <button v-if="spell.cast && caster.id === 'magus' && canRecall" type="button" class="button button-secondary"
                 :aria-label="`Recall ${spellName(spell.spellId)}`" @click="recalling = index">Recall</button>

@@ -1250,3 +1250,36 @@ entries:
     levels: { inquisitor: 1 }
     school: enchantment
     descriptors: [mind-affecting]
+  - id: putrefy-food-and-drink
+    name: Putrefy Food and Drink
+    levels: { witch: 0 }
+    school: transmutation
+    descriptors: []
+  - id: ill-omen
+    name: Ill Omen
+    levels: { witch: 1 }
+    school: enchantment
+    descriptors: [compulsion, mind-affecting]
+    potion: true
+  - id: mask-dweomer
+    name: Mask Dweomer
+    levels: { witch: 1 }
+    school: illusion
+    descriptors: [glamer]
+    potion: true
+  - id: vomit-swarm
+    name: Vomit Swarm
+    levels: { witch: 2 }
+    school: conjuration
+    descriptors: [summoning]
+  - id: screech
+    name: Screech
+    levels: { witch: 3 }
+    school: evocation
+    descriptors: [sonic]
+  - id: spite
+    name: Spite
+    levels: { witch: 4 }
+    school: abjuration
+    descriptors: []
+    components: { materials: [{ item: rare-inks-250 }] }

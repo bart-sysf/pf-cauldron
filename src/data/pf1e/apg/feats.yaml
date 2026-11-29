@@ -1256,3 +1256,10 @@ entries:
       - kind: class-feature
         id: oracle-revelation
     effects: []
+  - id: extra-hex
+    name: Extra Hex
+    category: general
+    repeatable: true
+    note: Choose one additional hex for which you qualify each time you take this feat.
+    prerequisites: [{ kind: class-feature, id: witch-hex }]
+    effects: []

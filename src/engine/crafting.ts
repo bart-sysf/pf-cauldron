@@ -9,7 +9,7 @@ import { acquire, payCrafting, setBroken, spellbookIds, type Ids } from './inven
 import { useSlot } from './session';
 import { castPrepared } from './spell-casting';
 import { consumeComponents, craftComponents } from './spell-components';
-import { isPreparedCaster } from './spell-preparation';
+import { isPreparedCaster, prepContext } from './spell-preparation';
 import { arcaneClasses, minCasterLevel, spellItemBasis, spellItemName, spellItemPrice, type SpellKind } from './spell-items';
 import { spellLevelFor } from './spell-progression';
 
@@ -52,13 +52,13 @@ export const scrollKindFor = (classId: string): SpellKind => arcaneClasses.inclu
 export function eligibleSpells(catalog: Catalog, choices: CharacterChoices, result: Evaluated, form: CraftForm, classId: string): { spell: Spell; level: number }[] {
   const crafter = craftingClasses(result).find(({ id }) => id === classId);
   const characterClass = catalog.classes.find(({ id }) => id === classId);
-  if (!crafter || !characterClass) return [];
+  if (!crafter || !characterClass || (classId === 'witch' && prepContext(catalog, choices, result.progression, classId)?.missingFamiliar)) return [];
   const casting = crafter.casting;
   const prepared = isPreparedCaster(characterClass);
-  const book = classId === 'wizard' || classId === 'magus' ? spellbookIds(choices, catalog, casting, classId) : undefined;
+  const book = classId === 'wizard' || classId === 'magus' || classId === 'witch' ? spellbookIds(choices, catalog, casting, classId) : undefined;
   const known = new Set([...casting.granted, ...casting.learned].map(({ id }) => id));
   return catalog.spells.flatMap((spell) => {
-    const level = classId === 'oracle' ? casting.learnableLevels?.[spell.id] : spell.levels[classId];
+    const level = classId === 'oracle' ? casting.learnableLevels?.[spell.id] : classId === 'witch' ? spellLevelFor(spell, classId, casting) : spell.levels[classId];
     if (level === undefined) return [];
     if (classId === 'oracle' && (spellLevelFor(spell, classId, casting) !== level
       || spellItemBasis(catalog, spell, form, form === 'scroll' ? 'divine' : undefined)?.level !== level)) return [];
@@ -379,7 +379,10 @@ export function finishMagic(catalog: Catalog, choices: CharacterChoices, result:
   const cursed = input.total <= dc - 5;
   const made = acquire(inventory, catalog, {
     itemId: project.form, quantity: 1, size: result.stats.size, crafted: true, ...(cursed ? { cursed: true as const } : {}),
-    spell: { spellId: project.spellId, casterLevel: project.casterLevel, ...(project.spellKind ? { kind: project.spellKind } : {}) },
+    spell: {
+      spellId: project.spellId, casterLevel: project.casterLevel, ...(project.spellKind ? { kind: project.spellKind } : {}),
+      ...(project.classId === 'witch' ? { craftedBasis: { level: project.spellLevel, minCl: minCasterLevel(catalog, 'witch', project.spellLevel) ?? 1 } } : {}),
+    },
   }, ids);
   if (!made.ok) return made;
   return done(cursed ? 'cursed' : 'crafted', { inventory: made.inventory },

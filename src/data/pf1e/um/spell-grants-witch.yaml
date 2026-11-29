@@ -1,0 +1,133 @@
+# Pathfinder RPG Ultimate Magic Witch. See PROVENANCE.md.
+kind: spell-grants
+witch:
+  witch-patron-ancestors:
+    - { at: 2, level: 1, spell: bless }
+    - { at: 4, level: 2, spell: aid }
+    - { at: 6, level: 3, spell: prayer }
+    - { at: 8, level: 4, spell: blessing-of-fervor }
+    - { at: 10, level: 5, spell: commune }
+    - { at: 12, level: 6, spell: heroism-greater }
+    - { at: 14, level: 7, spell: refuge }
+    - { at: 16, level: 8, spell: euphoric-tranquility }
+    - { at: 18, level: 9, spell: weird }
+  witch-patron-death:
+    - { at: 2, level: 1, spell: deathwatch }
+    - { at: 4, level: 2, spell: blessing-of-courage-and-life }
+    - { at: 6, level: 3, spell: speak-with-dead }
+    - { at: 8, level: 4, spell: rest-eternal }
+    - { at: 10, level: 5, spell: suffocation }
+    - { at: 12, level: 6, spell: circle-of-death }
+    - { at: 14, level: 7, spell: finger-of-death }
+    - { at: 16, level: 8, spell: symbol-of-death }
+    - { at: 18, level: 9, spell: power-word-kill }
+  witch-patron-enchantment:
+    - { at: 2, level: 1, spell: unnatural-lust }
+    - { at: 4, level: 2, spell: calm-emotions }
+    - { at: 6, level: 3, spell: unadulterated-loathing }
+    - { at: 8, level: 4, spell: overwhelming-grief }
+    - { at: 10, level: 5, spell: dominate-person }
+    - { at: 12, level: 6, spell: geas-quest }
+    - { at: 14, level: 7, spell: euphoric-tranquility }
+    - { at: 16, level: 8, spell: demand }
+    - { at: 18, level: 9, spell: dominate-monster }
+  witch-patron-healing:
+    - { at: 2, level: 1, spell: remove-fear }
+    - { at: 4, level: 2, spell: restoration-lesser }
+    - { at: 6, level: 3, spell: remove-disease }
+    - { at: 8, level: 4, spell: restoration }
+    - { at: 10, level: 5, spell: cleanse }
+    - { at: 12, level: 6, spell: pillar-of-life }
+    - { at: 14, level: 7, spell: restoration-greater }
+    - { at: 16, level: 8, spell: cure-critical-wounds-mass }
+    - { at: 18, level: 9, spell: true-resurrection }
+  witch-patron-insanity:
+    - { at: 2, level: 1, spell: memory-lapse }
+    - { at: 4, level: 2, spell: hideous-laughter }
+    - { at: 6, level: 3, spell: distracting-cacophony }
+    - { at: 8, level: 4, spell: confusion }
+    - { at: 10, level: 5, spell: mind-fog }
+    - { at: 12, level: 6, spell: envious-urge }
+    - { at: 14, level: 7, spell: insanity }
+    - { at: 16, level: 8, spell: symbol-of-insanity }
+    - { at: 18, level: 9, spell: overwhelming-presence }
+  witch-patron-light:
+    - { at: 2, level: 1, spell: dancing-lantern }
+    - { at: 4, level: 2, spell: continual-flame }
+    - { at: 6, level: 3, spell: daylight }
+    - { at: 8, level: 4, spell: rainbow-pattern }
+    - { at: 10, level: 5, spell: fire-snake }
+    - { at: 12, level: 6, spell: sirocco }
+    - { at: 14, level: 7, spell: sunbeam }
+    - { at: 16, level: 8, spell: sunburst }
+    - { at: 18, level: 9, spell: fiery-body }
+  witch-patron-moon:
+    - { at: 2, level: 1, spell: darkness }
+    - { at: 4, level: 2, spell: darkvision }
+    - { at: 6, level: 3, spell: owl-s-wisdom }
+    - { at: 8, level: 4, spell: moonstruck }
+    - { at: 10, level: 5, spell: aspect-of-the-wolf }
+    - { at: 12, level: 6, spell: control-water }
+    - { at: 14, level: 7, spell: lunar-veil }
+    - { at: 16, level: 8, spell: horrid-wilting }
+    - { at: 18, level: 9, spell: meteor-swarm }
+  witch-patron-occult:
+    - { at: 2, level: 1, spell: detect-undead }
+    - { at: 4, level: 2, spell: command-undead }
+    - { at: 6, level: 3, spell: twilight-knife }
+    - { at: 8, level: 4, spell: black-tentacles }
+    - { at: 10, level: 5, spell: snake-staff }
+    - { at: 12, level: 6, spell: create-undead }
+    - { at: 14, level: 7, spell: waves-of-exhaustion }
+    - { at: 16, level: 8, spell: trap-the-soul }
+    - { at: 18, level: 9, spell: gate }
+  witch-patron-portents:
+    - { at: 2, level: 1, spell: ill-omen }
+    - { at: 4, level: 2, spell: locate-object }
+    - { at: 6, level: 3, spell: blood-biography }
+    - { at: 8, level: 4, spell: divination }
+    - { at: 10, level: 5, spell: contact-other-plane }
+    - { at: 12, level: 6, spell: legend-lore }
+    - { at: 14, level: 7, spell: vision }
+    - { at: 16, level: 8, spell: moment-of-prescience }
+    - { at: 18, level: 9, spell: foresight }
+  witch-patron-spirits:
+    - { at: 2, level: 1, spell: ghostbane-dirge }
+    - { at: 4, level: 2, spell: invisibility }
+    - { at: 6, level: 3, spell: speak-with-dead }
+    - { at: 8, level: 4, spell: spiritual-ally }
+    - { at: 10, level: 5, spell: ghostbane-dirge-mass }
+    - { at: 12, level: 6, spell: shadow-walk }
+    - { at: 14, level: 7, spell: ethereal-jaunt }
+    - { at: 16, level: 8, spell: planar-ally }
+    - { at: 18, level: 9, spell: etherealness }
+  witch-patron-stars:
+    - { at: 2, level: 1, spell: faerie-fire }
+    - { at: 4, level: 2, spell: dust-of-twilight }
+    - { at: 6, level: 3, spell: guiding-star }
+    - { at: 8, level: 4, spell: wandering-star-motes }
+    - { at: 10, level: 5, spell: dream }
+    - { at: 12, level: 6, spell: cloak-of-dreams }
+    - { at: 14, level: 7, spell: circle-of-clarity }
+    - { at: 16, level: 8, spell: euphoric-tranquility }
+    - { at: 18, level: 9, spell: astral-projection }
+  witch-patron-time:
+    - { at: 2, level: 1, spell: ventriloquism }
+    - { at: 4, level: 2, spell: silence }
+    - { at: 6, level: 3, spell: haste }
+    - { at: 8, level: 4, spell: threefold-aspect }
+    - { at: 10, level: 5, spell: teleport }
+    - { at: 12, level: 6, spell: disintegrate }
+    - { at: 14, level: 7, spell: expend }
+    - { at: 16, level: 8, spell: temporal-stasis }
+    - { at: 18, level: 9, spell: time-stop }
+  witch-patron-vengeance:
+    - { at: 2, level: 1, spell: burning-hands }
+    - { at: 4, level: 2, spell: burning-gaze }
+    - { at: 6, level: 3, spell: pain-strike }
+    - { at: 8, level: 4, spell: shout }
+    - { at: 10, level: 5, spell: symbol-of-pain }
+    - { at: 12, level: 6, spell: pain-strike-mass }
+    - { at: 14, level: 7, spell: phantasmal-revenge }
+    - { at: 16, level: 8, spell: incendiary-cloud }
+    - { at: 18, level: 9, spell: winds-of-vengeance }

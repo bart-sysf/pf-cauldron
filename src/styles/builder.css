@@ -876,7 +876,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .seg button:first-child { border-inline-start: 0; }
 .seg button:hover { background: var(--selected); }
 .seg button[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
-.class-switch, .sub-tabs { margin-block: 0 1rem; margin-inline-end: .75rem; }
+.spell-switches { display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin-block-end: 1rem; }
 .board-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
 .board-status { margin-inline-start: auto; color: var(--muted); font-size: .875rem; }
 .spell-board { border: 1px solid var(--line); border-radius: .875rem; background: var(--paper); min-width: 0; }
