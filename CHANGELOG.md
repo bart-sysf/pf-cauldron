@@ -1,3 +1,21 @@
+# [1.30.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.29.0...v1.30.0) (2026-11-29)
+
+
+### Bug Fixes
+
+* address Oracle verification findings ([92d02e6](https://github.com/bart-sysf/pf-cauldron/commit/92d02e67ad94d5b06c3add3dc2ef263bd68a1d0a))
+* complete Magus combat choices ([29dab5f](https://github.com/bart-sysf/pf-cauldron/commit/29dab5f78885370ef7d34c0ce8113a599a808da0))
+* verify Magus save validation and table guidance ([49fb608](https://github.com/bart-sysf/pf-cauldron/commit/49fb6086891f35ee082dd182e605206e1b71fb73))
+* verify Ultimate Magic attribution and inherited focus ([0efe226](https://github.com/bart-sysf/pf-cauldron/commit/0efe226107e33b1715741e933b1331bd35ca5469))
+
+
+### Features
+
+* add cavalier and samurai classes ([7939436](https://github.com/bart-sysf/pf-cauldron/commit/79394362a861f411fb6c110e7d2187259fe8e3f7))
+* add the APG Oracle class ([b5f9eaa](https://github.com/bart-sysf/pf-cauldron/commit/b5f9eaa2cd59c490f9066fb94e51552709edb602))
+* add the Ultimate Magic Magus ([5fd63aa](https://github.com/bart-sysf/pf-cauldron/commit/5fd63aa68cd25a43f2cec1e34a2a49e70520971b))
+* add Ultimate Magic spells and feats ([ffc9f8a](https://github.com/bart-sysf/pf-cauldron/commit/ffc9f8a42848c7a9dc957bfe72afec51aa1ea4eb))
+
 # [1.29.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.28.0...v1.29.0) (2026-11-28)
 
 
