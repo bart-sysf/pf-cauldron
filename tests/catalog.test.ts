@@ -317,8 +317,8 @@ entries:
   it('has a spell text for every APG spell and no others', () => {
     const texts = parseSpellTexts('texts/spells.yaml', readFileSync(new URL('texts/spells.yaml', apgRoot), 'utf8'));
     const ids = coreCatalog.spells.filter(({ id }) => coreCatalog.sourceIdByKind.spells[id] === 'apg').map(({ id }) => id);
-    expect(ids).toHaveLength(235);
-    expect(texts.size).toBe(235);
+    expect(ids).toHaveLength(241);
+    expect(texts.size).toBe(241);
     expect(ids.filter((id) => !texts.has(id))).toEqual([]);
     expect(texts.get('feather-step')?.description.length).toBeGreaterThan(0);
   });
@@ -376,9 +376,9 @@ entries:
       expect(companions.filter(({ type }) => type === 'familiar')).toHaveLength(11);
     });
     it('maps every companion class choice option to exactly one entry', () => {
-      const grants = ['druid-companion', 'ranger-companion', 'paladin-mount', 'wizard-familiar', 'sorcerer-familiar'];
+      const grants = ['druid-companion', 'ranger-companion', 'paladin-mount', 'wizard-familiar', 'sorcerer-familiar', 'magus-familiar', 'witch-familiar'];
       const options = coreCatalog.choiceOptions.filter(({ grantId }) => grantId && grants.includes(grantId));
-      for (const option of options) expect(companions.filter(({ optionIds }) => optionIds.includes(option.id))).toHaveLength(1);
+      for (const option of options) expect(coreCatalog.companions.filter(({ optionIds }) => optionIds.includes(option.id))).toHaveLength(1);
     });
     it('rejects an unknown option reference', () => {
       const input = files();

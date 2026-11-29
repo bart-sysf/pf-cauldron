@@ -1180,3 +1180,8 @@ entries:
     levels: { magus: 4 }
     school: abjuration
     descriptors: []
+  - id: cackling-skull
+    name: Cackling Skull
+    levels: { witch: 3 }
+    school: illusion
+    descriptors: [glamer]

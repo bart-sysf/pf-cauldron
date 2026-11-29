@@ -5,7 +5,7 @@ import type { InventoryEntry } from '../engine/character';
 import { customName, isBasicAmmo } from '../engine/customization';
 import { useTableItem } from '../engine/item-use';
 import { spellLevelFor } from '../engine/spell-progression';
-import { spellItemBasis } from '../engine/spell-items';
+import { arcaneClasses, divineClasses, spellItemBasis } from '../engine/spell-items';
 import { ids, useInventory } from './useInventory';
 import type { TableProps } from './useTable';
 import { useTableUndo } from './useTableUndo';
@@ -34,7 +34,8 @@ const scrollNote = (entry: InventoryEntry, item: Item) => {
   if (item.type !== 'spell-item' || item.form !== 'scroll' || !entry.spellId || !entry.casterLevel) return undefined;
   const spell = props.catalog.spells.find(({ id }) => id === entry.spellId);
   if (!spell) return undefined;
-  const levels = props.result.progression.classHistory.filter(({ id, casting }) => casting && spellLevelFor(spell, id, casting) !== undefined)
+  const classes = entry.spellKind === 'arcane' ? arcaneClasses : entry.spellKind === 'divine' ? divineClasses : undefined;
+  const levels = props.result.progression.classHistory.filter(({ id, casting }) => casting && (!classes || classes.includes(id)) && spellLevelFor(spell, id, casting) !== undefined)
     .map(({ casting }) => casting!.casterLevel);
   if (!levels.length) return 'Not on your list: Use Magic Device';
   return entry.casterLevel > Math.max(...levels) ? `Caster level check DC ${entry.casterLevel + 1}` : undefined;

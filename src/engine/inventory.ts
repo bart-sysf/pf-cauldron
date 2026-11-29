@@ -52,9 +52,16 @@ const log = (inventory: Inventory, transaction: InventoryTransaction): Inventory
   ({ ...inventory, log: [...inventory.log, transaction] });
 const withLog = (entries: InventoryEntry[], inventory: Inventory) => ({ ...inventory, entries });
 
-export function startInventory(cp: number, label: string, ids: Ids): Outcome {
+export function startingGoldPending(inventory: Inventory | undefined) {
+  return !inventory || (inventory.coins === 0 && !inventory.entries.length && inventory.log.length > 0 &&
+    inventory.log.every(({ kind, witchLearning }) => kind === 'learn-witch' && witchLearning?.method === 'familiar'));
+}
+
+export function startInventory(cp: number, label: string, ids: Ids, previous?: Inventory): Outcome {
   if (!Number.isInteger(cp) || cp < 0) return refuse('Starting gold must be zero or more.');
-  return { ok: true, inventory: { coins: cp, entries: [], log: [{ id: ids.id, at: ids.at, kind: 'start', label, cp }] } };
+  if (!startingGoldPending(previous)) return refuse('Starting gold was already entered.');
+  const transaction: InventoryTransaction = { id: ids.id, at: ids.at, kind: 'start', label, cp };
+  return { ok: true, inventory: { ...previous, coins: cp, entries: [], log: [...previous?.log ?? [], transaction] } };
 }
 
 export function adjustGold(inventory: Inventory, cp: number, ids: Ids): Outcome {
@@ -101,7 +108,7 @@ export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders:
   && entry.paid === other.paid
   // Entries with uses count down on their own, so they never merge.
   && entry.usesTotal === undefined && other.usesTotal === undefined
-  && entry.spellId === other.spellId && entry.casterLevel === other.casterLevel && entry.spellKind === other.spellKind
+  && entry.spellId === other.spellId && entry.spellLevel === other.spellLevel && entry.casterLevel === other.casterLevel && entry.spellKind === other.spellKind
   && entry.cursed === other.cursed && entry.broken === other.broken
   && entry.strengthRating === other.strengthRating && entry.location === other.location && !entry.grip && !other.grip
   && entry.worn === other.worn
@@ -129,7 +136,7 @@ export interface Purchase {
   /** The house rule: basic ammunition costs nothing. */
   freeAmmo?: boolean;
   /** Potions, scrolls and wands: the spell, and for a wand its charges (1 to 50, default 50). */
-  spell?: { spellId: string; casterLevel: number; kind?: SpellKind; charges?: number };
+  spell?: { spellId: string; casterLevel: number; kind?: SpellKind; charges?: number; craftedBasis?: { level: number; minCl: number } };
   /** Made by the crafter: costs nothing and is logged as crafted. */
   crafted?: true;
   /** A spell item from a failed crafting check. */
@@ -186,15 +193,16 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   const rated = item.id === 'composite-longbow' || item.id === 'composite-shortbow';
   const strengthRating = rated ? purchase.strengthRating ?? 0 : undefined;
   const custom = normalizeCustom(catalog, purchase.custom ?? {});
-  let spellFields: Pick<InventoryEntry, 'spellId' | 'casterLevel' | 'spellKind' | 'cursed'> = {};
+  let spellFields: Pick<InventoryEntry, 'spellId' | 'spellLevel' | 'casterLevel' | 'spellKind' | 'cursed'> = {};
   let charges: number | undefined;
   if (item.type === 'spell-item') {
     const spell = purchase.spell && catalog.spells.find(({ id }) => id === purchase.spell!.spellId);
     if (!purchase.spell || !spell) return refuse('Choose a spell.');
     const kinds = item.form === 'scroll' ? scrollKinds(spell) : [];
     const kind = item.form === 'scroll' ? purchase.spell.kind ?? (kinds.length === 1 ? kinds[0] : undefined) : undefined;
-    if (item.form === 'scroll' && (!kind || !kinds.includes(kind))) return refuse('Choose arcane or divine.');
-    const basis = spellItemBasis(catalog, spell, item.form, kind);
+    const craftedBasis = purchase.crafted ? purchase.spell.craftedBasis : undefined;
+    if (item.form === 'scroll' && (!kind || (!craftedBasis && !kinds.includes(kind)))) return refuse('Choose arcane or divine.');
+    const basis = craftedBasis ?? spellItemBasis(catalog, spell, item.form, kind);
     if (!basis) return refuse(`${spell.name} can't be made into a ${item.form}.`);
     const casterLevel = purchase.spell.casterLevel;
     if (!Number.isInteger(casterLevel) || casterLevel < basis.minCl || casterLevel > 20) {
@@ -203,14 +211,14 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
     charges = item.form === 'wand' ? purchase.spell.charges ?? wandCharges : undefined;
     if (charges !== undefined && (!Number.isInteger(charges) || charges < 1 || charges > wandCharges)) return refuse('Choose from 1 to 50 charges.');
     if (item.form === 'wand' && purchase.quantity !== 1) return refuse('Wands are bought one at a time.');
-    spellFields = { spellId: spell.id, casterLevel, ...(kind ? { spellKind: kind } : {}), ...(purchase.cursed ? { cursed: true as const } : {}) };
+    spellFields = { spellId: spell.id, casterLevel, ...(craftedBasis ? { spellLevel: craftedBasis.level } : {}), ...(kind ? { spellKind: kind } : {}), ...(purchase.cursed ? { cursed: true as const } : {}) };
   }
   const wanted = { itemId: item.id, size: purchase.size, strengthRating, ...spellFields,
     ...(item.type === 'wondrous' ? { choices: purchase.custom?.choices } : custom) };
   const problem = validateCustomization(catalog, { ...wanted, strengthened: purchase.custom?.strengthened });
   if (problem) return refuse(problem);
   const unit = item.type === 'spell-item' && item.form === 'wand' && spellFields.spellId
-    ? spellItemPrice('wand', spellItemBasis(catalog, catalog.spells.find(({ id }) => id === spellFields.spellId)!, 'wand')!.level,
+    ? spellItemPrice('wand', spellFields.spellLevel ?? spellItemBasis(catalog, catalog.spells.find(({ id }) => id === spellFields.spellId)!, 'wand')!.level,
       spellFields.casterLevel!, charges)
     : customPrice(catalog, { ...wanted, paid });
   const cost = purchase.free || purchase.crafted || (purchase.freeAmmo && isBasicAmmo(wanted, item)) ? 0 : unit * purchase.quantity;
@@ -640,11 +648,15 @@ export function scribe(inventory: Inventory, catalog: Catalog, spellId: string, 
 export const spellbookCapacity = 100;
 /** Granted (starting cantrips), learned and scribed spells of one class. */
 export function spellbookIds(choices: Pick<CharacterChoices, 'inventory'>, catalog: Catalog,
-  casting: { granted: Spell[]; learned: Spell[] } | undefined, owner: SpellbookClass = 'wizard'): Set<string> {
+  casting: { granted: Spell[]; learned: Spell[] } | undefined, owner: SpellbookClass | 'witch' = 'wizard'): Set<string> {
   const known = new Set(catalog.spells.filter(({ levels }) => levels[owner] !== undefined).map(({ id }) => id));
   const ids = new Set<string>();
   for (const spell of [...casting?.granted ?? [], ...casting?.learned ?? []]) ids.add(spell.id);
   for (const transaction of choices.inventory?.log ?? []) {
+    if (owner === 'witch' && transaction.kind === 'learn-witch' && !transaction.undone
+      && transaction.witchLearning?.learned && known.has(transaction.witchLearning.spellId)) {
+      ids.add(transaction.witchLearning.spellId);
+    }
     if (transaction.kind === 'scribe' && (transaction.spellbookClass ?? 'wizard') === owner
       && !transaction.undone && transaction.spellId && known.has(transaction.spellId)) ids.add(transaction.spellId);
   }
@@ -704,6 +716,19 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
       ? entries.filter((candidate) => candidate.key !== current.key)
         .map((candidate) => candidate === twin ? { ...candidate, quantity: candidate.quantity + current.quantity } : candidate)
       : entries.map((candidate) => candidate.key === current.key ? restored : candidate);
+  } else if (transaction.kind === 'learn-witch' && transaction.witchLearning?.method === 'scroll') {
+    const snapshot = transaction.entry;
+    if (!snapshot || transaction.quantity !== 1) return refuse('This scroll can no longer be restored.');
+    const existing = entries.find(({ key }) => key === snapshot.key);
+    if (existing && (!sameStack(existing, snapshot, holdersOf(entries)) || existing.location !== 'carried')) {
+      return refuse('The scroll stack has changed.');
+    }
+    if (snapshot.container && !entries.some(({ key, location }) => key === snapshot.container && location === 'equipped')) {
+      return refuse('The scroll’s container is no longer equipped.');
+    }
+    entries = existing
+      ? entries.map((entry) => entry === existing ? { ...entry, quantity: entry.quantity + 1 } : entry)
+      : merge(entries, { ...snapshot, quantity: 1 });
   } else if (transaction.kind === 'use') {
     const before = transaction.entry;
     if (!before) return refuse('This entry can no longer be undone.');
@@ -732,7 +757,7 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
 }
 
 export const startingWealth: Record<string, number> = {
-  barbarian: 3, bard: 3, cleric: 4, druid: 2, fighter: 5, magus: 4, monk: 1, oracle: 3, paladin: 5, ranger: 5, rogue: 4, sorcerer: 2, wizard: 2,
+  barbarian: 3, bard: 3, cleric: 4, druid: 2, fighter: 5, magus: 4, monk: 1, oracle: 3, paladin: 5, ranger: 5, rogue: 4, sorcerer: 2, witch: 3, wizard: 2,
 };
 export function startingGold(catalog: Catalog, classId: string) {
   const dice = startingWealth[classId];

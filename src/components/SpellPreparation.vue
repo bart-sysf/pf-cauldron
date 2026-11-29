@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, ref } from 'vue';
+import { turnedOffExpansionSpell } from '../catalog/character-catalog';
 import type { Catalog } from '../catalog/types';
 import type { Inventory, PreparedSpell } from '../engine/character';
 import {
-  domainName, findSpell, heldDomains, isOpposition, metamagicTag, preparationSlots, spontaneousKind, spontaneousSpell,
+  domainName, findSpell, heldDomains, isOpposition, metamagicTag, preparationLevel, preparationSlots, spellAvailability, spontaneousKind, spontaneousSpell, validPreparedInstance,
   type SlotKind,
 } from '../engine/spell-preparation';
 import { componentLine, slotWarning } from '../engine/spell-components';
@@ -56,7 +57,18 @@ const rovingKey = ref('');
 const rovingIndex = computed(() => Math.max(0, flat.value.findIndex(({ key }) => key === rovingKey.value)));
 const warningFor = (row: Row) => row.entry ? slotWarning(props.catalog, row.entry.spellId, ctx.value.characterClass.id, props.inventory) : undefined;
 const lineFor = (row: Row) => row.entry ? componentLine(props.catalog, row.entry.spellId, ctx.value.characterClass.id, props.inventory) : undefined;
-const slotName = (row: Row) => row.entry ? props.api.spellName(row.entry.spellId) : `an empty level ${row.level} slot`;
+const sourceProblem = (id: string) => turnedOffExpansionSpell(props.catalog, id, 'Remove it from your prepared spells', ctx.value.characterClass.id);
+const slotName = (row: Row) => row.entry
+  ? (ctx.value.characterClass.id === 'witch' && sourceProblem(row.entry.spellId)?.name) || props.api.spellName(row.entry.spellId)
+  : `an empty level ${row.level} slot`;
+const unavailable = (row: Row) => {
+  if (ctx.value.characterClass.id !== 'witch' || !row.entry || row.index === undefined) return;
+  const spell = findSpell(props.catalog, row.entry.spellId);
+  if (!spell) return sourceProblem(row.entry.spellId)?.message ?? 'This spell is unavailable.';
+  const availability = spellAvailability(spell, ctx.value, { level: row.level, slot: row.kind });
+  if (!availability.ok) return availability.reason;
+  if (!validPreparedInstance(prepared.value, row.index, ctx.value)) return 'This preparation does not fit the available slots.';
+};
 
 function isActive(row: Row) {
   const active = props.api.active.value;
@@ -93,8 +105,7 @@ function switchDomain(row: Row) {
 const baseLevel = (entry: PreparedSpell) => {
   const spell = findSpell(props.catalog, entry.spellId);
   if (!spell) return entry.slotLevel;
-  return spell.levels[ctx.value.characterClass.id]
-    ?? Number(Object.entries(props.catalog.spellGrants.domains[entry.domain ?? ''] ?? {}).find(([, id]) => id === entry.spellId)?.[0] ?? entry.slotLevel);
+  return preparationLevel(spell, ctx.value, entry.slot) ?? entry.slotLevel;
 };
 const emptyLabel = (row: Row) => {
   const word = orisons.value.toLowerCase().slice(0, -1);
@@ -116,6 +127,7 @@ const status = computed(() => props.api.basedOnName.value
       <button type="button" class="button button-secondary" @click="api.clearSlots">Clear all</button>
       <span v-if="status" class="board-status" role="status">{{ status }}</span>
     </div>
+    <p v-if="ctx.missingFamiliar" class="section-note">Choose a familiar before preparing Witch spells.</p>
     <p v-if="kind === 'unchosen'" class="section-note">
       <a :href="channelHref">Choose positive or negative energy</a> to see spontaneous spells.
     </p>
@@ -140,7 +152,9 @@ const status = computed(() => props.api.basedOnName.value
           </span>
           <span class="slot-body">
             <template v-if="row.entry">
-              <strong class="slot-name">{{ api.spellName(row.entry.spellId) }}</strong>
+              <strong class="slot-name">{{ slotName(row) }}</strong>
+              <span v-if="unavailable(row)" class="slot-warning">{{ unavailable(row) }}</span>
+              <span v-if="ctx.casting.patronNotes?.[row.entry.spellId]" class="slot-note">{{ ctx.casting.patronNotes[row.entry.spellId] }}</span>
               <span v-for="id in row.entry.metamagic ?? []" :key="id" class="mm">{{ metamagicTag(id) }}</span>
               <span v-if="row.double" class="mm">Opposition · 2 slots</span>
               <span v-if="baseLevel(row.entry) !== row.entry.slotLevel" class="slot-note">Level {{ baseLevel(row.entry) }} spell in a level {{ row.entry.slotLevel }} slot</span>

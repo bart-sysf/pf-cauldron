@@ -25,12 +25,12 @@ const spell = (id: string) => coreCatalog.spells.find((entry) => entry.id === id
 const learned = (choices: CharacterChoices) =>
   sheet(choices).progression.classHistory.find(({ id }) => id === choices.classId)?.casting?.learned.map(({ id }) => id);
 
-it('bundles 225 UM spells by default and loads their individual spell texts', async () => {
+it('bundles 226 UM spells by default and loads their individual spell texts', async () => {
   expect(coreCatalog.manifests).toContainEqual(expect.objectContaining({ id: 'um', book }));
   const catalog = characterCatalog(coreCatalog, character('wizard', { disabledSources: ['uc'] }));
   const spells = catalog.spells.filter(({ id }) => catalog.sourceIdByKind.spells[id] === 'um');
-  expect(spells).toHaveLength(225);
-  expect(new Set(spells.map(({ id }) => id)).size).toBe(225);
+  expect(spells).toHaveLength(226);
+  expect(new Set(spells.map(({ id }) => id)).size).toBe(226);
   expect(catalog.spells.some(({ id }) => id === 'litany-of-sloth')).toBe(false);
   const texts = await loadSpellTexts();
   for (const { id, levels } of spells) {

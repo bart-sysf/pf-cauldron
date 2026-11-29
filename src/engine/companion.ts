@@ -72,6 +72,7 @@ const familiarContributions = [
   { classId: 'wizard', bondId: 'wizard-bond-familiar', offset: 0 },
   { classId: 'sorcerer', bondId: 'sorcerer-bond-familiar', offset: 0 },
   { classId: 'magus', bondId: 'magus-arcana-familiar', offset: 0 },
+  { classId: 'witch', bondId: 'witch-familiar-bond', offset: 0 },
 ];
 const sources: readonly CompanionSource[] = [
   { grantId: 'druid-companion', kind: 'animal', classId: 'druid', contributions: animalContributions },
@@ -83,6 +84,7 @@ const sources: readonly CompanionSource[] = [
   { grantId: 'wizard-familiar', kind: 'familiar', classId: 'wizard', contributions: familiarContributions },
   { grantId: 'sorcerer-familiar', kind: 'familiar', classId: 'sorcerer', contributions: familiarContributions },
   { grantId: 'magus-familiar', kind: 'familiar', classId: 'magus', contributions: familiarContributions },
+  { grantId: 'witch-familiar', kind: 'familiar', classId: 'witch', contributions: familiarContributions },
   {
     grantId: 'cavalier-mount', kind: 'mount', classId: 'cavalier', subLabel: 'Cavalier mount',
     contributions: [{ classId: 'cavalier', offset: 0 }],
@@ -296,6 +298,7 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
       ...(band >= 2 ? ['Deliver touch spells'] : []), ...(band >= 3 ? ['Speak with master'] : []),
       ...(band >= 4 ? ['Speak with animals of its kind'] : []), ...(sr ? [`Spell resistance ${sr}`] : []),
       ...(band >= 7 ? ['Scry on familiar (1/day)'] : []),
+      ...((result.classBreakdown.find(({ id }) => id === 'witch')?.level ?? 0) >= 3 ? ['Deliver touch hexes'] : []),
     ];
     const masterRanks = new Map(result.skills.filter(({ rank }) => rank > 0).map(({ id, rank }) => [id, rank]));
     const familiarClass = [...classSkills.filter((id) => id !== 'fly' || entry.speed.fly), ...Object.keys(entry.skills ?? {})];

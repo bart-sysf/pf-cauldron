@@ -26,6 +26,7 @@ export interface PrepContext {
   /** Permanent spellbook contents. */
   spellbook?: ReadonlySet<string>;
   knowledge?: ReadonlySet<string>;
+  missingFamiliar?: boolean;
 }
 export interface LevelSlots { level: number; regular: number; domain: 0 | 1; school: 0 | 1; dc: number | null }
 export type Availability = { ok: true; note?: string } | { ok: false; reason: string };
@@ -149,9 +150,10 @@ export function spellAvailability(spell: Spell, ctx: PrepContext, target: Target
       return { ok: false, reason: row ? `Level ${level} spells from ${name} level ${row.level}` : `Level ${level} spells aren't available to a ${name}` };
     }
   }
+  if (ctx.missingFamiliar) return { ok: false, reason: 'Choose a familiar before preparing Witch spells' };
   if (ctx.characterClass.progression?.casting?.mode === 'spellbook' && ctx.spellbook
-    && spell.id !== 'read-magic' && !ctx.spellbook.has(spell.id) && !ctx.knowledge?.has(spell.id)) {
-    return { ok: false, reason: 'Not in your spellbook' };
+    && (classId === 'witch' || spell.id !== 'read-magic') && !ctx.spellbook.has(spell.id) && !ctx.knowledge?.has(spell.id)) {
+    return { ok: false, reason: classId === 'witch' ? 'Not in your familiar’s spells' : 'Not in your spellbook' };
   }
   const onList = spellLevelFor(spell, classId, ctx.casting) !== undefined;
   const granted = domainLevel(spell.id, ctx);
@@ -163,6 +165,8 @@ export function spellAvailability(spell: Spell, ctx: PrepContext, target: Target
     if (!school || spell.school !== school) return { ok: false, reason: `Not ${/^[aeiou]/.test(school ?? 'x') ? 'an' : 'a'} ${school ?? 'specialty school'} spell` };
   }
   if (target.slot === 'domain' && !granted) return { ok: false, reason: 'Not a domain spell' };
+  const disabled = !onList && turnedOffExpansionSpell(ctx.catalog, spell.id, 'Remove it from your prepared spells', classId);
+  if (disabled) return { ok: false, reason: disabled.message };
   if (!onList && !granted) return { ok: false, reason: `Not on the ${ctx.characterClass.name.toLowerCase()} spell list` };
   if (ctx.knowledge?.has(spell.id) && !ctx.spellbook?.has(spell.id)) return { ok: true, note: 'Knowledge Pool · temporary' };
   if (target.slot === 'regular' && isOpposition(spell, ctx)) return { ok: true, note: 'Opposition school · uses 2 slots' };
@@ -406,6 +410,7 @@ export const isPreparedCaster = (characterClass: CharacterClass) => characterCla
 interface ProgressionView {
   classHistory: { id: string; casting?: PrepContext['casting'] }[];
   state: { scores: Record<string, { score: number | null }> };
+  currentAbilities?: Record<string, { score: number | null }>;
   ownedFeatureIds: ReadonlySet<string>;
   ownedFeatIds: ReadonlySet<string>;
 }
@@ -418,10 +423,12 @@ export function prepContext(catalog: Catalog, choices: CharacterChoices, progres
   const level = (choices.advancement.filter((advance) => advance.classId === classId).length) + (choices.classId === classId ? 1 : 0);
   return {
     catalog, characterClass, casting: entry.casting, classLevel: level,
-    abilityScore: progression.state.scores[entry.casting.ability]?.score ?? null,
+    abilityScore: (classId === 'witch' && progression.currentAbilities ? progression.currentAbilities : progression.state.scores)[entry.casting.ability]?.score ?? null,
     features: progression.ownedFeatureIds, feats: progression.ownedFeatIds, alignment: choices.alignment,
     deityName: deity?.name, deityAlignment: deity?.alignment,
-    ...(classId === 'wizard' || classId === 'magus' ? { spellbook: spellbookIds(choices, catalog, entry.casting, classId) } : {}),
+    ...(classId === 'wizard' || classId === 'magus' || classId === 'witch' ? { spellbook: spellbookIds(choices, catalog, entry.casting, classId) } : {}),
+    ...(classId === 'witch' ? { missingFamiliar: !catalog.companions.some(({ type, optionIds }) =>
+      type === 'familiar' && optionIds.some((id) => progression.ownedFeatureIds.has(id))) } : {}),
     ...(classId === 'magus' && level >= 7 ? { knowledge: new Set(choices.session?.magus?.knowledge) } : {}),
   };
 }

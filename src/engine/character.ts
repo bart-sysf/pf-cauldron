@@ -63,6 +63,8 @@ export interface InventoryEntry extends Customization {
   spellId?: string;
   /** 1 to 20. */
   casterLevel?: number;
+  /** Effective level of the spell used to make a Witch-crafted item. */
+  spellLevel?: number;
   /** Scrolls only. */
   spellKind?: 'arcane' | 'divine';
   /** Spell items from a failed crafting check. */
@@ -70,11 +72,19 @@ export interface InventoryEntry extends Customization {
   /** A firearm with the broken condition. */
   broken?: true;
 }
+export interface WitchLearning {
+  spellId: string;
+  method: 'scroll' | 'familiar';
+  checkTotal: number;
+  learned: boolean;
+  spellcraftRanks: number;
+}
 export interface InventoryTransaction {
+  witchLearning?: WitchLearning;
   id: string;
   /** ISO timestamp. */
   at: string;
-  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade' | 'scribe' | 'use' | 'craft' | 'crafted' | 'component' | 'service';
+  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade' | 'scribe' | 'use' | 'craft' | 'crafted' | 'component' | 'service' | 'learn-witch';
   label: string;
   /** Signed change to the balance in copper pieces. */
   cp: number;
@@ -134,7 +144,11 @@ export interface OngoingDamage { id: string; label: string; amount: string }
 export interface Reminder { id: string; label: string; amount: string }
 
 /** State that changes during play and resets on rest. */
+export interface WitchHexCooldown { hexId: string; label: string; untilMinute: number }
+export interface WitchHexSession { minute: number; cooldowns: WitchHexCooldown[]; dreamTargets?: string[] }
+
 export interface TableSession {
+  witchHexes?: WitchHexSession;
   magus?: { enhancement?: { key: string; bonus: number; abilities: string[]; rounds: number }; knowledge?: string[] };
   damage: number;
   nonlethal: number;

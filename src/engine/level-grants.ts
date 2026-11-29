@@ -77,10 +77,16 @@ export function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOp
   if (grant.pool.kind === 'feats') return featPool(catalog, grant.pool.category);
   return catalog.choiceOptions.filter((option) => option.groupId === grant.groupId && (!option.grantId || option.grantId === grant.id))
     .flatMap((option) => {
+      const scorpionUpdate = option.companion === 'greensting-scorpion' || option.id === 'witch-familiar-greensting-scorpion'
+        ? catalog.features.find(({ id }) => id === 'witch-greensting-scorpion-initiative') : undefined;
+      const patronSpells = (catalog.spellGrants.witch[option.id] ?? []).flatMap(({ spell, level, at, note }) => {
+        const named = catalog.spells.find(({ id }) => id === spell);
+        return named ? [`Witch ${at} · Level ${level} · ${named.name}${note ? ` · ${note}` : ''}`] : [];
+      });
       const base: LevelOption = {
         id: option.id, name: option.name, source: option.source,
-        detail: option.note ? [option.note] : [],
-        effects: option.effects.filter((effect) => effect.kind !== 'grant-feat'),
+        detail: [...(option.note ? [option.note] : []), ...patronSpells],
+        effects: option.effects.filter((effect) => effect.kind !== 'grant-feat' && !scorpionUpdate),
         prerequisites: option.prerequisites, companion: option.companion,
         repeat: option.repeatable ?? (option.id === 'rogue-talent-skill-mastery'),
       };
@@ -98,9 +104,12 @@ export function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOp
 }
 
 export function levelGrants(catalog: Catalog, characterClass: CharacterClass, classLevel: number, totalLevel: number,
-  extra: ReadonlyMap<string, ExtraAllowance> = new Map()): LevelGrant[] {
+  extra: ReadonlyMap<string, ExtraAllowance> = new Map(), priorFeatures?: ReadonlySet<string>): LevelGrant[] {
   const core = catalog.manifest.book ?? catalog.manifest.name;
   const result = catalog.choiceGrants.flatMap((grant): LevelGrant[] => {
+    if (grant.id === 'witch-familiar' && ['wizard-bond-familiar', 'sorcerer-bond-familiar', 'magus-arcana-familiar']
+      .some((id) => priorFeatures?.has(id))) return [];
+    if ((grant.id === 'wizard-familiar' || grant.id === 'sorcerer-familiar') && priorFeatures?.has('witch-familiar-bond')) return [];
     const trigger = grant.trigger;
     if (!trigger || (grant.owner?.kind === 'class' && grant.owner.id !== characterClass.id)) return [];
     const subject = trigger.kind === 'class-level' ? characterClass.id : 'character';
@@ -220,8 +229,10 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
       selected: values.map(({ key, index, option }) => {
         const target = `${field}:${index}`;
         const effective = selected.has(`${grant.id}:${index}`);
-        const disabledSpell = !option && grant.id.startsWith('spells:')
-          ? turnedOffExpansionSpell(catalog, key, undefined, grant.id.startsWith('spells:magus:') ? 'magus' : undefined) : undefined;
+        const spellClass = grant.id.startsWith('spells:') ? grant.id.split(':')[1] : undefined;
+        const spellHexId = grant.id.startsWith('witch-spell-hex:') ? key.slice('witch-spell-hex-'.length) : undefined;
+        const disabledSpell = !option && (spellClass || spellHexId)
+          ? turnedOffExpansionSpell(catalog, spellHexId ?? key, undefined, spellClass ?? 'witch') : undefined;
         const reason = effective ? undefined
           : !option ? disabledSpell?.message ?? turnedOffMessage(catalog, ['feats', 'choice-options'], key) ?? 'This option is unavailable. Enable its source or clear the selection.'
             : optionReason(grant, option) ?? (index >= grant.count ? overage ?? 'This grant has no remaining choices.' : 'This choice is already selected.');

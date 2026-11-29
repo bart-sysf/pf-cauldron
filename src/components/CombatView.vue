@@ -12,6 +12,7 @@ import SpellsPanel from './SpellsPanel.vue';
 import TableCompanion from './TableCompanion.vue';
 import TableInventory from './TableInventory.vue';
 import TableSaves from './TableSaves.vue';
+import WitchHexes from './WitchHexes.vue';
 import TableStatus from './TableStatus.vue';
 import type { TableProps } from './useTable';
 
@@ -30,6 +31,7 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
       <MountedPanel v-bind="shared" />
       <SpecialAttacksPanel v-bind="full" />
       <MagusPanel v-if="combat.classHistory.some(({ id }) => id === 'magus')" v-bind="full" />
+      <WitchHexes v-bind="shared" />
       <SpellsPanel v-bind="full" />
     </div>
     <aside class="equipment-side" aria-label="Defense and status">
@@ -49,6 +51,7 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
     <MountedPanel v-bind="shared" />
     <SpecialAttacksPanel v-bind="full" />
     <MagusPanel v-if="combat.classHistory.some(({ id }) => id === 'magus')" v-bind="full" />
+    <WitchHexes v-bind="shared" />
     <SpellsPanel v-bind="full" />
     <DefensePanel v-bind="full" />
     <TableSaves v-bind="shared" />

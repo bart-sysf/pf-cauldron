@@ -2240,3 +2240,14 @@ entries:
     source: "https://legacy.aonprd.com/ultimateMagic/spells/arcanaTheft.html"
     description:
       - "On a successful melee touch, attempt a targeted dispel. If it removes a spell, its remaining effect transfers to you as the new target. Accept the effect even if harmful, without a new save or spell resistance check."
+  - id: cackling-skull
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close"
+    target: "one skull"
+    duration: "permanent until discharged"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/ultimateMagic/spells/cacklingSkull.html"
+    description:
+      - "Set a trigger as for Magic Mouth. When triggered, the skull cackles and listeners who fail the save are shaken for 1d4 rounds."

@@ -122,7 +122,7 @@ function isAdvancement(value: unknown): boolean {
     ),
   );
 }
-const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe', 'use', 'craft', 'crafted', 'component', 'service'];
+const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe', 'use', 'craft', 'crafted', 'component', 'service', 'learn-witch'];
 const scribeSources = ['scroll', 'spellbook', 'other'];
 const enhancementValue = (value: unknown) => Number.isInteger(value) && (value as number) >= 1 && (value as number) <= 5;
 function isCustomization(value: Record<string, unknown>): boolean {
@@ -149,6 +149,7 @@ function isUses(value: Record<string, unknown>): boolean {
     && (value.spellId === undefined || typeof value.spellId === 'string')
     && (value.casterLevel === undefined
       || (Number.isInteger(value.casterLevel) && (value.casterLevel as number) >= 1 && (value.casterLevel as number) <= 20))
+    && (value.spellLevel === undefined || whole(value.spellLevel, 0, 9))
     && (value.spellKind === undefined || value.spellKind === 'arcane' || value.spellKind === 'divine')
     && (value.cursed === undefined || value.cursed === true)
     && (value.broken === undefined || value.broken === true);
@@ -167,6 +168,18 @@ function isInventoryEntry(value: unknown): boolean {
     && isUses(value)
     && isCustomization(value);
 }
+function isWitchLearning(transaction: Record<string, unknown>): boolean {
+  const learning = transaction.witchLearning;
+  if (transaction.kind !== 'learn-witch') return learning === undefined;
+  if (!object(learning) || typeof learning.spellId !== 'string' || !learning.spellId.length
+    || !Number.isSafeInteger(learning.checkTotal) || typeof learning.learned !== 'boolean'
+    || !count(learning.spellcraftRanks) || transaction.cp !== 0) return false;
+  if (learning.method === 'familiar') return transaction.entry === undefined && transaction.quantity === undefined;
+  const entry = transaction.entry;
+  return learning.method === 'scroll' && object(entry) && entry.spellId === learning.spellId
+    && entry.itemId === 'scroll' && entry.location === 'carried' && !entry.cursed
+    && transaction.quantity === 1 && transaction.key === entry.key;
+}
 function isInventory(value: unknown): boolean {
   if (!object(value) || !Number.isSafeInteger(value.coins) || ((value.coins as number) < 0 && value.allowDebt !== true)
     || !Array.isArray(value.entries) || !Array.isArray(value.log)) return false;
@@ -177,7 +190,7 @@ function isInventory(value: unknown): boolean {
   const keys = (value.entries as { key: string }[]).map(({ key }) => key);
   return new Set(keys).size === keys.length && value.log.every((entry) => object(entry)
     && typeof entry.id === 'string' && typeof entry.at === 'string' && typeof entry.label === 'string'
-    && transactionKinds.includes(entry.kind as string) && Number.isSafeInteger(entry.cp)
+    && transactionKinds.includes(entry.kind as string) && Number.isSafeInteger(entry.cp) && isWitchLearning(entry)
     && (entry.key === undefined || typeof entry.key === 'string')
     && (entry.itemId === undefined || typeof entry.itemId === 'string')
     && (entry.quantity === undefined || Number.isSafeInteger(entry.quantity))
@@ -248,13 +261,24 @@ function isHouse(value: unknown): boolean {
     && (value.fullHpRest === undefined || typeof value.fullHpRest === 'boolean')
     && (value.firearms === undefined || value.firearms === 'commonplace' || value.firearms === 'everywhere');
 }
+const witchHexLabel = (value: unknown) => typeof value === 'string' && value.trim().length > 0 && value.length <= 60;
+
+function isWitchHexSession(value: unknown): boolean {
+  return object(value) && Number.isSafeInteger(value.minute) && (value.minute as number) >= 0
+    && Array.isArray(value.cooldowns) && value.cooldowns.length <= 256
+    && value.cooldowns.every((row) => object(row) && typeof row.hexId === 'string' && witchHexLabel(row.label)
+      && Number.isSafeInteger(row.untilMinute) && (row.untilMinute as number) > (value.minute as number))
+    && (value.dreamTargets === undefined || (Array.isArray(value.dreamTargets) && value.dreamTargets.length <= 256
+      && value.dreamTargets.every(witchHexLabel)));
+}
 function isSession(value: unknown): boolean {
   return object(value) && isCombatSession(value) && count(value.damage) && count(value.nonlethal) && count(value.temp)
     && stringList(value.effects) && Array.isArray(value.custom) && value.custom.every(isCustomModifier)
     && object(value.spentUses) && Object.values(value.spentUses).every(count)
     && object(value.slotsUsed) && Object.values(value.slotsUsed).every((used) => Array.isArray(used) && used.every(count))
     && typeof value.notes === 'string' && value.notes.length <= 10000
-    && (value.magus === undefined || isMagusSession(value.magus));
+    && (value.magus === undefined || isMagusSession(value.magus))
+    && (value.witchHexes === undefined || isWitchHexSession(value.witchHexes));
 }
 function uniqueIds(value: unknown, max: number): boolean {
   return Array.isArray(value) && value.length <= max && stringList(value)

@@ -2,7 +2,7 @@ import type { Catalog, Spell } from '../catalog/types';
 
 export type SpellItemForm = 'potion' | 'scroll' | 'wand';
 export type SpellKind = 'arcane' | 'divine';
-export const arcaneClasses = ['bard', 'magus', 'sorcerer', 'wizard'];
+export const arcaneClasses = ['bard', 'magus', 'sorcerer', 'witch', 'wizard'];
 export const divineClasses = ['cleric', 'druid', 'inquisitor', 'oracle', 'paladin', 'ranger'];
 const rates: Record<SpellItemForm, number> = { potion: 5000, scroll: 2500, wand: 75000 };
 export const wandCharges = 50;
@@ -48,14 +48,14 @@ export function spellItemPrice(form: SpellItemForm, level: number, casterLevel: 
   return form === 'wand' && charges !== undefined && charges < wandCharges ? Math.floor(price * charges / wandCharges) : price;
 }
 
-export interface SpellItemFields { spellId?: string; casterLevel?: number; spellKind?: SpellKind; cursed?: true }
+export interface SpellItemFields { spellId?: string; spellLevel?: number; casterLevel?: number; spellKind?: SpellKind; cursed?: true }
 
 /** Price of one unit of a potion, scroll or wand entry at full charges. */
 export function spellItemEntryPrice(catalog: Catalog, form: SpellItemForm, entry: SpellItemFields): number {
   const spell = catalog.spells.find(({ id }) => id === entry.spellId);
   if (!spell || !entry.casterLevel) return 0;
-  const basis = spellItemBasis(catalog, spell, form, form === 'scroll' ? entry.spellKind : undefined);
-  return basis ? spellItemPrice(form, basis.level, entry.casterLevel) : 0;
+  const level = entry.spellLevel ?? spellItemBasis(catalog, spell, form, form === 'scroll' ? entry.spellKind : undefined)?.level;
+  return level === undefined ? 0 : spellItemPrice(form, level, entry.casterLevel);
 }
 
 export function spellItemName(catalog: Catalog, form: SpellItemForm, entry: SpellItemFields & { usesLeft?: number }): string {

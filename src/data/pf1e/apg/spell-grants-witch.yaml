@@ -1,0 +1,124 @@
+# Pathfinder RPG Advanced Player’s Guide Witch. See PROVENANCE.md.
+kind: spell-grants
+witch:
+  witch-patron-agility:
+    - { at: 2, level: 1, spell: jump }
+    - { at: 4, level: 2, spell: cat-s-grace }
+    - { at: 6, level: 3, spell: haste }
+    - { at: 8, level: 4, spell: freedom-of-movement }
+    - { at: 10, level: 5, spell: polymorph }
+    - { at: 12, level: 6, spell: cat-s-grace-mass }
+    - { at: 14, level: 7, spell: ethereal-jaunt }
+    - { at: 16, level: 8, spell: animal-shapes }
+    - { at: 18, level: 9, spell: shapechange }
+  witch-patron-animals:
+    - { at: 2, level: 1, spell: charm-animal }
+    - { at: 4, level: 2, spell: speak-with-animals }
+    - { at: 6, level: 3, spell: dominate-animal }
+    - { at: 8, level: 4, spell: summon-nature-s-ally-iv }
+    - { at: 10, level: 5, spell: animal-growth }
+    - { at: 12, level: 6, spell: antilife-shell }
+    - { at: 14, level: 7, spell: beast-shape-iv }
+    - { at: 16, level: 8, spell: animal-shapes }
+    - { at: 18, level: 9, spell: summon-nature-s-ally-ix }
+  witch-patron-deception:
+    - { at: 2, level: 1, spell: ventriloquism }
+    - { at: 4, level: 2, spell: invisibility }
+    - { at: 6, level: 3, spell: blink }
+    - { at: 8, level: 4, spell: confusion }
+    - { at: 10, level: 5, spell: passwall }
+    - { at: 12, level: 6, spell: programmed-image }
+    - { at: 14, level: 7, spell: invisibility-mass }
+    - { at: 16, level: 8, spell: scintillating-pattern }
+    - { at: 18, level: 9, spell: time-stop }
+  witch-patron-elements:
+    - { at: 2, level: 1, spell: shocking-grasp }
+    - { at: 4, level: 2, spell: flaming-sphere }
+    - { at: 6, level: 3, spell: fireball }
+    - { at: 8, level: 4, spell: wall-of-ice }
+    - { at: 10, level: 5, spell: flame-strike }
+    - { at: 12, level: 6, spell: freezing-sphere }
+    - { at: 14, level: 7, spell: vortex }
+    - { at: 16, level: 8, spell: fire-storm }
+    - { at: 18, level: 9, spell: meteor-swarm }
+  witch-patron-endurance:
+    - { at: 2, level: 1, spell: endure-elements }
+    - { at: 4, level: 2, spell: bear-s-endurance }
+    - { at: 6, level: 3, spell: protection-from-energy }
+    - { at: 8, level: 4, spell: spell-immunity }
+    - { at: 10, level: 5, spell: spell-resistance }
+    - { at: 12, level: 6, spell: bear-s-endurance-mass }
+    - { at: 14, level: 7, spell: restoration-greater }
+    - { at: 16, level: 8, spell: iron-body }
+    - { at: 18, level: 9, spell: miracle }
+  witch-patron-plague:
+    - { at: 2, level: 1, spell: detect-undead }
+    - { at: 4, level: 2, spell: command-undead }
+    - { at: 6, level: 3, spell: contagion }
+    - { at: 8, level: 4, spell: animate-dead }
+    - { at: 10, level: 5, spell: giant-vermin }
+    - { at: 12, level: 6, spell: create-undead }
+    - { at: 14, level: 7, spell: control-undead }
+    - { at: 16, level: 8, spell: create-greater-undead }
+    - { at: 18, level: 9, spell: energy-drain }
+  witch-patron-shadow:
+    - { at: 2, level: 1, spell: silent-image }
+    - { at: 4, level: 2, spell: darkness }
+    - { at: 6, level: 3, spell: deeper-darkness }
+    - { at: 8, level: 4, spell: shadow-conjuration }
+    - { at: 10, level: 5, spell: shadow-evocation }
+    - { at: 12, level: 6, spell: shadow-walk }
+    - { at: 14, level: 7, spell: shadow-conjuration-greater }
+    - { at: 16, level: 8, spell: shadow-evocation-greater }
+    - { at: 18, level: 9, spell: shades }
+  witch-patron-strength:
+    - { at: 2, level: 1, spell: divine-favor }
+    - { at: 4, level: 2, spell: bull-s-strength }
+    - { at: 6, level: 3, spell: magic-weapon-greater }
+    - { at: 8, level: 4, spell: divine-power }
+    - { at: 10, level: 5, spell: righteous-might }
+    - { at: 12, level: 6, spell: bull-s-strength-mass }
+    - { at: 14, level: 7, spell: giant-form-i }
+    - { at: 16, level: 8, spell: giant-form-ii }
+    - { at: 18, level: 9, spell: shapechange }
+  witch-patron-transformation:
+    - { at: 2, level: 1, spell: jump }
+    - { at: 4, level: 2, spell: bear-s-endurance }
+    - { at: 6, level: 3, spell: beast-shape-i }
+    - { at: 8, level: 4, spell: beast-shape-ii }
+    - { at: 10, level: 5, spell: beast-shape-iii }
+    - { at: 12, level: 6, spell: form-of-the-dragon-i }
+    - { at: 14, level: 7, spell: form-of-the-dragon-ii }
+    - { at: 16, level: 8, spell: form-of-the-dragon-iii }
+    - { at: 18, level: 9, spell: shapechange }
+  witch-patron-trickery:
+    - { at: 2, level: 1, spell: animate-rope }
+    - { at: 4, level: 2, spell: mirror-image }
+    - { at: 6, level: 3, spell: major-image }
+    - { at: 8, level: 4, spell: hallucinatory-terrain }
+    - { at: 10, level: 5, spell: mirage-arcana }
+    - { at: 12, level: 6, spell: mislead }
+    - { at: 14, level: 7, spell: reverse-gravity }
+    - { at: 16, level: 8, spell: screen }
+    - { at: 18, level: 9, spell: time-stop }
+  witch-patron-water:
+    - { at: 2, level: 1, spell: bless-water, choice: witch-water-bless-water }
+    - { at: 2, level: 1, spell: curse-water, choice: witch-water-curse-water }
+    - { at: 4, level: 2, spell: slipstream }
+    - { at: 6, level: 3, spell: water-breathing }
+    - { at: 8, level: 4, spell: control-water }
+    - { at: 10, level: 5, spell: geyser }
+    - { at: 12, level: 6, spell: elemental-body-iii, note: Water form only }
+    - { at: 14, level: 7, spell: elemental-body-iv, note: Water form only }
+    - { at: 16, level: 8, spell: seamantle }
+    - { at: 18, level: 9, spell: tsunami }
+  witch-patron-wisdom:
+    - { at: 2, level: 1, spell: shield-of-faith }
+    - { at: 4, level: 2, spell: owl-s-wisdom }
+    - { at: 6, level: 3, spell: magic-vestment }
+    - { at: 8, level: 4, spell: globe-of-invulnerability-lesser }
+    - { at: 10, level: 5, spell: dream }
+    - { at: 12, level: 6, spell: globe-of-invulnerability }
+    - { at: 14, level: 7, spell: spell-turning }
+    - { at: 16, level: 8, spell: protection-from-spells }
+    - { at: 18, level: 9, spell: mage-s-disjunction }

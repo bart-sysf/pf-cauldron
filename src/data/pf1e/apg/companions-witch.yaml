@@ -1,0 +1,74 @@
+# Pathfinder RPG Advanced Player’s Guide Witch. See PROVENANCE.md.
+kind: companions
+entries:
+  - id: house-centipede
+    name: House Centipede
+    type: familiar
+    optionIds: [witch-familiar-house-centipede]
+    size: tiny
+    speed: { land: 40, climb: 40 }
+    naturalArmor: 2
+    abilities: { str: 1, dex: 17, con: 10, int: 1, wis: 10, cha: 2 }
+    attacks: [{ name: Bite, count: 1, damage: "1d3" }]
+    special: ["Darkvision 60 ft.", "Poison"]
+    skills: { climb: 11, perception: 4, stealth: 19 }
+    racial: { perception: 4, stealth: 8 }
+  - id: king-crab
+    name: King Crab
+    type: familiar
+    optionIds: [witch-familiar-king-crab]
+    size: tiny
+    speed: { land: 30, swim: 20 }
+    naturalArmor: 4
+    abilities: { str: 7, dex: 15, con: 12, int: 1, wis: 10, cha: 2 }
+    attacks: [{ name: "Claw (grab)", count: 2, damage: "1d2" }]
+    special: ["Darkvision 60 ft.", "Constrict 1d2 before Strength", "Water dependency"]
+    skills: { perception: 4, swim: 10 }
+    racial: { perception: 4 }
+  - id: fox
+    name: Fox
+    type: familiar
+    optionIds: [witch-familiar-fox]
+    size: tiny
+    speed: { land: 40 }
+    naturalArmor: 0
+    abilities: { str: 9, dex: 17, con: 11, int: 2, wis: 12, cha: 6 }
+    attacks: [{ name: Bite, count: 1, damage: "1d3" }]
+    special: ["Low-light vision", "Scent", "Acrobatics +11 to jump", "Survival +5 tracking by scent"]
+    skills: { acrobatics: 3, perception: 8, survival: 1 }
+  - id: octopus
+    name: Octopus
+    type: familiar
+    optionIds: [witch-familiar-octopus]
+    size: tiny
+    speed: { land: 20, swim: 30 }
+    naturalArmor: 0
+    abilities: { str: 8, dex: 21, con: 10, int: 2, wis: 13, cha: 3 }
+    attacks: [{ name: "Bite (poison)", count: 1, damage: "1d2" }, { name: "Tentacle (grab)", count: 1, secondary: true }]
+    special: ["Aquatic", "Low-light vision", "Ink cloud", "Jet 200 ft."]
+    skills: { escape-artist: 15, stealth: 26, swim: 7 }
+    racial: { escape-artist: 10, stealth: 8 }
+  - id: greensting-scorpion
+    name: Greensting Scorpion
+    type: familiar
+    optionIds: [witch-familiar-greensting-scorpion]
+    size: tiny
+    speed: { land: 30 }
+    naturalArmor: 3
+    abilities: { str: 3, dex: 16, con: 10, int: 1, wis: 10, cha: 2 }
+    attacks: [{ name: "Sting (poison)", count: 1, damage: "1d2" }]
+    special: ["Darkvision 60 ft."]
+    skills: { climb: 7, perception: 4, stealth: 15 }
+    racial: { climb: 4, perception: 4, stealth: 4 }
+  - id: scarlet-spider
+    name: Scarlet Spider
+    type: familiar
+    optionIds: [witch-familiar-scarlet-spider]
+    size: tiny
+    speed: { land: 30, climb: 30 }
+    naturalArmor: 1
+    abilities: { str: 3, dex: 21, con: 10, int: 1, wis: 10, cha: 2 }
+    attacks: [{ name: "Bite (poison)", count: 1, damage: "1d3" }]
+    special: ["Darkvision 60 ft."]
+    skills: { acrobatics: 13, climb: 21, perception: 4, stealth: 17 }
+    racial: { acrobatics: 8, climb: 8, perception: 4, stealth: 4 }

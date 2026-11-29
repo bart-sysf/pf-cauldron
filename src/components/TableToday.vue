@@ -13,6 +13,7 @@ import { spellLevelFor } from '../engine/spell-progression';
 import { fullRestHealing, rest, restPresets, spendUse, useSlot } from '../engine/session';
 import { icons } from '../icons';
 import RestoreSpellSheet from './RestoreSpellSheet.vue';
+import WitchHexes from './WitchHexes.vue';
 import MagusRecall from './MagusRecall.vue';
 import SheetDialog from './SheetDialog.vue';
 import SpellComponentSheet from './SpellComponentSheet.vue';
@@ -28,10 +29,11 @@ const { apply } = useTableUndo(props);
 const casts = useSpellComponents(props);
 const recalling = ref<number>();
 const canRecall = computed(() => (props.result.progression.classHistory.find(({ id }) => id === 'magus')?.level ?? 0) >= 4);
-function validMagusCast(index: number, choices = props.choices) {
-  const ctx = prepContext(props.catalog, choices, props.result.progression, 'magus');
-  const rows = choices.spells?.classes.magus?.prepared ?? [];
-  return Boolean(ctx && !choices.disabledSources?.includes('um') && !rows[index]?.cast && validPreparedInstance(rows, index, ctx));
+const checksPreparation = (id: string) => id === 'magus' || id === 'witch';
+function validClassCast(classId: string, index: number, choices = props.choices) {
+  const ctx = prepContext(props.catalog, choices, props.result.progression, classId);
+  const rows = choices.spells?.classes[classId]?.prepared ?? [];
+  return Boolean(ctx && !rows[index]?.cast && validPreparedInstance(rows, index, ctx));
 }
 const silent = computed(() => props.result.progression.ownedFeatureIds.has('oracle-curse-deaf'));
 
@@ -95,10 +97,10 @@ function setCast(classId: string, index: number, value: boolean, box?: HTMLInput
     // The box stays unticked until the cast goes through.
     if (box) box.checked = false;
     const snapshot = JSON.stringify(entry.prepared);
-    if (classId === 'magus' && !validMagusCast(index)) return;
+    if (checksPreparation(classId) && !validClassCast(classId, index)) return;
     casts.begin(spell.spellId, classId, { name, anyway: false }, (result) => {
       const latest = props.session.choices;
-      if (classId === 'magus' && (snapshot !== JSON.stringify(latest.spells?.classes.magus?.prepared) || !validMagusCast(index, latest))) return;
+      if (checksPreparation(classId) && (snapshot !== JSON.stringify(latest.spells?.classes[classId]?.prepared) || !validClassCast(classId, index, latest))) return;
       const next = castPrepared(latest, classId, index, result.used);
       apply({ spells: next.spells, ...(classId === 'magus' ? { session: next.session } : {}),
         ...(result.inventory ? { inventory: result.inventory } : {}) }, result.used.length || result.suffix ? `Cast ${name}${result.suffix}` : '', false);
@@ -291,7 +293,7 @@ function applyRest() {
             <ul class="cast-list">
               <li v-for="{ spell, index } in group.entries" :key="index">
                 <label class="check-row">
-                  <input type="checkbox" :checked="Boolean(spell.cast)" :disabled="caster.id === 'magus' && !spell.cast && !validMagusCast(index)"
+                  <input type="checkbox" :checked="Boolean(spell.cast)" :disabled="checksPreparation(caster.id) && !spell.cast && !validClassCast(caster.id, index)"
                     @change="setCast(caster.id, index, ($event.target as HTMLInputElement).checked, $event.target as HTMLInputElement)" />
                   <span>{{ spellName(spell.spellId) }}<span v-if="!spell.cast && casts.lineFor(spell.spellId, caster.id)" class="component-line" :class="{ error: casts.lineFor(spell.spellId, caster.id)!.missing }">{{ casts.lineFor(spell.spellId, caster.id)!.text }}</span></span>
                 </label>
@@ -305,6 +307,7 @@ function applyRest() {
     </template>
   </section>
 
+  <WitchHexes v-bind="props" />
   <MagusRecall v-if="recalling !== undefined" :index="recalling" v-bind="props" @close="recalling = undefined" />
   <SheetDialog v-if="open" title="Rest" label-id="rest-title" @close="open = false">
     <form id="rest-form" class="sheet-form" @submit.prevent="applyRest">

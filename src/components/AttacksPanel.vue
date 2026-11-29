@@ -71,6 +71,7 @@ const twoOpen = ref(false);
       <h2 id="attacks-heading">Attacks</h2>
       <span class="section-note">{{ subtitle }}</span>
     </div>
+    <p v-if="combat.grapple" class="section-note">Grapple CMB {{ signed(combat.grapple.cmb) }} · king crab familiar</p>
     <p v-if="combat.masteredManeuver" class="section-note">Maneuver mastery · {{ combat.masteredManeuver.name }} CMB {{ signed(combat.masteredManeuver.cmb) }}</p>
     <p v-for="maneuver in combat.magusManeuvers" :key="maneuver.name" class="section-note">Maneuver Mastery · {{ maneuver.name }} CMB {{ signed(maneuver.cmb) }}</p>
     <p v-if="!weapons.length" class="section-note">No weapon in hand. Equip one on the Inventory page.</p>

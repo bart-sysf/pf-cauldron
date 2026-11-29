@@ -5,7 +5,7 @@ import type { CharacterChoices, evaluateCharacter, InventoryEntry } from '../eng
 import { formatCoins, parseCoins } from '../engine/coins';
 import { customName, customPrice, isBasicAmmo, entryWeight as customWeight } from '../engine/customization';
 import {
-  adjustGold, removeEntry, rollStartingGold, setAllowDebt, setSellPercent, startInventory, startingGold, startingWealthAdjustment, undoLast, wealthByLevel,
+  adjustGold, removeEntry, rollStartingGold, setAllowDebt, setSellPercent, startInventory, startingGold, startingGoldPending, startingWealthAdjustment, undoLast, wealthByLevel,
   type Ids, type Outcome, type WornSlot,
 } from '../engine/inventory';
 import { isWeaponProficient } from '../engine/proficiency';
@@ -51,6 +51,7 @@ export function useInventory(props: InventoryProps) {
   /** Saves a successful outcome and flashes `message`; a failure shows inline. */
   function commit(outcome: Outcome<object>, message = '') {
     error.value = '';
+    if (props.session.status === 'conflict') return false;
     if (!outcome.ok) {
       error.value = outcome.message;
       return false;
@@ -76,6 +77,7 @@ export function useInventory(props: InventoryProps) {
     commit(undoLast(inventory.value, props.catalog), `Undid: ${latest.label}`);
   }
 
+  const needsStartingGold = computed(() => startingGoldPending(inventory.value));
   const starting = computed(() => {
     const base = startingGold(props.catalog, props.choices.classId);
     const adjustment = startingWealthAdjustment(props.result.progression.owned);
@@ -83,7 +85,7 @@ export function useInventory(props: InventoryProps) {
     if (averageCp === undefined) return;
     return { ...adjustment, dice: base?.dice, averageCp: averageCp + adjustment.bonusCp };
   });
-  const begin = (cp: number, label: string) => commit(startInventory(cp, label, ids()));
+  const begin = (cp: number, label: string) => commit(startInventory(cp, label, ids(), inventory.value));
   function beginStartingGold(cp: number, sources: string[]) {
     const label = sources.length ? ` (${sources.join(', ')})` : '';
     begin(cp, `Starting gold: ${formatCoins(cp)}${label}`);
@@ -187,7 +189,7 @@ export function useInventory(props: InventoryProps) {
 
   return {
     inventory, size, looting: looting as Ref<boolean>, error, goldText, goldError, startText, startError, characterName,
-    catalogItem, commit, commitWithUndo, undoTransaction, notProficient, starting, takeAverage, rollGold, enterStart, applyGold, balance, debt, sellPercent, sellMode, toggleDebt,
+    catalogItem, commit, commitWithUndo, undoTransaction, notProficient, starting, needsStartingGold, takeAverage, rollGold, enterStart, applyGold, balance, debt, sellPercent, sellMode, toggleDebt,
     chooseSell, rows, unavailable, removeUnavailable, entryWeight, entryValue, salePrice, displayName, abilityNotes, wealth, wealthReference, log, undoable,
     undo, when, amount, load, loadText,
   };

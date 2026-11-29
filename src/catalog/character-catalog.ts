@@ -25,6 +25,7 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
   const labels = new Map(base.manifests.map((manifest) => [manifest.id, manifest.book ?? manifest.name]));
   const catalog: Catalog = { ...base, spellGrants: {
     domains: { ...base.spellGrants.domains }, bloodlines: { ...base.spellGrants.bloodlines }, oracle: { ...base.spellGrants.oracle },
+    witch: { ...base.spellGrants.witch },
   } };
   const off = (kind: string, id: string) => {
     const manifest = base.sourceIdByKind[kind]?.[id];
@@ -33,7 +34,8 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
   for (const [list, kind] of Object.entries(lists) as [keyof typeof lists, string][]) {
     const entries = base[list] as { id: string; name: string }[];
     (catalog[list] as unknown[]) = entries.filter((entry) => {
-      const manifest = off(kind, entry.id);
+      const manifest = off(kind, entry.id) ??
+        (disabled.has('apg') && entry.id.startsWith('witch-') ? 'apg' : undefined);
       if (manifest === undefined) return true;
       turnedOff[`${kind}:${entry.id}`] = { name: entry.name, source: labels.get(manifest) ?? manifest };
       return false;
@@ -42,13 +44,17 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
   const classIds = new Set(catalog.classes.map(({ id }) => id));
   catalog.spells = catalog.spells.map((spell) => {
     const levels = Object.entries(spell.levels);
-    const enabled = levels.filter(([id]) => classIds.has(id));
+    const enabled = levels.filter(([id]) => classIds.has(id) && !off(`spell-levels:${id}`, spell.id));
+    for (const [classId] of levels) {
+      const manifest = off(`spell-levels:${classId}`, spell.id);
+      if (manifest) turnedOff[`spell-levels:${classId}:${spell.id}`] = { name: spell.name, source: labels.get(manifest) ?? manifest };
+    }
     return enabled.length === levels.length ? spell : { ...spell, levels: Object.fromEntries(enabled) };
   });
-  for (const key of ['domains', 'bloodlines', 'oracle'] as const) {
+  for (const key of ['domains', 'bloodlines', 'oracle', 'witch'] as const) {
     const kind = `spell-grants:${key}`;
     for (const id of Object.keys(base.spellGrants[key])) {
-      const manifest = off(kind, id);
+      const manifest = off(kind, id) ?? (key === 'witch' && disabled.has('apg') ? 'apg' : undefined);
       if (manifest === undefined) continue;
       delete catalog.spellGrants[key][id];
       turnedOff[`${kind}:${id}`] = { name: id, source: labels.get(manifest) ?? manifest };
@@ -134,8 +140,11 @@ export function turnedOffMessage(catalog: Catalog, kinds: string[], id: string, 
 
 /** Saved Ultimate Combat and Ultimate Magic spell selections become open actions while their source is disabled. */
 export function turnedOffExpansionSpell(catalog: Catalog, id: string, action = 'Remove or change it', classId?: string) {
+  const turnedOff = (catalog as Partial<CharacterCatalog>).turnedOff;
+  const overlay = classId === 'witch' ? turnedOff?.[`spell-levels:witch:${id}`] : undefined;
+  if (overlay) return { ...overlay, message: inactiveSourceMessage(overlay, action) };
   const sourceId = catalog.sourceIdByKind.spells?.[id];
-  if (sourceId !== 'uc' && sourceId !== 'um' && !(classId === 'magus' && sourceId === 'apg')) return;
+  if (sourceId !== 'uc' && sourceId !== 'um' && !((classId === 'magus' || classId === 'witch') && sourceId === 'apg')) return;
   const entry = (catalog as Partial<CharacterCatalog>).turnedOff?.[`spells:${id}`];
   if (entry) return { ...entry, message: inactiveSourceMessage(entry, action) };
 }

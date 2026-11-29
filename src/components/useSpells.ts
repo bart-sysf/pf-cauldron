@@ -159,7 +159,7 @@ export function useSpells(props: SpellsProps) {
   }
   const droppedReason = (name: string) => {
     const spell = props.catalog.spells.find((candidate) => candidate.name === name);
-    return ctx.value?.spellbook && spell && !ctx.value.spellbook.has(spell.id) ? 'not in your spellbook' : "can't be prepared";
+    return ctx.value?.spellbook && spell && !ctx.value.spellbook.has(spell.id) ? (ctx.value.characterClass.id === 'witch' ? 'not in your familiar’s spells' : 'not in your spellbook') : "can't be prepared";
   };
   function renameSet(id: string, name: string): string | undefined {
     const result = rename(state.value, id, name);

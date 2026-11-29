@@ -2596,3 +2596,69 @@ entries:
     source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/wrath.html#wrath"
     description:
       - "You focus your anger against an enemy. Choose one enemy creature that you can see. You gain a +1 morale bonus on attack rolls and weapon damage rolls against that designated creature for every three caster levels you have (at least +1, maximum +3). You also receive this bonus on caster level checks made to overcome the creature's spell resistance, if any. At 12th level, you gain the benefits of the Improved Critical feat on attack rolls made against the designated creature. This effect doesn't stack with any other effect that expands the threat range of a weapon."
+  - id: putrefy-food-and-drink
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "10 ft."
+    target: "1 cubic foot of food or water per level, or one potion"
+    duration: "instantaneous"
+    save: "Will negates (object)"
+    spellResistance: "yes (object)"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/putrefyFoodAndDrink.html"
+    description:
+      - "Spoil provisions or a potion."
+  - id: ill-omen
+    castingTime: "1 standard action"
+    components: "V, S, M (hair from a black cat)"
+    range: "close"
+    target: "one creature"
+    duration: "1 round/level or until discharged"
+    save: "none"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/illOmen.html"
+    description:
+      - "The target rolls twice and takes the worse result on its next d20 roll, plus one more roll per five caster levels. An aware creature with a free hand that can speak may spend a move action to cancel one such roll."
+  - id: mask-dweomer
+    castingTime: "1 standard action"
+    components: "V, S, M (gauze)"
+    range: "touch"
+    target: "one creature or object"
+    duration: "1 day/level (dismissible)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/maskDweomer.html"
+    description:
+      - "Conceal a spell aura from detection. Apply the interacting spell’s disbelief rule when relevant."
+  - id: vomit-swarm
+    castingTime: "1 standard action"
+    components: "S"
+    range: "personal"
+    effect: "one summoned swarm"
+    duration: "1 round/level"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/vomitSwarm.html"
+    description:
+      - "Summon a swarm in an adjacent square and direct it as a standard action. Choose spiders, wasps from caster level 7 or army ants from caster level 13."
+  - id: screech
+    castingTime: "1 standard action"
+    components: "V"
+    range: "30 ft."
+    area: "30-ft. spread centered on you"
+    duration: "instantaneous"
+    save: "Fortitude negates"
+    spellResistance: "yes"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/screech.html"
+    description:
+      - "Enemies that fail the save immediately provoke attacks of opportunity from creatures threatening them."
+  - id: spite
+    castingTime: "1 round"
+    components: "V, S, M (rare inks worth 250 gp)"
+    range: "personal"
+    target: "you"
+    duration: "1 hour/level (dismissible) or until discharged"
+    save: "none"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/spite.html"
+    description:
+      - "Pair this ward with a manually cast touch spell of up to level 4 and a casting time of one standard action or less. The touch spell discharges against the next enemy to hit you with a melee attack or combat maneuver. You can have one ward active."

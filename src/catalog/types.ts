@@ -189,6 +189,14 @@ export interface OracleSpellGrant {
   basis: 'oracle' | 'curse';
 }
 
+export interface WitchSpellGrant {
+  spell: string;
+  level: number;
+  at: number;
+  choice?: string;
+  note?: string;
+}
+
 export interface CharacterClass extends Entity {
   alternateOf?: string;
   hitDie: number;
@@ -240,7 +248,16 @@ export interface FeatureValue {
   table?: [number, string][];
   bySize?: { small: [number, string][]; medium: [number, string][] };
 }
+export interface WitchHex {
+  tier: 'basic' | 'major' | 'grand';
+  action: string;
+  range?: string;
+  save?: string;
+  cooldown?: 'attempt' | 'benefit' | 'successful-save';
+}
+
 export interface Feature extends Entity {
+  witchHex?: WitchHex;
   source: FeatureSource;
   minLevel?: number;
   type?: 'Ex' | 'Su' | 'Sp';
@@ -570,7 +587,7 @@ export interface Catalog {
   feats: Feat[];
   deities: Deity[];
   spells: Spell[];
-  spellGrants: { domains: SpellGrantMap; bloodlines: SpellGrantMap; oracle: Record<string, OracleSpellGrant[]> };
+  spellGrants: { domains: SpellGrantMap; bloodlines: SpellGrantMap; oracle: Record<string, OracleSpellGrant[]>; witch: Record<string, WitchSpellGrant[]> };
   languages: (Entity & { secret?: boolean })[];
   items: Item[];
   services: Service[];

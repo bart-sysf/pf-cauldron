@@ -26,7 +26,7 @@ const props = defineProps<{
 }>();
 const state = useInventory(props);
 const {
-  inventory, size, looting, error, goldText, goldError, startText, startError, characterName, starting, balance, debt,
+  inventory, size, looting, error, goldText, goldError, startText, startError, characterName, starting, needsStartingGold, balance, debt,
   sellPercent, rows, wealth, wealthReference,
 } = state;
 
@@ -210,7 +210,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
   </div>
   <p v-if="error" class="error" role="alert">{{ error }}</p>
 
-  <section v-if="!inventory" class="form-section equipment-block" aria-labelledby="starting-heading">
+  <section v-if="needsStartingGold" class="form-section equipment-block" aria-labelledby="starting-heading">
     <h2 id="starting-heading">Starting gold</h2>
     <p class="section-note">Choose how much gold {{ characterName }} starts with. You can adjust the balance later.</p>
     <div v-if="starting" class="equipment-actions">
@@ -230,7 +230,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
     </form>
   </section>
 
-  <div v-if="inventory" class="view-switch panel-switch">
+  <div v-if="inventory && !needsStartingGold" class="view-switch panel-switch">
     <div class="seg" role="group" aria-label="Shop panel">
       <button type="button" :aria-pressed="panel === 'shop'" @click="panel = 'shop'">Shop</button>
       <button type="button" :aria-pressed="panel === 'owned'" @click="panel = 'owned'">Owned</button>
@@ -238,7 +238,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
     </div>
     <span class="panel-balance" :class="{ negative: balance < 0 }">Balance {{ formatCoins(balance) }}<template v-if="looting"> · Loot mode</template></span>
   </div>
-  <div v-if="inventory" class="equipment-columns shop-columns" :class="`panels-${panel}`">
+  <div v-if="inventory && !needsStartingGold" class="equipment-columns shop-columns" :class="`panels-${panel}`">
     <section class="form-section equipment-block equipment-main panel-shop" aria-labelledby="shop-heading">
       <h2 id="shop-heading">Items</h2>
       <div class="field">

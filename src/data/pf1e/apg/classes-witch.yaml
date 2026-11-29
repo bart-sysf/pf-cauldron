@@ -1,0 +1,145 @@
+# Pathfinder RPG Advanced Player's Guide Witch. See PROVENANCE.md.
+kind: classes
+entries:
+  - id: witch
+    name: Witch
+    hitDie: 6
+    skillRanks: 2
+    bab: 0
+    fort: 0
+    ref: 0
+    will: 2
+    classSkills:
+      - craft-alchemy
+      - craft-armor
+      - craft-baskets
+      - craft-books
+      - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
+      - craft-clothing
+      - craft-glass
+      - craft-jewelry
+      - craft-leather
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
+      - craft-traps
+      - craft-weapons
+      - fly
+      - heal
+      - intimidate
+      - knowledge-arcana
+      - knowledge-history
+      - knowledge-nature
+      - knowledge-planes
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
+      - profession-farmer
+      - profession-fisherman
+      - profession-gambler
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
+      - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
+      - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
+      - profession-warden
+      - profession-woodcutter
+      - spellcraft
+      - use-magic-device
+    effects: []
+    features: [Hex, Patron, Witch familiar, Cantrips]
+    proficiencies: [simple-weapons]
+    progression:
+      bab: slow
+      goodSaves: [will]
+      casting: { ability: int, firstLevel: 1, casterLevelOffset: 0, mode: spellbook, atWill: true }
+      levels:
+        - level: 1
+          features: [Hex, Witch familiar, Patron]
+          featureIds: [witch-hex, witch-familiar-bond, witch-patron]
+          slots: [3, 1]
+        - level: 2
+          features: []
+          slots: [4, 2]
+        - level: 3
+          features: []
+          slots: [4, 2, 1]
+        - level: 4
+          features: []
+          slots: [4, 3, 2]
+        - level: 5
+          features: []
+          slots: [4, 3, 2, 1]
+        - level: 6
+          features: []
+          slots: [4, 3, 3, 2]
+        - level: 7
+          features: []
+          slots: [4, 4, 3, 2, 1]
+        - level: 8
+          features: []
+          slots: [4, 4, 3, 3, 2]
+        - level: 9
+          features: []
+          slots: [4, 4, 4, 3, 2, 1]
+        - level: 10
+          features: [Major hex]
+          featureIds: [witch-major-hex]
+          slots: [4, 4, 4, 3, 3, 2]
+        - level: 11
+          features: []
+          slots: [4, 4, 4, 4, 3, 2, 1]
+        - level: 12
+          features: []
+          slots: [4, 4, 4, 4, 3, 3, 2]
+        - level: 13
+          features: []
+          slots: [4, 4, 4, 4, 4, 3, 2, 1]
+        - level: 14
+          features: []
+          slots: [4, 4, 4, 4, 4, 3, 3, 2]
+        - level: 15
+          features: []
+          slots: [4, 4, 4, 4, 4, 4, 3, 2, 1]
+        - level: 16
+          features: []
+          slots: [4, 4, 4, 4, 4, 4, 3, 3, 2]
+        - level: 17
+          features: []
+          slots: [4, 4, 4, 4, 4, 4, 4, 3, 2, 1]
+        - level: 18
+          features: [Grand hex]
+          featureIds: [witch-grand-hex]
+          slots: [4, 4, 4, 4, 4, 4, 4, 3, 3, 2]
+        - level: 19
+          features: []
+          slots: [4, 4, 4, 4, 4, 4, 4, 4, 3, 3]
+        - level: 20
+          features: []
+          slots: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]

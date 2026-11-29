@@ -1,0 +1,270 @@
+# Pathfinder RPG Witch. See PROVENANCE.md.
+kind: features
+entries:
+  - id: witch-hex-blight
+    name: "Blight"
+    source: { kind: option, optionIds: [witch-hex-blight], levelOf: [witch] }
+    summary: "Curse a plant or animal with a melee touch attack and recurring Will saves, or blight land with one round touching your familiar. The land radius is 10 ft. per Witch level. Maintain one blight at a time."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Melee touch"
+      save: "Will negates"
+    effects: []
+  - id: witch-hex-cackle
+    name: "Cackle"
+    source: { kind: option, optionIds: [witch-hex-cackle], levelOf: [witch] }
+    summary: "Extend your active Agony, Charm, Evil Eye, Fortune and Misfortune effects within range by one round."
+    witchHex:
+      tier: basic
+      action: "Move action"
+      range: "30 ft."
+    effects: []
+  - id: witch-hex-cauldron
+    name: "Cauldron"
+    source: { kind: option, optionIds: [witch-hex-cauldron], levelOf: [witch] }
+    summary: "Gain Brew Potion as a bonus feat and a +4 insight bonus on Craft (alchemy)."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: [{ kind: skill-modifier, skill: craft-alchemy, value: 4, bonusType: insight }, { kind: grant-feat, id: brew-potion }]
+  - id: witch-hex-charm
+    name: "Charm"
+    source: { kind: option, optionIds: [witch-hex-charm], levelOf: [witch] }
+    summary: "Shift an animal or humanoid’s attitude for Intelligence modifier rounds. Shift it one step, or two steps from Witch 8."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: witch-hex-coven
+    name: "Coven"
+    source: { kind: option, optionIds: [witch-hex-coven], levelOf: [witch] }
+    summary: "Join a hag coven as a hag. You can aid a nearby witch with Coven to increase her caster level by 1 for one round, including for hexes."
+    witchHex:
+      tier: basic
+      action: "Passive"
+      range: "30 ft."
+    effects: []
+  - id: witch-hex-disguise
+    name: "Disguise"
+    source: { kind: option, optionIds: [witch-hex-disguise], levelOf: [witch] }
+    summary: "Use Disguise Self in one-hour increments."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Personal"
+    effects: []
+  - id: witch-hex-evil-eye
+    name: "Evil Eye"
+    source: { kind: option, optionIds: [witch-hex-evil-eye], levelOf: [witch] }
+    summary: "Choose AC, ability checks, attacks, saves or skills for a visible foe. The penalty lasts 3 + Intelligence modifier rounds, or one round on a save."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will reduces duration"
+    values: [{ label: Penalty, table: [[1, "-2"], [8, "-4"]] }]
+    effects: []
+  - id: witch-hex-flight
+    name: "Flight"
+    source: { kind: option, optionIds: [witch-hex-flight], levelOf: [witch] }
+    summary: "Use Feather Fall at will. From Witch 3, use Levitate once per day. From Witch 5, use Fly in one-minute increments. Gain a +4 racial bonus on Swim."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Personal"
+    effects: [{ kind: skill-modifier, skill: swim, value: 4, bonusType: racial }]
+  - id: witch-hex-fortune
+    name: "Fortune"
+    source: { kind: option, optionIds: [witch-hex-fortune], levelOf: [witch] }
+    summary: "Once per round the beneficiary can declare before an eligible roll that they will roll twice and keep the higher result."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      cooldown: benefit
+    values: [{ label: Duration, table: [[1, "1 round"], [8, "2 rounds"], [16, "3 rounds"]] }]
+    effects: []
+  - id: witch-hex-healing
+    name: "Healing"
+    source: { kind: option, optionIds: [witch-hex-healing], levelOf: [witch] }
+    summary: "Use Cure Light Wounds, or Cure Moderate Wounds from Witch 5."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Touch"
+      cooldown: benefit
+    effects: []
+  - id: witch-hex-misfortune
+    name: "Misfortune"
+    source: { kind: option, optionIds: [witch-hex-misfortune], levelOf: [witch] }
+    summary: "The target rolls twice and takes the worse result for affected ability checks, attacks, saves and skill checks."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates"
+      cooldown: attempt
+    values: [{ label: Duration, table: [[1, "1 round"], [8, "2 rounds"], [16, "3 rounds"]] }]
+    effects: []
+  - id: witch-hex-slumber
+    name: "Slumber"
+    source: { kind: option, optionIds: [witch-hex-slumber], levelOf: [witch] }
+    summary: "Put a creature of any Hit Dice to sleep for one round per Witch level. Damage or being roused ends the sleep."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: witch-hex-tongues
+    name: "Tongues"
+    source: { kind: option, optionIds: [witch-hex-tongues], levelOf: [witch] }
+    summary: "Understand languages, and from Witch 5 also speak them, in one-minute increments."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Personal"
+    effects: []
+  - id: witch-hex-ward
+    name: "Ward"
+    source: { kind: option, optionIds: [witch-hex-ward], levelOf: [witch] }
+    summary: "Protect another creature with a deflection bonus to AC and resistance bonus on saves. The ward ends when the target is hit, fails a save or you ward someone else."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Touch"
+    values: [{ label: Bonuses, table: [[1, "+2"], [8, "+3"], [16, "+4"]] }]
+    effects: []
+  - id: witch-hex-agony
+    name: "Agony"
+    source: { kind: option, optionIds: [witch-hex-agony], levelOf: [witch] }
+    summary: "Cause nausea for one round per Witch level, with a new save each round."
+    witchHex:
+      tier: major
+      action: "Standard action"
+      range: "60 ft."
+      save: "Fortitude negates"
+      cooldown: attempt
+    effects: []
+  - id: witch-hex-hags-eye
+    name: "Hag’s Eye"
+    source: { kind: option, optionIds: [witch-hex-hags-eye], levelOf: [witch] }
+    summary: "Use Arcane Eye in one-minute increments. Nearby eligible coven members can also see through the eye."
+    witchHex:
+      tier: major
+      action: "Standard action"
+    effects: []
+  - id: witch-hex-major-healing
+    name: "Major Healing"
+    source: { kind: option, optionIds: [witch-hex-major-healing], levelOf: [witch] }
+    summary: "Use Cure Serious Wounds, or Cure Critical Wounds from Witch 15."
+    witchHex:
+      tier: major
+      action: "Standard action"
+      range: "Touch"
+      cooldown: benefit
+    effects: []
+  - id: witch-hex-nightmares
+    name: "Nightmares"
+    source: { kind: option, optionIds: [witch-hex-nightmares], levelOf: [witch] }
+    summary: "Apply Nightmare when the affected creature attempts to rest."
+    witchHex:
+      tier: major
+      action: "Standard action"
+      range: "60 ft."
+      save: "Will negates"
+    effects: []
+  - id: witch-hex-retribution
+    name: "Retribution"
+    source: { kind: option, optionIds: [witch-hex-retribution], levelOf: [witch] }
+    summary: "For Intelligence modifier rounds the target suffers half the melee damage it deals."
+    witchHex:
+      tier: major
+      action: "Standard action"
+      range: "60 ft."
+      save: "Will negates"
+    effects: []
+  - id: witch-hex-vision
+    name: "Vision"
+    source: { kind: option, optionIds: [witch-hex-vision], levelOf: [witch] }
+    summary: "Reveal a vision. You cannot use this hex again while your prediction remains unresolved."
+    witchHex:
+      tier: major
+      action: "1 minute"
+      range: "Touch"
+      save: "Will negates (unwilling)"
+    effects: []
+  - id: witch-hex-waxen-image
+    name: "Waxen Image"
+    source: { kind: option, optionIds: [witch-hex-waxen-image], levelOf: [witch] }
+    summary: "Make a wax image and attempt control with it up to your Intelligence modifier times. Each exertion of control allows a new save. The cooldown applies to a successful save against exerting control."
+    witchHex:
+      tier: major
+      action: "Full-round action"
+      range: "30 ft."
+      save: "Will negates"
+      cooldown: successful-save
+    effects: []
+  - id: witch-hex-weather-control
+    name: "Weather Control"
+    source: { kind: option, optionIds: [witch-hex-weather-control], levelOf: [witch] }
+    summary: "Use Control Weather once per day."
+    witchHex:
+      tier: major
+      action: "1 hour"
+    effects: []
+  - id: witch-hex-death-curse
+    name: "Death Curse"
+    source: { kind: option, optionIds: [witch-hex-death-curse], levelOf: [witch] }
+    summary: "A failed Will save starts a curse that progresses from fatigue to exhaustion. On the final Fortitude save, success still deals 4d6 + Witch level damage."
+    witchHex:
+      tier: grand
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates, then Fortitude partial"
+      cooldown: attempt
+    effects: []
+  - id: witch-hex-eternal-slumber
+    name: "Eternal Slumber"
+    source: { kind: option, optionIds: [witch-hex-eternal-slumber], levelOf: [witch] }
+    summary: "Place a creature in lasting magical sleep. Resolve the special single-dose variant at the table."
+    witchHex:
+      tier: grand
+      action: "Standard action"
+      range: "Touch"
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: witch-hex-forced-reincarnation
+    name: "Forced Reincarnation"
+    source: { kind: option, optionIds: [witch-hex-forced-reincarnation], levelOf: [witch] }
+    summary: "Force a creature to reincarnate."
+    witchHex:
+      tier: grand
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: witch-hex-life-giver
+    name: "Life Giver"
+    source: { kind: option, optionIds: [witch-hex-life-giver], levelOf: [witch] }
+    summary: "Use Resurrection without a material component once per day."
+    witchHex:
+      tier: grand
+      action: "Full-round action"
+      range: "Touch"
+    effects: []
+  - id: witch-hex-natural-disaster
+    name: "Natural Disaster"
+    source: { kind: option, optionIds: [witch-hex-natural-disaster], levelOf: [witch] }
+    summary: "Concentrate on Storm of Vengeance and add Earthquake from round two. Use once per day."
+    witchHex:
+      tier: grand
+      action: "Standard action"
+    effects: []

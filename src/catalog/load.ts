@@ -59,7 +59,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const manifests: Manifest[] = [];
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind' | 'sourceIdByKind'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
-    spellGrants: { domains: {}, bloodlines: {}, oracle: {} },
+    spellGrants: { domains: {}, bloodlines: {}, oracle: {}, witch: {} },
     choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], conditions: [], companions: [],
   };
   const entities = new Map<string, string>();
@@ -76,7 +76,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   const spellLevels: { spell: string; levels: Record<string, number>; location: string }[] = [];
   const spellGrantLocations = {
-    domains: new Map<string, string>(), bloodlines: new Map<string, string>(), oracle: new Map<string, string>(),
+    domains: new Map<string, string>(), bloodlines: new Map<string, string>(), oracle: new Map<string, string>(), witch: new Map<string, string>(),
   };
   function addEntity(kind: string, entry: Entity, location: string, source: string) {
     if (entry.id.startsWith('hb-')) fail(location, 'IDs starting with hb- are reserved for homebrew');
@@ -118,6 +118,9 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (document.kind === 'manifest') continue;
       if (document.kind === 'spell-levels') {
         for (const [index, entry] of document.entries.entries()) {
+          for (const classId of Object.keys(entry.levels)) {
+            recordManifest(`spell-levels:${classId}`, entry.spell);
+          }
           spellLevels.push({ ...entry, location: `${file}: entries.${index}` });
         }
         continue;
@@ -130,10 +133,13 @@ export function loadCatalog(files: Record<string, string>): Catalog {
             recordManifest(`spell-grants:${key}`, id);
           }
         }
-        for (const [id, rows] of Object.entries(document.oracle ?? {})) {
-          register(spellGrantLocations.oracle, id, `${file}: oracle.${id}`, 'spell grant');
-          catalog.spellGrants.oracle[id] = rows;
-          recordManifest('spell-grants:oracle', id);
+        for (const key of ['oracle', 'witch'] as const) {
+          for (const id of Object.keys(document[key] ?? {})) {
+            register(spellGrantLocations[key], id, `${file}: ${key}.${id}`, 'spell grant');
+            if (key === 'oracle') catalog.spellGrants.oracle[id] = document.oracle![id];
+            else catalog.spellGrants.witch[id] = document.witch![id];
+            recordManifest(`spell-grants:${key}`, id);
+          }
         }
         continue;
       }
@@ -443,6 +449,25 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (!spellIds.has(spell)) fail(at, `unknown reference ${spell}`);
       if (seen.has(spell)) fail(at, `duplicate spell ${spell}`);
       seen.add(spell);
+    }
+  }
+  for (const [id, rows] of Object.entries(catalog.spellGrants.witch)) {
+    const location = spellGrantLocations.witch.get(id)!;
+    if (!catalog.choiceOptions.some((option) => option.id === id && option.grantId === 'witch-patron')) {
+      fail(location, `unknown Witch patron ${id}`);
+    }
+    references(location, rows.map(({ spell }) => spell), spellIds);
+    for (let level = 1; level <= 9; level++) {
+      const atLevel = rows.filter((row) => row.level === level);
+      if (id === 'witch-patron-water' && level === 1) {
+        const choices = new Set(catalog.choiceOptions.filter(({ grantId }) => grantId === 'witch-water').map(({ id }) => id));
+        if (atLevel.length !== 2 || new Set(atLevel.map(({ choice }) => choice)).size !== 2 ||
+            atLevel.some(({ choice }) => !choice || !choices.has(choice))) {
+          fail(location, 'Water requires two distinct first-level variants');
+        }
+      } else if (atLevel.length !== 1 || atLevel[0].choice !== undefined) {
+        fail(location, `expected one unconditional grant at spell level ${level}`);
+      }
     }
   }
   for (const race of catalog.races) {

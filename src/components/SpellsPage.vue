@@ -5,6 +5,7 @@ import { scribe, type ScribeSource } from '../engine/inventory';
 import { formatCoins } from '../engine/coins';
 import KnownSpells from './KnownSpells.vue';
 import MagusKnowledgePool from './MagusKnowledgePool.vue';
+import WitchLearnDialog from './WitchLearnDialog.vue';
 import ScribeDialog from './ScribeDialog.vue';
 import SavedPreparationsMenu from './SavedPreparationsMenu.vue';
 import SpellbookView from './SpellbookView.vue';
@@ -25,6 +26,12 @@ const view = ref<'prepared' | 'book'>('prepared');
 const inspected = ref('');
 const board = ref<InstanceType<typeof SpellPreparation>>();
 const scribeDialog = ref<InstanceType<typeof ScribeDialog>>();
+const learnDialog = ref<InstanceType<typeof WitchLearnDialog>>();
+const isWitch = computed(() => caster.value?.id === 'witch');
+const latestLearning = computed(() => {
+  const latest = props.choices.inventory?.log.findLast(({ undone }) => !undone);
+  return latest?.kind === 'learn-witch' ? latest : undefined;
+});
 const sheet = ref<HTMLElement>();
 
 // Phone layout: the picker opens as a bottom sheet.
@@ -79,13 +86,15 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
   </section>
 
   <template v-else-if="caster && ctx">
-    <div v-if="casters.length > 1" class="seg class-switch" role="group" aria-label="Spellcasting class">
-      <button v-for="entry in casters" :key="entry.id" type="button" :aria-pressed="entry.id === caster.id" @click="api.chooseClass(entry.id)">
-        {{ entry.name }} {{ entry.level }}</button>
-    </div>
-    <div v-if="hasBook" class="seg sub-tabs" role="group" :aria-label="heading">
-      <button type="button" :aria-pressed="view === 'prepared'" @click="view = 'prepared'">Prepared</button>
-      <button type="button" :aria-pressed="view === 'book'" @click="view = 'book'">Spellbook</button>
+    <div v-if="casters.length > 1 || hasBook" class="spell-switches">
+      <div v-if="casters.length > 1" class="seg class-switch" role="group" aria-label="Spellcasting class">
+        <button v-for="entry in casters" :key="entry.id" type="button" :aria-pressed="entry.id === caster.id" @click="api.chooseClass(entry.id)">
+          {{ entry.name }} {{ entry.level }}</button>
+      </div>
+      <div v-if="hasBook" class="seg sub-tabs" role="group" :aria-label="heading">
+        <button type="button" :aria-pressed="view === 'prepared'" @click="view = 'prepared'">Prepared</button>
+        <button type="button" :aria-pressed="view === 'book'" @click="view = 'book'">{{ isWitch ? 'Familiar spells' : 'Spellbook' }}</button>
+      </div>
     </div>
     <p class="visually-hidden" role="status">{{ heading }}</p>
 
@@ -95,7 +104,9 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
           :catalog="catalog" :choices="choices" :result="result" :session="session" />
         <SpellPreparation v-if="caster.prepares && view === 'prepared'" ref="board" :catalog="catalog" :api="api" :channel-href="channelHref" :compact="narrow" :inventory="choices.inventory" />
         <SpellbookView v-else-if="caster.prepares" :catalog="catalog" :api="api" :inspected="inspected" :log="choices.inventory?.log ?? []"
-          @inspect="inspected = $event" @add="scribeDialog?.open($event)" />
+          :can-undo="isWitch && !!latestLearning && session.status !== 'conflict'" :locked="session.status === 'conflict'"
+          @inspect="inspected = $event" @add="isWitch ? learnDialog?.open() : scribeDialog?.open()"
+          @undo="latestLearning && inventory.undoTransaction(latestLearning.id)" />
         <KnownSpells v-else :catalog="catalog" :api="api" :inspected="inspected" :inventory="choices.inventory" @inspect="inspected = $event" />
       </div>
 
@@ -108,6 +119,7 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
           </section>
         </template>
         <section v-else-if="inspectedSpell" class="form-section equipment-block spell-side">
+          <p v-if="ctx?.casting.patronNotes?.[inspected]">{{ ctx.casting.patronNotes[inspected] }}</p>
           <SpellInspector :spell="inspectedSpell" :text="api.texts.value?.get(inspected)" :catalog="catalog" :failed="api.textsFailed.value" :class-id="caster.id" :inventory="choices.inventory"
             :resolved-level="spellLevelFor(inspectedSpell, caster.id, api.ctx.value?.casting)" :silent="result.progression.ownedFeatureIds.has('oracle-curse-deaf')" />
         </section>
@@ -128,6 +140,7 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
         </div>
       </div>
     </div>
-    <ScribeDialog v-if="hasBook" :key="caster.id" ref="scribeDialog" :catalog="catalog" :ctx="ctx" :inventory="choices.inventory" :character-id="session.id" @add="addScribed" />
+    <WitchLearnDialog v-if="isWitch" ref="learnDialog" :catalog="catalog" :choices="choices" :result="result" :session="session" />
+    <ScribeDialog v-else-if="hasBook" :key="caster.id" ref="scribeDialog" :catalog="catalog" :ctx="ctx" :inventory="choices.inventory" :character-id="session.id" @add="addScribed" />
   </template>
 </template>

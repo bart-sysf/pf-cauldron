@@ -1,0 +1,521 @@
+# Pathfinder RPG Advanced Player’s Guide Witch. See PROVENANCE.md.
+kind: choice-options
+entries:
+  - id: witch-patron-agility
+    name: Agility
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-animals
+    name: Animals
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-deception
+    name: Deception
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-elements
+    name: Elements
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-endurance
+    name: Endurance
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-plague
+    name: Plague
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-shadow
+    name: Shadow
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-strength
+    name: Strength
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-transformation
+    name: Transformation
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-trickery
+    name: Trickery
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-water
+    name: Water
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-patron-wisdom
+    name: Wisdom
+    groupId: class-features
+    grantId: witch-patron
+    prerequisites: []
+    effects: []
+  - id: witch-water-bless-water
+    name: Bless Water
+    groupId: class-features
+    grantId: witch-water
+    prerequisites: []
+    effects: []
+  - id: witch-water-curse-water
+    name: Curse Water
+    groupId: class-features
+    grantId: witch-water
+    prerequisites: []
+    effects: []
+  - id: witch-hex-blight
+    name: "Blight"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Curse a plant or animal with a melee touch attack and recurring Will saves, or blight land with one round touching your familiar. The land radius is 10 ft. per Witch level. Maintain one blight at a time."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-cackle
+    name: "Cackle"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Extend your active Agony, Charm, Evil Eye, Fortune and Misfortune effects within range by one round."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-cauldron
+    name: "Cauldron"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Gain Brew Potion as a bonus feat and a +4 insight bonus on Craft (alchemy)."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-charm
+    name: "Charm"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Shift an animal or humanoid’s attitude for Intelligence modifier rounds. Shift it one step, or two steps from Witch 8."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-coven
+    name: "Coven"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Join a hag coven as a hag. You can aid a nearby witch with Coven to increase her caster level by 1 for one round, including for hexes."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-disguise
+    name: "Disguise"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Use Disguise Self in one-hour increments."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-evil-eye
+    name: "Evil Eye"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Choose AC, ability checks, attacks, saves or skills for a visible foe. The penalty lasts 3 + Intelligence modifier rounds, or one round on a save."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-flight
+    name: "Flight"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Use Feather Fall at will. From Witch 3, use Levitate once per day. From Witch 5, use Fly in one-minute increments. Gain a +4 racial bonus on Swim."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-fortune
+    name: "Fortune"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Once per round the beneficiary can declare before an eligible roll that they will roll twice and keep the higher result."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-healing
+    name: "Healing"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Use Cure Light Wounds, or Cure Moderate Wounds from Witch 5."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-misfortune
+    name: "Misfortune"
+    groupId: class-features
+    grantId: witch-hex
+    note: "The target rolls twice and takes the worse result for affected ability checks, attacks, saves and skill checks."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-slumber
+    name: "Slumber"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Put a creature of any Hit Dice to sleep for one round per Witch level. Damage or being roused ends the sleep."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-tongues
+    name: "Tongues"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Understand languages, and from Witch 5 also speak them, in one-minute increments."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-ward
+    name: "Ward"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Protect another creature with a deflection bonus to AC and resistance bonus on saves. The ward ends when the target is hit, fails a save or you ward someone else."
+    prerequisites: []
+    effects: []
+  - id: witch-hex-agony
+    name: "Agony"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Cause nausea for one round per Witch level, with a new save each round."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-hags-eye
+    name: "Hag’s Eye"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Use Arcane Eye in one-minute increments. Nearby eligible coven members can also see through the eye."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-major-healing
+    name: "Major Healing"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Use Cure Serious Wounds, or Cure Critical Wounds from Witch 15."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-nightmares
+    name: "Nightmares"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Apply Nightmare when the affected creature attempts to rest."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-retribution
+    name: "Retribution"
+    groupId: class-features
+    grantId: witch-hex
+    note: "For Intelligence modifier rounds the target suffers half the melee damage it deals."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-vision
+    name: "Vision"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Reveal a vision. You cannot use this hex again while your prediction remains unresolved."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-waxen-image
+    name: "Waxen Image"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Make a wax image and attempt control with it up to your Intelligence modifier times. Each exertion of control allows a new save. The cooldown applies to a successful save against exerting control."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-weather-control
+    name: "Weather Control"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Use Control Weather once per day."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: witch-hex-death-curse
+    name: "Death Curse"
+    groupId: class-features
+    grantId: witch-hex
+    note: "A failed Will save starts a curse that progresses from fatigue to exhaustion. On the final Fortitude save, success still deals 4d6 + Witch level damage."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 18 }]
+    effects: []
+  - id: witch-hex-eternal-slumber
+    name: "Eternal Slumber"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Place a creature in lasting magical sleep. Resolve the special single-dose variant at the table."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 18 }]
+    effects: []
+  - id: witch-hex-forced-reincarnation
+    name: "Forced Reincarnation"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Force a creature to reincarnate."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 18 }]
+    effects: []
+  - id: witch-hex-life-giver
+    name: "Life Giver"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Use Resurrection without a material component once per day."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 18 }]
+    effects: []
+  - id: witch-hex-natural-disaster
+    name: "Natural Disaster"
+    groupId: class-features
+    grantId: witch-hex
+    note: "Concentrate on Storm of Vengeance and add Earthquake from round two. Use once per day."
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 18 }]
+    effects: []
+  - id: witch-familiar-bat
+    companion: bat
+    name: "Bat"
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: fly, value: 3 }]
+  - id: witch-familiar-cat
+    companion: cat
+    name: "Cat"
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: stealth, value: 3 }]
+  - id: witch-familiar-hawk
+    companion: hawk
+    name: "Hawk"
+    groupId: class-features
+    grantId: witch-familiar
+    note: "Gain +3 on sight-based and opposed Perception checks in bright light."
+    prerequisites: []
+    effects: []
+  - id: witch-familiar-lizard
+    companion: lizard
+    name: "Lizard"
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: climb, value: 3 }]
+  - id: witch-familiar-monkey
+    companion: monkey
+    name: "Monkey"
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: acrobatics, value: 3 }]
+  - id: witch-familiar-owl
+    companion: owl
+    name: "Owl"
+    groupId: class-features
+    grantId: witch-familiar
+    note: "Gain +3 on sight-based and opposed Perception checks in shadows or darkness."
+    prerequisites: []
+    effects: []
+  - id: witch-familiar-rat
+    companion: rat
+    name: "Rat"
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: fort, value: 2 }]
+  - id: witch-familiar-raven
+    companion: raven
+    name: "Raven"
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: appraise, value: 3 }]
+  - id: witch-familiar-toad
+    companion: toad
+    name: "Toad"
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: hp, value: 3 }]
+  - id: witch-familiar-viper
+    companion: viper
+    name: "Viper"
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: bluff, value: 3 }]
+  - id: witch-familiar-weasel
+    companion: weasel
+    name: "Weasel"
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: ref, value: 2 }]
+  - id: witch-familiar-house-centipede
+    name: House Centipede
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: stealth, value: 3 }]
+  - id: wizard-familiar-house-centipede
+    name: House Centipede
+    groupId: class-features
+    grantId: wizard-familiar
+    companion: house-centipede
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: stealth, value: 3 }]
+  - id: sorcerer-familiar-house-centipede
+    name: House Centipede
+    groupId: class-features
+    grantId: sorcerer-familiar
+    companion: house-centipede
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: stealth, value: 3 }]
+  - id: magus-familiar-house-centipede
+    name: House Centipede
+    groupId: class-features
+    grantId: magus-familiar
+    companion: house-centipede
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: stealth, value: 3 }]
+  - id: witch-familiar-king-crab
+    name: King Crab
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: []
+    note: Gain +2 CMB to start or maintain a grapple.
+  - id: wizard-familiar-king-crab
+    name: King Crab
+    groupId: class-features
+    grantId: wizard-familiar
+    companion: king-crab
+    prerequisites: []
+    effects: []
+    note: Gain +2 CMB to start or maintain a grapple.
+  - id: sorcerer-familiar-king-crab
+    name: King Crab
+    groupId: class-features
+    grantId: sorcerer-familiar
+    companion: king-crab
+    prerequisites: []
+    effects: []
+    note: Gain +2 CMB to start or maintain a grapple.
+  - id: magus-familiar-king-crab
+    name: King Crab
+    groupId: class-features
+    grantId: magus-familiar
+    companion: king-crab
+    prerequisites: []
+    effects: []
+    note: Gain +2 CMB to start or maintain a grapple.
+  - id: witch-familiar-fox
+    name: Fox
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: ref, value: 2 }]
+  - id: wizard-familiar-fox
+    name: Fox
+    groupId: class-features
+    grantId: wizard-familiar
+    companion: fox
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: ref, value: 2 }]
+  - id: sorcerer-familiar-fox
+    name: Fox
+    groupId: class-features
+    grantId: sorcerer-familiar
+    companion: fox
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: ref, value: 2 }]
+  - id: magus-familiar-fox
+    name: Fox
+    groupId: class-features
+    grantId: magus-familiar
+    companion: fox
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: ref, value: 2 }]
+  - id: witch-familiar-octopus
+    name: Octopus
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: swim, value: 3 }]
+  - id: wizard-familiar-octopus
+    name: Octopus
+    groupId: class-features
+    grantId: wizard-familiar
+    companion: octopus
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: swim, value: 3 }]
+  - id: sorcerer-familiar-octopus
+    name: Octopus
+    groupId: class-features
+    grantId: sorcerer-familiar
+    companion: octopus
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: swim, value: 3 }]
+  - id: magus-familiar-octopus
+    name: Octopus
+    groupId: class-features
+    grantId: magus-familiar
+    companion: octopus
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: swim, value: 3 }]
+  - id: witch-familiar-greensting-scorpion
+    name: Greensting Scorpion
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: initiative, value: 2 }]
+  - id: wizard-familiar-greensting-scorpion
+    name: Greensting Scorpion
+    groupId: class-features
+    grantId: wizard-familiar
+    companion: greensting-scorpion
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: initiative, value: 2 }]
+  - id: sorcerer-familiar-greensting-scorpion
+    name: Greensting Scorpion
+    groupId: class-features
+    grantId: sorcerer-familiar
+    companion: greensting-scorpion
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: initiative, value: 2 }]
+  - id: magus-familiar-greensting-scorpion
+    name: Greensting Scorpion
+    groupId: class-features
+    grantId: magus-familiar
+    companion: greensting-scorpion
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: initiative, value: 2 }]
+  - id: witch-familiar-scarlet-spider
+    name: Scarlet Spider
+    groupId: class-features
+    grantId: witch-familiar
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: climb, value: 3 }]
+  - id: wizard-familiar-scarlet-spider
+    name: Scarlet Spider
+    groupId: class-features
+    grantId: wizard-familiar
+    companion: scarlet-spider
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: climb, value: 3 }]
+  - id: sorcerer-familiar-scarlet-spider
+    name: Scarlet Spider
+    groupId: class-features
+    grantId: sorcerer-familiar
+    companion: scarlet-spider
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: climb, value: 3 }]
+  - id: magus-familiar-scarlet-spider
+    name: Scarlet Spider
+    groupId: class-features
+    grantId: magus-familiar
+    companion: scarlet-spider
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: climb, value: 3 }]

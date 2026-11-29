@@ -394,3 +394,27 @@ entries:
     prerequisites:
       - { kind: class-feature, id: lay-on-hands }
     effects: []
+  - id: accursed-hex
+    name: Accursed Hex
+    category: general
+    note: If a creature saves against a normally daily-limited hex, you may retry once by the end of your next turn. Resolve the exception at the table.
+    prerequisites: [{ kind: class-feature, id: witch-hex }]
+    effects: []
+  - id: split-hex
+    name: Split Hex
+    category: general
+    note: Apply a single-target basic hex to a second target within 30 ft. of the first. Record each target separately when tracking repeat use.
+    prerequisites: [{ kind: minimum-class-level, id: witch, value: 10 }]
+    effects: []
+  - id: split-major-hex
+    name: Split Major Hex
+    category: general
+    note: Extend Split Hex to eligible major hexes.
+    prerequisites: [{ kind: feat, id: split-hex }, { kind: minimum-caster-level, value: 18 }]
+    effects: []
+  - id: spell-hex
+    name: Spell Hex
+    category: general
+    note: Choose an eligible first-level Witch spell to use as a hex three times per day.
+    prerequisites: [{ kind: class-feature, id: witch-major-hex }]
+    effects: []

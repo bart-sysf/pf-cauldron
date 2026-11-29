@@ -35,7 +35,9 @@ export function ownedEffects(catalog: Catalog, input: OwnedInput): OwnedEffect[]
   for (const { feature } of input.activeFeatures) {
     for (const effect of feature.effects) result.push({ effect, source: feature.name, origin: 'feature' });
   }
+  const updatedScorpion = input.activeFeatures.some(({ feature }) => feature.id === 'witch-greensting-scorpion-initiative');
   for (const id of input.selectedOptionIds) {
+    if (updatedScorpion && id.endsWith('-familiar-greensting-scorpion')) continue;
     const option = options.get(id);
     for (const effect of option?.effects ?? []) result.push({ effect, source: option!.name, origin: 'option' });
   }
