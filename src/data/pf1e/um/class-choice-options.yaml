@@ -1,0 +1,16 @@
+kind: choice-options
+entries:
+  - id: cavalier-teamwork-ensemble
+    name: "Ensemble"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: skill-ranks, id: perform-act, value: 5 }, { kind: skill-ranks, id: perform-comedy, value: 5 }, { kind: skill-ranks, id: perform-dance, value: 5 }, { kind: skill-ranks, id: perform-keyboard-instruments, value: 5 }, { kind: skill-ranks, id: perform-oratory, value: 5 }, { kind: skill-ranks, id: perform-percussion-instruments, value: 5 }, { kind: skill-ranks, id: perform-sing, value: 5 }, { kind: skill-ranks, id: perform-string-instruments, value: 5 }, { kind: skill-ranks, id: perform-wind-instruments, value: 5 }], label: "5 ranks in a Perform skill" }
+    effects: [{ kind: grant-feat, id: ensemble }]
+  - id: inquisitor-teamwork-ensemble
+    name: "Ensemble"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: skill-ranks, id: perform-act, value: 5 }, { kind: skill-ranks, id: perform-comedy, value: 5 }, { kind: skill-ranks, id: perform-dance, value: 5 }, { kind: skill-ranks, id: perform-keyboard-instruments, value: 5 }, { kind: skill-ranks, id: perform-oratory, value: 5 }, { kind: skill-ranks, id: perform-percussion-instruments, value: 5 }, { kind: skill-ranks, id: perform-sing, value: 5 }, { kind: skill-ranks, id: perform-string-instruments, value: 5 }, { kind: skill-ranks, id: perform-wind-instruments, value: 5 }], label: "5 ranks in a Perform skill" }
+    effects: [{ kind: grant-feat, id: ensemble }]

@@ -1,0 +1,396 @@
+# Ultimate Magic feats for supported classes. See PROVENANCE.md.
+kind: feats
+entries:
+  - id: antagonize
+    name: "Antagonize"
+    category: general
+    note: "Mind-affecting standard action requiring the target to understand you and have Int above 3. Diplomacy or Intimidate DC is 10 + target HD + Wis modifier. Sense Motive DC 20 as a swift action beforehand can give an insight bonus equal to positive Cha until the end of your next turn. Diplomacy applies −2 to the target’s attacks against others and 10% failure to spells that don’t target or include you for 1 minute. Intimidate compels an attack or spell against you on the next turn, ends after the attack or if attacking would harm the target, and can be extended for one round with a successful immediate-action retry if the target was unable to attack. Use the Intimidate option on a given creature at most once per day."
+    prerequisites: []
+    effects: []
+  - id: blighted-critical
+    name: "Blighted Critical"
+    category: general
+    note: "A confirmed critical with a touch spell, ranged touch spell or spell-like ability inflicts a random minor spellblight. Apply the normal one-critical-feat limit."
+    prerequisites:
+      - { kind: minimum-caster-level, value: 5 }
+    effects: []
+  - id: blighted-critical-mastery
+    name: "Blighted Critical Mastery"
+    category: general
+    note: "Pick the spellblight instead of determining it randomly for either Blighted Critical feat."
+    prerequisites:
+      - { kind: feat, id: blighted-critical }
+      - { kind: minimum-caster-level, value: 9 }
+    effects: []
+  - id: burning-spell
+    name: "Burning Spell"
+    category: general
+    note: "Acid or fire damage causes another burst of that type equal to twice the spell’s actual level at the start of the target’s next turn. Slot adjustment +2."
+    prerequisites: []
+    effects: []
+  - id: concussive-spell
+    name: "Concussive Spell"
+    category: general
+    note: "Sonic damage can impose −2 on the affected creature’s attacks, saves, skill and ability checks for rounds equal to the spell’s actual level. Slot adjustment +2."
+    prerequisites: []
+    effects: []
+  - id: create-sanguine-elixir
+    name: "Create Sanguine Elixir"
+    category: general
+    note: "When recovering spell slots, spend an hour and 100 gp once per day to transfer one bloodline power to a dose. You lose that power until the next spell recovery."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 15 }
+      - { kind: feat, id: brew-potion }
+      - { kind: skill-ranks, id: craft-alchemy, value: 12 }
+      - { kind: minimum-class-level, id: sorcerer, value: 3 }
+    effects: []
+  - id: deny-death
+    name: "Deny Death"
+    category: general
+    note: "With at least 1 ki, a failed stabilization check costs no HP. Spend 1 ki after a success to heal 1d6, or 2d6 on natural 20."
+    prerequisites:
+      - { kind: class-feature, id: ki-pool }
+      - { kind: feat, id: endurance }
+    effects: []
+  - id: dragonbane-aura
+    name: "Dragonbane Aura"
+    category: general
+    note: "In a fight with dragons, extend that aura to 20 ft. and apply its morale save bonus against dragon breath to allies in the aura."
+    prerequisites:
+      - { kind: class-feature, id: aura-of-courage }
+      - { kind: minimum-caster-level, value: 8 }
+    effects: []
+  - id: echoing-spell
+    name: "Echoing Spell"
+    category: general
+    note: "Cast the same spell a second time that day without another slot. Repreparation and recasting effects cannot duplicate the echo. Slot adjustment +3."
+    prerequisites: []
+    effects: []
+  - id: ensemble
+    name: "Ensemble"
+    category: general
+    note: "Teamwork feat. Allies within 20 ft. who have the feat can aid your performance as an immediate action, up to four allies. A bard can designate one ally within 20 ft. to count as having the feat for this purpose."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: skill-ranks, id: perform-act, value: 5 }, { kind: skill-ranks, id: perform-comedy, value: 5 }, { kind: skill-ranks, id: perform-dance, value: 5 }, { kind: skill-ranks, id: perform-keyboard-instruments, value: 5 }, { kind: skill-ranks, id: perform-oratory, value: 5 }, { kind: skill-ranks, id: perform-percussion-instruments, value: 5 }, { kind: skill-ranks, id: perform-sing, value: 5 }, { kind: skill-ranks, id: perform-string-instruments, value: 5 }, { kind: skill-ranks, id: perform-wind-instruments, value: 5 }], label: "5 ranks in a Perform skill" }
+    effects: []
+  - id: exploit-lore
+    name: "Exploit Lore"
+    category: general
+    note: "Once per day after fully identifying a creature, gain +2 attack and damage against that creature for 1 minute."
+    prerequisites:
+      - { kind: class-feature, id: monster-lore }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: extended-bane
+    name: "Extended Bane"
+    category: general
+    note: "Add positive Wis modifier to the daily Inquisitor bane rounds."
+    prerequisites:
+      - { kind: class-feature, id: bane }
+    effects:
+      - { kind: feature-modifier, features: [inquisitor-bane], uses: { ability: wis, abilityPositive: true } }
+  - id: eyes-of-judgment
+    name: "Eyes Of Judgment"
+    category: general
+    note: "Study one creature within 60 ft. for 3 rounds while using detect alignment, without other actions, to learn the creature’s alignment."
+    prerequisites:
+      - { kind: class-feature, id: detect-alignment }
+      - { kind: minimum-caster-level, value: 6 }
+    effects: []
+  - id: fast-empathy
+    name: "Fast Empathy"
+    category: general
+    note: "Use wild empathy as a standard action."
+    prerequisites:
+      - { kind: skill-ranks, id: handle-animal, value: 5 }
+      - { kind: class-feature, id: wild-empathy }
+    effects: []
+  - id: fearless-aura
+    name: "Fearless Aura"
+    category: general
+    note: "Extend the aura to 20 ft. and give allies within it immunity to fear."
+    prerequisites:
+      - { kind: class-feature, id: aura-of-courage }
+      - { kind: minimum-caster-level, value: 8 }
+    effects: []
+  - id: flaring-spell
+    name: "Flaring Spell"
+    category: general
+    note: "Use with fire, light or electricity spells as specified by the rule. Qualifying damage dazzles for rounds equal to actual spell level. Slot adjustment +1."
+    prerequisites: []
+    effects: []
+  - id: gliding-steps
+    name: "Gliding Steps"
+    category: general
+    note: "With ki remaining, leaving the first square of your move does not provoke. Spend 1 ki to move without provoking throughout that move."
+    prerequisites:
+      - { kind: feat, id: dodge }
+      - { kind: feat, id: mobility }
+      - { kind: feat, id: nimble-moves }
+      - { kind: class-feature, id: ki-pool }
+    effects: []
+  - id: grant-initiative
+    name: "Grant Initiative"
+    category: general
+    note: "Choose at encounter start whether to give Cunning Initiative’s Wis bonus to a visible ally. Choose before either initiative roll."
+    prerequisites:
+      - { kind: class-feature, id: cunning-initiative }
+    effects: []
+  - id: greater-blighted-critical
+    name: "Greater Blighted Critical"
+    category: general
+    note: "As Blighted Critical with a major spellblight."
+    prerequisites:
+      - { kind: feat, id: blighted-critical }
+      - { kind: minimum-caster-level, value: 12 }
+    effects: []
+  - id: greater-mercy
+    name: "Greater Mercy"
+    category: general
+    note: "Add 1d6 healing when the recipient has no condition the paladin’s mercies can remove."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: class-feature, id: lay-on-hands }
+      - { kind: class-feature, id: mercy }
+    effects: []
+  - id: improved-monster-lore
+    name: "Improved Monster Lore"
+    category: general
+    note: "Add a sacred bonus of half your Inquisitor level, rounded down, on skills used to identify a creature’s abilities and weaknesses."
+    prerequisites:
+      - { kind: class-feature, id: monster-lore }
+    effects: []
+  - id: insightful-gaze
+    name: "Insightful Gaze"
+    category: general
+    note: "Roll twice and keep the higher Sense Motive result when opposing Bluff."
+    prerequisites:
+      - { kind: class-feature, id: stern-gaze }
+      - { kind: skill-ranks, id: sense-motive, value: 5 }
+    effects: []
+  - id: intimidating-gaze
+    name: "Intimidating Gaze"
+    category: general
+    note: "Once per day as a free action, roll Intimidate twice and keep the higher result."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: class-feature, id: stern-gaze }
+      - { kind: skill-ranks, id: intimidate, value: 5 }
+    effects: []
+  - id: judgment-surge
+    name: "Judgment Surge"
+    category: general
+    note: "Once per day, treat your class level as 3 higher for all simultaneously active judgments."
+    prerequisites:
+      - { kind: class-feature, id: judgment }
+    effects: []
+  - id: mystic-stride
+    name: "Mystic Stride"
+    category: general
+    note: "Move at full speed through magically impeded overgrowth, including growth that would entangle you."
+    prerequisites:
+      - { kind: minimum-ability, ability: dex, value: 15 }
+      - { kind: feat, id: nimble-moves }
+      - { kind: class-feature, id: woodland-stride }
+    effects: []
+  - id: piercing-spell
+    name: "Piercing Spell"
+    category: general
+    note: "Resolve spell resistance as 5 lower. Slot adjustment +1."
+    metamagic: 1
+    prerequisites: []
+    effects: []
+  - id: powerful-shape
+    name: "Powerful Shape"
+    category: general
+    note: "While wild shaped, count as one size larger for CMB, CMD, capacity, and size-based special attacks."
+    prerequisites:
+      - { kind: minimum-class-level, id: druid, value: 8 }
+      - { kind: class-feature, id: wild-shape }
+    effects: []
+  - id: pure-faith
+    name: "Pure Faith"
+    category: general
+    note: "+4 sacred saves against poison."
+    prerequisites:
+      - { kind: class-feature, id: divine-health }
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 4, bonusType: sacred, vs: poison }
+  - id: quick-channel
+    name: "Quick Channel"
+    category: general
+    note: "Channel as a move action by spending two normal uses. Handle the expenditure at the table."
+    prerequisites:
+      - { kind: skill-ranks, id: knowledge-religion, value: 5 }
+      - { kind: any-of, rules: [{ kind: class-feature, id: channel-energy }, { kind: class-feature, id: channel-positive-energy }] }
+    effects: []
+  - id: quick-wild-shape
+    name: "Quick Wild Shape"
+    category: general
+    note: "Wild shape as a move action with forms available two levels earlier, or a swift action with forms available four levels earlier."
+    prerequisites:
+      - { kind: minimum-caster-level, value: 8 }
+      - { kind: class-feature, id: wild-shape }
+    effects: []
+  - id: radiant-charge
+    name: "Radiant Charge"
+    category: general
+    note: "On a charge hit, spend all remaining lay on hands uses for 1d6 holy damage per use plus positive Cha modifier."
+    prerequisites:
+      - { kind: class-feature, id: lay-on-hands }
+    effects: []
+  - id: reward-of-grace
+    name: "Reward of Grace"
+    category: general
+    note: "After using lay on hands, gain +1 sacred on attacks for 1 round."
+    prerequisites:
+      - { kind: class-feature, id: lay-on-hands }
+    effects: []
+  - id: reward-of-life
+    name: "Reward of Life"
+    category: general
+    note: "Heal yourself for your positive Cha modifier after using lay on hands to heal another creature."
+    prerequisites:
+      - { kind: class-feature, id: lay-on-hands }
+    effects: []
+  - id: ricochet-splash-weapon
+    name: "Ricochet Splash Weapon"
+    category: general
+    note: "If a missed splash weapon lands in an occupied square, try a new attack on its occupant at −5. A hit deals full damage there and splash damage to adjacent squares."
+    prerequisites:
+      - { kind: minimum-ability, ability: dex, value: 13 }
+      - { kind: feat, id: throw-anything }
+    effects: []
+  - id: rime-spell
+    name: "Rime Spell"
+    category: general
+    note: "A damaging cold spell also entangles for rounds equal to actual spell level. Slot adjustment +1."
+    prerequisites: []
+    effects: []
+  - id: sorcerous-bloodstrike
+    name: "Sorcerous Bloodstrike"
+    category: general
+    note: "Once per day as an immediate action, restore one spent daily bloodline power use after dropping a creature to 0 HP or less with a sorcerer spell if its HD are at least half your sorcerer level."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: class-feature, id: bloodline }
+    effects: []
+  - id: spell-bluff
+    name: "Spell Bluff"
+    category: general
+    note: "Opposing casters have a +4 higher Spellcraft DC to identify your spell when counterspelling."
+    prerequisites:
+      - { kind: skill-ranks, id: bluff, value: 5 }
+      - { kind: skill-ranks, id: spellcraft, value: 5 }
+    effects: []
+  - id: superior-summoning
+    name: "Superior Summoning"
+    category: general
+    note: "Add one creature when a summoning spell summons multiple creatures."
+    prerequisites:
+      - { kind: feat, id: augment-summoning }
+      - { kind: minimum-caster-level, value: 3 }
+    effects: []
+  - id: thanatopic-spell
+    name: "Thanatopic Spell"
+    category: general
+    note: "Death effects, negative levels and energy drain can bypass wards and affect undead, with ordinary saves and spell resistance. Slot adjustment +2."
+    prerequisites:
+      - { kind: skill-ranks, id: knowledge-religion, value: 6 }
+      - { kind: feat, id: spell-focus-necromancy }
+    effects: []
+  - id: thoughtful-discernment
+    name: "Thoughtful Discernment"
+    category: general
+    note: "Once per day as a free action, check whether a statement you heard in the past day was a lie."
+    prerequisites:
+      - { kind: class-feature, id: discern-lies }
+    effects: []
+  - id: threnodic-spell
+    name: "Threnodic Spell"
+    category: general
+    note: "The mind-affecting spell can affect undead and applies only to undead. Slot adjustment +2."
+    prerequisites:
+      - { kind: skill-ranks, id: knowledge-religion, value: 6 }
+      - { kind: feat, id: spell-focus-necromancy }
+    effects: []
+  - id: toppling-spell
+    name: "Toppling Spell"
+    category: general
+    note: "A qualifying force spell can trip a creature it damages, moves or that fails its save. Use caster level plus casting ability modifier for the check. Slot adjustment +1."
+    prerequisites: []
+    effects: []
+  - id: tripping-staff
+    name: "Tripping Staff"
+    category: combat
+    note: "Treat your quarterstaff as having the trip special feature."
+    prerequisites:
+      - { kind: minimum-ability, ability: int, value: 13 }
+      - { kind: feat, id: combat-expertise }
+      - { kind: feat, id: improved-trip }
+      - { kind: feat, id: weapon-focus-quarterstaff }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: ultimate-mercy
+    name: "Ultimate Mercy"
+    category: general
+    note: "Spend 10 lay on hands uses to cast Raise Dead at paladin level. Pay its material cost or take the feat’s 24-hour temporary negative level."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 19 }
+      - { kind: feat, id: greater-mercy }
+      - { kind: class-feature, id: lay-on-hands }
+      - { kind: class-feature, id: mercy }
+    effects: []
+  - id: ultimate-resolve
+    name: "Ultimate Resolve"
+    category: general
+    note: "Extend the aura to 20 ft. and retain it while unconscious."
+    prerequisites:
+      - { kind: class-feature, id: aura-of-resolve }
+    effects: []
+  - id: uncanny-alertness
+    name: "Uncanny Alertness"
+    category: general
+    note: "Add +1 Perception and Sense Motive and +2 on saves against sleep and charm."
+    prerequisites:
+      - { kind: feat, id: alertness }
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 1 }
+      - { kind: skill-modifier, skill: sense-motive, value: 1 }
+      - { kind: stat-modifier, stat: saves, value: 2, vs: "sleep and charm effects" }
+  - id: uncanny-concentration
+    name: "Uncanny Concentration"
+    category: general
+    note: "Skip concentration checks due to vigorous or violent motion or violent weather. Add +2 on other concentration checks."
+    prerequisites:
+      - { kind: feat, id: combat-casting }
+    effects: []
+  - id: unsanctioned-detection
+    name: "Unsanctioned Detection"
+    category: general
+    note: "Swift action. Gain +10 sacred Perception and Sense Motive for one round, expending your use of detect evil for 24 hours."
+    prerequisites:
+      - { kind: class-feature, id: detect-evil }
+    effects: []
+  - id: voice-of-the-sibyl
+    name: "Voice of the Sibyl"
+    category: general
+    note: "When using your voice, gain +1 to Bluff, Diplomacy and Perform (oratory), rising to +3 individually for each skill at 10 ranks."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 15 }
+    effects: []
+  - id: wild-speech
+    name: "Wild Speech"
+    category: general
+    note: "Speak in forms normally unable to speak. Supports verbal casting and voice activation. Other casting components follow normal rules. Speak with animals of your assumed form for 1 minute per day per druid level."
+    prerequisites:
+      - { kind: minimum-class-level, id: druid, value: 6 }
+      - { kind: class-feature, id: wild-shape }
+    effects: []
+  - id: word-of-healing
+    name: "Word of Healing"
+    category: general
+    note: "With a free hand and the ability to speak, spend one lay on hands use as a standard action that does not provoke. Heal another creature within 30 ft. for half the touch amount and apply mercies normally."
+    prerequisites:
+      - { kind: class-feature, id: lay-on-hands }
+    effects: []

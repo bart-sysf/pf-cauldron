@@ -57,7 +57,9 @@ it('removes the cavalier and its options with APG off and UC options with UC off
   expect(evaluate(choices).issues.map(({ message }) => message)).toContainEqual(expect.stringMatching(/Cavalier.*turned off/));
   const withoutUc = sheet(1, 'lion', { disabledSources: ['uc'] });
   expect(options(withoutUc, 'cavalier-order:cavalier:1')).toHaveLength(6);
-  expect(options(withoutUc, 'cavalier-teamwork-feat:cavalier:1')).toHaveLength(11);
+  expect(options(withoutUc, 'cavalier-teamwork-feat:cavalier:1')).toHaveLength(12);
+  const withoutUcOrUm = sheet(1, 'lion', { disabledSources: ['uc', 'um'] });
+  expect(options(withoutUcOrUm, 'cavalier-teamwork-feat:cavalier:1')).toHaveLength(11);
 });
 
 it.each([[1, 1], [4, 2], [19, 7]])('scales Challenge at level %i', (level, uses) => {
@@ -192,9 +194,9 @@ it('enforces mount race and level requirements', () => {
   expect(fourth?.find(({ name }) => name === 'Boar')).toMatchObject({ reason: undefined });
 });
 
-it('offers 28 teamwork options, adds Practiced Tactician uses and offers favored class benefits', () => {
+it('offers 29 teamwork options, adds Practiced Tactician uses and offers favored class benefits', () => {
   const team = options(sheet(), 'cavalier-teamwork-feat:cavalier:1');
-  expect(team).toHaveLength(28);
+  expect(team).toHaveLength(29);
   expect(team?.find(({ name }) => name === 'Outflank')?.reason).toBe('Requires base attack bonus +4.');
   const choices = cavalier();
   choices.picks['level-one'] = ['practiced-tactician'];

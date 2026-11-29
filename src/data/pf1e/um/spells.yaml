@@ -1,0 +1,1171 @@
+# Ultimate Magic spells for supported classes. See PROVENANCE.md.
+kind: spells
+entries:
+  - id: acidic-spray
+    name: "Acidic Spray"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: conjuration
+    descriptors: [acid]
+    components: { materials: [{ item: acid }] }
+  - id: acute-senses
+    name: "Acute Senses"
+    levels: { bard: 2, inquisitor: 2, ranger: 2 }
+    school: transmutation
+    descriptors: []
+  - id: age-resistance
+    name: "Age Resistance"
+    levels: { druid: 6, sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: age-resistance-greater
+    name: "Age Resistance, Greater"
+    levels: { druid: 7, sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: age-resistance-lesser
+    name: "Age Resistance, Lesser"
+    levels: { druid: 4, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: agonize
+    name: "Agonize"
+    levels: { cleric: 3, sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [evil, pain]
+  - id: allegro
+    name: "Allegro"
+    levels: { bard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: animate-dead-lesser
+    name: "Animate Dead, Lesser"
+    levels: { cleric: 2, sorcerer: 3, wizard: 3 }
+    school: necromancy
+    descriptors: [evil]
+    components: { note: "Material component, tracked manually: an onyx gem worth at least 25 gp per Hit Die of the undead." }
+  - id: anthropomorphic-animal
+    name: "Anthropomorphic Animal"
+    levels: { druid: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: anticipate-peril
+    name: "Anticipate Peril"
+    levels: { bard: 1, ranger: 1, sorcerer: 1, wizard: 1 }
+    school: divination
+    descriptors: []
+  - id: arboreal-hammer
+    name: "Arboreal Hammer"
+    levels: { druid: 4 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: archon-s-aura
+    name: "Archon's Aura"
+    levels: { cleric: 3, paladin: 3 }
+    school: evocation
+    descriptors: [good, lawful]
+  - id: arrow-of-law
+    name: "Arrow of Law"
+    levels: { cleric: 2, paladin: 2 }
+    school: evocation
+    descriptors: [lawful]
+    components: { df: required }
+  - id: ash-storm
+    name: "Ash Storm"
+    levels: { druid: 3, sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: [fire]
+    components: { df: instead-of-material }
+  - id: astral-projection-lesser
+    name: "Astral Projection, Lesser"
+    levels: { cleric: 5, sorcerer: 5, wizard: 5 }
+    school: necromancy
+    descriptors: []
+    components: { note: "Material component, tracked manually: jacinth worth 1,000 gp." }
+  - id: atavism
+    name: "Atavism"
+    levels: { druid: 4 }
+    school: transmutation
+    descriptors: []
+  - id: atavism-mass
+    name: "Atavism, Mass"
+    levels: { druid: 8 }
+    school: transmutation
+    descriptors: []
+  - id: aura-of-doom
+    name: "Aura of Doom"
+    levels: { cleric: 4 }
+    school: necromancy
+    descriptors: [emotion, fear, mind-affecting]
+    components: { df: instead-of-material }
+  - id: badger-s-ferocity
+    name: "Badger's Ferocity"
+    levels: { cleric: 3, druid: 3, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: battlemind-link
+    name: "Battlemind Link"
+    levels: { inquisitor: 4, sorcerer: 6, wizard: 6 }
+    school: divination
+    descriptors: [mind-affecting]
+  - id: bestow-grace-of-the-champion
+    name: "Bestow Grace of the Champion"
+    levels: { cleric: 7, paladin: 4 }
+    school: transmutation
+    descriptors: [good, law]
+    components: { df: required }
+  - id: blade-of-bright-victory
+    name: "Blade of Bright Victory"
+    levels: { paladin: 3 }
+    school: transmutation
+    descriptors: [good]
+  - id: blessing-of-the-mole
+    name: "Blessing of the Mole"
+    levels: { cleric: 3, inquisitor: 3, paladin: 3, ranger: 3 }
+    school: transmutation
+    descriptors: []
+  - id: blood-crow-strike
+    name: "Blood Crow Strike"
+    levels: { cleric: 4 }
+    school: evocation
+    descriptors: [fire]
+  - id: blood-mist
+    name: "Blood Mist"
+    levels: { druid: 8 }
+    school: conjuration
+    descriptors: [poison]
+  - id: blood-transcription
+    name: "Blood Transcription"
+    levels: { wizard: 2 }
+    school: divination
+    descriptors: [evil]
+  - id: boiling-blood
+    name: "Boiling Blood"
+    levels: { bard: 2, cleric: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: bungle
+    name: "Bungle"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: enchantment
+    descriptors: []
+  - id: burrow
+    name: "Burrow"
+    levels: { druid: 3, ranger: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: burst-of-nettles
+    name: "Burst of Nettles"
+    levels: { druid: 3 }
+    school: conjuration
+    descriptors: [acid]
+  - id: call-construct
+    name: "Call Construct"
+    levels: { cleric: 8, sorcerer: 8, wizard: 8 }
+    school: conjuration
+    descriptors: []
+    components: { note: "Material component, tracked manually: a sapphire worth 1,000 or 5,000 gp; see text." }
+  - id: cape-of-wasps
+    name: "Cape of Wasps"
+    levels: { druid: 4 }
+    school: conjuration
+    descriptors: []
+  - id: caustic-eruption
+    name: "Caustic Eruption"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: conjuration
+    descriptors: [acid]
+  - id: chord-of-shards
+    name: "Chord of Shards"
+    levels: { bard: 1 }
+    school: evocation
+    descriptors: []
+  - id: circle-of-clarity
+    name: "Circle of Clarity"
+    levels: { cleric: 7, sorcerer: 7, wizard: 7 }
+    school: abjuration
+    descriptors: []
+    components: { note: "Focus component, tracked manually: a crystal lens worth 100 gp." }
+  - id: cold-ice-strike
+    name: "Cold Ice Strike"
+    levels: { cleric: 6, sorcerer: 6, wizard: 6 }
+    school: evocation
+    descriptors: [cold]
+  - id: compassionate-ally
+    name: "Compassionate Ally"
+    levels: { bard: 2, cleric: 2, sorcerer: 2, wizard: 2 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: conjure-black-pudding
+    name: "Conjure Black Pudding"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: conjuration
+    descriptors: [acid]
+    components: { materials: [{ item: acid }] }
+  - id: contagion-greater
+    name: "Contagion, Greater"
+    levels: { cleric: 5, druid: 5, sorcerer: 6, wizard: 6 }
+    school: necromancy
+    descriptors: [disease, evil]
+  - id: control-construct
+    name: "Control Construct"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: []
+  - id: control-summoned-creature
+    name: "Control Summoned Creature"
+    levels: { bard: 3, cleric: 4, sorcerer: 4, wizard: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: corrosive-consumption
+    name: "Corrosive Consumption"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: conjuration
+    descriptors: [acid]
+  - id: corrosive-touch
+    name: "Corrosive Touch"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: [acid]
+  - id: countless-eyes
+    name: "Countless Eyes"
+    levels: { inquisitor: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: create-demiplane
+    name: "Create Demiplane"
+    levels: { cleric: 8, sorcerer: 8, wizard: 8 }
+    school: conjuration
+    descriptors: []
+    components: { note: "Focus component, tracked manually: a forked metal rod worth at least 500 gp." }
+  - id: create-demiplane-greater
+    name: "Create Demiplane, Greater"
+    levels: { cleric: 9, sorcerer: 9, wizard: 9 }
+    school: conjuration
+    descriptors: []
+    components: { note: "Focus component, tracked manually: a forked metal rod worth at least 500 gp." }
+  - id: create-demiplane-lesser
+    name: "Create Demiplane, Lesser"
+    levels: { cleric: 7, sorcerer: 7, wizard: 7 }
+    school: conjuration
+    descriptors: []
+    components: { note: "Focus component, tracked manually: a forked metal rod worth at least 500 gp." }
+  - id: curse-major
+    name: "Curse, Major"
+    levels: { cleric: 5, sorcerer: 6, wizard: 6 }
+    school: necromancy
+    descriptors: [curse]
+  - id: curse-of-disgust
+    name: "Curse of Disgust"
+    levels: { bard: 3, sorcerer: 5, wizard: 5 }
+    school: enchantment
+    descriptors: [compulsion, curse, emotion, mind-affecting]
+  - id: curse-of-magic-negation
+    name: "Curse of Magic Negation"
+    levels: { cleric: 5, inquisitor: 4, sorcerer: 4, wizard: 4 }
+    school: abjuration
+    descriptors: [curse]
+    components: { note: "Material component, tracked manually: powdered lead and platinum worth 250 gp." }
+  - id: cursed-earth
+    name: "Cursed Earth"
+    levels: { cleric: 9, sorcerer: 9, wizard: 9 }
+    school: necromancy
+    descriptors: [curse, evil; see text]
+    components: { df: required, note: "Material component, tracked manually: powdered onyx 10,000 gp." }
+  - id: cushioning-bands
+    name: "Cushioning Bands"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: [force]
+  - id: dance-of-a-hundred-cuts
+    name: "Dance of a Hundred Cuts"
+    levels: { bard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: dance-of-a-thousand-cuts
+    name: "Dance of a Thousand Cuts"
+    levels: { bard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: darkvision-greater
+    name: "Darkvision, Greater"
+    levels: { ranger: 4, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: daze-mass
+    name: "Daze, Mass"
+    levels: { bard: 4, inquisitor: 4, sorcerer: 4, wizard: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: decompose-corpse
+    name: "Decompose Corpse"
+    levels: { cleric: 1, druid: 1, sorcerer: 1, wizard: 1 }
+    school: necromancy
+    descriptors: []
+  - id: defensive-shock
+    name: "Defensive Shock"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [electricity]
+  - id: delay-pain
+    name: "Delay Pain"
+    levels: { bard: 2, cleric: 2, inquisitor: 2, sorcerer: 2, wizard: 2 }
+    school: enchantment
+    descriptors: [emotion]
+  - id: delusional-pride
+    name: "Delusional Pride"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: diagnose-disease
+    name: "Diagnose Disease"
+    levels: { cleric: 1, druid: 1, paladin: 1, ranger: 1 }
+    school: divination
+    descriptors: []
+  - id: disfiguring-touch
+    name: "Disfiguring Touch"
+    levels: { cleric: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: [curse]
+  - id: disguise-other
+    name: "Disguise Other"
+    levels: { bard: 2, inquisitor: 2, sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: []
+  - id: distracting-cacophony
+    name: "Distracting Cacophony"
+    levels: { bard: 2, sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [sonic]
+  - id: distressing-tone
+    name: "Distressing Tone"
+    levels: { bard: 2, inquisitor: 2 }
+    school: evocation
+    descriptors: [sonic]
+  - id: divine-pursuit
+    name: "Divine Pursuit"
+    levels: { inquisitor: 5 }
+    school: transmutation
+    descriptors: []
+  - id: dread-bolt
+    name: "Dread Bolt"
+    levels: { cleric: 2 }
+    school: evocation
+    descriptors: [evil]
+    components: { df: required }
+  - id: eagle-aerie
+    name: "Eagle Aerie"
+    levels: { druid: 6 }
+    school: conjuration
+    descriptors: [good]
+    components: { df: required }
+  - id: ear-piercing-scream
+    name: "Ear-Piercing Scream"
+    levels: { bard: 1, inquisitor: 1, sorcerer: 1, wizard: 1 }
+    school: evocation
+    descriptors: [sonic]
+  - id: echolocation
+    name: "Echolocation"
+    levels: { bard: 4, druid: 4, sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: [sonic]
+  - id: eldritch-fever
+    name: "Eldritch Fever"
+    levels: { inquisitor: 3, sorcerer: 3, wizard: 3 }
+    school: necromancy
+    descriptors: [curse, disease, evil]
+  - id: envious-urge
+    name: "Envious Urge"
+    levels: { bard: 4, sorcerer: 6, wizard: 6 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: epidemic
+    name: "Epidemic"
+    levels: { cleric: 6, druid: 6, sorcerer: 7, wizard: 7 }
+    school: necromancy
+    descriptors: [disease, evil]
+  - id: eruptive-pustules
+    name: "Eruptive Pustules"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: [acid]
+  - id: excruciating-deformation
+    name: "Excruciating Deformation"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: [evil, pain]
+  - id: exquisite-accompaniment
+    name: "Exquisite Accompaniment"
+    levels: { bard: 3 }
+    school: illusion
+    descriptors: [shadow]
+  - id: false-life-greater
+    name: "False Life, Greater"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: necromancy
+    descriptors: []
+  - id: familiar-melding
+    name: "Familiar Melding"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: necromancy
+    descriptors: []
+  - id: fickle-winds
+    name: "Fickle Winds"
+    levels: { cleric: 5, druid: 5, ranger: 3, sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: [air]
+    components: { df: instead-of-material }
+  - id: fleshworm-infestation
+    name: "Fleshworm Infestation"
+    levels: { cleric: 4, inquisitor: 4, sorcerer: 4, wizard: 4 }
+    school: conjuration
+    descriptors: [evil]
+  - id: forbid-action
+    name: "Forbid Action"
+    levels: { cleric: 1, inquisitor: 1 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+  - id: forbid-action-greater
+    name: "Forbid Action, Greater"
+    levels: { cleric: 5, inquisitor: 5 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+  - id: force-punch
+    name: "Force Punch"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [force]
+  - id: forced-quiet
+    name: "Forced Quiet"
+    levels: { bard: 1, inquisitor: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: [sonic]
+  - id: frigid-touch
+    name: "Frigid Touch"
+    levels: { druid: 2, sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [cold]
+  - id: frostbite
+    name: "Frostbite"
+    levels: { druid: 1 }
+    school: transmutation
+    descriptors: [cold]
+  - id: fumbletongue
+    name: "Fumbletongue"
+    levels: { bard: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: fungal-infestation
+    name: "Fungal Infestation"
+    levels: { druid: 3 }
+    school: necromancy
+    descriptors: [disease]
+  - id: ghostly-disguise
+    name: "Ghostly Disguise"
+    levels: { bard: 2, inquisitor: 2, sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: []
+  - id: haunting-choir
+    name: "Haunting Choir"
+    levels: { bard: 3 }
+    school: necromancy
+    descriptors: [mind-affecting, pain]
+  - id: haunting-mists
+    name: "Haunting Mists"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: [fear, shadow]
+  - id: hex-ward
+    name: "Hex Ward"
+    levels: { inquisitor: 1 }
+    school: abjuration
+    descriptors: []
+  - id: holy-ice
+    name: "Holy Ice"
+    levels: { cleric: 5 }
+    school: transmutation
+    descriptors: [cold, good, water]
+    components: { note: "Material component, tracked manually: a flask of holy water or 5 pounds of powdered silver worth 25 gp." }
+  - id: holy-shield
+    name: "Holy Shield"
+    levels: { paladin: 2 }
+    school: abjuration
+    descriptors: []
+  - id: horn-of-pursuit
+    name: "Horn of Pursuit"
+    levels: { bard: 1, inquisitor: 1, paladin: 1, ranger: 1 }
+    school: evocation
+    descriptors: [sonic]
+  - id: howling-agony
+    name: "Howling Agony"
+    levels: { inquisitor: 2, sorcerer: 3, wizard: 3 }
+    school: necromancy
+    descriptors: [death, pain]
+  - id: ice-body
+    name: "Ice Body"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: [cold]
+  - id: ice-crystal-teleport
+    name: "Ice Crystal Teleport"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: conjuration
+    descriptors: [cold]
+  - id: icicle-dagger
+    name: "Icicle Dagger"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: [cold]
+  - id: icy-prison
+    name: "Icy Prison"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: evocation
+    descriptors: [cold]
+  - id: icy-prison-mass
+    name: "Icy Prison, Mass"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: evocation
+    descriptors: [cold]
+  - id: imbue-with-aura
+    name: "Imbue with Aura"
+    levels: { cleric: 2 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: interplanetary-teleport
+    name: "Interplanetary Teleport"
+    levels: { cleric: 9, sorcerer: 9, wizard: 9 }
+    school: conjuration
+    descriptors: []
+  - id: interrogation
+    name: "Interrogation"
+    levels: { inquisitor: 1, sorcerer: 1, wizard: 1 }
+    school: necromancy
+    descriptors: [evil, pain]
+  - id: interrogation-greater
+    name: "Interrogation, Greater"
+    levels: { inquisitor: 4 }
+    school: necromancy
+    descriptors: [evil, pain]
+  - id: joyful-rapture
+    name: "Joyful Rapture"
+    levels: { bard: 5, cleric: 6, sorcerer: 7, wizard: 7 }
+    school: conjuration
+    descriptors: [emotion]
+  - id: ki-arrow
+    name: "Ki Arrow"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: []
+  - id: ki-leech
+    name: "Ki Leech"
+    levels: { cleric: 3, sorcerer: 3, wizard: 3 }
+    school: necromancy
+    descriptors: [evil]
+  - id: ki-shout
+    name: "Ki Shout"
+    levels: { bard: 5, sorcerer: 7, wizard: 7 }
+    school: evocation
+    descriptors: [sonic]
+  - id: know-the-enemy
+    name: "Know the Enemy"
+    levels: { cleric: 1, inquisitor: 1, paladin: 1, ranger: 1 }
+    school: divination
+    descriptors: []
+    components: { df: required }
+  - id: leashed-shackles
+    name: "Leashed Shackles"
+    levels: { inquisitor: 4, sorcerer: 6, wizard: 6 }
+    school: evocation
+    descriptors: [force]
+  - id: lend-judgment
+    name: "Lend Judgment"
+    levels: { inquisitor: 1 }
+    school: divination
+    descriptors: []
+    components: { df: required }
+  - id: lend-judgment-greater
+    name: "Lend Judgment, Greater"
+    levels: { inquisitor: 5 }
+    school: divination
+    descriptors: []
+    components: { df: required }
+  - id: lightning-arc
+    name: "Lightning Arc"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: evocation
+    descriptors: [electricity]
+  - id: loathsome-veil
+    name: "Loathsome Veil"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: lunar-veil
+    name: "Lunar Veil"
+    levels: { cleric: 7, sorcerer: 7, wizard: 7 }
+    school: illusion
+    descriptors: [darkness, shadow]
+  - id: mad-hallucination
+    name: "Mad Hallucination"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: []
+  - id: mad-monkeys
+    name: "Mad Monkeys"
+    levels: { bard: 3, druid: 3, sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: []
+    components: { df: required }
+  - id: malfunction
+    name: "Malfunction"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: malicious-spite
+    name: "Malicious Spite"
+    levels: { bard: 3, sorcerer: 4, wizard: 4 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+    components: { note: "Material component, tracked manually: powdered turquoise worth 150 gp." }
+  - id: marionette-possession
+    name: "Marionette Possession"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: necromancy
+    descriptors: []
+  - id: masterwork-transformation
+    name: "Masterwork Transformation"
+    levels: { bard: 2, cleric: 2, druid: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: miserable-pity
+    name: "Miserable Pity"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: [emotion, mind-affecting]
+  - id: monstrous-physique-i
+    name: "Monstrous Physique I"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: monstrous-physique-ii
+    name: "Monstrous Physique II"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: monstrous-physique-iii
+    name: "Monstrous Physique III"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: monstrous-physique-iv
+    name: "Monstrous Physique IV"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: murderous-command
+    name: "Murderous Command"
+    levels: { cleric: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: oppressive-boredom
+    name: "Oppressive Boredom"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: orb-of-the-void
+    name: "Orb of the Void"
+    levels: { cleric: 8, sorcerer: 8, wizard: 8 }
+    school: necromancy
+    descriptors: []
+    components: { note: "Material component, tracked manually: a black gemstone of any kind worth 50 gp." }
+  - id: overwhelming-grief
+    name: "Overwhelming Grief"
+    levels: { bard: 3, sorcerer: 4, wizard: 4 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: overwhelming-presence
+    name: "Overwhelming Presence"
+    levels: { bard: 6, cleric: 9, inquisitor: 6, sorcerer: 9, wizard: 9 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: pernicious-poison
+    name: "Pernicious Poison"
+    levels: { druid: 2, sorcerer: 2, wizard: 2 }
+    school: necromancy
+    descriptors: [poison]
+    components: { df: required }
+  - id: persuasive-goad
+    name: "Persuasive Goad"
+    levels: { inquisitor: 1 }
+    school: necromancy
+    descriptors: [pain]
+  - id: piercing-shriek
+    name: "Piercing Shriek"
+    levels: { bard: 2 }
+    school: evocation
+    descriptors: [pain, sonic]
+  - id: plague-carrier
+    name: "Plague Carrier"
+    levels: { cleric: 4, druid: 4, sorcerer: 5, wizard: 5 }
+    school: necromancy
+    descriptors: [disease, evil]
+  - id: plague-storm
+    name: "Plague Storm"
+    levels: { cleric: 6, druid: 6, sorcerer: 7, wizard: 7 }
+    school: necromancy
+    descriptors: [disease, evil]
+  - id: play-instrument
+    name: "Play Instrument"
+    levels: { bard: 1 }
+    school: divination
+    descriptors: []
+  - id: polar-midnight
+    name: "Polar Midnight"
+    levels: { cleric: 9, druid: 9 }
+    school: transmutation
+    descriptors: [cold, darkness]
+  - id: polypurpose-panacea
+    name: "Polypurpose Panacea"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: possess-object
+    name: "Possess Object"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: necromancy
+    descriptors: []
+  - id: prediction-of-failure
+    name: "Prediction of Failure"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: divination
+    descriptors: [curse, fear, mind-affecting]
+  - id: primal-scream
+    name: "Primal Scream"
+    levels: { bard: 4 }
+    school: abjuration
+    descriptors: [mind-affecting, sonic]
+  - id: protective-penumbra
+    name: "Protective Penumbra"
+    levels: { cleric: 2, sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [darkness]
+  - id: rain-of-frogs
+    name: "Rain of Frogs"
+    levels: { bard: 3, druid: 3, sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: raise-animal-companion
+    name: "Raise Animal Companion"
+    levels: { druid: 5, paladin: 4, ranger: 4 }
+    school: conjuration
+    descriptors: []
+    components: { materials: [{ item: diamond-1000 }] }
+  - id: rapid-repair
+    name: "Rapid Repair"
+    levels: { cleric: 5, sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: ray-of-sickening
+    name: "Ray of Sickening"
+    levels: { cleric: 1, druid: 1, sorcerer: 1, wizard: 1 }
+    school: necromancy
+    descriptors: []
+  - id: reckless-infatuation
+    name: "Reckless Infatuation"
+    levels: { bard: 2, sorcerer: 3, wizard: 3 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: remove-sickness
+    name: "Remove Sickness"
+    levels: { cleric: 1, druid: 1 }
+    school: conjuration
+    descriptors: []
+  - id: reprobation
+    name: "Reprobation"
+    levels: { cleric: 5, druid: 5, inquisitor: 4, paladin: 4 }
+    school: transmutation
+    descriptors: [curse, see text]
+    components: { df: required }
+  - id: resonating-word
+    name: "Resonating Word"
+    levels: { bard: 5, sorcerer: 7, wizard: 7 }
+    school: transmutation
+    descriptors: [sonic]
+  - id: restore-corpse
+    name: "Restore Corpse"
+    levels: { cleric: 1, druid: 1, sorcerer: 1, wizard: 1 }
+    school: necromancy
+    descriptors: []
+  - id: ride-the-lightning
+    name: "Ride the Lightning"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: evocation
+    descriptors: [electricity]
+  - id: ride-the-waves
+    name: "Ride The Waves"
+    levels: { cleric: 4, druid: 4, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: [water]
+  - id: sanctify-corpse
+    name: "Sanctify Corpse"
+    levels: { cleric: 1, inquisitor: 1, paladin: 1 }
+    school: evocation
+    descriptors: [good]
+    components: { df: required }
+  - id: sands-of-time
+    name: "Sands of Time"
+    levels: { cleric: 3, sorcerer: 3, wizard: 3 }
+    school: necromancy
+    descriptors: []
+  - id: scouring-winds
+    name: "Scouring Winds"
+    levels: { druid: 7, sorcerer: 7, wizard: 7 }
+    school: evocation
+    descriptors: [air, earth]
+  - id: sculpt-simulacrum
+    name: "Sculpt Simulacrum"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: serenity
+    name: "Serenity"
+    levels: { bard: 4, cleric: 5, sorcerer: 6, wizard: 6 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: shadow-step
+    name: "Shadow Step"
+    levels: { bard: 4, sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: [shadow]
+  - id: shadow-weapon
+    name: "Shadow Weapon"
+    levels: { sorcerer: 1, wizard: 1 }
+    school: illusion
+    descriptors: [shadow]
+  - id: shadowbard
+    name: "Shadowbard"
+    levels: { bard: 5 }
+    school: illusion
+    descriptors: [shadow]
+  - id: shard-of-chaos
+    name: "Shard of Chaos"
+    levels: { cleric: 2 }
+    school: evocation
+    descriptors: [chaos]
+    components: { df: required }
+  - id: share-memory
+    name: "Share Memory"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: divination
+    descriptors: []
+  - id: silk-to-steel
+    name: "Silk To Steel"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: simulacrum-lesser
+    name: "Simulacrum, Lesser"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: []
+    components: { note: "Material component, tracked manually: an ice sculpture of the target plus powdered rubies worth 50 gp per HD of the simulacrum." }
+  - id: skinsend
+    name: "Skinsend"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: necromancy
+    descriptors: []
+  - id: smug-narcissism
+    name: "Smug Narcissism"
+    levels: { bard: 3, sorcerer: 5, wizard: 5 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: snapdragon-fireworks
+    name: "Snapdragon Fireworks"
+    levels: { bard: 2, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: [fire, light]
+  - id: sonic-thrust
+    name: "Sonic Thrust"
+    levels: { bard: 4, sorcerer: 5, wizard: 5 }
+    school: evocation
+    descriptors: [sonic]
+  - id: soothe-construct
+    name: "Soothe Construct"
+    levels: { cleric: 4, sorcerer: 5, wizard: 5 }
+    school: abjuration
+    descriptors: []
+  - id: spear-of-purity
+    name: "Spear of Purity"
+    levels: { cleric: 2 }
+    school: evocation
+    descriptors: [good]
+    components: { df: required }
+  - id: spit-venom
+    name: "Spit Venom"
+    levels: { cleric: 4, druid: 3 }
+    school: transmutation
+    descriptors: [poison]
+  - id: steal-voice
+    name: "Steal Voice"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: necromancy
+    descriptors: []
+  - id: strangling-hair
+    name: "Strangling Hair"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: summon-elder-worm
+    name: "Summon Elder Worm"
+    levels: { druid: 9 }
+    school: conjuration
+    descriptors: []
+  - id: summon-froghemoth
+    name: "Summon Froghemoth"
+    levels: { druid: 9 }
+    school: conjuration
+    descriptors: []
+  - id: summon-minor-ally
+    name: "Summon Minor Ally"
+    levels: { druid: 1, ranger: 1 }
+    school: conjuration
+    descriptors: []
+    components: { df: required }
+  - id: summon-minor-monster
+    name: "Summon Minor Monster"
+    levels: { bard: 1, cleric: 1, sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: []
+    components: { df: instead-of-focus }
+  - id: surmount-affliction
+    name: "Surmount Affliction"
+    levels: { cleric: 2, inquisitor: 2 }
+    school: abjuration
+    descriptors: []
+  - id: symbol-of-healing
+    name: "Symbol of Healing"
+    levels: { cleric: 3, paladin: 4 }
+    school: conjuration
+    descriptors: []
+    components: { note: "Material component, tracked manually: mercury and phosphorous, plus powdered diamond and opal worth a total of 500 gp." }
+  - id: symbol-of-mirroring
+    name: "Symbol of Mirroring"
+    levels: { sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: []
+    components: { note: "Material component, tracked manually: mercury and phosphorous, plus powdered diamond and opal worth a total of 100 gp." }
+  - id: symbol-of-revelation
+    name: "Symbol of Revelation"
+    levels: { cleric: 4, sorcerer: 4, wizard: 4 }
+    school: divination
+    descriptors: []
+    components: { note: "Material component, tracked manually: mercury and phosphorous, plus powdered diamond and opal worth a total of 1,000 gp." }
+  - id: symbol-of-scrying
+    name: "Symbol of Scrying"
+    levels: { cleric: 5, sorcerer: 5, wizard: 5 }
+    school: divination
+    descriptors: []
+    components: { note: "Material component, tracked manually: mercury and phosphorous, plus powdered diamond and opal worth a total of 1,000 gp." }
+  - id: symbol-of-sealing
+    name: "Symbol of Sealing"
+    levels: { cleric: 6, sorcerer: 6, wizard: 6 }
+    school: abjuration
+    descriptors: [force]
+    components: { note: "Material component, tracked manually: mercury and phosphorous, plus powdered diamond and opal worth a total of 5,000 gp." }
+  - id: symbol-of-slowing
+    name: "Symbol of Slowing"
+    levels: { cleric: 4, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+    components: { note: "Material component, tracked manually: mercury and phosphorous, plus powdered diamond and opal worth a total of 1,000 gp." }
+  - id: symbol-of-strife
+    name: "Symbol of Strife"
+    levels: { cleric: 9, sorcerer: 9, wizard: 9 }
+    school: enchantment
+    descriptors: [mind-affecting]
+    components: { note: "Material component, tracked manually: mercury and phosphorous, plus powdered diamond opal worth a total of 15,000 gp." }
+  - id: symbol-of-vulnerability
+    name: "Symbol of Vulnerability"
+    levels: { cleric: 9, sorcerer: 9, wizard: 9 }
+    school: abjuration
+    descriptors: []
+    components: { note: "Material component, tracked manually: mercury and phosphorous, plus powdered diamond opal worth a total of 15,000 gp." }
+  - id: tar-ball
+    name: "Tar Ball"
+    levels: { druid: 2 }
+    school: transmutation
+    descriptors: []
+  - id: temporary-resurrection
+    name: "Temporary Resurrection"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: necromancy
+    descriptors: []
+    components: { materials: [{ item: diamond-dust-500 }] }
+  - id: terrible-remorse
+    name: "Terrible Remorse"
+    levels: { bard: 3, cleric: 4, inquisitor: 3, sorcerer: 4, wizard: 4 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: touch-of-slime
+    name: "Touch of Slime"
+    levels: { druid: 4, sorcerer: 4, wizard: 4 }
+    school: conjuration
+    descriptors: [disease]
+  - id: toxic-gift
+    name: "Toxic Gift"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: necromancy
+    descriptors: [poison]
+  - id: transmute-blood-to-acid
+    name: "Transmute Blood To Acid"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: transmutation
+    descriptors: [acid, pain]
+    components: { materials: [{ item: acid }] }
+  - id: unadulterated-loathing
+    name: "Unadulterated Loathing"
+    levels: { bard: 2, sorcerer: 3, wizard: 3 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: unbreakable-construct
+    name: "Unbreakable Construct"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: abjuration
+    descriptors: []
+    components: { note: "Material component, tracked manually: powdered adamantine worth 100 gp." }
+  - id: undead-anatomy-i
+    name: "Undead Anatomy I"
+    levels: { sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: undead-anatomy-ii
+    name: "Undead Anatomy II"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: undead-anatomy-iii
+    name: "Undead Anatomy III"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+  - id: undead-anatomy-iv
+    name: "Undead Anatomy IV"
+    levels: { sorcerer: 8, wizard: 8 }
+    school: transmutation
+    descriptors: []
+  - id: unholy-ice
+    name: "Unholy Ice"
+    levels: { cleric: 5 }
+    school: transmutation
+    descriptors: [cold, evil, water]
+    components: { note: "Material component, tracked manually: a flask of unholy water or 5 pounds of powdered silver worth 25 gp." }
+  - id: unnatural-lust
+    name: "Unnatural Lust"
+    levels: { bard: 1, sorcerer: 2, wizard: 2 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: unprepared-combatant
+    name: "Unprepared Combatant"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: unshakable-chill
+    name: "Unshakable Chill"
+    levels: { druid: 2, sorcerer: 2, wizard: 2 }
+    school: necromancy
+    descriptors: [cold]
+  - id: utter-contempt
+    name: "Utter Contempt"
+    levels: { bard: 4, sorcerer: 6, wizard: 6 }
+    school: enchantment
+    descriptors: [emotion]
+  - id: vengeful-outrage
+    name: "Vengeful Outrage"
+    levels: { bard: 5, sorcerer: 6, wizard: 6 }
+    school: enchantment
+    descriptors: [emotion, language-dependent, mind-affecting]
+  - id: vermin-shape-i
+    name: "Vermin Shape I"
+    levels: { druid: 3, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: vermin-shape-ii
+    name: "Vermin Shape II"
+    levels: { druid: 4, sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: vestment-of-the-champion
+    name: "Vestment of the Champion"
+    levels: { paladin: 2 }
+    school: abjuration
+    descriptors: []
+  - id: virtuoso-performance
+    name: "Virtuoso Performance"
+    levels: { bard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: vision-of-hell
+    name: "Vision of Hell"
+    levels: { bard: 3, cleric: 3, sorcerer: 3, wizard: 3 }
+    school: illusion
+    descriptors: [evil, fear]
+  - id: vitriolic-mist
+    name: "Vitriolic Mist"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [acid]
+  - id: vocal-alteration
+    name: "Vocal Alteration"
+    levels: { bard: 1, inquisitor: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: volcanic-storm
+    name: "Volcanic Storm"
+    levels: { druid: 4, sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [fire]
+    components: { df: instead-of-material }
+  - id: wall-of-sound
+    name: "Wall of Sound"
+    levels: { bard: 4, sorcerer: 5, wizard: 5 }
+    school: evocation
+    descriptors: [sonic]
+  - id: wartrain-mount
+    name: "Wartrain Mount"
+    levels: { bard: 2, druid: 2, inquisitor: 1, paladin: 1, ranger: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: waves-of-ecstasy
+    name: "Waves of Ecstasy"
+    levels: { bard: 6, cleric: 7, sorcerer: 7, wizard: 7 }
+    school: enchantment
+    descriptors: [emotion, mind-affecting]
+  - id: web-shelter
+    name: "Web Shelter"
+    levels: { cleric: 2, druid: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: conjuration
+    descriptors: []
+    components: { df: required }
+  - id: witness
+    name: "Witness"
+    levels: { bard: 3, inquisitor: 3 }
+    school: divination
+    descriptors: []
+  - id: wooden-phalanx
+    name: "Wooden Phalanx"
+    levels: { cleric: 9, sorcerer: 9, wizard: 9 }
+    school: conjuration
+    descriptors: []
+  - id: word-of-resolve
+    name: "Word of Resolve"
+    levels: { paladin: 1 }
+    school: abjuration
+    descriptors: []
+    components: { df: required }
+  - id: youthful-appearance
+    name: "Youthful Appearance"
+    levels: { bard: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []

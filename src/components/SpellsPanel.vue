@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { turnedOffExpansionSpell } from '../catalog/character-catalog';
 import { computed, onMounted, ref } from 'vue';
 import type { PreparedSpell } from '../engine/character';
 import { materialList, returnComponents } from '../engine/spell-components';
@@ -49,12 +50,14 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   const known = [...casting.granted, ...casting.learned, ...(casting.castOnly ?? [])];
   const unique = (list: typeof known) => [...new Map(list.map((spell) => [spell.id, spell])).values()];
   const stored = props.choices.spells?.classes[entry.id]?.prepared ?? [];
+  const available = stored.flatMap((spell, index) =>
+    turnedOffExpansionSpell(props.catalog, spell.spellId) ? [] : [{ spell, index }]);
   const slotLevels = casting.slots.filter(({ level, accessible }) => level >= 1 && accessible);
   const levels = slotLevels.map((slot) => {
     const total = (slot.base ?? 0) + slot.bonus + slot.extra;
     const dc = 10 + slot.level + modifier;
     const rows = prepares
-      ? stored.flatMap((spell, index) => spell.slotLevel === slot.level ? [{ spell, index }] : [])
+      ? available.filter(({ spell }) => spell.slotLevel === slot.level)
       : [];
     const preparedCount = rows.length;
     const used = prepares ? rows.filter(({ spell }) => spell.cast).length : Math.min(total, state.value.slotsUsed[entry.id]?.[slot.level] ?? 0);
@@ -66,7 +69,7 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
     };
   });
   const orisons = prepares
-    ? stored.filter(({ slotLevel }) => slotLevel === 0).map(({ spellId }) => spellName(spellId))
+    ? available.filter(({ spell }) => spell.slotLevel === 0).map(({ spell }) => spellName(spell.spellId))
     : unique(known.filter((spell) => casting.slots[0]?.atWill && spellLevelFor(spell, entry.id, casting) === 0)).map(({ name }) => sentence(name));
   return [{ id: entry.id, name: entry.name, prepares, cl, modifier, levels, orisons, conc: concentration(cl, modifier, combatCasting.value) }];
 }));
@@ -101,7 +104,7 @@ const cureFor = ref<{ classId: string; level: number; cl: number; id: string }>(
 const cureChoices = computed<CureChoice[]>(() => {
   const target = cureFor.value;
   if (!target) return [];
-  return cureCandidates(props.choices, target.classId, target.level).map((index) => {
+  return cureCandidates(props.choices, target.classId, target.level, props.catalog).map((index) => {
     const spell = props.choices.spells!.classes[target.classId]!.prepared[index]!;
     const cl = casters.value.find(({ id }) => id === target.classId)?.cl ?? 1;
     return { index, name: spellName(spell.spellId), level: spell.slotLevel, line: detail(spell.spellId, cl, 10 + spell.slotLevel + (casters.value.find(({ id }) => id === target.classId)?.modifier ?? 0)).line };
@@ -193,7 +196,7 @@ const restoreText = computed(() => {
                 <strong>{{ cureLabel(level.cure, caster.cl) }}</strong>
                 <span class="section-note">Spontaneous: gives up a prepared {{ ordinal(level.level) }}-level spell that isn't a domain spell</span>
               </div>
-              <button type="button" class="button button-secondary" :disabled="!cureCandidates(choices, caster.id, level.level).length"
+              <button type="button" class="button button-secondary" :disabled="!cureCandidates(choices, caster.id, level.level, catalog).length"
                 :aria-label="`Cast ${spellName(level.cure)}`" @click="openCure(caster.id, level.level, caster.cl, level.cure)">Cast</button>
             </li>
           </template>

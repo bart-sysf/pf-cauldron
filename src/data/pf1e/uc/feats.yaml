@@ -227,7 +227,7 @@ entries:
     category: combat
     note: "Teamwork feat. Benefit: When an ally with this feat charges a creature that is no further away from you than your speed, you can, as an immediate action, charge that creature. You must be able to follow all of the normal charge rules. Prerequisites: You have at least two other teamwork feats, base attack bonus +10."
     prerequisites:
-      - { kind: feat-count, ids: [allied-spellcaster, back-to-back, broken-wing-gambit, cavalry-formation, combat-medic, coordinated-defense, coordinated-maneuvers, duck-and-cover, enfilading-fire, escape-route, feint-partner, improved-back-to-back, improved-feint-partner, lookout, outflank, pack-attack, paired-opportunists, precise-strike, seize-the-moment, shake-it-off, shield-wall, shielded-caster, stealth-synergy, swap-places, tandem-trip, target-of-opportunity, team-pickpocketing], count: 2, label: "other teamwork feats" }
+      - { kind: feat-count, ids: [allied-spellcaster, back-to-back, broken-wing-gambit, cavalry-formation, combat-medic, coordinated-defense, coordinated-maneuvers, duck-and-cover, enfilading-fire, escape-route, feint-partner, improved-back-to-back, improved-feint-partner, lookout, outflank, pack-attack, paired-opportunists, precise-strike, seize-the-moment, shake-it-off, shield-wall, shielded-caster, stealth-synergy, swap-places, tandem-trip, target-of-opportunity, team-pickpocketing, ensemble], count: 2, label: "other teamwork feats" }
       - { kind: minimum-bab, value: 10 }
     effects: []
   - id: crane-riposte
@@ -696,7 +696,7 @@ entries:
     prerequisites:
       - { kind: feat, id: point-blank-shot }
       - { kind: feat, id: precise-shot }
-      - { kind: feat-count, ids: [allied-spellcaster, back-to-back, broken-wing-gambit, cavalry-formation, combat-medic, coordinated-charge, coordinated-defense, coordinated-maneuvers, duck-and-cover, escape-route, feint-partner, improved-back-to-back, improved-feint-partner, lookout, outflank, pack-attack, paired-opportunists, precise-strike, seize-the-moment, shake-it-off, shield-wall, shielded-caster, stealth-synergy, swap-places, tandem-trip, target-of-opportunity, team-pickpocketing], count: 1, label: "other teamwork feat" }
+      - { kind: feat-count, ids: [allied-spellcaster, back-to-back, broken-wing-gambit, cavalry-formation, combat-medic, coordinated-charge, coordinated-defense, coordinated-maneuvers, duck-and-cover, escape-route, feint-partner, improved-back-to-back, improved-feint-partner, lookout, outflank, pack-attack, paired-opportunists, precise-strike, seize-the-moment, shake-it-off, shield-wall, shielded-caster, stealth-synergy, swap-places, tandem-trip, target-of-opportunity, team-pickpocketing, ensemble], count: 1, label: "other teamwork feat" }
     effects: []
   - id: escape-route
     name: "Escape Route"

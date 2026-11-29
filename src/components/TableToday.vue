@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { turnedOffExpansionSpell } from '../catalog/character-catalog';
 import { computed, ref } from 'vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import type { PreparedSpell } from '../engine/character';
@@ -58,12 +59,13 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   });
   const orisons = [...new Map(known.filter((spell) => casting.slots[0]?.atWill && spellLevelFor(spell, entry.id, casting) === 0).map((spell) => [spell.id, spell])).values()];
   const stored = props.choices.spells?.classes[entry.id]?.prepared ?? [];
-  const preparedSpells = stored.map((spell, index) => ({ spell, index }));
+  const available = stored.flatMap((spell, index) =>
+    turnedOffExpansionSpell(props.catalog, spell.spellId) ? [] : [{ spell, index }]);
   return [{
     id: entry.id, name: entry.name, prepares, levels, orisons,
-    prepared: [...new Set(preparedSpells.filter(({ spell }) => spell.slotLevel >= 1).map(({ spell }) => spell.slotLevel))].sort((a, b) => a - b)
-      .map((level) => ({ level, entries: preparedSpells.filter(({ spell }) => spell.slotLevel === level) })),
-    cantrips: preparedSpells.filter(({ spell }) => spell.slotLevel === 0).map(({ spell }) => spell),
+    prepared: [...new Set(available.filter(({ spell }) => spell.slotLevel >= 1).map(({ spell }) => spell.slotLevel))].sort((a, b) => a - b)
+      .map((level) => ({ level, entries: available.filter(({ spell }) => spell.slotLevel === level) })),
+    cantrips: available.filter(({ spell }) => spell.slotLevel === 0).map(({ spell }) => spell),
   }];
 }));
 const spellName = (id: string) => props.catalog.spells.find((spell) => spell.id === id)?.name ?? id;

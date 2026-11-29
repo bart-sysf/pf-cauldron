@@ -132,9 +132,10 @@ export function turnedOffMessage(catalog: Catalog, kinds: string[], id: string, 
   }
 }
 
-/** Saved UC spell selections become open actions while their source is disabled. */
-export function turnedOffUcSpell(catalog: Catalog, id: string, action = 'Remove or change it') {
-  if (catalog.sourceIdByKind.spells?.[id] !== 'uc') return;
+/** Saved Ultimate Combat and Ultimate Magic spell selections become open actions while their source is disabled. */
+export function turnedOffExpansionSpell(catalog: Catalog, id: string, action = 'Remove or change it') {
+  const sourceId = catalog.sourceIdByKind.spells?.[id];
+  if (sourceId !== 'uc' && sourceId !== 'um') return;
   const entry = (catalog as Partial<CharacterCatalog>).turnedOff?.[`spells:${id}`];
   if (entry) return { ...entry, message: inactiveSourceMessage(entry, action) };
 }

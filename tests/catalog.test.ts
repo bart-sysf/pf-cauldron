@@ -12,6 +12,7 @@ const files = () => yamlFiles(root);
 const apgRoot = new URL('../src/data/pf1e/apg/', import.meta.url);
 const ueRoot = new URL('../src/data/pf1e/ue/', import.meta.url);
 const ucRoot = new URL('../src/data/pf1e/uc/', import.meta.url);
+const umRoot = new URL('../src/data/pf1e/um/', import.meta.url);
 const carrionCrownRoot = new URL('../src/data/pf1e/carrion-crown/', import.meta.url);
 const coreBook = 'Pathfinder RPG Core Rulebook';
 const isCore = (kind: 'spells' | 'feats', id: string) => coreCatalog.sourceByKind[kind][id] === coreBook;
@@ -68,7 +69,7 @@ describe('catalog', () => {
   it('loads the bundled catalog through the same YAML entry point', () => {
     expect(coreCatalog).toEqual(loadCatalog({
       ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'),
-      ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'),
+      ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'), ...yamlFiles(umRoot, 'um/'),
     }));
   }, 10_000);
   it('loads the item effects from their owning books', () => {
@@ -295,7 +296,7 @@ entries:
   });
   describe('APG schema support', () => {
     const apgFiles = () => ({
-      ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(ueRoot, 'ue/'),
+      ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(ueRoot, 'ue/'), ...yamlFiles(umRoot, 'um/'),
     });
     it('rejects an unknown replaces id', () => {
       const input = apgFiles();
@@ -346,7 +347,7 @@ entries:
     }
     it('sets df from every Components line', () => {
       const all = texts();
-      for (const spell of coreCatalog.spells.filter(({ id }) => coreCatalog.sourceIdByKind.spells[id] !== 'uc')) {
+      for (const spell of coreCatalog.spells.filter(({ id }) => all.has(id))) {
         // Mass Castigate inherits the components of Castigate from its text.
         const text = all.get(spell.id === 'castigate-mass' ? 'castigate' : spell.id);
         expect([spell.id, spell.components?.df]).toEqual([spell.id, expectedDf(text?.components ?? '')]);
@@ -356,8 +357,8 @@ entries:
     it('lists costly components for exactly the spells whose text names gp', () => {
       const all = texts();
       const costly = new Set([...all].filter(([id, text]) => isCore('spells', id) && /\bgp\b/.test(text.components ?? '')).map(([id]) => id));
-      const modelled = new Set(coreCatalog.spells.filter(({ components }) =>
-        components?.materials || components?.foci || components?.variants).map(({ id }) => id));
+      const modelled = new Set(coreCatalog.spells.filter(({ id, components }) =>
+        isCore('spells', id) && (components?.materials || components?.foci || components?.variants)).map(({ id }) => id));
       expect(costly.size).toBe(78);
       expect(modelled).toEqual(costly);
     });
@@ -397,7 +398,7 @@ entries:
       'quicken-spell': 4, 'silent-spell': 1, 'still-spell': 1, 'widen-spell': 3,
       'bouncing-spell': 1, 'dazing-spell': 3, 'disruptive-spell': 1, 'ectoplasmic-spell': 1, 'elemental-spell': 1,
       'focused-spell': 1, 'intensified-spell': 1, 'lingering-spell': 1, 'persistent-spell': 2, 'reach-spell': 1,
-      'selective-spell': 1, 'sickening-spell': 2, 'thundering-spell': 2,
+      'selective-spell': 1, 'sickening-spell': 2, 'thundering-spell': 2, 'piercing-spell': 1,
     });
     expect(coreCatalog.feats.find(({ id }) => id === 'merciful-spell')?.metamagic).toBe(0);
   });

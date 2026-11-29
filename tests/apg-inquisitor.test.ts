@@ -25,7 +25,7 @@ it('loads Inquisitor and its spells only with APG enabled', () => {
   const classes = coreCatalog.classes.map(({ name }) => name);
   expect(classes.slice(classes.indexOf('Fighter'), classes.indexOf('Fighter') + 3)).toEqual(['Fighter', 'Inquisitor', 'Monk']);
   const spells = coreCatalog.spells.filter(({ id, levels }) =>
-    levels.inquisitor !== undefined && coreCatalog.sourceIdByKind.spells[id] !== 'uc');
+    levels.inquisitor !== undefined && ['core', 'apg'].includes(coreCatalog.sourceIdByKind.spells[id]!));
   expect(spells).toHaveLength(201);
   expect(Object.fromEntries(spells.map(({ id, levels }) => [id, levels.inquisitor]))).toMatchObject({
     'cure-light-wounds': 1, 'geas-quest': 5, 'magic-weapon-greater': 3, bloodhound: 2, brand: 0, 'fester-mass': 6,
