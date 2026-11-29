@@ -1,3 +1,10 @@
+# [1.31.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.30.0...v1.31.0) (2026-11-29)
+
+
+### Features
+
+* add the Pathfinder Witch class ([975eb91](https://github.com/bart-sysf/pf-cauldron/commit/975eb9149ca6f1f1d1aa8b4cd87827cbf8abfdcc))
+
 # [1.30.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.29.0...v1.30.0) (2026-11-29)
 
 
