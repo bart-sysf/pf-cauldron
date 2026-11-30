@@ -2,7 +2,7 @@
 import SearchableSelect from './SearchableSelect.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, ref, watch } from 'vue';
-import { standardGroups } from '../catalog/types';
+import { standardGroups, type TraitList } from '../catalog/types';
 import type { EvaluatedChoiceGroup } from '../engine/character';
 import { choiceTiles, showsTileDetails, usesTiles, type ChoiceTile } from '../engine/choice-tiles';
 import { icons } from '../icons';
@@ -16,6 +16,7 @@ const emit = defineEmits<{
 }>();
 const showAll = ref(false);
 const search = ref('');
+const traitList = ref<TraitList | ''>('');
 const limit = ref(20);
 const targetId = ref('');
 const inspectedId = ref('');
@@ -63,8 +64,10 @@ const featAllowances = computed(() => ([
   return { label, open };
 }));
 const options = computed(() => isFeats.value ? featOptions.value : slot.value?.options ?? []);
+const traitLists = computed(() => [...new Set(options.value.flatMap(({ traitList }) => traitList ? [traitList] : []))].sort());
 const filtered = computed(() => {
-  const candidates = options.value.filter((option) => showAll.value || !option.reason);
+  const candidates = options.value.filter((option) => (showAll.value || !option.reason)
+    && (!traitList.value || option.traitList === traitList.value));
   if (!search.value.trim()) return candidates.map((option) => ({ option, indices: [] as number[] }));
   return fuzzyFilter(candidates, search.value, (option) => option.name)
     .map(({ item, match }) => ({ option: item, indices: match.indices }));
@@ -117,12 +120,16 @@ watch(() => group.value?.id, () => {
   openTargetId.value = !stacked.value || !group.value ? '' : singleSlot.value ? group.value.slots[0].id : firstWithRoom(group.value.slots);
   showAll.value = false;
   search.value = '';
+  traitList.value = '';
   limit.value = 20;
   targetId.value = group.value?.slots.find((entry) => entry.allowed > 0)?.id ?? group.value?.slots[0]?.id ?? '';
   inspectedId.value = '';
   inspectedSlotId.value = '';
 }, { immediate: true });
-watch([search, showAll, targetId], () => {
+watch(traitLists, (lists) => {
+  if (traitList.value && !lists.includes(traitList.value)) traitList.value = '';
+});
+watch([search, showAll, targetId, traitList], () => {
   limit.value = 20;
   inspectedId.value = '';
   inspectedSlotId.value = '';
@@ -361,6 +368,13 @@ defineExpose({ focusField });
               <div class="field">
                 <label for="choice-search">Search {{ group.name.toLocaleLowerCase() }} by name</label>
                 <input id="choice-search" ref="searchInput" v-model="search" type="search" autocomplete="off" />
+              </div>
+              <div v-if="traitLists.length > 1" class="field">
+                <label for="trait-list">Trait category</label>
+                <select id="trait-list" v-model="traitList">
+                  <option value="">All categories</option>
+                  <option v-for="list in traitLists" :key="list" :value="list">{{ list[0].toUpperCase() + list.slice(1) }}</option>
+                </select>
               </div>
               <button type="button" class="button button-secondary" @click="showAll = !showAll">{{ showAll ? 'Show eligible' : 'Show all' }}</button>
             </div>

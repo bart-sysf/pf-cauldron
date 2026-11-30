@@ -508,7 +508,9 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
   gap: 1.5rem;
   align-items: start;
 }
-.app-shell > .character-workspace { grid-template-columns: minmax(0, 1fr) 21rem; gap: 1rem; }
+.dashboard-page > .character-workspace { grid-template-columns: minmax(0, 1fr) 21rem; gap: 1rem; }
+.dashboard-page .review-body { padding-inline: 1.1rem; }
+.dashboard-page .review-section { padding-block: 1rem; }
 .character-content { min-width: 0; }
 .editor-context { min-width: 0; display: grid; gap: 1rem; align-content: start; }
 .profile-context:empty { display: none; }
@@ -529,7 +531,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
   min-width: 0;
   display: grid;
   gap: 1rem;
-  padding: 1.25rem;
+  padding: 1rem 1.1rem 1.1rem;
   border: 1px solid var(--line);
   border-radius: .875rem;
   background: var(--paper);
@@ -631,7 +633,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 }
 
 @media (max-width: 61rem) {
-  .character-workspace, .app-shell > .character-workspace { grid-template-columns: minmax(0, 1fr); }
+  .character-workspace, .dashboard-page > .character-workspace { grid-template-columns: minmax(0, 1fr); }
 }
 
 .weapon-lines h3 { margin: .9rem 0 0; font-size: .9375rem; }

@@ -17,6 +17,7 @@ export interface LevelOption {
   featSubject?: ReturnType<typeof featSubject>;
   restriction?: string;
   repeat?: boolean;
+  subdomainOf?: string;
 }
 export interface LevelGrant {
   id: string;
@@ -92,6 +93,7 @@ export function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOp
         detail: [...(option.note ? [option.note] : []), ...patronSpells],
         effects: option.effects.filter((effect) => effect.kind !== 'grant-feat' && !scorpionUpdate),
         prerequisites: option.prerequisites, companion: option.companion,
+        subdomainOf: option.subdomainOf,
         repeat: option.repeatable ?? (option.id === 'rogue-talent-skill-mastery' || option.id === 'gunslinger-exchange-extra-grit'),
       };
       const granted = option.effects.find((effect) => effect.kind === 'grant-feat');
@@ -176,6 +178,16 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
     grant, key, index, option: grant.options.find(({ id }) => id === key),
   })));
   const grantReason = (grant: LevelGrant) => firstPrerequisite(catalog, grant.prerequisites ?? [], context);
+  const baseDomains = new Set(grants.flatMap(({ options }) => options.flatMap(({ subdomainOf }) => subdomainOf ? [subdomainOf] : [])));
+  function domainConflict(grant: LevelGrant, option: LevelOption) {
+    const domain = option.subdomainOf ?? option.id;
+    if (!baseDomains.has(domain)) return;
+    for (const pick of selected.values()) {
+      if (pick.grant === grant && pick.option.id !== option.id && (pick.option.subdomainOf ?? pick.option.id) === domain) {
+        return `Already covered by ${pick.option.name}.`;
+      }
+    }
+  }
   // A mount can be replaced once the rider reaches the option's minimum class level.
   const mountLevels = new Map(context.classLevels);
   if (grants.some(({ options }) => options.some(({ companion }) => companion))) {
@@ -188,6 +200,7 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
     return grantReason(grant)
       ?? (validateProfile || option.id === 'magus-arcana-broad-study' ? classRestriction(catalog, choices, option.id, context) : undefined)
       ?? option.restriction
+      ?? domainConflict(grant, option)
       ?? (option.featId === 'extra-grit' && feats.has('extra-grit') && !features.has('gunslinger-grit')
         ? 'Only a Gunslinger can take Extra Grit more than once.' : undefined)
       ?? firstPrerequisite(catalog, option.prerequisites, option.companion ? { ...context, classLevels: mountLevels } : context, option.featSubject);

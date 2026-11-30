@@ -753,17 +753,16 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
     <CompanionPage :key="activeId" :catalog="catalog" :choices="choices" :result="current" :session="active" :character-id="activeId" />
   </main>
 
-  <main v-else-if="active" class="editor" :class="section ? 'editor-sheet' : 'app-shell'">
-    <div v-if="section" class="editor-heading">
+  <main v-else-if="active" class="editor editor-sheet" :class="{ 'dashboard-page': !section }">
+    <div class="editor-heading">
       <div>
-        <h1 id="character-view-heading" tabindex="-1">{{ sectionLabels[section] }}</h1>
+        <h1 id="character-view-heading" tabindex="-1">{{ section ? sectionLabels[section] : 'Dashboard' }}</h1>
       </div>
     </div>
-    <template v-else>
+    <div v-if="!section" class="dashboard-shortcuts">
       <a class="action-jump sheet-action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to character actions</a>
-      <div class="editor-heading"><div><h1 id="character-view-heading" tabindex="-1">Dashboard</h1></div></div>
-    </template>
-    <InstallHint v-if="!section" class="app-shell" />
+      <InstallHint />
+    </div>
     <div class="character-workspace">
       <DashboardStats v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" @toggle-state="toggleState" />
       <div class="character-content" @focusin="rememberContentFocus">

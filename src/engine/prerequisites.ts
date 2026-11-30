@@ -124,6 +124,9 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
     case 'deity-domain': {
       const deity = catalog.deities.find(({ id }) => id === context.deityId);
       if (deity && !(deity.domains ?? []).includes(rule.id)) return `${deity.name} doesn't grant the ${domainName(catalog, rule.id)} domain.`;
+      if (deity && rule.subdomain && !deity.subdomains?.includes(rule.subdomain)) {
+        return `${deity.name} doesn't grant the ${domainName(catalog, rule.subdomain)} subdomain.`;
+      }
       break;
     }
     case 'alignment-domain':

@@ -6,6 +6,11 @@ Advanced Player's Guide (© 2010, Paizo Publishing, LLC; Author: Jason Bulmahn).
 The book is listed in Section 15 of the [Open Game License](../core/OGL-1.0a.txt).
 All files were collected on 2026-11-28 from the legacy PRD on Archives of Nethys.
 
+- The cleric's Ice subdomain options, powers, and spell list follow the
+  [Advanced Player's Guide](https://legacy.aonprd.com/advancedplayersguide/coreClasses/cleric.html#ice-subdomain).
+  The supported deity that grants Ice is
+  [Pharasma](https://aonprd.com/DeityDisplay.aspx?ItemName=Pharasma).
+
 - `features-races.yaml`, `alternate-racial-traits.yaml` and
   `alternate-trait-choices.yaml` hold the 50 alternate racial traits for the
   seven Core races. Each one replaces the Core racial traits it names.

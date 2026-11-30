@@ -1,0 +1,19 @@
+kind: features
+entries:
+  - id: domain-ice-icicle
+    name: Icicle
+    source: { kind: option, optionIds: [cleric-domain-ice], levelOf: [cleric] }
+    type: Sp
+    summary: "Hurl an icicle as a ranged touch attack against a foe within 30 feet."
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: cold }
+    effects: []
+  - id: domain-ice-body-of-ice
+    name: Body of Ice
+    source: { kind: option, optionIds: [cleric-domain-ice], levelOf: [cleric] }
+    minLevel: 8
+    type: Su
+    summary: "As a standard action, turn yourself and your gear to ice. While transformed you have cold immunity and DR 5/—, and fire deals double damage. End the form as a free action on your turn. Track each round spent."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
