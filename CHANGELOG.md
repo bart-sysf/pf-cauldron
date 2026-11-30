@@ -1,3 +1,17 @@
+# [1.32.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.31.0...v1.32.0) (2026-11-30)
+
+
+### Bug Fixes
+
+* record explicit unavailable extract levels and bomb proficiency ([f48cf5c](https://github.com/bart-sysf/pf-cauldron/commit/f48cf5c53c054c88c580562f0f4e1197d069afbc))
+* verify Alchemist acquisition effects and table controls ([2eb0409](https://github.com/bart-sysf/pf-cauldron/commit/2eb04099985f2f0abd97d6e00a4b35730cdd2e9b))
+
+
+### Features
+
+* add APG Alchemist progression extracts and table powers ([0f477a3](https://github.com/bart-sysf/pf-cauldron/commit/0f477a3cd3c72f941889895c92d12ebdaf0c5dbf))
+* specify Alchemist progression and spellcasting boundaries ([6e3df4f](https://github.com/bart-sysf/pf-cauldron/commit/6e3df4fc570692e3a4497ab960a52afc00414017))
+
 # [1.31.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.30.0...v1.31.0) (2026-11-29)
 
 
