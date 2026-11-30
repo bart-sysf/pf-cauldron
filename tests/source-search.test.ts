@@ -28,3 +28,13 @@ describe('searching disabled rules sources', () => {
     expect(disabledSourceMatches(characterCatalog(coreCatalog, {}), 'Hydraulic Push', { spells: { classId: 'magus', accepts: () => true } })).toEqual([]);
   });
 });
+
+it('lists every disabled book that supplies a reprinted trait', () => {
+  const withReprint = characterCatalog(coreCatalog, { disabledSources: ['apg'] });
+  expect(disabledSourceMatches(withReprint, 'Reactionary', { traits: true }).some(({ id }) => id === 'apg-trait-reactionary')).toBe(false);
+  const disabled = characterCatalog(coreCatalog, { disabledSources: ['apg', 'uca'] });
+  expect(disabledSourceMatches(disabled, 'Reactionary', { traits: true })).toContainEqual(expect.objectContaining({
+    id: 'apg-trait-reactionary', sourceIds: ['apg', 'uca'],
+    sourceLabels: ["Pathfinder RPG Advanced Player's Guide", 'Pathfinder RPG Ultimate Campaign'],
+  }));
+});

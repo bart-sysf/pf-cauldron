@@ -45,10 +45,18 @@ export function disabledSourceMatches(catalog: Catalog, query: string, scope: So
   const { off, feats, choices, spells } = indexFor(catalog, base);
   const matches: DisabledSourceMatch[] = [];
   function add(kind: DisabledKind, id: string, name: string, keys: string[], contextLabel?: string) {
-    const labels = new Set(keys.map((key) => off[key]?.source).filter((source): source is string => source !== undefined));
-    if (!labels.size) return;
-    const sourceLabels = [...labels];
-    const sourceIds = base.manifests.filter((manifest) => labels.has(manifest.book ?? manifest.name)).map(({ id }) => id);
+    const sources = new Set(keys.flatMap((key) => {
+      if (!off[key]) return [];
+      const sourceKind = key.slice(0, key.lastIndexOf(':'));
+      const owner = base.sourceIdByKind[sourceKind]?.[id];
+      return owner ? [owner, ...(base.reprintedIn[sourceKind]?.[id] ?? [])] : [];
+    }));
+    if (!sources.size) return;
+    const sourceIds = [...sources];
+    const sourceLabels = sourceIds.map((id) => {
+      const manifest = base.manifests.find((entry) => entry.id === id);
+      return manifest?.book ?? manifest?.name ?? id;
+    });
     matches.push({ kind, id, name, sourceIds, sourceLabels, contextLabel });
   }
 
