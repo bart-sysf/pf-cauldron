@@ -265,6 +265,7 @@ function isActivationRecord(value: unknown): boolean {
     && typeof value.label === 'string' && value.label.length >= 1 && value.label.length <= 160
     && (value.condition === undefined || typeof value.condition === 'string')
     && (value.sheet === undefined || (Array.isArray(value.sheet) && value.sheet.length <= 20 && value.sheet.every(object)))
+    && (value.suspends === undefined || (object(value.suspends) && stringList(value.suspends.conditions) && (value.suspends.pause === undefined || value.suspends.pause === true)))
     && (value.target === undefined || (object(value.target) && activationKey(value.target.key) && typeof value.target.name === 'string'
       && value.target.name.length >= 1 && value.target.name.length <= 40))
     && ['owner-round', 'owner-turn', 'reported'].includes(value.clock as string)

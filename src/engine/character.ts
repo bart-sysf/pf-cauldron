@@ -59,6 +59,7 @@ export interface ActivationRecord {
   label: string;
   condition?: string;
   sheet?: CharacterEffect[];
+  suspends?: { conditions: string[]; pause?: true };
   target?: { key: string; name: string };
   clock: ActivationClock;
   expiry: ActivationExpiry[];

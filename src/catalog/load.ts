@@ -416,6 +416,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
           if (effect.condition) references(`${here}.condition`, [effect.condition], conditionIds);
           if (effect.condition && effect.target !== 'self') fail(`${here}.condition`, 'only a self effect applies a sheet condition');
           if (effect.sheet && effect.target !== 'self') fail(`${here}.sheet`, 'only a self effect changes the sheet');
+          if (effect.suspends) references(`${here}.suspends.conditions`, effect.suspends.conditions, conditionIds);
+          if (effect.suspends && effect.target !== 'self') fail(`${here}.suspends`, 'only a self effect suspends conditions');
           if (effect.sheet) checkEffects(`${here}.sheet`, effect.sheet);
           if (effect.target === 'target' && !effect.label) fail(`${here}.label`, 'a target effect needs a label');
           if (effect.duration.kind === 'round-pool') {

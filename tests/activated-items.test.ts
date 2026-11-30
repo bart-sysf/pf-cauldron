@@ -249,3 +249,33 @@ test('a weekly allowance recovers only through its own action and a source turne
   expect(gone.session!.itemActivations).toBeUndefined();
   expect(gone.inventory!.entries[0]!.activationState!.balances).toEqual({ weekly: 0 });
 });
+
+test('a lifetime pool stays spent through Rest and its pause freezes and masks the named condition', () => {
+  let choices = barbarian({ inventory: inventory([worn('test-hourglass')]), session: { ...startEncounter(emptySession()), effects: ['stunned'], rounds: { stunned: 3 } } });
+  const catalog = characterCatalog(synthetic, choices);
+  const before = evaluateCharacter(catalog, choices).stats.ac;
+  choices = must(activate(catalog, choices, request('e0', 'turn-over', 'a'), ids('a'))).choices;
+  expect(evaluateCharacter(catalog, choices).stats.ac).toBeGreaterThan(before ?? 0);
+  choices = must({ ok: true as const, ...startTurn(catalog, choices, { features: [] }) }).choices;
+  choices = must({ ok: true as const, ...startTurn(catalog, choices, { features: [] }) }).choices;
+  expect(choices.session!.rounds).toEqual({ stunned: 3 });
+  const stopped = must(deactivate(choices, choices.session!.itemActivations![0]!.key)).choices;
+  const resumed = must({ ok: true as const, ...startTurn(catalog, stopped, { features: [] }) }).choices;
+  expect(resumed.session!.rounds).toEqual({ stunned: 2 });
+  const slept = rest(catalog, stopped, 0);
+  expect(slept.inventory!.entries[0]!.activationState!.balances).toEqual({ sand: 3 });
+});
+
+test('the table Undo snapshot restores balances and timers together', async () => {
+  const choices = barbarian({ inventory: inventory([worn('pipes-of-haunting')]) });
+  const catalog = catalogOf(choices);
+  const snapshot = JSON.parse(JSON.stringify({ session: choices.session, inventory: choices.inventory }));
+  const started = must(activate(catalog, choices, request('e0', 'haunt', 'a', { outcome: 'failed-save' }), ids('a'))).choices;
+  expect(started.inventory!.entries[0]!.activationState!.balances).toEqual({ 'haunting-uses': 1 });
+  // Like useTableUndo, a key the snapshot lacks is removed.
+  const undone = { ...started, ...snapshot };
+  if (!('session' in snapshot)) delete undone.session;
+  expect(undone.inventory.entries[0].activationState).toBeUndefined();
+  expect(undone.session?.itemActivations).toBeUndefined();
+  expect(activate(catalog, undone, request('e0', 'haunt', 'a', { outcome: 'failed-save' }), ids('a'))).toMatchObject({ ok: true });
+});

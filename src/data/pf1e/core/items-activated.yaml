@@ -164,3 +164,100 @@ entries:
           - id: blinking
             effects:
               - { target: self, label: Blink, duration: { kind: per-level, perLevel: 1, casterLevel: 13 }, clock: owner-round, expiry: [dismiss, lose-placement, end-encounter] }
+  - id: major-cloak-of-displacement
+    name: "Cloak of displacement, major"
+    type: wondrous
+    slot: shoulders
+    price: 5000000
+    weight: 1
+    effects: []
+    note: "Displacement for up to 15 rounds per day, in portions chosen by the wearer."
+    activationResources:
+      displacement-rounds: { kind: round-pool, capacity: 15, reset: rest }
+    activations:
+      - id: displace
+        name: Displacement
+        action: { kind: standard, text: "Command word" }
+        placement: worn
+        rules: Spend up to 15 rounds per day. Attacks against you have a 50% miss chance, kept separate from AC.
+        outcomes:
+          - id: displaced
+            effects:
+              - { target: self, label: Displacement, duration: { kind: round-pool, resource: displacement-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
+  - id: robe-of-scintillating-colors
+    name: "Robe of scintillating colors"
+    type: wondrous
+    slot: body
+    price: 2700000
+    weight: 1
+    effects: []
+    note: "Activated by a command word after one full round, for up to 10 active rounds per day."
+    activationResources:
+      colors-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: colors
+        name: Scintillating colors
+        action: { kind: full-round, text: "Command word, active after one full round" }
+        placement: worn
+        rules: Concealment grows 10 percentage points per continuous active round, up to 50%. Gazers make a DC 16 Will save or are dazed for 1d4+1 rounds.
+        outcomes:
+          - id: colors
+            effects:
+              - { target: self, label: Scintillating colors, duration: { kind: round-pool, resource: colors-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
+  - id: gem-of-brightness
+    name: "Gem of brightness"
+    type: gear
+    section: adventuring
+    price: 1300000
+    weight: 0
+    note: "A pool of 50 charges: 1 for the 50-ft ray, 5 for the 30-ft cone. The light command costs nothing."
+    activationResources:
+      charges: { kind: charges, capacity: 50, reset: never }
+    activations:
+      - id: ray
+        name: Ray of light
+        action: { kind: standard, text: "Command word" }
+        placement: held
+        trigger: A creature is struck by the ray
+        spend: { resource: charges, amount: 1 }
+        rules: 1 charge. A creature struck is blinded for 1d4 rounds unless it makes a DC 14 Fortitude save.
+        outcomes:
+          - id: blinded
+            name: Failed Fortitude save
+            effects:
+              - { target: target, label: Blinded, duration: { kind: dice, count: 1, sides: 4 }, clock: reported, expiry: [] }
+          - id: resisted
+            name: Save made or no target
+            effects: []
+      - id: cone
+        name: Cone of light
+        action: { kind: standard, text: "Command word" }
+        placement: held
+        trigger: A creature is caught in the cone
+        spend: { resource: charges, amount: 5 }
+        rules: 5 charges. Creatures in the 30-ft cone are blinded for 1d4 rounds unless they make a DC 14 Fortitude save.
+        outcomes:
+          - id: blinded
+            name: Failed Fortitude save
+            effects:
+              - { target: target, label: Blinded, duration: { kind: dice, count: 1, sides: 4 }, clock: reported, expiry: [] }
+          - id: resisted
+            name: Save made or no target
+            effects: []
+  - id: pipes-of-sounding
+    name: "Pipes of sounding"
+    type: gear
+    section: adventuring
+    price: 180000
+    weight: 3
+    note: "A character with Perform (wind instruments) can play Ghost Sound at caster level 2."
+    activations:
+      - id: ghost-sound
+        name: Ghost sound
+        action: { kind: standard }
+        placement: held
+        rules: Ghost Sound at caster level 2 lasts 2 rounds. No use cap is printed.
+        outcomes:
+          - id: sounding
+            effects:
+              - { target: self, label: Ghost sound, duration: { kind: per-level, perLevel: 1, casterLevel: 2 }, clock: owner-round, expiry: [dismiss, end-encounter] }

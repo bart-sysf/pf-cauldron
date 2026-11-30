@@ -357,6 +357,7 @@ const activationEffect = z.strictObject({
   clock: z.enum(['owner-round', 'owner-turn', 'reported']),
   expiry: z.array(z.enum(['deactivate', 'lose-placement', 'end-encounter', 'dismiss'])),
   sheet: z.array(characterEffect).optional(),
+  suspends: z.strictObject({ conditions: z.array(id).min(1), pause: z.literal(true).optional() }).optional(),
 });
 const activationSpend = z.strictObject({ resource: id, amount: z.number().int().min(0).max(1000) });
 const activationOutcome = z.strictObject({

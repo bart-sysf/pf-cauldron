@@ -11,7 +11,7 @@ describe('equipment catalog', () => {
     // Includes the Mithral full plate of speed.
     expect(count(({ type }) => type === 'armor')).toBe(13);
     expect(count(({ type }) => type === 'shield')).toBe(6);
-    expect(count((item) => item.type === 'gear' && item.section === 'adventuring')).toBe(73);
+    expect(count((item) => item.type === 'gear' && item.section === 'adventuring')).toBe(75);
     expect(count((item) => item.type === 'gear' && item.section === 'substance')).toBe(12);
     expect(count((item) => item.type === 'gear' && item.section === 'component')).toBe(66);
     expect(count((item) => item.type === 'gear' && item.section === 'tool')).toBe(18);

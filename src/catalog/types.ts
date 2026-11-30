@@ -406,6 +406,8 @@ export interface ActivationEffect {
   expiry: ActivationExpiry[];
   /** Self sheet effects that apply while the effect is active. */
   sheet?: CharacterEffect[];
+  /** Conditions masked while this is active. `pause` also freezes their remaining rounds. */
+  suspends?: { conditions: string[]; pause?: true };
 }
 export interface ActivationSpend { resource: string; amount: number }
 export interface ActivationOutcome {

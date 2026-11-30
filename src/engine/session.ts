@@ -3,7 +3,7 @@ import { customStatNames, emptySession, evaluateCharacter, type CharacterChoices
 import { combatOptionNames, optionDisabled, optionEffects, type OptionContext } from './combat';
 import type { FeatureView, SourcedEffect, StateView } from './features';
 import { advanceMutagen } from './alchemist';
-import { activationSheet, endEncounterActivations, rebaseActivations, restActivations, startTurnActivations } from './activation';
+import { activationSheet, activationSuspended, endEncounterActivations, rebaseActivations, restActivations, startTurnActivations } from './activation';
 
 export type HpState = 'dead' | 'dying' | 'disabled' | 'unconscious' | 'staggered';
 export const hpStateNames: Record<HpState, string> = {
@@ -15,7 +15,8 @@ export function sessionEffects(catalog: Catalog, session: TableSession, options?
   // A condition from an item applies once, whether a spell, the picker or another item gives it too.
   const fromItems = activationSheet(catalog, session);
   const itemConditions = [...new Map(fromItems.conditions.filter(({ id }) => !session.effects.includes(id)).map((entry) => [entry.id, entry])).values()];
-  const fromCatalog = [...session.effects.map((id) => ({ id, source: undefined as string | undefined })), ...itemConditions].flatMap(({ id, source }) => {
+  const { masked } = activationSuspended(session);
+  const fromCatalog = [...session.effects.map((id) => ({ id, source: undefined as string | undefined })), ...itemConditions].filter(({ id }) => !masked.has(id)).flatMap(({ id, source }) => {
     const condition = catalog.conditions.find((entry) => entry.id === id);
     return condition ? condition.effects.map((effect): SourcedEffect => ({ effect, source: source ?? condition.name, session: true })) : [];
   });
@@ -475,7 +476,9 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
     session = { ...session, magus: enhancement.rounds > 1
       ? { ...magus, enhancement: { ...enhancement, rounds: enhancement.rounds - 1 } } : magus };
   }
+  const { paused } = activationSuspended(session);
   for (const [key, left] of Object.entries(session.rounds ?? {})) {
+    if (paused.has(key)) continue;
     if (left > 1) { session = setRounds(session, key, left - 1); continue; }
     if (key.startsWith('custom:')) {
       const custom = session.custom.find(({ id }) => id === key.slice(7));

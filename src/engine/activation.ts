@@ -211,7 +211,7 @@ function recordFor(ref: PowerRef, outcome: ActivationOutcome, effect: Activation
   const base = {
     key, kind: 'active' as const, itemId: entry.itemId, entryKey: entry.key, ...(propertyId ? { propertyId } : {}), power: activation.id, outcome: outcome.id,
     label: effect.label ?? `${ref.ownerName}: ${activation.name}`, ...(effect.condition ? { condition: effect.condition } : {}),
-    ...(effect.sheet ? { sheet: effect.sheet } : {}), ...(effect.target === 'target' ? { target: { key, name: extra.name ?? effect.label ?? 'Target' } } : {}),
+    ...(effect.sheet ? { sheet: effect.sheet } : {}), ...(effect.suspends ? { suspends: effect.suspends } : {}), ...(effect.target === 'target' ? { target: { key, name: extra.name ?? effect.label ?? 'Target' } } : {}),
     clock: effect.clock, expiry: effect.expiry, duration,
   };
   switch (duration.kind) {
@@ -556,4 +556,18 @@ export function activationSheet(catalog: Catalog, session: TableSession): { cond
     for (const effect of record.sheet ?? []) sheet.push({ effect, source: record.label });
   }
   return { conditions, sheet };
+}
+
+/** Conditions an active item masks, and the ones whose rounds it also freezes. */
+export function activationSuspended(session: TableSession): { masked: Set<string>; paused: Set<string> } {
+  const masked = new Set<string>();
+  const paused = new Set<string>();
+  for (const { kind, suspends } of session.itemActivations ?? []) {
+    if (kind !== 'active' || !suspends) continue;
+    for (const id of suspends.conditions) {
+      masked.add(id);
+      if (suspends.pause) paused.add(id);
+    }
+  }
+  return { masked, paused };
 }
