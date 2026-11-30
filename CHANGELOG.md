@@ -1,3 +1,10 @@
+# [1.37.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.36.0...v1.37.0) (2026-11-30)
+
+
+### Features
+
+* add the Ultimate Intrigue foundation ([f133387](https://github.com/bart-sysf/pf-cauldron/commit/f133387eaadb6151d28624958a33851247b12ad2))
+
 # [1.36.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.35.0...v1.36.0) (2026-11-30)
 
 
