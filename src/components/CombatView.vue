@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { combatSummary } from '../engine/progression';
 import AttacksPanel from './AttacksPanel.vue';
+import GunslingerPanel from './GunslingerPanel.vue';
 import MagusPanel from './MagusPanel.vue';
 import DefensePanel from './DefensePanel.vue';
 import MountedPanel from './MountedPanel.vue';
@@ -29,6 +30,7 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
   <div v-if="wide" class="equipment-columns table-columns combat-columns">
     <div class="equipment-main">
       <AttacksPanel v-bind="full" />
+      <GunslingerPanel v-bind="full" />
       <OptionsPanel v-bind="full" />
       <MountedPanel v-bind="shared" />
       <SpecialAttacksPanel v-bind="full" />
@@ -51,6 +53,7 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
     <TableStatus v-bind="shared" />
     <TableCompanion v-bind="shared" />
     <AttacksPanel v-bind="full" />
+    <GunslingerPanel v-bind="full" />
     <OptionsPanel v-bind="full" />
     <MountedPanel v-bind="shared" />
     <SpecialAttacksPanel v-bind="full" />

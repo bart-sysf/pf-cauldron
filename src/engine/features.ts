@@ -697,6 +697,15 @@ export function evaluateSheet(input: SheetInput) {
       return renderValue(extra ? { ...value, amount: addAmount(value.amount!, extra) } : value, level, baseModifiers, size, totalLevel) ?? [];
     });
     const uses = renderUses(feature, level, baseModifiers, totalLevel, extraUses);
+    if (feature.id === 'gunslinger-grit' && grit) notes.push({ label: 'Grit', text: `${grit.points} of ${grit.maximum}` });
+    if (feature.id === 'gunslinger-nimble' && (!gear.armor || gear.armor.category === 'light') && !deniedDex) {
+      notes.push({ label: 'Dodge AC', text: signed(Math.floor((gunslingerLevel + 2) / 4)) });
+    }
+    if (feature.id === 'gunslinger-training') {
+      const trained = catalog.items.filter(({ id }) => input.selected.has(`gunslinger-training-${id}`));
+      if (trained.length) notes.push({ label: 'Trained', text: trained.map(({ name }) => name).join(', ') });
+    }
+    if (feature.id === 'gunslinger-initiative' && hasGrit) notes.push({ label: 'Initiative', text: '+2' });
     const view: FeatureView = {
       id: feature.id, name: feature.name, group, type: feature.type,
       uses: uses?.text, usesMax: uses?.max, usesPer: uses?.max === undefined ? undefined : feature.uses?.per,

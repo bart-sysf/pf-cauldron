@@ -203,7 +203,8 @@ function isInventory(value: unknown): boolean {
     && (entry.released === undefined || (Array.isArray(entry.released) && entry.released.every((key) => typeof key === 'string')))
     && (entry.undone === undefined || typeof entry.undone === 'boolean')
     && (entry.kind !== 'gunsmith-award' || (typeof entry.key === 'string' && entry.key.length > 0 && typeof entry.itemId === 'string' && entry.quantity === 1 && entry.cp === 0))
-    && (entry.tableEffect === undefined || (['use', 'buy', 'loot'].includes(String(entry.kind)) && entry.tableEffect === true))
+    && (entry.tableEffect === undefined || (entry.tableEffect === true && (entry.kind === 'use'
+      || ((entry.kind === 'buy' || entry.kind === 'loot') && typeof entry.key === 'string' && typeof entry.itemId === 'string' && entry.quantity === 1))))
     && (entry.spellId === undefined || (entry.kind === 'scribe' && typeof entry.spellId === 'string'))
     && (entry.spellbookClass === undefined || (entry.kind === 'scribe' && ['magus', 'alchemist'].includes(String(entry.spellbookClass))))
     && (entry.source === undefined || (entry.kind === 'scribe' && scribeSources.includes(entry.source as string))));
@@ -287,6 +288,9 @@ function isSession(value: unknown): boolean {
     && object(value.spentUses) && Object.values(value.spentUses).every(count)
     && object(value.slotsUsed) && Object.values(value.slotsUsed).every((used) => Array.isArray(used) && used.every(count))
     && typeof value.notes === 'string' && value.notes.length <= 10000
+    && (value.grit === undefined || (object(value.grit) && Object.keys(value.grit).every((key) => ['points', 'signatureUsed', 'noNameRounds'].includes(key))
+      && whole(value.grit.points, 0) && (value.grit.signatureUsed === undefined || value.grit.signatureUsed === true)
+      && (value.grit.noNameRounds === undefined || whole(value.grit.noNameRounds, 1))))
     && (value.magus === undefined || isMagusSession(value.magus))
     && (value.alchemist === undefined || (object(value.alchemist)
       && Object.keys(value.alchemist).every((key) => key === 'dose' || key === 'active')

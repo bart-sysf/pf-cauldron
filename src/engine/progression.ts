@@ -118,7 +118,8 @@ function maxCasterLevel(catalog: Catalog, classes: ReadonlyMap<string, number>) 
 
 export function startingRuleContext(catalog: Catalog, choices: CharacterChoices, scores: AbilityScores, featIds: string[] = []) {
   const classes = new Map(choices.classId ? [[choices.classId, 1]] : []);
-  return makeRuleContext(catalog, choices, classes, scores, choices.skillRanks, new Set(), featIds);
+  const ranks = Object.fromEntries(Object.entries(choices.skillRanks).filter(([, rank]) => rank === 1));
+  return makeRuleContext(catalog, choices, classes, scores, ranks, new Set(), featIds);
 }
 
 function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: Map<string, number>,
@@ -868,11 +869,13 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   });
   // Only a session with effects needs a second pass to show what the effects change.
   const baseline = hasSessionEffects(session)
-    ? evaluateSheet({ ...sheetInput, options: undefined, mounted: false, sourcedEffects: state.effects })
+    ? evaluateSheet({ ...sheetInput, options: undefined, mounted: false, sourcedEffects: state.effects,
+        tableGrit: session.grit && { points: session.grit.points } })
     : sheet;
   // The Combat view compares against the character with no states and no table effects at all.
   const plain = combat && (hasSessionEffects(session) || session.magus?.enhancement || (choices.activeStates ?? []).length)
-    ? evaluateSheet({ ...sheetInput, activeStates: [], options: undefined, mounted: false, magusEnhancement: undefined, sourcedEffects: state.effects })
+    ? evaluateSheet({ ...sheetInput, activeStates: [], options: undefined, mounted: false, magusEnhancement: undefined, sourcedEffects: state.effects,
+        tableGrit: session.grit && { points: session.grit.points } })
     : baseline === sheet || !combat ? sheet : baseline;
   const { stats, skills } = sheet;
   const selectedFeatures = [...state.selected].flatMap((id) => {
@@ -895,6 +898,18 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     id: extraRevelation.id, name: extraRevelation.name, group: 'Feats', values: [], adjustments: [],
     summary: `Taken ${extraCount} times. ${extraRevelation.note ?? ''}`.trim(),
   }] : [];
+  if (sheet.grit) {
+    for (const feat of feats.filter(({ id }) => ['amateur-gunslinger', 'deft-shootist-deed', 'signature-deed'].includes(id))) {
+      if (feat.id === 'amateur-gunslinger' && state.classes.has('gunslinger')) continue;
+      const prefix = feat.id === 'amateur-gunslinger' ? 'gunslinger-amateur-deed-' : 'gunslinger-signature-deed-';
+      const deed = catalog.choiceOptions.find(({ id }) => state.selected.has(id.replace(/^gunslinger-deed-/, prefix)) && id.startsWith('gunslinger-deed-'));
+      featViews.push({ id: feat.id, name: feat.name, group: 'Feats', summary: feat.note ?? '', adjustments: [], values: [
+        ...(deed ? [{ label: 'Deed', text: deed.name }] : []),
+        ...(feat.id === 'amateur-gunslinger' ? [{ label: 'Grit', text: `${sheet.grit.points} of ${sheet.grit.maximum}` }] : []),
+        ...(feat.id === 'deft-shootist-deed' && sheet.grit.points ? [{ label: 'Active', text: 'Shooting and reloading do not provoke' }] : []),
+      ] });
+    }
+  }
   const mastered = [...state.selected].find((id) => id.startsWith('oracle-maneuver-'))?.slice('oracle-maneuver-'.length);
   const oracleLevel = state.classes.get('oracle') ?? 0;
   const masteredManeuver = mastered && state.selected.has(maneuverMastery) && stats.cmb !== null

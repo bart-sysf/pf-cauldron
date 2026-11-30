@@ -63,7 +63,7 @@ const f = computed(() => props.line.firearm);
       <ul v-if="f.notes.length" class="weapon-note-list"><li v-for="note in f.notes" :key="note">{{ note }}</li></ul>
       <p v-if="f.breakCause === 'misfire'" class="weapon-note">Broken by misfire</p>
       <div class="equipment-actions">
-        <button type="button" class="button button-secondary" data-testid="weapon-broken"
+        <button type="button" class="button button-secondary" data-testid="weapon-broken" :aria-pressed="f.broken"
           @click="emit('broken', !f.broken)">{{ f.broken ? 'Mark repaired' : 'Mark broken' }}</button>
         <button v-if="f.breakCause !== 'misfire'" type="button" class="button button-secondary" @click="emit('broken', true, 'misfire')">Mark misfire</button>
       </div>
