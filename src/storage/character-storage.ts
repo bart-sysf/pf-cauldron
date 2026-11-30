@@ -155,6 +155,12 @@ function isUses(value: Record<string, unknown>): boolean {
     && (value.cursed === undefined || value.cursed === true)
     && (value.broken === undefined || value.broken === true);
 }
+const activationKey = (value: unknown) => typeof value === 'string' && value.length >= 1 && value.length <= 120;
+function isActivationState(value: unknown): boolean {
+  return object(value) && (value.recharged === undefined || value.recharged === true)
+    && (value.balances === undefined || (object(value.balances) && Object.keys(value.balances).length <= 40
+      && Object.entries(value.balances).every(([key, left]) => activationKey(key) && Number.isSafeInteger(left) && (left as number) >= 0 && (left as number) <= 100_000)));
+}
 function isInventoryEntry(value: unknown): boolean {
   return object(value) && typeof value.key === 'string' && value.key.length > 0 && typeof value.itemId === 'string'
     && Number.isSafeInteger(value.quantity) && (value.quantity as number) >= 1
@@ -168,6 +174,7 @@ function isInventoryEntry(value: unknown): boolean {
     && (value.container === undefined || (typeof value.container === 'string' && value.container.length > 0))
     && (value.battered === undefined || (value.battered === true && value.quantity === 1))
     && (value.breakCause === undefined || (value.breakCause === 'misfire' && value.broken === true))
+    && (value.activationState === undefined || isActivationState(value.activationState))
     && isUses(value)
     && isCustomization(value);
 }
@@ -249,12 +256,41 @@ function isDamageList(value: unknown): boolean {
     && typeof entry.label === 'string' && entry.label.length >= 1 && entry.label.length <= 40
     && typeof entry.amount === 'string' && damageAmount.test(entry.amount));
 }
+const activationDurations = ['rounds', 'dice', 'per-level', 'turn-boundary', 'concentration', 'round-pool'];
+const activationExpiry = ['deactivate', 'lose-placement', 'end-encounter', 'dismiss'];
+function isActivationRecord(value: unknown): boolean {
+  return object(value) && activationKey(value.key) && ['active', 'pending', 'cooldown'].includes(value.kind as string)
+    && typeof value.itemId === 'string' && activationKey(value.entryKey) && activationKey(value.power) && activationKey(value.outcome)
+    && (value.propertyId === undefined || activationKey(value.propertyId))
+    && typeof value.label === 'string' && value.label.length >= 1 && value.label.length <= 160
+    && (value.condition === undefined || typeof value.condition === 'string')
+    && (value.sheet === undefined || (Array.isArray(value.sheet) && value.sheet.length <= 20 && value.sheet.every(object)))
+    && (value.target === undefined || (object(value.target) && activationKey(value.target.key) && typeof value.target.name === 'string'
+      && value.target.name.length >= 1 && value.target.name.length <= 40))
+    && ['owner-round', 'owner-turn', 'reported'].includes(value.clock as string)
+    && Array.isArray(value.expiry) && value.expiry.every((entry) => activationExpiry.includes(entry as string))
+    && object(value.duration) && activationDurations.includes(value.duration.kind as string)
+    && (value.rounds === undefined || whole(value.rounds, 1, 1_000_000))
+    && (value.pool === undefined || activationKey(value.pool))
+    && (value.concentrating === undefined || value.concentrating === true)
+    && (value.tail === undefined || whole(value.tail, 1, 1000))
+    && (value.boundary === undefined || value.boundary === 'start' || value.boundary === 'end')
+    && (value.after === undefined || whole(value.after, 0, 1_000_000))
+    && (value.rolled === undefined || whole(value.rolled, 1, 1000));
+}
+function isActivationSession(value: Record<string, unknown>): boolean {
+  return (value.itemActivations === undefined || (Array.isArray(value.itemActivations) && value.itemActivations.length <= 200 && value.itemActivations.every(isActivationRecord)))
+    && (value.activationEvents === undefined || (object(value.activationEvents) && Object.entries(value.activationEvents).every(([key, list]) =>
+      activationKey(key) && Array.isArray(list) && list.length <= 200 && list.every(activationKey))))
+    && (value.rechargedToday === undefined || value.rechargedToday === true);
+}
 function isCombatSession(value: Record<string, unknown>): boolean {
-  return (value.rounds === undefined || (object(value.rounds) && Object.values(value.rounds).every(positive)))
+  return isActivationSession(value) && (value.rounds === undefined || (object(value.rounds) && Object.values(value.rounds).every(positive)))
     && (value.amounts === undefined || (object(value.amounts) && Object.values(value.amounts).every(positive)))
     && (value.ongoing === undefined || isDamageList(value.ongoing))
     && (value.reminders === undefined || isDamageList(value.reminders))
-    && (value.encounter === undefined || (object(value.encounter) && positive(value.encounter.round) && typeof value.encounter.acted === 'boolean'))
+    && (value.encounter === undefined || (object(value.encounter) && positive(value.encounter.round) && typeof value.encounter.acted === 'boolean'
+      && (value.encounter.turn === undefined || count(value.encounter.turn)) && (value.encounter.open === undefined || value.encounter.open === true)))
     && (value.options === undefined || (object(value.options)
       && Object.entries(value.options).every(([id, state]) => optionIds.includes(id) && (state === 'turn' || state === 'kept'))))
     && (value.stateRounds === undefined || (object(value.stateRounds) && Object.values(value.stateRounds).every(count)))

@@ -3,6 +3,7 @@ import { customStatNames, emptySession, evaluateCharacter, type CharacterChoices
 import { combatOptionNames, optionDisabled, optionEffects, type OptionContext } from './combat';
 import type { FeatureView, SourcedEffect, StateView } from './features';
 import { advanceMutagen } from './alchemist';
+import { activationSheet, endEncounterActivations, rebaseActivations, restActivations, startTurnActivations } from './activation';
 
 export type HpState = 'dead' | 'dying' | 'disabled' | 'unconscious' | 'staggered';
 export const hpStateNames: Record<HpState, string> = {
@@ -11,10 +12,14 @@ export const hpStateNames: Record<HpState, string> = {
 
 /** Active conditions, buffs and custom modifiers as effects for the sheet. */
 export function sessionEffects(catalog: Catalog, session: TableSession, options?: OptionContext): SourcedEffect[] {
-  const fromCatalog = session.effects.flatMap((id) => {
+  // A condition from an item applies once, whether a spell, the picker or another item gives it too.
+  const fromItems = activationSheet(catalog, session);
+  const itemConditions = [...new Map(fromItems.conditions.filter(({ id }) => !session.effects.includes(id)).map((entry) => [entry.id, entry])).values()];
+  const fromCatalog = [...session.effects.map((id) => ({ id, source: undefined as string | undefined })), ...itemConditions].flatMap(({ id, source }) => {
     const condition = catalog.conditions.find((entry) => entry.id === id);
-    return condition ? condition.effects.map((effect): SourcedEffect => ({ effect, source: condition.name, session: true })) : [];
+    return condition ? condition.effects.map((effect): SourcedEffect => ({ effect, source: source ?? condition.name, session: true })) : [];
   });
+  fromCatalog.push(...fromItems.sheet.map(({ effect, source }): SourcedEffect => ({ effect, source, session: true })));
   const custom = session.custom.map(({ label, target, value, bonusType }): SourcedEffect => ({
     source: label, session: true,
     effect: target.kind === 'skill' ? { kind: 'skill-modifier', skill: target.skill, value, bonusType }
@@ -26,7 +31,7 @@ export function sessionEffects(catalog: Catalog, session: TableSession, options?
 }
 
 export const hasSessionEffects = (session: TableSession | undefined) =>
-  Boolean(session && (session.alchemist?.active || session.grit?.noNameRounds || session.effects.length || session.custom.length || Object.keys(session.options ?? {}).length || session.mounted?.move));
+  Boolean(session && (session.alchemist?.active || session.itemActivations?.some(({ kind, condition, sheet }) => kind === 'active' && (condition || sheet?.length)) || session.grit?.noNameRounds || session.effects.length || session.custom.length || Object.keys(session.options ?? {}).length || session.mounted?.move));
 
 /** Current HP is `max - damage`. Con is the current Constitution score. */
 export function hpState(max: number, session: TableSession, con: number): HpState | undefined {
@@ -199,11 +204,15 @@ export function rest(catalog: Catalog, choices: CharacterChoices, healed: number
       }])),
     };
   }
+  const renewed = restActivations(catalog, { ...next, inventory: choices.inventory }, restHours);
+  const { itemActivations: _records, rechargedToday: _recharged, activationEvents: _events, ...remaining } = next.session!;
+  next.session = { ...remaining, ...(renewed.session!.itemActivations ? { itemActivations: renewed.session!.itemActivations } : {}) };
+  if (renewed.inventory) next.inventory = renewed.inventory;
   if (choices.inventory) {
     const perDay = new Set(catalog.items.filter((item) => item.uses?.per === 'day').map(({ id }) => id));
     next.inventory = {
-      ...choices.inventory,
-      entries: choices.inventory.entries.map((entry) =>
+      ...next.inventory!,
+      entries: next.inventory!.entries.map((entry) =>
         perDay.has(entry.itemId) && entry.usesTotal !== undefined ? { ...entry, usesLeft: entry.usesTotal } : entry),
     };
   }
@@ -247,7 +256,7 @@ export function startEncounter(session: TableSession, gritActive = true): TableS
   const grit = session.grit && { ...session.grit };
   if (grit && gritActive) delete grit.signatureUsed;
   return {
-    ...session, encounter: { round: 1, acted: false },
+    ...rebaseActivations(session), encounter: { round: 1, acted: false, turn: 0 },
     ...(grit ? { grit } : {}),
     effects: session.effects.includes('flat-footed') ? session.effects : [...session.effects, 'flat-footed'],
   };
@@ -502,6 +511,9 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
       next = result.choices;
     }
   }
+  const activations = startTurnActivations(catalog, next, before.encounter.acted);
+  next = activations.choices;
+  notes.push(...activations.notes);
   const line = [...notes, ...(ended.length ? [`${ended.join(', ')} ended`] : [])];
   return { choices: next, notes: line, flash: [`Round ${next.session!.encounter!.round}`, ...line].join(' · ') };
 }
@@ -510,7 +522,7 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
 export function endEncounter(catalog: Catalog, choices: CharacterChoices, { endState: stateId }: { endState?: string }): { choices: CharacterChoices; note: string } {
   const session = choices.session ?? emptySession();
   const rounds = session.encounter?.round ?? 0;
-  let next: CharacterChoices = { ...choices, session: { ...clearCombat(dropEffect(session, 'flat-footed')), ongoing: session.ongoing, stateRounds: session.stateRounds } };
+  let next: CharacterChoices = endEncounterActivations({ ...choices, session: { ...clearCombat(dropEffect(session, 'flat-footed')), ongoing: session.ongoing, stateRounds: session.stateRounds } });
   const notes = [`Encounter ended after ${rounds} ${rounds === 1 ? 'round' : 'rounds'}`];
   const ending = encounterStates(catalog).map(({ id }) => id).filter((id) => next.activeStates?.includes(id));
   if (stateId && !ending.includes(stateId)) ending.push(stateId);
@@ -528,9 +540,9 @@ export function setTrackTurns(catalog: Catalog, choices: CharacterChoices, on: b
   const cleared = dropEffect(session, 'flat-footed');
   const { encounter: _encounter, ...rest } = cleared;
   const options = Object.fromEntries(Object.entries(session.options ?? {}).map(([id, state]) => [id, state && 'kept']));
-  return {
+  return endEncounterActivations({
     ...choices, trackTurns: on,
     activeStates: session.encounter ? clearEncounterStates(catalog, choices.activeStates) : choices.activeStates,
     session: { ...rest, rounds: {}, ongoing: [], reminders: [], stateRounds: {}, options },
-  };
+  });
 }

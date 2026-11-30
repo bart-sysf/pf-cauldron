@@ -957,6 +957,25 @@ describe('character export and import', () => {
     expect(storage.readImport(wrap(record))).toEqual({ ok: true, choices });
   });
 
+  it('keeps activation balances and timers, and rejects a malformed timer', () => {
+    const { make } = setup();
+    const storage = make();
+    const timer = {
+      key: 'k:0', kind: 'active', itemId: 'boots-of-speed', entryKey: 'e0', power: 'speed', outcome: 'haste', label: 'Boots of speed: Haste',
+      condition: 'haste', clock: 'owner-round', expiry: ['deactivate', 'end-encounter'], duration: { kind: 'round-pool', resource: 'speed-rounds' }, pool: 'speed-rounds',
+    };
+    const choices = {
+      ...draft(),
+      inventory: { coins: 0, log: [], entries: [{ key: 'e0', itemId: 'boots-of-speed', quantity: 1, location: 'equipped', size: 'medium', activationState: { balances: { 'speed-rounds': 9 } } }] },
+      session: { damage: 0, nonlethal: 0, temp: 0, effects: [], custom: [], spentUses: {}, slotsUsed: {}, notes: '', itemActivations: [timer], activationEvents: { e0: ['a'] },
+        encounter: { round: 1, acted: true, turn: 1, open: true } },
+    } as unknown as ReturnType<typeof draft>;
+    expect(storage.readImport(wrap(storage.exportRecord('abc', choices)))).toEqual({ ok: true, choices });
+    const record = JSON.parse(JSON.stringify(storage.exportRecord('abc', choices)));
+    record.choices.session.itemActivations[0].rounds = -1;
+    expect(storage.readImport(wrap(record)).ok).toBe(false);
+  });
+
   it('explains each failure', () => {
     const storage = setup().make();
     expect(storage.readImport('nope')).toEqual({ ok: false, message: "This file isn't valid JSON." });
