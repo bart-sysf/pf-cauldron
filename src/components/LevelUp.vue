@@ -179,7 +179,7 @@ function replacementName(id: string) {
 function operation(grantId: string) {
   return draft.value.replacements.find((entry) => entry.grantId === grantId);
 }
-const sourcesHref = computed(() => `${characterHref({ mode: 'settings' }, props.session.id)}#sources-heading`);
+const sourcesHref = computed(() => characterHref({ mode: 'settings' }, props.session.id, 'sources-heading'));
 function replacementSourceMatches(grantId: string, kind: 'feat' | 'spell', query: string) {
   if (kind === 'feat') return disabledSourceMatches(props.catalog, query, { feats: 'combat' });
   const classId = draft.value.classId;

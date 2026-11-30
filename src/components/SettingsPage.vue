@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, toRaw } from 'vue';
+import { computed, ref, toRaw } from 'vue';
 import type { Catalog } from '../catalog/types';
 import { characterCatalog } from '../catalog/character-catalog';
 import { homebrewByteLimit, homebrewBytes, homebrewExportSchema } from '../catalog/homebrew-schema';
@@ -20,9 +20,6 @@ import { useInventory } from './useInventory';
 const props = defineProps<TableProps & { characterId: string; baseCatalog: Catalog; peers: HomebrewPeer[] }>();
 const emit = defineEmits<{ navigate: [href: string] }>();
 const { theme, setTheme } = useTheme();
-onMounted(() => {
-  if (window.location.hash === '#sources-heading') document.getElementById('sources-heading')?.focus();
-});
 const themes: { id: Theme; label: string }[] = [{ id: 'system', label: 'System' }, { id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }];
 
 const locked = computed(() => props.session.status === 'conflict');
