@@ -1,3 +1,12 @@
+# [1.36.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.35.0...v1.36.0) (2026-11-30)
+
+
+### Features
+
+* add reprinted sources, story feats and drawback slots to the engine ([20a6e9b](https://github.com/bart-sysf/pf-cauldron/commit/20a6e9b82c2e496f94bbb82547fe72326353d9f5))
+* add the Ultimate Campaign catalog ([ff30d26](https://github.com/bart-sysf/pf-cauldron/commit/ff30d2668dcfb3a4b452dd7debe3a5464ba4074d))
+* document Ultimate Campaign on the sources page, README and guide ([24931ca](https://github.com/bart-sysf/pf-cauldron/commit/24931ca30cec5bd318db7e05d06ea4acfce9e85b))
+
 # [1.35.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.34.2...v1.35.0) (2026-11-30)
 
 
