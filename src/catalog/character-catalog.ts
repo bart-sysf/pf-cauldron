@@ -1,3 +1,4 @@
+import { traitGrant } from '../engine/character-traits';
 import { homebrewBoon, homebrewItem, type HomebrewSource } from '../engine/homebrew';
 import type { CharacterChoices } from '../engine/character';
 import type { Catalog } from './types';
@@ -40,6 +41,12 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
       turnedOff[`${kind}:${entry.id}`] = { name: entry.name, source: labels.get(manifest) ?? manifest };
       return false;
     });
+  }
+  // Campaign traits share the standard trait allowance with APG traits.
+  if (!catalog.choiceGrants.some(({ id }) => id === traitGrant)) {
+    const grant = base.choiceGrants.find(({ id }) => id === traitGrant);
+    const trait = catalog.choiceOptions.find(({ groupId, traitList }) => groupId === traitGrant && traitList);
+    if (grant && trait) catalog.choiceGrants.push({ ...grant, source: trait.source });
   }
   if (rarity === 'everywhere') {
     catalog.classes = catalog.classes.map((entry) => entry.id !== 'gunslinger' || !entry.progression ? entry : {

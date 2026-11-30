@@ -90,6 +90,7 @@ export function choiceGroupsForSection(groups: EvaluatedChoiceGroup[], section: 
     if (group.id === 'class-features' && !slots.length) return [];
     const granted = primary ? group.granted : [];
     if (!slots.length && !granted.length && !(primary && !group.slots.length)) return [];
+    if (section === 'feats' && !granted.length && !slots.some(({ allowed, used }) => allowed || used)) return [];
     return [{
       ...group, slots, granted,
       used: slots.reduce((sum, slot) => sum + slot.used, 0),

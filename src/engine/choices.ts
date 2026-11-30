@@ -1,7 +1,7 @@
 import { traitGrant, traitListHolders } from './character-traits';
 import {
   abilityNames, standardGroups, type AbilityId, type Catalog, type CharacterClass, type ChoiceEffect, type Effect,
-  type ChoiceGrant, type ChoicePool, type GrantOwner, type Prerequisite, type Race, type StatTarget,
+  type ChoiceGrant, type ChoicePool, type GrantOwner, type Prerequisite, type Race, type StatTarget, type TraitList,
 } from '../catalog/types';
 import { turnedOffMessage, type CharacterCatalog } from '../catalog/character-catalog';
 import { extraAllowance, extraChoiceSources, sameAllowance, type ExtraAllowance, type OwnedEffect } from './effects';
@@ -16,6 +16,7 @@ export interface EvaluatedChoiceOption {
   detail: string[];
   reason?: string;
   automatic?: boolean;
+  traitList?: TraitList;
 }
 
 export interface SelectedChoice {
@@ -310,7 +311,7 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
     return [{
       id: option.id, name: option.name, source: option.source,
       effects: option.effects, replaces: option.replaces, favored: Boolean(option.favored),
-      detail: [...(list ? [`${capital(list)} trait`] : []), ...optionDetail(catalog, option)],
+      detail: [...(list ? [`${capital(list)} trait`] : []), ...optionDetail(catalog, option)], traitList: list,
       blocked,
     }];
   });
@@ -394,8 +395,8 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
     extra: definition.extra,
     featCategory: grant.pool.kind === 'feats' ? grant.pool.category : undefined,
     replaceable, rule, reason: definition.reason ?? overageReason ?? fullReason, selected,
-    options: candidates.map(({ id, name, source, detail, automatic, blocked }) => ({
-      id, name, source, detail, automatic,
+    options: candidates.map(({ id, name, source, detail, automatic, blocked, traitList }) => ({
+      id, name, source, detail, automatic, ...(traitList && { traitList }),
       reason: blocked ?? definition.reason ?? overageReason ?? duplicate(id)
         ?? (picks.includes(id) ? 'Already selected in this slot.' : fullReason),
     })),

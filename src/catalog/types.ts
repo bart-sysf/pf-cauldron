@@ -114,7 +114,8 @@ type BasePrerequisite =
   | { kind: 'feat' | 'class-feature' | 'proficiency'; id: string }
   | { kind: 'without-class-feature'; ids: string[] }
   | { kind: 'races' | 'racial-trait'; ids: string[] }
-  | { kind: 'deity-domain' | 'deity'; id: string }
+  | { kind: 'deity-domain'; id: string; subdomain?: string }
+  | { kind: 'deity'; id: string }
   | { kind: 'alignment-domain'; component: 'Lawful' | 'Chaotic' | 'Good' | 'Evil' }
   | { kind: 'special'; note: string }
   | { kind: 'feat-count'; ids: string[]; count: number; label: string };
@@ -297,6 +298,7 @@ export interface Deity extends Entity {
   alignment: Alignment;
   allowedAlignments: Alignment[];
   domains?: string[];
+  subdomains?: string[];
   favoredWeapon?: string;
 }
 
@@ -352,6 +354,8 @@ export interface ChoiceOption extends Entity {
   replaces?: string[];
   /** Option whose features this choice also activates. */
   featuresOf?: string;
+  /** Choice that this subdomain replaces in the same domain grant. */
+  subdomainOf?: string;
   companion?: string;
   /** Favored class option: its effects apply once for every `perPicks` picks. */
   favored?: { perPicks?: number };

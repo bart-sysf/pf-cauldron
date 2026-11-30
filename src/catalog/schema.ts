@@ -141,7 +141,7 @@ const basePrerequisites = [
   z.strictObject({ kind: z.literal('without-class-feature'), ids: z.array(id).min(1) }),
   z.strictObject({ kind: z.literal('races'), ids: z.array(id).min(2) }),
   z.strictObject({ kind: z.literal('racial-trait'), ids: z.array(id).min(1) }),
-  z.strictObject({ kind: z.literal('deity-domain'), id }),
+  z.strictObject({ kind: z.literal('deity-domain'), id, subdomain: id.optional() }),
   z.strictObject({ kind: z.literal('deity'), id }),
   z.strictObject({ kind: z.literal('alignment-domain'), component: z.enum(['Lawful', 'Chaotic', 'Good', 'Evil']) }),
   z.strictObject({ kind: z.literal('special'), note: z.string().trim().min(1) }),
@@ -199,6 +199,7 @@ const choiceOption = z.strictObject({
   /** Race feature ids this option replaces (alternate racial traits). */
   replaces: z.array(id).min(1).optional(),
   featuresOf: id.optional(),
+  subdomainOf: id.optional(),
   companion: id.optional(),
   /** Favored class option: its effects apply once for every `perPicks` picks. */
   favored: z.strictObject({ perPicks: z.number().int().min(1).max(6).optional() }).optional(),
@@ -621,6 +622,7 @@ const deity = z.strictObject({
   description: z.string().trim().min(1),
   alignment,
   domains: z.array(id).optional(),
+  subdomains: z.array(id).optional(),
   favoredWeapon: id.optional(),
   allowedAlignments: z.array(alignment).min(1)
     .refine((entries) => new Set(entries).size === entries.length, 'Alignments must be unique.'),

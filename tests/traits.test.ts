@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { characterCatalog } from '../src/catalog/character-catalog';
 import { coreCatalog } from '../src/catalog/core';
 import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
+import { choiceGroupsForSection } from '../src/engine/character-sections';
 import { startingGold, startingWealthAdjustment } from '../src/engine/inventory';
 
 const character = (traits: string[] = [], extra: Partial<CharacterChoices> = {}): CharacterChoices => ({
@@ -29,10 +30,25 @@ it('hides disabled campaign traits and explains saved campaign picks', () => {
   });
 });
 
-it('requires APG to pick even campaign traits', () => {
-  const sources = { disabledSources: ['apg'] };
-  expect(slot(sheet(character([], sources)))).toBeUndefined();
-  expect(slot(sheet(character(['cc-trait-chance-savior'], sources)))?.poolKind).toBe('unavailable');
+it('offers Carrion Crown campaign traits to a cleric with APG turned off', () => {
+  const result = sheet(character(['cc-trait-chance-savior'], { classId: 'cleric', disabledSources: ['apg'] }));
+  expect(slot(result)).toMatchObject({ allowed: 2, used: 1, selected: [{ effective: true }] });
+  expect(option(result, 'cc-trait-teachers-pet')).toMatchObject({ traitList: 'campaign' });
+  expect(option(result, 'apg-trait-reactionary')).toBeUndefined();
+  const bothOff = sheet(character(['cc-trait-chance-savior'], { disabledSources: ['apg', 'carrion-crown'] }));
+  expect(slot(bothOff)?.poolKind).toBe('unavailable');
+});
+
+it('hides empty feat categories and keeps saved trait conflicts reachable', () => {
+  const result = sheet(character());
+  const groups = choiceGroupsForSection(result.choiceGroups, 'feats');
+  expect(groups.map(({ id }) => id)).not.toContain('character-trait-choices');
+  expect(groups.every(({ allowed, used, granted }) => allowed || used || granted.length)).toBe(true);
+  const withConflict = sheet(character([], {
+    picks: { 'cc-trait-teachers-pet-choice': ['cc-trait-teachers-pet-knowledge-history'] },
+  }));
+  expect(choiceGroupsForSection(withConflict.choiceGroups, 'feats').find(({ id }) => id === 'character-trait-choices'))
+    .toMatchObject({ used: 1, allowed: 0 });
 });
 
 it('uses the first pick in each trait list and prevents the second from taking effect', () => {
@@ -70,7 +86,7 @@ it("offers ten Knowledge choices for Teacher's Pet and applies the selected skil
   expect(slot(leftover, id)?.reason).toBe("Requires Teacher's Pet. Clear this choice.");
 
   const inactive = [
-    { ...choices, disabledSources: ['apg'] },
+    { ...choices, disabledSources: ['carrion-crown'] },
     { ...choices, picks: { ...choices.picks, 'character-traits': ['cc-trait-chance-savior', 'cc-trait-teachers-pet'] } },
   ];
   for (const character of inactive) {

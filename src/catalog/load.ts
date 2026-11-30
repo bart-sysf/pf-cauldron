@@ -551,6 +551,12 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         fail(location, 'featuresOf needs a class-owned grant');
       }
     }
+    if (option.subdomainOf) {
+      const parent = catalog.choiceOptions.find(({ id }) => id === option.subdomainOf);
+      if (!parent || parent.subdomainOf || parent.grantId !== option.grantId || parent.groupId !== option.groupId) {
+        fail(`${location}.subdomainOf`, 'expected a base domain in the same grant');
+      }
+    }
     const adjustment = targets.some((grant) => grant.pool.kind === 'ability-adjustments');
     if (adjustment && (
       targets.some((grant) => grant.pool.kind !== 'ability-adjustments')
