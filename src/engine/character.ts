@@ -213,7 +213,9 @@ export interface TableSession {
   ongoing?: OngoingDamage[];
   reminders?: Reminder[];
   /** Absent when not in combat. */
-  encounter?: { round: number; acted: boolean; /** Turns started this encounter. */ turn?: number; /** The turn is open until End my turn or the next Start my turn. */ open?: true };
+  encounter?: { round: number; acted: boolean };
+  /** Turns started this encounter, kept only while an item activation needs them. The turn is open until End my turn or the next Start my turn. */
+  activationTurn?: { turn: number; open?: true };
   itemActivations?: ActivationRecord[];
   /** A staff took a charge from this caster since the last rest. */
   rechargedToday?: true;

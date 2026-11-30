@@ -256,7 +256,7 @@ export function startEncounter(session: TableSession, gritActive = true): TableS
   const grit = session.grit && { ...session.grit };
   if (grit && gritActive) delete grit.signatureUsed;
   return {
-    ...rebaseActivations(session), encounter: { round: 1, acted: false, turn: 0 },
+    ...rebaseActivations(session), encounter: { round: 1, acted: false },
     ...(grit ? { grit } : {}),
     effects: session.effects.includes('flat-footed') ? session.effects : [...session.effects, 'flat-footed'],
   };

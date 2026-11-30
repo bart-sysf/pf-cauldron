@@ -282,15 +282,16 @@ function isActivationSession(value: Record<string, unknown>): boolean {
   return (value.itemActivations === undefined || (Array.isArray(value.itemActivations) && value.itemActivations.length <= 200 && value.itemActivations.every(isActivationRecord)))
     && (value.activationEvents === undefined || (object(value.activationEvents) && Object.entries(value.activationEvents).every(([key, list]) =>
       activationKey(key) && Array.isArray(list) && list.length <= 200 && list.every(activationKey))))
-    && (value.rechargedToday === undefined || value.rechargedToday === true);
+    && (value.rechargedToday === undefined || value.rechargedToday === true)
+    && (value.activationTurn === undefined || (object(value.activationTurn) && count(value.activationTurn.turn)
+      && (value.activationTurn.open === undefined || value.activationTurn.open === true)));
 }
 function isCombatSession(value: Record<string, unknown>): boolean {
   return isActivationSession(value) && (value.rounds === undefined || (object(value.rounds) && Object.values(value.rounds).every(positive)))
     && (value.amounts === undefined || (object(value.amounts) && Object.values(value.amounts).every(positive)))
     && (value.ongoing === undefined || isDamageList(value.ongoing))
     && (value.reminders === undefined || isDamageList(value.reminders))
-    && (value.encounter === undefined || (object(value.encounter) && positive(value.encounter.round) && typeof value.encounter.acted === 'boolean'
-      && (value.encounter.turn === undefined || count(value.encounter.turn)) && (value.encounter.open === undefined || value.encounter.open === true)))
+    && (value.encounter === undefined || (object(value.encounter) && positive(value.encounter.round) && typeof value.encounter.acted === 'boolean'))
     && (value.options === undefined || (object(value.options)
       && Object.entries(value.options).every(([id, state]) => optionIds.includes(id) && (state === 'turn' || state === 'kept'))))
     && (value.stateRounds === undefined || (object(value.stateRounds) && Object.values(value.stateRounds).every(count)))

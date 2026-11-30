@@ -218,7 +218,7 @@ function recordFor(ref: PowerRef, outcome: ActivationOutcome, effect: Activation
     case 'rounds': return { ...base, rounds: duration.rounds };
     case 'per-level': return { ...base, rounds: duration.perLevel * duration.casterLevel };
     case 'dice': return { ...base, rounds: extra.roll!, rolled: extra.roll! };
-    case 'turn-boundary': return { ...base, boundary: duration.boundary, after: session.encounter?.turn ?? 0 };
+    case 'turn-boundary': return { ...base, boundary: duration.boundary, after: session.activationTurn?.turn ?? 0 };
     case 'concentration': return { ...base, concentrating: true, ...(duration.max ? { rounds: duration.max } : {}), ...(duration.tail ? { tail: duration.tail } : {}) };
     case 'round-pool': return { ...base, pool: resourceKey(propertyId, duration.resource) };
   }
@@ -422,14 +422,16 @@ const tick = (record: ActivationRecord): ActivationRecord | undefined => {
  */
 export function startTurnActivations(catalog: Catalog, choices: CharacterChoices, roundAdvanced: boolean): { choices: CharacterChoices; notes: string[] } {
   const session = sessionOf(choices);
-  const encounter = session.encounter;
-  if (!encounter) return { choices, notes: [] };
+  if (!session.encounter) return { choices, notes: [] };
+  // Only characters with activated items keep turn ordinals.
+  const relevant = session.itemActivations?.length || (choices.inventory?.entries ?? []).some((entry) => powersOf(catalog, entry).length);
+  if (!relevant) return { choices, notes: [] };
   const notes: string[] = [];
   let next = choices;
   // A turn still open closes first.
-  if (encounter.open) next = endTurnActivations(catalog, next).choices;
-  const ordinal = (next.session!.encounter!.turn ?? 0) + 1;
-  next = { ...next, session: { ...next.session!, encounter: { ...next.session!.encounter!, turn: ordinal, open: true } } };
+  if (session.activationTurn?.open) next = endTurnActivations(catalog, next).choices;
+  const ordinal = (next.session!.activationTurn?.turn ?? 0) + 1;
+  next = { ...next, session: { ...next.session!, activationTurn: { turn: ordinal, open: true } } };
   let inventory = next.inventory;
   const kept: ActivationRecord[] = [];
   for (const record of recordsOf(next)) {
@@ -458,22 +460,21 @@ export function startTurnActivations(catalog: Catalog, choices: CharacterChoices
 /** End my turn: effects that last until the end of the next turn end. */
 export function endTurnActivations(_catalog: Catalog, choices: CharacterChoices): { choices: CharacterChoices; notes: string[] } {
   const session = sessionOf(choices);
-  const encounter = session.encounter;
-  if (!encounter?.open) return { choices, notes: [] };
-  const ordinal = encounter.turn ?? 0;
+  const turn = session.activationTurn;
+  if (!turn?.open) return { choices, notes: [] };
+  const ordinal = turn.turn;
   const notes: string[] = [];
   const kept = recordsOf(choices).filter((record) => {
     if (record.boundary === 'end' && (record.after ?? 0) < ordinal) { notes.push(`${record.label} ended`); return false; }
     return true;
   });
-  const { open: _open, ...rest } = encounter;
-  const next = replaceRecords({ ...choices, session: { ...session, encounter: rest } }, kept);
+  const next = replaceRecords({ ...choices, session: { ...session, activationTurn: { turn: ordinal } } }, kept);
   return { choices: next, notes };
 }
 
 /** Whether an open turn has an end-of-turn effect waiting, so the table shows End my turn. */
 export const endTurnRelevant = (session: TableSession | undefined) =>
-  Boolean(session?.encounter?.open && session.itemActivations?.some(({ boundary, after }) => boundary === 'end' && (after ?? 0) < (session.encounter!.turn ?? 0) + 1));
+  Boolean(session?.activationTurn?.open && session.itemActivations?.some(({ boundary, after }) => boundary === 'end' && (after ?? 0) < session.activationTurn!.turn + 1));
 
 /** Ending the encounter or turning tracking off: combat-sustained effects end, fixed timers and cooldowns stay. */
 export function endEncounterActivations(choices: CharacterChoices): CharacterChoices {
@@ -482,14 +483,15 @@ export function endEncounterActivations(choices: CharacterChoices): CharacterCho
     record.boundary ? { ...record, after: 0 } : record);
   const events = Object.fromEntries(Object.entries(session.activationEvents ?? {}).map(([key, list]) => [key, list.slice(-1)]));
   const next = replaceRecords(choices, kept);
-  const rest = next.session!;
+  const { activationTurn: _turn, activationEvents: _old, ...rest } = next.session!;
   return { ...next, session: { ...rest, ...(Object.keys(events).length ? { activationEvents: events } : {}) } };
 }
 
 /** Starting an encounter: owner clocks begin again from turn 0. */
 export function rebaseActivations(session: TableSession): TableSession {
-  if (!session.itemActivations?.length) return session;
-  return { ...session, itemActivations: session.itemActivations.map((record) => record.boundary ? { ...record, after: 0 } : record) };
+  const { activationTurn: _turn, ...rest } = session;
+  if (!rest.itemActivations?.length) return rest;
+  return { ...rest, itemActivations: rest.itemActivations.map((record) => record.boundary ? { ...record, after: 0 } : record) };
 }
 
 /** A rest: self-sustained effects end, daily resources renew, and timers and cooldowns pass the elapsed rounds. */

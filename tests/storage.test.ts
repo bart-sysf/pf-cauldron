@@ -968,7 +968,7 @@ describe('character export and import', () => {
       ...draft(),
       inventory: { coins: 0, log: [], entries: [{ key: 'e0', itemId: 'boots-of-speed', quantity: 1, location: 'equipped', size: 'medium', activationState: { balances: { 'speed-rounds': 9 } } }] },
       session: { damage: 0, nonlethal: 0, temp: 0, effects: [], custom: [], spentUses: {}, slotsUsed: {}, notes: '', itemActivations: [timer], activationEvents: { e0: ['a'] },
-        encounter: { round: 1, acted: true, turn: 1, open: true } },
+        encounter: { round: 1, acted: true }, activationTurn: { turn: 1, open: true } },
     } as unknown as ReturnType<typeof draft>;
     expect(storage.readImport(wrap(storage.exportRecord('abc', choices)))).toEqual({ ok: true, choices });
     const record = JSON.parse(JSON.stringify(storage.exportRecord('abc', choices)));

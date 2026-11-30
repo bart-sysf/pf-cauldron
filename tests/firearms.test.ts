@@ -56,11 +56,11 @@ const held = (id: string, extra: Partial<InventoryEntry> = {}) => owned(id, 'equ
 const ewp = ['exotic-weapon-proficiency-firearms'];
 
 describe('firearm data', () => {
-  it('lists 21 firearms, 11 kinds of ammunition and the firearm gear', () => {
+  it('lists 21 firearms, 12 kinds of ammunition and the firearm gear', () => {
     const guns = coreCatalog.items.filter((value) => value.type === 'weapon' && value.firearm);
     expect(guns.filter((gun) => (gun as Weapon).firearm!.kind === 'early')).toHaveLength(16);
     expect(guns.filter((gun) => (gun as Weapon).firearm!.kind === 'advanced')).toHaveLength(5);
-    expect(coreCatalog.items.filter((value) => value.type === 'ammunition' && value.firearm)).toHaveLength(11);
+    expect(coreCatalog.items.filter((value) => value.type === 'ammunition' && value.firearm)).toHaveLength(12);
     for (const id of ['gunsmiths-kit', 'powder-horn', 'gunslingers-kit']) expect(item(id)).toBeDefined();
     expect(weaponOf('musket')).toMatchObject({ price: 150000, proficiency: 'exotic', groups: ['firearms'] });
     expect(item('pistol').price).toBe(100000);
