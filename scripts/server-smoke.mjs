@@ -45,7 +45,10 @@ try {
     for (const path of ['/', '/link/', '/view/']) {
       const html = await (path === '/' ? home : await fetch(`${base}${path}`)).text();
       check(!/<script[^>]+src=["']?(?:https?:)?\/\//i.test(html), `GET ${path} loads a third-party script`);
+      check(/<img[^>]+src="\/bmc-button\.svg"/.test(html), `GET ${path} is missing the Buy me a coffee image`);
     }
+    const bmc = await fetch(`${base}/bmc-button.svg`);
+    check(bmc.status === 200 && (bmc.headers.get('content-type') ?? '').includes('image/svg+xml'), 'GET /bmc-button.svg is not 200 SVG');
     check((await fetch(`${base}/dashboard/`)).status === 200, 'GET /dashboard/ is not 200');
     const sources = await fetch(`${base}/sources/`);
     const sourcesHtml = await sources.text();

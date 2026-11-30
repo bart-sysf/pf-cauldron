@@ -297,8 +297,9 @@ input[type="checkbox"]:disabled { cursor: default; }
 .site-footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .site-footer .footer-credit { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-block-start: .55rem; }
 .site-footer .copyright { margin: 0; }
-.site-footer .bmc-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .875rem; border: 1px solid #000; border-radius: .5rem; background: #ffdd00; color: #000; font-size: 1rem; font-weight: 600; line-height: 1; text-decoration: none; }
-.site-footer .bmc-btn:hover { background: #ffe94d; }
+.site-footer .bmc-btn { display: inline-flex; align-items: center; min-height: 2.75rem; border-radius: .5rem; }
+.site-footer .bmc-btn img { display: block; width: auto; height: 2.25rem; }
+.site-footer .bmc-btn:hover img { filter: brightness(1.05); }
 .privacy-page > p { max-width: 70ch; margin-block-start: 1rem; }
 .roster-heading { margin-block: .5rem 0; }
 .roster-empty { margin-block-start: .5rem; color: var(--muted); }
