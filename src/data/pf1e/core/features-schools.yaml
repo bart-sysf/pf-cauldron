@@ -44,6 +44,7 @@ entries:
     uses: { amount: { base: 3, ability: int }, per: day }
     values:
       - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: acid }
+    combat: { action: Standard, reach: "30 ft", attack: ranged-touch, effect: "{dice} acid" }
     effects: []
   - id: school-conjuration-dimensional-steps
     name: "Dimensional steps"
@@ -205,6 +206,7 @@ entries:
     uses: { amount: { base: 3, ability: int }, per: day }
     values:
       - { label: Damage, dice: { count: 1, sides: 4, bonus: { level: { divisor: 2 } } }, text: bludgeoning }
+    combat: { action: Standard, reach: "30 ft", attack: ranged-touch, effect: "{dice} bludgeoning" }
     effects: []
   - id: school-transmutation-change-shape
     name: "Change shape"

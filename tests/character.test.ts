@@ -36,6 +36,19 @@ function completeFighter(): CharacterChoices {
   };
 }
 
+describe('proficiency feats granted by a class', () => {
+  it('lets a fighter take Shield Focus without picking Shield Proficiency', () => {
+    const options = featChoices(evaluateCharacter(coreCatalog, humanFighter()).choiceGroups.flatMap(({ slots }) => slots));
+    expect(options.find(({ id }) => id === 'shield-focus')?.reason).toBeUndefined();
+    expect(options.find(({ id }) => id === 'greater-weapon-focus-longsword')?.reason).toMatch(/Weapon Focus \(Longsword\)/);
+  });
+  it('still asks a wizard for Shield Proficiency', () => {
+    const wizard = { ...humanFighter(), classId: 'wizard' };
+    const options = featChoices(evaluateCharacter(coreCatalog, wizard).choiceGroups.flatMap(({ slots }) => slots));
+    expect(options.find(({ id }) => id === 'shield-focus')?.reason).toMatch(/Shield Proficiency/);
+  });
+});
+
 describe('automatic feat slots', () => {
   it('uses the combat-only slot first and leaves general slots for unrestricted choices', () => {
     const choices = humanFighter();

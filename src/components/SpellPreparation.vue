@@ -152,7 +152,13 @@ const status = computed(() => props.api.basedOnName.value
           </span>
           <span class="slot-body">
             <template v-if="row.entry">
-              <strong class="slot-name">{{ slotName(row) }}</strong>
+              <span class="slot-title">
+                <button type="button" class="star slot-star" :aria-pressed="api.favorites.value.includes(row.entry.spellId)"
+                  :aria-label="`Favorite ${api.spellName(row.entry.spellId)}`" @click.stop="api.toggleFavorite(row.entry.spellId)">
+                  <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.8l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L10 14.2 5 17l1.2-5.6L2 7.6l5.6-.6z" /></svg>
+                </button>
+                <strong class="slot-name">{{ slotName(row) }}</strong>
+              </span>
               <span v-if="row.entry.combinedFormulaId" class="slot-note">+ {{ api.spellName(row.entry.combinedFormulaId) }} · combined</span>
               <span v-if="row.entry.infused" class="slot-note">Infused<template v-if="row.entry.infusion"> · {{ row.entry.infusion.recipient }} · {{ row.entry.infusion.state }}</template></span>
               <span v-if="ctx.characterClass.id === 'alchemist' && row.entry.cast" class="slot-note">Committed until rest</span>

@@ -44,6 +44,11 @@ const powers = computed(() => props.result.features.flatMap((view) => {
     source: owner.source.kind === 'option' ? view.group : '',
     action: owner.combat ? actionLine(owner.combat) : '',
     effect: owner.combat?.effect ? fill(owner.combat.effect, view) : owner.summary,
+    // Without a combat line, the power's own values (damage, penalty) and save DC carry the numbers the table needs.
+    details: owner.combat?.effect ? [] : [
+      ...view.values.map(({ label, text }) => `${label} ${text}`),
+      ...(view.dc === undefined || view.dc === null ? [] : [`DC ${view.dc}`]),
+    ],
     alternatives,
     perText: view.usesPer === 'day' ? `${view.usesMax - spent} of ${view.usesMax} today` : `${view.usesMax - spent} of ${view.usesMax} ${unit[view.usesPer]}`,
   }];
@@ -78,6 +83,7 @@ function step(power: typeof powers.value[number], direction: 1 | -1) {
         </div>
         <p v-if="power.action" class="power-action">{{ power.action }}</p>
         <p class="power-effect">{{ power.effect }}</p>
+        <p v-if="power.details.length" class="power-action">{{ power.details.join(' · ') }}</p>
         <div class="power-use">
           <span v-if="power.per === 'day'" class="pips" role="group" :aria-label="`${power.name} uses`">
             <button v-for="index in power.max" :key="index" type="button" class="pip" :class="{ spent: index - 1 >= power.left }"

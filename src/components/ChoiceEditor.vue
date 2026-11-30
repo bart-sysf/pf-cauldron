@@ -68,7 +68,10 @@ const traitLists = computed(() => [...new Set(options.value.flatMap(({ traitList
 const filtered = computed(() => {
   const candidates = options.value.filter((option) => (showAll.value || !option.reason)
     && (!traitList.value || option.traitList === traitList.value));
-  if (!search.value.trim()) return candidates.map((option) => ({ option, indices: [] as number[] }));
+  // Without a search, eligible choices come first and blocked ones follow with their reason.
+  if (!search.value.trim()) {
+    return [...candidates].sort((a, b) => Number(!!a.reason) - Number(!!b.reason)).map((option) => ({ option, indices: [] as number[] }));
+  }
   return fuzzyFilter(candidates, search.value, (option) => option.name)
     .map(({ item, match }) => ({ option: item, indices: match.indices }));
 });
@@ -118,7 +121,8 @@ const selectedHeading = ref<HTMLElement>();
 const results = ref<HTMLElement>();
 watch(() => group.value?.id, () => {
   openTargetId.value = !stacked.value || !group.value ? '' : singleSlot.value ? group.value.slots[0].id : firstWithRoom(group.value.slots);
-  showAll.value = false;
+  // Feats list every candidate so a blocked feat shows why; other groups start with what can be chosen.
+  showAll.value = isFeats.value;
   search.value = '';
   traitList.value = '';
   limit.value = 20;
@@ -390,7 +394,7 @@ defineExpose({ focusField });
             </div>
             <ul v-else ref="results" class="choice-results" aria-label="Choice results">
               <li v-for="{ option, indices } in visible" :key="option.id">
-                <button type="button" class="choice-option" :aria-expanded="inspectedId === option.id"
+                <button type="button" class="choice-option" :class="{ 'is-unavailable': !!option.reason }" :aria-expanded="inspectedId === option.id"
                   :aria-controls="inspectedId === option.id ? 'choice-inspection' : undefined"
                   :aria-describedby="option.reason
                     ? option.reason === group.reason ? 'choice-group-reason'
@@ -400,7 +404,7 @@ defineExpose({ focusField });
                   @dblclick="listLayout && selectOption(option.id)">
                   <span><template v-for="(part, partIndex) in nameParts(option.name, indices)" :key="partIndex"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></span><span class="section-note">{{ option.automatic ? 'Automatic' : option.reason ? 'Unavailable' : 'Eligible' }}<template v-if="!listLayout"> · Inspect</template></span>
                 </button>
-                <p v-if="option.reason && option.reason !== slotReason && option.reason !== group.reason" :id="`candidate-reason-${option.id}`" class="error candidate-reason">{{ option.reason }}</p>
+                <p v-if="option.reason && option.reason !== slotReason && option.reason !== group.reason" :id="`candidate-reason-${option.id}`" class="candidate-reason">{{ option.reason }}</p>
               </li>
             </ul>
             <button v-if="visible.length < filtered.length" type="button" class="button button-secondary choice-more" @click="loadMore">Show next {{ Math.min(20, filtered.length - visible.length) }}</button>

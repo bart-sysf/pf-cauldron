@@ -1,14 +1,14 @@
 kind: feats
 entries:
   - id: weapon-focus-bomb
-    name: Bomb
+    name: "Weapon Focus (Bomb)"
     category: combat
     parameter: { kind: weapon, baseId: weapon-focus, target: bomb }
     note: Gain +1 on bomb attack rolls.
     prerequisites: [{ kind: class-feature, id: alchemist-bomb }, { kind: minimum-bab, value: 1 }]
     effects: []
   - id: greater-weapon-focus-bomb
-    name: Bomb
+    name: "Greater Weapon Focus (Bomb)"
     category: combat
     parameter: { kind: weapon, baseId: greater-weapon-focus, target: bomb }
     note: Gain another +1 on bomb attack rolls, stacking with Weapon Focus.

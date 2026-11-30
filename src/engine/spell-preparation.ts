@@ -252,6 +252,29 @@ export function prepare(prepared: PreparedSpell[], spellId: string, target: Targ
   return { ok: true, prepared: [...prepared, ...Array.from({ length: needed }, () => ({ ...entry }))] };
 }
 
+/**
+ * Replaces the prepared entry at `index` (and the twin of an opposition spell) with `spellId` in the same slot.
+ * The new entry takes the old position so the board row stays where it was; `index` is where it now sits.
+ */
+export function replaceAt(prepared: PreparedSpell[], index: number, spellId: string, options: PrepareOptions, ctx: PrepContext):
+  { ok: true; prepared: PreparedSpell[]; index: number } | { ok: false; message: string } {
+  const old = prepared[index];
+  if (!old) return { ok: false, message: 'That slot is empty.' };
+  const drop = new Set([index]);
+  const oldSpell = findSpell(ctx.catalog, old.spellId);
+  if (old.slot === 'regular' && oldSpell && isOpposition(oldSpell, ctx)) {
+    const twin = prepared.findIndex((other, at) => at !== index && other.slot === 'regular'
+      && other.slotLevel === old.slotLevel && other.spellId === old.spellId);
+    if (twin >= 0) drop.add(twin);
+  }
+  const remaining = prepared.filter((_, at) => !drop.has(at));
+  const result = prepare(remaining, spellId, { level: old.slotLevel, slot: old.slot }, options, ctx);
+  if (!result.ok) return result;
+  const added = result.prepared.slice(remaining.length);
+  const at = index - [...drop].filter((dropped) => dropped < index).length;
+  return { ok: true, prepared: [...remaining.slice(0, at), ...added, ...remaining.slice(at)], index: at };
+}
+
 export function fillDomainSlots(prepared: PreparedSpell[], ctx: PrepContext): PreparedSpell[] {
   const domains = heldDomains(ctx);
   if (!domains.length) return prepared;
