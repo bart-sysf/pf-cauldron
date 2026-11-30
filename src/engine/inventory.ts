@@ -136,6 +136,7 @@ export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders:
   && entry.paid === other.paid
   // Entries with uses count down on their own, so they never merge.
   && entry.usesTotal === undefined && other.usesTotal === undefined
+  && entry.activationState === undefined && other.activationState === undefined
   && entry.spellId === other.spellId && entry.spellLevel === other.spellLevel && entry.casterLevel === other.casterLevel && entry.spellKind === other.spellKind
   && entry.cursed === other.cursed && entry.broken === other.broken && entry.breakCause === other.breakCause
   && !entry.battered && !other.battered
@@ -210,7 +211,8 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   const item = find(catalog, purchase.itemId);
   if (!item) return refuse('That item is not in the catalog.');
   if (!Number.isInteger(purchase.quantity) || purchase.quantity < 1) return refuse('Enter a quantity of at least 1.');
-  if (item.uses && purchase.quantity !== 1) return refuse(`${item.name} is bought one at a time.`);
+  if ((item.uses || item.activationResources) && purchase.quantity !== 1) return refuse(`${item.name} is bought one at a time.`);
+  if (item.lootOnly && !purchase.free && !purchase.crafted) return refuse(`${item.name} has no market price. Loot it instead.`);
   let paid: number | undefined;
   if (item.type === 'gear') {
     if (item.priceRange) {
@@ -264,6 +266,8 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
     ...spellFields,
     ...(item.type === 'spell-item' && item.form === 'wand' ? { usesLeft: charges!, usesTotal: wandCharges }
       : item.uses ? { usesLeft: item.uses.count, usesTotal: item.uses.count } : {}),
+    // A copy with its own resources never joins a stack.
+    ...(item.activationResources ? { activationState: {} } : {}),
   };
   const entries = merge(inventory.entries, added);
   const target = entries.find((entry) => entry.key === added.key)
@@ -293,6 +297,7 @@ function remove(inventory: Inventory, catalog: Catalog, key: string, quantity: n
   if (contents.length && quantity < entry.quantity) {
     return refuse(`Take everything out of the ${item.name} before ${kind === 'sell' ? 'selling' : 'discarding'} part of the stack.`);
   }
+  if (kind === 'sell' && item.lootOnly) return refuse(`${item.name} has no market price, so it can't be sold.`);
   const percent = options.freeAmmo && isBasicAmmo(entry, item) ? 0 : item.tradeGood ? 100 : inventory.sellPercent ?? 50;
   const scrap = options.scrapGp;
   if (kind === 'sell' && entry.battered && (quantity !== 1 || scrap === undefined || !Number.isInteger(scrap) || scrap < 4 || scrap > 40)) {

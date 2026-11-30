@@ -1,5 +1,7 @@
 import { traitGrant } from './character-traits';
-import { abilityNames, alignmentNames, type AbilityId, type BonusType, type Catalog, type Slot } from '../catalog/types';
+import {
+  abilityNames, alignmentNames, type AbilityId, type ActivationClock, type ActivationDuration, type ActivationExpiry, type BonusType, type Catalog, type CharacterEffect, type Slot,
+} from '../catalog/types';
 import { changePicks, makeChoiceEvaluator, type CharacterIssue, type ChoiceCommand } from './choices';
 import { extraAllowance, sameAllowance } from './effects';
 import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from './ability-generation';
@@ -37,6 +39,43 @@ export interface AdvancementEntry {
   replacements: { grantId: string; previousId: string; optionId: string }[];
 }
 
+/** Per-entry activation balances. A resource without a balance holds its acquisition default. */
+export interface ActivationState {
+  balances?: Record<string, number>;
+  /** The staff took a charge from a caster since the last recovery. */
+  recharged?: true;
+}
+/** One thing an item power did: a running effect, a pending reminder or a cooldown. */
+export interface ActivationRecord {
+  key: string;
+  kind: 'active' | 'pending' | 'cooldown';
+  itemId: string;
+  /** The inventory entry that started it; the entry can be gone while an independent record stays. */
+  entryKey: string;
+  propertyId?: string;
+  power: string;
+  outcome: string;
+  /** Shown to the player. */
+  label: string;
+  condition?: string;
+  sheet?: CharacterEffect[];
+  suspends?: { conditions: string[]; pause?: true };
+  target?: { key: string; name: string };
+  clock: ActivationClock;
+  expiry: ActivationExpiry[];
+  duration: ActivationDuration;
+  /** Rounds left on a timer. A concentration without a cap has none. */
+  rounds?: number;
+  /** The round-pool resource this record pays one round from at each owner round. */
+  pool?: string;
+  concentrating?: true;
+  tail?: number;
+  /** Owner-turn records: expires at the `boundary` of the first turn after `after`. */
+  boundary?: 'start' | 'end';
+  after?: number;
+  /** The confirmed inputs: a roll, or the trigger event. */
+  rolled?: number;
+}
 export interface InventoryEntry extends Customization {
   /** Unique within the inventory. */
   key: string;
@@ -56,6 +95,7 @@ export interface InventoryEntry extends Customization {
   strengthRating?: number;
   /** Key of the equipped container entry that holds this entry. Only for entries that are carried. */
   container?: string;
+  activationState?: ActivationState;
   /** Items with uses: remaining and total. Set on acquire from the item's `uses.count` (50 for wands). */
   usesLeft?: number;
   usesTotal?: number;
@@ -175,6 +215,13 @@ export interface TableSession {
   reminders?: Reminder[];
   /** Absent when not in combat. */
   encounter?: { round: number; acted: boolean };
+  /** Turns started this encounter, kept only while an item activation needs them. The turn is open until End my turn or the next Start my turn. */
+  activationTurn?: { turn: number; open?: true };
+  itemActivations?: ActivationRecord[];
+  /** A staff took a charge from this caster since the last rest. */
+  rechargedToday?: true;
+  /** Entry key and power → confirmed event keys, to reject a duplicate submission. */
+  activationEvents?: Record<string, string[]>;
   /** Absent means off. */
   options?: Partial<Record<CombatOptionId, 'turn' | 'kept'>>;
   /** State id → rounds spent in the current activation. */

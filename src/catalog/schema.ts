@@ -340,6 +340,54 @@ const feature = z.strictObject({
   combat: powerCombat.optional(),
   effects: z.array(characterEffect),
 });
+const activationInt = (max: number) => z.number().int().min(1).max(max);
+const activationDuration = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('rounds'), rounds: activationInt(1000) }),
+  z.strictObject({ kind: z.literal('dice'), count: activationInt(20), sides: z.number().int().min(2).max(100), bonus: z.number().int().min(0).max(100).optional() }),
+  z.strictObject({ kind: z.literal('per-level'), perLevel: activationInt(10), casterLevel: activationInt(30) }),
+  z.strictObject({ kind: z.literal('turn-boundary'), boundary: z.enum(['start', 'end']) }),
+  z.strictObject({ kind: z.literal('concentration'), max: activationInt(1000).optional(), tail: activationInt(100).optional() }),
+  z.strictObject({ kind: z.literal('round-pool'), resource: id }),
+]);
+const activationEffect = z.strictObject({
+  target: z.enum(['self', 'target']),
+  condition: id.optional(),
+  label: z.string().trim().min(1).max(60).optional(),
+  duration: activationDuration,
+  clock: z.enum(['owner-round', 'owner-turn', 'reported']),
+  expiry: z.array(z.enum(['deactivate', 'lose-placement', 'end-encounter', 'dismiss'])),
+  sheet: z.array(characterEffect).optional(),
+  suspends: z.strictObject({ conditions: z.array(id).min(1), pause: z.literal(true).optional() }).optional(),
+});
+const activationSpend = z.strictObject({ resource: id, amount: z.number().int().min(0).max(1000) });
+const activationOutcome = z.strictObject({
+  id,
+  name: z.string().trim().min(1).optional(),
+  spend: activationSpend.optional(),
+  consume: z.literal(true).optional(),
+  rules: z.string().trim().min(1).optional(),
+  effects: z.array(activationEffect),
+});
+const activationResource = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('round-pool'), capacity: activationInt(1000), reset: z.enum(['rest', 'never']) }),
+  z.strictObject({ kind: z.literal('uses'), capacity: activationInt(1000), reset: z.enum(['rest', 'event', 'never']), event: z.string().trim().min(1).optional() }),
+  z.strictObject({ kind: z.literal('charges'), capacity: activationInt(1000), reset: z.enum(['recharge', 'event', 'never']), event: z.string().trim().min(1).optional() }),
+]);
+const itemActivation = z.strictObject({
+  id,
+  name: z.string().trim().min(1),
+  action: z.strictObject({ kind: z.enum(['free', 'swift', 'immediate', 'move', 'standard', 'full-round', 'minutes', 'trigger', 'at-will']), text: z.string().trim().min(1).optional() }),
+  placement: z.enum(['worn', 'wielded', 'held', 'carried']).optional(),
+  trigger: z.string().trim().min(1).optional(),
+  spend: activationSpend.optional(),
+  rules: z.string().trim().min(1),
+  cooldown: z.strictObject({ rounds: activationInt(100_000) }).optional(),
+  outcomes: z.array(activationOutcome).min(1),
+});
+const activationFields = {
+  activationResources: z.record(id, activationResource).optional(),
+  activations: z.array(itemActivation).min(1).optional(),
+};
 const cp = z.number().int().min(0).max(100_000_000);
 const itemBase = {
   ...entity,
@@ -353,6 +401,9 @@ const itemBase = {
   uses: z.strictObject({ count: z.number().int().min(1).max(100), per: z.literal('day').optional() }).optional(),
   onUse: z.strictObject({ condition: id, rounds: z.number().int().min(1).max(1000).optional() }).optional(),
   effects: z.array(characterEffect).optional(),
+  lootOnly: z.literal(true).optional(),
+  heldHands: z.union([z.literal(1), z.literal(2)]).optional(),
+  ...activationFields,
 };
 const diceText = z.string().regex(/^\d+(?:d\d+)?$/);
 const dicePair = z.strictObject({ small: diceText, medium: diceText });
@@ -552,6 +603,7 @@ const itemAbility = z.strictObject({
   }).optional(),
   choice: z.enum(['creature-type', 'energy', 'element']).optional(),
   excludes: z.array(id).optional(),
+  ...activationFields,
   note: z.string().trim().min(1),
   effects: z.array(characterEffect).optional(),
   weapon: z.strictObject({

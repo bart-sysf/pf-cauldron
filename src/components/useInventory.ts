@@ -8,6 +8,7 @@ import {
   adjustGold, gunsmithUpgradeKey, removeEntry, rollStartingGold, setAllowDebt, setSellPercent, startInventory, startingGold, startingGoldPending, startingWealthAdjustment, undoLast, wealthByLevel,
   type Ids, type Outcome, type WornSlot,
 } from '../engine/inventory';
+import { counterNotes, reconcileActivations } from '../engine/activation';
 import { isWeaponProficient } from '../engine/proficiency';
 import type { DraftSession } from '../storage/draft-session';
 import { flash } from './useFlash';
@@ -57,6 +58,9 @@ export function useInventory(props: InventoryProps) {
       return false;
     }
     props.session.choices.inventory = outcome.inventory;
+    // Moving, selling or removing an item ends the effects that depend on where it was.
+    const reconciled = reconcileActivations(props.catalog, props.session.choices);
+    if (reconciled !== props.session.choices) props.session.choices.session = reconciled.session;
     void props.session.flush();
     if (message) flash(message);
     return true;
@@ -155,6 +159,7 @@ export function useInventory(props: InventoryProps) {
   };
   const displayName = (entry: InventoryEntry) =>
     `${customName(props.catalog, entry)}${entry.strengthRating ? ` (rating ${entry.strengthRating})` : ''}${entry.size !== size.value ? ` (${entry.size})` : ''}`;
+  const activationNotes = (entry: InventoryEntry) => counterNotes(props.catalog, entry);
   const abilityNotes = (entry: InventoryEntry) => [...new Set([...(entry.abilities ?? []), ...(entry.second?.abilities ?? [])])].flatMap((id) => {
     const ability = props.catalog.itemAbilities.find((candidate) => candidate.id === id);
     const choice = entry.choices?.[id];
@@ -190,7 +195,7 @@ export function useInventory(props: InventoryProps) {
   return {
     inventory, size, looting: looting as Ref<boolean>, error, goldText, goldError, startText, startError, characterName,
     catalogItem, commit, commitWithUndo, undoTransaction, notProficient, starting, needsStartingGold, takeAverage, rollGold, enterStart, applyGold, balance, debt, sellPercent, sellMode, toggleDebt,
-    chooseSell, rows, unavailable, removeUnavailable, entryWeight, entryValue, salePrice, displayName, abilityNotes, wealth, wealthReference, log, undoable,
+    chooseSell, rows, unavailable, removeUnavailable, entryWeight, entryValue, salePrice, displayName, abilityNotes, activationNotes, wealth, wealthReference, log, undoable,
     undo, when, amount, load, loadText,
   };
 }

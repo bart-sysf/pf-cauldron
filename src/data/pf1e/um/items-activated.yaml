@@ -1,0 +1,30 @@
+# Ultimate Magic construct modifications with round-based effects. Collected 2026-11-30 from the legacy PRD
+# (https://www.aonprd.com/ConstructMods.aspx?ItemName=Rune+of+Terror), Open Game Content under the OGL 1.0a.
+kind: items
+entries:
+  - id: rune-of-terror
+    name: "Rune of terror"
+    type: gear
+    section: adventuring
+    price: 1120000
+    weight: 0
+    note: "Runecarved construct modification. The first time a creature moves adjacent each day, a 20-ft spread forces a DC 20 Will save."
+    activationResources:
+      terror-uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: terror
+        name: Rune of terror
+        action: { kind: trigger, text: "First creature to move adjacent each day" }
+        placement: carried
+        trigger: A creature moves adjacent to the construct
+        spend: { resource: terror-uses, amount: 1 }
+        rules: A 20-ft spread. Panicked for 1d4 rounds on a failed DC 20 Will save, shaken for 1 round on a success.
+        outcomes:
+          - id: panicked
+            name: Failed Will save
+            effects:
+              - { target: target, label: Panicked, duration: { kind: dice, count: 1, sides: 4 }, clock: reported, expiry: [] }
+          - id: shaken
+            name: Successful Will save
+            effects:
+              - { target: target, label: Shaken, duration: { kind: rounds, rounds: 1 }, clock: reported, expiry: [] }

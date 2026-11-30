@@ -370,6 +370,71 @@ export const standardGroups = {
   languages: 'bonus-languages',
 };
 
+
+/** What the player spends to start a power. */
+export type ActivationResource =
+  /** Rounds per reset; the wearer pays one when the effect starts and one per later round. */
+  | { kind: 'round-pool'; capacity: number; reset: 'rest' | 'never' }
+  /** Activations per day, or per reported event such as a week or sundown. */
+  | { kind: 'uses'; capacity: number; reset: 'rest' | 'event' | 'never'; event?: string }
+  /** A finite pool, shared by every power naming it. A staff holds at most ten and recharges on its own action. */
+  | { kind: 'charges'; capacity: number; reset: 'recharge' | 'event' | 'never'; event?: string };
+export const activationActionKinds = ['free', 'swift', 'immediate', 'move', 'standard', 'full-round', 'minutes', 'trigger', 'at-will'] as const;
+export interface ActivationAction { kind: typeof activationActionKinds[number]; text?: string }
+export type ActivationPlacement = 'worn' | 'wielded' | 'held' | 'carried';
+/** How long one outcome effect lasts. */
+export type ActivationDuration =
+  | { kind: 'rounds'; rounds: number }
+  /** The player reports a roll between `count + bonus` and `count × sides + bonus`. */
+  | { kind: 'dice'; count: number; sides: number; bonus?: number }
+  | { kind: 'per-level'; perLevel: number; casterLevel: number }
+  /** Until the start or end of the owner's next turn. */
+  | { kind: 'turn-boundary'; boundary: 'start' | 'end' }
+  /** Concentration with an optional cap, then an optional tail of rounds after it. */
+  | { kind: 'concentration'; max?: number; tail?: number }
+  | { kind: 'round-pool'; resource: string };
+export type ActivationClock = 'owner-round' | 'owner-turn' | 'reported';
+export type ActivationExpiry = 'deactivate' | 'lose-placement' | 'end-encounter' | 'dismiss';
+export interface ActivationEffect {
+  target: 'self' | 'target';
+  /** A condition or buff applied while the effect is active. */
+  condition?: string;
+  /** What a target or a reminder is called. */
+  label?: string;
+  duration: ActivationDuration;
+  clock: ActivationClock;
+  expiry: ActivationExpiry[];
+  /** Self sheet effects that apply while the effect is active. */
+  sheet?: CharacterEffect[];
+  /** Conditions masked while this is active. `pause` also freezes their remaining rounds. */
+  suspends?: { conditions: string[]; pause?: true };
+}
+export interface ActivationSpend { resource: string; amount: number }
+export interface ActivationOutcome {
+  id: string;
+  name?: string;
+  /** Replaces the power's spend for this outcome; `amount: 0` spends nothing. */
+  spend?: ActivationSpend;
+  /** Spends one unit of the item's stack, or one use of its tracked uses. */
+  consume?: true;
+  rules?: string;
+  effects: ActivationEffect[];
+}
+export interface ItemActivation {
+  id: string;
+  name: string;
+  action: ActivationAction;
+  placement?: ActivationPlacement;
+  /** The event that gates the power. The player records the outcome with Record trigger. */
+  trigger?: string;
+  spend?: ActivationSpend;
+  /** Shown to the player. */
+  rules: string;
+  /** Blocks another use for this many rounds; counted by Advance 1 round. */
+  cooldown?: { rounds: number };
+  outcomes: ActivationOutcome[];
+}
+
 interface ItemBase extends Entity {
   /** Copper pieces per unit, Medium (Small costs the same). */
   price: number;
@@ -387,6 +452,12 @@ interface ItemBase extends Entity {
   /** An effect started when one unit or use is spent at the table. */
   onUse?: { condition: string; rounds?: number };
   effects?: ItemEffect[];
+  /** Has no market price: found as loot only. */
+  lootOnly?: true;
+  /** Hands this held gear occupies. */
+  heldHands?: 1 | 2;
+  activationResources?: Record<string, ActivationResource>;
+  activations?: ItemActivation[];
 }
 export type ItemEffect = CharacterEffect;
 export type AbilityEffect = ItemEffect;
@@ -551,6 +622,8 @@ export interface ItemAbility extends Entity {
   };
   choice?: 'creature-type' | 'energy' | 'element';
   excludes?: string[];
+  activationResources?: Record<string, ActivationResource>;
+  activations?: ItemActivation[];
   note: string;
   effects?: AbilityEffect[];
   weapon?: { damage?: string; critical?: string; keen?: true; speed?: true; throwing?: true; tag?: string; adaptive?: true; misfire?: number };

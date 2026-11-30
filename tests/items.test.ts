@@ -8,10 +8,11 @@ describe('equipment catalog', () => {
   it('has the Core goods', () => {
     expect(count(({ type }) => type === 'weapon')).toBe(71);
     expect(count(({ type }) => type === 'ammunition')).toBe(6);
-    expect(count(({ type }) => type === 'armor')).toBe(12);
+    // Includes the Mithral full plate of speed.
+    expect(count(({ type }) => type === 'armor')).toBe(13);
     expect(count(({ type }) => type === 'shield')).toBe(6);
-    expect(count((item) => item.type === 'gear' && item.section === 'adventuring')).toBe(70);
-    expect(count((item) => item.type === 'gear' && item.section === 'substance')).toBe(11);
+    expect(count((item) => item.type === 'gear' && item.section === 'adventuring')).toBe(75);
+    expect(count((item) => item.type === 'gear' && item.section === 'substance')).toBe(12);
     expect(count((item) => item.type === 'gear' && item.section === 'component')).toBe(66);
     expect(count((item) => item.type === 'gear' && item.section === 'tool')).toBe(18);
     expect(count((item) => item.type === 'gear' && item.section === 'clothing')).toBe(12);

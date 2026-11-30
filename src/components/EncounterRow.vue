@@ -20,7 +20,7 @@ function begin() {
 function startMyTurn() {
   const { grit, ownedFeatIds } = props.result.progression;
   const result = startTurn(props.catalog, props.choices, { features: props.result.features, grit: { active: Boolean(grit), noName: ownedFeatIds.has('no-name') } });
-  apply({ session: result.choices.session, activeStates: result.choices.activeStates ?? [] }, result.flash);
+  apply({ session: result.choices.session, activeStates: result.choices.activeStates ?? [], inventory: result.choices.inventory }, result.flash);
 }
 </script>
 

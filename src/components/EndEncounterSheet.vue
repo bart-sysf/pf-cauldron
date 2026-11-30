@@ -32,7 +32,7 @@ const endRage = ref(true);
 
 function confirm() {
   const result = endEncounter(props.catalog, props.choices, raging.value && endRage.value ? { endState: 'rage' } : {});
-  apply({ session: result.choices.session, activeStates: result.choices.activeStates ?? [] }, result.note);
+  apply({ session: result.choices.session, activeStates: result.choices.activeStates ?? [], inventory: result.choices.inventory }, result.note);
   emit('close');
 }
 </script>

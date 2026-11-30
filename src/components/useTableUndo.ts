@@ -1,5 +1,6 @@
 import { computed } from 'vue';
 import type { CharacterChoices } from '../engine/character';
+import { reconcileActivations } from '../engine/activation';
 import { dismiss, flash } from './useFlash';
 import type { TableProps } from './useTable';
 
@@ -32,6 +33,11 @@ export function useTableUndo(props: TableProps) {
     const after = { ...before, ...JSON.parse(JSON.stringify(next)) } as Partial<Undoable>;
     // JSON drops undefined values, so a key set to undefined is removed explicitly.
     for (const key of keys) if (key in next && next[key] === undefined) delete after[key];
+    // A change to the inventory ends effects that depended on where an item was.
+    const reconciled = reconcileActivations(props.catalog, { ...props.session.choices, ...after } as CharacterChoices);
+    if (reconciled.session !== ({ ...props.session.choices, ...after } as CharacterChoices).session) {
+      if (reconciled.session) after.session = reconciled.session; else delete after.session;
+    }
     put(after);
     forgetUndo();
     const draft = props.session;

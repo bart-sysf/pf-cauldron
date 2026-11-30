@@ -1,0 +1,63 @@
+# Synthetic test items, not published Pathfinder content.
+kind: items
+entries:
+  - id: test-cooldown-charm
+    name: Test cooldown charm
+    type: wondrous
+    slot: neck
+    price: 100
+    weight: 0
+    effects: []
+    activations:
+      - id: flash
+        name: Flash
+        action: { kind: swift }
+        placement: worn
+        cooldown: { rounds: 10 }
+        rules: Test.
+        outcomes:
+          - id: flashed
+            effects:
+              - { target: self, label: Flash, duration: { kind: turn-boundary, boundary: end }, clock: owner-turn, expiry: [end-encounter] }
+  - id: test-storm-orb
+    name: Test storm orb
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0
+    activationResources:
+      weekly: { kind: uses, capacity: 1, reset: event, event: week }
+    activations:
+      - id: storm
+        name: Storm
+        action: { kind: standard }
+        placement: carried
+        spend: { resource: weekly, amount: 1 }
+        rules: Test.
+        outcomes:
+          - id: storming
+            effects:
+              - { target: self, label: Storm, duration: { kind: concentration, max: 10, tail: 2 }, clock: owner-round, expiry: [dismiss] }
+  - id: test-hourglass
+    name: Test hourglass
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0
+    activationResources:
+      sand: { kind: round-pool, capacity: 5, reset: never }
+    activations:
+      - id: turn-over
+        name: Turn over
+        action: { kind: standard }
+        placement: held
+        rules: Test.
+        outcomes:
+          - id: running
+            effects:
+              - target: self
+                label: Sand running
+                duration: { kind: round-pool, resource: sand }
+                clock: owner-round
+                expiry: [deactivate, end-encounter]
+                suspends: { conditions: [stunned], pause: true }

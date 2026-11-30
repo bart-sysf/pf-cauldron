@@ -1,0 +1,263 @@
+# Core Rulebook magic items with round-based activations. Collected 2026-11-30 from the legacy PRD
+# (https://legacy.aonprd.com/coreRulebook/magicItems/wondrousItems.html, https://legacy.aonprd.com/coreRulebook/magicItems/armor.html),
+# Open Game Content under the OGL 1.0a.
+kind: items
+entries:
+  - id: boots-of-speed
+    name: "Boots of speed"
+    type: wondrous
+    slot: feet
+    price: 1200000
+    weight: 1
+    effects: []
+    note: "Haste for up to 10 rounds per day, in any number of activations."
+    activationResources:
+      speed-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: speed
+        name: Haste
+        action: { kind: free }
+        placement: worn
+        rules: Spend up to 10 rounds per day, in any number of activations.
+        outcomes:
+          - id: haste
+            effects:
+              - target: self
+                condition: haste
+                duration: { kind: round-pool, resource: speed-rounds }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, end-encounter]
+  - id: mithral-full-plate-of-speed
+    name: "Mithral full plate of speed"
+    type: armor
+    price: 2650000
+    weight: 25
+    category: medium
+    bonus: 10
+    maxDex: 3
+    checkPenalty: -3
+    spellFailure: 25
+    proficiency: heavy-armor
+    made: [metal]
+    note: "+1 mithral full plate. Treated as medium armor apart from proficiency."
+    activationResources:
+      speed-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: speed
+        name: Haste
+        action: { kind: free }
+        placement: worn
+        rules: Spend up to 10 rounds per day, in any number of activations.
+        outcomes:
+          - id: haste
+            effects:
+              - target: self
+                condition: haste
+                duration: { kind: round-pool, resource: speed-rounds }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, end-encounter]
+  - id: pipes-of-haunting
+    name: "Pipes of haunting"
+    type: gear
+    section: adventuring
+    price: 600000
+    weight: 3
+    note: "Twice per day. A Perform (wind instruments) check of DC 15 makes creatures within 30 ft with fewer than 6 HD frightened for 4 rounds unless they make a DC 13 Will save."
+    activationResources:
+      haunting-uses: { kind: uses, capacity: 2, reset: rest }
+    activations:
+      - id: haunt
+        name: Sound the pipes
+        action: { kind: standard }
+        placement: held
+        trigger: Perform check of DC 15
+        spend: { resource: haunting-uses, amount: 1 }
+        rules: Creatures within 30 ft with fewer than 6 HD are frightened for 4 rounds unless they succeed on a DC 13 Will save.
+        outcomes:
+          - id: failed-save
+            name: Failed DC 13 Will save
+            effects:
+              - { target: target, label: Frightened, duration: { kind: rounds, rounds: 4 }, clock: reported, expiry: [] }
+          - id: no-effect
+            name: Check failed or save made
+            effects: []
+  - id: dust-of-disappearance
+    name: "Dust of disappearance"
+    type: gear
+    section: substance
+    price: 350000
+    weight: 0
+    consumable: true
+    note: "One dose makes a creature or object invisible, even to darkvision, for 2d6 rounds."
+    activations:
+      - id: dust
+        name: Apply the dust
+        action: { kind: standard }
+        placement: carried
+        rules: The creature or object becomes invisible, even to darkvision, for 2d6 rounds.
+        outcomes:
+          - id: applied
+            consume: true
+            effects:
+              - { target: target, label: Invisible, duration: { kind: dice, count: 2, sides: 6 }, clock: reported, expiry: [] }
+  - id: ring-of-blinking
+    name: "Ring of blinking"
+    type: wondrous
+    slot: ring
+    price: 2700000
+    weight: 0
+    effects: []
+    note: "Blink at caster level 7, at will."
+    activations:
+      - id: blink
+        name: Blink
+        action: { kind: standard, text: "Command word" }
+        placement: worn
+        rules: Blink for 7 rounds, dismissible. You are 50% likely to fail against attacks and to miss, and you take half damage from area effects.
+        outcomes:
+          - id: blinking
+            effects:
+              - { target: self, label: Blink, duration: { kind: per-level, perLevel: 1, casterLevel: 7 }, clock: owner-round, expiry: [dismiss, lose-placement, end-encounter] }
+  - id: drums-of-panic
+    name: "Drums of panic"
+    type: gear
+    section: adventuring
+    price: 3000000
+    weight: 10
+    note: "Both drums sounded once per day: Fear at caster level 7."
+    activationResources:
+      panic-uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: panic
+        name: Sound both drums
+        action: { kind: standard }
+        placement: held
+        trigger: A creature 20 to 120 ft away rolls its Will save
+        spend: { resource: panic-uses, amount: 1 }
+        rules: Fear at caster level 7 in a 120-ft spread with a 20-ft safe zone. Will DC 16 partial.
+        outcomes:
+          - id: panicked
+            name: Failed Will save
+            effects:
+              - { target: target, label: Panicked, duration: { kind: rounds, rounds: 7 }, clock: reported, expiry: [] }
+          - id: shaken
+            name: Successful Will save
+            effects:
+              - { target: target, label: Shaken, duration: { kind: rounds, rounds: 1 }, clock: reported, expiry: [] }
+  - id: staff-of-transmutation
+    name: "Staff of transmutation"
+    type: gear
+    section: adventuring
+    price: 8200000
+    weight: 5
+    note: "Caster level 13. Shares one pool of up to 10 charges across all its spells."
+    activationResources:
+      charges: { kind: charges, capacity: 10, reset: recharge }
+    activations:
+      - id: blink
+        name: Blink
+        action: { kind: standard }
+        placement: held
+        spend: { resource: charges, amount: 1 }
+        rules: 1 charge. Caster level 13, or the wielder's if higher. Lasts 1 round per level, dismissible.
+        outcomes:
+          - id: blinking
+            effects:
+              - { target: self, label: Blink, duration: { kind: per-level, perLevel: 1, casterLevel: 13 }, clock: owner-round, expiry: [dismiss, lose-placement, end-encounter] }
+  - id: major-cloak-of-displacement
+    name: "Cloak of displacement, major"
+    type: wondrous
+    slot: shoulders
+    price: 5000000
+    weight: 1
+    effects: []
+    note: "Displacement for up to 15 rounds per day, in portions chosen by the wearer."
+    activationResources:
+      displacement-rounds: { kind: round-pool, capacity: 15, reset: rest }
+    activations:
+      - id: displace
+        name: Displacement
+        action: { kind: standard, text: "Command word" }
+        placement: worn
+        rules: Spend up to 15 rounds per day. Attacks against you have a 50% miss chance, kept separate from AC.
+        outcomes:
+          - id: displaced
+            effects:
+              - { target: self, label: Displacement, duration: { kind: round-pool, resource: displacement-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
+  - id: robe-of-scintillating-colors
+    name: "Robe of scintillating colors"
+    type: wondrous
+    slot: body
+    price: 2700000
+    weight: 1
+    effects: []
+    note: "Activated by a command word after one full round, for up to 10 active rounds per day."
+    activationResources:
+      colors-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: colors
+        name: Scintillating colors
+        action: { kind: full-round, text: "Command word, active after one full round" }
+        placement: worn
+        rules: Concealment grows 10 percentage points per continuous active round, up to 50%. Gazers make a DC 16 Will save or are dazed for 1d4+1 rounds.
+        outcomes:
+          - id: colors
+            effects:
+              - { target: self, label: Scintillating colors, duration: { kind: round-pool, resource: colors-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
+  - id: gem-of-brightness
+    name: "Gem of brightness"
+    type: gear
+    section: adventuring
+    price: 1300000
+    weight: 0
+    note: "A pool of 50 charges: 1 for the 50-ft ray, 5 for the 30-ft cone. The light command costs nothing."
+    activationResources:
+      charges: { kind: charges, capacity: 50, reset: never }
+    activations:
+      - id: ray
+        name: Ray of light
+        action: { kind: standard, text: "Command word" }
+        placement: held
+        trigger: A creature is struck by the ray
+        spend: { resource: charges, amount: 1 }
+        rules: 1 charge. A creature struck is blinded for 1d4 rounds unless it makes a DC 14 Fortitude save.
+        outcomes:
+          - id: blinded
+            name: Failed Fortitude save
+            effects:
+              - { target: target, label: Blinded, duration: { kind: dice, count: 1, sides: 4 }, clock: reported, expiry: [] }
+          - id: resisted
+            name: Save made or no target
+            effects: []
+      - id: cone
+        name: Cone of light
+        action: { kind: standard, text: "Command word" }
+        placement: held
+        trigger: A creature is caught in the cone
+        spend: { resource: charges, amount: 5 }
+        rules: 5 charges. Creatures in the 30-ft cone are blinded for 1d4 rounds unless they make a DC 14 Fortitude save.
+        outcomes:
+          - id: blinded
+            name: Failed Fortitude save
+            effects:
+              - { target: target, label: Blinded, duration: { kind: dice, count: 1, sides: 4 }, clock: reported, expiry: [] }
+          - id: resisted
+            name: Save made or no target
+            effects: []
+  - id: pipes-of-sounding
+    name: "Pipes of sounding"
+    type: gear
+    section: adventuring
+    price: 180000
+    weight: 3
+    note: "A character with Perform (wind instruments) can play Ghost Sound at caster level 2."
+    activations:
+      - id: ghost-sound
+        name: Ghost sound
+        action: { kind: standard }
+        placement: held
+        rules: Ghost Sound at caster level 2 lasts 2 rounds. No use cap is printed.
+        outcomes:
+          - id: sounding
+            effects:
+              - { target: self, label: Ghost sound, duration: { kind: per-level, perLevel: 1, casterLevel: 2 }, clock: owner-round, expiry: [dismiss, end-encounter] }
