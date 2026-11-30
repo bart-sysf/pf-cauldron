@@ -250,6 +250,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                 <span v-if="entry.battered" class="section-note">Anyone else treats this firearm as broken.</span>
                 <span v-if="state.notProficient(item)" class="equipment-tag">Not proficient</span>
                 <span class="section-note">× {{ entry.quantity }}{{ usesText(entry) }} · {{ state.entryWeight(entry) }} lb · {{ formatCoins(state.entryValue(entry)) }}</span>
+                <span v-for="note in state.activationNotes(entry)" :key="note" class="section-note">{{ note }}</span>
                 <span v-for="note in state.abilityNotes(entry)" :key="note" class="section-note">{{ note }}</span>
               </div>
               <div class="equipment-actions">
@@ -276,7 +277,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                         :placeholder="String(entry.quantity)" class="equipment-quantity" />
                     </template>
                     <ScrapSale v-if="entry.battered" :name="state.displayName(entry)" :disabled="restoring === entry.key" @sell="(gp) => remove('sell', entry, gp)" />
-                    <button v-else type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>
+                    <button v-else-if="!item.lootOnly" type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>
                     <button type="button" class="button button-secondary" :disabled="restoring === entry.key" @click="remove('discard', entry)">Discard</button>
                   </div>
                 </details>
@@ -306,13 +307,14 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
               <span v-if="entry.broken" class="section-note">Broken</span>
               <span v-if="state.notProficient(item)" class="equipment-tag">Not proficient</span>
               <span class="section-note">× {{ entry.quantity }}{{ usesText(entry) }} · {{ formatCoins(state.entryValue(entry)) }}</span>
+              <span v-for="note in state.activationNotes(entry)" :key="note" class="section-note">{{ note }}</span>
             </div>
             <div class="equipment-actions">
               <button v-if="isFirearm(item)" type="button" class="button button-secondary" @click="toggleBroken(entry)">{{ entry.broken ? 'Mark repaired' : 'Mark broken' }}</button>
               <button v-if="entry.usesTotal !== undefined" type="button" class="button button-secondary" @click="openUses(entry)">Set uses…</button>
               <button type="button" class="button button-secondary" @click="relocate(entry, 'carried')">Carry</button>
               <ScrapSale v-if="entry.battered" :name="state.displayName(entry)" :disabled="restoring === entry.key" @sell="(gp) => remove('sell', entry, gp)" />
-              <button v-else type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>
+              <button v-else-if="!item.lootOnly" type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>
               <button type="button" class="button button-secondary" :disabled="restoring === entry.key" @click="remove('discard', entry)">Discard</button>
             </div>
           </li>

@@ -1,7 +1,8 @@
 import { expect, test } from 'vitest';
 import { characterCatalog } from '../src/catalog/character-catalog';
+import { loadCatalog } from '../src/catalog/load';
 import {
-  activate, activationRows, advanceRound, deactivate, endConcentration, reconcileActivations, recharge, spendRound, type ActivateRequest,
+  activate, activationRows, advanceRound, deactivate, endConcentration, endTurnActivations, reconcileActivations, recharge, restore, spendRound, type ActivateRequest,
 } from '../src/engine/activation';
 import { evaluateCharacter, emptySession, type CharacterChoices } from '../src/engine/character';
 import { acquire, sell, unequip } from '../src/engine/inventory';
@@ -72,7 +73,7 @@ test('Haste from boots, plate, a spell and the picker applies once, and each sou
   next = must(activate(catalog, next, request('e1', 'speed', 'b'), ids('b'))).choices;
   next = { ...next, session: { ...next.session!, effects: ['haste'] } };
   expect(evaluateCharacter(catalog, next).stats.ac).toBe(withBoots);
-  expect(withBoots).toBe(plain + 1);
+  expect(withBoots).toBe((plain ?? 0) + 1);
   expect(next.session!.itemActivations).toHaveLength(2);
   const dropped = deactivate(next, next.session!.itemActivations![0]!.key);
   expect(must(dropped).choices.session!.effects).toEqual(['haste']);
@@ -204,4 +205,47 @@ test('every published activation row has valid timing and resources', () => {
       }
     }
   }
+});
+
+const synthetic = (() => {
+  const files = import.meta.glob<string>('../src/data/pf1e/core/*.yaml', { query: '?raw', import: 'default', eager: true });
+  const extra = import.meta.glob<string>('./fixtures/catalog/activation/*.yaml', { query: '?raw', import: 'default', eager: true });
+  return loadCatalog({ ...files, ...extra });
+})();
+
+test('a turn-boundary effect lasts through the end of the next turn, and a cooldown survives End encounter', () => {
+  let choices = barbarian({ inventory: inventory([worn('test-cooldown-charm')]), session: startEncounter(emptySession()) });
+  const catalog = characterCatalog(synthetic, choices);
+  choices = { ...choices, session: startEncounter(emptySession()) };
+  choices = must({ ok: true as const, ...startTurn(catalog, choices, { features: [] }) }).choices;
+  choices = must(activate(catalog, choices, request('e0', 'flash', 'a'), ids('a'))).choices;
+  expect(activate(catalog, choices, request('e0', 'flash', 'b'), ids('b'))).toMatchObject({ ok: false, message: expect.stringContaining('ready again in 10 rounds') });
+  // The same turn closing does not end it; the next turn's end does.
+  choices = must({ ok: true as const, ...endTurnActivations(catalog, choices) }).choices;
+  expect(choices.session!.itemActivations!.some(({ kind }) => kind === 'active')).toBe(true);
+  choices = must({ ok: true as const, ...startTurn(catalog, choices, { features: [] }) }).choices;
+  expect(choices.session!.itemActivations!.some(({ kind }) => kind === 'active')).toBe(true);
+  choices = must({ ok: true as const, ...endTurnActivations(catalog, choices) }).choices;
+  expect(choices.session!.itemActivations!.map(({ kind }) => kind)).toEqual(['cooldown']);
+  const ended = endEncounter(catalog, choices, {});
+  expect(ended.choices.session!.itemActivations).toMatchObject([{ kind: 'cooldown', rounds: 10 }]);
+  // Round counts pass during a rest.
+  expect(rest(catalog, ended.choices, 0).session!.itemActivations).toBeUndefined();
+});
+
+test('a weekly allowance recovers only through its own action and a source turned off clears the effect but keeps the balance', () => {
+  let choices = barbarian({ inventory: inventory([carried('test-storm-orb')]) });
+  const catalog = characterCatalog(synthetic, choices);
+  choices = must(activate(catalog, choices, request('e0', 'storm', 'a'), ids('a'))).choices;
+  expect(choices.session!.itemActivations).toMatchObject([{ concentrating: true, rounds: 10, tail: 2 }]);
+  expect(activate(catalog, choices, request('e0', 'storm', 'b'), ids('b'))).toMatchObject({ ok: false });
+  const slept = rest(catalog, choices, 0);
+  expect(slept.inventory!.entries[0]!.activationState!.balances).toEqual({ weekly: 0 });
+  expect(slept.session!.itemActivations).toBeUndefined();
+  const restored = must(restore(catalog, slept, 'e0', undefined, 'weekly')).choices;
+  expect(restored.inventory!.entries[0]!.activationState!.balances).toEqual({ weekly: 1 });
+  // With the source gone, the effect clears and the entry keeps its spent balance for when it returns.
+  const gone = reconcileActivations(characterCatalog(coreCatalog, choices), choices);
+  expect(gone.session!.itemActivations).toBeUndefined();
+  expect(gone.inventory!.entries[0]!.activationState!.balances).toEqual({ weekly: 0 });
 });

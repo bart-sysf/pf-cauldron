@@ -108,6 +108,13 @@ export function resourceText(definition: ActivationResource, left: number): stri
   return `${left} of ${definition.capacity} ${unit} left${reset}`;
 }
 
+/** Counters for the Inventory page: what each resource of an entry has left. */
+export function counterNotes(catalog: Catalog, entry: InventoryEntry): string[] {
+  return powersOf(catalog, entry).flatMap(({ propertyId, resources }) => Object.entries(resources).map(([id, definition]) => ({ id, definition, propertyId })))
+    .filter(({ id, propertyId }, index, all) => all.findIndex((other) => other.id === id && other.propertyId === propertyId) === index)
+    .map(({ id, definition, propertyId }) => resourceText(definition, balanceOf(entry, propertyId, { [id]: definition }, id)));
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Rows for the table
 // ---------------------------------------------------------------------------------------------------------------------
@@ -130,10 +137,13 @@ export interface ActivationRow {
   outcomes: { id: string; name: string; roll?: { min: number; max: number; label: string }; targets: number }[];
   records: ActivationRecord[];
   active: boolean;
+  /** Recovery that happens at the table and the first row that shows it. */
+  recovery?: { resource: string; kind: 'restore' | 'recharge'; label: string };
 }
 
 export function activationRows(catalog: Catalog, choices: CharacterChoices): ActivationRow[] {
   const records = choices.session?.itemActivations ?? [];
+  const shownRecovery = new Set<string>();
   return allPowers(catalog, choices.inventory).flatMap((ref): ActivationRow[] => {
     if (ref.entry.location === 'stored') return [];
     const { activation, entry } = ref;
@@ -147,6 +157,12 @@ export function activationRows(catalog: Catalog, choices: CharacterChoices): Act
     const definition = resourceId ? ref.resources[resourceId] : undefined;
     const balance = resourceId ? balanceOf(entry, ref.propertyId, ref.resources, resourceId) : undefined;
     const cooldown = own.find(({ kind }) => kind === 'cooldown');
+    const recoveryKey = `${entry.key}:${ref.propertyId ?? ''}:${resourceId ?? ''}`;
+    const recoverable = definition && definition.kind !== 'round-pool' && (definition.reset === 'event' || definition.reset === 'recharge');
+    const recovery = recoverable && !shownRecovery.has(recoveryKey) && resourceId
+      ? { resource: resourceId, kind: definition.reset === 'recharge' ? 'recharge' as const : 'restore' as const,
+        label: definition.reset === 'recharge' ? `Recharge ${ref.ownerName}` : `Recover ${definition.event ?? 'allowance'}` } : undefined;
+    if (recovery) shownRecovery.add(recoveryKey);
     const unmet = placementProblem(ref) ?? (cooldown ? `Ready again in ${plural(cooldown.rounds ?? 0, 'round')}.` : undefined);
     return [{
       id, entryKey: entry.key, ...(ref.propertyId ? { propertyId: ref.propertyId } : {}), power: activation.id,
@@ -163,6 +179,7 @@ export function activationRows(catalog: Catalog, choices: CharacterChoices): Act
       }),
       records: own.filter(({ kind }) => kind !== 'cooldown'),
       active: own.some(({ kind }) => kind === 'active'),
+      ...(recovery ? { recovery } : {}),
     }];
   });
 }

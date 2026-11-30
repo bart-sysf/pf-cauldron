@@ -8,6 +8,7 @@ import { isCustomizable } from '../engine/customization';
 import { effectDescription } from '../engine/choices';
 import { vsText } from '../engine/features';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
+import { actionText } from '../engine/activation';
 import { acquire, gunsmithUpgradeKey, isBasicAmmo, ownedCount, priceRangeProblem, sell, unitPrice, unitWeight } from '../engine/inventory';
 import ScrapSale from './ScrapSale.vue';
 import { payService, type ServicePayment } from '../engine/services';
@@ -120,7 +121,7 @@ const priceOf = (item: Item) => isFree(item) ? 0 : unitPrice(item, rated(item) ?
 const purchasePrice = (item: Item) => item.type === 'gear' && item.priceRange
   ? Math.round((itemPrices[item.id] ?? item.price / 100) * 100) : undefined;
 const costOf = (item: Item) => (purchasePrice(item) ?? priceOf(item)) * Math.max(1, Math.floor(quantityOf(item)));
-const short = (item: Item) => !looting.value && !debt.value && costOf(item) > balance.value
+const short = (item: Item) => !item.lootOnly && !looting.value && !debt.value && costOf(item) > balance.value
   && !(item.type === 'gear' && item.priceRange && priceRangeProblem(purchasePrice(item)!, item.priceRange));
 const { notProficient } = state;
 const pickedAbilities = (item: Item) => item.type === 'wondrous' && item.abilityChoice
@@ -134,7 +135,7 @@ function setPick(item: Wondrous, index: number, value: string) {
 }
 function take(item: Item, custom?: Customization, asLoot = false, withDebt = false) {
   if (!inventory.value) return;
-  const free = looting.value || asLoot;
+  const free = looting.value || asLoot || item.lootOnly === true;
   const quantity = Math.floor(quantityOf(item));
   const choices = item.type === 'wondrous' && item.abilityChoice ? { abilities: pickedAbilities(item).join(',') } : undefined;
   const held = inventory.value;
@@ -270,11 +271,13 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
           <div class="equipment-name">
             <strong><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
             <span v-if="item.type === 'spell-item'" class="section-note">Priced from the spell and caster level<span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
+            <span v-else-if="item.lootOnly" class="section-note">No market price · {{ unitWeight(item, size) }} lb<span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
             <span v-else class="section-note">{{ isFree(item) ? 'Free (house rule)' : formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template>
               <span v-if="notProficient(item)" class="equipment-tag equipment-tag-inline">Not proficient</span><span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
             <span v-if="item.type === 'gear' && item.container?.volume" class="section-note">Holds {{ item.container.volume }}</span>
             <span v-if="item.type === 'wondrous'" class="section-note">{{ slotNames[item.slot] }} slot · {{ effectSummary(item) }}</span>
             <span v-if="item.note" class="section-note">{{ item.note }}</span>
+            <span v-for="power in item.activations" :key="power.id" class="section-note" :data-testid="`power-${item.id}-${power.id}`">{{ power.name }} · {{ actionText(power.action) }} · {{ power.rules }}</span>
             <p v-if="item.type === 'gear' && item.kit" class="section-note" :data-testid="`kit-${item.id}`">Contents: {{ kitContents(item.kit) }}.</p>
             <span v-if="source" class="section-note">{{ source }}</span>
           </div>
@@ -297,7 +300,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
             <template v-else>
             <button v-if="isCustomizable(item)" type="button" class="button button-secondary" @click="openCustomizer(item)">Customize</button>
             <label :for="`buy-${item.id}`" class="visually-hidden">Quantity</label>
-            <input v-if="!item.uses" :id="`buy-${item.id}`" :value="quantityOf(item)" type="number" min="1" step="1" class="equipment-quantity"
+            <input v-if="!item.uses && !item.activationResources" :id="`buy-${item.id}`" :value="quantityOf(item)" type="number" min="1" step="1" class="equipment-quantity"
               @input="quantities[item.id] = Number(($event.target as HTMLInputElement).value)" />
             <template v-if="item.type === 'gear' && item.priceRange">
               <label :for="`price-${item.id}`" class="section-note">Price <span class="visually-hidden">in gp</span></label>
@@ -305,7 +308,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
                 :min="item.priceRange.min / 100" :max="item.priceRange.max === undefined ? undefined : item.priceRange.max / 100"
                 class="equipment-quantity" @input="itemPrices[item.id] = ($event.target as HTMLInputElement).valueAsNumber" />
             </template>
-            <button type="button" class="button button-primary" :disabled="short(item) || Boolean(pickProblem(item))" @click="take(item)">{{ looting ? 'Loot' : 'Buy' }}</button>
+            <button type="button" class="button button-primary" :disabled="short(item) || Boolean(pickProblem(item))" @click="take(item)">{{ looting || item.lootOnly ? 'Loot' : 'Buy' }}</button>
             </template>
            </div>
            <p v-if="item.type !== 'spell-item' && short(item)" class="loot-row"><button type="button" class="link-button" @click="take(item, undefined, true)">Treat as loot</button> · <button type="button" class="link-button" @click="take(item, undefined, false, true)">Buy with debt</button></p>

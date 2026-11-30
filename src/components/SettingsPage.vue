@@ -7,6 +7,7 @@ import { characterHref, homebrewHref } from '../engine/character-sections';
 import { dashboardActions } from '../engine/dashboard-actions';
 import { homebrewDocument, homebrewFileName } from '../engine/export-file';
 import { homebrewId, homebrewOffers, mergeHomebrew, type HomebrewPeer, type HomebrewSource } from '../engine/homebrew';
+import { reconcileActivations } from '../engine/activation';
 import { setTrackTurns } from '../engine/session';
 import { evaluateCharacter, type CharacterChoices } from '../engine/character';
 import { download } from './download';
@@ -81,6 +82,9 @@ function toggleSource(id: string, sourceName: string) {
   const before = conflictCount(raw);
   const after = conflictCount({ ...raw, disabledSources: next });
   props.session.choices.disabledSources = next.length ? next : undefined;
+  // A source that is off takes its item effects off the table, and keeps balances and cooldowns.
+  const reconciled = reconcileActivations(characterCatalog(props.baseCatalog, toRaw(props.session.choices) as CharacterChoices), toRaw(props.session.choices) as CharacterChoices);
+  if (reconciled.session !== props.session.choices.session) props.session.choices.session = reconciled.session;
   save();
   const added = after - before;
   flash(!turningOff ? `${sourceName} is on`
