@@ -22,6 +22,7 @@ export interface Customization {
 }
 export interface CustomEntry extends Customization {
   itemId: string;
+  battered?: true;
   paid?: number;
   spellId?: string;
   casterLevel?: number;
@@ -345,6 +346,7 @@ const abilityLabel = (ability: ItemAbility, choices: Record<string, string> | un
 export function customName(catalog: Catalog, entry: CustomEntry): string {
   const item = find(catalog, entry.itemId);
   if (!item) return entry.itemId;
+  if (entry.battered) return `Battered ${item.name.toLowerCase()}`;
   if (item.type === 'spell-item') return spellItemName(catalog, item.form, entry);
   if (item.type === 'wondrous') {
     const picks = (entry.choices?.abilities ?? '').split(',').filter(Boolean);

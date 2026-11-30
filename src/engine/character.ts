@@ -71,6 +71,8 @@ export interface InventoryEntry extends Customization {
   cursed?: true;
   /** A firearm with the broken condition. */
   broken?: true;
+  breakCause?: 'misfire';
+  battered?: true;
 }
 export interface WitchLearning {
   spellId: string;
@@ -84,7 +86,7 @@ export interface InventoryTransaction {
   id: string;
   /** ISO timestamp. */
   at: string;
-  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade' | 'scribe' | 'use' | 'craft' | 'crafted' | 'component' | 'service' | 'learn-witch';
+  kind: 'start' | 'gold' | 'buy' | 'sell' | 'loot' | 'discard' | 'upgrade' | 'scribe' | 'use' | 'craft' | 'crafted' | 'component' | 'service' | 'learn-witch' | 'gunsmith-award';
   label: string;
   /** Signed change to the balance in copper pieces. */
   cp: number;
@@ -103,7 +105,7 @@ export interface InventoryTransaction {
   spellbookClass?: 'magus' | 'alchemist';
   /** Scribe only: where the spell was copied from. */
   source?: 'scroll' | 'spellbook' | 'other';
-  /** Use only: spending the item also changed an effect at the table. */
+  /** This transaction is part of a table action and must be undone there. */
   tableEffect?: true;
   undone?: boolean;
 }
@@ -149,6 +151,7 @@ export interface WitchHexSession { minute: number; cooldowns: WitchHexCooldown[]
 
 export interface MutagenDose { tier: 'base' | 'greater' | 'grand' | 'true'; scores: ('str' | 'dex' | 'con')[] }
 export interface TableSession {
+  grit?: { points: number; signatureUsed?: true; noNameRounds?: number };
   alchemist?: { dose?: MutagenDose; active?: MutagenDose & { roundsLeft: number } };
   witchHexes?: WitchHexSession;
   magus?: { enhancement?: { key: string; bonus: number; abilities: string[]; rounds: number }; knowledge?: string[] };
@@ -239,7 +242,14 @@ export interface GunsmithingProject {
   daysNeeded: number;
   daysDone: number;
 }
-export type CraftProject = MagicProject | AlchemyProject | GunsmithingProject;
+export interface GunsmithUpgradeProject extends Omit<GunsmithingProject, 'kind' | 'quantity' | 'daysNeeded' | 'daysDone'> {
+  kind: 'gunsmith-upgrade';
+  key: string;
+  quantity: 1;
+  daysNeeded: 1;
+  daysDone: 0;
+}
+export type CraftProject = MagicProject | AlchemyProject | GunsmithingProject | GunsmithUpgradeProject;
 export interface CraftRecord { id: string; at: string; label: string; outcome: 'crafted' | 'failed' | 'cursed' | 'abandoned' }
 export interface Crafting { project?: CraftProject; history: CraftRecord[] }
 

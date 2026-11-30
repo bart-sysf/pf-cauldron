@@ -5,7 +5,7 @@ import type { CharacterChoices, evaluateCharacter, InventoryEntry } from '../eng
 import { formatCoins, parseCoins } from '../engine/coins';
 import { customName, customPrice, isBasicAmmo, entryWeight as customWeight } from '../engine/customization';
 import {
-  adjustGold, removeEntry, rollStartingGold, setAllowDebt, setSellPercent, startInventory, startingGold, startingGoldPending, startingWealthAdjustment, undoLast, wealthByLevel,
+  adjustGold, gunsmithUpgradeKey, removeEntry, rollStartingGold, setAllowDebt, setSellPercent, startInventory, startingGold, startingGoldPending, startingWealthAdjustment, undoLast, wealthByLevel,
   type Ids, type Outcome, type WornSlot,
 } from '../engine/inventory';
 import { isWeaponProficient } from '../engine/proficiency';
@@ -141,7 +141,7 @@ export function useInventory(props: InventoryProps) {
     return { entry, name: off?.name ?? 'Removed item', source: off?.source };
   }));
   function removeUnavailable(key: string, name: string) {
-    if (!inventory.value) return;
+    if (!inventory.value || key === gunsmithUpgradeKey(props.choices.crafting)) return;
     const { id, at } = ids();
     commitWithUndo({ ok: true, inventory: removeEntry(inventory.value, key, name, at, id) });
   }

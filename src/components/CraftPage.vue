@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
 import { alchemySkillTotal } from '../engine/crafting';
+import { customName } from '../engine/customization';
 import type { Catalog } from '../catalog/types';
 import { loadSpellTexts, type SpellText } from '../catalog/spell-texts';
 import type { CharacterChoices, CraftForm, evaluateCharacter } from '../engine/character';
@@ -8,8 +9,8 @@ import { characterHref } from '../engine/character-sections';
 import { formatCoins, parseCoins } from '../engine/coins';
 import {
   abandonProject, alchemyCheck, alchemyItems, alchemyQuote, checkOptions, checkSkills, craftingClasses, dayBlocker, dayHours,
-  defaultComponentCp, eligibleSpells, finishMagic, formVerbs, gunsmithingItems, gunsmithingQuote, kitMessage, logGunsmithingDay, logMagicDay,
-  magicQuote, noAbilityMessage, ownedForms, projectLabel, repairFirearm, startAlchemy, startGunsmithing, startMagic, unparsedComponentCost,
+  defaultComponentCp, eligibleSpells, finishGunsmithUpgrade, finishMagic, formVerbs, gunsmithingItems, gunsmithingQuote, gunsmithUpgradePrice, kitMessage, logGunsmithingDay, logMagicDay,
+  magicQuote, noAbilityMessage, ownedForms, projectLabel, repairFirearm, startAlchemy, startGunsmithing, startGunsmithUpgrade, startMagic, unparsedComponentCost,
   type CraftOutcome,
 } from '../engine/crafting';
 import { craftComponents, materialList } from '../engine/spell-components';
@@ -168,9 +169,16 @@ function startGunProject() {
   if (!gun.value || gunReason.value) return;
   run(startGunsmithing(props.catalog, props.choices, props.result, { itemId: gun.value.id, quantity: gunQuantity.value }, ids()));
 }
-const gunProject = computed(() => project.value?.kind === 'gunsmithing' ? project.value : undefined);
+const gunProject = computed(() => project.value?.kind === 'gunsmithing' || project.value?.kind === 'gunsmith-upgrade' ? project.value : undefined);
 function logGunDay() {
-  run(logGunsmithingDay(props.catalog, props.choices, ids()));
+  run(gunProject.value?.kind === 'gunsmith-upgrade'
+    ? finishGunsmithUpgrade(props.catalog, props.choices, props.result, ids()) : logGunsmithingDay(props.catalog, props.choices, ids()));
+}
+const batteredGuns = computed(() => props.result.progression.state.classes.has('gunslinger')
+  ? (inventory.value?.entries ?? []).filter((entry) => entry.battered && props.catalog.items.some((item) => item.id === entry.itemId && item.type === 'weapon' && item.firearm)) : []);
+const restoreReason = computed(() => hasKit.value ? shortCoins(gunsmithUpgradePrice) : kitMessage);
+function startRestore(key: string) {
+  run(startGunsmithUpgrade(props.catalog, props.choices, props.result, key, ids()));
 }
 const brokenGuns = computed(() => (inventory.value?.entries ?? []).filter(({ broken }) => broken).map((entry) => ({
   entry, name: props.catalog.items.find(({ id }) => id === entry.itemId)?.name ?? entry.itemId,
@@ -282,13 +290,14 @@ const when = (at: string) => new Date(at).toLocaleDateString();
       </form>
     </template>
     <template v-else-if="gunProject">
-      <p class="craft-progress-text">{{ gunProject.daysDone }} of {{ gunProject.daysNeeded }} days</p>
+      <p class="craft-progress-text">{{ gunProject.daysDone }} of {{ gunProject.daysNeeded }} {{ gunProject.daysNeeded === 1 ? 'day' : 'days' }}</p>
       <progress :value="gunProject.daysDone" :max="gunProject.daysNeeded" :aria-label="`Progress on ${label}`" />
       <dl class="customizer-summary">
         <div><dt>Materials paid</dt><dd>{{ materialsPaid }}</dd></div>
       </dl>
+      <p v-if="blocker" class="error" role="alert">{{ blocker }}</p>
       <div class="equipment-actions">
-        <button id="craft-log-gun-day" type="button" class="button button-primary" @click="logGunDay">Log a day of work</button>
+        <button id="craft-log-gun-day" type="button" class="button button-primary" :disabled="Boolean(blocker)" @click="logGunDay">Log a day of work</button>
       </div>
     </template>
     <template v-else-if="alchemyProject">
@@ -430,6 +439,17 @@ const when = (at: string) => new Date(at).toLocaleDateString();
         </button>
       </div>
     </form>
+    <template v-if="!project && batteredGuns.length">
+      <h3 class="group-heading">Restore a battered firearm</h3>
+      <p class="section-note">One day of work and {{ formatCoins(gunsmithUpgradePrice) }} in materials restores it to masterwork quality.</p>
+      <p v-if="restoreReason" class="section-note craft-reason">{{ restoreReason }}</p>
+      <ul class="equipment-list">
+        <li v-for="entry in batteredGuns" :key="entry.key" class="inventory-row">
+          <strong>{{ customName(catalog, entry) }}</strong>
+          <button type="button" class="button button-secondary" :disabled="Boolean(restoreReason)" @click="startRestore(entry.key)">Start restoration</button>
+        </li>
+      </ul>
+    </template>
     <h3 class="group-heading">Repair a broken firearm</h3>
     <p v-if="!brokenGuns.length" class="section-note">No broken firearms.</p>
     <ul v-else class="equipment-list">

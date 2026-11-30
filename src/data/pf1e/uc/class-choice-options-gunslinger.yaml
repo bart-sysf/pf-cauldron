@@ -1,0 +1,230 @@
+kind: choice-options
+entries:
+  - id: "gunslinger-starter-pistol"
+    name: "Pistol"
+    groupId: "class-features"
+    grantId: "gunslinger-starter"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-starter-blunderbuss"
+    name: "Blunderbuss"
+    groupId: "class-features"
+    grantId: "gunslinger-starter"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-starter-musket"
+    name: "Musket"
+    groupId: "class-features"
+    grantId: "gunslinger-starter"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-buckler-gun"
+    name: "Buckler gun"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-pepperbox"
+    name: "Pepperbox"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-pistol"
+    name: "Pistol"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-coat-pistol"
+    name: "Coat pistol"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-dagger-pistol"
+    name: "Dagger pistol"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-double-barreled-pistol"
+    name: "Double-barreled pistol"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-dragon-pistol"
+    name: "Dragon pistol"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-sword-cane-pistol"
+    name: "Sword cane pistol"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-blunderbuss"
+    name: "Blunderbuss"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-culverin"
+    name: "Culverin"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-double-hackbut"
+    name: "Double hackbut"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-fire-lance"
+    name: "Fire lance"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-musket"
+    name: "Musket"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-axe-musket"
+    name: "Axe musket"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-double-barreled-musket"
+    name: "Double-barreled musket"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-warhammer-musket"
+    name: "Warhammer musket"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-revolver"
+    name: "Revolver"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-rifle"
+    name: "Rifle"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-pepperbox-rifle"
+    name: "Pepperbox rifle"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-shotgun"
+    name: "Shotgun"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-training-double-barreled-shotgun"
+    name: "Double-barreled shotgun"
+    groupId: "class-features"
+    grantId: "gunslinger-training"
+    prerequisites: []
+    effects: []
+  - id: "gunslinger-deed-deadeye"
+    name: "Deadeye"
+    groupId: "class-features"
+    grantId: "gunslinger-true-grit"
+    prerequisites: [{"kind": "class-feature", "id": "gunslinger-deadeye"}]
+    effects: []
+  - id: "gunslinger-deed-gunslingers-dodge"
+    name: "Gunslinger's Dodge"
+    groupId: "class-features"
+    grantId: "gunslinger-true-grit"
+    prerequisites: [{"kind": "class-feature", "id": "gunslinger-gunslingers-dodge"}]
+    effects: []
+  - id: "gunslinger-deed-quick-clear"
+    name: "Quick Clear"
+    groupId: "class-features"
+    grantId: "gunslinger-true-grit"
+    prerequisites: [{"kind": "class-feature", "id": "gunslinger-quick-clear"}]
+    effects: []
+  - id: "gunslinger-deed-pistol-whip"
+    name: "Pistol-Whip"
+    groupId: "class-features"
+    grantId: "gunslinger-true-grit"
+    prerequisites: [{"kind": "class-feature", "id": "gunslinger-pistol-whip"}]
+    effects: []
+  - id: "gunslinger-deed-dead-shot"
+    name: "Dead Shot"
+    groupId: "class-features"
+    grantId: "gunslinger-true-grit"
+    prerequisites: [{"kind": "class-feature", "id": "gunslinger-dead-shot"}]
+    effects: []
+  - id: "gunslinger-deed-targeting"
+    name: "Targeting"
+    groupId: "class-features"
+    grantId: "gunslinger-true-grit"
+    prerequisites: [{"kind": "class-feature", "id": "gunslinger-targeting"}]
+    effects: []
+  - id: "gunslinger-deed-bleeding-wound"
+    name: "Bleeding Wound"
+    groupId: "class-features"
+    grantId: "gunslinger-true-grit"
+    prerequisites: [{"kind": "class-feature", "id": "gunslinger-bleeding-wound"}]
+    effects: []
+  - id: "gunslinger-deed-expert-loading"
+    name: "Expert Loading"
+    groupId: "class-features"
+    grantId: "gunslinger-true-grit"
+    prerequisites: [{"kind": "class-feature", "id": "gunslinger-expert-loading"}]
+    effects: []
+  - id: "gunslinger-deed-menacing-shot"
+    name: "Menacing Shot"
+    groupId: "class-features"
+    grantId: "gunslinger-true-grit"
+    prerequisites: [{"kind": "class-feature", "id": "gunslinger-menacing-shot"}]
+    effects: []
+  - id: "gunslinger-deed-deaths-shot"
+    name: "Death's Shot"
+    groupId: "class-features"
+    grantId: "gunslinger-true-grit"
+    prerequisites: [{"kind": "class-feature", "id": "gunslinger-deaths-shot"}]
+    effects: []
+  - id: "gunslinger-deed-stunning-shot"
+    name: "Stunning Shot"
+    groupId: "class-features"
+    grantId: "gunslinger-true-grit"
+    prerequisites: [{"kind": "class-feature", "id": "gunslinger-stunning-shot"}]
+    effects: []
+  - id: "gunslinger-deed-leaping-shot"
+    name: "Leaping Shot"
+    groupId: "class-features"
+    grantId: gunslinger-true-grit
+    prerequisites: [{"kind": "feat", "id": "leaping-shot-deed"}]
+    effects: []
+  - id: "gunslinger-deed-no-name"
+    name: "No Name"
+    groupId: "class-features"
+    grantId: gunslinger-true-grit
+    prerequisites: [{"kind": "feat", "id": "no-name"}]
+    effects: []
+  - id: "gunslinger-exchange-extra-grit"
+    name: "Exchange Amateur Gunslinger for Extra Grit"
+    groupId: "class-features"
+    grantId: gunslinger-amateur-exchange
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: extra-grit }]

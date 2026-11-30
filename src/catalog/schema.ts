@@ -274,6 +274,7 @@ const feat = z.strictObject({
   ...entity,
   note: z.string().trim().min(1).optional(),
   repeatable: z.boolean().optional(),
+  grit: z.literal(true).optional(),
   category,
   prerequisites: z.array(prerequisite),
   effects: z.array(characterEffect),

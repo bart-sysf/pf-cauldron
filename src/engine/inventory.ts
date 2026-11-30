@@ -1,6 +1,6 @@
 import type { Catalog, Gear, Item, PriceRange, Slot, Spell, Weapon } from '../catalog/types';
 import { scrollKinds, spellItemBasis, spellItemPrice, wandCharges, type SpellKind } from './spell-items';
-import type { CharacterChoices, Inventory, InventoryEntry, InventoryTransaction } from './character';
+import type { CharacterChoices, Crafting, Inventory, InventoryEntry, InventoryTransaction } from './character';
 import { formatCoins } from './coins';
 import type { OwnedEffect } from './effects';
 import {
@@ -64,6 +64,34 @@ export function startInventory(cp: number, label: string, ids: Ids, previous?: I
   return { ok: true, inventory: { ...previous, coins: cp, entries: [], log: [...previous?.log ?? [], transaction] } };
 }
 
+const starterFirearms = ['blunderbuss', 'musket', 'pistol'];
+
+export function gunsmithStarter(catalog: Catalog, choices: CharacterChoices, progression: {
+  ownedFeatureIds: ReadonlySet<string>; state: { selected: ReadonlySet<string> };
+}) {
+  if (startingGoldPending(choices.inventory) || choices.house?.firearms === 'everywhere'
+    || !progression.ownedFeatureIds.has('gunslinger-gunsmith')
+    || choices.inventory?.log.some(({ kind, undone }) => kind === 'gunsmith-award' && !undone)) return undefined;
+  return catalog.items.find((item): item is Weapon => item.type === 'weapon' && Boolean(item.firearm)
+    && starterFirearms.includes(item.id) && progression.state.selected.has(`gunslinger-starter-${item.id}`));
+}
+
+export function claimGunsmithStarter(catalog: Catalog, choices: CharacterChoices, progression: Parameters<typeof gunsmithStarter>[2], ids: Ids): Outcome {
+  const inventory = choices.inventory;
+  const starter = gunsmithStarter(catalog, choices, progression);
+  if (!inventory || !starter) return refuse('No battered firearm is available to claim.');
+  const entry: InventoryEntry = {
+    itemId: starter.id, key: ids.key, quantity: 1, location: 'carried', battered: true,
+    size: catalog.races.find(({ id }) => id === choices.raceId)?.size ?? 'medium',
+  };
+  return { ok: true, inventory: log({ ...inventory, entries: [...inventory.entries, entry] }, {
+    id: ids.id, at: ids.at, kind: 'gunsmith-award', label: `Claimed ${customName(catalog, entry)}`,
+    cp: 0, key: entry.key, itemId: entry.itemId, quantity: 1,
+  }) };
+}
+
+export const gunsmithUpgradeKey = (crafting?: Crafting) => crafting?.project?.kind === 'gunsmith-upgrade' ? crafting.project.key : undefined;
+
 export function adjustGold(inventory: Inventory, cp: number, ids: Ids): Outcome {
   if (!Number.isInteger(cp) || cp === 0) return refuse('Enter an amount, for example 25 or 12 gp 5 sp.');
   if (!safe(Math.abs(cp)) || !safe(inventory.coins + cp)) return refuse('That amount is too large.');
@@ -109,7 +137,8 @@ export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders:
   // Entries with uses count down on their own, so they never merge.
   && entry.usesTotal === undefined && other.usesTotal === undefined
   && entry.spellId === other.spellId && entry.spellLevel === other.spellLevel && entry.casterLevel === other.casterLevel && entry.spellKind === other.spellKind
-  && entry.cursed === other.cursed && entry.broken === other.broken
+  && entry.cursed === other.cursed && entry.broken === other.broken && entry.breakCause === other.breakCause
+  && !entry.battered && !other.battered
   && entry.strengthRating === other.strengthRating && entry.location === other.location && !entry.grip && !other.grip
   && entry.worn === other.worn
   && entry.container === other.container && !holders.has(entry.key) && !holders.has(other.key)
@@ -141,6 +170,7 @@ export interface Purchase {
   crafted?: true;
   /** A spell item from a failed crafting check. */
   cursed?: true;
+  tableEffect?: true;
 }
 
 function acquireKit(inventory: Inventory, catalog: Catalog, kit: Gear & { kit: NonNullable<Gear['kit']> },
@@ -245,12 +275,16 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
     inventory: log(withLog(entries, { ...inventory, coins: inventory.coins - cost }), {
       id: ids.id, at: ids.at, kind: purchase.crafted ? 'crafted' : purchase.free ? 'loot' : 'buy', label, cp: 0 - cost,
       key: target.key, itemId: item.id, quantity: purchase.quantity,
+      ...(purchase.tableEffect ? { tableEffect: true as const } : {}),
     }),
   };
 }
 
+interface RemoveOptions { freeAmmo?: boolean; scrapGp?: number; crafting?: Crafting }
+
 function remove(inventory: Inventory, catalog: Catalog, key: string, quantity: number, kind: 'sell' | 'discard', ids: Ids,
-  options: { freeAmmo?: boolean } = {}): Outcome {
+  options: RemoveOptions = {}): Outcome {
+  if (key === gunsmithUpgradeKey(options.crafting)) return refuse('Finish or cancel this firearm’s restoration first.');
   const entry = inventory.entries.find((candidate) => candidate.key === key);
   const item = entry && find(catalog, entry.itemId);
   if (!entry || !item) return refuse('That item is no longer in your inventory.');
@@ -260,7 +294,11 @@ function remove(inventory: Inventory, catalog: Catalog, key: string, quantity: n
     return refuse(`Take everything out of the ${item.name} before ${kind === 'sell' ? 'selling' : 'discarding'} part of the stack.`);
   }
   const percent = options.freeAmmo && isBasicAmmo(entry, item) ? 0 : item.tradeGood ? 100 : inventory.sellPercent ?? 50;
-  const value = entry.usesTotal === undefined ? Math.floor(entryPrice(catalog, entry) * quantity * percent / 100)
+  const scrap = options.scrapGp;
+  if (kind === 'sell' && entry.battered && (quantity !== 1 || scrap === undefined || !Number.isInteger(scrap) || scrap < 4 || scrap > 40)) {
+    return refuse('Enter the 4d10 gp scrap roll (4 to 40).');
+  }
+  const value = entry.battered ? (scrap ?? 0) * 100 : entry.usesTotal === undefined ? Math.floor(entryPrice(catalog, entry) * quantity * percent / 100)
     : Math.floor(entryPrice(catalog, entry) * quantity * (entry.usesLeft ?? 0) * percent / (entry.usesTotal * 100));
   const loosened = inventory.entries.map((candidate) => candidate.container === key ? withoutContainer(candidate) : candidate);
   const entries = quantity === entry.quantity
@@ -277,10 +315,10 @@ function remove(inventory: Inventory, catalog: Catalog, key: string, quantity: n
     }),
   };
 }
-export const sell = (inventory: Inventory, catalog: Catalog, key: string, quantity: number, ids: Ids, options: { freeAmmo?: boolean } = {}) =>
+export const sell = (inventory: Inventory, catalog: Catalog, key: string, quantity: number, ids: Ids, options: RemoveOptions = {}) =>
   remove(inventory, catalog, key, quantity, 'sell', ids, options);
-export const discard = (inventory: Inventory, catalog: Catalog, key: string, quantity: number, ids: Ids) =>
-  remove(inventory, catalog, key, quantity, 'discard', ids);
+export const discard = (inventory: Inventory, catalog: Catalog, key: string, quantity: number, ids: Ids, options: RemoveOptions = {}) =>
+  remove(inventory, catalog, key, quantity, 'discard', ids, options);
 
 /** Removes an entry whose item is not in the catalog (for example a turned-off source). Undo puts it back. */
 export function removeEntry(inventory: Inventory, key: string, label: string, now: string, id: string): Inventory {
@@ -322,14 +360,14 @@ export function use(inventory: Inventory, catalog: Catalog, key: string, ids: Id
 }
 
 /** Sets or clears the broken condition of a firearm; one unit of a stack is split off. Writes no log entry. */
-export function setBroken(inventory: Inventory, catalog: Catalog, key: string, broken: boolean, ids: Ids): Outcome {
+export function setBroken(inventory: Inventory, catalog: Catalog, key: string, broken: boolean, ids: Ids, cause?: InventoryEntry['breakCause']): Outcome {
   const entry = inventory.entries.find((candidate) => candidate.key === key);
   const item = entry && find(catalog, entry.itemId);
   if (!entry || item?.type !== 'weapon' || !item.firearm) return refuse('Only firearms can be broken.');
-  if (Boolean(entry.broken) === broken) return { ok: true, inventory };
+  if (Boolean(entry.broken) === broken && (!cause || cause === entry.breakCause)) return { ok: true, inventory };
   const flagged = (value: InventoryEntry): InventoryEntry => {
-    const { broken: _flag, ...rest } = value;
-    return broken ? { ...rest, broken: true } : rest;
+    const { broken: _flag, breakCause: _cause, ...rest } = value;
+    return broken ? { ...rest, broken: true, ...(cause ? { breakCause: cause } : {}) } : rest;
   };
   const split = entry.quantity > 1;
   const changed = split ? flagged({ ...entry, key: ids.key, quantity: 1 }) : flagged(entry);
@@ -436,10 +474,11 @@ export function wear(inventory: Inventory, catalog: Catalog, key: string, slot: 
   return { ok: true, inventory: { ...inventory, entries: merge(rest, moved, holders) } };
 }
 
-export interface CustomizeOptions { free?: boolean }
+export interface CustomizeOptions { free?: boolean; crafting?: Crafting }
 
 /** Changes the customization of an owned item and charges the price difference; a downgrade is free and refunds nothing. */
 export function customize(inventory: Inventory, catalog: Catalog, key: string, custom: Customization, options: CustomizeOptions, ids: Ids): Outcome {
+  if (key === gunsmithUpgradeKey(options.crafting)) return refuse('Finish or cancel this firearm’s restoration first.');
   const entry = inventory.entries.find((candidate) => candidate.key === key);
   const item = entry && find(catalog, entry.itemId);
   if (!entry || !item) return refuse('That item is no longer in your inventory.');
@@ -693,11 +732,12 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
   if (transaction.kind === 'start') return refuse("Starting gold can't be undone. Use the gold field to correct it.");
   if (transaction.kind === 'craft' || transaction.kind === 'crafted') return refuse('Undo crafting on the Craft page.');
   if (transaction.kind === 'component') return refuse('Undo spell components on the At the table page.');
-  if (transaction.tableEffect) return refuse('Undo this item use immediately on the At the table page.');
+  if (transaction.tableEffect) return refuse(transaction.kind === 'use' ? 'Undo this item use immediately on the At the table page.'
+    : 'Undo this action immediately on the At the table page.');
   const coins = inventory.coins - transaction.cp;
   if (coins < 0 && !inventory.allowDebt) return refuse(`Undoing this would leave you with ${formatCoins(coins)}.`);
   let entries = inventory.entries;
-  if (transaction.kind === 'buy' || transaction.kind === 'loot') {
+  if (transaction.kind === 'buy' || transaction.kind === 'loot' || transaction.kind === 'gunsmith-award') {
     const quantities = new Map<string, number>();
     for (const { key, quantity } of transaction.parts ?? [{ key: transaction.key ?? '', quantity: transaction.quantity ?? 0 }]) {
       quantities.set(key, (quantities.get(key) ?? 0) + quantity);
@@ -765,7 +805,7 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
 }
 
 export const startingWealth: Record<string, number> = {
-  alchemist: 3, barbarian: 3, bard: 3, cleric: 4, druid: 2, fighter: 5, magus: 4, monk: 1, oracle: 3, paladin: 5, ranger: 5, rogue: 4, sorcerer: 2, witch: 3, wizard: 2,
+  alchemist: 3, barbarian: 3, bard: 3, cleric: 4, druid: 2, fighter: 5, gunslinger: 5, magus: 4, monk: 1, oracle: 3, paladin: 5, ranger: 5, rogue: 4, sorcerer: 2, witch: 3, wizard: 2,
 };
 export function startingGold(catalog: Catalog, classId: string) {
   const dice = startingWealth[classId];

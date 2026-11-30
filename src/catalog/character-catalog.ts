@@ -41,6 +41,23 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
       return false;
     });
   }
+  if (rarity === 'everywhere') {
+    catalog.classes = catalog.classes.map((entry) => entry.id !== 'gunslinger' || !entry.progression ? entry : {
+      ...entry,
+      features: entry.features.filter((name) => name !== 'Gunsmith').concat('Gun Training'),
+      progression: {
+        ...entry.progression,
+        levels: entry.progression.levels.map((row) => row.level !== 1 ? row : {
+          ...row,
+          features: row.features.filter((name) => name !== 'Gunsmith').concat('Gun Training'),
+          featureIds: (row.featureIds ?? []).filter((id) => id !== 'gunslinger-gunsmith').concat('gunslinger-training'),
+        }),
+      },
+    });
+    catalog.choiceGrants = catalog.choiceGrants.filter(({ id }) => id !== 'gunslinger-starter')
+      .map((grant) => grant.id === 'gunslinger-training' && grant.trigger
+        ? { ...grant, trigger: { ...grant.trigger, levels: [1, ...grant.trigger.levels] } } : grant);
+  }
   const classIds = new Set(catalog.classes.map(({ id }) => id));
   catalog.spells = catalog.spells.map((spell) => {
     const levels = Object.entries(spell.levels);

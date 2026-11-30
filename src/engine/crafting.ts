@@ -2,10 +2,10 @@ import { turnedOffExpansionSpell } from '../catalog/character-catalog';
 import type { Ammunition, Catalog, Spell, Weapon } from '../catalog/types';
 import {
   emptySession, evaluateCharacter, type AlchemyProject, type CharacterChoices, type CraftForm, type CraftProject, type CraftRecord, type Crafting,
-  type GunsmithingProject, type MagicProject,
+  type GunsmithingProject, type GunsmithUpgradeProject, type MagicProject,
 } from './character';
 import { formatCoins } from './coins';
-import { acquire, payCrafting, setBroken, spellbookIds, type Ids } from './inventory';
+import { acquire, payCrafting, payExpense, setBroken, spellbookIds, type Ids } from './inventory';
 import { useSlot } from './session';
 import { castPrepared } from './spell-casting';
 import { consumeComponents, craftComponents } from './spell-components';
@@ -159,6 +159,7 @@ export function projectLabel(catalog: Catalog, project: CraftProject): string {
     return spellItemName(catalog, project.form, { spellId: project.spellId, casterLevel: project.casterLevel, spellKind: project.spellKind });
   }
   const name = catalog.items.find(({ id }) => id === project.itemId)?.name ?? project.itemId;
+  if (project.kind === 'gunsmith-upgrade') return `Restore battered ${name.toLowerCase()}`;
   return project.quantity > 1 ? `${project.quantity} ${name}` : name;
 }
 
@@ -287,6 +288,53 @@ export function logGunsmithingDay(catalog: Catalog, choices: CharacterChoices, i
   };
 }
 
+export const gunsmithUpgradePrice = 30_000;
+
+function gunsmithUpgradeProblem(catalog: Catalog, choices: CharacterChoices, result: Evaluated, key: string, itemId?: string) {
+  if (!result.progression.state.classes.has('gunslinger')) return 'You need an active Gunslinger level.';
+  if (!result.progression.ownedFeatIds.has('gunsmithing')) return 'You need the Gunsmithing feat.';
+  if (!hasKit(choices)) return kitMessage;
+  const entry = choices.inventory?.entries.find((entry) => entry.key === key && (itemId === undefined || entry.itemId === itemId));
+  if (!entry?.battered || entry.quantity !== 1 || !catalog.items.some((item) => item.id === entry.itemId && item.type === 'weapon' && item.firearm)) {
+    return 'Choose a battered firearm in your inventory.';
+  }
+}
+
+export function startGunsmithUpgrade(catalog: Catalog, choices: CharacterChoices, result: Evaluated, key: string, ids: Ids): CraftOutcome {
+  const blocked = busy(catalog, choices);
+  if (blocked) return blocked;
+  const problem = gunsmithUpgradeProblem(catalog, choices, result, key);
+  if (problem) return refuse(problem);
+  const inventory = choices.inventory!;
+  const entry = inventory.entries.find((entry) => entry.key === key)!;
+  const project: GunsmithUpgradeProject = {
+    kind: 'gunsmith-upgrade', id: ids.key, startedAt: ids.at, key, itemId: entry.itemId,
+    quantity: 1, materialsCp: gunsmithUpgradePrice, daysNeeded: 1, daysDone: 0,
+  };
+  const paid = payCrafting(inventory, project.materialsCp, `Materials to restore ${catalog.items.find(({ id }) => id === entry.itemId)!.name}`, ids);
+  if (!paid.ok) return paid;
+  return { ok: true, message: 'Started firearm restoration', choices: crafted(choices, {
+    inventory: paid.inventory, crafting: { project, history: choices.crafting?.history ?? [] },
+  }) };
+}
+
+export function finishGunsmithUpgrade(catalog: Catalog, choices: CharacterChoices, result: Evaluated, ids: Ids): CraftOutcome {
+  const project = active(choices);
+  if (project?.kind !== 'gunsmith-upgrade') return refuse('There is no firearm restoration in progress.');
+  const problem = gunsmithUpgradeProblem(catalog, choices, result, project.key, project.itemId);
+  if (problem) return refuse(problem);
+  const inventory = choices.inventory!;
+  const entry = inventory.entries.find(({ key }) => key === project.key)!;
+  const { battered: _battered, broken: _broken, breakCause: _cause, ...rest } = entry;
+  const message = `Restored ${catalog.items.find(({ id }) => id === entry.itemId)!.name} to masterwork`;
+  const logged = payExpense(inventory, 0, { kind: 'craft', id: ids.id, at: ids.at, label: message, key: entry.key, itemId: entry.itemId, entry });
+  if (!logged.ok) return logged;
+  return { ok: true, message, choices: crafted(choices, {
+    inventory: { ...logged.inventory, entries: inventory.entries.map((candidate) => candidate === entry ? { ...rest, masterwork: true } : candidate) },
+    crafting: { history: withHistory(choices.crafting, record(catalog, project, 'crafted', ids)) },
+  }) };
+}
+
 /** Repairs a broken firearm; it needs the Gunsmithing feat and a gunsmith's kit, and works while a project runs. */
 export function repairFirearm(catalog: Catalog, choices: CharacterChoices, result: Evaluated, key: string, ids: Ids): CraftOutcome {
   if (!result.progression.ownedFeatIds.has('gunsmithing')) return refuse('You need the Gunsmithing feat.');
@@ -317,6 +365,7 @@ function preparedIndex(choices: CharacterChoices, project: MagicProject): number
 /** Why the next crafting day can't be logged, or undefined. */
 export function dayBlocker(catalog: Catalog, choices: CharacterChoices, result: Evaluated): string | undefined {
   const project = active(choices);
+  if (project?.kind === 'gunsmith-upgrade') return gunsmithUpgradeProblem(catalog, choices, result, project.key, project.itemId);
   if (project?.kind !== 'magic') return undefined;
   const disabledSpell = turnedOffExpansionSpell(catalog, project.spellId, 'Cancel this project');
   if (disabledSpell) return disabledSpell.message;

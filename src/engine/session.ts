@@ -1,5 +1,5 @@
 import type { AbilityId, Catalog } from '../catalog/types';
-import { customStatNames, emptySession, type CharacterChoices, type CombatOptionId, type CustomModifier, type TableSession } from './character';
+import { customStatNames, emptySession, evaluateCharacter, type CharacterChoices, type CombatOptionId, type CustomModifier, type TableSession } from './character';
 import { combatOptionNames, optionDisabled, optionEffects, type OptionContext } from './combat';
 import type { FeatureView, SourcedEffect, StateView } from './features';
 import { advanceMutagen } from './alchemist';
@@ -26,7 +26,7 @@ export function sessionEffects(catalog: Catalog, session: TableSession, options?
 }
 
 export const hasSessionEffects = (session: TableSession | undefined) =>
-  Boolean(session && (session.alchemist?.active || session.effects.length || session.custom.length || Object.keys(session.options ?? {}).length || session.mounted?.move));
+  Boolean(session && (session.alchemist?.active || session.grit?.noNameRounds || session.effects.length || session.custom.length || Object.keys(session.options ?? {}).length || session.mounted?.move));
 
 /** Current HP is `max - damage`. Con is the current Constitution score. */
 export function hpState(max: number, session: TableSession, con: number): HpState | undefined {
@@ -169,7 +169,7 @@ function clearEncounterStates(catalog: Catalog, active: CharacterChoices['active
 }
 
 /** Settles a rest: heals, clears temporary effects, restores uses, and ends buffs and fatigue. */
-export function rest(catalog: Catalog, choices: CharacterChoices, healed: number, companionHealed = 0, restHours = 8): CharacterChoices {
+export function rest(catalog: Catalog, choices: CharacterChoices, healed: number, companionHealed = 0, restHours = 8, gritAccess?: boolean): CharacterChoices {
   const session = choices.session ?? emptySession();
   const { companion, mounted: _mounted, magus: _magus, ...combatless } = clearCombat(session);
   const companionDamage = Math.max(0, (companion?.damage ?? 0) - Math.max(0, companionHealed));
@@ -189,6 +189,7 @@ export function rest(catalog: Catalog, choices: CharacterChoices, healed: number
       ...(session.witchHexes ? { witchHexes: { minute: session.witchHexes.minute, cooldowns: session.witchHexes.cooldowns } } : {}),
     },
   };
+  if (session.grit && (gritAccess ?? Boolean(evaluateCharacter(catalog, choices).progression.grit))) delete next.session!.grit;
   if (choices.spells) {
     next.spells = {
       ...choices.spells,
@@ -242,9 +243,12 @@ export function setOption(session: TableSession, id: CombatOptionId, state: 'tur
 // ---------------------------------------------------------------------------------------------------------------------
 
 /** Round 1, flat-footed until the first turn. */
-export function startEncounter(session: TableSession): TableSession {
+export function startEncounter(session: TableSession, gritActive = true): TableSession {
+  const grit = session.grit && { ...session.grit };
+  if (grit && gritActive) delete grit.signatureUsed;
   return {
     ...session, encounter: { round: 1, acted: false },
+    ...(grit ? { grit } : {}),
     effects: session.effects.includes('flat-footed') ? session.effects : [...session.effects, 'flat-footed'],
   };
 }
@@ -253,7 +257,10 @@ const tracked = (choices: CharacterChoices) => choices.trackTurns !== false;
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 const nameOf = (catalog: Catalog, id: string) => catalog.conditions.find((entry) => entry.id === id)?.name ?? id;
 
-export interface StateContext { features: readonly Pick<FeatureView, 'id' | 'usesMax'>[] }
+export interface StateContext {
+  features: readonly Pick<FeatureView, 'id' | 'usesMax'>[];
+  grit?: { active: boolean; noName: boolean };
+}
 const roundSpenders = (catalog: Catalog) => catalog.features.filter((feature) => feature.state && feature.uses?.per === 'rounds');
 const maxUses = (ctx: StateContext, featureId: string) => ctx.features.find(({ id }) => id === featureId)?.usesMax ?? 0;
 
@@ -438,6 +445,21 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
   session = { ...session, options: Object.fromEntries(Object.entries(session.options ?? {}).filter(([, state]) => state === 'kept')) };
 
   // 4. Durations count down.
+  if (before.grit) {
+    const gritState = ctx.grit ?? (() => {
+      const progression = evaluateCharacter(catalog, choices).progression;
+      return { active: Boolean(progression.grit), noName: progression.ownedFeatIds.has('no-name') };
+    })();
+    if (gritState.active) {
+      const grit = { ...before.grit };
+      if (before.encounter.acted) delete grit.signatureUsed;
+      if (gritState.noName && grit.noNameRounds !== undefined) {
+        grit.noNameRounds--;
+        if (grit.noNameRounds === 0) { delete grit.noNameRounds; ended.push('No Name'); }
+      }
+      session = { ...session, grit };
+    }
+  }
   if (session.magus?.enhancement) {
     const { enhancement, ...magus } = session.magus;
     if (enhancement.rounds === 1) ended.push('Arcane Pool weapon enhancement');

@@ -352,7 +352,10 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
     if (picks.indexOf(optionId) !== picks.lastIndexOf(optionId)) return 'Choose each option only once in this slot.';
     if (grant.pool.kind === 'feats') {
       const other = featSlots.find((slot) => slot.id !== id && slot.picks.includes(optionId));
-      if (other && !catalog.feats.some(({ id, repeatable }) => id === optionId && repeatable)) return `Already selected in ${other.name}.`;
+      if (other && optionId === 'extra-grit' && !context.rules?.features?.has('gunslinger-grit')) {
+        const first = featSlots.find((slot) => slot.picks.length === 1 && slot.picks[0] === optionId);
+        if (first && first.id !== id) return 'Only a Gunslinger can take Extra Grit more than once.';
+      } else if (other && !catalog.feats.some(({ id, repeatable }) => id === optionId && repeatable)) return `Already selected in ${other.name}.`;
     }
   }
 

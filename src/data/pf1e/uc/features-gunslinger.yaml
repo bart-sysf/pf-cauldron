@@ -1,0 +1,146 @@
+kind: features
+entries:
+  - id: "gunslinger-grit"
+    name: "Grit"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-grit"}
+    type: "Ex"
+    summary: "Start each day with grit equal to your Wisdom modifier, minimum 1. Confirmed firearm critical hits and qualifying firearm killing blows in combat can restore grit."
+    effects: []
+  - id: "gunslinger-gunsmith"
+    name: "Gunsmith"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-gunsmith"}
+    type: "Ex"
+    summary: "Gain Gunsmithing and choose a battered blunderbuss, musket or pistol. You can restore it to masterwork quality or sell it for 4d10 gp in scrap."
+    effects: [{"kind": "grant-feat", "id": "gunsmithing"}]
+  - id: "gunslinger-nimble"
+    name: "Nimble"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-nimble"}
+    type: "Ex"
+    summary: "Gain a dodge bonus to AC in light armor or without armor. The bonus starts at +1 and increases by 1 every four Gunslinger levels."
+    effects: []
+  - id: "gunslinger-bonus"
+    name: "Bonus Feat"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-bonus"}
+    type: "Ex"
+    summary: "Choose a combat or grit feat and meet its prerequisites."
+    effects: []
+  - id: "gunslinger-training"
+    name: "Gun Training"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-training"}
+    type: "Ex"
+    summary: "Add your Dexterity modifier to damage with each trained firearm type. When a trained firearm is broken, increase its misfire value by 2."
+    effects: []
+  - id: "gunslinger-true-grit"
+    name: "True Grit"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-true-grit"}
+    type: "Ex"
+    summary: "Choose two deeds with reducible costs. Their grit costs each decrease by 1, to a minimum of 0."
+    effects: []
+  - id: "gunslinger-deadeye"
+    name: "Deadeye"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-deadeye"}
+    type: "Ex"
+    summary: "Resolve a firearm shot against touch AC beyond its normal touch range. Spend 1 grit for each increment beyond the first and take the usual −2 attack penalty per increment beyond the first."
+    effects: []
+  - id: "gunslinger-gunslingers-dodge"
+    name: "Gunslinger's Dodge"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-gunslingers-dodge"}
+    type: "Ex"
+    summary: "As an immediate action when a ranged attack targets you, spend 1 grit to move 5 feet and gain +2 AC against the triggering attack, or drop prone for +4 AC against it. The movement provokes and is separate from your normal 5-foot step. You need a light load or less and light or medium armor."
+    effects: []
+  - id: "gunslinger-quick-clear"
+    name: "Quick Clear"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-quick-clear"}
+    type: "Ex"
+    summary: "Clear a wielded firearm that gained the broken condition from a misfire. Use a standard action while you have at least 1 grit, or spend 1 grit to use a move action."
+    effects: []
+  - id: "gunslinger-gunslinger-initiative"
+    name: "Gunslinger Initiative"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-gunslinger-initiative"}
+    type: "Ex"
+    summary: "While you have grit, gain +2 initiative. With Quick Draw and a free hand, you can draw a firearm as part of the initiative check."
+    effects: []
+  - id: "gunslinger-pistol-whip"
+    name: "Pistol-Whip"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-pistol-whip"}
+    type: "Ex"
+    summary: "Spend 1 grit and a standard action to make a proficient melee attack against an adjacent target. Deal bludgeoning damage with a 20/×2 critical profile. Apply the firearm’s enhancement bonus to the attack and damage. After a hit, you can attempt a combat maneuver check to knock the target prone as a free action."
+    effects: []
+  - id: "gunslinger-utility-shot"
+    name: "Utility Shot"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-utility-shot"}
+    type: "Ex"
+    summary: "With at least 1 grit, declare a utility shot before a single firearm attack. Blast Lock targets a lock in the first range increment. Use its size, hardness and hit points. The lock jams even if the shot fails to destroy it, then picking it is DC +10. Scoot Unattended Object targets a Tiny or smaller unattended object in the first range increment. On a hit, move it up to 15 feet away without damage. Stop Bleeding ends one bleed effect on you or an adjacent creature. You can fire into the air without an attack roll, using ammunition as usual."
+    effects: []
+  - id: "gunslinger-dead-shot"
+    name: "Dead Shot"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-dead-shot"}
+    type: "Ex"
+    summary: "Spend 1 grit and a full-round action to fire once at one target. Roll each attack granted by base attack bonus, from highest to lowest. Each hit after the first adds the firearm’s base damage dice. Add other weapon damage and precision damage once. If any roll threatens a critical, confirm once at your highest attack bonus −5. Each extra threat reduces that penalty by 1, to a minimum of 0. The shot misfires only if every roll misfires. This deed cannot use a scatter cone."
+    effects: []
+  - id: "gunslinger-startling-shot"
+    name: "Startling Shot"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-startling-shot"}
+    type: "Ex"
+    summary: "With grit, take a standard action to deliberately miss a creature you could normally hit with your firearm. The target is flat-footed until the start of its next turn."
+    effects: []
+  - id: "gunslinger-targeting"
+    name: "Targeting"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-targeting"}
+    type: "Ex"
+    summary: "Spend 1 grit and a full-round action on one shot. Choose a body part the target has. On a hit, apply the listed effect. A creature immune to sneak attacks is immune to these effects."
+    effects: []
+  - id: "gunslinger-bleeding-wound"
+    name: "Bleeding Wound"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-bleeding-wound"}
+    type: "Ex"
+    summary: "On a firearm hit, spend 1 grit to inflict bleed damage equal to your Dexterity modifier, or 2 grit to inflict 1 point of Strength, Dexterity or Constitution bleed. A creature immune to sneak attacks is immune to this bleed."
+    effects: []
+  - id: "gunslinger-expert-loading"
+    name: "Expert Loading"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-expert-loading"}
+    type: "Ex"
+    summary: "When you misfire with an already broken firearm, spend 1 grit to prevent the explosion. The firearm stays broken."
+    effects: []
+  - id: "gunslinger-lightning-reload"
+    name: "Lightning Reload"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-lightning-reload"}
+    type: "Ex"
+    summary: "While you have grit, reload one barrel as a swift action once per round. Use a free action with Rapid Reload for that firearm or with an alchemical cartridge. The reload does not provoke in either case."
+    effects: []
+  - id: "gunslinger-evasive"
+    name: "Evasive"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-evasive"}
+    type: "Ex"
+    summary: "While you have grit, gain Evasion, Uncanny Dodge and Improved Uncanny Dodge. Use Gunslinger level to determine the protection against flanking."
+    effects: []
+  - id: "gunslinger-menacing-shot"
+    name: "Menacing Shot"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-menacing-shot"}
+    type: "Ex"
+    summary: "Spend 1 grit, fire into the air and resolve the fear spell against living creatures in a 30-foot burst. The Will DC is 10 + half your Gunslinger level + your Wisdom modifier."
+    effects: []
+  - id: "gunslinger-slingers-luck"
+    name: "Slinger's Luck"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-slingers-luck"}
+    type: "Ex"
+    summary: "Spend 1 grit to reroll a skill check or 2 to reroll a saving throw. Use the second roll. These costs are fixed."
+    effects: []
+  - id: "gunslinger-cheat-death"
+    name: "Cheat Death"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-cheat-death"}
+    type: "Ex"
+    summary: "When damage would take you to 0 hit points or lower, spend all your remaining grit to stay at 1 hit point. You need at least 1 grit."
+    effects: []
+  - id: "gunslinger-deaths-shot"
+    name: "Death's Shot"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-deaths-shot"}
+    type: "Ex"
+    summary: "On a confirmed firearm critical, spend 1 grit to force a Fortitude save against death at DC 10 + half your Gunslinger level + your Dexterity modifier. The attack cannot restore grit."
+    effects: []
+  - id: "gunslinger-stunning-shot"
+    name: "Stunning Shot"
+    source: {"kind": "class", "classId": "gunslinger", "featureId": "gunslinger-stunning-shot"}
+    type: "Ex"
+    summary: "On a firearm hit, spend 2 grit to deal normal damage and force a Fortitude save at DC 10 + half your Gunslinger level + your Wisdom modifier. Failure stuns the target for 1 round."
+    effects: []

@@ -23,7 +23,7 @@ const slot = (result: ReturnType<typeof sheet>, id: string) =>
 
 it('loads Inquisitor and its spells only with APG enabled', () => {
   const classes = coreCatalog.classes.map(({ name }) => name);
-  expect(classes.slice(classes.indexOf('Fighter'), classes.indexOf('Fighter') + 4)).toEqual(['Fighter', 'Inquisitor', 'Magus', 'Monk']);
+  expect(classes.slice(classes.indexOf('Fighter'), classes.indexOf('Fighter') + 5)).toEqual(['Fighter', 'Gunslinger', 'Inquisitor', 'Magus', 'Monk']);
   const spells = coreCatalog.spells.filter(({ id, levels }) =>
     levels.inquisitor !== undefined && ['core', 'apg'].includes(coreCatalog.sourceIdByKind.spells[id]!));
   expect(spells).toHaveLength(201);

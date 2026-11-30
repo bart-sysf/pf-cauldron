@@ -7,9 +7,9 @@ import {
   createCharacter, evaluateCharacter, type CharacterChoices, type InventoryEntry,
 } from '../src/engine/character';
 import { abilityProblem, customPrice, type CustomEntry } from '../src/engine/customization';
-import { allowedGrips, acquire, setBroken } from '../src/engine/inventory';
+import { allowedGrips, acquire, claimGunsmithStarter, customize, discard, sell, setBroken, startInventory, undoLast } from '../src/engine/inventory';
 import {
-  gunsmithingItems, gunsmithingQuote, logGunsmithingDay, repairFirearm, startGunsmithing, type CraftOutcome,
+  finishGunsmithUpgrade, gunsmithingItems, gunsmithingQuote, logGunsmithingDay, repairFirearm, startGunsmithing, startGunsmithUpgrade, type CraftOutcome,
 } from '../src/engine/crafting';
 import { equippedGear } from '../src/engine/equipment';
 import { combatSummary } from '../src/engine/progression';
@@ -320,5 +320,73 @@ describe('buying firearms', () => {
   it('keeps firearm ammunition out of the free ammunition rule', () => {
     const choices = shooter([held('musket'), owned('firearm-bullet', 'carried', { quantity: 5 })], { feats: ewp, house: { freeAmmo: true } });
     expect(lines(choices)[0].firearm!.loads[0].quantity).toBe(5);
+  });
+});
+
+describe('battered starting firearms', () => {
+  function gunslinger() {
+    const choices = shooter([], { cls: 'gunslinger' });
+    choices.raceId = 'halfling';
+    choices.picks['gunslinger-starter:gunslinger:1'] = ['gunslinger-starter-pistol'];
+    choices.inventory = ok(startInventory(200000, 'Starting gold', ids())).inventory;
+    return choices;
+  }
+  function claim(choices = gunslinger()) {
+    return claimGunsmithStarter(catalogOf(choices), choices, sheetOf(choices).progression, ids());
+  }
+
+  it('claims one size-matched, separate firearm and allows a new claim after Undo', () => {
+    const choices = gunslinger();
+    choices.inventory!.entries.push({ key: 'normal', ...owned('pistol', 'carried', { size: 'small' }) });
+    const inventory = ok(claim(choices)).inventory;
+    expect(inventory.entries).toHaveLength(2);
+    expect(inventory.entries[1]).toMatchObject({ itemId: 'pistol', battered: true, quantity: 1, location: 'carried', size: 'small' });
+    expect(inventory.log.at(-1)).toMatchObject({ kind: 'gunsmith-award', cp: 0, quantity: 1 });
+    expect(claim({ ...choices, inventory }).ok).toBe(false);
+    const undone = ok(undoLast(inventory, catalogOf(choices))).inventory;
+    expect(undone.entries).toEqual(choices.inventory!.entries);
+    expect(claim({ ...choices, inventory: undone }).ok).toBe(true);
+    expect(claim({ ...choices, inventory: undefined }).ok).toBe(false);
+    expect(claim({ ...choices, house: { firearms: 'everywhere' } }).ok).toBe(false);
+  });
+
+  it('sells for the rolled amount and keeps claim and misfire provenance on Undo', () => {
+    const choices = { ...gunslinger(), house: { firearms: 'commonplace' as const } };
+    const catalog = catalogOf(choices);
+    const claimed = ok(claim(choices)).inventory;
+    const key = claimed.entries[0].key;
+    const broken = ok(setBroken(claimed, catalog, key, true, ids())).inventory;
+    const misfire = ok(setBroken(broken, catalog, key, true, ids(), 'misfire')).inventory;
+    expect(misfire.entries[0]).toMatchObject({ broken: true, breakCause: 'misfire', battered: true });
+    expect(sell(misfire, catalog, key, 1, ids(), { scrapGp: 3 }).ok).toBe(false);
+    expect(sell(misfire, catalog, key, 1, ids(), { scrapGp: 41 }).ok).toBe(false);
+    const sold = ok(sell({ ...misfire, sellPercent: 0 }, catalog, key, 1, ids(), { scrapGp: 22 })).inventory;
+    expect(sold.coins - claimed.coins).toBe(2200);
+    expect(claim({ ...choices, inventory: sold }).ok).toBe(false);
+    expect(ok(undoLast(sold, catalog)).inventory.entries[0]).toEqual(misfire.entries[0]);
+    expect(ok(setBroken(misfire, catalog, key, false, ids())).inventory.entries[0].breakCause).toBeUndefined();
+  });
+
+  it('restores in one day, locking removal and customization until completion', () => {
+    const choices = gunslinger();
+    const catalog = catalogOf(choices);
+    const inventory = ok(claim(choices)).inventory;
+    const { key } = inventory.entries[0];
+    inventory.entries = [{ ...inventory.entries[0], grip: 'main', location: 'equipped', broken: true, breakCause: 'misfire' },
+      { key: 'kit', ...owned('gunsmiths-kit', 'carried') }];
+    const equipped = { ...choices, inventory };
+    const started = ok(startGunsmithUpgrade(catalog, equipped, sheetOf(equipped), key, ids())).choices;
+    expect(started.inventory!.coins).toBe(inventory.coins - 30_000);
+    const { crafting } = started;
+    expect(sell(started.inventory!, catalog, key, 1, ids(), { crafting, scrapGp: 22 }).ok).toBe(false);
+    expect(discard(started.inventory!, catalog, key, 1, ids(), { crafting }).ok).toBe(false);
+    expect(customize(started.inventory!, catalog, key, { masterwork: true }, { crafting }, ids()).ok).toBe(false);
+    const off = { ...started, disabledSources: ['uc'] };
+    expect(finishGunsmithUpgrade(catalogOf(off), off, sheetOf(off), ids()).ok).toBe(false);
+    const done = ok(finishGunsmithUpgrade(catalog, started, sheetOf(started), ids())).choices;
+    expect(done.inventory!.entries[0]).toEqual({ key, itemId: 'pistol', quantity: 1, size: 'small', grip: 'main', location: 'equipped', masterwork: true });
+    expect(done.crafting?.project).toBeUndefined();
+    expect(undoLast(done.inventory!, catalog).ok).toBe(false);
+    expect(claim(done).ok).toBe(false);
   });
 });

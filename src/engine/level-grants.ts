@@ -74,8 +74,12 @@ function classRestriction(catalog: Catalog, choices: CharacterChoices, optionId:
 }
 
 export function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOption[] {
+  if (grant.id === 'gunslinger-bonus') return catalog.feats.filter(({ category, grit }) => category === 'combat' || grit)
+    .map((feat) => featToOption(catalog, feat));
   if (grant.pool.kind === 'feats') return featPool(catalog, grant.pool.category);
   return catalog.choiceOptions.filter((option) => option.groupId === grant.groupId && (!option.grantId || option.grantId === grant.id))
+    .filter(({ id }) => grant.id !== 'gunslinger-training' || catalog.items.some((item) => item.id === id.slice('gunslinger-training-'.length)
+      && item.type === 'weapon' && item.firearm))
     .flatMap((option) => {
       const scorpionUpdate = option.companion === 'greensting-scorpion' || option.id === 'witch-familiar-greensting-scorpion'
         ? catalog.features.find(({ id }) => id === 'witch-greensting-scorpion-initiative') : undefined;
@@ -88,7 +92,7 @@ export function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOp
         detail: [...(option.note ? [option.note] : []), ...patronSpells],
         effects: option.effects.filter((effect) => effect.kind !== 'grant-feat' && !scorpionUpdate),
         prerequisites: option.prerequisites, companion: option.companion,
-        repeat: option.repeatable ?? (option.id === 'rogue-talent-skill-mastery'),
+        repeat: option.repeatable ?? (option.id === 'rogue-talent-skill-mastery' || option.id === 'gunslinger-exchange-extra-grit'),
       };
       const granted = option.effects.find((effect) => effect.kind === 'grant-feat');
       if (!granted || granted.kind !== 'grant-feat') return [base];
@@ -184,6 +188,8 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
     return grantReason(grant)
       ?? (validateProfile || option.id === 'magus-arcana-broad-study' ? classRestriction(catalog, choices, option.id, context) : undefined)
       ?? option.restriction
+      ?? (option.featId === 'extra-grit' && feats.has('extra-grit') && !features.has('gunslinger-grit')
+        ? 'Only a Gunslinger can take Extra Grit more than once.' : undefined)
       ?? firstPrerequisite(catalog, option.prerequisites, option.companion ? { ...context, classLevels: mountLevels } : context, option.featSubject);
   }
   function discoveryOrderReason(grant: LevelGrant, option: LevelOption, index: number) {

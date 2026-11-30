@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import CombatView from './CombatView.vue';
 import MovementPanel from './MovementPanel.vue';
 import TableAbilities from './TableAbilities.vue';
@@ -16,6 +16,13 @@ const props = defineProps<TableProps>();
 
 const viewKey = computed(() => `cauldron:table-view:${props.session.id}`);
 const view = ref<'roleplay' | 'combat'>('roleplay');
+async function showGrit() {
+  view.value = 'combat';
+  await nextTick();
+  const heading = document.getElementById('grit-heading');
+  heading?.focus({ preventScroll: true });
+  heading?.scrollIntoView({ block: 'center' });
+}
 try {
   if (sessionStorage.getItem(viewKey.value) === 'combat') view.value = 'combat';
 } catch { /* the choice just isn't remembered */ }
@@ -64,10 +71,10 @@ const side: Key[] = ['status', 'companion', 'today', 'notes'];
       <component :is="sections[key]" v-for="key in main" :key="key" v-bind="props" />
     </div>
     <aside class="equipment-side" aria-label="Session">
-      <component :is="sections[key]" v-for="key in side" :key="key" v-bind="props" />
+      <component :is="sections[key]" v-for="key in side" :key="key" v-bind="props" v-on="key === 'today' ? { grit: showGrit } : {}" />
     </aside>
   </div>
   <div v-else class="table-stack">
-    <component :is="sections[key]" v-for="key in phone" :key="key" v-bind="props" />
+    <component :is="sections[key]" v-for="key in phone" :key="key" v-bind="props" v-on="key === 'today' ? { grit: showGrit } : {}" />
   </div>
 </template>

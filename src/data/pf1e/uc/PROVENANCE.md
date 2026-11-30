@@ -11,7 +11,7 @@ the [Open Game License](../core/OGL-1.0a.txt). All files were collected on
 
 - `feats.yaml` holds the 224 feats a Core or Advanced Player's Guide character
   can take, including the style, teamwork, critical and performance feats.
-  Grit, vehicle and siege feats, and feats that need a class or
+  Vehicle and siege feats, and feats that need a class or
   archetype Cauldron doesn't have yet, are left out until those land.
   [UC feats](https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html)
 - `features-feats.yaml` holds one stance per style feat. The combat Options
@@ -51,3 +51,9 @@ shown as text.
 - `class-choice-grants-samurai.yaml` defines slots for the samurai’s order, mount, weapon expertise and bonus feats. [Samurai](https://legacy.aonprd.com/ultimateCombat/classes/samurai.html)
 - `class-choice-options-samurai.yaml` defines the UC order, samurai mount, longbow expertise and cavalier teamwork picks. [Samurai](https://legacy.aonprd.com/ultimateCombat/classes/samurai.html) · [UC feats](https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html)
 - `feats-samurai.yaml` defines Horse Master. [UC feats](https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html)
+
+- `classes-gunslinger.yaml`, `features-gunslinger.yaml`, `class-choice-grants-gunslinger.yaml`
+  and `class-choice-options-gunslinger.yaml` cover the base Gunslinger through level 20.
+  [Gunslinger](https://legacy.aonprd.com/ultimateCombat/classes/gunslinger.html) · [Ultimate Combat corrections](https://store.paizo.com/pathfinder-roleplaying-game-ultimate-combat-ogl-pdf/)
+- `feats-grit.yaml` covers Amateur Gunslinger and the seven Ultimate Combat grit feats.
+  [UC feats](https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html)

@@ -123,7 +123,7 @@ function isAdvancement(value: unknown): boolean {
     ),
   );
 }
-const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe', 'use', 'craft', 'crafted', 'component', 'service', 'learn-witch'];
+const transactionKinds = ['start', 'gold', 'buy', 'sell', 'loot', 'discard', 'upgrade', 'scribe', 'use', 'craft', 'crafted', 'component', 'service', 'learn-witch', 'gunsmith-award'];
 const scribeSources = ['scroll', 'spellbook', 'other'];
 const enhancementValue = (value: unknown) => Number.isInteger(value) && (value as number) >= 1 && (value as number) <= 5;
 function isCustomization(value: Record<string, unknown>): boolean {
@@ -166,6 +166,8 @@ function isInventoryEntry(value: unknown): boolean {
     && (value.strengthRating === undefined
       || (Number.isInteger(value.strengthRating) && (value.strengthRating as number) >= 0 && (value.strengthRating as number) <= 5))
     && (value.container === undefined || (typeof value.container === 'string' && value.container.length > 0))
+    && (value.battered === undefined || (value.battered === true && value.quantity === 1))
+    && (value.breakCause === undefined || (value.breakCause === 'misfire' && value.broken === true))
     && isUses(value)
     && isCustomization(value);
 }
@@ -200,7 +202,9 @@ function isInventory(value: unknown): boolean {
     && (entry.entry === undefined || isInventoryEntry(entry.entry))
     && (entry.released === undefined || (Array.isArray(entry.released) && entry.released.every((key) => typeof key === 'string')))
     && (entry.undone === undefined || typeof entry.undone === 'boolean')
-    && (entry.tableEffect === undefined || (entry.kind === 'use' && entry.tableEffect === true))
+    && (entry.kind !== 'gunsmith-award' || (typeof entry.key === 'string' && entry.key.length > 0 && typeof entry.itemId === 'string' && entry.quantity === 1 && entry.cp === 0))
+    && (entry.tableEffect === undefined || (entry.tableEffect === true && (entry.kind === 'use'
+      || ((entry.kind === 'buy' || entry.kind === 'loot') && typeof entry.key === 'string' && typeof entry.itemId === 'string' && entry.quantity === 1))))
     && (entry.spellId === undefined || (entry.kind === 'scribe' && typeof entry.spellId === 'string'))
     && (entry.spellbookClass === undefined || (entry.kind === 'scribe' && ['magus', 'alchemist'].includes(String(entry.spellbookClass))))
     && (entry.source === undefined || (entry.kind === 'scribe' && scribeSources.includes(entry.source as string))));
@@ -284,6 +288,9 @@ function isSession(value: unknown): boolean {
     && object(value.spentUses) && Object.values(value.spentUses).every(count)
     && object(value.slotsUsed) && Object.values(value.slotsUsed).every((used) => Array.isArray(used) && used.every(count))
     && typeof value.notes === 'string' && value.notes.length <= 10000
+    && (value.grit === undefined || (object(value.grit) && Object.keys(value.grit).every((key) => ['points', 'signatureUsed', 'noNameRounds'].includes(key))
+      && whole(value.grit.points, 0) && (value.grit.signatureUsed === undefined || value.grit.signatureUsed === true)
+      && (value.grit.noNameRounds === undefined || whole(value.grit.noNameRounds, 1))))
     && (value.magus === undefined || isMagusSession(value.magus))
     && (value.alchemist === undefined || (object(value.alchemist)
       && Object.keys(value.alchemist).every((key) => key === 'dose' || key === 'active')
@@ -324,6 +331,10 @@ function isCraftProject(value: unknown): boolean {
   if (value.kind === 'gunsmithing') {
     return typeof value.itemId === 'string' && whole(value.quantity, 1, 999) && whole(value.materialsCp, 0)
       && whole(value.daysNeeded, 1) && whole(value.daysDone, 0);
+  }
+  if (value.kind === 'gunsmith-upgrade') {
+    return typeof value.key === 'string' && value.key.length > 0 && typeof value.itemId === 'string' && value.quantity === 1
+      && value.materialsCp === 30_000 && value.daysNeeded === 1 && value.daysDone === 0;
   }
   return value.kind === 'magic' && ['potion', 'scroll', 'wand'].includes(value.form as string)
     && typeof value.classId === 'string' && typeof value.spellId === 'string'

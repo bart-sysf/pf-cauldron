@@ -15,6 +15,36 @@ const draft = (): CharacterChoices => ({
   skillRanks: {}, picks: {},
 });
 const versions = { rulesetVersion: 'pf1e:level-1:2', sourceVersions: { core: '1.0.0' } };
+
+it('round-trips grit, restoration, the starter award and transactional deed purchases', async () => {
+  const { make } = setup();
+  const at = '2026-11-30T10:00:00Z';
+  const choices: CharacterChoices = {
+    ...draft(), session: { ...emptySession(), grit: { points: 0, signatureUsed: true, noNameRounds: 100 } },
+    crafting: { history: [], project: { kind: 'gunsmith-upgrade', id: 'project', key: 'pistol', itemId: 'pistol', startedAt: at,
+      quantity: 1, materialsCp: 30_000, daysNeeded: 1, daysDone: 0 } },
+    inventory: { coins: 100, entries: [
+      { key: 'pistol', itemId: 'pistol', quantity: 1, size: 'medium', location: 'carried', battered: true, broken: true, breakCause: 'misfire' },
+      { key: 'musket', itemId: 'musket', quantity: 1, size: 'medium', location: 'carried', broken: true },
+    ], log: [
+      { id: 'award', kind: 'gunsmith-award', at, cp: 0, label: 'Claimed battered pistol', key: 'pistol', itemId: 'pistol', quantity: 1 },
+      { id: 'free', kind: 'loot', at, cp: 0, label: 'Secret Stash', key: 'bullet', itemId: 'firearm-bullet', quantity: 1, tableEffect: true },
+      { id: 'paid', kind: 'buy', at, cp: -500, label: 'Secret Stash', key: 'flare', itemId: 'flare-cartridge', quantity: 1, tableEffect: true },
+    ] },
+  };
+  expect(await make().create('gun', choices)).toMatchObject({ ok: true });
+  expect(await make().load('gun')).toMatchObject({ status: 'restored', record: { choices } });
+});
+
+it.each([{ points: -1 }, { points: 1.5 }, { points: 0, signatureUsed: false }, { points: 0, noNameRounds: 0 }])(
+  'preserves malformed grit records for recovery (%j)', async (grit) => {
+    const { make, indexedDB } = setup();
+    const record = { schemaVersion: 4, id: 'grit', ...versions, choices: { ...draft(), session: { ...emptySession(), grit } } };
+    await seed(indexedDB, record);
+    expect((await make().load('grit')).status).toBe('recovery');
+    expect(await readRaw(indexedDB)).toEqual(record);
+  },
+);
 // Independently constructed from the shipped v1 wire format, never the current draft helper.
 const legacyRecord = () => ({
   schemaVersion: 1, id: 'original-character',

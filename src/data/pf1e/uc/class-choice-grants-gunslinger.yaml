@@ -1,0 +1,43 @@
+kind: choice-grants
+entries:
+  - id: gunslinger-amateur-exchange
+    name: Amateur Gunslinger exchange
+    groupId: class-features
+    owner: { kind: class, id: gunslinger }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: false
+    trigger: { kind: class-level, classId: gunslinger, levels: [1] }
+  - id: "gunslinger-starter"
+    name: "Battered firearm"
+    groupId: "class-features"
+    owner: {"kind": "class", "id": "gunslinger"}
+    allowance: {"kind": "fixed", "count": 1}
+    pool: {"kind": "options"}
+    required: true
+    trigger: {"kind": "class-level", "classId": "gunslinger", "levels": [1]}
+  - id: "gunslinger-training"
+    name: "Gun Training"
+    groupId: "class-features"
+    owner: {"kind": "class", "id": "gunslinger"}
+    allowance: {"kind": "fixed", "count": 1}
+    pool: {"kind": "options"}
+    required: true
+    trigger: {"kind": "class-level", "classId": "gunslinger", "levels": [5, 9, 13, 17]}
+  - id: "gunslinger-bonus"
+    name: "Gunslinger bonus feat"
+    groupId: "class-features"
+    owner: {"kind": "class", "id": "gunslinger"}
+    allowance: {"kind": "fixed", "count": 1}
+    pool: {"kind": "feats", "category": "combat"}
+    required: true
+    trigger: {"kind": "class-level", "classId": "gunslinger", "levels": [4, 8, 12, 16, 20]}
+  - id: "gunslinger-true-grit"
+    name: "True Grit"
+    groupId: "class-features"
+    owner: {"kind": "class", "id": "gunslinger"}
+    allowance: {"kind": "fixed", "count": 2}
+    pool: {"kind": "options"}
+    required: true
+    trigger: {"kind": "class-level", "classId": "gunslinger", "levels": [20]}
+    allowRepeat: true

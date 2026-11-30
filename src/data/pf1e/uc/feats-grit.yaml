@@ -1,0 +1,58 @@
+kind: feats
+entries:
+  - id: "amateur-gunslinger"
+    name: "Amateur Gunslinger"
+    note: "Start the day with 1 grit and learn one 1st-level deed. On gaining Gunslinger 1, you may exchange this feat for Extra Grit."
+    category: "combat"
+    prerequisites: [{"kind": "without-class-feature", "ids": ["gunslinger-grit"]}]
+    effects: []
+  - id: "deft-shootist-deed"
+    name: "Deft Shootist Deed"
+    note: "While you have grit, shooting and reloading a firearm do not provoke attacks of opportunity."
+    category: "general"
+    grit: true
+    prerequisites: [{"kind": "any-of", "rules": [{"kind": "class-feature", "id": "gunslinger-grit"}, {"kind": "feat", "id": "amateur-gunslinger"}]}, {"kind": "feat", "id": "dodge"}, {"kind": "feat", "id": "mobility"}]
+    effects: []
+  - id: "extra-grit"
+    name: "Extra Grit"
+    note: "Add 2 to your daily grit and maximum. Only Gunslingers can take this feat more than once."
+    category: "general"
+    grit: true
+    prerequisites: [{"kind": "any-of", "rules": [{"kind": "class-feature", "id": "gunslinger-grit"}, {"kind": "feat", "id": "amateur-gunslinger"}]}]
+    effects: []
+    repeatable: true
+  - id: "leaping-shot-deed"
+    name: "Leaping Shot Deed"
+    note: "Gain +2 on Acrobatics checks to jump. Spend 1 grit and a full-round action to move up to your speed and shoot once with each loaded firearm you wield. Use your highest base attack bonus with a −2 penalty. You can fire along the movement path, and the movement provokes as usual. Finish prone."
+    category: "general"
+    grit: true
+    prerequisites: [{"kind": "any-of", "rules": [{"kind": "class-feature", "id": "gunslinger-grit"}, {"kind": "feat", "id": "amateur-gunslinger"}]}, {"kind": "minimum-ability", "ability": "dex", "value": 13}, {"kind": "feat", "id": "dodge"}, {"kind": "feat", "id": "mobility"}, {"kind": "minimum-bab", "value": 4}]
+    effects: [{"kind": "skill-modifier", "skill": "acrobatics", "value": 2, "vs": "to jump"}]
+  - id: "no-name"
+    name: "No Name"
+    note: "Gain +2 Bluff. Spend 1 grit to gain +10 Disguise for 10 minutes per Gunslinger level, with a minimum duration of 10 minutes."
+    category: "general"
+    grit: true
+    prerequisites: [{"kind": "any-of", "rules": [{"kind": "class-feature", "id": "gunslinger-grit"}, {"kind": "feat", "id": "amateur-gunslinger"}]}, {"kind": "skill-ranks", "id": "bluff", "value": 4}]
+    effects: [{"kind": "skill-modifier", "skill": "bluff", "value": 2}]
+  - id: "ricochet-shot-deed"
+    name: "Ricochet Shot Deed"
+    note: "While you have grit, choose a point on a solid surface in sight for the ricochet. Resolve the attack from that point when judging cover and the line to your target."
+    category: "general"
+    grit: true
+    prerequisites: [{"kind": "any-of", "rules": [{"kind": "class-feature", "id": "gunslinger-grit"}, {"kind": "feat", "id": "amateur-gunslinger"}]}, {"kind": "feat", "id": "blind-fight"}]
+    effects: []
+  - id: "secret-stash-deed"
+    name: "Secret Stash Deed"
+    note: "Gain +4 Sleight of Hand while gambling. In combat spend 1 grit to retrieve a spare shot. Pay the catalog cost of any special ammunition."
+    category: "general"
+    grit: true
+    prerequisites: [{"kind": "any-of", "rules": [{"kind": "class-feature", "id": "gunslinger-grit"}, {"kind": "feat", "id": "amateur-gunslinger"}]}, {"kind": "skill-ranks", "id": "sleight-of-hand", "value": 1}]
+    effects: [{"kind": "skill-modifier", "skill": "sleight-of-hand", "value": 4, "vs": "when gambling"}]
+  - id: "signature-deed"
+    name: "Signature Deed"
+    note: "Select a deed whose cost can be reduced. While you have grit, reduce its cost once per round by 1."
+    category: "general"
+    grit: true
+    prerequisites: [{"kind": "minimum-class-level", "id": "gunslinger", "value": 11}, {"kind": "class-feature", "id": "gunslinger-grit"}]
+    effects: []

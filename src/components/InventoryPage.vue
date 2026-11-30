@@ -6,7 +6,7 @@ import type { InventoryEntry } from '../engine/character';
 import { formatCoins } from '../engine/coins';
 import { isCustomizable, type Customization } from '../engine/customization';
 import {
-  customize, discard, equipAt, isContainer, isWearable, putIn, sell, setLocation, suggestedLocation, swapTarget, takeOut, unequip,
+  claimGunsmithStarter, customize, discard, equipAt, gunsmithStarter, gunsmithUpgradeKey, isContainer, isWearable, putIn, sell, setLocation, suggestedLocation, swapTarget, takeOut, unequip,
   setBroken, setUses, wornSlots, type EquipLocation, type WornSlot,
 } from '../engine/inventory';
 import { customName } from '../engine/customization';
@@ -15,6 +15,7 @@ import EquipButton from './EquipButton.vue';
 import EquipDialog from './EquipDialog.vue';
 import { icons } from '../icons';
 import ItemCustomizer from './ItemCustomizer.vue';
+import ScrapSale from './ScrapSale.vue';
 import type { DraftSession } from '../storage/draft-session';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { flash } from './useFlash';
@@ -111,10 +112,15 @@ function onPutIn(entry: InventoryEntry, event: Event) {
   select.value = '';
   if (target && inventory.value) state.commit(putIn(inventory.value, props.catalog, entry.key, target));
 }
-function remove(kind: 'sell' | 'discard', entry: InventoryEntry) {
+const starter = computed(() => gunsmithStarter(props.catalog, props.choices, props.result.progression));
+const restoring = computed(() => gunsmithUpgradeKey(props.choices.crafting));
+function claimStarter() {
+  state.commitWithUndo(claimGunsmithStarter(props.catalog, props.choices, props.result.progression, ids()));
+}
+function remove(kind: 'sell' | 'discard', entry: InventoryEntry, scrapGp?: number) {
   if (!inventory.value) return;
   const action = kind === 'sell' ? sell : discard;
-  state.commitWithUndo(action(inventory.value, props.catalog, entry.key, quantityFor(entry), ids()));
+  state.commitWithUndo(action(inventory.value, props.catalog, entry.key, quantityFor(entry), ids(), { scrapGp, crafting: props.choices.crafting }));
 }
 /** The Set uses… form: which entry, and the numbers typed so far. */
 const settingUses = ref<{ key: string; left: number | string; total: number | string }>();
@@ -158,7 +164,7 @@ function openCustomizer(entry: InventoryEntry, item: Item) {
 function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boolean) {
   const target = customizing.value;
   if (!target || !inventory.value) return;
-  const outcome = customize(inventory.value, props.catalog, target.key, custom, { free: looting.value || Boolean(loot) }, ids());
+  const outcome = customize(inventory.value, props.catalog, target.key, custom, { free: looting.value || Boolean(loot), crafting: props.choices.crafting }, ids());
   state.commitWithUndo(outcome);
 }
 </script>
@@ -187,6 +193,12 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
       </div>
       <p v-if="startError" class="error" role="alert">{{ startError }}</p>
     </form>
+  </section>
+
+  <section v-if="starter" class="form-section equipment-block" aria-labelledby="gunsmith-award-heading">
+    <h2 id="gunsmith-award-heading">Gunsmith</h2>
+    <p class="section-note">Your starting {{ starter.name.toLowerCase() }} works normally for you. Anyone else treats it as broken.</p>
+    <button type="button" class="button button-primary" @click="claimStarter">Claim battered firearm</button>
   </section>
 
   <div v-if="inventory && !needsStartingGold" class="view-switch panel-switch">
@@ -221,7 +233,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
               <strong>{{ name }}</strong>
               <span class="section-note">{{ source ? `From ${source} (turned off)` : 'No longer in its homebrew source' }}</span>
             </div>
-            <button type="button" class="button button-secondary" @click="state.removeUnavailable(entry.key, name)">Remove</button>
+            <button type="button" class="button button-secondary" :disabled="restoring === entry.key" @click="state.removeUnavailable(entry.key, name)">Remove</button>
           </li>
         </ul>
       </section>
@@ -234,7 +246,8 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
             <li class="inventory-row">
               <div class="equipment-name">
                 <strong>{{ state.displayName(entry) }}</strong>
-                <span v-if="entry.broken" class="section-note">Broken</span>
+                <span v-if="entry.broken" class="section-note">{{ entry.breakCause === 'misfire' ? 'Broken by misfire' : 'Broken' }}</span>
+                <span v-if="entry.battered" class="section-note">Anyone else treats this firearm as broken.</span>
                 <span v-if="state.notProficient(item)" class="equipment-tag">Not proficient</span>
                 <span class="section-note">× {{ entry.quantity }}{{ usesText(entry) }} · {{ state.entryWeight(entry) }} lb · {{ formatCoins(state.entryValue(entry)) }}</span>
                 <span v-for="note in state.abilityNotes(entry)" :key="note" class="section-note">{{ note }}</span>
@@ -254,7 +267,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                 <details class="row-menu">
                   <summary :aria-label="`More actions for ${state.displayName(entry)}`"><FontAwesomeIcon :icon="icons.ellipsis" /></summary>
                   <div class="row-menu-panel">
-                    <button v-if="isCustomizable(item)" type="button" class="button button-secondary" @click="openCustomizer(entry, item)">Customize</button>
+                    <button v-if="isCustomizable(item)" type="button" class="button button-secondary" :disabled="restoring === entry.key" @click="openCustomizer(entry, item)">Customize</button>
                     <button v-if="isFirearm(item)" type="button" class="button button-secondary" @click="toggleBroken(entry, $event)">{{ entry.broken ? 'Mark repaired' : 'Mark broken' }}</button>
                     <button v-if="entry.usesTotal !== undefined" type="button" class="button button-secondary" @click="openUses(entry, $event)">Set uses…</button>
                     <template v-if="entry.quantity > 1">
@@ -262,8 +275,9 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                       <input :id="`qty-${entry.key}`" v-model.number="actionQuantities[entry.key]" type="number" min="1" :max="entry.quantity" step="1"
                         :placeholder="String(entry.quantity)" class="equipment-quantity" />
                     </template>
-                    <button type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>
-                    <button type="button" class="button button-secondary" @click="remove('discard', entry)">Discard</button>
+                    <ScrapSale v-if="entry.battered" :name="state.displayName(entry)" :disabled="restoring === entry.key" @sell="(gp) => remove('sell', entry, gp)" />
+                    <button v-else type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>
+                    <button type="button" class="button button-secondary" :disabled="restoring === entry.key" @click="remove('discard', entry)">Discard</button>
                   </div>
                 </details>
               </div>
@@ -297,8 +311,9 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
               <button v-if="isFirearm(item)" type="button" class="button button-secondary" @click="toggleBroken(entry)">{{ entry.broken ? 'Mark repaired' : 'Mark broken' }}</button>
               <button v-if="entry.usesTotal !== undefined" type="button" class="button button-secondary" @click="openUses(entry)">Set uses…</button>
               <button type="button" class="button button-secondary" @click="relocate(entry, 'carried')">Carry</button>
-              <button type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>
-              <button type="button" class="button button-secondary" @click="remove('discard', entry)">Discard</button>
+              <ScrapSale v-if="entry.battered" :name="state.displayName(entry)" :disabled="restoring === entry.key" @sell="(gp) => remove('sell', entry, gp)" />
+              <button v-else type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>
+              <button type="button" class="button button-secondary" :disabled="restoring === entry.key" @click="remove('discard', entry)">Discard</button>
             </div>
           </li>
         </ul>

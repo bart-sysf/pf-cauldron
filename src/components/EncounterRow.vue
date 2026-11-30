@@ -14,11 +14,12 @@ const ending = ref(false);
 
 function begin() {
   const uncanny = props.result.progression.uncannyDodge;
-  apply({ session: startEncounter(state.value) },
+  apply({ session: startEncounter(state.value, Boolean(props.result.progression.grit)) },
     `Round 1 · Flat-footed until your turn${uncanny ? ' (uncanny dodge keeps your Dex)' : ''}`);
 }
 function startMyTurn() {
-  const result = startTurn(props.catalog, props.choices, { features: props.result.features });
+  const { grit, ownedFeatIds } = props.result.progression;
+  const result = startTurn(props.catalog, props.choices, { features: props.result.features, grit: { active: Boolean(grit), noName: ownedFeatIds.has('no-name') } });
   apply({ session: result.choices.session, activeStates: result.choices.activeStates ?? [] }, result.flash);
 }
 </script>

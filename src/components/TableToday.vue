@@ -26,6 +26,7 @@ import { useTable, type TableProps } from './useTable';
 import { useTableUndo } from './useTableUndo';
 
 const props = defineProps<TableProps>();
+const emit = defineEmits<{ grit: [] }>();
 const { state, commit, locked } = useTable(props);
 const { apply } = useTableUndo(props);
 const casts = useSpellComponents(props);
@@ -133,7 +134,7 @@ function confirmRestore(choice: { returnComponents: boolean }) {
     `Restored ${spellName(spell.spellId)}${back ? ` · returned ${restoreComponents.value}` : ''}`);
   restoring.value = undefined;
 }
-const hasToday = computed(() => uses.value.length || casters.value.some(({ levels, prepared, orisons, cantrips }) =>
+const hasToday = computed(() => props.result.progression.grit || uses.value.length || casters.value.some(({ levels, prepared, orisons, cantrips }) =>
   levels.length || prepared.length || orisons.length || cantrips.length));
 
 // Rest
@@ -200,7 +201,7 @@ function applyRest() {
     return;
   }
   if (locked.value) return;
-  const next = rest(props.catalog, props.choices, amount, companionHealing.value, preset.value.endsWith('day') ? 24 : 8);
+  const next = rest(props.catalog, props.choices, amount, companionHealing.value, preset.value.endsWith('day') ? 24 : 8, Boolean(props.result.progression.grit));
   props.session.choices.activeStates = next.activeStates;
   props.session.choices.session = next.session;
   if (next.spells) props.session.choices.spells = next.spells;
@@ -228,6 +229,10 @@ function applyRest() {
       <button type="button" class="button button-secondary" @click="openRest"><FontAwesomeIcon :icon="icons.moon" class="button-icon" aria-hidden="true" />Rest</button>
     </div>
     <p v-if="!hasToday" class="section-note">Nothing to track yet. Daily powers and spell slots show up here.</p>
+    <div v-if="result.progression.grit" class="equipment-actions">
+      <span>{{ result.progression.grit.points }} of {{ result.progression.grit.maximum }} grit</span>
+      <button type="button" class="button button-secondary" @click="emit('grit')">Grit and deeds</button>
+    </div>
 
     <template v-if="uses.length">
       <h3 class="skill-heading">Feature uses</h3>
