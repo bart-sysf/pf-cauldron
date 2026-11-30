@@ -217,12 +217,12 @@ export function spellChoices(catalog: Catalog, characterClass: CharacterClass, l
     }
   } else if (casting.mode === 'spellbook') {
     if (level === 1 && (characterClass.id === 'wizard' || max >= 1)) {
-      add(1, 3 + Math.max(0, Math.floor(((score ?? 10) - 10) / 2)));
+      add(1, (characterClass.id === 'alchemist' ? 2 : 3) + Math.max(0, Math.floor(((score ?? 10) - 10) / 2)));
     } else if (level > 1) {
       const spellIds = catalog.spells.filter((spell) =>
         eligible(spell, characterClass, max, featureIds) && !ids.has(spell.id) && !paid.has(spell.id)).map(({ id }) => id);
       if (spellIds.length > 0) result.push({
-        id: `spells:${characterClass.id}:${level}:book`, name: characterClass.id === 'witch' ? 'Familiar spell additions' : 'Spellbook additions', count: Math.min(2, spellIds.length), spellIds, optional: characterClass.id === 'witch',
+        id: `spells:${characterClass.id}:${level}:book`, name: characterClass.id === 'witch' ? 'Familiar spell additions' : 'Spellbook additions', count: Math.min(characterClass.id === 'alchemist' ? 1 : 2, spellIds.length), spellIds, optional: characterClass.id === 'witch',
       });
     }
   }

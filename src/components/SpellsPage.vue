@@ -61,13 +61,14 @@ watch(() => api.sheetOpen.value && narrow.value, (open) => {
   if (open) void nextTick(() => document.getElementById('spell-search')?.focus());
 });
 
-function addScribed(spellId: string, source: ScribeSource, free: boolean) {
+function addScribed(spellId: string, source: ScribeSource, free: boolean,
+  confirmation?: { accessConfirmed: boolean; studySucceeded: boolean; wizardBook: boolean }) {
   const current = props.choices.inventory;
   const owner = caster.value?.id;
   const book = ctx.value;
-  if (!current || !book || (owner !== 'wizard' && owner !== 'magus')) return;
+  if (!current || !book || (owner !== 'wizard' && owner !== 'magus' && owner !== 'alchemist')) return;
   const outcome = scribe(current, props.catalog, spellId, source,
-    { free, book: book.spellbook, casting: book.casting, abilityScore: book.abilityScore }, ids(), owner);
+    { free, book: book.spellbook, casting: book.casting, abilityScore: book.abilityScore, ...confirmation }, ids(), owner);
   const spell = props.catalog.spells.find(({ id }) => id === spellId);
   const paid = outcome.ok ? -(outcome.inventory.log.at(-1)?.cp ?? 0) : 0;
   inventory.commitWithUndo(outcome, `Scribed ${spell?.name} for ${formatCoins(paid)}`);

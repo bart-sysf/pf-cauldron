@@ -317,8 +317,8 @@ entries:
   it('has a spell text for every APG spell and no others', () => {
     const texts = parseSpellTexts('texts/spells.yaml', readFileSync(new URL('texts/spells.yaml', apgRoot), 'utf8'));
     const ids = coreCatalog.spells.filter(({ id }) => coreCatalog.sourceIdByKind.spells[id] === 'apg').map(({ id }) => id);
-    expect(ids).toHaveLength(241);
-    expect(texts.size).toBe(241);
+    expect(ids).toHaveLength(251);
+    expect(texts.size).toBe(251);
     expect(ids.filter((id) => !texts.has(id))).toEqual([]);
     expect(texts.get('feather-step')?.description.length).toBeGreaterThan(0);
   });

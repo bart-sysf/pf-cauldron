@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { alignmentNames } from './types';
+import { alignmentNames, spellSubschools } from './types';
 
 const id = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
 const ability = z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha']);
@@ -582,6 +582,7 @@ const spellComponents = z.strictObject({
 const spell = z.strictObject({
   ...entity,
   school: z.string().trim().min(1),
+  subschool: z.enum(spellSubschools).optional(),
   descriptors: z.array(z.string().trim().min(1)),
   levels: z.record(id, z.number().int().min(0).max(9)),
   potion: z.literal(true).optional(),

@@ -65,7 +65,13 @@ export function useSpells(props: SpellsProps) {
     const id = classId.value;
     const before = clone(state.value);
     write(id, next);
-    if (message) flash(message, { label: 'Undo', run: () => { write(id, before); active.value = undefined; } });
+    const applied = JSON.stringify(props.session.choices.spells?.classes[id]);
+    if (message) flash(message, { label: 'Undo', run: () => {
+      if (props.session.status === 'conflict' || JSON.stringify(props.session.choices.spells?.classes[id]) !== applied) {
+        flash('That preparation change can no longer be undone.'); return;
+      }
+      write(id, before); active.value = undefined;
+    } });
   }
   // Domain slots fill themselves; persist them the first time the tab sees them.
   watch(state, (value) => {
@@ -111,6 +117,7 @@ export function useSpells(props: SpellsProps) {
   function removeAt(index: number) {
     const entry = prepared.value[index];
     if (!entry) return;
+    if (classId.value === 'alchemist' && entry.cast) return;
     const drop = new Set([index]);
     // An opposition spell holds two slots; removing one frees both.
     if (entry.slot === 'regular' && isOpposition(entry)) {
@@ -136,7 +143,7 @@ export function useSpells(props: SpellsProps) {
   function clearSlots() {
     const removed = prepared.value.filter((entry) => entry.slot !== 'domain').length;
     if (!removed) return;
-    commit({ ...state.value, prepared: clearAll(prepared.value) }, `Cleared ${removed} ${removed === 1 ? 'spell' : 'spells'}`);
+    commit({ ...state.value, prepared: clearAll(prepared.value, ctx.value) }, `Cleared ${removed} ${removed === 1 ? 'spell' : 'spells'}`);
     active.value = undefined;
   }
   function saveSet(name: string): string | undefined {

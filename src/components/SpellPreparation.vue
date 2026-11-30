@@ -62,7 +62,7 @@ const slotName = (row: Row) => row.entry
   ? (ctx.value.characterClass.id === 'witch' && sourceProblem(row.entry.spellId)?.name) || props.api.spellName(row.entry.spellId)
   : `an empty level ${row.level} slot`;
 const unavailable = (row: Row) => {
-  if (ctx.value.characterClass.id !== 'witch' || !row.entry || row.index === undefined) return;
+  if (!['witch', 'alchemist'].includes(ctx.value.characterClass.id) || !row.entry || row.index === undefined) return;
   const spell = findSpell(props.catalog, row.entry.spellId);
   if (!spell) return sourceProblem(row.entry.spellId)?.message ?? 'This spell is unavailable.';
   const availability = spellAvailability(spell, ctx.value, { level: row.level, slot: row.kind });
@@ -153,6 +153,9 @@ const status = computed(() => props.api.basedOnName.value
           <span class="slot-body">
             <template v-if="row.entry">
               <strong class="slot-name">{{ slotName(row) }}</strong>
+              <span v-if="row.entry.combinedFormulaId" class="slot-note">+ {{ api.spellName(row.entry.combinedFormulaId) }} · combined</span>
+              <span v-if="row.entry.infused" class="slot-note">Infused<template v-if="row.entry.infusion"> · {{ row.entry.infusion.recipient }} · {{ row.entry.infusion.state }}</template></span>
+              <span v-if="ctx.characterClass.id === 'alchemist' && row.entry.cast" class="slot-note">Committed until rest</span>
               <span v-if="unavailable(row)" class="slot-warning">{{ unavailable(row) }}</span>
               <span v-if="ctx.casting.patronNotes?.[row.entry.spellId]" class="slot-note">{{ ctx.casting.patronNotes[row.entry.spellId] }}</span>
               <span v-for="id in row.entry.metamagic ?? []" :key="id" class="mm">{{ metamagicTag(id) }}</span>
@@ -163,7 +166,7 @@ const status = computed(() => props.api.basedOnName.value
             <span v-else class="slot-empty">{{ emptyLabel(row) }}</span>
           </span>
           <span v-if="row.entry && row.index !== undefined" class="row-tools" @click.stop>
-            <button type="button" class="button-icon-only" :aria-label="`Remove ${api.spellName(row.entry.spellId)}`" @click="api.removeAt(row.index!)">
+            <button type="button" class="button-icon-only" :disabled="ctx.characterClass.id === 'alchemist' && row.entry.cast" :aria-label="`Remove ${api.spellName(row.entry.spellId)}`" @click="api.removeAt(row.index!)">
               <FontAwesomeIcon :icon="icons.xmark" /></button>
           </span>
         </li>

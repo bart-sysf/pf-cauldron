@@ -59,3 +59,9 @@ shown as text.
 ## Witch
 
 Witch progression, spell overlays, 12 patrons, 27 hexes and Extra Hex are summarized from the [Advanced Player’s Guide Witch](https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/witch.html) and [APG feats](https://legacy.aonprd.com/advancedPlayersGuide/advancedFeats.html#extra-hex). New spell stat lines retain individual PRD references in the text entries. Familiar profiles use the [published familiar statistics](https://legacy.aonprd.com/ultimateMagic/magic/newFamiliars.html) or the Bestiary’s dog and octopus with the young template, as directed by APG. The APG greensting scorpion benefit grants +2 initiative.
+
+## Alchemist
+
+Alchemist class progression, 29 ordinary discoveries, six grand discoveries and formula levels are summarized from the [APG Alchemist](https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/alchemist.html), APG pp. 26–33. Extra Bombs and Extra Discovery use the [APG feats](https://legacy.aonprd.com/advancedPlayersGuide/advancedFeats.html); bomb Weapon Focus variants use the Core feat prerequisites and the Alchemist bomb proficiency. Starting wealth uses the [APG base-class table](https://legacy.aonprd.com/advancedPlayersGuide/advancedBaseClasses.html#starting-wealth).
+
+The ten Alchemist-only formula records, component doses and Bomber’s Eye reminder use original summaries of the individual legacy PRD spell entries linked in `texts/spells.yaml`. Formula-copying reminders use [Core magical writings](https://legacy.aonprd.com/coreRuleBook/magic.html#arcane-magical-writings). These rules are Open Game Content under the OGL 1.0a; existing license and Section 15 attribution apply.

@@ -26,6 +26,9 @@ const inspected = ref('');
 const chosen = ref<string[]>([]);
 const heightenTo = ref(0);
 const problem = ref('');
+const infuse = ref(false);
+const combine = ref(false);
+const combinedFormulaId = ref('');
 
 const hasDomains = computed(() => heldDomains(ctx.value).length > 0);
 const domainSpellIds = computed(() => new Set(heldDomains(ctx.value).flatMap((domain) => Object.values(props.catalog.spellGrants.domains[domain] ?? {}))));
@@ -39,7 +42,9 @@ const heading = computed(() => {
   return label;
 });
 const schools = computed(() => [...new Set(props.catalog.spells.filter((spell) => slotLevelOf(spell) !== undefined).map(({ school }) => school))].sort());
-const owned = computed(() => props.catalog.feats.filter((feat) => feat.metamagic !== undefined && ctx.value.feats.has(feat.id)));
+const owned = computed(() => classId.value === 'alchemist' ? [] : props.catalog.feats.filter((feat) => feat.metamagic !== undefined && ctx.value.feats.has(feat.id)));
+const secondFormulae = computed(() => props.catalog.spells.filter((spell) => slotLevelOf(spell) !== undefined
+  && spellAvailability(spell, ctx.value, { level: slotLevelOf(spell)!, slot: 'regular' }).ok));
 
 interface Row { spell: Spell; availability: Availability; level: number; viaMetamagic: boolean }
 const rows = computed<Row[]>(() => {
@@ -62,7 +67,7 @@ const rows = computed<Row[]>(() => {
     const baseLevel = forSlot ?? (slot.slot === 'regular' && onlyDomain.value && domainLevel !== undefined ? Number(domainLevel) : level);
     if (baseLevel === undefined) continue;
     const viaMetamagic = baseLevel < slot.level && !query && metamagicFor(baseLevel, slot.level, ctx.value) !== undefined;
-    if (!query && baseLevel !== slot.level && !viaMetamagic) continue;
+    if (!query && (combine.value ? baseLevel > slot.level - 2 : baseLevel !== slot.level && !viaMetamagic)) continue;
     result.push({ spell, availability: spellAvailability(spell, ctx.value, slot), level: baseLevel, viaMetamagic });
   }
   return result;
@@ -89,6 +94,8 @@ const spellLevel = computed(() => {
   return rows.value.find((row) => row.spell.id === found.id)?.level ?? slotLevelOf(found) ?? 0;
 });
 const options = computed<PrepareOptions>(() => ({
+  infused: infuse.value ? true : undefined,
+  combinedFormulaId: combine.value ? combinedFormulaId.value || undefined : undefined,
   metamagic: chosen.value.length ? chosen.value : undefined,
   heightenTo: chosen.value.includes('heighten-spell') ? heightenTo.value || undefined : undefined,
 }));
@@ -149,6 +156,9 @@ function doPrepare(id = inspected.value, plain = false) {
   if (!problem.value) emit('prepared');
 }
 watch(target, (slot) => {
+  infuse.value = false;
+  combine.value = false;
+  combinedFormulaId.value = '';
   search.value = '';
   const held = slot?.index !== undefined ? props.api.prepared.value[slot.index]?.spellId : undefined;
   if (held) inspect(held);
@@ -203,6 +213,12 @@ watch(target, (slot) => {
   </section>
 
   <section class="spell-block spell-selected" aria-label="Selected spell">
+    <fieldset v-if="classId === 'alchemist'"><legend>Extract mixing · one minute per dose</legend>
+      <label v-if="ctx.features.has('alchemist-discovery-infusion')" class="check-row"><input v-model="infuse" type="checkbox" />Infuse</label>
+      <label v-if="ctx.features.has('alchemist-discovery-combine-extracts')" class="check-row"><input v-model="combine" type="checkbox" />Combine extracts</label>
+      <label v-if="combine" class="field">Second formula<select v-model="combinedFormulaId"><option value="">Choose a known formula</option><option v-for="formula in secondFormulae" :key="formula.id" :value="formula.id">{{ formula.name }} (level {{ slotLevelOf(formula) }})</option></select></label>
+      <p class="section-note">Combined extracts occupy one slot two levels above the higher formula. Empty slots may be mixed later.</p>
+    </fieldset>
     <template v-if="spell">
       <SpellInspector :spell="spell" :text="text" :catalog="catalog" :failed="api.textsFailed.value" :class-id="ctx.characterClass.id"
         :resolved-level="slotLevelOf(spell)" :inventory="inventory">

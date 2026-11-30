@@ -51,6 +51,7 @@ function detail(spellId: string, casterLevel: number, dc: number) {
 }
 
 const casters = computed(() => props.result.progression.classHistory.flatMap((entry) => {
+  if (entry.id === 'alchemist') return [];
   const characterClass = props.catalog.classes.find(({ id }) => id === entry.id);
   const casting = entry.casting;
   if (!casting || !characterClass || casting.casterLevel < 1) return [];

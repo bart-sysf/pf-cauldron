@@ -4,6 +4,7 @@ import type { AbilityId } from '../catalog/types.ts';
 import { companionTricks } from '../engine/companion-tricks.ts';
 import { oracleMountIds } from '../engine/companion';
 import { homebrewSourcesSchema } from '../catalog/homebrew-schema.ts';
+import { validMutagenDose } from '../engine/alchemist';
 
 const SCHEMA_VERSION = 4;
 const DATABASE_VERSION = 3;
@@ -201,10 +202,10 @@ function isInventory(value: unknown): boolean {
     && (entry.undone === undefined || typeof entry.undone === 'boolean')
     && (entry.tableEffect === undefined || (entry.kind === 'use' && entry.tableEffect === true))
     && (entry.spellId === undefined || (entry.kind === 'scribe' && typeof entry.spellId === 'string'))
-    && (entry.spellbookClass === undefined || (entry.kind === 'scribe' && entry.spellbookClass === 'magus'))
+    && (entry.spellbookClass === undefined || (entry.kind === 'scribe' && ['magus', 'alchemist'].includes(String(entry.spellbookClass))))
     && (entry.source === undefined || (entry.kind === 'scribe' && scribeSources.includes(entry.source as string))));
 }
-function isPreparedSpell(value: unknown): boolean {
+function isPreparedSpell(value: unknown, owner?: string, saved = false): boolean {
   return object(value) && Number.isInteger(value.slotLevel) && (value.slotLevel as number) >= 0 && (value.slotLevel as number) <= 9
     && typeof value.spellId === 'string' && ['regular', 'domain', 'school'].includes(value.slot as string)
     && (value.knowledgePool === undefined || value.knowledgePool === true)
@@ -214,6 +215,12 @@ function isPreparedSpell(value: unknown): boolean {
       || (Number.isInteger(value.heightenTo) && (value.heightenTo as number) >= 1 && (value.heightenTo as number) <= 9))
     && (value.backup === undefined || typeof value.backup === 'boolean') // Older records: ignored.
     && (value.cast === undefined || typeof value.cast === 'boolean')
+    && (value.infused === undefined || (owner === 'alchemist' && value.infused === true))
+    && (value.combinedFormulaId === undefined || (owner === 'alchemist' && typeof value.combinedFormulaId === 'string' && value.combinedFormulaId.length > 0))
+    && (value.infusion === undefined || (owner === 'alchemist' && !saved && value.infused === true && value.cast === true
+      && object(value.infusion) && witchHexLabel(value.infusion.recipient)
+      && value.infusion.recipient === (value.infusion.recipient as string).trim()
+      && ['outstanding', 'used', 'discarded'].includes(String(value.infusion.state))))
     && (value.components === undefined || (Array.isArray(value.components) && value.components.length <= 20 && value.components.every((use) =>
       object(use) && typeof use.itemId === 'string' && Number.isInteger(use.quantity) && (use.quantity as number) >= 1)))
     && (value.castAs === undefined || typeof value.castAs === 'string');
@@ -278,6 +285,11 @@ function isSession(value: unknown): boolean {
     && object(value.slotsUsed) && Object.values(value.slotsUsed).every((used) => Array.isArray(used) && used.every(count))
     && typeof value.notes === 'string' && value.notes.length <= 10000
     && (value.magus === undefined || isMagusSession(value.magus))
+    && (value.alchemist === undefined || (object(value.alchemist)
+      && Object.keys(value.alchemist).every((key) => key === 'dose' || key === 'active')
+      && (value.alchemist.dose === undefined || validMutagenDose(value.alchemist.dose))
+      && (value.alchemist.active === undefined || (validMutagenDose(value.alchemist.active)
+        && whole((value.alchemist.active as unknown as Record<string, unknown>).roundsLeft, 1, 12000)))))
     && (value.witchHexes === undefined || isWitchHexSession(value.witchHexes));
 }
 function uniqueIds(value: unknown, max: number): boolean {
@@ -294,11 +306,11 @@ function isMagusSession(value: unknown): boolean {
       && whole(enhancement.bonus, 0, 5) && whole(enhancement.rounds, 1, 10) && uniqueIds(enhancement.abilities, 10)));
 }
 function isSpells(value: unknown): boolean {
-  return object(value) && stringList(value.favorites) && object(value.classes) && Object.values(value.classes).every((entry) =>
-    object(entry) && Array.isArray(entry.prepared) && entry.prepared.every(isPreparedSpell)
+  return object(value) && stringList(value.favorites) && object(value.classes) && Object.entries(value.classes).every(([owner, entry]) =>
+    object(entry) && Array.isArray(entry.prepared) && entry.prepared.every((row) => isPreparedSpell(row, owner))
     && Array.isArray(entry.saved) && entry.saved.every((set) => object(set) && typeof set.id === 'string'
       && typeof set.name === 'string' && set.name.length >= 1 && set.name.length <= 40
-      && Array.isArray(set.prepared) && set.prepared.every(isPreparedSpell))
+      && Array.isArray(set.prepared) && set.prepared.every((row) => isPreparedSpell(row, owner, true)))
     && (entry.basedOn === undefined || typeof entry.basedOn === 'string'));
 }
 const whole = (value: unknown, min: number, max = Number.MAX_SAFE_INTEGER) =>

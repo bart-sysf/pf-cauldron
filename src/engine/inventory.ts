@@ -617,19 +617,26 @@ export type ScribeSource = NonNullable<InventoryTransaction['source']>;
 export const scribeCost = (spellLevel: number) => spellLevel === 0 ? 500 : spellLevel * spellLevel * 1000;
 const scribeLabels: Record<ScribeSource, string> = { scroll: 'from a scroll', spellbook: 'from another spellbook', other: 'by research' };
 
-export type SpellbookClass = 'wizard' | 'magus';
+export type SpellbookClass = 'wizard' | 'magus' | 'alchemist';
 type BookLevels = { spellLevels?: Record<string, number> };
 
 /** Writes a spell into the chosen spellbook. The book is derived from the log. */
 export function scribe(inventory: Inventory, catalog: Catalog, spellId: string, source: ScribeSource,
-  options: { free?: boolean; book?: ReadonlySet<string>; casting?: BookLevels; abilityScore?: number | null },
+  options: { free?: boolean; book?: ReadonlySet<string>; casting?: BookLevels; abilityScore?: number | null;
+    accessConfirmed?: boolean; studySucceeded?: boolean; wizardBook?: boolean },
   ids: Ids, owner: SpellbookClass = 'wizard'): Outcome {
   const spell = catalog.spells.find(({ id }) => id === spellId);
   const level = spell?.levels[owner];
   if (!spell || level === undefined) return refuse(`That spell is not on the ${owner} list.`);
+  if (owner === 'alchemist') {
+    if (source !== 'spellbook' || !options.accessConfirmed || !options.studySucceeded || options.free) {
+      return refuse('Confirm access to a book and a successful study check before copying a formula. A failed check can be retried in one week.');
+    }
+    if (options.wizardBook && spell.levels.wizard === undefined) return refuse('That formula is not in a Wizard spellbook.');
+  }
   const book = options.book ?? spellbookIds({ inventory }, catalog, undefined, owner);
   if (book.has(spellId)) return refuse('That spell is already in your spellbook.');
-  if (owner === 'magus' && options.abilityScore !== undefined && (options.abilityScore ?? 0) < 10 + level) {
+  if ((owner === 'magus' || owner === 'alchemist') && options.abilityScore !== undefined && (options.abilityScore ?? 0) < 10 + level) {
     return refuse(`Needs Intelligence ${10 + level} to add that spell.`);
   }
   const pages = pageProblem(catalog, book, spellId, owner, options.casting);
@@ -640,7 +647,7 @@ export function scribe(inventory: Inventory, catalog: Catalog, spellId: string, 
     ok: true,
     inventory: log({ ...inventory, coins: inventory.coins - cost }, {
       id: ids.id, at: ids.at, kind: 'scribe', label: `Scribed ${spell.name} ${scribeLabels[source]}`, cp: 0 - cost, spellId, source,
-      ...(owner === 'magus' ? { spellbookClass: owner } : {}),
+      ...(owner !== 'wizard' ? { spellbookClass: owner } : {}),
     }),
   };
 }
@@ -670,6 +677,7 @@ export const spellbookPages = (catalog: Catalog, ids: Iterable<string>, owner: S
 /** A refusal when the spell doesn't fit the pages that are left. */
 export function pageProblem(catalog: Catalog, ids: Iterable<string>, spellId: string, owner: SpellbookClass = 'wizard',
   casting?: BookLevels): string | undefined {
+  if (owner === 'alchemist') return undefined;
   const left = Math.max(0, spellbookCapacity - spellbookPages(catalog, ids, owner, casting));
   const needs = spellPages(catalog, spellId, owner, casting);
   if (needs <= left) return undefined;
@@ -757,7 +765,7 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
 }
 
 export const startingWealth: Record<string, number> = {
-  barbarian: 3, bard: 3, cleric: 4, druid: 2, fighter: 5, magus: 4, monk: 1, oracle: 3, paladin: 5, ranger: 5, rogue: 4, sorcerer: 2, witch: 3, wizard: 2,
+  alchemist: 3, barbarian: 3, bard: 3, cleric: 4, druid: 2, fighter: 5, magus: 4, monk: 1, oracle: 3, paladin: 5, ranger: 5, rogue: 4, sorcerer: 2, witch: 3, wizard: 2,
 };
 export function startingGold(catalog: Catalog, classId: string) {
   const dice = startingWealth[classId];

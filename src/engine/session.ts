@@ -2,6 +2,7 @@ import type { AbilityId, Catalog } from '../catalog/types';
 import { customStatNames, emptySession, type CharacterChoices, type CombatOptionId, type CustomModifier, type TableSession } from './character';
 import { combatOptionNames, optionDisabled, optionEffects, type OptionContext } from './combat';
 import type { FeatureView, SourcedEffect, StateView } from './features';
+import { advanceMutagen } from './alchemist';
 
 export type HpState = 'dead' | 'dying' | 'disabled' | 'unconscious' | 'staggered';
 export const hpStateNames: Record<HpState, string> = {
@@ -25,7 +26,7 @@ export function sessionEffects(catalog: Catalog, session: TableSession, options?
 }
 
 export const hasSessionEffects = (session: TableSession | undefined) =>
-  Boolean(session && (session.effects.length || session.custom.length || Object.keys(session.options ?? {}).length || session.mounted?.move));
+  Boolean(session && (session.alchemist?.active || session.effects.length || session.custom.length || Object.keys(session.options ?? {}).length || session.mounted?.move));
 
 /** Current HP is `max - damage`. Con is the current Constitution score. */
 export function hpState(max: number, session: TableSession, con: number): HpState | undefined {
@@ -168,12 +169,12 @@ function clearEncounterStates(catalog: Catalog, active: CharacterChoices['active
 }
 
 /** Settles a rest: heals, clears temporary effects, restores uses, and ends buffs and fatigue. */
-export function rest(catalog: Catalog, choices: CharacterChoices, healed: number, companionHealed = 0): CharacterChoices {
+export function rest(catalog: Catalog, choices: CharacterChoices, healed: number, companionHealed = 0, restHours = 8): CharacterChoices {
   const session = choices.session ?? emptySession();
   const { companion, mounted: _mounted, magus: _magus, ...combatless } = clearCombat(session);
   const companionDamage = Math.max(0, (companion?.damage ?? 0) - Math.max(0, companionHealed));
   const buffs = new Set(catalog.conditions.filter(({ category }) => category === 'buff').map(({ id }) => id));
-  const kept = session.effects.filter((id) => !buffs.has(id) && id !== 'fatigued' && id !== 'exhausted' && id !== 'flat-footed');
+  const kept = session.effects.filter((id) => !buffs.has(id) && id !== 'bomber-s-eye' && id !== 'fatigued' && id !== 'exhausted' && id !== 'flat-footed');
   const effects = session.effects.includes('exhausted') ? [...kept, 'fatigued'] : kept;
   const rounds = Object.fromEntries(Object.entries(session.rounds ?? {}).filter(([key]) =>
     key.startsWith('custom:') ? true : effects.includes(key)));
@@ -181,7 +182,7 @@ export function rest(catalog: Catalog, choices: CharacterChoices, healed: number
     ...choices,
     activeStates: clearEncounterStates(catalog, choices.activeStates),
     session: {
-      ...combatless, damage: Math.max(0, session.damage - Math.max(0, healed)), nonlethal: 0, temp: 0,
+      ...advanceMutagen(combatless, restHours * 600), damage: Math.max(0, session.damage - Math.max(0, healed)), nonlethal: 0, temp: 0,
       ...(companionDamage > 0 ? { companion: { damage: companionDamage, nonlethal: 0 } } : {}),
       effects, rounds, amounts: Object.fromEntries(Object.entries(session.amounts ?? {}).filter(([id]) => effects.includes(id))),
       spentUses: {}, slotsUsed: {},
@@ -193,7 +194,7 @@ export function rest(catalog: Catalog, choices: CharacterChoices, healed: number
       ...choices.spells,
       classes: Object.fromEntries(Object.entries(choices.spells.classes).map(([id, entry]) => [id, {
         ...entry, prepared: entry.prepared.filter(({ knowledgePool }) => !knowledgePool)
-          .map(({ cast: _cast, components: _components, ...spell }) => spell),
+          .map(({ cast: _cast, components: _components, infusion: _infusion, ...spell }) => spell),
       }])),
     };
   }
@@ -391,7 +392,7 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
   const notes: string[] = [];
   const ended: string[] = [];
   let next: CharacterChoices = choices;
-  let session: TableSession = before;
+  let session: TableSession = advanceMutagen(before, 1);
 
   // 1. The first turn ends the surprise; later turns count rounds.
   if (!before.encounter.acted) {

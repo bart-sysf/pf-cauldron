@@ -15,7 +15,8 @@ const open = reactive<Record<number, boolean>>({});
 const sourceNames = { scroll: 'Scroll', spellbook: 'Another spellbook', other: 'Research' } as const;
 
 const ids = computed(() => [...(ctx.value.spellbook ?? [])]);
-const owner = computed(() => ctx.value.characterClass.id === 'magus' ? 'magus' : 'wizard');
+const owner = computed(() => ctx.value.characterClass.id === 'alchemist' ? 'alchemist' : ctx.value.characterClass.id === 'magus' ? 'magus' : 'wizard');
+const alchemist = computed(() => owner.value === 'alchemist');
 const witch = computed(() => ctx.value.characterClass.id === 'witch');
 const pagesOf = (id: string) => witch.value ? 0 : spellPages(props.catalog, id, owner.value, ctx.value.casting);
 const levelOf = (id: string) => {
@@ -58,10 +59,11 @@ const collapsed = (group: { level: number; spells: unknown[] }) => !(open[group.
 <template>
   <div class="spellbook">
     <section class="form-section equipment-block" aria-labelledby="book-heading">
-      <h2 id="book-heading">{{ witch ? 'Familiar spells' : 'Spellbook' }}</h2>
-      <p v-if="!witch" class="book-pages" role="status"><strong>{{ pages }} of {{ spellbookCapacity }} pages</strong></p>
+      <h2 id="book-heading">{{ witch ? 'Familiar spells' : alchemist ? 'Formula book' : 'Spellbook' }}</h2>
+      <p v-if="alchemist" class="section-note">{{ pages }} pages in your formula collection. A standard volume holds 100 pages; manage additional volumes at the table.</p>
+      <p v-else-if="!witch" class="book-pages" role="status"><strong>{{ pages }} of {{ spellbookCapacity }} pages</strong></p>
       <div v-if="!witch" class="book-meter" aria-hidden="true"><span :style="{ inlineSize: `${Math.min(100, pages)}%` }"></span></div>
-      <button type="button" class="button button-secondary" :disabled="locked || ctx.missingFamiliar" @click="emit('add')">{{ witch ? 'Learn spell' : 'Add to spellbook' }}</button>
+      <button type="button" class="button button-secondary" :disabled="locked || ctx.missingFamiliar" @click="emit('add')">{{ witch ? 'Learn spell' : alchemist ? 'Copy formula' : 'Add to spellbook' }}</button>
       <button v-if="canUndo" type="button" class="button button-secondary" @click="emit('undo')">Undo learning attempt</button>
       <p v-if="ctx.missingFamiliar">Choose a familiar before learning or preparing Witch spells.</p>
     </section>

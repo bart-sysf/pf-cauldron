@@ -1,0 +1,222 @@
+kind: spell-levels
+entries:
+  - spell: ant-haul
+    levels: { alchemist: 1 }
+  - spell: comprehend-languages
+    levels: { alchemist: 1 }
+  - spell: crafter-s-fortune
+    levels: { alchemist: 1 }
+  - spell: cure-light-wounds
+    levels: { alchemist: 1 }
+  - spell: detect-secret-doors
+    levels: { alchemist: 1 }
+  - spell: detect-undead
+    levels: { alchemist: 1 }
+  - spell: disguise-self
+    levels: { alchemist: 1 }
+  - spell: endure-elements
+    levels: { alchemist: 1 }
+  - spell: enlarge-person
+    levels: { alchemist: 1 }
+  - spell: expeditious-retreat
+    levels: { alchemist: 1 }
+  - spell: identify
+    levels: { alchemist: 1 }
+  - spell: jump
+    levels: { alchemist: 1 }
+  - spell: keen-senses
+    levels: { alchemist: 1 }
+  - spell: negate-aroma
+    levels: { alchemist: 1 }
+  - spell: reduce-person
+    levels: { alchemist: 1 }
+  - spell: shield
+    levels: { alchemist: 1 }
+  - spell: stone-fist
+    levels: { alchemist: 1 }
+  - spell: touch-of-the-sea
+    levels: { alchemist: 1 }
+  - spell: true-strike
+    levels: { alchemist: 1 }
+  - spell: aid
+    levels: { alchemist: 2 }
+  - spell: alter-self
+    levels: { alchemist: 2 }
+  - spell: barkskin
+    levels: { alchemist: 2 }
+  - spell: bear-s-endurance
+    levels: { alchemist: 2 }
+  - spell: blur
+    levels: { alchemist: 2 }
+  - spell: bull-s-strength
+    levels: { alchemist: 2 }
+  - spell: cat-s-grace
+    levels: { alchemist: 2 }
+  - spell: cure-moderate-wounds
+    levels: { alchemist: 2 }
+  - spell: darkvision
+    levels: { alchemist: 2 }
+  - spell: delay-poison
+    levels: { alchemist: 2 }
+  - spell: detect-thoughts
+    levels: { alchemist: 2 }
+  - spell: eagle-s-splendor
+    levels: { alchemist: 2 }
+  - spell: elemental-touch
+    levels: { alchemist: 2 }
+  - spell: false-life
+    levels: { alchemist: 2 }
+  - spell: fire-breath
+    levels: { alchemist: 2 }
+  - spell: fox-s-cunning
+    levels: { alchemist: 2 }
+  - spell: invisibility
+    levels: { alchemist: 2 }
+  - spell: levitate
+    levels: { alchemist: 2 }
+  - spell: owl-s-wisdom
+    levels: { alchemist: 2 }
+  - spell: perceive-cues
+    levels: { alchemist: 2 }
+  - spell: protection-from-arrows
+    levels: { alchemist: 2 }
+  - spell: resist-energy
+    levels: { alchemist: 2 }
+  - spell: restoration-lesser
+    levels: { alchemist: 2 }
+  - spell: see-invisibility
+    levels: { alchemist: 2 }
+  - spell: spider-climb
+    levels: { alchemist: 2 }
+  - spell: undetectable-alignment
+    levels: { alchemist: 2 }
+  - spell: vomit-swarm
+    levels: { alchemist: 2 }
+  - spell: arcane-sight
+    levels: { alchemist: 3 }
+  - spell: beast-shape-i
+    levels: { alchemist: 3 }
+  - spell: bloodhound
+    levels: { alchemist: 3 }
+  - spell: cure-serious-wounds
+    levels: { alchemist: 3 }
+  - spell: displacement
+    levels: { alchemist: 3 }
+  - spell: draconic-reservoir
+    levels: { alchemist: 3 }
+  - spell: elemental-aura
+    levels: { alchemist: 3 }
+  - spell: fly
+    levels: { alchemist: 3 }
+  - spell: gaseous-form
+    levels: { alchemist: 3 }
+  - spell: haste
+    levels: { alchemist: 3 }
+  - spell: heroism
+    levels: { alchemist: 3 }
+  - spell: nondetection
+    levels: { alchemist: 3 }
+  - spell: protection-from-energy
+    levels: { alchemist: 3 }
+  - spell: rage
+    levels: { alchemist: 3 }
+  - spell: remove-blindness-deafness
+    levels: { alchemist: 3 }
+  - spell: remove-curse
+    levels: { alchemist: 3 }
+  - spell: remove-disease
+    levels: { alchemist: 3 }
+  - spell: seek-thoughts
+    levels: { alchemist: 3 }
+  - spell: thorn-body
+    levels: { alchemist: 3 }
+  - spell: tongues
+    levels: { alchemist: 3 }
+  - spell: water-breathing
+    levels: { alchemist: 3 }
+  - spell: air-walk
+    levels: { alchemist: 4 }
+  - spell: arcane-eye
+    levels: { alchemist: 4 }
+  - spell: beast-shape-ii
+    levels: { alchemist: 4 }
+  - spell: cure-critical-wounds
+    levels: { alchemist: 4 }
+  - spell: death-ward
+    levels: { alchemist: 4 }
+  - spell: detonate
+    levels: { alchemist: 4 }
+  - spell: discern-lies
+    levels: { alchemist: 4 }
+  - spell: dragon-s-breath
+    levels: { alchemist: 4 }
+  - spell: elemental-body-i
+    levels: { alchemist: 4 }
+  - spell: fire-shield
+    levels: { alchemist: 4 }
+  - spell: fluid-form
+    levels: { alchemist: 4 }
+  - spell: freedom-of-movement
+    levels: { alchemist: 4 }
+  - spell: invisibility-greater
+    levels: { alchemist: 4 }
+  - spell: neutralize-poison
+    levels: { alchemist: 4 }
+  - spell: restoration
+    levels: { alchemist: 4 }
+  - spell: spell-immunity
+    levels: { alchemist: 4 }
+  - spell: stoneskin
+    levels: { alchemist: 4 }
+  - spell: beast-shape-iii
+    levels: { alchemist: 5 }
+  - spell: contact-other-plane
+    levels: { alchemist: 5 }
+  - spell: dream
+    levels: { alchemist: 5 }
+  - spell: elemental-body-ii
+    levels: { alchemist: 5 }
+  - spell: magic-jar
+    levels: { alchemist: 5 }
+  - spell: nightmare
+    levels: { alchemist: 5 }
+  - spell: overland-flight
+    levels: { alchemist: 5 }
+  - spell: planar-adaptation
+    levels: { alchemist: 5 }
+  - spell: plant-shape-i
+    levels: { alchemist: 5 }
+  - spell: polymorph
+    levels: { alchemist: 5 }
+  - spell: sending
+    levels: { alchemist: 5 }
+  - spell: spell-resistance
+    levels: { alchemist: 5 }
+  - spell: analyze-dweomer
+    levels: { alchemist: 6 }
+  - spell: beast-shape-iv
+    levels: { alchemist: 6 }
+  - spell: elemental-body-iii
+    levels: { alchemist: 6 }
+  - spell: eyebite
+    levels: { alchemist: 6 }
+  - spell: form-of-the-dragon-i
+    levels: { alchemist: 6 }
+  - spell: giant-form-i
+    levels: { alchemist: 6 }
+  - spell: heal
+    levels: { alchemist: 6 }
+  - spell: mislead
+    levels: { alchemist: 6 }
+  - spell: plant-shape-ii
+    levels: { alchemist: 6 }
+  - spell: shadow-walk
+    levels: { alchemist: 6 }
+  - spell: statue
+    levels: { alchemist: 6 }
+  - spell: transformation
+    levels: { alchemist: 6 }
+  - spell: true-seeing
+    levels: { alchemist: 6 }
+  - spell: wind-walk
+    levels: { alchemist: 6 }

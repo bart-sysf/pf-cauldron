@@ -1,0 +1,9 @@
+kind: conditions
+entries:
+  - id: bomber-s-eye
+    name: Bomber's Eye
+    category: buff
+    spell: bomber-s-eye
+    summary: Add 10 ft. to thrown weapon range increments and +1 insight to thrown attacks. The bomb card includes these benefits; apply them to other thrown attacks at the table.
+    duration: { perLevel: 1 }
+    effects: []

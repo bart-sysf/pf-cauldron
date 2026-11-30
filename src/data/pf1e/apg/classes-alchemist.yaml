@@ -1,0 +1,164 @@
+# Pathfinder RPG Advanced Player's Guide Alchemist. See PROVENANCE.md.
+kind: classes
+entries:
+  - id: alchemist
+    name: Alchemist
+    hitDie: 8
+    skillRanks: 4
+    bab: 0
+    fort: 2
+    ref: 2
+    will: 0
+    classSkills:
+      - craft-alchemy
+      - craft-armor
+      - craft-baskets
+      - craft-books
+      - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
+      - craft-clothing
+      - craft-glass
+      - craft-jewelry
+      - craft-leather
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
+      - craft-traps
+      - craft-weapons
+      - fly
+      - heal
+      - knowledge-arcana
+      - knowledge-nature
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
+      - profession-farmer
+      - profession-fisherman
+      - profession-gambler
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
+      - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
+      - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
+      - profession-warden
+      - profession-woodcutter
+      - spellcraft
+      - use-magic-device
+      - appraise
+      - disable-device
+      - perception
+      - sleight-of-hand
+      - survival
+    effects: []
+    features: [Alchemy, Bomb, Brew Potion, Mutagen, Throw Anything]
+    proficiencies: [simple-weapons, light-armor]
+    progression:
+      bab: medium
+      goodSaves: [fort, ref]
+      casting: { ability: int, firstLevel: 1, casterLevelOffset: 0, mode: spellbook, atWill: false }
+      levels:
+        - level: 1
+          features: ["Alchemy", "Bomb", "Brew Potion", "Mutagen", "Throw Anything"]
+          featureIds: ["alchemist-alchemy", "alchemist-bomb", "alchemist-brew-potion", "alchemist-mutagen", "alchemist-throw-anything"]
+          slots: [null, 1]
+        - level: 2
+          features: ["Discovery", "Poison Use", "Poison Resistance"]
+          featureIds: ["alchemist-discovery", "alchemist-poison-use", "alchemist-poison-resistance"]
+          slots: [null, 2]
+        - level: 3
+          features: ["Swift Alchemy"]
+          featureIds: ["alchemist-swift-alchemy"]
+          slots: [null, 3]
+        - level: 4
+          features: []
+          featureIds: []
+          slots: [null, 3, 1]
+        - level: 5
+          features: []
+          featureIds: []
+          slots: [null, 4, 2]
+        - level: 6
+          features: ["Swift Poisoning"]
+          featureIds: ["alchemist-swift-poisoning"]
+          slots: [null, 4, 3]
+        - level: 7
+          features: []
+          featureIds: []
+          slots: [null, 4, 3, 1]
+        - level: 8
+          features: []
+          featureIds: []
+          slots: [null, 4, 4, 2]
+        - level: 9
+          features: []
+          featureIds: []
+          slots: [null, 5, 4, 3]
+        - level: 10
+          features: []
+          featureIds: []
+          slots: [null, 5, 4, 3, 1]
+        - level: 11
+          features: []
+          featureIds: []
+          slots: [null, 5, 4, 4, 2]
+        - level: 12
+          features: []
+          featureIds: []
+          slots: [null, 5, 5, 4, 3]
+        - level: 13
+          features: []
+          featureIds: []
+          slots: [null, 5, 5, 4, 3, 1]
+        - level: 14
+          features: ["Persistent Mutagen"]
+          featureIds: ["alchemist-persistent-mutagen"]
+          slots: [null, 5, 5, 4, 4, 2]
+        - level: 15
+          features: []
+          featureIds: []
+          slots: [null, 5, 5, 5, 4, 3]
+        - level: 16
+          features: []
+          featureIds: []
+          slots: [null, 5, 5, 5, 4, 3, 1]
+        - level: 17
+          features: []
+          featureIds: []
+          slots: [null, 5, 5, 5, 4, 4, 2]
+        - level: 18
+          features: ["Instant Alchemy"]
+          featureIds: ["alchemist-instant-alchemy"]
+          slots: [null, 5, 5, 5, 5, 4, 3]
+        - level: 19
+          features: []
+          featureIds: []
+          slots: [null, 5, 5, 5, 5, 5, 4]
+        - level: 20
+          features: ["Grand Discovery"]
+          featureIds: ["alchemist-grand-discovery"]
+          slots: [null, 5, 5, 5, 5, 5, 5]

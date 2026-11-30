@@ -28,7 +28,7 @@ describe('equipment catalog', () => {
   });
 
   it('has a weapon item for every Weapon Focus target', () => {
-    const skipped = new Set(['ray', 'grapple', 'unarmed-strike', 'light-shield', 'heavy-shield', 'light-spiked-shield', 'heavy-spiked-shield', 'spiked-armor']);
+    const skipped = new Set(['ray', 'grapple', 'bomb', 'unarmed-strike', 'light-shield', 'heavy-shield', 'light-spiked-shield', 'heavy-spiked-shield', 'spiked-armor']);
     const weapons = new Set(coreCatalog.items.filter(({ type }) => type === 'weapon').map(({ id }) => id));
     const targets = coreCatalog.feats.flatMap(({ parameter }) => parameter?.baseId === 'weapon-focus' ? [parameter.target] : []);
     expect(targets.length).toBeGreaterThan(70);
