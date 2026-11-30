@@ -145,6 +145,7 @@ export interface FirearmLine {
   range?: string;
   load: string;
   broken: boolean;
+  breakCause?: InventoryEntry['breakCause'];
   /** False for the culverin and fire lance, which have no `ammo`. */
   usesAmmo: boolean;
   loads: { name: string; quantity: number; misfire: string; load?: string }[];
@@ -155,7 +156,7 @@ export interface FirearmLine {
 const loadSteps = ['full-round action', 'standard action', 'move action', 'free action'];
 
 /** The firearm part of a weapon line: misfire values, loading, range and the ammunition carried. */
-export function firearmLine(catalog: Catalog, weapon: Weapon, entry: Partial<CustomEntry> & Pick<InventoryEntry, 'size'> & { broken?: true },
+export function firearmLine(catalog: Catalog, weapon: Weapon, entry: Partial<CustomEntry> & Pick<InventoryEntry, 'size' | 'broken' | 'breakCause'>,
   inventory: Inventory | undefined, proficient: boolean, feats: ReadonlySet<string>, misfireChange: number, trained = false): FirearmLine {
   const gun = weapon.firearm!;
   const early = gun.kind === 'early';
@@ -192,6 +193,7 @@ export function firearmLine(catalog: Catalog, weapon: Weapon, entry: Partial<Cus
   const metal = catalog.items.find(({ id }) => id === 'metal-cartridge');
   const headerLoad = early || metal?.type !== 'ammunition' ? 0 : metal.firearm?.misfire ?? 0;
   const notes: string[] = [];
+  if (entry.battered) notes.push('Anyone else treats this firearm as broken.');
   if (gun.scatter) notes.push(gun.scatter.cone ? `Scatter: ${gun.scatter.cone}-ft. cone with pellets, −2 on each attack roll` : 'Scatter');
   if (weapon.hands === 2) notes.push('One hand: −4 on attack rolls');
   if (early && (broken || gun.alwaysBroken)) {
@@ -204,7 +206,7 @@ export function firearmLine(catalog: Catalog, weapon: Weapon, entry: Partial<Cus
     ...(increment ? { range: gun.normalAc ? `Max range ${increment * 5} ft.`
       : early ? `Touch AC within ${increment} ft. · Max range ${increment * 5} ft.`
         : `Touch AC within ${increment * 5} ft. · Max range ${increment * 10} ft.` } : {}),
-    load: `Load: ${loadSteps[start]}${suffix}`, broken, usesAmmo: Boolean(weapon.ammo), loads: [...rows.values()],
+    load: `Load: ${loadSteps[start]}${suffix}`, broken, breakCause: entry.breakCause, usesAmmo: Boolean(weapon.ammo), loads: [...rows.values()],
     ...(early ? { powder: { doses, shots: Math.floor(doses / (gun.powder ?? 1)) } } : {}),
     notes,
   };
@@ -348,7 +350,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     return undefined;
   };
   /** One weapon's line. `damageGrip` is the grip that decides Strength damage. */
-  const make = (key: string, weapon: Weapon, entry: Pick<InventoryEntry, 'size' | 'strengthRating' | 'broken'> & Partial<CustomEntry>,
+  const make = (key: string, weapon: Weapon, entry: Pick<InventoryEntry, 'size' | 'strengthRating' | 'broken' | 'breakCause'> & Partial<CustomEntry>,
     grip: NonNullable<InventoryEntry['grip']>, mode: 'melee' | 'thrown' | 'ranged', inHand: boolean,
     unarmed?: { damage?: string }, damageGrip: NonNullable<InventoryEntry['grip']> = grip): WeaponLine => {
     const notes: string[] = [];

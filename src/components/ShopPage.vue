@@ -8,7 +8,8 @@ import { isCustomizable } from '../engine/customization';
 import { effectDescription } from '../engine/choices';
 import { vsText } from '../engine/features';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
-import { acquire, isBasicAmmo, ownedCount, priceRangeProblem, sell, unitPrice, unitWeight } from '../engine/inventory';
+import { acquire, gunsmithUpgradeKey, isBasicAmmo, ownedCount, priceRangeProblem, sell, unitPrice, unitWeight } from '../engine/inventory';
+import ScrapSale from './ScrapSale.vue';
 import { payService, type ServicePayment } from '../engine/services';
 import { icons } from '../icons';
 import ItemCustomizer from './ItemCustomizer.vue';
@@ -186,13 +187,14 @@ const locationHint = (entry: { location: string; container?: string }) => {
   if (entry.location === 'stored') return 'Stored';
   return entry.container ? 'In a container' : 'Carried';
 };
-function sellStack(key: string, quantity: number) {
+const restoring = computed(() => gunsmithUpgradeKey(props.choices.crafting));
+function sellStack(key: string, quantity: number, scrapGp?: number) {
   if (!inventory.value) return;
   const entry = inventory.value.entries.find((candidate) => candidate.key === key);
-  const outcome = sell(inventory.value, props.catalog, key, quantity, ids(), { freeAmmo: props.choices.house?.freeAmmo === true });
+  const outcome = sell(inventory.value, props.catalog, key, quantity, ids(), { freeAmmo: props.choices.house?.freeAmmo === true, scrapGp, crafting: props.choices.crafting });
   const equipped = entry?.location === 'equipped';
   state.commitWithUndo(outcome, equipped && entry && outcome.ok
-    ? `Unequipped and sold ${state.displayName(entry)} for ${formatCoins(state.salePrice({ ...entry, quantity }))}` : undefined);
+    ? `Unequipped and sold ${state.displayName(entry)} for ${formatCoins(outcome.inventory.coins - inventory.value.coins)}` : undefined);
 }
 /** Your gear grouped by type, in the shop's category order, each group sorted by name. */
 const gearGroups = computed(() => categories.value.flatMap(({ id, label }) => {
@@ -371,8 +373,9 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
             <ul class="equipment-list">
               <li v-for="{ entry } in group.entries" :key="entry.key" class="gear-row">
                 <span class="equipment-name"><strong>{{ state.displayName(entry) }}</strong>
-                  <span class="section-note">× {{ entry.quantity }} · {{ locationHint(entry) }} · Sells for {{ formatCoins(state.salePrice(entry)) }}</span></span>
-                <button type="button" class="button button-secondary" :aria-label="`Sell ${state.displayName(entry)}`" @click="sellStack(entry.key, entry.quantity)">Sell</button>
+                  <span class="section-note">× {{ entry.quantity }} · {{ locationHint(entry) }}<template v-if="!entry.battered"> · Sells for {{ formatCoins(state.salePrice(entry)) }}</template></span></span>
+                <ScrapSale v-if="entry.battered" :name="state.displayName(entry)" :disabled="restoring === entry.key" @sell="(gp) => sellStack(entry.key, 1, gp)" />
+                <button v-else type="button" class="button button-secondary" :aria-label="`Sell ${state.displayName(entry)}`" @click="sellStack(entry.key, entry.quantity)">Sell</button>
               </li>
             </ul>
           </section>

@@ -12,7 +12,7 @@ const props = defineProps<{
   /** A carried weapon: compact, with a Draw button. */
   carried?: boolean;
 }>();
-const emit = defineEmits<{ draw: []; broken: [on: boolean] }>();
+const emit = defineEmits<{ draw: []; broken: [on: boolean, cause?: 'misfire'] }>();
 const open = ref(false);
 
 const categoryNames = { unarmed: 'Unarmed', light: 'Light', 'one-handed': 'One-handed', 'two-handed': 'Two-handed', ranged: 'Ranged' } as const;
@@ -61,8 +61,12 @@ const f = computed(() => props.line.firearm);
       <p v-else-if="f.usesAmmo" class="weapon-note">No firearm ammunition carried</p>
       <p v-if="f.powder" class="weapon-note">Black powder: {{ f.powder.doses }} doses ({{ f.powder.shots }} shots)</p>
       <ul v-if="f.notes.length" class="weapon-note-list"><li v-for="note in f.notes" :key="note">{{ note }}</li></ul>
-      <button type="button" class="button button-secondary" data-testid="weapon-broken" :aria-pressed="f.broken"
-        @click="emit('broken', !f.broken)">Broken</button>
+      <p v-if="f.breakCause === 'misfire'" class="weapon-note">Broken by misfire</p>
+      <div class="equipment-actions">
+        <button type="button" class="button button-secondary" data-testid="weapon-broken"
+          @click="emit('broken', !f.broken)">{{ f.broken ? 'Mark repaired' : 'Mark broken' }}</button>
+        <button v-if="f.breakCause !== 'misfire'" type="button" class="button button-secondary" @click="emit('broken', true, 'misfire')">Mark misfire</button>
+      </div>
     </div>
     <p v-if="sneak" class="weapon-note">{{ sneak }}</p>
     <ul v-if="line.notes.length && !carried" class="weapon-note-list"><li v-for="note in line.notes" :key="note">{{ note }}</li></ul>

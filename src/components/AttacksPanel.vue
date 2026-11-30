@@ -43,18 +43,18 @@ function draw(line: WeaponLine) {
   const name = entry ? customName(props.catalog, entry) : line.name;
   apply({ inventory: outcome.inventory }, `Drew ${name}${outcome.moved.length ? ` · ${outcome.moved.join(', ')} back to carried` : ''}`);
 }
-function setBrokenLine(line: WeaponLine, on: boolean) {
+function setBrokenLine(line: WeaponLine, on: boolean, cause?: 'misfire') {
   const inventory = props.choices.inventory;
   const key = line.key.replace(/:(thrown|melee)$/, '');
   const entry = inventory?.entries.find((candidate) => candidate.key === key);
   if (!inventory || !entry) return;
-  const outcome = setBroken(inventory, props.catalog, key, on, { key: crypto.randomUUID(), id: crypto.randomUUID(), at: new Date().toISOString() });
+  const outcome = setBroken(inventory, props.catalog, key, on, { key: crypto.randomUUID(), id: crypto.randomUUID(), at: new Date().toISOString() }, cause);
   if (!outcome.ok) {
     props.session.message = outcome.message;
     return;
   }
   const name = customName(props.catalog, entry);
-  apply({ inventory: outcome.inventory }, on ? `${name} is broken` : `${name} is repaired`);
+  apply({ inventory: outcome.inventory }, cause ? `${name} misfired` : on ? `${name} is broken` : `${name} is repaired`);
 }
 const twoNote = computed(() => {
   const t = two.value;
@@ -76,7 +76,7 @@ const twoOpen = ref(false);
     <p v-for="maneuver in combat.magusManeuvers" :key="maneuver.name" class="section-note">Maneuver Mastery · {{ maneuver.name }} CMB {{ signed(maneuver.cmb) }}</p>
     <p v-if="!weapons.length" class="section-note">No weapon in hand. Equip one on the Inventory page.</p>
     <ul class="weapon-list">
-      <WeaponCard v-for="line in inHand" :key="line.key" :line="line" :plain="plain(line)" :sneak="sneak(line)" @broken="(on) => setBrokenLine(line, on)" />
+      <WeaponCard v-for="line in inHand" :key="line.key" :line="line" :plain="plain(line)" :sneak="sneak(line)" @broken="(on, cause) => setBrokenLine(line, on, cause)" />
       <li v-if="two" class="weapon weapon-hand weapon-both" :class="{ blocked: two.blocked }">
         <button type="button" class="weapon-main" :aria-expanded="twoOpen" @click="twoOpen = !twoOpen">
           <span class="weapon-name">Both weapons<small>{{ twoNote }}</small></span>
@@ -97,7 +97,7 @@ const twoOpen = ref(false);
     <template v-if="carried.length">
       <h3 class="skill-heading">Carried · draw first</h3>
       <ul class="weapon-list">
-        <WeaponCard v-for="line in carried" :key="line.key" :line="line" :plain="plain(line)" :sneak="sneak(line)" carried @draw="draw(line)" @broken="(on) => setBrokenLine(line, on)" />
+        <WeaponCard v-for="line in carried" :key="line.key" :line="line" :plain="plain(line)" :sneak="sneak(line)" carried @draw="draw(line)" @broken="(on, cause) => setBrokenLine(line, on, cause)" />
       </ul>
       <p class="section-note">Drawing a weapon is a move action, or part of a move with BAB +1 or higher.</p>
     </template>
