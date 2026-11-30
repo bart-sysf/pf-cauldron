@@ -3,7 +3,7 @@ import { spellItemBasis } from '../engine/spell-items';
 import { documentSchema } from './schema';
 import {
   abilityNames, combatOptionGates, gateIds, sessionGates, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
-  type Entity, type Effect, type GrantOwner, type Manifest, type Prerequisite,
+  type ActivationResource, type Entity, type Effect, type GrantOwner, type Item, type ItemActivation, type Manifest, type Prerequisite,
 } from './types';
 
 function fail(location: string, message: string): never {
@@ -376,6 +376,65 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const conditionIds = new Set(catalog.conditions.map(({ id }) => id));
   for (const entry of catalog.items) {
     if (entry.onUse) references(`${entryLocation('items', entry.id)}.onUse.condition`, [entry.onUse.condition], conditionIds);
+  }
+  const placements: Record<string, string[]> = {
+    wondrous: ['worn', 'held', 'carried'], armor: ['worn', 'carried'], shield: ['worn', 'wielded', 'carried'],
+    weapon: ['wielded', 'carried'], ammunition: ['wielded', 'carried'], gear: ['worn', 'held', 'carried'], 'spell-item': ['held', 'carried'],
+  };
+  function checkActivations(activations: ItemActivation[] | undefined, resources: Record<string, ActivationResource> | undefined, location: string, owner: Item | undefined) {
+    const pools = resources ?? {};
+    if (activations === undefined) {
+      if (resources !== undefined) fail(`${location}.activationResources`, 'resources require activations');
+      return;
+    }
+    const seen = new Set<string>();
+    for (const [index, power] of activations.entries()) {
+      const at = `${location}.activations.${index}`;
+      if (seen.has(power.id)) fail(`${at}.id`, `duplicate activation ${power.id}`);
+      seen.add(power.id);
+      if (owner && power.placement && !placements[owner.type]!.includes(power.placement)) {
+        fail(`${at}.placement`, `${power.placement} is not a placement for ${owner.type} items`);
+      }
+      if (power.trigger !== undefined && power.outcomes.length < 2 && !power.outcomes.some(({ effects }) => effects.length)) {
+        fail(`${at}.trigger`, 'a trigger needs outcomes to record');
+      }
+      const outcomeIds = new Set<string>();
+      const spends = [power.spend, ...power.outcomes.map(({ spend }) => spend)];
+      for (const [spendIndex, spend] of spends.entries()) {
+        if (!spend) continue;
+        const resource = pools[spend.resource];
+        const where = spendIndex === 0 ? `${at}.spend` : `${at}.outcomes.${spendIndex - 1}.spend`;
+        if (!resource) fail(`${where}.resource`, `unknown resource ${spend.resource}`);
+        if (spend.amount > resource.capacity) fail(`${where}.amount`, `${spend.resource} holds only ${resource.capacity}`);
+      }
+      for (const [outcomeIndex, outcome] of power.outcomes.entries()) {
+        const where = `${at}.outcomes.${outcomeIndex}`;
+        if (outcomeIds.has(outcome.id)) fail(`${where}.id`, `duplicate outcome ${outcome.id}`);
+        outcomeIds.add(outcome.id);
+        for (const [effectIndex, effect] of outcome.effects.entries()) {
+          const here = `${where}.effects.${effectIndex}`;
+          if (effect.condition) references(`${here}.condition`, [effect.condition], conditionIds);
+          if (effect.condition && effect.target !== 'self') fail(`${here}.condition`, 'only a self effect applies a sheet condition');
+          if (effect.sheet && effect.target !== 'self') fail(`${here}.sheet`, 'only a self effect changes the sheet');
+          if (effect.sheet) checkEffects(`${here}.sheet`, effect.sheet);
+          if (effect.target === 'target' && !effect.label) fail(`${here}.label`, 'a target effect needs a label');
+          if (effect.duration.kind === 'round-pool') {
+            const resource = pools[effect.duration.resource];
+            if (resource?.kind !== 'round-pool') fail(`${here}.duration.resource`, `unknown round pool ${effect.duration.resource}`);
+            if (effect.clock === 'reported') fail(`${here}.clock`, 'a round pool is paid by the owner');
+          }
+          if (effect.duration.kind === 'turn-boundary' && effect.clock !== 'owner-turn') fail(`${here}.clock`, 'a turn boundary uses the owner-turn clock');
+          if (effect.duration.kind === 'dice' && effect.duration.sides * effect.duration.count < 1) fail(`${here}.duration`, 'empty dice');
+        }
+      }
+    }
+  }
+  for (const entry of catalog.items) {
+    checkActivations(entry.activations, entry.activationResources, `${entryLocation('items', entry.id)}`, entry);
+    if (entry.lootOnly && entry.activations === undefined && entry.type !== 'gear') fail(`${entryLocation('items', entry.id)}.lootOnly`, 'loot-only items must have activations');
+  }
+  for (const ability of catalog.itemAbilities) {
+    checkActivations(ability.activations, ability.activationResources, entryLocation('item-abilities', ability.id), undefined);
   }
   for (const condition of catalog.conditions) {
     const location = entryLocation('conditions', condition.id);

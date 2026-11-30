@@ -1,0 +1,31 @@
+# Ultimate Combat magic ammunition with round-based effects. Collected 2026-11-30 from the legacy PRD
+# (https://legacy.aonprd.com/ultimateEquipment/magicArmsAndArmor/specificMagicWeapons.html#tracer-bullet), Open Game Content under the OGL 1.0a.
+kind: items
+entries:
+  - id: tracer-bullet
+    name: "Tracer bullet"
+    type: ammunition
+    price: 10000
+    weight: 0
+    bundle: 1
+    made: [metal]
+    countsAs: firearm-bullet
+    firearm: { kind: early }
+    note: "A creature the bullet hits glows for 1d4 rounds and takes a −2 penalty to AC against ranged attacks."
+    activations:
+      - id: trace
+        name: Fire the bullet
+        action: { kind: trigger, text: "When fired" }
+        placement: carried
+        trigger: The shot
+        rules: One bullet is spent whether it hits or misses. On a hit the target glows for 1d4 rounds and has −2 AC against ranged attacks.
+        outcomes:
+          - id: hit
+            name: Hit
+            consume: true
+            effects:
+              - { target: target, label: Glowing, duration: { kind: dice, count: 1, sides: 4 }, clock: reported, expiry: [] }
+          - id: miss
+            name: Miss
+            consume: true
+            effects: []
