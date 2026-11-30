@@ -1,3 +1,11 @@
+## [1.34.2](https://github.com/bart-sysf/pf-cauldron/compare/v1.34.1...v1.34.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* harden the public server before launch ([c7bdf52](https://github.com/bart-sysf/pf-cauldron/commit/c7bdf52c22a3d574fd44c21653a3fae6956e4a0b))
+* show the Buy me a coffee button as an image again ([56b96fa](https://github.com/bart-sysf/pf-cauldron/commit/56b96fadc3414a5dee8503760aa4b86ec6ca8a7d))
+
 ## [1.34.1](https://github.com/bart-sysf/pf-cauldron/compare/v1.34.0...v1.34.1) (2026-11-30)
 
 
