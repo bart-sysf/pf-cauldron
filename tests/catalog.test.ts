@@ -14,6 +14,7 @@ const ueRoot = new URL('../src/data/pf1e/ue/', import.meta.url);
 const ucRoot = new URL('../src/data/pf1e/uc/', import.meta.url);
 const umRoot = new URL('../src/data/pf1e/um/', import.meta.url);
 const carrionCrownRoot = new URL('../src/data/pf1e/carrion-crown/', import.meta.url);
+const ucaRoot = new URL('../src/data/pf1e/uca/', import.meta.url);
 const coreBook = 'Pathfinder RPG Core Rulebook';
 const isCore = (kind: 'spells' | 'feats', id: string) => coreCatalog.sourceByKind[kind][id] === coreBook;
 const extension = () => yamlFiles(new URL('./fixtures/catalog/extension/', import.meta.url), 'extension/');
@@ -69,7 +70,7 @@ describe('catalog', () => {
   it('loads the bundled catalog through the same YAML entry point', () => {
     expect(coreCatalog).toEqual(loadCatalog({
       ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'),
-      ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'), ...yamlFiles(umRoot, 'um/'),
+      ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'), ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'),
     }));
   }, 10_000);
   it('loads the item effects from their owning books', () => {
@@ -571,5 +572,43 @@ entries:
     effects: []
 `;
     expect(() => loadCatalog(input)).toThrow(/features-invalid.yaml.*stances belong to a feat and have no uses or choices/);
+  });
+});
+
+describe('Ultimate Campaign catalog', () => {
+  it('holds the traits, drawbacks and story feats', () => {
+    const options = coreCatalog.choiceOptions.filter(({ id }) => id.startsWith('uca-trait-'));
+    expect(options.filter(({ groupId }) => groupId === 'character-traits')).toHaveLength(138);
+    // The planned count was 13, but the 174 options span 14 traits that ask the player to choose.
+    expect(coreCatalog.choiceGrants.filter(({ id }) => /^uca-trait-.+-choice$/.test(id))).toHaveLength(14);
+    expect(options.filter(({ groupId }) => groupId === 'character-trait-choices')).toHaveLength(174);
+    expect(coreCatalog.choiceOptions.filter(({ groupId }) => groupId === 'drawbacks')).toHaveLength(17);
+    expect(coreCatalog.feats.filter(({ story }) => story)).toHaveLength(26);
+    expect(coreCatalog.features.filter(({ state }) => state?.story)).toHaveLength(26);
+  });
+  it('records which source reprints an Advanced Player\'s Guide trait', () => {
+    expect(coreCatalog.reprintedIn['choice-options']['apg-trait-reactionary']).toEqual(['uca']);
+    expect(coreCatalog.reprintedIn['choice-grants']['character-traits']).toEqual(['uca']);
+    expect(coreCatalog.reprintedIn.features['trait-reactionary']).toEqual(['uca']);
+    expect(loadCatalog(files()).reprintedIn).toEqual({});
+  });
+  const manifest = 'kind: manifest\nid: test-reprint\nname: Reprint test\nversion: 1.0.0\nruleset: pf1e\nlicense: OGL-1.0a\nsourceUrl: https://example.com\n';
+  it('rejects a reprint of an unknown id', () => {
+    const input = { ...files(), 'extra/manifest.yaml': manifest, 'extra/reprints.yaml': 'kind: reprints\nentries:\n  - { kind: features, ids: [nope] }\n' };
+    expect(() => loadCatalog(input)).toThrow('extra/reprints.yaml: unknown features nope');
+  });
+  it('rejects a source that reprints its own entry', () => {
+    const input = { ...files(), 'reprints.yaml': 'kind: reprints\nentries:\n  - { kind: features, ids: [dwarf-hatred] }\n' };
+    expect(() => loadCatalog(input)).toThrow('reprints.yaml: dwarf-hatred already belongs to core');
+  });
+  it('lets a second source reprint a core entry', () => {
+    const input = { ...files(), 'extra/manifest.yaml': manifest, 'extra/reprints.yaml': 'kind: reprints\nentries:\n  - { kind: features, ids: [dwarf-hatred] }\n' };
+    expect(loadCatalog(input).reprintedIn.features['dwarf-hatred']).toEqual(['test-reprint']);
+  });
+  it('requires a goal state for every story feat', () => {
+    const feat = 'kind: feats\nentries:\n  - { id: lonely-story, name: Lonely, category: general, story: { goal: Go, completion: Done }, prerequisites: [], effects: [] }\n';
+    expect(() => loadCatalog({ ...files(), 'lonely.yaml': feat })).toThrow('lonely.yaml: story feat lonely-story needs a feature with state lonely-story-goal');
+    const feature = 'kind: features\nentries:\n  - { id: lonely-story, name: Lonely, source: { kind: feat, featId: lonely-story }, summary: Alone, state: { id: lonely-story-goal, name: Goal completed, story: true }, effects: [] }\n';
+    expect(loadCatalog({ ...files(), 'lonely.yaml': feat, 'lonely-features.yaml': feature }).feats.some(({ id }) => id === 'lonely-story')).toBe(true);
   });
 });

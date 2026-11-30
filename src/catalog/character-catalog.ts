@@ -28,9 +28,17 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
     domains: { ...base.spellGrants.domains }, bloodlines: { ...base.spellGrants.bloodlines }, oracle: { ...base.spellGrants.oracle },
     witch: { ...base.spellGrants.witch },
   } };
+  // An entry that another source reprints stays while any of its sources is on.
   const off = (kind: string, id: string) => {
     const manifest = base.sourceIdByKind[kind]?.[id];
-    return manifest !== undefined && disabled.has(manifest) ? manifest : undefined;
+    if (manifest === undefined || !disabled.has(manifest)) return undefined;
+    return (base.reprintedIn[kind]?.[id] ?? []).every((other) => disabled.has(other)) ? manifest : undefined;
+  };
+  const reprintBook = (kind: string, id: string) => {
+    const manifest = base.sourceIdByKind[kind]?.[id];
+    if (manifest === undefined || !disabled.has(manifest)) return undefined;
+    const other = base.reprintedIn[kind]?.[id]?.find((entry) => !disabled.has(entry));
+    return other && labels.get(other);
   };
   for (const [list, kind] of Object.entries(lists) as [keyof typeof lists, string][]) {
     const entries = base[list] as { id: string; name: string }[];
@@ -41,6 +49,22 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
       turnedOff[`${kind}:${entry.id}`] = { name: entry.name, source: labels.get(manifest) ?? manifest };
       return false;
     });
+  }
+  const sourceByKind: Record<string, Record<string, string>> = {
+    ...base.sourceByKind, items: { ...base.sourceByKind.items }, features: { ...base.sourceByKind.features },
+  };
+  for (const [list, kind] of [['choiceOptions', 'choice-options'], ['choiceGrants', 'choice-grants']] as const) {
+    if (sourceByKind[kind]) sourceByKind[kind] = { ...sourceByKind[kind] };
+    (catalog[list] as { id: string; source?: string }[]) = (catalog[list] as { id: string; source?: string }[]).map((entry) => {
+      const book = reprintBook(kind, entry.id);
+      if (book === undefined) return entry;
+      if (sourceByKind[kind]) sourceByKind[kind][entry.id] = book;
+      return { ...entry, source: book };
+    });
+  }
+  for (const feature of catalog.features) {
+    const book = reprintBook('features', feature.id);
+    if (book !== undefined) sourceByKind.features[feature.id] = book;
   }
   // Campaign traits share the standard trait allowance with APG traits.
   if (!catalog.choiceGrants.some(({ id }) => id === traitGrant)) {
@@ -85,7 +109,6 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
     }
   }
   const sourceById = { ...base.sourceById };
-  const sourceByKind = { ...base.sourceByKind, items: { ...base.sourceByKind.items }, features: { ...base.sourceByKind.features } };
   const items = [...catalog.items];
   const features = [...catalog.features];
   for (const source of homebrew) {

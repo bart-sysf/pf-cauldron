@@ -237,6 +237,8 @@ export interface Feat extends Entity {
   /** Feature id whose uses this feat spends. */
   spends?: string;
   combat?: PowerCombat;
+  /** A story feat: its goal and the benefit once the feature's `-goal` state is on. */
+  story?: { goal: string; completion: string };
 }
 
 export type FeatureSource =
@@ -286,6 +288,8 @@ export interface Feature extends Entity {
     blockedBy?: string[];
     /** Condition added when the state ends, lasting `roundsPerRound` × rounds spent. */
     after?: { effect: string; roundsPerRound: number };
+    /** A story feat's goal: persists, and is switched on the Features list rather than the stat block. */
+    story?: true;
   };
   /** Text after the first dice value on attack cards. */
   combatNote?: string;
@@ -660,6 +664,8 @@ export interface Catalog {
   sourceByKind: Record<string, Record<string, string>>;
   /** Same keys as `sourceByKind`, plus `choice-grants` and `spell-grants:*`. Values are manifest ids. */
   sourceIdByKind: Record<string, Record<string, string>>;
+  /** kind → entry id → ids of the other sources that reprint it, in file order. `{}` when nothing is reprinted. */
+  reprintedIn: Record<string, Record<string, string[]>>;
   choiceGroups: ChoiceGroup[];
   choiceGrants: ChoiceGrant[];
   choiceOptions: ChoiceOption[];

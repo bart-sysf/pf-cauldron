@@ -31,11 +31,11 @@ it('hides disabled campaign traits and explains saved campaign picks', () => {
 });
 
 it('offers Carrion Crown campaign traits to a cleric with APG turned off', () => {
-  const result = sheet(character(['cc-trait-chance-savior'], { classId: 'cleric', disabledSources: ['apg'] }));
+  const result = sheet(character(['cc-trait-chance-savior'], { classId: 'cleric', disabledSources: ['apg', 'uca'] }));
   expect(slot(result)).toMatchObject({ allowed: 2, used: 1, selected: [{ effective: true }] });
   expect(option(result, 'cc-trait-teachers-pet')).toMatchObject({ traitList: 'campaign' });
   expect(option(result, 'apg-trait-reactionary')).toBeUndefined();
-  const bothOff = sheet(character(['cc-trait-chance-savior'], { disabledSources: ['apg', 'carrion-crown'] }));
+  const bothOff = sheet(character(['cc-trait-chance-savior'], { disabledSources: ['apg', 'uca', 'carrion-crown'] }));
   expect(slot(bothOff)?.poolKind).toBe('unavailable');
 });
 

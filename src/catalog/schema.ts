@@ -284,6 +284,8 @@ const feat = z.strictObject({
   metamagic: z.union([z.number().int().min(0).max(4), z.literal('heighten')]).optional(),
   spends: id.optional(),
   combat: powerCombat.optional(),
+  /** Story feats: the goal to reach and the benefit once the feature's `-goal` state is on. */
+  story: z.strictObject({ goal: z.string().trim().min(1), completion: z.string().trim().min(1) }).optional(),
 });
 const featureValue = z.strictObject({
   label: z.string().trim().min(1),
@@ -333,8 +335,12 @@ const feature = z.strictObject({
     choose: amount.optional(),
     blockedBy: z.array(id).min(1).optional(),
     after: z.strictObject({ effect: id, roundsPerRound: z.number().int().min(1).max(10) }).optional(),
+    /** A story feat's goal: persists until switched off, and is not a stat-block toggle. */
+    story: z.literal(true).optional(),
   }).refine((state) => state.choose === undefined || state.choices !== undefined, {
     error: 'choose requires choices', path: ['choose'],
+  }).refine((state) => !state.story || (!state.encounter && !state.stance && !state.choices), {
+    error: 'a story state cannot be an encounter state, a stance or have choices', path: ['story'],
   }).optional(),
   combatNote: z.string().trim().min(1).optional(),
   combat: powerCombat.optional(),
@@ -717,8 +723,14 @@ const manifest = z.strictObject({
   defaultOff: z.literal(true).optional(),
 });
 
+const reprintKind = z.enum(['choice-options', 'choice-grants', 'features']);
+
 export const documentSchema = z.discriminatedUnion('kind', [
   manifest,
+  z.strictObject({
+    kind: z.literal('reprints'),
+    entries: z.array(z.strictObject({ kind: reprintKind, ids: z.array(id).min(1) })),
+  }),
   z.strictObject({ kind: z.literal('choice-groups'), entries: z.array(choiceGroup) }),
   z.strictObject({ kind: z.literal('choice-grants'), entries: z.array(choiceGrant) }),
   z.strictObject({ kind: z.literal('choice-options'), entries: z.array(choiceOption) }),

@@ -766,7 +766,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
     <div class="character-workspace">
       <DashboardStats v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" @toggle-state="toggleState" />
       <div class="character-content" @focusin="rememberContentFocus">
-        <CharacterReview v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" @toggle-favorite="toggleFavorite" />
+        <CharacterReview v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" @toggle-favorite="toggleFavorite" @toggle-state="toggleState" />
         <div v-else-if="lockedSection" class="builder-form">
           <section class="form-section">
             <p>These starting choices were committed when this character advanced. The character sheet shows the current totals and details.</p>
