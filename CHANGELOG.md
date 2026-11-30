@@ -1,3 +1,10 @@
+## [1.34.1](https://github.com/bart-sysf/pf-cauldron/compare/v1.34.0...v1.34.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* clarify character choices and align dashboard spacing ([a8904a9](https://github.com/bart-sysf/pf-cauldron/commit/a8904a9967dd90c38ed643bf1d7a194614724b17))
+
 # [1.34.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.33.0...v1.34.0) (2026-11-30)
 
 
