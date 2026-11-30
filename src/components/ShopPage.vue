@@ -156,7 +156,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
 
 /** What a magic item does, in the words the inspector uses. */
 function effectSummary(item: Wondrous) {
-  const names: Record<string, string> = { ac: 'AC', saves: 'all saves', speed: 'speed' };
+  const names: Record<string, string> = { ac: 'AC', cmd: 'CMD', saves: 'all saves', speed: 'speed', fort: 'Fortitude', ref: 'Reflex', will: 'Will' };
   return item.effects.flatMap((effect) => {
     if (effect.kind === 'ability-bonus' && typeof effect.value === 'number') return [`+${effect.value} ${abilityNames[effect.ability]}`];
     if (effect.kind === 'stat-modifier' && typeof effect.value === 'number') {
