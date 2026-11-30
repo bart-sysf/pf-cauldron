@@ -6,6 +6,7 @@ import { formatCoins } from '../engine/coins';
 import type { Customization } from '../engine/customization';
 import { isCustomizable } from '../engine/customization';
 import { effectDescription } from '../engine/choices';
+import { vsText } from '../engine/features';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
 import { acquire, isBasicAmmo, ownedCount, priceRangeProblem, sell, unitPrice, unitWeight } from '../engine/inventory';
 import { payService, type ServicePayment } from '../engine/services';
@@ -158,10 +159,22 @@ function effectSummary(item: Wondrous) {
   const names: Record<string, string> = { ac: 'AC', saves: 'all saves', speed: 'speed' };
   return item.effects.flatMap((effect) => {
     if (effect.kind === 'ability-bonus' && typeof effect.value === 'number') return [`+${effect.value} ${abilityNames[effect.ability]}`];
-    if (effect.kind === 'stat-modifier' && typeof effect.value === 'number') return [`+${effect.value} ${names[effect.stat] ?? effect.stat}${effect.bonusType ? ` (${effect.bonusType.replace('-', ' ')})` : ''}`];
+    if (effect.kind === 'stat-modifier' && typeof effect.value === 'number') {
+      return [`+${effect.value} ${names[effect.stat] ?? effect.stat}${effect.bonusType ? ` (${effect.bonusType.replace('-', ' ')})` : ''}${effect.vs ? ` ${vsText(effect.vs)}` : ''}`];
+    }
     if (effect.kind === 'skill-modifier' && typeof effect.value === 'number') {
       const skill = props.catalog.skills.find(({ id }) => id === effect.skill)?.name ?? effect.skill;
-      return [`+${effect.value} ${skill}${effect.vs ? ` ${effect.vs}` : ''}`];
+      return [`+${effect.value} ${skill}${effect.vs ? ` ${vsText(effect.vs)}` : ''}`];
+    }
+    if (effect.kind === 'defense' && typeof effect.value !== 'object') {
+      if (effect.defense === 'resist') return [`Resist ${effect.label} ${effect.value}`];
+      if (effect.defense === 'immunity') return [`Immune to ${effect.label}`];
+      if (effect.defense === 'sense') return [effect.value === undefined ? effect.label : `${effect.label} ${effect.value} ft`];
+      return [];
+    }
+    if (effect.kind === 'untrained-skill') {
+      const skill = props.catalog.skills.find(({ id }) => id === effect.skill)?.name ?? effect.skill;
+      return [`${skill} can be used untrained`];
     }
     if (effect.kind === 'feature-modifier' || effect.kind === 'extra-choice') return [effectDescription(effect, undefined, props.catalog)];
     return [];
