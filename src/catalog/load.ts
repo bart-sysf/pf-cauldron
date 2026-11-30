@@ -229,7 +229,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (predicate.kind === 'feat') references(location, [predicate.id], feats);
     if (predicate.kind === 'feat-count') references(`${location}.ids`, predicate.ids, feats);
     if (predicate.kind === 'any-of') predicate.rules.forEach((rule, index) => checkOwner(`${location}.rules.${index}`, rule));
-    if (predicate.kind === 'without-class-feature') references(`${location}.ids`, predicate.ids, optionIds);
+    if (predicate.kind === 'without-class-feature') references(`${location}.ids`, predicate.ids, new Set([...optionIds, ...featureIds]));
     if (predicate.kind === 'races') references(`${location}.ids`, predicate.ids, races);
     if (predicate.kind === 'racial-trait') references(`${location}.ids`, predicate.ids, raceFeatureIds);
   }

@@ -1,0 +1,144 @@
+kind: classes
+entries:
+  - id: gunslinger
+    name: Gunslinger
+    hitDie: 10
+    skillRanks: 4
+    bab: 1
+    fort: 2
+    ref: 2
+    will: 0
+    classSkills:
+      - acrobatics
+      - bluff
+      - climb
+      - craft-alchemy
+      - craft-armor
+      - craft-baskets
+      - craft-books
+      - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
+      - craft-clothing
+      - craft-glass
+      - craft-jewelry
+      - craft-leather
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
+      - craft-traps
+      - craft-weapons
+      - handle-animal
+      - heal
+      - intimidate
+      - knowledge-engineering
+      - knowledge-local
+      - perception
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
+      - profession-farmer
+      - profession-fisherman
+      - profession-gambler
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
+      - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
+      - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
+      - profession-warden
+      - profession-woodcutter
+      - ride
+      - sleight-of-hand
+      - survival
+      - swim
+    effects: []
+    features: ["Grit", "Gunsmith", "Deeds"]
+    proficiencies: [simple-weapons, martial-weapons, firearms, light-armor]
+    progression:
+      bab: fast
+      goodSaves: [fort, ref]
+      levels:
+        - level: 1
+          features: ["Grit", "Gunsmith", "Deadeye", "Gunslinger's Dodge", "Quick Clear"]
+          featureIds: [gunslinger-grit, gunslinger-gunsmith, gunslinger-deadeye, gunslinger-gunslingers-dodge, gunslinger-quick-clear]
+        - level: 2
+          features: ["Nimble"]
+          featureIds: [gunslinger-nimble]
+        - level: 3
+          features: ["Gunslinger Initiative", "Pistol-Whip", "Utility Shot"]
+          featureIds: [gunslinger-gunslinger-initiative, gunslinger-pistol-whip, gunslinger-utility-shot]
+        - level: 4
+          features: ["Bonus Feat"]
+          featureIds: [gunslinger-bonus]
+        - level: 5
+          features: ["Gun Training"]
+          featureIds: [gunslinger-training]
+        - level: 6
+          features: ["Nimble"]
+          featureIds: [gunslinger-nimble]
+        - level: 7
+          features: ["Dead Shot", "Startling Shot", "Targeting"]
+          featureIds: [gunslinger-dead-shot, gunslinger-startling-shot, gunslinger-targeting]
+        - level: 8
+          features: ["Bonus Feat"]
+          featureIds: [gunslinger-bonus]
+        - level: 9
+          features: ["Gun Training"]
+          featureIds: [gunslinger-training]
+        - level: 10
+          features: ["Nimble"]
+          featureIds: [gunslinger-nimble]
+        - level: 11
+          features: ["Bleeding Wound", "Expert Loading", "Lightning Reload"]
+          featureIds: [gunslinger-bleeding-wound, gunslinger-expert-loading, gunslinger-lightning-reload]
+        - level: 12
+          features: ["Bonus Feat"]
+          featureIds: [gunslinger-bonus]
+        - level: 13
+          features: ["Gun Training"]
+          featureIds: [gunslinger-training]
+        - level: 14
+          features: ["Nimble"]
+          featureIds: [gunslinger-nimble]
+        - level: 15
+          features: ["Evasive", "Menacing Shot", "Slinger's Luck"]
+          featureIds: [gunslinger-evasive, gunslinger-menacing-shot, gunslinger-slingers-luck]
+        - level: 16
+          features: ["Bonus Feat"]
+          featureIds: [gunslinger-bonus]
+        - level: 17
+          features: ["Gun Training"]
+          featureIds: [gunslinger-training]
+        - level: 18
+          features: ["Nimble"]
+          featureIds: [gunslinger-nimble]
+        - level: 19
+          features: ["Cheat Death", "Death's Shot", "Stunning Shot"]
+          featureIds: [gunslinger-cheat-death, gunslinger-deaths-shot, gunslinger-stunning-shot]
+        - level: 20
+          features: ["True Grit", "Bonus Feat"]
+          featureIds: [gunslinger-true-grit, gunslinger-bonus]

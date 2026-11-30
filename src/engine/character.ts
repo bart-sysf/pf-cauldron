@@ -149,6 +149,7 @@ export interface WitchHexSession { minute: number; cooldowns: WitchHexCooldown[]
 
 export interface MutagenDose { tier: 'base' | 'greater' | 'grand' | 'true'; scores: ('str' | 'dex' | 'con')[] }
 export interface TableSession {
+  grit?: { points: number; signatureUsed?: true; noNameRounds?: number };
   alchemist?: { dose?: MutagenDose; active?: MutagenDose & { roundsLeft: number } };
   witchHexes?: WitchHexSession;
   magus?: { enhancement?: { key: string; bonus: number; abilities: string[]; rounds: number }; knowledge?: string[] };

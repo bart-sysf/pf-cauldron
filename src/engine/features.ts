@@ -8,6 +8,7 @@ import { stack, type TypedValue } from './modifiers';
 import { mergeClassFeatures } from './multiclass';
 import { evaluateScale } from './scale';
 import { enhancedInventory } from './magus';
+import { gritPool } from './gunslinger';
 
 const abilityIds = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
 type Modifiers = Record<AbilityId, number | null>;
@@ -145,6 +146,8 @@ export interface SheetInput {
   activeStates: readonly string[];
   options?: TableSession['options'];
   magusEnhancement?: NonNullable<TableSession['magus']>['enhancement'];
+  tableGrit?: TableSession['grit'];
+  extraGrit?: number;
   mounted?: boolean;
   sourcedEffects: readonly SourcedEffect[];
   base: { bab: number; fort: number; ref: number; will: number };
@@ -338,6 +341,10 @@ export function evaluateSheet(input: SheetInput) {
   const modifiers = Object.fromEntries(abilityIds.map((id) => [id, current[id].modifier])) as Modifiers;
 
   const gear = equippedGear(inventory, catalog);
+  const gunslingerLevel = classLevels.get('gunslinger') ?? 0;
+  const grit = gritPool(gunslingerLevel > 0, input.feats.has('amateur-gunslinger'), current.wis.modifier, input.extraGrit ?? 0, input.tableGrit);
+  const hasGrit = (grit?.points ?? 0) > 0;
+  const evasive = hasGrit && gunslingerLevel >= 15;
   const magusLevel = classLevels.get('magus') ?? 0;
   const armorThreshold = gear.armor?.category === 'heavy' ? 13 : gear.armor?.category === 'medium' ? 7 : 1;
   const magusSpellFailure = magusLevel
@@ -351,6 +358,17 @@ export function evaluateSheet(input: SheetInput) {
   const itemEntries = itemEffects.filter(({ effect }) => effect.kind !== 'ability-bonus');
   const optionStates = [...combatOptionGates.filter((id) => input.options?.[id]), ...(input.mounted ? ['mounted'] : [])];
   const entries = [...raw, ...itemEntries].filter(gatesFor(new Set([...activeStates, ...equipmentStates, ...optionStates])));
+  if (gunslingerLevel >= 2 && (!gear.armor || gear.armor.category === 'light')) entries.push({
+    effect: { kind: 'stat-modifier', stat: 'ac', value: Math.floor((gunslingerLevel + 2) / 4), bonusType: 'dodge' },
+    source: 'Nimble', level: gunslingerLevel,
+  });
+  if (hasGrit && gunslingerLevel >= 3) entries.push({
+    effect: { kind: 'stat-modifier', stat: 'initiative', value: 2 }, source: 'Gunslinger Initiative', level: gunslingerLevel,
+  });
+  if (evasive) entries.push({ effect: { kind: 'flag', flag: 'uncanny-dodge' }, source: 'Evasive', level: gunslingerLevel });
+  if (input.feats.has('no-name') && grit && input.tableGrit?.noNameRounds) entries.push({
+    effect: { kind: 'skill-modifier', skill: 'disguise', value: 10 }, source: 'No Name', level: gunslingerLevel, session: true,
+  });
 
   interface Modifier extends TypedValue { source: string; session?: true }
   const byStat = new Map<string, Modifier[]>();
@@ -526,6 +544,7 @@ export function evaluateSheet(input: SheetInput) {
     size, strength: str, dexterity: dex, melee: stats.melee, ranged: stats.ranged, shield: gear.shield,
     iterativeAttacks: equipment.iterativeAttacks, effects: weaponEffects, alwaysDamage: stack(alwaysDamage), alwaysMeleeDamage: stack(meleeDamage),
     criticalWeapons: new Set(entries.flatMap(({ effect }) => effect.kind === 'weapon-critical' ? [effect.weapon] : [])),
+    gunTraining: new Set([...input.selected].flatMap((id) => id.startsWith('gunslinger-training-') ? [id.slice('gunslinger-training-'.length)] : [])),
     finesse: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'weapon-finesse'),
     proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies, nonproficiencyReductions: input.nonproficiencyReductions },
     unarmed: showUnarmed || (combat && magusLevel)
@@ -609,6 +628,8 @@ export function evaluateSheet(input: SheetInput) {
         sources: unique(group.map(({ source }) => source)),
       };
     });
+  if (evasive) defenses.push(...['Evasion', 'Uncanny Dodge', `Improved Uncanny Dodge (Gunslinger ${gunslingerLevel})`]
+    .map((label) => ({ kind: 'class-feature', label, sources: ['Evasive'] })));
 
   const classOrder = [...classLevels.keys()];
   const modifiers_ = entries.flatMap((entry) => entry.effect.kind === 'feature-modifier'
@@ -699,5 +720,5 @@ export function evaluateSheet(input: SheetInput) {
   return { stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, saveParts,
     rangedParts: partsOf([...byStat.get('attack') ?? [], ...byStat.get('ranged') ?? []]),
     damageParts: partsOf(alwaysDamage), meleeDamageParts: partsOf(meleeDamage),
-    skills, conditionals, defenses, features, states, stateChoices, active, equipment: equipmentView };
+    skills, conditionals, defenses, features, states, stateChoices, active, equipment: equipmentView, grit };
 }

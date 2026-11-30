@@ -226,6 +226,7 @@ export interface Skill extends Entity {
 export interface Feat extends Entity {
   note?: string;
   repeatable?: boolean;
+  grit?: true;
   category: 'general' | 'combat';
   prerequisites: Prerequisite[];
   effects: FeatEffect[];

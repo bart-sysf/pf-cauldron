@@ -156,12 +156,12 @@ const loadSteps = ['full-round action', 'standard action', 'move action', 'free 
 
 /** The firearm part of a weapon line: misfire values, loading, range and the ammunition carried. */
 export function firearmLine(catalog: Catalog, weapon: Weapon, entry: Partial<CustomEntry> & Pick<InventoryEntry, 'size'> & { broken?: true },
-  inventory: Inventory | undefined, proficient: boolean, feats: ReadonlySet<string>, misfireChange: number): FirearmLine {
+  inventory: Inventory | undefined, proficient: boolean, feats: ReadonlySet<string>, misfireChange: number, trained = false): FirearmLine {
   const gun = weapon.firearm!;
   const early = gun.kind === 'early';
   const broken = Boolean(entry.broken);
   const value = (base: number, increase: number) =>
-    Math.max(0, base + increase + (broken ? 4 : 0) + (proficient ? 0 : 4) + misfireChange);
+    Math.max(0, base + increase + (broken ? trained ? 2 : 4 : 0) + (proficient ? 0 : 4) + misfireChange);
   const text = (amount: number) => {
     if (amount === 0) return 'none';
     const range = amount === 1 ? '1' : `1–${amount}`;
@@ -247,6 +247,7 @@ export interface WeaponLineInput {
   iterativeAttacks: number[];
   effects: WeaponEffect[];
   criticalWeapons: ReadonlySet<string>;
+  gunTraining?: ReadonlySet<string>;
   /** Total of damage conditionals that always apply. */
   alwaysDamage: number;
   alwaysMeleeDamage: number;
@@ -425,7 +426,9 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const weaponDamage = effectTotal(weapon, 'damage');
     const brokenDamage = entry.broken ? -2 : 0;
     const sheetDamage = mode === 'melee' ? input.alwaysMeleeDamage : input.alwaysDamage;
-    const flat = strengthPart + weaponDamage + sheetDamage + (materialDamage?.value ?? 0) + optionPart + brokenDamage;
+    const trained = Boolean(mode === 'ranged' && weapon.firearm && input.gunTraining?.has(weapon.id));
+    const trainingDamage = trained ? dexterity : 0;
+    const flat = strengthPart + weaponDamage + sheetDamage + (materialDamage?.value ?? 0) + optionPart + brokenDamage + trainingDamage;
     if (combat) {
       damageParts.push({ label: strengthLabel(weapon, mode, damageGrip, strength), value: strengthPart });
       if (optionPart) {
@@ -442,6 +445,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       if (materialDamage) damageParts.push({ label: materialDamage.label, value: materialDamage.value });
       if (brokenDamage) damageParts.push({ label: 'Broken', value: brokenDamage });
     }
+    if (trained) damageParts.push({ label: 'Gun Training (Dexterity)', value: trainingDamage });
     const dice = unarmed?.damage ?? weapon.damage?.[entry.size];
     const secondDice = weapon.secondDamage?.[entry.size];
     const text = (die: string, enhancement: number, extra: string[]) => {
@@ -458,7 +462,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     ];
     const ammo = weapon.firearm ? undefined : ammoLine(weapon);
     const firearm = weapon.firearm
-      ? firearmLine(catalog, weapon, entry, input.inventory, proficient, combat?.feats ?? new Set<string>(), custom?.misfire ?? 0) : undefined;
+      ? firearmLine(catalog, weapon, entry, input.inventory, proficient, combat?.feats ?? new Set<string>(), custom?.misfire ?? 0, trained) : undefined;
     return {
       key, name: key.endsWith(':thrown') ? `${customName(catalog, { ...entry, itemId: weapon.id })} (thrown)`
         : custom ? customName(catalog, { ...entry, itemId: weapon.id }) : weapon.name,

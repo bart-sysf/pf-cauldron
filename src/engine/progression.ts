@@ -20,6 +20,7 @@ export const levelCap = 20;
 const gnomeOracleReward = 'apg-favored-gnome-oracle';
 const humanOracleReward = 'apg-favored-human-oracle';
 const dwarfOracleReward = 'apg-favored-dwarf-oracle';
+const amateurDeeds = new Set(['gunslinger-deed-deadeye', 'gunslinger-deed-gunslingers-dodge', 'gunslinger-deed-quick-clear']);
 const maneuverMastery = 'oracle-revelation-battle-maneuver-mastery';
 const weaponMastery = 'oracle-revelation-battle-weapon-mastery';
 const maneuvers = ['bull-rush', 'dirty-trick', 'disarm', 'drag', 'grapple', 'overrun', 'reposition', 'steal', 'sunder', 'trip'];
@@ -191,6 +192,7 @@ interface OracleStep {
   previousCurseLevel?: number;
   weapons?: ReadonlyMap<string, number>;
   startingExtra?: number;
+  startingFeats?: StartingState['featSlots'];
   startingExtraHex?: number;
   startingExtraDiscovery?: number;
 }
@@ -339,7 +341,8 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
   const pending = (owned: readonly OwnedEffect[]) => new Map([...extraAllowance(owned)].filter(([id]) => !applied.has(id)));
   let extra = pending(context.owned ?? []);
   for (let pass = 0; ; pass++) {
-    const grants = levelGrants(catalog, entry, classLevel, totalLevel, extra, context.features);
+    const grants = levelGrants(catalog, entry, classLevel, totalLevel, extra, context.features)
+      .filter(({ id }) => !id.startsWith('gunslinger-amateur-exchange:') || (totalLevel > 1 && context.feats?.has('amateur-gunslinger')));
     const features = evaluateGrants(catalog, choices, grants, featurePicks, context, validateProfile);
     const curseLevel = effectiveCurseLevel(context.classLevels ?? new Map(), step.gnomeRewards ?? 0);
     const oracle = { curseLevel, favoredSpell: step.reward === humanOracleReward };
@@ -380,6 +383,24 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
       ? 'No eligible new spell below your highest castable spell level.' : undefined;
     const activeSpells = spells.filter(({ id }) => id !== favoredSpellId || (oracle.favoredSpell && !favoredSpellReason));
     const secondary = secondaryChoices(catalog, entry, classLevel, features.selected, scores);
+    const gritChoices = [
+      ...features.selected.flatMap(({ grant, option }) => option.featId ? [{ id: option.featId, grantId: grant.id }] : []),
+      ...(step.startingFeats ?? []),
+    ];
+    const trueGrit = catalog.choiceGrants.find(({ id }) => id === 'gunslinger-true-grit');
+    if (trueGrit) for (const { id, grantId } of gritChoices) {
+      if (id !== 'amateur-gunslinger' && id !== 'signature-deed') continue;
+      const amateur = id === 'amateur-gunslinger';
+      secondary.push({
+        id: `gunslinger-${amateur ? 'amateur' : 'signature'}:character:${totalLevel}:${grantId}`,
+        name: amateur ? 'Amateur Gunslinger deed' : 'Signature Deed', groupId: 'class-features',
+        source: catalog.sourceByKind.feats[id], count: 1, allowRepeat: true,
+        options: configuredOptions(catalog, trueGrit).flatMap((option) => {
+          if (!amateur) return [option];
+          return amateurDeeds.has(option.id) ? [{ ...option, prerequisites: [] }] : [];
+        }),
+      });
+    }
     if (context.classLevels?.has('alchemist')) {
       const discovery = catalog.choiceGrants.find(({ id }) => id === 'alchemist-discovery');
       const extras = (step.startingExtraDiscovery ?? 0) + features.selected.filter(({ option }) => option.featId === 'extra-discovery').length;
@@ -472,6 +493,7 @@ export function startingLevelGrants(catalog: Catalog, choices: CharacterChoices,
     !choices.advancement.length, undefined, {
       reward: favored || undefined, gnomeRewards: Number(favored === gnomeOracleReward),
       startingExtra: starting.featSlots.filter(({ id }) => id === 'extra-revelation').length,
+      startingFeats: starting.featSlots,
       startingExtraHex: starting.featSlots.filter(({ id }) => id === 'extra-hex').length,
       startingExtraDiscovery: starting.featSlots.filter(({ id }) => id === 'extra-discovery').length,
     })
@@ -518,6 +540,11 @@ function detachedState(initial: ProgressState): ProgressState {
   };
 }
 
+function gritSelection(grant: string, option: string) {
+  const deedGrant = /^gunslinger-(amateur|signature|true-grit):/.exec(grant);
+  return deedGrant ? option.replace('gunslinger-deed-', `gunslinger-${deedGrant[1]}-deed-`) : option;
+}
+
 function startingState(catalog: Catalog, choices: CharacterChoices, starting: StartingState,
   grants: ReturnType<typeof startingLevelGrants>) {
   const selected = new Set(starting.traitIds);
@@ -529,7 +556,7 @@ function startingState(catalog: Catalog, choices: CharacterChoices, starting: St
   for (const { grant, option } of grants.selected) {
     if (grant.id.startsWith('spells:')) learned.add(option.id);
     else if (grant.id.startsWith('oracle-favored-weapon:')) oracleWeapons.set(option.id, 1);
-    else selected.add(option.id);
+    else selected.add(gritSelection(grant.id, option.id));
     if (option.featId) purchasedFeats.push({ id: option.featId, grantId: grant.id, totalLevel: 1, classLevel: 1 });
     effects.push(...option.effects.map((effect): SourcedEffect => option.featId
       ? { effect, source: option.name } : { effect, source: option.name, classId: choices.classId || undefined, pickLevel: 1 }));
@@ -614,7 +641,7 @@ function addFeatureChoices(state: ProgressState, entry: CharacterClass, totalLev
       if (grant.id.startsWith('spells:magus:19:access:')) state.magusOrigins.set(option.id, 'greater-spell-access');
     }
     else if (grant.id.startsWith('oracle-favored-weapon:')) state.oracleWeapons.set(option.id, (state.oracleWeapons.get(option.id) ?? 0) + 1);
-    else state.selected.add(option.id);
+    else state.selected.add(gritSelection(grant.id, option.id));
     if (option.featId) state.purchasedFeats.push({
       id: option.featId, grantId: grant.id, totalLevel, classLevel,
     });
@@ -795,12 +822,14 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const iterativeAttacks = hasClass ? [basis.bab] : [];
   for (let attack = basis.bab - 5; attack > 0; attack -= 5) iterativeAttacks.push(attack);
   const session = choices.session ?? emptySession();
+  const extraGrit = state.purchasedFeats.filter(({ id }) => id === 'extra-grit').length || Number(context.feats?.has('extra-grit') ?? false);
   state = { ...state, effects: [...state.effects, ...favoredEffects(catalog, choices)] };
   const sheetInput: SheetInput = {
     catalog, race: catalog.races.find(({ id }) => id === choices.raceId), classLevels: state.classes, totalLevel,
     selected: state.selected, feats: context.feats ?? new Set(), replaced: new Set(alternateTraits(catalog, choices.raceId, choices.picks).replaced.keys()), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
     oracleCurseLevel: effectiveCurseLevel(state.classes, state.gnomeOracleRewards),
     magusEnhancement: combat ? session.magus?.enhancement : undefined,
+    tableGrit: session.grit, extraGrit,
     nonproficiencyReductions: state.oracleWeapons,
     scores: state.scores, activeStates: choices.activeStates ?? [], options: session.options, mounted: session.mounted !== undefined, sourcedEffects: [...state.effects, ...mutagenEffects(session, context.features ?? new Set()), ...sessionEffects(catalog, session, { bab: basis.bab, acrobaticsRanks: state.ranks.acrobatics ?? 0, mountedArchery: Boolean(context.feats?.has('mounted-archery') || context.features?.has('mounted-archer')) })], base: basis,
     hasClass, hitDice,
@@ -882,7 +911,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const classSkillBudget = futureRankBudget(catalog, choices, state, choices.advancement, context.owned ?? []);
   const automaticLanguages = [...new Set((context.owned ?? []).flatMap(({ effect }) => effect.kind === 'language' ? [effect.id] : []))];
   return {
-    totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures,
+    totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures, grit: sheet.grit,
     conditionals: sheet.conditionals, defenses: sheet.defenses, features: [
       ...sheet.features, ...favoredViews(catalog, choices, {
         curseRewards: state.gnomeOracleRewards, learnedRewards: state.humanOracleRewards, weapons: state.oracleWeapons,
