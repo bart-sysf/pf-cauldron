@@ -290,7 +290,7 @@ const when = (at: string) => new Date(at).toLocaleDateString();
       </form>
     </template>
     <template v-else-if="gunProject">
-      <p class="craft-progress-text">{{ gunProject.daysDone }} of {{ gunProject.daysNeeded }} days</p>
+      <p class="craft-progress-text">{{ gunProject.daysDone }} of {{ gunProject.daysNeeded }} {{ gunProject.daysNeeded === 1 ? 'day' : 'days' }}</p>
       <progress :value="gunProject.daysDone" :max="gunProject.daysNeeded" :aria-label="`Progress on ${label}`" />
       <dl class="customizer-summary">
         <div><dt>Materials paid</dt><dd>{{ materialsPaid }}</dd></div>

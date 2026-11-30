@@ -305,13 +305,15 @@ export function evaluateSheet(input: SheetInput) {
   const activeStates = new Set(states.flatMap(({ id, active }) => active ? [id] : []));
 
   const levelOf = (classId?: string) => classId === undefined ? totalLevel : classLevels.get(classId) ?? totalLevel;
+  const usesGrit = classLevels.has('gunslinger') || input.feats.has('amateur-gunslinger');
+  const suspendedGritEffects = usesGrit ? undefined : new Set<Effect>(catalog.feats.flatMap((feat) => feat.grit ? feat.effects : []));
   // Feats granted by features, other feats and items; a purchased feat arrives through `sourcedEffects`.
   const grantedFeats = catalog.feats.filter(({ id }) => input.feats.has(id) && !input.purchasedFeats.has(id));
   const raw: Entry[] = [
     ...grantedFeats.flatMap((feat) => feat.effects.map((effect) => ({ effect, source: feat.name, level: totalLevel }))),
     ...active.flatMap(({ feature, level }) => feature.effects.map((effect) => ({ effect, source: feature.name, level }))),
     ...input.sourcedEffects.map(({ effect, source, classId, pickLevel, session }) => ({ effect, source, level: levelOf(classId), pickLevel, session })),
-  ];
+  ].filter(({ effect }) => !suspendedGritEffects?.has(effect));
   const gatesFor = (states: ReadonlySet<string>) => (entry: Entry) => {
     const effect = entry.effect as { when?: string | string[]; minLevel?: number; maxLevel?: number };
     return !(effect.minLevel !== undefined && entry.level < effect.minLevel)

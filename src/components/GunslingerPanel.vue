@@ -92,35 +92,35 @@ function run(action: GunslingerAction) {
     <details v-for="deed in view.deeds" :key="deed.id" class="grit-deed" :data-deed="deed.id">
       <summary>{{ deed.name }}</summary>
       <div class="grit-deed-body">
-      <p class="section-note">{{ deed.summary }}</p>
-      <p v-if="deed.reason" class="section-note">{{ deed.reason }}</p>
-      <template v-for="option in [selected(deed)]" :key="deed.id">
-        <template v-if="option">
-          <div v-if="deed.actions.filter(({ action }) => !action.signature).length > 1" class="field">
-            <label :for="`grit-action-${deed.id}`">Action for {{ deed.name }}</label>
-            <select :id="`grit-action-${deed.id}`" :value="selectionKey(option)"
-              @change="selections[deed.id] = ($event.target as HTMLSelectElement).value">
-              <option v-for="possible in deed.actions.filter(({ action }) => !action.signature)" :key="selectionKey(possible)" :value="selectionKey(possible)">
-                {{ possible.label }}
-              </option>
-            </select>
-          </div>
-          <p v-if="option.detail && option.detail !== option.label" class="section-note">{{ option.detail }}</p>
-          <p v-if="option.reason" class="section-note">{{ option.reason }}</p>
-          <label v-if="deed.id === 'secret-stash' && needsCombatConfirmation" class="check-row">
-            <input v-model="inCombat" type="checkbox" /> I am in combat
-          </label>
-          <div class="equipment-actions">
-            <button type="button" class="button button-secondary"
-              :disabled="locked || Boolean(option.reason) || (deed.id === 'secret-stash' && needsCombatConfirmation && !inCombat)"
-              @click="run(option.action)">{{ label(deed, option) }}{{ costText(option) }}</button>
-            <template v-for="discount in [signature(deed, option)]" :key="deed.id">
-              <button v-if="discount" type="button" class="button button-secondary" :disabled="locked || Boolean(discount.reason)"
-                @click="run(discount.action)">Use Signature Deed{{ costText(discount) }}</button>
-            </template>
-          </div>
+        <p class="section-note">{{ deed.summary }}</p>
+        <p v-if="deed.reason" class="section-note">{{ deed.reason }}</p>
+        <template v-for="option in [selected(deed)]" :key="deed.id">
+          <template v-if="option">
+            <div v-if="deed.actions.filter(({ action }) => !action.signature).length > 1" class="field">
+              <label :for="`grit-action-${deed.id}`">Action for {{ deed.name }}</label>
+              <select :id="`grit-action-${deed.id}`" :value="selectionKey(option)"
+                @change="selections[deed.id] = ($event.target as HTMLSelectElement).value">
+                <option v-for="possible in deed.actions.filter(({ action }) => !action.signature)" :key="selectionKey(possible)" :value="selectionKey(possible)">
+                  {{ possible.label }}
+                </option>
+              </select>
+            </div>
+            <p v-if="option.detail && option.detail !== option.label" class="section-note">{{ option.detail }}</p>
+            <p v-if="option.reason" class="section-note">{{ option.reason }}</p>
+            <label v-if="deed.id === 'secret-stash' && needsCombatConfirmation" class="check-row">
+              <input v-model="inCombat" type="checkbox" /> I am in combat
+            </label>
+            <div class="equipment-actions">
+              <button type="button" class="button button-secondary"
+                :disabled="locked || Boolean(option.reason) || (deed.id === 'secret-stash' && needsCombatConfirmation && !inCombat)"
+                @click="run(option.action)">{{ label(deed, option) }}{{ costText(option) }}</button>
+              <template v-for="discount in [signature(deed, option)]" :key="deed.id">
+                <button v-if="discount" type="button" class="button button-secondary" :disabled="locked || Boolean(discount.reason)"
+                  @click="run(discount.action)">Use Signature Deed{{ costText(discount) }}</button>
+              </template>
+            </div>
+          </template>
         </template>
-      </template>
       </div>
     </details>
   </section>

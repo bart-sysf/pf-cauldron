@@ -19,7 +19,9 @@ const view = ref<'roleplay' | 'combat'>('roleplay');
 async function showGrit() {
   view.value = 'combat';
   await nextTick();
-  document.getElementById('grit-heading')?.focus();
+  const heading = document.getElementById('grit-heading');
+  heading?.focus({ preventScroll: true });
+  heading?.scrollIntoView({ block: 'center' });
 }
 try {
   if (sessionStorage.getItem(viewKey.value) === 'combat') view.value = 'combat';

@@ -129,9 +129,10 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
   const level = [...classes.values()].reduce((sum, value) => sum + value, 0);
   const feats = new Set<string>();
   const addFeat = (id: string) => {
+    const feat = catalog.feats.find((entry) => entry.id === id);
+    if (!feat) return;
     feats.add(id);
-    const parameter = catalog.feats.find((entry) => entry.id === id)?.parameter;
-    if (parameter) feats.add(parameter.baseId);
+    if (feat.parameter) feats.add(feat.parameter.baseId);
   };
   for (const id of featIds) addFeat(id);
   for (const [weapon, count] of oracleWeapons) {
@@ -334,10 +335,26 @@ function startingLevelPicks(choices: CharacterChoices, dynamic: boolean) {
 }
 export const oldLevelPicks = (choices: CharacterChoices) => startingLevelPicks(choices, false);
 
+function gritDeedGrant(catalog: Catalog, totalLevel: number, featId: string, slotId: string): LevelGrant[] {
+  if (featId !== 'amateur-gunslinger' && featId !== 'signature-deed') return [];
+  const trueGrit = catalog.choiceGrants.find(({ id }) => id === 'gunslinger-true-grit');
+  if (!trueGrit || !catalog.feats.some(({ id }) => id === featId)) return [];
+  const amateur = featId === 'amateur-gunslinger';
+  const options = configuredOptions(catalog, trueGrit);
+  return [{
+    id: `gunslinger-${amateur ? 'amateur' : 'signature'}:character:${totalLevel}:${slotId}`,
+    name: amateur ? 'Amateur Gunslinger deed' : 'Signature Deed', groupId: 'class-features',
+    source: catalog.sourceByKind.feats[featId], count: 1, allowRepeat: true,
+    options: amateur ? options.filter(({ id }) => amateurDeeds.has(id)).map((option) => ({ ...option, prerequisites: [] })) : options,
+  }];
+}
+
 function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: CharacterClass, classLevel: number,
   totalLevel: number, context: RuleContext, picks: Record<string, string[]>, learned: ReadonlySet<string>, scores: AbilityScores,
   validateProfile = true, applied: ReadonlySet<string> = new Set(), step: OracleStep = {}) {
-  const featurePicks = Object.fromEntries(Object.entries(picks).filter(([id]) => !id.startsWith('spells:')));
+  const inactiveRarityPick = choices.house?.firearms === 'everywhere' ? 'gunslinger-starter:gunslinger:1' : 'gunslinger-training:gunslinger:1';
+  const activePicks = Object.fromEntries(Object.entries(picks).filter(([id]) => id !== inactiveRarityPick));
+  const featurePicks = Object.fromEntries(Object.entries(activePicks).filter(([id]) => !id.startsWith('spells:')));
   // Extra choices apply to the first instance of a grant only. Picked feats can add more, so repeat until stable.
   const pending = (owned: readonly OwnedEffect[]) => new Map([...extraAllowance(owned)].filter(([id]) => !applied.has(id)));
   let extra = pending(context.owned ?? []);
@@ -388,20 +405,14 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
       ...features.selected.flatMap(({ grant, option }) => option.featId ? [{ id: option.featId, grantId: grant.id }] : []),
       ...(step.startingFeats ?? []),
     ];
-    const trueGrit = catalog.choiceGrants.find(({ id }) => id === 'gunslinger-true-grit');
-    if (trueGrit) for (const { id, grantId } of gritChoices) {
-      if (id !== 'amateur-gunslinger' && id !== 'signature-deed') continue;
-      const amateur = id === 'amateur-gunslinger';
-      secondary.push({
-        id: `gunslinger-${amateur ? 'amateur' : 'signature'}:character:${totalLevel}:${grantId}`,
-        name: amateur ? 'Amateur Gunslinger deed' : 'Signature Deed', groupId: 'class-features',
-        source: catalog.sourceByKind.feats[id], count: 1, allowRepeat: true,
-        options: configuredOptions(catalog, trueGrit).flatMap((option) => {
-          if (!amateur) return [option];
-          return amateurDeeds.has(option.id) ? [{ ...option, prerequisites: [] }] : [];
-        }),
-      });
+    if (totalLevel === 1 && !context.features?.has('gunslinger-grit') && context.feats?.has('amateur-gunslinger')
+      && !gritChoices.some(({ id }) => id === 'amateur-gunslinger')) {
+      gritChoices.push({ id: 'amateur-gunslinger', grantId: 'granted' });
     }
+    if (entry.id === 'gunslinger' && classLevel === 11 && context.feats?.has('signature-deed')) {
+      gritChoices.push({ id: 'signature-deed', grantId: 'granted' });
+    }
+    secondary.push(...gritChoices.flatMap(({ id, grantId }) => gritDeedGrant(catalog, totalLevel, id, grantId)));
     if (context.classLevels?.has('alchemist')) {
       const discovery = catalog.choiceGrants.find(({ id }) => id === 'alchemist-discovery');
       const extras = (step.startingExtraDiscovery ?? 0) + features.selected.filter(({ option }) => option.featId === 'extra-discovery').length;
@@ -469,7 +480,7 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
         });
       }
     }
-    const result = evaluateGrants(catalog, choices, [...grants, ...oracleGrants, ...activeSpells, ...secondary], picks, context, validateProfile);
+    const result = evaluateGrants(catalog, choices, [...grants, ...oracleGrants, ...activeSpells, ...secondary], activePicks, context, validateProfile);
     const fromPicks = result.selected.flatMap(({ option }) => option.featId
       ? option.effects.map((effect): OwnedEffect => ({ effect, source: option.name, origin: 'feat' })) : []);
     const next = pending([...(context.owned ?? []), ...fromPicks]);
@@ -710,8 +721,10 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
   }
   const context = makeRuleContext(catalog, choices, next.classes, permanentScores(next), next.ranks, next.selected,
     next.purchasedFeats.map(({ id }) => id), next.oracleWeapons);
+  const replacementDeedPrefix = `gunslinger-amateur:character:${totalLevel}:replacement:`;
+  const levelPicks = Object.fromEntries(Object.entries(draft.picks).filter(([id]) => !id.startsWith(replacementDeedPrefix)));
   const evaluated = evaluateNewGrants(catalog, choices, entry, classLevel, totalLevel, context,
-    draft.picks, next.learned.get(entry.id) ?? new Set(), permanentScores(next), validateAlignment, previous.extraApplied,
+    levelPicks, next.learned.get(entry.id) ?? new Set(), permanentScores(next), validateAlignment, previous.extraApplied,
     {
       reward: favoredDue && favoredChoice ? draft.favoredBenefit : undefined, gnomeRewards: next.gnomeOracleRewards,
       previousCurseLevel: effectiveCurseLevel(previous.classes, previous.gnomeOracleRewards), weapons: previous.oracleWeapons,
@@ -765,8 +778,8 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
     const replaced = makeRuleContext(catalog, choices, next.classes, next.scores, next.ranks, next.selected, updated.map(({ id }) => id));
     const stranded = updated.find(({ id }) => {
       const other = catalog.feats.find((candidate) => candidate.id === id);
-      return other?.prerequisites.some((rule) => rule.kind === 'feat'
-        && (rule.id === oldFeat.id || rule.id === oldFeat.parameter?.baseId)
+      return other?.prerequisites.some((rule) => (rule.kind === 'any-of' ? rule.rules : [rule]).some((part) => part.kind === 'feat'
+        && (part.id === oldFeat.id || part.id === oldFeat.parameter?.baseId))
         && firstPrerequisite(catalog, [rule], replaced, featSubject(other)));
     });
     if (stranded) {
@@ -778,6 +791,24 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
       ...next.effects.filter(({ effect }) => !oldFeat.effects.some((previous) => previous === effect)),
       ...newFeat.effects.map((effect): SourcedEffect => ({ effect, source: newFeat.name })),
     ];
+    if (oldFeat.id === 'amateur-gunslinger' && !replaced.feats?.has(oldFeat.id)) {
+      next.selected = new Set([...next.selected].filter((id) => !id.startsWith('gunslinger-amateur-deed-')));
+    }
+    if (newFeat.id === 'amateur-gunslinger') {
+      const grants = gritDeedGrant(catalog, totalLevel, newFeat.id, `replacement:${removed.grantId}`);
+      const picks = Object.fromEntries(grants.map(({ id }) => [id, draft.picks[id] ?? []]));
+      const deed = evaluateGrants(catalog, choices, grants, picks, replaced, validateAlignment);
+      addFeatureChoices(next, entry, totalLevel, classLevel, deed);
+      issues.push(...deed.issues);
+      for (const group of deed.groups) {
+        const existing = evaluated.groups.find(({ id }) => id === group.id);
+        if (existing) {
+          existing.slots.push(...group.slots);
+          existing.used += group.used;
+          existing.allowed += group.allowed;
+        } else evaluated.groups.push(group);
+      }
+    }
   }
   return { next, issues, entry, classLevel, totalLevel, abilityDue, favoredDue, favoredSpellReason: evaluated.favoredSpellReason,
     hpGain, rankBudget, groups: evaluated.groups, replacementChoices: replacements };

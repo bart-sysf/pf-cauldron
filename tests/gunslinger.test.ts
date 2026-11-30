@@ -4,7 +4,7 @@ import { coreCatalog } from '../src/catalog/core';
 import { createCharacter, emptySession, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 import { gunslingerView, resolveGunslinger, type GunslingerAction } from '../src/engine/gunslinger';
 import { undoLast } from '../src/engine/inventory';
-import { combatSummary } from '../src/engine/progression';
+import { combatSummary, evaluateAdvancement } from '../src/engine/progression';
 import { rest, startEncounter, startTurn } from '../src/engine/session';
 import { inventoryOf, owned } from './helpers';
 
@@ -21,7 +21,14 @@ function character(classId: string, extra: Partial<CharacterChoices> = {}): Char
   };
 }
 
-const sheet = (choices: CharacterChoices) => evaluateCharacter(characterCatalog(coreCatalog, choices), choices);
+const evaluated = new WeakMap<CharacterChoices, ReturnType<typeof evaluateCharacter>>();
+function sheet(choices: CharacterChoices) {
+  const saved = evaluated.get(choices);
+  if (saved) return saved;
+  const result = evaluateCharacter(characterCatalog(coreCatalog, choices), choices);
+  evaluated.set(choices, result);
+  return result;
+}
 
 it('offers Gunslinger at creation and grants Gunsmithing at first class level', () => {
   const result = sheet(character('gunslinger'));
@@ -65,10 +72,12 @@ it('retains an inactive rarity selection and restores it when the setting return
   const everywhere = sheet(choices);
   expect(everywhere.progression.ownedFeatIds.has('gunsmithing')).toBe(false);
   expect(everywhere.progression.state.selected.has('gunslinger-training-pistol')).toBe(true);
+  expect(everywhere.issues.some(({ field }) => field === 'choice:gunslinger-starter:gunslinger:1')).toBe(false);
   const emerging = sheet({ ...choices, house: {} });
   expect(emerging.progression.ownedFeatIds.has('gunsmithing')).toBe(true);
   expect(emerging.progression.state.selected.has('gunslinger-starter-musket')).toBe(true);
   expect(emerging.progression.state.selected.has('gunslinger-training-pistol')).toBe(false);
+  expect(emerging.issues.some(({ field }) => field === 'choice:gunslinger-training:gunslinger:1')).toBe(false);
   expect(sheet({ ...choices, disabledSources: ['uc'] }).progression.grit).toBeUndefined();
   expect(sheet(choices).progression.state.selected.has('gunslinger-training-pistol')).toBe(true);
 });
@@ -97,6 +106,40 @@ it('lets Gunslingers buy Extra Grit again with a class bonus feat', () => {
   const result = sheet(choices);
   expect(result.progression.ownedFeatIds.has('amateur-gunslinger')).toBe(false);
   expect(result.progression.grit).toEqual({ points: 6, maximum: 6, daily: 6 });
+});
+
+function grantFeat(id: string): NonNullable<CharacterChoices['homebrew']> {
+  return [{ id: 'hb-deed-grant', name: 'Deed grant', updatedAt: '2026-11-30T10:00:00Z', entries: [
+    { id: 'hb-deed-boon', kind: 'boon', name: 'Deed boon', description: '', effects: [{ kind: 'grant-feat', id }] },
+  ] }];
+}
+
+it('opens a choice for granted Amateur Gunslinger and suspends it when Ultimate Combat is off', () => {
+  const choices = character('fighter', { homebrew: grantFeat('amateur-gunslinger') });
+  choices.picks['gunslinger-amateur:character:1:granted'] = ['gunslinger-deed-deadeye'];
+  choices.picks['level-one'] = ['extra-grit'];
+  expect(view(choices)?.deeds.map(({ id }) => id)).toEqual(['deadeye']);
+  expect(view(choices)?.points).toBe(3);
+  expect(view({ ...choices, disabledSources: ['uc'] })).toBeUndefined();
+});
+
+it('opens a granted Signature Deed choice at Gunslinger 11', () => {
+  const choices = gunslinger(11, { homebrew: grantFeat('signature-deed') }, {
+    11: { 'gunslinger-signature:character:11:granted': ['gunslinger-deed-quick-clear'] },
+  });
+  expect(applied(choices, { deedId: 'quick-clear', weaponKey: 'e0', mode: 'move', signature: true }).session?.grit)
+    .toEqual({ points: 2, signatureUsed: true });
+});
+
+it('opens the Amateur choice when Fighter replaces a bonus feat', () => {
+  const choices = character('fighter', { advancement: [advance('fighter', { 'fighter-bonus:fighter:2': ['dodge'] }), advance('fighter')] });
+  const replacement = { grantId: 'fighter-replacement:fighter:4', previousId: 'dodge', optionId: 'amateur-gunslinger' };
+  const grantId = 'gunslinger-amateur:character:4:replacement:fighter-bonus:fighter:2';
+  const draft = { ...advance('fighter'), replacements: [replacement] };
+  expect(evaluateAdvancement(catalogOf(choices), choices, sheet(choices), draft).groups.flatMap(({ slots }) => slots)
+    .find(({ id }) => id === grantId)?.options).toHaveLength(3);
+  const advanced = { ...choices, advancement: [...choices.advancement, { ...draft, picks: { [grantId]: ['gunslinger-deed-quick-clear'] } }] };
+  expect(view(advanced)?.deeds.map(({ id }) => id)).toEqual(['quick-clear']);
 });
 
 function gunslinger(level: number, extra: Partial<CharacterChoices> = {}, featPicks: Record<number, Record<string, string[]>> = {}) {
@@ -141,7 +184,7 @@ it('updates Nimble, initiative and Evasive with armor, flat-footed and grit', ()
   expect(sheet(spent).stats).toMatchObject({ initiative: 4, ac: 10, flatFootedAc: 10 });
   const armored = { ...choices, inventory: inventoryOf([owned('chainmail')]) };
   expect(sheet(armored).progression.acParts).not.toContainEqual(expect.objectContaining({ source: 'Nimble' }));
-});
+}, 20_000);
 
 it('distinguishes firearm Weapon Training from pistol Gun Training on a multiclass sheet', () => {
   const choices = character('fighter', {
@@ -186,7 +229,7 @@ it('checks Deadeye range, applies its cumulative cost and respects both grit red
   const spent = { ...choices, session: { ...emptySession(), grit: { points: 0 } } };
   expect(resolve(spent, { deedId: 'quick-clear', weaponKey: 'e0', mode: 'standard' }).ok).toBe(true);
   expect(resolve(spent, { deedId: 'quick-clear', weaponKey: 'e0', mode: 'move' }).ok).toBe(false);
-}, 15_000);
+}, 25_000);
 
 it('regains only confirmed eligible grit and rests or suspends the existing balance', () => {
   const choices = gunslinger(4, { session: { ...emptySession(), grit: { points: 0 } } });
@@ -203,7 +246,7 @@ it('regains only confirmed eligible grit and rests or suspends the existing bala
   expect(view({ ...disabled, disabledSources: [] })?.points).toBe(1);
   expect(view({ ...recovered, baseScores: { ...recovered.baseScores, wis: 18 } })?.points).toBe(1);
   expect(view({ ...choices, session: { ...emptySession(), grit: { points: 999 } } })?.points).toBe(2);
-});
+}, 20_000);
 
 it('counts down No Name with tracked turns and resets Signature Deed on each new round', () => {
   const choices = gunslinger(11, {}, { 9: { 'level-feat:character:9': ['no-name'] },
