@@ -1,3 +1,18 @@
+# [1.35.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.34.2...v1.35.0) (2026-11-30)
+
+
+### Bug Fixes
+
+* keep activation turn ordinals out of the encounter and update catalog counts ([61ca226](https://github.com/bart-sysf/pf-cauldron/commit/61ca226467a71207e3dcc971c5155ca7d3db0759))
+
+
+### Features
+
+* add the activated item data contracts and first catalog records ([120e6ee](https://github.com/bart-sysf/pf-cauldron/commit/120e6ee9fd30e3b33e1c6bc203818ffdeab28a75))
+* add the Activated items panel, shop and inventory paths for activated magic items ([acf37a8](https://github.com/bart-sysf/pf-cauldron/commit/acf37a82b905df9e1425048aa91242e03bc72ebf))
+* pause and mask conditions from activated items and add four more Core records ([ffd7075](https://github.com/bart-sysf/pf-cauldron/commit/ffd70753ca1b96def2cf8d94fb940ced855e37d0))
+* track item activations, resources and timers across turns, rest and storage ([af2b206](https://github.com/bart-sysf/pf-cauldron/commit/af2b206fe35ee4d1df0a32aa9dc096d55dc5cbc7))
+
 ## [1.34.2](https://github.com/bart-sysf/pf-cauldron/compare/v1.34.1...v1.34.2) (2026-11-30)
 
 
