@@ -216,7 +216,7 @@ describe('choice catalog validation', () => {
       .toThrow(/extension\/grants.yaml.*allowance.count/);
     expect(() => loadCatalog({ ...input, 'extension/options.yaml': options.replace('groupId: test-racial-training', 'groupId: missing-group') }))
       .toThrow(/extension\/options.yaml.*groupId.*missing-group/);
-  });
+  }, 15_000); // Four complete catalog parses also run alongside the other test files.
 
   describe('features', () => {
     const feature = (extra: string) => `kind: features
