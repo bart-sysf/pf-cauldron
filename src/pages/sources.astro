@@ -2,7 +2,7 @@
 export const prerender = true;
 import '@fontsource-variable/bitter';
 import '../styles/builder.css';
-import { apgProvenance, carrionCrownProvenance, openGameLicense, provenance, ucProvenance, ucaProvenance, ueProvenance, umProvenance } from '../catalog/notices';
+import { apgProvenance, carrionCrownProvenance, openGameLicense, provenance, ucProvenance, ucaProvenance, ueProvenance, uiProvenance, umProvenance } from '../catalog/notices';
 import AppIcons from '../components/AppIcons.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import Wordmark from '../components/Wordmark.astro';
@@ -25,7 +25,7 @@ import SiteFooter from '../components/SiteFooter.astro';
     </header>
     <main class="app-shell sources-page">
       <h1>Rules sources and license</h1>
-      <p>Core Rulebook, Advanced Player's Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic and Ultimate Campaign catalogs for Pathfinder First Edition, and the optional Carrion Crown campaign traits.</p>
+      <p>Core Rulebook, Advanced Player's Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic, Ultimate Campaign and Ultimate Intrigue catalogs for Pathfinder First Edition, and the optional Carrion Crown campaign traits.</p>
       <section class="community-use-notice" aria-labelledby="community-use-heading">
         <h2 id="community-use-heading">Paizo Community Use Policy</h2>
         <p>
@@ -49,6 +49,8 @@ import SiteFooter from '../components/SiteFooter.astro';
       <pre>{umProvenance}</pre>
       <h2 id="ultimate-campaign">Ultimate Campaign</h2>
       <pre>{ucaProvenance}</pre>
+      <h2 id="ultimate-intrigue">Ultimate Intrigue</h2>
+      <pre>{uiProvenance}</pre>
       <h2>Carrion Crown Player's Guide</h2>
       <pre>{carrionCrownProvenance}</pre>
       <details>

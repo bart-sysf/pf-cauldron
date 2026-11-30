@@ -1,0 +1,50 @@
+# Ultimate Intrigue teamwork feats for the inquisitor and cavalier teamwork feat grants (Advanced Player's Guide).
+# Each option carries the feat's own prerequisites. See PROVENANCE.md.
+kind: choice-options
+entries:
+  - id: cavalier-teamwork-cooperative-disabling
+    name: "Cooperative Disabling"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites:
+      - { kind: skill-ranks, id: disable-device, value: 1 }
+      - { kind: class-feature, id: trapfinding }
+    effects: [{ kind: grant-feat, id: cooperative-disabling }]
+  - id: cavalier-teamwork-my-blade-is-yours
+    name: "My Blade Is Yours"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites:
+      - { kind: minimum-ability, ability: int, value: 13 }
+      - { kind: feat, id: combat-expertise }
+      - { kind: skill-ranks, id: sense-motive, value: 3 }
+    effects: [{ kind: grant-feat, id: my-blade-is-yours }]
+  - id: cavalier-teamwork-timely-coordination
+    name: "Timely Coordination"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: timely-coordination }]
+  - id: inquisitor-teamwork-cooperative-disabling
+    name: "Cooperative Disabling"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: skill-ranks, id: disable-device, value: 1 }
+      - { kind: class-feature, id: trapfinding }
+    effects: [{ kind: grant-feat, id: cooperative-disabling }]
+  - id: inquisitor-teamwork-my-blade-is-yours
+    name: "My Blade Is Yours"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: minimum-ability, ability: int, value: 13 }
+      - { kind: feat, id: combat-expertise }
+      - { kind: skill-ranks, id: sense-motive, value: 3 }
+    effects: [{ kind: grant-feat, id: my-blade-is-yours }]
+  - id: inquisitor-teamwork-timely-coordination
+    name: "Timely Coordination"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: timely-coordination }]

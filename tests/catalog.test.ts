@@ -13,10 +13,15 @@ const apgRoot = new URL('../src/data/pf1e/apg/', import.meta.url);
 const ueRoot = new URL('../src/data/pf1e/ue/', import.meta.url);
 const ucRoot = new URL('../src/data/pf1e/uc/', import.meta.url);
 const umRoot = new URL('../src/data/pf1e/um/', import.meta.url);
+const uiRoot = new URL('../src/data/pf1e/ui/', import.meta.url);
 const carrionCrownRoot = new URL('../src/data/pf1e/carrion-crown/', import.meta.url);
 const ucaRoot = new URL('../src/data/pf1e/uca/', import.meta.url);
 const coreBook = 'Pathfinder RPG Core Rulebook';
 const isCore = (kind: 'spells' | 'feats', id: string) => coreCatalog.sourceByKind[kind][id] === coreBook;
+const ui = () => ({
+  ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'), ...yamlFiles(ucRoot, 'uc/'),
+  ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'), ...yamlFiles(uiRoot, 'ui/'),
+});
 const extension = () => yamlFiles(new URL('./fixtures/catalog/extension/', import.meta.url), 'extension/');
 
 describe('catalog', () => {
@@ -71,8 +76,19 @@ describe('catalog', () => {
     expect(coreCatalog).toEqual(loadCatalog({
       ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'),
       ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'), ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'),
+      ...yamlFiles(uiRoot, 'ui/'),
     }));
   }, 10_000);
+  it('owns 100 spells and 94 feats in the Ultimate Intrigue source', () => {
+    const owned = (kind: 'spells' | 'feats') => Object.values(coreCatalog.sourceIdByKind[kind]).filter((id) => id === 'ui');
+    expect(owned('spells')).toHaveLength(100);
+    expect(owned('feats')).toHaveLength(94);
+  });
+  it('rejects a castable-spell prerequisite naming an unknown spell', () => {
+    const input = ui();
+    input['ui/feats.yaml'] = input['ui/feats.yaml'].replace('ids: [darkness]', 'ids: [spell-missing]');
+    expect(() => loadCatalog(input)).toThrow(/ui\/feats.yaml.*unknown reference spell-missing/);
+  });
   it('loads the item effects from their owning books', () => {
     const core = loadCatalog(files());
     const remedies = coreCatalog;
@@ -400,8 +416,10 @@ entries:
       'bouncing-spell': 1, 'dazing-spell': 3, 'disruptive-spell': 1, 'ectoplasmic-spell': 1, 'elemental-spell': 1,
       'focused-spell': 1, 'intensified-spell': 1, 'lingering-spell': 1, 'persistent-spell': 2, 'reach-spell': 1,
       'selective-spell': 1, 'sickening-spell': 2, 'thundering-spell': 2, 'piercing-spell': 1,
+      'studied-spell': 2, 'stylized-spell': 1, 'tenacious-spell': 1,
     });
     expect(coreCatalog.feats.find(({ id }) => id === 'merciful-spell')?.metamagic).toBe(0);
+    expect(coreCatalog.feats.find(({ id }) => id === 'fleeting-spell')?.metamagic).toBe(0);
   });
   describe('table content', () => {
     const conditions = loadCatalog(files()).conditions;

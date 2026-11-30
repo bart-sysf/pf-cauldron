@@ -36,7 +36,7 @@ function witch(level: number, overrides: Partial<CharacterChoices> = {}): Charac
 const sheet = (choices: CharacterChoices) => evaluateCharacter(characterCatalog(coreCatalog, choices), choices);
 const casting = (choices: CharacterChoices) => sheet(choices).progression.classHistory.find(({ id }) => id === 'witch')?.casting;
 const nativeCounts = (choices: CharacterChoices) => {
-  const spells = characterCatalog(coreCatalog, choices).spells;
+  const spells = characterCatalog(coreCatalog, { ...choices, disabledSources: [...(choices.disabledSources ?? []), 'ui'] }).spells;
   return Array.from({ length: 10 }, (_, level) => spells.filter(({ levels }) => levels.witch === level).length);
 };
 

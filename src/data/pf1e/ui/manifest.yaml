@@ -1,0 +1,8 @@
+kind: manifest
+id: ui
+name: Ultimate Intrigue catalog
+book: Pathfinder RPG Ultimate Intrigue
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://aonprd.com/SpellDisplay.aspx?ItemName=Absolution

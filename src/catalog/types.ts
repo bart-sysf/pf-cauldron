@@ -118,6 +118,8 @@ type BasePrerequisite =
   | { kind: 'deity'; id: string }
   | { kind: 'alignment-domain'; component: 'Lawful' | 'Chaotic' | 'Good' | 'Evil' }
   | { kind: 'special'; note: string }
+  | { kind: 'castable-spell-level'; value: number; prepared?: true }
+  | { kind: 'castable-spell'; ids: string[]; label: string }
   | { kind: 'feat-count'; ids: string[]; count: number; label: string };
 
 export type Prerequisite = BasePrerequisite | { kind: 'any-of'; rules: BasePrerequisite[]; label?: string };

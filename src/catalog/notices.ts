@@ -6,5 +6,6 @@ import ueProvenance from '../data/pf1e/ue/PROVENANCE.md?raw';
 import ucProvenance from '../data/pf1e/uc/PROVENANCE.md?raw';
 import umProvenance from '../data/pf1e/um/PROVENANCE.md?raw';
 import ucaProvenance from '../data/pf1e/uca/PROVENANCE.md?raw';
+import uiProvenance from '../data/pf1e/ui/PROVENANCE.md?raw';
 import carrionCrownProvenance from '../data/pf1e/carrion-crown/PROVENANCE.md?raw';
-export { openGameLicense, provenance, apgProvenance, ueProvenance, ucProvenance, umProvenance, ucaProvenance, carrionCrownProvenance };
+export { openGameLicense, provenance, apgProvenance, ueProvenance, ucProvenance, umProvenance, ucaProvenance, uiProvenance, carrionCrownProvenance };

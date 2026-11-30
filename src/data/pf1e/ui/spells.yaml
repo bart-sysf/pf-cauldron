@@ -1,0 +1,533 @@
+# Ultimate Intrigue spells for supported classes. See PROVENANCE.md.
+kind: spells
+entries:
+  - id: absolution
+    name: "Absolution"
+    levels: { cleric: 4, paladin: 4 }
+    school: abjuration
+    descriptors: []
+    components: { df: required, materials: [{ item: holy-water }] }
+  - id: aerial-tracks
+    name: "Aerial Tracks"
+    levels: { druid: 4, inquisitor: 4, ranger: 3 }
+    school: divination
+    descriptors: [air]
+  - id: animal-ambassador
+    name: "Animal Ambassador"
+    levels: { bard: 4, druid: 4, ranger: 3 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: aphasia
+    name: "Aphasia"
+    levels: { bard: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: audiovisual-hallucination
+    name: "Audiovisual Hallucination"
+    levels: { bard: 3, magus: 3, sorcerer: 3, wizard: 3 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: auditory-hallucination
+    name: "Auditory Hallucination"
+    levels: { bard: 1, magus: 1, sorcerer: 1, wizard: 1 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: aura-of-the-unremarkable
+    name: "Aura of the Unremarkable"
+    levels: { bard: 3, sorcerer: 4, wizard: 4 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: bountiful-banquet
+    name: "Bountiful Banquet"
+    levels: { bard: 4, cleric: 4, druid: 4 }
+    school: conjuration
+    descriptors: []
+  - id: break-greater
+    name: "Break, Greater"
+    levels: { sorcerer: 6, wizard: 6 }
+    school: transmutation
+    descriptors: []
+    components: { note: "Material component, tracked manually: an unbroken platinum tuning fork worth 100 gp." }
+  - id: build-trust
+    name: "Build Trust"
+    levels: { bard: 2, cleric: 2, inquisitor: 2, paladin: 1 }
+    school: divination
+    descriptors: []
+  - id: charm-person-mass
+    name: "Charm Person, Mass"
+    levels: { bard: 4, sorcerer: 5, witch: 5, wizard: 5 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: codespeak
+    name: "Codespeak"
+    levels: { bard: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: complex-hallucination
+    name: "Complex Hallucination"
+    levels: { bard: 4, magus: 4, sorcerer: 4, witch: 4, wizard: 4 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: compulsive-liar
+    name: "Compulsive Liar"
+    levels: { bard: 1, sorcerer: 2, witch: 2, wizard: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: conditional-curse
+    name: "Conditional Curse"
+    levels: { cleric: 4, inquisitor: 4, sorcerer: 5, witch: 4, wizard: 5 }
+    school: necromancy
+    descriptors: [curse]
+  - id: conditional-favor
+    name: "Conditional Favor"
+    levels: { bard: 2, cleric: 2, inquisitor: 2, paladin: 1, witch: 2 }
+    school: abjuration
+    descriptors: []
+  - id: conjuration-foil
+    name: "Conjuration Foil"
+    levels: { bard: 4, magus: 3, sorcerer: 4, witch: 4, wizard: 4 }
+    school: abjuration
+    descriptors: []
+  - id: conjure-carriage
+    name: "Conjure Carriage"
+    levels: { bard: 3, magus: 3, sorcerer: 3, witch: 3, wizard: 3 }
+    school: conjuration
+    descriptors: []
+  - id: contingent-venom
+    name: "Contingent Venom"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: necromancy
+    descriptors: [poison]
+    components: { note: "Material component, tracked manually: herbs used in antitoxins worth 100 gp." }
+  - id: controlled-fireball
+    name: "Controlled Fireball"
+    levels: { magus: 4, sorcerer: 4, wizard: 4 }
+    school: evocation
+    descriptors: [fire, ruse]
+  - id: crime-wave
+    name: "Crime Wave"
+    levels: { bard: 5, sorcerer: 7, wizard: 7 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: cultural-adaptation
+    name: "Cultural Adaptation"
+    levels: { bard: 1, cleric: 1, sorcerer: 1, wizard: 1 }
+    school: divination
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: curse-of-the-outcast
+    name: "Curse of the Outcast"
+    levels: { bard: 4, cleric: 6, inquisitor: 4, witch: 6 }
+    school: enchantment
+    descriptors: [curse, emotion, mind-affecting]
+  - id: dark-whispers
+    name: "Dark Whispers"
+    levels: { bard: 2, cleric: 2, sorcerer: 2, witch: 2, wizard: 2 }
+    school: illusion
+    descriptors: [language-dependent, shadow]
+    components: { df: instead-of-focus }
+  - id: deadman-s-contingency
+    name: "Deadman's Contingency"
+    levels: { bard: 4, cleric: 4, sorcerer: 4, witch: 4, wizard: 4 }
+    school: evocation
+    descriptors: []
+    components: { note: "Focus, tracked manually: ivory statuette of you worth 1,500 gp." }
+  - id: deceitful-veneer
+    name: "Deceitful Veneer"
+    levels: { bard: 4, inquisitor: 4, witch: 5 }
+    school: illusion
+    descriptors: []
+  - id: deflect-blame
+    name: "Deflect Blame"
+    levels: { bard: 2, sorcerer: 3, wizard: 3 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: demanding-message
+    name: "Demanding Message"
+    levels: { bard: 3, sorcerer: 4, witch: 4, wizard: 4 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+  - id: demanding-message-mass
+    name: "Demanding Message, Mass"
+    levels: { bard: 6, sorcerer: 7, witch: 7, wizard: 7 }
+    school: enchantment
+    descriptors: [language-dependent, mind-affecting]
+  - id: desperate-weapon
+    name: "Desperate Weapon"
+    levels: { bard: 1, cleric: 1, inquisitor: 1, magus: 1, ranger: 1, sorcerer: 1, wizard: 1 }
+    school: conjuration
+    descriptors: []
+  - id: detect-anxieties
+    name: "Detect Anxieties"
+    levels: { bard: 3, cleric: 3, inquisitor: 3, paladin: 3, sorcerer: 3, witch: 3, wizard: 3 }
+    school: divination
+    descriptors: [mind-affecting]
+    components: { df: instead-of-focus }
+  - id: detect-desires
+    name: "Detect Desires"
+    levels: { bard: 2, cleric: 3, inquisitor: 3, paladin: 3, sorcerer: 3, witch: 3, wizard: 3 }
+    school: divination
+    descriptors: [mind-affecting]
+    components: { df: instead-of-focus }
+  - id: detect-magic-greater
+    name: "Detect Magic, Greater"
+    levels: { bard: 2, cleric: 2, druid: 2, inquisitor: 2, magus: 2, sorcerer: 2, witch: 2, wizard: 2 }
+    school: divination
+    descriptors: []
+  - id: detect-the-faithful
+    name: "Detect the Faithful"
+    levels: { cleric: 1, druid: 1, inquisitor: 1, paladin: 1, ranger: 1 }
+    school: divination
+    descriptors: []
+    components: { df: required }
+  - id: disrupt-silence
+    name: "Disrupt Silence"
+    levels: { bard: 2, cleric: 3, inquisitor: 3 }
+    school: abjuration
+    descriptors: []
+  - id: dress-corpse
+    name: "Dress Corpse"
+    levels: { cleric: 2, sorcerer: 2, witch: 2, wizard: 2 }
+    school: necromancy
+    descriptors: []
+  - id: entice-fey
+    name: "Entice Fey"
+    levels: { bard: 6, druid: 7 }
+    school: conjuration
+    descriptors: []
+    components: { df: required, note: "Material component, tracked manually: offerings worth 1,250 gp plus payment." }
+  - id: entice-fey-greater
+    name: "Entice Fey, Greater"
+    levels: { druid: 9 }
+    school: conjuration
+    descriptors: []
+    components: { df: required, note: "Material component, tracked manually: offerings worth 2,500 gp plus payment." }
+  - id: entice-fey-lesser
+    name: "Entice Fey, Lesser"
+    levels: { bard: 4, druid: 5, ranger: 4 }
+    school: conjuration
+    descriptors: []
+    components: { df: required, note: "Material component, tracked manually: offerings worth 500 gp plus payment, see text." }
+  - id: fabricate-disguise
+    name: "Fabricate Disguise"
+    levels: { alchemist: 1, bard: 1, inquisitor: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: false-belief
+    name: "False Belief"
+    levels: { bard: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: false-future
+    name: "False Future"
+    levels: { bard: 3, cleric: 4, sorcerer: 5, witch: 4, wizard: 5 }
+    school: illusion
+    descriptors: []
+    components: { note: "Material component, tracked manually: crushed jade worth 100 gp." }
+  - id: false-resurrection
+    name: "False Resurrection"
+    levels: { cleric: 7, witch: 8 }
+    school: conjuration
+    descriptors: [chaotic, evil, ruse]
+    components: { df: required, materials: [{ item: diamond-10000 }] }
+  - id: false-resurrection-greater
+    name: "False Resurrection, Greater"
+    levels: { cleric: 9 }
+    school: conjuration
+    descriptors: [evil, lawful, ruse]
+    components: { df: required, materials: [{ item: diamond-25000 }] }
+  - id: false-vision-greater
+    name: "False Vision, Greater"
+    levels: { bard: 6, sorcerer: 7, wizard: 7 }
+    school: illusion
+    descriptors: []
+    components: { note: "Material component, tracked manually: a jade sphere worth 500 gp." }
+  - id: ghost-brand
+    name: "Ghost Brand"
+    levels: { bard: 4, witch: 4 }
+    school: transmutation
+    descriptors: [shadow]
+    components: { note: "Material component, tracked manually: a branding iron and a strip of white silk worth 10 gp." }
+  - id: glimpse-of-truth
+    name: "Glimpse of Truth"
+    levels: { alchemist: 5, cleric: 4, druid: 5, inquisitor: 4, magus: 5, sorcerer: 5, witch: 5, wizard: 5 }
+    school: divination
+    descriptors: []
+    components: { note: "Material component, tracked manually: a tourmaline costing 50 gp." }
+  - id: handy-grapnel
+    name: "Handy Grapnel"
+    levels: { inquisitor: 1, ranger: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: hidden-presence
+    name: "Hidden Presence"
+    levels: { bard: 2, inquisitor: 2, sorcerer: 2, witch: 2, wizard: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: hollow-heroism
+    name: "Hollow Heroism"
+    levels: { bard: 3, inquisitor: 4, sorcerer: 4, witch: 4, wizard: 4 }
+    school: enchantment
+    descriptors: [mind-affecting, ruse]
+  - id: hollow-heroism-greater
+    name: "Hollow Heroism, Greater"
+    levels: { bard: 6, sorcerer: 7, witch: 7, wizard: 7 }
+    school: enchantment
+    descriptors: [mind-affecting, ruse]
+  - id: illusion-of-treachery
+    name: "Illusion of Treachery"
+    levels: { magus: 4, sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: []
+  - id: illusion-of-treachery-greater
+    name: "Illusion of Treachery, Greater"
+    levels: { magus: 6, sorcerer: 6, wizard: 6 }
+    school: illusion
+    descriptors: []
+  - id: insect-spies
+    name: "Insect Spies"
+    levels: { druid: 3, ranger: 3, sorcerer: 4, witch: 4, wizard: 4 }
+    school: divination
+    descriptors: []
+  - id: insect-spies-greater
+    name: "Insect Spies, Greater"
+    levels: { druid: 6, sorcerer: 7, witch: 7, wizard: 7 }
+    school: divination
+    descriptors: []
+  - id: instant-fake
+    name: "Instant Fake"
+    levels: { bard: 3, inquisitor: 3, magus: 4, ranger: 3, sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: []
+  - id: instant-summons-greater
+    name: "Instant Summons, Greater"
+    levels: { sorcerer: 8, witch: 8, wizard: 8 }
+    school: conjuration
+    descriptors: []
+    components: { materials: [{ item: sapphire-1000 }] }
+  - id: know-peerage
+    name: "Know Peerage"
+    levels: { bard: 1, cleric: 2, inquisitor: 2, paladin: 1, sorcerer: 2, wizard: 2 }
+    school: divination
+    descriptors: [mind-affecting]
+  - id: languid-venom
+    name: "Languid Venom"
+    levels: { alchemist: 2, sorcerer: 2, wizard: 2 }
+    school: necromancy
+    descriptors: [poison]
+    components: { note: "Material component, tracked manually: herbs used in antitoxins worth 25 gp." }
+  - id: life-of-crime
+    name: "Life of Crime"
+    levels: { bard: 6, sorcerer: 8, wizard: 8 }
+    school: enchantment
+    descriptors: [curse, mind-affecting]
+  - id: mage-s-decree
+    name: "Mage's Decree"
+    levels: { bard: 5, cleric: 6, inquisitor: 5, sorcerer: 6, witch: 6, wizard: 6 }
+    school: evocation
+    descriptors: []
+  - id: magic-aura-greater
+    name: "Magic Aura, Greater"
+    levels: { bard: 3, sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: []
+  - id: majestic-image
+    name: "Majestic Image"
+    levels: { bard: 4, cleric: 4, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: matchmaker
+    name: "Matchmaker"
+    levels: { bard: 2, sorcerer: 3, witch: 3, wizard: 3 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: meticulous-match
+    name: "Meticulous Match"
+    levels: { bard: 3, inquisitor: 3, ranger: 3, sorcerer: 4, witch: 4, wizard: 4 }
+    school: divination
+    descriptors: []
+  - id: obscure-poison
+    name: "Obscure Poison"
+    levels: { alchemist: 1, bard: 1, cleric: 1, druid: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: abjuration
+    descriptors: []
+    components: { note: "Material component, tracked manually: herbs used in antitoxins worth 10 gp." }
+  - id: open-and-shut
+    name: "Open and Shut"
+    levels: { bard: 1, inquisitor: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: illusion
+    descriptors: []
+  - id: open-book
+    name: "Open Book"
+    levels: { bard: 2, inquisitor: 2, sorcerer: 3, witch: 3, wizard: 3 }
+    school: divination
+    descriptors: [curse]
+  - id: overwhelming-poison
+    name: "Overwhelming Poison"
+    levels: { cleric: 6, druid: 6, ranger: 4, witch: 6 }
+    school: necromancy
+    descriptors: [poison]
+  - id: pack-empathy
+    name: "Pack Empathy"
+    levels: { druid: 3, inquisitor: 3, ranger: 2, sorcerer: 3, witch: 3, wizard: 3 }
+    school: divination
+    descriptors: []
+  - id: peacebond-greater
+    name: "Peacebond, Greater"
+    levels: { inquisitor: 4, sorcerer: 5, witch: 5, wizard: 5 }
+    school: abjuration
+    descriptors: []
+  - id: permanent-hallucination
+    name: "Permanent Hallucination"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: phantasmal-affliction
+    name: "Phantasmal Affliction"
+    levels: { sorcerer: 3, witch: 3, wizard: 3 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: pocketful-of-vipers
+    name: "Pocketful of Vipers"
+    levels: { druid: 3, ranger: 3, witch: 3 }
+    school: conjuration
+    descriptors: []
+  - id: poisonous-balm
+    name: "Poisonous Balm"
+    levels: { cleric: 4, druid: 5, witch: 5 }
+    school: conjuration
+    descriptors: [poison, ruse]
+  - id: pox-of-rumors
+    name: "Pox of Rumors"
+    levels: { bard: 5, cleric: 7, sorcerer: 7, witch: 7, wizard: 7 }
+    school: enchantment
+    descriptors: [curse, mind-affecting]
+  - id: prognostication
+    name: "Prognostication"
+    levels: { cleric: 6, inquisitor: 6, witch: 6 }
+    school: divination
+    descriptors: []
+    components: { note: "Material component, tracked manually: rare incense and tonics worth 250 gp." }
+  - id: quieting-weapons
+    name: "Quieting Weapons"
+    levels: { bard: 4, cleric: 4, inquisitor: 4, magus: 4, ranger: 3, sorcerer: 4, wizard: 4 }
+    school: illusion
+    descriptors: []
+  - id: red-hand-of-the-killer
+    name: "Red Hand of the Killer"
+    levels: { bard: 4, cleric: 4, inquisitor: 4, paladin: 4, sorcerer: 5, witch: 5, wizard: 5 }
+    school: necromancy
+    descriptors: []
+  - id: reincarnate-spy
+    name: "Reincarnate Spy"
+    levels: { druid: 6, witch: 7 }
+    school: conjuration
+    descriptors: []
+    components: { df: required, note: "Material component, tracked manually: oils worth 2,500 gp and a possession or piece of the body of the creature to resemble." }
+  - id: resplendent-mansion
+    name: "Resplendent Mansion"
+    levels: { sorcerer: 9, wizard: 9 }
+    school: conjuration
+    descriptors: []
+    components: { note: "Focus, tracked manually: a miniature cornerstone carved from precious gemstones worth 500 gp." }
+  - id: rumormonger
+    name: "Rumormonger"
+    levels: { bard: 2, inquisitor: 2 }
+    school: divination
+    descriptors: []
+  - id: scripted-hallucination
+    name: "Scripted Hallucination"
+    levels: { bard: 5, magus: 5, sorcerer: 5, wizard: 5 }
+    school: illusion
+    descriptors: [mind-affecting]
+  - id: selective-alarm
+    name: "Selective Alarm"
+    levels: { bard: 3, inquisitor: 3, ranger: 2, sorcerer: 3, wizard: 3 }
+    school: abjuration
+    descriptors: []
+    components: { df: instead-of-focus }
+  - id: shamefully-overdressed
+    name: "Shamefully Overdressed"
+    levels: { bard: 2, inquisitor: 2 }
+    school: enchantment
+    descriptors: [mind-affecting]
+  - id: shifted-steps
+    name: "Shifted Steps"
+    levels: { alchemist: 2, bard: 2, inquisitor: 2, magus: 2, sorcerer: 2, wizard: 2 }
+    school: illusion
+    descriptors: [sonic]
+  - id: swallow-poison
+    name: "Swallow Poison"
+    levels: { alchemist: 5, druid: 5, witch: 5 }
+    school: transmutation
+    descriptors: []
+    components: { df: required }
+  - id: they-know
+    name: "They Know"
+    levels: { bard: 3, inquisitor: 3, paladin: 3, witch: 4 }
+    school: enchantment
+    descriptors: [emotion, fear]
+  - id: trace-teleport
+    name: "Trace Teleport"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: divination
+    descriptors: []
+  - id: trade-items
+    name: "Trade Items"
+    levels: { bard: 3, sorcerer: 4, wizard: 4 }
+    school: conjuration
+    descriptors: []
+  - id: treacherous-teleport
+    name: "Treacherous Teleport"
+    levels: { magus: 6, sorcerer: 6, witch: 6, wizard: 6 }
+    school: conjuration
+    descriptors: [ruse]
+  - id: triggered-hallucination
+    name: "Triggered Hallucination"
+    levels: { bard: 6, magus: 6, sorcerer: 6, wizard: 6 }
+    school: illusion
+    descriptors: [mind-affecting]
+    components: { note: "Material component, tracked manually: jade dust worth 25 gp." }
+  - id: true-prognostication
+    name: "True Prognostication"
+    levels: { cleric: 8, witch: 8 }
+    school: divination
+    descriptors: []
+    components: { note: "Material component, tracked manually: rare incense and tonics worth 1,000 gp." }
+  - id: underbrush-decoy
+    name: "Underbrush Decoy"
+    levels: { druid: 1, ranger: 1 }
+    school: transmutation
+    descriptors: []
+  - id: undetectable-trap
+    name: "Undetectable Trap"
+    levels: { ranger: 2 }
+    school: illusion
+    descriptors: []
+    components: { note: "Material component, tracked manually: a square of black silk worth 50 gp." }
+  - id: unerring-tracker
+    name: "Unerring Tracker"
+    levels: { alchemist: 5, druid: 6, ranger: 4 }
+    school: divination
+    descriptors: []
+    components: { df: required }
+  - id: urban-step
+    name: "Urban Step"
+    levels: { bard: 2, magus: 3, sorcerer: 3, wizard: 3 }
+    school: conjuration
+    descriptors: []
+  - id: vicarious-view
+    name: "Vicarious View"
+    levels: { bard: 4, sorcerer: 4, witch: 4, wizard: 4 }
+    school: divination
+    descriptors: []
+  - id: voluminous-vocabulary
+    name: "Voluminous Vocabulary"
+    levels: { alchemist: 3, bard: 2, cleric: 3, inquisitor: 2, sorcerer: 3, witch: 3, wizard: 3 }
+    school: divination
+    descriptors: []
+  - id: wizened-appearance
+    name: "Wizened Appearance"
+    levels: { alchemist: 1, bard: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
