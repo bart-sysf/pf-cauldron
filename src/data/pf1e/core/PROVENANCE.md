@@ -47,6 +47,16 @@ a GM-approved divine concept with compatible domains.
 - Alignment uses the lawful, neutral and chaotic axis and the good, neutral and
   evil axis, with Neutral at the center. [Alignment](https://legacy.aonprd.com/coreRulebook/additionalRules.html#alignment)
 
+## Passive magic items reprinted in Ultimate Equipment
+
+`items-magic.yaml` holds 19 passive worn items that the Core Rulebook prints and
+Ultimate Equipment reprints: 15 rings of energy resistance (minor, major and
+greater for acid, cold, electricity, fire and sonic), goggles of minute seeing,
+goggles of night, the vest of escape and the periapt of health. Prices use the
+full item entries. Each rules summary is original text. Charged, command-word and
+slotless items are left out.
+[Core rings](https://legacy.aonprd.com/coreRulebook/magicItems/rings.html) · [Core wondrous items](https://legacy.aonprd.com/coreRulebook/magicItems/wondrousItems.html) · [UE rings](https://legacy.aonprd.com/ultimateEquipment/ringsRodsStaves/rings.html) · [UE eyes](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/eyes.html) · [UE chest](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/chest.html) · [UE neck](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html)
+
 ## Companions
 
 `companions.yaml` holds the 18 Core animal companions (including the ranger's
