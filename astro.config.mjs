@@ -24,7 +24,8 @@ const bundleServer = {
 
 export default defineConfig({
   output: 'server',
-  adapter: node({ mode: 'standalone' }),
+  // Only the sync API reads bodies, and it caps them at 256 KiB itself; this guards every other route.
+  adapter: node({ mode: 'standalone', bodySizeLimit: 1_048_576 }),
   integrations: [vue(), bundleServer, AstroPWAIntegration({
     registerType: 'prompt',
     injectRegister: false,

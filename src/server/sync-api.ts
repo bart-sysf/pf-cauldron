@@ -2,7 +2,7 @@ import type { ObjectStore } from './object-store';
 import { idPattern, objectKey, readTokenFor, tokenPattern } from '../sync/tokens';
 
 const maxBytes = 262_144;
-const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
+const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff' };
 
 function json(status: number, body?: unknown): Response {
   return new Response(body === undefined ? null : JSON.stringify(body), { status, headers });
@@ -20,6 +20,42 @@ function parseStored(body: string): Stored {
 function bearer(request: Request): string | null {
   const match = /^Bearer (\S+)$/.exec(request.headers.get('Authorization') ?? '');
   return match && tokenPattern.test(match[1]) ? match[1] : null;
+}
+
+/** Reads at most `limit` bytes, so a body sent without Content-Length can't fill memory. Null means too large. */
+async function readLimited(request: Request, limit: number): Promise<string | null> {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > limit) {
+      await reader.cancel().catch(() => undefined);
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder().decode(bytes);
+}
+
+const stringMap = (value: unknown) => typeof value === 'object' && value !== null && !Array.isArray(value)
+  && Object.values(value).every((entry) => typeof entry === 'string');
+const recordKeys = new Set(['schemaVersion', 'id', 'rulesetVersion', 'sourceVersions', 'choices']);
+
+/** The character record envelope. The app checks the choices themselves when it reads the record. */
+function isRecordEnvelope(record: unknown, id: string): boolean {
+  if (typeof record !== 'object' || record === null || Array.isArray(record)) return false;
+  const value = record as Record<string, unknown>;
+  return Object.keys(value).every((key) => recordKeys.has(key))
+    && value.id === id && Number.isSafeInteger(value.schemaVersion) && typeof value.rulesetVersion === 'string'
+    && stringMap(value.sourceVersions)
+    && typeof value.choices === 'object' && value.choices !== null && !Array.isArray(value.choices);
 }
 
 function conflict(stored: Stored): Response {
@@ -53,8 +89,8 @@ export async function handleSync(request: Request, id: string, store: ObjectStor
 async function put(request: Request, id: string, key: string, store: ObjectStore, now: () => Date): Promise<Response> {
   const declared = Number(request.headers.get('Content-Length'));
   if (declared > maxBytes) return failure(413, 'too-large');
-  const text = await request.text();
-  if (new TextEncoder().encode(text).length > maxBytes) return failure(413, 'too-large');
+  const text = await readLimited(request, maxBytes);
+  if (text === null) return failure(413, 'too-large');
   let body: { baseRevision?: unknown; record?: unknown };
   try {
     body = JSON.parse(text);
@@ -63,7 +99,7 @@ async function put(request: Request, id: string, key: string, store: ObjectStore
   }
   const { baseRevision, record } = body ?? {};
   if (typeof baseRevision !== 'number' || !Number.isSafeInteger(baseRevision) || baseRevision < 0) return failure(400, 'bad-request');
-  if (typeof record !== 'object' || record === null || Array.isArray(record) || (record as { id?: unknown }).id !== id) return failure(400, 'bad-request');
+  if (!isRecordEnvelope(record, id)) return failure(400, 'bad-request');
 
   const existing = await store.get(key);
   if (!existing && baseRevision > 0) return failure(404, 'not-found');

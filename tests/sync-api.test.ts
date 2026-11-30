@@ -5,7 +5,7 @@ import { newWriteSecret, objectKey, readTokenFor } from '../src/sync/tokens';
 
 const id = '0123456789abcdef0123456789abcdef';
 const now = () => new Date('2026-11-27T19:04:00.000Z');
-const record = (extra: Record<string, unknown> = {}) => ({ schemaVersion: 4, id, choices: {}, ...extra });
+const record = (extra: Record<string, unknown> = {}) => ({ schemaVersion: 4, id, rulesetVersion: 'pf1e:test:1', sourceVersions: { core: '1.0.0' }, choices: {}, ...extra });
 
 function call(store: ObjectStore | null, method: string, secret: string | null, body?: unknown, rawId = id) {
   const headers: Record<string, string> = {};
@@ -29,14 +29,14 @@ describe('sync api', () => {
     expect(read.status).toBe(200);
     expect(await read.json()).toEqual({ revision: 1, updatedAt: now().toISOString(), record: record() });
 
-    const updated = await call(store, 'PUT', secret, { baseRevision: 1, record: record({ x: 1 }) });
+    const updated = await call(store, 'PUT', secret, { baseRevision: 1, record: record({ choices: { x: 1 } }) });
     expect(updated.status).toBe(200);
     expect((await updated.json()).revision).toBe(2);
 
     const token = await readTokenFor(secret);
     const shared = await handleShare(id, token, store);
     expect(shared.status).toBe(200);
-    expect((await shared.json()).record).toEqual(record({ x: 1 }));
+    expect((await shared.json()).record).toEqual(record({ choices: { x: 1 } }));
 
     expect((await call(store, 'DELETE', secret)).status).toBe(204);
     expect((await call(store, 'GET', secret)).status).toBe(404);
@@ -48,10 +48,10 @@ describe('sync api', () => {
     const store = createMemoryStore();
     const secret = newWriteSecret();
     await call(store, 'PUT', secret, { baseRevision: 0, record: record() });
-    await call(store, 'PUT', secret, { baseRevision: 1, record: record({ x: 2 }) });
-    const stale = await call(store, 'PUT', secret, { baseRevision: 1, record: record({ x: 3 }) });
+    await call(store, 'PUT', secret, { baseRevision: 1, record: record({ choices: { x: 2 } }) });
+    const stale = await call(store, 'PUT', secret, { baseRevision: 1, record: record({ choices: { x: 3 } }) });
     expect(stale.status).toBe(409);
-    expect(await stale.json()).toEqual({ error: 'conflict', revision: 2, updatedAt: now().toISOString(), record: record({ x: 2 }) });
+    expect(await stale.json()).toEqual({ error: 'conflict', revision: 2, updatedAt: now().toISOString(), record: record({ choices: { x: 2 } }) });
     const again = await call(store, 'PUT', secret, { baseRevision: 0, record: record() });
     expect(again.status).toBe(409);
   });
@@ -108,7 +108,7 @@ describe('sync api', () => {
         return memory.put(k, body, condition);
       },
     };
-    const response = await call(racing, 'PUT', secret, { baseRevision: 1, record: record({ x: 1 }) });
+    const response = await call(racing, 'PUT', secret, { baseRevision: 1, record: record({ choices: { x: 1 } }) });
     expect(response.status).toBe(409);
     expect((await response.json()).revision).toBe(2);
   });
@@ -124,6 +124,11 @@ describe('sync api', () => {
     expect((await call(store, 'PUT', secret, { baseRevision: 1.5, record: record() })).status).toBe(400);
     expect((await call(store, 'PUT', secret, { baseRevision: 0, record: 'x' })).status).toBe(400);
     expect((await call(store, 'PUT', secret, { baseRevision: 0, record: record({ id: 'other' }) })).status).toBe(400);
+    expect((await call(store, 'PUT', secret, { baseRevision: 0, record: record({ rulesetVersion: 1 }) })).status).toBe(400);
+    expect((await call(store, 'PUT', secret, { baseRevision: 0, record: record({ sourceVersions: { core: 2 } }) })).status).toBe(400);
+    expect((await call(store, 'PUT', secret, { baseRevision: 0, record: record({ choices: [] }) })).status).toBe(400);
+    expect((await call(store, 'PUT', secret, { baseRevision: 0, record: record({ schemaVersion: 'x' }) })).status).toBe(400);
+    expect((await call(store, 'PUT', secret, { baseRevision: 0, record: record({ blob: 'x' }) })).status).toBe(400);
     const bad = await call(store, 'GET', 'short');
     expect(await bad.json()).toEqual({ error: 'bad-request' });
     expect((await handleShare(id, 'short', store)).status).toBe(400);
@@ -134,7 +139,7 @@ describe('sync api', () => {
     const store = createMemoryStore();
     const secret = newWriteSecret();
     const envelope = (size: number) => {
-      const base = JSON.stringify({ baseRevision: 0, record: record({ pad: '' }) });
+      const base = JSON.stringify({ baseRevision: 0, record: record({ choices: { pad: '' } }) });
       return base.replace('"pad":""', `"pad":"${'a'.repeat(size - base.length)}"`);
     };
     const exactly = envelope(262_144);
@@ -145,6 +150,30 @@ describe('sync api', () => {
     const response = await call(createMemoryStore(), 'PUT', secret, over);
     expect(response.status).toBe(413);
     expect(await response.json()).toEqual({ error: 'too-large' });
+  });
+
+  it('stops reading a streamed body without Content-Length once it passes the cap', async () => {
+    let pulled = 0;
+    const chunk = new Uint8Array(65_536).fill(97);
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulled += chunk.length;
+        if (pulled > 10_000_000) controller.close();
+        else controller.enqueue(chunk);
+      },
+    });
+    const request = new Request(`http://x/api/sync/${id}`, {
+      method: 'PUT', headers: { Authorization: `Bearer ${newWriteSecret()}` }, body, duplex: 'half',
+    } as RequestInit);
+    const response = await handleSync(request, id, createMemoryStore(), now);
+    expect(response.status).toBe(413);
+    expect(pulled).toBeLessThan(1_000_000);
+  });
+
+  it('marks every response nosniff', async () => {
+    const secret = newWriteSecret();
+    expect((await call(createMemoryStore(), 'GET', secret)).headers.get('X-Content-Type-Options')).toBe('nosniff');
+    expect((await handleShare(id, 'a'.repeat(43), createMemoryStore())).headers.get('X-Content-Type-Options')).toBe('nosniff');
   });
 
   it('rejects other methods with 405 and an unconfigured store with 503', async () => {
