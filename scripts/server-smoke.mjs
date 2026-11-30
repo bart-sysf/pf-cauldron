@@ -42,6 +42,10 @@ try {
   if (!exited) {
     const home = await fetch(`${base}/`);
     check(home.status === 200 && (home.headers.get('content-type') ?? '').includes('text/html'), 'GET / is not 200 HTML');
+    for (const path of ['/', '/link/', '/view/']) {
+      const html = await (path === '/' ? home : await fetch(`${base}${path}`)).text();
+      check(!/<script[^>]+src=["']?(?:https?:)?\/\//i.test(html), `GET ${path} loads a third-party script`);
+    }
     check((await fetch(`${base}/dashboard/`)).status === 200, 'GET /dashboard/ is not 200');
     const sources = await fetch(`${base}/sources/`);
     const sourcesHtml = await sources.text();
