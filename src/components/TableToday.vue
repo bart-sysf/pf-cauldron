@@ -14,6 +14,8 @@ import { fullRestHealing, rest, restPresets, spendUse, useSlot } from '../engine
 import { icons } from '../icons';
 import RestoreSpellSheet from './RestoreSpellSheet.vue';
 import WitchHexes from './WitchHexes.vue';
+import AlchemistPowers from './AlchemistPowers.vue';
+import AlchemistExtracts from './AlchemistExtracts.vue';
 import MagusRecall from './MagusRecall.vue';
 import SheetDialog from './SheetDialog.vue';
 import SpellComponentSheet from './SpellComponentSheet.vue';
@@ -54,6 +56,7 @@ function step(entry: typeof uses.value[number], direction: 1 | -1) {
 }
 
 const casters = computed(() => props.result.progression.classHistory.flatMap((entry) => {
+  if (entry.id === 'alchemist') return [];
   const characterClass = props.catalog.classes.find(({ id }) => id === entry.id);
   const casting = entry.casting;
   if (!casting || !characterClass) return [];
@@ -197,7 +200,7 @@ function applyRest() {
     return;
   }
   if (locked.value) return;
-  const next = rest(props.catalog, props.choices, amount, companionHealing.value);
+  const next = rest(props.catalog, props.choices, amount, companionHealing.value, preset.value.endsWith('day') ? 24 : 8);
   props.session.choices.activeStates = next.activeStates;
   props.session.choices.session = next.session;
   if (next.spells) props.session.choices.spells = next.spells;
@@ -308,6 +311,8 @@ function applyRest() {
   </section>
 
   <WitchHexes v-bind="props" />
+  <AlchemistPowers v-bind="props" />
+  <AlchemistExtracts v-bind="props" />
   <MagusRecall v-if="recalling !== undefined" :index="recalling" v-bind="props" @close="recalling = undefined" />
   <SheetDialog v-if="open" title="Rest" label-id="rest-title" @close="open = false">
     <form id="rest-form" class="sheet-form" @submit.prevent="applyRest">

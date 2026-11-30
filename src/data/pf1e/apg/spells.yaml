@@ -1283,3 +1283,57 @@ entries:
     school: abjuration
     descriptors: []
     components: { materials: [{ item: rare-inks-250 }] }
+  - id: bomber-s-eye
+    name: "Bomber's Eye"
+    levels: { alchemist: 1 }
+    school: transmutation
+    descriptors: []
+  - id: alchemical-allocation
+    name: "Alchemical Allocation"
+    levels: { alchemist: 2 }
+    school: transmutation
+    descriptors: []
+  - id: transmute-potion-to-poison
+    name: "Transmute Potion to Poison"
+    levels: { alchemist: 2 }
+    school: transmutation
+    descriptors: []
+  - id: absorbing-touch
+    name: "Absorbing Touch"
+    levels: { alchemist: 3 }
+    school: transmutation
+    descriptors: []
+  - id: amplify-elixir
+    name: "Amplify Elixir"
+    levels: { alchemist: 3 }
+    school: transmutation
+    descriptors: []
+  - id: universal-formula
+    name: "Universal Formula"
+    levels: { alchemist: 4 }
+    school: transmutation
+    descriptors: []
+    components: { materials: [{ item: universal-formula-reagents }] }
+  - id: delayed-consumption
+    name: "Delayed Consumption"
+    levels: { alchemist: 5 }
+    school: transmutation
+    descriptors: []
+  - id: elude-time
+    name: "Elude Time"
+    levels: { alchemist: 5 }
+    school: transmutation
+    descriptors: []
+    components: { materials: [{ item: elude-time-gem-dust }] }
+  - id: resurgent-transformation
+    name: "Resurgent Transformation"
+    levels: { alchemist: 5 }
+    school: conjuration
+    descriptors: []
+    subschool: healing
+    components: { materials: [{ item: resurgent-transformation-meteoric-iron }] }
+  - id: twin-form
+    name: "Twin Form"
+    levels: { alchemist: 6 }
+    school: transmutation
+    descriptors: []

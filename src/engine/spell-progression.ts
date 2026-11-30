@@ -207,7 +207,7 @@ export function spellChoices(catalog: Catalog, characterClass: CharacterClass, l
     const spellIds = catalog.spells.filter(spell =>
       learnableSpellLevel(spell, characterClass.id, featureIds) === spellLevel && !ids.has(spell.id) && !paid.has(spell.id)).map(spell => spell.id);
     const allowance = Math.min(count, spellIds.length);
-    if (allowance > 0) result.push({ id: `spells:${characterClass.id}:${level}:${spellLevel}`, name: spellLevel === 0 ? 'Cantrips' : `Level ${spellLevel} spells`, count: allowance, spellIds });
+    if (allowance > 0) result.push({ id: `spells:${characterClass.id}:${level}:${spellLevel}`, name: spellLevel === 0 ? 'Cantrips' : `Level ${spellLevel} ${characterClass.id === 'alchemist' ? 'formulae' : 'spells'}`, count: allowance, spellIds });
   };
   if (casting.mode === 'known') {
     for (let sl = 0; sl <= max; sl++) {
@@ -217,12 +217,12 @@ export function spellChoices(catalog: Catalog, characterClass: CharacterClass, l
     }
   } else if (casting.mode === 'spellbook') {
     if (level === 1 && (characterClass.id === 'wizard' || max >= 1)) {
-      add(1, 3 + Math.max(0, Math.floor(((score ?? 10) - 10) / 2)));
+      add(1, (characterClass.id === 'alchemist' ? 2 : 3) + Math.max(0, Math.floor(((score ?? 10) - 10) / 2)));
     } else if (level > 1) {
       const spellIds = catalog.spells.filter((spell) =>
         eligible(spell, characterClass, max, featureIds) && !ids.has(spell.id) && !paid.has(spell.id)).map(({ id }) => id);
       if (spellIds.length > 0) result.push({
-        id: `spells:${characterClass.id}:${level}:book`, name: characterClass.id === 'witch' ? 'Familiar spell additions' : 'Spellbook additions', count: Math.min(2, spellIds.length), spellIds, optional: characterClass.id === 'witch',
+        id: `spells:${characterClass.id}:${level}:book`, name: characterClass.id === 'witch' ? 'Familiar spell additions' : characterClass.id === 'alchemist' ? 'Formula additions' : 'Spellbook additions', count: Math.min(characterClass.id === 'alchemist' ? 1 : 2, spellIds.length), spellIds, optional: characterClass.id === 'witch',
       });
     }
   }

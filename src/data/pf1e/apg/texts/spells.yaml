@@ -2662,3 +2662,85 @@ entries:
     source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/spite.html"
     description:
       - "Pair this ward with a manually cast touch spell of up to level 4 and a casting time of one standard action or less. The touch spell discharges against the next enemy to hit you with a melee attack or combat maneuver. You can have one ward active."
+  - id: bomber-s-eye
+    castingTime: "1 standard action"
+    components: "S"
+    range: personal
+    target: you
+    duration: "1 round/level"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/bomberSEye.html"
+    description: ["Increase thrown weapon range increments by 10 ft. and gain +1 insight on thrown attack rolls."]
+  - id: alchemical-allocation
+    castingTime: "1 standard action"
+    components: "S"
+    range: personal
+    target: you
+    duration: "1 round"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/alchemicalAllocation.html"
+    description: ["Drink one potion or elixir next round, then return it to its container as a free action while retaining its effect. Resolve the item manually."]
+  - id: transmute-potion-to-poison
+    castingTime: "1 standard action"
+    components: "S"
+    range: personal
+    target: you
+    duration: "1 round then 1 minute/level"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/transmutePotionToPoison.html"
+    description: ["Drink one potion next round to make one injury poison dose. Spit onto a weapon as a free action within one round or suffer the poison yourself. Use within one minute per level. Potion level 0: Fort DC 10, 1 Dex each round for 2 rounds, one save cures. Level 1: DC 11, 1d2 Dex for 4 rounds, one save. Level 2: DC 13, 1d4 Str for 6 rounds, one save. Level 3: DC 14, 1d4 Con for 6 rounds, two consecutive saves."]
+  - id: absorbing-touch
+    castingTime: "1 standard action"
+    components: "S"
+    range: touch
+    target: object touched
+    duration: "1 day/level (D)"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/absorbingTouch.html"
+    description: ["Absorb one nonmagical, nonliving object of up to 1 lb. per level into a hand. Its weight still counts. One item per hand; dismiss to retrieve. An object held by another creature gets a Fortitude save."]
+    save: "Fortitude negates (object)"
+    spellResistance: "no"
+  - id: amplify-elixir
+    castingTime: "1 standard action"
+    components: "S"
+    range: personal
+    target: you
+    duration: "1 round/level"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/amplifyElixir.html"
+    description: ["Potions and elixirs you drink gain half again their variable numeric effects, or doubled duration when applicable. Instantaneous effects are not extended. Oils can benefit you but not your equipment. Resolve at the table."]
+  - id: universal-formula
+    castingTime: "1 standard action"
+    components: "V, S, M (quicksilver and powdered platinum worth 100 gp)"
+    range: personal
+    target: you
+    duration: "instantaneous"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/universalFormula.html"
+    description: ["Choose a known mixable formula of level 1\u20133 when drinking. Supply its costly materials as well as these reagents. Infusion is unavailable."]
+  - id: delayed-consumption
+    castingTime: "1 standard action"
+    components: "S"
+    range: personal
+    target: you
+    duration: "1 day/level (D) or until discharged"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/delayedConsumption.html"
+    description: ["Drink and pay for a second extract of level four or lower next round. Hold its effect and release it as an immediate action. Only one held effect; another Delayed Consumption replaces the first without effect."]
+  - id: elude-time
+    castingTime: "1 standard action"
+    components: "V, S, M (powdered diamond, emerald, ruby, and sapphire dust worth 500 gp)"
+    range: personal
+    target: you
+    duration: "up to 1 minute/level"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/eludeTime.html"
+    description: ["Choose the end time when drinking. Your bodily functions and time stop; you cannot be harmed until the stasis expires or is removed, including by Dispel Magic."]
+  - id: resurgent-transformation
+    castingTime: "1 standard action"
+    components: "V, S, M (meteoric iron worth 100 gp)"
+    range: personal
+    target: you
+    duration: "1 hour/level or until triggered, then 1 round/level"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/resurgentTransformation.html"
+    description: ["At one-quarter HP or less, gain +4 enhancement to Str and Con, DR 5/\u2014 and Haste. Heal 4d8 + level (maximum +25), including otherwise fatal HP loss, but not massive damage or other causes of death. Take 1d4 Int and Wis damage. After level rounds become exhausted and take 1d4 Con damage. A second use in 24 hours adds 1d4 Con damage on expiry, then requires Fort DC 15 or death. Untriggered expiry has no penalty. Resolve HP and effects manually."]
+  - id: twin-form
+    castingTime: "1 standard action"
+    components: "V, S, M (soil and your blood)"
+    range: personal
+    target: you
+    duration: "1 round/level or until discharged (D)"
+    source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/twinForm.html"
+    description: ["Create an equipped double. Shift consciousness once per round as a free action just before or after your turn. The unoccupied body can only move and cannot speak, threaten or flank. Track HP separately. Existing effects end for both when ended; new effects target separately. Equipment use or destruction affects both copies. Different planes destroy the unoccupied body. Destruction of the inhabited body transfers you to the survivor, ends the extract and stuns you until your next turn. Resolve the double manually."]

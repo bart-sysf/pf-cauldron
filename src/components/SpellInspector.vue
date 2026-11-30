@@ -12,7 +12,9 @@ const props = defineProps<{ spell: Spell; text?: SpellText; catalog: Catalog; fa
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
 const subline = computed(() => {
-  const school = capitalize(props.spell.school) + (props.spell.descriptors.length ? ` [${props.spell.descriptors.join(', ')}]` : '');
+  const school = capitalize(props.spell.school)
+    + (props.spell.subschool ? ` (${props.spell.subschool})` : '')
+    + (props.spell.descriptors.length ? ` [${props.spell.descriptors.join(', ')}]` : '');
   const classes = Object.entries(props.spell.levels).map(([id, level]) =>
     `${props.catalog.classes.find((entry) => entry.id === id)?.name ?? capitalize(id)} ${level}`);
   if (props.classId === 'oracle' && props.resolvedLevel !== undefined) classes.unshift(`Oracle ${props.resolvedLevel}`);

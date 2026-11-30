@@ -1,0 +1,30 @@
+kind: feats
+entries:
+  - id: weapon-focus-bomb
+    name: Bomb
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: bomb }
+    note: Gain +1 on bomb attack rolls.
+    prerequisites: [{ kind: class-feature, id: alchemist-bomb }, { kind: minimum-bab, value: 1 }]
+    effects: []
+  - id: greater-weapon-focus-bomb
+    name: Bomb
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: bomb }
+    note: Gain another +1 on bomb attack rolls, stacking with Weapon Focus.
+    prerequisites: [{ kind: class-feature, id: alchemist-bomb }, { kind: feat, id: weapon-focus-bomb }, { kind: minimum-bab, value: 1 }, { kind: minimum-class-level, id: fighter, value: 8 }]
+    effects: []
+  - id: extra-bombs
+    name: Extra Bombs
+    category: general
+    repeatable: true
+    note: Gain two additional bombs each day.
+    prerequisites: [{ kind: class-feature, id: alchemist-bomb }]
+    effects: []
+  - id: extra-discovery
+    name: Extra Discovery
+    category: general
+    repeatable: true
+    note: Choose one additional eligible discovery.
+    prerequisites: [{ kind: class-feature, id: alchemist-discovery }]
+    effects: []

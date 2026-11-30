@@ -31,7 +31,7 @@ export interface PrepContext {
 export interface LevelSlots { level: number; regular: number; domain: 0 | 1; school: 0 | 1; dc: number | null }
 export type Availability = { ok: true; note?: string } | { ok: false; reason: string };
 export type Target = { level: number; slot: SlotKind };
-export interface PrepareOptions { metamagic?: string[]; heightenTo?: number }
+export interface PrepareOptions { metamagic?: string[]; heightenTo?: number; infused?: true; combinedFormulaId?: string }
 export type PrepareResult = { ok: true; prepared: PreparedSpell[] } | { ok: false; message: string };
 
 const spellById = new WeakMap<Catalog, Map<string, Spell>>();
@@ -134,6 +134,7 @@ export function preparationLevel(spell: Spell, ctx: PrepContext, slot: SlotKind)
 
 export function spellAvailability(spell: Spell, ctx: PrepContext, target: Target): Availability {
   const classId = ctx.characterClass.id;
+  if (classId === 'alchemist' && spell.components?.foci?.length) return { ok: false, reason: 'Extracts cannot supply a mandatory non-divine focus.' };
   const level = preparationLevel(spell, ctx, target.slot);
   if (alignedCasters.includes(classId)) {
     const reason = opposedSpellReason(spell, ctx.alignment, ctx.deityAlignment, ctx.deityName);
@@ -152,7 +153,7 @@ export function spellAvailability(spell: Spell, ctx: PrepContext, target: Target
   }
   if (ctx.missingFamiliar) return { ok: false, reason: 'Choose a familiar before preparing Witch spells' };
   if (ctx.characterClass.progression?.casting?.mode === 'spellbook' && ctx.spellbook
-    && (classId === 'witch' || spell.id !== 'read-magic') && !ctx.spellbook.has(spell.id) && !ctx.knowledge?.has(spell.id)) {
+    && (classId !== 'wizard' || spell.id !== 'read-magic') && !ctx.spellbook.has(spell.id) && !ctx.knowledge?.has(spell.id)) {
     return { ok: false, reason: classId === 'witch' ? 'Not in your familiar’s spells' : 'Not in your spellbook' };
   }
   const onList = spellLevelFor(spell, classId, ctx.casting) !== undefined;
@@ -187,6 +188,19 @@ export const metamagicTag = (featId: string) => tags[featId] ?? featId;
 export function effectiveLevel(spellLevel: number, options: PrepareOptions, ctx: PrepContext): { ok: true; level: number } | { ok: false; message: string } {
   let level = spellLevel;
   const chosen = options.metamagic ?? [];
+  if (ctx.characterClass.id === 'alchemist' && chosen.length) return { ok: false, message: 'Extracts cannot use metamagic.' };
+  if (options.infused || options.combinedFormulaId) {
+    if (ctx.characterClass.id !== 'alchemist') return { ok: false, message: 'Only Alchemist extracts can be combined or infused.' };
+    if (options.infused && !ctx.features.has('alchemist-discovery-infusion')) return { ok: false, message: 'Infusion is unavailable.' };
+    if (options.combinedFormulaId) {
+      if (!ctx.features.has('alchemist-discovery-combine-extracts')) return { ok: false, message: 'Combine Extracts is unavailable.' };
+      const other = findSpell(ctx.catalog, options.combinedFormulaId);
+      const otherLevel = other?.levels.alchemist;
+      if (!other || otherLevel === undefined || !spellAvailability(other, ctx, { level: otherLevel, slot: 'regular' }).ok) return { ok: false, message: 'The second formula must be known and mixable.' };
+      if (options.infused && other.id === 'universal-formula') return { ok: false, message: 'Universal Formula cannot be infused.' };
+      level = Math.max(level, otherLevel) + 2;
+    }
+  }
   if (new Set(chosen).size !== chosen.length) return { ok: false, message: 'Pick each metamagic feat once.' };
   for (const id of chosen) {
     const adjustment = metamagicOf(ctx, id);
@@ -213,6 +227,9 @@ export function prepare(prepared: PreparedSpell[], spellId: string, target: Targ
   const availability = spellAvailability(spell, ctx, target);
   if (!availability.ok) return { ok: false, message: availability.reason };
   const spellLevel = preparationLevel(spell, ctx, target.slot) ?? 0;
+  if (ctx.characterClass.id === 'alchemist' && (target.slot !== 'regular' || (options.infused && spellId === 'universal-formula'))) {
+    return { ok: false, message: 'Extracts need regular slots; Universal Formula cannot be infused.' };
+  }
   const effective = effectiveLevel(spellLevel, options, ctx);
   if (!effective.ok) return effective;
   if (effective.level !== target.level) return { ok: false, message: `That fills a level ${effective.level} slot.` };
@@ -225,6 +242,8 @@ export function prepare(prepared: PreparedSpell[], spellId: string, target: Targ
   const domain = target.slot === 'domain' ? domainLevel(spell.id, ctx)?.domain : undefined;
   const entry: PreparedSpell = {
     slotLevel: target.level, spellId, slot: target.slot,
+    ...(options.infused ? { infused: true as const } : {}),
+    ...(options.combinedFormulaId ? { combinedFormulaId: options.combinedFormulaId } : {}),
     ...(ctx.knowledge?.has(spellId) && !ctx.spellbook?.has(spellId) ? { knowledgePool: true as const } : {}),
     ...(domain ? { domain } : {}),
     ...(metamagic ? { metamagic: [...metamagic] } : {}),
@@ -296,7 +315,8 @@ export function fillEmpty(prepared: PreparedSpell[], favorites: string[], ctx: P
   const open = preparationSlots(ctx).reduce((total, row) => total + Math.max(0, row.regular - count(result, 'regular', row.level)), 0);
   return { prepared: result, filled, open };
 }
-export const clearAll = (prepared: PreparedSpell[]): PreparedSpell[] => prepared.filter((entry) => entry.slot === 'domain');
+export const clearAll = (prepared: PreparedSpell[], ctx?: PrepContext): PreparedSpell[] => prepared.filter((entry) =>
+  entry.slot === 'domain' || (ctx?.characterClass.id === 'alchemist' && entry.cast));
 
 function validKnowledge(entry: PreparedSpell, ctx: PrepContext) {
   if (entry.knowledgePool) return ctx.knowledge?.has(entry.spellId) === true;
@@ -364,7 +384,8 @@ export function saveAs(state: ClassSpells, name: string, id: string = crypto.ran
   if (!checked.ok) return checked;
   return { ok: true, state: { ...state, saved: [...state.saved, { id, name: checked.name, prepared: clone(permanentPrepared(state.prepared)) }], basedOn: id } };
 }
-const permanentPrepared = (prepared: PreparedSpell[]) => prepared.filter(({ knowledgePool }) => !knowledgePool);
+const permanentPrepared = (prepared: PreparedSpell[]) => prepared.filter(({ knowledgePool }) => !knowledgePool)
+  .map(({ cast: _cast, components: _components, infusion: _infusion, castAs: _castAs, ...plan }) => plan);
 export function update(state: ClassSpells, id: string): Change {
   if (!state.saved.some((set) => set.id === id)) return { ok: false, message: 'That saved preparation no longer exists.' };
   return { ok: true, state: { ...state, saved: state.saved.map((set) => set.id === id ? { ...set, prepared: clone(permanentPrepared(state.prepared)) } : set), basedOn: id } };
@@ -372,15 +393,19 @@ export function update(state: ClassSpells, id: string): Change {
 export function load(state: ClassSpells, id: string, ctx: PrepContext): { ok: true; state: ClassSpells; dropped: string[] } | { ok: false; message: string } {
   const set = state.saved.find((candidate) => candidate.id === id);
   if (!set) return { ok: false, message: 'That saved preparation no longer exists.' };
-  const kept: PreparedSpell[] = [];
+  const kept: PreparedSpell[] = ctx.characterClass.id === 'alchemist' ? state.prepared.filter(({ cast }) => cast) : [];
+  const committed = [...kept];
   const dropped: string[] = [];
   const rows = preparationSlots(ctx);
   for (const entry of set.prepared) {
+    const match = committed.findIndex((row) => row.spellId === entry.spellId && row.slotLevel === entry.slotLevel
+      && row.combinedFormulaId === entry.combinedFormulaId && row.infused === entry.infused);
+    if (match >= 0) { committed.splice(match, 1); continue; }
     const spell = findSpell(ctx.catalog, entry.spellId);
     const fits = spell && validKnowledge(entry, ctx) && spellAvailability(spell, ctx, { level: entry.slotLevel, slot: entry.slot }).ok
       && (entry.metamagic ?? []).every((feat) => ctx.feats.has(feat))
       && capacity(rows.find((row) => row.level === entry.slotLevel), entry.slot) - count(kept, entry.slot, entry.slotLevel) > 0;
-    if (fits) kept.push(clone(entry));
+    if (fits && validPreparedInstance([...kept, entry], kept.length, ctx)) kept.push(clone(entry));
     else {
       const name = spell?.name ?? entry.spellId;
       if (!dropped.includes(name)) dropped.push(name);
@@ -423,10 +448,10 @@ export function prepContext(catalog: Catalog, choices: CharacterChoices, progres
   const level = (choices.advancement.filter((advance) => advance.classId === classId).length) + (choices.classId === classId ? 1 : 0);
   return {
     catalog, characterClass, casting: entry.casting, classLevel: level,
-    abilityScore: (classId === 'witch' && progression.currentAbilities ? progression.currentAbilities : progression.state.scores)[entry.casting.ability]?.score ?? null,
+    abilityScore: (['witch', 'alchemist'].includes(classId) && progression.currentAbilities ? progression.currentAbilities : progression.state.scores)[entry.casting.ability]?.score ?? null,
     features: progression.ownedFeatureIds, feats: progression.ownedFeatIds, alignment: choices.alignment,
     deityName: deity?.name, deityAlignment: deity?.alignment,
-    ...(classId === 'wizard' || classId === 'magus' || classId === 'witch' ? { spellbook: spellbookIds(choices, catalog, entry.casting, classId) } : {}),
+    ...(classId === 'wizard' || classId === 'magus' || classId === 'witch' || classId === 'alchemist' ? { spellbook: spellbookIds(choices, catalog, entry.casting, classId) } : {}),
     ...(classId === 'witch' ? { missingFamiliar: !catalog.companions.some(({ type, optionIds }) =>
       type === 'familiar' && optionIds.some((id) => progression.ownedFeatureIds.has(id))) } : {}),
     ...(classId === 'magus' && level >= 7 ? { knowledge: new Set(choices.session?.magus?.knowledge) } : {}),

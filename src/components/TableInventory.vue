@@ -35,11 +35,17 @@ const scrollNote = (entry: InventoryEntry, item: Item) => {
   const spell = props.catalog.spells.find(({ id }) => id === entry.spellId);
   if (!spell) return undefined;
   const classes = entry.spellKind === 'arcane' ? arcaneClasses : entry.spellKind === 'divine' ? divineClasses : undefined;
-  const levels = props.result.progression.classHistory.filter(({ id, casting }) => casting && (!classes || classes.includes(id)) && spellLevelFor(spell, id, casting) !== undefined)
+  const levels = props.result.progression.classHistory.filter(({ id, casting }) => id !== 'alchemist' && casting && (!classes || classes.includes(id)) && spellLevelFor(spell, id, casting) !== undefined)
     .map(({ casting }) => casting!.casterLevel);
   if (!levels.length) return 'Not on your list: Use Magic Device';
   return entry.casterLevel > Math.max(...levels) ? `Caster level check DC ${entry.casterLevel + 1}` : undefined;
 };
+function alchemistNote(entry: InventoryEntry, item: Item) {
+  if (!props.result.progression.ownedFeatureIds.has('alchemist-alchemy')) return undefined;
+  if (item.type === 'spell-item' && item.form === 'wand' && entry.spellId
+    && props.catalog.spells.some(({ id, levels }) => id === entry.spellId && levels.alchemist !== undefined)) return 'Listed Alchemist formula: eligible for spell-trigger use, regardless of extract access or book contents.';
+  return undefined;
+}
 function wandMastery(entry: InventoryEntry, item: Item) {
   if (item.type !== 'spell-item' || item.form !== 'wand'
     || !props.result.progression.ownedFeatureIds.has('magus-arcana-wand-mastery')) return;
@@ -68,6 +74,8 @@ const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ?
     <p v-else-if="!rows.length" class="section-note">Nothing carried.</p>
     <p v-else-if="quick && !consumables.length && !freeAmmo" class="section-note">No consumables.</p>
     <p v-if="api.error.value" class="error" role="alert">{{ api.error.value }}</p>
+    <p v-if="result.progression.ownedFeatureIds.has('alchemist-throw-anything')" class="section-note">Other thrown splash weapons: add Intelligence modifier ({{ result.currentAbilities.int.modifier }}) to direct and splash damage. Apply Bomber’s Eye’s thrown benefits when active.</p>
+    <p v-for="{ entry, item } in rows.filter(({ entry, item }) => alchemistNote(entry, item))" :key="`alchemist-${entry.key}`" class="section-note">{{ name(entry) }} · {{ alchemistNote(entry, item) }}</p>
 
     <template v-if="consumables.length">
       <h3 class="skill-heading">Consumables</h3>

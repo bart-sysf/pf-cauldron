@@ -100,7 +100,7 @@ export interface InventoryTransaction {
   /** Scribe only: the spell written into the spellbook. */
   spellId?: string;
   /** Scribe only: absent for Wizard spellbooks. */
-  spellbookClass?: 'magus';
+  spellbookClass?: 'magus' | 'alchemist';
   /** Scribe only: where the spell was copied from. */
   source?: 'scroll' | 'spellbook' | 'other';
   /** Use only: spending the item also changed an effect at the table. */
@@ -147,7 +147,9 @@ export interface Reminder { id: string; label: string; amount: string }
 export interface WitchHexCooldown { hexId: string; label: string; untilMinute: number }
 export interface WitchHexSession { minute: number; cooldowns: WitchHexCooldown[]; dreamTargets?: string[] }
 
+export interface MutagenDose { tier: 'base' | 'greater' | 'grand' | 'true'; scores: ('str' | 'dex' | 'con')[] }
 export interface TableSession {
+  alchemist?: { dose?: MutagenDose; active?: MutagenDose & { roundsLeft: number } };
   witchHexes?: WitchHexSession;
   magus?: { enhancement?: { key: string; bonus: number; abilities: string[]; rounds: number }; knowledge?: string[] };
   damage: number;
@@ -312,6 +314,9 @@ export interface CharacterChoices {
   };
 }
 export interface PreparedSpell {
+  infused?: true;
+  infusion?: { recipient: string; state: 'outstanding' | 'used' | 'discarded' };
+  combinedFormulaId?: string;
   /** Prepared with one day's access through Knowledge Pool. */
   knowledgePool?: true;
   /** Spell id cast in this spell's place (a cleric's cure). */

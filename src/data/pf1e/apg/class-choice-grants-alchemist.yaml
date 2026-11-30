@@ -1,0 +1,18 @@
+kind: choice-grants
+entries:
+  - id: alchemist-discovery
+    name: Discovery
+    groupId: class-features
+    owner: { kind: class, id: alchemist }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: alchemist, levels: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20] }
+  - id: alchemist-grand-discovery
+    name: Grand Discovery
+    groupId: class-features
+    owner: { kind: class, id: alchemist }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: alchemist, levels: [20] }

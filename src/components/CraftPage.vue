@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
+import { alchemySkillTotal } from '../engine/crafting';
 import type { Catalog } from '../catalog/types';
 import { loadSpellTexts, type SpellText } from '../catalog/spell-texts';
 import type { CharacterChoices, CraftForm, evaluateCharacter } from '../engine/character';
@@ -50,9 +51,9 @@ function run(outcome: CraftOutcome): boolean {
 
 const formLabels: Record<CraftForm, string> = { potion: 'Potion (Brew Potion)', scroll: 'Scroll (Scribe Scroll)', wand: 'Wand (Craft Wand)' };
 const forms = computed(() => ownedForms(props.result));
-const classes = computed(() => craftingClasses(props.result));
+const classes = computed(() => craftingClasses(props.result).filter(({ id }) => id !== 'alchemist' || form.value === 'potion'));
 const form = ref<CraftForm>(forms.value[0] ?? 'potion');
-const classId = ref(classes.value[0]?.id ?? '');
+const classId = ref(craftingClasses(props.result)[0]?.id ?? '');
 const spellId = ref('');
 const casterLevel = ref(1);
 const componentText = ref('');
@@ -66,7 +67,7 @@ const eligible = computed(() => activeForm.value && activeClass.value
   ? eligibleSpells(props.catalog, props.choices, props.result, activeForm.value, activeClass.value.id) : []);
 const spellOptions = computed(() => eligible.value.map(({ spell, level }) => ({ value: spell.id, label: `${spell.name} (level ${level})` })));
 const chosen = computed(() => eligible.value.find(({ spell }) => spell.id === spellId.value));
-const minLevel = computed(() => chosen.value && activeClass.value ? minCasterLevel(props.catalog, activeClass.value.id, chosen.value.level) ?? 1 : 1);
+const minLevel = computed(() => chosen.value && activeClass.value ? activeClass.value.id === 'alchemist' ? activeClass.value.casting.casterLevel : minCasterLevel(props.catalog, activeClass.value.id, chosen.value.level) ?? 1 : 1);
 const maxLevel = computed(() => activeClass.value?.casting.casterLevel ?? 1);
 const levelProblem = computed(() => chosen.value && (!Number.isInteger(casterLevel.value) || casterLevel.value < minLevel.value || casterLevel.value > maxLevel.value)
   ? `Choose a caster level from ${minLevel.value} to ${maxLevel.value}.` : '');
@@ -133,7 +134,7 @@ const item = computed(() => items.value.find(({ id }) => id === itemId.value) ??
 const quantityValue = computed(() => Number.isInteger(quantity.value) && quantity.value >= 1 && quantity.value <= 99 ? quantity.value : 1);
 const alchemy = computed(() => item.value ? alchemyQuote(props.catalog, item.value.id, quantityValue.value) : undefined);
 const alchemySkill = computed(() => props.result.skills.find(({ id }) => id === 'craft-alchemy'));
-const alchemyTotal = computed(() => alchemySkill.value?.total ?? null);
+const alchemyTotal = computed(() => alchemySkillTotal(props.result));
 const alchemyReason = computed(() => {
   if (!inventory.value) return noInventoryText;
   if (!Number.isInteger(quantity.value) || quantity.value < 1 || quantity.value > 99) return 'Choose a quantity from 1 to 99.';
@@ -218,8 +219,8 @@ function recordMagic() {
   totalProblem.value = outcome.ok ? '' : outcome.message;
   if (outcome.ok && run(outcome)) clearCheck();
 }
-function recordAlchemy() {
-  const outcome = alchemyCheck(props.catalog, props.choices, { period: period.value, harder: harder.value, total: totalValue.value }, ids());
+function recordAlchemy(instant = false) {
+  const outcome = alchemyCheck(props.catalog, props.choices, { period: period.value, harder: harder.value, total: totalValue.value, instant }, ids());
   totalProblem.value = outcome.ok ? '' : outcome.message;
   if (outcome.ok && run(outcome)) clearCheck();
 }
@@ -298,7 +299,7 @@ const when = (at: string) => new Date(at).toLocaleDateString();
         <div><dt>Checks made</dt><dd>{{ alchemyProject.checks }}</dd></div>
         <div><dt>Check DC</dt><dd>{{ alchemyDc }}</dd></div>
       </dl>
-      <form class="craft-form" @submit.prevent="recordAlchemy">
+      <form class="craft-form" @submit.prevent="recordAlchemy()">
         <fieldset class="field">
           <legend>Period</legend>
           <label class="check-row"><input id="craft-period-week" v-model="period" type="radio" name="craft-period" value="week" /> A week of work</label>
@@ -314,6 +315,7 @@ const when = (at: string) => new Date(at).toLocaleDateString();
         <div class="equipment-actions">
           <button id="craft-take-10" type="button" class="button button-secondary" :disabled="alchemyTotal === null" @click="take10">Take 10</button>
           <button id="craft-record" type="submit" class="button button-primary">Record check</button>
+          <button v-if="result.progression.ownedFeatureIds.has('alchemist-instant-alchemy') && alchemyProject?.quantity === 1" type="button" class="button button-secondary" @click="recordAlchemy(true)">Make in one full-round action (DC {{ alchemyDc - (harder ? 10 : 0) }})</button>
         </div>
       </form>
     </template>
@@ -374,6 +376,7 @@ const when = (at: string) => new Date(at).toLocaleDateString();
 
     <section class="form-section equipment-block" aria-labelledby="craft-alchemy-heading">
       <h2 id="craft-alchemy-heading">Alchemy</h2>
+      <p v-if="result.progression.ownedFeatureIds.has('alchemist-alchemy')" class="section-note">The check for making alchemical gear includes your Alchemist level as a competence bonus, respecting other competence bonuses. Potion identification is a separate Craft (alchemy) check, resolved at the table.</p>
       <form class="craft-form" @submit.prevent="startAlchemyProject">
         <div class="field">
           <label for="craft-item">Item</label>

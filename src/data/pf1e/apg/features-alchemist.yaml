@@ -1,0 +1,244 @@
+kind: features
+entries:
+  - id: alchemist-alchemy
+    name: "Alchemy"
+    source: { kind: class, classId: alchemist, featureId: alchemist-alchemy }
+    summary: "Keep a formula book and mix extracts. Mixing a dose takes one minute. Gain your Alchemist level as a competence bonus to Craft (alchemy) when making alchemical items; identify potions with Craft (alchemy)."
+    effects: []
+  - id: alchemist-bomb
+    name: "Bomb"
+    source: { kind: class, classId: alchemist, featureId: alchemist-bomb }
+    summary: "Throw a bomb as a standard action that provokes. Daily uses equal Alchemist level plus Intelligence modifier."
+    effects: []
+  - id: alchemist-brew-potion
+    name: "Brew Potion"
+    source: { kind: class, classId: alchemist, featureId: alchemist-brew-potion }
+    summary: "Brew potions from eligible known formulae using Alchemist level. Extracts do not qualify as spellcasting."
+    effects: [{"kind": "grant-feat", "id": "brew-potion"}]
+  - id: alchemist-mutagen
+    name: "Mutagen"
+    source: { kind: class, classId: alchemist, featureId: alchemist-mutagen }
+    summary: "Brew one dose in one hour. Drinking it is a standard action; its physical bonus, mental penalty and natural armor last ten minutes per Alchemist level."
+    effects: []
+  - id: alchemist-throw-anything
+    name: "Throw Anything"
+    source: { kind: class, classId: alchemist, featureId: alchemist-throw-anything }
+    summary: "Gain Throw Anything and add Intelligence modifier to damage with splash weapons, including splash damage."
+    effects: [{"kind": "grant-feat", "id": "throw-anything"}]
+  - id: alchemist-discovery
+    name: "Discovery"
+    source: { kind: class, classId: alchemist, featureId: alchemist-discovery }
+    summary: "Choose discoveries at even Alchemist levels. Choose two ordinary discoveries and one grand discovery at level 20."
+    effects: []
+  - id: alchemist-poison-use
+    name: "Poison Use"
+    source: { kind: class, classId: alchemist, featureId: alchemist-poison-use }
+    summary: "You do not risk poisoning yourself when applying poison."
+    effects: []
+  - id: alchemist-poison-resistance
+    name: "Poison Resistance"
+    source: { kind: class, classId: alchemist, featureId: alchemist-poison-resistance }
+    summary: "Gain +2 against poison at level 2, +4 at level 5, +6 at level 8 and poison immunity at level 10."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { table: [[2, 2], [5, 4], [8, 6]] }, vs: poison, maxLevel: 9 }
+      - { kind: defense, defense: immunity, label: Poison, minLevel: 10 }
+  - id: alchemist-swift-alchemy
+    name: "Swift Alchemy"
+    source: { kind: class, classId: alchemist, featureId: alchemist-swift-alchemy }
+    summary: "Make alchemical items in half the normal time. Apply poison as a move action."
+    effects: []
+  - id: alchemist-swift-poisoning
+    name: "Swift Poisoning"
+    source: { kind: class, classId: alchemist, featureId: alchemist-swift-poisoning }
+    summary: "Apply poison to a weapon as a swift action."
+    effects: []
+  - id: alchemist-persistent-mutagen
+    name: "Persistent Mutagen"
+    source: { kind: class, classId: alchemist, featureId: alchemist-persistent-mutagen }
+    summary: "Your mutagen lasts one hour per Alchemist level."
+    effects: []
+  - id: alchemist-instant-alchemy
+    name: "Instant Alchemy"
+    source: { kind: class, classId: alchemist, featureId: alchemist-instant-alchemy }
+    summary: "Make one alchemical item as a full-round action with funded materials and a successful Craft (alchemy) check."
+    effects: []
+  - id: alchemist-grand-discovery
+    name: "Grand Discovery"
+    source: { kind: class, classId: alchemist, featureId: alchemist-grand-discovery }
+    summary: "Choose a grand discovery and two ordinary discoveries."
+    effects: []
+  - id: alchemist-discovery-acid-bomb
+    name: "Acid Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-acid-bomb], levelOf: [alchemist] }
+    summary: "Acid damage. On a direct hit, show 1d6 more acid damage one round later"
+    effects: []
+  - id: alchemist-discovery-combine-extracts
+    name: "Combine Extracts"
+    source: { kind: option, optionIds: [alchemist-discovery-combine-extracts], levelOf: [alchemist] }
+    summary: "Combined preparation"
+    effects: []
+  - id: alchemist-discovery-concentrate-poison
+    name: "Concentrate Poison"
+    source: { kind: option, optionIds: [alchemist-discovery-concentrate-poison], levelOf: [alchemist] }
+    summary: "Two matching doses and one minute yield one dose with +2 DC and 50% longer frequency, expiring after one hour"
+    effects: []
+  - id: alchemist-discovery-concussive-bomb
+    name: "Concussive Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-concussive-bomb], levelOf: [alchemist] }
+    summary: "Sonic d4s. A direct hit deafens for one minute, Fortitude negates the deafness"
+    effects: []
+  - id: alchemist-discovery-delayed-bomb
+    name: "Delayed Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-delayed-bomb], levelOf: [alchemist] }
+    summary: "Record a use. One placed bomb with a delay up to class level in rounds. Show disarm DC `10 + class level + Int modifier`, contact and detonation rules"
+    effects: []
+  - id: alchemist-discovery-dilution
+    name: "Dilution"
+    source: { kind: option, optionIds: [alchemist-discovery-dilution], levelOf: [alchemist] }
+    summary: "Once per day, one undiluted potion or elixir becomes two for one-quarter market price. Excludes extracts and mutagens"
+    effects: []
+  - id: alchemist-discovery-dispelling-bomb
+    name: "Dispelling Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-dispelling-bomb], levelOf: [alchemist] }
+    summary: "Direct hit uses targeted Dispel Magic at Alchemist level. No damage and no selection of an individual effect"
+    effects: []
+  - id: alchemist-discovery-elixir-of-life
+    name: "Elixir of Life"
+    source: { kind: option, optionIds: [alchemist-discovery-elixir-of-life], levelOf: [alchemist] }
+    summary: "One hour and 25,000 gp, once per day. True Resurrection when administered to the dead, or Resurrection on the creator's next death if self-drunk within Int modifier in days"
+    effects: []
+  - id: alchemist-discovery-enhance-potion
+    name: "Enhance Potion"
+    source: { kind: option, optionIds: [alchemist-discovery-enhance-potion], levelOf: [alchemist] }
+    summary: "A potion the Alchemist drinks can use Alchemist level for caster level, Int modifier times per day"
+    effects: []
+  - id: alchemist-discovery-eternal-potion
+    name: "Eternal Potion"
+    source: { kind: option, optionIds: [alchemist-discovery-eternal-potion], levelOf: [alchemist] }
+    summary: "One potion extended and drunk by the Alchemist can last until a different potion is made permanent"
+    effects: []
+  - id: alchemist-discovery-explosive-bomb
+    name: "Explosive Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-explosive-bomb], levelOf: [alchemist] }
+    summary: "10 ft. splash. Direct hit burns for 1d6 fire each round until extinguished, with the printed Reflex check"
+    effects: []
+  - id: alchemist-discovery-extend-potion
+    name: "Extend Potion"
+    source: { kind: option, optionIds: [alchemist-discovery-extend-potion], levelOf: [alchemist] }
+    summary: "Double a noninstantaneous potion's duration for the Alchemist, Int modifier times per day"
+    effects: []
+  - id: alchemist-discovery-fast-bombs
+    name: "Fast Bombs"
+    source: { kind: option, optionIds: [alchemist-discovery-fast-bombs], levelOf: [alchemist] }
+    summary: "Show multiple-attack rules. Each recorded throw spends a use"
+    effects: []
+  - id: alchemist-discovery-feral-mutagen
+    name: "Feral Mutagen"
+    source: { kind: option, optionIds: [alchemist-discovery-feral-mutagen], levelOf: [alchemist] }
+    summary: "Active natural attacks and Intimidate bonus"
+    effects: []
+  - id: alchemist-discovery-force-bomb
+    name: "Force Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-force-bomb], levelOf: [alchemist] }
+    summary: "Force d4s. A direct hit knocks prone, Reflex negates the knockdown"
+    effects: []
+  - id: alchemist-discovery-frost-bomb
+    name: "Frost Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-frost-bomb], levelOf: [alchemist] }
+    summary: "Cold damage. A direct hit staggers on the target's next turn, Fortitude negates the stagger"
+    effects: []
+  - id: alchemist-discovery-grand-mutagen
+    name: "Grand Mutagen"
+    source: { kind: option, optionIds: [alchemist-discovery-grand-mutagen], levelOf: [alchemist] }
+    summary: "Mutagen tier"
+    effects: []
+  - id: alchemist-discovery-greater-mutagen
+    name: "Greater Mutagen"
+    source: { kind: option, optionIds: [alchemist-discovery-greater-mutagen], levelOf: [alchemist] }
+    summary: "Mutagen tier"
+    effects: []
+  - id: alchemist-discovery-infuse-mutagen
+    name: "Infuse Mutagen"
+    source: { kind: option, optionIds: [alchemist-discovery-infuse-mutagen], levelOf: [alchemist] }
+    summary: "Extra persistent dose for 1,000 gp and 2 Int damage. Track the extra dose manually"
+    effects: []
+  - id: alchemist-discovery-inferno-bomb
+    name: "Inferno Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-inferno-bomb], levelOf: [alchemist] }
+    summary: "Fire bomb plus Incendiary Cloud, with area equal to twice the splash radius and one round/level"
+    effects: []
+  - id: alchemist-discovery-infusion
+    name: "Infusion"
+    source: { kind: option, optionIds: [alchemist-discovery-infusion], levelOf: [alchemist] }
+    summary: "Recipient and slot tracking"
+    effects: []
+  - id: alchemist-discovery-madness-bomb
+    name: "Madness Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-madness-bomb], levelOf: [alchemist] }
+    summary: "Reduce dice by two. Direct hit deals 1d4 Wisdom damage, reduced by one per Madness Bomb hit in the last 24 hours to a minimum of one"
+    effects: []
+  - id: alchemist-discovery-poison-bomb
+    name: "Poison Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-poison-bomb], levelOf: [alchemist] }
+    summary: "Fire bomb plus Cloudkill, with area equal to twice the splash radius and one round/level"
+    effects: []
+  - id: alchemist-discovery-precise-bombs
+    name: "Precise Bombs"
+    source: { kind: option, optionIds: [alchemist-discovery-precise-bombs], levelOf: [alchemist] }
+    summary: "Display current squares that can be excluded on a hit"
+    effects: []
+  - id: alchemist-discovery-shock-bomb
+    name: "Shock Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-shock-bomb], levelOf: [alchemist] }
+    summary: "Electricity damage. A direct hit dazzles for 1d4 rounds"
+    effects: []
+  - id: alchemist-discovery-smoke-bomb
+    name: "Smoke Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-smoke-bomb], levelOf: [alchemist] }
+    summary: "Fire bomb plus Fog Cloud, with area equal to twice the splash radius and one round/level"
+    effects: []
+  - id: alchemist-discovery-sticky-bomb
+    name: "Sticky Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-sticky-bomb], levelOf: [alchemist] }
+    summary: "Direct-hit target takes splash damage next round. Move effects already delayed by one round to two rounds"
+    effects: []
+  - id: alchemist-discovery-sticky-poison
+    name: "Sticky Poison"
+    source: { kind: option, optionIds: [alchemist-discovery-sticky-poison], levelOf: [alchemist] }
+    summary: "Poison the Alchemist creates can coat a weapon for Int modifier strikes"
+    effects: []
+  - id: alchemist-discovery-stink-bomb
+    name: "Stink Bomb"
+    source: { kind: option, optionIds: [alchemist-discovery-stink-bomb], levelOf: [alchemist] }
+    summary: "Fire bomb plus Stinking Cloud, with area equal to twice the splash radius and one round"
+    effects: []
+  - id: alchemist-grand-discovery-awakened-intellect
+    name: "Awakened Intellect"
+    source: { kind: option, optionIds: [alchemist-grand-discovery-awakened-intellect], levelOf: [alchemist] }
+    summary: "+2 permanent Intelligence, included in current totals and progression while effective"
+    effects: [{ kind: ability-bonus, ability: int, value: 2, bonusType: untyped }]
+  - id: alchemist-grand-discovery-eternal-youth
+    name: "Eternal Youth"
+    source: { kind: option, optionIds: [alchemist-grand-discovery-eternal-youth], levelOf: [alchemist] }
+    summary: "Remove and prevent physical aging penalties, with age handled at the table"
+    effects: []
+  - id: alchemist-grand-discovery-fast-healing
+    name: "Fast Healing"
+    source: { kind: option, optionIds: [alchemist-grand-discovery-fast-healing], levelOf: [alchemist] }
+    summary: "Show fast healing 5 and let the player use existing heal control"
+    effects: []
+  - id: alchemist-grand-discovery-philosophers-stone
+    name: "Philosopher's Stone"
+    source: { kind: option, optionIds: [alchemist-grand-discovery-philosophers-stone], levelOf: [alchemist] }
+    summary: "Make one stone at no cost in one day, once per month"
+    effects: []
+  - id: alchemist-grand-discovery-poison-touch
+    name: "Poison Touch"
+    source: { kind: option, optionIds: [alchemist-grand-discovery-poison-touch], levelOf: [alchemist] }
+    summary: "Poison spell effect on touch. Activate or suppress as a free action"
+    effects: []
+  - id: alchemist-grand-discovery-true-mutagen
+    name: "True Mutagen"
+    source: { kind: option, optionIds: [alchemist-grand-discovery-true-mutagen], levelOf: [alchemist] }
+    summary: "Mutagen tier"
+    effects: []

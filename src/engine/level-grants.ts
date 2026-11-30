@@ -68,7 +68,7 @@ function classRestriction(catalog: Catalog, choices: CharacterChoices, optionId:
     return 'Choose an opposition school different from your specialization.';
   }
   if (optionId === 'magus-arcana-broad-study' && !catalog.classes.some(({ id, progression }) =>
-    id !== 'magus' && progression?.casting && context.classLevels?.has(id))) {
+    !['magus', 'alchemist'].includes(id) && progression?.casting && context.classLevels?.has(id))) {
     return 'Requires levels in another enabled spellcasting class.';
   }
 }
@@ -121,7 +121,7 @@ export function levelGrants(catalog: Catalog, characterClass: CharacterClass, cl
       : grant.prerequisites ?? [];
     return [{
       id: `${grant.id}:${subject}:${level}`, groupId: grant.groupId, name: grant.name, source: grant.source,
-      count: (grant.allowance.kind === 'fixed' ? grant.allowance.count : 0) + (added?.count ?? 0), extra: added,
+      count: (grant.id === 'alchemist-discovery' && classLevel === 20 ? 1 : 0) + (grant.allowance.kind === 'fixed' ? grant.allowance.count : 0) + (added?.count ?? 0), extra: added,
       optional: !grant.required, prerequisites, allowRepeat: grant.allowRepeat,
       options: configuredOptions(catalog, grant),
     }];
@@ -186,11 +186,21 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
       ?? option.restriction
       ?? firstPrerequisite(catalog, option.prerequisites, option.companion ? { ...context, classLevels: mountLevels } : context, option.featSubject);
   }
+  function discoveryOrderReason(grant: LevelGrant, option: LevelOption, index: number) {
+    if (!option.id.startsWith('alchemist-discovery-') && !option.id.startsWith('alchemist-grand-discovery-')) return undefined;
+    const before = new Set(seedContext.features);
+    for (const entry of selections) {
+      if (entry.grant === grant && entry.index === index) break;
+      if (selected.has(`${entry.grant.id}:${entry.index}`)) before.add(entry.key);
+    }
+    return firstPrerequisite(catalog, option.prerequisites.filter((rule) => rule.kind === 'class-feature'
+      && rule.id.startsWith('alchemist-discovery-')), { ...context, features: before });
+  }
   for (let progress = true; progress;) {
     progress = false;
     for (const { grant, key, index, option } of selections) {
       const id = `${grant.id}:${index}`;
-      if (selected.has(id) || !option || index >= grant.count || optionReason(grant, option)) continue;
+      if (selected.has(id) || !option || index >= grant.count || optionReason(grant, option) || discoveryOrderReason(grant, option, index)) continue;
       if (!option.repeat && ((!grant.allowRepeat && features.has(key)) || (option.featId && feats.has(option.featId)))) continue;
       if (selections.some((entry) => entry.grant === grant && entry.index < index && entry.key === key)) continue;
       selected.set(id, { grant, option });
@@ -235,7 +245,7 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
           ? turnedOffExpansionSpell(catalog, spellHexId ?? key, undefined, spellClass ?? 'witch') : undefined;
         const reason = effective ? undefined
           : !option ? disabledSpell?.message ?? turnedOffMessage(catalog, ['feats', 'choice-options'], key) ?? 'This option is unavailable. Enable its source or clear the selection.'
-            : optionReason(grant, option) ?? (index >= grant.count ? overage ?? 'This grant has no remaining choices.' : 'This choice is already selected.');
+            : discoveryOrderReason(grant, option, index) ?? optionReason(grant, option) ?? (index >= grant.count ? overage ?? 'This grant has no remaining choices.' : 'This choice is already selected.');
         if (reason) addIssue(target, reason);
         return { id: key, name: option?.name ?? disabledSpell?.name ?? turnedOffName(catalog, key) ?? key, field: target, detail: option?.detail ?? [], effective, index, reason, source: option?.source };
       }),

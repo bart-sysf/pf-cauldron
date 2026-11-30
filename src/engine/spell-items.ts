@@ -21,7 +21,7 @@ export interface SpellItemBasis { level: number; minCl: number }
 /** Lists a spell is on, limited to arcane or divine classes when `kind` is given. */
 function listsOf(spell: Spell, kind?: SpellKind) {
   const allowed = kind === 'arcane' ? arcaneClasses : kind === 'divine' ? divineClasses : undefined;
-  return Object.entries(spell.levels).filter(([classId]) => !allowed || allowed.includes(classId));
+  return Object.entries(spell.levels).filter(([classId]) => classId !== 'alchemist' && (!allowed || allowed.includes(classId)));
 }
 
 /** The kinds a scroll of this spell can be written as. */

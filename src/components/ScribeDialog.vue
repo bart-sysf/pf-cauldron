@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import type { Catalog, Spell } from '../catalog/types';
 import type { Inventory } from '../engine/character';
 import { formatCoins } from '../engine/coins';
@@ -9,21 +9,26 @@ import { spellAvailability, wizardSchool, type PrepContext } from '../engine/spe
 import { characterHref } from '../engine/character-sections';
 
 const props = defineProps<{ catalog: Catalog; ctx: PrepContext; inventory?: Inventory; characterId: string }>();
-const emit = defineEmits<{ add: [spellId: string, source: ScribeSource, free: boolean] }>();
+const emit = defineEmits<{ add: [spellId: string, source: ScribeSource, free: boolean, confirmation?: { accessConfirmed: boolean; studySucceeded: boolean; wizardBook: boolean }] }>();
 const dialog = ref<HTMLDialogElement>();
 const search = ref('');
 const picked = ref('');
 const source = ref<ScribeSource>('scroll');
 const free = ref(false);
+const accessConfirmed = ref(false);
+const studySucceeded = ref(false);
+const wizardBook = ref(false);
 let opener: HTMLElement | undefined;
 
-const owner = computed(() => props.ctx.characterClass.id === 'magus' ? 'magus' : 'wizard');
+const owner = computed(() => props.ctx.characterClass.id === 'alchemist' ? 'alchemist' : props.ctx.characterClass.id === 'magus' ? 'magus' : 'wizard');
+const alchemist = computed(() => owner.value === 'alchemist');
 const levelOf = (spell: Spell) => spell.levels[owner.value];
 const missing = computed(() => props.catalog.spells.filter((spell) => levelOf(spell) !== undefined && !props.ctx.spellbook?.has(spell.id))
   .sort((a, b) => (levelOf(a) - levelOf(b)) || a.name.localeCompare(b.name)));
 const results = computed(() => fuzzyFilter(missing.value, search.value, ({ name }) => name).slice(0, 40)
   .map(({ item, match }) => ({ spell: item, parts: highlightParts(item.name, match.indices) })));
 const spell = computed<Spell | undefined>(() => props.catalog.spells.find(({ id }) => id === picked.value));
+watch(spell, (value) => { if (value?.levels.wizard === undefined) wizardBook.value = false; });
 const level = computed(() => spell.value ? levelOf(spell.value) : 0);
 const cost = computed(() => free.value ? 0 : scribeCost(level.value));
 const dc = computed(() => 15 + level.value);
@@ -38,7 +43,9 @@ const lateFrom = (found: Spell) => {
 const problem = computed(() => {
   if (!spell.value || !props.inventory) return '';
   if (!missing.value.includes(spell.value)) return 'That spell is already in your spellbook.';
-  if (owner.value === 'magus' && (props.ctx.abilityScore ?? 0) < 10 + level.value) return `Needs Intelligence ${10 + level.value} to add that spell.`;
+  if ((owner.value === 'magus' || alchemist.value) && (props.ctx.abilityScore ?? 0) < 10 + level.value) return `Needs Intelligence ${10 + level.value} to add that spell.`;
+  if (alchemist.value && (!accessConfirmed.value || !studySucceeded.value)) return 'Confirm book access and a successful study check. Failed checks can be retried in one week.';
+  if (alchemist.value && wizardBook.value && spell.value.levels.wizard === undefined) return 'This formula is not on the Wizard list.';
   const pages = pageProblem(props.catalog, props.ctx.spellbook ?? [], spell.value.id, owner.value, props.ctx.casting);
   if (pages) return pages;
   if (cost.value > props.inventory.coins && !props.inventory.allowDebt) return `Costs ${formatCoins(cost.value)}; you have ${formatCoins(props.inventory.coins)}.`;
@@ -50,7 +57,10 @@ function open(from?: Event) {
   search.value = '';
   picked.value = '';
   free.value = false;
-  source.value = 'scroll';
+  accessConfirmed.value = false;
+  studySucceeded.value = false;
+  wizardBook.value = false;
+  source.value = alchemist.value ? 'spellbook' : 'scroll';
   dialog.value?.showModal();
   void nextTick(() => document.getElementById('scribe-search')?.focus());
 }
@@ -59,7 +69,8 @@ function close() {
 }
 function add() {
   if (!spell.value || problem.value) return;
-  emit('add', spell.value.id, source.value, free.value);
+  emit('add', spell.value.id, source.value, free.value, alchemist.value
+    ? { accessConfirmed: accessConfirmed.value, studySucceeded: studySucceeded.value, wizardBook: wizardBook.value } : undefined);
   close();
 }
 defineExpose({ open });
@@ -67,7 +78,7 @@ defineExpose({ open });
 
 <template>
   <dialog ref="dialog" class="equip-dialog scribe-dialog" aria-labelledby="scribe-title" @close="opener?.isConnected && opener.focus()">
-    <h2 id="scribe-title">Add to spellbook</h2>
+    <h2 id="scribe-title">{{ alchemist ? 'Copy formula' : 'Add to spellbook' }}</h2>
     <template v-if="!inventory">
       <p class="section-note error prereq-note">Set your starting gold in the Shop first. Writing is recorded in the shop's transaction log.</p>
       <p><a :href="characterHref({ mode: 'shop' }, characterId)">Open the Shop</a></p>
@@ -88,15 +99,22 @@ defineExpose({ open });
         </li>
         <li v-if="!results.length" class="section-note">No spells left to add.</li>
       </ul>
-      <fieldset v-if="spell" class="scribe-source">
+      <fieldset v-if="spell && !alchemist" class="scribe-source">
         <legend>Copy from</legend>
         <label class="check-row"><input v-model="source" type="radio" value="scroll" name="scribe-source" /> A scroll</label>
         <label class="check-row"><input v-model="source" type="radio" value="spellbook" name="scribe-source" /> Another spellbook</label>
         <label class="check-row"><input v-model="source" type="radio" value="other" name="scribe-source" /> Research or other</label>
       </fieldset>
       <template v-if="spell">
+        <fieldset v-if="alchemist" class="scribe-source">
+          <legend>Book access and study</legend>
+          <label class="check-row"><input v-model="accessConfirmed" type="checkbox" /> I have access to the formula book.</label>
+          <label v-if="spell.levels.wizard !== undefined" class="check-row"><input v-model="wizardBook" type="checkbox" /> Copying from a Wizard spellbook instead.</label>
+          <label class="check-row"><input v-model="studySucceeded" type="checkbox" /> I studied for one hour and passed Spellcraft DC {{ dc }}.</label>
+          <p class="section-note">{{ level }} {{ level === 1 ? 'page' : 'pages' }} · {{ level }} {{ level === 1 ? 'hour' : 'hours' }} of writing. No decipher check. Resolve access, elapsed study and fees to the owner at the table.</p>
+        </fieldset>
         <p class="scribe-cost" role="status">Writing cost {{ formatCoins(scribeCost(level)) }} · Spellcraft DC {{ dc }}<template v-if="specialty">, +2 for your school</template> (roll at the table)</p>
-        <label class="switch-row"><input v-model="free" type="checkbox" role="switch" /><span><strong>Free (no gold)</strong></span></label>
+        <label v-if="!alchemist" class="switch-row"><input v-model="free" type="checkbox" role="switch" /><span><strong>Free (no gold)</strong></span></label>
         <p class="section-note">Takes 1 hour to study. If the Spellcraft check fails, don't add it: you can try again in a week.</p>
         <p v-if="problem" class="error" role="alert">{{ problem }}</p>
       </template>

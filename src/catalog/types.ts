@@ -173,8 +173,13 @@ export interface SpellComponents {
   variants?: { label: string; materials: ComponentUse[] }[];
   note?: string;
 }
+export const spellSubschools = [
+  'calling', 'charm', 'compulsion', 'creation', 'figment', 'glamer', 'healing',
+  'pattern', 'phantasm', 'polymorph', 'scrying', 'shadow', 'summoning', 'teleportation',
+] as const;
 export interface Spell extends Entity {
   school: string;
+  subschool?: typeof spellSubschools[number];
   descriptors: string[];
   levels: Record<string, number>;
   /** Can be made into a potion. */

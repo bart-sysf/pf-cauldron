@@ -1,0 +1,212 @@
+kind: choice-options
+entries:
+  - id: alchemist-discovery-acid-bomb
+    name: "Acid Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: []
+    effects: []
+  - id: alchemist-discovery-combine-extracts
+    name: "Combine Extracts"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 8}]
+    effects: []
+  - id: alchemist-discovery-concentrate-poison
+    name: "Concentrate Poison"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: []
+    effects: []
+  - id: alchemist-discovery-concussive-bomb
+    name: "Concussive Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 6}]
+    effects: []
+  - id: alchemist-discovery-delayed-bomb
+    name: "Delayed Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 8}]
+    effects: []
+  - id: alchemist-discovery-dilution
+    name: "Dilution"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 12}]
+    effects: []
+  - id: alchemist-discovery-dispelling-bomb
+    name: "Dispelling Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 6}]
+    effects: []
+  - id: alchemist-discovery-elixir-of-life
+    name: "Elixir of Life"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 16}]
+    effects: []
+  - id: alchemist-discovery-enhance-potion
+    name: "Enhance Potion"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: []
+    effects: []
+  - id: alchemist-discovery-eternal-potion
+    name: "Eternal Potion"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 16}, {"kind": "class-feature", "id": "alchemist-discovery-extend-potion"}]
+    effects: []
+  - id: alchemist-discovery-explosive-bomb
+    name: "Explosive Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: []
+    effects: []
+  - id: alchemist-discovery-extend-potion
+    name: "Extend Potion"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: []
+    effects: []
+  - id: alchemist-discovery-fast-bombs
+    name: "Fast Bombs"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 8}]
+    effects: []
+  - id: alchemist-discovery-feral-mutagen
+    name: "Feral Mutagen"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: []
+    effects: []
+  - id: alchemist-discovery-force-bomb
+    name: "Force Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 8}]
+    effects: []
+  - id: alchemist-discovery-frost-bomb
+    name: "Frost Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: []
+    effects: []
+  - id: alchemist-discovery-grand-mutagen
+    name: "Grand Mutagen"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 16}, {"kind": "class-feature", "id": "alchemist-discovery-greater-mutagen"}]
+    effects: []
+  - id: alchemist-discovery-greater-mutagen
+    name: "Greater Mutagen"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 12}]
+    effects: []
+  - id: alchemist-discovery-infuse-mutagen
+    name: "Infuse Mutagen"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: []
+    effects: []
+  - id: alchemist-discovery-inferno-bomb
+    name: "Inferno Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 16}, {"kind": "class-feature", "id": "alchemist-discovery-smoke-bomb"}]
+    effects: []
+  - id: alchemist-discovery-infusion
+    name: "Infusion"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: []
+    effects: []
+  - id: alchemist-discovery-madness-bomb
+    name: "Madness Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 12}]
+    effects: []
+  - id: alchemist-discovery-poison-bomb
+    name: "Poison Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 12}, {"kind": "class-feature", "id": "alchemist-discovery-smoke-bomb"}]
+    effects: []
+  - id: alchemist-discovery-precise-bombs
+    name: "Precise Bombs"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: []
+    effects: []
+  - id: alchemist-discovery-shock-bomb
+    name: "Shock Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: []
+    effects: []
+  - id: alchemist-discovery-smoke-bomb
+    name: "Smoke Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: []
+    effects: []
+  - id: alchemist-discovery-sticky-bomb
+    name: "Sticky Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 10}]
+    effects: []
+  - id: alchemist-discovery-sticky-poison
+    name: "Sticky Poison"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 6}]
+    effects: []
+  - id: alchemist-discovery-stink-bomb
+    name: "Stink Bomb"
+    groupId: class-features
+    grantId: alchemist-discovery
+    prerequisites: [{"kind": "class-feature", "id": "alchemist-discovery-smoke-bomb"}]
+    effects: []
+  - id: alchemist-grand-discovery-awakened-intellect
+    name: "Awakened Intellect"
+    groupId: class-features
+    grantId: alchemist-grand-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 20}]
+    effects: []
+  - id: alchemist-grand-discovery-eternal-youth
+    name: "Eternal Youth"
+    groupId: class-features
+    grantId: alchemist-grand-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 20}]
+    effects: []
+  - id: alchemist-grand-discovery-fast-healing
+    name: "Fast Healing"
+    groupId: class-features
+    grantId: alchemist-grand-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 20}]
+    effects: []
+  - id: alchemist-grand-discovery-philosophers-stone
+    name: "Philosopher's Stone"
+    groupId: class-features
+    grantId: alchemist-grand-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 20}]
+    effects: []
+  - id: alchemist-grand-discovery-poison-touch
+    name: "Poison Touch"
+    groupId: class-features
+    grantId: alchemist-grand-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 20}]
+    effects: []
+  - id: alchemist-grand-discovery-true-mutagen
+    name: "True Mutagen"
+    groupId: class-features
+    grantId: alchemist-grand-discovery
+    prerequisites: [{"kind": "minimum-class-level", "id": "alchemist", "value": 20}, {"kind": "class-feature", "id": "alchemist-discovery-grand-mutagen"}]
+    effects: []

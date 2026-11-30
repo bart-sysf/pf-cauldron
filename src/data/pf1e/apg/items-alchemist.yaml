@@ -1,0 +1,23 @@
+kind: items
+entries:
+  - id: universal-formula-reagents
+    name: "Universal Formula material (one dose)"
+    type: gear
+    section: component
+    consumable: true
+    price: 10000
+    weight: 0
+  - id: elude-time-gem-dust
+    name: "Elude Time material (one dose)"
+    type: gear
+    section: component
+    consumable: true
+    price: 50000
+    weight: 0
+  - id: resurgent-transformation-meteoric-iron
+    name: "Resurgent Transformation material (one dose)"
+    type: gear
+    section: component
+    consumable: true
+    price: 10000
+    weight: 0
