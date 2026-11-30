@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, toRaw } from 'vue';
+import { computed, onMounted, ref, toRaw } from 'vue';
 import type { Catalog } from '../catalog/types';
 import { characterCatalog } from '../catalog/character-catalog';
 import { homebrewByteLimit, homebrewBytes, homebrewExportSchema } from '../catalog/homebrew-schema';
@@ -20,6 +20,9 @@ import { useInventory } from './useInventory';
 const props = defineProps<TableProps & { characterId: string; baseCatalog: Catalog; peers: HomebrewPeer[] }>();
 const emit = defineEmits<{ navigate: [href: string] }>();
 const { theme, setTheme } = useTheme();
+onMounted(() => {
+  if (window.location.hash === '#sources-heading') document.getElementById('sources-heading')?.focus();
+});
 const themes: { id: Theme; label: string }[] = [{ id: 'system', label: 'System' }, { id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }];
 
 const locked = computed(() => props.session.status === 'conflict');
@@ -216,7 +219,7 @@ function chooseTaps(id: 'cycle' | 'turn' | 'kept') {
   <div class="settings-stack">
     <section class="table-panel" aria-labelledby="sources-heading">
       <div class="panel-heading">
-        <h2 id="sources-heading">Sources</h2>
+        <h2 id="sources-heading" tabindex="-1">Sources</h2>
         <span class="section-note">For {{ name }}</span>
       </div>
       <p class="section-note">Choose which rules sources this character uses. Turning one off takes its content away right away. Anything already chosen from it becomes an open action on the dashboard.</p>

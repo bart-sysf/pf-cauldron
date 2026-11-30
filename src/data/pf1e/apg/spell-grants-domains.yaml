@@ -1,3 +1,0 @@
-kind: spell-grants
-domains:
-  ice: { 1: obscuring-mist, 2: fog-cloud, 3: water-breathing, 4: control-water, 5: ice-storm, 6: cone-of-cold, 7: freezing-sphere, 8: horrid-wilting, 9: polar-ray }

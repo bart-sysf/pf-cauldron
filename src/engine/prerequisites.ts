@@ -1,6 +1,7 @@
 import type { OwnedEffect } from './effects';
 import { isWeaponProficient } from './proficiency';
 import { highestCastableLevel, learnableSpellLevel } from './spell-progression';
+import { subdomainRagePowerPrefix } from './domains';
 import { abilityNames, type AbilityId, type Catalog, type CharacterClass, type Feat, type Prerequisite } from '../catalog/types';
 
 export interface RuleContext {
@@ -29,6 +30,10 @@ function domainName(catalog: Catalog, id: string) {
 }
 
 const channelFeats = new Set(['alignment-channel', 'channel-smite', 'command-undead', 'elemental-channel', 'extra-channel', 'improved-channel', 'selective-channeling', 'turn-undead']);
+const hasFeature = (catalog: Catalog, context: RuleContext, id: string) => context.features?.has(id)
+  || id.startsWith('barbarian-rage-power-') && context.features?.has(subdomainRagePowerPrefix + id)
+  || /^(cleric-domain|druid-bond|inquisitor-domain)-/.test(id)
+    && catalog.choiceOptions.some((option) => option.subdomainOf === id && context.features?.has(option.id));
 type FeatSubject = { feat?: true; weapon?: string; channelFeat?: string };
 
 export function featSubject(feat: Feat): FeatSubject {
@@ -131,10 +136,10 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
         if (context.features?.has('oracle-revelation-life-channel') && subject.channelFeat !== 'command-undead') break;
         if (context.features?.has('oracle-revelation-bones-undead-servitude') && (modifier || subject.channelFeat === 'command-undead')) break;
       }
-      if (!context.features?.has(rule.id)) return `Requires ${catalog.choiceOptions.find(({ id }) => id === rule.id)?.name ?? rule.id.replaceAll('-', ' ')}.`;
+      if (!hasFeature(catalog, context, rule.id)) return `Requires ${catalog.choiceOptions.find(({ id }) => id === rule.id)?.name ?? rule.id.replaceAll('-', ' ')}.`;
       break;
     case 'without-class-feature': {
-      const owned = rule.ids.find((id) => context.features?.has(id));
+      const owned = rule.ids.find((id) => hasFeature(catalog, context, id));
       if (owned) return `Already covered by ${catalog.choiceOptions.find(({ id }) => id === owned)?.name ?? owned.replaceAll('-', ' ')}.`;
       break;
     }
@@ -145,8 +150,9 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
     case 'deity-domain': {
       const deity = catalog.deities.find(({ id }) => id === context.deityId);
       if (deity && !(deity.domains ?? []).includes(rule.id)) return `${deity.name} doesn't grant the ${domainName(catalog, rule.id)} domain.`;
-      if (deity && rule.subdomain && !deity.subdomains?.includes(rule.subdomain)) {
-        return `${deity.name} doesn't grant the ${domainName(catalog, rule.subdomain)} subdomain.`;
+      if (deity && rule.subdomain && !catalog.deitySubdomains[deity.id]?.[rule.id]?.includes(rule.subdomain)) {
+        const name = catalog.subdomains.find(({ id }) => id === rule.subdomain)?.name ?? rule.subdomain;
+        return `${deity.name} doesn't grant the ${name} subdomain.`;
       }
       break;
     }

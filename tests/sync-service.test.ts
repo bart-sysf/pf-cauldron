@@ -50,6 +50,23 @@ async function serverRecord(store: ObjectStore, d: ReturnType<typeof device>) {
 afterEach(() => { vi.useRealTimers(); });
 
 describe('sync service', () => {
+  it('preserves a parent-specific subdomain pick and its prepared spell on another device', async () => {
+    const store = createMemoryStore();
+    const a = device(store);
+    const b = device(store);
+    const choices: CharacterChoices = {
+      ...draft(), classId: 'cleric', deityId: 'iomedae', alignment: 'Lawful Good',
+      picks: { 'cleric-domain:cleric:1': ['cleric-domain-archon-good', 'cleric-domain-law'] },
+      spells: { favorites: [], classes: { cleric: { prepared: [{ slotLevel: 1, spellId: 'divine-favor', slot: 'domain', domain: 'archon-good' }], saved: [] } } },
+    };
+    await a.storage.create(id, choices);
+    const enabled = await a.service.enable(id);
+    if (!enabled.ok) throw new Error('enable');
+    const remote = await serverRecord(store, a);
+    expect(await b.service.attach(id, enabled.link.writeSecret, remote.body)).toBe('created');
+    expect(await b.storage.load(id)).toMatchObject({ status: 'restored', record: { choices } });
+  });
+
   it('enables sync and stores a link at server revision 1', async () => {
     const store = createMemoryStore();
     const a = device(store);

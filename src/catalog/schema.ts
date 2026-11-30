@@ -201,7 +201,6 @@ const choiceOption = z.strictObject({
   /** Race feature ids this option replaces (alternate racial traits). */
   replaces: z.array(id).min(1).optional(),
   featuresOf: id.optional(),
-  subdomainOf: id.optional(),
   companion: id.optional(),
   /** Favored class option: its effects apply once for every `perPicks` picks. */
   favored: z.strictObject({ perPicks: z.number().int().min(1).max(6).optional() }).optional(),
@@ -682,7 +681,6 @@ const deity = z.strictObject({
   description: z.string().trim().min(1),
   alignment,
   domains: z.array(id).optional(),
-  subdomains: z.array(id).optional(),
   favoredWeapon: id.optional(),
   allowedAlignments: z.array(alignment).min(1)
     .refine((entries) => new Set(entries).size === entries.length, 'Alignments must be unique.'),
@@ -736,6 +734,22 @@ export const documentSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('choice-groups'), entries: z.array(choiceGroup) }),
   z.strictObject({ kind: z.literal('choice-grants'), entries: z.array(choiceGrant) }),
   z.strictObject({ kind: z.literal('choice-options'), entries: z.array(choiceOption) }),
+  z.strictObject({
+    kind: z.literal('subdomains'),
+    entries: z.array(z.strictObject({
+      ...entity,
+      powerIds: z.array(id).min(1),
+      parents: z.array(z.strictObject({
+        domain: id,
+        replaceFeatureIds: z.array(id).min(1),
+        spellOverrides: z.record(z.string().regex(/^[1-9]$/), z.array(z.strictObject({
+          spellId: id,
+          note: z.string().trim().min(1).optional(),
+        })).min(1)),
+      })).min(1),
+    })),
+    deities: z.record(id, z.record(id, z.array(id).min(1))),
+  }),
   z.strictObject({ kind: z.literal('races'), entries: z.array(race) }),
   z.strictObject({ kind: z.literal('features'), entries: z.array(feature) }),
   z.strictObject({ kind: z.literal('classes'), entries: z.array(characterClass) }),

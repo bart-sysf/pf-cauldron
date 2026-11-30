@@ -4,6 +4,7 @@ import { combatOptionNames, optionDisabled, optionEffects, type OptionContext } 
 import type { FeatureView, SourcedEffect, StateView } from './features';
 import { advanceMutagen } from './alchemist';
 import { activationSheet, activationSuspended, endEncounterActivations, rebaseActivations, restActivations, startTurnActivations } from './activation';
+import { subdomainRageId } from './domains';
 
 export type HpState = 'dead' | 'dying' | 'disabled' | 'unconscious' | 'staggered';
 export const hpStateNames: Record<HpState, string> = {
@@ -137,9 +138,19 @@ export function removeReminder(session: TableSession, id: string): TableSession 
 }
 
 /** Changes the amount spent of a feature's daily allowance, kept between 0 and `max`. */
-export function spendUse(session: TableSession, featureId: string, delta: number, max: number): TableSession {
-  const spent = clamp((session.spentUses[featureId] ?? 0) + delta, 0, Math.max(0, max));
-  return { ...session, spentUses: { ...session.spentUses, [featureId]: spent } };
+export function spentUseCount(session: TableSession, featureId: string, sharedRage = false) {
+  const inherited = sharedRage && featureId === 'barbarian-rage' ? session.spentUses[subdomainRageId] ?? 0 : 0;
+  return (session.spentUses[featureId] ?? 0) + inherited;
+}
+
+export function spendUse(session: TableSession, featureId: string, delta: number, max: number, sharedRage = false): TableSession {
+  const spent = clamp(spentUseCount(session, featureId, sharedRage) + delta, 0, Math.max(0, max));
+  const spentUses = { ...session.spentUses };
+  if (sharedRage && featureId === 'barbarian-rage' && spentUses[subdomainRageId]) {
+    spentUses[subdomainRageId] = Math.min(spent, spentUses[subdomainRageId]);
+    spentUses[featureId] = spent - spentUses[subdomainRageId];
+  } else spentUses[featureId] = spent;
+  return { ...session, spentUses };
 }
 /** Changes the used count of one spell level for a class, kept between 0 and `max`. */
 export function useSlot(session: TableSession, classId: string, level: number, delta: number, max: number): TableSession {
@@ -273,6 +284,7 @@ export interface StateContext {
 }
 const roundSpenders = (catalog: Catalog) => catalog.features.filter((feature) => feature.state && feature.uses?.per === 'rounds');
 const maxUses = (ctx: StateContext, featureId: string) => ctx.features.find(({ id }) => id === featureId)?.usesMax ?? 0;
+export const sharesDomainRage = (features: StateContext['features']) => features.some(({ id }) => id === subdomainRageId);
 
 function stateCondition(catalog: Catalog, session: TableSession, featureId: string) {
   const feature = catalog.features.find(({ id }) => id === featureId);
@@ -284,7 +296,7 @@ function stateCondition(catalog: Catalog, session: TableSession, featureId: stri
 export function stateBlocked(catalog: Catalog, choices: CharacterChoices, featureId: string, ctx: StateContext): string | undefined {
   const session = choices.session ?? emptySession();
   return stateCondition(catalog, session, featureId)
-    ?? (tracked(choices) && (session.spentUses[featureId] ?? 0) >= maxUses(ctx, featureId) ? 'No rounds left' : undefined);
+    ?? (tracked(choices) && spentUseCount(session, featureId, sharesDomainRage(ctx.features)) >= maxUses(ctx, featureId) ? 'No rounds left' : undefined);
 }
 
 /** Starts a round-spending state: one round spent, and one round raged. */
@@ -295,12 +307,13 @@ export function startState(catalog: Catalog, choices: CharacterChoices, featureI
   const session = choices.session ?? emptySession();
   const active = [...(choices.activeStates ?? []).filter((id) => id !== state.id), state.id];
   if (!tracked(choices)) return { choices: { ...choices, activeStates: active }, note: `${state.name} · spend rounds with - as you go` };
-  const spent = (session.spentUses[featureId] ?? 0) + 1;
   const max = maxUses(ctx, featureId);
+  const shared = sharesDomainRage(ctx.features);
+  const spent = spentUseCount(session, featureId, shared) + 1;
   return {
     choices: {
       ...choices, activeStates: active,
-      session: { ...session, spentUses: { ...session.spentUses, [featureId]: spent }, stateRounds: { ...session.stateRounds, [state.id]: 1 } },
+      session: { ...spendUse(session, featureId, 1, max, shared), stateRounds: { ...session.stateRounds, [state.id]: 1 } },
     },
     note: `${state.name} · ${max - spent} of ${max} rounds left`,
   };
@@ -497,13 +510,14 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
   for (const feature of roundSpenders(catalog)) {
     const state = feature.state!;
     if (!next.activeStates?.includes(state.id)) continue;
-    const spent = next.session!.spentUses[feature.id] ?? 0;
+    const shared = sharesDomainRage(ctx.features);
+    const spent = spentUseCount(next.session!, feature.id, shared);
     const max = maxUses(ctx, feature.id);
     if (spent < max) {
       const current = next.session!;
       next = {
         ...next, session: {
-          ...current, spentUses: { ...current.spentUses, [feature.id]: spent + 1 },
+          ...spendUse(current, feature.id, 1, max, shared),
           stateRounds: { ...current.stateRounds, [state.id]: (current.stateRounds?.[state.id] ?? 0) + 1 },
         },
       };

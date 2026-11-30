@@ -3,14 +3,6 @@
 # `featuresOf`: the option turns on the domain powers of that cleric domain option, at inquisitor level.
 kind: choice-options
 entries:
-  - id: cleric-domain-ice
-    name: Ice
-    groupId: class-features
-    grantId: cleric-domain
-    subdomainOf: cleric-domain-water
-    note: "Water subdomain. Keep Icicle. Gain Body of Ice at cleric level 8 and prepare Freezing Sphere and Polar Ray at spell levels 7 and 9."
-    prerequisites: [{ kind: deity-domain, id: water, subdomain: ice }]
-    effects: []
   - id: inquisitor-domain-air
     name: "Air"
     groupId: class-features

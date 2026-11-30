@@ -1,4 +1,5 @@
 import { traitGrant } from './character-traits';
+import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
 import { combatOptionGates, gateIds, weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, type FeatureValue, type Race, type Skill } from '../catalog/types';
 import type { Inventory, TableSession } from './character';
 import {
@@ -87,6 +88,8 @@ interface ActivationInput {
 
 /** Features whose source is present and whose level basis reaches `minLevel`. */
 export function activeFeatures(catalog: Catalog, input: ActivationInput): ActiveFeature[] {
+  const domainLevels = domainPowerLevels(catalog, input.selected, input.classLevels);
+  const replacementPowers = new Set(catalog.subdomains.flatMap(({ powerIds }) => powerIds));
   const borrowed = new Map<string, number>();
   for (const option of catalog.choiceOptions) {
     if (!option.featuresOf || !input.selected.has(option.id)) continue;
@@ -111,7 +114,7 @@ export function activeFeatures(catalog: Catalog, input: ActivationInput): Active
       if (input.feats.has(source.featId)) level = input.totalLevel;
     } else if (source.kind === 'homebrew') {
       level = input.totalLevel;
-    } else {
+    } else if (!replacementPowers.has(feature.id)) {
       const direct = source.optionIds.some((id) => input.selected.has(id));
       const extra = source.optionIds.reduce((sum, id) => sum + (borrowed.get(id) ?? 0), 0);
       if (direct || extra > 0) {
@@ -120,6 +123,8 @@ export function activeFeatures(catalog: Catalog, input: ActivationInput): Active
         level = feature.id.startsWith('oracle-curse-') ? input.oracleCurseLevel ?? own : own + extra;
       }
     }
+    const inherited = domainLevels.get(feature.id);
+    if (inherited !== undefined) level = Math.max(level ?? 0, inherited);
     if (level !== undefined && level >= (feature.minLevel ?? 1)) result.push({ feature, level });
   }
   return result;
@@ -637,12 +642,15 @@ export function evaluateSheet(input: SheetInput) {
   const modifiers_ = entries.flatMap((entry) => entry.effect.kind === 'feature-modifier'
     ? [{ ...entry, effect: entry.effect }] : []);
   const optionName = (ids: string[]) => {
-    const id = ids.find((candidate) => input.selected.has(candidate));
+    const id = ids.find((candidate) => input.selected.has(candidate) || input.selected.has(subdomainRagePowerPrefix + candidate));
     const direct = catalog.choiceOptions.find((option) => option.id === id);
-    return direct?.name ?? catalog.choiceOptions.find(({ id, featuresOf }) =>
-      featuresOf && ids.includes(featuresOf) && input.selected.has(id))?.name;
+    return direct?.name ?? catalog.choiceOptions.find(({ id, featuresOf, subdomain }) =>
+      input.selected.has(id) && (featuresOf && ids.includes(featuresOf)
+        || subdomain && ids.some((key) => key === `cleric-domain-${subdomain.parentDomainId}` || key === `druid-bond-${subdomain.parentDomainId}`)))?.name;
   };
   const openStories = active.filter(({ feature }) => feature.state?.story && !activeStates.has(feature.state.id)).length;
+  const sharedRageLevel = active.some(({ feature }) => feature.id === 'barbarian-rage')
+    ? active.find(({ feature }) => feature.id === subdomainRageId)?.level : undefined;
   const views = active.map(({ feature, level }) => {
     const { source } = feature;
     const alternate = source.kind === 'option' && source.optionIds.some((id) =>
@@ -699,7 +707,9 @@ export function evaluateSheet(input: SheetInput) {
       const extra = adjustedValues[value.label];
       return renderValue(extra ? { ...value, amount: addAmount(value.amount!, extra) } : value, level, baseModifiers, size, totalLevel) ?? [];
     });
-    const uses = renderUses(feature, level, baseModifiers, totalLevel, extraUses);
+    const sharedRage = sharedRageLevel && feature.id === 'barbarian-rage' ? sharedRageLevel : 0;
+    const uses = sharedRageLevel && feature.id === subdomainRageId
+      ? undefined : renderUses(feature, level, baseModifiers, totalLevel, extraUses + sharedRage);
     if (openStories >= 2 && feature.state?.story && !activeStates.has(feature.state.id)) {
       notes.push({ label: 'Note', text: 'Ultimate Campaign allows one uncompleted story feat at a time.' });
     }

@@ -1,9 +1,10 @@
-import { turnedOffExpansionSpell } from '../catalog/character-catalog';
+import { turnedOffExpansionSpell, turnedOffMessage } from '../catalog/character-catalog';
 import { abilityNames, type Catalog, type CharacterClass, type Spell } from '../catalog/types';
 import type { CharacterChoices, PreparedSpell, SavedPreparation } from './character';
 import { spellbookIds } from './inventory';
 import type { CharacterIssue } from './choices';
 import { spellLevelFor, type classCasting } from './spell-progression';
+import { domainSpellGrants } from './domains';
 
 export type SlotKind = PreparedSpell['slot'];
 /** Prepared spells, saved sets and the based-on id of one class. */
@@ -60,14 +61,24 @@ const oppositionSchools = (ctx: PrepContext) =>
   ctx.characterClass.id === 'wizard' ? withPrefix(ctx.features, 'wizard-opposition-') : [];
 export const isOpposition = (spell: Spell, ctx: PrepContext) => oppositionSchools(ctx).includes(spell.school);
 
-/** Level at which a held domain grants the spell, or undefined. */
-function domainLevel(spellId: string, ctx: PrepContext, domains = heldDomains(ctx)): { level: number; domain: string } | undefined {
-  for (const domain of domains) {
-    for (const [level, id] of Object.entries(ctx.catalog.spellGrants.domains[domain] ?? {})) {
-      if (id === spellId) return { level: Number(level), domain };
-    }
-  }
-  return undefined;
+export function domainSpellMatches(spellId: string, ctx: PrepContext, domainKey?: string) {
+  return heldDomains(ctx).filter((domain) => !domainKey || domainKey === domain).flatMap((domain) =>
+    Object.entries(domainSpellGrants(ctx.catalog, domain)).flatMap(([level, rows]) => {
+      const row = rows.find((entry) => entry.spellId === spellId);
+      return row ? [{ level: Number(level), domain, note: row.note }] : [];
+    }));
+}
+
+function domainLevel(spellId: string, ctx: PrepContext, level?: number) {
+  const matches = domainSpellMatches(spellId, ctx);
+  return matches.find((grant) => grant.level === level) ?? matches[0];
+}
+
+function domainPreparation(spellId: string, ctx: PrepContext, slotLevel: number, options: PrepareOptions, domain?: string) {
+  return domainSpellMatches(spellId, ctx, domain).find(({ level }) => {
+    const effective = effectiveLevel(level, options, ctx);
+    return effective.ok && effective.level === slotLevel;
+  });
 }
 const modifier = (score: number | null) => score === null ? null : Math.floor((score - 10) / 2);
 
@@ -135,7 +146,8 @@ export function preparationLevel(spell: Spell, ctx: PrepContext, slot: SlotKind)
 export function spellAvailability(spell: Spell, ctx: PrepContext, target: Target): Availability {
   const classId = ctx.characterClass.id;
   if (classId === 'alchemist' && spell.components?.foci?.length) return { ok: false, reason: 'Extracts cannot supply a mandatory non-divine focus.' };
-  const level = preparationLevel(spell, ctx, target.slot);
+  const granted = domainLevel(spell.id, ctx, target.slot === 'domain' ? target.level : undefined);
+  const level = target.slot === 'domain' ? granted?.level ?? preparationLevel(spell, ctx, target.slot) : preparationLevel(spell, ctx, target.slot);
   if (alignedCasters.includes(classId)) {
     const reason = opposedSpellReason(spell, ctx.alignment, ctx.deityAlignment, ctx.deityName);
     if (reason) return { ok: false, reason };
@@ -157,7 +169,6 @@ export function spellAvailability(spell: Spell, ctx: PrepContext, target: Target
     return { ok: false, reason: classId === 'witch' ? 'Not in your familiar’s spells' : 'Not in your spellbook' };
   }
   const onList = spellLevelFor(spell, classId, ctx.casting) !== undefined;
-  const granted = domainLevel(spell.id, ctx);
   if (!onList && granted && target.slot !== 'domain') {
     return { ok: false, reason: `${domainName(ctx.catalog, granted.domain)} domain spell: domain slot only` };
   }
@@ -171,7 +182,7 @@ export function spellAvailability(spell: Spell, ctx: PrepContext, target: Target
   if (!onList && !granted) return { ok: false, reason: `Not on the ${ctx.characterClass.name.toLowerCase()} spell list` };
   if (ctx.knowledge?.has(spell.id) && !ctx.spellbook?.has(spell.id)) return { ok: true, note: 'Knowledge Pool · temporary' };
   if (target.slot === 'regular' && isOpposition(spell, ctx)) return { ok: true, note: 'Opposition school · uses 2 slots' };
-  return { ok: true };
+  return { ok: true, ...(target.slot === 'domain' && granted?.note ? { note: granted.note } : {}) };
 }
 
 /** Slot levels each metamagic feat adds, or `heighten` for a chosen level. */
@@ -226,7 +237,8 @@ export function prepare(prepared: PreparedSpell[], spellId: string, target: Targ
   if (!spell) return { ok: false, message: 'Unknown spell.' };
   const availability = spellAvailability(spell, ctx, target);
   if (!availability.ok) return { ok: false, message: availability.reason };
-  const spellLevel = preparationLevel(spell, ctx, target.slot) ?? 0;
+  const grant = target.slot === 'domain' ? domainPreparation(spellId, ctx, target.level, options) : undefined;
+  const spellLevel = grant?.level ?? preparationLevel(spell, ctx, target.slot) ?? 0;
   if (ctx.characterClass.id === 'alchemist' && (target.slot !== 'regular' || (options.infused && spellId === 'universal-formula'))) {
     return { ok: false, message: 'Extracts need regular slots; Universal Formula cannot be infused.' };
   }
@@ -239,7 +251,7 @@ export function prepare(prepared: PreparedSpell[], spellId: string, target: Targ
   const free = capacity(row, target.slot) - count(prepared, target.slot, target.level);
   const needed = target.slot === 'regular' && isOpposition(spell, ctx) ? 2 : 1;
   if (free < needed) return { ok: false, message: `No free level ${target.level} slot${needed > 1 && free === 1 ? 's' : ''}` };
-  const domain = target.slot === 'domain' ? domainLevel(spell.id, ctx)?.domain : undefined;
+  const domain = grant?.domain;
   const entry: PreparedSpell = {
     slotLevel: target.level, spellId, slot: target.slot,
     ...(options.infused ? { infused: true as const } : {}),
@@ -281,8 +293,8 @@ export function fillDomainSlots(prepared: PreparedSpell[], ctx: PrepContext): Pr
   const added: PreparedSpell[] = [];
   for (const row of preparationSlots(ctx)) {
     if (!row.domain || count(prepared, 'domain', row.level) > 0) continue;
-    const spellId = ctx.catalog.spellGrants.domains[domains[0]]?.[String(row.level)];
-    if (spellId) added.push({ slotLevel: row.level, spellId, slot: 'domain', domain: domains[0] });
+    const entry = firstDomainSpell(domains, row.level, ctx);
+    if (entry) added.push(entry);
   }
   return added.length ? [...prepared, ...added] : prepared;
 }
@@ -291,10 +303,19 @@ export function toggleDomain(prepared: PreparedSpell[], level: number, ctx: Prep
   if (domains.length < 2) return prepared;
   const index = prepared.findIndex((entry) => entry.slot === 'domain' && entry.slotLevel === level);
   if (index < 0) return prepared;
-  const next = domains[(domains.indexOf(prepared[index].domain ?? '') + 1) % domains.length];
-  const spellId = ctx.catalog.spellGrants.domains[next]?.[String(level)];
-  if (!spellId) return prepared;
-  return prepared.map((entry, at) => at === index ? { slotLevel: level, spellId, slot: 'domain', domain: next } : entry);
+  const current = domains.indexOf(prepared[index].domain ?? '');
+  const other = [...domains.slice(current + 1), ...domains.slice(0, Math.max(0, current))];
+  const next = firstDomainSpell(other, level, ctx);
+  return next ? prepared.map((entry, at) => at === index ? next : entry) : prepared;
+}
+
+function firstDomainSpell(domains: string[], level: number, ctx: PrepContext): PreparedSpell | undefined {
+  for (const domain of domains) {
+    for (const { spellId } of domainSpellGrants(ctx.catalog, domain)[level] ?? []) {
+      const spell = findSpell(ctx.catalog, spellId);
+      if (spell && spellAvailability(spell, ctx, { level, slot: 'domain' }).ok) return { slotLevel: level, spellId, slot: 'domain', domain };
+    }
+  }
 }
 
 export type SpontaneousKind = 'positive' | 'negative' | 'summon' | 'unchosen' | 'none';
@@ -350,12 +371,25 @@ export function validPreparedInstance(prepared: PreparedSpell[], index: number, 
   const entry = prepared[index];
   if (!entry || !validKnowledge(entry, ctx)) return false;
   const spell = findSpell(ctx.catalog, entry.spellId);
-  const level = spell && preparationLevel(spell, ctx, entry.slot);
+  const level = spell && preparedSpellLevel(spell, entry, ctx);
   if (!spell || level === undefined || !spellAvailability(spell, ctx, { level: entry.slotLevel, slot: entry.slot }).ok) return false;
   const effective = effectiveLevel(level, entry, ctx);
   const row = preparationSlots(ctx).find((candidate) => candidate.level === entry.slotLevel);
   return effective.ok && effective.level === entry.slotLevel
     && count(prepared.slice(0, index + 1), entry.slot, entry.slotLevel) <= capacity(row, entry.slot);
+}
+
+export function preparedSpellLevel(spell: Spell, entry: PreparedSpell, ctx: PrepContext) {
+  return entry.slot === 'domain'
+    ? domainPreparation(spell.id, ctx, entry.slotLevel, entry, entry.domain)?.level
+    : preparationLevel(spell, ctx, entry.slot);
+}
+
+export function preparedDomainProblem(entry: PreparedSpell, ctx: PrepContext) {
+  if (entry.slot !== 'domain' || !entry.domain || heldDomains(ctx).includes(entry.domain)) return;
+  const id = `${ctx.characterClass.id === 'druid' ? 'druid-bond' : 'cleric-domain'}-${entry.domain}`;
+  return turnedOffMessage(ctx.catalog, ['choice-options'], id, 'Change this preparation')
+    ?? 'This preparation belongs to a domain you no longer have.';
 }
 
 export function preparationIssues(prepared: PreparedSpell[], ctx: PrepContext): CharacterIssue[] {
@@ -371,6 +405,11 @@ export function preparationIssues(prepared: PreparedSpell[], ctx: PrepContext): 
   }
   for (const entry of prepared) {
     const field = `spells:${classId}:${entry.slotLevel}`;
+    const domainProblem = preparedDomainProblem(entry, ctx);
+    if (domainProblem) {
+      issues.push({ field, message: domainProblem });
+      continue;
+    }
     const spell = findSpell(ctx.catalog, entry.spellId);
     if (!spell) {
       const disabledSpell = turnedOffExpansionSpell(ctx.catalog, entry.spellId, 'Remove it from your prepared spells', classId);
@@ -383,6 +422,9 @@ export function preparationIssues(prepared: PreparedSpell[], ctx: PrepContext): 
     }
     const availability = spellAvailability(spell, ctx, { level: entry.slotLevel, slot: entry.slot });
     if (!availability.ok) issues.push({ field, message: `${spell.name} can't be prepared: ${availability.reason}` });
+    else if (entry.slot === 'domain' && preparedSpellLevel(spell, entry, ctx) === undefined) {
+      issues.push({ field, message: `${spell.name} isn't granted by this domain at the recorded level.` });
+    }
     for (const id of entry.metamagic ?? []) {
       if (ctx.feats.has(id)) continue;
       const feat = ctx.catalog.feats.find((candidate) => candidate.id === id);
@@ -426,6 +468,7 @@ export function load(state: ClassSpells, id: string, ctx: PrepContext): { ok: tr
     if (match >= 0) { committed.splice(match, 1); continue; }
     const spell = findSpell(ctx.catalog, entry.spellId);
     const fits = spell && validKnowledge(entry, ctx) && spellAvailability(spell, ctx, { level: entry.slotLevel, slot: entry.slot }).ok
+      && (entry.slot !== 'domain' || preparedSpellLevel(spell, entry, ctx) !== undefined)
       && (entry.metamagic ?? []).every((feat) => ctx.feats.has(feat))
       && capacity(rows.find((row) => row.level === entry.slotLevel), entry.slot) - count(kept, entry.slot, entry.slotLevel) > 0;
     if (fits && validPreparedInstance([...kept, entry], kept.length, ctx)) kept.push(clone(entry));

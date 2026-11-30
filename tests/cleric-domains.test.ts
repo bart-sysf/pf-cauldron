@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
 import { characterCatalog } from '../src/catalog/character-catalog';
-import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
+import { createCharacter, emptySession, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 import { fillDomainSlots, prepContext } from '../src/engine/spell-preparation';
+import { spentUseCount, startState } from '../src/engine/session';
 
 function cleric(overrides: Partial<CharacterChoices> = {}, picks: string[] = []): CharacterChoices {
   return {
@@ -18,6 +19,77 @@ function domainSlot(choices: CharacterChoices) {
 }
 const reason = (choices: CharacterChoices, id: string) =>
   domainSlot(choices).options.find((option) => option.id === `cleric-domain-${id}`)?.reason;
+
+it('Gozreh clerics can choose the APG Oceans subdomain', () => {
+  const choice = cleric({ deityId: 'gozreh', alignment: 'Neutral', disabledSources: [] });
+  expect(domainSlot(choice).options).toContainEqual(expect.objectContaining({ id: 'cleric-domain-oceans', reason: undefined }));
+});
+
+it('registers all APG subdomain pairings and generated choice sources', () => {
+  expect(coreCatalog.subdomains).toHaveLength(66);
+  expect(coreCatalog.subdomains.flatMap(({ parents }) => parents)).toHaveLength(70);
+  expect(Object.keys(coreCatalog.deitySubdomains)).toHaveLength(20);
+  const clericChoices = coreCatalog.choiceOptions.filter(({ grantId, subdomain }) => grantId === 'cleric-domain' && subdomain);
+  expect(clericChoices).toHaveLength(70);
+  for (const { id } of clericChoices) expect(coreCatalog.sourceIdByKind['choice-options'][id]).toBe('apg');
+});
+
+it('lets Iomedae clerics take Law alongside Archon (Good) and blocks duplicate Archon', () => {
+  const slot = domainSlot(cleric({ deityId: 'iomedae', alignment: 'Lawful Good' }, ['cleric-domain-archon-good']));
+  expect(slot.options.find(({ id }) => id === 'cleric-domain-law')?.reason).toBeUndefined();
+  expect(slot.options.find(({ id }) => id === 'cleric-domain-good')?.reason).toBe('Already covered by Archon (Good).');
+  expect(slot.options.find(({ id }) => id === 'cleric-domain-archon-law')?.reason).toBe('Already selected as Archon (Good).');
+  expect(domainSlot(cleric({ deityId: '', alignment: 'Lawful Good', divineConcept: 'Justice' }, ['cleric-domain-archon-good']))
+    .options.find(({ id }) => id === 'cleric-domain-tactics')?.reason).toBe('A deity-less character can select one subdomain.');
+});
+
+it('offers Ice to Druids, excludes Metal, and applies Feather passive effects', () => {
+  const choice = cleric({
+    classId: 'druid', deityId: '', divineConcept: 'Nature', alignment: 'Neutral', generation: { method: 'manual' },
+    baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: 18, cha: 10 }, picks: { 'druid-bond:druid:1': ['druid-bond-feather'] },
+  });
+  const result = evaluateCharacter(coreCatalog, choice);
+  const options = result.choiceGroups.flatMap(({ slots }) => slots).find(({ id }) => id === 'druid-bond:druid:1')!.options;
+  expect(options.find(({ id }) => id === 'druid-bond-ice')).toMatchObject({ reason: undefined });
+  expect(options.some(({ id }) => id === 'druid-bond-metal')).toBe(false);
+  expect(result.skills.find(({ id }) => id === 'fly')?.classSkill).toBe(true);
+  expect(result.conditionals).toContainEqual(expect.objectContaining({ target: 'initiative', value: 2 }));
+  expect(result.features.some(({ id }) => id === 'domain-animal-speak-with-animals')).toBe(false);
+});
+
+const advance = (classId: string, picks: Record<string, string[]> = {}) => ({ classId, hitDieResult: 4, skillRanks: {}, picks, replacements: [] });
+const manual = { generation: { method: 'manual' as const }, baseScores: { str: 10, dex: 10, con: 12, int: 10, wis: 18, cha: 10 } };
+
+it('shares Ice powers across Cleric and Inquisitor levels without handing out Inquisitor spells', () => {
+  const first = cleric({ ...manual, classId: 'inquisitor', deityId: 'pharasma', alignment: 'Neutral', picks: { 'inquisitor-domain:inquisitor:1': ['inquisitor-domain-ice'] },
+    advancement: Array.from({ length: 6 }, () => advance('inquisitor')) });
+  expect(evaluateCharacter(coreCatalog, first).features.some(({ id }) => id === 'domain-ice-body-of-ice')).toBe(false);
+  const choice = { ...first, advancement: [...first.advancement, advance('cleric', { 'cleric-domain:cleric:1': ['cleric-domain-healing', 'cleric-domain-ice'] })] };
+  const result = evaluateCharacter(coreCatalog, choice);
+  expect(result.features.filter(({ id }) => id === 'domain-ice-body-of-ice')).toMatchObject([{ usesMax: 8 }]);
+  expect(result.progression.classHistory.find(({ id }) => id === 'inquisitor')?.casting?.slots.every(({ extra }) => extra === 0)).toBe(true);
+  const ctx = prepContext(coreCatalog, choice, result.progression, 'cleric')!;
+  expect(fillDomainSlots([], ctx).map(({ slotLevel }) => slotLevel)).toEqual([1]);
+});
+
+it('grants Rage subdomain power choices at 12 and 16 and shares Barbarian rounds', () => {
+  const choice = cleric({ ...manual, deityId: 'gorum', alignment: 'Chaotic Neutral',
+    advancement: Array.from({ length: 16 }, (_, index) => index === 15 ? advance('barbarian') : advance('cleric',
+      index === 10 ? { 'subdomain-rage-power:character:12': ['subdomain-rage:barbarian-rage-power-animal-fury'] }
+        : index === 14 ? { 'subdomain-rage-power:character:16': ['subdomain-rage:barbarian-rage-power-guarded-stance'] } : {})),
+    session: { ...emptySession(), spentUses: { 'domain-subdomain-rage': 3 } },
+  }, ['cleric-domain-rage', 'cleric-domain-strength']);
+  const result = evaluateCharacter(coreCatalog, choice);
+  expect(result.features.filter(({ id }) => id === 'domain-subdomain-rage' || id === 'barbarian-rage'))
+    .toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: 'barbarian-rage', usesMax: 21 }),
+      expect.objectContaining({ id: 'domain-subdomain-rage', usesMax: undefined }),
+    ]));
+  expect(result.features).toContainEqual(expect.objectContaining({ id: 'barbarian-rage-power-animal-fury' }));
+  expect(result.features).toContainEqual(expect.objectContaining({ id: 'barbarian-rage-power-guarded-stance' }));
+  const started = startState(coreCatalog, choice, 'barbarian-rage', { features: result.features });
+  expect(spentUseCount(started.choices.session!, 'barbarian-rage', true)).toBe(4);
+});
 
 it('offers the Ice subdomain to clerics of Pharasma when APG is enabled', () => {
   const choice = cleric({ deityId: 'pharasma' });

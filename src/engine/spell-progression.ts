@@ -1,6 +1,7 @@
 import type { AbilityId, Catalog, CharacterClass, Spell } from '../catalog/types';
 import { opposedSpellReason } from './spell-preparation';
 import { cureSpellId } from './spell-casting';
+import { domainSpellGrants } from './domains';
 
 export interface SpellSlot { level: number; base: number | null; bonus: number; extra: number; atWill: boolean; accessible: boolean }
 export interface OracleSpellContext { curseLevel: number; favoredSpell?: boolean }
@@ -123,10 +124,10 @@ export function classCasting(catalog: Catalog, characterClass: CharacterClass, l
   }
   const grantedIds = new Set<string>();
   for (const domainId of domain) {
+    const grants = domainSpellGrants(catalog, domainId);
     for (let spellLevel = 1; spellLevel <= Math.min(9, maxLevel); spellLevel++) {
       if (!slots[spellLevel]?.accessible) continue;
-      const spellId = catalog.spellGrants.domains[domainId]?.[String(spellLevel)];
-      if (spellId) grantedIds.add(spellId);
+      for (const { spellId } of grants[spellLevel] ?? []) grantedIds.add(spellId);
     }
   }
   if (characterClass.id === 'sorcerer') {

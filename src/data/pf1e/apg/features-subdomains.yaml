@@ -1,0 +1,561 @@
+# Pathfinder First Edition APG subdomain powers.
+kind: features
+entries:
+  - id: domain-subdomain-agathion
+    name: "Protective Aura"
+    source: { kind: option, optionIds: [cleric-domain-agathion, inquisitor-domain-agathion], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Standard action. A 30-ft aura gives allies +2 deflection AC, +2 resistance saves, and protection from evil without duplicating those bonuses."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  - id: domain-subdomain-ancestors
+    name: "Speak With Dead"
+    source: { kind: option, optionIds: [cleric-domain-ancestors, inquisitor-domain-ancestors], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Standard action. Ask a single question using Speak with Dead. A corpse of differing alignment receives no Will save for this power."
+    uses: { amount: { level: {} }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: domain-subdomain-arcane
+    name: "Arcane Beacon"
+    source: { kind: option, optionIds: [cleric-domain-arcane, inquisitor-domain-arcane], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Standard action. Until the end of your next turn, arcane casters within 15 ft choose +1 caster level or +1 save DC for each spell."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    values:
+      - {label: "Radius", amount: 15, format: "feet"}
+    effects: []
+  - id: domain-subdomain-archon
+    name: "Aura of Menace"
+    source: { kind: option, optionIds: [cleric-domain-archon-good, inquisitor-domain-archon-good, cleric-domain-archon-law, inquisitor-domain-archon-law], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Standard action. Enemies in a 30-ft aura take −2 to AC, attacks, and saves."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  - id: domain-subdomain-ash
+    name: "Wall of Ashes"
+    source: { kind: option, optionIds: [cleric-domain-ash, druid-bond-ash, inquisitor-domain-ash], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Create an ash wall within 100 ft, up to 20 ft tall and 10 ft long per your effective domain level. It blocks sight, reveals invisible creatures in or adjacent to it, and blinds creatures crossing it for 1d4 rounds on a failed Fortitude save."
+    uses: { amount: { level: {} }, per: minutes }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    values:
+      - {label: "Maximum wall length", amount: {level: {multiplier: 10}}, format: "feet"}
+    effects: []
+  - id: domain-subdomain-azata
+    name: "Elysium's Call"
+    source: { kind: option, optionIds: [cleric-domain-azata-chaos, inquisitor-domain-azata-chaos, cleric-domain-azata-good, inquisitor-domain-azata-good], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Touched creature rerolls failed charm or compulsion saves immediately. For half your effective domain level (minimum 1) rounds it has +2 sacred against those saves and to CMB to escape grapples, and ignores 5 ft of difficult terrain per round."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: rounds }
+    effects: []
+  - id: domain-subdomain-blood
+    name: "Wounding Blade"
+    source: { kind: option, optionIds: [cleric-domain-blood, inquisitor-domain-blood], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Give a touched weapon the wounding property for half your effective domain level, rounded down rounds."
+    uses: { amount: { base: 1, level: { offset: -8, divisor: 4 } }, per: day }
+    effects: []
+  - id: domain-subdomain-catastrophe
+    name: "Deadly Weather"
+    source: { kind: option, optionIds: [cleric-domain-catastrophe, inquisitor-domain-catastrophe], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Storm radius 5 ft per your effective domain level. Rotate without consecutive repeats among rain (−4 Perception/ranged attacks), wind (−8 Fly/ranged attacks), heavy snow (difficult terrain), and a Call Lightning bolt."
+    uses: { amount: { level: {} }, per: rounds }
+    values:
+      - {label: "Radius", amount: {level: {multiplier: 5}}, format: "feet"}
+    effects: []
+  - id: domain-subdomain-caves
+    name: "Tunnel Runner"
+    source: { kind: option, optionIds: [cleric-domain-caves, druid-bond-caves, inquisitor-domain-caves], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Standard action, spent in one-minute units. Spider Climb on stone and 60-ft darkvision or +60 ft if already present. Underground, +your effective domain level insight Stealth and +Wisdom modifier insight initiative while active."
+    uses: { amount: { level: {} }, per: minutes }
+    effects: []
+  - id: domain-subdomain-cloud
+    name: "Thundercloud"
+    source: { kind: option, optionIds: [cleric-domain-cloud, druid-bond-cloud, inquisitor-domain-cloud], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Standard action. Create a Fog Cloud that deafens occupants and deals 2d6 electricity each round. Concentrate to move the cloud up to 30 ft per round."
+    uses: { amount: { level: {} }, per: rounds }
+    values:
+      - {label: "Damage per round", dice: {count: 2, sides: 6}, text: "electricity"}
+    effects: []
+  - id: domain-subdomain-construct
+    name: "Animate Servant"
+    source: { kind: option, optionIds: [cleric-domain-construct, inquisitor-domain-construct], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Standard action. Animate Objects with caster level your effective domain level."
+    uses: { amount: { base: 1, level: { offset: -8, divisor: 4 } }, per: day }
+    effects: []
+  - id: domain-subdomain-curse
+    name: "Malign Eye"
+    source: { kind: option, optionIds: [cleric-domain-curse, inquisitor-domain-curse], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Standard action, target within 30 ft. It takes −2 on saves against your spells for one minute or until it hits you."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-daemon
+    name: "Whispering Evil"
+    source: { kind: option, optionIds: [cleric-domain-daemon, inquisitor-domain-daemon], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Standard action. Enemies within 30 ft that hear you save Will or remain fascinated while you continue. Mind-affecting."
+    uses: { amount: { level: {} }, per: rounds }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: domain-subdomain-day
+    name: "Day's Resurgence"
+    source: { kind: option, optionIds: [cleric-domain-day, inquisitor-domain-day], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Spend 10 uninterrupted minutes touching a willing creature. Restore overnight-rest HP and allow fresh daily affliction saves without a failure penalty. Grants no extra spell preparation."
+    uses: { amount: { base: 1, level: { offset: -8, divisor: 2 } }, per: day }
+    effects: []
+  - id: domain-subdomain-decay
+    name: "Aura of Decay"
+    source: { kind: option, optionIds: [cleric-domain-decay, druid-bond-decay, inquisitor-domain-decay], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Standard action. Living creatures besides you take 1d6 damage per round within 30 ft, or 2d6 for plants. Cumulative −1 Strength per round recedes by 1 per round outside the aura."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  - id: domain-subdomain-deception
+    name: "Sudden Shift"
+    source: { kind: option, optionIds: [cleric-domain-deception, inquisitor-domain-deception], levelOf: [cleric, druid, inquisitor] }
+    type: Sp
+    summary: "Immediate action after a melee attack misses you. Teleport up to 10 ft to a visible square still within the attacker's reach."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-defense
+    name: "Deflection Aura"
+    source: { kind: option, optionIds: [cleric-domain-defense, inquisitor-domain-defense], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "20-ft aura lasting your effective domain level rounds per use. Allies gain +2 deflection AC and CMD. This is one activation per day."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: domain-subdomain-demon
+    name: "Fury of the Abyss"
+    source: { kind: option, optionIds: [cleric-domain-demon-chaos, inquisitor-domain-demon-chaos, cleric-domain-demon-evil, inquisitor-domain-demon-evil], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Swift action. For one round gain +half your effective domain level (minimum 1) enhancement to melee attacks, melee damage, and CMB, and take −2 AC."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    values:
+      - {label: "Melee and CMB bonus", amount: {level: {divisor: 2}, min: 1}, format: "bonus"}
+    effects: []
+  - id: domain-subdomain-devil
+    name: "Hell's Corruption"
+    source: { kind: option, optionIds: [cleric-domain-devil-evil, inquisitor-domain-devil-evil, cleric-domain-devil-law, inquisitor-domain-devil-law], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Melee touch. For half your effective domain level (minimum 1) rounds the target takes −2 on saves and uses the worse of two rolls on opposed skill checks."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-divine
+    name: "Divine Vessel"
+    source: { kind: option, optionIds: [cleric-domain-divine, inquisitor-domain-divine], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Swift action when you are the target of a divine spell. Each ally within 15 ft gains +2 on their next attack, skill, or ability check before the end of their next turn."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-exploration
+    name: "Door Sight"
+    source: { kind: option, optionIds: [cleric-domain-exploration, inquisitor-domain-exploration], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Touch a surface for one minute to see through it as with clairvoyance. Maintain contact and take no other actions for up to 10 minutes. Maximum thickness is 6 + your effective domain level inches."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    values:
+      - {label: "Maximum thickness", amount: {base: 6, level: {}}, text: "in."}
+    effects: []
+  - id: domain-subdomain-family
+    name: "Binding Ties"
+    source: { kind: option, optionIds: [cleric-domain-family, inquisitor-domain-family], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Standard action. Transfer one condition from a touched ally to yourself for your effective domain level rounds or until released as a free action. Ally is immune to that condition while transferred. Restore it to the ally if still ongoing."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-fate
+    name: "Tugging Strands"
+    source: { kind: option, optionIds: [cleric-domain-fate, inquisitor-domain-fate], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Force a visible creature to repeat its just-made roll before the result is revealed. The new result stands."
+    uses: { amount: { base: 1, level: { offset: -8, divisor: 6 } }, per: day }
+    effects: []
+  - id: domain-subdomain-feather
+    name: "Eyes of the Hawk"
+    source: { kind: option, optionIds: [cleric-domain-feather, druid-bond-feather, inquisitor-domain-feather], levelOf: [cleric, druid, inquisitor] }
+    type: Ex
+    summary: "Fly is a class skill. Flight-granting spells you cast improve maneuverability one step, capped at perfect. Racial +half your effective domain level (minimum 1) Perception and situational racial +2 initiative when you can act in the surprise round."
+    values:
+      - {label: "Perception bonus", amount: {level: {divisor: 2}, min: 1}, format: "bonus"}
+    effects:
+      - { kind: class-skill, skill: fly }
+      - { kind: skill-modifier, skill: perception, value: { level: { divisor: 2 }, min: 1 }, bonusType: racial }
+      - { kind: stat-modifier, stat: initiative, value: 2, bonusType: racial, vs: surprise round when you can act }
+  - id: domain-subdomain-ferocity
+    name: "Ferocious Strike"
+    source: { kind: option, optionIds: [cleric-domain-ferocity, inquisitor-domain-ferocity], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Declare on making a melee attack. A hit deals +half your effective domain level (minimum 1) damage."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    values:
+      - {label: "Bonus damage", amount: {level: {divisor: 2}, min: 1}, format: "bonus"}
+    effects: []
+  - id: domain-subdomain-freedom
+    name: "Liberty's Blessing"
+    source: { kind: option, optionIds: [cleric-domain-freedom, inquisitor-domain-freedom], levelOf: [cleric, druid, inquisitor] }
+    type: Sp
+    summary: "Standard action. Touched willing creature may take a swift action to retry a save at the original DC and end the effect on success. Boon lasts one minute or until it removes an effect."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-fur
+    name: "Predator's Grace"
+    source: { kind: option, optionIds: [cleric-domain-fur, druid-bond-fur, inquisitor-domain-fur], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Swift action. One round of +10 ft base speed plus +5 ft per five your effective domain level and low-light vision. Existing low-light vision becomes three times human range."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    values:
+      - {label: "Speed increase", amount: {base: 10, table: [[5, 5], [10, 10], [15, 15], [20, 20]]}, format: "feet"}
+    effects: []
+  - id: domain-subdomain-growth
+    name: "Enlarge"
+    source: { kind: option, optionIds: [cleric-domain-growth, druid-bond-growth, inquisitor-domain-growth], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Swift action. Apply Enlarge Person to yourself for one round."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-heroism
+    name: "Aura of Heroism"
+    source: { kind: option, optionIds: [cleric-domain-heroism, inquisitor-domain-heroism], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Swift action. Grant Heroism to allies within a 30-ft aura."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  - id: domain-subdomain-home
+    name: "Guarded Hearth"
+    source: { kind: option, optionIds: [cleric-domain-home, inquisitor-domain-home], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Create a ward in 10 uninterrupted minutes with radius 5 ft per two your effective domain level. Designated creatures within it gain sacred +Wisdom modifier on attacks and saves and are alerted or awakened by intruders. Lasts your effective domain level hours or until you leave."
+    uses: { amount: 1, per: day }
+    values:
+      - {label: "Maximum radius", amount: {table: [[8, 20], [10, 25], [12, 30], [14, 35], [16, 40], [18, 45], [20, 50]]}, format: "feet"}
+      - {label: "Sacred bonus", amount: {ability: "wis"}, format: "bonus"}
+    effects: []
+  - id: domain-subdomain-honor
+    name: "Honor Bound"
+    source: { kind: option, optionIds: [cleric-domain-honor, inquisitor-domain-honor], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Touched creature retries saves against current charms and compulsions. You may use it on yourself as an immediate action after a failed save. One extra save per creature per effect."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-ice-icicle
+    name: Icicle
+    source: { kind: option, optionIds: [cleric-domain-ice, druid-bond-ice, inquisitor-domain-ice], levelOf: [cleric, druid, inquisitor] }
+    type: Sp
+    summary: Hurl an icicle as a ranged touch attack against a foe within 30 feet.
+    uses: { amount: { base: 3, ability: wis }, per: day }
+    values:
+      - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: cold }
+    combat: { action: Standard, reach: "30 ft", attack: ranged-touch, effect: "{dice} cold" }
+    effects: []
+  - id: domain-ice-body-of-ice
+    name: "Body of Ice"
+    source: { kind: option, optionIds: [cleric-domain-ice, druid-bond-ice, inquisitor-domain-ice], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Standard action to transform, free action to end on your turn. During the form, cold immunity, DR 5/—, and double fire damage."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  - id: domain-subdomain-inevitable
+    name: "Command"
+    source: { kind: option, optionIds: [cleric-domain-inevitable, inquisitor-domain-inevitable], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Standard action. Command with a Will save. Each target may be affected by an attempt only once per day."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: domain-subdomain-insanity
+    name: "Insane Focus"
+    source: { kind: option, optionIds: [cleric-domain-insanity, inquisitor-domain-insanity], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Standard action on a willing touched creature. For one minute grant +4 versus mind-affecting saves and immunity to confusion. A failed such save ends the immunity and confuses it for one round."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-language
+    name: "Rune Shift"
+    source: { kind: option, optionIds: [cleric-domain-language, inquisitor-domain-language], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 6
+    summary: "Swift action. Move a blast rune within 30 ft to an adjacent square, including an occupied one. The inherited blast-rune limit still applies."
+    effects: []
+  - id: domain-subdomain-leadership
+    name: "Inspiring Command"
+    source: { kind: option, optionIds: [cleric-domain-leadership, inquisitor-domain-leadership], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Standard action, range 30 ft, target one ally plus one per three effective domain levels. One round of +2 insight to attack, AC, CMD, and skill checks. Language-dependent and mind-affecting."
+    values:
+      - {label: "Allies", amount: {base: 1, level: {divisor: 3}}}
+    effects: []
+  - id: domain-subdomain-light
+    name: "Blinding Flash"
+    source: { kind: option, optionIds: [cleric-domain-light, inquisitor-domain-light], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Standard action, 20 ft burst. Creatures with fewer HD than your effective domain level are blinded for 1d4 rounds on a failed Fortitude save. Creatures in the burst are dazzled for half your effective domain level (minimum 1) rounds."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    values:
+      - {label: "Dazzled duration", amount: {level: {divisor: 2}, min: 1}, text: " rounds"}
+    effects: []
+  - id: domain-subdomain-loss
+    name: "Aura of Forgetfulness"
+    source: { kind: option, optionIds: [cleric-domain-loss, inquisitor-domain-loss], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Selected creatures in 30 ft save Will against loss of memory of time in the aura. Spellcasters separately save each round or lose a preparation or slot, starting at spell level 1."
+    uses: { amount: { level: {} }, per: rounds }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: domain-subdomain-love
+    name: "Adoration"
+    source: { kind: option, optionIds: [cleric-domain-love, inquisitor-domain-love], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Immediate action before an incoming attack roll. The attacker saves Will against a one-attack Sanctuary effect. Mind-affecting."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: domain-subdomain-lust
+    name: "Anything to Please"
+    source: { kind: option, optionIds: [cleric-domain-lust, inquisitor-domain-lust], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Standard action, 30 ft, Will negates. GM chooses an effect from attacking your enemies for one round, yielding the most valuable item, or falling prone for 1d4 rounds. Mind-affecting."
+    uses: { amount: { base: 1, level: { offset: -8, divisor: 4 } }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: domain-subdomain-martyr
+    name: "Sacrificial Bond"
+    source: { kind: option, optionIds: [cleric-domain-martyr, inquisitor-domain-martyr], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Immediate action when an ally within 30 ft is damaged by an attack. You take the damage and accompanying effects. The transferred damage bypasses reductions."
+    uses: { amount: { base: 1, level: { offset: -8, divisor: 6 } }, per: day }
+    effects: []
+  - id: domain-subdomain-memory
+    name: "Recall"
+    source: { kind: option, optionIds: [cleric-domain-memory, inquisitor-domain-memory], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Touch lets a creature retry a Knowledge check made in the last minute with an insight bonus equal to your Wisdom modifier modifier."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    values:
+      - {label: "Insight bonus", amount: {ability: "wis"}, format: "bonus"}
+    effects: []
+  - id: domain-subdomain-metal
+    name: "Metal Fist"
+    source: { kind: option, optionIds: [cleric-domain-metal, inquisitor-domain-metal], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Swift action, one-round duration. Metal-fist unarmed strikes deal 1d6 bludgeoning + Strength modifier, avoid attacks of opportunity, use normal two-weapon rules, and ignore hardness 10 or less."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-murder
+    name: "Killing Blow"
+    source: { kind: option, optionIds: [cleric-domain-murder, inquisitor-domain-murder], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "On a confirmed weapon critical, add half your effective domain level, rounded down bleed damage."
+    uses: { amount: { base: 1, level: { offset: -8, divisor: 4 } }, per: day }
+    values:
+      - {label: "Bleed", amount: {level: {divisor: 2}}}
+    effects: []
+  - id: domain-subdomain-night
+    name: "Night Hunter"
+    source: { kind: option, optionIds: [cleric-domain-night, inquisitor-domain-night], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Standard action. For half your effective domain level (minimum 1) rounds you are invisible in dim light or darkness to creatures lacking darkvision."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-nightmare
+    name: "Fearful Touch"
+    source: { kind: option, optionIds: [cleric-domain-nightmare, inquisitor-domain-nightmare], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Standard-action melee touch for one round. Removes immunity to fear, imposes −2 on attacks against you, and imposes −half your effective domain level (minimum 1) Will against fear. Mind-affecting."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-oceans
+    name: "Surge"
+    source: { kind: option, optionIds: [cleric-domain-oceans, druid-bond-oceans, inquisitor-domain-oceans], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Standard action. Use your effective domain level + Wisdom modifier for a maneuver check to push or pull a target by bull rush or drag."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    values:
+      - {label: "Surge CMB", amount: {level: {}, ability: "wis"}, format: "bonus"}
+    effects: []
+  - id: domain-subdomain-protean
+    name: "Aura of Chaos"
+    source: { kind: option, optionIds: [cleric-domain-protean, inquisitor-domain-protean], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "In a 30-ft aura, enemies declare an action type at the start of their turns. A failed Will save forces a different action type, and success binds them to their declaration."
+    uses: { amount: { level: {} }, per: rounds }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: domain-subdomain-purity
+    name: "Purifying Touch"
+    source: { kind: option, optionIds: [cleric-domain-purity, inquisitor-domain-purity], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Touch a willing target. It can attempt fresh saves at the original DCs to end current effects."
+    uses: { amount: { base: 1, level: { offset: -8, divisor: 6 } }, per: day }
+    effects: []
+  - id: domain-subdomain-rage
+    name: "Rage"
+    source: { kind: option, optionIds: [cleric-domain-rage, inquisitor-domain-rage], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Barbarian-style rage with its printed shared pool rule. Gain one rage power at effective domain levels 12 and 16, with effective barbarian level half your effective domain level, rounded down and exclusion of powers with a level prerequisite."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  - id: domain-subdomain-resolve
+    name: "Bestow Resolve"
+    source: { kind: option, optionIds: [cleric-domain-resolve, inquisitor-domain-resolve], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "All allies within 20 ft gain your effective domain level + Wisdom modifier temporary hit points for one minute."
+    uses: { amount: { base: 1, level: { offset: -8, divisor: 4 } }, per: day }
+    values:
+      - {label: "Temporary HP", amount: {level: {}, ability: "wis"}}
+    effects: []
+  - id: domain-subdomain-restoration
+    name: "Restorative Touch"
+    source: { kind: option, optionIds: [cleric-domain-restoration, inquisitor-domain-restoration], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Touch to remove one of dazed, fatigued, shaken, sickened, or staggered."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-resurrection
+    name: "Gift of Life"
+    source: { kind: option, optionIds: [cleric-domain-resurrection, inquisitor-domain-resurrection], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Touch a creature dead for less than one minute. It revives for your effective domain level rounds with half your effective domain level, rounded down HP and any effects that were still active, then dies again."
+    uses: { amount: { base: 1, level: { offset: -8, divisor: 4 } }, per: day }
+    values:
+      - {label: "Temporary revival rounds", amount: {level: {}}}
+      - {label: "Hit points", amount: {level: {divisor: 2}}}
+    effects: []
+  - id: domain-subdomain-revolution
+    name: "Powerful Persuader"
+    source: { kind: option, optionIds: [cleric-domain-revolution, inquisitor-domain-revolution], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Free action. Roll two dice on Diplomacy or Intimidate and keep the higher result."
+    uses: { amount: { base: 1, level: { offset: -8, divisor: 2 } }, per: day }
+    effects: []
+  - id: domain-subdomain-seasons
+    name: "Untouched by the Seasons"
+    source: { kind: option, optionIds: [cleric-domain-seasons, druid-bond-seasons, inquisitor-domain-seasons], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Touch grants Endure Elements for your effective domain level hours."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    values:
+      - {label: "Duration", amount: {level: {}}, text: " hours"}
+    effects: []
+  - id: domain-subdomain-smoke
+    name: "Cloud of Smoke"
+    source: { kind: option, optionIds: [cleric-domain-smoke, druid-bond-smoke, inquisitor-domain-smoke], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Standard action, range 30 ft. A 5-ft-radius cloud imposes −2 attacks and Perception inside and for one round after leaving, and provides concealment from nonadjacent attackers."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-souls
+    name: "Touch the Spirit World"
+    source: { kind: option, optionIds: [cleric-domain-souls, inquisitor-domain-souls], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Touch a weapon for your effective domain level rounds. It hits incorporeal targets for half damage, or full damage if magical."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    values:
+      - {label: "Duration", amount: {level: {}}, text: " rounds"}
+    effects: []
+  - id: domain-subdomain-storms
+    name: "Gale Aura"
+    source: { kind: option, optionIds: [cleric-domain-storms, druid-bond-storms, inquisitor-domain-storms], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 6
+    summary: "Standard action. In a 30-ft aura creatures cannot take 5-ft steps, and enemies moving closer treat those squares as difficult terrain."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  - id: domain-subdomain-tactics
+    name: "Seize the Initiative"
+    source: { kind: option, optionIds: [cleric-domain-tactics, inquisitor-domain-tactics], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Before initiative results are revealed, one ally within 30 ft rolls twice and chooses either result."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-thievery
+    name: "Thief of the Gods"
+    source: { kind: option, optionIds: [cleric-domain-thievery, inquisitor-domain-thievery], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Free action. Roll twice on Disable Device or Sleight of Hand and use the higher result."
+    uses: { amount: { base: 1, level: { offset: -8, divisor: 2 } }, per: day }
+    effects: []
+  - id: domain-subdomain-thought
+    name: "Read Minds"
+    source: { kind: option, optionIds: [cleric-domain-thought, inquisitor-domain-thought], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "30-ft Detect Thoughts effect with Will negation. Reach the surface-thought stage after one round of concentration."
+    uses: { amount: { level: {} }, per: rounds }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: domain-subdomain-toil
+    name: "Aura of Repetition"
+    source: { kind: option, optionIds: [cleric-domain-toil, inquisitor-domain-toil], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 8
+    summary: "Enemies in a 30-ft aura save Will each round or repeat their prior action. They may change target or route. An impossible repeat wastes the action."
+    uses: { amount: { level: {} }, per: rounds }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: domain-subdomain-trade
+    name: "Silver-Tongued Haggler"
+    source: { kind: option, optionIds: [cleric-domain-trade, inquisitor-domain-trade], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Free action to gain +half your effective domain level (minimum 1) on a Bluff, Diplomacy, or Sense Motive check."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    values:
+      - {label: "Skill bonus", amount: {level: {divisor: 2}, min: 1}, format: "bonus"}
+    effects: []
+  - id: domain-subdomain-undead
+    name: "Death's Kiss"
+    source: { kind: option, optionIds: [cleric-domain-undead, inquisitor-domain-undead], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Melee touch. For half your effective domain level (minimum 1) rounds the target responds to positive and negative energy as undead for healing and damage. Turn Undead and Command Undead are excluded."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []
+  - id: domain-subdomain-wards
+    name: "Warding Rune"
+    source: { kind: option, optionIds: [cleric-domain-wards, inquisitor-domain-wards], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    minLevel: 6
+    summary: "Immediate action when a blast rune damages a creature. It saves Will or cannot attack you for half your effective domain level, rounded down rounds, with area attacks unaffected. The printed schedule starts use at level 8."
+    uses: { amount: { table: [[8, 1], [14, 2], [20, 3]] }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: domain-subdomain-wind
+    name: "Wind Blast"
+    source: { kind: option, optionIds: [cleric-domain-wind, druid-bond-wind, inquisitor-domain-wind], levelOf: [cleric, druid, inquisitor] }
+    type: Su
+    summary: "Standard action. Check against each target in a 30-ft line as a bull rush, using caster level as BAB and Wisdom in place of Strength."
+    uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    effects: []

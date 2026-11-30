@@ -1,0 +1,777 @@
+# Pathfinder First Edition APG subdomains, Table 2–11 and deity permissions.
+kind: subdomains
+entries:
+  - id: agathion
+    name: Agathion
+    powerIds: [domain-subdomain-agathion]
+    parents:
+      - domain: good
+        replaceFeatureIds: [domain-good-holy-lance]
+        spellOverrides:
+          1: [{ spellId: shield-of-faith }]
+          3: [{ spellId: tongues }]
+          6: [{ spellId: planar-ally, note: "Agathions only." }]
+  - id: ancestors
+    name: Ancestors
+    powerIds: [domain-subdomain-ancestors]
+    parents:
+      - domain: repose
+        replaceFeatureIds: [domain-repose-ward-against-death]
+        spellOverrides:
+          4: [{ spellId: rest-eternal }]
+          6: [{ spellId: geas-quest }]
+  - id: arcane
+    name: Arcane
+    powerIds: [domain-subdomain-arcane]
+    parents:
+      - domain: magic
+        replaceFeatureIds: [domain-magic-hand-of-the-acolyte]
+        spellOverrides:
+          1: [{ spellId: magic-aura }]
+          4: [{ spellId: arcane-eye }]
+          6: [{ spellId: analyze-dweomer }]
+  - id: archon
+    name: Archon
+    powerIds: [domain-subdomain-archon]
+    parents:
+      - domain: good
+        replaceFeatureIds: [domain-good-holy-lance]
+        spellOverrides:
+          1: [{ spellId: divine-favor }]
+          3: [{ spellId: prayer }]
+          6: [{ spellId: planar-ally, note: "Archon only." }]
+      - domain: law
+        replaceFeatureIds: [domain-law-staff-of-order]
+        spellOverrides:
+          1: [{ spellId: divine-favor }]
+          3: [{ spellId: prayer }]
+          6: [{ spellId: planar-ally, note: "Archon only." }]
+  - id: ash
+    name: Ash
+    powerIds: [domain-subdomain-ash]
+    parents:
+      - domain: fire
+        replaceFeatureIds: [domain-fire-fire-resistance]
+        spellOverrides:
+          7: [{ spellId: disintegrate }]
+          9: [{ spellId: fiery-body }]
+  - id: azata
+    name: Azata
+    powerIds: [domain-subdomain-azata]
+    parents:
+      - domain: chaos
+        replaceFeatureIds: [domain-chaos-touch-of-chaos]
+        spellOverrides:
+          1: [{ spellId: expeditious-retreat }]
+          3: [{ spellId: fly }]
+          6: [{ spellId: planar-ally, note: "Azata only." }]
+      - domain: good
+        replaceFeatureIds: [domain-good-touch-of-good]
+        spellOverrides:
+          1: [{ spellId: expeditious-retreat }]
+          3: [{ spellId: fly }]
+          6: [{ spellId: planar-ally, note: "Azata only." }]
+  - id: blood
+    name: Blood
+    powerIds: [domain-subdomain-blood]
+    parents:
+      - domain: war
+        replaceFeatureIds: [domain-war-weapon-master]
+        spellOverrides:
+          3: [{ spellId: vampiric-touch }]
+          5: [{ spellId: wall-of-thorns }]
+          7: [{ spellId: inflict-serious-wounds-mass }]
+  - id: catastrophe
+    name: Catastrophe
+    powerIds: [domain-subdomain-catastrophe]
+    parents:
+      - domain: destruction
+        replaceFeatureIds: [domain-destruction-destructive-aura]
+        spellOverrides:
+          2: [{ spellId: gust-of-wind }]
+          3: [{ spellId: call-lightning }]
+          7: [{ spellId: control-weather }]
+  - id: caves
+    name: Caves
+    powerIds: [domain-subdomain-caves]
+    parents:
+      - domain: earth
+        replaceFeatureIds: [domain-earth-acid-resistance]
+        spellOverrides:
+          2: [{ spellId: create-pit }]
+          3: [{ spellId: spiked-pit }]
+          6: [{ spellId: hungry-pit }]
+  - id: cloud
+    name: Cloud
+    powerIds: [domain-subdomain-cloud]
+    parents:
+      - domain: air
+        replaceFeatureIds: [domain-air-electricity-resistance]
+        spellOverrides:
+          4: [{ spellId: solid-fog }]
+          9: [{ spellId: storm-of-vengeance }]
+  - id: construct
+    name: Construct
+    powerIds: [domain-subdomain-construct]
+    parents:
+      - domain: artifice
+        replaceFeatureIds: [domain-artifice-dancing-weapons]
+        spellOverrides:
+          7: [{ spellId: limited-wish }]
+          8: [{ spellId: polymorph-any-object }]
+  - id: curse
+    name: Curse
+    powerIds: [domain-subdomain-curse]
+    parents:
+      - domain: luck
+        replaceFeatureIds: [domain-luck-bit-of-luck]
+        spellOverrides:
+          1: [{ spellId: bane }]
+          3: [{ spellId: bestow-curse }]
+          6: [{ spellId: eyebite }]
+  - id: daemon
+    name: Daemon
+    powerIds: [domain-subdomain-daemon]
+    parents:
+      - domain: evil
+        replaceFeatureIds: [domain-evil-scythe-of-evil]
+        spellOverrides:
+          1: [{ spellId: cause-fear }]
+          3: [{ spellId: vampiric-touch }]
+          6: [{ spellId: planar-binding, note: "Daemons only. This domain casting can omit the magic circle." }]
+  - id: day
+    name: Day
+    powerIds: [domain-subdomain-day]
+    parents:
+      - domain: sun
+        replaceFeatureIds: [domain-sun-nimbus-of-light]
+        spellOverrides:
+          2: [{ spellId: continual-flame }]
+          3: [{ spellId: daylight }]
+  - id: decay
+    name: Decay
+    powerIds: [domain-subdomain-decay]
+    parents:
+      - domain: plant
+        replaceFeatureIds: [domain-plant-bramble-armor]
+        spellOverrides:
+          3: [{ spellId: contagion }]
+          4: [{ spellId: poison }]
+          6: [{ spellId: harm }]
+  - id: deception
+    name: Deception
+    powerIds: [domain-subdomain-deception]
+    parents:
+      - domain: trickery
+        replaceFeatureIds: [domain-trickery-copycat]
+        spellOverrides:
+          2: [{ spellId: mirror-image }]
+          7: [{ spellId: project-image }]
+  - id: defense
+    name: Defense
+    powerIds: [domain-subdomain-defense]
+    parents:
+      - domain: protection
+        replaceFeatureIds: [domain-protection-resistant-touch]
+        spellOverrides:
+          1: [{ spellId: shield }]
+          2: [{ spellId: barkskin }]
+          7: [{ spellId: deflection }]
+  - id: demon
+    name: Demon
+    powerIds: [domain-subdomain-demon]
+    parents:
+      - domain: chaos
+        replaceFeatureIds: [domain-chaos-touch-of-chaos]
+        spellOverrides:
+          1: [{ spellId: doom }]
+          3: [{ spellId: rage }]
+          6: [{ spellId: planar-binding, note: "Demons only. This domain casting can omit the magic circle." }]
+      - domain: evil
+        replaceFeatureIds: [domain-evil-touch-of-evil]
+        spellOverrides:
+          1: [{ spellId: doom }]
+          3: [{ spellId: rage }]
+          6: [{ spellId: planar-binding, note: "Demons only. This domain casting can omit the magic circle." }]
+  - id: devil
+    name: Devil
+    powerIds: [domain-subdomain-devil]
+    parents:
+      - domain: evil
+        replaceFeatureIds: [domain-evil-touch-of-evil]
+        spellOverrides:
+          1: [{ spellId: command }]
+          3: [{ spellId: suggestion }]
+          6: [{ spellId: planar-binding, note: "Devils only. This domain casting can omit the magic circle." }]
+      - domain: law
+        replaceFeatureIds: [domain-law-touch-of-law]
+        spellOverrides:
+          1: [{ spellId: command }]
+          3: [{ spellId: suggestion }]
+          6: [{ spellId: planar-binding, note: "Devils only. This domain casting can omit the magic circle." }]
+  - id: divine
+    name: Divine
+    powerIds: [domain-subdomain-divine]
+    parents:
+      - domain: magic
+        replaceFeatureIds: [domain-magic-hand-of-the-acolyte]
+        spellOverrides:
+          2: [{ spellId: bless-water }]
+          5: [{ spellId: cleanse }]
+          7: [{ spellId: resurrection }]
+          9: [{ spellId: miracle }]
+  - id: exploration
+    name: Exploration
+    powerIds: [domain-subdomain-exploration]
+    parents:
+      - domain: travel
+        replaceFeatureIds: [domain-travel-agile-feet]
+        spellOverrides:
+          1: [{ spellId: expeditious-retreat }]
+          4: [{ spellId: locate-creature }]
+          9: [{ spellId: world-wave }]
+  - id: family
+    name: Family
+    powerIds: [domain-subdomain-family]
+    parents:
+      - domain: community
+        replaceFeatureIds: [domain-community-calming-touch]
+        spellOverrides:
+          2: [{ spellId: calm-emotions }]
+          3: [{ spellId: create-food-and-water }]
+  - id: fate
+    name: Fate
+    powerIds: [domain-subdomain-fate]
+    parents:
+      - domain: luck
+        replaceFeatureIds: [domain-luck-good-fortune]
+        spellOverrides:
+          2: [{ spellId: augury }]
+          3: [{ spellId: borrow-fortune }]
+  - id: feather
+    name: Feather
+    powerIds: [domain-subdomain-feather]
+    parents:
+      - domain: animal
+        replaceFeatureIds: [domain-animal-speak-with-animals]
+        spellOverrides:
+          2: [{ spellId: feather-fall }]
+          3: [{ spellId: fly }]
+          6: [{ spellId: fly-mass }]
+  - id: ferocity
+    name: Ferocity
+    powerIds: [domain-subdomain-ferocity]
+    parents:
+      - domain: strength
+        replaceFeatureIds: [domain-strength-strength-surge]
+        spellOverrides:
+          3: [{ spellId: rage }]
+          6: [{ spellId: bull-s-strength-mass }]
+  - id: freedom
+    name: Freedom
+    powerIds: [domain-subdomain-freedom]
+    parents:
+      - domain: liberation
+        replaceFeatureIds: [domain-liberation-liberation]
+        spellOverrides:
+          1: [{ spellId: sanctuary }]
+          5: [{ spellId: plane-shift }]
+  - id: fur
+    name: Fur
+    powerIds: [domain-subdomain-fur]
+    parents:
+      - domain: animal
+        replaceFeatureIds: [domain-animal-speak-with-animals]
+        spellOverrides:
+          1: [{ spellId: magic-fang }]
+          3: [{ spellId: beast-shape-i, note: "Animals only." }]
+  - id: growth
+    name: Growth
+    powerIds: [domain-subdomain-growth]
+    parents:
+      - domain: plant
+        replaceFeatureIds: [domain-plant-wooden-fist]
+        spellOverrides:
+          1: [{ spellId: enlarge-person }]
+          5: [{ spellId: righteous-might }]
+  - id: heroism
+    name: Heroism
+    powerIds: [domain-subdomain-heroism]
+    parents:
+      - domain: glory
+        replaceFeatureIds: [domain-glory-divine-presence]
+        spellOverrides:
+          3: [{ spellId: heroism }]
+          6: [{ spellId: heroism-greater }]
+  - id: home
+    name: Home
+    powerIds: [domain-subdomain-home]
+    parents:
+      - domain: community
+        replaceFeatureIds: [domain-community-unity]
+        spellOverrides:
+          1: [{ spellId: alarm }]
+          3: [{ spellId: glyph-of-warding }]
+          7: [{ spellId: guards-and-wards }]
+  - id: honor
+    name: Honor
+    powerIds: [domain-subdomain-honor]
+    parents:
+      - domain: glory
+        replaceFeatureIds: [domain-glory-touch-of-glory]
+        spellOverrides:
+          2: [{ spellId: zone-of-truth }]
+          6: [{ spellId: geas-quest }]
+  - id: ice
+    name: Ice
+    powerIds: [domain-ice-icicle, domain-ice-body-of-ice]
+    parents:
+      - domain: water
+        replaceFeatureIds: [domain-water-cold-resistance]
+        spellOverrides:
+          7: [{ spellId: freezing-sphere }]
+          9: [{ spellId: polar-ray }]
+  - id: inevitable
+    name: Inevitable
+    powerIds: [domain-subdomain-inevitable]
+    parents:
+      - domain: law
+        replaceFeatureIds: [domain-law-touch-of-law]
+        spellOverrides:
+          3: [{ spellId: command-undead }]
+          5: [{ spellId: command-greater }]
+          6: [{ spellId: planar-binding, note: "Inevitables only. This domain casting can omit the magic circle." }]
+  - id: insanity
+    name: Insanity
+    powerIds: [domain-subdomain-insanity]
+    parents:
+      - domain: madness
+        replaceFeatureIds: [domain-madness-vision-of-madness]
+        spellOverrides:
+          4: [{ spellId: moonstruck }]
+          6: [{ spellId: phantasmal-web }]
+  - id: language
+    name: Language
+    powerIds: [domain-subdomain-language]
+    parents:
+      - domain: rune
+        replaceFeatureIds: [domain-rune-spell-rune]
+        spellOverrides:
+          1: [{ spellId: comprehend-languages }]
+          2: [{ spellId: share-language }]
+          3: [{ spellId: tongues }]
+          5: [{ spellId: telepathic-bond }]
+  - id: leadership
+    name: Leadership
+    powerIds: [domain-subdomain-leadership]
+    parents:
+      - domain: nobility
+        replaceFeatureIds: [domain-nobility-inspiring-word]
+        spellOverrides:
+          1: [{ spellId: bless }]
+          3: [{ spellId: prayer }]
+          6: [{ spellId: brilliant-inspiration }]
+  - id: light
+    name: Light
+    powerIds: [domain-subdomain-light]
+    parents:
+      - domain: sun
+        replaceFeatureIds: [domain-sun-suns-blessing]
+        spellOverrides:
+          1: [{ spellId: faerie-fire }]
+          3: [{ spellId: daylight }]
+  - id: loss
+    name: Loss
+    powerIds: [domain-subdomain-loss]
+    parents:
+      - domain: darkness
+        replaceFeatureIds: [domain-darkness-eyes-of-darkness]
+        spellOverrides:
+          5: [{ spellId: enervation }]
+          6: [{ spellId: modify-memory }]
+          9: [{ spellId: energy-drain }]
+  - id: love
+    name: Love
+    powerIds: [domain-subdomain-love]
+    parents:
+      - domain: charm
+        replaceFeatureIds: [domain-charm-dazing-touch]
+        spellOverrides:
+          2: [{ spellId: enthrall }]
+          8: [{ spellId: euphoric-tranquility }]
+  - id: lust
+    name: Lust
+    powerIds: [domain-subdomain-lust]
+    parents:
+      - domain: charm
+        replaceFeatureIds: [domain-charm-charming-smile]
+        spellOverrides:
+          2: [{ spellId: touch-of-idiocy }]
+          4: [{ spellId: confusion }]
+  - id: martyr
+    name: Martyr
+    powerIds: [domain-subdomain-martyr]
+    parents:
+      - domain: nobility
+        replaceFeatureIds: [domain-nobility-leadership]
+        spellOverrides:
+          2: [{ spellId: shield-other }]
+          6: [{ spellId: sacrificial-oath }]
+  - id: memory
+    name: Memory
+    powerIds: [domain-subdomain-memory]
+    parents:
+      - domain: knowledge
+        replaceFeatureIds: [domain-knowledge-lore-keeper]
+        spellOverrides:
+          2: [{ spellId: memory-lapse }]
+          6: [{ spellId: modify-memory }]
+          8: [{ spellId: moment-of-prescience }]
+  - id: metal
+    name: Metal
+    powerIds: [domain-subdomain-metal]
+    parents:
+      - domain: earth
+        replaceFeatureIds: [domain-earth-acid-dart]
+        spellOverrides:
+          2: [{ spellId: heat-metal }]
+          6: [{ spellId: wall-of-iron }]
+          8: [{ spellId: iron-body }]
+  - id: murder
+    name: Murder
+    powerIds: [domain-subdomain-murder]
+    parents:
+      - domain: death
+        replaceFeatureIds: [domain-death-deaths-embrace]
+        spellOverrides:
+          3: [{ spellId: keen-edge }]
+          5: [{ spellId: suffocation }]
+          9: [{ spellId: suffocation-mass }]
+  - id: night
+    name: Night
+    powerIds: [domain-subdomain-night]
+    parents:
+      - domain: darkness
+        replaceFeatureIds: [domain-darkness-touch-of-darkness]
+        spellOverrides:
+          1: [{ spellId: sleep }]
+          6: [{ spellId: nightmare }]
+  - id: nightmare
+    name: Nightmare
+    powerIds: [domain-subdomain-nightmare]
+    parents:
+      - domain: madness
+        replaceFeatureIds: [domain-madness-vision-of-madness]
+        spellOverrides:
+          4: [{ spellId: phantasmal-killer }]
+          6: [{ spellId: cloak-of-dreams }]
+  - id: oceans
+    name: Oceans
+    powerIds: [domain-subdomain-oceans]
+    parents:
+      - domain: water
+        replaceFeatureIds: [domain-water-icicle]
+        spellOverrides:
+          2: [{ spellId: slipstream }]
+          3: [{ spellId: water-walk }]
+          9: [{ spellId: tsunami }]
+  - id: protean
+    name: Protean
+    powerIds: [domain-subdomain-protean]
+    parents:
+      - domain: chaos
+        replaceFeatureIds: [domain-chaos-chaos-blade]
+        spellOverrides:
+          1: [{ spellId: confusion-lesser }]
+          3: [{ spellId: displacement }]
+          6: [{ spellId: planar-binding, note: "Proteans only. This domain casting can omit the magic circle." }]
+  - id: purity
+    name: Purity
+    powerIds: [domain-subdomain-purity]
+    parents:
+      - domain: protection
+        replaceFeatureIds: [domain-protection-aura-of-protection]
+        spellOverrides:
+          1: [{ spellId: protection-from-chaos }, { spellId: protection-from-evil }, { spellId: protection-from-good }, { spellId: protection-from-law }]
+          3: [{ spellId: remove-blindness-deafness }]
+          5: [{ spellId: atonement }]
+  - id: rage
+    name: Rage
+    powerIds: [domain-subdomain-rage]
+    parents:
+      - domain: destruction
+        replaceFeatureIds: [domain-destruction-destructive-aura]
+        spellOverrides:
+          2: [{ spellId: bull-s-strength }]
+          6: [{ spellId: moonstruck }]
+  - id: resolve
+    name: Resolve
+    powerIds: [domain-subdomain-resolve]
+    parents:
+      - domain: strength
+        replaceFeatureIds: [domain-strength-might-of-the-gods]
+        spellOverrides:
+          1: [{ spellId: bless }]
+          6: [{ spellId: heroes-feast }]
+  - id: restoration
+    name: Restoration
+    powerIds: [domain-subdomain-restoration]
+    parents:
+      - domain: healing
+        replaceFeatureIds: [domain-healing-rebuke-death]
+        spellOverrides:
+          2: [{ spellId: remove-disease }]
+          4: [{ spellId: neutralize-poison }]
+          5: [{ spellId: break-enchantment }]
+  - id: resurrection
+    name: Resurrection
+    powerIds: [domain-subdomain-resurrection]
+    parents:
+      - domain: healing
+        replaceFeatureIds: [domain-healing-healers-blessing]
+        spellOverrides:
+          5: [{ spellId: raise-dead }]
+          7: [{ spellId: resurrection }]
+          9: [{ spellId: true-resurrection }]
+  - id: revolution
+    name: Revolution
+    powerIds: [domain-subdomain-revolution]
+    parents:
+      - domain: liberation
+        replaceFeatureIds: [domain-liberation-freedoms-call]
+        spellOverrides:
+          2: [{ spellId: enthrall }]
+          6: [{ spellId: symbol-of-persuasion }]
+  - id: seasons
+    name: Seasons
+    powerIds: [domain-subdomain-seasons]
+    parents:
+      - domain: weather
+        replaceFeatureIds: [domain-weather-storm-burst]
+        spellOverrides:
+          1: [{ spellId: goodberry }]
+          4: [{ spellId: blight }]
+          8: [{ spellId: sunburst }]
+  - id: smoke
+    name: Smoke
+    powerIds: [domain-subdomain-smoke]
+    parents:
+      - domain: fire
+        replaceFeatureIds: [domain-fire-fire-bolt]
+        spellOverrides:
+          2: [{ spellId: pyrotechnics }]
+          3: [{ spellId: stinking-cloud }]
+  - id: souls
+    name: Souls
+    powerIds: [domain-subdomain-souls]
+    parents:
+      - domain: repose
+        replaceFeatureIds: [domain-repose-gentle-rest]
+        spellOverrides:
+          3: [{ spellId: animate-dead }]
+          6: [{ spellId: antilife-shell }]
+          9: [{ spellId: trap-the-soul }]
+  - id: storms
+    name: Storms
+    powerIds: [domain-subdomain-storms]
+    parents:
+      - domain: weather
+        replaceFeatureIds: [domain-weather-lightning-lord]
+        spellOverrides:
+          5: [{ spellId: call-lightning-storm }]
+          6: [{ spellId: sirocco }]
+  - id: tactics
+    name: Tactics
+    powerIds: [domain-subdomain-tactics]
+    parents:
+      - domain: war
+        replaceFeatureIds: [domain-war-battle-rage]
+        spellOverrides:
+          2: [{ spellId: aid }]
+          5: [{ spellId: command-greater }]
+          8: [{ spellId: planar-ally-greater }]
+  - id: thievery
+    name: Thievery
+    powerIds: [domain-subdomain-thievery]
+    parents:
+      - domain: trickery
+        replaceFeatureIds: [domain-trickery-masters-illusion]
+        spellOverrides:
+          3: [{ spellId: locate-object }]
+          7: [{ spellId: ethereal-jaunt }]
+  - id: thought
+    name: Thought
+    powerIds: [domain-subdomain-thought]
+    parents:
+      - domain: knowledge
+        replaceFeatureIds: [domain-knowledge-remote-viewing]
+        spellOverrides:
+          3: [{ spellId: seek-thoughts }]
+          5: [{ spellId: telepathic-bond }]
+          8: [{ spellId: mind-blank }]
+  - id: toil
+    name: Toil
+    powerIds: [domain-subdomain-toil]
+    parents:
+      - domain: artifice
+        replaceFeatureIds: [domain-artifice-dancing-weapons]
+        spellOverrides:
+          1: [{ spellId: command }]
+          5: [{ spellId: waves-of-fatigue }]
+          7: [{ spellId: waves-of-exhaustion }]
+  - id: trade
+    name: Trade
+    powerIds: [domain-subdomain-trade]
+    parents:
+      - domain: travel
+        replaceFeatureIds: [domain-travel-agile-feet]
+        spellOverrides:
+          1: [{ spellId: floating-disk }]
+          5: [{ spellId: overland-flight }]
+          9: [{ spellId: gate }]
+  - id: undead
+    name: Undead
+    powerIds: [domain-subdomain-undead]
+    parents:
+      - domain: death
+        replaceFeatureIds: [domain-death-bleeding-touch]
+        spellOverrides:
+          2: [{ spellId: ghoul-touch }]
+          4: [{ spellId: enervation }]
+          9: [{ spellId: energy-drain }]
+  - id: wards
+    name: Wards
+    powerIds: [domain-subdomain-wards]
+    parents:
+      - domain: rune
+        replaceFeatureIds: [domain-rune-spell-rune]
+        spellOverrides:
+          1: [{ spellId: arcane-lock }]
+          4: [{ spellId: dimensional-anchor }]
+          6: [{ spellId: guards-and-wards }]
+  - id: wind
+    name: Wind
+    powerIds: [domain-subdomain-wind]
+    parents:
+      - domain: air
+        replaceFeatureIds: [domain-air-lightning-arc]
+        spellOverrides:
+          1: [{ spellId: whispering-wind }]
+          6: [{ spellId: wind-walk }]
+          9: [{ spellId: winds-of-vengeance }]
+deities:
+  abadar:
+    protection: [defense]
+    law: [inevitable]
+    nobility: [leadership, martyr]
+    earth: [metal]
+    travel: [trade]
+  asmodeus:
+    magic: [arcane, divine]
+    fire: [ash, smoke]
+    trickery: [deception]
+    evil: [devil]
+    law: [devil]
+  calistria:
+    chaos: [azata]
+    luck: [curse]
+    trickery: [deception, thievery]
+    charm: [lust]
+    knowledge: [memory]
+  cayden-cailean:
+    chaos: [azata]
+    good: [azata]
+    travel: [exploration]
+    strength: [ferocity, resolve]
+    charm: [love, lust]
+  desna:
+    chaos: [azata]
+    good: [azata]
+    luck: [curse, fate]
+    travel: [exploration]
+    liberation: [freedom, revolution]
+  erastil:
+    good: [archon]
+    law: [archon]
+    community: [family, home]
+    animal: [feather, fur]
+    plant: [growth]
+  gorum:
+    war: [blood, tactics]
+    strength: [ferocity, resolve]
+    chaos: [protean]
+    destruction: [rage]
+  gozreh:
+    air: [cloud, wind]
+    plant: [decay, growth]
+    water: [oceans]
+    weather: [seasons]
+  iomedae:
+    good: [archon]
+    law: [archon]
+    sun: [day, light]
+    glory: [heroism, honor]
+    war: [tactics]
+  irori:
+    law: [inevitable]
+    rune: [language]
+    knowledge: [memory, thought]
+    strength: [resolve]
+    healing: [restoration]
+  lamashtu:
+    trickery: [deception, thievery]
+    chaos: [demon]
+    evil: [demon]
+    strength: [ferocity]
+    madness: [insanity, nightmare]
+  nethys:
+    magic: [arcane, divine]
+    destruction: [catastrophe]
+    protection: [defense]
+    knowledge: [thought]
+    rune: [wards]
+  norgorber:
+    evil: [daemon]
+    trickery: [deception, thievery]
+    knowledge: [memory, thought]
+    death: [murder]
+  pharasma:
+    repose: [ancestors, souls]
+    water: [ice]
+    knowledge: [memory, thought]
+    healing: [resurrection]
+  rovagug:
+    war: [blood]
+    destruction: [catastrophe, rage]
+    chaos: [demon, protean]
+    evil: [demon]
+    weather: [storms]
+  sarenrae:
+    good: [agathion]
+    sun: [day, light]
+    glory: [heroism]
+    healing: [restoration, resurrection]
+  shelyn:
+    good: [agathion]
+    air: [cloud]
+    protection: [defense, purity]
+    luck: [fate]
+    charm: [love]
+  torag:
+    good: [archon]
+    law: [archon]
+    earth: [caves, metal]
+    artifice: [construct, toil]
+    protection: [defense]
+  urgathoa:
+    war: [blood]
+    evil: [daemon]
+    magic: [divine]
+    strength: [ferocity]
+    death: [murder, undead]
+  zon-kuthon:
+    destruction: [catastrophe]
+    evil: [devil]
+    law: [devil]
+    darkness: [loss, night]
+    death: [murder, undead]

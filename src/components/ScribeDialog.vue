@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import DisabledSourceResults from './DisabledSourceResults.vue';
+import { disabledSourceMatches } from '../catalog/source-search';
 import { computed, nextTick, ref, watch } from 'vue';
 import type { Catalog, Spell } from '../catalog/types';
 import type { Inventory } from '../engine/character';
@@ -27,6 +29,10 @@ const missing = computed(() => props.catalog.spells.filter((spell) => levelOf(sp
   .sort((a, b) => (levelOf(a) - levelOf(b)) || a.name.localeCompare(b.name)));
 const results = computed(() => fuzzyFilter(missing.value, search.value, ({ name }) => name).slice(0, 40)
   .map(({ item, match }) => ({ spell: item, parts: highlightParts(item.name, match.indices) })));
+const disabledMatches = computed(() => disabledSourceMatches(props.catalog, search.value, { spells: {
+  classId: owner.value,
+  accepts: (spell) => levelOf(spell) !== undefined && !props.ctx.spellbook?.has(spell.id),
+} }));
 const spell = computed<Spell | undefined>(() => props.catalog.spells.find(({ id }) => id === picked.value));
 watch(spell, (value) => { if (value?.levels.wizard === undefined) wizardBook.value = false; });
 const level = computed(() => spell.value ? levelOf(spell.value) : 0);
@@ -97,8 +103,9 @@ defineExpose({ open });
             <span v-if="lateFrom(option)" class="spell-note">{{ lateFrom(option) }}</span>
           </button>
         </li>
-        <li v-if="!results.length" class="section-note">No spells left to add.</li>
+        <li v-if="!results.length && !disabledMatches.length" class="section-note">No spells left to add.</li>
       </ul>
+      <DisabledSourceResults :matches="disabledMatches" :settings-href="`${characterHref({ mode: 'settings' }, characterId)}#sources-heading`" />
       <fieldset v-if="spell && !alchemist" class="scribe-source">
         <legend>Copy from</legend>
         <label class="check-row"><input v-model="source" type="radio" value="scroll" name="scribe-source" /> A scroll</label>

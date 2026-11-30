@@ -890,6 +890,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
           <SkillsEditor v-else-if="section === 'skills'"
             :catalog="catalog" :choices="choices" :result="current" :character-id="activeId" @toggle="toggleSkill" @favorite="toggleFavorite" />
           <ChoiceEditor v-if="sectionGroups.length" ref="choiceEditor" v-model:active-group="activeGroup"
+            :catalog="catalog" :sources-href="`${characterHref({ mode: 'settings' }, activeId)}#sources-heading`"
             :groups="sectionGroups" :inspector-target="inspectorTarget" @select="selectChoice" />
         </div>
         <nav v-if="section && view.mode === 'create'" class="form-end step-actions" aria-label="Creation steps">

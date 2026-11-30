@@ -5,14 +5,17 @@ import type { Catalog, Spell } from '../catalog/types';
 import type { Inventory } from '../engine/character';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
 import {
-  effectiveLevel, heldDomains, metamagicFor, prepare, replaceAt, spellAvailability, type Availability, type PrepareOptions,
+  domainSpellMatches, effectiveLevel, heldDomains, metamagicFor, prepare, replaceAt, spellAvailability, type Availability, type PrepareOptions,
 } from '../engine/spell-preparation';
 import { icons } from '../icons';
 import { spellLevelFor } from '../engine/spell-progression';
+import { domainSpellGrants } from '../engine/domains';
 import SpellInspector from './SpellInspector.vue';
+import DisabledSourceResults from './DisabledSourceResults.vue';
+import { disabledSourceMatches } from '../catalog/source-search';
 import type { SpellsApi } from './useSpells';
 
-const props = defineProps<{ catalog: Catalog; api: SpellsApi; inventory?: Inventory }>();
+const props = defineProps<{ catalog: Catalog; api: SpellsApi; inventory?: Inventory; sourcesHref: string }>();
 const emit = defineEmits<{ prepared: [] }>();
 
 const ctx = computed(() => props.api.ctx.value!);
@@ -31,9 +34,22 @@ const combine = ref(false);
 const combinedFormulaId = ref('');
 
 const hasDomains = computed(() => heldDomains(ctx.value).length > 0);
-const domainSpellIds = computed(() => new Set(heldDomains(ctx.value).flatMap((domain) => Object.values(props.catalog.spellGrants.domains[domain] ?? {}))));
+const domainSpellIds = computed(() => new Set(heldDomains(ctx.value).flatMap((domain) =>
+  Object.values(domainSpellGrants(props.catalog, domain)).flatMap((entries) => entries.map(({ spellId }) => spellId)))));
 const classId = computed(() => ctx.value.characterClass.id);
 const slotLevelOf = (spell: Spell) => spellLevelFor(spell, classId.value, ctx.value.casting);
+const disabledMatches = computed(() => {
+  if (!target.value) return [];
+  const slot = target.value.slot;
+  return disabledSourceMatches(props.catalog, search.value, { spells: { classId: classId.value,
+    accepts: (spell) => {
+      if (onlyFavorites.value && !props.api.favorites.value.includes(spell.id)) return false;
+      if (school.value && spell.school !== school.value) return false;
+      if (slot === 'domain' || onlyDomain.value) return domainSpellIds.value.has(spell.id);
+      return slotLevelOf(spell) !== undefined;
+    },
+  } });
+});
 const orisons = computed(() => ctx.value.characterClass.progression?.casting?.mode === 'spellbook' ? 'Cantrip' : 'Orison');
 const heading = computed(() => {
   const slot = target.value;
@@ -57,14 +73,14 @@ const rows = computed<Row[]>(() => {
   const result: Row[] = [];
   for (const spell of pool) {
     const level = slotLevelOf(spell);
-    const domainLevel = Object.entries(props.catalog.spellGrants.domains).filter(([domain]) => heldDomains(ctx.value).includes(domain))
-      .flatMap(([, grants]) => Object.entries(grants)).find(([, id]) => id === spell.id)?.[0];
-    const forSlot = slot.slot === 'domain' ? (domainLevel === undefined ? undefined : Number(domainLevel)) : level;
+    const grants = domainSpellIds.value.has(spell.id) ? domainSpellMatches(spell.id, ctx.value) : [];
+    const domainLevel = (grants.find((grant) => grant.level === slot.level) ?? grants[0])?.level;
+    const forSlot = slot.slot === 'domain' ? domainLevel : level;
     if (!matches.has(spell.id)) continue;
     if (onlyDomain.value && !domainSpellIds.value.has(spell.id)) continue;
     if (onlyFavorites.value && !props.api.favorites.value.includes(spell.id)) continue;
     if (school.value && spell.school !== school.value) continue;
-    const baseLevel = forSlot ?? (slot.slot === 'regular' && onlyDomain.value && domainLevel !== undefined ? Number(domainLevel) : level);
+    const baseLevel = forSlot ?? (slot.slot === 'regular' && onlyDomain.value ? domainLevel ?? level : level);
     if (baseLevel === undefined) continue;
     const viaMetamagic = baseLevel < slot.level && !query && metamagicFor(baseLevel, slot.level, ctx.value) !== undefined;
     if (!query && (combine.value ? baseLevel > slot.level - 2 : baseLevel !== slot.level && !viaMetamagic)) continue;
@@ -198,7 +214,7 @@ watch(target, (slot, before) => {
     <label class="switch-row"><input v-model="showUnavailable" type="checkbox" role="switch" />
       <span><strong>Show unavailable ({{ unavailableCount }})</strong></span></label>
     <div class="picker-results">
-    <p v-if="!groups.length" class="section-note" role="status">No matching spells.</p>
+    <p v-if="!groups.length && !disabledMatches.length" class="section-note" role="status">No matching spells.</p>
     <section v-for="group in groups" :key="group.id" :aria-labelledby="`picker-group-${group.id}`">
       <h3 :id="`picker-group-${group.id}`" class="group-heading">{{ group.label }}</h3>
       <ul class="spell-list">
@@ -217,6 +233,7 @@ watch(target, (slot, before) => {
         </li>
       </ul>
     </section>
+    <DisabledSourceResults :matches="disabledMatches" :settings-href="sourcesHref" />
     </div>
   </section>
 

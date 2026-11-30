@@ -585,6 +585,11 @@ entries:
     levels: { ranger: 1 }
     school: necromancy
     descriptors: [fear, mind-affecting]
+  - id: hungry-pit
+    name: "Hungry Pit"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: conjuration
+    descriptors: []
   - id: hydraulic-push
     name: "Hydraulic Push"
     levels: { druid: 1, sorcerer: 1, wizard: 1 }

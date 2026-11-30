@@ -7,6 +7,7 @@ import { componentStatus } from '../engine/spell-components';
 import { icons } from '../icons';
 import type { SpellText } from '../catalog/spell-texts';
 import { domainName } from '../engine/spell-preparation';
+import { domainSpellGrants } from '../engine/domains';
 
 const props = defineProps<{
   spell: Spell; text?: SpellText; catalog: Catalog; failed?: boolean; classId?: string; inventory?: Inventory; resolvedLevel?: number; silent?: boolean;
@@ -24,8 +25,11 @@ const subline = computed(() => {
     `${props.catalog.classes.find((entry) => entry.id === id)?.name ?? capitalize(id)} ${level}`);
   if (props.classId === 'oracle' && props.resolvedLevel !== undefined) classes.unshift(`Oracle ${props.resolvedLevel}`);
   if (props.classId === 'magus' && props.resolvedLevel !== undefined && props.spell.levels.magus === undefined) classes.unshift(`Magus ${props.resolvedLevel}`);
-  const domains = Object.entries(props.catalog.spellGrants.domains).flatMap(([domain, rows]) =>
-    Object.entries(rows).filter(([, id]) => id === props.spell.id).map(([level]) => `${domainName(props.catalog, domain)} domain ${level}`));
+  const domainKeys = new Set([...Object.keys(props.catalog.spellGrants.domains),
+    ...props.catalog.choiceOptions.flatMap(({ subdomain }) => subdomain ? [subdomain.spellKey] : [])]);
+  const domains = [...domainKeys].flatMap((domain) =>
+    Object.entries(domainSpellGrants(props.catalog, domain)).filter(([, rows]) => rows.some(({ spellId }) => spellId === props.spell.id))
+      .map(([level]) => `${domainName(props.catalog, domain)} domain ${level}`));
   return [school, [...classes, ...domains].join(' · ')].filter(Boolean).join(' · ');
 });
 const source = computed(() => props.catalog.sourceByKind.spells?.[props.spell.id] ?? 'Pathfinder Reference Document');

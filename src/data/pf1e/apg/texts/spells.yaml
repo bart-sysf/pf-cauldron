@@ -1221,6 +1221,17 @@ entries:
     source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/hunterSHowl.html#hunter's-howl"
     description:
       - "With a single primal howl, you strike fear in your opponents. Until the end of the spell's duration, you treat those affected by it as if they were your favored enemy, gaining a +2 bonus on weapon attack and damage rolls against them, and a +2 bonus on Bluff, Knowledge, Perception, Sense Motive, and Survival checks against them. If an affected creature is already one of your favored enemies, it is shaken instead. This is a mind-affecting fear effect."
+  - id: hungry-pit
+    castingTime: "1 standard action"
+    components: "V, S, F (miniature shovel costing 10 gp)"
+    range: "medium (100 ft. + 10 ft./level)"
+    effect: "10-ft.-square pit, 10 ft. deep per two caster levels (maximum 100 ft.)"
+    duration: "1 round + 1 round/level"
+    save: "Reflex negates or half, see description"
+    spellResistance: "no"
+    source: "https://legacy.aonprd.com/advancedplayersguide/spells/hungryPit.html"
+    description:
+      - "As Create Pit, with up to 100 feet of depth and a Climb DC of 35. Falling damage applies normally. The walls contract every round, dealing 4d6 bludgeoning damage to each creature inside, with a separate Reflex save for half."
   - id: hydraulic-push
     castingTime: "1 standard action"
     components: "V, S"
