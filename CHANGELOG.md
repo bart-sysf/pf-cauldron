@@ -1,3 +1,10 @@
+## [1.37.1](https://github.com/bart-sysf/pf-cauldron/compare/v1.37.0...v1.37.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* table power numbers, spell preparation flow and weapon feat names ([9dcb5ee](https://github.com/bart-sysf/pf-cauldron/commit/9dcb5eec10255a0a84fa38a21eed49908bf61642))
+
 # [1.37.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.36.0...v1.37.0) (2026-11-30)
 
 
