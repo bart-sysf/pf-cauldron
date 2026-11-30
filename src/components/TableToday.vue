@@ -10,7 +10,7 @@ import { materialList, returnComponents } from '../engine/spell-components';
 import { castPrepared, restorePrepared } from '../engine/spell-casting';
 import { isPreparedCaster, prepContext, validPreparedInstance } from '../engine/spell-preparation';
 import { spellLevelFor } from '../engine/spell-progression';
-import { fullRestHealing, rest, restPresets, sharesDomainRage, spendUse, spentUseCount, useSlot } from '../engine/session';
+import { fullRestHealing, rest, restPresets, spendUse, spentUseCount, useSlot } from '../engine/session';
 import { icons } from '../icons';
 import RestoreSpellSheet from './RestoreSpellSheet.vue';
 import WitchHexes from './WitchHexes.vue';
@@ -41,20 +41,19 @@ function validClassCast(classId: string, index: number, choices = props.choices)
 const silent = computed(() => props.result.progression.ownedFeatureIds.has('oracle-curse-deaf'));
 
 const unit = { day: '', rounds: ' rounds', minutes: ' minutes', feet: ' ft', points: ' points' } as const;
-const sharedRage = computed(() => sharesDomainRage(props.result.features));
 
 const uses = computed(() => props.result.features.flatMap((feature) => {
   if (feature.usesMax === undefined || feature.usesPer === undefined || feature.usesMax < 1) return [];
-  const spent = Math.min(feature.usesMax, spentUseCount(state.value, feature.id, sharedRage.value));
+  const spent = Math.min(feature.usesMax, spentUseCount(state.value, feature.id));
   const step = feature.usesPer === 'feet' ? 5 : 1;
   return [{ id: feature.id, name: feature.name, max: feature.usesMax, left: feature.usesMax - spent, per: feature.usesPer, step, unit: unit[feature.usesPer] }];
 }));
 function pip(entry: typeof uses.value[number], index: number) {
   // The first pips are available; a click on one spends it, and a click on a spent one gives it back.
-  commit(spendUse(state.value, entry.id, index < entry.left ? 1 : -1, entry.max, sharedRage.value));
+  commit(spendUse(state.value, entry.id, index < entry.left ? 1 : -1, entry.max));
 }
 function step(entry: typeof uses.value[number], direction: 1 | -1) {
-  commit(spendUse(state.value, entry.id, -direction * entry.step, entry.max, sharedRage.value));
+  commit(spendUse(state.value, entry.id, -direction * entry.step, entry.max));
 }
 
 const casters = computed(() => props.result.progression.classHistory.flatMap((entry) => {

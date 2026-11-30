@@ -3,7 +3,7 @@ import { coreCatalog } from '../src/catalog/core';
 import { characterCatalog } from '../src/catalog/character-catalog';
 import { createCharacter, emptySession, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 import { fillDomainSlots, prepContext } from '../src/engine/spell-preparation';
-import { spentUseCount, startState } from '../src/engine/session';
+import { rest, spendUse, spentUseCount, startState, stateBlocked } from '../src/engine/session';
 
 function cleric(overrides: Partial<CharacterChoices> = {}, picks: string[] = []): CharacterChoices {
   return {
@@ -88,7 +88,24 @@ it('grants Rage subdomain power choices at 12 and 16 and shares Barbarian rounds
   expect(result.features).toContainEqual(expect.objectContaining({ id: 'barbarian-rage-power-animal-fury' }));
   expect(result.features).toContainEqual(expect.objectContaining({ id: 'barbarian-rage-power-guarded-stance' }));
   const started = startState(coreCatalog, choice, 'barbarian-rage', { features: result.features });
-  expect(spentUseCount(started.choices.session!, 'barbarian-rage', true)).toBe(4);
+  expect(spentUseCount(started.choices.session!, 'barbarian-rage')).toBe(4);
+});
+
+it('keeps shared Rage rounds spent when APG is turned off', () => {
+  const choice = cleric({ ...manual, deityId: 'gorum', alignment: 'Chaotic Neutral', disabledSources: ['apg'],
+    advancement: [...Array.from({ length: 7 }, () => advance('cleric')), advance('barbarian')],
+    session: { ...emptySession(), spentUses: { 'domain-subdomain-rage': 4, 'barbarian-rage': 3 } },
+  }, ['cleric-domain-rage', 'cleric-domain-strength']);
+  const catalog = characterCatalog(coreCatalog, choice);
+  const result = evaluateCharacter(catalog, choice);
+  expect(result.features.find(({ id }) => id === 'barbarian-rage')?.usesMax).toBe(5);
+  expect(stateBlocked(catalog, choice, 'barbarian-rage', result)).toBe('No rounds left');
+  const corrected = spendUse(choice.session!, 'barbarian-rage', -1, 5);
+  expect(corrected.spentUses).toEqual({ 'domain-subdomain-rage': 4, 'barbarian-rage': 2 });
+  const restored = evaluateCharacter(coreCatalog, { ...choice, disabledSources: [], session: corrected });
+  expect(restored.features.find(({ id }) => id === 'barbarian-rage')?.usesMax).toBe(13);
+  expect(spentUseCount(corrected, 'barbarian-rage')).toBe(6);
+  expect(spentUseCount(rest(catalog, { ...choice, session: corrected }, 0).session!, 'barbarian-rage')).toBe(0);
 });
 
 it('offers the Ice subdomain to clerics of Pharasma when APG is enabled', () => {
