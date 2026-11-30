@@ -1,3 +1,16 @@
+# [1.33.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.32.0...v1.33.0) (2026-11-30)
+
+
+### Bug Fixes
+
+* name CMD and saves in the Shop effect summary ([75ddf99](https://github.com/bart-sysf/pf-cauldron/commit/75ddf99c9f0bcf0d7c3f22505d8116a8fca7a951))
+
+
+### Features
+
+* add passive Core and Ultimate Equipment magic items ([93b8552](https://github.com/bart-sysf/pf-cauldron/commit/93b8552cc8336707cde6ed9c7d7d6449be189f3a))
+* show passive item effects in Shop, Inventory and Combat ([c5c7ca0](https://github.com/bart-sysf/pf-cauldron/commit/c5c7ca08fe57ad61726f174f39c7baf695fff99e))
+
 # [1.32.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.31.0...v1.32.0) (2026-11-30)
 
 
