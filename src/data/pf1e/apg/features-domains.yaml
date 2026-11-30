@@ -8,6 +8,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: cold }
+    combat: { action: Standard, reach: "30 ft", attack: ranged-touch, effect: "{dice} cold" }
     effects: []
   - id: domain-ice-body-of-ice
     name: Body of Ice

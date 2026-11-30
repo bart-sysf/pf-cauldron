@@ -123,7 +123,8 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
         <section v-else-if="inspectedSpell" class="form-section equipment-block spell-side">
           <p v-if="ctx?.casting.patronNotes?.[inspected]">{{ ctx.casting.patronNotes[inspected] }}</p>
           <SpellInspector :spell="inspectedSpell" :text="api.texts.value?.get(inspected)" :catalog="catalog" :failed="api.textsFailed.value" :class-id="caster.id" :inventory="choices.inventory"
-            :resolved-level="spellLevelFor(inspectedSpell, caster.id, api.ctx.value?.casting)" :silent="result.progression.ownedFeatureIds.has('oracle-curse-deaf')" />
+            :resolved-level="spellLevelFor(inspectedSpell, caster.id, api.ctx.value?.casting)" :silent="result.progression.ownedFeatureIds.has('oracle-curse-deaf')"
+            favoritable :favorite="api.favorites.value.includes(inspectedSpell.id)" @toggle-favorite="api.toggleFavorite(inspectedSpell.id)" />
         </section>
         <section v-else class="form-section equipment-block spell-side">
           <h2>Spells</h2>

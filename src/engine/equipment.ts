@@ -557,6 +557,8 @@ export function buildWeaponLines(input: WeaponLineInput): WeaponLine[] {
 export const itemName = (catalog: Catalog, id: string): string | undefined => {
   if (id === 'unarmed-strike') return unarmedStrike.name;
   const item: Item | undefined = catalog.items.find((entry) => entry.id === id);
-  return item?.name ?? catalog.feats.find(({ parameter }) => parameter?.target === id)?.name;
+  const feat = catalog.feats.find(({ parameter }) => parameter?.kind === 'weapon' && parameter.target === id);
+  // Weapon feats are named "Weapon Focus (Ray)"; the weapon is the part in parentheses.
+  return item?.name ?? (feat && (/\((.*)\)$/.exec(feat.name)?.[1] ?? feat.name));
 };
 export const groupLabel = (group: WeaponGroup) => weaponGroupNames[group];

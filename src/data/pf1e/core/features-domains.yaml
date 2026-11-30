@@ -9,6 +9,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: electricity }
+    combat: { action: Standard, reach: "30 ft", attack: ranged-touch, effect: "{dice} electricity" }
     effects: []
   - id: domain-air-electricity-resistance
     name: "Electricity resistance"
@@ -191,6 +192,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: acid }
+    combat: { action: Standard, reach: "30 ft", attack: ranged-touch, effect: "{dice} acid" }
     effects: []
   - id: domain-earth-acid-resistance
     name: "Acid resistance"
@@ -631,6 +633,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: cold }
+    combat: { action: Standard, reach: "30 ft", attack: ranged-touch, effect: "{dice} cold" }
     effects: []
   - id: domain-water-cold-resistance
     name: "Cold resistance"
@@ -651,6 +654,7 @@ entries:
     values:
       - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: nonlethal }
       - { label: Penalty, text: "-2 on attacks" }
+    combat: { action: Standard, reach: "30 ft", attack: ranged-touch, effect: "{dice} nonlethal; −2 on attacks for 1 round" }
     effects: []
   - id: domain-weather-lightning-lord
     name: "Lightning lord"

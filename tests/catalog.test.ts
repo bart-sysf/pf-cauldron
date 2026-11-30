@@ -551,6 +551,23 @@ describe('inquisitor catalog extensions', () => {
   });
 });
 
+describe('table-ready feat and power data', () => {
+  it('names each weapon feat after its base feat and the weapon', () => {
+    const bare = coreCatalog.feats.filter(({ parameter, name }) => parameter?.kind === 'weapon' && !name.includes('('));
+    expect(bare.map(({ id }) => id)).toEqual([]);
+    const name = (id: string) => coreCatalog.feats.find((feat) => feat.id === id)?.name;
+    expect(name('weapon-focus-longsword')).toBe('Weapon Focus (Longsword)');
+    expect(name('improved-critical-longsword')).toBe('Improved Critical (Longsword)');
+    expect(name('martial-weapon-proficiency-longsword')).toBe('Martial Weapon Proficiency (Longsword)');
+    expect(name('exotic-weapon-proficiency-firearms')).toBe('Exotic Weapon Proficiency (Firearms)');
+  });
+  it('gives each 30 ft ranged touch power an attack line', () => {
+    const missing = coreCatalog.features.filter(({ summary, uses, combat }) =>
+      uses && /ranged touch attack against a foe within 30 feet/.test(summary ?? '') && combat?.attack !== 'ranged-touch');
+    expect(missing.map(({ id }) => id)).toEqual([]);
+  });
+});
+
 describe('style catalog validation', () => {
   it('checks feat references inside prerequisite alternatives', () => {
     const input = files();

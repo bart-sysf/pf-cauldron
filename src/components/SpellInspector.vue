@@ -8,7 +8,12 @@ import { icons } from '../icons';
 import type { SpellText } from '../catalog/spell-texts';
 import { domainName } from '../engine/spell-preparation';
 
-const props = defineProps<{ spell: Spell; text?: SpellText; catalog: Catalog; failed?: boolean; classId?: string; inventory?: Inventory; resolvedLevel?: number; silent?: boolean }>();
+const props = defineProps<{
+  spell: Spell; text?: SpellText; catalog: Catalog; failed?: boolean; classId?: string; inventory?: Inventory; resolvedLevel?: number; silent?: boolean;
+  /** Shows a favorite star before the name; `favorite` is its state. */
+  favoritable?: boolean; favorite?: boolean;
+}>();
+const emit = defineEmits<{ 'toggle-favorite': [] }>();
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
 const subline = computed(() => {
@@ -34,7 +39,13 @@ const fields = computed(() => (<[string, string | undefined][]>[
 
 <template>
   <article class="spell-inspector" :aria-label="spell.name">
-    <h3>{{ spell.name }}</h3>
+    <h3 class="spell-inspector-name">
+      <button v-if="favoritable" type="button" class="star" :aria-pressed="favorite" :aria-label="`Favorite ${spell.name}`"
+        @click="emit('toggle-favorite')">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.8l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L10 14.2 5 17l1.2-5.6L2 7.6l5.6-.6z" /></svg>
+      </button>
+      <span>{{ spell.name }}</span>
+    </h3>
     <ul v-if="status.length" class="component-status" aria-label="Components">
       <li v-for="row in status" :key="row.label" :class="row.ok ? 'is-ok' : 'is-missing'">
         <FontAwesomeIcon :icon="row.ok ? icons.check : icons.warning" aria-hidden="true" />

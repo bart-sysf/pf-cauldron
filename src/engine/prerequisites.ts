@@ -48,6 +48,13 @@ function castingClasses(catalog: Catalog, context: RuleContext) {
 }
 const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
 
+/** A class that grants a proficiency counts as having the proficiency feat, e.g. a fighter's Shield Proficiency. */
+function grantedProficiencyFeat(catalog: Catalog, featId: string, context: RuleContext) {
+  const feat = catalog.feats.find(({ id }) => id === featId);
+  const granted = feat?.effects.flatMap((effect) => effect.kind === 'proficiency' ? [effect.id] : []) ?? [];
+  return granted.length > 0 && feat?.effects.length === granted.length && granted.every((id) => context.proficiencies?.has(id));
+}
+
 export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context: RuleContext, subject?: FeatSubject): string | undefined {
   switch (rule.kind) {
     case 'race':
@@ -102,7 +109,9 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
       }
       break;
     case 'feat':
-      if (!context.feats?.has(rule.id)) return `Requires ${catalog.feats.find(({ id }) => id === rule.id)?.name ?? rule.id}.`;
+      if (!context.feats?.has(rule.id) && !grantedProficiencyFeat(catalog, rule.id, context)) {
+        return `Requires ${catalog.feats.find(({ id }) => id === rule.id)?.name ?? rule.id}.`;
+      }
       break;
     case 'feat-count':
       if (rule.ids.filter((id) => context.feats?.has(id)).length < rule.count) return `Requires ${rule.count} ${rule.label}.`;

@@ -14,6 +14,7 @@ entries:
     uses: { amount: { base: 3, ability: cha }, per: day }
     values:
       - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: acid }
+    combat: { action: Standard, reach: "30 ft", attack: ranged-touch, effect: "{dice} acid" }
     effects: []
   - id: bloodline-aberrant-long-limbs
     name: "Long limbs"
@@ -320,6 +321,7 @@ entries:
     uses: { amount: { base: 3, ability: cha }, per: day }
     values:
       - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: "of your energy" }
+    combat: { action: Standard, reach: "30 ft", attack: ranged-touch, effect: "{dice} damage of your energy" }
     effects: []
   - id: bloodline-elemental-elemental-resistance
     name: "Elemental resistance"

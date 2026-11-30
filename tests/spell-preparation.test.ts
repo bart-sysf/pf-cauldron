@@ -5,7 +5,7 @@ import { classCasting } from '../src/engine/spell-progression';
 import { createCharacter, evaluateCharacter } from '../src/engine/character';
 import { actionGroups, dashboardActions } from '../src/engine/dashboard-actions';
 import {
-  clearAll, fillDomainSlots, fillEmpty, findSpell, isChanged, load, preparationIssues, preparationSlots, prepare, remove,
+  clearAll, fillDomainSlots, fillEmpty, findSpell, isChanged, load, preparationIssues, preparationSlots, prepare, remove, replaceAt,
   rename, saveAs, spellAvailability, spontaneousSpell, toggleDomain, update, type ClassSpells, type PrepContext,
 } from '../src/engine/spell-preparation';
 
@@ -141,6 +141,27 @@ describe('prepare', () => {
     const wizard = context('wizard', 5, 18, features, { alignment: 'Neutral', spellbook: new Set(['charm-person']) });
     const result = prepare([], 'charm-person', { level: 1, slot: 'regular' }, {}, wizard);
     expect(result).toMatchObject({ ok: true, prepared: [{ spellId: 'charm-person' }, { spellId: 'charm-person' }] });
+  });
+});
+
+describe('replace a prepared spell', () => {
+  it('swaps the spell in place and keeps the slot position', () => {
+    const ctx = cleric();
+    const prepared: PreparedSpell[] = [
+      { slotLevel: 1, spellId: 'bless', slot: 'regular' },
+      { slotLevel: 1, spellId: 'bless', slot: 'regular' },
+      { slotLevel: 1, spellId: 'bless', slot: 'regular' },
+      { slotLevel: 1, spellId: 'bless', slot: 'regular' },
+    ];
+    expect(prepare(prepared, 'shield-of-faith', { level: 1, slot: 'regular' }, {}, ctx)).toMatchObject({ ok: false });
+    expect(replaceAt(prepared, 1, 'shield-of-faith', {}, ctx)).toEqual({
+      ok: true, index: 1,
+      prepared: [prepared[0], { slotLevel: 1, spellId: 'shield-of-faith', slot: 'regular' }, prepared[2], prepared[3]],
+    });
+  });
+  it('keeps the original spell when the replacement does not fit', () => {
+    const prepared: PreparedSpell[] = [{ slotLevel: 1, spellId: 'bless', slot: 'regular' }];
+    expect(replaceAt(prepared, 0, 'spiritual-weapon', {}, cleric())).toMatchObject({ ok: false });
   });
 });
 

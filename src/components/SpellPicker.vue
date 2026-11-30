@@ -5,7 +5,7 @@ import type { Catalog, Spell } from '../catalog/types';
 import type { Inventory } from '../engine/character';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
 import {
-  effectiveLevel, heldDomains, metamagicFor, prepare, spellAvailability, type Availability, type PrepareOptions,
+  effectiveLevel, heldDomains, metamagicFor, prepare, replaceAt, spellAvailability, type Availability, type PrepareOptions,
 } from '../engine/spell-preparation';
 import { icons } from '../icons';
 import { spellLevelFor } from '../engine/spell-progression';
@@ -100,8 +100,14 @@ const options = computed<PrepareOptions>(() => ({
   heightenTo: chosen.value.includes('heighten-spell') ? heightenTo.value || undefined : undefined,
 }));
 const effective = computed(() => effectiveLevel(spellLevel.value, options.value, ctx.value));
-const attempt = computed(() => spell.value && target.value
-  ? prepare(props.api.prepared.value, spell.value.id, target.value, options.value, ctx.value) : undefined);
+/** The spell the active slot holds now; preparing another spell replaces it. */
+const held = computed(() => target.value?.index !== undefined ? props.api.prepared.value[target.value.index] : undefined);
+const attempt = computed(() => {
+  if (!spell.value || !target.value) return undefined;
+  return held.value && target.value.index !== undefined
+    ? replaceAt(props.api.prepared.value, target.value.index, spell.value.id, options.value, ctx.value)
+    : prepare(props.api.prepared.value, spell.value.id, target.value, options.value, ctx.value);
+});
 const inSlot = computed(() => {
   const slot = target.value;
   return slot?.index !== undefined && props.api.prepared.value[slot.index]?.spellId === inspected.value;
@@ -121,6 +127,7 @@ const resultLine = computed(() => {
 const actionLabel = computed(() => {
   const slot = target.value;
   if (!slot) return '';
+  if (held.value) return `Replace ${props.api.spellName(held.value.spellId)}`;
   return slot.slot === 'domain' ? 'Prepare in domain slot' : slot.slot === 'school' ? `Prepare in a level ${slot.level} school slot` : `Prepare in a level ${slot.level} slot`;
 });
 const unavailableReason = computed(() => {
@@ -151,15 +158,16 @@ function toggleMeta(id: string, on: boolean) {
 }
 function doPrepare(id = inspected.value, plain = false) {
   const slot = target.value;
-  if (!slot) return;
+  if (!slot || (plain && held.value?.spellId === id)) return;
   problem.value = props.api.prepareSpell(id, slot, plain ? {} : options.value) ?? '';
   if (!problem.value) emit('prepared');
 }
-watch(target, (slot) => {
+watch(target, (slot, before) => {
   infuse.value = false;
   combine.value = false;
   combinedFormulaId.value = '';
-  search.value = '';
+  // Moving between slots of the same level and kind keeps the search, so a run of slots fills from one list.
+  if (!slot || !before || slot.level !== before.level || slot.slot !== before.slot) search.value = '';
   const held = slot?.index !== undefined ? props.api.prepared.value[slot.index]?.spellId : undefined;
   if (held) inspect(held);
   else {
@@ -182,7 +190,7 @@ watch(target, (slot) => {
       <label v-if="hasDomains" class="check-row"><input v-model="onlyDomain" type="checkbox" /> Domain spells</label>
       <label class="check-row"><input v-model="onlyFavorites" type="checkbox" /> Favorites</label>
       <label class="visually-hidden" for="spell-school">School</label>
-      <select id="spell-school" v-model="school">
+      <select id="spell-school" v-model="school" class="picker-select">
         <option value="">All schools</option>
         <option v-for="name in schools" :key="name" :value="name">{{ name.charAt(0).toUpperCase() + name.slice(1) }}</option>
       </select>
@@ -221,7 +229,8 @@ watch(target, (slot) => {
     </fieldset>
     <template v-if="spell">
       <SpellInspector :spell="spell" :text="text" :catalog="catalog" :failed="api.textsFailed.value" :class-id="ctx.characterClass.id"
-        :resolved-level="slotLevelOf(spell)" :inventory="inventory">
+        :resolved-level="slotLevelOf(spell)" :inventory="inventory"
+        favoritable :favorite="api.favorites.value.includes(spell.id)" @toggle-favorite="api.toggleFavorite(spell.id)">
         <div class="spell-prepare">
           <template v-if="owned.length && !unavailableReason">
             <fieldset class="metamagic">

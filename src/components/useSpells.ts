@@ -3,7 +3,7 @@ import type { Catalog, Spell } from '../catalog/types';
 import { loadSpellTexts, type SpellText } from '../catalog/spell-texts';
 import type { CharacterChoices, evaluateCharacter, PreparedSpell } from '../engine/character';
 import {
-  clearAll, fillDomainSlots, fillEmpty, findSpell, isChanged, isPreparedCaster, load, prepContext, prepare, remove, rename, saveAs,
+  clearAll, fillDomainSlots, fillEmpty, findSpell, isChanged, isPreparedCaster, load, prepContext, prepare, remove, rename, replaceAt, saveAs,
   toggleDomain, update, type ClassSpells, type PrepareOptions, type PrepContext, type SlotKind,
 } from '../engine/spell-preparation';
 import type { DraftSession } from '../storage/draft-session';
@@ -106,10 +106,17 @@ export function useSpells(props: SpellsProps) {
 
   function prepareSpell(spellId: string, target: ActiveSlot, options: PrepareOptions): string | undefined {
     if (!ctx.value) return 'This class has no spells to prepare yet.';
-    const result = prepare(prepared.value, spellId, target, options, ctx.value);
+    // A slot that holds a spell gets the new one in its place; an empty slot gets it added.
+    const held = target.index !== undefined ? prepared.value[target.index] : undefined;
+    const result = held ? replaceAt(prepared.value, target.index!, spellId, options, ctx.value)
+      : { ...prepare(prepared.value, spellId, target, options, ctx.value), index: prepared.value.length };
     if (!result.ok) return result.message;
-    commit({ ...state.value, prepared: result.prepared }, `Prepared ${spellName(props.catalog, spellId)}`);
-    active.value = undefined;
+    const { index } = result;
+    commit({ ...state.value, prepared: result.prepared }, held
+      ? `Replaced ${spellName(props.catalog, held.spellId)} with ${spellName(props.catalog, spellId)}`
+      : `Prepared ${spellName(props.catalog, spellId)}`);
+    // The slot stays selected and now holds the new spell.
+    active.value = { level: target.level, slot: target.slot, index };
     sheetOpen.value = false;
     return undefined;
   }
@@ -130,7 +137,8 @@ export function useSpells(props: SpellsProps) {
     }
     commit({ ...state.value, prepared: prepared.value.filter((_, at) => !drop.has(at)) },
       `Removed ${spellName(props.catalog, entry.spellId)}`);
-    active.value = undefined;
+    // Select the slot that just opened so the picker is ready for its next spell; a phone keeps its sheet closed.
+    active.value = { level: entry.slotLevel, slot: entry.slot };
   }
   function domainAt(level: number) {
     if (ctx.value) commit({ ...state.value, prepared: toggleDomain(prepared.value, level, ctx.value) });
