@@ -1,6 +1,9 @@
 import type { AbilityId } from '../catalog/types';
 import type { evaluateCharacter, MutagenDose, TableSession } from './character';
 import type { SourcedEffect } from './features';
+import { stack } from './modifiers';
+import { attackViews } from './companion';
+import { optionDamage } from './combat';
 
 type Evaluated = ReturnType<typeof evaluateCharacter>;
 const discovery = (id: string) => `alchemist-discovery-${id}`;
@@ -38,6 +41,24 @@ export function advanceMutagen(session: TableSession, rounds: number): TableSess
   return { ...session, alchemist: { ...stored, ...(active.roundsLeft > rounds ? { active: { ...active, roundsLeft: active.roundsLeft - rounds } } : {}) } };
 }
 
+export function feralMutagenAttacks(result: Evaluated, session: TableSession) {
+  const features = result.progression.ownedFeatureIds;
+  if (!features.has(discovery('feral-mutagen')) || !mutagenEffects(session, features).length) return [];
+  const str = result.currentAbilities.str.modifier ?? 0;
+  const dex = result.currentAbilities.dex.modifier ?? 0;
+  const small = result.stats.size === 'small';
+  const bab = result.progression.base.bab;
+  const finesse = result.progression.ownedFeatIds.has('weapon-finesse');
+  const attackBonus = (result.stats.melee ?? 0) - bab - str - Number(small);
+  const damageBonus = stack([...result.progression.damageParts, ...result.progression.meleeDamageParts])
+    + optionDamage(session, bab, 'melee', 'main', true);
+  return attackViews([{ name: 'claw', count: 2, damage: small ? '1d4' : '1d6' },
+    { name: 'bite', count: 1, damage: small ? '1d6' : '1d8' }], {
+    bab, str, dex, attackBonus, damageBonus,
+    size: result.stats.size, finesse, hd: result.totalLevel, con: result.currentAbilities.con.modifier ?? 0, level: result.totalLevel, animal: false,
+  });
+}
+
 export const bombModes = ['fire', 'acid-bomb', 'concussive-bomb', 'dispelling-bomb', 'explosive-bomb', 'force-bomb', 'frost-bomb', 'inferno-bomb', 'poison-bomb', 'shock-bomb', 'smoke-bomb', 'stink-bomb'] as const;
 export const bombModifiers = ['delayed-bomb', 'madness-bomb', 'sticky-bomb'] as const;
 export interface BombSelection { mode: string; modifiers: string[]; pointBlank?: boolean }
@@ -52,14 +73,16 @@ export function bombRow(result: Evaluated, session: TableSession, selection: Bom
   const modifiers = bombModifiers.filter((id) => features.has(discovery(id)));
   const invalid = !features.has('alchemist-bomb') ? 'Bomb is unavailable.' : !modes.includes(selection.mode as typeof bombModes[number])
     || new Set(selection.modifiers).size !== selection.modifiers.length || selection.modifiers.some((id) => !modifiers.includes(id as typeof bombModifiers[number]))
-      ? 'A selected bomb discovery is unavailable.' : selection.mode === 'dispelling-bomb' && selection.modifiers.length ? 'Dispelling Bomb cannot use damage modifiers.' : undefined;
+      ? 'A selected bomb discovery is unavailable.' : selection.mode === 'dispelling-bomb' && selection.modifiers.some((id) => id !== 'delayed-bomb') ? 'Dispelling Bomb cannot use damage modifiers.' : undefined;
   const dice = Math.max(0, Math.ceil(level / 2) - (selection.modifiers.includes('madness-bomb') ? 2 : 0));
   const sides = ['concussive-bomb', 'force-bomb'].includes(selection.mode) ? 4 : 6;
   const element = ({ 'acid-bomb': 'acid', 'concussive-bomb': 'sonic', 'force-bomb': 'force', 'frost-bomb': 'cold', 'shock-bomb': 'electricity' } as Record<string, string>)[selection.mode] ?? 'fire';
   const radius = selection.mode === 'explosive-bomb' ? 10 : 5;
   const pointBlank = Boolean(selection.pointBlank && result.progression.ownedFeatIds.has('point-blank-shot') && session.options?.['point-blank-shot']);
   const eye = session.effects.includes('bomber-s-eye');
-  const attack = (result.stats.ranged ?? 0) + 1 + Number(eye) - Number(Boolean(session.options?.['point-blank-shot']) && !pointBlank)
+  const parts = result.progression.rangedParts;
+  const typedAttack = stack([...parts, { value: 1, bonusType: 'circumstance' }, ...(eye ? [{ value: 1, bonusType: 'insight' as const }] : [])]) - stack(parts);
+  const attack = (result.stats.ranged ?? 0) + typedAttack - Number(Boolean(session.options?.['point-blank-shot']) && !pointBlank)
     + Number(result.progression.ownedFeatIds.has('weapon-focus-bomb')) + Number(result.progression.ownedFeatIds.has('greater-weapon-focus-bomb'));
   const dc = 10 + Math.floor(level / 2) + intelligence;
   const reminders: string[] = [];
@@ -78,7 +101,7 @@ export function bombRow(result: Evaluated, session: TableSession, selection: Bom
   if (features.has(discovery('precise-bombs'))) reminders.push(`Exclude up to ${Math.max(0, intelligence)} splash squares on a hit.`);
   if (features.has(discovery('fast-bombs'))) reminders.push('Fast Bombs: use a full attack with normal multiple-attack penalties. Record each throw separately.');
   return { level, intelligence, maximum, remaining, modes, modifiers, invalid, dice, sides, element, radius, attack, dc,
-    range: eye ? 30 : 20, directBonus: intelligence + Number(pointBlank), splash: Math.max(0, dice + intelligence), reminders,
+    range: eye ? 30 : 20, directBonus: intelligence + Number(pointBlank) + stack(result.progression.damageParts), splash: Math.max(0, dice + intelligence), reminders,
     dispelling: selection.mode === 'dispelling-bomb' };
 }
 export type AlchemistAction = { kind: 'throw'; selection: BombSelection } | { kind: 'brew'; scores: MutagenDose['scores']; confirmed: boolean }

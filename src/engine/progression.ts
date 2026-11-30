@@ -365,7 +365,11 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
     const withOracle = oracleGrants.length ? evaluateGrants(catalog, choices, [...grants, ...oracleGrants], featurePicks, context, validateProfile) : features;
     const considerHumanReward = entry.id === 'oracle' && choices.raceId === 'human'
       && favoredOptions(catalog, choices.raceId, entry.id).some(({ id }) => id === humanOracleReward);
-    const spells = spellLevelGrants(catalog, choices, entry, classLevel, scores, withOracle.features, learned, {
+    const awakenedNow = withOracle.features.has('alchemist-grand-discovery-awakened-intellect')
+      && !context.features?.has('alchemist-grand-discovery-awakened-intellect') && scores.int.score !== null;
+    const spellScores = awakenedNow ? { ...scores, int: { ...scores.int, score: scores.int.score! + 2,
+      modifier: Math.floor((scores.int.score! - 8) / 2) } } : scores;
+    const spells = spellLevelGrants(catalog, choices, entry, classLevel, spellScores, withOracle.features, learned, {
       ...oracle, favoredSpell: considerHumanReward,
     }, picks);
     const favoredSpellId = `spells:oracle:${classLevel}:favored`;
@@ -886,6 +890,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     ], states: sheet.states, stateChoices: sheet.stateChoices, masteredManeuver, magusManeuvers, grapple,
     baseSaves: { fort: basis.fort, ref: basis.ref, will: basis.will },
     currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, saveParts: sheet.saveParts,
+    rangedParts: sheet.rangedParts, damageParts: sheet.damageParts, meleeDamageParts: sheet.meleeDamageParts,
     baseline: { stats: baseline.stats, scores: baseline.scores, skills: baseline.skills, saveParts: baseline.saveParts },
     automaticLanguages, equipment: sheet.equipment, owned: context.owned ?? [], combatFlags: sheet.combatFlags, uncannyDodge: sheet.uncannyDodge, acParts: sheet.acParts, speedInfo: sheet.speedInfo,
     plain: { stats: plain.stats, weapons: plain.equipment.weapons, twoWeapon: plain.equipment.twoWeapon },

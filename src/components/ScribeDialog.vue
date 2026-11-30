@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import type { Catalog, Spell } from '../catalog/types';
 import type { Inventory } from '../engine/character';
 import { formatCoins } from '../engine/coins';
@@ -28,6 +28,7 @@ const missing = computed(() => props.catalog.spells.filter((spell) => levelOf(sp
 const results = computed(() => fuzzyFilter(missing.value, search.value, ({ name }) => name).slice(0, 40)
   .map(({ item, match }) => ({ spell: item, parts: highlightParts(item.name, match.indices) })));
 const spell = computed<Spell | undefined>(() => props.catalog.spells.find(({ id }) => id === picked.value));
+watch(spell, (value) => { if (value?.levels.wizard === undefined) wizardBook.value = false; });
 const level = computed(() => spell.value ? levelOf(spell.value) : 0);
 const cost = computed(() => free.value ? 0 : scribeCost(level.value));
 const dc = computed(() => 15 + level.value);

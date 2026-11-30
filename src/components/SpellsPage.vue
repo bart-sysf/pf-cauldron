@@ -28,9 +28,10 @@ const board = ref<InstanceType<typeof SpellPreparation>>();
 const scribeDialog = ref<InstanceType<typeof ScribeDialog>>();
 const learnDialog = ref<InstanceType<typeof WitchLearnDialog>>();
 const isWitch = computed(() => caster.value?.id === 'witch');
+const isAlchemist = computed(() => caster.value?.id === 'alchemist');
 const latestLearning = computed(() => {
   const latest = props.choices.inventory?.log.findLast(({ undone }) => !undone);
-  return latest?.kind === 'learn-witch' ? latest : undefined;
+  return latest?.kind === 'learn-witch' || (isAlchemist.value && latest?.kind === 'scribe' && latest.spellbookClass === 'alchemist') ? latest : undefined;
 });
 const sheet = ref<HTMLElement>();
 
@@ -94,7 +95,7 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
       </div>
       <div v-if="hasBook" class="seg sub-tabs" role="group" :aria-label="heading">
         <button type="button" :aria-pressed="view === 'prepared'" @click="view = 'prepared'">Prepared</button>
-        <button type="button" :aria-pressed="view === 'book'" @click="view = 'book'">{{ isWitch ? 'Familiar spells' : 'Spellbook' }}</button>
+        <button type="button" :aria-pressed="view === 'book'" @click="view = 'book'">{{ isWitch ? 'Familiar spells' : isAlchemist ? 'Formula book' : 'Spellbook' }}</button>
       </div>
     </div>
     <p class="visually-hidden" role="status">{{ heading }}</p>
@@ -105,7 +106,7 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
           :catalog="catalog" :choices="choices" :result="result" :session="session" />
         <SpellPreparation v-if="caster.prepares && view === 'prepared'" ref="board" :catalog="catalog" :api="api" :channel-href="channelHref" :compact="narrow" :inventory="choices.inventory" />
         <SpellbookView v-else-if="caster.prepares" :catalog="catalog" :api="api" :inspected="inspected" :log="choices.inventory?.log ?? []"
-          :can-undo="isWitch && !!latestLearning && session.status !== 'conflict'" :locked="session.status === 'conflict'"
+          :can-undo="(isWitch || isAlchemist) && !!latestLearning && session.status !== 'conflict'" :locked="session.status === 'conflict'"
           @inspect="inspected = $event" @add="isWitch ? learnDialog?.open() : scribeDialog?.open()"
           @undo="latestLearning && inventory.undoTransaction(latestLearning.id)" />
         <KnownSpells v-else :catalog="catalog" :api="api" :inspected="inspected" :inventory="choices.inventory" @inspect="inspected = $event" />

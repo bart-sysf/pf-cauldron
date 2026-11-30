@@ -2,16 +2,17 @@ import { expect, test } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
 import { characterCatalog } from '../src/catalog/character-catalog';
 import { createCharacter, emptySession, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
-import { bombRow, changeAlchemist } from '../src/engine/alchemist';
+import { bombRow, changeAlchemist, feralMutagenAttacks } from '../src/engine/alchemist';
 import { changeExtract } from '../src/engine/alchemist-extracts';
 import { prepContext, prepare, clearAll, saveAs, load } from '../src/engine/spell-preparation';
 import { rest } from '../src/engine/session';
 import { scribe, spellbookIds, undoLast } from '../src/engine/inventory';
-import { eligibleSpells } from '../src/engine/crafting';
+import { alchemyCheck, eligibleSpells, startAlchemy, startMagic } from '../src/engine/crafting';
 import { spellItemBasis } from '../src/engine/spell-items';
 import { entry } from './seeds';
 import { IDBFactory } from 'fake-indexeddb';
 import { createCharacterStorage } from '../src/storage/character-storage';
+import { evaluateAdvancement } from '../src/engine/progression';
 
 function alchemist(level: number): CharacterChoices {
   return { ...createCharacter(), generation: { method: 'manual' }, creationStep: null,
@@ -203,4 +204,121 @@ test('new portable state round-trips while malformed doses and recipient plans a
   const plan = structuredClone(record);
   plan.choices.spells!.classes.alchemist.saved = [{ id: 'bad', name: 'Bad', prepared: plan.choices.spells!.classes.alchemist.prepared }];
   expect(storage.readRecord(plan)).toBeUndefined();
+});
+
+test('Bomber’s Eye respects an existing stronger insight attack bonus', () => {
+  const choices = alchemist(5);
+  choices.session = { ...emptySession(), effects: ['bomber-s-eye'], custom: [{ id: 'insight', label: 'Insight', target: { kind: 'stat', stat: 'ranged' }, value: 2, bonusType: 'insight' }] };
+  const result = sheet(choices);
+  expect(bombRow(result, choices.session).attack).toBe(result.stats.ranged! + 1);
+});
+
+test('Feral Mutagen derives primary natural attacks from current Strength and size', () => {
+  const choices = alchemist(3);
+  choices.advancement[0].picks['alchemist-discovery:alchemist:2'] = ['alchemist-discovery-feral-mutagen'];
+  choices.session = { ...emptySession(), alchemist: { active: { tier: 'base', scores: ['str'], roundsLeft: 300 } } };
+  expect(feralMutagenAttacks(sheet(choices), choices.session)).toMatchObject([
+    { name: 'claw', count: 2, bonus: 4, damage: '1d6+2', secondary: false },
+    { name: 'bite', count: 1, bonus: 4, damage: '1d8+2', secondary: false },
+  ]);
+});
+
+test('Awakened Intellect unlocks a level-six formula at its acquisition step', () => {
+  const choices = alchemist(19);
+  choices.baseScores.int = 14;
+  const catalog = characterCatalog(coreCatalog, choices);
+  const current = sheet(choices);
+  const before = evaluateAdvancement(catalog, choices, current, entry('alchemist'));
+  const formulaSlot = (groups: typeof before.groups) => groups.flatMap(({ slots }) => slots)
+    .find(({ id }) => id === 'spells:alchemist:20:book');
+  expect(formulaSlot(before.groups)?.options.map(({ id }) => id)).not.toContain('heal');
+  const draft = entry('alchemist', {
+    'alchemist-grand-discovery:alchemist:20': ['alchemist-grand-discovery-awakened-intellect'],
+    'spells:alchemist:20:book': ['heal'],
+  });
+  const after = evaluateAdvancement(catalog, choices, current, draft);
+  expect(after.preview.currentAbilities.int.score).toBe(16);
+  expect(formulaSlot(after.groups)?.options.map(({ id }) => id)).toContain('heal');
+  expect(formulaSlot(after.groups)?.selected[0]).toMatchObject({ id: 'heal', effective: true });
+  expect(sheet({ ...choices, advancement: [...choices.advancement, draft] }).progression.classHistory
+    .find(({ id }) => id === 'alchemist')?.casting?.learned.map(({ id }) => id)).toContain('heal');
+});
+
+test.each([
+  { level: 3, tier: 'base', scores: ['str'] as const, bonuses: [4], armor: 2 },
+  { level: 12, tier: 'greater', scores: ['str', 'dex'] as const, bonuses: [6, 4], armor: 4 },
+  { level: 16, tier: 'grand', scores: ['str', 'dex', 'con'] as const, bonuses: [8, 6, 4], armor: 6 },
+  { level: 20, tier: 'true', scores: ['str', 'dex', 'con'] as const, bonuses: [8, 8, 8], armor: 8 },
+])('brews and applies the $tier mutagen tier', ({ level, tier, scores, bonuses, armor }) => {
+  const choices = alchemist(level);
+  if (level >= 12) choices.advancement[10].picks['alchemist-discovery:alchemist:12'] = ['alchemist-discovery-greater-mutagen'];
+  if (level >= 16) choices.advancement[14].picks['alchemist-discovery:alchemist:16'] = ['alchemist-discovery-grand-mutagen'];
+  if (level === 20) choices.advancement[18].picks['alchemist-grand-discovery:alchemist:20'] = ['alchemist-grand-discovery-true-mutagen'];
+  const plain = sheet(choices);
+  const brewed = changeAlchemist(plain, emptySession(), { kind: 'brew', scores: [...scores], confirmed: true });
+  expect(brewed).toMatchObject({ ok: true, session: { alchemist: { dose: { tier } } } });
+  if (!brewed.ok) return;
+  const drunk = changeAlchemist(plain, brewed.session, { kind: 'drink' });
+  expect(drunk.ok).toBe(true);
+  if (!drunk.ok) return;
+  const active = sheet({ ...choices, session: drunk.session });
+  scores.forEach((score, at) => expect(active.currentAbilities[score].score).toBe(10 + bonuses[at]));
+  expect(active.stats.ac).toBe(plain.stats.ac! + armor + (active.currentAbilities.dex.modifier! - plain.currentAbilities.dex.modifier!));
+  expect(active.currentAbilities.int.score).toBe(16);
+  expect(drunk.session.alchemist?.active?.roundsLeft).toBe(level * (level >= 14 ? 600 : 100));
+});
+
+test.each([{ level: 1, gain: 321 }, { level: 3, gain: 642 }])('uses ordinary costs with alchemy progress at level $level', ({ level, gain }) => {
+  const choices = alchemist(level);
+  choices.inventory = { coins: 100000, entries: [], log: [] };
+  const ids = { id: 'alchemy', key: 'alchemy', at: '2026-11-30T00:00:00Z' };
+  const started = startAlchemy(coreCatalog, choices, { itemId: 'acid', quantity: 1 }, ids);
+  expect(started.ok).toBe(true);
+  if (!started.ok) return;
+  const checked = alchemyCheck(coreCatalog, started.choices, { period: 'day', harder: false, total: 15 }, { ...ids, id: 'check' });
+  expect(checked).toMatchObject({ ok: true, choices: { crafting: { project: { targetCp: 1000, progressCp: gain } } } });
+});
+
+test('Alchemist 1 quotes a known cure potion at class level one', () => {
+  const choices = alchemist(1);
+  choices.skillRanks = { 'craft-alchemy': 1 };
+  choices.inventory = { coins: 100000, entries: [], log: [] };
+  const started = startMagic(coreCatalog, choices, sheet(choices), { form: 'potion', classId: 'alchemist', spellId: 'cure-light-wounds',
+    casterLevel: 1, accelerated: false, componentCp: 0 }, { id: 'potion', key: 'potion', at: '2026-11-30T00:00:00Z' });
+  expect(started).toMatchObject({ ok: true, choices: { crafting: { project: { spellLevel: 1, casterLevel: 1, basePrice: 5000, materialsCp: 2500 } } } });
+});
+
+test('Instant Alchemy completes one funded item using its ordinary DC', () => {
+  const choices = alchemist(18);
+  choices.inventory = { coins: 100000, entries: [], log: [] };
+  const ids = { id: 'instant', key: 'instant', at: '2026-11-30T00:00:00Z' };
+  const started = startAlchemy(coreCatalog, choices, { itemId: 'acid', quantity: 1 }, ids);
+  expect(started.ok).toBe(true);
+  if (!started.ok) return;
+  const made = alchemyCheck(coreCatalog, started.choices, { instant: true, period: 'day', harder: true, total: 15 }, { ...ids, id: 'finish' });
+  expect(made).toMatchObject({ ok: true, choices: { inventory: { entries: [{ itemId: 'acid', quantity: 1 }] } } });
+  if (!made.ok) return;
+  expect(made.choices.crafting?.project).toBeUndefined();
+  const failed = alchemyCheck(coreCatalog, started.choices, { instant: true, period: 'day', harder: false, total: 14 }, ids);
+  expect(failed).toMatchObject({ ok: true, choices: { crafting: { project: { progressCp: 0 } } } });
+});
+
+test('combined material costs are atomic and cannot be paid twice from one carried dose', () => {
+  const choices = alchemist(16);
+  choices.advancement[6].picks['alchemist-discovery:alchemist:8'] = ['alchemist-discovery-combine-extracts'];
+  choices.advancement[8].picks['spells:alchemist:10:book'] = ['stoneskin'];
+  choices.spells = { favorites: [], classes: { alchemist: { prepared: [{ spellId: 'stoneskin', combinedFormulaId: 'stoneskin', slot: 'regular', slotLevel: 6 }], saved: [] } } };
+  choices.inventory = { coins: 0, log: [], entries: [{ key: 'dust', itemId: 'diamond-dust-250', quantity: 1, size: 'medium', location: 'carried' }] };
+  const before = JSON.stringify(choices);
+  let serial = 0;
+  const ids = () => ({ id: `material-${++serial}`, key: `material-${serial}`, at: '2026-11-30T00:00:00Z' });
+  expect(changeExtract(coreCatalog, choices, sheet(choices), 0, { kind: 'drink' }, ids).ok).toBe(false);
+  expect(JSON.stringify(choices)).toBe(before);
+  choices.inventory.entries[0].quantity = 2;
+  const consumed = changeExtract(coreCatalog, choices, sheet(choices), 0, { kind: 'drink' }, ids);
+  expect(consumed.ok).toBe(true);
+  if (!consumed.ok) return;
+  expect(consumed.choices.inventory?.entries).toEqual([]);
+  expect(consumed.choices.spells?.classes.alchemist.prepared[0].components).toEqual([{ itemId: 'diamond-dust-250', quantity: 2 }]);
+  expect(changeExtract(coreCatalog, consumed.choices, sheet(consumed.choices), 0, { kind: 'drink' }, ids).ok).toBe(false);
 });

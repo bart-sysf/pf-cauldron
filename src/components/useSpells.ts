@@ -56,12 +56,14 @@ export function useSpells(props: SpellsProps) {
   const basedOnName = computed(() => state.value.saved.find(({ id }) => id === state.value.basedOn)?.name);
 
   function write(id: string, next: ClassSpells, newFavorites = favorites.value) {
+    if (props.session.status === 'conflict') return;
     const classes = { ...props.choices.spells?.classes, [id]: clone(next) };
     props.session.choices.spells = { favorites: [...newFavorites], classes };
     void props.session.flush();
   }
   /** Saves `next` for the active class; a message flashes with Undo back to what was there before. */
   function commit(next: ClassSpells, message?: string) {
+    if (props.session.status === 'conflict') return;
     const id = classId.value;
     const before = clone(state.value);
     write(id, next);
@@ -86,6 +88,7 @@ export function useSpells(props: SpellsProps) {
   });
 
   function toggleFavorite(spellId: string) {
+    if (props.session.status === 'conflict') return;
     const list = favorites.value;
     props.session.choices.spells = {
       favorites: list.includes(spellId) ? list.filter((id) => id !== spellId) : [...list, spellId],

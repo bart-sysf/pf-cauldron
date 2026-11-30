@@ -159,9 +159,10 @@ function advanced(entry: Companion, level: number): Block {
 
 interface AttackRules {
   bab: number; str: number; dex: number; size: CompanionSize; finesse: boolean; hd: number; con: number; level: number; animal: boolean;
+  attackBonus?: number; damageBonus?: number;
 }
 
-function attackViews(attacks: CompanionAttack[], rules: AttackRules): CompanionAttackView[] {
+export function attackViews(attacks: CompanionAttack[], rules: AttackRules): CompanionAttackView[] {
   const sizeBonus = armorSize[rules.size];
   const natural = attacks.filter((attack) => !attack.or && !attack.ranged);
   const total = natural.reduce((sum, attack) => sum + attack.count, 0);
@@ -172,6 +173,8 @@ function attackViews(attacks: CompanionAttack[], rules: AttackRules): CompanionA
   const meleeAbility = rules.finesse ? Math.max(rules.str, rules.dex) : rules.str;
   const views: CompanionAttackView[] = [];
   const add = (attack: CompanionAttack, name: string, bonus: number, damageBonus: number, countOverride?: number) => {
+    bonus += rules.attackBonus ?? 0;
+    damageBonus += rules.damageBonus ?? 0;
     const attackCount = countOverride ?? attack.count;
     const damage = companionDamageText(attack.damage, damageBonus);
     const note = attack.note?.replaceAll('{dc}', String(dc));

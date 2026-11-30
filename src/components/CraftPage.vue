@@ -315,7 +315,7 @@ const when = (at: string) => new Date(at).toLocaleDateString();
         <div class="equipment-actions">
           <button id="craft-take-10" type="button" class="button button-secondary" :disabled="alchemyTotal === null" @click="take10">Take 10</button>
           <button id="craft-record" type="submit" class="button button-primary">Record check</button>
-          <button v-if="result.progression.ownedFeatureIds.has('alchemist-instant-alchemy') && alchemyProject?.quantity === 1" type="button" class="button button-secondary" @click="recordAlchemy(true)">Make in one full-round action</button>
+          <button v-if="result.progression.ownedFeatureIds.has('alchemist-instant-alchemy') && alchemyProject?.quantity === 1" type="button" class="button button-secondary" @click="recordAlchemy(true)">Make in one full-round action (DC {{ alchemyDc - (harder ? 10 : 0) }})</button>
         </div>
       </form>
     </template>
@@ -376,6 +376,7 @@ const when = (at: string) => new Date(at).toLocaleDateString();
 
     <section class="form-section equipment-block" aria-labelledby="craft-alchemy-heading">
       <h2 id="craft-alchemy-heading">Alchemy</h2>
+      <p v-if="result.progression.ownedFeatureIds.has('alchemist-alchemy')" class="section-note">The check for making alchemical gear includes your Alchemist level as a competence bonus, respecting other competence bonuses. Potion identification is a separate Craft (alchemy) check, resolved at the table.</p>
       <form class="craft-form" @submit.prevent="startAlchemyProject">
         <div class="field">
           <label for="craft-item">Item</label>

@@ -696,5 +696,8 @@ export function evaluateSheet(input: SheetInput) {
     .map(({ view }) => view), classSources, [...classLevels].map(([id, level]) => ({
     id, level, name: catalog.classes.find((entry) => entry.id === id)?.name ?? id,
   })));
-  return { stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, saveParts, skills, conditionals, defenses, features, states, stateChoices, active, equipment: equipmentView };
+  return { stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, saveParts,
+    rangedParts: partsOf([...byStat.get('attack') ?? [], ...byStat.get('ranged') ?? []]),
+    damageParts: partsOf(alwaysDamage), meleeDamageParts: partsOf(meleeDamage),
+    skills, conditionals, defenses, features, states, stateChoices, active, equipment: equipmentView };
 }

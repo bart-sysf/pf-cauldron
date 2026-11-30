@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { emptySession, type MutagenDose } from '../engine/character';
-import { bombRow, changeAlchemist, mutagenEffects, mutagenTier, type AlchemistAction } from '../engine/alchemist';
+import { bombRow, changeAlchemist, feralMutagenAttacks, mutagenEffects, mutagenTier, type AlchemistAction } from '../engine/alchemist';
 import type { TableProps } from './useTable';
 import { useTableUndo } from './useTableUndo';
 
@@ -13,6 +13,7 @@ const available = computed(() => features.value.has('alchemist-bomb'));
 const mode = ref('fire');
 const modifiers = ref<string[]>([]);
 const pointBlank = ref(false);
+watch(mode, (value) => { if (value === 'dispelling-bomb') modifiers.value = modifiers.value.filter((id) => id === 'delayed-bomb'); });
 const selection = computed(() => ({ mode: mode.value, modifiers: modifiers.value, pointBlank: pointBlank.value }));
 const bomb = computed(() => bombRow(props.result, state.value, selection.value));
 const tier = computed(() => mutagenTier(features.value));
@@ -23,6 +24,7 @@ const minutes = ref(1);
 const error = ref('');
 const locked = computed(() => props.session.status === 'conflict');
 const effective = computed(() => mutagenEffects(state.value, features.value).length > 0);
+const naturalAttacks = computed(() => feralMutagenAttacks(props.result, state.value));
 const discoveries = computed(() => props.result.features.filter(({ id }) => /^alchemist-(?:grand-)?discovery-/.test(id)));
 const name = (id: string) => props.catalog.features.find((row) => row.id === `alchemist-discovery-${id}`)?.name ?? 'Fire bomb';
 function change(action: AlchemistAction, message: string) {
@@ -43,8 +45,8 @@ function change(action: AlchemistAction, message: string) {
       <label class="field">Bomb mode
         <select v-model="mode"><option v-for="id in bomb.modes" :key="id" :value="id">{{ name(id) }}</option></select>
       </label>
-      <fieldset v-if="bomb.modifiers.length && mode !== 'dispelling-bomb'"><legend>Bomb modifiers</legend>
-        <label v-for="id in bomb.modifiers" :key="id" class="check-row"><input v-model="modifiers" type="checkbox" :value="id" />{{ name(id) }}</label>
+      <fieldset v-if="bomb.modifiers.length"><legend>Bomb modifiers</legend>
+        <label v-for="id in bomb.modifiers.filter((id) => mode !== 'dispelling-bomb' || id === 'delayed-bomb')" :key="id" class="check-row"><input v-model="modifiers" type="checkbox" :value="id" />{{ name(id) }}</label>
       </fieldset>
       <label v-if="state.options?.['point-blank-shot']" class="check-row"><input v-model="pointBlank" type="checkbox" />Target is within 30 ft.</label>
       <p>Standard action, provokes · ranged touch {{ bomb.attack >= 0 ? '+' : '' }}{{ bomb.attack }} · {{ bomb.range }} ft. increment</p>
@@ -61,7 +63,7 @@ function change(action: AlchemistAction, message: string) {
     <template v-if="state.alchemist?.active">
       <p>{{ state.alchemist.active.tier }} mutagen · {{ state.alchemist.active.scores.join(', ') }} · {{ state.alchemist.active.roundsLeft }} rounds ({{ state.alchemist.active.roundsLeft / 10 }} minutes) remaining{{ effective ? '' : ' · suspended: restore the class or tier discovery' }}</p>
       <p v-if="effective">Natural armor +{{ ({ base: 2, greater: 4, grand: 6, true: 8 })[state.alchemist.active.tier] }}; alchemical physical bonuses {{ ({ base: '+4', greater: '+6/+4', grand: '+8/+6/+4', true: '+8/+8/+8' })[state.alchemist.active.tier] }} in selected order. Each Str, Dex or Con selection imposes −2 Int, Wis or Cha respectively.</p>
-      <p v-if="effective && features.has('alchemist-discovery-feral-mutagen')">Feral Mutagen: two primary claws ({{ result.race?.size === 'small' ? '1d4' : '1d6' }}) and one primary bite ({{ result.race?.size === 'small' ? '1d6' : '1d8' }}), using current Strength. +2 competence to Intimidate.</p>
+      <template v-if="naturalAttacks.length"><p>Feral Mutagen · +2 competence to Intimidate. These are primary natural attacks; resolve mixing them with weapon attacks at the table.</p><p v-for="attack in naturalAttacks" :key="attack.name">{{ attack.text }}</p></template>
       <button type="button" class="button button-secondary" :disabled="locked" @click="change({ kind: 'dismiss' }, 'Dismissed mutagen')">Dismiss mutagen</button>
       <label class="field">In-game minutes<input v-model.number="minutes" type="number" min="1" max="1200" step="1" /></label>
       <button type="button" class="button button-secondary" :disabled="locked" @click="change({ kind: 'advance', minutes }, 'Advanced mutagen time')">Advance mutagen time</button>
