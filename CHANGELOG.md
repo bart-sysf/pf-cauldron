@@ -1,3 +1,17 @@
+# [1.34.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.33.0...v1.34.0) (2026-11-30)
+
+
+### Bug Fixes
+
+* preserve deed choices for granted and replaced feats ([431f550](https://github.com/bart-sysf/pf-cauldron/commit/431f550ba7a114b1cd71878d6c529e3fd6ed42ac))
+
+
+### Features
+
+* add Gunslinger progression and grit feats ([0475033](https://github.com/bart-sysf/pf-cauldron/commit/04750336eace14712d68faa8e48730ffd49f8ca8))
+* claim and restore battered firearms ([ca4c8c9](https://github.com/bart-sysf/pf-cauldron/commit/ca4c8c97dc17fd86dfe437f0784e4b1aa64fc1ae))
+* track grit and resolve Gunslinger deeds at the table ([0f32df3](https://github.com/bart-sysf/pf-cauldron/commit/0f32df3f52664d6d4fd6eafcfb14809466976965))
+
 # [1.33.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.32.0...v1.33.0) (2026-11-30)
 
 
