@@ -1,0 +1,1109 @@
+# Pathfinder RPG Ultimate Campaign character traits (pp. 51-65). Mechanics collected 2026-11-30 from Archives of Nethys (https://aonprd.com/Traits.aspx), Open Game Content
+# under the OGL 1.0a. Flavor text is left out.
+
+kind: choice-options
+entries:
+  - id: "uca-trait-axe-to-grind"
+    name: "Axe to Grind"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on damage rolls against foes that no other creature threatens."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-battlefield-disciple"
+    name: "Battlefield Disciple"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+2 trait bonus on Heal checks to stabilize a dying creature. The bonus you give with aid another on attack rolls in combat increases by 1."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-black-powder-bravado"
+    name: "Black Powder Bravado"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "Once per day, when a deed's attack roll misses, reroll it and take the second result."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-black-powder-fortune"
+    name: "Black Powder Fortune"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "While wielding a firearm, +2 trait bonus on saving throws against curse, fear and emotion effects."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-black-powder-interjection"
+    name: "Black Powder Interjection"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "Once per day, when a firearm attack interrupts a spell, regain 1 grit point."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-bloodthirsty"
+    name: "Bloodthirsty"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "When an attack drops a foe to 0 or fewer hit points or confirms a critical hit, it deals 1 extra point of damage as a trait bonus. Multiplied on a critical hit."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-cold-and-calculating"
+    name: "Cold and Calculating"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on Bluff checks against favored enemies that share a subtype with you, and on attack rolls against them in a surprise round."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-dedicated-defender"
+    name: "Dedicated Defender"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on attack rolls and on caster level checks to overcome spell resistance while adjacent to a dying or disabled ally, animal companion, familiar or mount."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-dispelled-battler"
+    name: "Dispelled Battler"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on weapon attack and damage rolls inside an antimagic field, and for 1 round after a dispel magic targets you."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-easy-way-or-the-hard-way"
+    name: "Easy Way or the Hard Way"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "Dealing nonlethal damage to a favored enemy with a lethal weapon gives a –2 penalty instead of –4."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-evasive-sting"
+    name: "Evasive Sting"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 dodge bonus to AC against favored enemies at least two sizes larger than you."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-faith-s-hunter"
+    name: "Faith's Hunter"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "Each critical hit you confirm against a favored enemy extends a divine spell affecting you by 1 round. Instantaneous spells are not affected."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-hidden-hand"
+    name: "Hidden Hand"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on Sleight of Hand checks to conceal a light weapon, and on attack rolls with a light weapon in a surprise round."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-hunter-s-knack"
+    name: "Hunter's Knack"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on attack rolls against favored enemies made as part of a readied action."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-indelible-ire"
+    name: "Indelible Ire"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "Each time a critical hit is confirmed against you, gain a +1 trait bonus on attack rolls for 1 round."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-just-like-new"
+    name: "Just Like New"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "Restoring your starting firearm from broken to masterwork the first time costs 150 gp instead of 300 gp. The attack penalty for using a broken firearm is –1 instead of –2."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-kin-guardian"
+    name: "Kin Guardian"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "When you use aid another to give a family member a bonus to AC, the bonus increases by 2."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-larger-than-life"
+    name: "Larger Than Life"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "While wielding a firearm, you count as one size category larger when you use Intimidate."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-martial-performer"
+    name: "Martial Performer"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "When you gain a monk bonus feat, you can take a performance feat you qualify for instead."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-nature-s-mimic"
+    name: "Nature's Mimic"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on Knowledge (nature), which is always a class skill. You can attempt untrained Knowledge (nature) checks about animals tied to your style feats."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-never-stop-shooting"
+    name: "Never Stop Shooting"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "At 0 or fewer hit points but not dead, you can act as if disabled, but only to draw, reload or fire a firearm. With Diehard, use Wisdom instead of Constitution for the death threshold."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-reckless"
+    name: "Reckless"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 bonus on Acrobatics checks. Acrobatics is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-reckless-contempt"
+    name: "Reckless Contempt"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "When firing a firearm provokes an attack of opportunity, +1 trait bonus on that attack roll."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-resolve-of-the-rejected"
+    name: "Resolve of the Rejected"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on saving throws against charm and compulsion effects. Once per day, a successful save against one regains 1 grit point."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-scarred-descendant"
+    name: "Scarred Descendant"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on rolls to confirm critical hits against favored enemies of your own subtype, and on Survival checks to track them."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-startling-report"
+    name: "Startling Report"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "After you fire a firearm, +2 trait bonus on Intimidate checks for 1 round against creatures that heard the shot."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-surprise-weapon"
+    name: "Surprise Weapon"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+2 trait bonus on attack rolls with improvised weapons."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-tactician"
+    name: "Tactician"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on initiative checks. Once per day, +2 trait bonus on the attack roll of an attack of opportunity."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-unblemished-barrel"
+    name: "Unblemished Barrel"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on Craft (alchemy) and Craft (weapons) checks. Removing the broken condition from a firearm takes 30 minutes."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-vigilant-battler"
+    name: "Vigilant Battler"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "combat"
+    note: "+1 trait bonus on Sense Motive checks, +2 instead to counter a feint in combat."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-beacon-of-faith"
+    name: "Beacon of Faith"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "Once per day as a free action, treat your caster level as 2 higher for one domain granted power or domain spell."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-blessed"
+    name: "Blessed"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "Once per day as a swift action, +1 trait bonus on all saving throws for 1 round."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-disdainful-defender"
+    name: "Disdainful Defender"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+2 trait bonus on Will saves against divine spells, except from casters of your own deity."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-fate-s-favored"
+    name: "Fate's Favored"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "Whenever you have a luck bonus of any kind, it increases by 1."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-fearless-defiance"
+    name: "Fearless Defiance"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+1 trait bonus on saving throws against fear. After a successful save against fear, +1 trait bonus on attack rolls against favored enemies for 1 round."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-focused-disciple"
+    name: "Focused Disciple"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+2 trait bonus on saving throws against charm and compulsion effects."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-inspired"
+    name: "Inspired"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "Once per day as a free action, roll twice on a skill or ability check and take the better result."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-martial-manuscript"
+    name: "Martial Manuscript"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+2 trait bonus on rolls to confirm critical hits with unarmed strikes or monk weapons."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-oathbound"
+    name: "Oathbound"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "Once per day, reroll a saving throw against a charm or compulsion effect and take the second result."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-omen"
+    name: "Omen"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+1 trait bonus on Intimidate checks, which is always a class skill. Once per day, demoralize as a swift action."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-planar-savant"
+    name: "Planar Savant"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "Use your Charisma modifier instead of Intelligence on Knowledge (planes) checks."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-principled"
+    name: "Principled"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "–2 penalty on Bluff checks. +2 trait bonus on saving throws against charm, compulsion and emotion effects."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-prophesied"
+    name: "Prophesied"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+1 trait bonus on Diplomacy and Intimidate checks with creatures that know you or your reputation."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-reincarnated"
+    name: "Reincarnated"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+2 trait bonus on saving throws against fear and death effects."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-schooled-inquisitor"
+    name: "Schooled Inquisitor"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+2 trait bonus on Knowledge (planes) and Knowledge (religion) checks to identify a creature's abilities and weaknesses."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-spirit-sense"
+    name: "Spirit Sense"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "+2 trait bonus on Perception checks to avoid surprise and to notice invisible or incorporeal creatures."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-tireless-avenger"
+    name: "Tireless Avenger"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "While pursuing a favored enemy, the forced-march Constitution DC rises by 1 per extra hour instead of 2."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-wanderer-s-shroud"
+    name: "Wanderer's Shroud"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "Diplomacy checks to gather information about you take a –1 penalty. +1 trait bonus on saving throws against scrying and mind-reading effects."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-zealous-striker"
+    name: "Zealous Striker"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "faith"
+    note: "While your destruction judgment is active, +1 trait bonus on damage rolls against divine casters of another deity."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-air-touched"
+    name: "Air-Touched"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "DR 1/— against air creatures and attacks with the air type."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-alchemical-adept"
+    name: "Alchemical Adept"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+2 trait bonus on Craft (alchemy) checks to craft alchemical items. Failing by 5 or more without a natural 1 doesn't ruin the raw materials."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-alchemical-intuition"
+    name: "Alchemical Intuition"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once per day as a free action, add your Charisma modifier (minimum 0) as a trait bonus to a Craft (alchemy) check after the roll."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-arcane-revitalization"
+    name: "Arcane Revitalization"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once per day, when you confirm a critical hit with a weapon, regain 1 arcane pool point."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-arcane-temper"
+    name: "Arcane Temper"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 trait bonus on concentration checks and initiative checks."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-ascendant-recollection"
+    name: "Ascendant Recollection"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Your sorcerer level counts as 1 higher for your 1st-level bloodline power."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-bladed-magic"
+    name: "Bladed Magic"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 trait bonus on Craft checks to make masterwork or magic weapons. Your arcane pool weapon enhancement lasts 2 minutes instead of 1."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-cross-disciplined"
+    name: "Cross-Disciplined"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once per day, cast a prepared spell that is on both the magus and wizard lists at +1 caster level."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-cross-knowledge"
+    name: "Cross-Knowledge"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once per day, an extract on both the alchemist and wizard lists is treated as 1 caster level higher."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-desperate-resolve"
+    name: "Desperate Resolve"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 trait bonus on concentration checks, +4 instead while grappled, pinned, entangled or in violent weather."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-earth-touched"
+    name: "Earth-Touched"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "DR 1/— against earth creatures and attacks with the earth type."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-eldritch-delver"
+    name: "Eldritch Delver"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 trait bonus on Knowledge (dungeoneering) and Knowledge (history). Conjuration (teleportation) spells you cast are at +1 caster level."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-enduring-mutagen"
+    name: "Enduring Mutagen"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Your mutagen's bonuses and penalties last 1 additional minute per alchemist level."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-flame-touched"
+    name: "Flame-Touched"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "DR 1/— against fire creatures and attacks with the fire type."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-focused-burn"
+    name: "Focused Burn"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Fire bombs deal 1 extra fire damage on a direct hit for each 2d6 of fire damage (minimum 1). Not on splash damage."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-greater-purpose"
+    name: "Greater Purpose"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 trait bonus on saving throws against death effects and on Constitution checks to stabilize."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-kin-bond"
+    name: "Kin Bond"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once per day, when you fail a save with your willing sibling within 30 feet, reroll it with your sibling's modifier (+2 for twins). If the reroll fails, you and your sibling are dazed for 1 round."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-knowledgeable-caster"
+    name: "Knowledgeable Caster"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once per day, cast a divination spell at +1 caster level. +1 trait bonus on Knowledge checks tied to your sorcerer bloodline."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-magic-crafter"
+    name: "Magic Crafter"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 trait bonus on Appraise checks and a +1 bonus on Craft checks to craft magic items."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-malleable-magic"
+    name: "Malleable Magic"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once per day as a swift action, lose a 1st- to 3rd-level magus spell to regain 1 arcane pool point."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-meticulous-concoction"
+    name: "Meticulous Concoction"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once per day, +2 trait bonus to one bomb's save DC, or extend one extract by 2 rounds."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-outcast-s-intuition"
+    name: "Outcast's Intuition"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 trait bonus on Sense Motive, which is always a class skill. +1 caster level against attempts to dispel your magic."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-partial-protege"
+    name: "Partial Protege"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 trait bonus on Bluff checks and on Use Magic Device checks to emulate a class feature."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-perfectionist-s-brew"
+    name: "Perfectionist's Brew"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+2 trait bonus on Craft (alchemy) checks and on Spellcraft checks to brew potions."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-possessed"
+    name: "Possessed"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once per day, attempt any Knowledge check untrained, with a +2 trait bonus if that skill can normally be used untrained."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-pragmatic-activator"
+    name: "Pragmatic Activator"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Use your Intelligence modifier instead of Charisma on Use Magic Device checks."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-precise-treatment"
+    name: "Precise Treatment"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 trait bonus on Heal checks. Use your Intelligence modifier instead of Wisdom on Heal checks."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-reluctant-apprentice"
+    name: "Reluctant Apprentice"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 trait bonus on Knowledge (arcana), and you can use it untrained."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-resilient-caster"
+    name: "Resilient Caster"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 caster level against attempts to dispel your spells."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-self-taught-scholar"
+    name: "Self-Taught Scholar"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "+1 trait bonus on Linguistics, which is always a class skill, and on Spellcraft checks to decipher scrolls."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-shrouded-casting"
+    name: "Shrouded Casting"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Choose a school. You cast its spells as if you had Eschew Materials."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-storm-touched"
+    name: "Storm-Touched"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "DR 1/— against electricity creatures and electricity attacks."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-strength-foretold"
+    name: "Strength Foretold"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once per day as a free action, +1 trait bonus to the save DC of one bonus bloodline spell."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-tenacious-shifting"
+    name: "Tenacious Shifting"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Transmutation spells you cast on yourself last 2 rounds longer. Not instantaneous spells."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-unscathed"
+    name: "Unscathed"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Each energy resistance you have increases by 2."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-unseen-but-not-undone"
+    name: "Unseen but Not Undone"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once per day, cast a bloodline spell as if with Still Spell, without raising its level."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-unstable-mutagen"
+    name: "Unstable Mutagen"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once per day, create an unstable mutagen. Roll d6: 1 = lasts 5 minutes per alchemist level; 2 = 20 minutes per level; 3 = no natural armor bonus; 4 = +2 natural armor; 5 = mental penalty +2; 6 = no mental penalty."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-volatile-conduit"
+    name: "Volatile Conduit"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once per day as a free action, add 1d4 damage of the same energy type to an acid, cold, electricity or fire spell."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-water-touched"
+    name: "Water-Touched"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "DR 1/— against water creatures and water attacks."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-acrobat"
+    name: "Acrobat"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 bonus on Acrobatics checks. The accelerated climbing penalty is –2 instead of –5."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-ambitious"
+    name: "Ambitious"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+4 trait bonus on Diplomacy checks to influence creatures with at least 5 more Hit Dice than you."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-artisan"
+    name: "Artisan"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+2 trait bonus on one Craft skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-bastard"
+    name: "Bastard"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Sense Motive, which is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-beast-bond"
+    name: "Beast Bond"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 bonus on Handle Animal and Ride. One of them is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-bruising-intellect"
+    name: "Bruising Intellect"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "Intimidate is always a class skill. Use your Intelligence modifier instead of Charisma on Intimidate checks."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-civilized"
+    name: "Civilized"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Knowledge (nobility) and Knowledge (local). Knowledge (local) is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-criminal"
+    name: "Criminal"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "Choose Disable Device, Intimidate or Sleight of Hand: +1 trait bonus on it, and it is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-destined-diplomat"
+    name: "Destined Diplomat"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+2 trait bonus on Diplomacy checks with outsiders. Diplomacy is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-friend-in-every-town"
+    name: "Friend in Every Town"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Knowledge (local) and Diplomacy. One of them is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-grief-filled"
+    name: "Grief-Filled"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+2 trait bonus on saving throws against emotion spells and effects."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-harvester"
+    name: "Harvester"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Profession (tanner) or Profession (trapper), which you can use untrained. You don't poison yourself when harvesting poison from venomous creatures."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-imposing-scion"
+    name: "Imposing Scion"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Intimidate checks, +2 instead against creatures of your bloodline's type."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-influence"
+    name: "Influence"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "Choose Diplomacy, Intimidate or Sense Motive: +1 trait bonus on it, and it is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-knowing-the-enemy"
+    name: "Knowing the Enemy"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on the Knowledge skill that identifies your first favored enemy, and that skill is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-life-of-toil"
+    name: "Life of Toil"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Fortitude saves."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-mentored"
+    name: "Mentored"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "Choose a Craft, Perform or Profession skill: +1 trait bonus on it. +1 trait bonus when you aid another on any skill check."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-mercenary"
+    name: "Mercenary"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+2 trait bonus on Diplomacy, Intimidate and Sense Motive checks to negotiate payment for your services."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-merchant"
+    name: "Merchant"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Appraise checks and on Sense Motive checks while bargaining. Appraise is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-ordinary"
+    name: "Ordinary"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+4 trait bonus on Stealth checks to hide in a crowd."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-orphaned"
+    name: "Orphaned"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Survival, which is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-savage"
+    name: "Savage"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Knowledge (nature) checks and on Survival checks to get along in the wild. Knowledge (nature) is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-seeker"
+    name: "Seeker"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Perception, which is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-simple-disciple"
+    name: "Simple Disciple"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on one Craft or Profession skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-style-sage"
+    name: "Style Sage"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Knowledge (history) or Knowledge (local), which becomes a class skill. +1 trait bonus on Diplomacy checks to gather information about anyone with monk levels."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-talented"
+    name: "Talented"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on one Perform skill. Every Perform skill is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-tireless-logic"
+    name: "Tireless Logic"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "Once per day, roll twice on an Intelligence-based skill or ability check and take the better result."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-trustworthy"
+    name: "Trustworthy"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Diplomacy checks and on Bluff checks to fool someone. Diplomacy is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-truth-s-agent"
+    name: "Truth's Agent"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Knowledge (local) checks and on Diplomacy checks to gather information. Knowledge (local) is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-unintentional-linguist"
+    name: "Unintentional Linguist"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Linguistics. You know one extra language: Abyssal, Aquan, Auran, Celestial, Ignan, Infernal or Terran."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-unnatural-revenge"
+    name: "Unnatural Revenge"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+2 trait bonus on Intimidate checks against animals, fey and plants. Intimidate is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-unpredictable"
+    name: "Unpredictable"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Bluff, which is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-veiled-disciple"
+    name: "Veiled Disciple"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Bluff checks to pass secret messages and on saving throws against charm and compulsion."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-weathered-emissary"
+    name: "Weathered Emissary"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "+1 trait bonus on Linguistics and Survival. Linguistics is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-worldly"
+    name: "Worldly"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "Once per day, roll twice on an untrained skill check and take the better result."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-almost-human"
+    name: "Almost Human"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+4 trait bonus on Disguise checks to pass as human. Disguise is always a class skill."
+    prerequisites: [{ kind: "race", id: "half-orc" }]
+    effects: []
+  - id: "uca-trait-blood-of-dragons"
+    name: "Blood of Dragons"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "Choose one: +1 trait bonus on Perception checks, low-light vision, or +2 trait bonus on saving throws against sleep and paralysis."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-brewmaster"
+    name: "Brewmaster"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+1 trait bonus on Profession (brewer) and Craft (alchemy) checks. –1 penalty on Diplomacy checks to change the attitude of dwarves who know your family's secret."
+    prerequisites: [{ kind: "race", id: "dwarf" }]
+    effects: []
+  - id: "uca-trait-deathtouched"
+    name: "Deathtouched"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "Choose one: +1 trait bonus on Fortitude saves, or +2 trait bonus on saving throws against mind-affecting effects."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-fiend-blood"
+    name: "Fiend Blood"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "Choose Bluff, Intimidate or Knowledge (planes): +1 trait bonus on it, and it is always a class skill."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-scrapper"
+    name: "Scrapper"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "race"
+    note: "+1 trait bonus on Intimidate checks to demoralize and on Perception checks to avoid being surprised."
+    prerequisites: [{ kind: "race", id: "half-orc" }]
+    effects: []
+  - id: "uca-trait-frontier-forged"
+    name: "Frontier-Forged"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "regional"
+    note: "Home terrain: any frontier area. +1 trait bonus on Perception checks and a +1 bonus on Survival checks to get along in the wild."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-sea-souled"
+    name: "Sea-Souled"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "regional"
+    note: "Home terrain: coastline or island. +1 trait bonus on Swim checks. You can always take 10 on Swim checks."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-surface-stranger"
+    name: "Surface Stranger"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "regional"
+    note: "Home terrain: underground. The miss chance from concealment caused by darkness is 10% lower for you. Sudden bright light dazzles you for 1 round."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-tundra-child"
+    name: "Tundra Child"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "regional"
+    note: "Home terrain: tundra or cold regions. +4 trait bonus on saving throws against cold conditions and +1 trait bonus on saving throws against cold effects."
+    prerequisites: []
+    effects: []
+  - id: "uca-trait-corpse-cannibal"
+    name: "Corpse Cannibal"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "+2 trait bonus on Fortitude saves against disease. You can eat rotting flesh without harm."
+    prerequisites: [{ kind: "deity", id: "urgathoa" }]
+    effects: []
+  - id: "uca-trait-pain-is-pleasure"
+    name: "Pain Is Pleasure"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "+1 trait bonus on Fortitude and Will saves while below half your maximum hit points."
+    prerequisites: [{ kind: "deity", id: "zon-kuthon" }]
+    effects: []
+  - id: "uca-trait-shadow-whispers"
+    name: "Shadow Whispers"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "+1 trait bonus on Knowledge (local) checks and +2 trait bonus on Intimidate checks to demoralize."
+    prerequisites: [{ kind: "deity", id: "norgorber" }]
+    effects: []
+  - id: "uca-trait-voice-of-monsters"
+    name: "Voice of Monsters"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "Once per day, cast speak with animals as a spell-like ability. It also works on aberrations and magical beasts with Intelligence 2 or lower."
+    prerequisites: [{ kind: "deity", id: "lamashtu" }]
+    effects: []
+  - id: "uca-trait-wrecking-wrath"
+    name: "Wrecking Wrath"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "religion"
+    note: "Once per day after hitting with a melee weapon, add your Strength modifier to the damage again (not multiplied for two-handed weapons). The weapon has a 25% chance to gain the broken condition."
+    prerequisites: [{ kind: "deity", id: "rovagug" }]
+    effects: []
