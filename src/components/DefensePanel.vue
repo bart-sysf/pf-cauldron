@@ -29,11 +29,12 @@ const situational = computed(() => {
   if (flags.value.has('prone') && against.length) {
     lines.push(against.map(({ value, vs }, index) => `${signed(value)}${index === 0 ? ' AC' : ''} ${vs}`).join(', '));
   }
-  for (const { value, vs, sources } of props.result.conditionals.filter(({ target, vs }) => target === 'ac' && !vs.startsWith('against '))) {
-    lines.push(`${signed(value)} AC ${vsText(vs)} · ${sources.join(', ')}`);
+  for (const { target, value, vs, sources } of props.result.conditionals.filter(({ target, vs }) => (target === 'ac' && !vs.startsWith('against ')) || target === 'cmd')) {
+    lines.push(`${signed(value)} ${target === 'ac' ? 'AC' : 'CMD'} ${vsText(vs)} · ${sources.join(', ')}`);
   }
   for (const { kind, label } of props.combat.defenses) {
     if (kind === 'dr' && label.endsWith('against your challenge target')) lines.push(label);
+    if (kind === 'resist' || kind === 'immunity') lines.push(label);
   }
   if (denied.value) lines.push('You lose your Dex bonus to AC and Dodge');
   return lines;

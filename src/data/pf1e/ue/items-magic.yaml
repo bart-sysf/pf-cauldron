@@ -1,0 +1,108 @@
+kind: items
+entries:
+  - id: ring-of-maniacal-devices
+    name: "Ring of maniacal devices"
+    type: wondrous
+    slot: ring
+    price: 500000
+    weight: 0
+    effects:
+      - { kind: skill-modifier, skill: craft-traps, value: 5, bonusType: competence }
+      - { kind: skill-modifier, skill: disable-device, value: 5, bonusType: competence }
+      - { kind: untrained-skill, skill: craft-traps }
+      - { kind: untrained-skill, skill: disable-device }
+  - id: belt-of-tumbling
+    name: "Belt of tumbling"
+    type: wondrous
+    slot: belt
+    price: 80000
+    weight: 1
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 4, bonusType: competence, vs: "to move through a threatened square or an enemy’s space" }
+  - id: gloves-of-larceny
+    name: "Gloves of larceny"
+    type: wondrous
+    slot: hands
+    price: 250000
+    weight: 1
+    note: "The bonus does not let an untrained wearer use Sleight of Hand."
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 5, bonusType: competence }
+  - id: healers-gloves
+    name: "Healer's gloves"
+    type: wondrous
+    slot: hands
+    price: 250000
+    weight: 0
+    effects:
+      - { kind: skill-modifier, skill: heal, value: 5, bonusType: competence }
+  - id: snakeskin-tunic
+    name: "Snakeskin tunic"
+    type: wondrous
+    slot: chest
+    price: 800000
+    weight: 2
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: armor }
+      - { kind: ability-bonus, ability: dex, value: 2, bonusType: enhancement }
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: resistance, vs: "poison" }
+  - id: acrobat-slippers
+    name: "Acrobat slippers"
+    type: wondrous
+    slot: feet
+    price: 300000
+    weight: 2
+    note: "The wearer keeps Dex to AC when climbing, running, or balancing with Acrobatics on narrow or uneven surfaces."
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 2, bonusType: competence, vs: "trip maneuvers" }
+      - { kind: stat-modifier, stat: ref, value: 2, bonusType: competence, vs: "to avoid falling or falling prone" }
+  - id: eyes-of-keen-sight
+    name: "Eyes of keen sight"
+    type: wondrous
+    slot: eyes
+    price: 600000
+    weight: 0
+    note: "Doubles the range of existing low-light vision."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: competence }
+      - { kind: defense, defense: sense, label: Low-light vision }
+  - id: amulet-of-bullet-protection-1
+    name: "Amulet of bullet protection +1"
+    type: wondrous
+    slot: neck
+    price: 150000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: luck, vs: "firearm attacks that target touch AC" }
+  - id: amulet-of-bullet-protection-2
+    name: "Amulet of bullet protection +2"
+    type: wondrous
+    slot: neck
+    price: 600000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: luck, vs: "firearm attacks that target touch AC" }
+  - id: amulet-of-bullet-protection-3
+    name: "Amulet of bullet protection +3"
+    type: wondrous
+    slot: neck
+    price: 1350000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 3, bonusType: luck, vs: "firearm attacks that target touch AC" }
+  - id: amulet-of-bullet-protection-4
+    name: "Amulet of bullet protection +4"
+    type: wondrous
+    slot: neck
+    price: 2400000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 4, bonusType: luck, vs: "firearm attacks that target touch AC" }
+  - id: amulet-of-bullet-protection-5
+    name: "Amulet of bullet protection +5"
+    type: wondrous
+    slot: neck
+    price: 3750000
+    weight: 0
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 5, bonusType: luck, vs: "firearm attacks that target touch AC" }

@@ -587,6 +587,160 @@ entries:
     effects:
       - { kind: skill-modifier, skill: perception, value: 5, bonusType: competence }
       - { kind: skill-modifier, skill: survival, value: 5, bonusType: competence, vs: "to track" }
+  - id: ring-of-energy-resistance-minor-acid
+    name: "Ring of energy resistance, minor (acid)"
+    type: wondrous
+    slot: ring
+    price: 1200000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: acid, value: 10 }
+  - id: ring-of-energy-resistance-minor-cold
+    name: "Ring of energy resistance, minor (cold)"
+    type: wondrous
+    slot: ring
+    price: 1200000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: cold, value: 10 }
+  - id: ring-of-energy-resistance-minor-electricity
+    name: "Ring of energy resistance, minor (electricity)"
+    type: wondrous
+    slot: ring
+    price: 1200000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: electricity, value: 10 }
+  - id: ring-of-energy-resistance-minor-fire
+    name: "Ring of energy resistance, minor (fire)"
+    type: wondrous
+    slot: ring
+    price: 1200000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: fire, value: 10 }
+  - id: ring-of-energy-resistance-minor-sonic
+    name: "Ring of energy resistance, minor (sonic)"
+    type: wondrous
+    slot: ring
+    price: 1200000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: sonic, value: 10 }
+  - id: ring-of-energy-resistance-major-acid
+    name: "Ring of energy resistance, major (acid)"
+    type: wondrous
+    slot: ring
+    price: 2800000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: acid, value: 20 }
+  - id: ring-of-energy-resistance-major-cold
+    name: "Ring of energy resistance, major (cold)"
+    type: wondrous
+    slot: ring
+    price: 2800000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: cold, value: 20 }
+  - id: ring-of-energy-resistance-major-electricity
+    name: "Ring of energy resistance, major (electricity)"
+    type: wondrous
+    slot: ring
+    price: 2800000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: electricity, value: 20 }
+  - id: ring-of-energy-resistance-major-fire
+    name: "Ring of energy resistance, major (fire)"
+    type: wondrous
+    slot: ring
+    price: 2800000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: fire, value: 20 }
+  - id: ring-of-energy-resistance-major-sonic
+    name: "Ring of energy resistance, major (sonic)"
+    type: wondrous
+    slot: ring
+    price: 2800000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: sonic, value: 20 }
+  - id: ring-of-energy-resistance-greater-acid
+    name: "Ring of energy resistance, greater (acid)"
+    type: wondrous
+    slot: ring
+    price: 4400000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: acid, value: 30 }
+  - id: ring-of-energy-resistance-greater-cold
+    name: "Ring of energy resistance, greater (cold)"
+    type: wondrous
+    slot: ring
+    price: 4400000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: cold, value: 30 }
+  - id: ring-of-energy-resistance-greater-electricity
+    name: "Ring of energy resistance, greater (electricity)"
+    type: wondrous
+    slot: ring
+    price: 4400000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: electricity, value: 30 }
+  - id: ring-of-energy-resistance-greater-fire
+    name: "Ring of energy resistance, greater (fire)"
+    type: wondrous
+    slot: ring
+    price: 4400000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: fire, value: 30 }
+  - id: ring-of-energy-resistance-greater-sonic
+    name: "Ring of energy resistance, greater (sonic)"
+    type: wondrous
+    slot: ring
+    price: 4400000
+    weight: 0
+    effects:
+      - { kind: defense, defense: resist, label: sonic, value: 30 }
+  - id: goggles-of-minute-seeing
+    name: "Goggles of minute seeing"
+    type: wondrous
+    slot: eyes
+    price: 250000
+    weight: 0
+    effects:
+      - { kind: skill-modifier, skill: disable-device, value: 5, bonusType: competence }
+  - id: goggles-of-night
+    name: "Goggles of night"
+    type: wondrous
+    slot: eyes
+    price: 1200000
+    weight: 0
+    effects:
+      - { kind: defense, defense: sense, label: Darkvision, value: 60 }
+  - id: vest-of-escape
+    name: "Vest of escape"
+    type: wondrous
+    slot: chest
+    price: 520000
+    weight: 0
+    effects:
+      - { kind: skill-modifier, skill: disable-device, value: 4, bonusType: competence }
+      - { kind: skill-modifier, skill: escape-artist, value: 6, bonusType: competence }
+  - id: periapt-of-health
+    name: "Periapt of health"
+    type: wondrous
+    slot: neck
+    price: 750000
+    weight: 0
+    note: "Also protects against supernatural disease."
+    effects:
+      - { kind: defense, defense: immunity, label: disease }
   - { id: potion, name: "Potion", type: spell-item, form: potion, price: 0, weight: 0, consumable: true, note: "Drink as a standard action. Costly material components are not included." }
   - { id: scroll, name: "Scroll", type: spell-item, form: scroll, price: 0, weight: 0, consumable: true, note: "Read as a standard action or the spell's casting time. Costly material components are not included." }
   - { id: wand, name: "Wand", type: spell-item, form: wand, price: 0, weight: 0, uses: { count: 50 }, note: "Spell trigger, standard action. Costly material components are not included." }

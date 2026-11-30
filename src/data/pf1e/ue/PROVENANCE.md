@@ -33,6 +33,15 @@ Taylor). The book is listed in Section 15 of the
 - `services.yaml` holds the 26 lodging and services entries, which are paid for
   rather than carried.
   [Lodging and services](https://legacy.aonprd.com/ultimateEquipment/gear/lodgingAndServices.html)
+- `items-magic.yaml` holds 12 passive worn magic items: the ring of maniacal
+  devices, belt of tumbling, gloves of larceny, healer's gloves, snakeskin
+  tunic, acrobat slippers, eyes of keen sight and amulets of bullet protection
+  +1 to +5. Everything else in the magic item chapters, including charged,
+  command-word and slotless items, specific weapons and armor, rods, staves,
+  artifacts and cursed or intelligent items, is left out. Prices follow the
+  errata dated May 19, 2016. The sheet lists situational bonuses separately and
+  does not add them to totals.
+  [Rings](https://legacy.aonprd.com/ultimateEquipment/ringsRodsStaves/rings.html) · [Belts](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/belts.html) · [Hands](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/hands.html) · [Chest](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/chest.html) · [Feet](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/feet.html) · [Eyes](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/eyes.html) · [Neck](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html) · [Errata](https://store.paizo.com/pathfinder-roleplaying-game-ultimate-equipment-ogl-pdf/)
 
 The sheet computes the bonuses it has a statistic for. The rest of each rule is
 shown as text.
