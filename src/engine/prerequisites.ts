@@ -1,5 +1,6 @@
 import type { OwnedEffect } from './effects';
 import { isWeaponProficient } from './proficiency';
+import { highestCastableLevel, learnableSpellLevel } from './spell-progression';
 import { abilityNames, type AbilityId, type Catalog, type CharacterClass, type Feat, type Prerequisite } from '../catalog/types';
 
 export interface RuleContext {
@@ -35,6 +36,17 @@ export function featSubject(feat: Feat): FeatSubject {
   if (channelFeats.has(feat.id)) return { feat: true, channelFeat: feat.id };
   return parameter?.kind === 'weapon' ? { feat: true, weapon: parameter.target } : { feat: true };
 }
+
+function castingClasses(catalog: Catalog, context: RuleContext) {
+  return [...(context.classLevels ?? new Map<string, number>())].flatMap(([classId, level]) => {
+    const cls = catalog.classes.find(({ id }) => id === classId);
+    const casting = cls?.progression?.casting;
+    if (!cls || !casting || classId === 'alchemist') return [];
+    const highest = highestCastableLevel(cls, level, context.abilities?.[casting.ability]?.score ?? null);
+    return highest >= 0 ? [{ cls, highest, prepared: casting.mode !== 'known' }] : [];
+  });
+}
+const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
 
 export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context: RuleContext, subject?: FeatSubject): string | undefined {
   switch (rule.kind) {
@@ -135,6 +147,23 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
         return `The ${domainName(catalog, id)} domain requires ${rule.component === 'Evil' ? 'an' : 'a'} ${rule.component.toLowerCase()} alignment.`;
       }
       break;
+    case 'castable-spell-level':
+      if (!castingClasses(catalog, context).some(({ highest, prepared }) => highest >= rule.value && (!rule.prepared || prepared))) {
+        return `Requires the ability to ${rule.prepared ? 'prepare' : 'cast'} ${ordinal(rule.value)}-level spells.`;
+      }
+      break;
+    case 'castable-spell': {
+      const classes = castingClasses(catalog, context);
+      const ok = rule.ids.some((spellId) => {
+        const spell = catalog.spells.find(({ id }) => id === spellId);
+        return spell && classes.some(({ cls, highest }) => {
+          const at = learnableSpellLevel(spell, cls.id, context.features ?? new Set());
+          return at !== undefined && at <= highest;
+        });
+      });
+      if (!ok) return `Requires the ability to cast ${rule.label}.`;
+      break;
+    }
     case 'special':
       return rule.note;
   }

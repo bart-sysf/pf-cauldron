@@ -1,0 +1,25 @@
+# Ultimate Intrigue style stances. One feature per style feat; its state is the stance the combat Options panel toggles.
+# See PROVENANCE.md.
+kind: features
+entries:
+  - id: fox-style
+    name: "Fox Style"
+    source: { kind: feat, featId: fox-style }
+    summary: "While using this style, you can use your base attack bonus in place of your ranks in Bluff on Bluff checks to feint in combat and to create a distraction to hide. If your Intelligence is at least 19, you gain a +4 bonus on such Bluff checks when adding your Charisma modifier."
+    state: { id: fox-style, name: "Fox Style", encounter: true, stance: true }
+    combatNote: "Feint and distract with BAB in place of Bluff ranks"
+    effects: []
+  - id: owl-style
+    name: "Owl Style"
+    source: { kind: feat, featId: owl-style }
+    summary: "While using this style, you can use your base attack bonus in place of your ranks in Stealth to determine your Stealth skill modifier. While in this stance and using Stealth, you can charge at a –10 penalty beyond the penalty for using Stealth at full speed. Foes that fail their Perception checks and don't otherwise notice you are denied their Dexterity bonuses to AC against all attacks you make during or at the end of that charge."
+    state: { id: owl-style, name: "Owl Style", encounter: true, stance: true }
+    combatNote: "Stealth with BAB in place of ranks; stealthy charge at –10"
+    effects: []
+  - id: street-style
+    name: "Street Style"
+    source: { kind: feat, featId: street-style }
+    summary: "While using this style, once per round as a swift action when you hit a target with an unarmed strike, you can deal an extra 1d6 points of damage and attempt a bull rush combat maneuver against that target. You can enter this stance only in urban terrain, and it ends immediately if you leave urban terrain."
+    state: { id: street-style, name: "Street Style", encounter: true, stance: true }
+    combatNote: "Unarmed hit: swift +1d6 and bull rush (urban terrain only)"
+    effects: []

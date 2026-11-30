@@ -55,10 +55,10 @@ it('removes the cavalier and its options with APG off and UC options with UC off
   expect(disabled.classes.some(({ id }) => id === 'cavalier')).toBe(false);
   expect(disabled.feats.some(({ id }) => id === 'practiced-tactician')).toBe(false);
   expect(evaluate(choices).issues.map(({ message }) => message)).toContainEqual(expect.stringMatching(/Cavalier.*turned off/));
-  const withoutUc = sheet(1, 'lion', { disabledSources: ['uc'] });
+  const withoutUc = sheet(1, 'lion', { disabledSources: ['uc', 'ui'] });
   expect(options(withoutUc, 'cavalier-order:cavalier:1')).toHaveLength(6);
   expect(options(withoutUc, 'cavalier-teamwork-feat:cavalier:1')).toHaveLength(12);
-  const withoutUcOrUm = sheet(1, 'lion', { disabledSources: ['uc', 'um'] });
+  const withoutUcOrUm = sheet(1, 'lion', { disabledSources: ['uc', 'um', 'ui'] });
   expect(options(withoutUcOrUm, 'cavalier-teamwork-feat:cavalier:1')).toHaveLength(11);
 });
 
@@ -195,7 +195,7 @@ it('enforces mount race and level requirements', () => {
 });
 
 it('offers 29 teamwork options, adds Practiced Tactician uses and offers favored class benefits', () => {
-  const team = options(sheet(), 'cavalier-teamwork-feat:cavalier:1');
+  const team = options(sheet(1, 'lion', { disabledSources: ['ui'] }), 'cavalier-teamwork-feat:cavalier:1');
   expect(team).toHaveLength(29);
   expect(team?.find(({ name }) => name === 'Outflank')?.reason).toBe('Requires base attack bonus +4.');
   const choices = cavalier();

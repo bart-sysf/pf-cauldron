@@ -1,0 +1,42 @@
+# Ultimate Intrigue catalog
+
+The Pathfinder First Edition mechanics in this directory are Open Game Content
+under the Open Game License version 1.0a, from Pathfinder Roleplaying Game
+Ultimate Intrigue (© 2016, Paizo Inc.; Authors: Jesse Benner, John Bennett,
+Logan Bonner, Robert Brookes, Jason Bulmahn, Ross Byers, Robert N. Emerson,
+Amanda Hamon Kunz, Steven Helt, Thurston Hillman, Tim Hitchcock, Mikko Kallio,
+Rob McCreary, Jason Nelson, Tom Phillips, Stephen Radney-MacFarland, Thomas M.
+Reid, Alexander Riggs, David N. Ross, David Schwartz, Mark Seifter, and Linda
+Zayas-Palmer). See the Ultimate Intrigue entry in
+Section 15 of the [Open Game License](../core/OGL-1.0a.txt).
+
+All files were collected on 2026-11-30. Spell levels, schools, descriptors,
+components and stat lines come from the Foundry VTT Pathfinder 1e system data
+(`packs/spells`, commit 33ee168f3f76) and were checked against the PCGen
+Ultimate Intrigue data set (`ui_spells.lst`); the one difference (Aura of the
+Unremarkable, no witch level) was settled on Archives of Nethys. Feat text and
+prerequisites come from the PCGen data set (`ui_feats.lst`). Each spell links to
+its Archives of Nethys page.
+[Foundry PF1e](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1) ·
+[PCGen Ultimate Intrigue data](https://github.com/PCGen/pcgen/tree/master/data/pathfinder/paizo/roleplaying_game/ultimate_intrigue)
+
+- `spells.yaml` holds the 100 spells (pp. 203–229) with at least one level for a
+  supported class, with those levels only. Oracles use the cleric levels. Crime
+  of Opportunity (antipaladin and mesmerist only) is left out.
+  `texts/spells.yaml` holds their stat lines and short descriptions and loads on
+  the Spells tab only.
+- `feats.yaml` holds 94 of the book's 104 feats (pp. 75–95). Left out until their
+  classes or rules land: Agent of Fear, Notorious Vigilante and Startling
+  Getaway (vigilante); Cat and Mouse, Enrage Opponent, Lightning Draw and
+  Structural Strike (swashbuckler); True Deception (master of disguise talent);
+  Fey Spell Lore and Fey Spell Versatility (per-character spell lists).
+- `features-feats.yaml` holds one stance per style feat (Fox, Owl and Street
+  Style). The combat Options panel switches it on and off.
+- `class-choice-options.yaml` adds the three teamwork feats to the inquisitor's
+  and cavalier's teamwork feat choices.
+
+The vigilante class, archetypes, social talents, magic items and the influence,
+verbal duel, infiltration and heist rules are not included yet.
+
+The sheet computes the bonuses it has a statistic for. The rest of each feat is
+shown as text.
