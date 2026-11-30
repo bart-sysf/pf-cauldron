@@ -2,7 +2,8 @@
 import { computed } from 'vue';
 import type { evaluateCharacter } from '../engine/character';
 
-const props = defineProps<{ features: ReturnType<typeof evaluateCharacter>['features'] }>();
+const props = defineProps<{ features: ReturnType<typeof evaluateCharacter>['features']; readonly?: boolean }>();
+defineEmits<{ toggleState: [id: string] }>();
 
 const groups = computed(() => {
   const result: { name: string; features: typeof props.features }[] = [];
@@ -30,6 +31,10 @@ const meta = (feature: typeof props.features[number]) => [
         <p v-if="meta(feature)" class="feature-meta">{{ meta(feature) }}</p>
         <p v-if="feature.adjustments.length" class="feature-adjustments">Includes {{ feature.adjustments.join(', ') }}</p>
         <p class="feature-summary">{{ feature.summary }}</p>
+        <template v-if="feature.state?.story">
+          <p v-if="readonly" class="feature-meta">{{ feature.state.active ? 'Goal completed' : 'Goal open' }}</p>
+          <button v-else type="button" class="switch" :aria-pressed="feature.state.active" @click="$emit('toggleState', feature.state.id)">Goal completed</button>
+        </template>
       </div>
     </div>
   </section>

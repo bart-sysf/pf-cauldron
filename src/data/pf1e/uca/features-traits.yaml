@@ -1,0 +1,830 @@
+# Pathfinder RPG Ultimate Campaign character traits (pp. 51-65). Mechanics collected 2026-11-30 from Archives of Nethys (https://aonprd.com/Traits.aspx), Open Game Content
+# under the OGL 1.0a. Flavor text is left out.
+
+kind: features
+entries:
+  - id: "uca-trait-axe-to-grind"
+    name: "Axe to Grind"
+    source: { kind: "option", optionIds: ["uca-trait-axe-to-grind"], levelOf: [] }
+    summary: "+1 trait bonus on damage rolls against foes that no other creature threatens."
+    effects:
+      - { kind: "stat-modifier", stat: "damage", value: 1, bonusType: "trait", vs: "against a foe only you threaten" }
+  - id: "uca-trait-battlefield-disciple"
+    name: "Battlefield Disciple"
+    source: { kind: "option", optionIds: ["uca-trait-battlefield-disciple"], levelOf: [] }
+    summary: "+2 trait bonus on Heal checks to stabilize a dying creature. The bonus you give with aid another on attack rolls in combat increases by 1."
+    effects:
+      - { kind: "skill-modifier", skill: "heal", value: 2, bonusType: "trait", vs: "to stabilize a dying creature" }
+  - id: "uca-trait-black-powder-bravado"
+    name: "Black Powder Bravado"
+    source: { kind: "option", optionIds: ["uca-trait-black-powder-bravado"], levelOf: [] }
+    summary: "Once per day, when a deed's attack roll misses, reroll it and take the second result."
+    effects: []
+  - id: "uca-trait-black-powder-fortune"
+    name: "Black Powder Fortune"
+    source: { kind: "option", optionIds: ["uca-trait-black-powder-fortune"], levelOf: [] }
+    summary: "While wielding a firearm, +2 trait bonus on saving throws against curse, fear and emotion effects."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "trait", vs: "curse, fear and emotion effects while wielding a firearm" }
+  - id: "uca-trait-black-powder-interjection"
+    name: "Black Powder Interjection"
+    source: { kind: "option", optionIds: ["uca-trait-black-powder-interjection"], levelOf: [] }
+    summary: "Once per day, when a firearm attack interrupts a spell, regain 1 grit point."
+    effects: []
+  - id: "uca-trait-bloodthirsty"
+    name: "Bloodthirsty"
+    source: { kind: "option", optionIds: ["uca-trait-bloodthirsty"], levelOf: [] }
+    summary: "When an attack drops a foe to 0 or fewer hit points or confirms a critical hit, it deals 1 extra point of damage as a trait bonus. Multiplied on a critical hit."
+    effects:
+      - { kind: "stat-modifier", stat: "damage", value: 1, bonusType: "trait", vs: "when the attack drops a foe to 0 hp or confirms a critical hit" }
+  - id: "uca-trait-cold-and-calculating"
+    name: "Cold and Calculating"
+    source: { kind: "option", optionIds: ["uca-trait-cold-and-calculating"], levelOf: [] }
+    summary: "+1 trait bonus on Bluff checks against favored enemies that share a subtype with you, and on attack rolls against them in a surprise round."
+    effects:
+      - { kind: "skill-modifier", skill: "bluff", value: 1, bonusType: "trait", vs: "against favored enemies of your own subtype" }
+  - id: "uca-trait-dedicated-defender"
+    name: "Dedicated Defender"
+    source: { kind: "option", optionIds: ["uca-trait-dedicated-defender"], levelOf: [] }
+    summary: "+1 trait bonus on attack rolls and on caster level checks to overcome spell resistance while adjacent to a dying or disabled ally, animal companion, familiar or mount."
+    effects:
+      - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "trait", vs: "while adjacent to a dying or disabled ally" }
+  - id: "uca-trait-dispelled-battler"
+    name: "Dispelled Battler"
+    source: { kind: "option", optionIds: ["uca-trait-dispelled-battler"], levelOf: [] }
+    summary: "+1 trait bonus on weapon attack and damage rolls inside an antimagic field, and for 1 round after a dispel magic targets you."
+    effects:
+      - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "trait", vs: "in antimagic or for 1 round after dispel magic targets you" }
+      - { kind: "stat-modifier", stat: "damage", value: 1, bonusType: "trait", vs: "in antimagic or for 1 round after dispel magic targets you" }
+  - id: "uca-trait-easy-way-or-the-hard-way"
+    name: "Easy Way or the Hard Way"
+    source: { kind: "option", optionIds: ["uca-trait-easy-way-or-the-hard-way"], levelOf: [] }
+    summary: "Dealing nonlethal damage to a favored enemy with a lethal weapon gives a –2 penalty instead of –4."
+    effects: []
+  - id: "uca-trait-evasive-sting"
+    name: "Evasive Sting"
+    source: { kind: "option", optionIds: ["uca-trait-evasive-sting"], levelOf: [] }
+    summary: "+1 dodge bonus to AC against favored enemies at least two sizes larger than you."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: dodge, vs: "against favored enemies two or more sizes larger" }
+  - id: "uca-trait-faith-s-hunter"
+    name: "Faith's Hunter"
+    source: { kind: "option", optionIds: ["uca-trait-faith-s-hunter"], levelOf: [] }
+    summary: "Each critical hit you confirm against a favored enemy extends a divine spell affecting you by 1 round. Instantaneous spells are not affected."
+    effects: []
+  - id: "uca-trait-hidden-hand"
+    name: "Hidden Hand"
+    source: { kind: "option", optionIds: ["uca-trait-hidden-hand"], levelOf: [] }
+    summary: "+1 trait bonus on Sleight of Hand checks to conceal a light weapon, and on attack rolls with a light weapon in a surprise round."
+    effects:
+      - { kind: "skill-modifier", skill: "sleight-of-hand", value: 1, bonusType: "trait", vs: "to conceal a light weapon" }
+  - id: "uca-trait-hunter-s-knack"
+    name: "Hunter's Knack"
+    source: { kind: "option", optionIds: ["uca-trait-hunter-s-knack"], levelOf: [] }
+    summary: "+1 trait bonus on attack rolls against favored enemies made as part of a readied action."
+    effects:
+      - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "trait", vs: "readied attacks against favored enemies" }
+  - id: "uca-trait-indelible-ire"
+    name: "Indelible Ire"
+    source: { kind: "option", optionIds: ["uca-trait-indelible-ire"], levelOf: [] }
+    summary: "Each time a critical hit is confirmed against you, gain a +1 trait bonus on attack rolls for 1 round."
+    effects: []
+  - id: "uca-trait-just-like-new"
+    name: "Just Like New"
+    source: { kind: "option", optionIds: ["uca-trait-just-like-new"], levelOf: [] }
+    summary: "Restoring your starting firearm from broken to masterwork the first time costs 150 gp instead of 300 gp. The attack penalty for using a broken firearm is –1 instead of –2."
+    effects: []
+  - id: "uca-trait-kin-guardian"
+    name: "Kin Guardian"
+    source: { kind: "option", optionIds: ["uca-trait-kin-guardian"], levelOf: [] }
+    summary: "When you use aid another to give a family member a bonus to AC, the bonus increases by 2."
+    effects: []
+  - id: "uca-trait-larger-than-life"
+    name: "Larger Than Life"
+    source: { kind: "option", optionIds: ["uca-trait-larger-than-life"], levelOf: [] }
+    summary: "While wielding a firearm, you count as one size category larger when you use Intimidate."
+    effects: []
+  - id: "uca-trait-martial-performer"
+    name: "Martial Performer"
+    source: { kind: "option", optionIds: ["uca-trait-martial-performer"], levelOf: [] }
+    summary: "When you gain a monk bonus feat, you can take a performance feat you qualify for instead."
+    effects: []
+  - id: "uca-trait-nature-s-mimic"
+    name: "Nature's Mimic"
+    source: { kind: "option", optionIds: ["uca-trait-nature-s-mimic"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (nature), which is always a class skill. You can attempt untrained Knowledge (nature) checks about animals tied to your style feats."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-nature", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "knowledge-nature" }
+  - id: "uca-trait-never-stop-shooting"
+    name: "Never Stop Shooting"
+    source: { kind: "option", optionIds: ["uca-trait-never-stop-shooting"], levelOf: [] }
+    summary: "At 0 or fewer hit points but not dead, you can act as if disabled, but only to draw, reload or fire a firearm. With Diehard, use Wisdom instead of Constitution for the death threshold."
+    effects: []
+  - id: "uca-trait-reckless"
+    name: "Reckless"
+    source: { kind: "option", optionIds: ["uca-trait-reckless"], levelOf: [] }
+    summary: "+1 bonus on Acrobatics checks. Acrobatics is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "acrobatics", value: 1, bonusType: "untyped" }
+      - { kind: "class-skill", skill: "acrobatics" }
+  - id: "uca-trait-reckless-contempt"
+    name: "Reckless Contempt"
+    source: { kind: "option", optionIds: ["uca-trait-reckless-contempt"], levelOf: [] }
+    summary: "When firing a firearm provokes an attack of opportunity, +1 trait bonus on that attack roll."
+    effects: []
+  - id: "uca-trait-resolve-of-the-rejected"
+    name: "Resolve of the Rejected"
+    source: { kind: "option", optionIds: ["uca-trait-resolve-of-the-rejected"], levelOf: [] }
+    summary: "+1 trait bonus on saving throws against charm and compulsion effects. Once per day, a successful save against one regains 1 grit point."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "trait", vs: "charm and compulsion effects" }
+  - id: "uca-trait-scarred-descendant"
+    name: "Scarred Descendant"
+    source: { kind: "option", optionIds: ["uca-trait-scarred-descendant"], levelOf: [] }
+    summary: "+1 trait bonus on rolls to confirm critical hits against favored enemies of your own subtype, and on Survival checks to track them."
+    effects:
+      - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "trait", vs: "to confirm critical hits against favored enemies of your own subtype" }
+  - id: "uca-trait-startling-report"
+    name: "Startling Report"
+    source: { kind: "option", optionIds: ["uca-trait-startling-report"], levelOf: [] }
+    summary: "After you fire a firearm, +2 trait bonus on Intimidate checks for 1 round against creatures that heard the shot."
+    effects:
+      - { kind: "skill-modifier", skill: "intimidate", value: 2, bonusType: "trait", vs: "for 1 round after firing a firearm" }
+  - id: "uca-trait-surprise-weapon"
+    name: "Surprise Weapon"
+    source: { kind: "option", optionIds: ["uca-trait-surprise-weapon"], levelOf: [] }
+    summary: "+2 trait bonus on attack rolls with improvised weapons."
+    effects:
+      - { kind: "stat-modifier", stat: "attack", value: 2, bonusType: "trait", vs: "with improvised weapons" }
+  - id: "uca-trait-tactician"
+    name: "Tactician"
+    source: { kind: "option", optionIds: ["uca-trait-tactician"], levelOf: [] }
+    summary: "+1 trait bonus on initiative checks. Once per day, +2 trait bonus on the attack roll of an attack of opportunity."
+    effects:
+      - { kind: "stat-modifier", stat: "initiative", value: 1, bonusType: "trait" }
+  - id: "uca-trait-unblemished-barrel"
+    name: "Unblemished Barrel"
+    source: { kind: "option", optionIds: ["uca-trait-unblemished-barrel"], levelOf: [] }
+    summary: "+1 trait bonus on Craft (alchemy) and Craft (weapons) checks. Removing the broken condition from a firearm takes 30 minutes."
+    effects:
+      - { kind: "skill-modifier", skill: "craft-alchemy", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "craft-weapons", value: 1, bonusType: "trait" }
+  - id: "uca-trait-vigilant-battler"
+    name: "Vigilant Battler"
+    source: { kind: "option", optionIds: ["uca-trait-vigilant-battler"], levelOf: [] }
+    summary: "+1 trait bonus on Sense Motive checks, +2 instead to counter a feint in combat."
+    effects:
+      - { kind: "skill-modifier", skill: "sense-motive", value: 1, bonusType: "trait" }
+  - id: "uca-trait-beacon-of-faith"
+    name: "Beacon of Faith"
+    source: { kind: "option", optionIds: ["uca-trait-beacon-of-faith"], levelOf: [] }
+    summary: "Once per day as a free action, treat your caster level as 2 higher for one domain granted power or domain spell."
+    effects: []
+  - id: "uca-trait-blessed"
+    name: "Blessed"
+    source: { kind: "option", optionIds: ["uca-trait-blessed"], levelOf: [] }
+    summary: "Once per day as a swift action, +1 trait bonus on all saving throws for 1 round."
+    effects: []
+  - id: "uca-trait-disdainful-defender"
+    name: "Disdainful Defender"
+    source: { kind: "option", optionIds: ["uca-trait-disdainful-defender"], levelOf: [] }
+    summary: "+2 trait bonus on Will saves against divine spells, except from casters of your own deity."
+    effects:
+      - { kind: "stat-modifier", stat: "will", value: 2, bonusType: "trait", vs: "divine spells from casters of another faith" }
+  - id: "uca-trait-fate-s-favored"
+    name: "Fate's Favored"
+    source: { kind: "option", optionIds: ["uca-trait-fate-s-favored"], levelOf: [] }
+    summary: "Whenever you have a luck bonus of any kind, it increases by 1."
+    effects: []
+  - id: "uca-trait-fearless-defiance"
+    name: "Fearless Defiance"
+    source: { kind: "option", optionIds: ["uca-trait-fearless-defiance"], levelOf: [] }
+    summary: "+1 trait bonus on saving throws against fear. After a successful save against fear, +1 trait bonus on attack rolls against favored enemies for 1 round."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "trait", vs: "fear effects" }
+  - id: "uca-trait-focused-disciple"
+    name: "Focused Disciple"
+    source: { kind: "option", optionIds: ["uca-trait-focused-disciple"], levelOf: [] }
+    summary: "+2 trait bonus on saving throws against charm and compulsion effects."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "trait", vs: "charm and compulsion effects" }
+  - id: "uca-trait-inspired"
+    name: "Inspired"
+    source: { kind: "option", optionIds: ["uca-trait-inspired"], levelOf: [] }
+    summary: "Once per day as a free action, roll twice on a skill or ability check and take the better result."
+    effects: []
+  - id: "uca-trait-martial-manuscript"
+    name: "Martial Manuscript"
+    source: { kind: "option", optionIds: ["uca-trait-martial-manuscript"], levelOf: [] }
+    summary: "+2 trait bonus on rolls to confirm critical hits with unarmed strikes or monk weapons."
+    effects:
+      - { kind: "stat-modifier", stat: "attack", value: 2, bonusType: "trait", vs: "to confirm critical hits with unarmed strikes or monk weapons" }
+  - id: "uca-trait-oathbound"
+    name: "Oathbound"
+    source: { kind: "option", optionIds: ["uca-trait-oathbound"], levelOf: [] }
+    summary: "Once per day, reroll a saving throw against a charm or compulsion effect and take the second result."
+    effects: []
+  - id: "uca-trait-omen"
+    name: "Omen"
+    source: { kind: "option", optionIds: ["uca-trait-omen"], levelOf: [] }
+    summary: "+1 trait bonus on Intimidate checks, which is always a class skill. Once per day, demoralize as a swift action."
+    effects:
+      - { kind: "skill-modifier", skill: "intimidate", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "intimidate" }
+  - id: "uca-trait-planar-savant"
+    name: "Planar Savant"
+    source: { kind: "option", optionIds: ["uca-trait-planar-savant"], levelOf: [] }
+    summary: "Use your Charisma modifier instead of Intelligence on Knowledge (planes) checks."
+    effects: []
+  - id: "uca-trait-principled"
+    name: "Principled"
+    source: { kind: "option", optionIds: ["uca-trait-principled"], levelOf: [] }
+    summary: "–2 penalty on Bluff checks. +2 trait bonus on saving throws against charm, compulsion and emotion effects."
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: -2, bonusType: untyped }
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "trait", vs: "charm, compulsion and emotion effects" }
+  - id: "uca-trait-prophesied"
+    name: "Prophesied"
+    source: { kind: "option", optionIds: ["uca-trait-prophesied"], levelOf: [] }
+    summary: "+1 trait bonus on Diplomacy and Intimidate checks with creatures that know you or your reputation."
+    effects:
+      - { kind: "skill-modifier", skill: "diplomacy", value: 1, bonusType: "trait", vs: "with those who know your reputation" }
+      - { kind: "skill-modifier", skill: "intimidate", value: 1, bonusType: "trait", vs: "with those who know your reputation" }
+  - id: "uca-trait-reincarnated"
+    name: "Reincarnated"
+    source: { kind: "option", optionIds: ["uca-trait-reincarnated"], levelOf: [] }
+    summary: "+2 trait bonus on saving throws against fear and death effects."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "trait", vs: "fear and death effects" }
+  - id: "uca-trait-schooled-inquisitor"
+    name: "Schooled Inquisitor"
+    source: { kind: "option", optionIds: ["uca-trait-schooled-inquisitor"], levelOf: [] }
+    summary: "+2 trait bonus on Knowledge (planes) and Knowledge (religion) checks to identify a creature's abilities and weaknesses."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-planes", value: 2, bonusType: "trait", vs: "to identify creatures" }
+      - { kind: "skill-modifier", skill: "knowledge-religion", value: 2, bonusType: "trait", vs: "to identify creatures" }
+  - id: "uca-trait-spirit-sense"
+    name: "Spirit Sense"
+    source: { kind: "option", optionIds: ["uca-trait-spirit-sense"], levelOf: [] }
+    summary: "+2 trait bonus on Perception checks to avoid surprise and to notice invisible or incorporeal creatures."
+    effects:
+      - { kind: "skill-modifier", skill: "perception", value: 2, bonusType: "trait", vs: "to avoid surprise or notice invisible or incorporeal creatures" }
+  - id: "uca-trait-tireless-avenger"
+    name: "Tireless Avenger"
+    source: { kind: "option", optionIds: ["uca-trait-tireless-avenger"], levelOf: [] }
+    summary: "While pursuing a favored enemy, the forced-march Constitution DC rises by 1 per extra hour instead of 2."
+    effects: []
+  - id: "uca-trait-wanderer-s-shroud"
+    name: "Wanderer's Shroud"
+    source: { kind: "option", optionIds: ["uca-trait-wanderer-s-shroud"], levelOf: [] }
+    summary: "Diplomacy checks to gather information about you take a –1 penalty. +1 trait bonus on saving throws against scrying and mind-reading effects."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "trait", vs: "scrying and mind-reading effects" }
+  - id: "uca-trait-zealous-striker"
+    name: "Zealous Striker"
+    source: { kind: "option", optionIds: ["uca-trait-zealous-striker"], levelOf: [] }
+    summary: "While your destruction judgment is active, +1 trait bonus on damage rolls against divine casters of another deity."
+    effects:
+      - { kind: "stat-modifier", stat: "damage", value: 1, bonusType: "trait", vs: "against divine casters of another deity during destruction judgment" }
+  - id: "uca-trait-air-touched"
+    name: "Air-Touched"
+    source: { kind: "option", optionIds: ["uca-trait-air-touched"], levelOf: [] }
+    summary: "DR 1/— against air creatures and attacks with the air type."
+    effects:
+      - { kind: "defense", defense: "dr", label: "— against air creatures and air attacks", value: 1 }
+  - id: "uca-trait-alchemical-adept"
+    name: "Alchemical Adept"
+    source: { kind: "option", optionIds: ["uca-trait-alchemical-adept"], levelOf: [] }
+    summary: "+2 trait bonus on Craft (alchemy) checks to craft alchemical items. Failing by 5 or more without a natural 1 doesn't ruin the raw materials."
+    effects:
+      - { kind: "skill-modifier", skill: "craft-alchemy", value: 2, bonusType: "trait", vs: "to craft alchemical items" }
+  - id: "uca-trait-alchemical-intuition"
+    name: "Alchemical Intuition"
+    source: { kind: "option", optionIds: ["uca-trait-alchemical-intuition"], levelOf: [] }
+    summary: "Once per day as a free action, add your Charisma modifier (minimum 0) as a trait bonus to a Craft (alchemy) check after the roll."
+    effects: []
+  - id: "uca-trait-arcane-revitalization"
+    name: "Arcane Revitalization"
+    source: { kind: "option", optionIds: ["uca-trait-arcane-revitalization"], levelOf: [] }
+    summary: "Once per day, when you confirm a critical hit with a weapon, regain 1 arcane pool point."
+    effects: []
+  - id: "uca-trait-arcane-temper"
+    name: "Arcane Temper"
+    source: { kind: "option", optionIds: ["uca-trait-arcane-temper"], levelOf: [] }
+    summary: "+1 trait bonus on concentration checks and initiative checks."
+    effects:
+      - { kind: "stat-modifier", stat: "initiative", value: 1, bonusType: "trait" }
+  - id: "uca-trait-ascendant-recollection"
+    name: "Ascendant Recollection"
+    source: { kind: "option", optionIds: ["uca-trait-ascendant-recollection"], levelOf: [] }
+    summary: "Your sorcerer level counts as 1 higher for your 1st-level bloodline power."
+    effects: []
+  - id: "uca-trait-bladed-magic"
+    name: "Bladed Magic"
+    source: { kind: "option", optionIds: ["uca-trait-bladed-magic"], levelOf: [] }
+    summary: "+1 trait bonus on Craft checks to make masterwork or magic weapons. Your arcane pool weapon enhancement lasts 2 minutes instead of 1."
+    effects: []
+  - id: "uca-trait-cross-disciplined"
+    name: "Cross-Disciplined"
+    source: { kind: "option", optionIds: ["uca-trait-cross-disciplined"], levelOf: [] }
+    summary: "Once per day, cast a prepared spell that is on both the magus and wizard lists at +1 caster level."
+    effects: []
+  - id: "uca-trait-cross-knowledge"
+    name: "Cross-Knowledge"
+    source: { kind: "option", optionIds: ["uca-trait-cross-knowledge"], levelOf: [] }
+    summary: "Once per day, an extract on both the alchemist and wizard lists is treated as 1 caster level higher."
+    effects: []
+  - id: "uca-trait-desperate-resolve"
+    name: "Desperate Resolve"
+    source: { kind: "option", optionIds: ["uca-trait-desperate-resolve"], levelOf: [] }
+    summary: "+1 trait bonus on concentration checks, +4 instead while grappled, pinned, entangled or in violent weather."
+    effects: []
+  - id: "uca-trait-earth-touched"
+    name: "Earth-Touched"
+    source: { kind: "option", optionIds: ["uca-trait-earth-touched"], levelOf: [] }
+    summary: "DR 1/— against earth creatures and attacks with the earth type."
+    effects:
+      - { kind: "defense", defense: "dr", label: "— against earth creatures and earth attacks", value: 1 }
+  - id: "uca-trait-eldritch-delver"
+    name: "Eldritch Delver"
+    source: { kind: "option", optionIds: ["uca-trait-eldritch-delver"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (dungeoneering) and Knowledge (history). Conjuration (teleportation) spells you cast are at +1 caster level."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-dungeoneering", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "knowledge-history", value: 1, bonusType: "trait" }
+  - id: "uca-trait-enduring-mutagen"
+    name: "Enduring Mutagen"
+    source: { kind: "option", optionIds: ["uca-trait-enduring-mutagen"], levelOf: [] }
+    summary: "Your mutagen's bonuses and penalties last 1 additional minute per alchemist level."
+    effects: []
+  - id: "uca-trait-flame-touched"
+    name: "Flame-Touched"
+    source: { kind: "option", optionIds: ["uca-trait-flame-touched"], levelOf: [] }
+    summary: "DR 1/— against fire creatures and attacks with the fire type."
+    effects:
+      - { kind: "defense", defense: "dr", label: "— against fire creatures and fire attacks", value: 1 }
+  - id: "uca-trait-focused-burn"
+    name: "Focused Burn"
+    source: { kind: "option", optionIds: ["uca-trait-focused-burn"], levelOf: [] }
+    summary: "Fire bombs deal 1 extra fire damage on a direct hit for each 2d6 of fire damage (minimum 1). Not on splash damage."
+    effects: []
+  - id: "uca-trait-greater-purpose"
+    name: "Greater Purpose"
+    source: { kind: "option", optionIds: ["uca-trait-greater-purpose"], levelOf: [] }
+    summary: "+1 trait bonus on saving throws against death effects and on Constitution checks to stabilize."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "trait", vs: "death effects" }
+  - id: "uca-trait-kin-bond"
+    name: "Kin Bond"
+    source: { kind: "option", optionIds: ["uca-trait-kin-bond"], levelOf: [] }
+    summary: "Once per day, when you fail a save with your willing sibling within 30 feet, reroll it with your sibling's modifier (+2 for twins). If the reroll fails, you and your sibling are dazed for 1 round."
+    effects: []
+  - id: "uca-trait-knowledgeable-caster"
+    name: "Knowledgeable Caster"
+    source: { kind: "option", optionIds: ["uca-trait-knowledgeable-caster"], levelOf: [] }
+    summary: "Once per day, cast a divination spell at +1 caster level. +1 trait bonus on Knowledge checks tied to your sorcerer bloodline."
+    effects: []
+  - id: "uca-trait-magic-crafter"
+    name: "Magic Crafter"
+    source: { kind: "option", optionIds: ["uca-trait-magic-crafter"], levelOf: [] }
+    summary: "+1 trait bonus on Appraise checks and a +1 bonus on Craft checks to craft magic items."
+    effects:
+      - { kind: "skill-modifier", skill: "appraise", value: 1, bonusType: "trait" }
+  - id: "uca-trait-malleable-magic"
+    name: "Malleable Magic"
+    source: { kind: "option", optionIds: ["uca-trait-malleable-magic"], levelOf: [] }
+    summary: "Once per day as a swift action, lose a 1st- to 3rd-level magus spell to regain 1 arcane pool point."
+    effects: []
+  - id: "uca-trait-meticulous-concoction"
+    name: "Meticulous Concoction"
+    source: { kind: "option", optionIds: ["uca-trait-meticulous-concoction"], levelOf: [] }
+    summary: "Once per day, +2 trait bonus to one bomb's save DC, or extend one extract by 2 rounds."
+    effects: []
+  - id: "uca-trait-outcast-s-intuition"
+    name: "Outcast's Intuition"
+    source: { kind: "option", optionIds: ["uca-trait-outcast-s-intuition"], levelOf: [] }
+    summary: "+1 trait bonus on Sense Motive, which is always a class skill. +1 caster level against attempts to dispel your magic."
+    effects:
+      - { kind: "skill-modifier", skill: "sense-motive", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "sense-motive" }
+  - id: "uca-trait-partial-protege"
+    name: "Partial Protege"
+    source: { kind: "option", optionIds: ["uca-trait-partial-protege"], levelOf: [] }
+    summary: "+1 trait bonus on Bluff checks and on Use Magic Device checks to emulate a class feature."
+    effects:
+      - { kind: "skill-modifier", skill: "bluff", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "use-magic-device", value: 1, bonusType: "trait", vs: "to emulate a class feature" }
+  - id: "uca-trait-perfectionist-s-brew"
+    name: "Perfectionist's Brew"
+    source: { kind: "option", optionIds: ["uca-trait-perfectionist-s-brew"], levelOf: [] }
+    summary: "+2 trait bonus on Craft (alchemy) checks and on Spellcraft checks to brew potions."
+    effects:
+      - { kind: "skill-modifier", skill: "craft-alchemy", value: 2, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "spellcraft", value: 2, bonusType: "trait", vs: "to brew potions" }
+  - id: "uca-trait-possessed"
+    name: "Possessed"
+    source: { kind: "option", optionIds: ["uca-trait-possessed"], levelOf: [] }
+    summary: "Once per day, attempt any Knowledge check untrained, with a +2 trait bonus if that skill can normally be used untrained."
+    effects: []
+  - id: "uca-trait-pragmatic-activator"
+    name: "Pragmatic Activator"
+    source: { kind: "option", optionIds: ["uca-trait-pragmatic-activator"], levelOf: [] }
+    summary: "Use your Intelligence modifier instead of Charisma on Use Magic Device checks."
+    effects: []
+  - id: "uca-trait-precise-treatment"
+    name: "Precise Treatment"
+    source: { kind: "option", optionIds: ["uca-trait-precise-treatment"], levelOf: [] }
+    summary: "+1 trait bonus on Heal checks. Use your Intelligence modifier instead of Wisdom on Heal checks."
+    effects:
+      - { kind: "skill-modifier", skill: "heal", value: 1, bonusType: "trait" }
+  - id: "uca-trait-reluctant-apprentice"
+    name: "Reluctant Apprentice"
+    source: { kind: "option", optionIds: ["uca-trait-reluctant-apprentice"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (arcana), and you can use it untrained."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-arcana", value: 1, bonusType: "trait" }
+      - { kind: "untrained-skill", skill: "knowledge-arcana" }
+  - id: "uca-trait-resilient-caster"
+    name: "Resilient Caster"
+    source: { kind: "option", optionIds: ["uca-trait-resilient-caster"], levelOf: [] }
+    summary: "+1 caster level against attempts to dispel your spells."
+    effects: []
+  - id: "uca-trait-self-taught-scholar"
+    name: "Self-Taught Scholar"
+    source: { kind: "option", optionIds: ["uca-trait-self-taught-scholar"], levelOf: [] }
+    summary: "+1 trait bonus on Linguistics, which is always a class skill, and on Spellcraft checks to decipher scrolls."
+    effects:
+      - { kind: "skill-modifier", skill: "linguistics", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "linguistics" }
+      - { kind: "skill-modifier", skill: "spellcraft", value: 1, bonusType: "trait", vs: "to decipher scrolls" }
+  - id: "uca-trait-shrouded-casting"
+    name: "Shrouded Casting"
+    source: { kind: "option", optionIds: ["uca-trait-shrouded-casting"], levelOf: [] }
+    summary: "Choose a school. You cast its spells as if you had Eschew Materials."
+    effects: []
+  - id: "uca-trait-storm-touched"
+    name: "Storm-Touched"
+    source: { kind: "option", optionIds: ["uca-trait-storm-touched"], levelOf: [] }
+    summary: "DR 1/— against electricity creatures and electricity attacks."
+    effects:
+      - { kind: "defense", defense: "dr", label: "— against electricity creatures and electricity attacks", value: 1 }
+  - id: "uca-trait-strength-foretold"
+    name: "Strength Foretold"
+    source: { kind: "option", optionIds: ["uca-trait-strength-foretold"], levelOf: [] }
+    summary: "Once per day as a free action, +1 trait bonus to the save DC of one bonus bloodline spell."
+    effects: []
+  - id: "uca-trait-tenacious-shifting"
+    name: "Tenacious Shifting"
+    source: { kind: "option", optionIds: ["uca-trait-tenacious-shifting"], levelOf: [] }
+    summary: "Transmutation spells you cast on yourself last 2 rounds longer. Not instantaneous spells."
+    effects: []
+  - id: "uca-trait-unscathed"
+    name: "Unscathed"
+    source: { kind: "option", optionIds: ["uca-trait-unscathed"], levelOf: [] }
+    summary: "Each energy resistance you have increases by 2."
+    effects: []
+  - id: "uca-trait-unseen-but-not-undone"
+    name: "Unseen but Not Undone"
+    source: { kind: "option", optionIds: ["uca-trait-unseen-but-not-undone"], levelOf: [] }
+    summary: "Once per day, cast a bloodline spell as if with Still Spell, without raising its level."
+    effects: []
+  - id: "uca-trait-unstable-mutagen"
+    name: "Unstable Mutagen"
+    source: { kind: "option", optionIds: ["uca-trait-unstable-mutagen"], levelOf: [] }
+    summary: "Once per day, create an unstable mutagen. Roll d6: 1 = lasts 5 minutes per alchemist level; 2 = 20 minutes per level; 3 = no natural armor bonus; 4 = +2 natural armor; 5 = mental penalty +2; 6 = no mental penalty."
+    effects: []
+  - id: "uca-trait-volatile-conduit"
+    name: "Volatile Conduit"
+    source: { kind: "option", optionIds: ["uca-trait-volatile-conduit"], levelOf: [] }
+    summary: "Once per day as a free action, add 1d4 damage of the same energy type to an acid, cold, electricity or fire spell."
+    effects: []
+  - id: "uca-trait-water-touched"
+    name: "Water-Touched"
+    source: { kind: "option", optionIds: ["uca-trait-water-touched"], levelOf: [] }
+    summary: "DR 1/— against water creatures and water attacks."
+    effects:
+      - { kind: "defense", defense: "dr", label: "— against water creatures and water attacks", value: 1 }
+  - id: "uca-trait-acrobat"
+    name: "Acrobat"
+    source: { kind: "option", optionIds: ["uca-trait-acrobat"], levelOf: [] }
+    summary: "+1 bonus on Acrobatics checks. The accelerated climbing penalty is –2 instead of –5."
+    effects:
+      - { kind: "skill-modifier", skill: "acrobatics", value: 1, bonusType: "untyped" }
+  - id: "uca-trait-ambitious"
+    name: "Ambitious"
+    source: { kind: "option", optionIds: ["uca-trait-ambitious"], levelOf: [] }
+    summary: "+4 trait bonus on Diplomacy checks to influence creatures with at least 5 more Hit Dice than you."
+    effects:
+      - { kind: "skill-modifier", skill: "diplomacy", value: 4, bonusType: "trait", vs: "to influence creatures with 5 or more extra Hit Dice" }
+  - id: "uca-trait-artisan"
+    name: "Artisan"
+    source: { kind: "option", optionIds: ["uca-trait-artisan"], levelOf: [] }
+    summary: "+2 trait bonus on one Craft skill."
+    effects: []
+  - id: "uca-trait-bastard"
+    name: "Bastard"
+    source: { kind: "option", optionIds: ["uca-trait-bastard"], levelOf: [] }
+    summary: "+1 trait bonus on Sense Motive, which is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "sense-motive", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "sense-motive" }
+  - id: "uca-trait-beast-bond"
+    name: "Beast Bond"
+    source: { kind: "option", optionIds: ["uca-trait-beast-bond"], levelOf: [] }
+    summary: "+1 bonus on Handle Animal and Ride. One of them is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "handle-animal", value: 1, bonusType: "untyped" }
+      - { kind: "skill-modifier", skill: "ride", value: 1, bonusType: "untyped" }
+  - id: "uca-trait-bruising-intellect"
+    name: "Bruising Intellect"
+    source: { kind: "option", optionIds: ["uca-trait-bruising-intellect"], levelOf: [] }
+    summary: "Intimidate is always a class skill. Use your Intelligence modifier instead of Charisma on Intimidate checks."
+    effects:
+      - { kind: "class-skill", skill: "intimidate" }
+  - id: "uca-trait-civilized"
+    name: "Civilized"
+    source: { kind: "option", optionIds: ["uca-trait-civilized"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (nobility) and Knowledge (local). Knowledge (local) is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-nobility", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "knowledge-local", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "knowledge-local" }
+  - id: "uca-trait-criminal"
+    name: "Criminal"
+    source: { kind: "option", optionIds: ["uca-trait-criminal"], levelOf: [] }
+    summary: "Choose Disable Device, Intimidate or Sleight of Hand: +1 trait bonus on it, and it is always a class skill."
+    effects: []
+  - id: "uca-trait-destined-diplomat"
+    name: "Destined Diplomat"
+    source: { kind: "option", optionIds: ["uca-trait-destined-diplomat"], levelOf: [] }
+    summary: "+2 trait bonus on Diplomacy checks with outsiders. Diplomacy is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "diplomacy", value: 2, bonusType: "trait", vs: "with outsiders" }
+      - { kind: "class-skill", skill: "diplomacy" }
+  - id: "uca-trait-friend-in-every-town"
+    name: "Friend in Every Town"
+    source: { kind: "option", optionIds: ["uca-trait-friend-in-every-town"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (local) and Diplomacy. One of them is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-local", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "diplomacy", value: 1, bonusType: "trait" }
+  - id: "uca-trait-grief-filled"
+    name: "Grief-Filled"
+    source: { kind: "option", optionIds: ["uca-trait-grief-filled"], levelOf: [] }
+    summary: "+2 trait bonus on saving throws against emotion spells and effects."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "trait", vs: "emotion effects" }
+  - id: "uca-trait-harvester"
+    name: "Harvester"
+    source: { kind: "option", optionIds: ["uca-trait-harvester"], levelOf: [] }
+    summary: "+1 trait bonus on Profession (tanner) or Profession (trapper), which you can use untrained. You don't poison yourself when harvesting poison from venomous creatures."
+    effects: []
+  - id: "uca-trait-imposing-scion"
+    name: "Imposing Scion"
+    source: { kind: "option", optionIds: ["uca-trait-imposing-scion"], levelOf: [] }
+    summary: "+1 trait bonus on Intimidate checks, +2 instead against creatures of your bloodline's type."
+    effects:
+      - { kind: "skill-modifier", skill: "intimidate", value: 1, bonusType: "trait" }
+  - id: "uca-trait-influence"
+    name: "Influence"
+    source: { kind: "option", optionIds: ["uca-trait-influence"], levelOf: [] }
+    summary: "Choose Diplomacy, Intimidate or Sense Motive: +1 trait bonus on it, and it is always a class skill."
+    effects: []
+  - id: "uca-trait-knowing-the-enemy"
+    name: "Knowing the Enemy"
+    source: { kind: "option", optionIds: ["uca-trait-knowing-the-enemy"], levelOf: [] }
+    summary: "+1 trait bonus on the Knowledge skill that identifies your first favored enemy, and that skill is always a class skill."
+    effects: []
+  - id: "uca-trait-life-of-toil"
+    name: "Life of Toil"
+    source: { kind: "option", optionIds: ["uca-trait-life-of-toil"], levelOf: [] }
+    summary: "+1 trait bonus on Fortitude saves."
+    effects:
+      - { kind: "stat-modifier", stat: "fort", value: 1, bonusType: "trait" }
+  - id: "uca-trait-mentored"
+    name: "Mentored"
+    source: { kind: "option", optionIds: ["uca-trait-mentored"], levelOf: [] }
+    summary: "Choose a Craft, Perform or Profession skill: +1 trait bonus on it. +1 trait bonus when you aid another on any skill check."
+    effects: []
+  - id: "uca-trait-mercenary"
+    name: "Mercenary"
+    source: { kind: "option", optionIds: ["uca-trait-mercenary"], levelOf: [] }
+    summary: "+2 trait bonus on Diplomacy, Intimidate and Sense Motive checks to negotiate payment for your services."
+    effects:
+      - { kind: "skill-modifier", skill: "diplomacy", value: 2, bonusType: "trait", vs: "to negotiate payment" }
+      - { kind: "skill-modifier", skill: "intimidate", value: 2, bonusType: "trait", vs: "to negotiate payment" }
+      - { kind: "skill-modifier", skill: "sense-motive", value: 2, bonusType: "trait", vs: "to negotiate payment" }
+  - id: "uca-trait-merchant"
+    name: "Merchant"
+    source: { kind: "option", optionIds: ["uca-trait-merchant"], levelOf: [] }
+    summary: "+1 trait bonus on Appraise checks and on Sense Motive checks while bargaining. Appraise is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "appraise", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "sense-motive", value: 1, bonusType: "trait", vs: "while bargaining" }
+      - { kind: "class-skill", skill: "appraise" }
+  - id: "uca-trait-ordinary"
+    name: "Ordinary"
+    source: { kind: "option", optionIds: ["uca-trait-ordinary"], levelOf: [] }
+    summary: "+4 trait bonus on Stealth checks to hide in a crowd."
+    effects:
+      - { kind: "skill-modifier", skill: "stealth", value: 4, bonusType: "trait", vs: "to hide in a crowd" }
+  - id: "uca-trait-orphaned"
+    name: "Orphaned"
+    source: { kind: "option", optionIds: ["uca-trait-orphaned"], levelOf: [] }
+    summary: "+1 trait bonus on Survival, which is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "survival", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "survival" }
+  - id: "uca-trait-savage"
+    name: "Savage"
+    source: { kind: "option", optionIds: ["uca-trait-savage"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (nature) checks and on Survival checks to get along in the wild. Knowledge (nature) is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-nature", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "survival", value: 1, bonusType: "trait", vs: "to get along in the wild" }
+      - { kind: "class-skill", skill: "knowledge-nature" }
+  - id: "uca-trait-seeker"
+    name: "Seeker"
+    source: { kind: "option", optionIds: ["uca-trait-seeker"], levelOf: [] }
+    summary: "+1 trait bonus on Perception, which is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "perception", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "perception" }
+  - id: "uca-trait-simple-disciple"
+    name: "Simple Disciple"
+    source: { kind: "option", optionIds: ["uca-trait-simple-disciple"], levelOf: [] }
+    summary: "+1 trait bonus on one Craft or Profession skill."
+    effects: []
+  - id: "uca-trait-style-sage"
+    name: "Style Sage"
+    source: { kind: "option", optionIds: ["uca-trait-style-sage"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (history) or Knowledge (local), which becomes a class skill. +1 trait bonus on Diplomacy checks to gather information about anyone with monk levels."
+    effects:
+      - { kind: "skill-modifier", skill: "diplomacy", value: 1, bonusType: "trait", vs: "to gather information about monks" }
+  - id: "uca-trait-talented"
+    name: "Talented"
+    source: { kind: "option", optionIds: ["uca-trait-talented"], levelOf: [] }
+    summary: "+1 trait bonus on one Perform skill. Every Perform skill is always a class skill."
+    effects:
+      - { kind: "class-skill", skill: "perform-act" }
+      - { kind: "class-skill", skill: "perform-comedy" }
+      - { kind: "class-skill", skill: "perform-dance" }
+      - { kind: "class-skill", skill: "perform-keyboard-instruments" }
+      - { kind: "class-skill", skill: "perform-oratory" }
+      - { kind: "class-skill", skill: "perform-percussion-instruments" }
+      - { kind: "class-skill", skill: "perform-sing" }
+      - { kind: "class-skill", skill: "perform-string-instruments" }
+      - { kind: "class-skill", skill: "perform-wind-instruments" }
+  - id: "uca-trait-tireless-logic"
+    name: "Tireless Logic"
+    source: { kind: "option", optionIds: ["uca-trait-tireless-logic"], levelOf: [] }
+    summary: "Once per day, roll twice on an Intelligence-based skill or ability check and take the better result."
+    effects: []
+  - id: "uca-trait-trustworthy"
+    name: "Trustworthy"
+    source: { kind: "option", optionIds: ["uca-trait-trustworthy"], levelOf: [] }
+    summary: "+1 trait bonus on Diplomacy checks and on Bluff checks to fool someone. Diplomacy is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "diplomacy", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "bluff", value: 1, bonusType: "trait", vs: "to fool someone" }
+      - { kind: "class-skill", skill: "diplomacy" }
+  - id: "uca-trait-truth-s-agent"
+    name: "Truth's Agent"
+    source: { kind: "option", optionIds: ["uca-trait-truth-s-agent"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (local) checks and on Diplomacy checks to gather information. Knowledge (local) is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-local", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "diplomacy", value: 1, bonusType: "trait", vs: "to gather information" }
+      - { kind: "class-skill", skill: "knowledge-local" }
+  - id: "uca-trait-unintentional-linguist"
+    name: "Unintentional Linguist"
+    source: { kind: "option", optionIds: ["uca-trait-unintentional-linguist"], levelOf: [] }
+    summary: "+1 trait bonus on Linguistics. You know one extra language: Abyssal, Aquan, Auran, Celestial, Ignan, Infernal or Terran."
+    effects:
+      - { kind: "skill-modifier", skill: "linguistics", value: 1, bonusType: "trait" }
+  - id: "uca-trait-unnatural-revenge"
+    name: "Unnatural Revenge"
+    source: { kind: "option", optionIds: ["uca-trait-unnatural-revenge"], levelOf: [] }
+    summary: "+2 trait bonus on Intimidate checks against animals, fey and plants. Intimidate is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "intimidate", value: 2, bonusType: "trait", vs: "against animals, fey and plants" }
+      - { kind: "class-skill", skill: "intimidate" }
+  - id: "uca-trait-unpredictable"
+    name: "Unpredictable"
+    source: { kind: "option", optionIds: ["uca-trait-unpredictable"], levelOf: [] }
+    summary: "+1 trait bonus on Bluff, which is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "bluff", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "bluff" }
+  - id: "uca-trait-veiled-disciple"
+    name: "Veiled Disciple"
+    source: { kind: "option", optionIds: ["uca-trait-veiled-disciple"], levelOf: [] }
+    summary: "+1 trait bonus on Bluff checks to pass secret messages and on saving throws against charm and compulsion."
+    effects:
+      - { kind: "skill-modifier", skill: "bluff", value: 1, bonusType: "trait", vs: "to pass secret messages" }
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "trait", vs: "charm and compulsion effects" }
+  - id: "uca-trait-weathered-emissary"
+    name: "Weathered Emissary"
+    source: { kind: "option", optionIds: ["uca-trait-weathered-emissary"], levelOf: [] }
+    summary: "+1 trait bonus on Linguistics and Survival. Linguistics is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "linguistics", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "survival", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "linguistics" }
+  - id: "uca-trait-worldly"
+    name: "Worldly"
+    source: { kind: "option", optionIds: ["uca-trait-worldly"], levelOf: [] }
+    summary: "Once per day, roll twice on an untrained skill check and take the better result."
+    effects: []
+  - id: "uca-trait-almost-human"
+    name: "Almost Human"
+    source: { kind: "option", optionIds: ["uca-trait-almost-human"], levelOf: [] }
+    summary: "+4 trait bonus on Disguise checks to pass as human. Disguise is always a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "disguise", value: 4, bonusType: "trait", vs: "to pass as human" }
+      - { kind: "class-skill", skill: "disguise" }
+  - id: "uca-trait-blood-of-dragons"
+    name: "Blood of Dragons"
+    source: { kind: "option", optionIds: ["uca-trait-blood-of-dragons"], levelOf: [] }
+    summary: "Choose one: +1 trait bonus on Perception checks, low-light vision, or +2 trait bonus on saving throws against sleep and paralysis."
+    effects: []
+  - id: "uca-trait-brewmaster"
+    name: "Brewmaster"
+    source: { kind: "option", optionIds: ["uca-trait-brewmaster"], levelOf: [] }
+    summary: "+1 trait bonus on Profession (brewer) and Craft (alchemy) checks. –1 penalty on Diplomacy checks to change the attitude of dwarves who know your family's secret."
+    effects:
+      - { kind: "skill-modifier", skill: "profession-brewer", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "craft-alchemy", value: 1, bonusType: "trait" }
+  - id: "uca-trait-deathtouched"
+    name: "Deathtouched"
+    source: { kind: "option", optionIds: ["uca-trait-deathtouched"], levelOf: [] }
+    summary: "Choose one: +1 trait bonus on Fortitude saves, or +2 trait bonus on saving throws against mind-affecting effects."
+    effects: []
+  - id: "uca-trait-fiend-blood"
+    name: "Fiend Blood"
+    source: { kind: "option", optionIds: ["uca-trait-fiend-blood"], levelOf: [] }
+    summary: "Choose Bluff, Intimidate or Knowledge (planes): +1 trait bonus on it, and it is always a class skill."
+    effects: []
+  - id: "uca-trait-scrapper"
+    name: "Scrapper"
+    source: { kind: "option", optionIds: ["uca-trait-scrapper"], levelOf: [] }
+    summary: "+1 trait bonus on Intimidate checks to demoralize and on Perception checks to avoid being surprised."
+    effects:
+      - { kind: "skill-modifier", skill: "intimidate", value: 1, bonusType: "trait", vs: "to demoralize" }
+      - { kind: "skill-modifier", skill: "perception", value: 1, bonusType: "trait", vs: "to avoid being surprised" }
+  - id: "uca-trait-frontier-forged"
+    name: "Frontier-Forged"
+    source: { kind: "option", optionIds: ["uca-trait-frontier-forged"], levelOf: [] }
+    summary: "Home terrain: any frontier area. +1 trait bonus on Perception checks and a +1 bonus on Survival checks to get along in the wild."
+    effects:
+      - { kind: "skill-modifier", skill: "perception", value: 1, bonusType: "trait" }
+      - { kind: skill-modifier, skill: survival, value: 1, bonusType: untyped, vs: "to get along in the wild" }
+  - id: "uca-trait-sea-souled"
+    name: "Sea-Souled"
+    source: { kind: "option", optionIds: ["uca-trait-sea-souled"], levelOf: [] }
+    summary: "Home terrain: coastline or island. +1 trait bonus on Swim checks. You can always take 10 on Swim checks."
+    effects:
+      - { kind: "skill-modifier", skill: "swim", value: 1, bonusType: "trait" }
+  - id: "uca-trait-surface-stranger"
+    name: "Surface Stranger"
+    source: { kind: "option", optionIds: ["uca-trait-surface-stranger"], levelOf: [] }
+    summary: "Home terrain: underground. The miss chance from concealment caused by darkness is 10% lower for you. Sudden bright light dazzles you for 1 round."
+    effects: []
+  - id: "uca-trait-tundra-child"
+    name: "Tundra Child"
+    source: { kind: "option", optionIds: ["uca-trait-tundra-child"], levelOf: [] }
+    summary: "Home terrain: tundra or cold regions. +4 trait bonus on saving throws against cold conditions and +1 trait bonus on saving throws against cold effects."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 4, bonusType: "trait", vs: "cold conditions" }
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "trait", vs: "cold effects" }
+  - id: "uca-trait-corpse-cannibal"
+    name: "Corpse Cannibal"
+    source: { kind: "option", optionIds: ["uca-trait-corpse-cannibal"], levelOf: [] }
+    summary: "+2 trait bonus on Fortitude saves against disease. You can eat rotting flesh without harm."
+    effects:
+      - { kind: "stat-modifier", stat: "fort", value: 2, bonusType: "trait", vs: "disease" }
+  - id: "uca-trait-pain-is-pleasure"
+    name: "Pain Is Pleasure"
+    source: { kind: "option", optionIds: ["uca-trait-pain-is-pleasure"], levelOf: [] }
+    summary: "+1 trait bonus on Fortitude and Will saves while below half your maximum hit points."
+    effects:
+      - { kind: "stat-modifier", stat: "fort", value: 1, bonusType: "trait", vs: "while below half hit points" }
+      - { kind: "stat-modifier", stat: "will", value: 1, bonusType: "trait", vs: "while below half hit points" }
+  - id: "uca-trait-shadow-whispers"
+    name: "Shadow Whispers"
+    source: { kind: "option", optionIds: ["uca-trait-shadow-whispers"], levelOf: [] }
+    summary: "+1 trait bonus on Knowledge (local) checks and +2 trait bonus on Intimidate checks to demoralize."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-local", value: 1, bonusType: "trait" }
+      - { kind: "skill-modifier", skill: "intimidate", value: 2, bonusType: "trait", vs: "to demoralize" }
+  - id: "uca-trait-voice-of-monsters"
+    name: "Voice of Monsters"
+    source: { kind: "option", optionIds: ["uca-trait-voice-of-monsters"], levelOf: [] }
+    summary: "Once per day, cast speak with animals as a spell-like ability. It also works on aberrations and magical beasts with Intelligence 2 or lower."
+    effects: []
+  - id: "uca-trait-wrecking-wrath"
+    name: "Wrecking Wrath"
+    source: { kind: "option", optionIds: ["uca-trait-wrecking-wrath"], levelOf: [] }
+    summary: "Once per day after hitting with a melee weapon, add your Strength modifier to the damage again (not multiplied for two-handed weapons). The weapon has a 25% chance to gain the broken condition."
+    effects: []

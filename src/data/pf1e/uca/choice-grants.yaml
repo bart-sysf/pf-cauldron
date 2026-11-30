@@ -1,0 +1,8 @@
+kind: choice-grants
+entries:
+  - id: drawbacks
+    name: Drawback
+    groupId: drawbacks
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: false

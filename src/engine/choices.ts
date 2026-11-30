@@ -77,7 +77,9 @@ export interface CharacterIssue {
 
 type Picks = Record<string, string[]>;
 type FinalScores = Record<AbilityId, { score: number | null; modifier: number | null }>;
-type Identity = { race?: Race; characterClass?: CharacterClass; favoredAtStart?: boolean; traits?: AlternateTraits };
+type Identity = {
+  race?: Race; characterClass?: CharacterClass; favoredAtStart?: boolean; traits?: AlternateTraits; activeStates?: readonly string[];
+};
 type Context = Identity & { scores?: FinalScores; rules?: RuleContext };
 type Option = Omit<EvaluatedChoiceOption, 'reason'> & {
   effects: ChoiceEffect[]; blocked?: string; replaces?: string[]; favored?: boolean;
@@ -269,10 +271,16 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
   const { grant } = definition;
   const pool = grant.pool;
   if (pool.kind === 'feats') {
+    const open = catalog.feats.filter((feat) => feat.story && context.rules?.feats?.has(feat.id)
+      && !context.activeStates?.includes(`${feat.id}-goal`));
     return catalog.feats.map((feat) => ({
       id: feat.id, name: feat.name, source: catalog.sourceByKind.feats[feat.id],
       detail: [
-        feat.category === 'combat' ? 'Combat feat' : 'General feat',
+        ...(feat.story && open.some(({ id }) => id !== feat.id)
+          ? [`Warning: ${open.filter(({ id }) => id !== feat.id).map(({ name }) => name).join(', ')} is not completed yet. Ultimate Campaign allows one uncompleted story feat at a time.`]
+          : []),
+        feat.story ? 'Story feat' : feat.category === 'combat' ? 'Combat feat' : 'General feat',
+        ...(feat.story ? [`Goal: ${feat.story.goal}`] : []),
         ...feat.effects.map((effect) => effectDescription(effect, undefined, catalog)), ...(feat.note ? [feat.note] : []),
       ],
       effects: feat.effects,
@@ -461,6 +469,17 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, identity: Id
             owned.push(...candidate.effects.map((effect): OwnedEffect => ({ effect, source: candidate.name, origin: 'feat' })));
             feats.add(candidate.id);
             changed = true;
+          }
+        }
+        // A picked option can add picks of its own, such as an Ultimate Campaign drawback adding a trait.
+        for (const slot of definitions) {
+          if (slot.grant.pool.kind !== 'options') continue;
+          for (const id of slot.picks.slice(0, slot.allowance)) {
+            const option = catalog.choiceOptions.find((entry) => entry.id === id && entry.groupId === slot.grant.groupId
+              && (!entry.grantId || entry.grantId === slot.grant.id));
+            if (!option || firstBlocked(catalog, option.prerequisites, context)) continue;
+            owned.push(...option.effects.filter((effect) => effect.kind === 'extra-choice')
+              .map((effect): OwnedEffect => ({ effect, source: option.name, origin: 'option' })));
           }
         }
         const next = extraAllowance(owned);

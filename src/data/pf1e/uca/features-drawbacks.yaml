@@ -1,0 +1,103 @@
+# Pathfinder RPG Ultimate Campaign drawbacks (pp. 64-65). Mechanics collected 2026-11-30 from Archives of Nethys (https://aonprd.com/Traits.aspx?Type=Drawback) and d20PFSRD (https://www.d20pfsrd.com/traits/drawbacks/), Open Game Content
+# under the OGL 1.0a. Flavor text is left out.
+
+kind: features
+entries:
+  - id: "uca-drawback-attached"
+    name: "Attached"
+    source: { kind: "option", optionIds: ["uca-drawback-attached"], levelOf: [] }
+    summary: "The GM picks a person or object you are attached to. While it is threatened, in danger or held by someone else, you take –1 on Will saves and –2 on saves against fear. If it is lost, killed or destroyed, exchange this drawback for Doubt."
+    effects:
+      - { kind: stat-modifier, stat: will, value: -1, bonusType: untyped, vs: "while your attachment is threatened" }
+      - { kind: stat-modifier, stat: saves, value: -2, bonusType: untyped, vs: "fear effects while your attachment is threatened" }
+  - id: "uca-drawback-avarice"
+    name: "Avarice"
+    source: { kind: "option", optionIds: ["uca-drawback-avarice"], levelOf: [] }
+    summary: "When treasure is divided, you must get at least 10% more than any single companion, or you can't use aid another for the next week."
+    effects: []
+  - id: "uca-drawback-dependent"
+    name: "Dependent"
+    source: { kind: "option", optionIds: ["uca-drawback-dependent"], levelOf: [] }
+    summary: "Whenever you fail a Diplomacy check, you are shaken for 1 hour."
+    effects: []
+  - id: "uca-drawback-doubt"
+    name: "Doubt"
+    source: { kind: "option", optionIds: ["uca-drawback-doubt"], levelOf: [] }
+    summary: "Whenever you fail a skill or ability check, you take a –4 penalty on that type of check for the next hour."
+    effects: []
+  - id: "uca-drawback-family-ties"
+    name: "Family Ties"
+    source: { kind: "option", optionIds: ["uca-drawback-family-ties"], levelOf: [] }
+    summary: "When family asks for something, fulfill it or take –2 on all Wisdom- and Charisma-based ability checks. A DC 20 Will save at the start of each day ends the penalty. You must have family. If you lose them, exchange this drawback for Doubt."
+    effects: []
+  - id: "uca-drawback-headstrong"
+    name: "Headstrong"
+    source: { kind: "option", optionIds: ["uca-drawback-headstrong"], levelOf: [] }
+    summary: "When someone acts or argues against you, you must try to stop or correct them. If you don't, or fail, you are shaken for 1 hour."
+    effects: []
+  - id: "uca-drawback-hedonistic"
+    name: "Hedonistic"
+    source: { kind: "option", optionIds: ["uca-drawback-hedonistic"], levelOf: [] }
+    summary: "At the end of a day without a reward of 10 gp or more and without an hour of pleasure, attempt a DC 20 Fortitude save. On a failure you start the next day fatigued for 4 hours or until you get a reward or pleasure."
+    effects: []
+  - id: "uca-drawback-lovesick"
+    name: "Lovesick"
+    source: { kind: "option", optionIds: ["uca-drawback-lovesick"], levelOf: [] }
+    summary: "The GM picks the person you love. If you are away from them at the start of a day, you take –2 on initiative and Perception checks that day. If love ends, exchange this drawback for Doubt."
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: -2, bonusType: untyped, vs: "on days you start away from your love" }
+      - { kind: skill-modifier, skill: perception, value: -2, bonusType: untyped, vs: "on days you start away from your love" }
+  - id: "uca-drawback-meticulous"
+    name: "Meticulous"
+    source: { kind: "option", optionIds: ["uca-drawback-meticulous"], levelOf: [] }
+    summary: "–2 penalty on checks with skills in which you are untrained."
+    effects: []
+  - id: "uca-drawback-paranoid"
+    name: "Paranoid"
+    source: { kind: "option", optionIds: ["uca-drawback-paranoid"], levelOf: [] }
+    summary: "Anyone using aid another to help you must succeed at a DC 15 check instead of DC 10."
+    effects: []
+  - id: "uca-drawback-power-hungry"
+    name: "Power-Hungry"
+    source: { kind: "option", optionIds: ["uca-drawback-power-hungry"], levelOf: [] }
+    summary: "–2 penalty on Will saves against charm and compulsion effects whose creator promises you wealth or power."
+    effects:
+      - { kind: stat-modifier, stat: will, value: -2, bonusType: untyped, vs: "charm and compulsion that promise wealth or power" }
+  - id: "uca-drawback-pride"
+    name: "Pride"
+    source: { kind: "option", optionIds: ["uca-drawback-pride"], levelOf: [] }
+    summary: "When a creature threatens, accuses or challenges you, –2 on Diplomacy and Sense Motive checks involving it until it apologizes."
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: -2, bonusType: untyped, vs: "with a creature that slighted you" }
+      - { kind: skill-modifier, skill: sense-motive, value: -2, bonusType: untyped, vs: "with a creature that slighted you" }
+  - id: "uca-drawback-provincial"
+    name: "Provincial"
+    source: { kind: "option", optionIds: ["uca-drawback-provincial"], levelOf: [] }
+    summary: "–2 on Diplomacy and Sense Motive checks against creatures whose religion or alignment differs from yours."
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: -2, bonusType: untyped, vs: "against a different religion or alignment" }
+      - { kind: skill-modifier, skill: sense-motive, value: -2, bonusType: untyped, vs: "against a different religion or alignment" }
+  - id: "uca-drawback-sentimental"
+    name: "Sentimental"
+    source: { kind: "option", optionIds: ["uca-drawback-sentimental"], levelOf: [] }
+    summary: "–2 penalty on Perception checks to avoid being surprised and on Reflex saves against traps and hazards."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: -2, bonusType: untyped, vs: "to avoid being surprised" }
+      - { kind: stat-modifier, stat: ref, value: -2, bonusType: untyped, vs: "traps and hazards" }
+  - id: "uca-drawback-vain"
+    name: "Vain"
+    source: { kind: "option", optionIds: ["uca-drawback-vain"], levelOf: [] }
+    summary: "When you fail an opposed Charisma-based check, –2 on all Charisma-based checks for the next 24 hours."
+    effects: []
+  - id: "uca-drawback-xenophobic"
+    name: "Xenophobic"
+    source: { kind: "option", optionIds: ["uca-drawback-xenophobic"], levelOf: [] }
+    summary: "–2 on Diplomacy and Sense Motive checks against creatures of a different race or culture."
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: -2, bonusType: untyped, vs: "against another race or culture" }
+      - { kind: skill-modifier, skill: sense-motive, value: -2, bonusType: untyped, vs: "against another race or culture" }
+  - id: "uca-drawback-zealous"
+    name: "Zealous"
+    source: { kind: "option", optionIds: ["uca-drawback-zealous"], levelOf: [] }
+    summary: "–5 penalty on your first attack roll against a creature you know worships a different religion, with a +2 trait bonus on that attack's damage roll."
+    effects: []

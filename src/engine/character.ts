@@ -1,4 +1,3 @@
-import { traitGrant } from './character-traits';
 import {
   abilityNames, alignmentNames, type AbilityId, type ActivationClock, type ActivationDuration, type ActivationExpiry, type BonusType, type Catalog, type CharacterEffect, type Slot,
 } from '../catalog/types';
@@ -485,6 +484,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   }
   const choiceEvaluator = makeChoiceEvaluator(catalog, oldLevelPicks(choices), {
     race, characterClass, favoredAtStart: Boolean(characterClass && favored.includes(characterClass.id)), traits,
+    activeStates: choices.activeStates ?? [],
   });
   const automaticEffects: SourcedEffect[] = [
     ...raceEffects(race, traits.replaced).map((effect) => ({ effect, source: race!.name })),
@@ -540,8 +540,10 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     const featSlots = evaluated.choiceGroups.flatMap(({ slots }) => slots.flatMap((slot) =>
       slot.featCategory ? slot.selected.filter(({ effective }) => effective).map(({ id }) => ({ id, grantId: slot.id })) : [],
     ));
-    const traitIds = evaluated.choiceGroups.find(({ id }) => id === traitGrant)?.slots
-      .find(({ id }) => id === traitGrant)?.selected.filter(({ effective }) => effective).map(({ id }) => id) ?? [];
+    // Traits, their choices and the Ultimate Campaign drawback behind an extra trait take effect as selected options.
+    const traitIds = ['character-traits', 'character-trait-choices', 'drawbacks'].flatMap((groupId) =>
+      evaluated.choiceGroups.find(({ id }) => id === groupId)?.slots
+        .flatMap(({ selected }) => selected.filter(({ effective }) => effective).map(({ id }) => id)) ?? []);
     const starting: StartingState = { abilities: scores, effects, skillRanks: validRanks, featSlots, traitIds };
     const grants = startingLevelGrants(catalog, choices, starting, pass ? outside : []);
     const progression = characterProgression(catalog, choices, starting, grants);

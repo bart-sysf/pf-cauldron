@@ -57,7 +57,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     else documents.set(key, [file]);
   }
   const manifests: Manifest[] = [];
-  const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind' | 'sourceIdByKind'> = {
+  const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind' | 'sourceIdByKind' | 'reprintedIn'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
     spellGrants: { domains: {}, bloodlines: {}, oracle: {}, witch: {} },
     choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], conditions: [], companions: [],
@@ -69,6 +69,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const typedSources = new Map<string, Map<string, string>>();
   const manifestIds = new Map<string, Map<string, string>>();
   let currentManifest = '';
+  const reprints: { path: string; manifest: string; kind: string; ids: string[]; location: string }[] = [];
   function recordManifest(kind: string, id: string) {
     const byKind = manifestIds.get(kind) ?? new Map<string, string>();
     byKind.set(id, currentManifest);
@@ -116,6 +117,12 @@ export function loadCatalog(files: Record<string, string>): Catalog {
 
     for (const { path: file, document } of sourceFiles) {
       if (document.kind === 'manifest') continue;
+      if (document.kind === 'reprints') {
+        for (const [index, entry] of document.entries.entries()) {
+          reprints.push({ path: file, manifest: manifest.id, kind: entry.kind, ids: entry.ids, location: `${file}: entries.${index}` });
+        }
+        continue;
+      }
       if (document.kind === 'spell-levels') {
         for (const [index, entry] of document.entries.entries()) {
           for (const classId of Object.keys(entry.levels)) {
@@ -215,6 +222,16 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     catalog.spells[index] = { ...spell, levels: { ...spell.levels, ...levels } };
   }
   catalog.classes.sort((a, b) => a.name.localeCompare(b.name));
+  const reprintedIn: Record<string, Record<string, string[]>> = {};
+  for (const { path, manifest: reprinting, kind, ids } of reprints) {
+    for (const id of ids) {
+      const owner = manifestIds.get(kind)?.get(id) ?? fail(path, `unknown ${kind} ${id}`);
+      if (owner === reprinting) fail(path, `${id} already belongs to ${owner}`);
+      const byId = reprintedIn[kind] ??= {};
+      const list = byId[id] ??= [];
+      if (!list.includes(reprinting)) list.push(reprinting);
+    }
+  }
 
   const manifest = manifests.find(({ id }) => id === 'core') ?? manifests[0];
   if (!manifest) fail('catalog', 'missing manifest');
@@ -573,6 +590,10 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     const location = entryLocation('feats', feat.id);
     if (feat.spends) references(`${location}.spends`, [feat.spends], featureIds);
     checkEffects(`${location}.effects`, feat.effects);
+    if (feat.story && !catalog.features.some(({ source, state }) =>
+      source.kind === 'feat' && source.featId === feat.id && state?.id === `${feat.id}-goal` && state.story)) {
+      fail(location.split(': ')[0], `story feat ${feat.id} needs a feature with state ${feat.id}-goal`);
+    }
     if (feat.parameter?.kind === 'skill') references(`${location}.parameter.target`, [feat.parameter.target], skills);
     feat.prerequisites.forEach((predicate, index) => checkOwner(`${entryLocation('feats', feat.id)}.prerequisites.${index}`, predicate));
   }
@@ -648,7 +669,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
 
   catalog.choiceGroups.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
   catalog.choiceGrants.sort((a, b) => a.id.localeCompare(b.id));
-  const loaded: Catalog = { manifest, manifests, ...catalog, sourceById: Object.fromEntries(sourceById),
+  const loaded: Catalog = { manifest, manifests, reprintedIn, ...catalog, sourceById: Object.fromEntries(sourceById),
     sourceByKind: Object.fromEntries([...typedSources].map(([kind, sources]) => [kind, Object.fromEntries(sources)])),
     sourceIdByKind: Object.fromEntries([...manifestIds].map(([kind, ids]) => [kind, Object.fromEntries(ids)])),
   };

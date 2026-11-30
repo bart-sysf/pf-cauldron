@@ -53,9 +53,9 @@ export interface FeatureView {
   adjustments: string[];
   values: { label: string; text: string }[];
   summary: string;
-  state?: { id: string; name: string; active: boolean };
+  state?: { id: string; name: string; active: boolean; story?: true };
 }
-export interface StateView { id: string; name: string; active: boolean; parent?: string; choose?: number; stanceLimit?: number }
+export interface StateView { id: string; name: string; active: boolean; parent?: string; choose?: number; stanceLimit?: number; story?: true }
 export interface Conditional { target: string; value: number; vs: string; sources: string[]; bonusType?: BonusType }
 export interface DefenseView { kind: string; label: string; sources: string[] }
 
@@ -288,7 +288,7 @@ export function evaluateSheet(input: SheetInput) {
     const state = feature.state;
     if (!state) continue;
     const on = state.stance ? activeStances.has(state.id) : input.activeStates.includes(state.id);
-    const parent: StateView = { id: state.id, name: state.name, active: on, ...(state.stance ? { stanceLimit } : {}) };
+    const parent: StateView = { id: state.id, name: state.name, active: on, ...(state.stance ? { stanceLimit } : {}), ...(state.story ? { story: true as const } : {}) };
     states.push(parent);
     if (!state.choices) continue;
     const choose = evaluateScale(state.choose ?? 1, { level, totalLevel, modifiers: baseModifiers }) ?? 1;
@@ -642,12 +642,13 @@ export function evaluateSheet(input: SheetInput) {
     return direct?.name ?? catalog.choiceOptions.find(({ id, featuresOf }) =>
       featuresOf && ids.includes(featuresOf) && input.selected.has(id))?.name;
   };
+  const openStories = active.filter(({ feature }) => feature.state?.story && !activeStates.has(feature.state.id)).length;
   const views = active.map(({ feature, level }) => {
     const { source } = feature;
     const alternate = source.kind === 'option' && source.optionIds.some((id) =>
       catalog.choiceOptions.find((option) => option.id === id)?.groupId === 'alternate-racial-traits');
     const trait = source.kind === 'option' && source.optionIds.some((id) =>
-      catalog.choiceOptions.find((option) => option.id === id)?.groupId === traitGrant);
+      [traitGrant, 'drawbacks'].includes(catalog.choiceOptions.find((option) => option.id === id)?.groupId ?? ''));
     const [rank, group, unlock] = source.kind === 'race'
       ? [0, race?.name ?? source.raceId, 0]
       : alternate ? [0, race?.name ?? '', 0]
@@ -699,6 +700,9 @@ export function evaluateSheet(input: SheetInput) {
       return renderValue(extra ? { ...value, amount: addAmount(value.amount!, extra) } : value, level, baseModifiers, size, totalLevel) ?? [];
     });
     const uses = renderUses(feature, level, baseModifiers, totalLevel, extraUses);
+    if (openStories >= 2 && feature.state?.story && !activeStates.has(feature.state.id)) {
+      notes.push({ label: 'Note', text: 'Ultimate Campaign allows one uncompleted story feat at a time.' });
+    }
     if (feature.id === 'gunslinger-grit' && grit) notes.push({ label: 'Grit', text: `${grit.points} of ${grit.maximum}` });
     if (feature.id === 'gunslinger-nimble' && (!gear.armor || gear.armor.category === 'light') && !deniedDex) {
       notes.push({ label: 'Dodge AC', text: signed(Math.floor((gunslingerLevel + 2) / 4)) });

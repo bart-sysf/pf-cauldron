@@ -19,7 +19,7 @@ const props = defineProps<{
   /** A shared sheet: no edit links, no favorite hearts. */
   readonly?: boolean;
 }>();
-defineEmits<{ toggleFavorite: [id: string] }>();
+defineEmits<{ toggleFavorite: [id: string]; toggleState: [id: string] }>();
 const favorites = computed(() => props.choices.favoriteSkills ?? []);
 /** Favorites first, each group in the table's original order. */
 const skillRows = computed(() => {
@@ -98,7 +98,7 @@ function choiceEntries(group: Group) {
 <template>
   <article class="review-sheet character-dashboard">
     <div class="review-body">
-      <CharacterFeatures v-if="!only" :features="result.features" />
+      <CharacterFeatures v-if="!only" :features="result.features" :readonly="readonly" @toggle-state="$emit('toggleState', $event)" />
       <section v-if="!only" class="review-section" aria-labelledby="information-review-heading">
         <div class="review-section-heading">
           <h2 id="information-review-heading">Character information</h2>

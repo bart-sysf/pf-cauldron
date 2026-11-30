@@ -25,7 +25,7 @@ const tableHref = computed(() => characterHref({ mode: 'table' }, props.characte
       <section class="review-section">
         <h2 id="statistics-heading">Statistics</h2>
         <CharacterStats :stats="result.stats" :abilities="result.abilities" :iterative-attacks="result.progression.iterativeAttacks"
-          :conditionals="result.conditionals" :defenses="result.defenses" :states="readonly ? [] : result.states"
+          :conditionals="result.conditionals" :defenses="result.defenses" :states="readonly ? [] : result.states.filter(({ story }) => !story)"
           :spell-failure="result.stats.spellFailure" :equipment="result.equipment" @toggle-state="$emit('toggleState', $event)" />
         <p v-if="activeEffects.length" class="active-effects">Active: {{ activeEffects.join(', ') }}<template v-if="!readonly"> · <a :href="tableHref">At the table</a></template></p>
       </section>

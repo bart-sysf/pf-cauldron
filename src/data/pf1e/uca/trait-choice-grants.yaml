@@ -1,0 +1,103 @@
+# Pathfinder RPG Ultimate Campaign character traits (pp. 51-65). Mechanics collected 2026-11-30 from Archives of Nethys (https://aonprd.com/Traits.aspx), Open Game Content
+# under the OGL 1.0a. Flavor text is left out.
+
+kind: choice-grants
+entries:
+  - id: "uca-trait-artisan-choice"
+    name: "Artisan Craft skill"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-artisan"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "uca-trait-beast-bond-choice"
+    name: "Beast Bond class skill"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-beast-bond"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "uca-trait-criminal-choice"
+    name: "Criminal skill"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-criminal"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "uca-trait-friend-in-every-town-choice"
+    name: "Friend in Every Town class skill"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-friend-in-every-town"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "uca-trait-harvester-choice"
+    name: "Harvester Profession skill"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-harvester"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "uca-trait-influence-choice"
+    name: "Influence skill"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-influence"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "uca-trait-mentored-choice"
+    name: "Mentored skill"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-mentored"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "uca-trait-simple-disciple-choice"
+    name: "Simple Disciple skill"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-simple-disciple"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "uca-trait-style-sage-choice"
+    name: "Style Sage skill"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-style-sage"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "uca-trait-talented-choice"
+    name: "Talented Perform skill"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-talented"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "uca-trait-unintentional-linguist-choice"
+    name: "Unintentional Linguist language"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-unintentional-linguist"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "uca-trait-blood-of-dragons-choice"
+    name: "Blood of Dragons benefit"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-blood-of-dragons"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "uca-trait-deathtouched-choice"
+    name: "Deathtouched benefit"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-deathtouched"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true
+  - id: "uca-trait-fiend-blood-choice"
+    name: "Fiend Blood skill"
+    groupId: "character-trait-choices"
+    requiresOption: "uca-trait-fiend-blood"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true

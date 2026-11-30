@@ -1,0 +1,258 @@
+# Pathfinder RPG Ultimate Campaign story feats. Mechanics collected 2026-11-30 from d20PFSRD (https://www.d20pfsrd.com/feats/story-feats/), Open Game Content
+# under the OGL 1.0a. Flavor text is left out.
+
+kind: features
+entries:
+  - id: "accursed-story"
+    name: "Accursed"
+    source: { kind: "feat", featId: "accursed-story" }
+    summary: "Spell resistance equal to 5 + your character level. You can't lower it, but your own spells and items still affect you."
+    state: { id: "accursed-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Lift the curse or purge the corruption, as the GM sets." }
+      - { label: "Completion", text: "Lose the benefit's spell resistance. Gain spell resistance 11 + your character level against harmful enchantment, necromancy and transmutation spells and spell-like abilities. You can lower it." }
+    effects: []
+  - id: "arisen-story"
+    name: "Arisen"
+    source: { kind: "feat", featId: "arisen-story" }
+    summary: "You don't die until your negative hit points reach 4 + your Constitution score. Once per day as a standard action, gain 1 temporary hit point per Hit Die for 10 minutes."
+    state: { id: "arisen-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Meet your deity or its herald in person and hear its words." }
+      - { label: "Completion", text: "+2 on saving throws against death and fear effects. Conjuration (healing) spells cast on you are at +1 caster level for their effect on you." }
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: untyped, vs: "death and fear effects", when: arisen-story-goal }
+  - id: "battlefield-healer-story"
+    name: "Battlefield Healer"
+    source: { kind: "feat", featId: "battlefield-healer-story" }
+    summary: "Damage counts as half for the DC of concentration checks."
+    state: { id: "battlefield-healer-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Provoke 20 or more attacks of opportunity by casting conjuration (healing) spells on allies." }
+      - { label: "Completion", text: "You automatically succeed on concentration checks caused by damage when casting conjuration (healing) spells." }
+    effects: []
+  - id: "champion-story"
+    name: "Champion"
+    source: { kind: "feat", featId: "champion-story" }
+    summary: "Swift action: challenge a foe within 50 feet to single combat for +1 on attack rolls and +1 dodge bonus to AC against it. If anyone else attacks either of you, the challenge ends and you take –2 on attacks and AC for 1 round. Not the same foe again within 24 hours."
+    state: { id: "champion-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Defeat an appropriate number of challenging foes in uninterrupted single combat." }
+      - { label: "Completion", text: "The bonuses rise to +2, and confirmed critical hits against the challenged foe deal +1d6 damage." }
+    effects: []
+  - id: "damned-story"
+    name: "Damned"
+    source: { kind: "feat", featId: "damned-story" }
+    summary: "+2 on Charisma checks against evil outsiders and +1 to the DC of your spells and spell-like abilities against them. –2 on Charisma checks against good outsiders."
+    state: { id: "damned-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Trade your soul to an evil outsider." }
+      - { label: "Completion", text: "+2 enhancement bonus to one ability score that only a deity can dispel, and +2 on caster level checks against good outsiders. If you die under the deal, you can be raised only with the outsider's consent." }
+    effects: []
+  - id: "deny-the-reaper-story"
+    name: "Deny the Reaper"
+    source: { kind: "feat", featId: "deny-the-reaper-story" }
+    summary: "+2 on Heal checks (+4 with 10 or more ranks). First aid is a move action. No penalty for treating deadly wounds without a healer's kit."
+    state: { id: "deny-the-reaper-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Bring an ally back from the dead with breath of life or reincarnate." }
+      - { label: "Completion", text: "You and allies within 10 feet get +2 on saves against death effects. Once per day, convert a conjuration (healing) spell of 5th level or higher into breath of life." }
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: untyped, vs: "death effects", when: deny-the-reaper-story-goal }
+  - id: "eldritch-researcher-story"
+    name: "Eldritch Researcher"
+    source: { kind: "feat", featId: "eldritch-researcher-story" }
+    summary: "Spells you created are cast at +1 caster level. +2 on Spellcraft checks (+4 with 10 or more ranks)."
+    state: { id: "eldritch-researcher-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Create a new spell of 6th level or higher." }
+      - { label: "Completion", text: "+1 to the save DC of spells you created. Metamagic on your own spells costs 1 level less, not below the spell's level." }
+    effects: []
+  - id: "fearless-zeal-story"
+    name: "Fearless Zeal"
+    source: { kind: "feat", featId: "fearless-zeal-story" }
+    summary: "Once per day, after the roll, add +2 to an attack roll, caster level check, saving throw or skill check (+4 at 10 or more Hit Dice)."
+    state: { id: "fearless-zeal-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Die pursuing your faith's goals and be brought back to life." }
+      - { label: "Completion", text: "Once per day as a standard action, allies of your faith get a +2 morale bonus on attacks and saves for 1 minute." }
+    effects: []
+  - id: "feral-heart-story"
+    name: "Feral Heart"
+    source: { kind: "feat", featId: "feral-heart-story" }
+    summary: "While you have a morale bonus on Strength or attack rolls, +2 on Dexterity- and Strength-based checks and +1 on Reflex saves."
+    state: { id: "feral-heart-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Woo someone from a civilized culture into a committed, loving relationship." }
+      - { label: "Completion", text: "Penalties from exhausted, fatigued, shaken and sickened start 1 round after you gain the condition." }
+    effects: []
+  - id: "forgotten-past-story"
+    name: "Forgotten Past"
+    source: { kind: "feat", featId: "forgotten-past-story" }
+    summary: "Mind-affecting spells last half as long on you (minimum 1 round). +2 on Perception checks (+4 with 10 or more ranks)."
+    state: { id: "forgotten-past-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Recover a major part of your memories and defeat a challenging foe in the process." }
+      - { label: "Completion", text: "Roll twice on saving throws against mind-affecting effects and take the better result." }
+    effects: []
+  - id: "innocent-blood-story"
+    name: "Innocent Blood"
+    source: { kind: "feat", featId: "innocent-blood-story" }
+    summary: "+2 on Intimidate checks (+4 with 10 or more ranks). Each intelligent creature you slay gives +1 on attack rolls and caster level checks for 1 minute."
+    state: { id: "innocent-blood-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Slay 200 more noncombatants, then slay a challenging foe who hunts you." }
+      - { label: "Completion", text: "Shaken creatures take double the penalties against you." }
+    effects: []
+  - id: "liberator-story"
+    name: "Liberator"
+    source: { kind: "feat", featId: "liberator-story" }
+    summary: "+1 on attack rolls, weapon damage rolls and skill checks when your actions directly free prisoners or slaves."
+    state: { id: "liberator-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Free 200 or more slaves through perilous rescue." }
+      - { label: "Completion", text: "Allies within 20 feet share the benefit. As a standard action, former slaves within 120 feet gain temporary hit points equal to half your level and +1 on saves for 1 hour." }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: untyped, vs: "when freeing prisoners or slaves" }
+      - { kind: stat-modifier, stat: damage, value: 1, bonusType: untyped, vs: "when freeing prisoners or slaves" }
+  - id: "lost-legacy-story"
+    name: "Lost Legacy"
+    source: { kind: "feat", featId: "lost-legacy-story" }
+    summary: "+1 on Charisma-based ability and skill checks."
+    state: { id: "lost-legacy-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Regain the family claim and decisively defeat a challenging foe who denies it." }
+      - { label: "Completion", text: "+1 on Wisdom-based ability and skill checks and Will saves." }
+    effects:
+      - { kind: stat-modifier, stat: will, value: 1, bonusType: untyped, when: lost-legacy-story-goal }
+  - id: "magnum-opus-story"
+    name: "Magnum Opus"
+    source: { kind: "feat", featId: "magnum-opus-story" }
+    summary: "Choose a Craft or Perform skill. When you take 10 on it, treat the roll as 15."
+    state: { id: "magnum-opus-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Sell a work for 25,000 gp or more, perform 10 or more times for 100 or more audiences, or win a ruler's patronage." }
+      - { label: "Completion", text: "+5 on the chosen skill and +2 on other Craft and Perform checks in which you have ranks." }
+    effects: []
+  - id: "monument-builder-story"
+    name: "Monument Builder"
+    source: { kind: "feat", featId: "monument-builder-story" }
+    summary: "Construction you supervise costs 10% less in raw materials. +2 on Knowledge (engineering) checks (+4 with 10 or more ranks)."
+    state: { id: "monument-builder-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Design and build a building worth 100,000 gp or more that has great meaning to you." }
+      - { label: "Completion", text: "Buildings you build are worth 10% more, and you and your workers do double work when you supervise." }
+    effects: []
+  - id: "nation-builder-story"
+    name: "Nation Builder"
+    source: { kind: "feat", featId: "nation-builder-story" }
+    summary: "+2 on Perception, Stealth and Survival checks (+4 with 10 or more ranks) in unclaimed wilderness or land you control."
+    state: { id: "nation-builder-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Explore and conquer 1,000 square miles, decisively defeat a challenging foe, and build a stronghold there." }
+      - { label: "Completion", text: "+2 on initiative, attack rolls and saving throws in the claimed area." }
+    effects:
+      - { kind: "stat-modifier", stat: "initiative", value: 2, bonusType: "untyped", vs: "in your claimed area", when: "nation-builder-story-goal" }
+      - { kind: "stat-modifier", stat: "attack", value: 2, bonusType: "untyped", vs: "in your claimed area", when: "nation-builder-story-goal" }
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "untyped", vs: "in your claimed area", when: "nation-builder-story-goal" }
+  - id: "nemesis-story"
+    name: "Nemesis"
+    source: { kind: "feat", featId: "nemesis-story" }
+    summary: "For each favored class level, including the one you take this feat at, choose two favored class benefits, one of them hit points or a skill point. The nemesis gets +2 on attack and damage rolls against you."
+    state: { id: "nemesis-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Slay your nemesis." }
+      - { label: "Completion", text: "+2 inherent bonus to one ability score. Apply the extra favored class benefit to your earlier favored class levels." }
+    effects: []
+  - id: "prophet-story"
+    name: "Prophet"
+    source: { kind: "feat", featId: "prophet-story" }
+    summary: "When you cast a beneficial spell on an ally (nonevil) or a harmful spell on an enemy (evil), gain +1 sacred or profane bonus to AC for 1 round per spell level."
+    state: { id: "prophet-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Convert an appropriate number of creatures to your deity's faith." }
+      - { label: "Completion", text: "The AC bonus rises to +2 and also applies to saving throws." }
+    effects: []
+  - id: "redemption-story"
+    name: "Redemption"
+    source: { kind: "feat", featId: "redemption-story" }
+    summary: "As an immediate action, add +1 to an ability check, attack roll, saving throw or skill check you just rolled, then you are shaken for 1 minute."
+    state: { id: "redemption-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Regain your lost class features through a quest, decisively defeating a challenging foe." }
+      - { label: "Completion", text: "Once per day, reroll a failed saving throw and keep the second result." }
+    effects: []
+  - id: "shamed-story"
+    name: "Shamed"
+    source: { kind: "feat", featId: "shamed-story" }
+    summary: "+1 on attack rolls and skill checks in a conflict that uninvolved creatures watch."
+    state: { id: "shamed-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Publicly thwart a chosen foe or prove your worth in another way." }
+      - { label: "Completion", text: "Temporary hit points equal to your character level, renewed whenever you rest." }
+    effects: []
+  - id: "stronghold-story"
+    name: "Stronghold"
+    source: { kind: "feat", featId: "stronghold-story" }
+    summary: "Move action: give allies within 60 feet battle orders for +1 morale on attack rolls, +1 dodge bonus to AC, or +1 on one save type."
+    state: { id: "stronghold-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Build or capture a stronghold for 200 troops, staffed by 100 soldiers and supplied for a 6-month siege." }
+      - { label: "Completion", text: "Orders give +2, reach 120 feet, and you can give two different orders at once." }
+    effects: []
+  - id: "thief-of-legend-story"
+    name: "Thief of Legend"
+    source: { kind: "feat", featId: "thief-of-legend-story" }
+    summary: "Once per day, roll twice on a Disable Device check to open a lock or a Sleight of Hand check to pick a pocket and take the better result."
+    state: { id: "thief-of-legend-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Steal a famous treasure worth 50,000 gp or more past 8 traps or challenging guardians, leaving no evidence." }
+      - { label: "Completion", text: "Disarm a trap as it triggers with a Disable Device check at –5, 3 + your Intelligence modifier times per day." }
+    effects: []
+  - id: "town-tamer-story"
+    name: "Town Tamer"
+    source: { kind: "feat", featId: "town-tamer-story" }
+    summary: "In your chosen settlement, Intimidate DCs against you rise by 10, and you get +1 on attack rolls and +1 dodge bonus to AC against criminals (+2 against combat maneuvers)."
+    state: { id: "town-tamer-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Defeat 10 more troublemakers of your level or higher there, and remove a serious criminal threat." }
+      - { label: "Completion", text: "Change your settlement after living 1 week in a new one. +2 on initiative and +1 on saving throws in your chosen settlement." }
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 2, bonusType: untyped, vs: "in your chosen settlement", when: town-tamer-story-goal }
+      - { kind: stat-modifier, stat: saves, value: 1, bonusType: untyped, vs: "in your chosen settlement", when: town-tamer-story-goal }
+  - id: "true-love-story"
+    name: "True Love"
+    source: { kind: "feat", featId: "true-love-story" }
+    summary: "+1 to the save DC and caster level of emotion spells and spell-like abilities. +2 on Sense Motive checks (+4 with 10 or more ranks)."
+    state: { id: "true-love-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Find a way to be with your true love." }
+      - { label: "Completion", text: "+2 on attack rolls, saving throws and skill checks while below one-quarter of your hit points. Lost if the relationship ends." }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, bonusType: untyped, vs: "below one-quarter hit points", when: true-love-story-goal }
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: untyped, vs: "below one-quarter hit points", when: true-love-story-goal }
+  - id: "unforgotten-story"
+    name: "Unforgotten"
+    source: { kind: "feat", featId: "unforgotten-story" }
+    summary: "Nonlethal damage you take is reduced by 1 (minimum 1). +1 on Will saves."
+    state: { id: "unforgotten-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Find your lost loved one alive and decisively defeat a challenging foe who kept you apart." }
+      - { label: "Completion", text: "+1 on all saving throws, replacing the Will bonus." }
+    effects:
+      - { kind: stat-modifier, stat: will, value: 1, bonusType: untyped }
+      - { kind: stat-modifier, stat: fort, value: 1, bonusType: untyped, when: unforgotten-story-goal }
+      - { kind: stat-modifier, stat: ref, value: 1, bonusType: untyped, when: unforgotten-story-goal }
+  - id: "vengeance-story"
+    name: "Vengeance"
+    source: { kind: "feat", featId: "vengeance-story" }
+    summary: "+1 on saving throws, attack rolls and weapon damage rolls against the chosen foe and its known minions."
+    state: { id: "vengeance-story-goal", name: "Goal completed", story: true }
+    values:
+      - { label: "Goal", text: "Thwart the chosen foe." }
+      - { label: "Completion", text: "+1 on all saving throws. It stacks with the benefit against the foe." }
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "untyped", vs: "against your chosen foe and its minions" }
+      - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "untyped", vs: "against your chosen foe and its minions" }
+      - { kind: "stat-modifier", stat: "damage", value: 1, bonusType: "untyped", vs: "against your chosen foe and its minions" }
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "untyped", when: "vengeance-story-goal" }

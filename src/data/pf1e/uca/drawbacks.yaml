@@ -1,0 +1,124 @@
+# Pathfinder RPG Ultimate Campaign drawbacks (pp. 64-65). Mechanics collected 2026-11-30 from Archives of Nethys (https://aonprd.com/Traits.aspx?Type=Drawback) and d20PFSRD (https://www.d20pfsrd.com/traits/drawbacks/), Open Game Content
+# under the OGL 1.0a. Flavor text is left out.
+
+kind: choice-options
+entries:
+  - id: "uca-drawback-attached"
+    name: "Attached"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "The GM picks a person or object you are attached to. While it is threatened, in danger or held by someone else, you take –1 on Will saves and –2 on saves against fear. If it is lost, killed or destroyed, exchange this drawback for Doubt."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-avarice"
+    name: "Avarice"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "When treasure is divided, you must get at least 10% more than any single companion, or you can't use aid another for the next week."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-dependent"
+    name: "Dependent"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "Whenever you fail a Diplomacy check, you are shaken for 1 hour."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-doubt"
+    name: "Doubt"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "Whenever you fail a skill or ability check, you take a –4 penalty on that type of check for the next hour."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-family-ties"
+    name: "Family Ties"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "When family asks for something, fulfill it or take –2 on all Wisdom- and Charisma-based ability checks. A DC 20 Will save at the start of each day ends the penalty. You must have family. If you lose them, exchange this drawback for Doubt."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-headstrong"
+    name: "Headstrong"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "When someone acts or argues against you, you must try to stop or correct them. If you don't, or fail, you are shaken for 1 hour."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-hedonistic"
+    name: "Hedonistic"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "At the end of a day without a reward of 10 gp or more and without an hour of pleasure, attempt a DC 20 Fortitude save. On a failure you start the next day fatigued for 4 hours or until you get a reward or pleasure."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-lovesick"
+    name: "Lovesick"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "The GM picks the person you love. If you are away from them at the start of a day, you take –2 on initiative and Perception checks that day. If love ends, exchange this drawback for Doubt."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-meticulous"
+    name: "Meticulous"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "–2 penalty on checks with skills in which you are untrained."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-paranoid"
+    name: "Paranoid"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "Anyone using aid another to help you must succeed at a DC 15 check instead of DC 10."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-power-hungry"
+    name: "Power-Hungry"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "–2 penalty on Will saves against charm and compulsion effects whose creator promises you wealth or power."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-pride"
+    name: "Pride"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "When a creature threatens, accuses or challenges you, –2 on Diplomacy and Sense Motive checks involving it until it apologizes."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-provincial"
+    name: "Provincial"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "–2 on Diplomacy and Sense Motive checks against creatures whose religion or alignment differs from yours."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-sentimental"
+    name: "Sentimental"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "–2 penalty on Perception checks to avoid being surprised and on Reflex saves against traps and hazards."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-vain"
+    name: "Vain"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "When you fail an opposed Charisma-based check, –2 on all Charisma-based checks for the next 24 hours."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-xenophobic"
+    name: "Xenophobic"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "–2 on Diplomacy and Sense Motive checks against creatures of a different race or culture."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
+  - id: "uca-drawback-zealous"
+    name: "Zealous"
+    groupId: "drawbacks"
+    grantId: "drawbacks"
+    note: "–5 penalty on your first attack roll against a creature you know worships a different religion, with a +2 trait bonus on that attack's damage roll."
+    prerequisites: []
+    effects: [{ kind: "extra-choice", grant: "character-traits", count: 1 }]
