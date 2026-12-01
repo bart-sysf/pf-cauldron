@@ -74,8 +74,8 @@ describe('item loading', () => {
   });
 
   it('says where worn mundane gear goes', () => {
-    const gear = coreCatalog.items.filter(({ id }) => coreCatalog.sourceIdByKind.items[id] === 'core')
-      .filter((item) => item.type === 'gear' && item.section !== 'wondrous');
+    const gear = coreCatalog.items.filter((item) => item.type === 'gear')
+      .filter((item) => item.section !== 'wondrous' && coreCatalog.sourceIdByKind.items[item.id] === 'core');
     for (const item of gear.filter((entry) => entry.section === 'clothing')) expect(item.wear, item.id).toBe('body');
     expect(Object.fromEntries(gear.filter((item) => item.wear && item.section !== 'clothing').map((item) => [item.id, item.wear]))).toEqual({
       'wooden-holy-symbol': 'neck', 'silver-holy-symbol': 'neck', 'signal-whistle': 'neck', 'signet-ring': 'ring', 'locked-gauntlet': 'hands',

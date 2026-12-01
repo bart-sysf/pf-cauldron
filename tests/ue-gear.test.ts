@@ -22,8 +22,8 @@ const effects = (id: string, location: 'carried' | 'equipped', worn?: 'eyes' | '
 
 describe('Ultimate Equipment gear', () => {
   it('attributes the gear and services to UE and filters them together', () => {
-    const gear = coreCatalog.items.filter((entry) => entry.type === 'gear' && entry.section !== 'wondrous')
-      .filter(({ id }) => coreCatalog.sourceIdByKind.items[id] === 'ue');
+    const gear = coreCatalog.items.filter((entry) => entry.type === 'gear')
+      .filter((entry) => entry.section !== 'wondrous' && coreCatalog.sourceIdByKind.items[entry.id] === 'ue');
     expect(gear).toHaveLength(437);
     expect(gear.filter((entry) => entry.kit)).toHaveLength(28);
     expect(coreCatalog.services).toHaveLength(26);
