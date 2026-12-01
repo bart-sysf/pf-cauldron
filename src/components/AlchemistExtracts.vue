@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import { loadSpellTexts, type SpellText } from '../catalog/spell-texts';
+import { loadSpellTexts } from '../catalog/spell-texts-client';
+import type { SpellText } from '../catalog/spell-texts-client';
 import { changeExtract, type ExtractAction } from '../engine/alchemist-extracts';
 import { componentAsk, componentLine, type Choice } from '../engine/spell-components';
 import { prepContext, spellAvailability, validPreparedInstance } from '../engine/spell-preparation';

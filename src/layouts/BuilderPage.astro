@@ -2,8 +2,7 @@
 import '@fontsource-variable/bitter';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import '../styles/builder.css';
-import CharacterBuilder from '../components/CharacterBuilder.vue';
-import { coreCatalog } from '../catalog/core';
+import CatalogGate from '../components/CatalogGate.vue';
 import AppIcons from '../components/AppIcons.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -20,7 +19,7 @@ import SiteFooter from '../components/SiteFooter.astro';
     <AppIcons />
   </head>
   <body>
-    <CharacterBuilder client:load baseCatalog={coreCatalog} />
+    <CatalogGate client:load view="builder" />
     <noscript>Enable JavaScript to use the character builder.</noscript>
     <SiteFooter />
   </body>

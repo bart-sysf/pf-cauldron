@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { characterCatalog } from '../catalog/character-catalog';
-import { coreCatalog } from '../catalog/core';
+import { baseCatalog } from '../catalog/client-catalog';
 import { evaluateCharacter } from '../engine/character';
 import { knowledgePool, useKnowledgePool } from '../engine/magus';
 import SheetDialog from './SheetDialog.vue';
@@ -25,7 +25,7 @@ function begin() {
 }
 function confirm() {
   const choices = props.session.choices;
-  const catalog = characterCatalog(coreCatalog, choices);
+  const catalog = characterCatalog(baseCatalog(), choices);
   const sheet = evaluateCharacter(catalog, choices).progression;
   const outcome = useKnowledgePool(catalog, choices, sheet, picked.value);
   if (!outcome.ok) {

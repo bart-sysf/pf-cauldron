@@ -1,6 +1,7 @@
 import { computed, onMounted, ref, shallowRef, watch, type Ref } from 'vue';
 import type { Catalog, Spell } from '../catalog/types';
-import { loadSpellTexts, type SpellText } from '../catalog/spell-texts';
+import { loadSpellTexts } from '../catalog/spell-texts-client';
+import type { SpellText } from '../catalog/spell-texts-client';
 import type { CharacterChoices, evaluateCharacter, PreparedSpell } from '../engine/character';
 import {
   clearAll, fillDomainSlots, fillEmpty, findSpell, isChanged, isPreparedCaster, load, prepContext, prepare, remove, rename, replaceAt, saveAs,
