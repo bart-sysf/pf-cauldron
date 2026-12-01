@@ -66,6 +66,21 @@ try {
     }
     const missing = await fetch(`${base}/_astro/missing.js`);
     check(missing.status === 404, `GET /_astro/missing.js is ${missing.status}, expected 404`);
+    const versions = readdirSync(new URL('../dist/client/data/', import.meta.url));
+    check(versions.length === 1, `expected one data version directory, got ${versions.length}`);
+    if (versions.length === 1) {
+      const dataPath = `/data/${versions[0]}`;
+      const catalogResponse = await fetch(`${base}${dataPath}/catalog.json`);
+      const catalog = await catalogResponse.json().catch(() => null);
+      check(catalogResponse.status === 200
+        && (catalogResponse.headers.get('content-type') ?? '').includes('application/json')
+        && Array.isArray(catalog?.manifests), `GET ${dataPath}/catalog.json is missing the catalog manifests`);
+
+      const spellsResponse = await fetch(`${base}${dataPath}/spell-texts.json`);
+      const spells = await spellsResponse.json().catch(() => null);
+      check(spellsResponse.status === 200 && Array.isArray(spells?.entries) && spells.entries.length > 0,
+        `GET ${dataPath}/spell-texts.json is missing spell text entries`);
+    }
     check((await fetch(`${base}/sw.js`)).status === 200, 'GET /sw.js is not 200');
   }
 } finally {

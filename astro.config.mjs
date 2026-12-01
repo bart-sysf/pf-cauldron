@@ -33,7 +33,7 @@ export default defineConfig({
     maximumFileSizeToCacheInBytes: 50_000_000,
     generateSW: {
       cacheId: 'cauldron',
-      globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest}'],
+      globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest}', 'data/**/*.json'],
       // Every builder page is the same shell as index.html, so only that copy is cached.
       globIgnores: ['create/**', 'edit/**', 'companion/**', 'craft/**', 'dashboard/**', 'equipment/**', 'inventory/**', 'level-up/**', 'settings/**', 'homebrew/**', 'shop/**', 'spells/**', 'table/**', 'link/**', 'view/**'],
       navigateFallback: '/index.html',
