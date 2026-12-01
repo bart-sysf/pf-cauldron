@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { characterCatalog } from '../src/catalog/character-catalog';
 import { coreCatalog } from '../src/catalog/core';
-import { loadSpellTexts } from '../src/catalog/spell-texts';
+import { allSpellTexts } from '../src/catalog/spell-texts';
 import { createCharacter, emptySession, evaluateCharacter, type CharacterChoices, type PreparedSpell } from '../src/engine/character';
 import { arcanePoolId, enhanceWeapon, enhancedInventory, enhancementBudget, knowledgePool, magusCandidates, magusRolls,
   magusSpellFailure, magusTouchRoll, magusWeapons, poolRemaining, recallCost, recallSpell, setEnhancementRounds, useKnowledgePool } from '../src/engine/magus';
@@ -10,7 +10,7 @@ import { rest, startEncounter, startTurn } from '../src/engine/session';
 import { prepare, prepContext, saveAs } from '../src/engine/spell-preparation';
 import { entry, inventory, worn } from './seeds';
 
-const texts = await loadSpellTexts();
+const texts = allSpellTexts();
 const row = (spellId: string, slotLevel: number, extra: Partial<PreparedSpell> = {}): PreparedSpell =>
   ({ spellId, slotLevel, slot: 'regular', ...extra });
 const state = (prepared: PreparedSpell[]) => ({ favorites: [], classes: { magus: { prepared, saved: [] } } });

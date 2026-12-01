@@ -1,7 +1,7 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { expect, it } from 'vitest';
 import { characterCatalog } from '../src/catalog/character-catalog';
-import { loadSpellTexts } from '../src/catalog/spell-texts';
+import { allSpellTexts } from '../src/catalog/spell-texts';
 import { createCharacterStorage } from '../src/storage/character-storage';
 import { exportDocument } from '../src/engine/export-file';
 import { coreCatalog } from '../src/catalog/core';
@@ -276,13 +276,13 @@ it('round-trips Witch learning, cooldowns and old characters through character f
   expect(storage.readImport(JSON.stringify(malformed))).toMatchObject({ ok: false });
 });
 
-it('applies Spell Hex only to a valid saved choice and records only a qualifying outcome', async () => {
+it('applies Spell Hex only to a valid saved choice and records only a qualifying outcome', () => {
   const choices = witch(11);
   Object.assign(choices.advancement[9].picks, {
     'level-feat:character:11': ['spell-hex'], 'witch-spell-hex:character:11': ['witch-spell-hex-frostbite'],
   });
   const result = sheet(choices);
-  const texts = await loadSpellTexts();
+  const texts = allSpellTexts();
   const id = 'witch-spell-hex-frostbite';
   const row = witchHexRows(coreCatalog, result, texts).find((row) => row.id === id);
   expect(row).toMatchObject({ values: ['Caster level 11'], touchAttack: true, uses: [{ maximum: 3 }] });

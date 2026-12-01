@@ -2,7 +2,7 @@ import { IDBFactory } from 'fake-indexeddb';
 import { expect, it } from 'vitest';
 import { characterCatalog } from '../src/catalog/character-catalog';
 import { coreCatalog } from '../src/catalog/core';
-import { loadSpellTexts } from '../src/catalog/spell-texts';
+import { allSpellTexts } from '../src/catalog/spell-texts';
 import { createCharacter, emptySession, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 import { exportDocument } from '../src/engine/export-file';
 import { firstPrerequisite } from '../src/engine/prerequisites';
@@ -25,14 +25,14 @@ const spell = (id: string) => coreCatalog.spells.find((entry) => entry.id === id
 const learned = (choices: CharacterChoices) =>
   sheet(choices).progression.classHistory.find(({ id }) => id === choices.classId)?.casting?.learned.map(({ id }) => id);
 
-it('bundles 226 UM spells by default and loads their individual spell texts', async () => {
+it('bundles 226 UM spells by default and loads their individual spell texts', () => {
   expect(coreCatalog.manifests).toContainEqual(expect.objectContaining({ id: 'um', book }));
   const catalog = characterCatalog(coreCatalog, character('wizard', { disabledSources: ['uc'] }));
   const spells = catalog.spells.filter(({ id }) => catalog.sourceIdByKind.spells[id] === 'um');
   expect(spells).toHaveLength(226);
   expect(new Set(spells.map(({ id }) => id)).size).toBe(226);
   expect(catalog.spells.some(({ id }) => id === 'litany-of-sloth')).toBe(false);
-  const texts = await loadSpellTexts();
+  const texts = allSpellTexts();
   for (const { id, levels } of spells) {
     expect(Object.keys(levels).length, id).toBeGreaterThan(0);
     expect(texts.get(id)?.source, id).toContain('https://legacy.aonprd.com/ultimateMagic/spells/');
