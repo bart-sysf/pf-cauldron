@@ -57,3 +57,14 @@ shown as text.
   [Gunslinger](https://legacy.aonprd.com/ultimateCombat/classes/gunslinger.html) · [Ultimate Combat corrections](https://store.paizo.com/pathfinder-roleplaying-game-ultimate-combat-ogl-pdf/)
 - `feats-grit.yaml` covers Amateur Gunslinger and the seven Ultimate Combat grit feats.
   [UC feats](https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html)
+
+## Wondrous items
+
+`items-wondrous.yaml` contains 3 wondrous item records owned by
+Ultimate Combat, including separate entries for printed price variants.
+The rules notes are original text.
+
+PCGen identifies the Ultimate Combat printings. The item descriptions use the
+Ultimate Equipment slotless reprints.
+[PCGen Ultimate Combat item data](https://github.com/PCGen/pcgen/blob/49f3c0529821/data/pathfinder/paizo/roleplaying_game/ultimate_combat/uc_equip_magic_items.lst)
+[Ultimate Equipment slotless items](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/slotless.html)

@@ -40,3 +40,14 @@ verbal duel, infiltration and heist rules are not included yet.
 
 The sheet computes the bonuses it has a statistic for. The rest of each feat is
 shown as text.
+
+## Wondrous items
+
+`items-wondrous.yaml` contains 37 wondrous item records owned by
+Ultimate Intrigue, including separate entries for printed price variants.
+The rules notes are original text.
+
+PCGen supplies the item list and prices. The descriptions come from the
+individual Archives of Nethys wondrous item entries.
+[PCGen Ultimate Intrigue item data](https://github.com/PCGen/pcgen/blob/49f3c0529821/data/pathfinder/paizo/roleplaying_game/ultimate_intrigue/ui_equip_magic_items.lst)
+[Archives of Nethys example entry, Accent Pill](https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Accent+Pill)
