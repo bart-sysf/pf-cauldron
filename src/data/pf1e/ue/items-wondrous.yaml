@@ -1,0 +1,3671 @@
+kind: items
+entries:
+  - id: anacondas-coils
+    name: "Anaconda's coils"
+    type: wondrous
+    slot: belt
+    price: 1850000
+    weight: 1
+    note: "Gain constrict for 1d6 damage plus your Strength modifier."
+    effects:
+      - { kind: "ability-bonus", ability: "str", value: 2, bonusType: "enhancement" }
+      - { kind: "stat-modifier", stat: "cmb", value: 2, bonusType: "competence", vs: "to grapple" }
+  - id: aquatic-cummerbund
+    name: "Aquatic cummerbund"
+    type: wondrous
+    slot: belt
+    price: 260000
+    weight: 0
+    note: "Take 10 on Swim checks even when distracted or threatened."
+    effects:
+      - { kind: "skill-modifier", skill: "swim", value: 4, bonusType: "competence" }
+  - id: belt-of-equilibrium
+    name: "Belt of equilibrium"
+    type: wondrous
+    slot: belt
+    price: 1200000
+    weight: 1
+    note: "If you move no more than 5 ft. on your turn, ignore fatigue, shaken and sickened penalties until the end of your next turn or until you move farther."
+    effects: []
+  - id: belt-of-fallen-heroes
+    name: "Belt of fallen heroes"
+    type: wondrous
+    slot: belt
+    price: 2100000
+    weight: 1
+    note: "Command once per day to summon a hero's spirit that acts like an unseen servant. Its telepathic advice grants +1 insight on saves while it remains active."
+    effects: []
+  - id: belt-of-foraging
+    name: "Belt of foraging"
+    type: wondrous
+    slot: belt
+    price: 600000
+    weight: 1
+    note: "With a rank in Survival, forage automatically at half overland speed or roll Survival DC 20 at full speed. A roll can also support additional creatures according to the margin of success."
+    effects: []
+  - id: belt-of-mighty-hurling-greater
+    name: "Belt of mighty hurling, greater"
+    type: wondrous
+    slot: belt
+    price: 4200000
+    weight: 1
+    note: "Use Str in place of Dex for thrown attacks and add 10 ft. to their range increment. Proficient thrown weapons gain returning, except improvised or splash weapons."
+    effects:
+      - { kind: "ability-bonus", ability: "str", value: 4, bonusType: "enhancement" }
+  - id: belt-of-mighty-hurling-lesser
+    name: "Belt of mighty hurling, lesser"
+    type: wondrous
+    slot: belt
+    price: 1400000
+    weight: 1
+    note: "Use Strength instead of Dexterity on thrown weapon attack rolls and add 10 ft. to thrown weapon range increments."
+    effects:
+      - { kind: "ability-bonus", ability: "str", value: 2, bonusType: "enhancement" }
+  - id: belt-of-stoneskin
+    name: "Belt of stoneskin"
+    type: wondrous
+    slot: belt
+    price: 6000000
+    weight: 10
+    note: "After 24 hours of continuous wear, gain DR 10/adamantine until it absorbs 100 damage in a 24-hour period. Taking the belt off restarts the waiting period."
+    effects: []
+  - id: belt-of-teeth
+    name: "Belt of teeth"
+    type: wondrous
+    slot: belt
+    price: 400000
+    weight: 3
+    note: "Once per round, substitute a buckle bite for an attack of opportunity against a foe within 5 ft. Attack with BAB + Str + 4 competence and deal size-based bite damage plus Str (1d6 for Medium)."
+    effects: []
+  - id: belt-of-the-weasel
+    name: "Belt of the weasel"
+    type: wondrous
+    slot: belt
+    price: 1000000
+    weight: 1
+    note: "Gain compression and move at half speed while prone. Ignore prone penalties to melee attacks and to AC against melee attacks."
+    effects:
+      - { kind: "ability-bonus", ability: "dex", value: 2, bonusType: "enhancement" }
+  - id: belt-of-thunderous-charging
+    name: "Belt of thunderous charging"
+    type: wondrous
+    slot: belt
+    price: 1000000
+    weight: 1
+    note: "On a charge, melee and natural weapons deal damage as though one size larger."
+    effects:
+      - { kind: "ability-bonus", ability: "str", value: 2, bonusType: "enhancement" }
+      - { kind: "stat-modifier", stat: "cmb", value: 2, vs: "to bull rush or overrun while charging" }
+  - id: beneficial-bandolier
+    name: "Beneficial bandolier"
+    type: wondrous
+    slot: belt
+    price: 100000
+    weight: 2
+    note: "Holds up to 200 ammunition units, a gunsmith's kit and a powder horn at unchanged weight. As a swift action, teleport one compatible round into a firearm you wield."
+    effects: []
+  - id: bladed-belt
+    name: "Bladed belt"
+    type: wondrous
+    slot: belt
+    price: 200000
+    weight: 3
+    note: "Command the belt into a chosen masterwork melee weapon that pierces or slashes, or command it back while holding it. It can be enchanted as that sort of weapon."
+    effects: []
+  - id: blinkback-belt
+    name: "Blinkback belt"
+    type: wondrous
+    slot: belt
+    price: 500000
+    weight: 2
+    note: "Hang two one-handed or four light melee weapons on the belt. A weapon thrown by the end of the turn after drawing it teleports back after the attack."
+    effects: []
+  - id: cord-of-stubborn-resolve
+    name: "Cord of stubborn resolve"
+    type: wondrous
+    slot: belt
+    price: 1500000
+    weight: 1
+    note: "An effect that would fatigue you instead deals 1d6 nonlethal damage. An effect that would exhaust you instead deals 1d6 nonlethal damage and fatigues you."
+    effects:
+      - { kind: "ability-bonus", ability: "con", value: 2, bonusType: "enhancement" }
+  - id: elemental-earth-belt
+    name: "Elemental earth belt"
+    type: wondrous
+    slot: belt
+    price: 2400000
+    weight: 3
+    note: "Ignore forced movement other than teleportation. Once per day, command it to take Large earth elemental form as with elemental body III."
+    effects:
+      - { kind: "ability-bonus", ability: "con", value: 4, bonusType: "enhancement" }
+  - id: equestrian-belt
+    name: "Equestrian belt"
+    type: wondrous
+    slot: belt
+    price: 320000
+    weight: 1
+    note: "In medium, light or no armor, automatically guide with your knees, stay mounted, fight with a trained mount, control a mount in battle and mount or dismount quickly."
+    effects:
+      - { kind: "skill-modifier", skill: "ride", value: 4, bonusType: "competence" }
+  - id: gorgon-belt
+    name: "Gorgon belt"
+    type: wondrous
+    slot: belt
+    price: 2300000
+    weight: 1
+    note: "Ignore difficult terrain on charges, bull rushes, overruns and tramples. Once per day, breathe a 60-ft. cone that paralyzes for 1d4 rounds (DC 18, repeat at each turn's end)."
+    effects:
+      - { kind: "ability-bonus", ability: "str", value: 4, bonusType: "enhancement" }
+  - id: heavyload-belt
+    name: "Heavyload belt"
+    type: wondrous
+    slot: belt
+    price: 200000
+    weight: 3
+    note: "Triples your carrying capacity as a continuous ant haul spell."
+    effects: []
+  - id: merform-belt
+    name: "Merform belt"
+    type: wondrous
+    slot: belt
+    price: 3200000
+    weight: 2
+    note: "Command once per day for merfolk form for up to 12 hours. Breathe water, gain +2 natural armor and swim 30 ft., with land speed reduced to 5 ft."
+    effects: []
+  - id: meridian-belt
+    name: "Meridian belt"
+    type: wondrous
+    slot: belt
+    price: 100000
+    weight: 1
+    note: "Wear a magic ring on each foot in addition to the two on your hands. Only two work at once, and you can change the active pair as a swift action."
+    effects: []
+  - id: minotaur-belt
+    name: "Minotaur belt"
+    type: wondrous
+    slot: belt
+    price: 1100000
+    weight: 1
+    note: "Ignore difficult terrain when charging, overrunning, bull rushing or trampling."
+    effects:
+      - { kind: "ability-bonus", ability: "str", value: 2, bonusType: "enhancement" }
+  - id: monkey-belt
+    name: "Monkey belt"
+    type: wondrous
+    slot: belt
+    price: 940000
+    weight: 1
+    note: "Keep Dex to AC while climbing and ignore the −5 for climbing at half speed. Command as a swift action to gain a prehensile tail for up to 5 minutes per day."
+    effects:
+      - { kind: "ability-bonus", ability: "dex", value: 2, bonusType: "enhancement" }
+  - id: monkey-belt-greater
+    name: "Monkey belt, greater"
+    type: wondrous
+    slot: belt
+    price: 1800000
+    weight: 1
+    note: "Keep Dex to AC while climbing and ignore the −5 for climbing at half speed. A swift command animates a prehensile tail for 5 minutes per day and grants +5 circumstance to Climb while active."
+    effects:
+      - { kind: "ability-bonus", ability: "str", value: 2, bonusType: "enhancement" }
+      - { kind: "ability-bonus", ability: "dex", value: 2, bonusType: "enhancement" }
+  - id: plague-rat-belt
+    name: "Plague rat belt"
+    type: wondrous
+    slot: belt
+    price: 520000
+    weight: 1
+    note: "As an immediate action up to three times daily, reroll a save against poison or disease and use the new roll."
+    effects:
+      - { kind: "ability-bonus", ability: "con", value: 2, bonusType: "enhancement" }
+  - id: plague-rat-belt-greater
+    name: "Plague rat belt, greater"
+    type: wondrous
+    slot: belt
+    price: 1120000
+    weight: 1
+    note: "As an immediate action up to three times daily, reroll a save against poison or disease and use the new roll."
+    effects:
+      - { kind: "ability-bonus", ability: "dex", value: 2, bonusType: "enhancement" }
+      - { kind: "ability-bonus", ability: "con", value: 2, bonusType: "enhancement" }
+  - id: sash-of-flowing-water
+    name: "Sash of flowing water"
+    type: wondrous
+    slot: belt
+    price: 2500000
+    weight: 1
+    note: "With a hand free, use an immediate action to negate a melee hit if your unarmed attack roll beats it. Take −4 on attacks through the end of your next turn either way."
+    effects: []
+  - id: security-belt
+    name: "Security belt"
+    type: wondrous
+    slot: belt
+    price: 1250000
+    weight: 1
+    note: "Raise the DC of checks to pickpocket you or find hidden gear by 5. Once per day shrink an object of up to 10 cubic ft. into cloth, then draw and restore it as a move action."
+    effects:
+      - { kind: "stat-modifier", stat: "cmd", value: 5, vs: "against steal" }
+  - id: serpent-belt
+    name: "Serpent belt"
+    type: wondrous
+    slot: belt
+    price: 900000
+    weight: 1
+    note: "Command once per day into an obedient venomous or constrictor snake for up to 1 hour. It reverts if killed or separated from you by 100 ft."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 4, vs: "against poison" }
+      - { kind: "skill-modifier", skill: "escape-artist", value: 2 }
+  - id: serpent-belt-greater
+    name: "Serpent belt, greater"
+    type: wondrous
+    slot: belt
+    price: 2000000
+    weight: 1
+    note: "Command once per day into a venomous or constrictor snake for up to 1 hour, and use a second command to add the advanced, celestial, entropic, fiendish or resolute template."
+    effects:
+      - { kind: "ability-bonus", ability: "str", value: 2, bonusType: "enhancement" }
+      - { kind: "ability-bonus", ability: "dex", value: 2, bonusType: "enhancement" }
+      - { kind: "stat-modifier", stat: "saves", value: 4, vs: "against poison" }
+      - { kind: "skill-modifier", skill: "escape-artist", value: 2 }
+  - id: shadowform-belt
+    name: "Shadowform belt"
+    type: wondrous
+    slot: belt
+    price: 11000000
+    weight: 0
+    note: "Become incorporeal as a swift action for up to 10 rounds per day. While incorporeal, convert natural armor to deflection instead of using Charisma to set your deflection bonus."
+    effects:
+      - { kind: "ability-bonus", ability: "dex", value: 6, bonusType: "enhancement" }
+  - id: blazing-robe
+    name: "Blazing robe"
+    type: wondrous
+    slot: body
+    price: 1100000
+    weight: 1
+    note: "Gain +1 caster level with fire spells. Once per day, command a 20-ft.-radius burst around yourself that deals 2d6 fire to other creatures (Reflex DC 16 half)."
+    effects:
+      - { kind: "defense", defense: "resist", label: "fire", value: 5 }
+  - id: bodywrap-of-mighty-strikes-1
+    name: "Bodywrap of mighty strikes +1"
+    type: wondrous
+    slot: body
+    price: 300000
+    weight: 1
+    note: "Apply this +1 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
+    effects: []
+  - id: bodywrap-of-mighty-strikes-2
+    name: "Bodywrap of mighty strikes +2"
+    type: wondrous
+    slot: body
+    price: 1200000
+    weight: 1
+    note: "Apply this +2 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
+    effects: []
+  - id: bodywrap-of-mighty-strikes-3
+    name: "Bodywrap of mighty strikes +3"
+    type: wondrous
+    slot: body
+    price: 2700000
+    weight: 1
+    note: "Apply this +3 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
+    effects: []
+  - id: bodywrap-of-mighty-strikes-4
+    name: "Bodywrap of mighty strikes +4"
+    type: wondrous
+    slot: body
+    price: 4800000
+    weight: 1
+    note: "Apply this +4 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
+    effects: []
+  - id: bodywrap-of-mighty-strikes-5
+    name: "Bodywrap of mighty strikes +5"
+    type: wondrous
+    slot: body
+    price: 7500000
+    weight: 1
+    note: "Apply this +5 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
+    effects: []
+  - id: bodywrap-of-mighty-strikes-6
+    name: "Bodywrap of mighty strikes +6"
+    type: wondrous
+    slot: body
+    price: 10800000
+    weight: 1
+    note: "Apply this +6 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
+    effects: []
+  - id: bodywrap-of-mighty-strikes-7
+    name: "Bodywrap of mighty strikes +7"
+    type: wondrous
+    slot: body
+    price: 14700000
+    weight: 1
+    note: "Apply this +7 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
+    effects: []
+  - id: cassock-of-the-clergy
+    name: "Cassock of the clergy"
+    type: wondrous
+    slot: body
+    price: 460000
+    weight: 1
+    note: "Serve as a divine focus and gain +3 competence on Cha checks to influence creatures of your or your deity's alignment. Use bless and sanctuary (DC 11) once daily each, and gain an extra orison."
+    effects: []
+  - id: corset-of-dire-witchcraft
+    name: "Corset of dire witchcraft"
+    type: wondrous
+    slot: body
+    price: 2200000
+    weight: 1
+    note: "When preparing spells, a witch with a familiar picks a hex and adds 2 to its caster level for 24 hours or until the corset is removed or reused."
+    effects:
+      - { kind: "stat-modifier", stat: "ac", value: 4, bonusType: "armor" }
+  - id: corset-of-the-vishkanya
+    name: "Corset of the vishkanya"
+    type: wondrous
+    slot: body
+    price: 300000
+    weight: 1
+    note: "As a free action, compress as with squeeze for up to 10 rounds per day, gaining +5 on Escape Artist while compressed."
+    effects: []
+  - id: eidolon-anchoring-harness
+    name: "Eidolon anchoring harness"
+    type: wondrous
+    slot: body
+    price: 600000
+    weight: 1
+    note: "When forced off its current plane, the eidolon can spend a use of its summoner's summon monster ability as a free action to remain for 1 round. The summoner must be within 100 ft."
+    effects: []
+  - id: gunmans-duster
+    name: "Gunman's duster"
+    type: wondrous
+    slot: body
+    price: 3600000
+    weight: 5
+    note: "Gunslingers and Amateur Gunslingers start each day with 1 extra grit and add +1 to gunslinger's dodge AC. A wearer without gunslinger levels can use the deed once daily."
+    effects:
+      - { kind: "stat-modifier", stat: "ac", value: 4, bonusType: "armor" }
+      - { kind: "stat-modifier", stat: "ac", value: 2, bonusType: "luck", vs: "touch AC against firearms" }
+  - id: mnemonic-vestment
+    name: "Mnemonic vestment"
+    type: wondrous
+    slot: body
+    price: 500000
+    weight: 1
+    note: "Once per day, a spontaneous caster can spend a slot to cast from a written source they carry and understand. The spell must be on their list, of the same spell type and of that level or lower."
+    effects: []
+  - id: otherworldly-kimono
+    name: "Otherworldly kimono"
+    type: wondrous
+    slot: body
+    price: 6700000
+    weight: 1
+    note: "Gain +4 on caster level checks. Once daily, maze a creature within 60 ft. for up to 10 minutes (Int DC 20 to escape as a full-round action), gaining +2 more on checks and saves while it is trapped."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 4, bonusType: "resistance" }
+  - id: resplendent-robe-of-the-thespian
+    name: "Resplendent robe of the thespian"
+    type: wondrous
+    slot: body
+    price: 7500000
+    weight: 1
+    note: "Disguises armor as clothing as if glamered. A bard also gains SR 18, +4 resistance on saves and +2 enhancement on caster level checks against spell resistance."
+    effects: []
+  - id: robe-of-bones
+    name: "Robe of bones"
+    type: wondrous
+    slot: body
+    price: 240000
+    weight: 1
+    note: "Detach one embroidered figure per round to turn it into the depicted skeleton or zombie. It is uncontrolled unless you command or rebuke it separately."
+    effects: []
+  - id: robe-of-components
+    name: "Robe of components"
+    type: wondrous
+    slot: body
+    price: 500000
+    weight: 1
+    note: "Provides spell components and focuses, including priced ones up to 50 gp per day. They disappear when used or removed from your person."
+    effects: []
+  - id: robe-of-gates
+    name: "Robe of gates"
+    type: wondrous
+    slot: body
+    price: 6400000
+    weight: 1
+    note: "Up to three times daily, summon the maximum number of creatures from a variable summoning spell or ability, placing them adjacent to you. A summoner can call their eidolon as a standard action 1/day."
+    effects: []
+  - id: robe-of-infinite-twine
+    name: "Robe of infinite twine"
+    type: wondrous
+    slot: body
+    price: 100000
+    weight: 1
+    note: "Draw up to 30 ft. of twine or 10 ft. of hemp rope each round. As an immediate action, draw 150 ft. of twine or 50 ft. of rope, breaking the robe until repaired."
+    effects: []
+  - id: robe-of-needles
+    name: "Robe of needles"
+    type: wondrous
+    slot: body
+    price: 100000
+    weight: 4
+    note: "Throw one of six needles as a ranged touch attack with a 10-ft. range increment, dealing 1 piercing and 1 bleed on a hit. It takes a full-round action to remove a needle, and they regrow at dawn."
+    effects: []
+  - id: shocking-robe
+    name: "Shocking robe"
+    type: wondrous
+    slot: body
+    price: 1100000
+    weight: 1
+    note: "Gain +1 caster level with electricity spells. Once per day, command a 20-ft.-radius burst around yourself that deals 2d6 electricity to other creatures (Reflex DC 16 half)."
+    effects:
+      - { kind: "defense", defense: "resist", label: "electricity", value: 5 }
+  - id: smugglers-collapsible-robe
+    name: "Smuggler's collapsible robe"
+    type: wondrous
+    slot: body
+    price: 4800000
+    weight: 1
+    note: "Command to hide with nonliving gear up to your maximum load in an extradimensional space with 24 hours of air. The robe collapses where you stood and looks mundane."
+    effects: []
+  - id: sorcerers-robe
+    name: "Sorcerer's robe"
+    type: wondrous
+    slot: body
+    price: 500000
+    weight: 1
+    note: "Up to three times daily, spend a use of your 1st-level sorcerer bloodline power as a swift action to add it to one target of your next spell. A successful spell save halves damage or negates it."
+    effects: []
+  - id: voidfrost-robe
+    name: "Voidfrost robe"
+    type: wondrous
+    slot: body
+    price: 1100000
+    weight: 1
+    note: "Gain +1 caster level with cold spells. Once per day, command a 20-ft.-radius burst around yourself that deals 2d6 cold to other creatures (Reflex DC 16 half)."
+    effects:
+      - { kind: "defense", defense: "resist", label: "cold", value: 5 }
+  - id: xorn-robe
+    name: "Xorn robe"
+    type: wondrous
+    slot: body
+    price: 2000000
+    weight: 1
+    note: "Earth glide through 20 ft. of stone per day in 5-ft. increments. Eat 100 gp in gems, ore or precious metal to live for a day, but removing the robe early leaves you sickened."
+    effects:
+      - { kind: "skill-modifier", skill: "perception", value: 5 }
+  - id: bane-baldric
+    name: "Bane baldric"
+    type: wondrous
+    slot: chest
+    price: 1000000
+    weight: 1
+    note: "An inquisitor counts as five levels higher for bane and greater bane. Others gain 5th-level bane with one light or one-handed melee weapon hung from the baldric for 24 hours to attune it."
+    effects: []
+  - id: cackling-hags-blouse
+    name: "Cackling hag's blouse"
+    type: wondrous
+    slot: chest
+    price: 600000
+    weight: 2
+    note: "A witch gains cackle. A witch who already has it can cackle as a swift action twice per day."
+    effects:
+      - { kind: "skill-modifier", skill: "intimidate", value: 2, bonusType: "competence" }
+  - id: deadshot-vest
+    name: "Deadshot vest"
+    type: wondrous
+    slot: chest
+    price: 600000
+    weight: 1
+    note: "Deadeye costs 1 less grit, minimum 1. Once daily, a firearm hit that drops a target to 0 hp or lower allows death knell as a swift action (Will DC 13, lowered by the range penalty)."
+    effects: []
+  - id: endless-bandolier
+    name: "Endless bandolier"
+    type: wondrous
+    slot: chest
+    price: 150000
+    weight: 2
+    note: "Holds 60 cartridges plus four pockets for one-handed firearms or similarly sized gear and two for two-handed firearms. Draw from its extradimensional pockets like a normal bandolier."
+    effects: []
+  - id: mantle-of-immortality
+    name: "Mantle of immortality"
+    type: wondrous
+    slot: chest
+    price: 5000000
+    weight: 1
+    note: "Ignore age penalties to Str, Dex and Con. Removing or suppressing the mantle brings the penalties back and can exhaust you for 24 hours (Fortitude DC 20 negates exhaustion)."
+    effects: []
+  - id: merciful-baldric
+    name: "Merciful baldric"
+    type: wondrous
+    slot: chest
+    price: 6000000
+    weight: 2
+    note: "A paladin can choose three eligible mercies each day to gain for 24 hours. If a mercy removes a condition caused by a curse, disease or poison, it also cures the cause."
+    effects: []
+  - id: poisoners-jacket-greater
+    name: "Poisoner's jacket, greater"
+    type: wondrous
+    slot: chest
+    price: 5800000
+    weight: 4
+    note: "Create a dose of Core Rulebook poison worth up to 300 gp three times daily, or up to 4,000 gp once daily. Each dose becomes inert in 1 hour."
+    effects: []
+  - id: poisoners-jacket-lesser
+    name: "Poisoner's jacket, lesser"
+    type: wondrous
+    slot: chest
+    price: 1200000
+    weight: 3
+    note: "Create one dose of Core Rulebook poison worth up to 300 gp, up to three times daily. It becomes inert in 1 hour."
+    effects: []
+  - id: prophets-pectoral
+    name: "Prophet's pectoral"
+    type: wondrous
+    slot: chest
+    price: 600000
+    weight: 1
+    note: "Add 1d6 to percentile rolls for augury, divination and contact other plane. Gain one extra question or fact with commune or commune with nature."
+    effects: []
+  - id: quick-runners-shirt
+    name: "Quick runner's shirt"
+    type: wondrous
+    slot: chest
+    price: 100000
+    weight: 0
+    note: "Once per day as a swift action, gain an additional move action for movement on your turn."
+    effects: []
+  - id: resplendent-uniform-coat
+    name: "Resplendent uniform coat"
+    type: wondrous
+    slot: chest
+    price: 700000
+    weight: 5
+    note: "A cavalier gains one extra daily use of tactician and can affect allies up to 60 ft. away."
+    effects: []
+  - id: shirt-of-immolation
+    name: "Shirt of immolation"
+    type: wondrous
+    slot: chest
+    price: 800000
+    weight: 1
+    note: "While grappling, burn each creature grappling you for 1d6+10 fire damage per round without harming yourself. Burns up to 10 rounds per day."
+    effects: []
+  - id: sipping-jacket
+    name: "Sipping jacket"
+    type: wondrous
+    slot: chest
+    price: 500000
+    weight: 5
+    note: "As a standard action once per day, pour in a potion with instant or round-based effects. Consume it as a swift action for the instant benefit or one round of its duration at a time."
+    effects: []
+  - id: spectral-shroud
+    name: "Spectral shroud"
+    type: wondrous
+    slot: chest
+    price: 2600000
+    weight: 0
+    note: "See invisible and ethereal creatures continuously. Once daily, become incorporeal for 10 rounds with perfect flight at half speed and no attacks, dismissible as a move action."
+    effects: []
+  - id: tunic-of-careful-casting
+    name: "Tunic of careful casting"
+    type: wondrous
+    slot: chest
+    price: 500000
+    weight: 1
+    note: "Gain +2 on concentration checks while casting spells."
+    effects: []
+  - id: tunic-of-deadly-might
+    name: "Tunic of deadly might"
+    type: wondrous
+    slot: chest
+    price: 600000
+    weight: 2
+    note: "A samurai can spend a swift action to add the thundering property to a confirmed critical hit against their challenge target, twice per day."
+    effects:
+      - { kind: "stat-modifier", stat: "cmd", value: 2, vs: "against disarm and sunder" }
+  - id: unfettered-shirt
+    name: "Unfettered shirt"
+    type: wondrous
+    slot: chest
+    price: 1000000
+    weight: 0
+    note: "Command once per day to gain freedom of movement for 10 minutes."
+    effects: []
+  - id: vest-of-stable-mutation
+    name: "Vest of stable mutation"
+    type: wondrous
+    slot: chest
+    price: 2000000
+    weight: 2
+    note: "While affected by a mutagen, ignore its penalties to mental ability scores."
+    effects: []
+  - id: vest-of-surgery
+    name: "Vest of surgery"
+    type: wondrous
+    slot: chest
+    price: 300000
+    weight: 4
+    note: "Make Heal checks as if using a healer's kit. Once daily, treat deadly wounds with Heal DC 20 to restore 1d4 ability damage instead of hp."
+    effects: []
+  - id: vest-of-the-vengeful-tracker
+    name: "Vest of the vengeful tracker"
+    type: wondrous
+    slot: chest
+    price: 600000
+    weight: 3
+    note: "Gain +1 morale on your first weapon attack and damage against prey tracked in the last 24 hours, or +2 if it is flat-footed. Gain +4 to confirm critical hits against tracked favored enemies."
+    effects: []
+  - id: arachnid-goggles
+    name: "Arachnid goggles"
+    type: wondrous
+    slot: eyes
+    price: 1500000
+    weight: 2
+    note: "See in all directions at once through the ring of faceted lenses."
+    effects: []
+  - id: blind-mans-fold
+    name: "Blind man's fold"
+    type: wondrous
+    slot: eyes
+    price: 1200000
+    weight: 0
+    note: "The fold blocks normal sight and grants Improved Blind-Fight. A creature that cannot see normally gains no benefit."
+    effects: []
+  - id: darklands-goggles
+    name: "Darklands goggles"
+    type: wondrous
+    slot: eyes
+    price: 2000000
+    weight: 0
+    note: "The goggles' tracking bonus applies underground."
+    effects:
+      - { kind: "defense", defense: "sense", label: "Darkvision", value: 120 }
+      - { kind: "skill-modifier", skill: "perception", value: 4, bonusType: "competence", vs: "underground" }
+      - { kind: "skill-modifier", skill: "survival", value: 4, bonusType: "competence", vs: "to track underground" }
+  - id: deathwatch-eyes
+    name: "Deathwatch eyes"
+    type: wondrous
+    slot: eyes
+    price: 200000
+    weight: 0
+    note: "Continuously perceive the condition of nearby creatures as with deathwatch."
+    effects: []
+  - id: eyes-of-eyebite
+    name: "Eyes of eyebite"
+    type: wondrous
+    slot: eyes
+    price: 3000000
+    weight: 0
+    note: "Command eyebite against one creature as a standard action, up to eleven times per day. Removing the glasses ends their effects."
+    effects: []
+  - id: eyes-of-the-dragon
+    name: "Eyes of the dragon"
+    type: wondrous
+    slot: eyes
+    price: 11000000
+    weight: 0
+    note: "Gain blindsense 60 ft. and see four times as far as a human in dim light or twice as far in ordinary light."
+    effects:
+      - { kind: "defense", defense: "sense", label: "Darkvision", value: 120 }
+  - id: eyes-of-the-owl
+    name: "Eyes of the owl"
+    type: wondrous
+    slot: eyes
+    price: 400000
+    weight: 0
+    note: "See farther in dim light while wearing the owl goggles."
+    effects:
+      - { kind: "defense", defense: "sense", label: "Low-light vision" }
+  - id: goggles-of-brilliant-light
+    name: "Goggles of brilliant light"
+    type: wondrous
+    slot: eyes
+    price: 880000
+    weight: 0
+    note: "Command a flash twice per day. Creatures within 30 ft. must pass Fortitude DC 13 or be blinded for 1 hour."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "resistance", vs: "against visual effects" }
+  - id: goggles-of-elvenkind
+    name: "Goggles of elvenkind"
+    type: wondrous
+    slot: eyes
+    price: 850000
+    weight: 0
+    note: "If you already have low-light vision, these double its normal range."
+    effects:
+      - { kind: "defense", defense: "sense", label: "Low-light vision" }
+      - { kind: "skill-modifier", skill: "spellcraft", value: 5, bonusType: "competence", vs: "to identify magic auras and items" }
+  - id: inquisitors-monocle
+    name: "Inquisitor's monocle"
+    type: wondrous
+    slot: eyes
+    price: 680000
+    weight: 0
+    note: "Command a zone of truth twice per day. The monocle occupies the eyes slot."
+    effects:
+      - { kind: "skill-modifier", skill: "sense-motive", value: 5, bonusType: "competence" }
+  - id: kinsight-goggles
+    name: "Kinsight goggles"
+    type: wondrous
+    slot: eyes
+    price: 750000
+    weight: 1
+    note: "Separate the lenses between two wearers within 500 ft. so either can command to see through the other lens. Joined lenses only magnify."
+    effects: []
+  - id: lenses-of-figment-piercing
+    name: "Lenses of figment piercing"
+    type: wondrous
+    slot: eyes
+    price: 1200000
+    weight: 0
+    note: "On first seeing a visual figment, immediately attempt any normally allowed disbelief save. If you fail and later interact with it, gain +4 competence on your next disbelief save."
+    effects: []
+  - id: mindmasters-eyes
+    name: "Mindmaster's eyes"
+    type: wondrous
+    slot: eyes
+    price: 9500000
+    weight: 0
+    note: "Command charm monster (Will DC 19) or use dominate person instead once per day (Will DC 20)."
+    effects: []
+  - id: monocle-of-the-investigator
+    name: "Monocle of the investigator"
+    type: wondrous
+    slot: eyes
+    price: 6600000
+    weight: 0
+    note: "Once per day, look at a 10-ft.-square area for 1 uninterrupted minute to see its past 24 hours. The vision reveals visual details, with no sound."
+    effects: []
+  - id: pirates-eye-patch
+    name: "Pirate's eye patch"
+    type: wondrous
+    slot: eyes
+    price: 260000
+    weight: 0
+    note: "Command it once per day to use either touch of the sea or expeditious retreat."
+    effects:
+      - { kind: "skill-modifier", skill: "swim", value: 2, bonusType: "competence" }
+      - { kind: "skill-modifier", skill: "climb", value: 2, bonusType: "competence" }
+  - id: rainbow-lenses
+    name: "Rainbow lenses"
+    type: wondrous
+    slot: eyes
+    price: 2100000
+    weight: 0
+    note: "See in monochrome. Use color spray, hypnotic pattern and rainbow pattern once per day each."
+    effects: []
+  - id: sea-tyrants-patch
+    name: "Sea tyrant's patch"
+    type: wondrous
+    slot: eyes
+    price: 7000000
+    weight: 0
+    note: "Gain continuous touch of the sea and water breathing. Command mass charm monster once per day."
+    effects: []
+  - id: sniper-goggles-greater
+    name: "Sniper goggles, greater"
+    type: wondrous
+    slot: eyes
+    price: 5000000
+    weight: 0
+    note: "Make ranged sneak attacks beyond 30 ft. Add +2 circumstance damage per sneak attack die at any range."
+    effects: []
+  - id: spectacles-of-understanding
+    name: "Spectacles of understanding"
+    type: wondrous
+    slot: eyes
+    price: 300000
+    weight: 0
+    note: "Read unfamiliar written languages as with comprehend languages. Identify forgeries untrained with +5 on Linguistics checks for that purpose."
+    effects: []
+  - id: swordmasters-blindfold
+    name: "Swordmaster's blindfold"
+    type: wondrous
+    slot: eyes
+    price: 8000000
+    weight: 0
+    note: "Blocks ordinary sight but grants blindsight out to your melee reach, or 5 ft. if unarmed. Your melee attacks gain continuous locate weakness."
+    effects: []
+  - id: treasure-hunters-goggles
+    name: "Treasure hunter's goggles"
+    type: wondrous
+    slot: eyes
+    price: 640000
+    weight: 0
+    note: "Detect secret doors at will and identify three times per day. Once per day locate a stash of at least 100 coins as with locate object."
+    effects: []
+  - id: truesight-goggles
+    name: "Truesight goggles"
+    type: wondrous
+    slot: eyes
+    price: 18480000
+    weight: 0
+    note: "Gain continuous true seeing and command analyze dweomer once per day."
+    effects: []
+  - id: boots-of-escape
+    name: "Boots of escape"
+    type: wondrous
+    slot: feet
+    price: 800000
+    weight: 1
+    note: "Once per day while grappled, pinned or entangled, dimension door up to 30 ft., or up to 400 ft. if you are a gnome."
+    effects: []
+  - id: boots-of-the-cat
+    name: "Boots of the cat"
+    type: wondrous
+    slot: feet
+    price: 100000
+    weight: 1
+    note: "Take the minimum possible falling damage and land on your feet."
+    effects: []
+  - id: boots-of-the-enduring-march
+    name: "Boots of the enduring march"
+    type: wondrous
+    slot: feet
+    price: 150000
+    weight: 2
+    note: "After 8 hours on a forced march, roll Constitution DC 10 + 1 per extra hour. A failure deals just 1d4 nonlethal damage, and the first such damage does not fatigue you."
+    effects: []
+  - id: boots-of-the-mastodon
+    name: "Boots of the mastodon"
+    type: wondrous
+    slot: feet
+    price: 1050000
+    weight: 2
+    note: "Gain +2 dodge AC during an overrun. Once daily, trample creatures of Large size or smaller in your path for 2d8+18 damage (Reflex DC 29 half)."
+    effects:
+      - { kind: "skill-modifier", skill: "stealth", value: -2 }
+      - { kind: "stat-modifier", stat: "cmb", value: 2, bonusType: "enhancement", vs: "to overrun" }
+  - id: boots-of-the-mire
+    name: "Boots of the mire"
+    type: wondrous
+    slot: feet
+    price: 350000
+    weight: 1
+    note: "Cross swamp water up to 5 ft. deep and mud at full speed without leaving tracks. Rain, mist and other nonfreezing precipitation do not wet or discomfort you."
+    effects:
+      - { kind: "stat-modifier", stat: "fort", value: 2, bonusType: "resistance", vs: "against poison and disease" }
+  - id: burglar-boots-major
+    name: "Burglar boots, major"
+    type: wondrous
+    slot: feet
+    price: 4600000
+    weight: 0.5
+    note: "Gain +10 competence on Perception to locate floor traps within 10 ft., and to AC and Reflex against them. Command find traps once per day."
+    effects: []
+  - id: burglar-boots-minor
+    name: "Burglar boots, minor"
+    type: wondrous
+    slot: feet
+    price: 400000
+    weight: 0.5
+    note: "The spot-trap bonus also adds +5 competence to AC and Reflex saves against floor traps within 10 ft."
+    effects:
+      - { kind: "skill-modifier", skill: "perception", value: 5, bonusType: "competence", vs: "to find traps and devices on the floor within 10 ft." }
+  - id: caltrop-boots
+    name: "Caltrop boots"
+    type: wondrous
+    slot: feet
+    price: 1000000
+    weight: 2
+    note: "As a swift action for up to 10 rounds per day, scatter caltrops in every square you enter for the rest of the round. They affect you too and vanish when removed."
+    effects: []
+  - id: daredevil-boots
+    name: "Daredevil boots"
+    type: wondrous
+    slot: feet
+    price: 140000
+    weight: 1
+    note: "Click heels as a free action for +5 competence to Acrobatics through threatened or occupied squares for 10 rounds/day. Passing through a foe without provoking gives +1 to hit it that turn."
+    effects: []
+  - id: dryad-sandals
+    name: "Dryad sandals"
+    type: wondrous
+    slot: feet
+    price: 2400000
+    weight: 1
+    note: "Leave no tracks or scent in forests and pass through natural undergrowth as woodland stride. Once daily, enter a tree for up to 9 hours or make one tree stride teleport."
+    effects:
+      - { kind: "skill-modifier", skill: "stealth", value: 2, bonusType: "competence", vs: "in forest terrain" }
+  - id: earth-root-boots
+    name: "Earth root boots"
+    type: wondrous
+    slot: feet
+    price: 800000
+    weight: 2
+    note: "Each round you remain in your square on solid ground adds +1 circumstance to CMD, to a maximum of +10."
+    effects: []
+  - id: feather-step-slippers
+    name: "Feather step slippers"
+    type: wondrous
+    slot: feet
+    price: 200000
+    weight: 1
+    note: "Move through difficult terrain without its movement penalties, including taking 5-ft. steps, as with feather step."
+    effects: []
+  - id: getaway-boots
+    name: "Getaway boots"
+    type: wondrous
+    slot: feet
+    price: 3000000
+    weight: 1
+    note: "Attune to a spot you stand on once per day. Once per day as a full-round action, teleport there with your gear as with getaway, leaving allies behind."
+    effects: []
+  - id: haunted-shoes
+    name: "Haunted shoes"
+    type: wondrous
+    slot: feet
+    price: 648000
+    weight: 1
+    note: "Twice per day summon 1d4 unseen servants for 3 hours. Once per day command spirits to conceal you (20% miss chance) for 3 minutes, which true seeing ignores."
+    effects: []
+  - id: horseshoes-of-crushing-blows-1
+    name: "Horseshoes of crushing blows +1"
+    type: gear
+    section: wondrous
+    price: 400000
+    weight: 4
+    note: "Fit all four shoes to one mount for a +1 enhancement bonus on hoof attacks and damage. Eligible melee weapon abilities can use part or all of that bonus."
+  - id: horseshoes-of-crushing-blows-2
+    name: "Horseshoes of crushing blows +2"
+    type: gear
+    section: wondrous
+    price: 1600000
+    weight: 4
+    note: "Fit all four shoes to one mount for a +2 enhancement bonus on hoof attacks and damage. Eligible melee weapon abilities can use part or all of that bonus."
+  - id: horseshoes-of-crushing-blows-3
+    name: "Horseshoes of crushing blows +3"
+    type: gear
+    section: wondrous
+    price: 3600000
+    weight: 4
+    note: "Fit all four shoes to one mount for a +3 enhancement bonus on hoof attacks and damage. Eligible melee weapon abilities can use part or all of that bonus."
+  - id: horseshoes-of-crushing-blows-4
+    name: "Horseshoes of crushing blows +4"
+    type: gear
+    section: wondrous
+    price: 6400000
+    weight: 4
+    note: "Fit all four shoes to one mount for a +4 enhancement bonus on hoof attacks and damage. Eligible melee weapon abilities can use part or all of that bonus."
+  - id: horseshoes-of-crushing-blows-5
+    name: "Horseshoes of crushing blows +5"
+    type: gear
+    section: wondrous
+    price: 10000000
+    weight: 4
+    note: "Fit all four shoes to one mount for a +5 enhancement bonus on hoof attacks and damage. Eligible melee weapon abilities can use part or all of that bonus."
+  - id: horseshoes-of-glory
+    name: "Horseshoes of glory"
+    type: gear
+    section: wondrous
+    price: 3960000
+    weight: 12
+    note: "Fit all four shoes so the rider can command a mount once daily to grow one size (max Huge) or become a magical beast as beast shape IV. Choose DR 5/chaos, evil, good or law while changed."
+  - id: horseshoes-of-mist
+    name: "Horseshoes of mist"
+    type: gear
+    section: wondrous
+    price: 2700000
+    weight: 12
+    note: "Command gaseous form for mount and rider, for up to 10 minutes per day in 1-minute increments. Separation ends the effect for both."
+  - id: jaunt-boots
+    name: "Jaunt boots"
+    type: wondrous
+    slot: feet
+    price: 720000
+    weight: 2
+    note: "On command up to three times per day, move up to 15 ft. instead of taking a 5-ft. step, without provoking."
+    effects: []
+  - id: nightmare-boots
+    name: "Nightmare boots"
+    type: wondrous
+    slot: feet
+    price: 850000
+    weight: 3
+    note: "Running or charging grants 20% concealment against opportunity attacks, or use a swift action for concealment that turn 3/day. Once daily on a melee hit, burn a 5-ft. radius for 2d6 (Ref DC 13 half)."
+    effects: []
+  - id: nightmare-horseshoes
+    name: "Nightmare horseshoes"
+    type: gear
+    section: wondrous
+    price: 900000
+    weight: 12
+    note: "The rider can command a mount's nightmare-like smoke and flaming hooves for up to 10 rounds per day. Its hoof attacks deal an extra 1d4 fire while active."
+  - id: sandals-of-quick-reaction
+    name: "Sandals of quick reaction"
+    type: wondrous
+    slot: feet
+    price: 400000
+    weight: 1
+    note: "When acting in a surprise round, take a standard and move action. If you already can, gain +10 ft. circumstance speed in the surprise round instead."
+    effects: []
+  - id: sandals-of-the-lightest-step
+    name: "Sandals of the lightest step"
+    type: wondrous
+    slot: feet
+    price: 500000
+    weight: 0.5
+    note: "After moving 10 ft. on a surface, air walk until the round ends as a swift action, then fall if still aloft. Use up to five times per day and no more than once per minute."
+    effects: []
+  - id: shoes-of-lightning-leaping
+    name: "Shoes of lightning leaping"
+    type: wondrous
+    slot: feet
+    price: 1050000
+    weight: 1
+    note: "Once daily, command to move up to 50 ft. as lightning without provoking, dealing 6d6 electricity along the path. If an obstacle stops you, appear beside it and stagger for 1 round."
+    effects: []
+  - id: shoes-of-the-firewalker
+    name: "Shoes of the firewalker"
+    type: wondrous
+    slot: feet
+    price: 2100000
+    weight: 1
+    note: "Walk on lava and magma as though under water walk."
+    effects:
+      - { kind: "defense", defense: "resist", label: "fire", value: 10 }
+  - id: slippers-of-cloudwalking
+    name: "Slippers of cloudwalking"
+    type: wondrous
+    slot: feet
+    price: 440000
+    weight: 1
+    note: "Air walk within or on top of natural or magical fog or mist for up to 10 minutes per day in 1-minute increments. Passing through a harmful cloud still affects you."
+    effects: []
+  - id: slippers-of-the-triton
+    name: "Slippers of the triton"
+    type: wondrous
+    slot: feet
+    price: 5600000
+    weight: 1
+    note: "Breathe underwater. If you already have a swim speed, the slippers instead increase it by 10 ft. as an enhancement bonus."
+    effects:
+      - { kind: "defense", defense: "movement", label: "Swim", value: 30 }
+  - id: tremor-boots
+    name: "Tremor boots"
+    type: wondrous
+    slot: feet
+    price: 1000000
+    weight: 1
+    note: "Gain tremorsense 20 ft. while standing on solid ground."
+    effects: []
+  - id: verdant-boots
+    name: "Verdant boots"
+    type: wondrous
+    slot: feet
+    price: 1200000
+    weight: 2
+    note: "Command up to 3/day to grow edible plants in your square that create difficult terrain, grant cover to Medium or smaller creatures and feed two for a day. They fade within 24 hours."
+    effects: []
+  - id: apprentices-cheating-gloves
+    name: "Apprentice's cheating gloves"
+    type: wondrous
+    slot: hands
+    price: 220000
+    weight: 0
+    note: "Use mage hand and prestidigitation at will."
+    effects: []
+  - id: challengers-gloves
+    name: "Challenger's gloves"
+    type: wondrous
+    slot: hands
+    price: 220000
+    weight: 0
+    note: "Touch a foe with the removed glove to gain +1 morale to hit them and impose −1 on their attacks against you for 1 minute. The duel ends early if anyone else attacks them."
+    effects: []
+  - id: claws-of-the-ice-bear
+    name: "Claws of the ice bear"
+    type: wondrous
+    slot: hands
+    price: 130000
+    weight: 1
+    note: "Ignore slippery surface penalties and gain +2 on Acrobatics using both hands, or wield the claws as spiked gauntlets. With hands free, use spider climb for 1 round as a swift action 3/day."
+    effects:
+      - { kind: "skill-modifier", skill: "climb", value: 2, bonusType: "competence" }
+  - id: deliquescent-gloves
+    name: "Deliquescent gloves"
+    type: wondrous
+    slot: hands
+    price: 800000
+    weight: 1
+    note: "The gloved hand deals 1d6 acid on a melee touch or adds corrosive to a weapon, unarmed strike or natural attack. The hand can strike oozes safely without splitting them."
+    effects: []
+  - id: engineers-workgloves
+    name: "Engineer's workgloves"
+    type: wondrous
+    slot: hands
+    price: 300000
+    weight: 0
+    note: "Once per day, touch a device to learn its purpose, how it works and what is malfunctioning. The analysis covers mechanical operation and excludes magical powers."
+    effects:
+      - { kind: "skill-modifier", skill: "knowledge-engineering", value: 5, bonusType: "competence", vs: "to repair or understand mechanical devices" }
+  - id: form-fixing-gauntlets
+    name: "Form-fixing gauntlets"
+    type: wondrous
+    slot: hands
+    price: 800000
+    weight: 0.5
+    note: "Gain +2 morale on unarmed or natural attacks and maneuvers against at-will shapeshifters. While grappled, they need a higher concentration check to change, and pinning one can force a natural form."
+    effects: []
+  - id: gauntlet-of-rust-greater
+    name: "Gauntlet of rust, greater"
+    type: wondrous
+    slot: hands
+    price: 3450000
+    weight: 1
+    note: "Protects you and your gear from magical and mundane rust. Use rusting grasp on an object three times per day."
+    effects: []
+  - id: gauntlets-of-the-skilled-maneuver
+    name: "Gauntlets of the skilled maneuver"
+    type: wondrous
+    slot: hands
+    price: 400000
+    weight: 1
+    note: "Gain +2 on a single type of combat maneuver chosen when the gauntlets were made."
+    effects: []
+  - id: gauntlets-of-the-weaponmaster
+    name: "Gauntlets of the weaponmaster"
+    type: wondrous
+    slot: hands
+    price: 11000000
+    weight: 5
+    note: "Command the gauntlets to store up to ten held weapons. Touch a weapon's engraved image as a swift action to draw it and store the weapons already in your hands."
+    effects: []
+  - id: ghostvision-gloves
+    name: "Ghostvision gloves"
+    type: wondrous
+    slot: hands
+    price: 400000
+    weight: 0
+    note: "As a standard action 1/day, see undead within 60 ft. for 10 rounds, even through 5 ft. of material, and channel positive energy as a ranged touch for d12s against one undead. You are blind to other foes."
+    effects: []
+  - id: giant-fist-gauntlets
+    name: "Giant fist gauntlets"
+    type: wondrous
+    slot: hands
+    price: 2000000
+    weight: 5
+    note: "Enlarge your hands as a swift action for up to 20 rounds per day. On an unarmed or natural hit with them, attempt a bull rush as a free action."
+    effects: []
+  - id: gloves-of-arcane-striking
+    name: "Gloves of arcane striking"
+    type: wondrous
+    slot: hands
+    price: 500000
+    weight: 1
+    note: "With Arcane Strike, a hit splashes its bonus damage to adjacent enemies. Aid Another adds the feat's bonus to the ally's damage if aiding an attack, or to their AC if aiding defense."
+    effects: []
+  - id: gloves-of-reconnaissance
+    name: "Gloves of reconnaissance"
+    type: wondrous
+    slot: hands
+    price: 200000
+    weight: 0
+    note: "Place both hands on a barrier and command to see and hear through up to 15 ft. of solid material for a total of 10 rounds per day."
+    effects: []
+  - id: gloves-of-shaping
+    name: "Gloves of shaping"
+    type: wondrous
+    slot: hands
+    price: 1000000
+    weight: 0
+    note: "Shape hardness 8 or lower like clay at about 1 cubic ft. per round, with a Craft check and more time for fine details. Treat harder material as half hardness when shaping it."
+    effects: []
+  - id: gloves-of-the-commanding-conjurer
+    name: "Gloves of the commanding conjurer"
+    type: wondrous
+    slot: hands
+    price: 3000000
+    weight: 0
+    note: "Your summons understand your commands without a shared language. Up to three times daily, use control summoned creature within 50 ft. (Will DC 16)."
+    effects: []
+  - id: gloves-of-the-shortened-path
+    name: "Gloves of the shortened path"
+    type: wondrous
+    slot: hands
+    price: 2700000
+    weight: 0
+    note: "Command once daily to reach into a distant square in sight and line of effect for 10 rounds, retargeting as a swift action. Your arms are vulnerable there while you use them."
+    effects: []
+  - id: glyphbane-gloves
+    name: "Glyphbane gloves"
+    type: wondrous
+    slot: hands
+    price: 900000
+    weight: 0
+    note: "Once per day, beat a qualifying magical glyph or rune trap's Disable Device DC by at least 10 to choose a new valid trigger instead of disarming it."
+    effects:
+      - { kind: "skill-modifier", skill: "disable-device", value: 5, bonusType: "competence", vs: "to disable magical traps" }
+  - id: iron-cobra-gauntlet
+    name: "Iron cobra gauntlet"
+    type: wondrous
+    slot: hands
+    price: 800000
+    weight: 1
+    note: "Animate an obedient iron cobra up to three times daily for a total of 1 hour. The remaining bracelet identifies its master, who can command its return as a standard action."
+    effects: []
+  - id: magnetists-gloves
+    name: "Magnetist's gloves"
+    type: wondrous
+    slot: hands
+    price: 600000
+    weight: 0
+    note: "As a standard action up to three times daily, disarm a mostly metal item within 30 ft., pulling it one square closer for every 5 you beat the DC. Catch it at your square with Dex DC 10."
+    effects: []
+  - id: pliant-gloves
+    name: "Pliant gloves"
+    type: wondrous
+    slot: hands
+    price: 1000000
+    weight: 0
+    note: "Extend reach by 5 ft. as a swift action for up to 10 rounds per day. Attacks with extended arms take −2, or −4 with two-handed weapons."
+    effects:
+      - { kind: "skill-modifier", skill: "escape-artist", value: 5, bonusType: "enhancement" }
+      - { kind: "skill-modifier", skill: "acrobatics", value: 5, bonusType: "enhancement", vs: "to avoid falling damage" }
+  - id: poisoners-gloves
+    name: "Poisoner's gloves"
+    type: wondrous
+    slot: hands
+    price: 500000
+    weight: 0
+    note: "Load each glove with one dose of a compatible liquid such as a potion, poison or infusion. Deliver it by melee touch or as part of a hit with an unarmed or hand-based natural attack."
+    effects: []
+  - id: shadow-falconers-glove
+    name: "Shadow falconer's glove"
+    type: wondrous
+    slot: hands
+    price: 800000
+    weight: 1
+    note: "Command once per day to disarm or steal within 30 ft. with a shadow falcon (CMB +16). It brings the item to your free gloved hand or drops it nearby."
+    effects: []
+  - id: spellstrike-gloves
+    name: "Spellstrike gloves"
+    type: wondrous
+    slot: hands
+    price: 800000
+    weight: 0
+    note: "Three times per day, treat a ranged magus spell that targets creatures as touch for spellstrike. The spell affects only the creature struck and cannot be a ray or other created effect."
+    effects: []
+  - id: talons-of-leng
+    name: "Talons of leng"
+    type: wondrous
+    slot: hands
+    price: 6700000
+    weight: 1
+    note: "Each hand gains a +3 claw attack (1d4 Medium, 1d3 Small) whose critical hits can permanently confuse (Will DC 20 negates). Reduce your Wisdom by 2 while wearing them."
+    effects:
+      - { kind: "defense", defense: "immunity", label: "confusion" }
+  - id: trapspringers-gloves
+    name: "Trapspringer's gloves"
+    type: wondrous
+    slot: hands
+    price: 400000
+    weight: 1
+    note: "Extend or retract the metal tool tips to match the trap's mechanism."
+    effects:
+      - { kind: "skill-modifier", skill: "disable-device", value: 5, bonusType: "competence", vs: "to disarm traps" }
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "luck", vs: "against traps" }
+  - id: vampiric-gloves
+    name: "Vampiric gloves"
+    type: wondrous
+    slot: hands
+    price: 1800000
+    weight: 0
+    note: "Use vampiric touch and bleed three times daily. Vampiric touch can reach 30 ft. on a ranged touch against dying or bleeding targets, or be spent to stop your own bleeding."
+    effects: []
+  - id: band-of-the-stalwart-warrior
+    name: "Band of the stalwart warrior"
+    type: wondrous
+    slot: headband
+    price: 1400000
+    weight: 1
+    note: "Fear leaves you shaken at worst. For bravery, treat your class level as 4 higher."
+    effects:
+      - { kind: "stat-modifier", stat: "will", value: 2, bonusType: "competence", vs: "against fear" }
+  - id: dead-mans-headband
+    name: "Dead man's headband"
+    type: wondrous
+    slot: headband
+    price: 360000
+    weight: 1
+    note: "Add +1 to your fear DCs. Fitting the band around headgear keeps it on in wind or water and gives +5 circumstance CMD against stealing or sundering it."
+    effects:
+      - { kind: "skill-modifier", skill: "intimidate", value: 2, bonusType: "competence" }
+  - id: headband-of-aerial-agility-2
+    name: "Headband of aerial agility +2"
+    type: wondrous
+    slot: headband
+    price: 450000
+    weight: 0
+    abilityChoice: { count: 1, from: ["int", "wis", "cha"], value: 2 }
+    note: "Also adds +1 caster level to spells and extracts that grant flight. An Intelligence version assigns skill ranks as a headband of vast intelligence."
+    effects: []
+  - id: headband-of-aerial-agility-4
+    name: "Headband of aerial agility +4"
+    type: wondrous
+    slot: headband
+    price: 4200000
+    weight: 0
+    abilityChoice: { count: 1, from: ["int", "wis", "cha"], value: 4 }
+    note: "Gain +1 caster level with flight spells and extracts, and command fly three times daily. An Intelligence version assigns skill ranks as a headband of vast intelligence."
+    effects: []
+  - id: headband-of-aerial-agility-6
+    name: "Headband of aerial agility +6"
+    type: wondrous
+    slot: headband
+    price: 8100000
+    weight: 0
+    abilityChoice: { count: 1, from: ["int", "wis", "cha"], value: 6 }
+    note: "Gain +1 caster level with flight spells and extracts, and command fly at will. An Intelligence version assigns skill ranks as a headband of vast intelligence."
+    effects: []
+  - id: headband-of-arcane-energy
+    name: "Headband of arcane energy"
+    type: wondrous
+    slot: headband
+    price: 2000000
+    weight: 1
+    note: "Three times per day, spend an arcane spell for a 30-ft. ranged touch blast dealing 1d6 cold, electricity or fire per spell level, or a 1-round deflection shield of 2 + spell level."
+    effects: []
+  - id: headband-of-counterspelling
+    name: "Headband of counterspelling"
+    type: wondrous
+    slot: headband
+    price: 2000000
+    weight: 1
+    note: "Once per day after identifying a spell as it is cast, counter it with the appropriate spell as an immediate action without readying."
+    effects:
+      - { kind: "skill-modifier", skill: "spellcraft", value: 5, bonusType: "insight", vs: "to identify a spell being cast" }
+  - id: headband-of-deathless-devotion
+    name: "Headband of deathless devotion"
+    type: wondrous
+    slot: headband
+    price: 640000
+    weight: 1
+    note: "Also grants +2 morale on stabilization checks. A samurai uses resolve as if two class levels higher."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "morale", vs: "against ongoing effects with recurring saves" }
+  - id: headband-of-fortunes-favor
+    name: "Headband of fortune's favor"
+    type: wondrous
+    slot: headband
+    price: 770000
+    weight: 1
+    note: "A timed effect that gives you a luck bonus or improves your luck lasts one extra round."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "luck" }
+  - id: headband-of-havoc
+    name: "Headband of havoc"
+    type: wondrous
+    slot: headband
+    price: 800000
+    weight: 1
+    note: "Choose one rage power each rage to use as if four barbarian levels higher. Once daily, spend two rage rounds to rage immediately before resolving a hostile attack or save."
+    effects: []
+  - id: headband-of-intuition
+    name: "Headband of intuition"
+    type: wondrous
+    slot: headband
+    price: 700000
+    weight: 1
+    note: "Use augury as a standard action up to three times daily and always receive a meaningful answer."
+    effects: []
+  - id: headband-of-ki-focus
+    name: "Headband of ki focus"
+    type: wondrous
+    slot: headband
+    price: 540000
+    weight: 1
+    note: "An extra attack bought with ki gains +1 insight to hit, or +2 with a ki focus weapon. Ignore ki block and similar effects that deny use of your ki points."
+    effects: []
+  - id: headband-of-knucklebones
+    name: "Headband of knucklebones"
+    type: wondrous
+    slot: headband
+    price: 2750000
+    weight: 1
+    note: "Command undead on zombies up to three times per day. Once per day, create a Medium zombie as animate dead."
+    effects: []
+  - id: headband-of-mental-resilience
+    name: "Headband of mental resilience"
+    type: wondrous
+    slot: headband
+    price: 6400000
+    weight: 1
+    note: "After 24 hours, gain five points that absorb mental ability damage or drain and vanish on removal, plus assigned skill ranks as vast intelligence +2. Points lost to damage recover in 24 hours."
+    effects:
+      - { kind: "ability-bonus", ability: "int", value: 2, bonusType: "enhancement" }
+      - { kind: "ability-bonus", ability: "wis", value: 2, bonusType: "enhancement" }
+      - { kind: "ability-bonus", ability: "cha", value: 2, bonusType: "enhancement" }
+  - id: headband-of-ninjitsu
+    name: "Headband of ninjitsu"
+    type: wondrous
+    slot: headband
+    price: 1500000
+    weight: 1
+    note: "Once per day, feint or reposition as a swift action. Gain +2 insight to hit with sneak attacks, which can target creatures with concealment or total concealment with the usual miss chances."
+    effects:
+      - { kind: "skill-modifier", skill: "bluff", value: 2, bonusType: "competence", vs: "to feint" }
+      - { kind: "stat-modifier", stat: "cmb", value: 2, bonusType: "competence", vs: "to reposition" }
+  - id: headband-of-ponderous-recollection
+    name: "Headband of ponderous recollection"
+    type: wondrous
+    slot: headband
+    price: 510000
+    weight: 1
+    note: "Grants ranks in an assigned Knowledge skill. Up to 3/day as a swift action, learn a visible creature's abilities and weaknesses as though you rolled a natural 5 on the matching Knowledge check."
+    effects:
+      - { kind: "ability-bonus", ability: "int", value: 2, bonusType: "enhancement" }
+  - id: headband-of-seduction
+    name: "Headband of seduction"
+    type: wondrous
+    slot: headband
+    price: 4000000
+    weight: 1
+    note: "Gain +2 competence on Charisma checks with your creature type, or +5 with your own subtype if humanoid. Use unnatural lust once per day for 10 minutes."
+    effects: []
+  - id: headband-of-unshakeable-resolve
+    name: "Headband of unshakeable resolve"
+    type: wondrous
+    slot: headband
+    price: 560000
+    weight: 1
+    note: "Reduce fear by one step as an immediate action up to three times per day, turning panicked to frightened, frightened to shaken, or shaken to unaffected."
+    effects:
+      - { kind: "ability-bonus", ability: "wis", value: 2, bonusType: "enhancement" }
+  - id: hollywreath-band
+    name: "Hollywreath band"
+    type: wondrous
+    slot: headband
+    price: 570000
+    weight: 1
+    note: "Create goodberries once per day. Your effects that affect plants gain +1 caster level and +1 save DC."
+    effects: []
+  - id: hunters-band
+    name: "Hunter's band"
+    type: wondrous
+    slot: headband
+    price: 1100000
+    weight: 1
+    note: "Travel as with tireless pursuit. A ranger gains +1 to hit favored enemies, including through the bonus they share with allies via hunter's bond."
+    effects:
+      - { kind: "skill-modifier", skill: "survival", value: 5, bonusType: "competence" }
+  - id: phylactery-of-the-shepherd
+    name: "Phylactery of the shepherd"
+    type: wondrous
+    slot: headband
+    price: 700000
+    weight: 1
+    note: "Command status on an ally within 30 ft. up to three times daily. If you have channel energy or lay on hands, use it on the monitored ally within 30 ft. as a swift action to end status."
+    effects: []
+  - id: serpents-band
+    name: "Serpent's band"
+    type: wondrous
+    slot: headband
+    price: 900000
+    weight: 1
+    note: "Speak Draconic and talk with Int 1–2 reptilian animals and magical beasts. Gain +4 competence on Handle Animal and wild empathy with them."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "insight", vs: "against emotion effects, including fear" }
+  - id: shifters-headband-2
+    name: "Shifter's headband +2"
+    type: wondrous
+    slot: headband
+    price: 450000
+    weight: 0
+    abilityChoice: { count: 1, from: ["int", "wis", "cha"], value: 2 }
+    note: "Add +1 caster level to polymorph spells and extracts. The Intelligence version grants assigned ranks like a headband of vast intelligence."
+    effects: []
+  - id: shifters-headband-4
+    name: "Shifter's headband +4"
+    type: wondrous
+    slot: headband
+    price: 1750000
+    weight: 0
+    abilityChoice: { count: 1, from: ["int", "wis", "cha"], value: 4 }
+    note: "Add +1 caster level to polymorph spells and extracts, and switch to another allowed form as a standard action 1/day. Intelligence versions assign skill ranks as a headband of vast intelligence."
+    effects: []
+  - id: shifters-headband-6
+    name: "Shifter's headband +6"
+    type: wondrous
+    slot: headband
+    price: 3900000
+    weight: 0
+    abilityChoice: { count: 1, from: ["int", "wis", "cha"], value: 6 }
+    note: "Add +1 caster level to polymorph spells and extracts, and switch to another allowed form as a standard action 1/day. Polymorphing grants DR 5/silver for 1 minute or until you revert."
+    effects: []
+  - id: soulbound-eye
+    name: "Soulbound eye"
+    type: wondrous
+    slot: headband
+    price: 3000000
+    weight: 0
+    note: "Implant in a willing or helpless creature to share its senses, communicate telepathically and deliver certain spells on the same plane. It crumbles when removed after the curse is lifted."
+    effects: []
+  - id: veiled-eye
+    name: "Veiled eye"
+    type: wondrous
+    slot: headband
+    price: 1200000
+    weight: 0
+    note: "Use this third eye if your ordinary eyes stop working or are closed. When relying on it alone, take −2 on ranged attacks and gain +2 insight on saves against gazes."
+    effects: []
+  - id: winter-wolf-headband
+    name: "Winter wolf headband"
+    type: wondrous
+    slot: headband
+    price: 3200000
+    weight: 1
+    note: "Become a Large white wolf for 11 minutes once per day. Once per day breathe a 30-ft. cone for 7d6 cold (Reflex DC 16 half), even in wolf form."
+    effects:
+      - { kind: "defense", defense: "resist", label: "cold", value: 10 }
+  - id: batrachian-helm
+    name: "Batrachian helm"
+    type: wondrous
+    slot: head
+    price: 2600000
+    weight: 3
+    note: "As a swift action up to 3/day, project a force tongue 20 ft. Pull unattended objects of up to 250 lb. or creatures your size or smaller (CMB), or pull yourself toward larger or heavier targets."
+    effects: []
+  - id: buffering-cap
+    name: "Buffering cap"
+    type: wondrous
+    slot: head
+    price: 200000
+    weight: 1
+    note: "Once per day, use an immediate action to turn a critical hit's extra damage into nonlethal damage. This only works if you can take nonlethal damage."
+    effects: []
+  - id: cap-of-human-guise
+    name: "Cap of human guise"
+    type: wondrous
+    slot: head
+    price: 80000
+    weight: 0
+    note: "A Small or Medium humanoid can use disguise self at will to appear as a plainly dressed human child, halfling adult or gnome adult."
+    effects: []
+  - id: cap-of-light
+    name: "Cap of light"
+    type: wondrous
+    slot: head
+    price: 90000
+    weight: 0
+    note: "Command the little candle to turn light, as the spell, on or off."
+    effects: []
+  - id: cap-of-the-free-thinker
+    name: "Cap of the free thinker"
+    type: wondrous
+    slot: head
+    price: 1200000
+    weight: 0
+    note: "Roll twice on saves against mind-affecting effects and use the higher roll."
+    effects: []
+  - id: cats-eye-crown
+    name: "Cat's eye crown"
+    type: wondrous
+    slot: head
+    price: 1800000
+    weight: 1
+    note: "With its gem attached, gain or extend darkvision by 60 ft. Once daily, command clairaudience or clairvoyance from the detached gem or its carrier's senses, with darkvision."
+    effects: []
+  - id: circlet-of-mindsight
+    name: "Circlet of mindsight"
+    type: wondrous
+    slot: head
+    price: 2200000
+    weight: 0
+    note: "Blindsense 30 ft. detects creatures with Intelligence that are susceptible to mind-affecting effects. Ordinary sight and other senses still work."
+    effects: []
+  - id: crown-of-conquest
+    name: "Crown of conquest"
+    type: wondrous
+    slot: head
+    price: 2460000
+    weight: 3
+    note: "A confirmed critical triggers prayer centered on you at CL 5. Leadership grants +1 to your score and gives followers and cohorts in sight +1 on attacks and saves against fear."
+    effects:
+      - { kind: "skill-modifier", skill: "intimidate", value: 4, bonusType: "competence" }
+  - id: crown-of-heaven
+    name: "Crown of heaven"
+    type: wondrous
+    slot: head
+    price: 15000000
+    weight: 5
+    note: "Speak Celestial, command detect evil at will and tongues 1/day, add +1 CL to good effects and +5 sacred on Knowledge (planes) about good or evil outsiders. Other heaven regalia adds powers."
+    effects: []
+  - id: crown-of-swords
+    name: "Crown of swords"
+    type: wondrous
+    slot: head
+    price: 600000
+    weight: 3
+    note: "Use up to ten charges daily. When hit, spend one as an immediate action to send a spiritual weapon at the attacker, and one per round to keep it attacking that target."
+    effects: []
+  - id: halo-of-inner-calm
+    name: "Halo of inner calm"
+    type: wondrous
+    slot: head
+    price: 1600000
+    weight: 1
+    note: "A good tiefling wearing the halo also gains SR 13 against evil spells and +2 sacred on saves."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 4, bonusType: "resistance", vs: "against spells with the emotion descriptor" }
+  - id: halo-of-menace
+    name: "Halo of menace"
+    type: wondrous
+    slot: head
+    price: 8400000
+    weight: 1
+    note: "Hostile creatures within 20 ft. save at Will DC 20 (−2 if chaotic) or take −2 on attacks, saves and AC for a day or until they hurt you. A creature that resists is immune for 24 hours."
+    effects: []
+  - id: helm-of-brilliance-lesser
+    name: "Helm of brilliance, lesser"
+    type: wondrous
+    slot: head
+    price: 3600000
+    weight: 3
+    note: "Command its gems for 10 fireballs (10d6, Ref DC 20 half), 20 flaming spheres, 30 scorching rays or 40 lights. It grants fire resistance 20 and flaming weapons, but magical fire can detonate it."
+    effects: []
+  - id: helm-of-electric-radiance
+    name: "Helm of electric radiance"
+    type: wondrous
+    slot: head
+    price: 12500000
+    weight: 3
+    note: "Command its gems for 10 chain lightnings, 20 lightning bolts, 30 electric flaming spheres or 40 daylights. Gain electricity resistance 30 and shocking weapons, and sense and harm nearby undead."
+    effects: []
+  - id: helm-of-the-mammoth-lord
+    name: "Helm of the mammoth lord"
+    type: wondrous
+    slot: head
+    price: 850000
+    weight: 3
+    note: "Gain a magic gore (1d6 Medium, 1d4 Small), cold-weather endure elements and +5 competence on Handle Animal, Ride and wild empathy with elephant-like animals."
+    effects: []
+  - id: howling-helm
+    name: "Howling helm"
+    type: wondrous
+    slot: head
+    price: 2260000
+    weight: 2
+    note: "Speak with canines and gain +2 competence to influence related magical beasts. Howl up to 3/day to demoralize hearing foes within 30 ft. and summon 1d3 wolves next turn for 5 rounds."
+    effects: []
+  - id: iron-circlet-of-guarded-souls
+    name: "Iron circlet of guarded souls"
+    type: wondrous
+    slot: head
+    price: 3000000
+    weight: 1
+    note: "Blocks information gathering as nondetection without a caster check. If you die wearing it, only miracle, wish or divine intervention can restore you before it is removed."
+    effects:
+      - { kind: "defense", defense: "immunity", label: "effects that target the soul" }
+  - id: jingasa-of-the-fortunate-soldier
+    name: "Jingasa of the fortunate soldier"
+    type: wondrous
+    slot: head
+    price: 500000
+    weight: 3
+    note: "Once per day, use an immediate action to turn a critical hit or sneak attack against you into an ordinary hit."
+    effects:
+      - { kind: "stat-modifier", stat: "ac", value: 1, bonusType: "luck" }
+  - id: judges-wig
+    name: "Judge's wig"
+    type: wondrous
+    slot: head
+    price: 5920000
+    weight: 0
+    note: "Concentrate on a creature within 30 ft. at will to use discern lies."
+    effects:
+      - { kind: "skill-modifier", skill: "diplomacy", value: 4, bonusType: "competence" }
+      - { kind: "skill-modifier", skill: "intimidate", value: 4, bonusType: "competence" }
+  - id: laurel-of-command
+    name: "Laurel of command"
+    type: wondrous
+    slot: head
+    price: 3000000
+    weight: 0
+    note: "As a swift action, encourage yourself or an ally within 30 ft. for +2 morale on attacks, saves and skill and ability checks until your next turn. Each creature can benefit once per day."
+    effects: []
+  - id: magicians-hat
+    name: "Magician's hat"
+    type: wondrous
+    slot: head
+    price: 2000000
+    weight: 0
+    note: "As a free action up to three times per day, move metamagic between a spell you are casting and another prepared spell. The new enhanced spell must fit the original metamagic slot."
+    effects: []
+  - id: mask-of-a-thousand-tomes
+    name: "Mask of a thousand tomes"
+    type: wondrous
+    slot: head
+    price: 1000000
+    weight: 1
+    note: "You are blind while wearing the mask. After 10 minutes of wear, gain +10 competence on all Knowledge checks."
+    effects: []
+  - id: mask-of-stony-demeanor
+    name: "Mask of stony demeanor"
+    type: wondrous
+    slot: head
+    price: 50000
+    weight: 4
+    note: "Gain +10 competence on Bluff to lie and +5 to feint, but take −5 on Bluff to pass a secret message."
+    effects: []
+  - id: mask-of-the-krenshar
+    name: "Mask of the krenshar"
+    type: wondrous
+    slot: head
+    price: 720000
+    weight: 1
+    note: "Command up to 3/day to reveal an illusory skull. Viewers within 100 ft. who fail Will DC 13 are frightened for 1d4 rounds at 6 HD or less or shaken above 6 HD."
+    effects: []
+  - id: maw-of-the-wyrm
+    name: "Maw of the wyrm"
+    type: wondrous
+    slot: head
+    price: 1800000
+    weight: 3
+    note: "Command once per day to breathe the energy and shape appropriate to the modeled dragon, as dragon's breath for 7d6 damage (Reflex DC 16 half)."
+    effects:
+      - { kind: "skill-modifier", skill: "intimidate", value: 4, bonusType: "competence" }
+      - { kind: "stat-modifier", stat: "saves", value: 4, bonusType: "insight", vs: "against a dragon's frightful presence" }
+  - id: medusa-mask
+    name: "Medusa mask"
+    type: wondrous
+    slot: head
+    price: 1000000
+    weight: 1
+    note: "As a standard action once per day, target a creature within 30 ft. to petrify it for 1 minute (Fortitude DC 15 negates)."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 4, vs: "against visual effects, including gaze attacks" }
+  - id: misers-mask
+    name: "Miser's mask"
+    type: wondrous
+    slot: head
+    price: 300000
+    weight: 1
+    note: "Gain scent for detecting coins and gems. The Appraise bonus applies to valuing gems."
+    effects:
+      - { kind: "skill-modifier", skill: "appraise", value: 5, bonusType: "competence", vs: "to value gems" }
+  - id: mitre-of-the-hierophant
+    name: "Mitre of the hierophant"
+    type: wondrous
+    slot: head
+    price: 1800000
+    weight: 2
+    note: "For a divine spellcaster, command one commune question of their deity per day and touch a creature to use atonement once per week."
+    effects:
+      - { kind: "skill-modifier", skill: "diplomacy", value: 5, bonusType: "competence" }
+      - { kind: "skill-modifier", skill: "knowledge-religion", value: 5, bonusType: "competence" }
+  - id: plague-mask
+    name: "Plague mask"
+    type: wondrous
+    slot: head
+    price: 2700000
+    weight: 2
+    note: "Command remove disease on a creature touched once per day. The mundane goggles can be replaced by an eyes-slot item."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 4, bonusType: "resistance", vs: "against disease" }
+  - id: stalkers-mask
+    name: "Stalker's mask"
+    type: wondrous
+    slot: head
+    price: 350000
+    weight: 1
+    note: "Once daily as a full-round action, copy a similarly shaped creature seen within 60 ft. for 1 hour, gaining +10 to Disguise as them and +1 on weapon attacks and damage against them."
+    effects:
+      - { kind: "skill-modifier", skill: "stealth", value: 5, bonusType: "competence" }
+  - id: steel-mind-cap
+    name: "Steel-mind cap"
+    type: wondrous
+    slot: head
+    price: 3360000
+    weight: 3
+    note: "For up to five rounds per day, turn dazed into confused or stunned into confused and staggered. These rounds count toward the original effect's duration."
+    effects: []
+  - id: stormlords-helm
+    name: "Stormlord's helm"
+    type: wondrous
+    slot: head
+    price: 3500000
+    weight: 3
+    note: "Once per day, take 10 minutes to call a thunderstorm that arrives 10 minutes later. Then use call lightning for up to 10 minutes or dismiss the storm as a standard action."
+    effects: []
+  - id: veil-of-fleeting-glances
+    name: "Veil of fleeting glances"
+    type: wondrous
+    slot: head
+    price: 900000
+    weight: 0
+    note: "Have a 50% chance of avoiding a gaze save even while looking. When averting your eyes, roll both the normal chance and the veil's chance and use the better result."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 4, bonusType: "circumstance", vs: "against patterns, visual figments and other sight-based effects" }
+  - id: aegis-of-recovery
+    name: "Aegis of recovery"
+    type: wondrous
+    slot: neck
+    price: 150000
+    weight: 0
+    note: "If you drop below 0 hp while wearing it, it heals you for 2d8+3 and crumbles."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "resistance", vs: "to recover from a continuing effect" }
+  - id: ampoule-of-false-blood
+    name: "Ampoule of false blood"
+    type: wondrous
+    slot: neck
+    price: 2000000
+    weight: 0
+    note: "After a day, replace your sorcerer bloodline powers until removed, then lose access to both sets for 1 hour. A sorcerer drinking it as a full-round action permanently changes bloodline."
+    effects: []
+  - id: amulet-of-elemental-strife
+    name: "Amulet of elemental strife"
+    type: wondrous
+    slot: neck
+    price: 400000
+    weight: 1
+    note: "Glows near elementals within 60 ft. and lets you ignore their DR. Against elementals, resist 5 of the type set by the nearest elemental (electricity for air, acid for earth, fire or cold for water)."
+    effects: []
+  - id: amulet-of-hidden-strength
+    name: "Amulet of hidden strength"
+    type: wondrous
+    slot: neck
+    price: 900000
+    weight: 0
+    note: "Once daily, make one melee or ranged attack at your highest bonus as a swift action, or regain 2 ki as a full-round action if you have a ki pool."
+    effects: []
+  - id: amulet-of-proof-against-petrification
+    name: "Amulet of proof against petrification"
+    type: wondrous
+    slot: neck
+    price: 800000
+    weight: 0
+    note: "Instead of petrifying on a failed save, stagger for 1d6 rounds, or for 1 minute if there is no save. Neither protection works while already staggered."
+    effects: []
+  - id: amulet-of-spell-mastery
+    name: "Amulet of spell mastery"
+    type: wondrous
+    slot: neck
+    price: 2200000
+    weight: 1
+    note: "A wizard who bonds this amulet can prepare six additional spell levels each day."
+    effects: []
+  - id: brooch-of-amber-sparks
+    name: "Brooch of amber sparks"
+    type: wondrous
+    slot: neck
+    price: 1680000
+    weight: 1
+    note: "Absorb up to 20 electricity damage at once and 50 per day, storing it up to 10 minutes. Command a discharge as shocking grasp for 1d6 electricity per 5 stored damage."
+    effects: []
+  - id: carcanet-of-detention
+    name: "Carcanet of detention"
+    type: wondrous
+    slot: neck
+    price: 720000
+    weight: 0
+    note: "Command once daily to entangle and hold a Medium or smaller creature within 15 ft. (Reflex DC 15) for 10 minutes. It can retry as a full-round action, or you can release it as a swift action."
+    effects: []
+  - id: collar-of-the-true-companion
+    name: "Collar of the true companion"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 1
+    note: "An animal with Int below 3 gains +2 enhancement Int and understands one assigned language. After a week of wear, it awakens and the collar loses its magic."
+  - id: dragonfoe-amulet
+    name: "Dragonfoe amulet"
+    type: wondrous
+    slot: neck
+    price: 2000000
+    weight: 1
+    note: "Ignore actual dragons' damage reduction and roll twice to beat their spell resistance, taking the higher result. A successful Reflex save against their breath deals you no damage."
+    effects: []
+  - id: everwake-amulet
+    name: "Everwake amulet"
+    type: wondrous
+    slot: neck
+    price: 800000
+    weight: 1
+    note: "Stay awake at night but still rest to recover spells and abilities. Seven nights of use cause a day of exhaustion and disable the amulet for that day."
+    effects: []
+  - id: feychild-necklace
+    name: "Feychild necklace"
+    type: wondrous
+    slot: neck
+    price: 600000
+    weight: 0.5
+    note: "Speak Gnome and gain +4 competence on Charisma checks with gnomes, +2 with fey and −2 with others. Nongnomes also gain low-light vision and four daily spell-like abilities."
+    effects: []
+  - id: forge-fist-amulet
+    name: "Forge fist amulet"
+    type: wondrous
+    slot: neck
+    price: 1300000
+    weight: 1
+    note: "Command flaming adamantine fists that bypass DR as adamantine and add flaming to hand-based attacks. Your rigid hands cannot grasp objects until you end the effect as a swift action."
+    effects: []
+  - id: frost-fist-amulet
+    name: "Frost fist amulet"
+    type: wondrous
+    slot: neck
+    price: 1000000
+    weight: 1
+    note: "Command icy iron fists that bypass DR as cold iron and add frost to hand-based attacks. Your rigid hands cannot grasp objects until you end the effect as a swift action."
+    effects: []
+  - id: gravewatch-pendant
+    name: "Gravewatch pendant"
+    type: wondrous
+    slot: neck
+    price: 800000
+    weight: 1
+    note: "Undead take −2 on attacks against you, or −4 if incorporeal. The pendant's glow gives them +4 circumstance on Perception to detect you."
+    effects: []
+  - id: guardian-gorget
+    name: "Guardian gorget"
+    type: wondrous
+    slot: neck
+    price: 1200000
+    weight: 1
+    note: "Gain light fortification. Engrave a glyph of warding and trigger it as an immediate action when hit by melee to discharge against the attacker."
+    effects:
+      - { kind: "stat-modifier", stat: "ac", value: 2, bonusType: "armor" }
+  - id: hand-of-stone
+    name: "Hand of stone"
+    type: wondrous
+    slot: neck
+    price: 2700000
+    weight: 2
+    note: "Concentrate as a standard action to gain tremorsense 30 ft. for things touching earth or stone until the start of your next turn."
+    effects: []
+  - id: mind-sentinel-medallion
+    name: "Mind sentinel medallion"
+    type: wondrous
+    slot: neck
+    price: 350000
+    weight: 0
+    note: "Retry a failed save against domination or confusion immediately. If the second save succeeds, the medallion loses its magic."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "resistance", vs: "against mind-affecting effects" }
+  - id: mummers-ruff
+    name: "Mummer's ruff"
+    type: wondrous
+    slot: neck
+    price: 350000
+    weight: 0
+    note: "Gain +10 on Bluff when imitating a voice. Once per day, use ventriloquism for up to 5 minutes."
+    effects: []
+  - id: necklace-of-netted-stars
+    name: "Necklace of netted stars"
+    type: wondrous
+    slot: neck
+    price: 4200000
+    weight: 1
+    note: "Use dancing lights at will and wandering star motes once daily. Seven jewels each recall a cast cantrip or 1st-level spell and fuel a daily counterspell with +12 plus the unused jewels."
+    effects: []
+  - id: periapt-of-protection-from-curses
+    name: "Periapt of protection from curses"
+    type: wondrous
+    slot: neck
+    price: 1200000
+    weight: 0
+    note: "When saving against a curse, reroll as an immediate action before learning the outcome and keep the new result, up to three times per day."
+    effects: []
+  - id: righteous-fist-amulet
+    name: "Righteous fist amulet"
+    type: wondrous
+    slot: neck
+    price: 400000
+    weight: 0.5
+    note: "While using a divine smite or similar power of retribution, make unarmed strikes as if you had Improved Unarmed Strike."
+    effects: []
+  - id: stormlure
+    name: "Stormlure"
+    type: wondrous
+    slot: neck
+    price: 540000
+    weight: 0
+    note: "Command once daily for 1 minute of 50% miss chance against ranged attacks. During that minute, one swift action deals 4d6 electricity to adjacent creatures (Reflex DC 14 half)."
+    effects: []
+  - id: swarmbane-clasp
+    name: "Swarmbane clasp"
+    type: wondrous
+    slot: neck
+    price: 300000
+    weight: 0.5
+    note: "Weapon, unarmed and natural attacks bypass a swarm's immunity to weapon damage, with DR still applying. Automatically save against swarm distraction."
+    effects: []
+  - id: symbol-of-sanguine-protection
+    name: "Symbol of sanguine protection"
+    type: wondrous
+    slot: neck
+    price: 1750000
+    weight: 1
+    note: "After 24 hours, spend a standard action and 1d6 hp once daily to make holy water for 1 week. Undead or evil outsiders that drain your blood risk 4d6 positive damage and sickened (Will DC 16)."
+    effects: []
+  - id: cape-of-effulgent-escape
+    name: "Cape of effulgent escape"
+    type: wondrous
+    slot: shoulders
+    price: 1400000
+    weight: 1
+    note: "Shines in a 10-ft. radius. Command up to twice daily to blind others within 20 ft. for 1d4 rounds (Reflex DC 14 negates) and turn invisible for 1 minute, quenching the light meanwhile."
+    effects: []
+  - id: charlatans-cape
+    name: "Charlatan's cape"
+    type: wondrous
+    slot: shoulders
+    price: 4500000
+    weight: 1
+    note: "Command dimension door three times per day, with smoke at each end. Use ethereal jaunt once per day."
+    effects: []
+  - id: cloak-of-fangs
+    name: "Cloak of fangs"
+    type: wondrous
+    slot: shoulders
+    price: 280000
+    weight: 1
+    note: "As a swift action up to five times per day, gain a primary bite for 1 round (1d6 Medium, 1d4 Small). An existing bite increases one damage step instead."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "resistance" }
+  - id: cloak-of-fiery-vanishing
+    name: "Cloak of fiery vanishing"
+    type: wondrous
+    slot: shoulders
+    price: 260000
+    weight: 1
+    note: "Once daily in damaging fire, turn invisible as an immediate action and leave phony ashes (Will DC 11 to disbelieve). Both last 5 rounds or until you attack."
+    effects: []
+  - id: cloak-of-human-guise
+    name: "Cloak of human guise"
+    type: wondrous
+    slot: shoulders
+    price: 90000
+    weight: 1
+    note: "A half-human wearer can conceal their nonhuman features, appearing as a fully human version of themselves."
+    effects: []
+  - id: cloak-of-the-diplomat
+    name: "Cloak of the diplomat"
+    type: wondrous
+    slot: shoulders
+    price: 2000000
+    weight: 1
+    note: "Once daily roll twice for Diplomacy or Sense Motive and take the better result. Diplomacy can shift attitude by three steps, but failing by 5 or more worsens it by two."
+    effects:
+      - { kind: "skill-modifier", skill: "diplomacy", value: 5, bonusType: "competence" }
+      - { kind: "skill-modifier", skill: "sense-motive", value: 5, bonusType: "competence" }
+  - id: cloak-of-the-duskwalker
+    name: "Cloak of the duskwalker"
+    type: wondrous
+    slot: shoulders
+    price: 1000000
+    weight: 1
+    note: "Command darkness around yourself once per day. While it lasts, also gain darkvision 60 ft."
+    effects:
+      - { kind: "defense", defense: "sense", label: "Low-light vision" }
+  - id: cloak-of-the-hedge-wizard
+    name: "Cloak of the hedge wizard"
+    type: wondrous
+    slot: shoulders
+    price: 250000
+    weight: 1
+    note: "Command prestidigitation and one cantrip at will and two 1st-level spells once daily each at CL 1. The keyed school determines the spell list."
+    effects: []
+  - id: cloak-of-the-scuttling-rat
+    name: "Cloak of the scuttling rat"
+    type: wondrous
+    slot: shoulders
+    price: 600000
+    weight: 1
+    note: "Command into dire rat form as beast shape I for up to 5 minutes per day in 1-minute increments."
+    effects: []
+  - id: cocoon-cloak
+    name: "Cocoon cloak"
+    type: wondrous
+    slot: shoulders
+    price: 1000000
+    weight: 1
+    note: "Sleep causes the cloak to wrap you in a cocoon with +4 enhancement to natural armor and 25% fortification. It opens when you wake."
+    effects: []
+  - id: comforts-cloak
+    name: "Comfort's cloak"
+    type: wondrous
+    slot: shoulders
+    price: 1560000
+    weight: 1
+    note: "Gain constant endure elements. Heal hp equal to twice your HD with 8 hours of rest or five times your HD with 24 hours."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 4, bonusType: "competence", vs: "against disease, energy drain, fatigue, exhaustion and poison" }
+  - id: demonspike-pauldrons
+    name: "Demonspike pauldrons"
+    type: wondrous
+    slot: shoulders
+    price: 1435000
+    weight: 8
+    note: "Works as +2 armor spikes with 1d2 bleed on a grapple or melee hit. With existing armor spikes, use the larger enhancement and 1d8 base spike damage for Medium or 1d6 for Small."
+    effects: []
+  - id: eagle-cape
+    name: "Eagle cape"
+    type: wondrous
+    slot: shoulders
+    price: 700000
+    weight: 1
+    note: "Feather fall activates after a fall of more than 5 ft. Once daily, spread the cape to take eagle form for 10 minutes, flying at 80 ft. and gaining +5 competence on Perception."
+    effects: []
+  - id: gunfighters-poncho
+    name: "Gunfighter's poncho"
+    type: wondrous
+    slot: shoulders
+    price: 1400000
+    weight: 1
+    note: "Once per day as an immediate action, drop prone to negate a ranged touch attack that is not a confirmed critical."
+    effects:
+      - { kind: "stat-modifier", stat: "ac", value: 2, bonusType: "luck", vs: "touch AC" }
+  - id: highwaymans-cape
+    name: "Highwayman's cape"
+    type: wondrous
+    slot: shoulders
+    price: 3250000
+    weight: 1
+    note: "Wear bright side out for +5 competence on Bluff or reverse as a move action for +5 competence on Stealth. Both sides grant continuous liberating command."
+    effects: []
+  - id: hunters-cloak
+    name: "Hunter's cloak"
+    type: wondrous
+    slot: shoulders
+    price: 750000
+    weight: 1
+    note: "In favored terrain, take the form of a native animal once per day as beast shape I, for up to 10 minutes in 1-minute increments."
+    effects: []
+  - id: jellyfish-cape
+    name: "Jellyfish cape"
+    type: wondrous
+    slot: shoulders
+    price: 1920000
+    weight: 1
+    note: "Breathe underwater and gain 20% concealment in salt water. While submerged, creatures ending their turn adjacent take 1 electricity damage and risk sickened for 1 round (Fortitude DC 16)."
+    effects:
+      - { kind: "defense", defense: "movement", label: "Swim", value: 20 }
+  - id: juggernauts-pauldrons
+    name: "Juggernaut's pauldrons"
+    type: wondrous
+    slot: shoulders
+    price: 4000000
+    weight: 1
+    note: "Gain ferocity and command enlarge person or reverse it. Three times per day after killing an opponent, activate deadly juggernaut for 1 minute as an immediate action."
+    effects:
+      - { kind: "stat-modifier", stat: "cmd", value: 4 }
+  - id: lion-cloak
+    name: "Lion cloak"
+    type: wondrous
+    slot: shoulders
+    price: 1200000
+    weight: 1
+    note: "Pull up the hood to become a lion as beast shape II for up to 10 minutes once daily. Spend uses of smite for additional transformations."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "resistance", vs: "against mind-affecting and fear effects" }
+      - { kind: "skill-modifier", skill: "intimidate", value: 2, bonusType: "circumstance" }
+  - id: mantle-of-spores
+    name: "Mantle of spores"
+    type: wondrous
+    slot: shoulders
+    price: 1340000
+    weight: 1
+    note: "Once daily as a swift action, deal 1d6 damage to adjacent creatures and 1d3 per round for 3 rounds as a disease. Heal DC 15 or an effect that removes disease clears the spores."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 4, bonusType: "resistance", vs: "against disease" }
+  - id: pauldrons-of-the-bull
+    name: "Pauldrons of the bull"
+    type: wondrous
+    slot: shoulders
+    price: 1000000
+    weight: 3
+    note: "Roll twice on your bull rush checks and take the higher roll."
+    effects:
+      - { kind: "stat-modifier", stat: "cmd", value: 2, bonusType: "enhancement", vs: "against bull rush" }
+  - id: pauldrons-of-the-serpent
+    name: "Pauldrons of the serpent"
+    type: wondrous
+    slot: shoulders
+    price: 300000
+    weight: 3
+    note: "The mithral pauldrons are engraved with coiled vipers."
+    effects:
+      - { kind: "stat-modifier", stat: "ac", value: 2, bonusType: "dodge", vs: "against attacks of opportunity" }
+      - { kind: "stat-modifier", stat: "cmd", value: 2, vs: "against bull rush, grapple, reposition and trip" }
+  - id: pauldrons-of-the-watchful-lion
+    name: "Pauldrons of the watchful lion"
+    type: wondrous
+    slot: shoulders
+    price: 1080000
+    weight: 3
+    note: "Twice daily as an immediate action, strike a creature that uses Acrobatics to slip past you. The shadow lion targets touch AC with BAB + Dex and deals 2d6 piercing on a hit."
+    effects: []
+  - id: prestidigitators-cloak
+    name: "Prestidigitator's cloak"
+    type: wondrous
+    slot: shoulders
+    price: 1720000
+    weight: 1
+    note: "As a full-round action, cover an object up to 100 lb. that fits in a 5-ft. square to store it extradimensionally. Release it adjacent by command or wait up to 1 hour."
+    effects:
+      - { kind: "skill-modifier", skill: "sleight-of-hand", value: 8, bonusType: "competence" }
+  - id: quickchange-cloak
+    name: "Quickchange cloak"
+    type: wondrous
+    slot: shoulders
+    price: 150000
+    weight: 1
+    note: "Pass the edge over your face and command it to store up to three mundane disguises. Reapply your own disguise with its original check result, or discard a stored disguise as a free action."
+    effects: []
+  - id: seafoam-shawl
+    name: "Seafoam shawl"
+    type: wondrous
+    slot: shoulders
+    price: 600000
+    weight: 1
+    note: "Once per day, use fins to feet for up to 5 hours, changing lower fins or appendages into feet on dry land."
+    effects: []
+  - id: shawl-of-life-keeping
+    name: "Shawl of life-keeping"
+    type: wondrous
+    slot: shoulders
+    price: 100000
+    weight: 1
+    note: "Once daily, command it to store up to 10 hp for 24 hours. If you drop to −1 hp or less while wearing it, it returns those hp provided the damage did not kill you."
+    effects: []
+  - id: shawl-of-the-crone
+    name: "Shawl of the crone"
+    type: wondrous
+    slot: shoulders
+    price: 1600000
+    weight: 1
+    note: "Become a venerable woman of your race without age modifiers. Gain +4 circumstance on Charisma checks to appear harmless or in need (+8 with children), and count as a hag for a covey."
+    effects: []
+  - id: shield-cloak
+    name: "Shield cloak"
+    type: wondrous
+    slot: shoulders
+    price: 100000
+    weight: 1
+    note: "As a move action, grip and harden the edge into a masterwork light wooden shield with no check penalty and 5% spell failure. Drop the edge as a free action."
+    effects: []
+  - id: slashing-cloak
+    name: "Slashing cloak"
+    type: wondrous
+    slot: shoulders
+    price: 2000000
+    weight: 1
+    note: "Spin as a full-round action and attack each creature within 5 ft. at your highest BAB, dealing 2d6 on a hit. It can be enhanced as a melee weapon."
+    effects: []
+  - id: stole-of-justice
+    name: "Stole of justice"
+    type: wondrous
+    slot: shoulders
+    price: 1800000
+    weight: 1
+    note: "Create zone of truth for 5 minutes per day. Detect alignment spells reveal 3 rounds of information by your next turn, and an inquisitor's judgment grants jurist benefits."
+    effects:
+      - { kind: "skill-modifier", skill: "sense-motive", value: 5, bonusType: "competence" }
+  - id: stone-cloak-major
+    name: "Stone cloak, major"
+    type: wondrous
+    slot: shoulders
+    price: 2000000
+    weight: 1
+    note: "Freeze as a move action for DR 10/adamantine and +5 circumstance to Stealth. You lose Dex to AC and can only take free actions, including to dismiss it."
+    effects: []
+  - id: stone-cloak-minor
+    name: "Stone cloak, minor"
+    type: wondrous
+    slot: shoulders
+    price: 1000000
+    weight: 1
+    note: "Freeze as a move action for DR 5/adamantine and +5 circumstance to Stealth. You lose Dex to AC and can only take free actions, including to dismiss it."
+    effects: []
+  - id: stonemist-cloak
+    name: "Stonemist cloak"
+    type: wondrous
+    slot: shoulders
+    price: 350000
+    weight: 1
+    note: "Pull up the hood in rocky or mountainous terrain to gain the Stealth benefit. Use obscuring mist once per day."
+    effects:
+      - { kind: "skill-modifier", skill: "stealth", value: 5, bonusType: "competence", vs: "in rocky or mountainous areas with the hood up" }
+  - id: tentacle-cloak
+    name: "Tentacle cloak"
+    type: wondrous
+    slot: shoulders
+    price: 1400000
+    weight: 1
+    note: "Command once per day to sprout two tentacles for 1 minute. They have 10-ft. reach and grab, deal 1d6 bludgeoning at Medium size and grant +4 competence to grapple with them."
+    effects: []
+  - id: treeform-cloak
+    name: "Treeform cloak"
+    type: wondrous
+    slot: shoulders
+    price: 600000
+    weight: 1
+    note: "Command once daily to take the shape of a living tree as tree shape. Each hour in direct sunlight as a tree heals 1d6 hp."
+    effects: []
+  - id: wings-of-the-gargoyle
+    name: "Wings of the gargoyle"
+    type: wondrous
+    slot: shoulders
+    price: 7200000
+    weight: 3
+    note: "Unfurl or fold stone wings as a swift action for flight 60 ft. (average) and DR 10/adamantine. Use up to 5 minutes per day in 1-minute increments."
+    effects: []
+  - id: wyvern-cloak
+    name: "Wyvern cloak"
+    type: wondrous
+    slot: shoulders
+    price: 7860000
+    weight: 1
+    note: "Gain constant feather fall and use fly once daily. At will as a swift action form a sting dealing 1d6 damage plus poison (DC 16), and revert it as a free action."
+    effects:
+      - { kind: "stat-modifier", stat: "will", value: 4, bonusType: "resistance" }
+  - id: abjurant-salt
+    name: "Abjurant salt"
+    type: gear
+    section: wondrous
+    price: 60000
+    weight: 1
+    consumable: true
+    note: "Pour as a full-round action to make a 5-ft.-wide circle or line up to 15 ft. Evil summoned or called creatures cannot cross or disrupt the salt, but can attack over it."
+  - id: admixture-vial
+    name: "Admixture vial"
+    type: gear
+    section: wondrous
+    price: 500000
+    weight: 0
+    note: "Once per day, an alchemist can combine two extracts of 3rd level or lower as with the combine extracts discovery. The resulting extract cannot be combined again."
+  - id: agile-alpenstock
+    name: "Agile alpenstock"
+    type: gear
+    section: wondrous
+    price: 200000
+    weight: 1
+    note: "The printed travel benefits apply while held in hand. It can also be wielded as a quarterstaff."
+    effects:
+      - { kind: "stat-modifier", stat: "speed", value: 5, bonusType: "enhancement" }
+      - { kind: "stat-modifier", stat: "cmd", value: 2, bonusType: "enhancement", vs: "against trip" }
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "enhancement", vs: "to avoid being tripped" }
+  - id: alluring-golden-apple
+    name: "Alluring golden apple"
+    type: gear
+    section: wondrous
+    price: 40000
+    weight: 1
+    consumable: true
+    note: "Drop or throw to expend it and distract the nearest hostile creature within 20 ft. It is paralyzed as hold person on a failed Will DC 13 save and takes −2 to Perception while distracted."
+  - id: anatomy-doll
+    name: "Anatomy doll"
+    type: gear
+    section: wondrous
+    price: 100000
+    weight: 1
+    note: "Link to one creature with its blood. With line of effect, use a standard action to sicken it for 1 round and deal 1 negative energy damage plus 1 per sneak attack die (Will DC 14 ends the link)."
+  - id: animated-portrait
+    name: "Animated portrait"
+    type: gear
+    section: wondrous
+    price: 50000
+    weight: 10
+    note: "An animated 4-by-6-ft. portrait turns toward questioners and answers with up to ten preset replies, each no longer than 25 words."
+  - id: archons-torch
+    name: "Archon's torch"
+    type: gear
+    section: wondrous
+    price: 75000
+    weight: 1
+    note: "Burns like an ordinary torch for 5 minutes. While held by a lawful good creature, it also radiates archon's aura."
+  - id: arrow-magnet
+    name: "Arrow magnet"
+    type: gear
+    section: wondrous
+    price: 60000
+    weight: 0
+    note: "Throw to an intersection within 50 ft. for 5 rounds of diverting small missiles passing adjacent into the hovering cube (hardness 8, 5 hp). Touching it destroys it."
+  - id: balm-of-impish-grace
+    name: "Balm of impish grace"
+    type: gear
+    section: wondrous
+    price: 750000
+    weight: 0
+    consumable: true
+    note: "As a standard action, coat a Tiny or smaller creature to move through threatened or larger creatures' squares without provoking for 5 minutes. A bottle holds five doses."
+  - id: bead-of-newt-prevention
+    name: "Bead of newt prevention"
+    type: gear
+    section: wondrous
+    price: 100000
+    weight: 0
+    consumable: true
+    note: "If you fail a save against hostile polymorph magic, the bead breaks and cancels that effect on you."
+  - id: beast-bond-brand
+    name: "Beast-bond brand"
+    type: gear
+    section: wondrous
+    price: 100000
+    weight: 0
+    note: "Brand yourself and your companion or familiar with a full-round action each. Share personal or touch spells from 30 ft. with line of effect, spending one of ten charges per spell level."
+  - id: black-soul-shard
+    name: "Black soul shard"
+    type: gear
+    section: wondrous
+    price: 1200000
+    weight: 0
+    note: "Carry for a week to attune it so it absorbs one negative level, including when used to raise you within 24 hours of death (minimum one remains). Reattune after use."
+  - id: blood-reservoir-of-physical-prowess
+    name: "Blood reservoir of physical prowess"
+    type: gear
+    section: wondrous
+    price: 200000
+    weight: 0
+    note: "Fill for 1 minute and take 4 Con damage for four charges. Command 1 point of physical ability damage healed per charge, or spend the rest for +2 inherent physical ability per charge for 1 turn."
+  - id: bone-razor
+    name: "Bone razor"
+    type: gear
+    section: wondrous
+    price: 500000
+    weight: 1
+    note: "A fatal coup de grace animates the victim as your skeleton. Spend 1 minute refitting its flesh to end the animation, or make another skeleton to replace it."
+  - id: book-of-extended-summoning-lesser
+    name: "Book of extended summoning, lesser"
+    type: gear
+    section: wondrous
+    price: 75000
+    weight: 1
+    consumable: true
+    note: "Apply Extend Spell to one summoning spell of 3rd level or lower without raising its slot, when summoning a creature of the book's keyed alignment. The book turns to ash."
+  - id: book-of-extended-summoning-standard
+    name: "Book of extended summoning, standard"
+    type: gear
+    section: wondrous
+    price: 275000
+    weight: 1
+    consumable: true
+    note: "Apply Extend Spell to one summoning spell of 6th level or lower without raising its slot, when summoning a creature of the book's keyed alignment. The book turns to ash."
+  - id: book-of-extended-summoning-greater
+    name: "Book of extended summoning, greater"
+    type: gear
+    section: wondrous
+    price: 612600
+    weight: 1
+    consumable: true
+    note: "Apply Extend Spell to one summoning spell of 9th level or lower without raising its slot, when summoning a creature of the book's keyed alignment. The book turns to ash."
+  - id: bookmark-of-deception
+    name: "Bookmark of deception"
+    type: gear
+    section: wondrous
+    price: 150000
+    weight: 0
+    note: "Insert to make a book look and read like the title chosen when the bookmark was made. Both book and bookmark are protected by nondetection."
+  - id: bookplate-of-recall
+    name: "Bookplate of recall"
+    type: gear
+    section: wondrous
+    price: 100000
+    weight: 0
+    note: "Glue inside a book cover and inscribe a name. That person can speak the title once per day to recall the book as with instant summons."
+  - id: boro-bead-1st-level
+    name: "Boro bead, 1st level"
+    type: gear
+    section: wondrous
+    price: 100000
+    weight: 0
+    note: "An alchemist can command it once per day to restore a 1st-level extract or infusion they consumed that day."
+  - id: boro-bead-2nd-level
+    name: "Boro bead, 2nd level"
+    type: gear
+    section: wondrous
+    price: 400000
+    weight: 0
+    note: "An alchemist can command it once per day to restore a 2nd-level extract or infusion they consumed that day."
+  - id: boro-bead-3rd-level
+    name: "Boro bead, 3rd level"
+    type: gear
+    section: wondrous
+    price: 900000
+    weight: 0
+    note: "An alchemist can command it once per day to restore a 3rd-level extract or infusion they consumed that day."
+  - id: boro-bead-4th-level
+    name: "Boro bead, 4th level"
+    type: gear
+    section: wondrous
+    price: 1600000
+    weight: 0
+    note: "An alchemist can command it once per day to restore a 4th-level extract or infusion they consumed that day."
+  - id: boro-bead-5th-level
+    name: "Boro bead, 5th level"
+    type: gear
+    section: wondrous
+    price: 2500000
+    weight: 0
+    note: "An alchemist can command it once per day to restore a 5th-level extract or infusion they consumed that day."
+  - id: boro-bead-6th-level
+    name: "Boro bead, 6th level"
+    type: gear
+    section: wondrous
+    price: 3600000
+    weight: 0
+    note: "An alchemist can command it once per day to restore a 6th-level extract or infusion they consumed that day."
+  - id: bottle-of-shadows
+    name: "Bottle of shadows"
+    type: gear
+    section: wondrous
+    price: 700000
+    weight: 0
+    note: "Turn it upside down to summon an obedient shadow for one round per charge. It restores to 4 charges at sundown and gains one whenever the shadow kills a humanoid of 4 HD or more."
+  - id: bottled-misfortune
+    name: "Bottled misfortune"
+    type: gear
+    section: wondrous
+    price: 50000
+    weight: 1
+    consumable: true
+    note: "A witch can bottle a single-target ordinary hex as a full-round action. The syrup functions as injury poison, applying the hex on a failed DC 15 save."
+  - id: bottled-yeti-fur
+    name: "Bottled yeti fur"
+    type: gear
+    section: wondrous
+    price: 80000
+    weight: 0
+    consumable: true
+    note: "Unstopper to grow a pelt for 24 hours that grants cold resistance 5, +2 natural armor and +4 competence to Stealth in ice or snow. Alcohol removes it sooner."
+  - id: boundary-chalk
+    name: "Boundary chalk"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 0
+    consumable: true
+    note: "Spend one standard action per 5 ft. of chalk line to raise a wall of force 10 ft. out from the surface for 10 minutes. A stick draws 100 ft., and touching it dismisses a section as a swift action."
+  - id: bowl-of-conjuring-water-elementals
+    name: "Bowl of conjuring water elementals"
+    type: gear
+    section: wondrous
+    price: 9000000
+    weight: 3
+    note: "Fill and command as a full-round action for a Large water elemental with fresh water or Huge with salt water, as summon monster V or VI. The bowl empties, and only one summon can be active."
+  - id: brazier-of-conjuring-fire-elementals
+    name: "Brazier of conjuring fire elementals"
+    type: gear
+    section: wondrous
+    price: 9000000
+    weight: 5
+    note: "Light wood or coals and command as a full-round action for a Large fire elemental, or Huge if burning 1 lb. of brimstone. It extinguishes the fire, and only one summon can be active."
+  - id: candle-of-clean-air
+    name: "Candle of clean air"
+    type: gear
+    section: wondrous
+    price: 750000
+    weight: 0
+    consumable: true
+    note: "Burn up to 5 minutes to exclude clouds and gases of 3rd level or lower within 5 ft. Gain +4 resistance to saves against stronger gases and +4 deflection AC against air creatures."
+  - id: cape-of-bravado
+    name: "Cape of bravado"
+    type: gear
+    section: wondrous
+    price: 700000
+    weight: 1
+    note: "Ready in one hand for +1 insight AC and +5 competence on Bluff to feint. Once per day as an immediate action, compel a foe within 30 ft. to attack you next turn (Will DC 11)."
+  - id: cautionary-creance
+    name: "Cautionary creance"
+    type: gear
+    section: wondrous
+    price: 400000
+    weight: 2
+    note: "Gain +4 circumstance to train flying animals. A leashed flying companion or familiar can receive feather fall at will and, once daily, a shared touch spell up to 3rd level at range."
+  - id: censer-of-conjuring-air-elementals
+    name: "Censer of conjuring air elementals"
+    type: gear
+    section: wondrous
+    price: 9000000
+    weight: 1
+    note: "As a full-round action by command, consume ordinary incense to summon a Large air elemental, or a quarter block of incense of meditation for a greater one. Only one summon can be active."
+  - id: chalice-of-poison-weeping
+    name: "Chalice of poison weeping"
+    type: gear
+    section: wondrous
+    price: 800000
+    weight: 1
+    note: "Neutralize an active poison by drawing it out in the victim's tears. If the toxin normally has a liquid or solid form, the chalice catches one usable dose."
+  - id: chaos-emerald
+    name: "Chaos emerald"
+    type: gear
+    section: wondrous
+    price: 2500000
+    weight: 1
+    note: "Holds up to 10 charges and regains 1d3−1 daily, but gives nonchaotic bearers a negative level. Spend one for entropic shield, lesser confusion or magic circle against law, or two for chaos hammer."
+  - id: chime-of-resounding-silence
+    name: "Chime of resounding silence"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 1
+    note: "Strike once daily for silence for up to 5 rounds, with a cumulative 20% chance per round of ending in a random shout. Strike again as a standard action to aim and release the shout early."
+  - id: coin-of-the-untrodden-road
+    name: "Coin of the untrodden road"
+    type: gear
+    section: wondrous
+    price: 600000
+    weight: 0
+    note: "A human, half-elf or half-orc can flip it up to 3/day to take −2 to their racially boosted ability and gain +2 inherent on another random ability for 1 hour."
+  - id: concealing-pocket
+    name: "Concealing pocket"
+    type: gear
+    section: wondrous
+    price: 100000
+    weight: 0
+    note: "Sew on in 1d4 minutes to hide a magic item as with magic aura and gain +5 competence on Sleight of Hand to conceal it. Remove with Heal or an appropriate Craft check (DC 10)."
+  - id: dowsing-syrup
+    name: "Dowsing syrup"
+    type: gear
+    section: wondrous
+    price: 100000
+    weight: 0.5
+    consumable: true
+    note: "Unstopper as a standard action while picturing a person or object seen within 30 ft. Pour to leave a trail toward the target on the same plane at 15 ft. per round."
+  - id: dragonbone-divination-sticks
+    name: "Dragonbone divination sticks"
+    type: gear
+    section: wondrous
+    price: 640000
+    weight: 1
+    note: "Use as a divine focus for augury and add 5% to success with augury or divination. Carry for +3 luck on one randomly determined save type each day."
+  - id: drinking-horn-of-bottomless-valor
+    name: "Drinking horn of bottomless valor"
+    type: gear
+    section: wondrous
+    price: 2400000
+    weight: 2
+    note: "Refills to three charges daily and produces mead while charged. Spend 1 for 1d8 temp hp (1 min.), 2 for 1d8+5 temp hp and enlarge person (5 min.), or 3 for 1d8+10, enlargement and heroism (10 min.)."
+  - id: drum-of-advance-and-retreat
+    name: "Drum of advance and retreat"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 5
+    note: "Play as a standard action with Perform (percussion) DC 20 to give allies within 120 ft. the Run feat. Maintain as a free action while running for 1 hour/day in 10-minute units."
+  - id: drums-of-haste
+    name: "Drums of haste"
+    type: gear
+    section: wondrous
+    price: 4500000
+    weight: 5
+    note: "Pass Perform (percussion) DC 20 to grant haste to up to five creatures at once, to a daily limit of 25."
+  - id: dust-of-acid-consumption
+    name: "Dust of acid consumption"
+    type: gear
+    section: wondrous
+    price: 160000
+    weight: 0
+    consumable: true
+    note: "Absorb up to 10 gallons of acid into a pellet. Throw it for 1d6 acid per gallon (max 4d6) in a 30-ft. radius, or apply the dust to an acid-dealing ooze to destroy it (Fort DC 18, 5d6 on success)."
+  - id: dust-of-darkness
+    name: "Dust of darkness"
+    type: gear
+    section: wondrous
+    price: 60000
+    weight: 0
+    consumable: true
+    note: "Coat a creature for 1 minute to grant 20% concealment in normal light or 50% in dim light. Darkvision sees through it and it counters glitterdust’s outlining effect."
+  - id: dust-of-weighty-burdens
+    name: "Dust of weighty burdens"
+    type: gear
+    section: wondrous
+    price: 360000
+    weight: 3
+    note: "Each of ten doses adds 100 lb. to an object until scrubbed off or hit with 5 electricity damage per dose. The full flask can be thrown as a splash weapon (10-ft. range increment)."
+  - id: elixir-of-dragon-breath
+    name: "Elixir of dragon breath"
+    type: gear
+    section: wondrous
+    price: 140000
+    weight: 0
+    consumable: true
+    note: "Within 1 hour of drinking, breathe once as a standard action for 7d6 energy (Reflex DC 16 half). The dragon type sets the energy and whether it is a 30-ft. line or 15-ft. cone."
+  - id: embalming-thread
+    name: "Embalming thread"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 0
+    note: "Stitch a flesh golem or zombie for 1 hour and one length per HD (Heal or Spellcraft DC 20). Its DR becomes 5/adamantine and slashing, or 5/slashing for a zombie that had none."
+  - id: enmity-fetish
+    name: "Enmity fetish"
+    type: gear
+    section: wondrous
+    price: 4000000
+    weight: 1
+    note: "Once per day, hold for 10 minutes to replace one favored enemy with the fetish's assigned type for 24 hours."
+  - id: escape-ladder
+    name: "Escape ladder"
+    type: gear
+    section: wondrous
+    price: 400000
+    weight: 1
+    note: "Command the 10-ft. ladder to stand or roll up, supporting 300 lb. alone or 600 lb. anchored. Once daily a third command opens a one-person space that teleports its entrant 1d6×100 ft. away."
+  - id: exorcists-aspergillum
+    name: "Exorcist's aspergillum"
+    type: gear
+    section: wondrous
+    price: 800000
+    weight: 1
+    note: "An inquisitor can detect undead like detect alignment. Once daily, spend a judgment use for the rest of combat to affect incorporeal foes with spells up to 3rd level as with Ectoplasmic Spell."
+  - id: eye-of-the-void
+    name: "Eye of the void"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 1
+    note: "Command once daily for a 30-ft. cone or 15-ft. sphere gaze. Will DC 16 leaves victims shaken for 1 minute on success, or frightened for 1 minute and 1d6 Wisdom damage on failure."
+  - id: formula-alembic
+    name: "Formula alembic"
+    type: gear
+    section: wondrous
+    price: 20000
+    weight: 2
+    note: "Heat a potion or extract for 1 hour without consuming it. An alchemist can drink the distillate to learn its formula for 24 hours and copy it if it is on the alchemist list."
+  - id: goblin-fire-drum
+    name: "Goblin fire drum"
+    type: gear
+    section: wondrous
+    price: 200000
+    weight: 1
+    note: "Play with Perform (percussion) DC 12 and a move action per round to add +1 fire damage per die (max +10) within 30 ft. Unattended flammables have a 10% ignition chance, rising by 5% per round."
+  - id: goblin-fire-drum-greater
+    name: "Goblin fire drum, greater"
+    type: gear
+    section: wondrous
+    price: 450000
+    weight: 1
+    note: "Play with Perform (percussion) DC 12 and a move action per round to boost fire by +1 per die (max +10) and risk igniting unattended flammables within 30 ft. Also use pyrotechnics once daily."
+  - id: goblin-skull-bomb
+    name: "Goblin skull bomb"
+    type: gear
+    section: wondrous
+    price: 120000
+    weight: 1
+    consumable: true
+    note: "When it breaks, the last creature to touch it takes 5d6 fire and catches fire (Reflex DC 13 prevents ignition). If killed and its skull survives, the skull becomes another bomb."
+  - id: grave-salt
+    name: "Grave salt"
+    type: gear
+    section: wondrous
+    price: 110000
+    weight: 5
+    consumable: true
+    note: "Each dose takes 1 round to add 5 ft. and 1 hour to a consecrated circle. Alternatively, throw a dose as a ranged touch within 15 ft. for 1d4 Cha damage to incorporeal undead (Will DC 14)."
+  - id: grim-lantern
+    name: "Grim lantern"
+    type: gear
+    section: wondrous
+    price: 580000
+    weight: 2
+    note: "Shines like a bullseye lantern. Command burning hands to exhaust its light, which returns when a living creature of at least 1 HD dies within 30 ft."
+  - id: harp-of-contagion
+    name: "Harp of contagion"
+    type: gear
+    section: wondrous
+    price: 1300000
+    weight: 5
+    note: "Play poison once daily (DC 16) or maintain +2 resistance on disease and poison saves for allies within 30 ft. as a standard action each round. Bardic countersong can also counter those threats."
+  - id: harp-of-shattering
+    name: "Harp of shattering"
+    type: gear
+    section: wondrous
+    price: 800000
+    weight: 5
+    note: "Play with Perform (strings) DC 10 to cast break (one charge) or shatter (two charges). After ten charges the harp becomes mundane masterwork."
+  - id: hexing-doll
+    name: "Hexing doll"
+    type: gear
+    section: wondrous
+    price: 250000
+    weight: 1
+    note: "Carrying the doll imposes −4 on saves against witch hexes. A witch who fills it with a target's hair raises her hex DCs against them by 2 instead."
+  - id: horn-of-battle-clarity
+    name: "Horn of battle clarity"
+    type: gear
+    section: wondrous
+    price: 600000
+    weight: 2
+    note: "Sound the horn to end being flat-footed for creatures within 60 ft. that have yet to act. A barbarian who sounds it can spend two rage rounds to gain superstition for the rest of the fight."
+  - id: horn-of-judgment
+    name: "Horn of judgment"
+    type: gear
+    section: wondrous
+    price: 1500000
+    weight: 1
+    note: "Blow once per day to affect up to nine incorporeal creatures within 30 ft. with ghostbane dirge for 9 rounds (Will DC 17 negates)."
+  - id: horn-of-the-tritons
+    name: "Horn of the tritons"
+    type: gear
+    section: wondrous
+    price: 1500000
+    weight: 2
+    note: "Blow 1/day (3/day for tritons) to calm seas within 1 mile, dismiss a water elemental (DC 19), summon 1d4+1 sharks or 1d3 advanced sharks, or frighten Int 1–2 aquatic foes within 500 ft. (DC 16)."
+  - id: horsemasters-saddle
+    name: "Horsemaster's saddle"
+    type: gear
+    section: wondrous
+    price: 1200000
+    weight: 5
+    note: "The mount gains +5 competence on Acrobatics and the rider's teamwork feats. The rider gains +5 competence on Ride."
+  - id: hourglass-of-last-chances
+    name: "Hourglass of last chances"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 0
+    note: "Turn to grant freedom of movement and pause many adverse conditions on a creature within 30 ft. for up to five total rounds. End as a swift action, resuming suppressed conditions."
+  - id: hybridization-funnel
+    name: "Hybridization funnel"
+    type: gear
+    section: wondrous
+    price: 20000
+    weight: 2
+    note: "Mix two liquid alchemical splash weapons in 10 minutes with Craft (alchemy) DC 25 (+5 for half-elves). Failure wastes both, but success combines their effects for one throw within 24 hours."
+  - id: incense-of-transcendence
+    name: "Incense of transcendence"
+    type: gear
+    section: wondrous
+    price: 100000
+    weight: 1
+    consumable: true
+    note: "Burn while an oracle meditates for 8 hours to replace one revelation with another available at the same class level. Dependent abilities are unavailable if their prerequisite is lost."
+  - id: insignia-of-valor
+    name: "Insignia of valor"
+    type: gear
+    section: wondrous
+    price: 800000
+    weight: 0
+    note: "Attach to armor or a shield in 10 minutes with Craft (armor) DC 15. When a smite drops a foe below 0 hp or destroys it, the wearer can expend channel energy as a swift action."
+  - id: insistent-doorknocker
+    name: "Insistent doorknocker"
+    type: gear
+    section: wondrous
+    price: 500000
+    weight: 2
+    note: "Once daily, place against a wall, floor or ceiling to create a door through up to 1 ft. of material as passwall. Speak the command again to remove it and restore the surface."
+  - id: instant-bridge
+    name: "Instant bridge"
+    type: gear
+    section: wondrous
+    price: 700000
+    weight: 5
+    note: "Command up to three times daily into a 3-ft.-wide bridge extending up to 30 ft. and supporting 4,000 lb. Command again to collapse it, or break a segment to end its magic."
+  - id: iron-rope
+    name: "Iron rope"
+    type: gear
+    section: wondrous
+    price: 75000
+    weight: 1
+    note: "Command while holding an end to turn the 25-ft. rope into a permanent iron bar. Cut it up to three times and harden each piece separately if desired."
+  - id: iron-spike-of-safe-passage
+    name: "Iron spike of safe passage"
+    type: gear
+    section: wondrous
+    price: 200000
+    weight: 2
+    note: "Hammer in or remove as a full-round action. While planted, it projects a chosen illusory hillock, crates, rubble or shelter up to 15 ft. wide and tall (Will DC 12 on interaction)."
+  - id: last-leaves-of-the-autumn-dryad
+    name: "Last leaves of the autumn dryad"
+    type: gear
+    section: wondrous
+    price: 5200000
+    weight: 0
+    consumable: true
+    note: "Touch to your tongue once daily to take tree shape for up to 8 hours and send a swarm of autumn leaves as an arcane eye. If the leaves fail to return before you revert, wait a week to reuse it."
+  - id: life-link-badge
+    name: "Life link badge"
+    type: gear
+    section: wondrous
+    price: 600000
+    weight: 1
+    note: "As a standard action, a summoner can spend spell slots to store charges equal to their levels, up to 5. During life link, each charge spent instead of hp restores 1d6 hp to the eidolon."
+  - id: loathsome-mirror
+    name: "Loathsome mirror"
+    type: gear
+    section: wondrous
+    price: 900000
+    weight: 10
+    note: "As a standard action up to 3/day, make a creature within 30 ft. that sees the mirror look loathsome for 5 rounds. Other creatures must pass Will DC 14 to target it with beneficial effects."
+  - id: malleable-symbol
+    name: "Malleable symbol"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 1
+    note: "Concentrate 1 minute to shape it into your deity's holy symbol. As a free action, reshape channel energy into a 10-ft. burst centered within 30 ft., a 60-ft. line or a 30-ft. cone."
+  - id: mallet-of-building
+    name: "Mallet of building"
+    type: gear
+    section: wondrous
+    price: 500000
+    weight: 2
+    note: "As a full-round action, make and drive a nail, spike, piton or 4-ft. fence post, up to 100 per day. Posts penetrate earth, and the rest penetrate earth, wood or stone."
+  - id: manual-of-war
+    name: "Manual of war"
+    type: gear
+    section: wondrous
+    price: 750000
+    weight: 2
+    note: "Once daily, study 1 hour to swap a fighter bonus feat for an eligible combat feat for 24 hours, provided you do not need the old feat as a prerequisite. Study 10 minutes to reverse it early."
+  - id: martyrs-tear
+    name: "Martyr's tear"
+    type: gear
+    section: wondrous
+    price: 600000
+    weight: 0
+    note: "Once per day as a standard action, store 3d6 of your hp (up to 18 total). Touch yourself or another creature as a standard action to transfer the entire reserve as healing."
+  - id: masters-perfect-golden-bell
+    name: "Master's perfect golden bell"
+    type: gear
+    section: wondrous
+    price: 2000000
+    weight: 10
+    note: "Ring with an unarmed strike for 1d6 rounds, up to 10 rounds daily, to reduce DR and SR by 5 for extraplanar creatures within 30 ft. Silence it as a standard action."
+  - id: migrus-locker
+    name: "Migrus locker"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 20
+    note: "Open the locker to release an obedient construct with cat familiar statistics that rebuilds at dawn if slain. Destroying its locker (hardness 5, 10 hp) kills it permanently."
+  - id: mirror-of-guarding-reflections
+    name: "Mirror of guarding reflections"
+    type: gear
+    section: wondrous
+    price: 700000
+    weight: 4
+    note: "Up to 3/day when attacked, raise a reflection as an immediate action as with mirror image. If the attacker destroys it, they take the worse of two rolls on their next attack or save."
+  - id: mirror-of-mental-prowess
+    name: "Mirror of mental prowess"
+    type: gear
+    section: wondrous
+    price: 17500000
+    weight: 40
+    note: "Command to read reflected thoughts from within 25 ft., view familiar places by clairvoyance even across planes, or open a portal through the mirror to the place you view."
+  - id: naga-scale-bindi
+    name: "Naga-scale bindi"
+    type: gear
+    section: wondrous
+    price: 660000
+    weight: 0
+    note: "Command onto skin for +4 natural armor, darkvision 60 ft. and a poisonous bite (1d4 Medium, Fort DC 19). Poison and extra powers vary with the naga type chosen at creation."
+  - id: needles-of-fleshgraving
+    name: "Needles of fleshgraving"
+    type: gear
+    section: wondrous
+    price: 800000
+    weight: 1
+    note: "Gain +5 competence on Craft (tattoos) and spend 10 minutes once daily to turn an object into a willing creature's tattoo (Fort DC 17). It reverts when peeled off, dispelled or after 7 days."
+  - id: nightdrops
+    name: "Nightdrops"
+    type: gear
+    section: wondrous
+    price: 25000
+    weight: 0
+    consumable: true
+    note: "Apply a dose to a willing creature's eyes for low-light vision for 1 hour, with light sensitivity and −2 on saves against light-based effects. Five doses per vial."
+  - id: nobles-vigilant-pillbox
+    name: "Noble's vigilant pillbox"
+    type: gear
+    section: wondrous
+    price: 360000
+    weight: 0
+    note: "Command for 1 round of poison, disease and invisibility detection within 10 ft. Swallow a pearl as a standard action for delay poison, remove disease or see invisibility (1 minute)."
+  - id: oil-of-silence
+    name: "Oil of silence"
+    type: gear
+    section: wondrous
+    price: 25000
+    weight: 0
+    consumable: true
+    note: "A vial silences a one- or two-handed firearm for 1 hour. Use five vials for a Large firearm siege engine or ten for a Huge one."
+  - id: orb-of-foul-abaddon
+    name: "Orb of foul abaddon"
+    type: gear
+    section: wondrous
+    price: 1800000
+    weight: 1
+    note: "Command dread bolt once per day while held, or use it as a focus to add +1 caster level to evil spells. A good creature carrying it gains one negative level until it is set down."
+  - id: orb-of-golden-heaven
+    name: "Orb of golden heaven"
+    type: gear
+    section: wondrous
+    price: 2200000
+    weight: 1
+    note: "Sheds continual flame and strikes as holy water on a melee touch. A good bearer can command consecrate and searing light once daily each, while an evil bearer gains a negative level."
+  - id: orb-of-pure-law
+    name: "Orb of pure law"
+    type: gear
+    section: wondrous
+    price: 6000000
+    weight: 1
+    note: "Gain +4 deflection AC against chaotic foes and +4 resistance to saves against chaos, polymorph and confusion. Detect law or chaos at will, with daily dispel chaos and arrow of law for lawful bearers."
+  - id: orb-of-utter-chaos
+    name: "Orb of utter chaos"
+    type: gear
+    section: wondrous
+    price: 3600000
+    weight: 1
+    note: "Gain continuous entropic shield and modify caster level by 1d6−2 three times daily for chaotic, polymorph or confusion spells. Command dispel magic 1/day and gain aid on success."
+  - id: origami-swarm
+    name: "Origami swarm"
+    type: gear
+    section: wondrous
+    price: 30000
+    weight: 0
+    note: "Complete two folds to create a 10-ft. swarm for 5 rounds. It acts like a rat swarm with construct traits, fire vulnerability and no disease, attacking everything nearby except you."
+  - id: ornament-of-healing-light
+    name: "Ornament of healing light"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 1
+    note: "Project the holy symbol onto a target within 15 ft. as a free action. A paladin can use lay on hands on a creature the projected light touches."
+  - id: page-of-spell-knowledge-1st-level
+    name: "Page of spell knowledge, 1st level"
+    type: gear
+    section: wondrous
+    price: 100000
+    weight: 0
+    note: "A spontaneous caster can cast the page's designated 1st-level spell from their slots as a spell known if it is on their class list."
+  - id: page-of-spell-knowledge-2nd-level
+    name: "Page of spell knowledge, 2nd level"
+    type: gear
+    section: wondrous
+    price: 400000
+    weight: 0
+    note: "A spontaneous caster can cast the page's designated 2nd-level spell from their slots as a spell known if it is on their class list."
+  - id: page-of-spell-knowledge-3rd-level
+    name: "Page of spell knowledge, 3rd level"
+    type: gear
+    section: wondrous
+    price: 900000
+    weight: 0
+    note: "A spontaneous caster can cast the page's designated 3rd-level spell from their slots as a spell known if it is on their class list."
+  - id: page-of-spell-knowledge-4th-level
+    name: "Page of spell knowledge, 4th level"
+    type: gear
+    section: wondrous
+    price: 1600000
+    weight: 0
+    note: "A spontaneous caster can cast the page's designated 4th-level spell from their slots as a spell known if it is on their class list."
+  - id: page-of-spell-knowledge-5th-level
+    name: "Page of spell knowledge, 5th level"
+    type: gear
+    section: wondrous
+    price: 2500000
+    weight: 0
+    note: "A spontaneous caster can cast the page's designated 5th-level spell from their slots as a spell known if it is on their class list."
+  - id: page-of-spell-knowledge-6th-level
+    name: "Page of spell knowledge, 6th level"
+    type: gear
+    section: wondrous
+    price: 3600000
+    weight: 0
+    note: "A spontaneous caster can cast the page's designated 6th-level spell from their slots as a spell known if it is on their class list."
+  - id: page-of-spell-knowledge-7th-level
+    name: "Page of spell knowledge, 7th level"
+    type: gear
+    section: wondrous
+    price: 4900000
+    weight: 0
+    note: "A spontaneous caster can cast the page's designated 7th-level spell from their slots as a spell known if it is on their class list."
+  - id: page-of-spell-knowledge-8th-level
+    name: "Page of spell knowledge, 8th level"
+    type: gear
+    section: wondrous
+    price: 6400000
+    weight: 0
+    note: "A spontaneous caster can cast the page's designated 8th-level spell from their slots as a spell known if it is on their class list."
+  - id: page-of-spell-knowledge-9th-level
+    name: "Page of spell knowledge, 9th level"
+    type: gear
+    section: wondrous
+    price: 8100000
+    weight: 0
+    note: "A spontaneous caster can cast the page's designated 9th-level spell from their slots as a spell known if it is on their class list."
+  - id: pipes-of-dissolution
+    name: "Pipes of dissolution"
+    type: gear
+    section: wondrous
+    price: 1200000
+    weight: 3
+    note: "Pass Perform (wind) DC 15 for +2 competence to dispel or beat SR within 30 ft. Each round spend a move action and roll again at +1 DC per round, then wait 1 hour after stopping."
+  - id: pipes-of-pain
+    name: "Pipes of pain"
+    type: gear
+    section: wondrous
+    price: 1200000
+    weight: 3
+    note: "Play with Perform (wind) DC 15 to fascinate within 30 ft. (Will DC 14). Afterward targets take 1d4 damage per round and gain sonic vulnerability in noisy areas for 2d4 rounds."
+  - id: polymorphic-pouch
+    name: "Polymorphic pouch"
+    type: gear
+    section: wondrous
+    price: 500000
+    weight: 1
+    note: "Holds up to 40 lb. or 4 cubic ft. extradimensionally. When you assume an animal or other supported form, the pouch stays external and moves somewhere you can reach."
+  - id: prayer-wheel-of-ethical-strength
+    name: "Prayer wheel of ethical strength"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 3
+    note: "Hold while resting to regain ki to attune until your next such rest. Ki strikes then bypass DR as good or evil, according to its mantras, in place of lawful."
+  - id: preserving-flask-1st-level
+    name: "Preserving flask, 1st level"
+    type: gear
+    section: wondrous
+    price: 100000
+    weight: 0
+    note: "Preserves a 1st-level extract or infusion indefinitely until removed or consumed. It uses an extract slot only on the day prepared and keeps the original spell properties."
+  - id: preserving-flask-2nd-level
+    name: "Preserving flask, 2nd level"
+    type: gear
+    section: wondrous
+    price: 400000
+    weight: 0
+    note: "Preserves a 2nd-level extract or infusion indefinitely until removed or consumed. It uses an extract slot only on the day prepared and keeps the original spell properties."
+  - id: preserving-flask-3rd-level
+    name: "Preserving flask, 3rd level"
+    type: gear
+    section: wondrous
+    price: 900000
+    weight: 0
+    note: "Preserves a 3rd-level extract or infusion indefinitely until removed or consumed. It uses an extract slot only on the day prepared and keeps the original spell properties."
+  - id: preserving-flask-4th-level
+    name: "Preserving flask, 4th level"
+    type: gear
+    section: wondrous
+    price: 1600000
+    weight: 0
+    note: "Preserves a 4th-level extract or infusion indefinitely until removed or consumed. It uses an extract slot only on the day prepared and keeps the original spell properties."
+  - id: preserving-flask-5th-level
+    name: "Preserving flask, 5th level"
+    type: gear
+    section: wondrous
+    price: 2500000
+    weight: 0
+    note: "Preserves a 5th-level extract or infusion indefinitely until removed or consumed. It uses an extract slot only on the day prepared and keeps the original spell properties."
+  - id: preserving-flask-6th-level
+    name: "Preserving flask, 6th level"
+    type: gear
+    section: wondrous
+    price: 3600000
+    weight: 0
+    note: "Preserves a 6th-level extract or infusion indefinitely until removed or consumed. It uses an extract slot only on the day prepared and keeps the original spell properties."
+  - id: pyxes-of-redirected-focus
+    name: "Pyxes of redirected focus"
+    type: gear
+    section: wondrous
+    price: 100000
+    weight: 0
+    note: "Once per day, replace a prepared domain spell with the spell of the same level from your other domain."
+  - id: racing-broom-of-flying
+    name: "Racing broom of flying"
+    type: gear
+    section: wondrous
+    price: 3000000
+    weight: 3
+    note: "Like a broom of flying, but a swift boost to 60 ft. (40 ft. when loaded) spends 1 hour of flight per minute. Spend 5 hours for a 1-round burst at 120 or 80 ft. with a risk of failure."
+  - id: restless-lockpicks
+    name: "Restless lockpicks"
+    type: gear
+    section: wondrous
+    price: 800000
+    weight: 1
+    note: "Start the disarm as a standard action. The picks work on their own for up to 10 rounds per day with your Disable Device bonus plus 2, and can take 10."
+  - id: rope-of-knots
+    name: "Rope of knots"
+    type: gear
+    section: wondrous
+    price: 600000
+    weight: 0
+    note: "A 100-ft. rope of climbing that can knot itself by command into structures such as a net or 25-ft. bridge within 10 rounds. It coils in half that time and heals 2 hp per 10 minutes."
+  - id: scabbard-of-honing
+    name: "Scabbard of honing"
+    type: gear
+    section: wondrous
+    price: 50000
+    weight: 1
+    note: "Sheathe a nonmagical blade for 1 minute to sharpen it as with a whetstone. The scabbard resizes to fit."
+  - id: school-of-eyes
+    name: "School of eyes"
+    type: gear
+    section: wondrous
+    price: 500000
+    weight: 0
+    note: "Drink to spawn 1d4+1 Tiny prying eyes after 1d4 rounds, stunning you for 1 round, then periodically spawn more. At least three fish in your square grant +10 competence on visual Perception."
+  - id: seekers-sight
+    name: "Seeker's sight"
+    type: gear
+    section: wondrous
+    price: 1200000
+    weight: 1
+    note: "Mount on a two-handed firearm. As a full-round action, locate an invisible creature in line of sight or make one shot that ignores a known target's invisibility."
+  - id: seers-tea
+    name: "Seer's tea"
+    type: gear
+    section: wondrous
+    price: 55000
+    weight: 0
+    consumable: true
+    note: "Brew unfiltered and read the leaves for augury. Use the dry tea as a material component for augury instead of its focus to get information as from divination."
+  - id: shroud-of-disintegration
+    name: "Shroud of disintegration"
+    type: gear
+    section: wondrous
+    price: 330000
+    weight: 10
+    consumable: true
+    note: "Wrap a body and speak the command to reduce it to dust. The cloth becomes mundane after one use."
+  - id: singing-bell-of-striking
+    name: "Singing bell of striking"
+    type: gear
+    section: wondrous
+    price: 600000
+    weight: 3
+    note: "Play while resting or meditating to regain ki. Until your next ki recovery, ki strikes bypass DR as the bell's cold iron or silver instead of magic."
+  - id: snapleaf
+    name: "Snapleaf"
+    type: gear
+    section: wondrous
+    price: 75000
+    weight: 0
+    consumable: true
+    note: "Use once as an immediate action to gain both feather fall and invisibility. Each effect ends independently."
+  - id: steadfast-gut-stone
+    name: "Steadfast gut-stone"
+    type: gear
+    section: wondrous
+    price: 80000
+    weight: 2
+    consumable: true
+    note: "Swallow as a standard action to absorb up to 10 precision damage over a week. On a melee hit, you can sacrifice it for a free sunder attempt dealing 1d4 damage that ignores hardness."
+  - id: stone-familiar
+    name: "Stone familiar"
+    type: gear
+    section: wondrous
+    price: 600000
+    weight: 2
+    note: "A witch can store up to 500 spell levels in it (cantrips count half) and teach spells to or learn spells from their living familiar. The carving has 20 hp and hardness 8."
+  - id: stone-horse-courser
+    name: "Stone horse, courser"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 6
+    note: "Command to animate a combat-trained stone riding horse (hardness 10) that carries 1,000 lb. without tiring. Feed gems to heal 1 hp for each 50 gp of value."
+  - id: stone-horse-destrier
+    name: "Stone horse, destrier"
+    type: gear
+    section: wondrous
+    price: 1480000
+    weight: 6
+    note: "Command to animate a combat-trained heavy stone horse (hardness 10) that carries 1,000 lb. without tiring. Feed gems to heal 1 hp for each 50 gp of value."
+  - id: stone-of-alliance
+    name: "Stone of alliance"
+    type: gear
+    section: wondrous
+    price: 500000
+    weight: 0
+    note: "Have a companion, familiar or bonded mount swallow it for constant status. You can take a hit for a visible companion as an immediate action or transfer certain conditions within 30 ft. once daily."
+  - id: stone-of-conjuring-earth-elementals
+    name: "Stone of conjuring earth elementals"
+    type: gear
+    section: wondrous
+    price: 9000000
+    weight: 5
+    note: "Command as a full-round action for a Large earth elemental, or Huge if there is an unworked piece of stone of at least Huge size nearby. Only one summon can be active."
+  - id: stubborn-nail
+    name: "Stubborn nail"
+    type: gear
+    section: wondrous
+    price: 10000
+    weight: 0.5
+    note: "Push up to 6 inches into material as a standard action to hold 500 lb. or jam a lock. Remove as a move action (others need Str DC 20), leaving no hole and ending the magic."
+  - id: summoning-shackle
+    name: "Summoning shackle"
+    type: gear
+    section: wondrous
+    price: 500000
+    weight: 1
+    note: "Use as a focus to extend a summoning spell of level 3 or lower without extra casting time. The tether keeps the summons within 30 ft. of you, even against its own teleportation."
+  - id: summon-slave-crystal
+    name: "Summon-slave crystal"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 0
+    note: "Grasp while casting a summoning spell once daily, then try to possess the summoned creature as a free action as with magic jar until the spell ends. Spell resistance applies, with no save."
+  - id: travelers-any-tool
+    name: "Traveler's any-tool"
+    type: gear
+    section: wondrous
+    price: 25000
+    weight: 2
+    note: "Fold into a clearly visualized simple tool with limited moving parts. It counts as masterwork artisan's tools for most Craft or Profession checks."
+  - id: treasurers-seal
+    name: "Treasurer's seal"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 1
+    note: "Hold against a lock and command alarm and arcane lock, or hold the reverse against it 10 minutes for fire trap. Maintains up to three targets and can suspend its own effects for 1 minute."
+  - id: void-dust
+    name: "Void dust"
+    type: gear
+    section: wondrous
+    price: 450000
+    weight: 0
+    consumable: true
+    note: "Apply a pinch to adjacent force or throw up to 10 ft. without an attack roll to dispel a force effect, using disintegrate if it cannot be dispelled. Each container holds three pinches."
+  - id: void-pennant
+    name: "Void pennant"
+    type: gear
+    section: wondrous
+    price: 1400000
+    weight: 1
+    note: "A nonlawful user mounts and plants it for up to 10 rounds/day and can uproot it as a standard action. Teleporting into or out of 30 ft. nauseates for 1 round (Fort DC 18 reduces to sickened)."
+  - id: volatile-vaporizer-1st-level
+    name: "Volatile vaporizer, 1st level"
+    type: gear
+    section: wondrous
+    price: 220000
+    weight: 0
+    note: "Drop into a 1st-level potion to consume both items and spread its effect in a 10-ft.-radius vapor. Holding your breath or being unable to breathe avoids it."
+  - id: volatile-vaporizer-2nd-level
+    name: "Volatile vaporizer, 2nd level"
+    type: gear
+    section: wondrous
+    price: 300000
+    weight: 0
+    note: "Drop into a 2nd-level potion to consume both items and spread its effect in a 10-ft.-radius vapor. Holding your breath or being unable to breathe avoids it."
+  - id: volatile-vaporizer-3rd-level
+    name: "Volatile vaporizer, 3rd level"
+    type: gear
+    section: wondrous
+    price: 380000
+    weight: 0
+    note: "Drop into a 3rd-level potion to consume both items and spread its effect in a 10-ft.-radius vapor. Holding your breath or being unable to breathe avoids it."
+  - id: wasp-nest-of-swarming
+    name: "Wasp nest of swarming"
+    type: gear
+    section: wondrous
+    price: 100000
+    weight: 4
+    note: "Break by throwing it (10-ft. range increment) or leave it to be stepped on (50% chance). A wasp swarm attacks the nearest reachable creature and disappears after 9 minutes."
+  - id: waters-of-transfiguration
+    name: "Waters of transfiguration"
+    type: gear
+    section: wondrous
+    price: 1250000
+    weight: 1
+    consumable: true
+    note: "As a standard action, use the dropper to turn up to 10 cubic ft. into glass, iron, paper, stone or wood. Up to 1 cubic ft. changes instantly, larger volumes at 1 cubic ft. per hour (Fort DC 17)."
+  - id: werewhistle
+    name: "Werewhistle"
+    type: gear
+    section: wondrous
+    price: 800000
+    weight: 0
+    note: "Blow once per day to force a lycanthrope within 30 ft. into humanoid form for 24 hours (Will DC 17 negates)."
+  - id: wind-caller-compass
+    name: "Wind-caller compass"
+    type: gear
+    section: wondrous
+    price: 440000
+    weight: 0
+    note: "Increase or decrease wind strength as with alter winds up to four times per day."
+  - id: word-bottle
+    name: "Word bottle"
+    type: gear
+    section: wondrous
+    price: 150000
+    weight: 1
+    consumable: true
+    note: "Cast a targeted language-dependent spell of up to 3rd level into the flask as a full-round action. Throw it to release the spell with a 10-ft. range increment and a 5-ft. splash (+5 to saves)."
+  - id: armbands-of-the-brawler
+    name: "Armbands of the brawler"
+    type: wondrous
+    slot: wrists
+    price: 50000
+    weight: 1
+    note: "Wear the pair to help maintain or break a grapple."
+    effects:
+      - { kind: "stat-modifier", stat: "cmb", value: 1, bonusType: "competence", vs: "to grapple or break a grapple" }
+  - id: arrowmasters-bracers
+    name: "Arrowmaster's bracers"
+    type: wondrous
+    slot: wrists
+    price: 1390000
+    weight: 1
+    note: "As a swift action once per day, gain +20 insight on the next ranged attack roll you make before the end of your next turn."
+    effects:
+      - { kind: "defense", defense: "dr", label: "magic (against ranged weapons)", value: 5 }
+      - { kind: "stat-modifier", stat: "ac", value: 1, bonusType: "deflection", vs: "against ranged attacks" }
+  - id: bonebreaker-gauntlets
+    name: "Bonebreaker gauntlets"
+    type: wondrous
+    slot: wrists
+    price: 600000
+    weight: 2
+    note: "Once daily on a melee hit, impose −6 to Str, Dex or Con (minimum 1, Will DC 14 negates). The penalty fades by 1 daily or ends with appropriate healing or curse-breaking magic."
+    effects: []
+  - id: bracelet-of-bargaining
+    name: "Bracelet of bargaining"
+    type: wondrous
+    slot: wrists
+    price: 1450000
+    weight: 0
+    note: "When a handshake seals a promise or deal, sense whether the other creature is being deceitful (Will DC 16 negates), without learning the details."
+    effects:
+      - { kind: "skill-modifier", skill: "bluff", value: 5, bonusType: "competence" }
+      - { kind: "skill-modifier", skill: "diplomacy", value: 5, bonusType: "competence" }
+      - { kind: "skill-modifier", skill: "sense-motive", value: 5, bonusType: "competence" }
+  - id: bracelet-of-second-chances
+    name: "Bracelet of second chances"
+    type: wondrous
+    slot: wrists
+    price: 1575000
+    weight: 0
+    note: "Before damage, use an immediate action to turn a critical hit or sneak attack against you into a normal hit. Each use breaks one bead, and the bracelet crumbles after seven."
+    effects: []
+  - id: bracers-of-falcons-aim
+    name: "Bracers of falcon's aim"
+    type: wondrous
+    slot: wrists
+    price: 400000
+    weight: 1
+    note: "Gain continuous aspect of the falcon without assuming its physical features."
+    effects: []
+  - id: bracers-of-steadiness
+    name: "Bracers of steadiness"
+    type: wondrous
+    slot: wrists
+    price: 200000
+    weight: 2
+    note: "Gain +5 competence whenever you take 20 on a skill check that primarily uses your arms and hands."
+    effects: []
+  - id: bracers-of-sworn-vengeance
+    name: "Bracers of sworn vengeance"
+    type: wondrous
+    slot: wrists
+    price: 2500000
+    weight: 1
+    note: "Once daily when hurt, swear vengeance as an immediate action. Gain +1 competence to hit and +2d6 weapon damage against that attacker, but −2 to hit others for 24 hours or until it dies."
+    effects: []
+  - id: bracers-of-the-avenging-knight
+    name: "Bracers of the avenging knight"
+    type: wondrous
+    slot: wrists
+    price: 1150000
+    weight: 1
+    note: "Calculate smite damage as if four levels higher in the class granting smite. If you have no such class, smite once daily with your Charisma bonus to hit and +5 damage."
+    effects: []
+  - id: bracers-of-the-glib-entertainer
+    name: "Bracers of the glib entertainer"
+    type: wondrous
+    slot: wrists
+    price: 790000
+    weight: 1
+    note: "Gain +5 competence on Perform checks and command glibness once per day."
+    effects: []
+  - id: bracers-of-the-merciful-knight
+    name: "Bracers of the merciful knight"
+    type: wondrous
+    slot: wrists
+    price: 1560000
+    weight: 1
+    note: "A paladin counts as four levels higher for lay on hands uses and healing. Once daily, add lesser restoration to a use of lay on hands."
+    effects: []
+  - id: burglars-bracers
+    name: "Burglar's bracers"
+    type: wondrous
+    slot: wrists
+    price: 105000
+    weight: 1
+    note: "Command to change into masterwork thieves' tools and back. In either form, take 10 on one Disable Device check per day despite danger or distraction."
+    effects: []
+  - id: charm-bracelet
+    name: "Charm bracelet"
+    type: wondrous
+    slot: wrists
+    price: 800000
+    weight: 0
+    note: "Command five one-use charms for gear (masterwork longsword and shield, 1 hour), healing (2d8 plus poison and disease retries), charm person, a short luck burst or calm emotions."
+    effects: []
+  - id: duelists-vambraces
+    name: "Duelist's vambraces"
+    type: wondrous
+    slot: wrists
+    price: 800000
+    weight: 2
+    note: "Once per round, reduce the penalty on an off-hand weapon attack by 2. The deflection bonus requires two weapons or a double weapon."
+    effects:
+      - { kind: "stat-modifier", stat: "ac", value: 1, bonusType: "deflection", vs: "while wielding a double weapon or two weapons" }
+  - id: gauntlets-of-skill-at-arms
+    name: "Gauntlets of skill at arms"
+    type: wondrous
+    slot: wrists
+    price: 3000000
+    weight: 1
+    note: "Wear both gauntlets to become proficient with bows, longswords, rapiers and other traditional elven weapons. If already proficient with one, gain +1 competence on its attacks and damage."
+    effects: []
+  - id: inquisitors-bastion-vambraces
+    name: "Inquisitor's bastion vambraces"
+    type: wondrous
+    slot: wrists
+    price: 400000
+    weight: 3
+    note: "While an inquisitor's protection judgment is active, gain its sacred AC bonus on CMD and checks to cast defensively."
+    effects: []
+  - id: longarm-bracers
+    name: "Longarm bracers"
+    type: wondrous
+    slot: wrists
+    price: 720000
+    weight: 1
+    note: "Use a swift action up to three times daily to add 5 ft. of reach until your next turn. Weapon attacks take −4, with unarmed and arm-based natural attacks unaffected."
+    effects: []
+  - id: merciful-vambraces
+    name: "Merciful vambraces"
+    type: wondrous
+    slot: wrists
+    price: 800000
+    weight: 3
+    note: "Once daily when using lay on hands, a paladin can add an eligible mercy they have yet to select."
+    effects: []
+  - id: seducers-bane
+    name: "Seducer's bane"
+    type: wondrous
+    slot: wrists
+    price: 990000
+    weight: 0
+    note: "A successful Will save against enchantment tells you who targeted you and tricks the caster into thinking it worked."
+    effects:
+      - { kind: "skill-modifier", skill: "sense-motive", value: 5, bonusType: "competence" }
+      - { kind: "stat-modifier", stat: "will", value: 5, bonusType: "resistance", vs: "against enchantment effects" }
+  - id: shackles-of-compliance
+    name: "Shackles of compliance"
+    type: wondrous
+    slot: wrists
+    price: 328000
+    weight: 2
+    note: "Automatically lock to a Small to Large creature. Intimidate against the prisoner gains +4, and the key holder can use command on them three times per day (Will DC 25)."
+    effects: []
+  - id: shackles-of-durance-vile
+    name: "Shackles of durance vile"
+    type: wondrous
+    slot: wrists
+    price: 1620000
+    weight: 2
+    note: "Once per day, speak the command while attaching to a helpless, restrained or willing humanoid to use dominate person. On a failed save, it lasts until the shackles are removed or destroyed."
+    effects: []
+  - id: spellguard-bracers
+    name: "Spellguard bracers"
+    type: wondrous
+    slot: wrists
+    price: 500000
+    weight: 1
+    note: "Gain +2 on concentration to cast defensively. Up to three times daily, roll twice on such a check and take the higher result."
+    effects: []
+  - id: vambraces-of-defense
+    name: "Vambraces of defense"
+    type: wondrous
+    slot: wrists
+    price: 600000
+    weight: 3
+    note: "Once daily while one hand is free, use an immediate action to deflect an incoming ranged weapon hit as with Deflect Arrows."
+    effects:
+      - { kind: "stat-modifier", stat: "ac", value: 1, bonusType: "deflection" }
+  - id: vambraces-of-the-genie-djinni
+    name: "Vambraces of the genie, djinni"
+    type: wondrous
+    slot: wrists
+    price: 1890000
+    weight: 3
+    note: "Gain endure elements and use gaseous form, invisibility and wind wall each once per day."
+    effects: []
+  - id: vambraces-of-the-genie-efreeti
+    name: "Vambraces of the genie, efreeti"
+    type: wondrous
+    slot: wrists
+    price: 1440000
+    weight: 3
+    note: "Gain endure elements and use self-only invisibility, produce flame and pyrotechnics each once per day."
+    effects: []
+  - id: vambraces-of-the-genie-marid
+    name: "Vambraces of the genie, marid"
+    type: wondrous
+    slot: wrists
+    price: 1890000
+    weight: 3
+    note: "Gain endure elements and use hydraulic torrent, invisibility and water breathing each once per day."
+    effects: []
+  - id: vambraces-of-the-genie-shaitan
+    name: "Vambraces of the genie, shaitan"
+    type: wondrous
+    slot: wrists
+    price: 1890000
+    weight: 3
+    note: "Gain endure elements and use glitterdust, meld into stone and stone shape each once per day."
+    effects: []
+  - id: vambraces-of-the-tactician
+    name: "Vambraces of the tactician"
+    type: wondrous
+    slot: wrists
+    price: 800000
+    weight: 3
+    note: "A cavalier counts as two levels higher for challenge effects. Once daily as a swift action, extend their next tactician use to allies within 60 ft. if used by the end of their next turn."
+    effects: []
+  - id: verdant-vine
+    name: "Verdant vine"
+    type: wondrous
+    slot: wrists
+    price: 600000
+    weight: 0
+    note: "Once daily, command and throw one of five berries up to 30 ft. Vines entangle in a 20-ft. radius (Ref DC 16), deal 1d4 on failed repeat saves and can be broken with Strength DC 20."
+    effects: []

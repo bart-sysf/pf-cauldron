@@ -1,0 +1,478 @@
+kind: items
+entries:
+  - id: all-tools-vest
+    name: "All tools vest"
+    type: wondrous
+    slot: chest
+    price: 180000
+    weight: 5
+    note: "Once per day, speak the command as a standard action to summon standard tools for one Craft skill. They last 24 hours or until another creature touches them."
+    effects: []
+  - id: amulet-of-magecraft
+    name: "Amulet of magecraft"
+    type: wondrous
+    slot: neck
+    price: 2000000
+    weight: 2
+    note: "A universalist wizard can bond this amulet and choose a school when preparing spells. Swap a prepared wizard spell of that school for a known one of the same school at equal or lower level."
+    effects: []
+  - id: amulet-of-spell-cunning
+    name: "Amulet of spell cunning"
+    type: wondrous
+    slot: neck
+    price: 1000000
+    weight: 1
+    note: "A wizard who bonds this amulet can prepare three additional spell levels each day."
+    effects: []
+  - id: annihilation-spectacles
+    name: "Annihilation spectacles"
+    type: wondrous
+    slot: eyes
+    price: 2500000
+    weight: 0.25
+    note: "A transmuter can trade a prepared transmutation for a known wizard transmutation of equal or lower level. Once per day, a prepared transmutation of level 6 or higher can become disintegrate."
+    effects: []
+  - id: apple-of-eternal-sleep
+    name: "Apple of eternal sleep"
+    type: gear
+    section: wondrous
+    price: 250000
+    weight: 0
+    consumable: true
+    note: "A bite causes eternal sleep (Will DC 19 negates). Break enchantment, limited wish, wish, miracle or a kiss from someone of royal blood wakes the victim."
+  - id: assisting-glove
+    name: "Assisting glove"
+    type: wondrous
+    slot: hands
+    price: 18000
+    weight: 1
+    note: "Command it into a floating hand that attempts Aid Another as a swift action using your BAB or skill ranks alone. It becomes mundane after one attempt or 1 minute."
+    effects: []
+  - id: bandages-of-rapid-recovery
+    name: "Bandages of rapid recovery"
+    type: wondrous
+    slot: chest
+    price: 20000
+    weight: 1
+    note: "Recover as if on bed rest, or add +4 effective levels or HD for hp recovery with actual bed rest or long-term care. Bandages break when removed or after full hp and ability recovery."
+    effects: []
+  - id: book-of-the-loremaster
+    name: "Book of the loremaster"
+    type: gear
+    section: wondrous
+    price: 1500000
+    weight: 2
+    note: "Up to three times daily, a bard using lore master can consult the book for +5 competence when taking 10 or taking 20 on a Knowledge check."
+  - id: boots-of-friendly-terrain
+    name: "Boots of friendly terrain"
+    type: wondrous
+    slot: feet
+    price: 240000
+    weight: 1
+    note: "A ranger gains the boot's keyed environment as a favored terrain at +2, or adds +2 to the existing bonus for that terrain."
+    effects: []
+  - id: bottle-of-messages
+    name: "Bottle of messages"
+    type: gear
+    section: wondrous
+    price: 30000
+    weight: 1
+    note: "Turn the key to record up to 25 words over 1 round. Unstopper or smash the bottle to play the message in the speaker's voice, destroying it."
+  - id: bracelet-of-mercy
+    name: "Bracelet of mercy"
+    type: wondrous
+    slot: wrists
+    price: 1500000
+    weight: 0
+    note: "A wearer with the mercy class feature gains the diseased mercy. If they already have it, gain +4 caster levels on checks to remove disease."
+    effects: []
+  - id: campfire-bead
+    name: "Campfire bead"
+    type: gear
+    section: wondrous
+    price: 72000
+    weight: 0
+    note: "Command it into a 2-ft. campfire for up to 8 hours. Once extinguished, wait twice as long as it burned before lighting it again."
+  - id: catching-cape
+    name: "Catching cape"
+    type: wondrous
+    slot: shoulders
+    price: 20000
+    weight: 3
+    note: "Command as a swift action for 20% concealment against ranged attacks. It becomes mundane after 1 minute or after it causes a ranged attack to miss."
+    effects: []
+  - id: cauldron-of-brewing
+    name: "Cauldron of brewing"
+    type: gear
+    section: wondrous
+    price: 300000
+    weight: 5
+    note: "Heat a liquid to a precise temperature up to the boiling point of salt water and hold it indefinitely while the outside stays only slightly warm."
+    effects:
+      - { kind: "skill-modifier", skill: "craft-alchemy", value: 5, bonusType: "competence" }
+  - id: cauldron-of-flying
+    name: "Cauldron of flying"
+    type: gear
+    section: wondrous
+    price: 4000000
+    weight: 100
+    note: "Command to fly as overland flight with up to 500 lb., or 1,000 lb. at 30 ft. It hovers without a Fly check and offers partial cover to passengers (hardness 10, 60 hp)."
+  - id: cauldron-of-plenty
+    name: "Cauldron of plenty"
+    type: gear
+    section: wondrous
+    price: 1500000
+    weight: 25
+    note: "Command to create ordinary meals for up to 36 people per day or a heroes' feast for up to 12 once per week. It requires no fire or ingredients."
+  - id: cauldron-of-resurrection
+    name: "Cauldron of resurrection"
+    type: gear
+    section: wondrous
+    price: 3300000
+    weight: 35
+    note: "Once per day, immerse a deceased creature in water and herbs. Use 5,000 gp of materials for raise dead or 10,000 gp for resurrection."
+  - id: cauldron-of-seeing
+    name: "Cauldron of seeing"
+    type: gear
+    section: wondrous
+    price: 4200000
+    weight: 5
+    note: "Fill with liquid to use scrying at great distances. Versions with additional powers use the corresponding crystal ball prices."
+  - id: cauldron-of-the-dead
+    name: "Cauldron of the dead"
+    type: gear
+    section: wondrous
+    price: 3000000
+    weight: 35
+    note: "Animate one corpse per round as a zombie with herbs costing 25 gp per HD. Control up to 12 HD or your animate dead limit if you can cast it, with excess zombies freeing earlier ones."
+  - id: clamor-box
+    name: "Clamor box"
+    type: gear
+    section: wondrous
+    price: 200000
+    weight: 2
+    note: "Use commands to select battle, fire, massacre or riot and delay it by 1 round to 20 minutes. The box plays for 2d6 rounds at the volume of 40 people."
+  - id: construct-channel-brick
+    name: "Construct channel brick"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 1
+    note: "Focus positive or negative channeled energy on this brick to repair objects and constructs as though healing living creatures. The Artifice domain adds 2d6 to repairs."
+  - id: cowardly-crouching-cloak
+    name: "Cowardly crouching cloak"
+    type: wondrous
+    slot: shoulders
+    price: 180000
+    weight: 4
+    note: "Crouch and hide your face as a move action, becoming blind and inactive until standing or moving. Direct attackers must pass Will DC 11 as with sanctuary."
+    effects: []
+  - id: crystal-of-healing-hands
+    name: "Crystal of healing hands"
+    type: wondrous
+    slot: neck
+    price: 1200000
+    weight: 1
+    note: "Store a single use of lay on hands. As a standard action, speak the command to receive the stored healing and any mercies applied by the person who filled it."
+    effects: []
+  - id: defoliant-polish
+    name: "Defoliant polish"
+    type: gear
+    section: wondrous
+    price: 80000
+    weight: 0
+    consumable: true
+    note: "Coat armor for one Medium or two Small creatures. For 24 hours, its fumes clear difficult vegetation and deal 1 damage to plant creatures that hit with a natural attack or grapple."
+  - id: doomharp
+    name: "Doomharp"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 5
+    note: "Grants a bard with bardic performance access to dirge of doom. If they already have it, using the harp extends its range to 60 ft."
+  - id: dust-of-emulation
+    name: "Dust of emulation"
+    type: gear
+    section: wondrous
+    price: 80000
+    weight: 0
+    consumable: true
+    note: "Coat yourself to count as having rolled 25 on Use Magic Device to emulate a race or class feature for one selected item for 1 hour. With no choice, it applies to the first eligible item."
+  - id: flying-ointment
+    name: "Flying ointment"
+    type: gear
+    section: wondrous
+    price: 225000
+    weight: 0
+    consumable: true
+    note: "Rub the ointment on your skin to fly as with overland flight for up to 9 hours."
+  - id: gloves-of-dueling
+    name: "Gloves of dueling"
+    type: wondrous
+    slot: hands
+    price: 1500000
+    weight: 0
+    note: "Keep your grip on weapons while panicked or stunned. If using a weapon covered by your weapon training, increase that training bonus by 2."
+    effects:
+      - { kind: "stat-modifier", stat: "cmd", value: 4, vs: "against disarm, sunder of a wielded weapon, and effects that loosen your grip" }
+  - id: glowing-glove
+    name: "Glowing glove"
+    type: wondrous
+    slot: hands
+    price: 200000
+    weight: 0
+    note: "Press onto a surface as a standard action to leave a handprint of any color. It lights like a candle, is visible up to 60 ft. away and fades after 1 day."
+    effects: []
+  - id: grapplers-mask
+    name: "Grappler's mask"
+    type: wondrous
+    slot: head
+    price: 500000
+    weight: 2
+    note: "Attempt bull rush or grapple combat maneuvers without provoking attacks of opportunity."
+    effects: []
+  - id: helm-of-fearsome-mien
+    name: "Helm of fearsome mien"
+    type: wondrous
+    slot: head
+    price: 500000
+    weight: 4
+    note: "A wearer with the rage class feature can use intimidating glare whenever they rage."
+    effects: []
+  - id: horn-of-antagonism
+    name: "Horn of antagonism"
+    type: gear
+    section: wondrous
+    price: 2000000
+    weight: 4
+    note: "As a standard action once per day, a hunter dazes one kind of favored enemy within 90 ft. for 1d4 rounds. Foes that hear it save at Will DC 13 with a penalty equal to the favored enemy bonus."
+  - id: horn-of-the-huntmaster
+    name: "Horn of the huntmaster"
+    type: gear
+    section: wondrous
+    price: 500000
+    weight: 5
+    note: "Once daily as a standard action, a ranger with companion hunter's bond shares their full favored enemy bonus against one target for 1 minute with allies within 30 ft. who see and hear them."
+  - id: ioun-torch
+    name: "Ioun torch"
+    type: gear
+    section: wondrous
+    price: 7500
+    weight: 0
+    note: "A burned-out ioun stone orbits your head and sheds continual flame light, leaving your hands free."
+  - id: key-of-lock-jamming
+    name: "Key of lock jamming"
+    type: gear
+    section: wondrous
+    price: 40000
+    weight: 0.5
+    note: "Insert into a standard keyhole to fuse it shut even against magic and add +2 hardness, +8 hp and +5 break DC. Touch and command the key to disintegrate and free the lock."
+  - id: ki-mat
+    name: "Ki mat"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 3
+    note: "Spend an uninterrupted hour meditating on the mat and pass a Wisdom check (DC 10 + remaining ki points) to regain 1 ki point."
+  - id: knights-pennon-battle
+    name: "Knight's pennon, battle"
+    type: gear
+    section: wondrous
+    price: 450000
+    weight: 1
+    note: "Fly on a lance, spear, polearm or staff to gain heroism once per day."
+  - id: knights-pennon-honor
+    name: "Knight's pennon, honor"
+    type: gear
+    section: wondrous
+    price: 220000
+    weight: 1
+    note: "Fly on a lance, spear, polearm or staff to gain protection from evil once per day."
+  - id: knights-pennon-parley
+    name: "Knight's pennon, parley"
+    type: gear
+    section: wondrous
+    price: 450000
+    weight: 1
+    note: "Display it on a pole when approaching a negotiation to gain +4 enhancement on Bluff, Diplomacy, Intimidate and Sense Motive for 1 hour. Starting hostilities ends the effect."
+  - id: lords-banner-crusades
+    name: "Lord's banner, crusades"
+    type: gear
+    section: wondrous
+    price: 10000000
+    weight: 3
+    note: "Mount it on a pole or frame. While carried by a follower of its faith, it projects hallow in a 40-ft. radius."
+  - id: lords-banner-swiftness
+    name: "Lord's banner, swiftness"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 3
+    note: "Mount it on a pole or frame to let allies within 1 mile make forced marches without Constitution checks or nonlethal damage, provided they see it at least once daily."
+  - id: lords-banner-terror
+    name: "Lord's banner, terror"
+    type: gear
+    section: wondrous
+    price: 5600000
+    weight: 3
+    note: "Flown on a pole or frame, it panics enemies that see it within 30 ft. for as long as it remains in view. Success at Will DC 16 leaves them shaken and prevents panic for 1 day."
+  - id: lords-banner-victory
+    name: "Lord's banner, victory"
+    type: gear
+    section: wondrous
+    price: 7500000
+    weight: 3
+    note: "Mount it on a pole or frame. Allies of the owner gain +2 morale on attack rolls, saves and skill checks while they can see it."
+  - id: manacles-of-cooperation
+    name: "Manacles of cooperation"
+    type: wondrous
+    slot: wrists
+    price: 200000
+    weight: 2
+    note: "Restrain a helpless Large or smaller humanoid. The prisoner does not try to escape and complies with reasonable requests unless they succeed at Will DC 11."
+    effects: []
+  - id: mask-of-giants-lesser
+    name: "Mask of giants, lesser"
+    type: wondrous
+    slot: head
+    price: 3000000
+    weight: 1
+    note: "Wild shape into an ogre, troll, fire giant, frost giant or stone giant. Gain +4 size Str, −2 Dex, +1 natural armor, and the form's darkvision 60 ft., low-light vision or scent if present."
+    effects: []
+  - id: mask-of-giants-greater
+    name: "Mask of giants, greater"
+    type: wondrous
+    slot: head
+    price: 9000000
+    weight: 1
+    note: "Wild shape into one of five giant forms with +6 size Str, +4 size Con, −2 Dex and +4 natural armor. Gain the form's listed giant traits and vulnerabilities, and resistance 20 to its protected energies."
+    effects: []
+  - id: moon-circlet
+    name: "Moon circlet"
+    type: wondrous
+    slot: headband
+    price: 2000000
+    weight: 0
+    note: "An arcane caster gains +1 caster level at waxing moon or +2 at full moon, and loses 1 at waning or 2 at new moon. Removing it gives 2 negative levels until the next full moon or you put it back on."
+    effects:
+      - { kind: "defense", defense: "sense", label: "Darkvision", value: 60 }
+  - id: muleback-cords
+    name: "Muleback cords"
+    type: wondrous
+    slot: shoulders
+    price: 100000
+    weight: 0.25
+    note: "Treat Strength as 8 points higher when determining carrying capacity."
+    effects: []
+  - id: necklace-of-ki-serenity
+    name: "Necklace of ki serenity"
+    type: wondrous
+    slot: neck
+    price: 1600000
+    weight: 0
+    note: "Treat your level as 4 higher for the size of your ki pool and its level-dependent abilities."
+    effects: []
+  - id: necromancers-athame
+    name: "Necromancer's athame"
+    type: gear
+    section: wondrous
+    price: 2000000
+    weight: 2
+    note: "A necromancer who bonds this athame can trade a prepared wizard necromancy spell for a known one of the same school at equal or lower level."
+  - id: philter-of-love
+    name: "Philter of love"
+    type: gear
+    section: wondrous
+    price: 300000
+    weight: 0
+    consumable: true
+    note: "A drinker becomes helpful to and falls in love with or adores the first creature they perceive. The effect lasts until removed by appropriate magic."
+  - id: robes-of-arcane-heritage
+    name: "Robes of arcane heritage"
+    type: wondrous
+    slot: body
+    price: 1600000
+    weight: 1
+    note: "Treat your sorcerer level as 4 higher to determine available bloodline powers and their effects."
+    effects: []
+  - id: sash-of-the-war-champion
+    name: "Sash of the war champion"
+    type: wondrous
+    slot: chest
+    price: 400000
+    weight: 1
+    note: "Treat your fighter level as 4 higher when determining armor training and bravery."
+    effects: []
+  - id: scabbard-of-stanching
+    name: "Scabbard of stanching"
+    type: wondrous
+    slot: belt
+    price: 500000
+    weight: 2
+    note: "Stops bleeding automatically unless ending the bleed requires a DC 16 or higher caster level or Heal check. Fits any bladed slashing weapon."
+    effects: []
+  - id: scabbard-of-vigor
+    name: "Scabbard of vigor"
+    type: wondrous
+    slot: belt
+    price: 180000
+    weight: 3
+    note: "Once per day on drawing a weapon from it, grant an enhancement bonus to attack and damage of +4 for 1 round, +3 for 3, +2 for 5 or +1 for 10."
+    effects: []
+  - id: sheath-of-bladestealth
+    name: "Sheath of bladestealth"
+    type: wondrous
+    slot: belt
+    price: 500000
+    weight: 2
+    note: "The sheath and a slashing blade inside stay invisible until the weapon is drawn. It remains detectable by touch or magic."
+    effects:
+      - { kind: "skill-modifier", skill: "sleight-of-hand", value: 5, vs: "to conceal the sheathed weapon" }
+  - id: silver-smite-bracelet
+    name: "Silver smite bracelet"
+    type: wondrous
+    slot: wrists
+    price: 1600000
+    weight: 1
+    note: "Treat your paladin level as 4 higher for smite evil."
+    effects: []
+  - id: sniper-goggles
+    name: "Sniper goggles"
+    type: wondrous
+    slot: eyes
+    price: 2000000
+    weight: 1
+    note: "Make ranged sneak attacks beyond 30 ft. Within 30 ft., add +2 circumstance damage per sneak attack die."
+    effects: []
+  - id: soul-soap
+    name: "Soul soap"
+    type: gear
+    section: wondrous
+    price: 20000
+    weight: 2
+    consumable: true
+    note: "Wash one creature with water for 1 minute to let them reroll Will saves against ongoing hostile mind-affecting effects. An unwilling subject must be pinned or helpless."
+  - id: torc-of-lionheart-fury
+    name: "Torc of lionheart fury"
+    type: wondrous
+    slot: neck
+    price: 800000
+    weight: 1
+    note: "A barbarian of at least level 12 gains fearless rage. If they already have it, panic effects during rage instead grant 1 round of rage."
+    effects:
+      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "morale", vs: "against fear" }
+  - id: vest-of-the-cockroach
+    name: "Vest of the cockroach"
+    type: wondrous
+    slot: chest
+    price: 1600000
+    weight: 2
+    note: "A rogue gains the resiliency talent. If they already have it, the talent grants 2 temporary hp per rogue level when activated."
+    effects: []
+  - id: war-paint-of-the-terrible-visage
+    name: "War paint of the terrible visage"
+    type: gear
+    section: wondrous
+    price: 10000
+    weight: 0
+    note: "Paint one face and, within 24 hours, use a swift action to cause fear in one creature within 30 ft. that sees you (DC 11). The paint is then mundane."

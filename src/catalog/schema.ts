@@ -500,13 +500,13 @@ const priceRangeIssue = { path: ['priceRange'], message: 'price must equal the m
 const gear = z.strictObject({
   ...itemBase,
   type: z.literal('gear'),
-  section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component', 'food', 'entertainment', 'trade']),
+  section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component', 'food', 'entertainment', 'trade', 'wondrous']),
   priceRange: priceRange.optional(),
   wornOnly: z.literal(true).optional(),
   kit: z.array(z.strictObject({
     item: id, quantity: z.number().int().min(1).max(100).optional(), spell: id.optional(),
   })).min(1).optional(),
-  container: z.strictObject({ volume: z.string().trim().min(1).optional(), pounds: z.number().min(1).max(10_000).optional() }).optional(),
+  container: z.strictObject({ volume: z.string().trim().min(1).optional(), pounds: z.number().min(1).max(10_000).optional(), extradimensional: z.literal(true).optional() }).optional(),
   /** Where this gear is worn. Clothing and items worn in one obvious place carry it. */
   wear: z.enum(['belt', 'body', 'chest', 'eyes', 'feet', 'hands', 'head', 'headband', 'neck', 'ring', 'shoulders', 'wrists', 'other']).optional(),
   /** Craft (alchemy) check DC for items a character can make. */
@@ -528,7 +528,7 @@ const wondrous = z.strictObject({
   type: z.literal('wondrous'),
   slot: z.enum(['belt', 'body', 'chest', 'eyes', 'feet', 'hands', 'head', 'headband', 'neck', 'ring', 'shoulders', 'wrists']),
   effects: z.array(characterEffect),
-  abilityChoice: z.strictObject({ count: z.literal(2), from: z.array(ability).min(2), value: z.number().int().min(1).max(10) }).optional(),
+  abilityChoice: z.strictObject({ count: z.union([z.literal(1), z.literal(2)]), from: z.array(ability).min(2), value: z.number().int().min(1).max(10) }).optional(),
 });
 const spellItem = z.strictObject({ ...itemBase, type: z.literal('spell-item'), form: z.enum(['potion', 'scroll', 'wand']) });
 const item = z.discriminatedUnion('type', [weapon, ammunition, armor, shield, gear, wondrous, spellItem])

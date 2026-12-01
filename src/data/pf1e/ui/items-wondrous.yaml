@@ -1,0 +1,285 @@
+kind: items
+entries:
+  - id: accent-pill
+    name: "Accent pill"
+    type: gear
+    section: wondrous
+    price: 30000
+    weight: 0
+    consumable: true
+    note: "Coat with a living creature's blood or saliva before swallowing to copy its voice for 24 hours. Gain +15 on Disguise checks against listeners who cannot see you."
+  - id: best-friend-pendant
+    name: "Best friend pendant"
+    type: wondrous
+    slot: neck
+    price: 500000
+    weight: 0
+    note: "As a full-round action once daily, store one willing Tiny or Small animal in stasis for up to 48 hours (Handle Animal DC 20 for an ordinary animal). Command release within 10 ft. as a standard action."
+    effects: []
+  - id: best-friend-pendant-greater
+    name: "Best friend pendant, greater"
+    type: wondrous
+    slot: neck
+    price: 900000
+    weight: 0
+    note: "Once daily, store a willing animal up to Large, or a Tiny or Small elemental, magical beast or outsider, as a full-round action. Hold one for up to 48 hours and release within 10 ft."
+    effects: []
+  - id: black-marketeers-bag
+    name: "Black marketeer's bag"
+    type: gear
+    section: wondrous
+    price: 620000
+    weight: 3
+    note: "Three hidden compartments each hold up to 20 lb. or 2 cubic ft. extradimensionally and open with separate command words. The ordinary pouch looks and reads as nonmagical."
+  - id: candle-of-comity
+    name: "Candle of comity"
+    type: gear
+    section: wondrous
+    price: 200000
+    weight: 1
+    consumable: true
+    note: "Burn up to 8 hours in 1-hour increments. Creatures within 10 ft. gain +5 Diplomacy and Sense Motive and take −5 Bluff and Intimidate against others in the area."
+  - id: candle-of-drowsiness
+    name: "Candle of drowsiness"
+    type: gear
+    section: wondrous
+    price: 250000
+    weight: 0.5
+    consumable: true
+    note: "Burn up to 3 hours in 1-hour increments. Every 10 minutes, creatures within 10 ft. save at Will DC 14 or fall asleep, taking a cumulative −2 after the first save."
+  - id: coat-of-pockets
+    name: "Coat of pockets"
+    type: wondrous
+    slot: chest
+    price: 250000
+    weight: 7
+    note: "Items placed in a pocket shift to another random pocket. Gain +5 circumstance to Sleight of Hand to conceal small objects, and retrieve anything from the coat as a standard action."
+    effects: []
+  - id: coat-of-the-undercity
+    name: "Coat of the undercity"
+    type: wondrous
+    slot: chest
+    price: 750000
+    weight: 5
+    note: "Command in a city to become a giant cockroach as vermin shape I for up to 5 minutes per day in 1-minute increments."
+    effects: []
+  - id: coat-of-the-undercity-greater
+    name: "Coat of the undercity, greater"
+    type: wondrous
+    slot: chest
+    price: 3750000
+    weight: 5
+    note: "Command in a city to become a venomroach as vermin shape II or a giant cockroach swarm for up to 9 minutes per day in 1-minute increments. In swarm form, you cannot cast or use items or powers."
+    effects: []
+  - id: codex-of-conversations
+    name: "Codex of conversations"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 3
+    note: "Command the codex to look like another book and transcribe speech within 20 ft. until stopped or its 200 pages fill. It distinguishes up to eight voices by ink color and can encode the record."
+  - id: costume-bureau
+    name: "Costume bureau"
+    type: gear
+    section: wondrous
+    price: 700000
+    weight: 175
+    note: "Concentrate on an outfit and open the bureau to retrieve it with its ordinary clothing benefits for 24 hours. It cannot create armor."
+  - id: couriers-secure-pouch
+    name: "Courier's secure pouch"
+    type: gear
+    section: wondrous
+    price: 160000
+    weight: 2
+    note: "Seal and command to protect up to five pages of writing on paper or similar materials. Opening without the answering word or trying to break in erases the protected text."
+  - id: deadened-shadows-cloak
+    name: "Deadened shadows cloak"
+    type: wondrous
+    slot: shoulders
+    price: 6325000
+    weight: 2
+    note: "Use move actions to dim light within 30 ft. and muffle your voice for 15 minutes, or shadow walk while dimmed once weekly. Break the final pearl as a move action for shadow body for 15 minutes."
+    effects: []
+  - id: deck-of-doors
+    name: "Deck of doors"
+    type: gear
+    section: wondrous
+    price: 1215000
+    weight: 0
+    note: "Press a card against a nonmagical wall up to 2 ft. thick (hardness 8 or less) as a standard action to create a door for 5 rounds. Two cards make a double door for 10 rounds."
+  - id: fan-of-flirting
+    name: "Fan of flirting"
+    type: gear
+    section: wondrous
+    price: 170000
+    weight: 0
+    note: "Command and meet a humanoid's eyes once daily. A failed Will DC 11 save subjects them to hypnotism and lock gaze for 5 rounds or until you close the fan."
+  - id: ghost-needle
+    name: "Ghost needle"
+    type: gear
+    section: wondrous
+    price: 360000
+    weight: 0
+    consumable: true
+    note: "Insert as a standard action for 1d4 damage and ghostly disguise for 30 minutes. Go partly incorporeal until your next turn as a swift action, spending 10 minutes and taking 1d4 damage."
+  - id: glass-of-veils
+    name: "Glass of veils"
+    type: gear
+    section: wondrous
+    price: 5300000
+    weight: 40
+    note: "Command to collect up to 12 reflections from within 20 ft. for up to 24 hours. Up to 3/day, use one reflection as a mirrored veil for 24 hours with +20 to Disguise."
+  - id: glittering-trinket
+    name: "Glittering trinket"
+    type: gear
+    section: wondrous
+    price: 12000
+    weight: 0.5
+    note: "The buckle looks like jewelry worth 1,000 gp and occupies the belt slot. Physical contact allows disbelief (Will DC 11), and a DC 20 Appraise check reveals its true value."
+  - id: gloves-of-unexpected-violence
+    name: "Gloves of unexpected violence"
+    type: wondrous
+    slot: hands
+    price: 1000000
+    weight: 0
+    note: "Wearing the gloves grants Catch Off-Guard without meeting its prerequisites."
+    effects: []
+  - id: gloves-of-unexpected-violence-expert
+    name: "Gloves of unexpected violence, expert"
+    type: wondrous
+    slot: hands
+    price: 3000000
+    weight: 0
+    note: "Wearing the expert gloves grants Catch Off-Guard without meeting its prerequisites, plus Improvised Weapon Mastery."
+    effects: []
+  - id: ink-of-mimicry
+    name: "Ink of mimicry"
+    type: gear
+    section: wondrous
+    price: 195000
+    weight: 0
+    consumable: true
+    note: "Command before someone writes with the ink to store their handwriting. Write with it to copy that hand, gaining +20 on Linguistics to forge without stacking a sample-handwriting bonus."
+  - id: magnificent-map
+    name: "Magnificent map"
+    type: gear
+    section: wondrous
+    price: 780000
+    weight: 0
+    note: "Tap the runes to project a 3D map that marks your location and grants +2 circumstance on Survival to navigate. A different sequence remaps within 30 ft. as you move up to 500 ft. from the start."
+  - id: mask-of-stolen-mien
+    name: "Mask of stolen mien"
+    type: wondrous
+    slot: head
+    price: 1720000
+    weight: 0.5
+    note: "Press to a willing, pinned or helpless humanoid's face as a full-round action. For 24 hours, a humanoid wearer copies their form (+10 Disguise), languages, alignment and auras."
+    effects: []
+  - id: memory-box
+    name: "Memory box"
+    type: gear
+    section: wondrous
+    price: 2800000
+    weight: 0
+    note: "Spend 1 minute to open (Int DC 22, one try/day) a space for 20 lb. or 2 cubic ft. at unchanged weight. Command to store one memory per day, or reopen to review, restore or erase your memories."
+  - id: monocle-of-flawlessness
+    name: "Monocle of flawlessness"
+    type: wondrous
+    slot: eyes
+    price: 875000
+    weight: 0
+    note: "Gain +5 competence on trained Craft, spotting forgeries and seeing through disguises, and +2 competence to disbelieve illusions. Halve the time to craft masterwork components."
+    effects: []
+  - id: murderers-silence
+    name: "Murderer's silence"
+    type: gear
+    section: wondrous
+    price: 90000
+    weight: 1
+    consumable: true
+    note: "Apply to a corpse as a full-round action. The next round, it loses the ability to answer speak with dead unless its vocal organs are restored."
+  - id: parley-ward
+    name: "Parley ward"
+    type: gear
+    section: wondrous
+    price: 5200000
+    weight: 2
+    note: "Command up to 3/week to raise a dome in 1 minute, up to 30 ft. in radius. It provides mage's private sanctum and serenity without a save for up to 24 hours or until moved."
+  - id: pipe-of-revealing-mists
+    name: "Pipe of revealing mists"
+    type: gear
+    section: wondrous
+    price: 259200
+    weight: 0.5
+    note: "As a standard action up to three times daily, blow smoke in a 30-ft. cone. It outlines corporeal invisible creatures for 6 rounds, with a 20% miss chance against them."
+  - id: planar-parchment
+    name: "Planar parchment"
+    type: gear
+    section: wondrous
+    price: 1800000
+    weight: 1
+    consumable: true
+    note: "Gain +2 on Charisma checks when negotiating with called outsiders. For long planar ally missions, increase the term from one day to one week per caster level at the same price."
+  - id: polish-of-inconspicuous-armor
+    name: "Polish of inconspicuous armor"
+    type: gear
+    section: wondrous
+    price: 75000
+    weight: 0.5
+    consumable: true
+    note: "Apply for 10 minutes to one Medium or two Small suits of armor for a glamered disguise that lasts 24 hours. The armor retains its normal mechanical properties."
+  - id: private-palanquin
+    name: "Private palanquin"
+    type: gear
+    section: wondrous
+    price: 6300000
+    weight: 500
+    note: "Command forms such as a litter, carriage or cabin, all in a 10-ft. cube that moves at 40 ft. and shelters four Medium or one Large passenger under private sanctum. Create illusory bearers 1/day."
+  - id: quick-change-mask
+    name: "Quick-change mask"
+    type: wondrous
+    slot: head
+    price: 65000
+    weight: 0
+    note: "Remove as a move action to gain disguise self for 10 minutes or switch vigilante identity, dissolving the mask. Use Bluff to create a diversion for Stealth in the same action."
+    effects: []
+  - id: raucous-canard
+    name: "Raucous canard"
+    type: gear
+    section: wondrous
+    price: 10000
+    weight: 0
+    consumable: true
+    note: "Record up to 25 words and throw it to fly and repeat the message for 10 minutes, or close it to trigger when reopened. It disappears when finished."
+  - id: shadow-hand-smoke-pellet
+    name: "Shadow hand smoke pellet"
+    type: gear
+    section: wondrous
+    price: 80000
+    weight: 0
+    consumable: true
+    note: "Throw as a ranged touch with a 10-ft. range increment. Breaking it fills a 10-ft. cube with smoke for 1 minute, and shadow hands grapple creatures moving through it (CMB +7)."
+  - id: time-bomb
+    name: "Time bomb"
+    type: gear
+    section: wondrous
+    price: 100000
+    weight: 1
+    consumable: true
+    note: "Set the magical hourglass for 1 minute to 1 hour. When it runs out, it casts fireball for 5d6 fire damage (Reflex DC 14 half), unless disturbed first."
+  - id: time-bomb-greater
+    name: "Time bomb, greater"
+    type: gear
+    section: wondrous
+    price: 600000
+    weight: 1
+    consumable: true
+    note: "Set the magical hourglass for 1 minute to 1 hour. When it runs out, it casts fireball for 13d6 fire damage (Reflex DC 20 half), unless disturbed first."
+  - id: vestments-of-false-faith
+    name: "Vestments of false faith"
+    type: wondrous
+    slot: body
+    price: 2700000
+    weight: 5
+    note: "Command as a standard action to imitate clergy (+10 Disguise, +5 competence on eligible UMD checks) and mask alignment. Once daily, assume the imitated alignment through your next turn."
+    effects: []
