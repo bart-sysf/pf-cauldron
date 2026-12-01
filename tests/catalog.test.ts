@@ -334,10 +334,11 @@ entries:
   it('has a spell text for every APG spell and no others', () => {
     const texts = parseSpellTexts('texts/spells.yaml', readFileSync(new URL('texts/spells.yaml', apgRoot), 'utf8'));
     const ids = coreCatalog.spells.filter(({ id }) => coreCatalog.sourceIdByKind.spells[id] === 'apg').map(({ id }) => id);
-    expect(ids).toHaveLength(251);
-    expect(texts.size).toBe(251);
+    expect(ids).toHaveLength(252);
+    expect(texts.size).toBe(ids.length);
     expect(ids.filter((id) => !texts.has(id))).toEqual([]);
     expect(texts.get('feather-step')?.description.length).toBeGreaterThan(0);
+    expect(texts.get('hungry-pit')?.description.length).toBeGreaterThan(0);
   });
   describe('spell components', () => {
     const texts = () => new Map([

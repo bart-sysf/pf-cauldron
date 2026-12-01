@@ -14,6 +14,7 @@ import { favoredEffects, favoredOptions, favoredViews } from './favored';
 import { alignedCasters, opposedSpellReason } from './spell-preparation';
 import { classCasting, highestCastableLevel, learnableSpellLevel, spellChoices, spellReplacement, witchPatronSpells, type MagusSpellOrigin, type OracleSpellContext } from './spell-progression';
 import { isWeaponProficient } from './proficiency';
+import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
 import { evaluateScale } from './scale';
 
 export const levelCap = 20;
@@ -349,6 +350,30 @@ function gritDeedGrant(catalog: Catalog, totalLevel: number, featId: string, slo
   }];
 }
 
+const requiresClassLevel = (rule: (ReturnType<typeof configuredOptions>)[number]['prerequisites'][number]): boolean => rule.kind === 'minimum-class-level'
+  || rule.kind === 'any-of' && rule.rules.some(requiresClassLevel);
+
+function subdomainRageGrant(catalog: Catalog, options: ReadonlySet<string>, levels: ReadonlyMap<string, number>,
+  classId: string, totalLevel: number, picks: Record<string, string[]>): LevelGrant[] {
+  const id = `subdomain-rage-power:character:${totalLevel}`;
+  const level = domainPowerLevels(catalog, options, levels).get(subdomainRageId) ?? 0;
+  if (level !== 12 && level !== 16 && !picks[id]?.length) return [];
+  const previousLevels = new Map(levels);
+  previousLevels.set(classId, Math.max(0, (levels.get(classId) ?? 0) - 1));
+  const previous = domainPowerLevels(catalog, options, previousLevels).get(subdomainRageId) ?? 0;
+  const due = (level === 12 || level === 16) && level > previous;
+  if (!due && !picks[id]?.length) return [];
+  const grant = catalog.choiceGrants.find((entry) => entry.id === 'barbarian-rage-power');
+  if (!grant) return [];
+  return [{
+    id, name: 'Rage subdomain power', groupId: 'class-features', source: catalog.sourceByKind.features[subdomainRageId], count: Number(due),
+    options: configuredOptions(catalog, grant).filter(({ prerequisites }) => !prerequisites.some(requiresClassLevel)).map((option) => ({
+      ...option, id: subdomainRagePowerPrefix + option.id, effects: [],
+      restriction: options.has(option.id) ? 'Already selected as a Barbarian rage power.' : undefined,
+    })),
+  }];
+}
+
 function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: CharacterClass, classLevel: number,
   totalLevel: number, context: RuleContext, picks: Record<string, string[]>, learned: ReadonlySet<string>, scores: AbilityScores,
   validateProfile = true, applied: ReadonlySet<string> = new Set(), step: OracleStep = {}) {
@@ -401,6 +426,7 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
       ? 'No eligible new spell below your highest castable spell level.' : undefined;
     const activeSpells = spells.filter(({ id }) => id !== favoredSpellId || (oracle.favoredSpell && !favoredSpellReason));
     const secondary = secondaryChoices(catalog, entry, classLevel, features.selected, scores);
+    secondary.push(...subdomainRageGrant(catalog, features.features, context.classLevels ?? new Map(), entry.id, totalLevel, picks));
     const gritChoices = [
       ...features.selected.flatMap(({ grant, option }) => option.featId ? [{ id: option.featId, grantId: grant.id }] : []),
       ...(step.startingFeats ?? []),

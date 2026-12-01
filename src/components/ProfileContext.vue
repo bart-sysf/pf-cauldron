@@ -4,6 +4,7 @@ import { abilityNames, type Alignment, type Catalog } from '../catalog/types';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { alignmentNotes } from '../engine/alignment-notes';
 import { alternateTraits, raceTraitNames } from '../engine/racial-traits';
+import DeityDomains from './DeityDomains.vue';
 
 const props = defineProps<{ catalog: Catalog; result: ReturnType<typeof evaluateCharacter>; choices: CharacterChoices; section: string }>();
 
@@ -17,8 +18,6 @@ const raceFeatures = computed(() => props.catalog.features.filter(({ id, source 
   || (source.kind === 'option' && source.optionIds.some((option) => traits.value.optionIds.includes(option)))));
 const traitNames = computed(() => props.result.race ? raceTraitNames(props.catalog, props.result.race, traits.value.replaced) : []);
 const raceLanguages = computed(() => props.result.race?.languages.map(humanize) ?? []);
-const deityDomains = computed(() => props.result.deity?.domains?.map((id) =>
-  props.catalog.choiceOptions.find((option) => option.id === `cleric-domain-${id}`)?.name ?? humanize(id)) ?? []);
 const alignment = computed(() => alignmentNotes[props.choices.alignment as Alignment]);
 const skillNames = computed(() => props.result.characterClass?.classSkills.map((id) =>
   props.catalog.skills.find((skill) => skill.id === id)?.name ?? humanize(id)) ?? []);
@@ -50,7 +49,7 @@ const showClass = computed(() => props.section === 'class');
         <template v-if="result.deity">
           <p>{{ result.deity.description }}</p>
           <p><strong>Alignment</strong> {{ result.deity.alignment }}</p>
-          <p v-if="deityDomains.length"><strong>Domains</strong> {{ deityDomains.join(', ') }}</p>
+          <DeityDomains :catalog="catalog" :deity="result.deity" :choices="choices" />
           <p v-if="result.deity.favoredWeapon"><strong>Favored weapon</strong> {{ humanize(result.deity.favoredWeapon) }}</p>
           <p><strong>Followers may be</strong> {{ result.deity.allowedAlignments.join(', ') }}</p>
         </template>
@@ -74,6 +73,10 @@ const showClass = computed(() => props.section === 'class');
         </details>
       </template>
       <p v-else class="section-note">Choose a class to see its role and features.</p>
+    </section>
+    <section v-if="showClass && result.deity && ['cleric', 'inquisitor', 'druid'].includes(choices.classId)" class="context-card" aria-labelledby="class-deity-heading">
+      <h3 id="class-deity-heading">{{ result.deity.name }}</h3>
+      <DeityDomains :catalog="catalog" :deity="result.deity" :choices="choices" />
     </section>
   </div>
 </template>

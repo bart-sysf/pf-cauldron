@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { coreCatalog as catalog } from '../src/catalog/core';
+import { characterCatalog } from '../src/catalog/character-catalog';
 import type { PreparedSpell } from '../src/engine/character';
 import { classCasting } from '../src/engine/spell-progression';
 import { createCharacter, evaluateCharacter } from '../src/engine/character';
 import { actionGroups, dashboardActions } from '../src/engine/dashboard-actions';
 import {
-  clearAll, fillDomainSlots, fillEmpty, findSpell, isChanged, load, preparationIssues, preparationSlots, prepare, remove, replaceAt,
-  rename, saveAs, spellAvailability, spontaneousSpell, toggleDomain, update, type ClassSpells, type PrepContext,
+  clearAll, domainSpellMatches, fillDomainSlots, fillEmpty, findSpell, isChanged, load, preparationIssues, preparationSlots, prepare, remove,
+  rename, replaceAt, saveAs, spellAvailability, spontaneousSpell, toggleDomain, update, type ClassSpells, type PrepContext,
 } from '../src/engine/spell-preparation';
 
 const none = new Set<string>();
@@ -46,6 +47,33 @@ describe('preparation slots', () => {
 });
 
 describe('domain slots', () => {
+  it('uses subdomain spell overrides and preserves replacement notes and alternate choices', () => {
+    const ctx = context('cleric', 17, 20, ['cleric-domain-oceans', 'cleric-domain-purity']);
+    const slots = fillDomainSlots([], ctx);
+    expect(slots).toEqual(expect.arrayContaining([
+      { slotLevel: 2, spellId: 'slipstream', slot: 'domain', domain: 'oceans' },
+      { slotLevel: 3, spellId: 'water-walk', slot: 'domain', domain: 'oceans' },
+      { slotLevel: 9, spellId: 'tsunami', slot: 'domain', domain: 'oceans' },
+    ]));
+    expect(slots.some(({ spellId }) => spellId === 'fog-cloud')).toBe(false);
+    expect(prepare([], 'protection-from-evil', { level: 1, slot: 'domain' }, {}, ctx)).toMatchObject({ ok: true,
+      prepared: [{ domain: 'purity', spellId: 'protection-from-evil' }] });
+    expect(spellAvailability(spell('protection-from-good'), ctx, { level: 1, slot: 'domain' }).ok).toBe(false);
+    const caves = context('cleric', 11, 18, ['cleric-domain-caves']);
+    expect(fillDomainSlots([], caves)).toContainEqual({ slotLevel: 6, spellId: 'hungry-pit', slot: 'domain', domain: 'caves' });
+    const archon = context('cleric', 11, 18, ['cleric-domain-archon-good']);
+    expect(domainSpellMatches('planar-ally', archon)).toEqual([{ level: 6, domain: 'archon-good', note: 'Archon only.' }]);
+  });
+
+  it('keeps a disabled saved Ice preparation visible as a source conflict', () => {
+    const filtered = characterCatalog(catalog, { disabledSources: ['apg'] });
+    const ctx = context('cleric', 17, 20, ['cleric-domain-water'], { catalog: filtered });
+    const saved: PreparedSpell[] = [{ slotLevel: 9, spellId: 'polar-ray', slot: 'domain', domain: 'ice' }];
+    expect(preparationIssues(saved, ctx)).toEqual([
+      expect.objectContaining({ message: expect.stringContaining("Pathfinder RPG Advanced Player's Guide, which is turned off") }),
+    ]);
+    expect(saved).toHaveLength(1);
+  });
   it('fills each domain slot from the first domain and toggles to the other', () => {
     const ctx = cleric();
     const filled = fillDomainSlots([], ctx);

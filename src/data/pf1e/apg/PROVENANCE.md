@@ -6,10 +6,13 @@ Advanced Player's Guide (© 2010, Paizo Publishing, LLC; Author: Jason Bulmahn).
 The book is listed in Section 15 of the [Open Game License](../core/OGL-1.0a.txt).
 All files were collected on 2026-11-28 from the legacy PRD on Archives of Nethys.
 
-- The cleric's Ice subdomain options, powers, and spell list follow the
-  [Advanced Player's Guide](https://legacy.aonprd.com/advancedplayersguide/coreClasses/cleric.html#ice-subdomain).
-  The supported deity that grants Ice is
-  [Pharasma](https://aonprd.com/DeityDisplay.aspx?ItemName=Pharasma).
+- `subdomains.yaml` and `features-subdomains.yaml` cover all 66 APG
+  subdomains and their 70 parent associations, with original mechanics summaries.
+  Deity permissions use the Archives of Nethys profiles of the 20 bundled deities.
+  [APG subdomains](https://legacy.aonprd.com/advancedplayersguide/coreClasses/cleric.html#subdomains)
+  · [Paizo APG FAQ](https://paizo.com/paizo/faq/v5748nruor1fn)
+  · [Deity index](https://aonprd.com/DeitiesByGroup.aspx)
+  · [Hungry Pit](https://legacy.aonprd.com/advancedplayersguide/spells/hungryPit.html)
 
 - `features-races.yaml`, `alternate-racial-traits.yaml` and
   `alternate-trait-choices.yaml` hold the 50 alternate racial traits for the

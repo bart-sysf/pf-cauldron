@@ -62,7 +62,10 @@ it.each([['Lawful Good', 'your alignment'], ['Lawful Neutral', 'Iomedae']])('res
 });
 
 it('grants domain powers without requiring a cleric level', () => {
-  expect(slot(sheet(), 'inquisitor-domain:inquisitor:1').options).toHaveLength(33);
+  const domains = slot(sheet(), 'inquisitor-domain:inquisitor:1').options;
+  const subdomainIds = new Set(coreCatalog.choiceOptions.filter(({ subdomain }) => subdomain).map(({ id }) => id));
+  expect(domains.filter(({ id }) => !subdomainIds.has(id))).toHaveLength(33);
+  expect(domains.filter(({ id }) => subdomainIds.has(id))).toHaveLength(70);
   expect(feature(sheet(), 'Battle rage')).toMatchObject({ group: 'War', usesMax: 5, values: expect.arrayContaining([expect.objectContaining({ text: expect.stringContaining('+1') })]) });
   expect(feature(sheet(8), 'Weapon master')).toMatchObject({ group: 'War', usesMax: 8 });
 });

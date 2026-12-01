@@ -3,6 +3,8 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, onBeforeUnmount, ref, useAttrs, watch } from 'vue';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
 import { icons } from '../icons';
+import DisabledSourceResults from './DisabledSourceResults.vue';
+import type { DisabledSourceMatch } from '../catalog/source-search';
 
 defineOptions({ inheritAttrs: false });
 
@@ -12,6 +14,8 @@ const props = defineProps<{
   options: { value: string; label: string; disabled?: boolean; title?: string }[];
   placeholder?: string;
   disabled?: boolean;
+  disabledMatches?: (query: string) => DisabledSourceMatch[];
+  sourcesHref?: string;
 }>();
 const model = defineModel<string>({ required: true });
 const attrs = useAttrs();
@@ -28,8 +32,9 @@ const open = ref(false);
 const query = ref('');
 const active = ref(-1);
 
-const canSearch = computed(() => props.options.length + Number(props.placeholder !== undefined) > 4 && !props.disabled);
+const canSearch = computed(() => !props.disabled && (!!props.disabledMatches || props.options.length + Number(props.placeholder !== undefined) > 4));
 const term = computed(() => query.value.trim());
+const sourceResults = computed(() => term.value && props.sourcesHref ? props.disabledMatches?.(term.value) ?? [] : []);
 const entries = computed(() => {
   const rows = fuzzyFilter(props.options, term.value, (option) => option.label).map(({ item, match }) => ({
     ...item, parts: highlightParts(item.label, match.indices),
@@ -45,7 +50,7 @@ const listboxId = computed(() => `${props.id}-listbox`);
 const activeId = computed(() => open.value && active.value >= 0 ? `${props.id}-opt-${active.value}` : undefined);
 const status = computed(() => {
   if (!term.value) return '';
-  return entries.value.length ? `${entries.value.length} of ${props.options.length} options` : 'No matching options.';
+  return entries.value.length ? `${entries.value.length} of ${props.options.length} options` : sourceResults.value.length ? '' : 'No matching options.';
 });
 
 function moveActive(step: 1 | -1, from = active.value) {
@@ -147,6 +152,7 @@ function onKeydown(event: KeyboardEvent) {
       close(true);
       break;
     case 'Tab':
+      if (!event.shiftKey && event.target === searchInput.value && sourceResults.value.length) break;
       trigger.value?.focus();
       close();
       break;
@@ -192,6 +198,9 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
         </li>
       </ul>
       <p v-if="status" class="combo-status" role="status">{{ status }}</p>
+      <div v-if="sourceResults.length && sourcesHref" class="combo-source-results">
+        <DisabledSourceResults :matches="sourceResults" :settings-href="sourcesHref" />
+      </div>
     </div>
   </div>
 </template>
@@ -226,4 +235,5 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
 .combo-option[aria-disabled="true"] { color: var(--muted); cursor: not-allowed; opacity: .7; }
 .combo-check { flex-shrink: 0; color: var(--green); }
 .combo-status { margin: 0; padding: .125rem .625rem; color: var(--muted); font-size: .875rem; }
+.combo-source-results { max-height: 16rem; overflow: auto; padding-inline: .625rem; overflow-wrap: anywhere; }
 </style>

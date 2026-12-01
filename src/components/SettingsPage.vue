@@ -216,7 +216,7 @@ function chooseTaps(id: 'cycle' | 'turn' | 'kept') {
   <div class="settings-stack">
     <section class="table-panel" aria-labelledby="sources-heading">
       <div class="panel-heading">
-        <h2 id="sources-heading">Sources</h2>
+        <h2 id="sources-heading" tabindex="-1">Sources</h2>
         <span class="section-note">For {{ name }}</span>
       </div>
       <p class="section-note">Choose which rules sources this character uses. Turning one off takes its content away right away. Anything already chosen from it becomes an open action on the dashboard.</p>

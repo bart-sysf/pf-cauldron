@@ -10,7 +10,7 @@ import { materialList, returnComponents } from '../engine/spell-components';
 import { castPrepared, restorePrepared } from '../engine/spell-casting';
 import { isPreparedCaster, prepContext, validPreparedInstance } from '../engine/spell-preparation';
 import { spellLevelFor } from '../engine/spell-progression';
-import { fullRestHealing, rest, restPresets, spendUse, useSlot } from '../engine/session';
+import { fullRestHealing, rest, restPresets, spendUse, spentUseCount, useSlot } from '../engine/session';
 import { icons } from '../icons';
 import RestoreSpellSheet from './RestoreSpellSheet.vue';
 import WitchHexes from './WitchHexes.vue';
@@ -44,7 +44,7 @@ const unit = { day: '', rounds: ' rounds', minutes: ' minutes', feet: ' ft', poi
 
 const uses = computed(() => props.result.features.flatMap((feature) => {
   if (feature.usesMax === undefined || feature.usesPer === undefined || feature.usesMax < 1) return [];
-  const spent = Math.min(feature.usesMax, state.value.spentUses[feature.id] ?? 0);
+  const spent = Math.min(feature.usesMax, spentUseCount(state.value, feature.id));
   const step = feature.usesPer === 'feet' ? 5 : 1;
   return [{ id: feature.id, name: feature.name, max: feature.usesMax, left: feature.usesMax - spent, per: feature.usesPer, step, unit: unit[feature.usesPer] }];
 }));

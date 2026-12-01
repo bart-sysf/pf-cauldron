@@ -7,7 +7,8 @@ import { abilities, abilityNames, evaluateCharacter, type AdvancementEntry, type
 import { changePicks, type ChoiceCommand } from '../engine/choices';
 import { evaluateAdvancement, rollHitDie } from '../engine/progression';
 import { favoredOptions } from '../engine/favored';
-import { spellLevelFor } from '../engine/spell-progression';
+import { learnableSpellLevel, spellLevelFor } from '../engine/spell-progression';
+import { disabledSourceMatches } from '../catalog/source-search';
 import { evaluateLevelEdit, levelRows } from '../engine/level-edit';
 import { newClassPreview } from '../engine/class-preview';
 import { flash } from './useFlash';
@@ -19,6 +20,7 @@ import { groupSkills, toggleFavoriteSkill } from '../engine/skill-allocation';
 import HeartIcon from './HeartIcon.vue';
 import RankStepper from './RankStepper.vue';
 import { hitDieIcon, icons } from '../icons';
+import { characterHref } from '../engine/character-sections';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -176,6 +178,22 @@ function replacementName(id: string) {
 }
 function operation(grantId: string) {
   return draft.value.replacements.find((entry) => entry.grantId === grantId);
+}
+const sourcesHref = computed(() => characterHref({ mode: 'settings' }, props.session.id, 'sources-heading'));
+function replacementSourceMatches(grantId: string, kind: 'feat' | 'spell', query: string) {
+  if (kind === 'feat') return disabledSourceMatches(props.catalog, query, { feats: 'combat' });
+  const classId = draft.value.classId;
+  const progression = evaluation.value.preview;
+  const features = progression.ownedFeatureIds;
+  const previous = props.catalog.spells.find(({ id }) => id === operation(grantId)?.previousId);
+  const casting = progression.classHistory.find(({ id }) => id === classId)?.casting;
+  const level = previous && spellLevelFor(previous, classId, casting);
+  if (level === undefined) return [];
+  return disabledSourceMatches(props.catalog, query, { spells: {
+    classId,
+    accepts: (spell) => learnableSpellLevel(spell, classId, features) === level,
+    overlayClass: (spell) => classId !== 'oracle' ? classId : spell.levels.cleric === level ? 'cleric' : 'druid',
+  } });
 }
 function changeReplacement(grantId: string, previousId: string, optionId = '') {
   const other = draft.value.replacements.filter((entry) => entry.grantId !== grantId);
@@ -337,6 +355,7 @@ async function apply() {
       </section>
 
       <ChoiceEditor v-if="evaluation.groups.length" ref="choiceEditor" v-model:active-group="activeGroup" :groups="evaluation.groups"
+        :catalog="catalog" :sources-href="sourcesHref"
         :inspector-target="inspector" @select="changeChoice" />
       <section v-if="replacementTargets.length" class="form-section">
         <h2>Optional replacements</h2>
@@ -353,6 +372,7 @@ async function apply() {
             <label :for="`new-${record.grantId}`">New {{ record.kind }}</label>
             <SearchableSelect :id="`new-${record.grantId}`" :model-value="operation(record.grantId)?.optionId ?? ''"
               :search-label="`Search replacement ${record.kind}s`" placeholder="Choose a replacement"
+              :disabled-matches="(query) => replacementSourceMatches(record.grantId, record.kind, query)" :sources-href="sourcesHref"
               @update:model-value="changeReplacement(record.grantId, operation(record.grantId)!.previousId, $event)"
               :options="(evaluation.replacementChoices.find((item) => item.grantId === record.grantId
                 && item.previousId === operation(record.grantId)?.previousId)?.options ?? [])

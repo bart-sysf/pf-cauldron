@@ -5,7 +5,7 @@ import { turnedOffExpansionSpell } from '../catalog/character-catalog';
 import type { Catalog } from '../catalog/types';
 import type { Inventory, PreparedSpell } from '../engine/character';
 import {
-  domainName, findSpell, heldDomains, isOpposition, metamagicTag, preparationLevel, preparationSlots, spellAvailability, spontaneousKind, spontaneousSpell, validPreparedInstance,
+  domainName, domainSpellMatches, findSpell, heldDomains, isOpposition, metamagicTag, preparationSlots, preparedDomainProblem, preparedSpellLevel, spellAvailability, spontaneousKind, spontaneousSpell, validPreparedInstance,
   type SlotKind,
 } from '../engine/spell-preparation';
 import { componentLine, slotWarning } from '../engine/spell-components';
@@ -59,12 +59,15 @@ const warningFor = (row: Row) => row.entry ? slotWarning(props.catalog, row.entr
 const lineFor = (row: Row) => row.entry ? componentLine(props.catalog, row.entry.spellId, ctx.value.characterClass.id, props.inventory) : undefined;
 const sourceProblem = (id: string) => turnedOffExpansionSpell(props.catalog, id, 'Remove it from your prepared spells', ctx.value.characterClass.id);
 const slotName = (row: Row) => row.entry
-  ? (ctx.value.characterClass.id === 'witch' && sourceProblem(row.entry.spellId)?.name) || props.api.spellName(row.entry.spellId)
+  ? sourceProblem(row.entry.spellId)?.name ?? props.api.spellName(row.entry.spellId)
   : `an empty level ${row.level} slot`;
 const unavailable = (row: Row) => {
-  if (!['witch', 'alchemist'].includes(ctx.value.characterClass.id) || !row.entry || row.index === undefined) return;
+  if (!row.entry || row.index === undefined) return;
+  if (row.entry.slot !== 'domain' && !['witch', 'alchemist'].includes(ctx.value.characterClass.id)) return;
   const spell = findSpell(props.catalog, row.entry.spellId);
   if (!spell) return sourceProblem(row.entry.spellId)?.message ?? 'This spell is unavailable.';
+  const domainProblem = preparedDomainProblem(row.entry, ctx.value);
+  if (domainProblem) return domainProblem;
   const availability = spellAvailability(spell, ctx.value, { level: row.level, slot: row.kind });
   if (!availability.ok) return availability.reason;
   if (!validPreparedInstance(prepared.value, row.index, ctx.value)) return 'This preparation does not fit the available slots.';
@@ -105,8 +108,11 @@ function switchDomain(row: Row) {
 const baseLevel = (entry: PreparedSpell) => {
   const spell = findSpell(props.catalog, entry.spellId);
   if (!spell) return entry.slotLevel;
-  return preparationLevel(spell, ctx.value, entry.slot) ?? entry.slotLevel;
+  return preparedSpellLevel(spell, entry, ctx.value) ?? entry.slotLevel;
 };
+const domainNote = (entry: PreparedSpell) => entry.slot === 'domain'
+  ? domainSpellMatches(entry.spellId, ctx.value, entry.domain).find(({ level }) => level === baseLevel(entry))?.note
+  : undefined;
 const emptyLabel = (row: Row) => {
   const word = orisons.value.toLowerCase().slice(0, -1);
   return row.level === 0 ? `Choose ${/^[aeiou]/.test(word) ? 'an' : 'a'} ${word}` : `Choose a level ${row.level} spell`;
@@ -163,6 +169,7 @@ const status = computed(() => props.api.basedOnName.value
               <span v-if="row.entry.infused" class="slot-note">Infused<template v-if="row.entry.infusion"> · {{ row.entry.infusion.recipient }} · {{ row.entry.infusion.state }}</template></span>
               <span v-if="ctx.characterClass.id === 'alchemist' && row.entry.cast" class="slot-note">Committed until rest</span>
               <span v-if="unavailable(row)" class="slot-warning">{{ unavailable(row) }}</span>
+              <span v-if="domainNote(row.entry)" class="slot-note">{{ domainNote(row.entry) }}</span>
               <span v-if="ctx.casting.patronNotes?.[row.entry.spellId]" class="slot-note">{{ ctx.casting.patronNotes[row.entry.spellId] }}</span>
               <span v-for="id in row.entry.metamagic ?? []" :key="id" class="mm">{{ metamagicTag(id) }}</span>
               <span v-if="row.double" class="mm">Opposition · 2 slots</span>

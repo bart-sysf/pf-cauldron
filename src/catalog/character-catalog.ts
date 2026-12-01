@@ -19,7 +19,10 @@ const lists = {
 
 const plain = new WeakMap<Catalog, CharacterCatalog>();
 const cached = new WeakMap<Catalog, Map<string, CharacterCatalog>>();
+const baseCatalogs = new WeakMap<Catalog, Catalog>();
 const keep = 8;
+
+export const unfilteredCatalog = (catalog: Catalog) => baseCatalogs.get(catalog) ?? catalog;
 
 function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[], rarity: 'commonplace' | 'everywhere' | undefined): CharacterCatalog {
   const turnedOff: Record<string, TurnedOff> = {};
@@ -155,6 +158,7 @@ export function characterCatalog(base: Catalog, choices: Choices): CharacterCata
     if (!result) {
       result = { ...base, turnedOff: {} };
       plain.set(base, result);
+      baseCatalogs.set(result, base);
     }
     return result;
   }
@@ -168,6 +172,7 @@ export function characterCatalog(base: Catalog, choices: Choices): CharacterCata
     return result;
   }
   result = build(base, disabled, homebrew, rarity);
+  baseCatalogs.set(result, base);
   byKey.set(key, result);
   while (byKey.size > keep) byKey.delete(byKey.keys().next().value!);
   return result;

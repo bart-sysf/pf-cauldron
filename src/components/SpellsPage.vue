@@ -21,6 +21,7 @@ const props = defineProps<SpellsProps>();
 const api = useSpells(props);
 const inventory = useInventory(props);
 const { casters, caster, ctx, active } = api;
+const sourcesHref = computed(() => characterHref({ mode: 'settings' }, props.session.id, 'sources-heading'));
 
 const view = ref<'prepared' | 'book'>('prepared');
 const inspected = ref('');
@@ -114,7 +115,7 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
 
       <aside class="equipment-side" aria-label="Spell details">
         <template v-if="caster.prepares && view === 'prepared'">
-          <SpellPicker v-if="!narrow && active" :catalog="catalog" :api="api" :inventory="choices.inventory" />
+          <SpellPicker v-if="!narrow && active" :catalog="catalog" :api="api" :inventory="choices.inventory" :sources-href="sourcesHref" />
           <section v-else-if="!narrow" class="form-section equipment-block spell-side">
             <h2>Spells</h2>
             <p class="section-note">Choose a slot on the board to see the spells that fit it.</p>
@@ -135,7 +136,7 @@ const heading = computed(() => caster.value ? `${caster.value.name} spells` : 'S
 
     <div v-if="narrow && api.sheetOpen.value && active && caster.prepares" class="sheet-backdrop" @click.self="closeSheet">
       <div ref="sheet" class="spell-sheet" role="dialog" aria-modal="true" aria-label="Choose a spell" @keydown="trap">
-        <div class="sheet-scroll"><SpellPicker :catalog="catalog" :api="api" :inventory="choices.inventory" @prepared="closeSheet" /></div>
+        <div class="sheet-scroll"><SpellPicker :catalog="catalog" :api="api" :inventory="choices.inventory" :sources-href="sourcesHref" @prepared="closeSheet" /></div>
         <div class="sheet-footer">
           <SavedPreparationsMenu :api="api" />
           <button type="button" class="button button-secondary" :disabled="!api.fillable.value" @click="api.fillSlots">Fill empty slots</button>

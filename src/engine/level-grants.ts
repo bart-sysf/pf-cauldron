@@ -1,4 +1,5 @@
-import { standardGroups, type Catalog, type CharacterClass, type ChoiceEffect, type ChoiceGrant, type Feat, type Prerequisite } from '../catalog/types';
+import { standardGroups, type Catalog, type CharacterClass, type ChoiceEffect, type ChoiceGrant, type Feat, type Prerequisite, type SubdomainChoice } from '../catalog/types';
+import { domainPick, subdomainRagePowerPrefix } from './domains';
 import type { CharacterChoices } from './character';
 import { turnedOffMessage, turnedOffExpansionSpell } from '../catalog/character-catalog';
 import { effectDescription, turnedOffName, type CharacterIssue, type EvaluatedChoiceGroup, type EvaluatedChoiceSlot } from './choices';
@@ -18,6 +19,7 @@ export interface LevelOption {
   restriction?: string;
   repeat?: boolean;
   subdomainOf?: string;
+  subdomain?: SubdomainChoice;
 }
 export interface LevelGrant {
   id: string;
@@ -94,6 +96,7 @@ export function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOp
         effects: option.effects.filter((effect) => effect.kind !== 'grant-feat' && !scorpionUpdate),
         prerequisites: option.prerequisites, companion: option.companion,
         subdomainOf: option.subdomainOf,
+        subdomain: option.subdomain,
         repeat: option.repeatable ?? (option.id === 'rogue-talent-skill-mastery' || option.id === 'gunslinger-exchange-extra-grit'),
       };
       const granted = option.effects.find((effect) => effect.kind === 'grant-feat');
@@ -179,14 +182,33 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
   })));
   const grantReason = (grant: LevelGrant) => firstPrerequisite(catalog, grant.prerequisites ?? [], context);
   const baseDomains = new Set(grants.flatMap(({ options }) => options.flatMap(({ subdomainOf }) => subdomainOf ? [subdomainOf] : [])));
+  const previousDomains = [...seedContext.features ?? []].flatMap((id) => domainPick(id) ?? []);
+  const subdomainKeys = new Set(catalog.choiceOptions.flatMap(({ subdomain }) => subdomain ? [subdomain.spellKey] : []));
   function domainConflict(grant: LevelGrant, option: LevelOption) {
     const domain = option.subdomainOf ?? option.id;
-    if (!baseDomains.has(domain)) return;
+    if (grant.count === 1 || !baseDomains.has(domain)) return;
     for (const pick of selected.values()) {
-      if (pick.grant === grant && pick.option.id !== option.id && (pick.option.subdomainOf ?? pick.option.id) === domain) {
+      if (pick.grant !== grant || pick.option.id === option.id) continue;
+      if ((pick.option.subdomainOf ?? pick.option.id) === domain) {
         return `Already covered by ${pick.option.name}.`;
       }
+      if (option.subdomain && pick.option.subdomain) {
+        if (option.subdomain.subdomainId === pick.option.subdomain.subdomainId) return `Already selected as ${pick.option.name}.`;
+        if (!context.deityId) return 'A deity-less character can select one subdomain.';
+      }
     }
+  }
+  function sharedDomainConflict(grant: LevelGrant, option: LevelOption) {
+    const domain = domainPick(option.id);
+    if (!domain || domain.grant === 'druid-bond') return;
+    const other = previousDomains.filter(({ grant: source }) => source !== domain.grant && source !== 'druid-bond');
+    if (!other.length || other.some(({ key }) => key === domain.key)) return;
+    const current = grant.count === 1 ? []
+      : [...selected.values()].filter((pick) => pick.grant === grant).map((pick) => domainPick(pick.option.id)?.key ?? '');
+    if (!option.subdomain && !other.some(({ key }) => subdomainKeys.has(key)) && !current.some((key) => subdomainKeys.has(key))) return;
+    if (current.some((key) => other.some((entry) => entry.key === key))) return;
+    if (current.filter((key) => key !== domain.key).length < grant.count - 1) return;
+    return 'Choose a shared domain or subdomain for Cleric and Inquisitor.';
   }
   // A mount can be replaced once the rider reaches the option's minimum class level.
   const mountLevels = new Map(context.classLevels);
@@ -201,6 +223,9 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
       ?? (validateProfile || option.id === 'magus-arcana-broad-study' ? classRestriction(catalog, choices, option.id, context) : undefined)
       ?? option.restriction
       ?? domainConflict(grant, option)
+      ?? sharedDomainConflict(grant, option)
+      ?? (option.id.startsWith('barbarian-rage-power-') && features.has(subdomainRagePowerPrefix + option.id)
+        ? 'Already selected as a Rage subdomain power.' : undefined)
       ?? (option.featId === 'extra-grit' && feats.has('extra-grit') && !features.has('gunslinger-grit')
         ? 'Only a Gunslinger can take Extra Grit more than once.' : undefined)
       ?? firstPrerequisite(catalog, option.prerequisites, option.companion ? { ...context, classLevels: mountLevels } : context, option.featSubject);

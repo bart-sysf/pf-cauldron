@@ -190,6 +190,25 @@ export interface Spell extends Entity {
   components?: SpellComponents;
 }
 export type SpellGrantMap = Record<string, Record<string, string>>;
+
+export interface DomainSpellGrant { spellId: string; note?: string }
+
+export interface SubdomainParent {
+  domain: string;
+  replaceFeatureIds: string[];
+  spellOverrides: Record<string, DomainSpellGrant[]>;
+}
+
+export interface Subdomain extends Entity {
+  powerIds: string[];
+  parents: SubdomainParent[];
+}
+
+export interface SubdomainChoice {
+  subdomainId: string;
+  parentDomainId: string;
+  spellKey: string;
+}
 export interface OracleSpellGrant {
   spell: string;
   level: number;
@@ -304,7 +323,6 @@ export interface Deity extends Entity {
   alignment: Alignment;
   allowedAlignments: Alignment[];
   domains?: string[];
-  subdomains?: string[];
   favoredWeapon?: string;
 }
 
@@ -362,6 +380,7 @@ export interface ChoiceOption extends Entity {
   featuresOf?: string;
   /** Choice that this subdomain replaces in the same domain grant. */
   subdomainOf?: string;
+  subdomain?: SubdomainChoice;
   companion?: string;
   /** Favored class option: its effects apply once for every `perPicks` picks. */
   favored?: { perPicks?: number };
@@ -679,6 +698,8 @@ export interface Catalog {
   deities: Deity[];
   spells: Spell[];
   spellGrants: { domains: SpellGrantMap; bloodlines: SpellGrantMap; oracle: Record<string, OracleSpellGrant[]>; witch: Record<string, WitchSpellGrant[]> };
+  subdomains: Subdomain[];
+  deitySubdomains: Record<string, Record<string, string[]>>;
   languages: (Entity & { secret?: boolean })[];
   items: Item[];
   services: Service[];

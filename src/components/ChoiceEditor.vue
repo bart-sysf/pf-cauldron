@@ -1,15 +1,20 @@
 <script setup lang="ts">
 import SearchableSelect from './SearchableSelect.vue';
+import DisabledSourceResults from './DisabledSourceResults.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, ref, watch } from 'vue';
-import { standardGroups, type TraitList } from '../catalog/types';
+import { standardGroups, type Catalog, type TraitList } from '../catalog/types';
+import { disabledSourceMatches, type SourceSearchScope } from '../catalog/source-search';
 import type { EvaluatedChoiceGroup } from '../engine/character';
 import { choiceTiles, showsTileDetails, usesTiles, type ChoiceTile } from '../engine/choice-tiles';
 import { icons } from '../icons';
 import { featChoices, type EvaluatedChoiceSlot } from '../engine/choices';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
+import { domainGrants } from '../engine/domains';
+import { traitGrant } from '../engine/character-traits';
+import { learnableSpellLevel } from '../engine/spell-progression';
 
-const props = defineProps<{ groups: EvaluatedChoiceGroup[]; activeGroup: string; inspectorTarget?: HTMLElement }>();
+const props = defineProps<{ catalog: Catalog; sourcesHref: string; groups: EvaluatedChoiceGroup[]; activeGroup: string; inspectorTarget?: HTMLElement }>();
 const emit = defineEmits<{
   'update:activeGroup': [id: string];
   select: [command: { slotId: string; optionId: string } | { slotId: string; index: number }];
@@ -102,11 +107,38 @@ const openSlot = computed(() => !stacked.value ? undefined
   : singleSlot.value ? group.value?.slots[0] : group.value?.slots.find((entry) => entry.id === openTargetId.value));
 const openTiles = computed(() => openSlot.value ? choiceTiles(openSlot.value) : []);
 const unavailableCount = computed(() => openTiles.value.filter((tile) => tile.unavailable).length);
-const tileSearchable = computed(() => (openSlot.value?.options.length ?? 0) > 12);
+const domainGrant = computed(() => domainGrants.find((grant) => openSlot.value?.id.startsWith(`${grant}:`)));
+const tileSearchable = computed(() => !!domainGrant.value || group.value?.id === traitGrant || (openSlot.value?.options.length ?? 0) > 12);
+function sourceScope(target: EvaluatedChoiceSlot | undefined): SourceSearchScope {
+  if (group.value?.id === traitGrant) return { traits: true, traitList: traitList.value || undefined };
+  if (isFeats.value) return {
+    feats: group.value?.slots.every(({ featCategory }) => featCategory === 'combat') ? 'combat' : 'general',
+    traits: !workspaces.value.some(({ id }) => id === traitGrant),
+  };
+  if (domainGrant.value) return { domainGrant: domainGrant.value };
+  if (group.value?.id === standardGroups.levelFeat) return { feats: 'general' };
+  if (group.value?.id === standardGroups.classFeats) return { feats: target?.id.startsWith('gunslinger-bonus:') ? 'grit' : 'combat' };
+  const [kind, classId, rawClassLevel, spellLevel] = target?.id.split(':') ?? [];
+  if (kind !== 'spells' || !classId) return {};
+  const row = props.catalog.classes.find(({ id }) => id === classId)?.progression?.levels.find(({ level }) => level === Number(rawClassLevel));
+  const max = (row?.slots ?? row?.known)?.findLastIndex((entry) => entry != null) ?? -1;
+  return { spells: {
+    classId,
+    accepts: (spell) => {
+      const level = learnableSpellLevel(spell, classId, new Set());
+      return level !== undefined && (/^\d$/.test(spellLevel) ? level === Number(spellLevel) : level <= max - Number(spellLevel === 'favored'));
+    },
+    overlayClass: () => classId === 'oracle' ? 'cleric' : classId,
+  } };
+}
+const disabledListMatches = computed(() => disabledSourceMatches(props.catalog, search.value, sourceScope(slot.value)));
+const disabledTileMatches = computed(() => disabledSourceMatches(props.catalog, targetSearch.value, sourceScope(openSlot.value)));
 const shownTiles = computed(() => {
   const tiles = openTiles.value.filter((tile) => showUnavailable.value || !tile.unavailable);
   if (!tileSearchable.value || !targetSearch.value.trim()) return tiles.map((tile) => ({ tile, indices: [] as number[] }));
-  return fuzzyFilter(tiles, targetSearch.value, (tile) => tile.name).map(({ item, match }) => ({ tile: item, indices: match.indices }));
+  const parents = domainGrant.value ? new Map(props.catalog.choiceOptions.flatMap(({ id, subdomain }) => subdomain ? [[id, subdomain.parentDomainId] as const] : [])) : undefined;
+  return fuzzyFilter(tiles, targetSearch.value, (tile) => `${tile.name}${parents?.has(tile.id) ? ' ' + parents.get(tile.id) : ''}`)
+    .map(({ item, match }) => ({ tile: item, indices: match.indices.filter((index) => index < item.name.length) }));
 });
 const inactivePatron = (target: EvaluatedChoiceSlot) => target.id.startsWith('witch-patron:') && target.selected.some(({ effective }) => !effective);
 const targetPicks = (target: EvaluatedChoiceSlot) => target.selected.filter(({ effective }) => effective).map(({ name }) => name);
@@ -352,12 +384,13 @@ defineExpose({ focusField });
                   :aria-label="`Details for ${tile.name}`" @click="inspectTile(target.id, tile.id, $event)"><FontAwesomeIcon :icon="icons.info" /></button>
               </div>
             </div>
-            <p v-if="tileSearchable && targetSearch.trim() && !shownTiles.length" class="section-note" role="status">No matching options.</p>
+            <p v-if="tileSearchable && targetSearch.trim() && !shownTiles.length && !disabledTileMatches.length" class="section-note" role="status">No matching options.</p>
             <p v-for="tile in ineffectiveReasons" :key="tile.id" class="error">{{ tile.name }}: {{ tile.reason }}</p>
             <button v-if="unavailableCount" type="button" class="button button-quiet choice-unavailable-toggle"
               :aria-pressed="showUnavailable" @click="showUnavailable = !showUnavailable">
               {{ showUnavailable ? 'Hide unavailable' : `Show ${unavailableCount} unavailable` }}
             </button>
+            <DisabledSourceResults :matches="disabledTileMatches" :settings-href="sourcesHref" />
           </div>
         </section>
       </div>
@@ -388,7 +421,7 @@ defineExpose({ focusField });
             <p v-if="listLayout && visible.length" class="section-note choice-mouse-hint">Click to inspect. Double-click an eligible row to choose it.</p>
             <div v-if="!filtered.length" class="choice-empty">
               <p v-if="isFeats && !showAll && !search.trim() && featAllowances.every(({ open }) => !open.length)">No feat slots are open. Clear a selected feat to make room.</p>
-              <p v-else>{{ search.trim() ? 'No choices match this name.' : showAll ? 'There are no candidates.' : 'No eligible choices yet.' }}</p>
+              <p v-else-if="!disabledListMatches.length">{{ search.trim() ? 'No choices match this name.' : showAll ? 'There are no candidates.' : 'No eligible choices yet.' }}</p>
               <p v-if="!search.trim() && !showAll" class="section-note">{{ slot?.reason || group.reason ? 'Show all to browse the candidates.' : 'Show all to inspect options and their requirements.' }}</p>
               <button v-if="search" type="button" class="button button-quiet" @click="clearSearch">Clear search</button>
             </div>
@@ -408,6 +441,7 @@ defineExpose({ focusField });
               </li>
             </ul>
             <button v-if="visible.length < filtered.length" type="button" class="button button-secondary choice-more" @click="loadMore">Show next {{ Math.min(20, filtered.length - visible.length) }}</button>
+            <DisabledSourceResults :matches="disabledListMatches" :settings-href="sourcesHref" />
           </div>
         </div>
         <div class="choice-side">

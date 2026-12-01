@@ -6,6 +6,7 @@ import type { AbilityRoll } from '../src/engine/ability-generation';
 import { createCharacter, emptySession, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 import { createDraftSession } from '../src/storage/draft-session';
 import { createCharacterStorage } from '../src/storage/character-storage';
+import { exportDocument } from '../src/engine/export-file';
 import { temple } from './helpers';
 
 const draft = (): CharacterChoices => ({
@@ -15,6 +16,20 @@ const draft = (): CharacterChoices => ({
   skillRanks: {}, picks: {},
 });
 const versions = { rulesetVersion: 'pf1e:level-1:2', sourceVersions: { core: '1.0.0' } };
+
+it('keeps subdomain selections, preparations and counters in storage and file exports', async () => {
+  const storage = setup().make();
+  const choices: CharacterChoices = {
+    ...draft(), classId: 'cleric', deityId: 'pharasma', picks: { 'cleric-domain:cleric:1': ['cleric-domain-ice', 'cleric-domain-ancestors'] },
+    session: { ...emptySession(), spentUses: { 'domain-ice-body-of-ice': 3 } },
+    spells: { favorites: [], classes: { cleric: { saved: [], prepared: [{ slotLevel: 9, spellId: 'polar-ray', slot: 'domain', domain: 'ice' }] } } },
+  };
+  expect(await storage.create('ice', choices)).toMatchObject({ ok: true });
+  expect(await storage.load('ice')).toMatchObject({ status: 'restored', record: { choices } });
+  const record = storage.exportRecord('ice', choices);
+  expect(storage.readImport(JSON.stringify(exportDocument(record, '1.34.1', new Date('2026-11-30T10:00:00Z')))))
+    .toMatchObject({ ok: true, choices });
+});
 
 it('round-trips grit, restoration, the starter award and transactional deed purchases', async () => {
   const { make } = setup();

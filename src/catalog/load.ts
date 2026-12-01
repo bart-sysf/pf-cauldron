@@ -1,5 +1,6 @@
 import { parseDocument } from 'yaml';
 import { spellItemBasis } from '../engine/spell-items';
+import { domainGrants, subdomainKey } from '../engine/domains';
 import { documentSchema } from './schema';
 import {
   abilityNames, combatOptionGates, gateIds, sessionGates, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
@@ -59,7 +60,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const manifests: Manifest[] = [];
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind' | 'sourceIdByKind' | 'reprintedIn'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
-    spellGrants: { domains: {}, bloodlines: {}, oracle: {}, witch: {} },
+    spellGrants: { domains: {}, bloodlines: {}, oracle: {}, witch: {} }, subdomains: [], deitySubdomains: {},
     choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], conditions: [], companions: [],
   };
   const entities = new Map<string, string>();
@@ -120,6 +121,17 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (document.kind === 'reprints') {
         for (const [index, entry] of document.entries.entries()) {
           reprints.push({ path: file, manifest: manifest.id, kind: entry.kind, ids: entry.ids, location: `${file}: entries.${index}` });
+        }
+        continue;
+      }
+      if (document.kind === 'subdomains') {
+        for (const [index, entry] of document.entries.entries()) {
+          addEntity('subdomains', entry, `${file}: entries.${index}.id`, source);
+          catalog.subdomains.push(entry);
+        }
+        for (const [deity, grants] of Object.entries(document.deities)) {
+          if (Object.hasOwn(catalog.deitySubdomains, deity)) fail(file, `duplicate subdomain permissions for ${deity}`);
+          catalog.deitySubdomains[deity] = grants;
         }
         continue;
       }
@@ -213,6 +225,55 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
 
   const spellIndexes = new Map(catalog.spells.map(({ id }, index) => [id, index]));
+  const subdomainKeys = new Map<string, string>();
+  const powers = new Map(catalog.features.map((feature) => [feature.id, feature]));
+  const baseChoices = new Map(catalog.choiceOptions.map((option) => [option.id, option]));
+  for (const entry of catalog.subdomains) {
+    const location = entities.get(`subdomains:${entry.id}`)!;
+    currentManifest = manifestIds.get('subdomains')!.get(entry.id)!;
+    const source = typedSources.get('subdomains')!.get(entry.id)!;
+    references(`${location}.powerIds`, entry.powerIds, powers);
+    references(`${location}.parents`, entry.parents.map(({ domain }) => domain), { has: (id) => Object.hasOwn(catalog.spellGrants.domains, id) });
+    for (const parent of entry.parents) {
+      const key = subdomainKey(entry, parent.domain);
+      register(subdomainKeys, key, location, 'subdomain spell key');
+      if (Object.hasOwn(catalog.spellGrants.domains, key)) fail(location, `subdomain spell key collides with ${key}`);
+      references(`${location}.replaceFeatureIds`, parent.replaceFeatureIds, {
+        has: (id) => {
+          const feature = powers.get(id);
+          return feature?.source.kind === 'option' && feature.source.optionIds.includes(`cleric-domain-${parent.domain}`);
+        },
+      });
+      for (const [level, rows] of Object.entries(parent.spellOverrides)) {
+        references(`${location}.spellOverrides.${level}`, rows.map(({ spellId }) => spellId), spellIndexes);
+      }
+      for (const grantId of domainGrants) {
+        const option = baseChoices.get(`${grantId}-${parent.domain}`);
+        if (!option || (grantId === 'druid-bond' && entry.id === 'metal')) continue;
+        addOption({
+          id: `${grantId}-${key}`, grantId, groupId: option.groupId, source,
+          name: entry.parents.length > 1 ? `${entry.name} (${option.name})` : entry.name,
+          subdomainOf: option.id, subdomain: { subdomainId: entry.id, parentDomainId: parent.domain, spellKey: key },
+          note: `${option.name.replace(/ domain$/i, '')} subdomain. ${grantId === 'inquisitor-domain' ? 'Gain its powers.' : 'Gain its powers and domain spells.'}`,
+          prerequisites: [
+            { kind: 'deity-domain', id: parent.domain, subdomain: entry.id },
+            ...option.prerequisites.filter(({ kind }) => kind !== 'deity-domain'),
+          ],
+          effects: option.effects,
+        }, location);
+      }
+    }
+  }
+  for (const [id, grants] of Object.entries(catalog.deitySubdomains)) {
+    const deity = catalog.deities.find((entry) => entry.id === id);
+    if (!deity) fail('deity subdomains', `unknown deity ${id}`);
+    for (const [parent, variants] of Object.entries(grants)) {
+      if (!deity.domains?.includes(parent)) fail(`deity subdomains: ${id}`, `unknown parent ${parent}`);
+      references(`deity subdomains: ${id}.${parent}`, variants, {
+        has: (key) => catalog.subdomains.some((subdomain) => subdomain.id === key && subdomain.parents.some(({ domain }) => domain === parent)),
+      });
+    }
+  }
   for (const { spell: id, levels, location } of spellLevels) {
     const index = spellIndexes.get(id) ?? fail(`${location}.spell`, `unknown reference ${id}`);
     const spell = catalog.spells[index];

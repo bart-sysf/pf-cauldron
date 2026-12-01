@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { endState, spendUse, startState, stateBlocked } from '../engine/session';
+import { endState, spendUse, spentUseCount, startState, stateBlocked } from '../engine/session';
 import { icons } from '../icons';
 import { useTable, type TableProps } from './useTable';
 import { useTableUndo } from './useTableUndo';
@@ -16,7 +16,7 @@ const blocks = computed(() => props.result.features.flatMap((feature) => {
   const owner = props.catalog.features.find(({ id }) => id === feature.id);
   if (!owner?.state || owner.uses?.per !== 'rounds' || feature.usesMax === undefined || !feature.state) return [];
   const max = feature.usesMax;
-  const spent = Math.min(max, state.value.spentUses[feature.id] ?? 0);
+  const spent = Math.min(max, spentUseCount(state.value, feature.id));
   const active = feature.state.active;
   const raged = state.value.stateRounds?.[feature.state.id] ?? 0;
   const ctx = { features: props.result.features };
