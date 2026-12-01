@@ -7593,20 +7593,6 @@
   "slot": "head",
   "price": 1800000,
   "weight": 2,
-  "effects": [
-   {
-    "kind": "skill-modifier",
-    "skill": "diplomacy",
-    "value": 5,
-    "bonusType": "competence"
-   },
-   {
-    "kind": "skill-modifier",
-    "skill": "knowledge-religion",
-    "value": 5,
-    "bonusType": "competence"
-   }
-  ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/head.html#mitre-of-the-hierophant",
   "block": "Mitre of the Hierophant"
  },
@@ -8585,28 +8571,6 @@
   "section": "wondrous",
   "price": 200000,
   "weight": 1,
-  "effects": [
-   {
-    "kind": "stat-modifier",
-    "stat": "speed",
-    "value": 5,
-    "bonusType": "enhancement"
-   },
-   {
-    "kind": "stat-modifier",
-    "stat": "cmd",
-    "value": 2,
-    "bonusType": "enhancement",
-    "vs": "against trip"
-   },
-   {
-    "kind": "stat-modifier",
-    "stat": "saves",
-    "value": 2,
-    "bonusType": "enhancement",
-    "vs": "to avoid being tripped"
-   }
-  ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/slotless.html#agile-alpenstock",
   "block": "Agile Alpenstock"
  },

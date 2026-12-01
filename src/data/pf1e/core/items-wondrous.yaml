@@ -1497,7 +1497,7 @@ entries:
     slot: body
     price: 7500000
     weight: 1
-    note: "A matching arcane caster gains +5 armor AC, SR 18, +4 resistance on saves and +2 enhancement to beat SR. Wearing a robe opposed to your alignment imposes three negative levels."
+    note: "A matching arcane caster gains +5 armor AC, SR 18, +4 resistance on saves and +2 enhancement to beat SR. Opposed good or evil causes 3 negative levels, and a mismatch with neutral causes 2."
     effects: []
   - id: robe-of-blending
     name: "Robe of blending"

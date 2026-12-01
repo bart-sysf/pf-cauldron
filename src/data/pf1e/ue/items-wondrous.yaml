@@ -1134,7 +1134,7 @@ entries:
     slot: hands
     price: 300000
     weight: 0
-    note: "Once per day, touch a device to learn its purpose, how it works and what is malfunctioning. The analysis covers mechanical operation and excludes magical powers."
+    note: "Also gain +5 competence on relevant Craft and other Knowledge checks to repair or understand devices. Once daily, touch a device to learn its mechanical purpose, operation and malfunctions."
     effects:
       - { kind: "skill-modifier", skill: "knowledge-engineering", value: 5, bonusType: "competence", vs: "to repair or understand mechanical devices" }
   - id: form-fixing-gauntlets
@@ -1788,10 +1788,8 @@ entries:
     slot: head
     price: 1800000
     weight: 2
-    note: "For a divine spellcaster, command one commune question of their deity per day and touch a creature to use atonement once per week."
-    effects:
-      - { kind: "skill-modifier", skill: "diplomacy", value: 5, bonusType: "competence" }
-      - { kind: "skill-modifier", skill: "knowledge-religion", value: 5, bonusType: "competence" }
+    note: "Divine casters gain +5 competence on Diplomacy and Knowledge (religion), and can command one commune question of their deity daily and touch a target to use atonement weekly."
+    effects: []
   - id: plague-mask
     name: "Plague mask"
     type: wondrous
@@ -1906,7 +1904,7 @@ entries:
     section: wondrous
     price: 1000000
     weight: 1
-    note: "An animal with Int below 3 gains +2 enhancement Int and understands one assigned language. After a week of wear, it awakens and the collar loses its magic."
+    note: "An animal with Int below 3 gains +2 enhancement Int and understands an assigned language. After a week an animal awakens, but a nonanimal that wears it longer suffers feeblemind until removal."
   - id: dragonfoe-amulet
     name: "Dragonfoe amulet"
     type: wondrous
@@ -1921,7 +1919,7 @@ entries:
     slot: neck
     price: 800000
     weight: 1
-    note: "Stay awake at night but still rest to recover spells and abilities. Seven nights of use cause a day of exhaustion and disable the amulet for that day."
+    note: "Skip sleep but still rest to recover spells. After seven nights the amulet stops working and exhausts you for a day, while removing it early exhausts you for 4 hours per night skipped."
     effects: []
   - id: feychild-necklace
     name: "Feychild necklace"
@@ -2195,7 +2193,7 @@ entries:
     slot: shoulders
     price: 1200000
     weight: 1
-    note: "Pull up the hood to become a lion as beast shape II for up to 10 minutes once daily. Spend uses of smite for additional transformations."
+    note: "Pull up the hood to become a lion as beast shape II for 10 minutes once daily. Spend smite uses for more transformations, but while transformed you cannot smite normally."
     effects:
       - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "resistance", vs: "against mind-affecting and fear effects" }
       - { kind: "skill-modifier", skill: "intimidate", value: 2, bonusType: "circumstance" }
@@ -2380,11 +2378,7 @@ entries:
     section: wondrous
     price: 200000
     weight: 1
-    note: "The printed travel benefits apply while held in hand. It can also be wielded as a quarterstaff."
-    effects:
-      - { kind: "stat-modifier", stat: "speed", value: 5, bonusType: "enhancement" }
-      - { kind: "stat-modifier", stat: "cmd", value: 2, bonusType: "enhancement", vs: "against trip" }
-      - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "enhancement", vs: "to avoid being tripped" }
+    note: "While held, gain +5 ft. enhancement to speed and +2 enhancement to CMD and saves against tripping. It can also be wielded as a quarterstaff."
   - id: alluring-golden-apple
     name: "Alluring golden apple"
     type: gear
@@ -3139,7 +3133,7 @@ entries:
     section: wondrous
     price: 1200000
     weight: 3
-    note: "Play with Perform (wind) DC 15 to fascinate within 30 ft. (Will DC 14). Afterward targets take 1d4 damage per round and gain sonic vulnerability in noisy areas for 2d4 rounds."
+    note: "Play with Perform (wind) DC 15 to fascinate within 30 ft. (Will DC 14). Afterward, noise deals 1d4 per round and they have sonic vulnerability for 2d4 rounds, followed by a curse of shaken in noise."
   - id: polymorphic-pouch
     name: "Polymorphic pouch"
     type: gear
@@ -3209,7 +3203,7 @@ entries:
     section: wondrous
     price: 3000000
     weight: 3
-    note: "Like a broom of flying, but a swift boost to 60 ft. (40 ft. when loaded) spends 1 hour of flight per minute. Spend 5 hours for a 1-round burst at 120 or 80 ft. with a risk of failure."
+    note: "As a swift action, trade 1 hour of normal flight for 1 minute at 60 ft. (40 ft. loaded), or 5 hours for 1 round at 120 ft. (80 ft. loaded) with a 50% chance of breaking the broom."
   - id: restless-lockpicks
     name: "Restless lockpicks"
     type: gear
@@ -3495,7 +3489,7 @@ entries:
     slot: wrists
     price: 2500000
     weight: 1
-    note: "Once daily when hurt, swear vengeance as an immediate action. Gain +1 competence to hit and +2d6 weapon damage against that attacker, but −2 to hit others for 24 hours or until it dies."
+    note: "When hurt, swear vengeance as an immediate action for 24 hours or until you slay your attacker, with +1 competence to hit and +2d6 weapon damage against it, −2 to hit others. Reuse 1/day, or after 7 days on failure."
     effects: []
   - id: bracers-of-the-avenging-knight
     name: "Bracers of the avenging knight"
