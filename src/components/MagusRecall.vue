@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { characterCatalog } from '../catalog/character-catalog';
-import { coreCatalog } from '../catalog/core';
+import { baseCatalog } from '../catalog/client-catalog';
 import { evaluateCharacter } from '../engine/character';
 import { magusLevel, poolRemaining, recallCost, recallOptions, recallSpell } from '../engine/magus';
 import SheetDialog from './SheetDialog.vue';
@@ -28,7 +28,7 @@ function confirm() {
     problem.value = 'That preparation changed. Reopen Recall to use the current slot.';
     return;
   }
-  const catalog = characterCatalog(coreCatalog, choices);
+  const catalog = characterCatalog(baseCatalog(), choices);
   const sheet = evaluateCharacter(catalog, choices).progression;
   const outcome = recallSpell(catalog, choices, sheet, props.index, replacement.value || undefined);
   if (!outcome.ok) {

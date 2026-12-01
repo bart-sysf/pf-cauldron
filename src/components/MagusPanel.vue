@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef, watch } from 'vue';
 import { characterCatalog } from '../catalog/character-catalog';
-import { coreCatalog } from '../catalog/core';
-import { loadSpellTexts, type SpellText } from '../catalog/spell-texts';
+import { baseCatalog } from '../catalog/client-catalog';
+import { loadSpellTexts } from '../catalog/spell-texts-client';
+import type { SpellText } from '../catalog/spell-texts-client';
 import { emptySession, evaluateCharacter } from '../engine/character';
 import { abilityBonus, customName } from '../engine/customization';
 import {
@@ -53,7 +54,7 @@ const specialProperties = computed(() => props.catalog.itemAbilities.filter(({ i
 
 function latest() {
   const choices = props.session.choices;
-  const catalog = characterCatalog(coreCatalog, choices);
+  const catalog = characterCatalog(baseCatalog(), choices);
   const result = evaluateCharacter(catalog, choices);
   return { choices, catalog, sheet: combatSummary(catalog, choices, result.progression) };
 }

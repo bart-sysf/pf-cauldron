@@ -217,6 +217,7 @@ p, li { text-wrap: pretty; }
 .field input:hover, .field select:hover, .builder-table input[type="number"]:hover { border-color: var(--green); }
 [aria-invalid="true"] { border-color: var(--error) !important; }
 .section-note { color: var(--muted); font-size: .875rem; }
+.catalog-status { margin: 2rem auto; max-width: 76rem; padding-inline: 1.25rem; }
 .error { color: var(--error); font-size: .875rem; }
 .prereq-note { margin-block-end: 1rem; }
 .budget-line { font-size: .9375rem; font-variant-numeric: tabular-nums; margin-block-end: .25rem; }

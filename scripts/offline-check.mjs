@@ -4,6 +4,9 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const builderPage = /^(?:index\.html|(?:dashboard|companion|craft|equipment|inventory|level-up|settings|homebrew|shop|spells|table)\/index\.html|(?:create|edit)\/[^/]+\/index\.html)$/;
+const versionedData = /^data\/.+\.json$/;
+const clientBundle = /^_astro\/[^/]+\.js$/;
+const catalogYaml = /\bkind: (?:feats|spells|races|spell-texts)\b/;
 const guidePage = /^guide\/(?:[^/]+\/)?index\.html$/;
 
 // The worker lists a page by its route (`guide/sync`), not by its file name.
@@ -15,18 +18,24 @@ export function offlineProblems(files) {
   const worker = files.get('sw.js');
   if (!worker) problems.push('missing sw.js');
   const shell = files.get('index.html');
+  if (shell && shell.length > 200_000) {
+    problems.push(`builder shell index.html is ${shell.length} bytes, over 200000`);
+  }
   for (const [path, content] of files) {
+    if (clientBundle.test(path) && catalogYaml.test(content.toString('utf8'))) {
+      problems.push(`client bundle ${path} contains catalog YAML`);
+    }
     if (path !== 'index.html' && builderPage.test(path) && (!shell || !content.equals(shell))) {
       problems.push(`builder page ${path} differs from index.html`);
     }
   }
   if (worker) {
     const text = worker.toString('utf8');
-    if (!text.includes('index.html')) problems.push('sw.js does not precache index.html');
+    if (!precachesRoute(text, '/')) problems.push('sw.js does not precache the builder shell at /');
     if (text.includes('table/index.html')) problems.push('sw.js precaches table/index.html');
     for (const path of files.keys()) {
       if (guidePage.test(path) && !precachesRoute(text, path.replace(/\/?index\.html$/, ''))) problems.push(`not precached: ${path}`);
-      if (path.startsWith('_astro/') && !text.includes(path)) problems.push(`not precached: ${path}`);
+      if ((path.startsWith('_astro/') || versionedData.test(path)) && !text.includes(path)) problems.push(`not precached: ${path}`);
     }
   }
   return problems;

@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { characterCatalog } from '../src/catalog/character-catalog';
 import { coreCatalog } from '../src/catalog/core';
-import { loadSpellTexts } from '../src/catalog/spell-texts';
+import { allSpellTexts } from '../src/catalog/spell-texts';
 import { createCharacter, emptySession, evaluateCharacter, type CharacterChoices, type TableSession } from '../src/engine/character';
 import { firstPrerequisite, prerequisiteReason, type RuleContext } from '../src/engine/prerequisites';
 import { evaluateAdvancement } from '../src/engine/progression';
@@ -237,10 +237,10 @@ it('offers UC teamwork feats to inquisitors with their prerequisites', () => {
   expect(firstPrerequisite(coreCatalog, charge.prerequisites, { bab: 10, feats })).toBeUndefined();
 });
 
-it('lets a first-level inquisitor learn Litany of Sloth and loads its text', async () => {
+it('lets a first-level inquisitor learn Litany of Sloth and loads its text', () => {
   const choices = character('inquisitor', { picks: { 'spells:inquisitor:1:1': ['litany-of-sloth'] } });
   const selected = slots(sheet(choices)).find(({ id }) => id === 'spells:inquisitor:1:1');
   expect(selected?.options.find(({ id }) => id === 'litany-of-sloth')).toMatchObject({ name: 'Litany of Sloth' });
   expect(sheet(choices).progression.classHistory.find(({ id }) => id === 'inquisitor')?.casting?.learned.map(({ id }) => id)).toContain('litany-of-sloth');
-  expect((await loadSpellTexts()).get('litany-of-sloth')?.description.join(' ')).toContain('attacks of opportunity');
+  expect(allSpellTexts().get('litany-of-sloth')?.description.join(' ')).toContain('attacks of opportunity');
 });

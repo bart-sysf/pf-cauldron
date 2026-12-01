@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { loadSpellTexts, type SpellText } from '../catalog/spell-texts';
+import { loadSpellTexts } from '../catalog/spell-texts-client';
+import type { SpellText } from '../catalog/spell-texts-client';
 import { emptySession } from '../engine/character';
 import { changeWitchHexes, remainingHexMinutes, witchHexRows, witchHexState, type WitchHexRow } from '../engine/witch';
 import { flash } from './useFlash';

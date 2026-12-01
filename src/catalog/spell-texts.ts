@@ -31,14 +31,11 @@ export function parseSpellTexts(path: string, source: string): Map<string, Spell
   return new Map(result.data.entries.map((entry) => [entry.id, entry]));
 }
 
-// Lazy: one chunk per ruleset source, fetched when the Spells tab first needs it.
-const loaders = import.meta.glob<string>('../data/pf1e/*/texts/spells.yaml', { query: '?raw', import: 'default' });
-let cached: Promise<Map<string, SpellText>> | undefined;
+const sources = import.meta.glob<string>('../data/pf1e/*/texts/spells.yaml', {
+  query: '?raw', import: 'default', eager: true,
+});
 
-/** Loads the spell texts of every source once per page. */
-export function loadSpellTexts(): Promise<Map<string, SpellText>> {
-  cached ??= Promise.all(Object.entries(loaders).map(async ([path, load]) => parseSpellTexts(path, await load())))
-    .then((maps) => new Map(maps.flatMap((map) => [...map])))
-    .catch((error) => { cached = undefined; throw error; });
-  return cached;
+/** Parses and merges all spell texts for the static build. */
+export function allSpellTexts(): Map<string, SpellText> {
+  return new Map(Object.entries(sources).flatMap(([path, source]) => [...parseSpellTexts(path, source)]));
 }

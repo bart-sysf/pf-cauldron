@@ -5,7 +5,7 @@ import type { Catalog, Spell } from '../catalog/types';
 import type { Inventory } from '../engine/character';
 import { componentStatus } from '../engine/spell-components';
 import { icons } from '../icons';
-import type { SpellText } from '../catalog/spell-texts';
+import type { SpellText } from '../catalog/spell-texts-client';
 import { domainName } from '../engine/spell-preparation';
 import { domainSpellGrants } from '../engine/domains';
 

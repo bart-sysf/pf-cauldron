@@ -7,7 +7,8 @@ import { concentration, actionLabel, buffForSpell, castCure, castPrepared, cureC
 import { findSpell, isPreparedCaster, prepContext, validPreparedInstance } from '../engine/spell-preparation';
 import { spellLevelFor } from '../engine/spell-progression';
 import { useSlot } from '../engine/session';
-import { loadSpellTexts, type SpellText } from '../catalog/spell-texts';
+import { loadSpellTexts } from '../catalog/spell-texts-client';
+import type { SpellText } from '../catalog/spell-texts-client';
 import CureSheet, { type CureChoice } from './CureSheet.vue';
 import MagusRecall from './MagusRecall.vue';
 import RestoreSpellSheet from './RestoreSpellSheet.vue';

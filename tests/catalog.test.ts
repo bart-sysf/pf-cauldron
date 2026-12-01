@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { loadCatalog } from '../src/catalog/load';
 import { coreCatalog } from '../src/catalog/core';
-import { parseSpellTexts } from '../src/catalog/spell-texts';
+import { allSpellTexts, parseSpellTexts } from '../src/catalog/spell-texts';
 const root = new URL('../src/data/pf1e/core/', import.meta.url);
 const yamlFiles = (directory: URL, prefix = '') => Object.fromEntries(
   readdirSync(directory).filter((path) => path.endsWith('.yaml'))
@@ -25,6 +25,14 @@ const ui = () => ({
 const extension = () => yamlFiles(new URL('./fixtures/catalog/extension/', import.meta.url), 'extension/');
 
 describe('catalog', () => {
+  it('can serialize the full catalog without losing data', () => {
+    expect(JSON.parse(JSON.stringify(coreCatalog))).toStrictEqual(coreCatalog);
+  });
+
+  it('merges spell texts from the rules sources', () => {
+    expect(allSpellTexts().get('fireball')?.description.length).toBeGreaterThan(0);
+  });
+
   it('loads the APG Oracle choice roster under the APG manifest', () => {
     expect(coreCatalog.sourceIdByKind.classes.oracle).toBe('apg');
     const options = Object.entries(coreCatalog.sourceIdByKind['choice-options'])
