@@ -1,3 +1,17 @@
+# [1.39.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.38.0...v1.39.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* bound Vitest worker concurrency ([7beda18](https://github.com/bart-sysf/pf-cauldron/commit/7beda1892cf4231080248ea98385dbab94437425))
+* use the precached route as the navigation fallback ([6ec1d71](https://github.com/bart-sysf/pf-cauldron/commit/6ec1d71cba70f9eef57aa7582d91b29c78e65efd))
+
+
+### Features
+
+* build and load versioned rules data ([1b87366](https://github.com/bart-sysf/pf-cauldron/commit/1b873665ba672762a32d656d862f9f9c65bb912b))
+* load rules before mounting Cauldron views ([a5654b2](https://github.com/bart-sysf/pf-cauldron/commit/a5654b226e072355a039ecdd4979a51acc1c752d))
+
 # [1.38.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.37.1...v1.38.0) (2026-12-01)
 
 
