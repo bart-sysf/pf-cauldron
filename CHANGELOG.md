@@ -1,3 +1,19 @@
+# [1.38.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.37.1...v1.38.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* focus Sources through character navigation ([14c5817](https://github.com/bart-sysf/pf-cauldron/commit/14c581791c836eccb44182ecf5ad238aeae741d1))
+* include Hungry Pit in APG spell catalog coverage ([419a414](https://github.com/bart-sysf/pf-cauldron/commit/419a4145ac4e6e9cc88480fb5de7a323d3716a65))
+* preserve Rage spend when source allowance shrinks ([6b720de](https://github.com/bart-sysf/pf-cauldron/commit/6b720def6b068fc7f6f19291d205a66210b1a076))
+* respect rules-source reprints in choice search ([2069f4e](https://github.com/bart-sysf/pf-cauldron/commit/2069f4eb942ffacfa500b10f85f9565623e5f97a))
+* verify expanded APG and Inquisitor catalogs ([c849670](https://github.com/bart-sysf/pf-cauldron/commit/c8496707bc918fb0abe017d1d87d31f2079b5313))
+
+
+### Features
+
+* add APG subdomains and source-aware search ([244c4b7](https://github.com/bart-sysf/pf-cauldron/commit/244c4b79521f861a1ac6bba072ed0c5cb5f9feca))
+
 ## [1.37.1](https://github.com/bart-sysf/pf-cauldron/compare/v1.37.0...v1.37.1) (2026-11-30)
 
 
