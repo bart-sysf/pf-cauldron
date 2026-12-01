@@ -31,7 +31,7 @@ export function offlineProblems(files) {
   }
   if (worker) {
     const text = worker.toString('utf8');
-    if (!text.includes('index.html')) problems.push('sw.js does not precache index.html');
+    if (!precachesRoute(text, '/')) problems.push('sw.js does not precache the builder shell at /');
     if (text.includes('table/index.html')) problems.push('sw.js precaches table/index.html');
     for (const path of files.keys()) {
       if (guidePage.test(path) && !precachesRoute(text, path.replace(/\/?index\.html$/, ''))) problems.push(`not precached: ${path}`);

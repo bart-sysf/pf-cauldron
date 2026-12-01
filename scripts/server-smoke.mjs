@@ -1,10 +1,11 @@
 // Starts the built server from a copy of dist/ without node_modules and checks the main routes.
 import { spawn } from 'node:child_process';
-import { cpSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createContext, runInContext } from 'node:vm';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 
@@ -21,6 +22,22 @@ function freePort() {
 
 const problems = [];
 const check = (condition, message) => { if (!condition) problems.push(message); };
+
+function initializeWorker(source, clientDirectory, base) {
+  const worker = {
+    URL,
+    location: new URL('/sw.js', base),
+    registration: { scope: `${base}/` },
+    addEventListener() {},
+  };
+  worker.self = worker;
+  const context = createContext(worker);
+  worker.importScripts = (name) => {
+    const script = readFileSync(join(clientDirectory, name), 'utf8');
+    runInContext(script, context, { filename: name });
+  };
+  runInContext(source, context, { filename: 'sw.js' });
+}
 
 const directory = mkdtempSync(join(tmpdir(), 'cauldron-smoke-'));
 cpSync(dist, join(directory, 'dist'), { recursive: true });
@@ -81,7 +98,15 @@ try {
       check(spellsResponse.status === 200 && Array.isArray(spells?.entries) && spells.entries.length > 0,
         `GET ${dataPath}/spell-texts.json is missing spell text entries`);
     }
-    check((await fetch(`${base}/sw.js`)).status === 200, 'GET /sw.js is not 200');
+    const worker = await fetch(`${base}/sw.js`);
+    check(worker.status === 200, 'GET /sw.js is not 200');
+    if (worker.ok) {
+      try {
+        initializeWorker(await worker.text(), join(directory, 'dist/client'), base);
+      } catch (error) {
+        problems.push(`sw.js failed to initialize: ${error.message}`);
+      }
+    }
   }
 } finally {
   server.kill();
