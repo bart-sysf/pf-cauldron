@@ -122,3 +122,10 @@ collected 2026-11-25. Open Game Content under the OGL 1.0a. The file loads on th
 Spells tab only and is not part of the eager catalog.
 
 The Core race traits Obsessive, Adaptability, Bonus feat and Skilled are listed as features so alternate racial traits can replace them.
+
+## Wondrous items
+
+`items-wondrous.yaml` contains 232 wondrous item records owned by
+Core Rulebook, including separate entries for printed price variants.
+The rules notes are original text.
+[Core Rulebook wondrous items](https://legacy.aonprd.com/coreRulebook/magicItems/wondrousItems.html)

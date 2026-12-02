@@ -59,3 +59,24 @@ and weigh 0, as does livestock, which is not carried.
 
 - `feats.yaml` adds 930 weapon-specific feats for the 93 Ultimate Equipment weapons from the Core longbow feat entries. [Core feats](https://legacy.aonprd.com/coreRulebook/feats.html)
 - `class-choice-options-samurai.yaml` adds weapon expertise for the katana, naginata and wakizashi. [Samurai](https://legacy.aonprd.com/ultimateCombat/classes/samurai.html)
+
+## Wondrous items
+
+`items-wondrous.yaml` contains 458 wondrous item records owned by
+Ultimate Equipment, including separate entries for printed price variants.
+The rules notes are original text.
+
+The Ultimate Equipment PRD lists the entries by slot.
+
+- [Belts](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/belts.html)
+- [Body](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html)
+- [Chest](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/chest.html)
+- [Eyes](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/eyes.html)
+- [Feet](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/feet.html)
+- [Hands](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/hands.html)
+- [Headbands](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/headbands.html)
+- [Head](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/head.html)
+- [Neck](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html)
+- [Shoulders](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/shoulders.html)
+- [Slotless](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/slotless.html)
+- [Wrists](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/wrists.html)

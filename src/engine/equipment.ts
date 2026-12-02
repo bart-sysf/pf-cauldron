@@ -76,15 +76,25 @@ export function inventoryEffects(inventory: Inventory | undefined, catalog: Cata
     if (item.type === 'armor' || item.type === 'shield') {
       return equipped ? gearEffects(catalog, item, entry).map((effect) => ({ effect, source: customName(catalog, entry) })) : [];
     }
-    if (item.type === 'gear' && item.wornOnly && (!equipped || !entry.worn)) return [];
+    if (item.type === 'gear' && item.wornOnly) {
+      const requiredSlot = item.section === 'wondrous' ? item.wear : undefined;
+      if (!equipped || !entry.worn || (requiredSlot && entry.worn !== requiredSlot)) return [];
+    }
     return (item.effects ?? []).map((effect) => ({ effect: effect as Effect, source: item.name }));
   });
 }
 
 export function evaluateLoad(inventory: Inventory | undefined, catalog: Catalog, strength: number | null, size: 'small' | 'medium'): Load {
+  const entries = inventory?.entries ?? [];
+  const byKey = new Map(entries.map((entry) => [entry.key, entry]));
   let weight = 0;
-  for (const entry of inventory?.entries ?? []) {
+  for (const entry of entries) {
     if (entry.location === 'stored') continue;
+    if (entry.container) {
+      const holder = byKey.get(entry.container);
+      const item = holder && catalog.items.find(({ id }) => id === holder.itemId);
+      if (item?.type === 'gear' && item.container?.extradimensional) continue;
+    }
     weight += entryWeight(catalog, entry) * entry.quantity;
   }
   weight = Math.round(weight * 100) / 100;

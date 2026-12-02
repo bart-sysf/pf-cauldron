@@ -248,7 +248,8 @@ function validateChoice(item: Wondrous, choices: Record<string, string> | undefi
   const picks = (choices?.abilities ?? '').split(',').filter(Boolean);
   const valid = picks.length === item.abilityChoice.count && new Set(picks).size === picks.length
     && picks.every((pick) => item.abilityChoice!.from.includes(pick as AbilityId));
-  return valid ? undefined : `Choose ${item.abilityChoice.count} different abilities.`;
+  if (valid) return undefined;
+  return item.abilityChoice.count === 1 ? 'Choose an ability.' : 'Choose 2 different abilities.';
 }
 
 /** Drops empty values, forced masterwork and stray choices, and orders abilities as the catalog does. */

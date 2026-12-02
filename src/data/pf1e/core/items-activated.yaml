@@ -59,7 +59,7 @@ entries:
   - id: pipes-of-haunting
     name: "Pipes of haunting"
     type: gear
-    section: adventuring
+    section: wondrous
     price: 600000
     weight: 3
     note: "Twice per day. A Perform (wind instruments) check of DC 15 makes creatures within 30 ft with fewer than 6 HD frightened for 4 rounds unless they make a DC 13 Will save."
@@ -84,7 +84,7 @@ entries:
   - id: dust-of-disappearance
     name: "Dust of disappearance"
     type: gear
-    section: substance
+    section: wondrous
     price: 350000
     weight: 0
     consumable: true
@@ -121,7 +121,7 @@ entries:
   - id: drums-of-panic
     name: "Drums of panic"
     type: gear
-    section: adventuring
+    section: wondrous
     price: 3000000
     weight: 10
     note: "Both drums sounded once per day: Fear at caster level 7."
@@ -207,7 +207,7 @@ entries:
   - id: gem-of-brightness
     name: "Gem of brightness"
     type: gear
-    section: adventuring
+    section: wondrous
     price: 1300000
     weight: 0
     note: "A pool of 50 charges: 1 for the 50-ft ray, 5 for the 30-ft cone. The light command costs nothing."
@@ -247,7 +247,7 @@ entries:
   - id: pipes-of-sounding
     name: "Pipes of sounding"
     type: gear
-    section: adventuring
+    section: wondrous
     price: 180000
     weight: 3
     note: "A character with Perform (wind instruments) can play Ghost Sound at caster level 2."

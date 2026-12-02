@@ -541,12 +541,12 @@ export interface Shield extends ItemBase {
   proficiency: 'shields' | 'tower-shields'; attackPenalty?: number; handsFree?: boolean; made: ArmorMade[];
 }
 export interface Gear extends ItemBase {
-  type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component' | 'food' | 'entertainment' | 'trade';
+  type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component' | 'food' | 'entertainment' | 'trade' | 'wondrous';
   priceRange?: PriceRange;
   wornOnly?: true;
   kit?: { item: string; quantity?: number; spell?: string }[];
   /** A container; `volume` is guide text, `pounds` an enforced capacity. */
-  container?: { volume?: string; pounds?: number };
+  container?: { volume?: string; pounds?: number; extradimensional?: true };
   /** Where this gear is worn. */
   wear?: Slot | 'other';
   /** Craft (alchemy) check DC for items a character can make. */
@@ -566,7 +566,7 @@ export interface Wondrous extends Omit<ItemBase, 'effects'> {
   slot: Slot;
   effects: ItemEffect[];
   /** Belts of physical might and headbands of mental prowess: the owner picks `count` of `from`. */
-  abilityChoice?: { count: 2; from: AbilityId[]; value: number };
+  abilityChoice?: { count: 1 | 2; from: AbilityId[]; value: number };
 }
 /** A potion, scroll or wand: the owner picks the spell, and code computes the price. */
 export interface SpellItem extends ItemBase { type: 'spell-item'; form: 'potion' | 'scroll' | 'wand' }

@@ -11,8 +11,8 @@ describe('equipment catalog', () => {
     // Includes the Mithral full plate of speed.
     expect(count(({ type }) => type === 'armor')).toBe(13);
     expect(count(({ type }) => type === 'shield')).toBe(6);
-    expect(count((item) => item.type === 'gear' && item.section === 'adventuring')).toBe(75);
-    expect(count((item) => item.type === 'gear' && item.section === 'substance')).toBe(12);
+    expect(count((item) => item.type === 'gear' && item.section === 'adventuring')).toBe(71);
+    expect(count((item) => item.type === 'gear' && item.section === 'substance')).toBe(11);
     expect(count((item) => item.type === 'gear' && item.section === 'component')).toBe(66);
     expect(count((item) => item.type === 'gear' && item.section === 'tool')).toBe(18);
     expect(count((item) => item.type === 'gear' && item.section === 'clothing')).toBe(12);
@@ -73,9 +73,9 @@ describe('item loading', () => {
     expect(() => loadCatalog(input)).toThrow(/ability bonuses cannot depend on equipment states/);
   });
 
-  it('says where worn gear goes', () => {
-    const gear = coreCatalog.items.filter(({ id }) => coreCatalog.sourceIdByKind.items[id] === 'core')
-      .filter((item) => item.type === 'gear');
+  it('says where worn mundane gear goes', () => {
+    const gear = coreCatalog.items.filter((item) => item.type === 'gear')
+      .filter((item) => item.section !== 'wondrous' && coreCatalog.sourceIdByKind.items[item.id] === 'core');
     for (const item of gear.filter((entry) => entry.section === 'clothing')) expect(item.wear, item.id).toBe('body');
     expect(Object.fromEntries(gear.filter((item) => item.wear && item.section !== 'clothing').map((item) => [item.id, item.wear]))).toEqual({
       'wooden-holy-symbol': 'neck', 'silver-holy-symbol': 'neck', 'signal-whistle': 'neck', 'signet-ring': 'ring', 'locked-gauntlet': 'hands',

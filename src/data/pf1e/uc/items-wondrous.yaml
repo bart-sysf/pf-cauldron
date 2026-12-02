@@ -1,0 +1,23 @@
+kind: items
+entries:
+  - id: dry-load-powder-horn
+    name: "Dry load powder horn"
+    type: gear
+    section: wondrous
+    price: 200000
+    weight: 1
+    note: "Holds 20 powder charges. Loading from it lets the next shot fire underwater or in a vacuum within 10 minutes, with ordinary underwater penalties still applying."
+  - id: far-reaching-sight
+    name: "Far-reaching sight"
+    type: gear
+    section: wondrous
+    price: 400000
+    weight: 1
+    note: "Attach to a two-handed firearm, or detach as a full-round action. A full-round shot resolves against touch AC at any range increment."
+  - id: figurine-of-wondrous-power-slate-spider
+    name: "Figurine of wondrous power, slate spider"
+    type: gear
+    section: wondrous
+    price: 1000000
+    weight: 1
+    note: "Animate for 1 minute once per day. As a free action, direct the spider to clean a firearm between shots so the next shot cannot misfire."

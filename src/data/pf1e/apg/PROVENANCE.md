@@ -73,3 +73,10 @@ Witch progression, spell overlays, 12 patrons, 27 hexes and Extra Hex are summar
 Alchemist class progression, 29 ordinary discoveries, six grand discoveries and formula levels are summarized from the [APG Alchemist](https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/alchemist.html), APG pp. 26–33. Extra Bombs and Extra Discovery use the [APG feats](https://legacy.aonprd.com/advancedPlayersGuide/advancedFeats.html); bomb Weapon Focus variants use the Core feat prerequisites and the Alchemist bomb proficiency. Starting wealth uses the [APG base-class table](https://legacy.aonprd.com/advancedPlayersGuide/advancedBaseClasses.html#starting-wealth).
 
 The ten Alchemist-only formula records, component doses and Bomber’s Eye reminder use original summaries of the individual legacy PRD spell entries linked in `texts/spells.yaml`. Formula-copying reminders use [Core magical writings](https://legacy.aonprd.com/coreRuleBook/magic.html#arcane-magical-writings). These rules are Open Game Content under the OGL 1.0a; existing license and Section 15 attribution apply.
+
+## Wondrous items
+
+`items-wondrous.yaml` contains 62 wondrous item records owned by
+Advanced Player’s Guide, including separate entries for printed price variants.
+The rules notes are original text.
+[Advanced Player’s Guide wondrous items](https://legacy.aonprd.com/advancedPlayersGuide/magicItems/wondrousItems.html)

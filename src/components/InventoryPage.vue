@@ -376,7 +376,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
             <li v-for="{ entry, item, slot } in worn" :key="entry.key">
               <span class="slot-label">{{ wornLabels[slot] }}</span>
               <span class="equipment-name"><strong>{{ state.displayName(entry) }}</strong>
-                <span v-if="item.type === 'wondrous' && item.note" class="section-note">{{ item.note }}</span></span>
+                <span v-if="item.note && (item.type === 'wondrous' || (item.type === 'gear' && item.section === 'wondrous'))" class="section-note">{{ item.note }}</span></span>
               <button type="button" class="button-icon-only" :aria-label="`Unequip ${state.displayName(entry)}`" title="Unequip" @click="relocate(entry, 'carried')"><FontAwesomeIcon :icon="icons.unequip" /></button>
             </li>
           </ul>

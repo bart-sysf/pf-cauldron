@@ -125,7 +125,7 @@ const short = (item: Item) => !item.lootOnly && !looting.value && !debt.value &&
   && !(item.type === 'gear' && item.priceRange && priceRangeProblem(purchasePrice(item)!, item.priceRange));
 const { notProficient } = state;
 const pickedAbilities = (item: Item) => item.type === 'wondrous' && item.abilityChoice
-  ? picks[item.id] ?? item.abilityChoice.from.slice(0, 2) : [];
+  ? picks[item.id] ?? item.abilityChoice.from.slice(0, item.abilityChoice.count) : [];
 const pickProblem = (item: Item) => item.type === 'wondrous' && item.abilityChoice
   && (new Set(pickedAbilities(item)).size !== item.abilityChoice.count || pickedAbilities(item).length !== item.abilityChoice.count);
 function setPick(item: Wondrous, index: number, value: string) {
@@ -275,7 +275,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
             <span v-else class="section-note">{{ isFree(item) ? 'Free (house rule)' : formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template>
               <span v-if="notProficient(item)" class="equipment-tag equipment-tag-inline">Not proficient</span><span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
             <span v-if="item.type === 'gear' && item.container?.volume" class="section-note">Holds {{ item.container.volume }}</span>
-            <span v-if="item.type === 'wondrous'" class="section-note">{{ slotNames[item.slot] }} slot · {{ effectSummary(item) }}</span>
+            <span v-if="item.type === 'wondrous'" class="section-note">{{ [`${slotNames[item.slot]} slot`, effectSummary(item)].filter(Boolean).join(' · ') }}</span>
             <span v-if="item.note" class="section-note">{{ item.note }}</span>
             <span v-for="power in item.activations" :key="power.id" class="section-note" :data-testid="`power-${item.id}-${power.id}`">{{ power.name }} · {{ actionText(power.action) }} · {{ power.rules }}</span>
             <p v-if="item.type === 'gear' && item.kit" class="section-note" :data-testid="`kit-${item.id}`">Contents: {{ kitContents(item.kit) }}.</p>
@@ -290,11 +290,13 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
               </select>
             </template>
             <template v-if="item.type === 'wondrous' && item.abilityChoice">
-              <label v-for="index in [0, 1]" :key="index" :for="`pick-${item.id}-${index}`" class="visually-hidden">Ability {{ index + 1 }}</label>
-              <select v-for="index in [0, 1]" :id="`pick-${item.id}-${index}`" :key="`select-${index}`" :value="pickedAbilities(item)[index]"
-                @change="setPick(item, index, ($event.target as HTMLSelectElement).value)">
-                <option v-for="ability in item.abilityChoice.from" :key="ability" :value="ability">{{ abilityNames[ability] }}</option>
-              </select>
+              <template v-for="n in item.abilityChoice.count" :key="n">
+                <label :for="`pick-${item.id}-${n - 1}`" class="visually-hidden">{{ item.abilityChoice.count === 1 ? 'Ability' : `Ability ${n}` }}</label>
+                <select :id="`pick-${item.id}-${n - 1}`" :value="pickedAbilities(item)[n - 1]"
+                  @change="setPick(item, n - 1, ($event.target as HTMLSelectElement).value)">
+                  <option v-for="ability in item.abilityChoice.from" :key="ability" :value="ability">{{ abilityNames[ability] }}</option>
+                </select>
+              </template>
             </template>
             <button v-if="item.type === 'spell-item'" type="button" class="button button-primary" @click="spellDialog?.open(item)">{{ item.name }}…</button>
             <template v-else>
