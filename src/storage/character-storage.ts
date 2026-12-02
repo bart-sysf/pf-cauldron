@@ -166,7 +166,8 @@ function isInventoryEntry(value: unknown): boolean {
     && Number.isSafeInteger(value.quantity) && (value.quantity as number) >= 1
     && (value.paid === undefined || (Number.isSafeInteger(value.paid) && (value.paid as number) >= 0))
     && ['equipped', 'carried', 'stored'].includes(value.location as string)
-    && (value.form === undefined || (value.form === 'weapon' && value.location === 'equipped' && value.grip === 'two-handed'))
+    && (value.form === undefined || (typeof value.form === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.form)
+      && value.location === 'equipped' && value.grip !== undefined))
     && (value.grip === undefined || ['main', 'off', 'two-handed'].includes(value.grip as string))
     && (value.worn === undefined || (value.location === 'equipped' && wornIds.includes(value.worn as string)))
     && (value.size === 'small' || value.size === 'medium')

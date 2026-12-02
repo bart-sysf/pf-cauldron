@@ -91,10 +91,10 @@ test('fixed staves use their catalog price and keep their weapon magic', () => {
 test('Avenger changes form on the same entry and refuses with an occupied hand', () => {
   const staff = staffChoice('staff-of-the-avenger');
   staff.inventory!.entries[0]!.activationState = { balances: { charges: 4 } };
-  const lance = must(switchForm(coreCatalog, staff, 'e0')).choices;
-  expect(lance.inventory?.entries[0]).toMatchObject({ key: 'e0', form: 'weapon', grip: 'two-handed', activationState: { balances: { charges: 4 } } });
+  const lance = must(switchForm(coreCatalog, staff, 'e0', 'lance')).choices;
+  expect(lance.inventory?.entries[0]).toMatchObject({ key: 'e0', form: 'lance', grip: 'two-handed', activationState: { balances: { charges: 4 } } });
   expect(must(switchForm(coreCatalog, lance, 'e0')).choices.inventory).toEqual(staff.inventory);
-  expect(switchForm(coreCatalog, barbarian({ inventory: inventory([worn('staff-of-the-avenger'), worn('heavy-wooden-shield')]) }), 'e0'))
+  expect(switchForm(coreCatalog, barbarian({ inventory: inventory([worn('staff-of-the-avenger'), worn('heavy-wooden-shield')]) }), 'e0', 'lance'))
     .toMatchObject({ ok: false, message: 'Free your other hand first.' });
 });
 

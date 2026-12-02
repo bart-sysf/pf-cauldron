@@ -678,10 +678,10 @@ describe('staff catalog validation', () => {
     ...files(), 'test-staff.yaml': `kind: items\nentries:\n  - id: test-staff\n    name: Test Staff\n    type: gear\n    section: adventuring\n    price: 100\n    weight: 5\n    ${fields}\n    activations:\n      - id: fireball\n        name: Fireball\n        action: { kind: standard }\n        spell: { id: fireball, level: 3, casterLevel: 8 }\n        rules: Test\n        outcomes: [{ id: cast, effects: [{ target: self, duration: ${duration}, clock: owner-round, expiry: [] }] }]\n`,
   });
   it('accepts a weapon form and per-level concentration on a spell power', () => {
-    expect(loadCatalog(staff('weaponForm: { weapon: lance, enhancement: 2 }')).items.find(({ id }) => id === 'test-staff')).toBeDefined();
+    expect(loadCatalog(staff('weaponForms: [{ id: lance, name: Lance, weapon: lance, enhancement: 2, action: { kind: swift } }]')).items.find(({ id }) => id === 'test-staff')).toBeDefined();
   });
   it('rejects a weapon form pointing to a nonweapon', () => {
-    expect(() => loadCatalog(staff('weaponForm: { weapon: staff-of-transmutation, enhancement: 2 }'))).toThrow(/unknown reference staff-of-transmutation/);
+    expect(() => loadCatalog(staff('weaponForms: [{ id: lance, name: Lance, weapon: staff-of-transmutation, enhancement: 2, action: { kind: swift } }]'))).toThrow(/unknown reference staff-of-transmutation/);
   });
   it('rejects per-level concentration without a caster level', () => {
     expect(() => loadCatalog(staff('', '{ kind: concentration, tailPerLevel: 1 }'))).toThrow(/casterLevel/);
@@ -693,5 +693,24 @@ describe('staff catalog validation', () => {
     const input = staff('');
     input['test-staff.yaml'] = input['test-staff.yaml'].replace('id: fireball, level:', 'id: missing-spell, level:');
     expect(() => loadCatalog(input)).toThrow(/unknown reference missing-spell/);
+  });
+});
+
+describe('fixed rod catalog validation', () => {
+  it('accepts a fixed bane choice and rejects values outside the creature list', () => {
+    const input = ui();
+    const path = 'ue/items-rods.yaml';
+    expect(loadCatalog(input).items.find(({ id }) => id === 'scepter-of-heaven')).toMatchObject({ fixed: { choices: { bane: 'outsider' } } });
+    input[path] = input[path]!.replace('bane: outsider', 'bane: unknown-creature');
+    expect(() => loadCatalog(input)).toThrow(/fixed\.choices\.bane.*invalid/);
+  });
+  it('rejects duplicate forms or unknown form abilities', () => {
+    const input = ui();
+    const path = 'core/items-rods.yaml';
+    const original = input[path]!;
+    input[path] = original.replace('- id: battleaxe', '- id: longsword');
+    expect(() => loadCatalog(input)).toThrow(/duplicate weapon form longsword/);
+    input[path] = original.replace('- flaming', '- missing-ability');
+    expect(() => loadCatalog(input)).toThrow(/unknown reference missing-ability/);
   });
 });

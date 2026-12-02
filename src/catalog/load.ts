@@ -1,6 +1,7 @@
 import { parseDocument } from 'yaml';
 import { spellItemBasis } from '../engine/spell-items';
 import { domainGrants, subdomainKey } from '../engine/domains';
+import { creatureTypes, elementTypes, energyTypes } from '../engine/customization';
 import { documentSchema } from './schema';
 import {
   abilityNames, combatOptionGates, gateIds, sessionGates, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
@@ -522,8 +523,28 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (entry.type === 'weapon' && entry.fixed) {
       references(`${location}.fixed.abilities`, entry.fixed.abilities ?? [], abilityIds);
       references(`${location}.fixed.second.abilities`, entry.fixed.second?.abilities ?? [], abilityIds);
+      const applied = [...(entry.fixed.abilities ?? []), ...(entry.fixed.second?.abilities ?? [])];
+      const choices = entry.fixed.choices ?? {};
+      for (const id of new Set([...applied, ...Object.keys(choices)])) {
+        const choice = applied.includes(id) ? catalog.itemAbilities.find((ability) => ability.id === id)?.choice : undefined;
+        const values: readonly string[] | undefined = choice === 'creature-type' ? creatureTypes
+          : choice === 'element' ? elementTypes : choice ? energyTypes : undefined;
+        if (values ? !values.includes(choices[id] ?? '') : Object.hasOwn(choices, id)) {
+          fail(`${location}.fixed.choices.${id}`, 'invalid fixed ability choice');
+        }
+      }
     }
-    if (entry.type === 'gear' && entry.weaponForm) references(`${location}.weaponForm.weapon`, [entry.weaponForm.weapon], weaponIds);
+    if (entry.type === 'gear' || entry.type === 'weapon') {
+      const seen = new Set<string>();
+      for (const [index, form] of (entry.weaponForms ?? []).entries()) {
+        const at = `${location}.weaponForms.${index}`;
+        if (seen.has(form.id)) fail(`${at}.id`, `duplicate weapon form ${form.id}`);
+        seen.add(form.id);
+        references(`${at}.weapon`, [form.weapon], weaponIds);
+        references(`${at}.abilities`, form.abilities ?? [], abilityIds);
+        references(`${at}.second.abilities`, form.second?.abilities ?? [], abilityIds);
+      }
+    }
     checkActivations(entry.activations, entry.activationResources, `${entryLocation('items', entry.id)}`, entry);
     if (entry.lootOnly && entry.activations === undefined && entry.type !== 'gear') fail(`${entryLocation('items', entry.id)}.lootOnly`, 'loot-only items must have activations');
   }

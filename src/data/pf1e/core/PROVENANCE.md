@@ -141,3 +141,7 @@ The rules notes are original text.
 ## Magic staves
 
 `items-staves.yaml` adds 20 Core staves. `items-activated.yaml` retains Staff of Transmutation and its Blink outcome while adding its other five spells. Ultimate Equipment reprints all 21 records. Spell summaries use the catalog spell records and the staff ledger's prices, powers and timers. Staff of the Magi is deferred to artifacts.
+
+## Magic rods
+
+`items-rods.yaml` adds 18 ordinary rods. `items-metamagic-rods.yaml` adds 18 metamagic rods. Ultimate Equipment reprints both sets at the same prices. Absorption tracks spell levels at the table pending spell storage support, and the Python's snake is deferred to companion work.

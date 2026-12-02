@@ -91,10 +91,10 @@ const showEndTurn = computed(() => endTurnRelevant(session.value));
     <ul class="equipment-list">
       <li v-for="row in rows" :key="row.id" class="inventory-row activated-row" :data-testid="`activated-${row.entryKey}-${row.power}`">
         <div class="equipment-name">
-          <strong>{{ row.itemName }} · {{ row.name }}</strong>
+          <strong>{{ row.itemName }}<template v-if="row.name"> · {{ row.name }}</template></strong>
           <span v-if="row.casting" class="section-note">CL {{ row.casting.casterLevel }} · DC {{ row.casting.dc ?? `${10 + row.casting.level} + emulated ability` }}</span>
           <span v-if="row.casting && !row.casting.listed" class="inv-flag">Not on your list: Use Magic Device</span>
-          <span v-if="row.form" class="section-note">{{ row.itemName }} · {{ row.form.label === 'Change to staff' ? 'lance' : 'staff' }}</span>
+          <span v-if="row.formName" class="section-note">Current form · {{ row.formName }}</span>
           <span class="section-note">{{ row.action }}<template v-if="row.durations.length"> · {{ row.durations.join(' / ') }}</template><template v-if="row.resource"> · {{ row.resource }}</template></span>
           <span class="section-note">{{ row.rules }}</span>
           <span v-if="row.unmet" class="section-note" role="status">{{ row.unmet }}</span>
@@ -123,6 +123,7 @@ const showEndTurn = computed(() => endTurnRelevant(session.value));
                 <option v-for="outcome in row.outcomes" :key="outcome.id" :value="outcome.id">{{ outcome.name }}</option>
               </select>
             </label>
+            <p v-if="selected(row).rules" class="section-note">{{ selected(row).rules }}</p>
             <label v-if="selected(row).roll" class="field">Result of {{ selected(row).roll!.label }} (rounds)
               <input v-model="forms[row.id]!.roll" type="number" inputmode="numeric" :min="selected(row).roll!.min" :max="selected(row).roll!.max" step="1" />
             </label>
@@ -136,12 +137,12 @@ const showEndTurn = computed(() => endTurnRelevant(session.value));
           </div>
         </div>
         <div class="equipment-actions">
-          <button v-if="!forms[row.id]" type="button" class="button button-primary"
+          <button v-if="row.outcomes.length && !forms[row.id]" type="button" class="button button-primary"
             :disabled="locked || Boolean(row.unmet) || (!needsForm(row) && row.active && row.records.some(({ pool, concentrating }) => pool || concentrating))"
             @click="needsForm(row) ? open(row) : start(row)">{{ activateLabel(row) }}</button>
           <button v-if="row.recovery" type="button" class="button button-secondary" :disabled="locked" @click="recover(row)">{{ row.recovery.label }}</button>
-          <button v-if="row.form" type="button" class="button button-secondary" :disabled="locked"
-            @click="commit(switchForm(props.catalog, props.choices, row.entryKey))">{{ row.form.label }}</button>
+          <button v-for="form in row.forms" :key="form.id ?? 'base'" type="button" class="button button-secondary" :disabled="locked"
+            :title="form.action" @click="commit(switchForm(props.catalog, props.choices, row.entryKey, form.id))">{{ form.label }}</button>
         </div>
       </li>
     </ul>

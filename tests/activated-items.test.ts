@@ -318,3 +318,18 @@ test('Sophisticate locate choices share a daily use and stored rings cannot acti
   const stored = barbarian({ inventory: inventory([{ ...worn('ring-of-the-sophisticate'), location: 'stored' }]) });
   expect(activate(catalog, stored, request('e0', 'locate', 'c', { outcome: 'locate-object' }), ids('c')).ok).toBe(false);
 });
+
+test('each metamagic rod spends three daily uses and refuses spells above its grade', () => {
+  const original = barbarian({ inventory: inventory([worn('metamagic-rod-empower-lesser'), worn('metamagic-rod-empower-lesser')]) });
+  const catalog = catalogOf(original);
+  const use = (choices: CharacterChoices, key: string, n: string, outcome = 'level-3') =>
+    activate(catalog, choices, request(key, 'apply', n, { outcome }), ids(n));
+  expect(use(original, 'e0', 'invalid', 'level-4').ok).toBe(false);
+  const once = must(use(original, 'e0', 'a')).choices;
+  const twice = must(use(once, 'e0', 'b')).choices;
+  const spent = must(use(twice, 'e0', 'c')).choices;
+  expect(use(spent, 'e0', 'four').ok).toBe(false);
+  expect(use(spent, 'e1', 'other').ok).toBe(true);
+  expect(use(rest(catalog, spent, 0), 'e0', 'after-rest').ok).toBe(true);
+  expect(use({ ...spent, inventory: twice.inventory, session: twice.session }, 'e0', 'undo').ok).toBe(true);
+});

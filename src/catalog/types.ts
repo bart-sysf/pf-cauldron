@@ -469,6 +469,7 @@ interface ItemBase extends Entity {
   weight: number;
   smallWeight?: 'half' | 'quarter';
   bundle?: number;
+  singleUnit?: true;
   note?: string;
   /** Trade goods sell at full value. */
   tradeGood?: true;
@@ -514,9 +515,22 @@ export interface FirearmAmmo {
   scatterMisfire?: number;
   scatterOnly?: true;
 }
+interface FixedWeaponMagic {
+  enhancement: number;
+  abilities?: string[];
+  second?: { enhancement: number; abilities?: string[] };
+}
+type FormAction = 'free' | 'swift' | 'move';
+export interface WeaponForm extends FixedWeaponMagic {
+  id: string;
+  name: string;
+  weapon: string;
+  action: { kind: FormAction; revert?: FormAction };
+}
 export interface Weapon extends ItemBase {
   type: 'weapon';
-  fixed?: { enhancement: number; abilities?: string[]; second?: { enhancement: number; abilities?: string[] } };
+  fixed?: FixedWeaponMagic & { noDamage?: true; choices?: Record<string, string> };
+  weaponForms?: WeaponForm[];
   proficiency: 'simple' | 'martial' | 'exotic';
   category: 'unarmed' | 'light' | 'one-handed' | 'two-handed' | 'ranged';
   damage: { small: string; medium: string } | null;
@@ -546,7 +560,7 @@ export interface Shield extends ItemBase {
 }
 export interface Gear extends ItemBase {
   type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component' | 'food' | 'entertainment' | 'trade' | 'wondrous';
-  weaponForm?: { weapon: string; enhancement: number };
+  weaponForms?: WeaponForm[];
   priceRange?: PriceRange;
   wornOnly?: true;
   kit?: { item: string; quantity?: number; spell?: string }[];

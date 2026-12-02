@@ -1,0 +1,602 @@
+{
+  "core": [
+    {
+      "id": "immovable-rod",
+      "price": 500000,
+      "weight": 5,
+      "resources": {},
+      "powers": [
+        "fix"
+      ]
+    },
+    {
+      "id": "rod-of-absorption",
+      "price": 5000000,
+      "weight": 5,
+      "resources": {},
+      "powers": []
+    },
+    {
+      "id": "rod-of-alertness",
+      "price": 8500000,
+      "weight": 4,
+      "resources": {
+        "alarm-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        },
+        "animate-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "detect",
+        "alarm",
+        "animate"
+      ]
+    },
+    {
+      "id": "rod-of-cancellation",
+      "price": 1100000,
+      "weight": 5,
+      "resources": {},
+      "powers": [
+        "cancel"
+      ]
+    },
+    {
+      "id": "rod-of-enemy-detection",
+      "price": 2350000,
+      "weight": 5,
+      "resources": {
+        "detect-uses": {
+          "kind": "uses",
+          "capacity": 3,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "detect"
+      ]
+    },
+    {
+      "id": "rod-of-flailing",
+      "price": 5000000,
+      "weight": 5,
+      "resources": {
+        "ward-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "ward"
+      ]
+    },
+    {
+      "id": "rod-of-flame-extinguishing",
+      "price": 1500000,
+      "weight": 5,
+      "resources": {
+        "charges": {
+          "kind": "uses",
+          "capacity": 10,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "extinguish"
+      ]
+    },
+    {
+      "id": "rod-of-lordly-might",
+      "price": 7000000,
+      "weight": 10,
+      "resources": {
+        "hold-person-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        },
+        "fear-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        },
+        "drain-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "hold-person",
+        "fear",
+        "drain"
+      ]
+    },
+    {
+      "id": "rod-of-metal-and-mineral-detection",
+      "price": 1050000,
+      "weight": 5,
+      "resources": {},
+      "powers": [
+        "detect"
+      ]
+    },
+    {
+      "id": "rod-of-negation",
+      "price": 3700000,
+      "weight": 5,
+      "resources": {
+        "negate-uses": {
+          "kind": "uses",
+          "capacity": 3,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "negate"
+      ]
+    },
+    {
+      "id": "rod-of-the-python",
+      "price": 1300000,
+      "weight": 10,
+      "resources": {},
+      "powers": [
+        "snake"
+      ]
+    },
+    {
+      "id": "rod-of-rulership",
+      "price": 6000000,
+      "weight": 8,
+      "resources": {
+        "minutes": {
+          "kind": "uses",
+          "capacity": 500,
+          "reset": "never"
+        }
+      },
+      "powers": [
+        "rule"
+      ]
+    },
+    {
+      "id": "rod-of-security",
+      "price": 6100000,
+      "weight": 5,
+      "resources": {
+        "paradise-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "event",
+          "event": "weekly use"
+        }
+      },
+      "powers": [
+        "paradise"
+      ]
+    },
+    {
+      "id": "rod-of-splendor",
+      "price": 2500000,
+      "weight": 5,
+      "resources": {
+        "garb-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        },
+        "pavilion-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "event",
+          "event": "weekly use"
+        }
+      },
+      "powers": [
+        "garb",
+        "pavilion"
+      ]
+    },
+    {
+      "id": "rod-of-thunder-and-lightning",
+      "price": 3300000,
+      "weight": 5,
+      "resources": {
+        "thunder-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        },
+        "lightning-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        },
+        "thunderclap-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        },
+        "lightning-stroke-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        },
+        "thunder-and-lightning-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "event",
+          "event": "weekly use"
+        }
+      },
+      "powers": [
+        "thunder",
+        "lightning",
+        "thunderclap",
+        "lightning-stroke",
+        "thunder-and-lightning"
+      ]
+    },
+    {
+      "id": "rod-of-the-viper",
+      "price": 1900000,
+      "weight": 5,
+      "resources": {
+        "serpent-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "serpent"
+      ]
+    },
+    {
+      "id": "rod-of-withering",
+      "price": 2500000,
+      "weight": 5,
+      "resources": {},
+      "powers": []
+    },
+    {
+      "id": "rod-of-wonder",
+      "price": 1200000,
+      "weight": 5,
+      "resources": {},
+      "powers": [
+        "wonder"
+      ]
+    }
+  ],
+  "ue": [
+    {
+      "id": "conduit-rod",
+      "price": 1200000,
+      "weight": 5,
+      "resources": {
+        "conduit-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "conduit"
+      ]
+    },
+    {
+      "id": "earthbind-rod",
+      "price": 2650000,
+      "weight": 5,
+      "resources": {
+        "entangle-uses": {
+          "kind": "uses",
+          "capacity": 3,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "entangle"
+      ]
+    },
+    {
+      "id": "fiery-nimbus-rod",
+      "price": 2230500,
+      "weight": 3,
+      "resources": {
+        "nimbus-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "nimbus"
+      ]
+    },
+    {
+      "id": "grounding-rod",
+      "price": 1200000,
+      "weight": 10,
+      "resources": {
+        "anchor-uses": {
+          "kind": "uses",
+          "capacity": 3,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "anchor"
+      ]
+    },
+    {
+      "id": "liberators-rod",
+      "price": 3000000,
+      "weight": 5,
+      "resources": {
+        "break-enchantment-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "liberate",
+        "break-enchantment"
+      ]
+    },
+    {
+      "id": "rod-of-balance",
+      "price": 1500000,
+      "weight": 5,
+      "resources": {},
+      "powers": []
+    },
+    {
+      "id": "rod-of-beguiling",
+      "price": 1800000,
+      "weight": 5,
+      "resources": {},
+      "powers": []
+    },
+    {
+      "id": "rod-of-dwarven-might",
+      "price": 8000000,
+      "weight": 10,
+      "resources": {},
+      "powers": []
+    },
+    {
+      "id": "rod-of-escape",
+      "price": 1500000,
+      "weight": 5,
+      "resources": {},
+      "powers": []
+    },
+    {
+      "id": "rod-of-ice",
+      "price": 850000,
+      "weight": 3,
+      "resources": {
+        "ice-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "touch",
+        "ice"
+      ]
+    },
+    {
+      "id": "rod-of-mind-mastery",
+      "price": 6700000,
+      "weight": 5,
+      "resources": {
+        "detect-thoughts-uses": {
+          "kind": "uses",
+          "capacity": 3,
+          "reset": "rest"
+        },
+        "discern-lies-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "detect-thoughts",
+        "discern-lies"
+      ]
+    },
+    {
+      "id": "rod-of-nettles",
+      "price": 1800000,
+      "weight": 5,
+      "resources": {
+        "overgrowth-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "overgrowth"
+      ]
+    },
+    {
+      "id": "rod-of-ruin",
+      "price": 1600000,
+      "weight": 5,
+      "resources": {
+        "ruin-uses": {
+          "kind": "uses",
+          "capacity": 3,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "ruin"
+      ]
+    },
+    {
+      "id": "rod-of-shadows",
+      "price": 6430500,
+      "weight": 5,
+      "resources": {
+        "deeper-darkness-uses": {
+          "kind": "uses",
+          "capacity": 3,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "deeper-darkness"
+      ]
+    },
+    {
+      "id": "rod-of-steadfast-resolve",
+      "price": 3830500,
+      "weight": 5,
+      "resources": {
+        "reroll-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "reroll"
+      ]
+    },
+    {
+      "id": "rod-of-the-aboleth",
+      "price": 2900000,
+      "weight": 5,
+      "resources": {
+        "drain-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        },
+        "lung-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        },
+        "swim-rounds": {
+          "kind": "round-pool",
+          "capacity": 10,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "drain",
+        "lung",
+        "swim"
+      ]
+    },
+    {
+      "id": "rod-of-the-wayang",
+      "price": 1200000,
+      "weight": 5,
+      "resources": {
+        "shadow-body-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "shadow-body"
+      ]
+    },
+    {
+      "id": "rod-of-thunderous-force",
+      "price": 540000,
+      "weight": 5,
+      "resources": {
+        "slam-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "slam"
+      ]
+    },
+    {
+      "id": "sapling-rod",
+      "price": 1665000,
+      "weight": 5,
+      "resources": {
+        "plant-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "event",
+          "event": "weekly use"
+        }
+      },
+      "powers": [
+        "plant"
+      ]
+    },
+    {
+      "id": "scepter-of-heaven",
+      "price": 7400000,
+      "weight": 3,
+      "resources": {
+        "spear-of-purity-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "bless-weapon",
+        "spear-of-purity"
+      ]
+    },
+    {
+      "id": "suzerain-scepter",
+      "price": 2000000,
+      "weight": 5,
+      "resources": {
+        "good-hope-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "good-hope"
+      ]
+    },
+    {
+      "id": "trap-stealers-rod",
+      "price": 1350000,
+      "weight": 5,
+      "resources": {
+        "steal-uses": {
+          "kind": "uses",
+          "capacity": 1,
+          "reset": "rest"
+        }
+      },
+      "powers": [
+        "steal"
+      ]
+    }
+  ]
+}

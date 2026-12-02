@@ -88,3 +88,9 @@ The Ultimate Equipment PRD lists the entries by slot.
 ## Magic staves
 
 `items-staves.yaml` adds 39 UE records, including five chromatic Dragon Staff variants. `reprints-staves.yaml` covers 21 Core and 17 APG staves. APG-owned staves use UE market prices. Staff of Eidolons is deferred until the Summoner spells are available, and Staff of the Magi is deferred to artifacts.
+
+## Magic rods
+
+`items-rods.yaml` adds 22 ordinary rods. `reprints-rods.yaml` lists all 18 Core ordinary rods. The dwarven longhammer and conditional ordinary rod bonuses remain in the rules notes until the corresponding weapons and effects are supported.
+
+`items-metamagic-rods.yaml` adds 27 Ultimate Equipment metamagic rods. `reprints-metamagic-rods.yaml` lists 69 Core and Advanced Player's Guide entries. The +3 price table mentions Widen Spell, but the book prints no Widen rod entry, so it is omitted.

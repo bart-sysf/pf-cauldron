@@ -88,3 +88,7 @@ The rules notes are original text.
 ## Magic staves
 
 `items-staves.yaml` adds 17 APG-owned staves at their Ultimate Equipment market prices. UE reprints every entry. The original APG prices documented by the staff ledger and timer audit include Cackling Wrath (23,600 gp), Hoarding (30,016 gp), Many Rays (52,800 gp), Obstacles (25,800 gp), Performance (26,800 gp), Revelations (20,400 gp), Rigor (13,600 gp), Shrieking (14,400 gp), Stealth (18,400 gp), Toxins (12,600 gp) and Weather (44,200 gp).
+
+## Metamagic rods
+
+`items-metamagic-rods.yaml` adds 51 Advanced Player's Guide metamagic rods, including every grade of each elemental variant. Ultimate Equipment reprints them at the same prices.

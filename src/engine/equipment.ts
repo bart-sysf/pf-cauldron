@@ -459,7 +459,9 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       if (brokenDamage) damageParts.push({ label: 'Broken', value: brokenDamage });
     }
     if (trained) damageParts.push({ label: 'Gun Training (Dexterity)', value: trainingDamage });
-    const dice = unarmed?.damage ?? weapon.damage?.[entry.size];
+    const noDamage = weapon.fixed?.noDamage;
+    if (noDamage) notes.push('No hit point damage');
+    const dice = noDamage ? undefined : unarmed?.damage ?? weapon.damage?.[entry.size];
     const secondDice = weapon.secondDamage?.[entry.size];
     const text = (die: string, enhancement: number, extra: string[]) => {
       const bonus = flat + enhancement;
@@ -485,11 +487,11 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
         : text(dice, enhancement, custom?.damage[0] ?? []),
       critical: criticalText(weapon, input.criticalWeapons.has(staffWeaponType(weapon)) || Boolean(custom?.keen)
         || Boolean(mountedCharge && combat?.mightyCharge), Boolean(entry.broken)),
-      notes, hit: total, dice: dice ?? '—', damageBonus: flat + enhancement, inHand, grip, kind: mode,
+      notes, hit: total, dice: dice ?? '—', damageBonus: noDamage ? 0 : flat + enhancement, inHand, grip, kind: mode,
       category: weapon.category, damageType: weapon.damageType, ...(weapon.range ? { range: weapon.range } : {}),
       ...(multiplier ? { multiplier } : {}),
       ...(blockedReason(weapon, grip, mode) ? { blocked: blockedReason(weapon, grip, mode) } : {}),
-      breakdown: { attack: attackParts, damage: damageParts }, ...(ammo ? { ammo } : {}), ...(firearm ? { firearm } : {}),
+      breakdown: { attack: attackParts, damage: noDamage ? [] : damageParts }, ...(ammo ? { ammo } : {}), ...(firearm ? { firearm } : {}),
     };
   };
 
@@ -506,11 +508,14 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   for (const entry of input.inventory?.entries ?? []) {
     if (entry.location !== 'equipped' || !entry.grip) continue;
     const item = catalog.items.find(({ id }) => id === entry.itemId);
-    if (item?.type === 'weapon') equipped.push({ entry, weapon: item });
-    if (item?.type === 'gear' && item.weaponForm && entry.form === 'weapon') {
-      const form = item.weaponForm;
+    const form = (item?.type === 'gear' || item?.type === 'weapon') && item.weaponForms?.find(({ id }) => id === entry.form);
+    if (form) {
       const weapon = catalog.items.find(({ id }) => id === form.weapon);
-      if (weapon?.type === 'weapon') equipped.push({ entry: { ...entry, enhancement: form.enhancement }, weapon });
+      if (weapon?.type === 'weapon') equipped.push({
+        entry: { ...entry, enhancement: form.enhancement, abilities: form.abilities, second: form.second, choices: undefined }, weapon,
+      });
+    } else if (item?.type === 'weapon') {
+      equipped.push({ entry, weapon: item });
     }
   }
   for (const { entry, weapon } of equipped) {

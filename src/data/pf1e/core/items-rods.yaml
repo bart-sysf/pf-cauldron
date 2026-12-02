@@ -1,0 +1,1041 @@
+kind: items
+entries:
+  - type: gear
+    section: adventuring
+    id: immovable-rod
+    name: Immovable rod
+    price: 500000
+    weight: 5
+    singleUnit: true
+    note: Caster level 10.
+    activations:
+      - id: fix
+        name: Fix in place
+        action:
+          kind: move
+        placement: held
+        rules: Fix the rod in space. It holds up to 8,000 lb. A DC 30 Strength check moves it 10 ft.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: rod-of-absorption
+    name: Rod of absorption
+    price: 5000000
+    weight: 5
+    singleUnit: true
+    note: Caster level 15. Absorbs qualifying single-target spells aimed at the wielder, up to 50 spell levels over its lifetime. A spellcaster can cast from stored levels. Track absorbed and spent levels at the table.
+  - id: rod-of-alertness
+    name: Rod of alertness
+    type: weapon
+    price: 8500000
+    weight: 4
+    singleUnit: true
+    proficiency: simple
+    category: light
+    damage: &a1
+      small: 1d4
+      medium: 1d6
+    critical: &a2
+      threat: 20
+      multiplier: 2
+    damageType: B
+    special: &a3 []
+    hands: 1
+    strength: full
+    groups: &a4
+      - hammers
+    made: &a5
+      - metal
+    note: Caster level 11.
+    fixed:
+      enhancement: 1
+    heldEffects:
+      - kind: stat-modifier
+        stat: initiative
+        value: 1
+        bonusType: insight
+    activations:
+      - id: detect
+        name: Detect or see
+        action:
+          kind: standard
+        placement: held
+        rules: Choose one detection or vision spell, or light.
+        outcomes:
+          - id: detect-chaos
+            name: Detect chaos
+            effects: []
+          - id: detect-evil
+            name: Detect evil
+            effects: []
+          - id: detect-good
+            name: Detect good
+            effects: []
+          - id: detect-law
+            name: Detect law
+            effects: []
+          - id: detect-magic
+            name: Detect magic
+            effects: []
+          - id: discern-lies
+            name: Discern lies
+            effects: []
+          - id: light
+            name: Light
+            effects: []
+          - id: see-invisibility
+            name: See invisibility
+            effects: []
+      - id: alarm
+        name: Planted alarm
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: alarm-uses
+          amount: 1
+        rules: Plant the rod to warn of approaching creatures for 10 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Rod of alertness: alarm"
+                duration:
+                  kind: rounds
+                  rounds: 100
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: animate
+        name: Animate objects
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: animate-uses
+          amount: 1
+        rules: Animate objects as the spell at caster level 11.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Animated objects
+                duration:
+                  kind: rounds
+                  rounds: 11
+                clock: owner-round
+                expiry:
+                  - end-encounter
+    activationResources:
+      alarm-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+      animate-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+  - type: gear
+    section: adventuring
+    id: rod-of-cancellation
+    name: Rod of cancellation
+    price: 1100000
+    weight: 5
+    singleUnit: true
+    note: Caster level 17.
+    consumable: true
+    activations:
+      - id: cancel
+        name: Drain an item
+        action:
+          kind: standard
+        placement: held
+        rules: Drain an item on a failed DC 23 Will save. Its holder may use a higher Will bonus. A held item requires a melee touch attack.
+        outcomes:
+          - id: drained
+            name: Drained
+            effects: []
+            consume: true
+          - &a6
+            id: resisted
+            name: Resisted
+            effects: []
+  - type: gear
+    section: adventuring
+    id: rod-of-enemy-detection
+    name: Rod of enemy detection
+    price: 2350000
+    weight: 5
+    singleUnit: true
+    note: Caster level 10.
+    activationResources:
+      detect-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: detect
+        name: Detect enemies
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: detect-uses
+          amount: 1
+        rules: Sense the direction of creatures that intend to harm you for up to 10 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Enemy detection
+                duration:
+                  kind: rounds
+                  rounds: 100
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - type: gear
+    section: adventuring
+    id: rod-of-flailing
+    name: Rod of flailing
+    price: 5000000
+    weight: 5
+    singleUnit: true
+    note: Caster level 9.
+    weaponForms:
+      - id: dire-flail
+        name: Dire flail
+        weapon: dire-flail
+        enhancement: 3
+        action:
+          kind: move
+        second:
+          enhancement: 3
+    activationResources:
+      ward-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: ward
+        name: Ward
+        action:
+          kind: free
+        placement: held
+        spend:
+          resource: ward-uses
+          amount: 1
+        rules: Gain +4 deflection AC and +4 resistance on saves for 10 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Rod of flailing: ward"
+                duration:
+                  kind: rounds
+                  rounds: 100
+                clock: owner-round
+                expiry:
+                  - end-encounter
+                sheet:
+                  - kind: stat-modifier
+                    stat: ac
+                    value: 4
+                    bonusType: deflection
+                  - kind: stat-modifier
+                    stat: saves
+                    value: 4
+                    bonusType: resistance
+  - type: gear
+    section: adventuring
+    id: rod-of-flame-extinguishing
+    name: Rod of flame extinguishing
+    price: 1500000
+    weight: 5
+    singleUnit: true
+    note: Caster level 12.
+    activationResources:
+      charges:
+        kind: uses
+        capacity: 10
+        reset: rest
+    activations:
+      - id: extinguish
+        name: Extinguish
+        action:
+          kind: standard
+        placement: held
+        rules: Extinguish fire or harm a fire creature. Small nonmagical fires cost no charges.
+        outcomes:
+          - id: small
+            name: Small nonmagical fire
+            effects: []
+            spend:
+              resource: charges
+              amount: 0
+          - id: large
+            name: Large fire or small magic fire
+            effects: []
+            spend:
+              resource: charges
+              amount: 1
+          - id: continual
+            name: Continual flame
+            effects:
+              - target: self
+                label: Continual flame suppressed
+                duration:
+                  kind: rounds
+                  rounds: 6
+                clock: owner-round
+                expiry:
+                  - end-encounter
+            spend:
+              resource: charges
+              amount: 1
+          - id: large-magic
+            name: Large magic fire
+            effects: []
+            spend:
+              resource: charges
+              amount: 2
+          - id: fire-creature
+            name: Fire creature
+            effects: []
+            spend:
+              resource: charges
+              amount: 3
+            rules: Deal 6d6 damage on a melee touch hit.
+  - id: rod-of-lordly-might
+    name: Rod of lordly might
+    type: weapon
+    price: 7000000
+    weight: 10
+    singleUnit: true
+    proficiency: simple
+    category: light
+    damage: *a1
+    critical: *a2
+    damageType: B
+    special: *a3
+    hands: 1
+    strength: full
+    groups: *a4
+    made: *a5
+    note: Caster level 19. Its mundane buttons extend a pole or ladder and make the rod function as a compass. Resolve those uses at the table.
+    fixed:
+      enhancement: 2
+    weaponForms:
+      - id: longsword
+        name: Longsword
+        weapon: longsword
+        enhancement: 1
+        action:
+          kind: move
+        abilities:
+          - flaming
+      - id: battleaxe
+        name: Battleaxe
+        weapon: battleaxe
+        enhancement: 4
+        action:
+          kind: move
+      - id: short-spear
+        name: Short spear
+        weapon: short-spear
+        enhancement: 3
+        action:
+          kind: move
+      - id: long-spear
+        name: Long spear
+        weapon: long-spear
+        enhancement: 3
+        action:
+          kind: move
+    activationResources:
+      hold-person-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+      fear-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+      drain-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: hold-person
+        name: Hold person
+        action:
+          kind: free
+        placement: held
+        spend:
+          resource: hold-person-uses
+          amount: 1
+        rules: Hold a humanoid for up to 19 rounds on a failed DC 14 Will save.
+        outcomes:
+          - id: held
+            name: Held
+            effects:
+              - target: self
+                label: Hold person
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 19
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - *a6
+      - id: fear
+        name: Fear
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: fear-uses
+          amount: 1
+        rules: A DC 16 Will save reduces panic to one round of shaken.
+        outcomes:
+          - id: panicked
+            name: Panicked
+            effects:
+              - target: self
+                label: "Fear: panicked"
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 19
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: shaken
+            name: Shaken
+            effects:
+              - target: self
+                label: "Fear: shaken"
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: drain
+        name: Drain life
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: drain-uses
+          amount: 1
+        rules: A creature struck must make a DC 17 Will save or take 2d4 damage, which heals the wielder.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: rod-of-metal-and-mineral-detection
+    name: Rod of metal and mineral detection
+    price: 1050000
+    weight: 5
+    singleUnit: true
+    note: Caster level 9.
+    activations:
+      - id: detect
+        name: Detect metal or mineral
+        action:
+          kind: minutes
+          text: 1 full-round action
+        placement: held
+        rules: Find the direction of a chosen metal or mineral, or the largest deposit of metal within range.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: rod-of-negation
+    name: Rod of negation
+    price: 3700000
+    weight: 5
+    singleUnit: true
+    note: Caster level 15.
+    activationResources:
+      negate-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: negate
+        name: Negation ray
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: negate-uses
+          amount: 1
+        rules: Make a ranged touch attack against an item and apply greater dispel magic at caster level 15.
+        outcomes:
+          - id: suppressed
+            name: Suppressed
+            effects:
+              - target: self
+                label: Item suppressed
+                duration:
+                  kind: dice
+                  count: 1
+                  sides: 4
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: failed
+            name: Failed
+            effects: []
+  - id: rod-of-the-python
+    name: Rod of the python
+    type: weapon
+    price: 1300000
+    weight: 10
+    singleUnit: true
+    proficiency: simple
+    category: two-handed
+    damage:
+      small: 1d4
+      medium: 1d6
+    secondDamage:
+      small: 1d4
+      medium: 1d6
+    critical:
+      threat: 20
+      multiplier: 2
+    damageType: B
+    special:
+      - double
+      - monk
+    hands: 2
+    strength: full
+    groups:
+      - double
+      - monk
+    made:
+      - wood
+    note: Caster level 10. Good possessors only. If the snake is killed, wait 3 days before using the rod again.
+    fixed:
+      enhancement: 1
+      second:
+        enhancement: 1
+    activations:
+      - id: snake
+        name: Become a constrictor snake
+        action:
+          kind: standard
+        placement: held
+        rules: Command the rod to become a constrictor snake. Resolve its actions at the table.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: rod-of-rulership
+    name: Rod of rulership
+    price: 6000000
+    weight: 8
+    singleUnit: true
+    note: Caster level 20.
+    activationResources:
+      minutes:
+        kind: uses
+        capacity: 500
+        reset: never
+    activations:
+      - id: rule
+        name: Rule
+        action:
+          kind: standard
+        placement: held
+        rules: Command up to 300 HD of creatures within 120 ft. Creatures with Intelligence 12 or higher can resist with a DC 16 Will save. The rod crumbles at 0 minutes.
+        outcomes:
+          - id: minute
+            name: 1 minute
+            effects:
+              - target: self
+                label: Rulership
+                duration:
+                  kind: rounds
+                  rounds: 10
+                clock: owner-round
+                expiry:
+                  - end-encounter
+            spend:
+              resource: minutes
+              amount: 1
+          - id: ten
+            name: 10 minutes
+            effects:
+              - target: self
+                label: Rulership
+                duration:
+                  kind: rounds
+                  rounds: 100
+                clock: owner-round
+                expiry:
+                  - end-encounter
+            spend:
+              resource: minutes
+              amount: 10
+          - id: hour
+            name: 1 hour
+            effects:
+              - target: self
+                label: Rulership
+                duration:
+                  kind: rounds
+                  rounds: 600
+                clock: owner-round
+                expiry:
+                  - end-encounter
+            spend:
+              resource: minutes
+              amount: 60
+  - type: gear
+    section: adventuring
+    id: rod-of-security
+    name: Rod of security
+    price: 6100000
+    weight: 5
+    singleUnit: true
+    note: Caster level 20.
+    activationResources:
+      paradise-uses:
+        kind: uses
+        capacity: 1
+        reset: event
+        event: weekly use
+    activations:
+      - id: paradise
+        name: Pocket paradise
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: paradise-uses
+          amount: 1
+        rules: Take willing creatures to a pocket paradise. Its duration depends on the number of visitors.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: rod-of-splendor
+    name: Rod of splendor
+    price: 2500000
+    weight: 5
+    singleUnit: true
+    note: Caster level 12.
+    effects:
+      - kind: ability-bonus
+        ability: cha
+        value: 4
+        bonusType: enhancement
+    activationResources:
+      garb-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+      pavilion-uses:
+        kind: uses
+        capacity: 1
+        reset: event
+        event: weekly use
+    activations:
+      - id: garb
+        name: Noble garb
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: garb-uses
+          amount: 1
+        rules: Create fine clothing and accessories for up to 12 hours.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Noble garb
+                duration:
+                  kind: rounds
+                  rounds: 7200
+                clock: owner-round
+                expiry: []
+      - id: pavilion
+        name: Palatial tent
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: pavilion-uses
+          amount: 1
+        rules: Create a furnished palatial pavilion for up to 24 hours.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Palatial tent
+                duration:
+                  kind: rounds
+                  rounds: 14400
+                clock: owner-round
+                expiry: []
+  - id: rod-of-thunder-and-lightning
+    name: Rod of thunder and lightning
+    type: weapon
+    price: 3300000
+    weight: 5
+    singleUnit: true
+    proficiency: simple
+    category: light
+    damage: *a1
+    critical: *a2
+    damageType: B
+    special: *a3
+    hands: 1
+    strength: full
+    groups: *a4
+    made: *a5
+    note: Caster level 9.
+    fixed:
+      enhancement: 2
+    activationResources:
+      thunder-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+      lightning-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+      thunderclap-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+      lightning-stroke-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+      thunder-and-lightning-uses:
+        kind: uses
+        capacity: 1
+        reset: event
+        event: weekly use
+    activations:
+      - id: thunder
+        name: Thunder
+        action:
+          kind: free
+        placement: wielded
+        spend:
+          resource: thunder-uses
+          amount: 1
+        rules: On a mace hit, the target is stunned for one round unless it succeeds at a DC 16 Fortitude save.
+        outcomes:
+          - id: stunned
+            name: Stunned
+            effects:
+              - target: self
+                label: "Thunder: stunned"
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - *a6
+      - id: lightning
+        name: Lightning
+        action:
+          kind: free
+        placement: wielded
+        spend:
+          resource: lightning-uses
+          amount: 1
+        rules: On a mace hit, deal an additional 2d6 electricity damage.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: thunderclap
+        name: Thunderclap
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: thunderclap-uses
+          amount: 1
+        rules: "As shout: 2d6 sonic damage and deafened for 2d6 rounds. Fortitude DC 16 partial."
+        outcomes:
+          - &a7
+            id: deafened
+            name: Deafened
+            effects:
+              - target: self
+                label: "Thunderclap: deafened"
+                duration:
+                  kind: dice
+                  count: 2
+                  sides: 6
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - *a6
+      - id: lightning-stroke
+        name: Lightning stroke
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: lightning-stroke-uses
+          amount: 1
+        rules: As lightning bolt, dealing 9d6 electricity damage. Reflex DC 16 half.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: thunder-and-lightning
+        name: Thunder and lightning
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: thunder-and-lightning-uses
+          amount: 1
+        rules: Combine thunderclap and lightning stroke. Resolve Fortitude and Reflex saves at DC 16.
+        outcomes:
+          - *a7
+          - *a6
+  - id: rod-of-the-viper
+    name: Rod of the viper
+    type: weapon
+    price: 1900000
+    weight: 5
+    singleUnit: true
+    proficiency: simple
+    category: one-handed
+    damage:
+      small: 1d6
+      medium: 1d8
+    critical:
+      threat: 20
+      multiplier: 2
+    damageType: B
+    special: []
+    hands: 1
+    strength: full
+    groups:
+      - hammers
+    made:
+      - metal
+    note: Caster level 10. Evil possessors only. Its poison deals 1d3 Constitution damage per round for 6 rounds, Fortitude DC 16.
+    fixed:
+      enhancement: 2
+    activationResources:
+      serpent-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: serpent
+        name: Viper head
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: serpent-uses
+          amount: 1
+        rules: The mace head becomes a venomous viper for 10 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Viper head
+                duration:
+                  kind: rounds
+                  rounds: 100
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - id: rod-of-withering
+    name: Rod of withering
+    type: weapon
+    price: 2500000
+    weight: 5
+    singleUnit: true
+    proficiency: simple
+    category: light
+    damage: *a1
+    critical: *a2
+    damageType: B
+    special: *a3
+    hands: 1
+    strength: full
+    groups: *a4
+    made: *a5
+    note: Caster level 13. On a touch hit, deal 1d4 Strength and 1d4 Constitution damage, Fortitude DC 17 negates. A critical hit deals drain instead.
+    fixed:
+      enhancement: 1
+      noDamage: true
+  - type: gear
+    section: adventuring
+    id: rod-of-wonder
+    name: Rod of wonder
+    price: 1200000
+    weight: 5
+    singleUnit: true
+    note: Caster level 10.
+    activations:
+      - id: wonder
+        name: Wave the rod
+        action:
+          kind: standard
+        placement: held
+        rules: Roll percentile dice at the table and select the range you rolled. Resolve any saves and damage at the table.
+        outcomes:
+          - id: d01-05
+            name: "01-05: Slow (DC 15 Will)"
+            effects:
+              - target: self
+                label: Slow
+                duration:
+                  kind: rounds
+                  rounds: 10
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: d06-10
+            name: "06-10: Faerie fire"
+            effects: []
+          - id: d11-15
+            name: "11-15: Wielder deluded"
+            effects:
+              - target: self
+                label: Deluded
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: d16-20
+            name: "16-20: Gust of wind, windstorm (DC 14 Fortitude)"
+            effects:
+              - target: self
+                label: Gust of wind
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: d21-25
+            name: "21-25: Surface thoughts"
+            effects:
+              - target: self
+                label: Surface thoughts
+                duration:
+                  kind: dice
+                  count: 1
+                  sides: 4
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: d26-30
+            name: "26-30: Stinking cloud at 30 ft (DC 15 Fortitude)"
+            effects:
+              - target: self
+                label: Stinking cloud
+                duration:
+                  kind: rounds
+                  rounds: 10
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: d31-33
+            name: "31-33: Heavy rain"
+            effects:
+              - target: self
+                label: Heavy rain
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: d34-36
+            name: "34-36: Summon rhino, elephant or mouse"
+            effects: []
+          - id: d37-46
+            name: "37-46: Lightning bolt 6d6 (DC 15 Reflex)"
+            effects: []
+          - id: d47-49
+            name: "47-49: Butterflies blind within 25 ft (DC 14 Reflex)"
+            effects:
+              - target: self
+                label: Butterflies
+                duration:
+                  kind: rounds
+                  rounds: 2
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: d50-53
+            name: "50-53: Enlarge person (DC 13 Fortitude)"
+            effects: []
+          - id: d54-58
+            name: "54-58: Darkness"
+            effects: []
+          - id: d59-62
+            name: "59-62: Grass growth"
+            effects: []
+          - id: d63-65
+            name: "63-65: Object turns ethereal"
+            effects: []
+          - id: d66-69
+            name: "66-69: Wielder shrinks two sizes"
+            effects:
+              - target: self
+                label: Shrunk
+                duration:
+                  kind: rounds
+                  rounds: 14400
+                clock: owner-round
+                expiry: []
+          - id: d70-79
+            name: "70-79: Fireball 6d6 (DC 15 Reflex)"
+            effects: []
+          - id: d80-84
+            name: "80-84: Wielder invisible"
+            effects: []
+          - id: d85-87
+            name: "85-87: Leaves grow on target"
+            effects: []
+          - id: d88-90
+            name: "88-90: 10–40 gems"
+            effects: []
+          - id: d91-95
+            name: "91-95: Blinding colors (DC 15 Fortitude)"
+            effects:
+              - target: self
+                label: Blinding colors
+                duration:
+                  kind: dice
+                  count: 1
+                  sides: 6
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: d96-97
+            name: "96-97: Permanent color change"
+            effects: []
+          - id: d98-100
+            name: "98-100: Flesh to stone or stone to flesh (DC 18 Fortitude)"
+            effects: []

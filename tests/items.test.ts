@@ -6,12 +6,12 @@ describe('equipment catalog', () => {
   const coreItems = coreCatalog.items.filter(({ id }) => coreCatalog.sourceIdByKind.items[id] === 'core');
   const count = (predicate: (item: typeof coreItems[number]) => boolean) => coreItems.filter(predicate).length;
   it('has the Core goods', () => {
-    expect(count(({ type }) => type === 'weapon')).toBe(73);
+    expect(count(({ type }) => type === 'weapon')).toBe(79);
     expect(count(({ type }) => type === 'ammunition')).toBe(6);
     // Includes the Mithral full plate of speed.
     expect(count(({ type }) => type === 'armor')).toBe(13);
     expect(count(({ type }) => type === 'shield')).toBe(6);
-    expect(count((item) => item.type === 'gear' && item.section === 'adventuring')).toBe(89);
+    expect(count((item) => item.type === 'gear' && item.section === 'adventuring')).toBe(119);
     expect(count((item) => item.type === 'gear' && item.section === 'substance')).toBe(11);
     expect(count((item) => item.type === 'gear' && item.section === 'component')).toBe(66);
     expect(count((item) => item.type === 'gear' && item.section === 'tool')).toBe(18);

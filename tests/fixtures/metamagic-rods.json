@@ -1,0 +1,386 @@
+[
+  {
+    "owner": "core",
+    "family": "enlarge",
+    "familyName": "enlarge",
+    "power": "Enlarge Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "core",
+    "family": "extend",
+    "familyName": "extend",
+    "power": "Extend Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "core",
+    "family": "silent",
+    "familyName": "silent",
+    "power": "Silent Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "core",
+    "family": "empower",
+    "familyName": "empower",
+    "power": "Empower Spell",
+    "kind": "free",
+    "prices": [
+      900000,
+      3250000,
+      7300000
+    ]
+  },
+  {
+    "owner": "core",
+    "family": "maximize",
+    "familyName": "maximize",
+    "power": "Maximize Spell",
+    "kind": "free",
+    "prices": [
+      1400000,
+      5400000,
+      12150000
+    ]
+  },
+  {
+    "owner": "core",
+    "family": "quicken",
+    "familyName": "quicken",
+    "power": "Quicken Spell",
+    "kind": "swift",
+    "prices": [
+      3500000,
+      7550000,
+      17000000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "merciful",
+    "familyName": "merciful",
+    "power": "Merciful Spell",
+    "kind": "free",
+    "prices": [
+      150000,
+      550000,
+      1225000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "bouncing",
+    "familyName": "bouncing",
+    "power": "Bouncing Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "disruptive",
+    "familyName": "disruptive",
+    "power": "Disruptive Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "ectoplasmic",
+    "familyName": "ectoplasmic",
+    "power": "Ectoplasmic Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "elemental-acid",
+    "familyName": "elemental (acid)",
+    "power": "Elemental Spell (acid)",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "elemental-cold",
+    "familyName": "elemental (cold)",
+    "power": "Elemental Spell (cold)",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "elemental-electricity",
+    "familyName": "elemental (electricity)",
+    "power": "Elemental Spell (electricity)",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "elemental-fire",
+    "familyName": "elemental (fire)",
+    "power": "Elemental Spell (fire)",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "focused",
+    "familyName": "focused",
+    "power": "Focused Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "intensified",
+    "familyName": "intensified",
+    "power": "Intensified Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "lingering",
+    "familyName": "lingering",
+    "power": "Lingering Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "reach",
+    "familyName": "reach",
+    "power": "Reach Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "selective",
+    "familyName": "selective",
+    "power": "Selective Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "persistent",
+    "familyName": "persistent",
+    "power": "Persistent Spell",
+    "kind": "free",
+    "prices": [
+      900000,
+      3250000,
+      7300000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "sickening",
+    "familyName": "sickening",
+    "power": "Sickening Spell",
+    "kind": "free",
+    "prices": [
+      900000,
+      3250000,
+      7300000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "thundering",
+    "familyName": "thundering",
+    "power": "Thundering Spell",
+    "kind": "free",
+    "prices": [
+      900000,
+      3250000,
+      7300000
+    ]
+  },
+  {
+    "owner": "apg",
+    "family": "dazing",
+    "familyName": "dazing",
+    "power": "Dazing Spell",
+    "kind": "free",
+    "prices": [
+      1400000,
+      5400000,
+      12150000
+    ]
+  },
+  {
+    "owner": "ue",
+    "family": "flaring",
+    "familyName": "flaring",
+    "power": "Flaring Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "ue",
+    "family": "piercing",
+    "familyName": "piercing",
+    "power": "Piercing Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "ue",
+    "family": "rime",
+    "familyName": "rime",
+    "power": "Rime Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "ue",
+    "family": "toppling",
+    "familyName": "toppling",
+    "power": "Toppling Spell",
+    "kind": "free",
+    "prices": [
+      300000,
+      1100000,
+      2450000
+    ]
+  },
+  {
+    "owner": "ue",
+    "family": "burning",
+    "familyName": "burning",
+    "power": "Burning Spell",
+    "kind": "free",
+    "prices": [
+      900000,
+      3250000,
+      7300000
+    ]
+  },
+  {
+    "owner": "ue",
+    "family": "concussive",
+    "familyName": "concussive",
+    "power": "Concussive Spell",
+    "kind": "free",
+    "prices": [
+      900000,
+      3250000,
+      7300000
+    ]
+  },
+  {
+    "owner": "ue",
+    "family": "thanatopic",
+    "familyName": "thanatopic",
+    "power": "Thanatopic Spell",
+    "kind": "free",
+    "prices": [
+      900000,
+      3250000,
+      7300000
+    ]
+  },
+  {
+    "owner": "ue",
+    "family": "threnodic",
+    "familyName": "threnodic",
+    "power": "Threnodic Spell",
+    "kind": "free",
+    "prices": [
+      900000,
+      3250000,
+      7300000
+    ]
+  },
+  {
+    "owner": "ue",
+    "family": "echoing",
+    "familyName": "echoing",
+    "power": "Echoing Spell",
+    "kind": "free",
+    "prices": [
+      1400000,
+      5400000,
+      12150000
+    ]
+  }
+]

@@ -211,7 +211,9 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   const item = find(catalog, purchase.itemId);
   if (!item) return refuse('That item is not in the catalog.');
   if (!Number.isInteger(purchase.quantity) || purchase.quantity < 1) return refuse('Enter a quantity of at least 1.');
-  if ((item.uses || item.activationResources) && purchase.quantity !== 1) return refuse(`${item.name} is bought one at a time.`);
+  if ((item.uses || item.activationResources || item.singleUnit) && purchase.quantity !== 1) {
+    return refuse(`${item.name} is bought one at a time.`);
+  }
   if (item.lootOnly && !purchase.free && !purchase.crafted) return refuse(`${item.name} has no market price. Loot it instead.`);
   let paid: number | undefined;
   if (item.type === 'gear') {
@@ -226,7 +228,8 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   const strengthRating = rated ? purchase.strengthRating ?? 0 : undefined;
   const fixed = item.type === 'weapon' ? item.fixed : undefined;
   if (fixed && purchase.custom) return refuse('Its magic is fixed.');
-  const custom = fixed ?? normalizeCustom(catalog, purchase.custom ?? {});
+  const custom = fixed ? { enhancement: fixed.enhancement, abilities: fixed.abilities, second: fixed.second, choices: fixed.choices }
+    : normalizeCustom(catalog, purchase.custom ?? {});
   let spellFields: Pick<InventoryEntry, 'spellId' | 'spellLevel' | 'casterLevel' | 'spellKind' | 'cursed'> = {};
   let charges: number | undefined;
   if (item.type === 'spell-item') {
@@ -269,7 +272,7 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
     ...(item.type === 'spell-item' && item.form === 'wand' ? { usesLeft: charges!, usesTotal: wandCharges }
       : item.uses ? { usesLeft: item.uses.count, usesTotal: item.uses.count } : {}),
     // A copy with its own resources never joins a stack.
-    ...(item.activationResources ? { activationState: {} } : {}),
+    ...(item.activationResources || item.singleUnit ? { activationState: {} } : {}),
   };
   const entries = merge(inventory.entries, added);
   const target = entries.find((entry) => entry.key === added.key)
@@ -407,7 +410,7 @@ export function setUses(inventory: Inventory, key: string, left: number, total: 
 
 export const handsUsed = (entry: InventoryEntry, item: Item | undefined) => {
   if (!item || entry.location !== 'equipped') return { main: false, off: false };
-  if (item.type === 'weapon' || (item.type === 'gear' && entry.form === 'weapon')) {
+  if (item.type === 'weapon' || (item.type === 'gear' && entry.form)) {
     return entry.grip === 'two-handed' ? { main: true, off: true } : { main: entry.grip === 'main', off: entry.grip === 'off' };
   }
   if (item.type === 'shield' && !item.handsFree) return { main: false, off: true };
@@ -609,7 +612,8 @@ export function equipAt(inventory: Inventory, catalog: Catalog, key: string, loc
   return equip(inventory, catalog, key, location.kind === 'grip' ? location.grip : undefined);
 }
 
-export const isHoldableGear = (item: Item) => item.type === 'gear' && Boolean(item.activations?.some(({ placement }) => placement === 'held'));
+export const isHoldableGear = (item: Item) => item.type === 'gear' && Boolean(item.heldEffects?.length
+  || item.weaponForms?.length || item.activations?.some(({ placement }) => placement === 'held'));
 export const unequip = (inventory: Inventory, key: string) => setLocation(inventory, key, 'carried');
 
 const poundsText = (pounds: number) => String(Math.round(pounds * 100) / 100);

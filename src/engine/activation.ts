@@ -4,7 +4,7 @@ import type {
 } from '../catalog/types';
 import { emptySession, type ActivationRecord, type CharacterChoices, type Inventory, type InventoryEntry, type TableSession } from './character';
 import { customName } from './customization';
-import { handsUsed, removeEntry, use, type Ids } from './inventory';
+import { handsTaken, removeEntry, use, type Ids } from './inventory';
 import { rechargeLevel, staffCasting, type casterClasses } from './staves';
 
 /** Everything an activated-item action returns: the whole character update, or why nothing changed. */
@@ -116,18 +116,21 @@ export function durationText(duration: ActivationDuration, casterLevel?: number)
     case 'charges-left': return 'rounds equal to charges left';
   }
 }
-export function resourceText(definition: ActivationResource, left: number): string {
-  const unit = definition.kind === 'round-pool' ? 'rounds' : definition.kind === 'charges' ? 'charges' : 'uses';
+const resourceUnit = (definition: ActivationResource, id?: string) =>
+  id === 'minutes' ? 'minute' : id === 'charges' || definition.kind === 'charges' ? 'charge' : definition.kind === 'round-pool' ? 'round' : 'use';
+
+export function resourceText(definition: ActivationResource, left: number, id?: string): string {
+  const unit = resourceUnit(definition, id);
   const reset = definition.kind === 'round-pool' ? (definition.reset === 'rest' ? ' per day' : '')
     : definition.reset === 'rest' ? ' per day' : definition.reset === 'event' ? ` per ${definition.event ?? 'event'}` : '';
-  return `${left} of ${definition.capacity} ${unit} left${reset}`;
+  return `${left} of ${definition.capacity} ${unit}s left${reset}`;
 }
 
 /** Counters for the Inventory page: what each resource of an entry has left. */
 export function counterNotes(catalog: Catalog, entry: InventoryEntry): string[] {
   return powersOf(catalog, entry).flatMap(({ propertyId, resources }) => Object.entries(resources).map(([id, definition]) => ({ id, definition, propertyId })))
     .filter(({ id, propertyId }, index, all) => all.findIndex((other) => other.id === id && other.propertyId === propertyId) === index)
-    .map(({ id, definition, propertyId }) => resourceText(definition, balanceOf(entry, propertyId, { [id]: definition }, id)));
+    .map(({ id, definition, propertyId }) => resourceText(definition, balanceOf(entry, propertyId, { [id]: definition }, id), id));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -147,11 +150,12 @@ export interface ActivationRow {
   durations: string[];
   resource?: string;
   casting?: ReturnType<typeof staffCasting> & { level: number };
-  form?: { label: 'Change to lance' | 'Change to staff' };
+  forms?: { id?: string; label: string; action: string }[];
+  formName?: string;
   /** Set when the power can't start now. */
   unmet?: string;
   trigger?: string;
-  outcomes: { id: string; name: string; roll?: { min: number; max: number; label: string }; targets: number }[];
+  outcomes: { id: string; name: string; rules?: string; roll?: { min: number; max: number; label: string }; targets: number }[];
   records: ActivationRecord[];
   active: boolean;
   /** Recovery that happens at the table and the first row that shows it. */
@@ -161,17 +165,17 @@ export interface ActivationRow {
 export function activationRows(catalog: Catalog, choices: CharacterChoices, casters: ReturnType<typeof casterClasses> = []): ActivationRow[] {
   const records = choices.session?.itemActivations ?? [];
   const shownRecovery = new Set<string>();
-  return allPowers(catalog, choices.inventory).flatMap((ref): ActivationRow[] => {
+  const rows = allPowers(catalog, choices.inventory).flatMap((ref): ActivationRow[] => {
     if (ref.entry.location === 'stored') return [];
     const { activation, entry } = ref;
     const casting = activation.spell && { ...staffCasting(catalog, casters, activation.spell), level: activation.spell.level };
     const level = rechargeLevel(ref.item);
     const suffix = level === 1 ? 'st' : level === 2 ? 'nd' : level === 3 ? 'rd' : 'th';
     const rechargeLabel = `Recharge ${ref.ownerName}${level ? ` · ${level}${suffix}-level spell or slot` : ''}`;
-    const form = ref.item.type === 'gear' && ref.item.weaponForm && entry.location === 'equipped' && !entry.worn && ref.item.activations?.[0] === activation
-      ? { label: entry.form ? 'Change to staff' as const : 'Change to lance' as const } : undefined;
     const id = powerId(entry.key, ref.propertyId, activation.id);
     const own = records.filter((record) => record.entryKey === entry.key && record.propertyId === ref.propertyId && record.power === activation.id);
+    const placement = placementProblem(ref);
+    if (placement && !own.length && (activation.placement === 'held' || activation.placement === 'wielded')) return [];
     const spend = activation.spend;
     const shown = spend ?? activation.outcomes.find((outcome) => outcome.spend)?.spend;
     const pool = activation.outcomes.flatMap(({ effects }) => effects).find(({ duration }) => duration.kind === 'round-pool');
@@ -186,20 +190,19 @@ export function activationRows(catalog: Catalog, choices: CharacterChoices, cast
       ? { resource: resourceId, kind: definition.reset === 'recharge' ? 'recharge' as const : 'restore' as const,
         label: definition.reset === 'recharge' ? rechargeLabel : `Recover ${definition.event ?? 'allowance'}` } : undefined;
     if (recovery) shownRecovery.add(recoveryKey);
-    const unmet = placementProblem(ref) ?? (cooldown ? `Ready again in ${plural(cooldown.rounds ?? 0, 'round')}.` : undefined);
+    const unmet = placement ?? (cooldown ? `Ready again in ${plural(cooldown.rounds ?? 0, 'round')}.` : undefined);
     return [{
       id, entryKey: entry.key, ...(ref.propertyId ? { propertyId: ref.propertyId } : {}), power: activation.id,
       itemName: ref.ownerName, name: activation.name, action: actionText(activation.action), rules: activation.rules,
       durations: [...new Set(activation.outcomes.flatMap(({ effects }) => effects.map(({ duration }) => durationText(duration, casting?.casterLevel))))],
       ...(casting ? { casting } : {}),
-      ...(form ? { form } : {}),
-      ...(definition && balance !== undefined ? { resource: resourceText(definition, balance) } : {}),
+      ...(definition && balance !== undefined ? { resource: resourceText(definition, balance, resourceId) } : {}),
       ...(unmet ? { unmet } : {}),
       ...(activation.trigger ? { trigger: activation.trigger } : {}),
       outcomes: activation.outcomes.map((outcome) => {
         const dice = outcome.effects.map(({ duration }) => duration).find((duration) => duration.kind === 'dice');
         const targets = outcome.effects.filter(({ target }) => target === 'target').length;
-        return { id: outcome.id, name: outcome.name ?? activation.name, targets,
+        return { id: outcome.id, name: outcome.name ?? activation.name, rules: outcome.rules, targets,
           ...(dice?.kind === 'dice' ? { roll: { ...diceBounds(dice), label: diceText(dice) } } : {}) };
       }),
       records: own.filter(({ kind }) => kind !== 'cooldown'),
@@ -207,6 +210,22 @@ export function activationRows(catalog: Catalog, choices: CharacterChoices, cast
       ...(recovery ? { recovery } : {}),
     }];
   });
+  for (const entry of choices.inventory?.entries ?? []) {
+    if (entry.location !== 'equipped' || entry.worn) continue;
+    const item = catalog.items.find(({ id }) => id === entry.itemId);
+    if (!item || (item.type !== 'gear' && item.type !== 'weapon') || !item.weaponForms) continue;
+    const current = item.weaponForms.find(({ id }) => id === entry.form);
+    const forms: NonNullable<ActivationRow['forms']> = item.weaponForms
+      .filter(({ id }) => id !== current?.id)
+      .map((form) => ({ id: form.id, label: `Change to ${form.name}`, action: actionText(form.action) }));
+    if (current) forms.push({ label: 'Change back', action: actionText({ kind: current.action.revert ?? current.action.kind }) });
+    const formName = current?.name ?? item.name;
+    const first = rows.find((row) => row.entryKey === entry.key);
+    if (first) Object.assign(first, { forms, formName });
+    else rows.push({ id: `${entry.key}:forms`, entryKey: entry.key, power: '', itemName: item.name, name: '', action: '',
+      rules: '', durations: [], outcomes: [], records: [], active: false, forms, formName });
+  }
+  return rows;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -293,7 +312,7 @@ export function activate(catalog: Catalog, choices: CharacterChoices, request: A
   }
   for (const [resource, amount] of needs) {
     const left = balanceOf(entry, request.propertyId, ref.resources, resource);
-    const unit = { 'round-pool': 'round', charges: 'charge', uses: 'use' }[ref.resources[resource]!.kind];
+    const unit = resourceUnit(ref.resources[resource]!, resource);
     if (left < amount) return refuse(`${item.name} has ${plural(left, unit)} left.`);
   }
 
@@ -359,22 +378,28 @@ function replaceRecords(choices: CharacterChoices, itemActivations: ActivationRe
 const recordsOf = (choices: CharacterChoices) => choices.session?.itemActivations ?? [];
 
 /** Changes the form of a held entry without changing its charges or identity. */
-export function switchForm(catalog: Catalog, choices: CharacterChoices, entryKey: string): ActivationResult {
+export function switchForm(catalog: Catalog, choices: CharacterChoices, entryKey: string, formId?: string): ActivationResult {
   const inventory = choices.inventory;
   const entry = inventory?.entries.find(({ key }) => key === entryKey);
   const item = entry && catalog.items.find(({ id }) => id === entry.itemId);
-  if (!inventory || !entry || entry.location !== 'equipped' || entry.worn || item?.type !== 'gear' || !item.weaponForm) {
-    return refuse('Hold a staff that can change form first.');
+  if (!inventory || !entry || entry.location !== 'equipped' || entry.worn || !item
+    || (item.type !== 'gear' && item.type !== 'weapon') || !item.weaponForms) {
+    return refuse('Hold an item that can change form first.');
   }
-  if (!entry.form && inventory.entries.some((other) => {
-    if (other === entry) return false;
-    const hands = handsUsed(other, catalog.items.find(({ id }) => id === other.itemId));
-    return hands.main || hands.off;
-  })) return refuse('Free your other hand first.');
-  const { form, grip: _grip, ...fields } = entry;
-  const updated: InventoryEntry = form ? fields : { ...fields, form: 'weapon', grip: 'two-handed' };
+  if (entry.form === formId) return refuse('That form is already active.');
+  const form = item.weaponForms.find(({ id }) => id === formId);
+  if (formId && !form) return refuse('That weapon form is unavailable.');
+  const weapon = form ? catalog.items.find(({ id }) => id === form.weapon) : item;
+  if (form && weapon?.type !== 'weapon') return refuse('That weapon form is unavailable.');
+  const taken = handsTaken(inventory, catalog, entry.key);
+  const grip = weapon?.type !== 'weapon' ? undefined
+    : weapon.category === 'two-handed' || (weapon.category === 'ranged' && weapon.hands === 2) ? 'two-handed'
+    : (form && entry.grip === 'off') || (taken.main && !taken.off && weapon.hands === 1) ? 'off' : 'main';
+  if (grip && (grip === 'two-handed' ? taken.main || taken.off : taken[grip])) return refuse('Free your other hand first.');
+  const { form: _form, grip: _grip, ...fields } = entry;
+  const updated: InventoryEntry = { ...fields, ...(form ? { form: form.id } : {}), ...(grip ? { grip } : {}) };
   return {
-    ok: true, note: `${item.name} · ${form ? 'staff' : 'lance'}`,
+    ok: true, note: `${item.name} · ${form?.name ?? item.name}`,
     choices: { ...choices, inventory: { ...inventory, entries: inventory.entries.map((other) => other === entry ? updated : other) } },
   };
 }

@@ -408,6 +408,7 @@ const itemBase = {
   weight: z.number().min(0).max(10_000),
   smallWeight: z.enum(['half', 'quarter']).optional(),
   bundle: z.number().int().min(1).max(1000).optional(),
+  singleUnit: z.literal(true).optional(),
   note: z.string().trim().min(1).optional(),
   tradeGood: z.literal(true).optional(),
   consumable: z.literal(true).optional(),
@@ -450,13 +451,22 @@ const firearmAmmo = z.strictObject({
   scatterMisfire: z.number().int().min(0).max(4).optional(),
   scatterOnly: z.literal(true).optional(),
 });
+const fixedWeaponMagic = {
+  enhancement: activationInt(5), abilities: z.array(id).optional(),
+  second: z.strictObject({ enhancement: z.number().int().min(0).max(5), abilities: z.array(id).optional() }).optional(),
+};
+const formAction = z.enum(['free', 'swift', 'move']);
+const weaponForms = z.array(z.strictObject({
+  id, name: z.string().trim().min(1), weapon: id, ...fixedWeaponMagic,
+  action: z.strictObject({ kind: formAction, revert: formAction.optional() }),
+})).min(1).optional();
 const weapon = z.strictObject({
   ...itemBase,
   type: z.literal('weapon'),
   fixed: z.strictObject({
-    enhancement: activationInt(5), abilities: z.array(id).optional(),
-    second: z.strictObject({ enhancement: z.number().int().min(0).max(5), abilities: z.array(id).optional() }).optional(),
+    ...fixedWeaponMagic, noDamage: z.literal(true).optional(), choices: z.record(id, z.string().min(1)).optional(),
   }).optional(),
+  weaponForms,
   proficiency: z.enum(['simple', 'martial', 'exotic']),
   category: z.enum(['unarmed', 'light', 'one-handed', 'two-handed', 'ranged']),
   damage: dicePair.nullable(),
@@ -511,7 +521,7 @@ const priceRangeIssue = { path: ['priceRange'], message: 'price must equal the m
 const gear = z.strictObject({
   ...itemBase,
   type: z.literal('gear'),
-  weaponForm: z.strictObject({ weapon: id, enhancement: activationInt(5) }).optional(),
+  weaponForms,
   section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component', 'food', 'entertainment', 'trade', 'wondrous']),
   priceRange: priceRange.optional(),
   wornOnly: z.literal(true).optional(),

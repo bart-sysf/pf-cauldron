@@ -314,7 +314,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
             <template v-else>
             <button v-if="isCustomizable(item)" type="button" class="button button-secondary" @click="openCustomizer(item)">Customize</button>
             <label :for="`buy-${item.id}`" class="visually-hidden">Quantity</label>
-            <input v-if="!item.uses && !item.activationResources" :id="`buy-${item.id}`" :value="quantityOf(item)" type="number" min="1" step="1" class="equipment-quantity"
+            <input v-if="!item.uses && !item.activationResources && !item.singleUnit" :id="`buy-${item.id}`" :value="quantityOf(item)" type="number" min="1" step="1" class="equipment-quantity"
               @input="quantities[item.id] = Number(($event.target as HTMLInputElement).value)" />
             <template v-if="item.type === 'gear' && item.priceRange">
               <label :for="`price-${item.id}`" class="section-note">Price <span class="visually-hidden">in gp</span></label>

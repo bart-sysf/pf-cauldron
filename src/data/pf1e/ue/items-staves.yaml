@@ -2757,9 +2757,12 @@ entries:
                 clock: owner-round
                 expiry:
                   - end-encounter
-    weaponForm:
-      weapon: lance
-      enhancement: 2
+    weaponForms:
+      - id: lance
+        name: Lance
+        weapon: lance
+        enhancement: 2
+        action: { kind: swift, revert: free }
   - id: staff-of-the-hierophant
     name: Staff of the Hierophant
     type: weapon
