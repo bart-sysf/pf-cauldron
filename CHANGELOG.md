@@ -1,3 +1,17 @@
+# [1.40.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.39.0...v1.40.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* clarify wondrous item rules and gear checks ([f31f8d2](https://github.com/bart-sysf/pf-cauldron/commit/f31f8d2292dd0dc386a8c359189a1ca761847dad))
+* preserve gear type narrowing in catalog tests ([01de887](https://github.com/bart-sysf/pf-cauldron/commit/01de887f4f992bc7df27d6db6cb144c483bd3c40))
+
+
+### Features
+
+* add the wondrous items catalog ([29d6314](https://github.com/bart-sysf/pf-cauldron/commit/29d6314aaadbc37544550fbbc407a159678ce501))
+* specify Stone of Alarm catalog entry ([0b27a78](https://github.com/bart-sysf/pf-cauldron/commit/0b27a78b507626c2b4449978e6a95eb3ca707711))
+
 # [1.39.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.38.0...v1.39.0) (2026-12-01)
 
 
