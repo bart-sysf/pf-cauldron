@@ -33,8 +33,7 @@ const situational = computed(() => {
     lines.push(`${signed(value)} ${target === 'ac' ? 'AC' : 'CMD'} ${vsText(vs)} · ${sources.join(', ')}`);
   }
   for (const { kind, label } of props.combat.defenses) {
-    if (kind === 'dr' && label.endsWith('against your challenge target')) lines.push(label);
-    if (kind === 'resist' || kind === 'immunity') lines.push(label);
+    if (kind === 'dr' || kind === 'sr' || kind === 'resist' || kind === 'immunity') lines.push(label);
   }
   if (denied.value) lines.push('You lose your Dex bonus to AC and Dodge');
   return lines;
