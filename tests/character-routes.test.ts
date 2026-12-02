@@ -15,6 +15,7 @@ describe('character page URLs', () => {
     { mode: 'companion' },
     { mode: 'spells' },
     { mode: 'table' },
+    { mode: 'print' },
     { mode: 'settings' },
     { mode: 'homebrew' },
     ...characterSteps.flatMap((section): CharacterView[] => [
@@ -48,6 +49,12 @@ describe('character page URLs', () => {
     expect(characterHref({ mode: 'companion' }, 'abc')).toBe('/companion/?character=abc');
     expect(characterRoute(new URL('/companion/?character=a', origin))).toEqual({ kind: 'character', view: { mode: 'companion' }, id: 'a' });
     expect(characterRoute(new URL('/companion/', origin))).toEqual({ kind: 'choose', view: { mode: 'companion' } });
+  });
+
+  it('routes the print sheet page', () => {
+    expect(characterRoute(new URL('/print/?character=abc', origin))).toEqual({ kind: 'character', view: { mode: 'print' }, id: 'abc' });
+    expect(characterHref({ mode: 'print' }, 'abc')).toBe('/print/?character=abc');
+    expect(characterRoute(new URL('/print/', origin))).toEqual({ kind: 'choose', view: { mode: 'print' } });
   });
 
   it('routes the At the table page', () => {

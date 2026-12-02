@@ -32,6 +32,7 @@ import { flash, flashPending } from './useFlash';
 import { captureInstallPrompt } from './useInstall';
 import CharacterActions from './CharacterActions.vue';
 import CharacterHeader from './CharacterHeader.vue';
+import PrintSheet from './PrintSheet.vue';
 import CharacterNav from './CharacterNav.vue';
 import CharacterReview from './CharacterReview.vue';
 import DashboardStats from './DashboardStats.vue';
@@ -161,6 +162,7 @@ const editorLabel = computed(() => section.value
 const destinationTitle = computed(() => destination.value.mode === 'dashboard' ? 'Dashboard'
   : destination.value.mode === 'settings' || destination.value.mode === 'homebrew' ? 'Choose a character'
   : destination.value.mode === 'table' ? 'Choose a character for the table'
+  : destination.value.mode === 'print' ? 'Choose a character to print'
   : destination.value.mode === 'level-up' ? 'Choose a character to level up'
     : destination.value.mode === 'shop' ? 'Choose a character for the shop'
       : destination.value.mode === 'inventory' ? 'Choose a character for the inventory'
@@ -291,7 +293,7 @@ async function showLocation({ journey, focus = true, reload = false }: {
     phase.value = 'character';
     if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
     if (journey === 'finish') session.choices.creationStep = null;
-    title(route.view.mode === 'level-up' ? (route.level ? `Edit level ${route.level}` : 'Level up') : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'homebrew' ? 'Homebrew' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'craft' ? 'Craft' : route.view.mode === 'companion' ? (companion.value?.label ?? 'Companion') : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    title(route.view.mode === 'level-up' ? (route.level ? `Edit level ${route.level}` : 'Level up') : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'print' ? 'Print sheet' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'homebrew' ? 'Homebrew' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'craft' ? 'Craft' : route.view.mode === 'companion' ? (companion.value?.label ?? 'Companion') : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
     await nextTick();
     if (navigation !== routeSequence) return;
     if (route.field) {
@@ -638,7 +640,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
 <template>
   <CharacterHeader v-if="phase === 'character' && active" :name="characterName(choices.name)" :identity="identityLine"
     :status="saveState.label" :status-tone="saveState.tone" :status-action="saveState.action" :heading="false"
-    :settings-href="characterHref({ mode: 'settings' }, activeId)"
+    :settings-href="characterHref({ mode: 'settings' }, activeId)" :print-href="characterHref({ mode: 'print' }, activeId)"
     :sync-status="activeSyncStatus" @sync="openSyncDialog" @sync-status="openSyncStatus"
     @retry="save()" @reload="showLocation({ reload: true })" @delete="openDelete" @export="exportCharacter" />
   <header v-else class="app-header">
@@ -714,6 +716,10 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
     <LevelUp :key="`${activeId}:${editLevel ?? 'new'}`" :catalog="catalog" :choices="choices" :result="current" :session="active" :block="levelUpBlock"
       :edit-level="editLevel" :focus-field="focusField"
       :dashboard-href="dashboardHref" :edit-href="editHref" @reload="showLocation({ reload: true })" @applied="levelApplied" />
+  </main>
+
+  <main v-else-if="active && view.mode === 'print'" class="editor editor-sheet print-page">
+    <PrintSheet :key="activeId" :catalog="catalog" :choices="choices" :back-href="dashboardHref" />
   </main>
 
   <main v-else-if="active && view.mode === 'table'" class="editor editor-sheet">

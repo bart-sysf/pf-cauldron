@@ -14,6 +14,7 @@ import { parseLinkFragment } from '../sync/tokens';
 import CharacterReview from './CharacterReview.vue';
 import DashboardStats from './DashboardStats.vue';
 import FlashNotices from './FlashNotices.vue';
+import PrintSheet from './PrintSheet.vue';
 import { flash } from './useFlash';
 
 const props = defineProps<{ catalog: Catalog }>();
@@ -25,6 +26,7 @@ const updatedAt = ref('');
 const error = ref('');
 const loading = ref(true);
 const savedId = ref('');
+const printing = ref(false);
 const now = ref(new Date());
 const link = typeof location === 'undefined' ? null : parseLinkFragment(location.hash);
 
@@ -112,10 +114,14 @@ const noEdit = () => '';
       <div class="actions"><a class="button button-primary" href="/">Go to your characters</a></div>
     </div>
   </main>
+  <main v-else-if="choices && printing" class="editor editor-sheet print-page">
+    <PrintSheet :catalog="catalog" :choices="choices" @close="printing = false" />
+  </main>
   <main v-else-if="choices && result" class="editor editor-sheet">
     <div class="shared-actions">
       <button v-if="!savedId" type="button" class="button button-primary" @click="saveCopy">Save a copy to this device</button>
       <a v-else class="button button-primary" :href="characterHref({ mode: 'dashboard' }, savedId)">Open your copy</a>
+      <button type="button" class="button button-secondary" @click="printing = true">Print sheet</button>
       <p class="shared-status" role="status">Read-only · updated {{ relativeTime(updatedAt, now) }}</p>
       <p v-if="error" class="error" role="alert">{{ error }}</p>
     </div>
