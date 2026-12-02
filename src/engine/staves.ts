@@ -1,4 +1,4 @@
-import type { Catalog, Item, ItemActivation } from '../catalog/types';
+import type { Catalog, Item, ItemActivation, Weapon } from '../catalog/types';
 import type { evaluateCharacter } from './character';
 import { spellLevelFor } from './spell-progression';
 
@@ -21,3 +21,7 @@ export function staffCasting(catalog: Catalog, casters: ReturnType<typeof caster
 }
 
 export const rechargeLevel = (item: Item) => Math.max(0, ...(item.activations ?? []).map(({ spell }) => spell?.level ?? 0));
+
+/** Fixed weapon staves use quarterstaff feats while keeping their own inventory IDs. */
+export const staffWeaponType = (weapon: Weapon) =>
+  weapon.fixed && weapon.special.includes('double') && weapon.activations?.some(({ spell }) => spell) ? 'quarterstaff' : weapon.id;

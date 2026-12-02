@@ -169,7 +169,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Alter Self (you); duration 1 min./level (D).
+        rules: 1 charge. Assume the form of a Small or Medium humanoid and gain the form’s listed traits.
         outcomes:
           - id: cast
             effects: []
@@ -212,7 +212,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Expeditious Retreat (you); duration 1 min./level (D).
+        rules: 1 charge. Increase your land speed by 30 feet as an enhancement bonus.
         outcomes:
           - id: cast
             effects: []
@@ -228,7 +228,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Baleful Polymorph (one creature); duration permanent.
+        rules: 2 charges. Turn the target into a Small or smaller animal, potentially replacing its mind as well.
         outcomes:
           - id: cast
             effects: []
@@ -244,7 +244,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Polymorph (living creature touched); duration 1 min/level (D).
+        rules: 2 charges. Give a willing subject one of several creature forms with the corresponding traits.
         outcomes:
           - id: cast
             effects: []
@@ -260,7 +260,7 @@ entries:
         spend:
           resource: charges
           amount: 3
-        rules: 3 charges. Resolve Disintegrate (ray); duration instantaneous.
+        rules: 3 charges. A ranged touch ray deals 2d6 per caster level (maximum 40d6) or 5d6 on a successful Fortitude save, and can destroy matter.
         outcomes:
           - id: cast
             effects: []

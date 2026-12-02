@@ -102,6 +102,10 @@ test('held staff effects require equipment but Mithral Might works while carried
   expect(inventoryEffects(inventory([carried('staff-of-travel')]), coreCatalog)).toEqual([]);
   expect(inventoryEffects(inventory([worn('staff-of-travel')]), coreCatalog)).toMatchObject([{ effect: { stat: 'speed', value: 10 } }]);
   expect(inventoryEffects(inventory([carried('staff-of-mithral-might')]), coreCatalog)).toMatchObject([{ effect: { ability: 'int', value: 2 } }]);
+  const belted = inventory([{ ...worn('staff-of-travel'), worn: 'belt' }]);
+  expect(inventoryEffects(belted, coreCatalog)).toEqual([]);
+  expect(activate(coreCatalog, barbarian({ inventory: belted }), { entryKey: 'e0', power: 'fly', eventKey: 'fly' }, ids))
+    .toMatchObject({ ok: false, message: 'Hold Staff of Travel first.' });
 });
 
 test('Staff of Healing uses the listing Cleric ability over a higher-level Wizard', () => {

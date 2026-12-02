@@ -1,4 +1,5 @@
 import type { Catalog } from '../catalog/types';
+import { staffWeaponType } from './staves';
 
 export interface ProficiencyContext {
   raceId?: string;
@@ -19,6 +20,7 @@ export function isWeaponProficient(catalog: Catalog, weaponId: string, context: 
   const item = catalog.items.find(({ id }) => id === weaponId);
   if (item?.type === 'weapon' && item.firearm && proficiencies.has('firearms')) return true;
   if (item?.type === 'weapon') {
+    if (proficiencies.has(staffWeaponType(item))) return true;
     if (item.proficiency === 'simple') return proficiencies.has('simple-weapons');
     if (item.proficiency === 'martial') return proficiencies.has('martial-weapons');
     const familiar = context.raceId ? racialFamiliarity[context.raceId] : undefined;

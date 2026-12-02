@@ -25,7 +25,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Bear's Endurance (creature touched); duration 1 min./level.
+        rules: 1 charge. Increase Constitution by +4 enhancement.
         outcomes:
           - id: cast
             effects: []
@@ -41,7 +41,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Bull's Strength (creature touched); duration 1 min./level.
+        rules: 1 charge. Increase Strength by +4 enhancement.
         outcomes:
           - id: cast
             effects: []
@@ -57,7 +57,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Cat's Grace (creature touched); duration 1 min./level.
+        rules: 1 charge. Increase Dexterity by +4 enhancement.
         outcomes:
           - id: cast
             effects: []
@@ -73,7 +73,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Magic Weapon, Greater (one weapon or 50 projectiles (all of which must be together at the time of casting)); duration 1 hour/level.
+        rules: 1 charge. Grant enhancement to a weapon or ammunition, increasing with caster level to +5.
         outcomes:
           - id: cast
             effects: []
@@ -102,7 +102,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Blindness/Deafness (one living creature); duration permanent (D).
+        rules: 1 charge. Permanently blind or deafen one living creature on a failed Fortitude save.
         outcomes:
           - id: cast
             effects: []
@@ -118,7 +118,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Charm Person (one humanoid creature); duration 1 hour/level.
+        rules: 1 charge. Make one humanoid regard you as a trusted friend if it fails a Will save.
         outcomes:
           - id: cast
             effects: []
@@ -134,7 +134,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Hold Person (one humanoid creature); duration 1 round/level (D); see text.
+        rules: 1 charge. Paralyze a humanoid on a failed Will save, with repeated saves to end the spell.
         outcomes:
           - id: cast
             effects:
@@ -160,7 +160,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Inflict Moderate Wounds; duration as described in the spell text.
+        rules: 1 charge. Deal 2d8 plus 1 per caster level (maximum +10) negative-energy damage by touch, or heal undead.
         outcomes:
           - id: cast
             effects: []
@@ -176,7 +176,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Baleful Polymorph (one creature); duration permanent.
+        rules: 2 charges. Turn the target into a Small or smaller animal, potentially replacing its mind as well.
         outcomes:
           - id: cast
             effects: []
@@ -192,7 +192,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Bestow Curse (creature touched); duration permanent.
+        rules: 2 charges. Impose a lasting curse such as an ability penalty, broad roll penalties, or a chance to lose actions.
         outcomes:
           - id: cast
             effects: []
@@ -208,7 +208,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Vampiric touch (living creature touched); duration instantaneous/1 hour; see text.
+        rules: 2 charges. A melee touch deals 1d6 per two caster levels and gives temporary hit points equal to the damage dealt.
         outcomes:
           - id: cast
             effects: []
@@ -237,7 +237,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Identify (cone-shaped emanation); duration 3 rounds/level (D).
+        rules: 1 charge. Use enhanced detect magic to identify magic item properties with a +10 Spellcraft bonus.
         outcomes:
           - id: cast
             effects:
@@ -263,7 +263,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Locate Object (circle, centered on you, with a radius of 400 ft. + 40 ft./level); duration 1 min./level.
+        rules: 1 charge. Sense the direction to a familiar object or the nearest example of a kind.
         outcomes:
           - id: cast
             effects: []
@@ -279,7 +279,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Magic Aura (one touched object weighing up to 5 lbs./level); duration 1 day/level (D).
+        rules: 1 charge. Make an item register as nonmagical or show a different magical aura.
         outcomes:
           - id: cast
             effects: []
@@ -296,7 +296,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Secret Chest (one chest and up to 1 cu. ft. of goods/caster level); duration 60 days or until discharged.
+        rules: 2 charges. Hide a prepared chest on the Ethereal Plane and retrieve it with its replica.
         outcomes:
           - id: cast
             effects: []
@@ -313,7 +313,7 @@ entries:
         spend:
           resource: charges
           amount: 3
-        rules: 3 charges. Resolve Legend Lore (you); duration see text.
+        rules: 3 charges. Learn significant legends about a person, place or object, with casting time depending on familiarity.
         outcomes:
           - id: cast
             effects: []
@@ -342,7 +342,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Detect Snares and Pits (cone-shaped emanation); duration concentration, up to 10 min./level (D).
+        rules: 1 charge. Concentrate to find simple traps and natural hazards such as snares, pits and quicksand.
         outcomes:
           - id: cast
             effects: []
@@ -358,7 +358,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Endure Elements (creature touched); duration 24 hours.
+        rules: 1 charge. Protect the subject from ordinary hot and cold environments.
         outcomes:
           - id: cast
             effects: []
@@ -374,7 +374,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Longstrider (you); duration 1 hour/level (D).
+        rules: 1 charge. Increase your land speed by 10 feet as an enhancement bonus.
         outcomes:
           - id: cast
             effects: []
@@ -390,7 +390,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Pass without Trace (one creature/level touched); duration 1 hour/level (D).
+        rules: 1 charge. Let creatures travel without tracks or scent that could be followed.
         outcomes:
           - id: cast
             effects: []
@@ -406,7 +406,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Freedom of Movement (you or creature touched); duration 10 min./level.
+        rules: 2 charges. Move and attack normally through restraints, impediments and underwater combat.
         outcomes:
           - id: cast
             effects: []
@@ -435,7 +435,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Ray of Enfeeblement (ray); duration 1 round/level.
+        rules: 1 charge. A ranged touch ray penalizes Strength, with a Fortitude save for half the penalty.
         outcomes:
           - id: cast
             effects:
@@ -460,7 +460,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Ray of Exhaustion (ray); duration 1 min./level.
+        rules: 1 charge. A ranged touch ray exhausts a creature, or fatigues it if it saves.
         outcomes:
           - id: cast
             effects: []
@@ -476,7 +476,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Scorching Ray (one or more rays); duration instantaneous.
+        rules: 1 charge. Fire ranged touch rays that each deal 4d6 fire damage.
         outcomes:
           - id: cast
             effects: []
@@ -492,7 +492,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Enervation (ray of negative energy); duration instantaneous.
+        rules: 2 charges. A ranged touch ray bestows 1d4 temporary negative levels on a living creature.
         outcomes:
           - id: cast
             effects: []
@@ -508,7 +508,7 @@ entries:
         spend:
           resource: charges
           amount: 3
-        rules: 3 charges. Resolve Disintegrate (ray); duration instantaneous.
+        rules: 3 charges. A ranged touch ray deals 2d6 per caster level (maximum 40d6) or 5d6 on a successful Fortitude save, and can destroy matter.
         outcomes:
           - id: cast
             effects: []
@@ -537,7 +537,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Arcane Lock (door, chest, or portal touched, up to 30 sq. ft./level in size); duration permanent.
+        rules: 1 charge. Magically secure a door or container, increasing the DC to open it by 10.
         outcomes:
           - id: cast
             effects: []
@@ -553,7 +553,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Grease (one object or 10-ft. square); duration 1 min./level (D).
+        rules: 1 charge. Make a surface slippery or an object difficult to hold.
         outcomes:
           - id: cast
             effects: []
@@ -569,7 +569,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Wind Wall (wall up to 10 ft./level long and 5 ft./level high (S)); duration 1 round/level.
+        rules: 1 charge. Raise a wall of wind that deflects missiles and blocks gases and small flying creatures.
         outcomes:
           - id: cast
             effects:
@@ -619,7 +619,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Wall of Ice (anchored plane of ice, up to one 10-ft. square/level, or hemisphere of ice with a radius of up to 3 ft. + 1 ft./level); duration 1 min./level.
+        rules: 2 charges. Raise an ice wall or hemisphere that takes damage to breach and leaves cold behind when broken.
         outcomes:
           - id: cast
             effects: []
@@ -635,7 +635,7 @@ entries:
         spend:
           resource: charges
           amount: 3
-        rules: 3 charges. Resolve Wall of Stone (stone wall whose area is up to one 5-ft. square/level (S)); duration instantaneous.
+        rules: 3 charges. Join a new wall of stone to existing stone and shape it as needed.
         outcomes:
           - id: cast
             effects: []
@@ -664,7 +664,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Calm Emotions (creatures in a 20-ft.-radius spread); duration concentration, up to 1 round/level (D).
+        rules: 1 charge. Suppress strong emotions and prevent violent actions while you concentrate; hostile action breaks the calm.
         outcomes:
           - id: cast
             effects:
@@ -690,7 +690,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Glibness (you); duration 10 min./level (D).
+        rules: 1 charge. Gain +20 on Bluff checks to convince someone of a falsehood and resist magic that detects lies.
         outcomes:
           - id: cast
             effects: []
@@ -706,7 +706,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Hypnotic Pattern (colorful lights in a 10-ft.-radius spread); duration Concentration + 2 rounds.
+        rules: 1 charge. Fascinate creatures up to a shared Hit Dice limit while concentrating and for two rounds after.
         outcomes:
           - id: cast
             effects:
@@ -730,7 +730,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Pyrotechnics (one fire source, up to a 20-ft. cube); duration 1d4+1 rounds, or 1d4+1 rounds after creatures leave the smoke cloud; see text.
+        rules: 1 charge. Turn an existing fire into blinding fireworks or a smoke cloud that weakens nearby creatures.
         outcomes:
           - id: fireworks
             name: Blinded
@@ -770,7 +770,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Enthrall (any number of creatures); duration 1 hour or less.
+        rules: 2 charges. Hold a listening audience’s attention with a speech or performance.
         outcomes:
           - id: cast
             effects: []
@@ -786,7 +786,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Major Image; duration Concentration + 3 rounds.
+        rules: 2 charges. Create a moving illusion with sound, smell and temperature while concentrating, plus three rounds afterward.
         outcomes:
           - id: cast
             effects:
@@ -810,7 +810,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Sculpt Sound (one creature or object/level, no two of which can be more than 30 ft. apart); duration 1 hour/level (D).
+        rules: 2 charges. Change existing sounds made by creatures or objects, including making them silent.
         outcomes:
           - id: cast
             effects: []
@@ -840,7 +840,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Augury (you); duration instantaneous.
+        rules: 1 charge. Learn whether an action planned within roughly half an hour is likely to bring weal, woe, both or neither.
         outcomes:
           - id: cast
             effects: []
@@ -857,7 +857,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Speak with Dead (one dead creature); duration 1 min./level.
+        rules: 1 charge. Ask a corpse a limited set of questions based on what it knew while alive.
         outcomes:
           - id: cast
             effects: []
@@ -874,7 +874,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Divination (you); duration instantaneous.
+        rules: 2 charges. Receive often cryptic advice about a goal, event or activity within one week.
         outcomes:
           - id: cast
             effects: []
@@ -891,7 +891,7 @@ entries:
         spend:
           resource: charges
           amount: 3
-        rules: 3 charges. Resolve Commune (you); duration 1 round/level.
+        rules: 3 charges. Ask a deity or its agents one yes-or-no question per caster level.
         outcomes:
           - id: cast
             effects:
@@ -929,7 +929,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Bane (50-ft.-radius burst, centered on you); duration 1 min./level.
+        rules: 1 charge. Enemies take −1 on attacks and saves against fear if they fail a Will save.
         outcomes:
           - id: cast
             effects: []
@@ -945,7 +945,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Cause Fear (one living creature with 5 or fewer HD); duration 1d4 rounds or 1 round; see text.
+        rules: 1 charge. A living creature with 5 or fewer Hit Dice becomes frightened on a failed save or briefly shaken on a success.
         outcomes:
           - id: frightened
             name: Frightened
@@ -982,7 +982,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Command (one living creature); duration 1 round.
+        rules: 1 charge. Give one target a single-word command it must follow for one round on a failed Will save.
         outcomes:
           - id: cast
             effects:
@@ -1006,7 +1006,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Magic Weapon (weapon touched); duration 1 min./level.
+        rules: 1 charge. Give one weapon a +1 enhancement bonus on attacks and damage.
         outcomes:
           - id: cast
             effects: []
@@ -1022,7 +1022,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Align Weapon (weapon touched or 50 projectiles (all of which must be together at the time of casting)); duration 1 min./level.
+        rules: 2 charges. Give a weapon the chosen alignment for overcoming damage reduction.
         outcomes:
           - id: cast
             effects: []
@@ -1051,7 +1051,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Shatter (5-ft.-radius spread; or one solid object or one crystalline creature); duration instantaneous.
+        rules: 1 charge. Break fragile objects, damage a crystalline creature or destroy one solid object within the weight limit.
         outcomes:
           - id: cast
             effects: []
@@ -1067,7 +1067,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Sound Burst (10-ft.-radius spread); duration instantaneous.
+        rules: 1 charge. Deal 1d8 sonic damage in a burst and stun creatures for one round on a failed Fortitude save.
         outcomes:
           - id: stunned
             name: Stunned
@@ -1095,7 +1095,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Shout (cone-shaped burst); duration instantaneous.
+        rules: 2 charges. A cone deals sonic damage and can deafen creatures or damage brittle objects.
         outcomes:
           - id: cast
             effects: []
@@ -1124,7 +1124,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Deep Slumber; duration as described in the spell text.
+        rules: 1 charge. Put up to 10 Hit Dice of creatures to sleep, starting with the lowest Hit Dice.
         outcomes:
           - id: cast
             effects: []
@@ -1140,7 +1140,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Ray of Exhaustion (ray); duration 1 min./level.
+        rules: 1 charge. A ranged touch ray exhausts a creature, or fatigues it if it saves.
         outcomes:
           - id: cast
             effects: []
@@ -1157,7 +1157,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Dream (one living creature touched); duration see text.
+        rules: 2 charges. Deliver a message to a sleeping creature through a dream.
         outcomes:
           - id: cast
             effects: []
@@ -1174,7 +1174,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Nightmare (one living creature); duration instantaneous.
+        rules: 2 charges. Send a nightmare that deals damage and prevents restful sleep on a failed Will save.
         outcomes:
           - id: cast
             effects: []
@@ -1190,7 +1190,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Waves of Fatigue (cone-shaped burst); duration instantaneous.
+        rules: 2 charges. Fatigue living creatures in a cone without a saving throw.
         outcomes:
           - id: cast
             effects: []
@@ -1207,7 +1207,7 @@ entries:
         spend:
           resource: charges
           amount: 3
-        rules: 3 charges. Resolve Symbol of Sleep; duration as described in the spell text.
+        rules: 3 charges. Inscribe a rune that puts creatures with 10 or fewer Hit Dice to sleep when triggered.
         outcomes:
           - id: cast
             effects: []
@@ -1236,7 +1236,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Deathwatch (cone-shaped emanation); duration 10 min./level.
+        rules: 1 charge. Sense which nearby creatures are living, near death, dead, undead or otherwise neither alive nor dead.
         outcomes:
           - id: cast
             effects: []
@@ -1252,7 +1252,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Detect Undead (cone-shaped emanation); duration concentration, up to 1 minute/ level (D).
+        rules: 1 charge. Concentrate to locate undead auras and learn their strength.
         outcomes:
           - id: cast
             effects: []
@@ -1268,7 +1268,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Gentle Repose (corpse touched); duration 1 day/level.
+        rules: 1 charge. Prevent a corpse from decaying and extend the time in which it can be raised.
         outcomes:
           - id: cast
             effects: []
@@ -1285,7 +1285,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Speak with Dead (one dead creature); duration 1 min./level.
+        rules: 2 charges. Ask a corpse a limited set of questions based on what it knew while alive.
         outcomes:
           - id: cast
             effects: []
@@ -1301,7 +1301,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Death Ward (living creature touched); duration 1 min./level.
+        rules: 2 charges. Protect a creature against negative energy, energy drain and death effects.
         outcomes:
           - id: cast
             effects: []
@@ -1330,7 +1330,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Disguise Self (you); duration 10 min./level (D).
+        rules: 1 charge. Change your apparent body, clothing and equipment without physically changing them.
         outcomes:
           - id: cast
             effects: []
@@ -1346,7 +1346,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Invisibility (you or a creature or object weighing no more than 100 lbs./level); duration 1 min./level (D).
+        rules: 1 charge. Make the subject and its gear invisible until the duration ends or the subject attacks.
         outcomes:
           - id: cast
             effects: []
@@ -1362,7 +1362,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Nondetection (creature or object touched); duration 1 hour/level.
+        rules: 1 charge. Make divinations against the warded creature or item require a caster-level check.
         outcomes:
           - id: cast
             effects: []
@@ -1378,7 +1378,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Invisibility, Greater (you or creature touched); duration 1 round/level (D).
+        rules: 2 charges. Make the subject and its gear invisible, including while attacking.
         outcomes:
           - id: cast
             effects:
@@ -1417,7 +1417,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Stinking Cloud (cloud spreads in 20-ft. radius, 20 ft. high); duration 1 round/level.
+        rules: 1 charge. Nauseate creatures in a cloud and briefly after they leave it.
         outcomes:
           - id: cast
             effects:
@@ -1442,7 +1442,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Cloudkill (cloud spreads in 20-ft. radius, 20 ft. high); duration 1 min./level.
+        rules: 2 charges. A moving poison cloud kills weaker creatures and damages Constitution in stronger ones.
         outcomes:
           - id: cast
             effects: []
@@ -1471,7 +1471,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Alarm (20-ft.-radius emanation centered on a point in space); duration 2 hours/level (D).
+        rules: 1 charge. A ward sounds or mentally alerts you when a creature enters the area without the password.
         outcomes:
           - id: cast
             effects: []
@@ -1487,7 +1487,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Magic Mouth (one creature or object); duration permanent until discharged.
+        rules: 1 charge. Leave a spoken message that plays when a chosen trigger occurs.
         outcomes:
           - id: cast
             effects: []
@@ -1503,7 +1503,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Phantom Trap (object touched); duration permanent (D).
+        rules: 1 charge. Make a lock or object appear trapped to anyone examining it.
         outcomes:
           - id: cast
             effects: []
@@ -1519,7 +1519,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Explosive Runes (one touched object weighing no more than 10 lbs.); duration permanent until discharged (D).
+        rules: 2 charges. Ward writing with runes that explode for 6d6 force damage when read.
         outcomes:
           - id: cast
             effects: []
@@ -1536,7 +1536,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Fire Trap (object touched); duration permanent until discharged (D).
+        rules: 2 charges. Ward an opening with fire that erupts when an unauthorized creature opens it.
         outcomes:
           - id: cast
             effects: []
@@ -1553,7 +1553,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Sepia Snake Sigil (one touched book or written work); duration permanent or until discharged; until released or 1d4 days + 1 day/level; see text.
+        rules: 2 charges. Ward writing with a sigil that can suspend a reader in a field of force.
         outcomes:
           - id: cast
             effects: []
@@ -1583,7 +1583,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Arcane Eye (magical sensor); duration 1 min./level (D).
+        rules: 1 charge. Create an invisible mobile sensor that scouts and sends you what it sees.
         outcomes:
           - id: cast
             effects: []
@@ -1599,7 +1599,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Arcane Sight (you); duration 1 min./level (D).
+        rules: 1 charge. See magical auras and learn their location and strength without concentrating.
         outcomes:
           - id: cast
             effects: []
@@ -1615,7 +1615,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve See Invisibility (you); duration 10 min./level (D).
+        rules: 1 charge. See invisible creatures and objects, including ethereal ones.
         outcomes:
           - id: cast
             effects: []
@@ -1632,7 +1632,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Prying Eyes (10 or more levitating eyes); duration 1 hour/level; see text (D).
+        rules: 2 charges. Create mobile magical eyes that scout and return what they saw.
         outcomes:
           - id: cast
             effects: []
@@ -1649,7 +1649,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Scrying (magical sensor); duration 1 min./level.
+        rules: 2 charges. Observe a creature and its surroundings through a magical sensor if it fails a Will save.
         outcomes:
           - id: cast
             effects: []
@@ -1665,7 +1665,7 @@ entries:
         spend:
           resource: charges
           amount: 3
-        rules: 3 charges. Resolve True Seeing (creature touched); duration 1 min./level.
+        rules: 3 charges. See things as they actually are, including invisible creatures, illusions and transformed shapes.
         outcomes:
           - id: cast
             effects: []
@@ -1694,7 +1694,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Fog Cloud (fog spreads in 20-ft. radius); duration 10 min./level.
+        rules: 1 charge. Create fog that obscures sight and provides concealment.
         outcomes:
           - id: cast
             effects: []
@@ -1710,7 +1710,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Gust of Wind (line-shaped gust of severe wind emanating out from you to the extreme of the range); duration 1 round.
+        rules: 1 charge. Send a strong wind along a line that hinders creatures and disperses gases.
         outcomes:
           - id: cast
             effects:
@@ -1734,7 +1734,7 @@ entries:
         spend:
           resource: charges
           amount: 1
-        rules: 1 charge. Resolve Wind Wall (wall up to 10 ft./level long and 5 ft./level high (S)); duration 1 round/level.
+        rules: 1 charge. Raise a wall of wind that deflects missiles and blocks gases and small flying creatures.
         outcomes:
           - id: cast
             effects:
@@ -1759,7 +1759,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Ice Storm (cylinder (20-ft. radius, 40 ft. high)); duration 1 round/level (D).
+        rules: 2 charges. Deal 3d6 bludgeoning and 2d6 cold in a cylinder and leave difficult terrain for the spell’s duration.
         outcomes:
           - id: cast
             effects:
@@ -1785,7 +1785,7 @@ entries:
         spend:
           resource: charges
           amount: 2
-        rules: 2 charges. Resolve Sleet Storm (cylinder (40-ft. radius, 20 ft. high)); duration 1 round/level.
+        rules: 2 charges. Create sleet that blocks sight and makes movement on the icy ground hazardous.
         outcomes:
           - id: cast
             effects:
@@ -1811,7 +1811,7 @@ entries:
         spend:
           resource: charges
           amount: 3
-        rules: 3 charges. Resolve Control Weather (2-mile-radius circle, centered on you; see text); duration 4d12 hours; see text.
+        rules: 3 charges. After the casting and onset periods, change regional weather within the limits of the season and climate.
         outcomes:
           - id: cast
             effects: []

@@ -61,7 +61,7 @@ export function placementProblem(ref: Pick<PowerRef, 'entry' | 'item' | 'activat
   switch (placement) {
     case 'worn': return equipped ? undefined : `Wear ${item.name} first.`;
     case 'wielded': return equipped && (item.type !== 'weapon' || entry.grip) ? undefined : `Wield ${item.name} first.`;
-    case 'held': return equipped ? undefined : `Hold ${item.name} first.`;
+    case 'held': return equipped && !entry.worn ? undefined : `Hold ${item.name} first.`;
     default: return undefined;
   }
 }
@@ -168,7 +168,7 @@ export function activationRows(catalog: Catalog, choices: CharacterChoices, cast
     const level = rechargeLevel(ref.item);
     const suffix = level === 1 ? 'st' : level === 2 ? 'nd' : level === 3 ? 'rd' : 'th';
     const rechargeLabel = `Recharge ${ref.ownerName}${level ? ` · ${level}${suffix}-level spell or slot` : ''}`;
-    const form = ref.item.type === 'gear' && ref.item.weaponForm && entry.location === 'equipped' && ref.item.activations?.[0] === activation
+    const form = ref.item.type === 'gear' && ref.item.weaponForm && entry.location === 'equipped' && !entry.worn && ref.item.activations?.[0] === activation
       ? { label: entry.form ? 'Change to staff' as const : 'Change to lance' as const } : undefined;
     const id = powerId(entry.key, ref.propertyId, activation.id);
     const own = records.filter((record) => record.entryKey === entry.key && record.propertyId === ref.propertyId && record.power === activation.id);
@@ -363,7 +363,7 @@ export function switchForm(catalog: Catalog, choices: CharacterChoices, entryKey
   const inventory = choices.inventory;
   const entry = inventory?.entries.find(({ key }) => key === entryKey);
   const item = entry && catalog.items.find(({ id }) => id === entry.itemId);
-  if (!inventory || !entry || entry.location !== 'equipped' || item?.type !== 'gear' || !item.weaponForm) {
+  if (!inventory || !entry || entry.location !== 'equipped' || entry.worn || item?.type !== 'gear' || !item.weaponForm) {
     return refuse('Hold a staff that can change form first.');
   }
   if (!entry.form && inventory.entries.some((other) => {

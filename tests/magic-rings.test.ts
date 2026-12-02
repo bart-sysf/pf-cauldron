@@ -38,7 +38,7 @@ test('all 115 ledger rings resolve exactly once with the printed prices and weig
     expect(matches[0]!.note).toContain(note);
   }
   expect(coreCatalog.items.filter((item) => item.type === 'wondrous' && item.slot === 'ring')).toHaveLength(115);
-  expect(Object.keys(coreCatalog.reprintedIn.items!).filter((id) => coreCatalog.reprintedIn.items![id]!.includes('ue'))).toHaveLength(75);
+  expect(coreCatalog.items.filter((item) => item.type === 'wondrous' && item.slot === 'ring' && coreCatalog.reprintedIn.items?.[item.id]?.includes('ue'))).toHaveLength(75);
 });
 test('a pair is one purchase or loot unit and the third equipped ring displaces the first', () => {
   const ids = { key: 'pair', id: 'buy', at: '2026-12-02T00:00:00Z' };

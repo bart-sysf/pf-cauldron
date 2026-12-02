@@ -5,6 +5,7 @@ import type { ModifierPart } from './features';
 import { customName, effectiveGear, entryWeight, gearEffects, isBasicAmmo, weaponCustom, type CustomEntry } from './customization';
 import { stack, type TypedValue } from './modifiers';
 import { isWeaponProficient, type ProficiencyContext } from './proficiency';
+import { staffWeaponType } from './staves';
 
 export type LoadCategory = 'light' | 'medium' | 'heavy' | 'over';
 export interface Load {
@@ -80,7 +81,7 @@ export function inventoryEffects(inventory: Inventory | undefined, catalog: Cata
       const requiredSlot = item.section === 'wondrous' ? item.wear : undefined;
       if (!equipped || !entry.worn || (requiredSlot && entry.worn !== requiredSlot)) return [];
     }
-    return [...(item.effects ?? []), ...(equipped ? item.heldEffects ?? [] : [])].map((effect) => ({ effect: effect as Effect, source: item.name }));
+    return [...(item.effects ?? []), ...(equipped && !entry.worn ? item.heldEffects ?? [] : [])].map((effect) => ({ effect: effect as Effect, source: item.name }));
   });
 }
 
@@ -332,7 +333,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   const combat = input.combat;
   const lines: WeaponLine[] = [];
   const effectTotal = (weapon: Weapon, stat: WeaponEffect['stat']) => {
-    const own = stack(input.effects.filter((effect) => effect.stat === stat && effect.weapon === weapon.id));
+    const own = stack(input.effects.filter((effect) => effect.stat === stat && effect.weapon === staffWeaponType(weapon)));
     const groups = weapon.groups.map((group) => stack(input.effects.filter((effect) => effect.stat === stat && effect.group === group)));
     return own + Math.max(0, ...groups);
   };
@@ -395,7 +396,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     }
     const proficient = Boolean(unarmed) || isWeaponProficient(catalog, weapon.id, input.proficiency);
     if (!proficient) {
-      const penalty = -4 + (input.proficiency.nonproficiencyReductions?.get(weapon.id) ?? 0);
+      const penalty = -4 + (input.proficiency.nonproficiencyReductions?.get(staffWeaponType(weapon)) ?? 0);
       total += penalty;
       notes.push('Not proficient');
       attackParts.push({ label: 'Not proficient', value: penalty });
@@ -482,7 +483,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       damage: dice === undefined ? '—' : secondDice
         ? `${text(dice, enhancement, custom?.damage[0] ?? [])}/${text(secondDice, custom?.enhancement[1] ?? 0, custom?.damage[1] ?? [])}`
         : text(dice, enhancement, custom?.damage[0] ?? []),
-      critical: criticalText(weapon, input.criticalWeapons.has(weapon.id) || Boolean(custom?.keen)
+      critical: criticalText(weapon, input.criticalWeapons.has(staffWeaponType(weapon)) || Boolean(custom?.keen)
         || Boolean(mountedCharge && combat?.mightyCharge), Boolean(entry.broken)),
       notes, hit: total, dice: dice ?? '—', damageBonus: flat + enhancement, inHand, grip, kind: mode,
       category: weapon.category, damageType: weapon.damageType, ...(weapon.range ? { range: weapon.range } : {}),
