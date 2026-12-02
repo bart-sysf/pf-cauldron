@@ -45,7 +45,7 @@ onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
 
 <template>
   <header class="app-header character-header">
-    <div class="app-shell app-header-inner">
+    <div class="app-shell app-header-inner" :class="{ 'has-status-action': statusAction }">
       <span class="brand-lockup"><a class="wordmark" href="/"><FontAwesomeIcon :icon="icons.cauldron" class="wordmark-icon" /><span class="wordmark-stack"><span class="preview-badge" title="Cauldron is in preview and may still have bugs">Preview</span><span class="wordmark-text">Cauldron</span></span></a></span>
       <span class="brand-divider" aria-hidden="true"></span>
       <div class="character-identity">
@@ -59,7 +59,7 @@ onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
         </button>
         <span v-if="!hidesLocalSave(syncStatus, statusTone)" class="sheet-status" :data-tone="statusTone" role="status">{{ status }}</span>
         <button v-if="statusAction === 'retry'" type="button" class="button button-quiet sheet-action" @click="emit('retry')">Retry</button>
-        <button v-else-if="statusAction === 'reload'" type="button" class="button button-quiet sheet-action" @click="emit('reload')">Reload saved character</button>
+        <button v-else-if="statusAction === 'reload'" type="button" class="button button-quiet sheet-action" aria-label="Reload saved character" @click="emit('reload')">Reload<span class="sheet-action-more"> saved character</span></button>
         <details ref="menu" class="sheet-menu" @toggle="onToggle" @keydown.esc="closeMenu(true)" @focusout="onFocusOut">
           <summary aria-label="More actions"><FontAwesomeIcon :icon="icons.ellipsis" /></summary>
           <div class="sheet-menu-panel">
