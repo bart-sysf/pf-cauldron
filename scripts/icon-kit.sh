@@ -10,9 +10,9 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$dir"
 cd "$dir"
 printf '{ "name": "cauldron-icon-kit", "private": true }\n' > package.json
-# pnpm expands ${FONTAWESOME_PACKAGE_TOKEN} when it reads .npmrc, so the token is never written to disk.
-printf '%s\n' '@awesome.me:registry=https://npm.fontawesome.com/' '@fortawesome:registry=https://npm.fontawesome.com/' \
-  '//npm.fontawesome.com/:_authToken=${FONTAWESOME_PACKAGE_TOKEN}' > .npmrc
+printf '%s\n' '@awesome.me:registry=https://npm.fontawesome.com/' '@fortawesome:registry=https://npm.fontawesome.com/' > .npmrc
+# pnpm ignores credentials in a project .npmrc, so the token goes into your user pnpm config.
+pnpm config set //npm.fontawesome.com/:_authToken "$FONTAWESOME_PACKAGE_TOKEN"
 # The kit is republished on every kit edit, so the release-age wait cannot apply to it.
 printf 'minimumReleaseAgeExclude:\n  - "%s"\n' "$kit" > pnpm-workspace.yaml
 pnpm add "$kit"
