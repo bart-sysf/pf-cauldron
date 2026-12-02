@@ -109,7 +109,8 @@ describe('availability', () => {
   it('opens an empty character with dashes', () => {
     const empty = sheet(createCharacter());
     expect(empty.available).toMatchObject({ spells: false, gear: false, companion: false });
-    expect(empty.combat.every(({ label, value }) => label === 'Speed' || value === '—' || value === '')).toBe(true);
+    const value = (label: string) => empty.combat.find((row) => row.label === label)?.value;
+    for (const label of ['BAB', 'Melee', 'CMB', 'CMD', 'Fortitude', 'Reflex', 'Will', 'Speed']) expect(value(label), label).toBe('—');
     expect(empty.name).toBe('Unnamed character');
   });
 });
