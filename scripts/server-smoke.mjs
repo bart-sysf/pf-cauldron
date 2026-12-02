@@ -69,7 +69,7 @@ try {
     check((await fetch(`${base}/dashboard/`)).status === 200, 'GET /dashboard/ is not 200');
     const sources = await fetch(`${base}/sources/`);
     const sourcesHtml = await sources.text();
-    check(sources.status === 200 && sourcesHtml.includes('<h2 id="ultimate-magic">Ultimate Magic</h2>')
+    check(sources.status === 200 && sourcesHtml.includes('<h3 id="ultimate-magic">Ultimate Magic</h3>')
       && sourcesHtml.includes('© 2011, Paizo Publishing, LLC'), 'GET /sources/ is missing Ultimate Magic attribution');
     check((await fetch(`${base}/missing/`)).status === 404, 'GET /missing/ is not 404');
     const api = await fetch(`${base}/api/sync/abc`, { headers: { Authorization: `Bearer ${'a'.repeat(43)}` } });
