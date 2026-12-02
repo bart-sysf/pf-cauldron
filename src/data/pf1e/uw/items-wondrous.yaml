@@ -1,0 +1,84 @@
+# Ultimate Wilderness wondrous items. See PROVENANCE.md.
+kind: items
+entries:
+  - id: belt-of-spirit-vines
+    name: "Belt of Spirit Vines"
+    type: wondrous
+    slot: belt
+    price: 1500000
+    weight: 2
+    note: "Touch a willing creature to tether it within 30 feet until dismissed, replaced or broken by distance. A druid, ranger, shaman or witch touch spell you cast on yourself benefits both for half duration, rounded down. Instantaneous and permanent spells are excluded. The other creature loses the effect if it leaves range."
+    effects: []
+  - id: bottled-sunlight
+    name: "Bottled Sunlight"
+    type: gear
+    section: wondrous
+    price: 20000
+    weight: 0
+    note: "Once daily on command, release a vial that gives bright natural sunlight in its square and nourishes one plant creature for the day. The light lasts 1 hour, or until the vial is broken (hardness 2, 5 HP) or sunlight-sensitive undead sharing the square negate it with Will DC 11, retrying each round. It does not damage such undead. The orb loses its magic after 50 vials."
+  - id: coat-of-mist
+    name: "Coat of Mist"
+    type: wondrous
+    slot: chest
+    price: 840000
+    weight: 3
+    note: "As a standard action in fog, mist, smoke or heavy spray, gain total concealment for up to 5 rounds per day, split as needed. Attacking does not end concealment while you remain in or next to the obscuring area. Once daily, become mist as gaseous form for up to 5 rounds."
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: 5, vs: "in fog, mist, smoke or heavy spray" }
+  - id: greensurge-bomb
+    name: "Greensurge Bomb"
+    type: gear
+    section: wondrous
+    price: 75000
+    weight: 1
+    consumable: true
+    note: "Throw as a splash weapon with a 10-foot range increment. On ground impact it spreads weeds in a 10-foot radius. They become difficult terrain at the start of your next turn and last 5 minutes. They can grow over pavement or rock, but fail on damaging surfaces such as lava or acid."
+  - id: guiding-scarab
+    name: "Guiding Scarab"
+    type: wondrous
+    slot: neck
+    price: 1300000
+    weight: 0
+    note: "Read map labels, legends and signs as with comprehend languages. Once weekly, concentrate for 10 minutes for a divination about the coming week's overland travel. As a full-round action, release it toward a named or visualized place as find the path. On that journey, you, your mount and up to four named allies gain tireless pursuit. The scarab crumbles when find the path ends."
+    effects:
+      - { kind: skill-modifier, skill: knowledge-geography, value: 5, bonusType: competence }
+      - { kind: skill-modifier, skill: survival, value: 5, bonusType: competence, vs: "to avoid getting lost" }
+  - id: harness-of-hovering
+    name: "Harness of Hovering"
+    type: wondrous
+    slot: body
+    price: 1200000
+    weight: 0.5
+    note: "As a swift action, activate or dismiss levitate on yourself. The harness suspends you at your current height and cannot move you vertically."
+    effects: []
+  - id: herald-seed
+    name: "Herald Seed"
+    type: gear
+    section: wondrous
+    price: 800000
+    weight: 0
+    note: "Twice per day, throw as a standard action toward a visualized spot. It travels 60 feet per round up to 12 miles or 2 hours and can be caught with a maneuver check against CMD 20. A command word sends it back to its last launch point. A gathlain thrower can record up to 25 words for it to repeat in their voice when it lands."
+  - id: rootsense-boots
+    name: "Rootsense Boots"
+    type: wondrous
+    slot: feet
+    price: 900000
+    weight: 1
+    note: "On command while standing on the ground, root in your space for tremorsense 30 feet until you move or leave the ground. While rooted, gain +4 CMD against bull rush or trip and +4 circumstance on maneuvers or Escape Artist to escape grapples or bonds."
+    effects: []
+  - id: shrinking-berries
+    name: "Shrinking Berries"
+    type: gear
+    section: wondrous
+    price: 30000
+    weight: 0
+    consumable: true
+    note: "Feed to an animal to apply pup shape for 24 hours, Fortitude DC 14 negates. Others can attack the transformed animal without a Will save. May be hidden in its usual food."
+  - id: slippers-of-the-primordial-wilds
+    name: "Slippers of the Primordial Wilds"
+    type: wondrous
+    slot: feet
+    price: 2400000
+    weight: 0.5
+    note: "The wearer cannot be tracked or detected by scent. Twice daily a gathlain standing across a terrain boundary can command a shift to the Material Plane or First World as plane shift."
+    effects: []

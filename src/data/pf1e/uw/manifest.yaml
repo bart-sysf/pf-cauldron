@@ -1,0 +1,8 @@
+kind: manifest
+id: uw
+name: Ultimate Wilderness catalog
+book: Pathfinder RPG Ultimate Wilderness
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://aonprd.com/SourceDisplay.aspx?FixedSource=Ultimate+Wilderness

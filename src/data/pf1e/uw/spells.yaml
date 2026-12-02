@@ -1,0 +1,285 @@
+# Ultimate Wilderness spells for supported classes. See PROVENANCE.md.
+kind: spells
+entries:
+  - id: alpha-instinct
+    name: "Alpha Instinct"
+    levels: { bard: 3, druid: 2, ranger: 2 }
+    school: enchantment
+    subschool: charm
+    descriptors: [mind-affecting]
+  - id: aquatic-cavalry
+    name: "Aquatic Cavalry"
+    levels: { druid: 2, paladin: 2, ranger: 2 }
+    school: conjuration
+    subschool: summoning
+    descriptors: []
+    components: { df: required }
+  - id: bleed-for-your-master
+    name: "Bleed for your Master"
+    levels: { druid: 3, ranger: 3, sorcerer: 3, witch: 3, wizard: 3 }
+    school: enchantment
+    subschool: compulsion
+    descriptors: [mind-affecting]
+  - id: callback
+    name: "Callback"
+    levels: { sorcerer: 2, witch: 2, wizard: 2 }
+    school: conjuration
+    subschool: teleportation
+    descriptors: []
+  - id: callback-greater
+    name: "Callback, Greater"
+    levels: { sorcerer: 5, witch: 5, wizard: 5 }
+    school: conjuration
+    subschool: teleportation
+    descriptors: []
+  - id: cave-fangs
+    name: "Cave Fangs"
+    levels: { druid: 5, witch: 5 }
+    school: conjuration
+    subschool: creation
+    descriptors: [earth]
+    components: { note: "Material component, tracked manually: a sharp gemstone fragment worth 150 gp." }
+  - id: companion-transportation
+    name: "Companion Transportation"
+    levels: { druid: 5, paladin: 4, ranger: 4, sorcerer: 5, witch: 5, wizard: 5 }
+    school: conjuration
+    subschool: teleportation
+    descriptors: []
+  - id: earth-tremor
+    name: "Earth Tremor"
+    levels: { druid: 3, magus: 3, sorcerer: 3, witch: 3, wizard: 3 }
+    school: transmutation
+    descriptors: [earth]
+  - id: echo
+    name: "Echo"
+    levels: { bard: 1, druid: 1, ranger: 1, witch: 1 }
+    school: illusion
+    subschool: figment
+    descriptors: []
+  - id: explosion-of-rot
+    name: "Explosion of Rot"
+    levels: { druid: 4 }
+    school: necromancy
+    descriptors: []
+  - id: fey-form-i
+    name: "Fey Form I"
+    levels: { alchemist: 3, druid: 3, magus: 4, sorcerer: 4, witch: 4, wizard: 4 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: fey-form-ii
+    name: "Fey Form II"
+    levels: { alchemist: 5, druid: 5, magus: 6, sorcerer: 6, witch: 6, wizard: 6 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: fey-form-iii
+    name: "Fey Form III"
+    levels: { alchemist: 6, druid: 6, sorcerer: 7, witch: 7, wizard: 7 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: fey-form-iv
+    name: "Fey Form IV"
+    levels: { druid: 8, sorcerer: 9, witch: 9, wizard: 9 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: fey-gate
+    name: "Fey Gate"
+    levels: { bard: 6, cleric: 8, druid: 8, sorcerer: 8, witch: 8, wizard: 8 }
+    school: conjuration
+    subschool: creation
+    descriptors: []
+  - id: flashfire
+    name: "Flashfire"
+    levels: { druid: 3 }
+    school: evocation
+    descriptors: [fire]
+  - id: forests-sense
+    name: "Forest's Sense"
+    levels: { druid: 4, ranger: 3 }
+    school: divination
+    subschool: scrying
+    descriptors: []
+  - id: greensight
+    name: "Greensight"
+    levels: { druid: 2, sorcerer: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: hidden-spring
+    name: "Hidden Spring"
+    levels: { cleric: 1, druid: 1, ranger: 1, witch: 1 }
+    school: transmutation
+    descriptors: [water]
+  - id: iron-stake
+    name: "Iron Stake"
+    levels: { cleric: 3, druid: 3, inquisitor: 2, ranger: 2, sorcerer: 3, witch: 3, wizard: 3 }
+    school: conjuration
+    subschool: creation
+    descriptors: []
+  - id: magical-beast-shape
+    name: "Magical Beast Shape"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: merge-with-familiar
+    name: "Merge with Familiar"
+    levels: { sorcerer: 2, witch: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: mirage
+    name: "Mirage"
+    levels: { bard: 3, druid: 3, ranger: 3 }
+    school: illusion
+    subschool: figment
+    descriptors: []
+  - id: ooze-form-i
+    name: "Ooze Form I"
+    levels: { alchemist: 5, magus: 5, sorcerer: 5, wizard: 5 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: ooze-form-ii
+    name: "Ooze Form II"
+    levels: { alchemist: 6, magus: 6, sorcerer: 6, wizard: 6 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: ooze-form-iii
+    name: "Ooze Form III"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: pouncing-fury
+    name: "Pouncing Fury"
+    levels: { alchemist: 2, druid: 2, magus: 2, ranger: 2, sorcerer: 2, witch: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: replay-tracks
+    name: "Replay Tracks"
+    levels: { druid: 5, inquisitor: 4, ranger: 2 }
+    school: divination
+    descriptors: []
+  - id: ropeweave
+    name: "Ropeweave"
+    levels: { ranger: 2 }
+    school: transmutation
+    descriptors: []
+  - id: scamper
+    name: "Scamper"
+    levels: { druid: 2, ranger: 2 }
+    school: transmutation
+    descriptors: []
+  - id: sea-of-dust
+    name: "Sea of Dust"
+    levels: { druid: 9 }
+    school: transmutation
+    descriptors: [water]
+    components: { df: required }
+  - id: sea-stallion
+    name: "Sea Stallion"
+    levels: { druid: 4, paladin: 4, ranger: 4 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+    components: { df: required }
+  - id: sea-steed
+    name: "Sea Steed"
+    levels: { druid: 2, paladin: 2, ranger: 2 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+    components: { df: required }
+  - id: shapechangers-gift
+    name: "Shapechanger's Gift"
+    levels: { alchemist: 5, magus: 5, sorcerer: 5, wizard: 5 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: shapechangers-gift-greater
+    name: "Shapechanger's Gift, Greater"
+    levels: { sorcerer: 7, wizard: 7 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: signs-of-the-land
+    name: "Signs of the Land"
+    levels: { druid: 3, ranger: 3 }
+    school: divination
+    descriptors: []
+  - id: sky-steed
+    name: "Sky Steed"
+    levels: { paladin: 3 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+    components: { df: required }
+  - id: snowball
+    name: "Snowball"
+    levels: { druid: 1, magus: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: evocation
+    descriptors: [cold, water]
+  - id: soothing-mud
+    name: "Soothing Mud"
+    levels: { druid: 3, ranger: 3 }
+    school: conjuration
+    subschool: healing
+    descriptors: [earth, water]
+    components: { df: required }
+  - id: sturdy-tree-fort
+    name: "Sturdy Tree Fort"
+    levels: { druid: 5, ranger: 4 }
+    school: transmutation
+    descriptors: []
+  - id: tail-current
+    name: "Tail Current"
+    levels: { cleric: 4, druid: 3, magus: 4, ranger: 3, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: [water]
+  - id: tailwind
+    name: "Tailwind"
+    levels: { cleric: 4, druid: 3, magus: 4, ranger: 3, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: [air]
+  - id: tamers-lash
+    name: "Tamer's Lash"
+    levels: { bard: 1, magus: 1, ranger: 1 }
+    school: evocation
+    descriptors: [sonic]
+  - id: tidal-surge
+    name: "Tidal Surge"
+    levels: { druid: 5 }
+    school: conjuration
+    subschool: creation
+    descriptors: [water]
+  - id: vigilant-rest
+    name: "Vigilant Rest"
+    levels: { bard: 4, paladin: 3, ranger: 3, witch: 4 }
+    school: abjuration
+    descriptors: []
+  - id: vine-strike
+    name: "Vine Strike"
+    levels: { alchemist: 2, druid: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: conjuration
+    subschool: creation
+    descriptors: []
+  - id: wandering-weather
+    name: "Wandering Weather"
+    levels: { cleric: 8, druid: 8, sorcerer: 8, witch: 8, wizard: 8 }
+    school: transmutation
+    descriptors: []
+  - id: winter-grasp
+    name: "Winter Grasp"
+    levels: { druid: 2, witch: 2 }
+    school: conjuration
+    subschool: creation
+    descriptors: [cold, water]
+    components: { df: instead-of-material }
+  - id: with-the-wind
+    name: "With the Wind"
+    levels: { druid: 2, magus: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: [air]

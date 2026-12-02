@@ -1,0 +1,67 @@
+# Ultimate Wilderness teamwork feat options. See PROVENANCE.md.
+kind: choice-options
+entries:
+  - id: cavalier-teamwork-harder-they-fall
+    name: "Harder They Fall"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites:
+      - { kind: minimum-ability, ability: str, value: 13 }
+      - { kind: minimum-ability, ability: int, value: 13 }
+      - { kind: feat, id: combat-expertise }
+      - { kind: feat, id: power-attack }
+    effects: [{ kind: grant-feat, id: harder-they-fall }]
+  - id: inquisitor-teamwork-harder-they-fall
+    name: "Harder They Fall"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: minimum-ability, ability: str, value: 13 }
+      - { kind: minimum-ability, ability: int, value: 13 }
+      - { kind: feat, id: combat-expertise }
+      - { kind: feat, id: power-attack }
+    effects: [{ kind: grant-feat, id: harder-they-fall }]
+  - id: cavalier-teamwork-out-of-the-sun
+    name: "Out of the Sun"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites:
+      - { kind: skill-ranks, id: bluff, value: 3 }
+      - { kind: skill-ranks, id: stealth, value: 3 }
+    effects: [{ kind: grant-feat, id: out-of-the-sun }]
+  - id: inquisitor-teamwork-out-of-the-sun
+    name: "Out of the Sun"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: skill-ranks, id: bluff, value: 3 }
+      - { kind: skill-ranks, id: stealth, value: 3 }
+    effects: [{ kind: grant-feat, id: out-of-the-sun }]
+  - id: cavalier-teamwork-scion-of-the-land
+    name: "Scion of the Land"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites:
+      - { kind: skill-ranks, id: survival, value: 1 }
+    effects: [{ kind: grant-feat, id: scion-of-the-land }]
+  - id: inquisitor-teamwork-scion-of-the-land
+    name: "Scion of the Land"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: skill-ranks, id: survival, value: 1 }
+    effects: [{ kind: grant-feat, id: scion-of-the-land }]
+  - id: cavalier-teamwork-tribal-hunter
+    name: "Tribal Hunter"
+    groupId: class-features
+    grantId: cavalier-teamwork-feat
+    prerequisites:
+      - { kind: feat, id: animal-affinity }
+    effects: [{ kind: grant-feat, id: tribal-hunter }]
+  - id: inquisitor-teamwork-tribal-hunter
+    name: "Tribal Hunter"
+    groupId: class-features
+    grantId: inquisitor-teamwork-feat
+    prerequisites:
+      - { kind: feat, id: animal-affinity }
+    effects: [{ kind: grant-feat, id: tribal-hunter }]

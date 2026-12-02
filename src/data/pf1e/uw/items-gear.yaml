@@ -1,0 +1,292 @@
+# Ultimate Wilderness mundane gear. See PROVENANCE.md.
+kind: items
+entries:
+  - id: adhesive-strip
+    name: "Adhesive Strip"
+    type: gear
+    section: substance
+    price: 500
+    weight: 0.5
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    note: "Cut this 3-foot strip to length, moisten it and apply it between surfaces. It sets in 1 minute and takes a DC 15 Strength check to pull apart. It can temporarily suppress an item's broken penalties while the repair holds, without restoring HP or removing the condition."
+  - id: alchemical-pheromones-aggression
+    name: "Alchemical Pheromones (aggression)"
+    type: gear
+    section: substance
+    price: 15000
+    weight: 0
+    consumable: true
+    note: "Choose an animal, magical beast or vermin type, or a humanoid subtype, when making the dose. Smear it on a surface or throw it as a splash weapon to scent a 5-foot radius for 1 minute. A target entering or remaining there rolls Will DC 14 each round against a one-round mind-affecting result. Swarms can be affected, creatures that do not breathe are immune, and scent imposes −4 on the save. On failure the subject acts as if under confusion and rage."
+  - id: alchemical-pheromones-arousal
+    name: "Alchemical Pheromones (arousal)"
+    type: gear
+    section: substance
+    price: 30000
+    weight: 0
+    consumable: true
+    note: "Choose an animal, magical beast or vermin type, or a humanoid subtype, when making the dose. Smear it on a surface or throw it as a splash weapon to scent a 5-foot radius for 1 minute. A target entering or remaining there rolls Will DC 14 each round against a one-round mind-affecting result. Swarms can be affected, creatures that do not breathe are immune, and scent imposes −4 on the save. On failure distraction costs the subject its Dexterity bonus to AC."
+  - id: alchemical-pheromones-simple
+    name: "Alchemical Pheromones (simple)"
+    type: gear
+    section: substance
+    price: 100
+    weight: 0
+    consumable: true
+    note: "Choose an animal, magical beast or vermin type, or a humanoid subtype, when making the dose. Smear it on a surface or throw it as a splash weapon to scent a 5-foot radius for 1 minute. A target entering or remaining there rolls Will DC 14 each round against a one-round mind-affecting result. Swarms can be affected, creatures that do not breathe are immune, and scent imposes −4 on the save. On failure the subject is staggered for 1 round. Affected targets become immune to this variant for 24 hours after the save, whatever its result."
+  - id: alchemical-pheromones-susceptibility
+    name: "Alchemical Pheromones (susceptibility)"
+    type: gear
+    section: substance
+    price: 30000
+    weight: 0
+    consumable: true
+    note: "Choose an animal, magical beast or vermin type, or a humanoid subtype, when making the dose. Smear it on a surface or throw it as a splash weapon to scent a 5-foot radius for 1 minute. A target entering or remaining there rolls Will DC 14 each round against a one-round mind-affecting result. Swarms can be affected, creatures that do not breathe are immune, and scent imposes −4 on the save. On failure the subject obeys one command chosen when the dose was made, using the options of the command spell."
+  - id: alchemical-resin
+    name: "Alchemical Resin"
+    type: gear
+    section: substance
+    price: 10000
+    weight: 0
+    consumable: true
+    note: "Apply to your hands as a standard action. For 1 hour, gain +2 alchemical CMD against disarm, +2 on grapple maneuvers and +2 on Climb. Works underwater."
+  - id: animal-repellant-sack
+    name: "Animal-Repellant Sack"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0.5
+    container: { volume: "4 cubic feet" }
+    note: "This drawstring sack holds 4 cubic feet. Animals with Intelligence 2 or less avoid it and leave its contents alone unless compelled by magic, ordered by a handler or starving."
+  - id: backpack-carrier
+    name: "Backpack (carrier)"
+    type: gear
+    section: adventuring
+    price: 2500
+    weight: 5
+    container: { volume: "2 cubic feet, plus a Tiny creature harness" }
+    note: "Reinforced pack with a standard 2-cubic-foot pocket and a separate pouch and harness for a Tiny or smaller creature. A harnessed creature cannot see outside or get out on its own. Removing the harness takes a full-round action."
+  - id: backpack-hydration
+    name: "Backpack (hydration)"
+    type: gear
+    section: adventuring
+    price: 4000
+    weight: 4
+    container: { volume: "2 cubic feet, plus 1 gallon of liquid" }
+    note: "Holds 2 cubic feet and has a separate 1-gallon bladder with drinking tubes. Drinking from it gives +2 circumstance on Constitution checks against forced-march nonlethal damage."
+  - id: backpack-weaponrack
+    name: "Backpack (weaponrack)"
+    type: gear
+    section: adventuring
+    price: 2500
+    weight: 5
+    container: { volume: "2 cubic feet, plus four weapons" }
+    note: "The main compartment holds 2 cubic feet and the rack holds four weapons. An adjacent ally can draw a weapon from the rack as a move action without provoking."
+  - id: camouflaged-canvas
+    name: "Camouflaged Canvas"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 1
+    note: "Price and weight are per square yard. Pick a favored terrain pattern. A creature that did not see the setup needs Perception DC 14 to identify the cover as canvas. Treat with oil, resin or wax to resist water."
+  - id: cooler-chest
+    name: "Cooler Chest"
+    type: gear
+    section: adventuring
+    price: 2500
+    weight: 60
+    container: { volume: "4 cubic feet" }
+    note: "Holds 4 cubic feet. With ice or cold water inside, its contents decay at half speed. Replenish the cooling material as needed, usually four to six times a day for ice."
+  - id: cushion-inserts
+    name: "Cushion Inserts"
+    type: gear
+    section: clothing
+    price: 50
+    weight: 0
+    wear: feet
+    note: "Shoe inserts grant +1 circumstance on Constitution checks to keep running or avoid nonlethal damage on a forced march."
+  - id: duo-saw
+    name: "Duo Saw"
+    type: gear
+    section: adventuring
+    price: 10000
+    weight: 20
+    note: "Two Medium or larger creatures hold opposite handles with both hands and alternate move actions to saw. Deal 10 damage per round to an object, ignoring up to 5 hardness on nonmetal."
+  - id: efficient-tent
+    name: "Efficient Tent"
+    type: gear
+    section: adventuring
+    price: 15000
+    weight: 15
+    note: "Treated hides and light supports make a tent for two Medium creatures. Assembly takes 20 minutes."
+  - id: field-survival-guide
+    name: "Field Survival Guide"
+    type: gear
+    section: adventuring
+    price: 2000
+    weight: 1
+    note: "If you have no Survival ranks, consult the guide for +4 circumstance to avoid natural hazards, track, gain severe-weather save bonuses, forecast weather or forage. The task takes twice as long. On a failure, the guide cannot help again until you reach a new area."
+  - id: filter-scarf
+    name: "Filter Scarf"
+    type: gear
+    section: clothing
+    price: 500
+    weight: 0
+    wear: neck
+    note: "Worn over the nose and mouth, grants +1 resistance on saves against inhaled poisons and other airborne effects that require breathing."
+  - id: flame-retardant-outfit
+    name: "Flame-Retardant Outfit"
+    type: gear
+    section: clothing
+    price: 5000
+    weight: 10
+    wear: body
+    note: "While worn, grants fire resistance 1. Exposure to fire damage ruins the outfit after 20 rounds."
+  - id: goblin-fishing-lure
+    name: "Goblin Fishing Lure"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 0
+    note: "Gain +2 circumstance on Profession (fisher) checks as with a masterwork tool. Each use has a 25% chance of losing the lure, reduced by 2 percentage points per Profession (fisher) rank."
+  - id: hunters-stand
+    name: "Hunter's Stand"
+    type: gear
+    section: adventuring
+    price: 2500
+    weight: 15
+    note: "Secure this platform to a tree in 1 minute for higher ground and partial cover against creatures below. Optional upgrades are a 5 gp blind for full concealment and a 10 gp weather cover for +1 circumstance on adverse-weather saves."
+  - id: inside-pocket
+    name: "Inside Pocket"
+    type: gear
+    section: clothing
+    price: 400
+    weight: 0
+    container: { volume: "1 inch deep" }
+    note: "Sew this 1-inch-deep pocket into clothing. It gives +2 circumstance to Sleight of Hand to conceal an item. Finding the pocket requires at least Perception DC 15, or DC 20 when empty."
+  - id: insulated-flask
+    name: "Insulated Flask"
+    type: gear
+    section: adventuring
+    price: 20
+    weight: 1
+    container: { volume: "potable liquid" }
+    note: "This resealable metal flask holds potable liquid at temperature for three times as long as an open container."
+  - id: liniment
+    name: "Liniment"
+    type: gear
+    section: substance
+    price: 1500
+    weight: 0
+    consumable: true
+    note: "Rub on skin to ignore 2 points of ability damage from one disease for 30 minutes. Use at most once in 24 hours. Does not cure the disease or prevent further symptoms."
+  - id: nature-climbing-harness
+    name: "Nature Climbing Harness"
+    type: gear
+    section: tool
+    price: 6000
+    weight: 4
+    note: "Wear over clothing or light armor. Anchor on a vertical surface as a standard action to free your hands and retain Dexterity to AC without further Climb checks to stay there. You cannot move while anchored, but get +5 circumstance to Climb against falling when damaged. Release as a move action."
+  - id: nobles-excursion-kit
+    name: "Noble's Excursion Kit"
+    type: gear
+    section: adventuring
+    price: 37100
+    weight: 242
+    note: "One packed purchase containing a family banner, four bedrolls, four blankets, two cots, two winter blankets, ten cups of coffee, a royal outfit, two large tents and one pavilion tent."
+  - id: privacy-shelter
+    name: "Privacy Shelter"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 10
+    note: "Assemble in 15 minutes. A single Medium creature can sit or stand inside, such as for meditation or latrine use. There is no room to lie down."
+  - id: red-flame-torch
+    name: "Red Flame Torch"
+    type: gear
+    section: substance
+    price: 2000
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Burns for 1 hour with only dim light in a 10-foot radius. Normal vision, low-light vision and darkvision cannot detect its light from beyond that radius."
+  - id: shifters-kit
+    name: "Shifter's Kit"
+    type: gear
+    section: adventuring
+    price: 900
+    weight: 37
+    note: "One packed purchase containing a backpack, blanket, flint and steel, iron pot, mess kit, rope, ten torches, five days of trail rations and a waterskin."
+  - id: silent-piton
+    name: "Silent Piton"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 0.5
+    note: "Treated like a regular piton, except driving it in creates noise only within 10 feet of the impact."
+  - id: snakebite-kit
+    name: "Snakebite Kit"
+    type: gear
+    section: tool
+    price: 2000
+    weight: 0.5
+    note: "As a full-round action, use the kit to gain +4 circumstance on ongoing Fortitude saves against poison from an ophidian bite. Track ten uses per kit."
+  - id: speed-sheath
+    name: "Speed Sheath"
+    type: gear
+    section: clothing
+    price: 1000
+    weight: 1
+    container: { volume: "one forearm-length item" }
+    note: "Strap one per forearm. It holds a forearm-length object such as a dagger, dart, potion, scroll or wand. Flex your wrist to draw it as a swift action, provoking as usual. Loading is a full-round action that also provokes. Too bulky to hide under a sleeve."
+  - id: stretch-cords
+    name: "Stretch Cords"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 0.5
+    note: "A pair of 2-foot hooked cords stretches to 4 feet each. Use them to secure gear against wind and bad weather."
+  - id: tanners-kit
+    name: "Tanner's Kit"
+    type: gear
+    section: tool
+    price: 1000
+    weight: 5
+    note: "A fleshing knife, tanning solution, tanning board and apron. Harvest and tan a hide to gain +5 circumstance on Craft checks for its leather goods or armor. The solution treats 150 pounds of finished leather items."
+  - id: tent-cover
+    name: "Tent Cover"
+    type: gear
+    section: adventuring
+    price: 1500
+    weight: 15
+    note: "Fit this waterproof cover in 1 minute. Occupants gain +5 circumstance on severe-weather saves and DR 5/— against swarms of Diminutive or smaller creatures outside. Those who take no damage avoid distraction. A swarm can enter with a full-round DC 20 Reflex save to bypass the protection on later rounds."
+  - id: trekking-pole
+    name: "Trekking Pole"
+    type: gear
+    section: adventuring
+    price: 1500
+    weight: 2
+    note: "Use this 5-foot spiked pole to increase overland distance by 10%, or 25% where movement is impaired."
+  - id: wading-boots
+    name: "Wading Boots"
+    type: gear
+    section: clothing
+    price: 5000
+    weight: 2
+    wear: feet
+    note: "Waterproof knee-high boots grant +1 circumstance on Profession (fisher) checks in shallow water."
+  - id: waist-pouch
+    name: "Waist Pouch"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 0.5
+    container: { volume: "1/2 cubic foot" }
+    note: "Leather pouch holds half a cubic foot. Two adjustable straps let you position it anywhere around your waist."
+  - id: windup-music-box
+    name: "Windup Music Box"
+    type: gear
+    section: adventuring
+    price: 2500
+    weight: 0.5
+    note: "Wind the crank for 1 round for a melody lasting 4 rounds."

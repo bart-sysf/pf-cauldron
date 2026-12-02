@@ -33,7 +33,7 @@ const arcana = (level: number, id: string, extra: Record<string, string[]> = {})
 });
 
 it('loads exactly the printed Magus spell list and retains canonical owners', () => {
-  const spells = coreCatalog.spells.filter(({ id, levels }) => coreCatalog.sourceIdByKind.spells[id] !== 'ui' && levels.magus !== undefined);
+  const spells = characterCatalog(coreCatalog, { disabledSources: ['ui', 'uw'] }).spells;
   expect(Array.from({ length: 7 }, (_, level) => spells.filter(({ levels }) => levels.magus === level).length))
     .toEqual([15, 26, 27, 32, 24, 18, 22]);
   expect(coreCatalog.sourceIdByKind.spells['shocking-grasp']).toBe('core');

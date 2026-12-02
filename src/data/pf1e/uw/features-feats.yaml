@@ -1,0 +1,31 @@
+# Ultimate Wilderness style stances. See PROVENANCE.md.
+kind: features
+entries:
+  - id: beastmaster-style
+    name: "Beastmaster Style"
+    source: { kind: feat, featId: beastmaster-style }
+    summary: "If you are adjacent to your companion and its attacker, you can roll Handle Animal as an immediate action. A result above the attack roll cancels the hit. You cannot use this style while riding the companion."
+    state: { id: beastmaster-style, name: "Beastmaster Style", encounter: true, stance: true }
+    combatNote: "Adjacent companion and attacker: an immediate Handle Animal check can cancel a hit"
+    effects: []
+  - id: crashing-wave-style
+    name: "Crashing Wave Style"
+    source: { kind: feat, featId: crashing-wave-style }
+    summary: "During a successful drag or reposition, take an immediate 5-foot move without provoking. You can enter the foe's vacated space, even after taking a move action this round."
+    state: { id: crashing-wave-style, name: "Crashing Wave Style", encounter: true, stance: true }
+    combatNote: "Immediate 5-foot movement during a successful drag or reposition"
+    effects: []
+  - id: indomitable-mountain-style
+    name: "Indomitable Mountain Style"
+    source: { kind: feat, featId: indomitable-mountain-style }
+    summary: "While you refrain from move actions, gain +4 morale to CMD and the Bluff DC to feint against you. Count as one size larger when computing the Acrobatics DC to avoid opportunity attacks in your threatened spaces."
+    state: { id: indomitable-mountain-style, name: "Indomitable Mountain Style", encounter: true, stance: true }
+    combatNote: "+4 morale CMD and feint DC without a move action"
+    effects: []
+  - id: wolf-style
+    name: "Wolf Style"
+    source: { kind: feat, featId: wolf-style }
+    summary: "An opportunity attack dealing at least 10 damage lowers the target's base speed by 5 feet per full 10 damage through its next turn. If that reduces its base speed to 0, attempt a free trip after resolving the hit."
+    state: { id: wolf-style, name: "Wolf Style", encounter: true, stance: true }
+    combatNote: "Opportunity attack damage slows a foe and may allow a free trip"
+    effects: []

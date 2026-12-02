@@ -154,7 +154,9 @@ test.each(printedSlots.map((slots, index) => ({ level: index + 1, slots })))('us
 });
 
 test('loads the entire APG formula list and every discovery under its owning source', () => {
-  expect(Array.from({ length: 6 }, (_, index) => coreCatalog.spells.filter(({ id, levels }) => coreCatalog.sourceIdByKind.spells[id] !== 'ui' && levels.alchemist === index + 1).length)).toEqual([20, 29, 23, 18, 15, 15]);
+  const spells = characterCatalog(coreCatalog, { disabledSources: ['ui', 'uw'] }).spells;
+  expect(Array.from({ length: 6 }, (_, index) => spells.filter(({ levels }) => levels.alchemist === index + 1).length))
+    .toEqual([20, 29, 23, 18, 15, 15]);
   expect(coreCatalog.features.filter(({ id }) => id.startsWith('alchemist-discovery-'))).toHaveLength(29);
   expect(coreCatalog.features.filter(({ id }) => id.startsWith('alchemist-grand-discovery-'))).toHaveLength(6);
   expect(characterCatalog(coreCatalog, { ...alchemist(1), disabledSources: ['apg'] }).spells.some(({ levels }) => levels.alchemist !== undefined)).toBe(false);
