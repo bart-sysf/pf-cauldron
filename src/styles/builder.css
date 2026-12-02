@@ -301,6 +301,7 @@ input[type="checkbox"]:disabled { cursor: default; }
 .site-footer .bmc-btn img { display: block; width: auto; height: 2.25rem; }
 .site-footer .bmc-btn:hover img { filter: brightness(1.05); }
 .privacy-page > p { margin-block-start: 1rem; }
+.disclaimer-page > p + p { margin-block-start: .75rem; }
 .roster-heading { margin-block: .5rem 0; }
 .roster-empty { margin-block-start: .5rem; color: var(--muted); }
 .sources-page { inline-size: 100%; padding-block: 2rem; }
