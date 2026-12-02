@@ -1,3 +1,15 @@
+# [1.43.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.42.0...v1.43.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* complete Wilderness rules notes and customization coverage ([8036634](https://github.com/bart-sysf/pf-cauldron/commit/8036634de6980585757f9f4b666ed7744b5b78cc))
+
+
+### Features
+
+* add the Ultimate Wilderness catalog ([5a666dc](https://github.com/bart-sysf/pf-cauldron/commit/5a666dc44ce134f3bc879ba52f1418a5b99573bc))
+
 # [1.42.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.41.0...v1.42.0) (2026-12-02)
 
 
