@@ -17,7 +17,7 @@ const slot = (result: ReturnType<typeof sheet>, id = 'character-traits') =>
 const option = (result: ReturnType<typeof sheet>, id: string) => slot(result)?.options.find((entry) => entry.id === id);
 
 it('defaults Carrion Crown off when creating a character with the bundled catalog', () => {
-  expect(createCharacter(coreCatalog).disabledSources).toEqual(['carrion-crown']);
+  expect(createCharacter(coreCatalog).disabledSources).toEqual(['carrion-crown', 'dungeoneers-handbook']);
   expect(createCharacter().disabledSources).toBeUndefined();
 });
 

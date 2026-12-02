@@ -18,11 +18,12 @@ const uwRoot = new URL('../src/data/pf1e/uw/', import.meta.url);
 const argRoot = new URL('../src/data/pf1e/arg/', import.meta.url);
 const carrionCrownRoot = new URL('../src/data/pf1e/carrion-crown/', import.meta.url);
 const ucaRoot = new URL('../src/data/pf1e/uca/', import.meta.url);
+const dungeoneersRoot = new URL('../src/data/pf1e/dungeoneers-handbook/', import.meta.url);
 const coreBook = 'Pathfinder RPG Core Rulebook';
 const isCore = (kind: 'spells' | 'feats', id: string) => coreCatalog.sourceByKind[kind][id] === coreBook;
 const ui = () => ({
   ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'), ...yamlFiles(ucRoot, 'uc/'),
-  ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'), ...yamlFiles(uiRoot, 'ui/'),
+  ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'), ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
 });
 const extension = () => yamlFiles(new URL('./fixtures/catalog/extension/', import.meta.url), 'extension/');
 
@@ -86,7 +87,7 @@ describe('catalog', () => {
     expect(coreCatalog).toEqual(loadCatalog({
       ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'),
       ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'), ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'),
-      ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(uwRoot, 'uw/'), ...yamlFiles(argRoot, 'arg/'),
+      ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(uwRoot, 'uw/'), ...yamlFiles(argRoot, 'arg/'), ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
     }));
   }, 10_000);
   it('owns 100 spells and 94 feats in the Ultimate Intrigue source', () => {
@@ -324,6 +325,7 @@ entries:
   describe('APG schema support', () => {
     const apgFiles = () => ({
       ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(ueRoot, 'ue/'), ...yamlFiles(umRoot, 'um/'),
+      ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
     });
     it('rejects an unknown replaces id', () => {
       const input = apgFiles();

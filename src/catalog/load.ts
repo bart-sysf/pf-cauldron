@@ -1,7 +1,7 @@
 import { parseDocument } from 'yaml';
 import { spellItemBasis } from '../engine/spell-items';
 import { domainGrants, subdomainKey } from '../engine/domains';
-import { creatureTypes, elementTypes, energyTypes } from '../engine/customization';
+import { creatureTypes, customKind, elementTypes, energyTypes } from '../engine/customization';
 import { documentSchema } from './schema';
 import {
   abilityNames, combatOptionGates, gateIds, sessionGates, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
@@ -534,14 +534,36 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   const spellIds = new Set(catalog.spells.map(({ id }) => id));
   const weaponIds = new Set(catalog.items.filter(({ type }) => type === 'weapon').map(({ id }) => id));
+  const materialIds = new Set(catalog.materials.map(({ id }) => id));
+  const classIds = new Set(catalog.classes.map(({ id }) => id));
+  const raceIds = new Set(catalog.races.map(({ id }) => id));
+  // Wielder variants may name a class no source adds yet; they stay inactive until it exists.
+  const futureClasses = new Set(['antipaladin']);
   for (const entry of catalog.items) {
     const location = entryLocation('items', entry.id);
     if (entry.heldEffects) checkEffects(`${location}.heldEffects`, entry.heldEffects);
-    if (entry.type === 'weapon' && entry.fixed) {
-      references(`${location}.fixed.abilities`, entry.fixed.abilities ?? [], abilityIds);
-      references(`${location}.fixed.second.abilities`, entry.fixed.second?.abilities ?? [], abilityIds);
-      const applied = [...(entry.fixed.abilities ?? []), ...(entry.fixed.second?.abilities ?? [])];
-      const choices = entry.fixed.choices ?? {};
+    const fixed = entry.type === 'weapon' || entry.type === 'ammunition' || entry.type === 'armor' || entry.type === 'shield' ? entry.fixed : undefined;
+    if (fixed) {
+      const second = 'second' in fixed ? fixed.second : undefined;
+      references(`${location}.fixed.abilities`, fixed.abilities ?? [], abilityIds);
+      references(`${location}.fixed.second.abilities`, second?.abilities ?? [], abilityIds);
+      if (fixed.material) references(`${location}.fixed.material`, [fixed.material], materialIds);
+      const kind = customKind(entry);
+      const applied = [...(fixed.abilities ?? []), ...(second?.abilities ?? []), ...(fixed.wielder ?? []).flatMap(({ abilities }) => abilities ?? [])];
+      for (const id of new Set(applied)) {
+        const ability = catalog.itemAbilities.find((candidate) => candidate.id === id);
+        // A thrown-weapon ability can be printed on a weapon the item itself makes throwable, such as the dwarven thrower.
+        if (ability && kind && !ability.appliesTo.includes(kind) && !(entry.type === 'weapon' && ability.requires?.thrown)) {
+          fail(`${location}.fixed.abilities`, `${id} does not apply to ${kind}`);
+        }
+      }
+      for (const [index, variant] of (fixed.wielder ?? []).entries()) {
+        const at = `${location}.fixed.wielder.${index}`;
+        references(`${at}.abilities`, variant.abilities ?? [], abilityIds);
+        if (variant.class && !futureClasses.has(variant.class)) references(`${at}.class`, [variant.class], classIds);
+        if (variant.race) references(`${at}.race`, [variant.race], raceIds);
+      }
+      const choices = fixed.choices ?? {};
       for (const id of new Set([...applied, ...Object.keys(choices)])) {
         const choice = applied.includes(id) ? catalog.itemAbilities.find((ability) => ability.id === id)?.choice : undefined;
         const values: readonly string[] | undefined = choice === 'creature-type' ? creatureTypes
@@ -549,6 +571,14 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         if (values ? !values.includes(choices[id] ?? '') : Object.hasOwn(choices, id)) {
           fail(`${location}.fixed.choices.${id}`, 'invalid fixed ability choice');
         }
+      }
+    }
+    if ((entry.type === 'armor' || entry.type === 'shield') && entry.modes) {
+      const seen = new Set<string>();
+      for (const [index, mode] of entry.modes.entries()) {
+        if (seen.has(mode.id)) fail(`${location}.modes.${index}.id`, `duplicate mode ${mode.id}`);
+        seen.add(mode.id);
+        checkEffects(`${location}.modes.${index}.effects`, mode.effects);
       }
     }
     if (entry.type === 'gear' || entry.type === 'weapon') {

@@ -1,0 +1,159 @@
+# Ultimate Intrigue specific magic weapons, from d20pfsrd (https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/),
+# Open Game Content under the OGL 1.0a. Summaries are original; the player rolls every die.
+kind: items
+entries:
+  - id: dart-of-recovery
+    name: Dart of recovery
+    type: weapon
+    proficiency: simple
+    category: ranged
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 20, multiplier: 2 }
+    range: 20
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ thrown ]
+    made: [ metal ]
+    price: 20600
+    weight: 0.5
+    fixed: { enhancement: 1 }
+    note: Recall as a swift action; deals no damage but delivers poison.
+  - id: prying-star
+    name: Prying star
+    type: weapon
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1", medium: 1d2 }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: P
+    special: [ monk ]
+    hands: 1
+    strength: full
+    groups: [ monk, thrown ]
+    made: [ metal ]
+    price: 64600
+    weight: 0.1
+    fixed: { enhancement: 1 }
+    note: Becomes an invisible sensor for 9 minutes.
+  - id: courtesans-ire
+    name: Courtesan's ire
+    type: weapon
+    proficiency: exotic
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: P
+    special: [ distracting, monk ]
+    hands: 1
+    strength: full
+    groups: [ close, monk ]
+    made: [ metal ]
+    price: 1030500
+    weight: 0
+    fixed: { enhancement: 1 }
+    activationResources: { blades-uses: { kind: uses, capacity: 3, reset: rest } }
+    activations:
+      - id: blades
+        name: Blade spray
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: blades-uses
+          amount: 1
+        rules: "A 15-ft. cone of blades: 3d4 damage (DC 14 Reflex half)."
+        outcomes:
+          - id: cast
+            effects: []
+  - id: serpents-fang
+    name: Serpent's fang
+    type: weapon
+    proficiency: simple
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 19, multiplier: 2 }
+    range: 10
+    damageType: P or S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades, thrown ]
+    made: [ metal ]
+    price: 1030200
+    weight: 1
+    fixed: { enhancement: 1 }
+    note: "Stores 5 injury poison doses, applied as a swift action."
+  - id: minds-eye-blade
+    name: Mind's eye blade
+    type: weapon
+    proficiency: simple
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 19, multiplier: 2 }
+    range: 10
+    damageType: P or S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades, thrown ]
+    made: [ metal ]
+    price: 3630200
+    weight: 1
+    fixed: { enhancement: 2 }
+    activationResources: { probe-uses: { kind: uses, capacity: 3, reset: rest } }
+    activations:
+      - id: probe
+        name: Read the mind
+        action:
+          kind: free
+          text: Free action on a sneak attack or coup de grace
+        placement: wielded
+        spend:
+          resource: probe-uses
+          amount: 1
+        rules: Read the target's surface thoughts (DC 16 Will); it notices only on a DC 21 Bluff failure.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: silent-sentry-crossbow
+    name: Silent sentry crossbow
+    type: weapon
+    proficiency: simple
+    category: ranged
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 19, multiplier: 2 }
+    range: 80
+    damageType: P
+    special: []
+    hands: 2
+    strength: none
+    ammo: crossbow-bolts
+    groups: [ crossbows ]
+    made: [ wood ]
+    price: 3833500
+    weight: 2
+    fixed: { enhancement: 2, abilities: [ endless-ammunition ], notes: [ Sniping penalty −5 less. ] }
+    activationResources: { alarm-uses: { kind: uses, capacity: 3, reset: rest } }
+    activations:
+      - id: alarm
+        name: Alarm line
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: alarm-uses
+          amount: 1
+        rules: Fire a line that raises a silent alarm for 6 hours.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Alarm line
+                duration:
+                  kind: rounds
+                  rounds: 3600
+                clock: owner-round
+                expiry: []

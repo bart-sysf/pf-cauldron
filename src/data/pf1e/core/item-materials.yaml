@@ -46,8 +46,8 @@ entries:
     fitsText: "Mithral needs a metal item."
     price: { light: 100000, medium: 400000, heavy: 900000, shield: 100000, perPound: 50000 }
     weight: 0.5
-    armor: { checkPenalty: 3, maxDex: 2, spellFailure: -10, lighter: true }
-    shield: { checkPenalty: 3, spellFailure: -10 }
+    armor: { checkPenalty: 3, maxDex: 2, spellFailure: -10, lighter: true, masterworkIncluded: true }
+    shield: { checkPenalty: 3, spellFailure: -10, masterworkIncluded: true }
     weapon: { tag: "mithral (silver)" }
     note: "Half weight. Armor counts as one category lighter, except for proficiency."
   - id: alchemical-silver

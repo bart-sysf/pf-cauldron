@@ -94,3 +94,7 @@ The rules notes are original text.
 ## Metamagic rods
 
 `items-metamagic-rods.yaml` adds 51 Advanced Player's Guide metamagic rods, including every grade of each elemental variant. Ultimate Equipment reprints them at the same prices.
+
+## Specific magic weapons
+
+`items-specific-weapons.yaml` adds 15 Advanced Player's Guide specific weapons and ammunition with original summaries. Ultimate Equipment reprints them at the same prices. Abilities first printed in the APG, such as corrosive, live in the Ultimate Equipment ability list.

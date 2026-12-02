@@ -542,9 +542,48 @@ export interface WeaponForm extends FixedWeaponMagic {
   weapon: string;
   action: { kind: FormAction; revert?: FormAction };
 }
+export type WielderAlignment = 'good' | 'evil' | 'lawful' | 'chaotic';
+/** A wielder condition of a fixed item: the first match replaces the first end's enhancement and abilities. */
+export interface FixedWielder {
+  class?: string;
+  race?: string;
+  alignment?: WielderAlignment;
+  enhancement: number;
+  abilities?: string[];
+}
+/** The fixed magic of a specific weapon or piece of ammunition. */
+export interface FixedWeapon extends FixedWeaponMagic {
+  noDamage?: true;
+  choices?: Record<string, string>;
+  material?: string;
+  /** Composite bows only. */
+  strengthRating?: number;
+  wielder?: FixedWielder[];
+  /** Situational rules shown on the attack line. */
+  notes?: string[];
+}
+/** The fixed magic and printed statistics of a specific armor or shield. */
+export interface FixedGear {
+  enhancement: number;
+  abilities?: string[];
+  choices?: Record<string, string>;
+  material?: string;
+  spikes?: true;
+  /** Printed statistics that replace the computed ones; a `maxDex` of null removes the limit. */
+  overrides?: { category?: 'light' | 'medium' | 'heavy'; maxDex?: number | null; checkPenalty?: number; spellFailure?: number };
+  wielder?: FixedWielder[];
+  notes?: string[];
+}
+/** A player-chosen state of worn armor or a shield, such as Invincible armor's form. */
+export interface GearMode {
+  id: string;
+  name: string;
+  action: { kind: 'free' | 'swift' | 'immediate' | 'move' | 'standard' };
+  effects: CharacterEffect[];
+}
 export interface Weapon extends ItemBase {
   type: 'weapon';
-  fixed?: FixedWeaponMagic & { noDamage?: true; choices?: Record<string, string> };
+  fixed?: FixedWeapon;
   weaponForms?: WeaponForm[];
   proficiency: 'simple' | 'martial' | 'exotic';
   category: 'unarmed' | 'light' | 'one-handed' | 'two-handed' | 'ranged';
@@ -564,14 +603,17 @@ export interface Weapon extends ItemBase {
 }
 export interface Ammunition extends ItemBase {
   type: 'ammunition'; bundle: number; made: WeaponMade[]; countsAs?: string; notFree?: true; firearm?: FirearmAmmo;
+  fixed?: FixedWeapon;
 }
 export interface Armor extends ItemBase {
   type: 'armor'; category: 'light' | 'medium' | 'heavy'; bonus: number; maxDex?: number; checkPenalty: number;
   spellFailure: number; proficiency: 'light-armor' | 'medium-armor' | 'heavy-armor'; made: ArmorMade[]; speed?: 'half';
+  fixed?: FixedGear; modes?: GearMode[];
 }
 export interface Shield extends ItemBase {
   type: 'shield'; bonus: number; maxDex?: number; checkPenalty: number; spellFailure: number;
   proficiency: 'shields' | 'tower-shields'; attackPenalty?: number; handsFree?: boolean; made: ArmorMade[];
+  fixed?: FixedGear; modes?: GearMode[];
 }
 export interface Gear extends ItemBase {
   type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component' | 'food' | 'entertainment' | 'trade' | 'wondrous';
@@ -649,7 +691,9 @@ export interface MaterialPrice {
   byHands?: { light: number; one: number; two: number };
 }
 export interface MaterialDamage { value: number; label: string; note: string; damageTypes?: DamageLetter[] }
-interface MaterialGear { checkPenalty?: number; spellFailure?: number; effects?: ItemEffect[] }
+interface MaterialGear {
+  /** The material's armor check penalty change already includes the masterwork point, as mithral's does. */
+  masterworkIncluded?: true; checkPenalty?: number; spellFailure?: number; effects?: ItemEffect[] }
 export interface Material extends Entity {
   id: MaterialId;
   label?: string;

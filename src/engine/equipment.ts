@@ -2,7 +2,7 @@ import { weaponGroupNames, type AbilityId, type Armor, type Catalog, type Combat
 import type { Inventory, InventoryEntry, TableSession } from './character';
 import { optionDamage, twoWeaponPenalties } from './combat';
 import type { ModifierPart } from './features';
-import { customName, effectiveGear, entryWeight, gearEffects, isBasicAmmo, weaponCustom, type CustomEntry } from './customization';
+import { customName, effectiveGear, entryWeight, gearEffects, isBasicAmmo, weaponCustom, type CustomEntry, type Wielder } from './customization';
 import { stack, type TypedValue } from './modifiers';
 import { isWeaponProficient, type ProficiencyContext } from './proficiency';
 import { staffWeaponType } from './staves';
@@ -40,13 +40,13 @@ export function carryLimits(strength: number, size: 'small' | 'medium') {
 export interface Gear { armor?: Armor; shield?: Shield }
 
 /** Worn armor and shield with enhancement, masterwork and materials already applied. */
-export function equippedGear(inventory: Inventory | undefined, catalog: Catalog): Gear {
+export function equippedGear(inventory: Inventory | undefined, catalog: Catalog, wielder?: Wielder): Gear {
   const gear: Gear = {};
   for (const entry of inventory?.entries ?? []) {
     if (entry.location !== 'equipped') continue;
     const item = catalog.items.find(({ id }) => id === entry.itemId);
-    if (item?.type === 'armor') gear.armor = effectiveGear(catalog, item, entry);
-    if (item?.type === 'shield') gear.shield = effectiveGear(catalog, item, entry);
+    if (item?.type === 'armor') gear.armor = effectiveGear(catalog, item, entry, wielder);
+    if (item?.type === 'shield') gear.shield = effectiveGear(catalog, item, entry, wielder);
   }
   // An equipped buckler gun is also a buckler, unless another shield is in use.
   if (!gear.shield && inventory?.entries.some((entry) => entry.location === 'equipped'
@@ -60,7 +60,7 @@ export function equippedGear(inventory: Inventory | undefined, catalog: Catalog)
 export interface InventoryEffect { effect: Effect; source: string }
 
 /** Effects of gear that is carried or worn, armor and shield abilities, and worn magic items. */
-export function inventoryEffects(inventory: Inventory | undefined, catalog: Catalog): InventoryEffect[] {
+export function inventoryEffects(inventory: Inventory | undefined, catalog: Catalog, wielder?: Wielder): InventoryEffect[] {
   return (inventory?.entries ?? []).flatMap((entry): InventoryEffect[] => {
     if (entry.location === 'stored') return [];
     const item = catalog.items.find(({ id }) => id === entry.itemId);
@@ -76,7 +76,7 @@ export function inventoryEffects(inventory: Inventory | undefined, catalog: Cata
       return [...item.effects, ...chosen].map((effect) => ({ effect, source: item.name }));
     }
     if (item.type === 'armor' || item.type === 'shield') {
-      return equipped ? gearEffects(catalog, item, entry).map((effect) => ({ effect, source: customName(catalog, entry) })) : [];
+      return equipped ? gearEffects(catalog, item, entry, wielder).map((effect) => ({ effect, source: customName(catalog, entry) })) : [];
     }
     if (item.type === 'gear' && item.wornOnly) {
       const requiredSlot = item.section === 'wondrous' ? item.wear : undefined;
@@ -278,6 +278,8 @@ export interface WeaponLineInput {
   proficiency: ProficiencyContext;
   /** Present when the character fights with Improved Unarmed Strike. */
   unarmed?: { damage?: string };
+  /** Class, race and alignment for the wielder variants of specific weapons. */
+  wielder?: Wielder;
   /** Racial natural attacks, such as the tengu's bite. */
   natural?: Extract<Effect, { kind: 'natural-attack' }>[];
   /** Combat view only: carried weapons, option damage, blocked reasons, ammunition and the two-weapon card. */
@@ -381,7 +383,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const notes: string[] = [];
     const attackParts: BreakdownPart[] = [];
     const damageParts: BreakdownPart[] = [];
-    const custom = unarmed ? undefined : weaponCustom(catalog, weapon, { ...entry, itemId: weapon.id });
+    const custom = unarmed ? undefined : weaponCustom(catalog, weapon, { ...entry, itemId: weapon.id }, input.wielder);
     // Enhancement and masterwork attack bonuses do not stack; the higher applies.
     const endBonus = (enhancement: number) => Math.max(enhancement, custom?.masterwork ? 1 : 0);
     const eligible = weapon.category === 'light' || weapon.category === 'unarmed' || weapon.finesse;

@@ -327,7 +327,8 @@ export function activate(catalog: Catalog, choices: CharacterChoices, request: A
     };
     next = { ...removed, log };
   } else if (consumed) {
-    const used = use(next, catalog, entry.key, ids);
+    // A power that destroys its item, such as a weapon's sacrifice, spends one unit even when the item isn't a consumable.
+    const used = use(next, catalog, entry.key, ids, { anyUnit: true });
     if (!used.ok) return refuse(used.message);
     const log = used.inventory.log.slice();
     log[log.length - 1] = { ...log[log.length - 1]!, tableEffect: true };

@@ -77,6 +77,8 @@ export interface ActivationRecord {
 }
 export interface InventoryEntry extends Customization {
   form?: string;
+  /** Worn armor or a shield with modes: the selected mode. The first mode applies when none is set. */
+  mode?: string;
   /** Unique within the inventory. */
   key: string;
   itemId: string;

@@ -67,7 +67,7 @@ export function readLedger(file: string): LedgerRow[] {
     const id = rawId.replaceAll('`', '');
     const inherit = /^as (?:`([a-z0-9-]+)`|([a-z]+))$/.exec(build);
     const powerText = powers.split(/\bModes\b/)[0]!;
-    const own = [...powerText.matchAll(/`([a-z][a-z-]*)` "/g)].map((match) => match[1]!);
+    const own = [...powerText.matchAll(/(?<!→ )`([a-z][a-z-]*)` "/g)].map((match) => match[1]!);
     if (inherit) {
       const from = inherit[1] ?? rows.find((row) => row.id.endsWith(`-${inherit[2]}`))?.id;
       const parent = rows.find((row) => row.id === from);

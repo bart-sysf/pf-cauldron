@@ -1,0 +1,302 @@
+# Advanced Player's Guide specific magic weapons (https://legacy.aonprd.com/advancedPlayersGuide/magicItems/weapons.html),
+# Open Game Content under the OGL 1.0a. Summaries are original; the player rolls every die.
+kind: items
+entries:
+  - id: dustburst-bullet
+    name: Dustburst bullet
+    type: ammunition
+    made: [ metal ]
+    price: 19600
+    weight: 0.5
+    bundle: 1
+    countsAs: sling-bullets
+    fixed: { enhancement: 1 }
+    note: A dust cloud follows the target for 1d6 rounds; DC 13 Fortitude.
+  - id: tangle-bolt
+    name: Tangle bolt
+    type: ammunition
+    made: [ metal, wood ]
+    price: 22600
+    weight: 0.1
+    bundle: 1
+    countsAs: crossbow-bolts
+    fixed: { enhancement: 1, abilities: [ seeking ] }
+    note: The target is entangled as by a tanglefoot bag.
+  - id: searing-arrow
+    name: Searing arrow
+    type: ammunition
+    made: [ metal, wood ]
+    price: 151600
+    weight: 0.1
+    bundle: 1
+    countsAs: arrows
+    fixed: { enhancement: 1, abilities: [ flaming ] }
+    note: 1d6 fire for 3 rounds; Heal DC 10 (self DC 15) removes it.
+  - id: sizzling-arrow
+    name: Sizzling arrow
+    type: ammunition
+    made: [ metal, wood ]
+    price: 151600
+    weight: 0.1
+    bundle: 1
+    countsAs: arrows
+    fixed: { enhancement: 1, abilities: [ corrosive ] }
+    note: 1d6 acid for 3 rounds; same removal.
+  - id: lance-of-jousting
+    name: Lance of jousting
+    type: weapon
+    proficiency: martial
+    category: two-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: P
+    special: [ reach ]
+    hands: 2
+    strength: full
+    groups: [ spears ]
+    made: [ metal, wood ]
+    price: 431000
+    weight: 10
+    fixed: { enhancement: 1, notes: [ "Mounted target: Ride DC 10 + damage or unhorsed." ] }
+  - id: boulderhead-mace
+    name: Boulderhead mace
+    type: weapon
+    proficiency: simple
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: B
+    special: []
+    hands: 1
+    strength: full
+    groups: [ hammers ]
+    made: [ metal ]
+    price: 681200
+    weight: 8
+    fixed: { enhancement: 1 }
+    activationResources: { boulder-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: boulder
+        name: Boulder
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: boulder-uses
+          amount: 1
+        rules: "Hurl the head as a boulder: 3d8+5 damage (DC 19 Reflex half). The mace can't be used as a weapon until the head regrows."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Head regrowing
+                duration:
+                  kind: rounds
+                  rounds: 14400
+                clock: owner-round
+                expiry: []
+  - id: beaststrike-club
+    name: Beaststrike club
+    type: weapon
+    proficiency: simple
+    category: one-handed
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: B
+    special: []
+    hands: 1
+    strength: full
+    groups: [ hammers, thrown ]
+    made: [ wood ]
+    price: 730000
+    weight: 3
+    fixed: { enhancement: 1 }
+    note: Change the damage type as a standard action.
+  - id: trident-of-stability
+    name: Trident of stability
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: P
+    special: [ brace ]
+    hands: 1
+    strength: full
+    groups: [ spears, thrown ]
+    made: [ metal, haft ]
+    price: 981500
+    weight: 4
+    fixed: { enhancement: 1 }
+    note: "Immovable bar, +10 CMD, halts a fall."
+  - id: blade-of-binding
+    name: Blade of binding
+    type: weapon
+    proficiency: martial
+    category: two-handed
+    damage: { small: 1d10, medium: 2d6 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 2
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 1235000
+    weight: 8
+    fixed: { enhancement: 1 }
+    note: Free grapple on a hit; chain entangles (Escape Artist DC 20).
+  - id: shieldsplitter-lance
+    name: Shieldsplitter lance
+    type: weapon
+    proficiency: martial
+    category: two-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: P
+    special: [ reach ]
+    hands: 2
+    strength: full
+    groups: [ spears ]
+    made: [ metal, wood ]
+    price: 1831000
+    weight: 10
+    fixed: { enhancement: 1, abilities: [ keen ], notes: [ Damages the target's shield too. ] }
+  - id: ricochet-hammer
+    name: Ricochet hammer
+    type: weapon
+    proficiency: martial
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 20, multiplier: 2 }
+    range: 20
+    damageType: B
+    special: []
+    hands: 1
+    strength: full
+    groups: [ hammers, thrown ]
+    made: [ metal, haft ]
+    price: 2030100
+    weight: 2
+    fixed: { enhancement: 1, abilities: [ returning ] }
+    note: Ricochets to additional targets.
+  - id: sparkwake-starknife
+    name: Sparkwake starknife
+    type: weapon
+    proficiency: martial
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 20, multiplier: 3 }
+    range: 20
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades, thrown ]
+    made: [ metal ]
+    price: 2132400
+    weight: 3
+    fixed: { enhancement: 1, abilities: [ shock ] }
+    activationResources: { bolt-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: bolt
+        name: Lightning bolt
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: bolt-uses
+          amount: 1
+        rules: An 8d6 lightning bolt (DC 14 Reflex half).
+        outcomes:
+          - id: cast
+            effects: []
+  - id: undercutting-axe
+    name: Undercutting axe
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ axes ]
+    made: [ metal, haft ]
+    price: 2331000
+    weight: 6
+    fixed: { enhancement: 1, abilities: [ bane ], choices: { bane: humanoid } }
+    note: Its humanoid bane applies only to giants.
+    activationResources: { enfeeble-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: enfeeble
+        name: Maximized ray of enfeeblement
+        action:
+          kind: swift
+        placement: wielded
+        spend:
+          resource: enfeeble-uses
+          amount: 1
+        rules: −11 Strength (DC 16 Fortitude half).
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Enfeebled
+                duration:
+                  kind: rounds
+                  rounds: 7
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - id: spirit-blade
+    name: Spirit blade
+    type: weapon
+    proficiency: simple
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 19, multiplier: 2 }
+    range: 10
+    damageType: P or S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades, thrown ]
+    made: [ metal ]
+    price: 4850200
+    weight: 1
+    fixed: { enhancement: 3, abilities: [ ghost-touch ] }
+    activationResources: { dispel-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: dispel
+        name: Dispel magic
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: dispel-uses
+          amount: 1
+        rules: Cast dispel magic.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: guarding-blade
+    name: Guarding blade
+    type: weapon
+    proficiency: martial
+    category: light
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades ]
+    made: [ metal ]
+    price: 6531000
+    weight: 2
+    fixed: { enhancement: 1, abilities: [ dancing ] }
+    note: Guards an unconscious wielder for 4 rounds.

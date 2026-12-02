@@ -1,0 +1,9 @@
+kind: manifest
+id: dungeoneers-handbook
+name: Dungeoneer's Handbook weapon properties
+book: "Pathfinder Player Companion: Dungeoneer's Handbook"
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://www.d20pfsrd.com/magic-items/magic-weapons/magic-weapon-special-abilities/shattering/
+defaultOff: true

@@ -147,3 +147,7 @@ The rules notes are original text.
 ## Magic rods
 
 `items-rods.yaml` adds 18 ordinary rods. `items-metamagic-rods.yaml` adds 18 metamagic rods. Ultimate Equipment reprints both sets at the same prices. Absorption tracks spell levels at the table pending spell storage support, and the Python's snake is deferred to companion work.
+
+## Specific magic weapons
+
+`items-specific-weapons.yaml` adds 30 Core specific weapons and ammunition from the workspace weapon ledger (2026-12-02), with original summaries. Each record copies its base weapon and carries its fixed enhancement, special abilities and material, so it can't be customized and sells for its printed price. Ultimate Equipment reprints all 30 at the same prices. The holy avenger attacks as +5 holy only for a character with paladin levels and as a +2 cold iron longsword otherwise; the dwarven thrower is +3 returning for a dwarf. The luck blade uses the 3-wish price (142,960 gp) from the Ultimate Equipment table. The sword of life stealing's black iron is description only. Masterwork silver daggers and masterwork cold iron longswords are customization builds; their customized prices match the table.

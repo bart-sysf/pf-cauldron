@@ -4,7 +4,7 @@ import type { CharacterChoices, Crafting, Inventory, InventoryEntry, InventoryTr
 import { formatCoins } from './coins';
 import type { OwnedEffect } from './effects';
 import {
-  customKey, customName, customPrice, entryWeight, isBasicAmmo, isCustomizable, normalizeCustom, unitPrice, unitWeight, validateCustomization,
+  customKey, customName, customPrice, entryWeight, fixedOf, isBasicAmmo, isCustomizable, normalizeCustom, unitPrice, unitWeight, validateCustomization,
   type Customization,
 } from './customization';
 
@@ -207,6 +207,15 @@ function acquireKit(inventory: Inventory, catalog: Catalog, kit: Gear & { kit: N
   });
 }
 
+/** The customization fields a specific item stores on its entry. */
+function fixedFields(fixed: NonNullable<ReturnType<typeof fixedOf>>): Customization {
+  const fields: Customization = {
+    enhancement: fixed.enhancement || undefined, abilities: fixed.abilities, choices: fixed.choices, material: fixed.material,
+    ...('second' in fixed ? { second: fixed.second } : {}), ...('spikes' in fixed && fixed.spikes ? { spikes: true } : {}),
+  };
+  return Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined)) as Customization;
+}
+
 export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purchase, ids: Ids): Outcome {
   const item = find(catalog, purchase.itemId);
   if (!item) return refuse('That item is not in the catalog.');
@@ -224,12 +233,11 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
     }
     if (item.kit) return acquireKit(inventory, catalog, { ...item, kit: item.kit }, purchase, ids, paid ?? item.price);
   }
+  const fixed = fixedOf(item);
   const rated = item.id === 'composite-longbow' || item.id === 'composite-shortbow';
-  const strengthRating = rated ? purchase.strengthRating ?? 0 : undefined;
-  const fixed = item.type === 'weapon' ? item.fixed : undefined;
+  const strengthRating = rated ? purchase.strengthRating ?? 0 : fixed && 'strengthRating' in fixed ? fixed.strengthRating : undefined;
   if (fixed && purchase.custom) return refuse('Its magic is fixed.');
-  const custom = fixed ? { enhancement: fixed.enhancement, abilities: fixed.abilities, second: fixed.second, choices: fixed.choices }
-    : normalizeCustom(catalog, purchase.custom ?? {});
+  const custom = fixed ? fixedFields(fixed) : normalizeCustom(catalog, purchase.custom ?? {});
   let spellFields: Pick<InventoryEntry, 'spellId' | 'spellLevel' | 'casterLevel' | 'spellKind' | 'cursed'> = {};
   let charges: number | undefined;
   if (item.type === 'spell-item') {
@@ -345,7 +353,7 @@ export function removeEntry(inventory: Inventory, key: string, label: string, no
 const isConsumable = (item: Item) => item.type === 'ammunition' || item.consumable === true;
 
 /** Spends one unit of a consumable, or one use of an item with uses. An entry with uses stays at 0. */
-export function use(inventory: Inventory, catalog: Catalog, key: string, ids: Ids): Outcome {
+export function use(inventory: Inventory, catalog: Catalog, key: string, ids: Ids, options: { anyUnit?: true } = {}): Outcome {
   const entry = inventory.entries.find((candidate) => candidate.key === key);
   const item = entry && find(catalog, entry.itemId);
   if (!entry || !item) return refuse('That item is no longer in your inventory.');
@@ -356,7 +364,7 @@ export function use(inventory: Inventory, catalog: Catalog, key: string, ids: Id
     if (left < 1) return refuse('No uses left.');
     entries = inventory.entries.map((candidate) => candidate === entry ? { ...entry, usesLeft: left - 1 } : candidate);
     label = `Used ${customName(catalog, entry)} (${left - 1} of ${entry.usesTotal} left)`;
-  } else if (isConsumable(item)) {
+  } else if (isConsumable(item) || options.anyUnit) {
     entries = entry.quantity === 1 ? inventory.entries.filter((candidate) => candidate !== entry)
       : inventory.entries.map((candidate) => candidate === entry ? { ...entry, quantity: entry.quantity - 1 } : candidate);
     label = `Used 1 ${customName(catalog, entry)}`;
