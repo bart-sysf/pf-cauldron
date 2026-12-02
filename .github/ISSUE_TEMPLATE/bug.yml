@@ -1,0 +1,31 @@
+name: Bug report
+description: Something in Cauldron doesn't work as expected.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes: { label: What happened? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What did you expect? }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Cauldron version
+      description: Shown in the footer of the app.
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes: { label: Browser and device }
+  - type: textarea
+    id: character
+    attributes:
+      label: Character export
+      description: If the bug depends on a character, paste its export.
+      render: json
