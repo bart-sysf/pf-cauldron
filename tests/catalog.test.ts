@@ -15,6 +15,7 @@ const ucRoot = new URL('../src/data/pf1e/uc/', import.meta.url);
 const umRoot = new URL('../src/data/pf1e/um/', import.meta.url);
 const uiRoot = new URL('../src/data/pf1e/ui/', import.meta.url);
 const uwRoot = new URL('../src/data/pf1e/uw/', import.meta.url);
+const argRoot = new URL('../src/data/pf1e/arg/', import.meta.url);
 const carrionCrownRoot = new URL('../src/data/pf1e/carrion-crown/', import.meta.url);
 const ucaRoot = new URL('../src/data/pf1e/uca/', import.meta.url);
 const coreBook = 'Pathfinder RPG Core Rulebook';
@@ -85,7 +86,7 @@ describe('catalog', () => {
     expect(coreCatalog).toEqual(loadCatalog({
       ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'),
       ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'), ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'),
-      ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(uwRoot, 'uw/'),
+      ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(uwRoot, 'uw/'), ...yamlFiles(argRoot, 'arg/'),
     }));
   }, 10_000);
   it('owns 100 spells and 94 feats in the Ultimate Intrigue source', () => {
@@ -712,5 +713,33 @@ describe('fixed rod catalog validation', () => {
     expect(() => loadCatalog(input)).toThrow(/duplicate weapon form longsword/);
     input[path] = original.replace('- flaming', '- missing-ability');
     expect(() => loadCatalog(input)).toThrow(/unknown reference missing-ability/);
+  });
+});
+
+describe('race catalog validation', () => {
+  const race = (extra = '', effects = '[]') => ({
+    ...files(), 'test-race.yaml': `kind: races\nentries:\n  - id: test-race\n    name: Test Race\n    size: medium\n    speed: 30\n    type: humanoid\n    subtypes: [human]\n    effects: []\n    features: []\n    languages: [common]\n    bonusLanguages: []\n${extra}`,
+    'test-race-features.yaml': `kind: features\nentries:\n  - id: test-race-trait\n    name: Trait\n    source: { kind: race, raceId: test-race }\n    summary: Test.\n    effects: ${effects}\n`,
+  });
+  it('accepts a race with a type, a natural attack and affinity effects', () => {
+    const catalog = loadCatalog(race('', '[{ kind: natural-attack, id: bite, name: Bite, damage: { small: "1d2", medium: "1d3" }, damageType: "B/P/S" }, { kind: casting-score, classId: sorcerer, value: 2, requires: [sorcerer-element-fire] }, { kind: domain-caster-level, options: [cleric-domain-fire], value: 1 }]'));
+    expect(catalog.races.find(({ id }) => id === 'test-race')).toMatchObject({ type: 'humanoid', subtypes: ['human'] });
+  });
+  it('rejects a race without a creature type', () => {
+    const input = race();
+    input['test-race.yaml'] = input['test-race.yaml'].replace('    type: humanoid\n', '');
+    expect(() => loadCatalog(input)).toThrow(/type/);
+  });
+  it('rejects an unknown creature type', () => {
+    const input = race();
+    input['test-race.yaml'] = input['test-race.yaml'].replace('type: humanoid', 'type: elemental');
+    expect(() => loadCatalog(input)).toThrow(/type/);
+  });
+  it('rejects unknown casting-score and domain references', () => {
+    expect(() => loadCatalog(race('', '[{ kind: casting-score, classId: sorcerer, value: 2, requires: [missing-option] }]'))).toThrow(/unknown reference missing-option/);
+    expect(() => loadCatalog(race('', '[{ kind: domain-caster-level, options: [missing-domain], value: 1 }]'))).toThrow(/unknown reference missing-domain/);
+  });
+  it('rejects a natural attack with malformed dice', () => {
+    expect(() => loadCatalog(race('', '[{ kind: natural-attack, id: bite, name: Bite, damage: { small: "d2", medium: "1d3" }, damageType: B }]'))).toThrow(/damage/);
   });
 });

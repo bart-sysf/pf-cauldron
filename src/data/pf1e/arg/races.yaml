@@ -1,0 +1,213 @@
+# Advanced Race Guide featured races. Collected 2026-12-02 from the legacy PRD
+# (https://legacy.aonprd.com/advancedRaceGuide/featuredRaces.html), Open Game Content under the OGL 1.0a.
+kind: races
+entries:
+  - id: aasimar
+    name: Aasimar
+    size: medium
+    speed: 30
+    type: outsider
+    subtypes: [native]
+    effects:
+      - { kind: ability-adjustment, ability: wis, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+    features: ["Darkvision", "Skilled", "Spell-like ability", "Celestial resistance"]
+    languages: [common, celestial]
+    bonusLanguages: [draconic, dwarven, elven, gnome, halfling, sylvan]
+  - id: catfolk
+    name: Catfolk
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [catfolk]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: -2 }
+    features: ["Low-light vision", "Cat's luck", "Natural hunter", "Sprinter"]
+    languages: [common, catfolk]
+    bonusLanguages: [elven, gnoll, gnome, goblin, halfling, orc, sylvan]
+  - id: dhampir
+    name: Dhampir
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [dhampir]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+      - { kind: ability-adjustment, ability: con, value: -2 }
+    features: ["Senses", "Manipulative", "Undead resistance", "Light sensitivity", "Negative energy affinity", "Spell-like ability", "Resist level drain"]
+    languages: [common]
+    openBonusLanguages: true
+    bonusLanguages: []
+  - id: drow
+    name: Drow
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [elf]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+      - { kind: ability-adjustment, ability: con, value: -2 }
+    features: ["Darkvision", "Drow immunities", "Keen senses", "Poison use", "Spell resistance", "Dancing lights", "Darkness", "Faerie fire", "Light blindness", "Weapon familiarity"]
+    languages: [elven, undercommon]
+    bonusLanguages: [abyssal, aklo, aquan, common, draconic, drow-sign-language, gnome, goblin]
+  - id: fetchling
+    name: Fetchling
+    size: medium
+    speed: 30
+    type: outsider
+    subtypes: [native]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: -2 }
+    features: ["Darkvision", "Low-light vision", "Skilled", "Shadow blending", "Shadowy resistance", "Disguise self", "Shadow walk", "Plane shift"]
+    languages: [common]
+    bonusLanguages: [aklo, aquan, auran, draconic, dziriak, ignan, terran]
+  - id: goblin
+    name: Goblin
+    size: small
+    speed: 30
+    type: humanoid
+    subtypes: [goblinoid]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 4 }
+      - { kind: ability-adjustment, ability: str, value: -2 }
+      - { kind: ability-adjustment, ability: cha, value: -2 }
+    features: ["Darkvision", "Fast", "Skilled"]
+    languages: [goblin]
+    bonusLanguages: [common, draconic, dwarven, gnoll, gnome, halfling, orc]
+  - id: hobgoblin
+    name: Hobgoblin
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [goblinoid]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: con, value: 2 }
+    features: ["Darkvision", "Sneaky"]
+    languages: [common, goblin]
+    bonusLanguages: [draconic, dwarven, infernal, giant, orc]
+  - id: ifrit
+    name: Ifrit
+    size: medium
+    speed: 30
+    type: outsider
+    subtypes: [native]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: -2 }
+    features: ["Darkvision", "Spell-like ability", "Energy resistance", "Fire affinity"]
+    languages: [common, ignan]
+    bonusLanguages: [aquan, auran, dwarven, elven, gnome, halfling, terran]
+  - id: kobold
+    name: Kobold
+    size: small
+    speed: 30
+    type: humanoid
+    subtypes: [reptilian]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: str, value: -4 }
+      - { kind: ability-adjustment, ability: con, value: -2 }
+    features: ["Darkvision", "Armor", "Crafty", "Light sensitivity"]
+    languages: [draconic]
+    bonusLanguages: [common, dwarven, gnome, undercommon]
+  - id: orc
+    name: Orc
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [orc]
+    effects:
+      - { kind: ability-adjustment, ability: str, value: 4 }
+      - { kind: ability-adjustment, ability: int, value: -2 }
+      - { kind: ability-adjustment, ability: wis, value: -2 }
+      - { kind: ability-adjustment, ability: cha, value: -2 }
+    features: ["Darkvision", "Light sensitivity", "Ferocity", "Weapon familiarity"]
+    languages: [common, orc]
+    bonusLanguages: [dwarven, giant, gnoll, goblin, undercommon]
+  - id: oread
+    name: Oread
+    size: medium
+    speed: 20
+    type: outsider
+    subtypes: [native]
+    effects:
+      - { kind: ability-adjustment, ability: str, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: -2 }
+    features: ["Darkvision", "Spell-like ability", "Energy resistance", "Earth affinity"]
+    languages: [common, terran]
+    bonusLanguages: [aquan, auran, dwarven, elven, gnome, halfling, ignan, undercommon]
+  - id: ratfolk
+    name: Ratfolk
+    size: small
+    speed: 20
+    type: humanoid
+    subtypes: [ratfolk]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: int, value: 2 }
+      - { kind: ability-adjustment, ability: str, value: -2 }
+    features: ["Darkvision", "Rodent empathy", "Swarming", "Tinker"]
+    languages: [common]
+    bonusLanguages: [aklo, draconic, dwarven, gnoll, gnome, goblin, halfling, orc, undercommon]
+  - id: sylph
+    name: Sylph
+    size: medium
+    speed: 30
+    type: outsider
+    subtypes: [native]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: int, value: 2 }
+      - { kind: ability-adjustment, ability: con, value: -2 }
+    features: ["Darkvision", "Spell-like ability", "Energy resistance", "Air affinity"]
+    languages: [common, auran]
+    bonusLanguages: [aquan, dwarven, elven, gnome, halfling, ignan, terran]
+  - id: tengu
+    name: Tengu
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [tengu]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: 2 }
+      - { kind: ability-adjustment, ability: con, value: -2 }
+    features: ["Low-light vision", "Sneaky", "Gifted linguist", "Swordtrained", "Natural weapon"]
+    languages: [common, tengu]
+    openBonusLanguages: true
+    bonusLanguages: []
+  - id: tiefling
+    name: Tiefling
+    size: medium
+    speed: 30
+    type: outsider
+    subtypes: [native]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: int, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: -2 }
+    features: ["Darkvision", "Skilled", "Spell-like ability", "Fiendish resistance", "Fiendish sorcery"]
+    languages: [common]
+    bonusLanguages: [abyssal, draconic, dwarven, elven, gnome, goblin, halfling, infernal, orc]
+  - id: undine
+    name: Undine
+    size: medium
+    speed: 30
+    type: outsider
+    subtypes: [native]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: 2 }
+      - { kind: ability-adjustment, ability: str, value: -2 }
+    features: ["Swim", "Darkvision", "Spell-like ability", "Energy resistance", "Water affinity"]
+    languages: [common, aquan]
+    bonusLanguages: [auran, dwarven, elven, gnome, halfling, ignan, terran]

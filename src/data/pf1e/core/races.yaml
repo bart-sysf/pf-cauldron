@@ -4,6 +4,8 @@ entries:
     name: Human
     size: medium
     speed: 30
+    type: humanoid
+    subtypes: [human]
     effects:
       - { kind: extra-feat, id: human-bonus, category: general, count: 1, trait: human-bonus-feat }
       - { kind: skill-ranks, value: 1, perLevel: true, trait: human-skilled }
@@ -15,6 +17,8 @@ entries:
     name: Dwarf
     size: medium
     speed: 20
+    type: humanoid
+    subtypes: [dwarf]
     effects:
       - { kind: ability-adjustment, ability: con, value: 2 }
       - { kind: ability-adjustment, ability: wis, value: 2 }
@@ -26,6 +30,8 @@ entries:
     name: Elf
     size: medium
     speed: 30
+    type: humanoid
+    subtypes: [elf]
     effects:
       - { kind: ability-adjustment, ability: dex, value: 2 }
       - { kind: ability-adjustment, ability: int, value: 2 }
@@ -37,6 +43,8 @@ entries:
     name: Gnome
     size: small
     speed: 20
+    type: humanoid
+    subtypes: [gnome]
     effects:
       - { kind: ability-adjustment, ability: con, value: 2 }
       - { kind: ability-adjustment, ability: cha, value: 2 }
@@ -48,6 +56,8 @@ entries:
     name: Half-Elf
     size: medium
     speed: 30
+    type: humanoid
+    subtypes: [elf, human]
     favoredClassCount: 2
     favoredClassTrait: half-elf-multitalented
     effects:
@@ -60,6 +70,8 @@ entries:
     name: Half-Orc
     size: medium
     speed: 30
+    type: humanoid
+    subtypes: [human, orc]
     effects:
       - { kind: ability-adjustment, ability: chosen, value: 2 }
     features: [Darkvision, Intimidating, Orc blood, Orc ferocity, Weapon familiarity]
@@ -69,6 +81,8 @@ entries:
     name: Halfling
     size: small
     speed: 20
+    type: humanoid
+    subtypes: [halfling]
     effects:
       - { kind: ability-adjustment, ability: dex, value: 2 }
       - { kind: ability-adjustment, ability: cha, value: 2 }

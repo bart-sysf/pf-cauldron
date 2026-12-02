@@ -2,7 +2,7 @@ import type {
   AbilityId, Armor, Catalog, CustomKind, Effect, Item, ItemAbility, Material, MaterialDamage, MaterialFit, MaterialId,
   MaterialPrice, Shield, Weapon, Wondrous,
 } from '../catalog/types';
-import { weaponGroupNames } from '../catalog/types';
+import { creatureTypes, weaponGroupNames } from '../catalog/types';
 import { spellItemEntryPrice, spellItemName } from './spell-items';
 
 /** Fields a customized weapon, armor, shield or piece of ammunition stores; all optional so plain entries stay small. */
@@ -36,10 +36,7 @@ export interface CustomEntry extends Customization {
 
 export const elementTypes = ['acid', 'cold', 'electricity', 'fire'] as const;
 export const energyTypes = [...elementTypes, 'sonic'] as const;
-export const creatureTypes = [
-  'aberration', 'animal', 'construct', 'dragon', 'fey', 'humanoid', 'magical beast', 'monstrous humanoid', 'ooze', 'outsider',
-  'plant', 'undead', 'vermin',
-] as const;
+export { creatureTypes };
 
 const find = (catalog: Catalog, id: string): Item | undefined => catalog.items.find((item) => item.id === id);
 

@@ -2,7 +2,7 @@
 export const prerender = true;
 import '@fontsource-variable/bitter';
 import '../styles/builder.css';
-import { apgProvenance, carrionCrownProvenance, openGameLicense, provenance, ucProvenance, ucaProvenance, ueProvenance, uiProvenance, umProvenance, uwProvenance } from '../catalog/notices';
+import { apgProvenance, argProvenance, carrionCrownProvenance, openGameLicense, provenance, ucProvenance, ucaProvenance, ueProvenance, uiProvenance, umProvenance, uwProvenance } from '../catalog/notices';
 import AppIcons from '../components/AppIcons.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import Wordmark from '../components/Wordmark.astro';
@@ -58,6 +58,8 @@ import SiteFooter from '../components/SiteFooter.astro';
         <pre>{uiProvenance}</pre>
         <h3 id="ultimate-wilderness">Ultimate Wilderness</h3>
         <pre>{uwProvenance}</pre>
+        <h3 id="advanced-race-guide">Advanced Race Guide</h3>
+        <pre>{argProvenance}</pre>
         <h3>Carrion Crown Player's Guide</h3>
         <pre>{carrionCrownProvenance}</pre>
         <details>

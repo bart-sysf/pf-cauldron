@@ -86,7 +86,16 @@ export type Effect =
   | { kind: 'combat-flag'; flag: CombatFlag; when?: string }
   | { kind: 'feature-modifier'; features: string[]; uses?: Amount; dc?: Amount; value?: string; amount?: Amount; note?: string; minLevel?: number }
   | { kind: 'extra-choice'; grant: string; count: number }
-  | { kind: 'starting-wealth'; gp: number; fixed?: true };
+  | { kind: 'starting-wealth'; gp: number; fixed?: true }
+  | { kind: 'natural-attack'; id: string; name: string; damage: { small: string; medium: string }; damageType: string }
+  | { kind: 'casting-score'; classId: string; value: number; requires: string[] }
+  | { kind: 'domain-caster-level'; options: string[]; value: number };
+
+export const creatureTypes = [
+  'aberration', 'animal', 'construct', 'dragon', 'fey', 'humanoid', 'magical beast', 'monstrous humanoid', 'ooze', 'outsider',
+  'plant', 'undead', 'vermin',
+] as const;
+export type CreatureType = typeof creatureTypes[number];
 
 export const abilityNames: Record<AbilityId, string> = {
   str: 'Strength',
@@ -132,6 +141,8 @@ export interface Entity {
 export interface Race extends Entity {
   size: 'small' | 'medium';
   speed: number;
+  type: CreatureType;
+  subtypes: string[];
   favoredClassCount?: number;
   /** Race feature id; replacing it lowers the favored class count to 1. */
   favoredClassTrait?: string;

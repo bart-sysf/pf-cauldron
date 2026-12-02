@@ -1,0 +1,14 @@
+kind: choice-options
+entries:
+  - id: tiefling-language-abyssal
+    name: Abyssal
+    groupId: tiefling-language
+    grantId: tiefling-language
+    prerequisites: []
+    effects: [{ kind: language, id: abyssal }]
+  - id: tiefling-language-infernal
+    name: Infernal
+    groupId: tiefling-language
+    grantId: tiefling-language
+    prerequisites: []
+    effects: [{ kind: language, id: infernal }]

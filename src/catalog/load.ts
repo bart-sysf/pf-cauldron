@@ -284,6 +284,11 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     catalog.spells[index] = { ...spell, levels: { ...spell.levels, ...levels } };
   }
   catalog.classes.sort((a, b) => a.name.localeCompare(b.name));
+  // Core races and languages lead the pickers; other sources follow in load order.
+  const coreFirst = (kind: string) => (a: { id: string }, b: { id: string }) =>
+    Number(manifestIds.get(kind)?.get(a.id) !== 'core') - Number(manifestIds.get(kind)?.get(b.id) !== 'core');
+  catalog.races.sort(coreFirst('races'));
+  catalog.languages.sort(coreFirst('languages'));
   const reprintedIn: Record<string, Record<string, string[]>> = {};
   for (const { path, manifest: reprinting, kind, ids } of reprints) {
     for (const id of ids) {
@@ -367,6 +372,11 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (effect.kind === 'grant-feat') references(`${at}.id`, [effect.id], feats);
       if (effect.kind === 'language') references(`${at}.id`, [effect.id], languages);
       if (effect.kind === 'cmb-class-level') references(`${at}.classId`, [effect.classId], classes);
+      if (effect.kind === 'casting-score') {
+        references(`${at}.classId`, [effect.classId], classes);
+        references(`${at}.requires`, effect.requires, new Set([...optionIds, ...featureIds]));
+      }
+      if (effect.kind === 'domain-caster-level') references(`${at}.options`, effect.options, optionIds);
       if (effect.kind === 'skill-substitute') {
         references(`${at}.from`, [effect.from], skills);
         references(`${at}.skills`, effect.skills, skills);

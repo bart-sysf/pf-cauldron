@@ -1,0 +1,7 @@
+# Advanced Race Guide languages of the featured races (legacy PRD featured race pages), Open Game Content under the OGL 1.0a.
+kind: languages
+entries:
+  - { id: catfolk, name: Catfolk }
+  - { id: tengu, name: Tengu }
+  - { id: drow-sign-language, name: Drow Sign Language }
+  - { id: dziriak, name: "D'ziriak" }

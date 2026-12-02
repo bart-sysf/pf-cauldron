@@ -15,10 +15,12 @@ function character(raceId: string) {
 
 describe('Core races', () => {
   it('offers all seven races with their starting languages and language lists', () => {
-    expect(coreCatalog.races.map(({ id }) => id)).toEqual([
+    const coreRaces = coreCatalog.races.filter(({ id }) => coreCatalog.sourceIdByKind.races?.[id] === 'core');
+    expect(coreCatalog.races.slice(0, 7)).toEqual(coreRaces);
+    expect(coreRaces.map(({ id }) => id)).toEqual([
       'human', 'dwarf', 'elf', 'gnome', 'half-elf', 'half-orc', 'halfling',
     ]);
-    expect(coreCatalog.races.map(({ id, languages }) => [id, languages])).toEqual([
+    expect(coreRaces.map(({ id, languages }) => [id, languages])).toEqual([
       ['human', ['common']],
       ['dwarf', ['common', 'dwarven']],
       ['elf', ['common', 'elven']],
@@ -84,9 +86,9 @@ describe('Core races', () => {
     const halfElf = evaluateCharacter(coreCatalog, character('half-elf'));
     expect(halfElf.languages.automatic).toEqual(['common', 'elven']);
     const halfElfLanguageOptions = halfElf.choiceGroups.find(({ id }) => id === 'bonus-languages')!.slots[0].options;
-    expect(halfElfLanguageOptions.filter(({ reason }) => !reason).map(({ id }) => id)).toEqual(coreCatalog.languages
+    expect(halfElfLanguageOptions.filter(({ reason }) => !reason).map(({ id }) => id).sort()).toEqual(coreCatalog.languages
       .filter(({ id, secret }) => !secret && !['common', 'elven'].includes(id))
-      .map(({ id }) => id));
+      .map(({ id }) => id).sort());
 
     const elf = evaluateCharacter(coreCatalog, character('elf'));
     expect(elf.languages.automatic).toEqual(['common', 'elven']);

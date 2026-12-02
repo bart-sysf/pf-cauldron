@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { alignmentNames, spellSubschools } from './types';
+import { alignmentNames, creatureTypes, spellSubschools } from './types';
 
 const id = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
 const ability = z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha']);
@@ -118,10 +118,24 @@ const startingWealth = z.strictObject({
   gp: z.number().int().min(1).max(100_000),
   fixed: z.literal(true).optional(),
 });
+const naturalDice = z.string().regex(/^\d+d\d+$/);
+/** A racial natural attack, such as the tengu's bite. */
+const naturalAttack = z.strictObject({
+  kind: z.literal('natural-attack'), id, name: z.string().trim().min(1),
+  damage: z.strictObject({ small: naturalDice, medium: naturalDice }), damageType: z.string().trim().min(1),
+});
+/** Raises one class's casting score while any `requires` option or feature is held (ARG elemental affinities). */
+const castingScore = z.strictObject({
+  kind: z.literal('casting-score'), classId: id, value: z.number().int().min(1).max(10), requires: z.array(id).min(1),
+});
+/** Raises the level of the listed domain options' powers and the caster level of their domain-slot spells. */
+const domainCasterLevel = z.strictObject({
+  kind: z.literal('domain-caster-level'), options: z.array(id).min(1), value: z.number().int().min(1).max(10),
+});
 const characterEffect = z.discriminatedUnion('kind', [
   skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
-  extraFeat, featureModifier, extraChoice, startingWealth,
+  extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel,
 ]);
 
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });
@@ -217,6 +231,8 @@ const race = z.strictObject({
   ...descriptions,
   size: z.enum(['small', 'medium']),
   speed: z.number().int().min(5).max(120),
+  type: z.enum(creatureTypes),
+  subtypes: z.array(id),
   favoredClassCount: z.number().int().min(1).max(3).optional(),
   /** Race feature id; replacing it lowers the favored class count to 1. */
   favoredClassTrait: id.optional(),
