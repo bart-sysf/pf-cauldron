@@ -519,7 +519,7 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, base: Identi
           .filter(([id, entries]) => entries.length && !knownSlots.has(id))
           .map(([id, entries]) => unavailableSlot(catalog, id, entries)),
       ];
-      const automatic = grantedChoices(catalog, identity.race);
+      const automatic = grantedChoices(catalog, identity.race, identity.raceLanguages);
       const choiceGroups: EvaluatedChoiceGroup[] = catalog.choiceGroups.map((group) => {
         const groupSlots = slots.filter(({ groupId }) => groupId === group.id).map(({ slot }) => slot);
         const used = groupSlots.reduce((sum, slot) => sum + slot.used, 0);
@@ -548,10 +548,10 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, base: Identi
   };
 }
 
-function grantedChoices(catalog: Catalog, race: Race | undefined): Record<string, GrantedChoice[]> {
+function grantedChoices(catalog: Catalog, race: Race | undefined, raceLanguages: ReadonlySet<string> = new Set()): Record<string, GrantedChoice[]> {
   if (!race) return {};
   return {
-    [standardGroups.languages]: race.languages.flatMap((id) => {
+    [standardGroups.languages]: [...new Set([...race.languages, ...raceLanguages])].flatMap((id) => {
       const language = catalog.languages.find((language) => language.id === id);
       return language ? [{ ...language, owner: race.name, source: catalog.sourceByKind.languages[id], detail: [] }] : [];
     }),

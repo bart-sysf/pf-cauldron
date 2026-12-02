@@ -240,6 +240,7 @@ it('asks a tiefling for Abyssal or Infernal and keeps the pick out of the bonus 
   expect(group(fresh).slots[0]).toMatchObject({ used: 0, allowed: 1, selected: [] });
   const infernal = sheet(character('tiefling', { picks: { 'tiefling-language': ['tiefling-language-infernal'] } }));
   expect(infernal.languages.automatic).toContain('infernal');
+  expect(infernal.choiceGroups.find(({ id }) => id === 'bonus-languages')!.granted.map(({ id }) => id)).toEqual(['common', 'infernal']);
   const bonus = infernal.choiceGroups.find(({ id }) => id === 'bonus-languages')!.slots[0].options;
   expect(bonus.find(({ id }) => id === 'infernal')?.reason).toMatch(/automatically/);
   expect(bonus.find(({ id }) => id === 'abyssal')?.reason).toBeUndefined();
