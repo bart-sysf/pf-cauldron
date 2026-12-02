@@ -349,12 +349,17 @@ const feature = z.strictObject({
 });
 const activationInt = (max: number) => z.number().int().min(1).max(max);
 const activationDuration = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('rounds'), rounds: activationInt(1000) }),
+  z.strictObject({ kind: z.literal('rounds'), rounds: activationInt(14400) }),
   z.strictObject({ kind: z.literal('dice'), count: activationInt(20), sides: z.number().int().min(2).max(100), bonus: z.number().int().min(0).max(100).optional() }),
-  z.strictObject({ kind: z.literal('per-level'), perLevel: activationInt(10), casterLevel: activationInt(30) }),
+  z.strictObject({ kind: z.literal('per-level'), perLevel: activationInt(10), casterLevel: activationInt(30),
+    every: activationInt(20).optional(), bonus: z.number().int().min(0).max(100).optional() }),
   z.strictObject({ kind: z.literal('turn-boundary'), boundary: z.enum(['start', 'end']) }),
-  z.strictObject({ kind: z.literal('concentration'), max: activationInt(1000).optional(), tail: activationInt(100).optional() }),
+  z.strictObject({ kind: z.literal('concentration'), max: activationInt(1000).optional(), tail: activationInt(100).optional(),
+    maxPerLevel: activationInt(10).optional(), tailPerLevel: activationInt(10).optional(), casterLevel: activationInt(30).optional() })
+    .refine((value) => value.casterLevel !== undefined || (value.maxPerLevel === undefined && value.tailPerLevel === undefined),
+      { path: ['casterLevel'], message: 'caster level is required for per-level concentration' }),
   z.strictObject({ kind: z.literal('round-pool'), resource: id }),
+  z.strictObject({ kind: z.literal('charges-left'), resource: id }),
 ]);
 const activationEffect = z.strictObject({
   target: z.enum(['self', 'target']),
@@ -383,6 +388,7 @@ const activationResource = z.discriminatedUnion('kind', [
 const itemActivation = z.strictObject({
   id,
   name: z.string().trim().min(1),
+  spell: z.strictObject({ id, level: z.number().int().min(0).max(9), casterLevel: activationInt(30) }).optional(),
   action: z.strictObject({ kind: z.enum(['free', 'swift', 'immediate', 'move', 'standard', 'full-round', 'minutes', 'trigger', 'at-will']), text: z.string().trim().min(1).optional() }),
   placement: z.enum(['worn', 'wielded', 'held', 'carried']).optional(),
   trigger: z.string().trim().min(1).optional(),
@@ -410,6 +416,7 @@ const itemBase = {
   effects: z.array(characterEffect).optional(),
   lootOnly: z.literal(true).optional(),
   heldHands: z.union([z.literal(1), z.literal(2)]).optional(),
+  heldEffects: z.array(characterEffect).optional(),
   ...activationFields,
 };
 const diceText = z.string().regex(/^\d+(?:d\d+)?$/);
@@ -446,6 +453,10 @@ const firearmAmmo = z.strictObject({
 const weapon = z.strictObject({
   ...itemBase,
   type: z.literal('weapon'),
+  fixed: z.strictObject({
+    enhancement: activationInt(5), abilities: z.array(id).optional(),
+    second: z.strictObject({ enhancement: z.number().int().min(0).max(5), abilities: z.array(id).optional() }).optional(),
+  }).optional(),
   proficiency: z.enum(['simple', 'martial', 'exotic']),
   category: z.enum(['unarmed', 'light', 'one-handed', 'two-handed', 'ranged']),
   damage: dicePair.nullable(),
@@ -500,6 +511,7 @@ const priceRangeIssue = { path: ['priceRange'], message: 'price must equal the m
 const gear = z.strictObject({
   ...itemBase,
   type: z.literal('gear'),
+  weaponForm: z.strictObject({ weapon: id, enhancement: activationInt(5) }).optional(),
   section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component', 'food', 'entertainment', 'trade', 'wondrous']),
   priceRange: priceRange.optional(),
   wornOnly: z.literal(true).optional(),

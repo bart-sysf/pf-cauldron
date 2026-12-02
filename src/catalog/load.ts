@@ -458,7 +458,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   const placements: Record<string, string[]> = {
     wondrous: ['worn', 'held', 'carried'], armor: ['worn', 'carried'], shield: ['worn', 'wielded', 'carried'],
-    weapon: ['wielded', 'carried'], ammunition: ['wielded', 'carried'], gear: ['worn', 'held', 'carried'], 'spell-item': ['held', 'carried'],
+    weapon: ['wielded', 'held', 'carried'], ammunition: ['wielded', 'carried'], gear: ['worn', 'held', 'carried'], 'spell-item': ['held', 'carried'],
   };
   function checkActivations(activations: ItemActivation[] | undefined, resources: Record<string, ActivationResource> | undefined, location: string, owner: Item | undefined) {
     const pools = resources ?? {};
@@ -471,6 +471,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       const at = `${location}.activations.${index}`;
       if (seen.has(power.id)) fail(`${at}.id`, `duplicate activation ${power.id}`);
       seen.add(power.id);
+      if (power.spell) references(`${at}.spell.id`, [power.spell.id], spellIds);
       if (owner && power.placement && !placements[owner.type]!.includes(power.placement)) {
         fail(`${at}.placement`, `${power.placement} is not a placement for ${owner.type} items`);
       }
@@ -504,13 +505,25 @@ export function loadCatalog(files: Record<string, string>): Catalog {
             if (resource?.kind !== 'round-pool') fail(`${here}.duration.resource`, `unknown round pool ${effect.duration.resource}`);
             if (effect.clock === 'reported') fail(`${here}.clock`, 'a round pool is paid by the owner');
           }
+          if (effect.duration.kind === 'charges-left' && pools[effect.duration.resource]?.kind !== 'charges') {
+            fail(`${here}.duration.resource`, `unknown charge pool ${effect.duration.resource}`);
+          }
           if (effect.duration.kind === 'turn-boundary' && effect.clock !== 'owner-turn') fail(`${here}.clock`, 'a turn boundary uses the owner-turn clock');
           if (effect.duration.kind === 'dice' && effect.duration.sides * effect.duration.count < 1) fail(`${here}.duration`, 'empty dice');
         }
       }
     }
   }
+  const spellIds = new Set(catalog.spells.map(({ id }) => id));
+  const weaponIds = new Set(catalog.items.filter(({ type }) => type === 'weapon').map(({ id }) => id));
   for (const entry of catalog.items) {
+    const location = entryLocation('items', entry.id);
+    if (entry.heldEffects) checkEffects(`${location}.heldEffects`, entry.heldEffects);
+    if (entry.type === 'weapon' && entry.fixed) {
+      references(`${location}.fixed.abilities`, entry.fixed.abilities ?? [], abilityIds);
+      references(`${location}.fixed.second.abilities`, entry.fixed.second?.abilities ?? [], abilityIds);
+    }
+    if (entry.type === 'gear' && entry.weaponForm) references(`${location}.weaponForm.weapon`, [entry.weaponForm.weapon], weaponIds);
     checkActivations(entry.activations, entry.activationResources, `${entryLocation('items', entry.id)}`, entry);
     if (entry.lootOnly && entry.activations === undefined && entry.type !== 'gear') fail(`${entryLocation('items', entry.id)}.lootOnly`, 'loot-only items must have activations');
   }
@@ -553,7 +566,6 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       }
     }
   }
-  const spellIds = new Set(catalog.spells.map(({ id }) => id));
   for (const condition of catalog.conditions) {
     if (condition.spell) references(`${entryLocation('conditions', condition.id)}.spell`, [condition.spell], spellIds);
   }

@@ -672,3 +672,26 @@ describe('item reprint validation', () => {
     expect(() => loadCatalog({ ...files(), 'reprints.yaml': 'kind: reprints\nentries: [{ kind: items, ids: [ring-of-invisibility] }]\n' })).toThrow(/already belongs to core/);
   });
 });
+
+describe('staff catalog validation', () => {
+  const staff = (fields: string, duration = '{ kind: concentration, tailPerLevel: 1, casterLevel: 8 }') => ({
+    ...files(), 'test-staff.yaml': `kind: items\nentries:\n  - id: test-staff\n    name: Test Staff\n    type: gear\n    section: adventuring\n    price: 100\n    weight: 5\n    ${fields}\n    activations:\n      - id: fireball\n        name: Fireball\n        action: { kind: standard }\n        spell: { id: fireball, level: 3, casterLevel: 8 }\n        rules: Test\n        outcomes: [{ id: cast, effects: [{ target: self, duration: ${duration}, clock: owner-round, expiry: [] }] }]\n`,
+  });
+  it('accepts a weapon form and per-level concentration on a spell power', () => {
+    expect(loadCatalog(staff('weaponForm: { weapon: lance, enhancement: 2 }')).items.find(({ id }) => id === 'test-staff')).toBeDefined();
+  });
+  it('rejects a weapon form pointing to a nonweapon', () => {
+    expect(() => loadCatalog(staff('weaponForm: { weapon: staff-of-transmutation, enhancement: 2 }'))).toThrow(/unknown reference staff-of-transmutation/);
+  });
+  it('rejects per-level concentration without a caster level', () => {
+    expect(() => loadCatalog(staff('', '{ kind: concentration, tailPerLevel: 1 }'))).toThrow(/casterLevel/);
+  });
+  it('rejects a charges-left timer without a charge pool', () => {
+    expect(() => loadCatalog(staff('', '{ kind: charges-left, resource: charges }'))).toThrow(/unknown charge pool charges/);
+  });
+  it('rejects a power that references an unknown spell', () => {
+    const input = staff('');
+    input['test-staff.yaml'] = input['test-staff.yaml'].replace('id: fireball, level:', 'id: missing-spell, level:');
+    expect(() => loadCatalog(input)).toThrow(/unknown reference missing-spell/);
+  });
+});

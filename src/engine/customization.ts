@@ -62,7 +62,7 @@ export function customKind(item: Item | undefined): CustomKind | undefined {
   if (item.type === 'ammunition' || item.type === 'armor' || item.type === 'shield') return item.type;
   return undefined;
 }
-export const isCustomizable = (item: Item | undefined) => customKind(item) !== undefined && !(item?.type === 'ammunition' && item.firearm?.powder);
+export const isCustomizable = (item: Item | undefined) => customKind(item) !== undefined && !(item?.type === 'weapon' && item.fixed) && !(item?.type === 'ammunition' && item.firearm?.powder);
 export const isDouble = (item: Item | undefined) => item?.type === 'weapon' && item.special.includes('double');
 
 function hasComposition(item: Item, made: NonNullable<MaterialFit['made']>) {
@@ -304,7 +304,7 @@ export function customPrice(catalog: Catalog, entry: CustomEntry): number {
   if (item.type === 'spell-item') return spellItemEntryPrice(catalog, item.form, entry);
   const base = unitPrice(item, entry.strengthRating);
   const kind = customKind(item);
-  if (!kind || !isCustomized(entry)) return base;
+  if (!kind || !isCustomizable(item) || !isCustomized(entry)) return base;
   const ammunition = kind === 'ammunition';
   const double = isDouble(item);
   const ends = endsOf(catalog, entry, item);

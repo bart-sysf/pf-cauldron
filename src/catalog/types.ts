@@ -412,12 +412,13 @@ export type ActivationDuration =
   | { kind: 'rounds'; rounds: number }
   /** The player reports a roll between `count + bonus` and `count × sides + bonus`. */
   | { kind: 'dice'; count: number; sides: number; bonus?: number }
-  | { kind: 'per-level'; perLevel: number; casterLevel: number }
+  | { kind: 'per-level'; perLevel: number; casterLevel: number; every?: number; bonus?: number }
   /** Until the start or end of the owner's next turn. */
   | { kind: 'turn-boundary'; boundary: 'start' | 'end' }
   /** Concentration with an optional cap, then an optional tail of rounds after it. */
-  | { kind: 'concentration'; max?: number; tail?: number }
-  | { kind: 'round-pool'; resource: string };
+  | { kind: 'concentration'; max?: number; tail?: number; maxPerLevel?: number; tailPerLevel?: number; casterLevel?: number }
+  | { kind: 'round-pool'; resource: string }
+  | { kind: 'charges-left'; resource: string };
 export type ActivationClock = 'owner-round' | 'owner-turn' | 'reported';
 export type ActivationExpiry = 'deactivate' | 'lose-placement' | 'end-encounter' | 'dismiss';
 export interface ActivationEffect {
@@ -448,6 +449,7 @@ export interface ActivationOutcome {
 export interface ItemActivation {
   id: string;
   name: string;
+  spell?: { id: string; level: number; casterLevel: number };
   action: ActivationAction;
   placement?: ActivationPlacement;
   /** The event that gates the power. The player records the outcome with Record trigger. */
@@ -477,6 +479,7 @@ interface ItemBase extends Entity {
   /** An effect started when one unit or use is spent at the table. */
   onUse?: { condition: string; rounds?: number };
   effects?: ItemEffect[];
+  heldEffects?: CharacterEffect[];
   /** Has no market price: found as loot only. */
   lootOnly?: true;
   /** Hands this held gear occupies. */
@@ -513,6 +516,7 @@ export interface FirearmAmmo {
 }
 export interface Weapon extends ItemBase {
   type: 'weapon';
+  fixed?: { enhancement: number; abilities?: string[]; second?: { enhancement: number; abilities?: string[] } };
   proficiency: 'simple' | 'martial' | 'exotic';
   category: 'unarmed' | 'light' | 'one-handed' | 'two-handed' | 'ranged';
   damage: { small: string; medium: string } | null;
@@ -542,6 +546,7 @@ export interface Shield extends ItemBase {
 }
 export interface Gear extends ItemBase {
   type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component' | 'food' | 'entertainment' | 'trade' | 'wondrous';
+  weaponForm?: { weapon: string; enhancement: number };
   priceRange?: PriceRange;
   wornOnly?: true;
   kit?: { item: string; quantity?: number; spell?: string }[];

@@ -6,7 +6,7 @@ import type { InventoryEntry } from '../engine/character';
 import { formatCoins } from '../engine/coins';
 import { isCustomizable, type Customization } from '../engine/customization';
 import {
-  claimGunsmithStarter, customize, discard, equipAt, gunsmithStarter, gunsmithUpgradeKey, isContainer, isWearable, putIn, sell, setLocation, suggestedLocation, swapTarget, takeOut, unequip,
+  claimGunsmithStarter, customize, discard, equipAt, gunsmithStarter, gunsmithUpgradeKey, isContainer, isHoldableGear, isWearable, putIn, sell, setLocation, suggestedLocation, swapTarget, takeOut, unequip,
   setBroken, setUses, wornSlots, type EquipLocation, type WornSlot,
 } from '../engine/inventory';
 import { customName } from '../engine/customization';
@@ -254,6 +254,8 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                 <span v-for="note in state.abilityNotes(entry)" :key="note" class="section-note">{{ note }}</span>
               </div>
               <div class="equipment-actions">
+                <button v-if="isHoldableGear(item)" type="button" class="button button-secondary"
+                  @click="inventory && state.commit(equipAt(inventory, catalog, entry.key, { kind: 'hold' }))">Hold</button>
                 <EquipButton v-if="equippable(item)" :name="state.displayName(entry)" :location="suggestion(entry, item)"
                   :swap="swapFor(entry, suggestion(entry, item))" @equip="equipHere(entry, item)"
                   @elsewhere="equipDialog?.open(entry, item, $event)" />

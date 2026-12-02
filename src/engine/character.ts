@@ -76,6 +76,7 @@ export interface ActivationRecord {
   rolled?: number;
 }
 export interface InventoryEntry extends Customization {
+  form?: 'weapon';
   /** Unique within the inventory. */
   key: string;
   itemId: string;

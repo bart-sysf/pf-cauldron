@@ -1,0 +1,2602 @@
+{
+  "core": [
+    {
+      "id": "staff-of-charming",
+      "name": "Staff of Charming",
+      "cl": 8,
+      "price": 1760000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 3,
+      "powers": [
+        {
+          "id": "charm-person",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "charm-monster",
+          "level": 3,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-fire",
+      "name": "Staff of Fire",
+      "cl": 8,
+      "price": 1895000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "burning-hands",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "fireball",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "wall-of-fire",
+          "level": 4,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-swarming-insects",
+      "name": "Staff of Swarming Insects",
+      "cl": 9,
+      "price": 2280000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "summon-swarm",
+          "level": 2,
+          "charges": 1,
+          "time": "1 round"
+        },
+        {
+          "id": "insect-plague",
+          "level": 5,
+          "charges": 3,
+          "time": "1 round"
+        }
+      ]
+    },
+    {
+      "id": "staff-of-size-alteration",
+      "name": "Staff of Size Alteration",
+      "cl": 8,
+      "price": 2615000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "enlarge-person",
+          "level": 1,
+          "charges": 1,
+          "time": "1 round"
+        },
+        {
+          "id": "reduce-person",
+          "level": 1,
+          "charges": 1,
+          "time": "1 round"
+        },
+        {
+          "id": "shrink-item",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "enlarge-person-mass",
+          "level": 4,
+          "charges": 3
+        },
+        {
+          "id": "reduce-person-mass",
+          "level": 4,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-healing",
+      "name": "Staff of Healing",
+      "cl": 8,
+      "price": 2960000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 3,
+      "powers": [
+        {
+          "id": "cure-serious-wounds",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "restoration-lesser",
+          "level": 1,
+          "charges": 1,
+          "time": "3 rounds"
+        },
+        {
+          "id": "remove-blindness-deafness",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "remove-disease",
+          "level": 3,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-frost",
+      "name": "Staff of Frost",
+      "cl": 10,
+      "price": 4140000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "ice-storm",
+          "level": 4,
+          "charges": 1
+        },
+        {
+          "id": "wall-of-ice",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "cone-of-cold",
+          "level": 5,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-illumination",
+      "name": "Staff of Illumination",
+      "cl": 15,
+      "price": 5150000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 8,
+      "powers": [
+        {
+          "id": "dancing-lights",
+          "level": 0,
+          "charges": 1
+        },
+        {
+          "id": "flare",
+          "level": 0,
+          "charges": 1
+        },
+        {
+          "id": "daylight",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "sunburst",
+          "level": 8,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-defense",
+      "name": "Staff of Defense",
+      "cl": 15,
+      "price": 6200000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 8,
+      "powers": [
+        {
+          "id": "shield",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "shield-of-faith",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "shield-other",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "shield-of-law",
+          "level": 8,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-abjuration",
+      "name": "Staff of Abjuration",
+      "cl": 13,
+      "price": 8200000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "dispel-magic",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "resist-energy",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "shield",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "dismissal",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "globe-of-invulnerability-lesser",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "repulsion",
+          "level": 6,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-conjuration",
+      "name": "Staff of Conjuration",
+      "cl": 13,
+      "price": 8200000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "stinking-cloud",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "summon-swarm",
+          "level": 2,
+          "charges": 1,
+          "time": "1 round"
+        },
+        {
+          "id": "unseen-servant",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "cloudkill",
+          "level": 5,
+          "charges": 2
+        },
+        {
+          "id": "minor-creation",
+          "level": 4,
+          "charges": 2,
+          "time": "1 minute"
+        },
+        {
+          "id": "summon-monster-vi",
+          "level": 6,
+          "charges": 3,
+          "time": "1 round"
+        }
+      ]
+    },
+    {
+      "id": "staff-of-divination",
+      "name": "Staff of Divination",
+      "cl": 13,
+      "price": 8200000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "detect-secret-doors",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "locate-object",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "tongues",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "locate-creature",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "prying-eyes",
+          "level": 5,
+          "charges": 2,
+          "time": "1 minute"
+        },
+        {
+          "id": "true-seeing",
+          "level": 5,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-enchantment",
+      "name": "Staff of Enchantment",
+      "cl": 13,
+      "price": 8200000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "hideous-laughter",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "sleep",
+          "level": 1,
+          "charges": 1,
+          "time": "1 round"
+        },
+        {
+          "id": "suggestion",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "crushing-despair",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "mind-fog",
+          "level": 5,
+          "charges": 2
+        },
+        {
+          "id": "suggestion-mass",
+          "level": 5,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-evocation",
+      "name": "Staff of Evocation",
+      "cl": 13,
+      "price": 8200000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "fireball",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "magic-missile",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "shatter",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "ice-storm",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "wall-of-force",
+          "level": 5,
+          "charges": 2
+        },
+        {
+          "id": "chain-lightning",
+          "level": 6,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-illusion",
+      "name": "Staff of Illusion",
+      "cl": 13,
+      "price": 8200000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "disguise-self",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "major-image",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "mirror-image",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "persistent-image",
+          "level": 5,
+          "charges": 2
+        },
+        {
+          "id": "rainbow-pattern",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "mislead",
+          "level": 5,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-necromancy",
+      "name": "Staff of Necromancy",
+      "cl": 13,
+      "price": 8200000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "cause-fear",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "ghoul-touch",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "halt-undead",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "enervation",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "waves-of-fatigue",
+          "level": 5,
+          "charges": 2
+        },
+        {
+          "id": "circle-of-death",
+          "level": 6,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-transmutation",
+      "name": "Staff of Transmutation",
+      "cl": 13,
+      "price": 8200000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "alter-self",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "blink",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "expeditious-retreat",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "baleful-polymorph",
+          "level": 5,
+          "charges": 2
+        },
+        {
+          "id": "polymorph",
+          "level": 5,
+          "charges": 2
+        },
+        {
+          "id": "disintegrate",
+          "level": 6,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-earth-and-stone",
+      "name": "Staff of Earth and Stone",
+      "cl": 11,
+      "price": 8580000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "move-earth",
+          "level": 6,
+          "charges": 1,
+          "time": "see text"
+        },
+        {
+          "id": "passwall",
+          "level": 5,
+          "charges": 1
+        }
+      ]
+    },
+    {
+      "id": "staff-of-the-woodlands",
+      "name": "Staff of the Woodlands",
+      "cl": 13,
+      "price": 10040000,
+      "weight": 5,
+      "type": "weapon +2/+2",
+      "recharge": 7,
+      "powers": [
+        {
+          "id": "charm-animal",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "speak-with-animals",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "barkskin",
+          "level": 2,
+          "charges": 2
+        },
+        {
+          "id": "summon-nature-s-ally-vi",
+          "level": 6,
+          "charges": 3,
+          "time": "1 round"
+        },
+        {
+          "id": "wall-of-thorns",
+          "level": 5,
+          "charges": 3
+        },
+        {
+          "id": "animate-plants",
+          "level": 7,
+          "charges": 4
+        }
+      ]
+    },
+    {
+      "id": "staff-of-life",
+      "name": "Staff of Life",
+      "cl": 11,
+      "price": 10940000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "heal",
+          "level": 6,
+          "charges": 1
+        },
+        {
+          "id": "raise-dead",
+          "level": 5,
+          "charges": 5,
+          "time": "1 minute"
+        }
+      ]
+    },
+    {
+      "id": "staff-of-passage",
+      "name": "Staff of Passage",
+      "cl": 17,
+      "price": 20690000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 9,
+      "powers": [
+        {
+          "id": "dimension-door",
+          "level": 4,
+          "charges": 1
+        },
+        {
+          "id": "passwall",
+          "level": 5,
+          "charges": 1
+        },
+        {
+          "id": "teleport-greater",
+          "level": 7,
+          "charges": 2
+        },
+        {
+          "id": "phase-door",
+          "level": 7,
+          "charges": 2
+        },
+        {
+          "id": "astral-projection",
+          "level": 9,
+          "charges": 2,
+          "time": "30 minutes"
+        }
+      ]
+    },
+    {
+      "id": "staff-of-power",
+      "name": "Staff of Power",
+      "cl": 15,
+      "price": 23500000,
+      "weight": 5,
+      "type": "weapon +2/+2",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "continual-flame",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "fireball",
+          "level": 5,
+          "charges": 1
+        },
+        {
+          "id": "levitate",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "lightning-bolt",
+          "level": 5,
+          "charges": 1
+        },
+        {
+          "id": "magic-missile",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "ray-of-enfeeblement",
+          "level": 5,
+          "charges": 1
+        },
+        {
+          "id": "cone-of-cold",
+          "level": 5,
+          "charges": 2
+        },
+        {
+          "id": "globe-of-invulnerability",
+          "level": 6,
+          "charges": 2
+        },
+        {
+          "id": "hold-monster",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "wall-of-force",
+          "level": 5,
+          "charges": 2
+        }
+      ]
+    }
+  ],
+  "apg": [
+    {
+      "id": "staff-of-bolstering",
+      "name": "Staff of Bolstering",
+      "cl": 8,
+      "price": 4160000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 3,
+      "powers": [
+        {
+          "id": "bear-s-endurance",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "bull-s-strength",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "cat-s-grace",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "magic-weapon-greater",
+          "level": 3,
+          "charges": 1
+        }
+      ]
+    },
+    {
+      "id": "staff-of-cackling-wrath",
+      "name": "Staff of Cackling Wrath",
+      "cl": 8,
+      "price": 4720000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "blindness-deafness",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "charm-person",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "hold-person",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "inflict-moderate-wounds",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "baleful-polymorph",
+          "level": 5,
+          "charges": 2
+        },
+        {
+          "id": "bestow-curse",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "vampiric-touch",
+          "level": 3,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-hoarding",
+      "name": "Staff of Hoarding",
+      "cl": 11,
+      "price": 5586600,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "identify",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "locate-object",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "magic-aura",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "secret-chest",
+          "level": 5,
+          "charges": 2,
+          "time": "10 minutes"
+        },
+        {
+          "id": "legend-lore",
+          "level": 4,
+          "charges": 3,
+          "time": "see text"
+        }
+      ]
+    },
+    {
+      "id": "staff-of-journeys",
+      "name": "Staff of Journeys",
+      "cl": 8,
+      "price": 2720000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "detect-snares-and-pits",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "endure-elements",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "longstrider",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "pass-without-trace",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "freedom-of-movement",
+          "level": 4,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-many-rays",
+      "name": "Staff of Many Rays",
+      "cl": 11,
+      "price": 5720000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "ray-of-enfeeblement",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "ray-of-exhaustion",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "scorching-ray",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "enervation",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "disintegrate",
+          "level": 6,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-obstacles",
+      "name": "Staff of Obstacles",
+      "cl": 9,
+      "price": 5160000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "arcane-lock",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "grease",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "wind-wall",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "wall-of-fire",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "wall-of-ice",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "wall-of-stone",
+          "level": 5,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-performance",
+      "name": "Staff of Performance",
+      "cl": 8,
+      "price": 4880000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 3,
+      "powers": [
+        {
+          "id": "calm-emotions",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "glibness",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "hypnotic-pattern",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "pyrotechnics",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "enthrall",
+          "level": 2,
+          "charges": 2,
+          "time": "1 round"
+        },
+        {
+          "id": "major-image",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "sculpt-sound",
+          "level": 3,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-revelations",
+      "name": "Staff of Revelations",
+      "cl": 9,
+      "price": 5100800,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "augury",
+          "level": 2,
+          "charges": 1,
+          "time": "1 minute"
+        },
+        {
+          "id": "speak-with-dead",
+          "level": 3,
+          "charges": 1,
+          "time": "10 minutes"
+        },
+        {
+          "id": "divination",
+          "level": 4,
+          "charges": 2,
+          "time": "10 minutes"
+        },
+        {
+          "id": "commune",
+          "level": 5,
+          "charges": 3,
+          "time": "10 minutes"
+        }
+      ]
+    },
+    {
+      "id": "staff-of-rigor",
+      "name": "Staff of Rigor",
+      "cl": 8,
+      "price": 2080000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 2,
+      "powers": [
+        {
+          "id": "bane",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "cause-fear",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "command",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "magic-weapon",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "align-weapon",
+          "level": 2,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-shrieking",
+      "name": "Staff of Shrieking",
+      "cl": 8,
+      "price": 2880000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "shatter",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "sound-burst",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "shout",
+          "level": 4,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-slumber",
+      "name": "Staff of Slumber",
+      "cl": 9,
+      "price": 8176600,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "deep-slumber",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "ray-of-exhaustion",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "dream",
+          "level": 5,
+          "charges": 2,
+          "time": "1 minute"
+        },
+        {
+          "id": "nightmare",
+          "level": 5,
+          "charges": 2,
+          "time": "10 minutes"
+        },
+        {
+          "id": "waves-of-fatigue",
+          "level": 5,
+          "charges": 2
+        },
+        {
+          "id": "symbol-of-sleep",
+          "level": 5,
+          "charges": 3,
+          "time": "10 minutes"
+        }
+      ]
+    },
+    {
+      "id": "staff-of-souls",
+      "name": "Staff of Souls",
+      "cl": 8,
+      "price": 3280000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "deathwatch",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "detect-undead",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "gentle-repose",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "speak-with-dead",
+          "level": 3,
+          "charges": 2,
+          "time": "10 minutes"
+        },
+        {
+          "id": "death-ward",
+          "level": 4,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-stealth",
+      "name": "Staff of Stealth",
+      "cl": 8,
+      "price": 3680000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "disguise-self",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "invisibility",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "nondetection",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "invisibility-greater",
+          "level": 4,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-toxins",
+      "name": "Staff of Toxins",
+      "cl": 9,
+      "price": 3420000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "stinking-cloud",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "cloudkill",
+          "level": 5,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-traps",
+      "name": "Staff of Traps",
+      "cl": 8,
+      "price": 5692500,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 3,
+      "powers": [
+        {
+          "id": "alarm",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "magic-mouth",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "phantom-trap",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "explosive-runes",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "fire-trap",
+          "level": 2,
+          "charges": 2,
+          "time": "10 minutes"
+        },
+        {
+          "id": "sepia-snake-sigil",
+          "level": 3,
+          "charges": 2,
+          "time": "10 minutes"
+        }
+      ]
+    },
+    {
+      "id": "staff-of-vision",
+      "name": "Staff of Vision",
+      "cl": 11,
+      "price": 8666600,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "arcane-eye",
+          "level": 4,
+          "charges": 1,
+          "time": "10 minutes"
+        },
+        {
+          "id": "arcane-sight",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "see-invisibility",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "prying-eyes",
+          "level": 5,
+          "charges": 2,
+          "time": "1 minute"
+        },
+        {
+          "id": "scrying",
+          "level": 3,
+          "charges": 2,
+          "time": "1 hour"
+        },
+        {
+          "id": "true-seeing",
+          "level": 5,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-weather",
+      "name": "Staff of Weather",
+      "cl": 13,
+      "price": 8406600,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 7,
+      "powers": [
+        {
+          "id": "fog-cloud",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "gust-of-wind",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "wind-wall",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "ice-storm",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "sleet-storm",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "control-weather",
+          "level": 7,
+          "charges": 3,
+          "time": "10 minutes; see text"
+        }
+      ]
+    }
+  ],
+  "ue": [
+    {
+      "id": "animate-staff",
+      "name": "Animate Staff",
+      "cl": 11,
+      "price": 4980000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "make-whole",
+          "level": 2,
+          "charges": 1,
+          "time": "10 minutes"
+        },
+        {
+          "id": "mending",
+          "level": 0,
+          "charges": 1,
+          "time": "10 minutes"
+        },
+        {
+          "id": "animate-objects",
+          "level": 6,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "chaotic-staff",
+      "name": "Chaotic Staff",
+      "cl": 8,
+      "price": 2960000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "align-weapon",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "detect-law",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "chaos-hammer",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "magic-circle-against-law",
+          "level": 3,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "dragon-staff-black",
+      "name": "Dragon staff (black)",
+      "cl": 13,
+      "price": 8100000,
+      "weight": 7,
+      "type": "gear",
+      "recharge": 7,
+      "powers": [
+        {
+          "id": "fly",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "protection-from-energy",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "dragon-s-breath",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "form-of-the-dragon-ii",
+          "level": 7,
+          "charges": 4
+        }
+      ]
+    },
+    {
+      "id": "dragon-staff-blue",
+      "name": "Dragon staff (blue)",
+      "cl": 13,
+      "price": 8100000,
+      "weight": 7,
+      "type": "gear",
+      "recharge": 7,
+      "powers": [
+        {
+          "id": "fly",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "protection-from-energy",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "dragon-s-breath",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "form-of-the-dragon-ii",
+          "level": 7,
+          "charges": 4
+        }
+      ]
+    },
+    {
+      "id": "dragon-staff-green",
+      "name": "Dragon staff (green)",
+      "cl": 13,
+      "price": 8100000,
+      "weight": 7,
+      "type": "gear",
+      "recharge": 7,
+      "powers": [
+        {
+          "id": "fly",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "protection-from-energy",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "dragon-s-breath",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "form-of-the-dragon-ii",
+          "level": 7,
+          "charges": 4
+        }
+      ]
+    },
+    {
+      "id": "dragon-staff-red",
+      "name": "Dragon staff (red)",
+      "cl": 13,
+      "price": 8100000,
+      "weight": 7,
+      "type": "gear",
+      "recharge": 7,
+      "powers": [
+        {
+          "id": "fly",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "protection-from-energy",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "dragon-s-breath",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "form-of-the-dragon-ii",
+          "level": 7,
+          "charges": 4
+        }
+      ]
+    },
+    {
+      "id": "dragon-staff-white",
+      "name": "Dragon staff (white)",
+      "cl": 13,
+      "price": 8100000,
+      "weight": 7,
+      "type": "gear",
+      "recharge": 7,
+      "powers": [
+        {
+          "id": "fly",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "protection-from-energy",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "dragon-s-breath",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "form-of-the-dragon-ii",
+          "level": 7,
+          "charges": 4
+        }
+      ]
+    },
+    {
+      "id": "heretics-bane",
+      "name": "Heretic's Bane",
+      "cl": 8,
+      "price": 3200000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "castigate",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "command",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "zone-of-truth",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "denounce",
+          "level": 4,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "holy-staff",
+      "name": "Holy Staff",
+      "cl": 8,
+      "price": 2960000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "align-weapon",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "detect-evil",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "holy-smite",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "magic-circle-against-evil",
+          "level": 3,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "lawful-staff",
+      "name": "Lawful Staff",
+      "cl": 8,
+      "price": 2960000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "align-weapon",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "detect-chaos",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "magic-circle-against-chaos",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "order-s-wrath",
+          "level": 4,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "musical-staff",
+      "name": "Musical Staff",
+      "cl": 8,
+      "price": 3200000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "ghost-sound",
+          "level": 0,
+          "charges": 1
+        },
+        {
+          "id": "piercing-shriek",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "sculpt-sound",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "wall-of-sound",
+          "level": 4,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-accompaniment",
+      "name": "Staff of Accompaniment",
+      "cl": 8,
+      "price": 1480000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 2,
+      "powers": [
+        {
+          "id": "chord-of-shards",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "saving-finale",
+          "level": 1,
+          "charges": 1,
+          "time": "immediate"
+        },
+        {
+          "id": "allegro",
+          "level": 2,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-acid",
+      "name": "Staff of Acid",
+      "cl": 11,
+      "price": 2860000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "corrosive-touch",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "acid-arrow",
+          "level": 2,
+          "charges": 2
+        },
+        {
+          "id": "acid-fog",
+          "level": 6,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-aspects",
+      "name": "Staff of Aspects",
+      "cl": 9,
+      "price": 3760000,
+      "weight": 5,
+      "type": "weapon +1/+1",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "aspect-of-the-bear",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "aspect-of-the-falcon",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "aspect-of-the-stag",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "aspect-of-the-wolf",
+          "level": 4,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-authority",
+      "name": "Staff of Authority",
+      "cl": 8,
+      "price": 2300000,
+      "weight": 5,
+      "type": "weapon +1/+1",
+      "recharge": 2,
+      "powers": [
+        {
+          "id": "forced-quiet",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "interrogation",
+          "level": 1,
+          "charges": 1,
+          "time": "1 round"
+        },
+        {
+          "id": "oppressive-boredom",
+          "level": 2,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-belittling",
+      "name": "Staff of Belittling",
+      "cl": 8,
+      "price": 2000000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "reduce-person",
+          "level": 1,
+          "charges": 1,
+          "time": "1 round"
+        },
+        {
+          "id": "reduce-animal",
+          "level": 2,
+          "charges": 2
+        },
+        {
+          "id": "shrink-item",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "reduce-person-mass",
+          "level": 4,
+          "charges": 4
+        }
+      ]
+    },
+    {
+      "id": "staff-of-blessed-relief",
+      "name": "Staff of Blessed Relief",
+      "cl": 8,
+      "price": 720000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 1,
+      "powers": [
+        {
+          "id": "create-water",
+          "level": 0,
+          "charges": 1
+        },
+        {
+          "id": "stabilize",
+          "level": 0,
+          "charges": 1
+        },
+        {
+          "id": "bless",
+          "level": 1,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-curses",
+      "name": "Staff of Curses",
+      "cl": 9,
+      "price": 4350000,
+      "weight": 5,
+      "type": "weapon +1/+1",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "blindness-deafness",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "ill-omen",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "baleful-polymorph",
+          "level": 5,
+          "charges": 2
+        },
+        {
+          "id": "bestow-curse",
+          "level": 3,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-dark-flame",
+      "name": "Staff of Dark Flame",
+      "cl": 8,
+      "price": 4700000,
+      "weight": 4,
+      "type": "weapon +1 flaming / masterwork",
+      "recharge": 3,
+      "powers": [
+        {
+          "id": "false-life",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "ray-of-enfeeblement",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "scorching-ray",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "fireball",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "animate-dead",
+          "level": 3,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-electricity",
+      "name": "Staff of Electricity",
+      "cl": 11,
+      "price": 3190000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "shocking-grasp",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "lightning-bolt",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "chain-lightning",
+          "level": 6,
+          "charges": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-of-feast-and-famine",
+      "name": "Staff of Feast and Famine",
+      "cl": 8,
+      "price": 2080000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 3,
+      "powers": [
+        {
+          "id": "create-water",
+          "level": 0,
+          "charges": 1
+        },
+        {
+          "id": "goodberry",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "purify-food-and-drink",
+          "level": 0,
+          "charges": 1
+        },
+        {
+          "id": "cup-of-dust",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "feast-of-ashes",
+          "level": 2,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-heaven-and-earth",
+      "name": "Staff of Heaven and Earth",
+      "cl": 9,
+      "price": 5400000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "gust-of-wind",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "stone-shape",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "air-walk",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "control-winds",
+          "level": 5,
+          "charges": 2
+        },
+        {
+          "id": "spike-stones",
+          "level": 4,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-hungry-shadows",
+      "name": "Staff of Hungry Shadows",
+      "cl": 13,
+      "price": 6930000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "darkness",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "ray-of-enfeeblement",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "vampiric-touch",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "enervation",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "summon-monster-v",
+          "level": 5,
+          "charges": 2,
+          "time": "1 round"
+        },
+        {
+          "id": "planar-binding",
+          "level": 6,
+          "charges": 3,
+          "time": "10 minutes"
+        }
+      ]
+    },
+    {
+      "id": "staff-of-minor-arcana",
+      "name": "Staff of Minor Arcana",
+      "cl": 8,
+      "price": 800000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 1,
+      "powers": [
+        {
+          "id": "shield",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "magic-missile",
+          "level": 1,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-mithral-might",
+      "name": "Staff of Mithral Might",
+      "cl": 11,
+      "price": 5800000,
+      "weight": 7,
+      "type": "weapon +2/+2",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "bull-s-strength",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "enlarge-person",
+          "level": 1,
+          "charges": 1,
+          "time": "1 round"
+        },
+        {
+          "id": "telekinesis",
+          "level": 5,
+          "charges": 3
+        },
+        {
+          "id": "flesh-to-stone",
+          "level": 6,
+          "charges": 4
+        }
+      ]
+    },
+    {
+      "id": "staff-of-one-hundred-hands",
+      "name": "Staff of One Hundred Hands",
+      "cl": 17,
+      "price": 18020000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 9,
+      "powers": [
+        {
+          "id": "forceful-hand",
+          "level": 6,
+          "charges": 1
+        },
+        {
+          "id": "interposing-hand",
+          "level": 5,
+          "charges": 1
+        },
+        {
+          "id": "clenched-fist",
+          "level": 8,
+          "charges": 2
+        },
+        {
+          "id": "grasping-hand",
+          "level": 7,
+          "charges": 2
+        },
+        {
+          "id": "crushing-hand",
+          "level": 9,
+          "charges": 3
+        },
+        {
+          "id": "mage-hand",
+          "level": 0,
+          "charges": 0
+        }
+      ]
+    },
+    {
+      "id": "staff-of-radiance",
+      "name": "Staff of Radiance",
+      "cl": 8,
+      "price": 2320000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 3,
+      "powers": [
+        {
+          "id": "glitterdust",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "daylight",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "searing-light",
+          "level": 3,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-speaking",
+      "name": "Staff of Speaking",
+      "cl": 9,
+      "price": 3960000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "suggestion",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "tongues",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "denounce",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "glibness",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "suggestion-mass",
+          "level": 5,
+          "charges": 4
+        }
+      ]
+    },
+    {
+      "id": "staff-of-spiders",
+      "name": "Staff of Spiders",
+      "cl": 8,
+      "price": 3020000,
+      "weight": 5,
+      "type": "weapon +1/+1",
+      "recharge": 3,
+      "powers": [
+        {
+          "id": "spider-climb",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "web",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "summon-monster-iii",
+          "level": 3,
+          "charges": 2,
+          "time": "1 round"
+        }
+      ]
+    },
+    {
+      "id": "staff-of-the-avenger",
+      "name": "Staff of the Avenger",
+      "cl": 10,
+      "price": 3731000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "bless-weapon",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "shield-other",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "discern-lies",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "holy-sword",
+          "level": 4,
+          "charges": 4
+        }
+      ]
+    },
+    {
+      "id": "staff-of-the-hierophant",
+      "name": "Staff of the Hierophant",
+      "cl": 15,
+      "price": 22000000,
+      "weight": 5,
+      "type": "weapon +2/+2",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "bless",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "cure-moderate-wounds",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "freedom-of-movement",
+          "level": 4,
+          "charges": 1
+        },
+        {
+          "id": "hold-person",
+          "level": 5,
+          "charges": 1
+        },
+        {
+          "id": "prayer",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "searing-light",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "cure-critical-wounds",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "flame-strike",
+          "level": 4,
+          "charges": 2
+        },
+        {
+          "id": "righteous-might",
+          "level": 5,
+          "charges": 2
+        },
+        {
+          "id": "true-seeing",
+          "level": 5,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-the-master",
+      "name": "Staff of the Master",
+      "cl": 8,
+      "price": 3000000,
+      "weight": 5,
+      "type": "weapon +1/+1",
+      "recharge": 3,
+      "powers": [
+        {
+          "id": "ray-of-enfeeblement",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "spectral-hand",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "vampiric-touch",
+          "level": 3,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-the-planes",
+      "name": "Staff of the Planes",
+      "cl": 13,
+      "price": 6396000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 6,
+      "powers": [
+        {
+          "id": "planar-adaptation",
+          "level": 4,
+          "charges": 1
+        },
+        {
+          "id": "planar-binding",
+          "level": 6,
+          "charges": 2,
+          "time": "10 minutes"
+        },
+        {
+          "id": "plane-shift",
+          "level": 5,
+          "charges": 5
+        }
+      ]
+    },
+    {
+      "id": "staff-of-the-scout",
+      "name": "Staff of the Scout",
+      "cl": 8,
+      "price": 960000,
+      "weight": 4,
+      "type": "gear",
+      "recharge": 1,
+      "powers": [
+        {
+          "id": "know-direction",
+          "level": 0,
+          "charges": 1
+        },
+        {
+          "id": "pass-without-trace",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "summon-nature-s-ally-i",
+          "level": 1,
+          "charges": 2,
+          "time": "1 round"
+        }
+      ]
+    },
+    {
+      "id": "staff-of-travel",
+      "name": "Staff of Travel",
+      "cl": 9,
+      "price": 5440000,
+      "weight": 3,
+      "type": "gear",
+      "recharge": 5,
+      "powers": [
+        {
+          "id": "dimension-door",
+          "level": 4,
+          "charges": 1
+        },
+        {
+          "id": "fly",
+          "level": 3,
+          "charges": 1
+        },
+        {
+          "id": "teleport",
+          "level": 5,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-tricks",
+      "name": "Staff of Tricks",
+      "cl": 8,
+      "price": 880000,
+      "weight": 3,
+      "type": "gear",
+      "recharge": 1,
+      "powers": [
+        {
+          "id": "ghost-sound",
+          "level": 0,
+          "charges": 1
+        },
+        {
+          "id": "mage-hand",
+          "level": 0,
+          "charges": 1
+        },
+        {
+          "id": "prestidigitation",
+          "level": 0,
+          "charges": 1
+        },
+        {
+          "id": "silent-image",
+          "level": 1,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-understanding",
+      "name": "Staff of Understanding",
+      "cl": 8,
+      "price": 1600000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 2,
+      "powers": [
+        {
+          "id": "comprehend-languages",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "detect-thoughts",
+          "level": 2,
+          "charges": 2
+        },
+        {
+          "id": "tongues",
+          "level": 2,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "staff-of-courage",
+      "name": "Staff of Courage",
+      "cl": 8,
+      "price": 1920000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 3,
+      "powers": [
+        {
+          "id": "bless",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "remove-fear",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "prayer",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "remove-paralysis",
+          "level": 2,
+          "charges": 2
+        }
+      ]
+    },
+    {
+      "id": "unholy-staff",
+      "name": "Unholy Staff",
+      "cl": 8,
+      "price": 2960000,
+      "weight": 5,
+      "type": "gear",
+      "recharge": 4,
+      "powers": [
+        {
+          "id": "align-weapon",
+          "level": 2,
+          "charges": 1
+        },
+        {
+          "id": "detect-good",
+          "level": 1,
+          "charges": 1
+        },
+        {
+          "id": "magic-circle-against-good",
+          "level": 3,
+          "charges": 2
+        },
+        {
+          "id": "unholy-blight",
+          "level": 4,
+          "charges": 2
+        }
+      ]
+    }
+  ]
+}

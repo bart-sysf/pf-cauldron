@@ -80,7 +80,7 @@ export function inventoryEffects(inventory: Inventory | undefined, catalog: Cata
       const requiredSlot = item.section === 'wondrous' ? item.wear : undefined;
       if (!equipped || !entry.worn || (requiredSlot && entry.worn !== requiredSlot)) return [];
     }
-    return (item.effects ?? []).map((effect) => ({ effect: effect as Effect, source: item.name }));
+    return [...(item.effects ?? []), ...(equipped ? item.heldEffects ?? [] : [])].map((effect) => ({ effect: effect as Effect, source: item.name }));
   });
 }
 
@@ -506,6 +506,11 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     if (entry.location !== 'equipped' || !entry.grip) continue;
     const item = catalog.items.find(({ id }) => id === entry.itemId);
     if (item?.type === 'weapon') equipped.push({ entry, weapon: item });
+    if (item?.type === 'gear' && item.weaponForm && entry.form === 'weapon') {
+      const form = item.weaponForm;
+      const weapon = catalog.items.find(({ id }) => id === form.weapon);
+      if (weapon?.type === 'weapon') equipped.push({ entry: { ...entry, enhancement: form.enhancement }, weapon });
+    }
   }
   for (const { entry, weapon } of equipped) {
     const mode = weapon.category === 'ranged' ? 'ranged' : 'melee';

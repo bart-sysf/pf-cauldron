@@ -84,3 +84,7 @@ The Ultimate Equipment PRD lists the entries by slot.
 ## Magic rings
 
 `items-rings.yaml` adds 33 ring records from the workspace magic ring ledger (2026-12-02), using original rules summaries and printed variant and pair prices. Existing IDs and owners remain unchanged. Core and APG rings are reprinted in UE; Ring of Maniacal Devices remains UE-owned with an APG reprint. Ring of Continuation uses Paizo’s corrected 10-minutes-per-level threshold. Only the five listed passive bonuses and three configured powers are automated; other mechanics remain reference notes for play at the table.
+
+## Magic staves
+
+`items-staves.yaml` adds 39 UE records, including five chromatic Dragon Staff variants. `reprints-staves.yaml` covers 21 Core and 17 APG staves. APG-owned staves use UE market prices. Staff of Eidolons is deferred until the Summoner spells are available, and Staff of the Magi is deferred to artifacts.

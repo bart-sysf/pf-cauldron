@@ -94,7 +94,8 @@ const lastItem = computed(() => Math.min(firstItem.value + itemsPerPage, matchin
 const shopRows = computed(() =>
   matchingItems.value.slice(firstItem.value, lastItem.value).map(({ item, match }) => ({
     item, parts: highlightParts(item.name, match.indices),
-    source: props.catalog.sourceIdByKind.items?.[item.id] === 'core' ? undefined : props.catalog.sourceByKind.items?.[item.id],
+    source: props.catalog.sourceIdByKind.items?.[item.id] !== 'core' || props.catalog.reprintedIn.items?.[item.id]
+      ? props.catalog.sourceByKind.items?.[item.id] : undefined,
   })));
 const sortedServices = computed(() => [...props.catalog.services].sort((a, b) => a.name.localeCompare(b.name)));
 const serviceRows = computed(() => {

@@ -41,7 +41,7 @@ export const isWearable = (item: Item | undefined) => item?.type === 'gear' && !
   && !['substance', 'component', 'food', 'entertainment', 'trade'].includes(item.section);
 
 /** Drops what only means something while equipped. */
-const withoutUse = ({ grip: _grip, worn: _worn, ...rest }: InventoryEntry): InventoryEntry => rest;
+const withoutUse = ({ form: _form, grip: _grip, worn: _worn, ...rest }: InventoryEntry): InventoryEntry => rest;
 
 function withoutContainer(entry: InventoryEntry): InventoryEntry {
   const { container: _container, ...rest } = entry;
@@ -224,7 +224,9 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   }
   const rated = item.id === 'composite-longbow' || item.id === 'composite-shortbow';
   const strengthRating = rated ? purchase.strengthRating ?? 0 : undefined;
-  const custom = normalizeCustom(catalog, purchase.custom ?? {});
+  const fixed = item.type === 'weapon' ? item.fixed : undefined;
+  if (fixed && purchase.custom) return refuse('Its magic is fixed.');
+  const custom = fixed ?? normalizeCustom(catalog, purchase.custom ?? {});
   let spellFields: Pick<InventoryEntry, 'spellId' | 'spellLevel' | 'casterLevel' | 'spellKind' | 'cursed'> = {};
   let charges: number | undefined;
   if (item.type === 'spell-item') {
@@ -247,7 +249,7 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   }
   const wanted = { itemId: item.id, size: purchase.size, strengthRating, ...spellFields,
     ...(item.type === 'wondrous' ? { choices: purchase.custom?.choices } : custom) };
-  const problem = validateCustomization(catalog, { ...wanted, strengthened: purchase.custom?.strengthened });
+  const problem = fixed ? undefined : validateCustomization(catalog, { ...wanted, strengthened: purchase.custom?.strengthened });
   if (problem) return refuse(problem);
   const unit = item.type === 'spell-item' && item.form === 'wand' && spellFields.spellId
     ? spellItemPrice('wand', spellFields.spellLevel ?? spellItemBasis(catalog, catalog.spells.find(({ id }) => id === spellFields.spellId)!, 'wand')!.level,
@@ -403,9 +405,9 @@ export function setUses(inventory: Inventory, key: string, left: number, total: 
   return { ok: true, inventory: { ...inventory, entries: inventory.entries.map((candidate) => candidate === entry ? { ...entry, usesLeft: left, usesTotal: total } : candidate) } };
 }
 
-const handsUsed = (entry: InventoryEntry, item: Item | undefined) => {
+export const handsUsed = (entry: InventoryEntry, item: Item | undefined) => {
   if (!item || entry.location !== 'equipped') return { main: false, off: false };
-  if (item.type === 'weapon') {
+  if (item.type === 'weapon' || (item.type === 'gear' && entry.form === 'weapon')) {
     return entry.grip === 'two-handed' ? { main: true, off: true } : { main: entry.grip === 'main', off: entry.grip === 'off' };
   }
   if (item.type === 'shield' && !item.handsFree) return { main: false, off: true };
@@ -429,7 +431,7 @@ export function equip(inventory: Inventory, catalog: Catalog, key: string, grip?
   const entry = inventory.entries.find((candidate) => candidate.key === key);
   const item = entry && find(catalog, entry.itemId);
   if (!entry || !item) return refuse('That item is no longer in your inventory.');
-  if (item.type !== 'weapon' && item.type !== 'armor' && item.type !== 'shield' && item.type !== 'wondrous' && !isContainer(item)) {
+  if (item.type !== 'weapon' && item.type !== 'armor' && item.type !== 'shield' && item.type !== 'wondrous' && !isContainer(item) && !isHoldableGear(item)) {
     return refuse(`${item.name} can't be equipped.`);
   }
   if (item.type === 'weapon') {
@@ -536,6 +538,7 @@ export type EquipLocation =
   | { kind: 'wear'; slot: WornSlot }
   | { kind: 'armor' }
   | { kind: 'shield' }
+  | { kind: 'hold' }
   | { kind: 'container' };
 
 export function handsTaken(inventory: Inventory | undefined, catalog: Catalog, exceptKey?: string) {
@@ -606,6 +609,7 @@ export function equipAt(inventory: Inventory, catalog: Catalog, key: string, loc
   return equip(inventory, catalog, key, location.kind === 'grip' ? location.grip : undefined);
 }
 
+export const isHoldableGear = (item: Item) => item.type === 'gear' && Boolean(item.activations?.some(({ placement }) => placement === 'held'));
 export const unequip = (inventory: Inventory, key: string) => setLocation(inventory, key, 'carried');
 
 const poundsText = (pounds: number) => String(Math.round(pounds * 100) / 100);

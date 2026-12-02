@@ -166,6 +166,7 @@ function isInventoryEntry(value: unknown): boolean {
     && Number.isSafeInteger(value.quantity) && (value.quantity as number) >= 1
     && (value.paid === undefined || (Number.isSafeInteger(value.paid) && (value.paid as number) >= 0))
     && ['equipped', 'carried', 'stored'].includes(value.location as string)
+    && (value.form === undefined || (value.form === 'weapon' && value.location === 'equipped' && value.grip === 'two-handed'))
     && (value.grip === undefined || ['main', 'off', 'two-handed'].includes(value.grip as string))
     && (value.worn === undefined || (value.location === 'equipped' && wornIds.includes(value.worn as string)))
     && (value.size === 'small' || value.size === 'medium')
@@ -256,7 +257,7 @@ function isDamageList(value: unknown): boolean {
     && typeof entry.label === 'string' && entry.label.length >= 1 && entry.label.length <= 40
     && typeof entry.amount === 'string' && damageAmount.test(entry.amount));
 }
-const activationDurations = ['rounds', 'dice', 'per-level', 'turn-boundary', 'concentration', 'round-pool'];
+const activationDurations = ['rounds', 'dice', 'per-level', 'turn-boundary', 'concentration', 'round-pool', 'charges-left'];
 const activationExpiry = ['deactivate', 'lose-placement', 'end-encounter', 'dismiss'];
 function isActivationRecord(value: unknown): boolean {
   return object(value) && activationKey(value.key) && ['active', 'pending', 'cooldown'].includes(value.kind as string)

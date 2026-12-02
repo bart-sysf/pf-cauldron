@@ -137,3 +137,7 @@ The rules notes are original text.
 ## Magic rings
 
 `items-rings.yaml` adds 31 ring records from the workspace magic ring ledger (2026-12-02), using original rules summaries and printed variant and pair prices. Existing IDs and owners remain unchanged. Core and APG rings are reprinted in UE; Ring of Maniacal Devices remains UE-owned with an APG reprint. Ring of Continuation uses Paizo’s corrected 10-minutes-per-level threshold. Only the five listed passive bonuses and three configured powers are automated; other mechanics remain reference notes for play at the table.
+
+## Magic staves
+
+`items-staves.yaml` adds 20 Core staves. `items-activated.yaml` retains Staff of Transmutation and its Blink outcome while adding its other five spells. Ultimate Equipment reprints all 21 records. Spell summaries use the catalog spell records and the staff ledger's prices, powers and timers. Staff of the Magi is deferred to artifacts.
