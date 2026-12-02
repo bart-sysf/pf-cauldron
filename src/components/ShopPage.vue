@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { computed, onMounted, onUnmounted, reactive, ref } from 'vue';
+import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
 import { abilityNames, type Catalog, type Gear, type Item, type Service, type Wondrous } from '../catalog/types';
 import { formatCoins } from '../engine/coins';
 import type { Customization } from '../engine/customization';
@@ -48,6 +48,7 @@ const categories = computed<readonly { id: CategoryId; label: string }[]>(() =>
 const categoryOf = (item: Item): CategoryId => item.id.startsWith('hb-') ? 'homebrew' : item.type === 'gear' ? item.section : item.type;
 
 const search = ref('');
+const query = computed(() => search.value.trim());
 const panel = ref<'shop' | 'owned' | 'gold'>('shop');
 const owned = computed(() => new Map([...new Set((inventory.value?.entries ?? []).map(({ itemId }) => itemId))].map((id) => [id, ownedCount(inventory.value, id)])));
 const category = ref<CategoryId>('weapon');
@@ -83,19 +84,22 @@ function takeService(service: Service) {
 
 const itemsByCategory = computed(() => props.catalog.items.filter((item) => categoryOf(item) === category.value)
   .sort((a, b) => a.name.localeCompare(b.name)));
-const shopRows = computed(() => {
-  const query = search.value.trim();
-  const pool = query ? props.catalog.items : itemsByCategory.value;
-  return fuzzyFilter(pool, query, (item) => item.name).map(({ item, match }) => ({
+const matchingItems = computed(() =>
+  fuzzyFilter(query.value ? props.catalog.items : itemsByCategory.value, query.value, (item) => item.name));
+const itemsPerPage = 40;
+const itemPage = ref(0);
+watch([query, category, () => props.catalog.items], () => { itemPage.value = 0; });
+const firstItem = computed(() => itemPage.value * itemsPerPage);
+const lastItem = computed(() => Math.min(firstItem.value + itemsPerPage, matchingItems.value.length));
+const shopRows = computed(() =>
+  matchingItems.value.slice(firstItem.value, lastItem.value).map(({ item, match }) => ({
     item, parts: highlightParts(item.name, match.indices),
     source: props.catalog.sourceIdByKind.items?.[item.id] === 'core' ? undefined : props.catalog.sourceByKind.items?.[item.id],
-  }));
-});
+  })));
 const sortedServices = computed(() => [...props.catalog.services].sort((a, b) => a.name.localeCompare(b.name)));
 const serviceRows = computed(() => {
-  const query = search.value.trim();
-  if (!query && category.value !== 'service') return [];
-  return fuzzyFilter(sortedServices.value, query, (service) => service.name).map(({ item: service, match }) => ({
+  if (!query.value && category.value !== 'service') return [];
+  return fuzzyFilter(sortedServices.value, query.value, (service) => service.name).map(({ item: service, match }) => ({
     service, parts: highlightParts(service.name, match.indices),
   }));
 });
@@ -261,12 +265,19 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
         <label for="shop-search">Search items and services</label>
         <input id="shop-search" v-model="search" type="search" autocomplete="off" />
       </div>
-      <div v-if="!search.trim()" class="equipment-tabs" role="group" aria-label="Item categories">
+      <div v-if="!query" class="equipment-tabs" role="group" aria-label="Item categories">
         <button v-for="entry in categories" :key="entry.id" type="button" class="button button-secondary"
           :aria-pressed="category === entry.id" @click="category = entry.id">{{ entry.label }}</button>
       </div>
-      <p v-if="!shopRows.length && !serviceRows.length" class="section-note">{{ category === 'service' && !search.trim() ? 'No services available.' : 'No matching items.' }}</p>
-      <ul class="equipment-list shop-list">
+      <p v-if="!matchingItems.length && !serviceRows.length" class="section-note">{{ category === 'service' && !query ? 'No services available.' : 'No matching items.' }}</p>
+      <nav v-if="matchingItems.length > itemsPerPage" id="shop-item-pager" class="equipment-actions" aria-label="Item result pages">
+        <button id="shop-previous-page" type="button" class="button button-secondary" aria-controls="shop-results"
+          :disabled="itemPage === 0" @click="itemPage--">Previous</button>
+        <span id="shop-item-range" class="section-note" aria-live="polite">{{ firstItem + 1 }}–{{ lastItem }} of {{ matchingItems.length }} items</span>
+        <button id="shop-next-page" type="button" class="button button-secondary" aria-controls="shop-results"
+          :disabled="lastItem >= matchingItems.length" @click="itemPage++">Next</button>
+      </nav>
+      <ul id="shop-results" class="equipment-list shop-list">
         <li v-for="{ item, parts, source } in shopRows" :key="item.id" class="inventory-row">
           <div class="equipment-name">
             <strong><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>

@@ -25,6 +25,9 @@ const onlyDomain = ref(false);
 const onlyFavorites = ref(false);
 const school = ref('');
 const showUnavailable = ref(false);
+const pageSize = 60;
+const limit = ref(pageSize);
+const results = ref<HTMLElement>();
 const inspected = ref('');
 const chosen = ref<string[]>([]);
 const heightenTo = ref(0);
@@ -101,6 +104,15 @@ const groups = computed(() => {
   ];
   return list.filter((group) => group.rows.length);
 });
+const visibleGroups = computed(() => {
+  let remaining = limit.value;
+  return groups.value.flatMap((group) => {
+    const rows = group.rows.slice(0, remaining);
+    remaining -= rows.length;
+    return rows.length ? [{ ...group, rows }] : [];
+  });
+});
+const nextCount = computed(() => Math.min(pageSize, shown.value.length - limit.value));
 const parts = (spell: Spell) => highlightParts(spell.name, fuzzyFilter([spell], search.value, ({ name }) => name)[0]?.match.indices ?? []);
 
 const spell = computed(() => props.api.spell(inspected.value));
@@ -178,6 +190,17 @@ function doPrepare(id = inspected.value, plain = false) {
   problem.value = props.api.prepareSpell(id, slot, plain ? {} : options.value) ?? '';
   if (!problem.value) emit('prepared');
 }
+async function loadMore() {
+  const previousLimit = limit.value;
+  limit.value += pageSize;
+  await nextTick();
+  results.value?.querySelectorAll<HTMLButtonElement>('.spell-pick')[previousLimit]?.focus();
+}
+watch([search, onlyDomain, onlyFavorites, school, showUnavailable, combine, () => props.catalog,
+  () => target.value?.level, () => target.value?.slot], () => {
+  limit.value = pageSize;
+  if (results.value) results.value.scrollTop = 0;
+});
 watch(target, (slot, before) => {
   infuse.value = false;
   combine.value = false;
@@ -213,9 +236,9 @@ watch(target, (slot, before) => {
     </div>
     <label class="switch-row"><input v-model="showUnavailable" type="checkbox" role="switch" />
       <span><strong>Show unavailable ({{ unavailableCount }})</strong></span></label>
-    <div class="picker-results">
+    <div ref="results" class="picker-results">
     <p v-if="!groups.length && !disabledMatches.length" class="section-note" role="status">No matching spells.</p>
-    <section v-for="group in groups" :key="group.id" :aria-labelledby="`picker-group-${group.id}`">
+    <section v-for="group in visibleGroups" :key="group.id" :aria-labelledby="`picker-group-${group.id}`">
       <h3 :id="`picker-group-${group.id}`" class="group-heading">{{ group.label }}</h3>
       <ul class="spell-list">
         <li v-for="row in group.rows" :key="row.spell.id" class="spell-row" :class="{ 'is-unavailable': !row.availability.ok, 'is-inspected': inspected === row.spell.id }">
@@ -233,6 +256,9 @@ watch(target, (slot, before) => {
         </li>
       </ul>
     </section>
+    <button v-if="nextCount > 0" type="button" class="button button-secondary spell-more" @click="loadMore">
+      Show next {{ nextCount }} {{ nextCount === 1 ? 'spell' : 'spells' }}
+    </button>
     <DisabledSourceResults :matches="disabledMatches" :settings-href="sourcesHref" />
     </div>
   </section>
