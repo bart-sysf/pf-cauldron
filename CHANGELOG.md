@@ -1,3 +1,12 @@
+# [1.42.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.41.0...v1.42.0) (2026-12-02)
+
+
+### Features
+
+* add a printable character sheet ([73dddcb](https://github.com/bart-sysf/pf-cauldron/commit/73dddcbf1d21368ddf2b04c028140b78fc892a3d))
+* add failing print sheet model tests ([8102909](https://github.com/bart-sysf/pf-cauldron/commit/810290961248cb50fb661127c0f49d74f1d31ffd))
+* add the print sheet model ([e18eeee](https://github.com/bart-sysf/pf-cauldron/commit/e18eeeef07ff5c33646febc134c7b1c3222f6cd4))
+
 # [1.41.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.40.0...v1.41.0) (2026-12-02)
 
 
