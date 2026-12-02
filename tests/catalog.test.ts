@@ -14,6 +14,7 @@ const ueRoot = new URL('../src/data/pf1e/ue/', import.meta.url);
 const ucRoot = new URL('../src/data/pf1e/uc/', import.meta.url);
 const umRoot = new URL('../src/data/pf1e/um/', import.meta.url);
 const uiRoot = new URL('../src/data/pf1e/ui/', import.meta.url);
+const uwRoot = new URL('../src/data/pf1e/uw/', import.meta.url);
 const carrionCrownRoot = new URL('../src/data/pf1e/carrion-crown/', import.meta.url);
 const ucaRoot = new URL('../src/data/pf1e/uca/', import.meta.url);
 const coreBook = 'Pathfinder RPG Core Rulebook';
@@ -84,7 +85,7 @@ describe('catalog', () => {
     expect(coreCatalog).toEqual(loadCatalog({
       ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'),
       ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'), ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'),
-      ...yamlFiles(uiRoot, 'ui/'),
+      ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(uwRoot, 'uw/'),
     }));
   }, 10_000);
   it('owns 100 spells and 94 feats in the Ultimate Intrigue source', () => {
@@ -426,6 +427,7 @@ entries:
       'focused-spell': 1, 'intensified-spell': 1, 'lingering-spell': 1, 'persistent-spell': 2, 'reach-spell': 1,
       'selective-spell': 1, 'sickening-spell': 2, 'thundering-spell': 2, 'piercing-spell': 1,
       'studied-spell': 2, 'stylized-spell': 1, 'tenacious-spell': 1,
+      'aquatic-spell': 1, 'verdant-spell': 2,
     });
     expect(coreCatalog.feats.find(({ id }) => id === 'merciful-spell')?.metamagic).toBe(0);
     expect(coreCatalog.feats.find(({ id }) => id === 'fleeting-spell')?.metamagic).toBe(0);

@@ -1,0 +1,19 @@
+# Ultimate Wilderness item properties. See PROVENANCE.md.
+kind: item-abilities
+entries:
+  - id: jawbreaker-shield
+    name: "Jawbreaker"
+    appliesTo: [shield]
+    price: { bonus: 2 }
+    requires: { notTower: true, notBuckler: true }
+    note: "A bite against you provokes an opportunity shield bash before the bite, and you keep the shield's AC bonus. A confirmed critical gives the foe −2 bite attack and damage and −2 to mouth-based extraordinary or supernatural save DCs for 24 hours. Regenerate ends it, or regeneration heals it in 1 minute. Add the shield's full AC bonus to CMD against bite grapples, including swallowing."
+  - id: ambushing
+    name: "Ambushing"
+    appliesTo: [ranged]
+    price: { bonus: 1 }
+    note: "After at least 1 minute preparing a hiding place, or when sniping, gain the weapon's enhancement bonus as competence to Stealth. A hit in a surprise round or against a creature unaware of you adds 1d6 precision damage. It stacks with other precision damage and is never multiplied on a critical hit."
+  - id: plummeting
+    name: "Plummeting"
+    appliesTo: [ranged]
+    price: { bonus: 1 }
+    note: "A flying target hit must make Fly DC 20 at a penalty of twice the weapon's enhancement bonus. Failure costs 10 feet of altitude. On a confirmed critical, success still loses 10 feet and failure drops the target 1d4 × 10 feet. A solid impact ends flight and causes normal falling damage."

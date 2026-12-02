@@ -55,17 +55,21 @@ const levels = computed(() => {
 const flat = computed(() => levels.value.flatMap(({ rows }) => rows));
 const rovingKey = ref('');
 const rovingIndex = computed(() => Math.max(0, flat.value.findIndex(({ key }) => key === rovingKey.value)));
-const warningFor = (row: Row) => row.entry ? slotWarning(props.catalog, row.entry.spellId, ctx.value.characterClass.id, props.inventory) : undefined;
-const lineFor = (row: Row) => row.entry ? componentLine(props.catalog, row.entry.spellId, ctx.value.characterClass.id, props.inventory) : undefined;
 const sourceProblem = (id: string) => turnedOffExpansionSpell(props.catalog, id, 'Remove it from your prepared spells', ctx.value.characterClass.id);
+const warningFor = (row: Row) => row.entry
+  ? sourceProblem(row.entry.spellId)?.message ?? slotWarning(props.catalog, row.entry.spellId, ctx.value.characterClass.id, props.inventory)
+  : undefined;
+const lineFor = (row: Row) => row.entry ? componentLine(props.catalog, row.entry.spellId, ctx.value.characterClass.id, props.inventory) : undefined;
 const slotName = (row: Row) => row.entry
   ? sourceProblem(row.entry.spellId)?.name ?? props.api.spellName(row.entry.spellId)
   : `an empty level ${row.level} slot`;
 const unavailable = (row: Row) => {
   if (!row.entry || row.index === undefined) return;
+  const disabled = sourceProblem(row.entry.spellId);
+  if (disabled) return disabled.message;
   if (row.entry.slot !== 'domain' && !['witch', 'alchemist'].includes(ctx.value.characterClass.id)) return;
   const spell = findSpell(props.catalog, row.entry.spellId);
-  if (!spell) return sourceProblem(row.entry.spellId)?.message ?? 'This spell is unavailable.';
+  if (!spell) return 'This spell is unavailable.';
   const domainProblem = preparedDomainProblem(row.entry, ctx.value);
   if (domainProblem) return domainProblem;
   const availability = spellAvailability(spell, ctx.value, { level: row.level, slot: row.kind });

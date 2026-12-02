@@ -1,0 +1,763 @@
+# Ultimate Wilderness feat rules and prerequisites. See PROVENANCE.md.
+kind: feats
+entries:
+  - id: ambush-awareness
+    name: "Ambush Awareness"
+    category: general
+    note: "When a failed Perception check would keep you out of the surprise round, you may still take total defense on your initiative."
+    prerequisites:
+      - { kind: feat, id: alertness }
+    effects: []
+  - id: animal-call
+    name: "Animal Call"
+    category: general
+    repeatable: true
+    note: "Choose a ranger favored terrain. Use Bluff to imitate calls of animals native to it. Listeners trained in Knowledge (nature) can oppose the imitation with that skill instead of Sense Motive. Each additional selection covers another terrain."
+    prerequisites:
+      - { kind: skill-ranks, id: bluff, value: 1 }
+      - { kind: skill-ranks, id: knowledge-nature, value: 1 }
+    effects: []
+  - id: animal-disguise
+    name: "Animal Disguise"
+    category: general
+    note: "With the appropriate pelt and body parts, you can pass for an animal of your size and get +2 on that Disguise check. Observers trained in Knowledge (nature) may use it instead of Sense Motive to see through the disguise."
+    prerequisites:
+      - { kind: skill-ranks, id: disguise, value: 6 }
+      - { kind: skill-ranks, id: knowledge-nature, value: 6 }
+    effects: []
+  - id: aquatic-combatant
+    name: "Aquatic Combatant"
+    category: combat
+    note: "Gain +2 on Swim checks. Ignore the usual underwater melee attack penalties, and deal full damage with slashing melee attacks and unarmed bludgeoning attacks."
+    prerequisites:
+      - { kind: skill-ranks, id: swim, value: 1 }
+    effects: []
+  - id: aquatic-spell
+    name: "Aquatic Spell"
+    category: general
+    metamagic: 1
+    note: "The spell works underwater without a caster level check, even for fire spells, and can cross from the surface into the water. Increase its slot level by 1."
+    prerequisites: []
+    effects: []
+  - id: arctic-adaptation
+    name: "Arctic Adaptation"
+    category: general
+    note: "Cold environments count as one severity step lower. Gain +2 Perception against creatures with a racial Stealth bonus in snow, and +4 on checks and saves against blindness or dazzling from ice or snow glare."
+    prerequisites:
+      - { kind: class-feature, id: ranger-favored-terrain-cold }
+    effects: []
+  - id: beast-hunter
+    name: "Beast Hunter"
+    category: combat
+    repeatable: true
+    note: "Pick a ranger favored terrain. Gain +2 Survival to track native animals, and against natives at least one size larger than you gain +1 dodge AC and +1 insight on attacks. Each additional selection applies to another terrain."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+      - { kind: any-of, rules: [{ kind: skill-ranks, id: knowledge-nature, value: 1 }, { kind: skill-ranks, id: survival, value: 1 }] }
+    effects: []
+  - id: beastmaster-ire
+    name: "Beastmaster Ire"
+    category: combat
+    note: "Invoking Beastmaster Style grants +2 morale on melee weapon attacks and +4 on weapon damage against that attacker until the end of your next turn. Double both bonuses if the attack damaged your companion."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: feat, id: alertness }
+      - { kind: feat, id: beastmaster-salvation }
+      - { kind: feat, id: beastmaster-style }
+      - { kind: skill-ranks, id: handle-animal, value: 9 }
+      - { kind: skill-ranks, id: sense-motive, value: 5 }
+    effects: []
+  - id: beastmaster-salvation
+    name: "Beastmaster Salvation"
+    category: combat
+    note: "As an immediate action, roll Handle Animal in place of an adjacent companion's saving throw. The companion uses your check result as its save result."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: feat, id: alertness }
+      - { kind: feat, id: beastmaster-style }
+      - { kind: skill-ranks, id: handle-animal, value: 5 }
+      - { kind: skill-ranks, id: sense-motive, value: 5 }
+    effects: []
+  - id: beastmaster-style
+    name: "Beastmaster Style"
+    category: combat
+    note: "If you are adjacent to your companion and its attacker, you can roll Handle Animal as an immediate action. A result above the attack roll cancels the hit. You cannot use this style while riding the companion."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: skill-ranks, id: handle-animal, value: 1 }
+      - { kind: any-of, rules: [{ kind: class-feature, id: druid-bond-companion }, { kind: class-feature, id: ranger-bond-animal }, { kind: class-feature, id: cavalier-mount }, { kind: class-feature, id: samurai-mount }, { kind: class-feature, id: paladin-bond-mount }, { kind: class-feature, id: oracle-revelation-nature-bonded-mount }], label: "an animal companion or mount" }
+    effects: []
+  - id: branch-pounce
+    name: "Branch Pounce"
+    category: combat
+    note: "Charge by jumping down at the target. On a hit, add the fall damage to the attack without multiplying it on a critical hit. Land in an open adjacent square and reduce your own fall by 10 feet, with the usual Acrobatics check available for another 10 feet. A miss leaves you prone in a random adjacent square with full fall damage."
+    prerequisites:
+      - { kind: skill-ranks, id: climb, value: 3 }
+      - { kind: skill-ranks, id: stealth, value: 3 }
+    effects: []
+  - id: bristling-bull-rush
+    name: "Bristling Bull Rush"
+    category: combat
+    note: "A successful bull rush deals an extra 1d4 damage per 5 feet the target moves through natural difficult terrain. Creatures that ignore difficult terrain, such as those with woodland stride, ignore this damage."
+    prerequisites:
+      - { kind: minimum-ability, ability: str, value: 13 }
+      - { kind: feat, id: improved-bull-rush }
+      - { kind: feat, id: power-attack }
+      - { kind: minimum-bab, value: 3 }
+    effects: []
+  - id: bristling-drag
+    name: "Bristling Drag"
+    category: combat
+    note: "A successful drag deals an extra 1d4 damage per 5 feet the target moves through natural difficult terrain. Creatures that ignore difficult terrain, such as those with woodland stride, ignore this damage."
+    prerequisites:
+      - { kind: minimum-ability, ability: str, value: 13 }
+      - { kind: feat, id: improved-drag }
+      - { kind: feat, id: power-attack }
+      - { kind: minimum-bab, value: 3 }
+    effects: []
+  - id: camouflaged-trap
+    name: "Camouflaged Trap"
+    category: general
+    note: "A trap you build and set in the wilderness is 5 DC harder to find with Perception."
+    prerequisites:
+      - { kind: skill-ranks, id: craft-traps, value: 4 }
+      - { kind: skill-ranks, id: survival, value: 4 }
+    effects: []
+  - id: clinging-climber
+    name: "Clinging Climber"
+    category: combat
+    note: "As a move action while climbing, make a Climb check at the normal move-action DC to hold on with your legs. Until you resume climbing, you can reload ranged weapons and fire two-handed ranged weapons. The GM can rule out unsuitable surfaces."
+    prerequisites:
+      - { kind: minimum-ability, ability: str, value: 13 }
+      - { kind: skill-ranks, id: climb, value: 3 }
+    effects: []
+  - id: command-animals
+    name: "Command Animals"
+    category: general
+    note: "As a standard action, expend a channel use to charm animals within 30 feet in place of the usual channel effect. Use charm monster at your class level, with Will DC 10 + half class level + Charisma modifier. Targets retry daily, and their combined HD cannot exceed your class level. Resolve conflicting orders with an opposed Charisma check."
+    prerequisites:
+      - { kind: class-feature, id: cleric-domain-animal }
+      - { kind: class-feature, id: channel-energy }
+    effects: []
+  - id: command-plants-feat
+    name: "Command Plants"
+    category: general
+    note: "As a standard action, expend a channel use to apply command plants within 30 feet at your class level. Will DC is 10 + half class level + Charisma modifier. Plants can save again each day, and their combined HD cannot exceed your class level."
+    prerequisites:
+      - { kind: class-feature, id: channel-energy }
+      - { kind: class-feature, id: cleric-domain-plant }
+    effects: []
+  - id: cover-tracks
+    name: "Cover Tracks"
+    category: general
+    note: "Raise the Survival DC to follow you by 5 at full speed or 10 at half speed. For allies within 30 feet, raise it by 2 or 5 respectively, affecting up to your Wisdom modifier plus half your level in allies. Add your favored terrain bonus to these DCs there."
+    prerequisites:
+      - { kind: skill-ranks, id: survival, value: 3 }
+    effects: []
+  - id: crashing-wave-buffet
+    name: "Crashing Wave Buffet"
+    category: combat
+    note: "After you drag or reposition a foe, it rolls Fortitude against DC 10 + half your level + Wisdom modifier + 2 per 5 feet moved. Failure gives −2 on attacks, combat maneuvers and Dexterity skill checks until the end of its next turn."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 15 }
+      - { kind: feat, id: crashing-wave-style }
+      - { kind: feat, id: improved-drag }
+      - { kind: feat, id: improved-reposition }
+      - { kind: feat, id: improved-unarmed-strike }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: crashing-wave-fist
+    name: "Crashing Wave Fist"
+    category: combat
+    note: "During a drag or reposition, take an unarmed strike at your best attack bonus. Each additional 5 feet beyond the first permits another strike, with a cumulative −5 penalty."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 15 }
+      - { kind: feat, id: crashing-wave-buffet }
+      - { kind: feat, id: crashing-wave-style }
+      - { kind: feat, id: improved-drag }
+      - { kind: feat, id: improved-reposition }
+      - { kind: feat, id: improved-unarmed-strike }
+      - { kind: minimum-bab, value: 9 }
+    effects: []
+  - id: crashing-wave-style
+    name: "Crashing Wave Style"
+    category: combat
+    note: "During a successful drag or reposition, take an immediate 5-foot move without provoking. You can enter the foe's vacated space, even after taking a move action this round."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 13 }
+      - { kind: feat, id: improved-drag }
+      - { kind: feat, id: improved-reposition }
+      - { kind: feat, id: improved-unarmed-strike }
+    effects: []
+  - id: deadly-trap
+    name: "Deadly Trap"
+    category: general
+    note: "When making a trap that uses an attack roll, choose either a critical multiplier 1 higher or +4 on its critical confirmation rolls."
+    prerequisites:
+      - { kind: skill-ranks, id: craft-traps, value: 8 }
+      - { kind: skill-ranks, id: survival, value: 8 }
+    effects: []
+  - id: deep-diver
+    name: "Deep Diver"
+    category: general
+    note: "Gain +4 Acrobatics to reduce dive damage and +4 Perception in dim or dark water. On a successful Swim check to descend at least 45 degrees, swim half speed as a move action or full speed as a full-round action. With a swim speed, add 10 feet to a move action spent entirely descending."
+    prerequisites:
+      - { kind: feat, id: endurance }
+    effects: []
+  - id: desert-dweller
+    name: "Desert Dweller"
+    category: general
+    note: "Treat heat as one severity step lower, or two with a stacking ability such as Torrid Tolerance. Drink half the normal water and gain +4 on Constitution checks against thirst."
+    prerequisites:
+      - { kind: class-feature, id: ranger-favored-terrain-desert }
+    effects: []
+  - id: disruptive-companion
+    name: "Disruptive Companion"
+    category: combat
+    note: "Within the companion's reach, foes face +2 to the concentration DC for spells and spell-like abilities and cannot take 10 on d20 checks."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: class-feature, id: druid-bond-companion }, { kind: class-feature, id: ranger-bond-animal }, { kind: class-feature, id: cavalier-mount }, { kind: class-feature, id: samurai-mount }, { kind: class-feature, id: paladin-bond-mount }, { kind: class-feature, id: oracle-revelation-nature-bonded-mount }], label: "an animal companion or mount" }
+    effects: []
+  - id: eagle-eyed
+    name: "Eagle-Eyed"
+    category: general
+    note: "Distance adds only +1 to visual Perception DC per 50 feet in bright or normal light, or per 20 feet in dim light. Gain +2 circumstance on ranged attacks past 100 feet."
+    prerequisites:
+      - { kind: skill-ranks, id: perception, value: 3 }
+    effects: []
+  - id: earth-magic
+    name: "Earth Magic"
+    category: general
+    note: "In favored terrain, treat your caster level as 1 higher for level-dependent spell effects. This grants no additional spell access."
+    prerequisites:
+      - { kind: castable-spell-level, value: 1 }
+      - { kind: class-feature, id: ranger-favored-terrain }
+    effects: []
+  - id: energized-wild-shape
+    name: "Energized Wild Shape"
+    category: general
+    repeatable: true
+    note: "Pick acid, cold, electricity or fire when taking the feat. In wild shape, gain resistance 10 to that type, or +5 to the form's existing resistance, and add 1d6 of that type to one natural attack. Each repeat selection must use a different energy type."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 19 }
+      - { kind: minimum-bab, value: 6 }
+      - { kind: class-feature, id: druid-wild-shape }
+    effects: []
+  - id: enhanced-gnome-magic
+    name: "Enhanced Gnome Magic"
+    category: general
+    note: "Add one daily spell-like ability to gnome magic. Choose burning hands, corrosive touch, gentle breeze, icicle dagger or shocking grasp."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: skill-ranks, id: knowledge-nature, value: 3 }
+      - { kind: race, id: gnome }
+      - { kind: class-feature, id: gnome-gnome-magic }
+    effects: []
+  - id: expert-explorer
+    name: "Expert Explorer"
+    category: general
+    note: "Gain +2 on skill checks to locate features with the territory exploration rules. Beating the DC by 5 or more earns 1d4 additional Discovery Points."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: skill-ranks, id: knowledge-nature, value: 5 }, { kind: skill-ranks, id: survival, value: 5 }] }
+    effects: []
+  - id: false-trail
+    name: "False Trail"
+    category: general
+    note: "Create a wilderness trail leading in a direction you choose. A tracker needs Perception or Survival against DC 10 + half your level + Wisdom modifier to recognize the deception on first encountering it. A false trail normally takes an hour and misleads a tracker for 1d4 miles."
+    prerequisites:
+      - { kind: skill-ranks, id: survival, value: 3 }
+    effects: []
+  - id: feral-grace
+    name: "Feral Grace"
+    category: combat
+    repeatable: true
+    note: "Choose one of the companion's natural attacks. When it uses Dexterity to attack and Strength to damage, add one-quarter of its HD to damage, regardless of primary or secondary designation. Pick a different attack on each repeat selection."
+    prerequisites:
+      - { kind: feat, id: weapon-finesse }
+      - { kind: minimum-bab, value: 3 }
+      - { kind: any-of, rules: [{ kind: class-feature, id: druid-bond-companion }, { kind: class-feature, id: ranger-bond-animal }, { kind: class-feature, id: cavalier-mount }, { kind: class-feature, id: samurai-mount }, { kind: class-feature, id: paladin-bond-mount }, { kind: class-feature, id: oracle-revelation-nature-bonded-mount }], label: "an animal companion or mount" }
+    effects: []
+  - id: ferocious-beast
+    name: "Ferocious Beast"
+    category: combat
+    note: "The companion substitutes half its master's class level (minimum 1) for Charisma on Intimidate to demoralize or use Antagonize. Demoralizing takes a move action. The companion cannot also have Intimidating Prowess."
+    prerequisites:
+      - { kind: skill-ranks, id: intimidate, value: 1 }
+      - { kind: any-of, rules: [{ kind: class-feature, id: druid-bond-companion }, { kind: class-feature, id: ranger-bond-animal }, { kind: class-feature, id: cavalier-mount }, { kind: class-feature, id: samurai-mount }, { kind: class-feature, id: paladin-bond-mount }, { kind: class-feature, id: oracle-revelation-nature-bonded-mount }], label: "an animal companion or mount" }
+    effects: []
+  - id: ferocious-feint
+    name: "Ferocious Feint"
+    category: combat
+    note: "The companion can feint with Bluff as a move action, replacing Charisma on the check with half its master's class level (minimum 1)."
+    prerequisites:
+      - { kind: skill-ranks, id: bluff, value: 1 }
+      - { kind: any-of, rules: [{ kind: class-feature, id: druid-bond-companion }, { kind: class-feature, id: ranger-bond-animal }, { kind: class-feature, id: cavalier-mount }, { kind: class-feature, id: samurai-mount }, { kind: class-feature, id: paladin-bond-mount }, { kind: class-feature, id: oracle-revelation-nature-bonded-mount }], label: "an animal companion or mount" }
+    effects: []
+  - id: fey-insight
+    name: "Fey Insight"
+    category: general
+    note: "Gain +2 to Bluff, Diplomacy and Sense Motive against fey. Raise the bonus to +4 separately for each skill with at least 10 ranks."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 13 }
+      - { kind: any-of, rules: [{ kind: skill-ranks, id: knowledge-nature, value: 2 }, { kind: skill-ranks, id: knowledge-planes, value: 2 }] }
+    effects: []
+  - id: fey-performance
+    name: "Fey Performance"
+    category: general
+    note: "Spend an extra performance round at the start to add 30 feet to the range and count it as audible and visible when affecting deaf or blind creatures. Requires an environment with animal or plant life."
+    prerequisites:
+      - { kind: class-feature, id: bard-bardic-performance }
+    effects: []
+  - id: fey-guarded
+    name: "Fey-Guarded"
+    category: general
+    note: "Gain +2 morale on saves against fey creatures' enchantment and illusion spells and spell-like abilities."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: skill-ranks, id: knowledge-nature, value: 3 }, { kind: skill-ranks, id: knowledge-planes, value: 3 }] }
+    effects: []
+  - id: flinging-charge
+    name: "Flinging Charge"
+    category: combat
+    note: "Start a charge holding a thrown weapon. You may throw it at the charge target during movement with the +2 charge bonus, then draw a melee weapon. Take −5 on the closing melee attack."
+    prerequisites:
+      - { kind: feat, id: quick-draw }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: foebane-magic
+    name: "Foebane Magic"
+    category: general
+    note: "Your favored enemies take −1 on saves against your spells. Apply the relevant favored enemy bonus to Spellcraft checks to identify their spells."
+    prerequisites:
+      - { kind: castable-spell-level, value: 1 }
+      - { kind: class-feature, id: ranger-favored-enemy }
+    effects: []
+  - id: forester
+    name: "Forester"
+    category: general
+    note: "Ignore light and heavy undergrowth as difficult terrain and ignore their Acrobatics and Stealth DC increases. Adjacent trees grant +1 cover AC, or +2 cover AC and +1 Reflex with two or more trees."
+    prerequisites:
+      - { kind: class-feature, id: ranger-favored-terrain-forest }
+    effects: []
+  - id: frightful-shape
+    name: "Frightful Shape"
+    category: general
+    note: "When you attack in wild shape, foes within 30 feet with fewer HD than you become shaken, or panicked at 4 HD or fewer, for rounds equal to your level. Will DC 10 + half level + Charisma modifier negates and grants immunity for 24 hours. This is a mind-affecting fear effect."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 19 }
+      - { kind: minimum-bab, value: 9 }
+      - { kind: class-feature, id: druid-wild-shape }
+    effects: []
+  - id: greater-beast-hunter
+    name: "Greater Beast Hunter"
+    category: combat
+    note: "Act normally when surprised by a native animal in any terrain you selected with Beast Hunter, though you stay flat-footed until your turn. Gain +4 to confirm critical hits against those animals."
+    prerequisites:
+      - { kind: feat, id: beast-hunter }
+      - { kind: feat, id: improved-beast-hunter }
+      - { kind: minimum-bab, value: 6 }
+      - { kind: any-of, rules: [{ kind: skill-ranks, id: knowledge-nature, value: 6 }, { kind: skill-ranks, id: survival, value: 6 }] }
+    effects: []
+  - id: greater-hunters-bond
+    name: "Greater Hunter's Bond"
+    category: combat
+    note: "When using the hunting companions bond, you can share your favored enemy bonus against a number of targets equal to your Wisdom modifier, provided all are favored enemies."
+    prerequisites:
+      - { kind: feat, id: improved-hunters-bond }
+      - { kind: class-feature, id: ranger-bond-companions }
+      - { kind: minimum-class-level, id: ranger, value: 12 }
+    effects: []
+  - id: greater-spring-attack
+    name: "Greater Spring Attack"
+    category: combat
+    note: "Spring Attack can hit up to three distinct targets, with the second at BAB −5 and the third at BAB −10. Its usual restrictions and protection from the targets' opportunity attacks apply to all three. A monk of level 18 or higher can select this as a monk bonus feat with Spring Attack and Improved Spring Attack."
+    prerequisites:
+      - { kind: minimum-ability, ability: dex, value: 17 }
+      - { kind: feat, id: acrobatic-steps }
+      - { kind: feat, id: dodge }
+      - { kind: feat, id: improved-spring-attack }
+      - { kind: feat, id: mobility }
+      - { kind: feat, id: nimble-moves }
+      - { kind: feat, id: spring-attack }
+      - { kind: minimum-bab, value: 16 }
+    effects: []
+  - id: greater-tenacious-hunter
+    name: "Greater Tenacious Hunter"
+    category: general
+    note: "The companion can actively search with Perception as a swift action. Its Tenacious Hunter bonus to pinpoint invisible foes rises to +20."
+    prerequisites:
+      - { kind: feat, id: combat-reflexes }
+      - { kind: feat, id: tenacious-hunter }
+      - { kind: skill-ranks, id: perception, value: 3 }
+      - { kind: skill-ranks, id: stealth, value: 3 }
+      - { kind: any-of, rules: [{ kind: class-feature, id: druid-bond-companion }, { kind: class-feature, id: ranger-bond-animal }, { kind: class-feature, id: cavalier-mount }, { kind: class-feature, id: samurai-mount }, { kind: class-feature, id: paladin-bond-mount }, { kind: class-feature, id: oracle-revelation-nature-bonded-mount }], label: "an animal companion or mount" }
+    effects: []
+  - id: harder-they-fall
+    name: "Harder They Fall"
+    category: combat
+    note: "Aid another ally with this feat for +2 on a bull rush or trip. With that aid, the ally can attempt the maneuver even against a foe at least two sizes larger."
+    prerequisites:
+      - { kind: minimum-ability, ability: str, value: 13 }
+      - { kind: minimum-ability, ability: int, value: 13 }
+      - { kind: feat, id: combat-expertise }
+      - { kind: feat, id: power-attack }
+    effects: []
+  - id: hide-worker
+    name: "Hide Worker"
+    category: general
+    note: "Gain +4 Craft (armor) to make armor or shields from creature hides, including dragonhide. Beating the crafting DC by 5 or more lowers the crafting cost by 10%."
+    prerequisites:
+      - { kind: skill-ranks, id: craft-armor, value: 3 }
+      - { kind: skill-ranks, id: knowledge-nature, value: 3 }
+    effects: []
+  - id: ice-climber
+    name: "Ice Climber"
+    category: general
+    note: "On slippery surfaces, gain +5 on Climb and Acrobatics to balance. A failed Climb check causes a fall only when missed by 10 or more. Gain +5 Perception to spot avalanches and +2 circumstance on Reflex saves to avoid them."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: feat, id: arctic-adaptation }, { kind: feat, id: mountaineer }] }
+      - { kind: skill-ranks, id: climb, value: 2 }
+    effects: []
+  - id: improved-beast-hunter
+    name: "Improved Beast Hunter"
+    category: combat
+    note: "Against animals at least one size larger that are native to your Beast Hunter terrains, gain +4 on maneuver checks and CMD against them, and +2 Reflex against their attacks."
+    prerequisites:
+      - { kind: feat, id: beast-hunter }
+      - { kind: minimum-bab, value: 3 }
+      - { kind: any-of, rules: [{ kind: skill-ranks, id: knowledge-nature, value: 3 }, { kind: skill-ranks, id: survival, value: 3 }] }
+    effects: []
+  - id: improved-hunters-bond
+    name: "Improved Hunter's Bond"
+    category: combat
+    note: "Share your full favored enemy bonus with allies against one target when you activate the hunting companions bond."
+    prerequisites:
+      - { kind: class-feature, id: ranger-bond-companions }
+      - { kind: minimum-class-level, id: ranger, value: 9 }
+    effects: []
+  - id: improved-intercept-blow
+    name: "Improved Intercept Blow"
+    category: combat
+    note: "On a successful Intercept Blow against a melee attack, the companion may take the entire hit. Its master then takes neither damage nor the attack's on-hit effects."
+    prerequisites:
+      - { kind: feat, id: intercept-blow }
+      - { kind: minimum-bab, value: 6 }
+      - { kind: any-of, rules: [{ kind: class-feature, id: druid-bond-companion }, { kind: class-feature, id: ranger-bond-animal }, { kind: class-feature, id: cavalier-mount }, { kind: class-feature, id: samurai-mount }, { kind: class-feature, id: paladin-bond-mount }, { kind: class-feature, id: oracle-revelation-nature-bonded-mount }], label: "an animal companion or mount" }
+    effects: []
+  - id: improved-spring-attack
+    name: "Improved Spring Attack"
+    category: combat
+    note: "Spring Attack can hit two distinct targets, the second at BAB −5. The usual restrictions and protection from their opportunity attacks apply to both. A monk of level 14 or higher can select this as a monk bonus feat with Spring Attack."
+    prerequisites:
+      - { kind: minimum-ability, ability: dex, value: 15 }
+      - { kind: feat, id: dodge }
+      - { kind: feat, id: mobility }
+      - { kind: feat, id: nimble-moves }
+      - { kind: feat, id: spring-attack }
+      - { kind: minimum-bab, value: 9 }
+    effects: []
+  - id: indomitable-mountain-avalanche
+    name: "Indomitable Mountain Avalanche"
+    category: combat
+    note: "When a foe fails a maneuver against you, use an attack of opportunity to attack at your highest bonus. On a hit you may replace damage with a push of 5 feet per 5 by which the maneuver failed, at least 5 feet."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 15 }
+      - { kind: feat, id: combat-reflexes }
+      - { kind: feat, id: improved-unarmed-strike }
+      - { kind: feat, id: indomitable-mountain-peak }
+      - { kind: feat, id: indomitable-mountain-style }
+      - { kind: minimum-bab, value: 9 }
+    effects: []
+  - id: indomitable-mountain-peak
+    name: "Indomitable Mountain Peak"
+    category: combat
+    note: "When a foe succeeds on a maneuver against you or avoids your opportunity attack with Acrobatics, gain a stacking +2 morale to CMD or the DC of the next such Acrobatics attempt. It resets when either attempt fails."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 15 }
+      - { kind: feat, id: combat-reflexes }
+      - { kind: feat, id: improved-unarmed-strike }
+      - { kind: feat, id: indomitable-mountain-style }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: indomitable-mountain-style
+    name: "Indomitable Mountain Style"
+    category: combat
+    note: "While you refrain from move actions, gain +4 morale to CMD and the Bluff DC to feint against you. Count as one size larger when computing the Acrobatics DC to avoid opportunity attacks in your threatened spaces."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 13 }
+      - { kind: feat, id: combat-reflexes }
+      - { kind: feat, id: improved-unarmed-strike }
+      - { kind: minimum-bab, value: 4 }
+    effects: []
+  - id: intercept-blow
+    name: "Intercept Blow"
+    category: combat
+    note: "An adjacent companion may spend an opportunity attack as a free action to intercept a melee hit against its master. Roll a natural attack at its best bonus, with −2 per size the attacker exceeds it. Beat the attack roll to divide the damage equally. Both suffer on-hit effects, with the companion hit first for one-use effects. The defend trick extends this protection to an adjacent defended ally."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+      - { kind: any-of, rules: [{ kind: class-feature, id: druid-bond-companion }, { kind: class-feature, id: ranger-bond-animal }, { kind: class-feature, id: cavalier-mount }, { kind: class-feature, id: samurai-mount }, { kind: class-feature, id: paladin-bond-mount }, { kind: class-feature, id: oracle-revelation-nature-bonded-mount }], label: "an animal companion or mount" }
+    effects: []
+  - id: jaguar-pounce
+    name: "Jaguar Pounce"
+    category: combat
+    note: "On a charge or Spring Attack against a flat-footed or helpless foe, treat your first melee attack against it as having Improved Critical."
+    prerequisites:
+      - { kind: minimum-bab, value: 4 }
+    effects: []
+  - id: jungle-survivalist
+    name: "Jungle Survivalist"
+    category: general
+    note: "Gain +2 on saves against disease, poison and swarm distraction, +2 on Acrobatics and Climb to climb trees, and +2 Perception against creatures with a racial Stealth bonus in vegetation."
+    prerequisites:
+      - { kind: class-feature, id: ranger-favored-terrain-jungle }
+    effects: []
+  - id: live-off-the-land
+    name: "Live off the Land"
+    category: general
+    note: "You and allies you assist can forage at full speed. Gain +4 Survival for foraging. In favored terrain, add half your terrain bonus to the caster level of spells that create edible food or potable water."
+    prerequisites:
+      - { kind: class-feature, id: ranger-favored-terrain }
+    effects: []
+  - id: moontouched
+    name: "Moontouched"
+    category: general
+    note: "At night with at least part of the moon visible to you, gain +2 Fortitude and Reflex and take −2 Will."
+    prerequisites: []
+    effects: []
+  - id: mountaineer
+    name: "Mountaineer"
+    category: general
+    note: "Gain +2 Climb on natural rock and +4 Fortitude against altitude fatigue and sickness. After 24 hours at a dangerous altitude, treat it as one step lower. After a week, ignore its fatigue and sickness. Lose this acclimation after more than a week at a lower altitude."
+    prerequisites:
+      - { kind: class-feature, id: ranger-favored-terrain-mountain }
+    effects: []
+  - id: mutated-shape
+    name: "Mutated Shape"
+    category: general
+    note: "A wild shape can grow a bite, claw, gore, slam, sting or talon appendage for that form's duration. Include it in a full attack at your highest base attack bonus. Use the printed appendage table for damage dice, damage type and available sizes."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 19 }
+      - { kind: minimum-bab, value: 6 }
+      - { kind: class-feature, id: druid-wild-shape }
+    effects: []
+  - id: natures-freedom
+    name: "Nature's Freedom"
+    category: general
+    note: "Spend an additional channel use to grant affected creatures woodland stride for minutes equal to your Charisma modifier (minimum 1). Further uses extend the duration."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: class-feature, id: cleric-domain-animal }, { kind: class-feature, id: cleric-domain-plant }] }
+      - { kind: class-feature, id: channel-energy }
+    effects: []
+  - id: natures-weapons
+    name: "Nature's Weapons"
+    category: general
+    note: "Use material native to your terrain as an improvised one-handed melee weapon, with 1d6 damage for Medium or 1d4 for Small. The GM sets its physical damage type. Picking it up counts as drawing a weapon."
+    prerequisites:
+      - { kind: feat, id: catch-off-guard }
+      - { kind: minimum-bab, value: 2 }
+      - { kind: any-of, rules: [{ kind: skill-ranks, id: knowledge-nature, value: 2 }, { kind: skill-ranks, id: survival, value: 2 }] }
+    effects: []
+  - id: one-eye-open
+    name: "One Eye Open"
+    category: general
+    note: "Your Perception DC does not rise while asleep. Wake up if you successfully perceive danger."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 13 }
+      - { kind: feat, id: alertness }
+    effects: []
+  - id: one-with-the-land
+    name: "One with the Land"
+    category: general
+    note: "In favored terrain, halve your food, water and sleep requirements, double natural healing and add half your favored terrain bonus on saves and Constitution checks against heat, cold, starvation and thirst."
+    prerequisites:
+      - { kind: class-feature, id: ranger-favored-terrain }
+    effects: []
+  - id: out-of-the-sun
+    name: "Out of the Sun"
+    category: general
+    note: "After a melee hit, feint with Bluff as a move action, or swift with Improved Feint. On success give an ally with this feat adjacent to you or the foe the benefit on their next melee attack against that foe by the end of their next turn."
+    prerequisites:
+      - { kind: skill-ranks, id: bluff, value: 3 }
+      - { kind: skill-ranks, id: stealth, value: 3 }
+    effects: []
+  - id: plains-nomad
+    name: "Plains Nomad"
+    category: general
+    note: "You and your ridden mount gain +2 on Constitution checks against hustling or forced-march damage and fatigue. Double it on plains, where it also applies to Survival for navigation, foraging, weather protection and forecasting."
+    prerequisites:
+      - { kind: class-feature, id: ranger-favored-terrain-plains }
+    effects: []
+  - id: river-raider
+    name: "River Raider"
+    category: combat
+    note: "Gain +2 Swim and Stealth while swimming in calm or rough water. If you start a surprise round in water and can act, take a move and a standard action. Full-round actions remain unavailable."
+    prerequisites: []
+    effects: []
+  - id: rubble-skirmisher
+    name: "Rubble Skirmisher"
+    category: combat
+    note: "Gain +2 circumstance on combat maneuvers and to CMD while you occupy naturally difficult terrain."
+    prerequisites:
+      - { kind: minimum-ability, ability: dex, value: 13 }
+      - { kind: feat, id: nimble-moves }
+      - { kind: minimum-bab, value: 2 }
+    effects: []
+  - id: scion-of-the-land
+    name: "Scion of the Land"
+    category: general
+    note: "When a terrain ability lets you travel without tracks, extend that benefit to allies with this feat within 60 feet."
+    prerequisites:
+      - { kind: skill-ranks, id: survival, value: 1 }
+    effects: []
+  - id: storm-survivor
+    name: "Storm Survivor"
+    category: general
+    note: "During storms gain +2 circumstance on Perception, Survival and saves against the storm's own effects. For a relevant skill with 10 ranks or more the bonus is +4."
+    prerequisites:
+      - { kind: skill-ranks, id: knowledge-nature, value: 2 }
+      - { kind: skill-ranks, id: survival, value: 2 }
+    effects: []
+  - id: swamper
+    name: "Swamper"
+    category: general
+    note: "Gain +2 on Climb, Swim and balance-related Acrobatics on slippery ground. Cross bogs at full speed, see twice as far through fog, mist, murky water or vegetation, and ignore their concealment for adjacent creatures."
+    prerequisites:
+      - { kind: class-feature, id: ranger-favored-terrain-swamp }
+    effects: []
+  - id: tenacious-hunter
+    name: "Tenacious Hunter"
+    category: general
+    note: "The companion gains +2 Perception against Stealth or +10 to pinpoint an invisible creature. After a successful detection, the detected foe loses Dexterity to AC against the companion's next attack through its next turn."
+    prerequisites:
+      - { kind: skill-ranks, id: perception, value: 3 }
+      - { kind: skill-ranks, id: stealth, value: 3 }
+      - { kind: any-of, rules: [{ kind: class-feature, id: druid-bond-companion }, { kind: class-feature, id: ranger-bond-animal }, { kind: class-feature, id: cavalier-mount }, { kind: class-feature, id: samurai-mount }, { kind: class-feature, id: paladin-bond-mount }, { kind: class-feature, id: oracle-revelation-nature-bonded-mount }], label: "an animal companion or mount" }
+    effects: []
+  - id: thrill-of-the-hunt
+    name: "Thrill of the Hunt"
+    category: combat
+    note: "Once daily after a successful Survival check to track a creature, designate it as quarry for 4 hours plus an hour per Survival rank. Gain +2 morale to track it and to weapon damage against it. An animal companion may select this as an animal feat."
+    prerequisites:
+      - { kind: skill-ranks, id: survival, value: 1 }
+      - { kind: any-of, rules: [{ kind: minimum-bab, value: 4 }, { kind: class-feature, id: ranger-track }] }
+    effects: []
+  - id: torrid-tolerance
+    name: "Torrid Tolerance"
+    category: general
+    note: "Treat hot conditions as one severity step lower, or two with a stacking feat such as Desert Dweller. Ignore the Constitution check penalty for wearing armor in hot climates."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: feat, id: desert-dweller }, { kind: feat, id: jungle-survivalist }] }
+    effects: []
+  - id: tree-leaper
+    name: "Tree Leaper"
+    category: general
+    note: "A jump from a tree counts as having a running start."
+    prerequisites: []
+    effects: []
+  - id: tribal-hunter
+    name: "Tribal Hunter"
+    category: combat
+    note: "If you and an ally with this feat are adjacent to a foe larger than both of you and either starts flanking it, you both count as flanking while you stay adjacent."
+    prerequisites:
+      - { kind: feat, id: animal-affinity }
+    effects: []
+  - id: verdant-spell
+    name: "Verdant Spell"
+    category: general
+    metamagic: 2
+    note: "Apply only to a mind-affecting spell. It affects plant creatures, including mindless ones, despite their usual immunity, and affects no other creature type. Increase the slot level by 2."
+    prerequisites:
+      - { kind: feat, id: spell-focus-enchantment }
+      - { kind: skill-ranks, id: knowledge-nature, value: 6 }
+    effects: []
+  - id: vigilant-charger
+    name: "Vigilant Charger"
+    category: combat
+    note: "Ready a charge for the moment an enemy enters a chosen square. The charge must be legal both when readied and when triggered, and the movement is limited to your speed."
+    prerequisites:
+      - { kind: minimum-ability, ability: str, value: 13 }
+      - { kind: minimum-ability, ability: dex, value: 13 }
+      - { kind: feat, id: combat-reflexes }
+    effects: []
+  - id: voice-of-beasts
+    name: "Voice of Beasts"
+    category: general
+    note: "While in wild shape, communicate with animals as speak with animals. This supernatural effect cannot be dispelled."
+    prerequisites:
+      - { kind: class-feature, id: druid-wild-shape }
+    effects: []
+  - id: waterway-caster
+    name: "Waterway Caster"
+    category: general
+    note: "Automatically succeed at concentration against vigorous or violent motion while swimming or aboard a ship. Gain +4 on concentration to cast underwater."
+    prerequisites: []
+    effects: []
+  - id: wild-growth-channel
+    name: "Wild Growth Channel"
+    category: general
+    note: "Spend two extra channel uses to grow one vine patch per Charisma modifier (minimum 1) on suitable ground. Each fills a 5-foot square and has AC 10 and 5 hp. As an immediate action on creation or a free action at the start of your turn, command vines to root creatures in their squares unless they pass Reflex DC 10 + half class level + Charisma modifier. The vines last rounds equal to your Charisma modifier (minimum 1)."
+    prerequisites:
+      - { kind: class-feature, id: channel-energy }
+      - { kind: class-feature, id: cleric-channel-positive }
+      - { kind: class-feature, id: cleric-domain-plant }
+    effects: []
+  - id: wild-vigor
+    name: "Wild Vigor"
+    category: general
+    note: "When you wild shape, you can gain temporary HP equal to your BAB until depleted or you leave the form. Use this a number of times per day equal to your Wisdom bonus (minimum 1)."
+    prerequisites:
+      - { kind: class-feature, id: druid-wild-shape }
+    effects: []
+  - id: witchbreaker
+    name: "Witchbreaker"
+    category: combat
+    note: "Gain +2 on saves against hags' and witches' hexes, spells and spell-like or supernatural abilities. When you confirm a critical hit against one, allies under its mind-affecting effect may immediately spend an immediate action to save again."
+    prerequisites:
+      - { kind: feat, id: iron-will }
+    effects: []
+  - id: wolf-savage
+    name: "Wolf Savage"
+    category: combat
+    note: "In Wolf Style, a natural or unarmed hit for at least 10 damage against a prone foe lets you spend a swift action to savage it. On a failed Fortitude save (DC 10 + half level + Wisdom modifier), choose fatigue, 1d4 Charisma damage or 1d4 Constitution damage. Ability damage cannot equal or exceed the foe's score."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 17 }
+      - { kind: feat, id: improved-unarmed-strike }
+      - { kind: feat, id: wolf-style }
+      - { kind: feat, id: wolf-trip }
+      - { kind: skill-ranks, id: knowledge-nature, value: 9 }
+    effects: []
+  - id: wolf-style
+    name: "Wolf Style"
+    category: combat
+    note: "An opportunity attack dealing at least 10 damage lowers the target's base speed by 5 feet per full 10 damage through its next turn. If that reduces its base speed to 0, attempt a free trip after resolving the hit."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 13 }
+      - { kind: feat, id: improved-unarmed-strike }
+      - { kind: skill-ranks, id: knowledge-nature, value: 3 }
+    effects: []
+  - id: wolf-trip
+    name: "Wolf Trip"
+    category: combat
+    note: "In Wolf Style, gain +2 when tripping as an attack of opportunity. On a successful trip, you may move the prone foe to a free square adjacent to both you and its former square."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 15 }
+      - { kind: feat, id: improved-unarmed-strike }
+      - { kind: feat, id: wolf-style }
+      - { kind: skill-ranks, id: knowledge-nature, value: 6 }
+    effects: []
+  - id: wood-crafter
+    name: "Wood Crafter"
+    category: general
+    note: "Gain +4 Craft (armor) for making wooden armor or shields, including special materials that contain wood. Beat the DC by 5 or more to reduce the crafting cost by 10%."
+    prerequisites:
+      - { kind: skill-ranks, id: craft-armor, value: 3 }
+      - { kind: skill-ranks, id: knowledge-nature, value: 3 }
+    effects: []
+  - id: woodland-wraith
+    name: "Woodland Wraith"
+    category: combat
+    note: "If you take two move actions or withdraw and start or end in natural difficult terrain or natural partial cover, gain concealment until you attack, leave the space or end your next turn."
+    prerequisites:
+      - { kind: minimum-ability, ability: dex, value: 15 }
+      - { kind: feat, id: dodge }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
