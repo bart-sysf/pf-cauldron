@@ -1,3 +1,5 @@
+Read `CONTRIBUTING.md` and `docs/architecture.md` before changing code or rules data.
+
 ## Development
 
 When starting the dev server, use background mode:
