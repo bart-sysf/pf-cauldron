@@ -1,3 +1,26 @@
+# [1.44.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.43.0...v1.44.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* carry ARG affinities into class features and show race types ([c752b3e](https://github.com/bart-sysf/pf-cauldron/commit/c752b3e9a55fb40edc34d259fde67b6d161ed194))
+* complete staff rules and verify catalog listings ([bf92a6e](https://github.com/bart-sysf/pf-cauldron/commit/bf92a6e850e8aa9cdef7f10047d1f67c78f44760))
+* keep the save conflict header inside narrow screens ([3b06fed](https://github.com/bart-sysf/pf-cauldron/commit/3b06fed6f079abd2f49b17c59cb88bb07b5b3547))
+* limit large spell and option lookups ([a3d919a](https://github.com/bart-sysf/pf-cauldron/commit/a3d919a7ca7373ed7a8afdba25288983c2acd8be))
+* list a tiefling's chosen language as known ([a8bf9e8](https://github.com/bart-sysf/pf-cauldron/commit/a8bf9e883df80b6396f71e7cc2787608d69ff6c1))
+* preserve rod grips and allow holding note-only rods ([bbbb4e5](https://github.com/bart-sysf/pf-cauldron/commit/bbbb4e5b2dea55979fd1bfd3c3dd9ad59ca9127c))
+* speed up Shop search ([fceb2cc](https://github.com/bart-sysf/pf-cauldron/commit/fceb2ccedfd4f4dd07e20baaf3ac59f308a30fcd))
+
+
+### Features
+
+* add magic rings to the catalog ([8e44a64](https://github.com/bart-sysf/pf-cauldron/commit/8e44a64bb332d37f21ebca142e5cfba8091ca90d))
+* add magic staves and staff casting ([99d1094](https://github.com/bart-sysf/pf-cauldron/commit/99d1094cf98e0cdee3c062bb2945d84e3cedd740))
+* add ordinary and metamagic rods ([785be34](https://github.com/bart-sysf/pf-cauldron/commit/785be34efcd4c051a1ce9ef4ff45b586ac8d312b))
+* add racial natural attacks and ARG affinities ([524dd29](https://github.com/bart-sysf/pf-cauldron/commit/524dd294d79a3beae7f549de3e95d962b3f978e7))
+* add the Advanced Race Guide featured races ([b1f13ed](https://github.com/bart-sysf/pf-cauldron/commit/b1f13edd068028bc10c13a3da87c68c3fefd4c5b))
+* explain the Advanced Race Guide races in the guide ([32d445a](https://github.com/bart-sysf/pf-cauldron/commit/32d445a69f5c4cbbae36f48c3df3afab730d1000))
+
 # [1.43.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.42.0...v1.43.0) (2026-12-02)
 
 
