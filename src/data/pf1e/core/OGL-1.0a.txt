@@ -78,7 +78,11 @@ Pathfinder Roleplaying Game Ultimate Equipment. © 2012 Paizo Publishing, LLC; A
 
 Pathfinder Roleplaying Game Ultimate Intrigue. © 2016, Paizo Inc.; Authors: Jesse Benner, John Bennett, Logan Bonner, Robert Brookes, Jason Bulmahn, Ross Byers, Robert N. Emerson, Amanda Hamon Kunz, Steven Helt, Thurston Hillman, Tim Hitchcock, Mikko Kallio, Rob McCreary, Jason Nelson, Tom Phillips, Stephen Radney-MacFarland, Thomas M. Reid, Alexander Riggs, David N. Ross, David Schwartz, Mark Seifter, and Linda Zayas-Palmer.
 
-PCGen dataset conversion for "Pathfinder RPG Ultimate Intrigue". © 2015, PCGen Data team (Including, but not limited to Andrew Maitland, Jonathan Kvitky, Gwen T.).
+PCGen dataset conversion for "Pathfinder RPG Ultimate Intrigue" Copyright 2015, PCGen Data team (Including, but not limited to Andrew Maitland, Jonathan Kvitky, Gwen T., and Paul Grosse).
+
+PCGen dataset conversion for "Pathfinder RPG Ultimate Combat" Copyright 2011, PCGen Data team (Including, but not limited to Andrew Maitland).
+
+Foundry Virtual Tabletop © 2019, Foundry Gaming LLC
 
 Carrion Crown Player's Guide. © 2011, Paizo Publishing, LLC; Author: Mark Moreland.
 

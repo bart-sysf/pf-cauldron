@@ -7,9 +7,13 @@ preserves the official wording and complete Section 15 notice list, with a
 final copyright notice for the catalog’s original Open Game Content.
 [Open Game License and Section 15](OGL-1.0a.txt) · [Source declaration](https://legacy.aonprd.com/openGameLicense.html)
 
-The application code and visual design are outside the catalog’s Open Game
-Content designation. The deity names and references in `deities.yaml` retain
-their separate Community Use designation. The twenty existing deity records
+The application code is MIT-licensed (see `LICENSE`) and is not Open Game
+Content; the visual design is outside the catalog’s Open Game Content
+designation too. Deity names and references are not Open Game Content. They are
+used under Paizo's Community Use Policy wherever they appear: the deity records
+in `deities.yaml`, deity prerequisites on traits and feats, the deity lists of
+the APG subdomains (`../apg/subdomains.yaml`), and the Harrow deck in
+`../ue/items-gear.yaml`. The twenty existing deity records
 were cross-checked for alignment, portfolio, domains and favored weapon against
 Archives of Nethys. Cleric eligibility and choices use the one-step alignment
 rule, the deity's domains and the character's alignment. The class also allows
