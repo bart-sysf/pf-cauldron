@@ -1,3 +1,20 @@
+# [1.41.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.40.0...v1.41.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* check the Ultimate Magic heading the sources page renders ([48c5417](https://github.com/bart-sysf/pf-cauldron/commit/48c5417549f1edab32a598591e3224829cab0640))
+* clarify Cauldron dashboard actions and links ([e52acef](https://github.com/bart-sysf/pf-cauldron/commit/e52acefe1f638917b27d5508ea71376de5ffc9f7))
+* tighten Cauldron sheet and spell spacing ([6a0bc8b](https://github.com/bart-sysf/pf-cauldron/commit/6a0bc8ba7095f10fd9070e4471125a2af4f90f4d))
+* use full-bleed Cauldron home screen icons ([27ced09](https://github.com/bart-sysf/pf-cauldron/commit/27ced091e3e4e165c3cd2476412dfc2485bc24fa))
+* widen Cauldron documentation and distinguish source notices ([9280d54](https://github.com/bart-sysf/pf-cauldron/commit/9280d5444a5d45e9e92af01b9f1b8ee5166c704e))
+* write the Font Awesome token to the user pnpm config ([bccfa06](https://github.com/bart-sysf/pf-cauldron/commit/bccfa06a05ace5a607da31f0dbe62d0fece1a157))
+
+
+### Features
+
+* build with Font Awesome Free and load a Pro kit only when a build asks for it ([222f6c9](https://github.com/bart-sysf/pf-cauldron/commit/222f6c90cc83080304dbb2e56f7a188668db833c))
+
 # [1.40.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.39.0...v1.40.0) (2026-12-02)
 
 
