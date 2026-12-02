@@ -67,7 +67,7 @@ describe('Ultimate Equipment catalog and shop', () => {
     }));
     expect(coreCatalog.sourceByKind.items.katana).toBe('Pathfinder RPG Ultimate Equipment');
     const newItems = coreCatalog.items.filter(({ id }) => coreCatalog.sourceIdByKind.items[id] === 'ue');
-    for (const [type, count] of [['weapon', 147], ['ammunition', 11], ['armor', 22], ['shield', 5]] as const) {
+    for (const [type, count] of [['weapon', 147], ['ammunition', 11], ['armor', 34], ['shield', 21]] as const) {
       expect(newItems.filter((value) => value.type === type)).toHaveLength(count);
     }
     expect(coreCatalog.materials.filter(({ id }) => coreCatalog.sourceIdByKind['item-materials'][id] === 'ue')).toHaveLength(20);

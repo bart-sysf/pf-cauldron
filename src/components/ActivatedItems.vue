@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
 import {
-  activate, activationRows, advanceRound, deactivate, endConcentration, endTurnActivations, endTurnRelevant, recharge, renameTarget, restore, spendRound, switchForm,
+  activate, activationRows, advanceRound, deactivate, endConcentration, endTurnActivations, endTurnRelevant, recharge, renameTarget, restore, spendRound, switchForm, switchMode,
   type ActivationResult, type ActivationRow,
 } from '../engine/activation';
 import { emptySession, type ActivationRecord } from '../engine/character';
@@ -95,8 +95,9 @@ const showEndTurn = computed(() => endTurnRelevant(session.value));
           <span v-if="row.casting" class="section-note">CL {{ row.casting.casterLevel }} · DC {{ row.casting.dc ?? `${10 + row.casting.level} + emulated ability` }}</span>
           <span v-if="row.casting && !row.casting.listed" class="inv-flag">Not on your list: Use Magic Device</span>
           <span v-if="row.formName" class="section-note">Current form · {{ row.formName }}</span>
+          <span v-if="row.modeName" class="section-note">Current mode · {{ row.modeName }}</span>
           <span class="section-note">{{ row.action }}<template v-if="row.durations.length"> · {{ row.durations.join(' / ') }}</template><template v-if="row.resource"> · {{ row.resource }}</template></span>
-          <span class="section-note">{{ row.rules }}</span>
+          <span v-if="row.rules" class="section-note">{{ row.rules }}</span>
           <span v-if="row.unmet" class="section-note" role="status">{{ row.unmet }}</span>
           <ul v-if="row.records.length" class="reminder-list" :aria-label="`${row.name} state`">
             <li v-for="record in row.records" :key="record.key" class="reminder">
@@ -143,6 +144,8 @@ const showEndTurn = computed(() => endTurnRelevant(session.value));
           <button v-if="row.recovery" type="button" class="button button-secondary" :disabled="locked" @click="recover(row)">{{ row.recovery.label }}</button>
           <button v-for="form in row.forms" :key="form.id ?? 'base'" type="button" class="button button-secondary" :disabled="locked"
             :title="form.action" @click="commit(switchForm(props.catalog, props.choices, row.entryKey, form.id))">{{ form.label }}</button>
+          <button v-for="mode in row.modes" :key="mode.id" type="button" class="button button-secondary" :disabled="locked"
+            :title="mode.action" @click="commit(switchMode(props.catalog, props.choices, row.entryKey, mode.id))">{{ mode.label }}</button>
         </div>
       </li>
     </ul>

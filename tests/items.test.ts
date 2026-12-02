@@ -9,9 +9,9 @@ describe('equipment catalog', () => {
     // Includes 26 specific weapons and 4 pieces of specific ammunition.
     expect(count(({ type }) => type === 'weapon')).toBe(105);
     expect(count(({ type }) => type === 'ammunition')).toBe(10);
-    // Includes the Mithral full plate of speed.
-    expect(count(({ type }) => type === 'armor')).toBe(13);
-    expect(count(({ type }) => type === 'shield')).toBe(6);
+    // Includes the Mithral full plate of speed, 6 specific armors and the 2 named builds, and 5 specific shields.
+    expect(count(({ type }) => type === 'armor')).toBe(21);
+    expect(count(({ type }) => type === 'shield')).toBe(11);
     expect(count((item) => item.type === 'gear' && item.section === 'adventuring')).toBe(119);
     expect(count((item) => item.type === 'gear' && item.section === 'substance')).toBe(11);
     expect(count((item) => item.type === 'gear' && item.section === 'component')).toBe(66);

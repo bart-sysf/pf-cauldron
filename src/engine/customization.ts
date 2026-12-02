@@ -417,8 +417,16 @@ export function effectiveGear<T extends Armor | Shield>(catalog: Catalog, item: 
   };
   if (item.maxDex !== undefined && armor?.maxDex !== undefined) result.maxDex = item.maxDex + armor.maxDex;
   if (item.type === 'armor' && armor?.lighter) (result as Armor).category = item.category === 'heavy' ? 'medium' : 'light';
-  if (item.fixed) result.name = item.name;
+  if (item.fixed) result.name = fixedGearName(catalog, item, wielder);
   return overrides ? withOverrides(result, overrides) : result;
+}
+
+/** A specific armor's name, with the magic a matching wielder variant gives, such as `Mail of malevolence (+2 unrighteous)`. */
+function fixedGearName(catalog: Catalog, item: Armor | Shield, wielder: Wielder | undefined) {
+  const variant = wielderVariant(item, wielder);
+  if (!variant) return item.name;
+  const abilities = (variant.abilities ?? []).flatMap((id) => abilityOf(catalog, id)?.name.toLowerCase() ?? []);
+  return `${item.name} (${[`+${variant.enhancement}`, ...abilities].join(' ')})`;
 }
 
 /** Printed statistics of a specific armor or shield, applied after material and enhancement. */

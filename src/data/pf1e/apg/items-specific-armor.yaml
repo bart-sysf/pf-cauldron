@@ -1,0 +1,548 @@
+# Advanced Player's Guide specific magic armor and shields (https://legacy.aonprd.com/advancedPlayersGuide/magicItems/armor.html),
+# Open Game Content under the OGL 1.0a. Summaries are original; the player rolls every die.
+kind: items
+entries:
+  - id: mistmail
+    name: Mistmail
+    type: armor
+    category: light
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -2
+    spellFailure: 20
+    proficiency: light-armor
+    made: [ metal ]
+    price: 225000
+    weight: 25
+    fixed: { enhancement: 1 }
+    note: "20% concealment while in fog form, until dispersed."
+    activationResources: { fog-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: fog
+        name: Become fog
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: fog-uses
+          amount: 1
+        rules: Become a cloud of fog; the form stays in the notes.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: soothsayers-raiment
+    name: Soothsayer's raiment
+    type: armor
+    category: medium
+    bonus: 6
+    maxDex: 2
+    checkPenalty: -5
+    spellFailure: 30
+    proficiency: medium-armor
+    made: [ metal ]
+    price: 1030000
+    weight: 40
+    fixed: { enhancement: 1 }
+    note: "An oracle with the attuned mystery gains its revelation, one more daily use and +5 on divination percentages."
+  - id: boneless-leather
+    name: Boneless leather
+    type: armor
+    category: light
+    bonus: 2
+    maxDex: 6
+    checkPenalty: 0
+    spellFailure: 10
+    proficiency: light-armor
+    made: [ leather ]
+    price: 1216000
+    weight: 15
+    fixed: { enhancement: 1 }
+    note: +5 on Acrobatics checks to reduce falling damage.
+    effects: [ { kind: skill-modifier, skill: escape-artist, value: 5, bonusType: competence }, { kind: stat-modifier, stat: cmd, value: 5 }, { kind: defense, defense: dr, label: piercing or slashing, value: 5 } ]
+  - id: murderers-blackcloth
+    name: Murderer's blackcloth
+    type: armor
+    category: light
+    bonus: 1
+    maxDex: 8
+    checkPenalty: 0
+    spellFailure: 5
+    proficiency: light-armor
+    made: [ cloth ]
+    price: 1240500
+    weight: 10
+    fixed: { enhancement: 1, abilities: [ shadow ] }
+    note: +1 bleed on sneak attacks for a rogue with bleeding attack.
+  - id: folding-plate
+    name: Folding plate
+    type: armor
+    category: heavy
+    bonus: 9
+    maxDex: 1
+    checkPenalty: -6
+    spellFailure: 35
+    proficiency: heavy-armor
+    made: [ metal ]
+    price: 1265000
+    weight: 50
+    fixed: { enhancement: 1 }
+    note: Folds into a brooch on command.
+  - id: armor-of-insults
+    name: Armor of insults
+    type: armor
+    category: light
+    bonus: 3
+    maxDex: 5
+    checkPenalty: -1
+    spellFailure: 15
+    proficiency: light-armor
+    made: [ leather, metal-parts ]
+    price: 1617500
+    weight: 20
+    fixed: { enhancement: 1 }
+    note: Caster level 7.
+    activationResources: { insult-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: insult
+        name: Insults
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: insult-uses
+          amount: 1
+        rules: Goad foes within 30 ft. (DC 16 Will).
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Goaded foes
+                duration:
+                  kind: rounds
+                  rounds: 7
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - id: buccaneers-breastplate
+    name: Buccaneer's breastplate
+    type: armor
+    category: medium
+    bonus: 6
+    maxDex: 3
+    checkPenalty: -4
+    spellFailure: 25
+    proficiency: medium-armor
+    made: [ metal ]
+    price: 2385000
+    weight: 30
+    fixed: { enhancement: 1 }
+    note: Continual water walk.
+  - id: forsaken-banded-mail
+    name: Forsaken banded mail
+    type: armor
+    category: heavy
+    bonus: 7
+    maxDex: 1
+    checkPenalty: -6
+    spellFailure: 35
+    proficiency: heavy-armor
+    made: [ metal ]
+    price: 2540000
+    weight: 35
+    fixed: { enhancement: 1 }
+    note: You can't cast divine spells while wearing it.
+    effects: [ { kind: defense, defense: sr, label: vs divine spells and abilities, value: 19 } ]
+  - id: giant-hide-armor-ogre
+    name: Giant-hide armor (ogre)
+    type: armor
+    category: medium
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -3
+    spellFailure: 20
+    proficiency: medium-armor
+    made: [ hide ]
+    price: 3916500
+    weight: 25
+    fixed: { enhancement: 3 }
+    note: Giant form I. Ogres get +4 and other giants +2 on rolls against you.
+    activationResources: { giant-form-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: giant-form
+        name: Giant form
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: giant-form-uses
+          amount: 1
+        rules: Take the form of the hide's giant for up to 15 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Giant form
+                duration:
+                  kind: rounds
+                  rounds: 150
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+  - id: giant-hide-armor-hill-giant
+    name: Giant-hide armor (hill giant)
+    type: armor
+    category: medium
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -3
+    spellFailure: 20
+    proficiency: medium-armor
+    made: [ hide ]
+    price: 4666500
+    weight: 25
+    fixed: { enhancement: 3 }
+    note: Giant form I. Hill giants get +4 and other giants +2 on rolls against you.
+    activationResources: { giant-form-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: giant-form
+        name: Giant form
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: giant-form-uses
+          amount: 1
+        rules: Take the form of the hide's giant for up to 15 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Giant form
+                duration:
+                  kind: rounds
+                  rounds: 150
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+  - id: giant-hide-armor-stone-giant
+    name: Giant-hide armor (stone giant)
+    type: armor
+    category: medium
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -3
+    spellFailure: 20
+    proficiency: medium-armor
+    made: [ hide ]
+    price: 5416500
+    weight: 25
+    fixed: { enhancement: 3 }
+    note: Giant form I. Stone giants get +4 and other giants +2 on rolls against you.
+    activationResources: { giant-form-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: giant-form
+        name: Giant form
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: giant-form-uses
+          amount: 1
+        rules: Take the form of the hide's giant for up to 15 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Giant form
+                duration:
+                  kind: rounds
+                  rounds: 150
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+  - id: giant-hide-armor-fire-giant
+    name: Giant-hide armor (fire giant)
+    type: armor
+    category: medium
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -3
+    spellFailure: 20
+    proficiency: medium-armor
+    made: [ hide ]
+    price: 5416500
+    weight: 25
+    fixed: { enhancement: 3 }
+    note: Giant form I. Fire giants get +4 and other giants +2 on rolls against you.
+    activationResources: { giant-form-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: giant-form
+        name: Giant form
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: giant-form-uses
+          amount: 1
+        rules: Take the form of the hide's giant for up to 15 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Giant form
+                duration:
+                  kind: rounds
+                  rounds: 150
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+  - id: giant-hide-armor-frost-giant
+    name: Giant-hide armor (frost giant)
+    type: armor
+    category: medium
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -3
+    spellFailure: 20
+    proficiency: medium-armor
+    made: [ hide ]
+    price: 5416500
+    weight: 25
+    fixed: { enhancement: 3 }
+    note: Giant form I. Frost giants get +4 and other giants +2 on rolls against you.
+    activationResources: { giant-form-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: giant-form
+        name: Giant form
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: giant-form-uses
+          amount: 1
+        rules: Take the form of the hide's giant for up to 15 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Giant form
+                duration:
+                  kind: rounds
+                  rounds: 150
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+  - id: giant-hide-armor-troll
+    name: Giant-hide armor (troll)
+    type: armor
+    category: medium
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -3
+    spellFailure: 20
+    proficiency: medium-armor
+    made: [ hide ]
+    price: 5916500
+    weight: 25
+    fixed: { enhancement: 3 }
+    note: Giant form I. Trolls get +4 and giants +2 on rolls against you.
+    activationResources: { giant-form-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: giant-form
+        name: Giant form
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: giant-form-uses
+          amount: 1
+        rules: Take the form of the hide's giant for up to 15 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Giant form
+                duration:
+                  kind: rounds
+                  rounds: 150
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+  - id: giant-hide-armor-cloud-giant
+    name: Giant-hide armor (cloud giant)
+    type: armor
+    category: medium
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -3
+    spellFailure: 20
+    proficiency: medium-armor
+    made: [ hide ]
+    price: 6916500
+    weight: 25
+    fixed: { enhancement: 3 }
+    note: Giant form II. Cloud giants get +4 and other giants +2 on rolls against you.
+    activationResources: { giant-form-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: giant-form
+        name: Giant form
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: giant-form-uses
+          amount: 1
+        rules: Take the form of the hide's giant for up to 15 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Giant form
+                duration:
+                  kind: rounds
+                  rounds: 150
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+  - id: giant-hide-armor-storm-giant
+    name: Giant-hide armor (storm giant)
+    type: armor
+    category: medium
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -3
+    spellFailure: 20
+    proficiency: medium-armor
+    made: [ hide ]
+    price: 7666500
+    weight: 25
+    fixed: { enhancement: 3 }
+    note: Giant form II. Storm giants get +4 and other giants +2 on rolls against you.
+    activationResources: { giant-form-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: giant-form
+        name: Giant form
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: giant-form-uses
+          amount: 1
+        rules: Take the form of the hide's giant for up to 15 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Giant form
+                duration:
+                  kind: rounds
+                  rounds: 150
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+  - id: daystar-half-plate
+    name: Daystar half-plate
+    type: armor
+    category: heavy
+    bonus: 8
+    maxDex: 0
+    checkPenalty: -7
+    spellFailure: 40
+    proficiency: heavy-armor
+    made: [ metal ]
+    price: 8125000
+    weight: 50
+    fixed: { enhancement: 1 }
+    note: Caster level 15.
+    activationResources: { sunburst-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: daylight
+        name: Daylight
+        action:
+          kind: standard
+        placement: worn
+        rules: At will. Daylight for 10 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Daylight
+                duration:
+                  kind: rounds
+                  rounds: 100
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: sunburst
+        name: Sunburst
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: sunburst-uses
+          amount: 1
+        rules: Cast sunburst.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: battlement-shield
+    name: Battlement shield
+    type: shield
+    bonus: 4
+    maxDex: 2
+    checkPenalty: -10
+    spellFailure: 50
+    proficiency: tower-shields
+    made: [ wood ]
+    attackPenalty: -2
+    price: 1618000
+    weight: 45
+    fixed: { enhancement: 2 }
+    note: Caster level 9.
+    activationResources: { wall-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: wall
+        name: Battlement wall
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: wall-uses
+          amount: 1
+        rules: Raise a wall with hardness 8 and 90 hp.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: fortress-shield
+    name: Fortress shield
+    type: shield
+    bonus: 4
+    maxDex: 2
+    checkPenalty: -10
+    spellFailure: 50
+    proficiency: tower-shields
+    made: [ wood ]
+    attackPenalty: -2
+    price: 1918000
+    weight: 45
+    fixed: { enhancement: 1 }
+    note: Caster level 10.
+    activations:
+      - id: cube
+        name: Iron cube
+        action:
+          kind: minutes
+          text: 1 full-round action
+        placement: worn
+        rules: "At will. Enclose yourself in an iron cube: hardness 10, 30 hp per side. Hold your breath from round 3."
+        outcomes:
+          - id: cast
+            effects: []

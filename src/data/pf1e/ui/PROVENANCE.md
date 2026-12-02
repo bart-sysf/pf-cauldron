@@ -61,3 +61,8 @@ individual Archives of Nethys wondrous item entries.
 
 `items-specific-weapons.yaml` adds 6 Ultimate Intrigue weapons, and `item-abilities.yaml` adds the peaceful, silencing, slithering, truthful, umbral and unseen weapon properties, with original summaries from the d20pfsrd pages that carry the Ultimate Intrigue Section 15 line. The Launcher of Distraction waits for the heavy wrist launcher. Liberating comes from Weapon Master's Handbook, not Ultimate Intrigue, and is left out.
 [Specific magic weapons](https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/) · [Weapon special abilities](https://www.d20pfsrd.com/magic-items/magic-weapons/magic-weapon-special-abilities/)
+
+## Specific magic armor and shields
+
+`items-specific-armor.yaml` adds Diviner's blight and the Lockpick shield with original summaries from their d20pfsrd pages, which carry the Ultimate Intrigue Section 15 line.
+[Diviner's blight](https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/diviner-s-blight/) · [Lockpick shield](https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-shields/lockpick-shield/)

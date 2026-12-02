@@ -1,7 +1,13 @@
 import { expect, test } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
 import { characterCatalog } from '../src/catalog/character-catalog';
-import { customPrice, isCustomizable } from '../src/engine/customization';
+import { customPrice, effectiveGear, entryWeight, isCustomizable, wielderVariant } from '../src/engine/customization';
+import type { Armor, Shield } from '../src/catalog/types';
+import { activate, activationRows, deactivate, restore, switchMode } from '../src/engine/activation';
+import { evaluateCharacter, type CharacterChoices } from '../src/engine/character';
+import { acquire } from '../src/engine/inventory';
+import { rest } from '../src/engine/session';
+import { barbarian, inventory } from './seeds';
 import { readLedger } from './ledger';
 
 const rows = readLedger('armor-ledger.md');
@@ -79,4 +85,120 @@ test.fails.each([
   ['chainmail', { material: 'mithral' }, 515000],
 ] as const)('customizing %s with %o costs its table price (known mismatch)', (itemId, custom, price) => {
   expect(customPrice(coreCatalog, { itemId, size: 'medium', ...custom })).toBe(price);
+});
+
+const must = <T extends { ok: boolean }>(result: T): Extract<T, { ok: true }> => {
+  if (!result.ok) throw new Error(JSON.stringify(result));
+  return result as Extract<T, { ok: true }>;
+};
+const ids = (key: string) => ({ key, id: key, at: '2026-12-02T00:00:00Z' });
+/** The entry a free acquisition stores, worn. */
+function wornEntry(itemId: string) {
+  const bought = must(acquire(inventory([]), coreCatalog, { itemId, quantity: 1, size: 'medium', free: true }, ids('k'))).inventory;
+  return { ...bought.entries[0]!, location: 'equipped' as const };
+}
+const gearOf = (itemId: string, alignment?: string) => {
+  const item = find(itemId) as Armor | Shield;
+  return effectiveGear(coreCatalog, item, wornEntry(itemId), { classIds: new Set(['fighter']), alignment });
+};
+const fighter = (itemIds: string[], alignment = 'Neutral Evil') => barbarian({
+  classId: 'fighter', favoredClassIds: ['fighter'], alignment, advancement: [],
+  inventory: { coins: 0, log: [], entries: itemIds.map((id, index) => ({ ...wornEntry(id), key: index ? `k${index}` : 'k' })) },
+});
+const sheet = (choices: CharacterChoices) => evaluateCharacter(coreCatalog, choices);
+const defense = (choices: CharacterChoices) => sheet(choices).defenses.map(({ label }) => label);
+
+test.each([
+  ['celestial-armor', { bonus: 9, category: 'light', maxDex: 8, checkPenalty: -2, spellFailure: 15 }],
+  ['elven-chain', { bonus: 6, category: 'light', maxDex: 4, checkPenalty: -2, spellFailure: 20 }],
+  ['catskin-leather', { bonus: 3, category: 'light', checkPenalty: 0, spellFailure: 10 }],
+  ['mithral-full-plate-of-speed', { bonus: 10, category: 'medium', maxDex: 3, checkPenalty: -3, spellFailure: 25 }],
+  ['rhino-hide', { bonus: 6, category: 'medium', maxDex: 4, checkPenalty: -1, spellFailure: 20 }],
+  ['dwarven-plate', { bonus: 9, category: 'heavy', maxDex: 1, checkPenalty: -5, spellFailure: 35 }],
+] as const)('%s wears with its printed statistics', (id, expected) => {
+  const gear = gearOf(id);
+  expect(gear).toMatchObject({ ...expected, name: find(id)!.name });
+  if (!('maxDex' in expected)) expect(gear.maxDex).toBeUndefined();
+});
+
+test('Elven chain and the speed armor stay fixed and keep their pool', () => {
+  const entry = wornEntry('elven-chain');
+  expect(entry).toMatchObject({ material: 'mithral' });
+  expect(entry.enhancement).toBeUndefined();
+  expect(acquire(inventory([], 600_000), coreCatalog, { itemId: 'elven-chain', quantity: 1, size: 'medium', custom: { enhancement: 1 } }, ids('b')))
+    .toMatchObject({ ok: false, message: 'Its magic is fixed.' });
+  expect(must(acquire(inventory([], 600_000), coreCatalog, { itemId: 'elven-chain', quantity: 1, size: 'medium' }, ids('b'))).inventory.coins).toBe(85_000);
+  expect(entryWeight(coreCatalog, entry)).toBe(20);
+  expect(wornEntry('mithral-full-plate-of-speed').activationState).toEqual({});
+  expect(customPrice(coreCatalog, wornEntry('mithral-full-plate-of-speed'))).toBe(2_650_000);
+  expect(sheet(fighter(['dwarven-plate'])).defenses.map(({ label }) => label)).toContain('DR 3/—');
+});
+
+test('Mail of malevolence is +2 unrighteous only for an evil wearer', () => {
+  expect(gearOf('mail-of-malevolence', 'Neutral Evil')).toMatchObject({ bonus: 8, name: 'Mail of malevolence (+2 unrighteous)' });
+  expect(gearOf('mail-of-malevolence', 'Lawful Evil')).toMatchObject({ bonus: 8 });
+  for (const alignment of ['Chaotic Neutral', 'True Neutral', 'Lawful Good', undefined]) {
+    expect(gearOf('mail-of-malevolence', alignment)).toMatchObject({ bonus: 6, name: 'Mail of malevolence' });
+  }
+  expect(wielderVariant(find('mail-of-malevolence'), { classIds: new Set(), alignment: 'Neutral Evil' })).toMatchObject({ alignment: 'evil' });
+  expect(wielderVariant(find('mail-of-malevolence'), { classIds: new Set(), alignment: 'Evilish' })).toBeUndefined();
+});
+
+test('Invincible armor applies the first mode by default and switching modes takes the immediate action and can be undone', () => {
+  const choices = fighter(['invincible-armor']);
+  expect(defense(choices)).toEqual(expect.arrayContaining(['DR 10/bludgeoning or piercing', 'Resist acid 5', 'Resist sonic 5']));
+  const row = activationRows(coreCatalog, choices).find((candidate) => candidate.entryKey === 'k')!;
+  expect(row).toMatchObject({ name: 'Mode', modeName: 'Heavy plate', outcomes: [], modes: [{ id: 'chain', label: 'Chainmail', action: 'Immediate action' }, { id: 'scales', label: 'Metal scales' }] });
+  const scales = must(switchMode(coreCatalog, choices, 'k', 'scales'));
+  expect(scales.note).toBe('Invincible armor · Metal scales');
+  expect(defense(scales.choices)).toContain('DR 10/piercing or slashing');
+  expect(defense(scales.choices)).not.toContain('DR 10/bludgeoning or piercing');
+  expect(switchMode(coreCatalog, scales.choices, 'k', 'scales')).toMatchObject({ ok: false, message: 'That mode is already active.' });
+  expect(switchMode(coreCatalog, scales.choices, 'k', 'wings')).toMatchObject({ ok: false, message: 'That mode is unavailable.' });
+  const carried = { ...choices, inventory: { ...choices.inventory!, entries: choices.inventory!.entries.map((held) => ({ ...held, location: 'carried' as const })) } };
+  expect(switchMode(coreCatalog, carried, 'k', 'scales')).toMatchObject({ ok: false, message: 'Wear Invincible armor first.' });
+  expect(defense(carried)).not.toContain('Resist acid 5');
+  // Undo restores the earlier choices, so the first mode applies again.
+  expect(defense(choices)).toContain('DR 10/bludgeoning or piercing');
+  const red = fighter(['prismatic-plate']);
+  expect(defense(red)).toContain('Resist fire 30');
+  expect(defense(must(switchMode(coreCatalog, red, 'k', 'green')).choices)).toContain('Immune: poison');
+});
+
+const run = (choices: CharacterChoices, power: string, eventKey: string, entryKey = 'k') =>
+  activate(coreCatalog, choices, { entryKey, power, eventKey }, ids(eventKey));
+const rowOf = (choices: CharacterChoices, power: string) => activationRows(coreCatalog, choices).find((row) => row.power === power)!;
+
+test('daily, weekly and two-day powers spend their own uses; weekly and two-day ones recover through Recover', () => {
+  const lion = fighter(['lions-shield']);
+  const bitten = must(run(lion, 'bite', 'a')).choices;
+  expect(rowOf(bitten, 'bite').resource).toBe('2 of 3 uses left per day');
+  expect(rowOf(rest(coreCatalog, bitten, 0), 'bite').resource).toBe('3 of 3 uses left per day');
+  for (const [id, power, label] of [['banded-mail-of-luck', 'luck', 'Recover weekly use'], ['absorbing-shield', 'disintegrate', 'Recover two-day recharge'],
+    ['diviners-blight', 'imitate', 'Recover weekly use']] as const) {
+    const used = rest(coreCatalog, must(run(fighter([id]), power, 'a')).choices, 0);
+    expect(rowOf(used, power)).toMatchObject({ recovery: { label } });
+    expect(run(used, power, 'b')).toMatchObject({ ok: false });
+    const recovered = must(restore(coreCatalog, used, 'k', undefined, `${power}-uses`)).choices;
+    expect(run(recovered, power, 'c')).toMatchObject({ ok: true });
+  }
+});
+
+test('the collapsible tower adds +2 AC while its tower form lasts', () => {
+  const choices = fighter(['collapsible-tower']);
+  const ac = (state: CharacterChoices) => sheet(state).stats.ac!;
+  const tower = must(run(choices, 'tower', 'a')).choices;
+  expect(ac(tower) - ac(choices)).toBe(2);
+  expect(rowOf(tower, 'tower').resource).toBe('2 of 3 uses left per day');
+  const record = tower.session!.itemActivations![0]!;
+  expect(ac(must(deactivate(tower, record.key)).choices)).toBe(ac(choices));
+});
+
+test('worn effects apply only while worn', () => {
+  const choices = fighter(['boneless-leather']);
+  const skillTotal = (state: CharacterChoices) => sheet(state).skills.find(({ id }) => id === 'escape-artist')!.total ?? 0;
+  const carried = { ...choices, inventory: { ...choices.inventory!, entries: choices.inventory!.entries.map((held) => ({ ...held, location: 'carried' as const })) } };
+  expect(skillTotal(choices) - skillTotal(carried)).toBe(5);
+  expect(defense(choices)).toContain('DR 5/piercing or slashing');
+  expect(defense(carried)).not.toContain('DR 5/piercing or slashing');
 });

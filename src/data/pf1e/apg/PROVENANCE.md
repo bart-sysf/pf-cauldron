@@ -98,3 +98,7 @@ The rules notes are original text.
 ## Specific magic weapons
 
 `items-specific-weapons.yaml` adds 15 Advanced Player's Guide specific weapons and ammunition with original summaries. Ultimate Equipment reprints them at the same prices. Abilities first printed in the APG, such as corrosive, live in the Ultimate Equipment ability list.
+
+## Specific magic armor and shields
+
+`items-specific-armor.yaml` adds 17 Advanced Player's Guide armors and 2 shields with original summaries. Giant-hide armor has one record per giant kind; the stone, fire and frost giant hides share a price. Ultimate Equipment reprints all 19. Mistmail's fog form and Folding plate's brooch stay in the notes, and their powers only record their use.
