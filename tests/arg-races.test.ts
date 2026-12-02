@@ -2,6 +2,9 @@ import { expect, it } from 'vitest';
 import { characterCatalog } from '../src/catalog/character-catalog';
 import { coreCatalog } from '../src/catalog/core';
 import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
+import { buildWeaponView } from '../src/engine/equipment';
+import { castingModifier, domainSpellBonus } from '../src/engine/spell-progression';
+import { inventoryOf, owned } from './helpers';
 
 type Fixture = {
   abilities: Record<string, number>; type: string; subtypes: string[]; size: 'small' | 'medium'; speed: number;
@@ -169,4 +172,75 @@ it('keeps a saved ARG race but reports it when the source is off', () => {
   const choices = character('tiefling', { disabledSources: ['arg'] });
   expect(characterCatalog(coreCatalog, choices).races.some(({ id }) => id === 'tiefling')).toBe(false);
   expect(choices.raceId).toBe('tiefling');
+});
+
+const build = (raceId: string, classId: string, level: number, picks: Record<string, string[]> = {},
+  extra: Partial<CharacterChoices> = {}): CharacterChoices => character(raceId, {
+  classId, favoredClassIds: [classId], picks,
+  advancement: Array.from({ length: level - 1 }, () => ({ classId, hitDieResult: 1, skillRanks: {}, picks: {}, replacements: [] })),
+  ...extra,
+});
+const bite = (result: ReturnType<typeof sheet>) => result.equipment.weapons.find(({ key }) => key === 'natural-bite');
+
+it('gives the tengu a primary bite at 1½ × Str and a secondary bite while wielding a weapon', () => {
+  const tengu = sheet(character('tengu'));
+  expect(bite(tengu)).toMatchObject({ name: 'Bite', attacks: [3], damage: '1d3+3', critical: '×2' });
+  const armed = sheet(character('tengu', { inventory: inventoryOf([owned('longsword', 'equipped', { grip: 'main' })]) }));
+  expect(bite(armed)).toMatchObject({ attacks: [-2], damage: '1d3+1', notes: expect.arrayContaining(['Secondary while wielding weapons']) });
+  expect(sheet(character('human')).equipment.weapons.some(({ key }) => key.startsWith('natural-'))).toBe(false);
+});
+
+it('uses the small natural attack dice for a Small character', () => {
+  const view = buildWeaponView({
+    catalog: coreCatalog, inventory: undefined, size: 'small', strength: 0, dexterity: 0, melee: 1, ranged: 1, iterativeAttacks: [0],
+    effects: [], criticalWeapons: new Set(), alwaysDamage: 0, alwaysMeleeDamage: 0, finesse: false, proficiency: { proficiencies: new Set() },
+    natural: [{ kind: 'natural-attack', id: 'bite', name: 'Bite', damage: { small: '1d2', medium: '1d3' }, damageType: 'B/P/S' }],
+  });
+  expect(view.lines[0]).toMatchObject({ name: 'Bite', damage: '1d2' });
+});
+
+it('raises an ifrit fire sorcerer casting score by 2 but not a water sorcerer', () => {
+  const sorcerer = (element: string, level = 1) => sheet(build('ifrit', 'sorcerer', level, {
+    'sorcerer-bloodline:sorcerer:1': ['sorcerer-bloodline-elemental'], 'sorcerer-element:sorcerer:1': [`sorcerer-element-${element}`],
+  }, { baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 14 } }));
+  const casting = (result: ReturnType<typeof sheet>) => result.progression.classHistory.find(({ id }) => id === 'sorcerer')!.casting!;
+  const fire = sorcerer('fire');
+  expect(fire.currentAbilities.cha.score).toBe(16);
+  expect(castingModifier(fire.currentAbilities, casting(fire))).toBe(4);
+  expect(castingModifier(sorcerer('water').currentAbilities, casting(sorcerer('water')))).toBe(3);
+  const bonusThird = (element: string) => casting(sheet(build('ifrit', 'sorcerer', 6, {
+    'sorcerer-bloodline:sorcerer:1': ['sorcerer-bloodline-elemental'], 'sorcerer-element:sorcerer:1': [`sorcerer-element-${element}`],
+  }, { baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 12 } }))).slots.find(({ level }) => level === 3)?.bonus;
+  expect(bonusThird('fire')).toBe(1);
+  expect(bonusThird('water')).toBe(0);
+});
+
+it('raises a tiefling abyssal sorcerer casting score by 2', () => {
+  const tiefling = (bloodline: string) => sheet(build('tiefling', 'sorcerer', 1, { 'sorcerer-bloodline:sorcerer:1': [bloodline] }));
+  const bonus = (result: ReturnType<typeof sheet>) => result.progression.classHistory.find(({ id }) => id === 'sorcerer')!.casting!.scoreBonus;
+  expect(bonus(tiefling('sorcerer-bloodline-abyssal'))).toBe(2);
+  expect(bonus(tiefling('sorcerer-bloodline-arcane'))).toBeUndefined();
+});
+
+it('raises the Fire domain power level of an ifrit druid by 1', () => {
+  const druid = (raceId: string) => sheet(build(raceId, 'druid', 5, { 'druid-bond:druid:1': ['druid-bond-fire'] }));
+  const bolt = (result: ReturnType<typeof sheet>) => result.features.find(({ id }) => id === 'domain-fire-fire-bolt')?.values;
+  expect(bolt(druid('human'))).toContainEqual({ label: 'Damage', text: '1d6+2 fire' });
+  expect(bolt(druid('ifrit'))).toContainEqual({ label: 'Damage', text: '1d6+3 fire' });
+  const owned = [{ effect: { kind: 'domain-caster-level' as const, options: ['cleric-domain-fire', 'druid-bond-fire'], value: 1 } }];
+  expect(domainSpellBonus(owned, 'cleric', 'fire')).toBe(1);
+  expect(domainSpellBonus(owned, 'druid', 'fire')).toBe(1);
+  expect(domainSpellBonus(owned, 'cleric', 'sun')).toBe(0);
+});
+
+it('asks a tiefling for Abyssal or Infernal and keeps the pick out of the bonus languages', () => {
+  const group = (result: ReturnType<typeof sheet>) => result.choiceGroups.find(({ id }) => id === 'tiefling-language')!;
+  const fresh = sheet(character('tiefling'));
+  expect(group(fresh).slots[0].options.map(({ id }) => id)).toEqual(['tiefling-language-abyssal', 'tiefling-language-infernal']);
+  expect(group(fresh).slots[0]).toMatchObject({ used: 0, allowed: 1, selected: [] });
+  const infernal = sheet(character('tiefling', { picks: { 'tiefling-language': ['tiefling-language-infernal'] } }));
+  expect(infernal.languages.automatic).toContain('infernal');
+  const bonus = infernal.choiceGroups.find(({ id }) => id === 'bonus-languages')!.slots[0].options;
+  expect(bonus.find(({ id }) => id === 'infernal')?.reason).toMatch(/automatically/);
+  expect(bonus.find(({ id }) => id === 'abyssal')?.reason).toBeUndefined();
 });

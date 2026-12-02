@@ -8,7 +8,7 @@ import { conditionalAmount } from './features';
 import { combatSummary } from './progression';
 import { durationLabel, resolveRange } from './spell-casting';
 import { fillDomainSlots, findSpell, isPreparedCaster, prepContext, preparationSlots } from './spell-preparation';
-import { spellLevelFor } from './spell-progression';
+import { domainSpellBonus, spellLevelFor } from './spell-progression';
 
 export interface PrintOptions { spells: boolean; gear: boolean; companion: boolean; spellText: boolean }
 export interface PrintAvailability { spells: boolean; gear: boolean; companion: boolean }
@@ -127,13 +127,13 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
       const ctx = prepContext(catalog, clean, result.progression, entry.id);
       if (!ctx) continue;
       const casterLevel = ctx.casting.casterLevel ?? ctx.classLevel;
-      const printSpell = (id: string, extra: Partial<PrintSpell> = {}): PrintSpell => {
+      const printSpell = (id: string, extra: Partial<PrintSpell> = {}, cl = casterLevel): PrintSpell => {
         const spell = findSpell(catalog, id);
         const text = texts?.get(id);
         const line = text ? [
           text.castingTime,
-          text.range && resolveRange(text.range, casterLevel),
-          text.duration && durationLabel(text.duration, casterLevel),
+          text.range && resolveRange(text.range, cl),
+          text.duration && durationLabel(text.duration, cl),
           text.save && `Save ${text.save}`,
           text.spellResistance && `SR ${text.spellResistance}`,
         ].filter(Boolean).join(' · ') : '';
@@ -152,7 +152,8 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
         const spells = prepares
           ? prepared.filter(({ slotLevel }) => slotLevel === row.level).map((spell) => {
             const feats = (spell.metamagic ?? []).map((id) => catalog.feats.find((feat) => feat.id === id)?.name ?? id);
-            const base = printSpell(spell.spellId, spell.slot === 'domain' ? { tag: 'D' } : spell.slot === 'school' ? { tag: 'S' } : {});
+            const base = printSpell(spell.spellId, spell.slot === 'domain' ? { tag: 'D' } : spell.slot === 'school' ? { tag: 'S' } : {},
+              spell.slot === 'domain' ? casterLevel + domainSpellBonus(result.progression.owned, entry.id, spell.domain) : casterLevel);
             const line = feats.length ? [base.line, `+ ${feats.join(', ')}`].filter(Boolean).join(' · ') : base.line;
             return { spell: { ...base, line }, box: true };
           })

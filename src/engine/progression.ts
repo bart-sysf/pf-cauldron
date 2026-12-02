@@ -12,7 +12,7 @@ import { classEligibility, featSubject, firstPrerequisite, ruleId, type RuleCont
 import { alternateTraits } from './racial-traits';
 import { favoredEffects, favoredOptions, favoredViews } from './favored';
 import { alignedCasters, opposedSpellReason } from './spell-preparation';
-import { classCasting, highestCastableLevel, learnableSpellLevel, spellChoices, spellReplacement, witchPatronSpells, type MagusSpellOrigin, type OracleSpellContext } from './spell-progression';
+import { castingScoreBonus, classCasting, highestCastableLevel, learnableSpellLevel, spellChoices, spellReplacement, witchPatronSpells, type MagusSpellOrigin, type OracleSpellContext } from './spell-progression';
 import { isWeaponProficient } from './proficiency';
 import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
 import { evaluateScale } from './scale';
@@ -903,6 +903,9 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     },
   };
   const sheet = evaluateSheet(sheetInput);
+  const scoreBonus = (classId: string) => castingScoreBonus(context.owned ?? [], classId,
+    (held) => state.selected.has(held) || (context.features?.has(held) ?? false));
+  const boosted = (score: number | null, bonus: number) => score === null ? null : score + bonus;
   const classHistory = classBreakdown.flatMap(({ id, name, level }) => {
     const entry = catalog.classes.find((candidate) => candidate.id === id);
     if (!entry) return [];
@@ -919,9 +922,10 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
       id, name, level, features: entry.progression?.levels.slice(0, level).map((row) => row.features) ?? [entry.features],
       detail: adjustedFlurry && detail ? { ...detail, 'Flurry of blows': adjustedFlurry } : detail,
       restriction: classEligibility(catalog, entry, choices.alignment, choices.deityId, choices.divineConcept)?.message,
-      casting: casting && classCasting(catalog, entry, level, (['witch', 'alchemist'].includes(id) ? sheet.scores : state.scores)[casting.ability].score, context.features ?? new Set(),
+      casting: casting && classCasting(catalog, entry, level,
+        boosted((['witch', 'alchemist'].includes(id) ? sheet.scores : state.scores)[casting.ability].score, scoreBonus(id)), context.features ?? new Set(),
         state.learned.get(entry.id) ?? new Set(), { curseLevel: effectiveCurseLevel(state.classes, state.gnomeOracleRewards) },
-        id === 'magus' ? state.magusOrigins : undefined),
+        id === 'magus' ? state.magusOrigins : undefined, scoreBonus(id)),
     }];
   });
   // Only a session with effects needs a second pass to show what the effects change.

@@ -514,7 +514,8 @@ export function prepContext(catalog: Catalog, choices: CharacterChoices, progres
   const level = (choices.advancement.filter((advance) => advance.classId === classId).length) + (choices.classId === classId ? 1 : 0);
   return {
     catalog, characterClass, casting: entry.casting, classLevel: level,
-    abilityScore: (['witch', 'alchemist'].includes(classId) && progression.currentAbilities ? progression.currentAbilities : progression.state.scores)[entry.casting.ability]?.score ?? null,
+    abilityScore: withScoreBonus((['witch', 'alchemist'].includes(classId) && progression.currentAbilities ? progression.currentAbilities : progression.state.scores)[entry.casting.ability]?.score ?? null,
+      entry.casting.scoreBonus),
     features: progression.ownedFeatureIds, feats: progression.ownedFeatIds, alignment: choices.alignment,
     deityName: deity?.name, deityAlignment: deity?.alignment,
     ...(classId === 'wizard' || classId === 'magus' || classId === 'witch' || classId === 'alchemist' ? { spellbook: spellbookIds(choices, catalog, entry.casting, classId) } : {}),
@@ -549,3 +550,5 @@ export function metamagicFor(spellLevel: number, slotLevel: number, ctx: PrepCon
   const heighten = owned.find((feat) => feat.metamagic === 'heighten');
   return heighten ? { metamagic: [heighten.id], heightenTo: slotLevel } : undefined;
 }
+
+const withScoreBonus = (score: number | null, bonus = 0) => score === null ? null : score + bonus;

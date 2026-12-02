@@ -268,6 +268,8 @@ export interface WeaponLineInput {
   proficiency: ProficiencyContext;
   /** Present when the character fights with Improved Unarmed Strike. */
   unarmed?: { damage?: string };
+  /** Racial natural attacks, such as the tengu's bite. */
+  natural?: Extract<Effect, { kind: 'natural-attack' }>[];
   /** Combat view only: carried weapons, option damage, blocked reasons, ammunition and the two-weapon card. */
   combat?: {
     bab: number;
@@ -528,6 +530,30 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     if (melee) lines.push(melee);
   }
   if (input.unarmed) lines.push(make('unarmed-strike', unarmedStrike, { size, strengthRating: undefined }, 'main', 'melee', true, input.unarmed));
+  // A natural attack is primary: 1½ × Str when it is the only one and no weapon is wielded. While a manufactured weapon is
+  // wielded it is secondary at −5 with ½ × Str. Natural attacks get no iterative attacks.
+  const natural = input.natural ?? [];
+  const wielding = equipped.length > 0;
+  for (const attack of natural) {
+    const weapon: Weapon = {
+      id: `natural-${attack.id}`, name: attack.name, type: 'weapon', price: 0, weight: 0, proficiency: 'simple', category: 'one-handed',
+      damage: attack.damage, critical: { threat: 20, multiplier: 2 }, damageType: attack.damageType, special: [], hands: 1,
+      strength: 'full', groups: ['natural'], made: [], finesse: true,
+    };
+    const damageGrip = wielding ? 'off' as const : natural.length === 1 ? 'two-handed' as const : 'main' as const;
+    const line = make(`natural-${attack.id}`, weapon, { size, strengthRating: undefined }, 'main', 'melee', true, {}, damageGrip);
+    const secondary = wielding ? -5 : 0;
+    const label = (part: BreakdownPart) => part.label === strengthLabel(weapon, 'melee', damageGrip, strength)
+      ? { ...part, label: damageGrip === 'off' ? 'Str ×½ (secondary)' : damageGrip === 'two-handed' ? 'Str ×1.5 (sole natural attack)' : 'Str' } : part;
+    lines.push({
+      ...line, category: 'light', hit: line.hit + secondary, attacks: [line.hit + secondary],
+      notes: [...line.notes, ...(wielding ? ['Secondary while wielding weapons'] : [])],
+      breakdown: {
+        attack: [...line.breakdown.attack, ...(secondary ? [{ label: 'Secondary natural attack', value: secondary }] : [])],
+        damage: line.breakdown.damage.map(label),
+      },
+    });
+  }
   {
     // Weapons that are carried count like equipped ones: they are swapped in and out, so they show everywhere and their weight counts.
     for (const entry of input.inventory?.entries ?? []) {

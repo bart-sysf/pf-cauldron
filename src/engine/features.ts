@@ -98,6 +98,15 @@ export function activeFeatures(catalog: Catalog, input: ActivationInput): Active
     const level = input.classLevels.get(owner.id) ?? 0;
     borrowed.set(option.featuresOf, (borrowed.get(option.featuresOf) ?? 0) + level);
   }
+  // ARG affinities: a race trait raises the level of its element's domain powers by its value.
+  const domainBonus = new Map<string, number>();
+  for (const feature of catalog.features) {
+    if (feature.source.kind !== 'race' || feature.source.raceId !== input.raceId || input.replaced.has(feature.id)) continue;
+    for (const effect of feature.effects) {
+      if (effect.kind !== 'domain-caster-level') continue;
+      for (const option of effect.options) domainBonus.set(option, (domainBonus.get(option) ?? 0) + effect.value);
+    }
+  }
   const result: ActiveFeature[] = [];
   for (const feature of catalog.features) {
     const { source } = feature;
@@ -125,7 +134,11 @@ export function activeFeatures(catalog: Catalog, input: ActivationInput): Active
     }
     const inherited = domainLevels.get(feature.id);
     if (inherited !== undefined) level = Math.max(level ?? 0, inherited);
-    if (level !== undefined && level >= (feature.minLevel ?? 1)) result.push({ feature, level });
+    if (level !== undefined && level >= (feature.minLevel ?? 1)) {
+      // The bonus raises a power's caster level without unlocking it early.
+      const bonus = source.kind === 'option' ? Math.max(0, ...source.optionIds.filter((id) => input.selected.has(id)).map((id) => domainBonus.get(id) ?? 0)) : 0;
+      result.push({ feature, level: level + bonus });
+    }
   }
   return result;
 }
@@ -554,6 +567,7 @@ export function evaluateSheet(input: SheetInput) {
     gunTraining: new Set([...input.selected].flatMap((id) => id.startsWith('gunslinger-training-') ? [id.slice('gunslinger-training-'.length)] : [])),
     finesse: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'weapon-finesse'),
     proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies, nonproficiencyReductions: input.nonproficiencyReductions },
+    natural: entries.flatMap(({ effect }) => effect.kind === 'natural-attack' ? [effect] : []),
     unarmed: showUnarmed || (combat && magusLevel)
       ? { damage: unarmedFeature && unarmedRows ? pickRow(unarmedRows, unarmedFeature.level) : undefined } : undefined,
     ...(combat ? {

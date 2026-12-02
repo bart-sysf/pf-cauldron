@@ -79,6 +79,8 @@ type Picks = Record<string, string[]>;
 type FinalScores = Record<AbilityId, { score: number | null; modifier: number | null }>;
 type Identity = {
   race?: Race; characterClass?: CharacterClass; favoredAtStart?: boolean; traits?: AlternateTraits; activeStates?: readonly string[];
+  /** Languages the race's own picked options grant, such as the tiefling's Abyssal or Infernal. */
+  raceLanguages?: ReadonlySet<string>;
 };
 type Context = Identity & { scores?: FinalScores; rules?: RuleContext };
 type Option = Omit<EvaluatedChoiceOption, 'reason'> & {
@@ -293,7 +295,7 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
   }
   if (pool.kind === 'languages') {
     return catalog.languages.map((language) => {
-      const automatic = context.race?.languages.includes(language.id);
+      const automatic = context.race?.languages.includes(language.id) || context.raceLanguages?.has(language.id);
       const allowed = !language.secret && (context.race?.openBonusLanguages || context.race?.bonusLanguages.includes(language.id));
       return {
         ...language, source: catalog.sourceByKind.languages[language.id], effects: [], automatic,
@@ -436,7 +438,22 @@ function unavailableSlot(catalog: Catalog, id: string, picks: string[]) {
   };
 }
 
-export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, identity: Identity) {
+/** Languages granted by options picked in grants the character's race owns. */
+function raceLanguages(catalog: Catalog, picks: Picks, race: Race | undefined) {
+  const granted = new Set<string>();
+  if (!race) return granted;
+  for (const grant of catalog.choiceGrants) {
+    if (grant.owner?.kind !== 'race' || grant.owner.id !== race.id) continue;
+    for (const id of picks[grant.id] ?? []) {
+      const option = catalog.choiceOptions.find((candidate) => candidate.id === id);
+      for (const effect of option?.effects ?? []) if (effect.kind === 'language') granted.add(effect.id);
+    }
+  }
+  return granted;
+}
+
+export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, base: Identity) {
+  const identity: Identity = { ...base, raceLanguages: raceLanguages(catalog, picks, base.race) };
   const evaluate = (definition: SlotDefinition, context: Context, featSlots: SlotDefinition[] = []) =>
     evaluateSlot(catalog, definition, context, featSlots);
   const adjustments = slotDefinitions(catalog, picks, identity)
@@ -522,7 +539,7 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, identity: Id
         choiceGroups, issues: slots.flatMap(({ issues }) => issues),
         effects: slots.flatMap(({ effects }) => effects).filter(({ effect }) => effect.kind !== 'ability-adjustment'),
         languages: {
-          automatic: identity.race?.languages ?? [],
+          automatic: [...new Set([...identity.race?.languages ?? [], ...identity.raceLanguages ?? []])],
           budget: identity.race && scores.int.modifier !== null ? languageSlots.reduce((sum, slot) => sum + slot.allowance, 0) : null,
           validChoices: languageChoices,
         },
