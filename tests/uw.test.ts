@@ -3,8 +3,8 @@ import { characterCatalog } from '../src/catalog/character-catalog';
 import { coreCatalog } from '../src/catalog/core';
 import { allSpellTexts } from '../src/catalog/spell-texts';
 import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
-import { abilityProblem } from '../src/engine/customization';
-import { acquire, equip, startInventory } from '../src/engine/inventory';
+import { abilityProblem, validateCustomization } from '../src/engine/customization';
+import { acquire, customize, equip, startInventory } from '../src/engine/inventory';
 import { prepContext, validPreparedInstance } from '../src/engine/spell-preparation';
 
 const book = 'Pathfinder RPG Ultimate Wilderness';
@@ -153,4 +153,23 @@ it('limits Jawbreaker to shields other than bucklers and tower shields', () => {
   expect(abilityProblem(coreCatalog, ability!, item('heavy-wooden-shield'))).toBeUndefined();
   expect(abilityProblem(coreCatalog, ability!, item('buckler'))).toMatch(/buckler/);
   expect(abilityProblem(coreCatalog, ability!, item('tower-shield'))).toMatch(/tower shield/);
+});
+
+it('prices a Jawbreaker upgrade and retains the property through a source toggle', () => {
+  const ids = { key: 'shield', id: 'shield-purchase', at: '2026-12-02T00:00:00Z' };
+  const starting = startInventory(1_000_000, 'Starting gold', { ...ids, id: 'starting-gold' });
+  if (!starting.ok) throw new Error(starting.message);
+  const bought = acquire(starting.inventory, coreCatalog, { itemId: 'heavy-wooden-shield', quantity: 1, size: 'medium' }, ids);
+  if (!bought.ok) throw new Error(bought.message);
+  const properties = { enhancement: 1, abilities: ['jawbreaker-shield'] };
+  const upgraded = customize(bought.inventory, coreCatalog, ids.key, properties, {}, { ...ids, id: 'shield-upgrade' });
+  if (!upgraded.ok) throw new Error(upgraded.message);
+  expect(bought.inventory.coins - upgraded.inventory.coins).toBe(915_000);
+  const entry = upgraded.inventory.entries.find(({ key }) => key === ids.key)!;
+  expect(entry).toMatchObject(properties);
+  const off = character('fighter', { inventory: upgraded.inventory, disabledSources: ['uw'] });
+  expect(characterCatalog(coreCatalog, off).itemAbilities.some(({ id }) => id === 'jawbreaker-shield')).toBe(false);
+  const restored = characterCatalog(coreCatalog, { ...off, disabledSources: [] });
+  expect(validateCustomization(restored, entry)).toBeUndefined();
+  expect(off.inventory?.entries).toContainEqual(entry);
 });

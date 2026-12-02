@@ -142,7 +142,7 @@ entries:
   - id: command-plants-feat
     name: "Command Plants"
     category: general
-    note: "As a standard action, expend a channel use to apply command plants within 30 feet at your class level. Will DC is 10 + half class level + Charisma modifier. Plants can save again each day, and their combined HD cannot exceed your class level."
+    note: "As a standard action, expend a channel use to apply command plants within 30 feet at your class level, in place of the usual channel effect. Will DC is 10 + half class level + Charisma modifier. Plants can save again each day, and their combined HD cannot exceed your class level. Resolve conflicting orders with an opposed Charisma check."
     prerequisites:
       - { kind: class-feature, id: channel-energy }
       - { kind: class-feature, id: cleric-domain-plant }
@@ -200,21 +200,21 @@ entries:
   - id: deep-diver
     name: "Deep Diver"
     category: general
-    note: "Gain +4 Acrobatics to reduce dive damage and +4 Perception in dim or dark water. On a successful Swim check to descend at least 45 degrees, swim half speed as a move action or full speed as a full-round action. With a swim speed, add 10 feet to a move action spent entirely descending."
+    note: "Gain +4 Acrobatics to reduce dive damage and +4 Perception in dim or dark water. On a successful Swim check to descend at least 45 degrees, swim half speed as a move action or full speed as a full-round action. With a swim speed, add 10 feet to a move action spent entirely descending. Hold your breath for three times your Constitution score in rounds. Gain +4 on Constitution checks to hold it longer or resist underwater cold. Halve deep-water pressure damage."
     prerequisites:
       - { kind: feat, id: endurance }
     effects: []
   - id: desert-dweller
     name: "Desert Dweller"
     category: general
-    note: "Treat heat as one severity step lower, or two with a stacking ability such as Torrid Tolerance. Drink half the normal water and gain +4 on Constitution checks against thirst."
+    note: "Treat heat as one severity step lower, or two with a stacking ability such as Torrid Tolerance. Drink half the normal water and gain +4 on Constitution checks against thirst. Gain +4 on checks and saves against glare-induced blindness or dazzling and against desert mirages."
     prerequisites:
       - { kind: class-feature, id: ranger-favored-terrain-desert }
     effects: []
   - id: disruptive-companion
     name: "Disruptive Companion"
     category: combat
-    note: "Within the companion's reach, foes face +2 to the concentration DC for spells and spell-like abilities and cannot take 10 on d20 checks."
+    note: "Within the companion's reach, foes face +2 to the concentration DC for spells and spell-like abilities and generally cannot take 10 on d20 rolls. An ability that allows taking 10 while distracted still works if the foe's ranks in the skill exceed the companion's HD by at least 4. The companion counts as a fighter of its HD for Disruptive and feats that require it, and can select them as animal feats."
     prerequisites:
       - { kind: any-of, rules: [{ kind: class-feature, id: druid-bond-companion }, { kind: class-feature, id: ranger-bond-animal }, { kind: class-feature, id: cavalier-mount }, { kind: class-feature, id: samurai-mount }, { kind: class-feature, id: paladin-bond-mount }, { kind: class-feature, id: oracle-revelation-nature-bonded-mount }], label: "an animal companion or mount" }
     effects: []
@@ -237,7 +237,7 @@ entries:
     name: "Energized Wild Shape"
     category: general
     repeatable: true
-    note: "Pick acid, cold, electricity or fire when taking the feat. In wild shape, gain resistance 10 to that type, or +5 to the form's existing resistance, and add 1d6 of that type to one natural attack. Each repeat selection must use a different energy type."
+    note: "Pick acid, cold, electricity or fire when taking the feat. In wild shape, gain resistance 10 to that type, or add 5 to the form's existing resistance. Add 1d6 of that type to one natural attack, or raise the die size by one step if the form already deals that energy damage. Each repeat selection must use a different energy type."
     prerequisites:
       - { kind: minimum-ability, ability: wis, value: 19 }
       - { kind: minimum-bab, value: 6 }
@@ -263,7 +263,7 @@ entries:
   - id: false-trail
     name: "False Trail"
     category: general
-    note: "Create a wilderness trail leading in a direction you choose. A tracker needs Perception or Survival against DC 10 + half your level + Wisdom modifier to recognize the deception on first encountering it. A false trail normally takes an hour and misleads a tracker for 1d4 miles."
+    note: "Create a wilderness trail leading in a direction you choose. To spot it, a tracker needs Perception or Survival against DC 10 + half your level + Wisdom modifier. A failed check leads them 1d4 × 1,000 feet for a 10-minute setup, 1d4 miles for an hour, or 2d6 miles for 4 hours. They then retry at +5. Each failure leads them another mile and adds a cumulative +5 to the next check. Success lets them backtrack and resume pursuit."
     prerequisites:
       - { kind: skill-ranks, id: survival, value: 3 }
     effects: []
@@ -318,7 +318,7 @@ entries:
   - id: flinging-charge
     name: "Flinging Charge"
     category: combat
-    note: "Start a charge holding a thrown weapon. You may throw it at the charge target during movement with the +2 charge bonus, then draw a melee weapon. Take −5 on the closing melee attack."
+    note: "Start a charge holding a thrown weapon. You may throw it at the charge target during movement with the +2 charge bonus, then draw a melee weapon. Take −5 on the closing melee attack. This charge allows one thrown attack and one closing attack and cannot combine with extra attacks from pounce or similar abilities."
     prerequisites:
       - { kind: feat, id: quick-draw }
       - { kind: minimum-bab, value: 6 }
@@ -383,7 +383,7 @@ entries:
   - id: greater-tenacious-hunter
     name: "Greater Tenacious Hunter"
     category: general
-    note: "The companion can actively search with Perception as a swift action. Its Tenacious Hunter bonus to pinpoint invisible foes rises to +20."
+    note: "The companion can actively search with Perception as a swift action. Its Tenacious Hunter bonus to pinpoint invisible foes rises to +20. When it sees through Stealth or pinpoints an invisible foe, that foe loses Dexterity to AC against all the companion's attacks until the start of its next turn."
     prerequisites:
       - { kind: feat, id: combat-reflexes }
       - { kind: feat, id: tenacious-hunter }
@@ -458,7 +458,7 @@ entries:
   - id: indomitable-mountain-avalanche
     name: "Indomitable Mountain Avalanche"
     category: combat
-    note: "When a foe fails a maneuver against you, use an attack of opportunity to attack at your highest bonus. On a hit you may replace damage with a push of 5 feet per 5 by which the maneuver failed, at least 5 feet."
+    note: "When a foe fails a maneuver against you, use an attack of opportunity to attack at your highest bonus. On a hit you may replace damage with a push of 5 feet per 5 by which the maneuver failed, at least 5 feet. If the foe instead provokes by failing Acrobatics to pass through your reach, a successful unarmed opportunity attack can push it 5 feet in place of damage. The push is straight and stops before an obstacle or hazard."
     prerequisites:
       - { kind: minimum-ability, ability: wis, value: 15 }
       - { kind: feat, id: combat-reflexes }
@@ -533,7 +533,7 @@ entries:
   - id: mutated-shape
     name: "Mutated Shape"
     category: general
-    note: "A wild shape can grow a bite, claw, gore, slam, sting or talon appendage for that form's duration. Include it in a full attack at your highest base attack bonus. Use the printed appendage table for damage dice, damage type and available sizes."
+    note: "A wild shape can grow a bite, claw, gore, slam, sting or talon appendage for that form's duration. Include it as a primary natural attack in a full attack at your highest base attack bonus. From Fine to Colossal, bite and gore deal 1, 1d2, 1d3, 1d4, 1d6, 1d8, 2d6, 2d8 or 4d6. The other attacks are unavailable at Fine and use 1, 1d2, 1d3, 1d4, 1d6, 1d8, 2d6 or 2d8 from Diminutive to Colossal. Bite deals bludgeoning, piercing and slashing. Claw deals bludgeoning and slashing. Gore and sting are piercing, slam is bludgeoning and talons are slashing."
     prerequisites:
       - { kind: minimum-ability, ability: wis, value: 19 }
       - { kind: minimum-bab, value: 6 }
@@ -574,7 +574,7 @@ entries:
   - id: out-of-the-sun
     name: "Out of the Sun"
     category: general
-    note: "After a melee hit, feint with Bluff as a move action, or swift with Improved Feint. On success give an ally with this feat adjacent to you or the foe the benefit on their next melee attack against that foe by the end of their next turn."
+    note: "After a melee hit, feint with Bluff as a move action, or swift with Improved Feint. On success give an ally with this feat adjacent to you or the foe the benefit on their next melee attack against that foe by the end of their next turn. Gain +2 circumstance on the check in bright light or +4 in natural sunlight. Requires bright light."
     prerequisites:
       - { kind: skill-ranks, id: bluff, value: 3 }
       - { kind: skill-ranks, id: stealth, value: 3 }
@@ -604,7 +604,7 @@ entries:
   - id: scion-of-the-land
     name: "Scion of the Land"
     category: general
-    note: "When a terrain ability lets you travel without tracks, extend that benefit to allies with this feat within 60 feet."
+    note: "When a terrain ability lets you travel without tracks, extend that benefit to allies with this feat within 60 feet. If one of those allies can already move normally there without tracks, gain +1 on Knowledge (nature), Perception and Survival in that terrain."
     prerequisites:
       - { kind: skill-ranks, id: survival, value: 1 }
     effects: []
@@ -635,7 +635,7 @@ entries:
   - id: thrill-of-the-hunt
     name: "Thrill of the Hunt"
     category: combat
-    note: "Once daily after a successful Survival check to track a creature, designate it as quarry for 4 hours plus an hour per Survival rank. Gain +2 morale to track it and to weapon damage against it. An animal companion may select this as an animal feat."
+    note: "Once daily after a successful Survival check to track a creature, designate it as quarry for 4 hours plus an hour per Survival rank. Gain +2 morale to track it and to weapon damage against it. If you find it and render it dead or helpless, gain +2 morale on attacks, saves and skills for hours equal to your Survival ranks. An animal companion may select this as an animal feat."
     prerequisites:
       - { kind: skill-ranks, id: survival, value: 1 }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 4 }, { kind: class-feature, id: ranger-track }] }
