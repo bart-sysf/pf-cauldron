@@ -707,6 +707,22 @@ describe('fixed rod catalog validation', () => {
     input[path] = input[path]!.replace('bane: outsider', 'bane: unknown-creature');
     expect(() => loadCatalog(input)).toThrow(/fixed\.choices\.bane.*invalid/);
   });
+  it('rejects unknown fixed materials, wielder classes and races, misfit abilities and duplicate modes', () => {
+    const weapons = 'core/items-specific-weapons.yaml';
+    const armor = 'ue/items-specific-armor.yaml';
+    const broken = (path: string, from: string, to: string) => {
+      const input = ui();
+      expect(input[path]).toContain(from);
+      input[path] = input[path]!.replace(from, to);
+      return () => loadCatalog(input);
+    };
+    expect(broken(weapons, 'material: cold-iron', 'material: missing-metal')).toThrow(/fixed\.material.*unknown reference missing-metal/);
+    expect(broken(weapons, 'class: paladin', 'class: missing-class')).toThrow(/wielder\.0\.class.*unknown reference missing-class/);
+    expect(broken(weapons, 'race: dwarf', 'race: missing-race')).toThrow(/wielder\.0\.race.*unknown reference missing-race/);
+    expect(broken(weapons, '{ class: paladin,', '{ class: paladin, race: dwarf,')).toThrow(/exactly one of class, race or alignment/);
+    expect(broken(weapons, 'abilities: [ flaming-burst ]', 'abilities: [ moderate-fortification ]')).toThrow(/moderate-fortification does not apply to melee/);
+    expect(broken(armor, '- id: chain\n        name: Chainmail', '- id: plate\n        name: Chainmail')).toThrow(/duplicate mode plate/);
+  });
   it('rejects duplicate forms or unknown form abilities', () => {
     const input = ui();
     const path = 'core/items-rods.yaml';
