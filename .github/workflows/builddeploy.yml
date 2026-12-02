@@ -35,7 +35,7 @@ jobs:
         run: |
           gh extension install github/gh-actions-lock
           gh actions-lock --verify
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '26'
           package-manager-cache: false
@@ -162,7 +162,7 @@ jobs:
         with:
           name: verified-image
           path: /tmp
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '26'
           package-manager-cache: false
