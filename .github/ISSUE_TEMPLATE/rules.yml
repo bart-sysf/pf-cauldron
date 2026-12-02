@@ -1,0 +1,35 @@
+name: Rules error
+description: Cauldron shows a rule, number or entry that differs from the book.
+labels: [rules]
+body:
+  - type: dropdown
+    id: book
+    attributes:
+      label: Book
+      options:
+        - Core Rulebook
+        - Advanced Player's Guide
+        - Ultimate Equipment
+        - Ultimate Combat
+        - Ultimate Magic
+        - Ultimate Campaign
+        - Ultimate Intrigue
+        - Carrion Crown Player's Guide
+    validations: { required: true }
+  - type: input
+    id: entry
+    attributes: { label: Rule or entry }
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes:
+      label: Link to the legacy PRD or Archives of Nethys
+    validations: { required: true }
+  - type: textarea
+    id: shows
+    attributes: { label: What Cauldron shows }
+    validations: { required: true }
+  - type: textarea
+    id: says
+    attributes: { label: What the rule says }
+    validations: { required: true }

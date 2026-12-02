@@ -1,0 +1,24 @@
+name: New rules source
+description: Suggest a book or product to add.
+labels: [enhancement]
+body:
+  - type: input
+    id: book
+    attributes: { label: Book or product }
+    validations: { required: true }
+  - type: dropdown
+    id: ogc
+    attributes:
+      label: Is it Open Game Content?
+      options: ["Yes", "Partially", "Don't know"]
+    validations: { required: true }
+  - type: textarea
+    id: needs
+    attributes: { label: What do players need from it? }
+    validations: { required: true }
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I'm willing to help add it.
