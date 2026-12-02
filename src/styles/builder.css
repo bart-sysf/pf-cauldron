@@ -484,7 +484,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .step-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
 .step-next { margin-inline-start: auto; min-width: 5.5rem; }
 .step-next:only-child { width: 100%; }
-.resume-action, .level-up-action { justify-self: start; }
+.resume-action { justify-self: start; }
 .appearance-fields { margin-block-start: 1.75rem; }
 .appearance-fields h2 .section-note { margin-inline-start: .35rem; font-weight: 400; }
 .class-field { max-width: 25rem; }
@@ -524,6 +524,8 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .dashboard-page > .character-workspace { grid-template-columns: minmax(0, 1fr) 21rem; gap: 1rem; }
 .dashboard-page .review-body { padding-inline: 1.1rem; }
 .dashboard-page .review-section { padding-block: 1rem; }
+.character-overview { overflow-wrap: anywhere; }
+.character-overview-details { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
 .character-content { min-width: 0; }
 .editor-context { min-width: 0; display: grid; gap: 1rem; align-content: start; }
 .profile-context:empty { display: none; }
@@ -543,7 +545,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .character-actions {
   min-width: 0;
   display: grid;
-  gap: 1rem;
+  gap: .5rem;
   padding: 1rem 1.1rem 1.1rem;
   border: 1px solid var(--line);
   border-radius: .875rem;
@@ -639,9 +641,9 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 @media (min-width: 61.01rem) {
   .character-workspace > .dashboard-stats { grid-column: 2; grid-row: 1; align-self: start; }
   .character-workspace > .dashboard-stats + .character-content { grid-column: 1; grid-row: 1; }
-  .dashboard-page > .character-workspace { grid-template-rows: auto 1fr; }
-  .dashboard-page .character-workspace > .dashboard-stats { grid-row: 2; }
-  .dashboard-page .character-workspace > .character-content { grid-row: 1 / span 2; }
+  .character-workspace:has(> .character-actions) { grid-template-rows: auto 1fr; }
+  .character-workspace:has(> .character-actions) > .dashboard-stats { grid-row: 2; }
+  .character-workspace:has(> .character-actions) > .character-content { grid-row: 1 / span 2; }
   .character-workspace > .character-actions { grid-column: 2; grid-row: 1; }
   .return-to-content { display: none; }
   .dashboard-stats .review-section .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -734,12 +736,15 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .feature-adjustments { margin: .15rem 0 0; font-size: .8125rem; color: var(--muted); }
 .action-status { display: flex; align-items: center; gap: .5rem; margin: 0; font-weight: 650; }
 .action-status-open { color: var(--error); }
-.action-group { display: grid; gap: .25rem; }
+.action-group { display: grid; gap: .125rem; }
 .action-group-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
 .action-group-heading h3 { margin: 0; font: 650 .75rem/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.action-group-heading .edit-link { min-height: 2rem; }
 .action-group .action-list { list-style: none; margin: 0; padding: 0; font-size: .875rem; }
 .action-group .action-list li { border: 0; border-radius: .375rem; }
-.action-group .issue-link { display: block; min-height: 2.75rem; padding: .5rem .5rem; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.action-group .issue-link { display: block; min-height: 2.5rem; padding: .375rem .5rem; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.action-group .required-action-link { display: grid; grid-template-columns: 1em minmax(0, 1fr); align-items: baseline; gap: .5rem; }
+.required-action-mark { color: var(--error); inline-size: 1em; }
 .action-group .issue-link:hover { text-decoration: underline; }
 .action-group li[data-profile="true"] .issue-link { color: var(--muted); }
 .action-group li[data-conflict="true"] { background: var(--error-ground); }

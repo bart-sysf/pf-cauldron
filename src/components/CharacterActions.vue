@@ -40,7 +40,10 @@ const mechanicalCount = computed(() => props.result.mechanicalIssues.length);
     </div>
     <ul class="action-list">
       <li v-for="{ field, message, label, conflict, profile, level } in group.items" :key="field" :data-conflict="conflict" :data-profile="profile">
-        <a class="issue-link" :href="level ? levelEditHref(characterId, level, field) : editHref(field)"><strong v-if="label">{{ label }} · </strong>{{ message }}</a>
+        <a class="issue-link" :class="{ 'required-action-link': !profile }" :href="level ? levelEditHref(characterId, level, field) : editHref(field)">
+          <FontAwesomeIcon v-if="!profile" :icon="icons.warning" class="required-action-mark" aria-hidden="true" />
+          <span><span v-if="!profile" class="visually-hidden">Required action. </span><strong v-if="label">{{ label }} · </strong>{{ message }}</span>
+        </a>
       </li>
     </ul>
   </section>

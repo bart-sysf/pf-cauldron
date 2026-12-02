@@ -15,7 +15,6 @@ import {
   characterHref, characterRoute, choiceGroupsForSection, sectionForField, sectionHref, sectionLabels, type CharacterView,
 } from '../engine/character-sections';
 import type { ChoiceCommand } from '../engine/choices';
-import { dashboardActions, primaryAction as choosePrimary } from '../engine/dashboard-actions';
 import { evaluateCompanion, oracleMountOptions } from '../engine/companion';
 import { levelCap } from '../engine/progression';
 import { alternateTraits, favoredClassLimit } from '../engine/racial-traits';
@@ -115,9 +114,10 @@ const favoredCount = computed(() => favoredClassLimit(catalog.value.races.find((
   alternateTraits(catalog.value, choices.value.raceId, choices.value.picks).replaced));
 const dashboardHref = computed(() => characterHref({ mode: 'dashboard' }, activeId.value));
 const resumeHref = computed(() => {
-  const unresolved = current.value.mechanicalIssues.map(({ field }) => sectionForField(field, current.value.choiceGroups));
-  const next = choices.value.creationStep ?? characterSteps.find((step) => unresolved.includes(step));
-  return next && sectionHref('create', next, activeId.value);
+  const { creationStep, advancement } = choices.value;
+  if (creationStep && advancement.length === 0 && current.value.mechanicalIssues.length > 0) {
+    return sectionHref('create', creationStep, activeId.value);
+  }
 });
 const levelUpBlock = computed(() => {
   const editing = editLevel.value !== undefined;
@@ -148,16 +148,13 @@ const companion = computed(() => evaluateCompanion(catalog.value, choices.value,
 const companionLabel = computed(() => companion.value?.label
   ?? (oracleMountOptions(catalog.value, current.value).length ? 'Mount' : undefined));
 const levelUpHref = computed(() => characterHref({ mode: 'level-up' }, activeId.value));
-const actionList = computed(() => dashboardActions(current.value));
 const reminders = computed(() => readinessReminders(catalog.value, choices.value, current.value));
-const primaryAction = computed(() => choosePrimary({
-  creationStep: choices.value.creationStep, advancement: choices.value.advancement.length,
-  openActions: current.value.mechanicalIssues.length, firstAction: actionList.value[0], resumeHref: resumeHref.value,
-  editHref, levelUpHref: levelUpBlock.value ? undefined : levelUpHref.value, levelCapped: current.value.totalLevel >= levelCap,
-}));
-const identityLine = computed(() => [
+const showActions = computed(() => current.value.issues.length > 0 || reminders.value.length > 0);
+const classLine = computed(() => current.value.classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / '));
+const identityLine = computed(() => [current.value.race?.name, classLine.value].filter(Boolean).join(' · '));
+const overviewIdentity = computed(() => [
   current.value.race?.name,
-  current.value.classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / '),
+  current.value.classBreakdown.length === 1 ? current.value.classBreakdown[0].name : classLine.value,
 ].filter(Boolean).join(' · '));
 const editorLabel = computed(() => section.value
   ? `${sectionLabels[section.value]}${view.value.mode === 'create' ? ` · Step ${stepIndex.value + 1} of ${characterSteps.length}` : ''}` : undefined);
@@ -760,13 +757,24 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
       </div>
     </div>
     <div v-if="!section" class="dashboard-shortcuts">
-      <a class="action-jump sheet-action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to character actions</a>
+      <a v-if="showActions" class="action-jump sheet-action-jump" href="#character-actions" @click.prevent="jumpToActions">Jump to character actions</a>
       <InstallHint />
     </div>
     <div class="character-workspace">
       <DashboardStats v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" @toggle-state="toggleState" />
       <div class="character-content" @focusin="rememberContentFocus">
-        <CharacterReview v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" @toggle-favorite="toggleFavorite" @toggle-state="toggleState" />
+        <CharacterReview v-if="!section" :catalog="catalog" :result="current" :choices="choices" :character-id="activeId" :edit-href="editHref" @toggle-favorite="toggleFavorite" @toggle-state="toggleState">
+          <template #overview>
+            <section class="review-section character-overview" aria-labelledby="character-overview-heading">
+              <h2 id="character-overview-heading">{{ characterName(choices.name) }}</h2>
+              <div class="character-overview-details">
+                <p><strong>Level {{ current.totalLevel }}</strong><template v-if="overviewIdentity"> · {{ overviewIdentity }}</template></p>
+                <a v-if="!levelUpBlock" :href="levelUpHref" class="edit-link">Level up</a>
+                <p v-else-if="current.totalLevel >= levelCap" class="section-note">Level 20 cap reached</p>
+              </div>
+            </section>
+          </template>
+        </CharacterReview>
         <div v-else-if="lockedSection" class="builder-form">
           <section class="form-section">
             <p>These starting choices were committed when this character advanced. The character sheet shows the current totals and details.</p>
@@ -904,13 +912,9 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
         <ProfileContext :catalog="catalog" :result="current" :choices="choices" :section="section" />
         <div ref="inspectorTarget"></div>
       </aside>
-      <aside v-if="!section" id="character-actions" class="character-actions" tabindex="-1" aria-labelledby="character-actions-heading">
+      <aside v-if="!section && showActions" id="character-actions" class="character-actions" tabindex="-1" aria-labelledby="character-actions-heading">
         <h2 id="character-actions-heading" class="visually-hidden">Character actions</h2>
-        <a v-if="primaryAction?.kind && primaryAction.kind !== 'note'" :href="(primaryAction as { href: string }).href" class="button button-primary resume-action"
-          :data-journey="primaryAction.kind === 'resume' ? 'checkpoint' : undefined">{{ primaryAction.label }}</a>
-        <p v-else-if="primaryAction" class="section-note">{{ primaryAction.label }}</p>
-        <a v-if="(primaryAction?.kind === 'fix' || primaryAction?.kind === 'resume') && !levelUpBlock"
-          :href="levelUpHref" class="button button-secondary level-up-action">Level up</a>
+        <a v-if="resumeHref" :href="resumeHref" class="button button-primary resume-action" data-journey="checkpoint">Continue creation</a>
         <CharacterActions :result="current" :character-id="activeId" :edit-href="editHref" :reminders="reminders" />
         <a class="action-jump return-to-content" href="#character-view-heading" @click.prevent="jumpBack">Back to character content</a>
       </aside>
