@@ -98,6 +98,7 @@ function choiceEntries(group: Group) {
 <template>
   <article class="review-sheet character-dashboard">
     <div class="review-body">
+      <slot name="overview" />
       <CharacterFeatures v-if="!only" :features="result.features" :readonly="readonly" @toggle-state="$emit('toggleState', $event)" />
       <section v-if="!only" class="review-section" aria-labelledby="information-review-heading">
         <div class="review-section-heading">

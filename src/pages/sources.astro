@@ -35,28 +35,33 @@ import SiteFooter from '../components/SiteFooter.astro';
           Cauldron is not published, endorsed, or specifically approved by Paizo.
           For more information about Paizo Inc. and Paizo products, visit <a href="https://paizo.com/">paizo.com</a>.
         </p>
-        <p><a href="https://sysf.nl/#contact">Contact the Cauldron maintainer</a></p>
+        <p><a href="https://github.com/bart-sysf/pf-cauldron">Contact the Cauldron maintainer</a></p>
         <p>Deity references come from the Pathfinder RPG Core Rulebook. <a href="https://aonprd.com/DeitiesByGroup.aspx">Archives of Nethys deity index</a></p>
       </section>
-      <pre>{provenance}</pre>
-      <h2>Advanced Player's Guide</h2>
-      <pre>{apgProvenance}</pre>
-      <h2>Ultimate Equipment</h2>
-      <pre>{ueProvenance}</pre>
-      <h2>Ultimate Combat</h2>
-      <pre>{ucProvenance}</pre>
-      <h2 id="ultimate-magic">Ultimate Magic</h2>
-      <pre>{umProvenance}</pre>
-      <h2 id="ultimate-campaign">Ultimate Campaign</h2>
-      <pre>{ucaProvenance}</pre>
-      <h2 id="ultimate-intrigue">Ultimate Intrigue</h2>
-      <pre>{uiProvenance}</pre>
-      <h2>Carrion Crown Player's Guide</h2>
-      <pre>{carrionCrownProvenance}</pre>
-      <details>
-        <summary>Open Game License Version 1.0a</summary>
-        <pre>{openGameLicense}</pre>
-      </details>
+      <section class="source-notices" aria-labelledby="source-notices-heading">
+        <h2 id="source-notices-heading">Original source notices and license</h2>
+        <p>These texts are reproduced in full as plain text. The catalog notices retain their original Markdown.</p>
+        <h3>Core Rulebook</h3>
+        <pre>{provenance}</pre>
+        <h3>Advanced Player's Guide</h3>
+        <pre>{apgProvenance}</pre>
+        <h3>Ultimate Equipment</h3>
+        <pre>{ueProvenance}</pre>
+        <h3>Ultimate Combat</h3>
+        <pre>{ucProvenance}</pre>
+        <h3 id="ultimate-magic">Ultimate Magic</h3>
+        <pre>{umProvenance}</pre>
+        <h3 id="ultimate-campaign">Ultimate Campaign</h3>
+        <pre>{ucaProvenance}</pre>
+        <h3 id="ultimate-intrigue">Ultimate Intrigue</h3>
+        <pre>{uiProvenance}</pre>
+        <h3>Carrion Crown Player's Guide</h3>
+        <pre>{carrionCrownProvenance}</pre>
+        <details>
+          <summary>Open Game License Version 1.0a</summary>
+          <pre>{openGameLicense}</pre>
+        </details>
+      </section>
     </main>
     <SiteFooter />
   </body>

@@ -66,33 +66,3 @@ export function actionGroups(actions: readonly DashboardAction[]): ActionGroup[]
     }] : [];
   });
 }
-
-export interface PrimaryInput {
-  creationStep: CharacterStep | null;
-  advancement: number;
-  openActions: number;
-  firstAction?: DashboardAction;
-  resumeHref?: string;
-  editHref: (field: string) => string;
-  levelUpHref?: string;
-  levelCapped: boolean;
-}
-export type PrimaryAction =
-  | { kind: 'resume' | 'fix' | 'level-up'; label: string; href: string }
-  | { kind: 'note'; label: string }
-  | undefined;
-
-/** The one button at the top of the character actions. */
-export function primaryAction(input: PrimaryInput): PrimaryAction {
-  if (input.creationStep !== null && input.advancement === 0 && input.openActions > 0 && input.resumeHref) {
-    return { kind: 'resume', label: 'Continue creation', href: input.resumeHref };
-  }
-  if (input.openActions > 0 && input.firstAction) {
-    return {
-      kind: 'fix', label: `Fix ${input.openActions} open ${input.openActions === 1 ? 'action' : 'actions'}`,
-      href: input.editHref(input.firstAction.field),
-    };
-  }
-  if (input.levelUpHref) return { kind: 'level-up', label: 'Level up', href: input.levelUpHref };
-  if (input.levelCapped) return { kind: 'note', label: 'Level 20 cap reached' };
-}
