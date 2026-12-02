@@ -112,8 +112,8 @@ const noEdit = () => '';
       <div class="actions"><a class="button button-primary" href="/">Go to your characters</a></div>
     </div>
   </main>
-  <main v-else-if="choices && result" class="editor">
-    <div class="app-shell shared-actions">
+  <main v-else-if="choices && result" class="editor editor-sheet">
+    <div class="shared-actions">
       <button v-if="!savedId" type="button" class="button button-primary" @click="saveCopy">Save a copy to this device</button>
       <a v-else class="button button-primary" :href="characterHref({ mode: 'dashboard' }, savedId)">Open your copy</a>
       <p class="shared-status" role="status">Read-only · updated {{ relativeTime(updatedAt, now) }}</p>
