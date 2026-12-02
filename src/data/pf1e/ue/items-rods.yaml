@@ -216,6 +216,7 @@ entries:
   - type: gear
     section: adventuring
     id: rod-of-balance
+    holdable: true
     name: Rod of balance
     price: 1500000
     weight: 5
@@ -290,6 +291,7 @@ entries:
   - type: gear
     section: adventuring
     id: rod-of-escape
+    holdable: true
     name: Rod of escape
     price: 1500000
     weight: 5

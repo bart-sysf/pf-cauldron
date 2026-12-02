@@ -21,6 +21,7 @@ entries:
   - type: gear
     section: adventuring
     id: rod-of-absorption
+    holdable: true
     name: Rod of absorption
     price: 5000000
     weight: 5

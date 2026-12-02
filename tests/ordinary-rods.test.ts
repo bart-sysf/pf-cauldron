@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { characterCatalog } from '../src/catalog/character-catalog';
 import { activate, activationRows, restore, switchForm } from '../src/engine/activation';
 import { evaluateCharacter, type CharacterChoices } from '../src/engine/character';
+import { acquire, equip } from '../src/engine/inventory';
 import { rest } from '../src/engine/session';
 import { barbarian, inventory, worn } from './seeds';
 import { expect, test } from 'vitest';
@@ -87,6 +88,8 @@ test('weapon forms retain the entry and use the form grip and bonus', () => {
   expect(line(axe)?.damageBonus).toBe(7);
   expect(line(lordly)?.damageBonus).toBe(5);
   expect(must(switchForm(coreCatalog, axe, 'e0')).choices.inventory).toEqual(lordly.inventory);
+  const spear = must(switchForm(coreCatalog, lordly, 'e0', 'long-spear')).choices;
+  expect(must(switchForm(coreCatalog, spear, 'e0', 'battleaxe')).choices.inventory?.entries[0]?.grip).toBe('two-handed');
   const dwarven = withRod('rod-of-dwarven-might', 'main');
   const crossbow = must(switchForm(coreCatalog, dwarven, 'e0', 'heavy-crossbow')).choices;
   expect(crossbow.inventory?.entries[0]).toMatchObject({ grip: 'two-handed' });
@@ -97,4 +100,9 @@ test('weapon forms retain the entry and use the form grip and bonus', () => {
   expect(switchForm(coreCatalog, shield, 'e0', 'dire-flail')).toMatchObject({ ok: false, message: 'Free your other hand first.' });
   expect(switchForm(coreCatalog, lordly, 'e0', 'missing')).toMatchObject({ ok: false });
   expect(line(withRod('rod-of-withering', 'main'))).toMatchObject({ dice: '—', damageBonus: 0, notes: expect.arrayContaining(['No hit point damage']) });
+});
+
+test.each(['rod-of-absorption', 'rod-of-balance', 'rod-of-escape'])('%s can be bought and held without a tracked power', (id) => {
+  const acquired = must(acquire(inventory([], 10_000_000), coreCatalog, { itemId: id, quantity: 1, size: 'medium' }, ids(id))).inventory;
+  expect(must(equip(acquired, coreCatalog, id)).inventory.entries).toMatchObject([{ itemId: id, location: 'equipped' }]);
 });

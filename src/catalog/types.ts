@@ -560,6 +560,7 @@ export interface Shield extends ItemBase {
 }
 export interface Gear extends ItemBase {
   type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component' | 'food' | 'entertainment' | 'trade' | 'wondrous';
+  holdable?: true;
   weaponForms?: WeaponForm[];
   priceRange?: PriceRange;
   wornOnly?: true;

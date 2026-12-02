@@ -4,7 +4,7 @@ import type {
 } from '../catalog/types';
 import { emptySession, type ActivationRecord, type CharacterChoices, type Inventory, type InventoryEntry, type TableSession } from './character';
 import { customName } from './customization';
-import { handsTaken, removeEntry, use, type Ids } from './inventory';
+import { allowedGrips, handsTaken, removeEntry, use, type Ids } from './inventory';
 import { rechargeLevel, staffCasting, type casterClasses } from './staves';
 
 /** Everything an activated-item action returns: the whole character update, or why nothing changed. */
@@ -392,9 +392,9 @@ export function switchForm(catalog: Catalog, choices: CharacterChoices, entryKey
   const weapon = form ? catalog.items.find(({ id }) => id === form.weapon) : item;
   if (form && weapon?.type !== 'weapon') return refuse('That weapon form is unavailable.');
   const taken = handsTaken(inventory, catalog, entry.key);
-  const grip = weapon?.type !== 'weapon' ? undefined
-    : weapon.category === 'two-handed' || (weapon.category === 'ranged' && weapon.hands === 2) ? 'two-handed'
-    : (form && entry.grip === 'off') || (taken.main && !taken.off && weapon.hands === 1) ? 'off' : 'main';
+  const allowed = weapon?.type === 'weapon' ? allowedGrips(weapon) : [];
+  const grip = form && entry.grip && allowed.includes(entry.grip) ? entry.grip
+    : taken.main && !taken.off && allowed.includes('off') ? 'off' : allowed[0];
   if (grip && (grip === 'two-handed' ? taken.main || taken.off : taken[grip])) return refuse('Free your other hand first.');
   const { form: _form, grip: _grip, ...fields } = entry;
   const updated: InventoryEntry = { ...fields, ...(form ? { form: form.id } : {}), ...(grip ? { grip } : {}) };

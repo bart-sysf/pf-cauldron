@@ -612,7 +612,7 @@ export function equipAt(inventory: Inventory, catalog: Catalog, key: string, loc
   return equip(inventory, catalog, key, location.kind === 'grip' ? location.grip : undefined);
 }
 
-export const isHoldableGear = (item: Item) => item.type === 'gear' && Boolean(item.heldEffects?.length
+export const isHoldableGear = (item: Item) => item.type === 'gear' && Boolean(item.holdable || item.heldEffects?.length
   || item.weaponForms?.length || item.activations?.some(({ placement }) => placement === 'held'));
 export const unequip = (inventory: Inventory, key: string) => setLocation(inventory, key, 'carried');
 

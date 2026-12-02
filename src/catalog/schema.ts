@@ -521,6 +521,7 @@ const priceRangeIssue = { path: ['priceRange'], message: 'price must equal the m
 const gear = z.strictObject({
   ...itemBase,
   type: z.literal('gear'),
+  holdable: z.literal(true).optional(),
   weaponForms,
   section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component', 'food', 'entertainment', 'trade', 'wondrous']),
   priceRange: priceRange.optional(),
