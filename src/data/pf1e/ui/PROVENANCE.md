@@ -51,3 +51,7 @@ PCGen supplies the item list and prices. The descriptions come from the
 individual Archives of Nethys wondrous item entries.
 [PCGen Ultimate Intrigue item data](https://github.com/PCGen/pcgen/blob/49f3c0529821/data/pathfinder/paizo/roleplaying_game/ultimate_intrigue/ui_equip_magic_items.lst)
 [Archives of Nethys example entry, Accent Pill](https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Accent+Pill)
+
+## Magic rings
+
+`items-rings.yaml` adds 6 ring records from the workspace magic ring ledger (2026-12-02), using original rules summaries and printed variant and pair prices. Existing IDs and owners remain unchanged. Core and APG rings are reprinted in UE; Ring of Maniacal Devices remains UE-owned with an APG reprint. Ring of Continuation uses Paizo’s corrected 10-minutes-per-level threshold. Only the five listed passive bonuses and three configured powers are automated; other mechanics remain reference notes for play at the table.

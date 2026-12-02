@@ -80,3 +80,7 @@ The Ultimate Equipment PRD lists the entries by slot.
 - [Shoulders](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/shoulders.html)
 - [Slotless](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/slotless.html)
 - [Wrists](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/wrists.html)
+
+## Magic rings
+
+`items-rings.yaml` adds 33 ring records from the workspace magic ring ledger (2026-12-02), using original rules summaries and printed variant and pair prices. Existing IDs and owners remain unchanged. Core and APG rings are reprinted in UE; Ring of Maniacal Devices remains UE-owned with an APG reprint. Ring of Continuation uses Paizo’s corrected 10-minutes-per-level threshold. Only the five listed passive bonuses and three configured powers are automated; other mechanics remain reference notes for play at the table.

@@ -658,3 +658,17 @@ describe('Ultimate Campaign catalog', () => {
     expect(loadCatalog({ ...files(), 'lonely.yaml': feat, 'lonely-features.yaml': feature }).feats.some(({ id }) => id === 'lonely-story')).toBe(true);
   });
 });
+
+describe('item reprint validation', () => {
+  const manifest = 'kind: manifest\nid: ring-reprint\nname: Ring reprint\nversion: 1.0.0\nruleset: pf1e\nlicense: OGL-1.0a\nsourceUrl: https://example.com\n';
+  it('accepts a foreign item reprint', () => {
+    const catalog = loadCatalog({ ...files(), 'extra/manifest.yaml': manifest, 'extra/reprints.yaml': 'kind: reprints\nentries: [{ kind: items, ids: [ring-of-invisibility] }]\n' });
+    expect(catalog.reprintedIn.items!['ring-of-invisibility']).toEqual(['ring-reprint']);
+  });
+  it('rejects unknown item IDs', () => {
+    expect(() => loadCatalog({ ...files(), 'extra/manifest.yaml': manifest, 'extra/reprints.yaml': 'kind: reprints\nentries: [{ kind: items, ids: [missing-ring] }]\n' })).toThrow(/unknown items missing-ring/);
+  });
+  it('rejects a pack reprinting its own item', () => {
+    expect(() => loadCatalog({ ...files(), 'reprints.yaml': 'kind: reprints\nentries: [{ kind: items, ids: [ring-of-invisibility] }]\n' })).toThrow(/already belongs to core/);
+  });
+});

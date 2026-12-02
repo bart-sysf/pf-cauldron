@@ -279,3 +279,42 @@ test('the table Undo snapshot restores balances and timers together', async () =
   expect(undone.session?.itemActivations).toBeUndefined();
   expect(activate(catalog, undone, request('e0', 'haunt', 'a', { outcome: 'failed-save' }), ids('a'))).toMatchObject({ ok: true });
 });
+
+test('Invisibility is a 30-round reminder that advances, dismisses and ends on losing placement', () => {
+  const original = barbarian({ inventory: inventory([worn('ring-of-invisibility')]) });
+  const catalog = catalogOf(original);
+  const started = must(activate(catalog, original, request('e0', 'invisibility', 'a'), ids('a'))).choices;
+  expect(started.session!.itemActivations).toMatchObject([{ rounds: 30, label: 'Invisibility' }]);
+  const next = must(advanceRound(started, started.session!.itemActivations![0]!.key)).choices;
+  expect(next.session!.itemActivations![0]!.rounds).toBe(29);
+  expect(must(deactivate(next, next.session!.itemActivations![0]!.key)).choices.session?.itemActivations ?? []).toEqual([]);
+  const unworn = { ...started, inventory: must(unequip(started.inventory!, 'e0')).inventory };
+  expect(reconcileActivations(catalog, unworn).session?.itemActivations ?? []).toEqual([]);
+  expect(activate(catalog, unworn, request('e0', 'invisibility', 'b'), ids('b')).ok).toBe(false);
+});
+test('Retribution uses are per copy, survive reload and source toggles, rest and undo', () => {
+  const original = barbarian({ inventory: inventory([worn('ring-of-retribution'), worn('ring-of-retribution')]) });
+  const catalog = catalogOf(original);
+  const used = must(activate(catalog, original, request('e0', 'retribution', 'a'), ids('a'))).choices;
+  expect(used.inventory!.entries[0]!.activationState!.balances).toEqual({ 'daily-uses': 0 });
+  expect(activate(catalog, used, request('e0', 'retribution', 'b'), ids('b')).ok).toBe(false);
+  expect(activate(catalog, used, request('e1', 'retribution', 'b'), ids('b')).ok).toBe(true);
+  const loaded = JSON.parse(JSON.stringify(used));
+  const off = { ...loaded, disabledSources: ['apg', 'ue'] };
+  expect(activate(catalogOf(off), off, request('e0', 'retribution', 'c'), ids('c')).ok).toBe(false);
+  expect(reconcileActivations(catalogOf(off), off).inventory).toEqual(loaded.inventory);
+  expect(activate(catalogOf({ ...loaded, disabledSources: ['apg'] }), loaded, request('e1', 'retribution', 'c'), ids('c')).ok).toBe(true);
+  expect(activate(catalog, rest(catalog, loaded, 0), request('e0', 'retribution', 'c'), ids('c')).ok).toBe(true);
+  const undone = { ...used, inventory: original.inventory, session: original.session };
+  expect(activate(catalog, undone, request('e0', 'retribution', 'a'), ids('a')).ok).toBe(true);
+});
+test('Sophisticate locate choices share a daily use and stored rings cannot activate', () => {
+  const original = barbarian({ inventory: inventory([worn('ring-of-the-sophisticate')]) });
+  const catalog = catalogOf(original);
+  for (const outcome of ['locate-creature', 'locate-object']) {
+    const used = must(activate(catalog, original, request('e0', 'locate', 'a', { outcome }), ids('a'))).choices;
+    expect(activate(catalog, used, request('e0', 'locate', 'b', { outcome: outcome === 'locate-creature' ? 'locate-object' : 'locate-creature' }), ids('b')).ok).toBe(false);
+  }
+  const stored = barbarian({ inventory: inventory([{ ...worn('ring-of-the-sophisticate'), location: 'stored' }]) });
+  expect(activate(catalog, stored, request('e0', 'locate', 'c', { outcome: 'locate-object' }), ids('c')).ok).toBe(false);
+});

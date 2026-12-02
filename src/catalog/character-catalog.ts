@@ -69,6 +69,10 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
     const book = reprintBook('features', feature.id);
     if (book !== undefined) sourceByKind.features[feature.id] = book;
   }
+  for (const item of catalog.items) {
+    const book = reprintBook('items', item.id);
+    if (book !== undefined) sourceByKind.items[item.id] = book;
+  }
   // Campaign traits share the standard trait allowance with APG traits.
   if (!catalog.choiceGrants.some(({ id }) => id === traitGrant)) {
     const grant = base.choiceGrants.find(({ id }) => id === traitGrant);

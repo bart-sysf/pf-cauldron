@@ -723,7 +723,7 @@ const manifest = z.strictObject({
   defaultOff: z.literal(true).optional(),
 });
 
-const reprintKind = z.enum(['choice-options', 'choice-grants', 'features']);
+const reprintKind = z.enum(['choice-options', 'choice-grants', 'features', 'items']);
 
 export const documentSchema = z.discriminatedUnion('kind', [
   manifest,

@@ -133,3 +133,7 @@ The Core race traits Obsessive, Adaptability, Bonus feat and Skilled are listed 
 Core Rulebook, including separate entries for printed price variants.
 The rules notes are original text.
 [Core Rulebook wondrous items](https://legacy.aonprd.com/coreRulebook/magicItems/wondrousItems.html)
+
+## Magic rings
+
+`items-rings.yaml` adds 31 ring records from the workspace magic ring ledger (2026-12-02), using original rules summaries and printed variant and pair prices. Existing IDs and owners remain unchanged. Core and APG rings are reprinted in UE; Ring of Maniacal Devices remains UE-owned with an APG reprint. Ring of Continuation uses Paizo’s corrected 10-minutes-per-level threshold. Only the five listed passive bonuses and three configured powers are automated; other mechanics remain reference notes for play at the table.

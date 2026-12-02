@@ -80,3 +80,7 @@ The ten Alchemist-only formula records, component doses and Bomber’s Eye remin
 Advanced Player’s Guide, including separate entries for printed price variants.
 The rules notes are original text.
 [Advanced Player’s Guide wondrous items](https://legacy.aonprd.com/advancedPlayersGuide/magicItems/wondrousItems.html)
+
+## Magic rings
+
+`items-rings.yaml` adds 17 ring records from the workspace magic ring ledger (2026-12-02), using original rules summaries and printed variant and pair prices. Existing IDs and owners remain unchanged. Core and APG rings are reprinted in UE; Ring of Maniacal Devices remains UE-owned with an APG reprint. Ring of Continuation uses Paizo’s corrected 10-minutes-per-level threshold. Only the five listed passive bonuses and three configured powers are automated; other mechanics remain reference notes for play at the table.
