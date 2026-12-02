@@ -1,4 +1,4 @@
-import type { AbilityId, Catalog, CharacterClass, Spell } from '../catalog/types';
+import type { AbilityId, Catalog, CharacterClass, Effect, Spell } from '../catalog/types';
 import { opposedSpellReason } from './spell-preparation';
 import { cureSpellId } from './spell-casting';
 import { domainSpellGrants } from './domains';
@@ -95,9 +95,38 @@ function startingCantrips(catalog: Catalog, classId: string, features: ReadonlyS
     spellLevelFor(spell, classId) === 0 && (spell.id === 'read-magic' || !opposition.has(spell.school)));
 }
 
+/** Casting-score effects (ARG elemental and fiendish affinities) that apply to one class: any `requires` ID is held. */
+export function castingScoreBonus(owned: readonly { effect: Effect }[], classId: string, holds: (id: string) => boolean) {
+  return owned.reduce((sum, { effect }) => effect.kind === 'casting-score' && effect.classId === classId
+    && effect.requires.some(holds) ? sum + effect.value : sum, 0);
+}
+
+/** The casting-score bonus a race's own traits give one class, for paths that run before owned effects are known. */
+export function raceCastingBonus(catalog: Catalog, raceId: string | undefined, classId: string, held: ReadonlySet<string>) {
+  if (!raceId) return 0;
+  const effects = catalog.features.flatMap(({ source, effects: list }) =>
+    source.kind === 'race' && source.raceId === raceId ? list.map((effect) => ({ effect })) : []);
+  return castingScoreBonus(effects, classId, (id) => held.has(id));
+}
+
+/** Extra caster level for a domain-slot spell from an ARG domain affinity (cleric `fire` → `cleric-domain-fire`). */
+export function domainSpellBonus(owned: readonly { effect: Effect }[], classId: string, domain: string | undefined) {
+  if (!domain) return 0;
+  const option = classId === 'druid' ? `druid-bond-${domain}` : `cleric-domain-${domain}`;
+  return owned.reduce((sum, { effect }) => effect.kind === 'domain-caster-level' && effect.options.includes(option) ? sum + effect.value : sum, 0);
+}
+
+/** The modifier a class casts with: its ability's current score plus any casting-score bonus. */
+export function castingModifier(abilities: Record<AbilityId, { score: number | null; modifier: number | null }>,
+  casting: { ability: AbilityId; scoreBonus?: number }) {
+  const current = abilities[casting.ability];
+  if (!casting.scoreBonus || current.score === null) return current.modifier ?? 0;
+  return Math.floor((current.score + casting.scoreBonus - 10) / 2);
+}
+
 export function classCasting(catalog: Catalog, characterClass: CharacterClass, level: number, score: number | null,
   featureIds: ReadonlySet<string>, learnedIds: ReadonlySet<string>, oracle?: OracleSpellContext,
-  magusOrigins?: ReadonlyMap<string, MagusSpellOrigin>) {
+  magusOrigins?: ReadonlyMap<string, MagusSpellOrigin>, scoreBonus = 0) {
   const progression = characterClass.progression;
   const casting = progression?.casting;
   if (!casting) return undefined;
@@ -184,6 +213,7 @@ export function classCasting(catalog: Catalog, characterClass: CharacterClass, l
   return {
     casterLevel, ability: casting.ability as AbilityId, slots, learned, granted, ...oracleCasting, ...witchCasting,
     ...(borrowed ? { spellLevels: borrowed, magusSpellOrigins } : {}),
+    ...(scoreBonus ? { scoreBonus } : {}),
   };
 }
 

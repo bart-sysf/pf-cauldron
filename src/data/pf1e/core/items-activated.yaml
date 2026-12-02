@@ -144,26 +144,126 @@ entries:
             name: Successful Will save
             effects:
               - { target: target, label: Shaken, duration: { kind: rounds, rounds: 1 }, clock: reported, expiry: [] }
-  - id: staff-of-transmutation
-    name: "Staff of transmutation"
-    type: gear
+  - type: gear
     section: adventuring
+    id: staff-of-transmutation
+    name: Staff of transmutation
     price: 8200000
     weight: 5
-    note: "Caster level 13. Shares one pool of up to 10 charges across all its spells."
+    note: Caster level 13. 10 charges shared by its spells. Recharge with a 6th-level spell or slot.
     activationResources:
-      charges: { kind: charges, capacity: 10, reset: recharge }
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
     activations:
+      - id: alter-self
+        name: Alter Self
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: alter-self
+          level: 2
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Assume the form of a Small or Medium humanoid and gain the form’s listed traits.
+        outcomes:
+          - id: cast
+            effects: []
       - id: blink
         name: Blink
-        action: { kind: standard }
+        action:
+          kind: standard
         placement: held
-        spend: { resource: charges, amount: 1 }
-        rules: 1 charge. Caster level 13, or the wielder's if higher. Lasts 1 round per level, dismissible.
+        spell:
+          id: blink
+          level: 3
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Shift between the Material and Ethereal planes for 1 round per caster level.
         outcomes:
           - id: blinking
             effects:
-              - { target: self, label: Blink, duration: { kind: per-level, perLevel: 1, casterLevel: 13 }, clock: owner-round, expiry: [dismiss, lose-placement, end-encounter] }
+              - target: self
+                label: Blink
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 13
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - lose-placement
+                  - end-encounter
+      - id: expeditious-retreat
+        name: Expeditious Retreat
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: expeditious-retreat
+          level: 1
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Increase your land speed by 30 feet as an enhancement bonus.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: baleful-polymorph
+        name: Baleful Polymorph
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: baleful-polymorph
+          level: 5
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Turn the target into a Small or smaller animal, potentially replacing its mind as well.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: polymorph
+        name: Polymorph
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: polymorph
+          level: 5
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Give a willing subject one of several creature forms with the corresponding traits.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: disintegrate
+        name: Disintegrate
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: disintegrate
+          level: 6
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. A ranged touch ray deals 2d6 per caster level (maximum 40d6) or 5d6 on a successful Fortitude save, and can destroy matter.
+        outcomes:
+          - id: cast
+            effects: []
   - id: major-cloak-of-displacement
     name: "Cloak of displacement, major"
     type: wondrous

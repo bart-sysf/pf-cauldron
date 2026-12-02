@@ -102,7 +102,7 @@ it('offers four weapons and counts only the selected weapon for feat prerequisit
 it('loads ten one-weapon feats per UE weapon, with focused bonuses only on that weapon', () => {
   const feats = coreCatalog.feats.filter(({ id }) => coreCatalog.sourceIdByKind.feats[id] === 'ue');
   expect(feats).toHaveLength(930);
-  const weapons = coreCatalog.items.filter(({ id, type }) => type === 'weapon' && coreCatalog.sourceIdByKind.items[id] === 'ue');
+  const weapons = coreCatalog.items.filter((item) => item.type === 'weapon' && !item.fixed && coreCatalog.sourceIdByKind.items[item.id] === 'ue');
   for (const { id } of weapons) expect(feats.filter(({ parameter }) => parameter?.target === id)).toHaveLength(10);
   expect(feats.find(({ id }) => id === 'weapon-focus-katana')?.name).toBe('Weapon Focus (Katana)');
   const result = sheet(samurai());

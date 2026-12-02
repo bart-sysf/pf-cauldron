@@ -1,0 +1,533 @@
+# Advanced Race Guide featured race traits. Collected 2026-12-02 from the legacy PRD
+# (https://legacy.aonprd.com/advancedRaceGuide/featuredRaces.html), Open Game Content under the OGL 1.0a.
+kind: features
+entries:
+  # Aasimar
+  - id: aasimar-darkvision
+    name: "Darkvision"
+    source: { kind: race, raceId: aasimar }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: aasimar-skilled
+    name: "Skilled"
+    source: { kind: race, raceId: aasimar }
+    summary: "+2 on Diplomacy and Perception checks."
+    effects:
+      - {"kind": "skill-modifier", "skill": "diplomacy", "value": 2, "bonusType": "racial"}
+      - {"kind": "skill-modifier", "skill": "perception", "value": 2, "bonusType": "racial"}
+  - id: aasimar-daylight
+    name: "Spell-like ability"
+    source: { kind: race, raceId: aasimar }
+    type: Sp
+    uses: { amount: 1, per: day }
+    summary: "Cast daylight once per day at a caster level equal to your class level."
+    effects: []
+  - id: aasimar-celestial-resistance
+    name: "Celestial resistance"
+    source: { kind: race, raceId: aasimar }
+    summary: "Acid, cold and electricity resistance 5."
+    effects:
+      - {"kind": "defense", "defense": "resist", "label": "acid", "value": 5}
+      - {"kind": "defense", "defense": "resist", "label": "cold", "value": 5}
+      - {"kind": "defense", "defense": "resist", "label": "electricity", "value": 5}
+  # Catfolk
+  - id: catfolk-low-light-vision
+    name: "Low-light vision"
+    source: { kind: race, raceId: catfolk }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - {"kind": "rule-feature", "id": "low-light-vision"}
+      - {"kind": "defense", "defense": "sense", "label": "Low-light vision"}
+  - id: catfolk-cats-luck
+    name: "Cat's luck"
+    source: { kind: race, raceId: catfolk }
+    type: Ex
+    uses: { amount: 1, per: day }
+    summary: "Once per day, roll a Reflex save twice and take the better result. Decide before rolling."
+    effects: []
+  - id: catfolk-natural-hunter
+    name: "Natural hunter"
+    source: { kind: race, raceId: catfolk }
+    summary: "+2 on Perception, Stealth and Survival checks."
+    effects:
+      - {"kind": "skill-modifier", "skill": "perception", "value": 2, "bonusType": "racial"}
+      - {"kind": "skill-modifier", "skill": "stealth", "value": 2, "bonusType": "racial"}
+      - {"kind": "skill-modifier", "skill": "survival", "value": 2, "bonusType": "racial"}
+  - id: catfolk-sprinter
+    name: "Sprinter"
+    source: { kind: race, raceId: catfolk }
+    summary: "+10 feet of speed when charging, running or withdrawing."
+    effects:
+      - {"kind": "stat-modifier", "stat": "speed", "value": 10, "vs": "when charging, running or withdrawing"}
+  # Dhampir
+  - id: dhampir-senses
+    name: "Senses"
+    source: { kind: race, raceId: dhampir }
+    summary: "Low-light vision, and darkvision out to 60 feet."
+    effects:
+      - {"kind": "rule-feature", "id": "low-light-vision"}
+      - {"kind": "defense", "defense": "sense", "label": "Low-light vision"}
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: dhampir-manipulative
+    name: "Manipulative"
+    source: { kind: race, raceId: dhampir }
+    summary: "+2 on Bluff and Perception checks."
+    effects:
+      - {"kind": "skill-modifier", "skill": "bluff", "value": 2, "bonusType": "racial"}
+      - {"kind": "skill-modifier", "skill": "perception", "value": 2, "bonusType": "racial"}
+  - id: dhampir-undead-resistance
+    name: "Undead resistance"
+    source: { kind: race, raceId: dhampir }
+    summary: "+2 on saves against disease and mind-affecting effects."
+    effects:
+      - {"kind": "stat-modifier", "stat": "saves", "value": 2, "bonusType": "racial", "vs": "disease and mind-affecting effects"}
+  - id: dhampir-light-sensitivity
+    name: "Light sensitivity"
+    source: { kind: race, raceId: dhampir }
+    summary: "Dazzled in bright sunlight or within a daylight spell."
+    effects: []
+  - id: dhampir-negative-energy-affinity
+    name: "Negative energy affinity"
+    source: { kind: race, raceId: dhampir }
+    summary: "Positive energy harms you and negative energy heals you, as for an undead creature."
+    effects: []
+  - id: dhampir-detect-undead
+    name: "Spell-like ability"
+    source: { kind: race, raceId: dhampir }
+    type: Sp
+    uses: { amount: 3, per: day }
+    summary: "Cast detect undead three times per day at a caster level equal to your class level."
+    effects: []
+  - id: dhampir-resist-level-drain
+    name: "Resist level drain"
+    source: { kind: race, raceId: dhampir }
+    summary: "Take no penalties from energy drain. Negative levels vanish after 24 hours without a save, though you still die if they equal your Hit Dice."
+    effects: []
+  # Drow
+  - id: drow-darkvision
+    name: "Darkvision"
+    source: { kind: race, raceId: drow }
+    summary: "See in the dark out to 120 feet."
+    effects:
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 120}
+  - id: drow-immunities
+    name: "Drow immunities"
+    source: { kind: race, raceId: drow }
+    summary: "Immune to magic sleep and +2 on saves against enchantment spells and effects."
+    effects:
+      - {"kind": "defense", "defense": "immunity", "label": "magic sleep effects"}
+      - {"kind": "stat-modifier", "stat": "saves", "value": 2, "bonusType": "racial", "vs": "enchantment spells and effects"}
+  - id: drow-keen-senses
+    name: "Keen senses"
+    source: { kind: race, raceId: drow }
+    summary: "+2 on Perception checks."
+    effects:
+      - {"kind": "skill-modifier", "skill": "perception", "value": 2, "bonusType": "racial"}
+  - id: drow-poison-use
+    name: "Poison use"
+    source: { kind: race, raceId: drow }
+    summary: "Never risk poisoning yourself when applying poison."
+    effects: []
+  - id: drow-spell-resistance
+    name: "Spell resistance"
+    source: { kind: race, raceId: drow }
+    summary: "Spell resistance equal to 6 + your class levels."
+    effects:
+      - {"kind": "defense", "defense": "sr", "label": "Spell resistance", "value": {"base": 6, "level": {}}}
+  - id: drow-dancing-lights
+    name: "Dancing lights"
+    source: { kind: race, raceId: drow }
+    type: Sp
+    uses: { amount: 1, per: day }
+    summary: "Cast dancing lights once per day at a caster level equal to your character level."
+    effects: []
+  - id: drow-darkness
+    name: "Darkness"
+    source: { kind: race, raceId: drow }
+    type: Sp
+    uses: { amount: 1, per: day }
+    summary: "Cast darkness once per day at a caster level equal to your character level."
+    effects: []
+  - id: drow-faerie-fire
+    name: "Faerie fire"
+    source: { kind: race, raceId: drow }
+    type: Sp
+    uses: { amount: 1, per: day }
+    summary: "Cast faerie fire once per day at a caster level equal to your character level."
+    effects: []
+  - id: drow-light-blindness
+    name: "Light blindness"
+    source: { kind: race, raceId: drow }
+    summary: "Blinded for 1 round by sudden bright light, then dazzled while in it."
+    effects: []
+  - id: drow-weapon-familiarity
+    name: "Weapon familiarity"
+    source: { kind: race, raceId: drow }
+    summary: "Proficient with hand crossbows, rapiers and short swords."
+    effects:
+      - {"kind": "proficiency", "id": "hand-crossbow"}
+      - {"kind": "proficiency", "id": "rapier"}
+      - {"kind": "proficiency", "id": "short-sword"}
+  # Fetchling
+  - id: fetchling-darkvision
+    name: "Darkvision"
+    source: { kind: race, raceId: fetchling }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: fetchling-low-light-vision
+    name: "Low-light vision"
+    source: { kind: race, raceId: fetchling }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - {"kind": "rule-feature", "id": "low-light-vision"}
+      - {"kind": "defense", "defense": "sense", "label": "Low-light vision"}
+  - id: fetchling-skilled
+    name: "Skilled"
+    source: { kind: race, raceId: fetchling }
+    summary: "+2 on Knowledge (planes) and Stealth checks."
+    effects:
+      - {"kind": "skill-modifier", "skill": "knowledge-planes", "value": 2, "bonusType": "racial"}
+      - {"kind": "skill-modifier", "skill": "stealth", "value": 2, "bonusType": "racial"}
+  - id: fetchling-shadow-blending
+    name: "Shadow blending"
+    source: { kind: race, raceId: fetchling }
+    type: Su
+    summary: "In dim light, attacks against you have a 50% miss chance instead of 20%. This is not total concealment."
+    effects: []
+  - id: fetchling-shadowy-resistance
+    name: "Shadowy resistance"
+    source: { kind: race, raceId: fetchling }
+    summary: "Cold and electricity resistance 5."
+    effects:
+      - {"kind": "defense", "defense": "resist", "label": "cold", "value": 5}
+      - {"kind": "defense", "defense": "resist", "label": "electricity", "value": 5}
+  - id: fetchling-disguise-self
+    name: "Disguise self"
+    source: { kind: race, raceId: fetchling }
+    type: Sp
+    uses: { amount: 1, per: day }
+    summary: "Cast disguise self once per day, as any humanoid form, at a caster level equal to your Hit Dice."
+    effects: []
+  - id: fetchling-shadow-walk
+    name: "Shadow walk"
+    source: { kind: race, raceId: fetchling }
+    type: Sp
+    minLevel: 9
+    uses: { amount: 1, per: day }
+    summary: "From character level 9, cast shadow walk on yourself only once per day."
+    effects: []
+  - id: fetchling-plane-shift
+    name: "Plane shift"
+    source: { kind: race, raceId: fetchling }
+    type: Sp
+    minLevel: 13
+    uses: { amount: 1, per: day }
+    summary: "From character level 13, cast plane shift on yourself once per day, to the Shadow Plane or the Material Plane only."
+    effects: []
+  # Goblin
+  - id: goblin-darkvision
+    name: "Darkvision"
+    source: { kind: race, raceId: goblin }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: goblin-fast
+    name: "Fast"
+    source: { kind: race, raceId: goblin }
+    summary: "Base speed 30 feet despite your Small size."
+    effects: []
+  - id: goblin-skilled
+    name: "Skilled"
+    source: { kind: race, raceId: goblin }
+    summary: "+4 on Ride and Stealth checks."
+    effects:
+      - {"kind": "skill-modifier", "skill": "ride", "value": 4, "bonusType": "racial"}
+      - {"kind": "skill-modifier", "skill": "stealth", "value": 4, "bonusType": "racial"}
+  # Hobgoblin
+  - id: hobgoblin-darkvision
+    name: "Darkvision"
+    source: { kind: race, raceId: hobgoblin }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: hobgoblin-sneaky
+    name: "Sneaky"
+    source: { kind: race, raceId: hobgoblin }
+    summary: "+4 on Stealth checks."
+    effects:
+      - {"kind": "skill-modifier", "skill": "stealth", "value": 4, "bonusType": "racial"}
+  # Ifrit
+  - id: ifrit-darkvision
+    name: "Darkvision"
+    source: { kind: race, raceId: ifrit }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: ifrit-burning-hands
+    name: "Spell-like ability"
+    source: { kind: race, raceId: ifrit }
+    type: Sp
+    uses: { amount: 1, per: day }
+    summary: "Cast burning hands once per day at your level (DC 11 + Charisma modifier)."
+    effects: []
+  - id: ifrit-energy-resistance
+    name: "Energy resistance"
+    source: { kind: race, raceId: ifrit }
+    summary: "Fire resistance 5."
+    effects:
+      - {"kind": "defense", "defense": "resist", "label": "fire", "value": 5}
+  - id: ifrit-fire-affinity
+    name: "Fire affinity"
+    source: { kind: race, raceId: ifrit }
+    summary: "Elemental (fire) sorcerers treat Charisma as 2 higher; Fire domain casters use its powers and spells at +1 caster level."
+    effects:
+      - {"kind": "casting-score", "classId": "sorcerer", "value": 2, "requires": ["sorcerer-element-fire"]}
+      - {"kind": "domain-caster-level", "options": ["cleric-domain-fire", "druid-bond-fire"], "value": 1}
+  # Kobold
+  - id: kobold-darkvision
+    name: "Darkvision"
+    source: { kind: race, raceId: kobold }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: kobold-armor
+    name: "Armor"
+    source: { kind: race, raceId: kobold }
+    summary: "+1 natural armor bonus."
+    effects:
+      - {"kind": "stat-modifier", "stat": "ac", "value": 1, "bonusType": "natural"}
+  - id: kobold-crafty
+    name: "Crafty"
+    source: { kind: race, raceId: kobold }
+    summary: "+2 on Craft (traps), Perception and Profession (miner); Craft (traps) and Stealth are always class skills."
+    effects:
+      - {"kind": "skill-modifier", "skill": "craft-traps", "value": 2, "bonusType": "racial"}
+      - {"kind": "skill-modifier", "skill": "perception", "value": 2, "bonusType": "racial"}
+      - {"kind": "skill-modifier", "skill": "profession-miner", "value": 2, "bonusType": "racial"}
+      - {"kind": "class-skill", "skill": "craft-traps"}
+      - {"kind": "class-skill", "skill": "stealth"}
+  - id: kobold-light-sensitivity
+    name: "Light sensitivity"
+    source: { kind: race, raceId: kobold }
+    summary: "Dazzled in bright sunlight or within a daylight spell."
+    effects: []
+  # Orc
+  - id: orc-darkvision
+    name: "Darkvision"
+    source: { kind: race, raceId: orc }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: orc-light-sensitivity
+    name: "Light sensitivity"
+    source: { kind: race, raceId: orc }
+    summary: "Dazzled in bright sunlight or within a daylight spell."
+    effects: []
+  - id: orc-ferocity
+    name: "Ferocity"
+    source: { kind: race, raceId: orc }
+    type: Ex
+    summary: "Keep fighting below 0 hit points: staggered, and lose 1 hit point each round."
+    effects: []
+  - id: orc-weapon-familiarity
+    name: "Weapon familiarity"
+    source: { kind: race, raceId: orc }
+    summary: "Proficient with greataxes and falchions, and treats orc weapons as martial."
+    effects:
+      - {"kind": "proficiency", "id": "greataxe"}
+      - {"kind": "proficiency", "id": "falchion"}
+  # Oread
+  - id: oread-darkvision
+    name: "Darkvision"
+    source: { kind: race, raceId: oread }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: oread-magic-stone
+    name: "Spell-like ability"
+    source: { kind: race, raceId: oread }
+    type: Sp
+    uses: { amount: 1, per: day }
+    summary: "Cast magic stone once per day at your level (DC 11 + Charisma modifier)."
+    effects: []
+  - id: oread-energy-resistance
+    name: "Energy resistance"
+    source: { kind: race, raceId: oread }
+    summary: "Acid resistance 5."
+    effects:
+      - {"kind": "defense", "defense": "resist", "label": "acid", "value": 5}
+  - id: oread-earth-affinity
+    name: "Earth affinity"
+    source: { kind: race, raceId: oread }
+    summary: "Elemental (earth) sorcerers treat Charisma as 2 higher; Earth domain clerics use its powers and spells at +1 caster level."
+    effects:
+      - {"kind": "casting-score", "classId": "sorcerer", "value": 2, "requires": ["sorcerer-element-earth"]}
+      - {"kind": "domain-caster-level", "options": ["cleric-domain-earth"], "value": 1}
+  # Ratfolk
+  - id: ratfolk-darkvision
+    name: "Darkvision"
+    source: { kind: race, raceId: ratfolk }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: ratfolk-rodent-empathy
+    name: "Rodent empathy"
+    source: { kind: race, raceId: ratfolk }
+    summary: "+4 on Handle Animal checks to influence rodents."
+    effects:
+      - {"kind": "skill-modifier", "skill": "handle-animal", "value": 4, "bonusType": "racial", "vs": "to influence rodents"}
+  - id: ratfolk-swarming
+    name: "Swarming"
+    source: { kind: race, raceId: ratfolk }
+    summary: "Two ratfolk can share a square, and flank a foe they both attack from it."
+    effects: []
+  - id: ratfolk-tinker
+    name: "Tinker"
+    source: { kind: race, raceId: ratfolk }
+    summary: "+2 on Craft (alchemy), Perception and Use Magic Device checks."
+    effects:
+      - {"kind": "skill-modifier", "skill": "craft-alchemy", "value": 2, "bonusType": "racial"}
+      - {"kind": "skill-modifier", "skill": "perception", "value": 2, "bonusType": "racial"}
+      - {"kind": "skill-modifier", "skill": "use-magic-device", "value": 2, "bonusType": "racial"}
+  # Sylph
+  - id: sylph-darkvision
+    name: "Darkvision"
+    source: { kind: race, raceId: sylph }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: sylph-feather-fall
+    name: "Spell-like ability"
+    source: { kind: race, raceId: sylph }
+    type: Sp
+    uses: { amount: 1, per: day }
+    summary: "Cast feather fall once per day at your level."
+    effects: []
+  - id: sylph-energy-resistance
+    name: "Energy resistance"
+    source: { kind: race, raceId: sylph }
+    summary: "Electricity resistance 5."
+    effects:
+      - {"kind": "defense", "defense": "resist", "label": "electricity", "value": 5}
+  - id: sylph-air-affinity
+    name: "Air affinity"
+    source: { kind: race, raceId: sylph }
+    summary: "Elemental (air) sorcerers treat Charisma as 2 higher; Air domain casters use its powers and spells at +1 caster level."
+    effects:
+      - {"kind": "casting-score", "classId": "sorcerer", "value": 2, "requires": ["sorcerer-element-air"]}
+      - {"kind": "domain-caster-level", "options": ["cleric-domain-air", "druid-bond-air"], "value": 1}
+  # Tengu
+  - id: tengu-low-light-vision
+    name: "Low-light vision"
+    source: { kind: race, raceId: tengu }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - {"kind": "rule-feature", "id": "low-light-vision"}
+      - {"kind": "defense", "defense": "sense", "label": "Low-light vision"}
+  - id: tengu-sneaky
+    name: "Sneaky"
+    source: { kind: race, raceId: tengu }
+    summary: "+2 on Perception and Stealth checks."
+    effects:
+      - {"kind": "skill-modifier", "skill": "perception", "value": 2, "bonusType": "racial"}
+      - {"kind": "skill-modifier", "skill": "stealth", "value": 2, "bonusType": "racial"}
+  - id: tengu-gifted-linguist
+    name: "Gifted linguist"
+    source: { kind: race, raceId: tengu }
+    summary: "+4 on Linguistics checks, and learn two languages for each rank in Linguistics."
+    effects:
+      - {"kind": "skill-modifier", "skill": "linguistics", "value": 4, "bonusType": "racial"}
+  - id: tengu-swordtrained
+    name: "Swordtrained"
+    source: { kind: race, raceId: tengu }
+    summary: "Proficient with swordlike weapons."
+    effects:
+      - {"kind": "proficiency", "id": "bastard-sword"}
+      - {"kind": "proficiency", "id": "dagger"}
+      - {"kind": "proficiency", "id": "elven-curve-blade"}
+      - {"kind": "proficiency", "id": "falchion"}
+      - {"kind": "proficiency", "id": "greatsword"}
+      - {"kind": "proficiency", "id": "kukri"}
+      - {"kind": "proficiency", "id": "longsword"}
+      - {"kind": "proficiency", "id": "punching-dagger"}
+      - {"kind": "proficiency", "id": "rapier"}
+      - {"kind": "proficiency", "id": "scimitar"}
+      - {"kind": "proficiency", "id": "short-sword"}
+      - {"kind": "proficiency", "id": "two-bladed-sword"}
+  - id: tengu-natural-weapon
+    name: "Natural weapon"
+    source: { kind: race, raceId: tengu }
+    summary: "A bite attack for 1d3 damage."
+    effects:
+      - {"kind": "natural-attack", "id": "bite", "name": "Bite", "damage": {"small": "1d2", "medium": "1d3"}, "damageType": "B/P/S"}
+  # Tiefling
+  - id: tiefling-darkvision
+    name: "Darkvision"
+    source: { kind: race, raceId: tiefling }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: tiefling-skilled
+    name: "Skilled"
+    source: { kind: race, raceId: tiefling }
+    summary: "+2 on Bluff and Stealth checks."
+    effects:
+      - {"kind": "skill-modifier", "skill": "bluff", "value": 2, "bonusType": "racial"}
+      - {"kind": "skill-modifier", "skill": "stealth", "value": 2, "bonusType": "racial"}
+  - id: tiefling-darkness
+    name: "Spell-like ability"
+    source: { kind: race, raceId: tiefling }
+    type: Sp
+    uses: { amount: 1, per: day }
+    summary: "Cast darkness once per day at a caster level equal to your class level."
+    effects: []
+  - id: tiefling-fiendish-resistance
+    name: "Fiendish resistance"
+    source: { kind: race, raceId: tiefling }
+    summary: "Cold, electricity and fire resistance 5."
+    effects:
+      - {"kind": "defense", "defense": "resist", "label": "cold", "value": 5}
+      - {"kind": "defense", "defense": "resist", "label": "electricity", "value": 5}
+      - {"kind": "defense", "defense": "resist", "label": "fire", "value": 5}
+  - id: tiefling-fiendish-sorcery
+    name: "Fiendish sorcery"
+    source: { kind: race, raceId: tiefling }
+    summary: "Abyssal or Infernal bloodline sorcerers treat Charisma as 2 higher for sorcerer class abilities."
+    effects:
+      - {"kind": "casting-score", "classId": "sorcerer", "value": 2, "requires": ["sorcerer-bloodline-abyssal", "sorcerer-bloodline-infernal"]}
+  # Undine
+  - id: undine-swim
+    name: "Swim"
+    source: { kind: race, raceId: undine }
+    summary: "Swim speed 30 feet; Swim is always a class skill."
+    effects:
+      - {"kind": "defense", "defense": "movement", "label": "Swim", "value": 30}
+      - {"kind": "class-skill", "skill": "swim"}
+  - id: undine-darkvision
+    name: "Darkvision"
+    source: { kind: race, raceId: undine }
+    summary: "See in the dark out to 60 feet."
+    effects:
+      - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: undine-hydraulic-push
+    name: "Spell-like ability"
+    source: { kind: race, raceId: undine }
+    type: Sp
+    uses: { amount: 1, per: day }
+    summary: "Cast hydraulic push once per day at your level."
+    effects: []
+  - id: undine-energy-resistance
+    name: "Energy resistance"
+    source: { kind: race, raceId: undine }
+    summary: "Cold resistance 5."
+    effects:
+      - {"kind": "defense", "defense": "resist", "label": "cold", "value": 5}
+  - id: undine-water-affinity
+    name: "Water affinity"
+    source: { kind: race, raceId: undine }
+    summary: "Elemental (water) sorcerers treat Charisma as 2 higher; Water domain clerics use its powers and spells at +1 caster level."
+    effects:
+      - {"kind": "casting-score", "classId": "sorcerer", "value": 2, "requires": ["sorcerer-element-water"]}
+      - {"kind": "domain-caster-level", "options": ["cleric-domain-water"], "value": 1}

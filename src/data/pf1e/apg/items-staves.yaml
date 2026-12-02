@@ -1,0 +1,1817 @@
+kind: items
+entries:
+  - type: gear
+    section: adventuring
+    id: staff-of-bolstering
+    name: Staff of Bolstering
+    price: 4160000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 3rd-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: bear-s-endurance
+        name: Bear's Endurance
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: bear-s-endurance
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Increase Constitution by +4 enhancement.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: bull-s-strength
+        name: Bull's Strength
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: bull-s-strength
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Increase Strength by +4 enhancement.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: cat-s-grace
+        name: Cat's Grace
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: cat-s-grace
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Increase Dexterity by +4 enhancement.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: magic-weapon-greater
+        name: Magic Weapon, Greater
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: magic-weapon-greater
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Grant enhancement to a weapon or ammunition, increasing with caster level to +5.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-cackling-wrath
+    name: Staff of Cackling Wrath
+    price: 4720000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 5th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: blindness-deafness
+        name: Blindness/Deafness
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: blindness-deafness
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Permanently blind or deafen one living creature on a failed Fortitude save.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: charm-person
+        name: Charm Person
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: charm-person
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Make one humanoid regard you as a trusted friend if it fails a Will save.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: hold-person
+        name: Hold Person
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: hold-person
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Paralyze a humanoid on a failed Will save, with repeated saves to end the spell.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Hold Person
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: inflict-moderate-wounds
+        name: Inflict Moderate Wounds
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: inflict-moderate-wounds
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Deal 2d8 plus 1 per caster level (maximum +10) negative-energy damage by touch, or heal undead.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: baleful-polymorph
+        name: Baleful Polymorph
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: baleful-polymorph
+          level: 5
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Turn the target into a Small or smaller animal, potentially replacing its mind as well.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: bestow-curse
+        name: Bestow Curse
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: bestow-curse
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Impose a lasting curse such as an ability penalty, broad roll penalties, or a chance to lose actions.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: vampiric-touch
+        name: Vampiric touch
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: vampiric-touch
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A melee touch deals 1d6 per two caster levels and gives temporary hit points equal to the damage dealt.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-hoarding
+    name: Staff of Hoarding
+    price: 5586600
+    weight: 5
+    note: Caster level 11. 10 charges shared by its spells. Recharge with a 5th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: identify
+        name: Identify
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: identify
+          level: 1
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Use enhanced detect magic to identify magic item properties with a +10 Spellcraft bonus.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Identify
+                duration:
+                  kind: per-level
+                  perLevel: 3
+                  casterLevel: 11
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: locate-object
+        name: Locate Object
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: locate-object
+          level: 2
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Sense the direction to a familiar object or the nearest example of a kind.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: magic-aura
+        name: Magic Aura
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: magic-aura
+          level: 1
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Make an item register as nonmagical or show a different magical aura.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: secret-chest
+        name: Secret Chest
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: secret-chest
+          level: 5
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Hide a prepared chest on the Ethereal Plane and retrieve it with its replica.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: legend-lore
+        name: Legend Lore
+        action:
+          kind: minutes
+          text: see text
+        placement: held
+        spell:
+          id: legend-lore
+          level: 4
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. Learn significant legends about a person, place or object, with casting time depending on familiarity.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-journeys
+    name: Staff of Journeys
+    price: 2720000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 4th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: detect-snares-and-pits
+        name: Detect Snares and Pits
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: detect-snares-and-pits
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Concentrate to find simple traps and natural hazards such as snares, pits and quicksand.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: endure-elements
+        name: Endure Elements
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: endure-elements
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Protect the subject from ordinary hot and cold environments.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: longstrider
+        name: Longstrider
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: longstrider
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Increase your land speed by 10 feet as an enhancement bonus.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: pass-without-trace
+        name: Pass without Trace
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: pass-without-trace
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Let creatures travel without tracks or scent that could be followed.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: freedom-of-movement
+        name: Freedom of Movement
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: freedom-of-movement
+          level: 4
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Move and attack normally through restraints, impediments and underwater combat.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-many-rays
+    name: Staff of Many Rays
+    price: 5720000
+    weight: 5
+    note: Caster level 11. 10 charges shared by its spells. Recharge with a 6th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: ray-of-enfeeblement
+        name: Ray of Enfeeblement
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: ray-of-enfeeblement
+          level: 1
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A ranged touch ray penalizes Strength, with a Fortitude save for half the penalty.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Ray of Enfeeblement
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 11
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: ray-of-exhaustion
+        name: Ray of Exhaustion
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: ray-of-exhaustion
+          level: 3
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A ranged touch ray exhausts a creature, or fatigues it if it saves.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: scorching-ray
+        name: Scorching Ray
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: scorching-ray
+          level: 2
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Fire ranged touch rays that each deal 4d6 fire damage.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: enervation
+        name: Enervation
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: enervation
+          level: 4
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A ranged touch ray bestows 1d4 temporary negative levels on a living creature.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: disintegrate
+        name: Disintegrate
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: disintegrate
+          level: 6
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. A ranged touch ray deals 2d6 per caster level (maximum 40d6) or 5d6 on a successful Fortitude save, and can destroy matter.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-obstacles
+    name: Staff of Obstacles
+    price: 5160000
+    weight: 5
+    note: Caster level 9. 10 charges shared by its spells. Recharge with a 5th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: arcane-lock
+        name: Arcane Lock
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: arcane-lock
+          level: 2
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Magically secure a door or container, increasing the DC to open it by 10.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: grease
+        name: Grease
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: grease
+          level: 1
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Make a surface slippery or an object difficult to hold.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: wind-wall
+        name: Wind Wall
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: wind-wall
+          level: 2
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Raise a wall of wind that deflects missiles and blocks gases and small flying creatures.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Wind Wall
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 9
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: wall-of-fire
+        name: Wall of Fire
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: wall-of-fire
+          level: 4
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Maintain concentration on a wall of fire, which lingers 1 round per caster level afterward.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Wall of Fire
+                duration:
+                  kind: concentration
+                  tailPerLevel: 1
+                  casterLevel: 9
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: wall-of-ice
+        name: Wall of Ice
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: wall-of-ice
+          level: 4
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Raise an ice wall or hemisphere that takes damage to breach and leaves cold behind when broken.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: wall-of-stone
+        name: Wall of Stone
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: wall-of-stone
+          level: 5
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. Join a new wall of stone to existing stone and shape it as needed.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-performance
+    name: Staff of Performance
+    price: 4880000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 3rd-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: calm-emotions
+        name: Calm Emotions
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: calm-emotions
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Suppress strong emotions and prevent violent actions while you concentrate; hostile action breaks the calm.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Calm Emotions
+                duration:
+                  kind: concentration
+                  maxPerLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: glibness
+        name: Glibness
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: glibness
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Gain +20 on Bluff checks to convince someone of a falsehood and resist magic that detects lies.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: hypnotic-pattern
+        name: Hypnotic Pattern
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: hypnotic-pattern
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Fascinate creatures up to a shared Hit Dice limit while concentrating and for two rounds after.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Hypnotic Pattern
+                duration:
+                  kind: concentration
+                  tail: 2
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: pyrotechnics
+        name: Pyrotechnics
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: pyrotechnics
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Turn an existing fire into blinding fireworks or a smoke cloud that weakens nearby creatures.
+        outcomes:
+          - id: fireworks
+            name: Blinded
+            effects:
+              - target: self
+                label: "Pyrotechnics: blinded"
+                duration:
+                  kind: dice
+                  count: 1
+                  sides: 4
+                  bonus: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: smoke
+            name: Smoke
+            effects:
+              - target: self
+                label: "Pyrotechnics: smoke"
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: enthrall
+        name: Enthrall
+        action:
+          kind: minutes
+          text: 1 round
+        placement: held
+        spell:
+          id: enthrall
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Hold a listening audience’s attention with a speech or performance.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: major-image
+        name: Major Image
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: major-image
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Create a moving illusion with sound, smell and temperature while concentrating, plus three rounds afterward.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Major Image
+                duration:
+                  kind: concentration
+                  tail: 3
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: sculpt-sound
+        name: Sculpt Sound
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: sculpt-sound
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Change existing sounds made by creatures or objects, including making them silent.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-revelations
+    name: Staff of Revelations
+    price: 5100800
+    weight: 5
+    note: Caster level 9. 10 charges shared by its spells. Recharge with a 5th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: augury
+        name: Augury
+        action:
+          kind: minutes
+          text: 1 minute
+        placement: held
+        spell:
+          id: augury
+          level: 2
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Learn whether an action planned within roughly half an hour is likely to bring weal, woe, both or neither.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: speak-with-dead
+        name: Speak with Dead
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: speak-with-dead
+          level: 3
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Ask a corpse a limited set of questions based on what it knew while alive.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: divination
+        name: Divination
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: divination
+          level: 4
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Receive often cryptic advice about a goal, event or activity within one week.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: commune
+        name: Commune
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: commune
+          level: 5
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. Ask a deity or its agents one yes-or-no question per caster level.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Commune
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 9
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - type: gear
+    section: adventuring
+    id: staff-of-rigor
+    name: Staff of Rigor
+    price: 2080000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 2nd-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: bane
+        name: Bane
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: bane
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Enemies take −1 on attacks and saves against fear if they fail a Will save.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: cause-fear
+        name: Cause Fear
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: cause-fear
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A living creature with 5 or fewer Hit Dice becomes frightened on a failed save or briefly shaken on a success.
+        outcomes:
+          - id: frightened
+            name: Frightened
+            effects:
+              - target: self
+                label: "Cause Fear: frightened"
+                duration:
+                  kind: dice
+                  count: 1
+                  sides: 4
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: shaken
+            name: Shaken
+            effects:
+              - target: self
+                label: "Cause Fear: shaken"
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: command
+        name: Command
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: command
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give one target a single-word command it must follow for one round on a failed Will save.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Command
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: magic-weapon
+        name: Magic Weapon
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: magic-weapon
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give one weapon a +1 enhancement bonus on attacks and damage.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: align-weapon
+        name: Align Weapon
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: align-weapon
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Give a weapon the chosen alignment for overcoming damage reduction.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-shrieking
+    name: Staff of Shrieking
+    price: 2880000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 4th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: shatter
+        name: Shatter
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: shatter
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Break fragile objects, damage a crystalline creature or destroy one solid object within the weight limit.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: sound-burst
+        name: Sound Burst
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: sound-burst
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Deal 1d8 sonic damage in a burst and stun creatures for one round on a failed Fortitude save.
+        outcomes:
+          - id: stunned
+            name: Stunned
+            effects:
+              - target: self
+                label: "Sound Burst: stunned"
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: no-effect
+            name: No effect
+            effects: []
+      - id: shout
+        name: Shout
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: shout
+          level: 4
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A cone deals sonic damage and can deafen creatures or damage brittle objects.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-slumber
+    name: Staff of Slumber
+    price: 8176600
+    weight: 5
+    note: Caster level 9. 10 charges shared by its spells. Recharge with a 5th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: deep-slumber
+        name: Deep Slumber
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: deep-slumber
+          level: 3
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Put up to 10 Hit Dice of creatures to sleep, starting with the lowest Hit Dice.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: ray-of-exhaustion
+        name: Ray of Exhaustion
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: ray-of-exhaustion
+          level: 3
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A ranged touch ray exhausts a creature, or fatigues it if it saves.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: dream
+        name: Dream
+        action:
+          kind: minutes
+          text: 1 minute
+        placement: held
+        spell:
+          id: dream
+          level: 5
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Deliver a message to a sleeping creature through a dream.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: nightmare
+        name: Nightmare
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: nightmare
+          level: 5
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Send a nightmare that deals damage and prevents restful sleep on a failed Will save.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: waves-of-fatigue
+        name: Waves of Fatigue
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: waves-of-fatigue
+          level: 5
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Fatigue living creatures in a cone without a saving throw.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: symbol-of-sleep
+        name: Symbol of Sleep
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: symbol-of-sleep
+          level: 5
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. Inscribe a rune that puts creatures with 10 or fewer Hit Dice to sleep when triggered.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-souls
+    name: Staff of Souls
+    price: 3280000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 4th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: deathwatch
+        name: Deathwatch
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: deathwatch
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Sense which nearby creatures are living, near death, dead, undead or otherwise neither alive nor dead.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: detect-undead
+        name: Detect Undead
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: detect-undead
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Concentrate to locate undead auras and learn their strength.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: gentle-repose
+        name: Gentle Repose
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: gentle-repose
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Prevent a corpse from decaying and extend the time in which it can be raised.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: speak-with-dead
+        name: Speak with Dead
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: speak-with-dead
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Ask a corpse a limited set of questions based on what it knew while alive.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: death-ward
+        name: Death Ward
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: death-ward
+          level: 4
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Protect a creature against negative energy, energy drain and death effects.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-stealth
+    name: Staff of Stealth
+    price: 3680000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 4th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: disguise-self
+        name: Disguise Self
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: disguise-self
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Change your apparent body, clothing and equipment without physically changing them.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: invisibility
+        name: Invisibility
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: invisibility
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Make the subject and its gear invisible until the duration ends or the subject attacks.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: nondetection
+        name: Nondetection
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: nondetection
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Make divinations against the warded creature or item require a caster-level check.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: invisibility-greater
+        name: Invisibility, Greater
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: invisibility-greater
+          level: 4
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Make the subject and its gear invisible, including while attacking.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Invisibility, Greater
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+  - type: gear
+    section: adventuring
+    id: staff-of-toxins
+    name: Staff of Toxins
+    price: 3420000
+    weight: 5
+    note: Caster level 9. 10 charges shared by its spells. Recharge with a 5th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: stinking-cloud
+        name: Stinking Cloud
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: stinking-cloud
+          level: 3
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Nauseate creatures in a cloud and briefly after they leave it.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Stinking Cloud
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 9
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: cloudkill
+        name: Cloudkill
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: cloudkill
+          level: 5
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A moving poison cloud kills weaker creatures and damages Constitution in stronger ones.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-traps
+    name: Staff of Traps
+    price: 5692500
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 3rd-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: alarm
+        name: Alarm
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: alarm
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A ward sounds or mentally alerts you when a creature enters the area without the password.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: magic-mouth
+        name: Magic Mouth
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: magic-mouth
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Leave a spoken message that plays when a chosen trigger occurs.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: phantom-trap
+        name: Phantom Trap
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: phantom-trap
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Make a lock or object appear trapped to anyone examining it.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: explosive-runes
+        name: Explosive Runes
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: explosive-runes
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Ward writing with runes that explode for 6d6 force damage when read.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: fire-trap
+        name: Fire Trap
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: fire-trap
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Ward an opening with fire that erupts when an unauthorized creature opens it.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: sepia-snake-sigil
+        name: Sepia Snake Sigil
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: sepia-snake-sigil
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Ward writing with a sigil that can suspend a reader in a field of force.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-vision
+    name: Staff of Vision
+    price: 8666600
+    weight: 5
+    note: Caster level 11. 10 charges shared by its spells. Recharge with a 5th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: arcane-eye
+        name: Arcane Eye
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: arcane-eye
+          level: 4
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Create an invisible mobile sensor that scouts and sends you what it sees.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: arcane-sight
+        name: Arcane Sight
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: arcane-sight
+          level: 3
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. See magical auras and learn their location and strength without concentrating.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: see-invisibility
+        name: See Invisibility
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: see-invisibility
+          level: 2
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. See invisible creatures and objects, including ethereal ones.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: prying-eyes
+        name: Prying Eyes
+        action:
+          kind: minutes
+          text: 1 minute
+        placement: held
+        spell:
+          id: prying-eyes
+          level: 5
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Create mobile magical eyes that scout and return what they saw.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: scrying
+        name: Scrying
+        action:
+          kind: minutes
+          text: 1 hour
+        placement: held
+        spell:
+          id: scrying
+          level: 3
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Observe a creature and its surroundings through a magical sensor if it fails a Will save.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: true-seeing
+        name: True Seeing
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: true-seeing
+          level: 5
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. See things as they actually are, including invisible creatures, illusions and transformed shapes.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-weather
+    name: Staff of Weather
+    price: 8406600
+    weight: 5
+    note: Caster level 13. 10 charges shared by its spells. Recharge with a 7th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: fog-cloud
+        name: Fog Cloud
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: fog-cloud
+          level: 2
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Create fog that obscures sight and provides concealment.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: gust-of-wind
+        name: Gust of Wind
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: gust-of-wind
+          level: 2
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Send a strong wind along a line that hinders creatures and disperses gases.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Gust of Wind
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: wind-wall
+        name: Wind Wall
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: wind-wall
+          level: 2
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Raise a wall of wind that deflects missiles and blocks gases and small flying creatures.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Wind Wall
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 13
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: ice-storm
+        name: Ice Storm
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: ice-storm
+          level: 4
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Deal 3d6 bludgeoning and 2d6 cold in a cylinder and leave difficult terrain for the spell’s duration.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Ice Storm
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 13
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: sleet-storm
+        name: Sleet Storm
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: sleet-storm
+          level: 3
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Create sleet that blocks sight and makes movement on the icy ground hazardous.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Sleet Storm
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 13
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: control-weather
+        name: Control Weather
+        action:
+          kind: minutes
+          text: 10 minutes; see text
+        placement: held
+        spell:
+          id: control-weather
+          level: 7
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. After the casting and onset periods, change regional weather within the limits of the season and climate.
+        outcomes:
+          - id: cast
+            effects: []

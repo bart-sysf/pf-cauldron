@@ -1,0 +1,1217 @@
+kind: items
+entries:
+  - id: metamagic-rod-flaring-lesser
+    name: Metamagic rod, flaring, lesser
+    type: gear
+    section: adventuring
+    price: 300000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Flaring Spell to a spell of 3rd level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Flaring Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Flaring Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+  - id: metamagic-rod-flaring-normal
+    name: Metamagic rod, flaring
+    type: gear
+    section: adventuring
+    price: 1100000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Flaring Spell to a spell of 6th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Flaring Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Flaring Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+  - id: metamagic-rod-flaring-greater
+    name: Metamagic rod, flaring, greater
+    type: gear
+    section: adventuring
+    price: 2450000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Flaring Spell to a spell of 9th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Flaring Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Flaring Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+          - id: level-7
+            name: Level 7 spell
+            effects: []
+          - id: level-8
+            name: Level 8 spell
+            effects: []
+          - id: level-9
+            name: Level 9 spell
+            effects: []
+  - id: metamagic-rod-piercing-lesser
+    name: Metamagic rod, piercing, lesser
+    type: gear
+    section: adventuring
+    price: 300000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Piercing Spell to a spell of 3rd level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Piercing Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Piercing Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+  - id: metamagic-rod-piercing-normal
+    name: Metamagic rod, piercing
+    type: gear
+    section: adventuring
+    price: 1100000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Piercing Spell to a spell of 6th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Piercing Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Piercing Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+  - id: metamagic-rod-piercing-greater
+    name: Metamagic rod, piercing, greater
+    type: gear
+    section: adventuring
+    price: 2450000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Piercing Spell to a spell of 9th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Piercing Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Piercing Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+          - id: level-7
+            name: Level 7 spell
+            effects: []
+          - id: level-8
+            name: Level 8 spell
+            effects: []
+          - id: level-9
+            name: Level 9 spell
+            effects: []
+  - id: metamagic-rod-rime-lesser
+    name: Metamagic rod, rime, lesser
+    type: gear
+    section: adventuring
+    price: 300000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Rime Spell to a spell of 3rd level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Rime Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Rime Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+  - id: metamagic-rod-rime-normal
+    name: Metamagic rod, rime
+    type: gear
+    section: adventuring
+    price: 1100000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Rime Spell to a spell of 6th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Rime Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Rime Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+  - id: metamagic-rod-rime-greater
+    name: Metamagic rod, rime, greater
+    type: gear
+    section: adventuring
+    price: 2450000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Rime Spell to a spell of 9th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Rime Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Rime Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+          - id: level-7
+            name: Level 7 spell
+            effects: []
+          - id: level-8
+            name: Level 8 spell
+            effects: []
+          - id: level-9
+            name: Level 9 spell
+            effects: []
+  - id: metamagic-rod-toppling-lesser
+    name: Metamagic rod, toppling, lesser
+    type: gear
+    section: adventuring
+    price: 300000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Toppling Spell to a spell of 3rd level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Toppling Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Toppling Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+  - id: metamagic-rod-toppling-normal
+    name: Metamagic rod, toppling
+    type: gear
+    section: adventuring
+    price: 1100000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Toppling Spell to a spell of 6th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Toppling Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Toppling Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+  - id: metamagic-rod-toppling-greater
+    name: Metamagic rod, toppling, greater
+    type: gear
+    section: adventuring
+    price: 2450000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Toppling Spell to a spell of 9th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Toppling Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Toppling Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+          - id: level-7
+            name: Level 7 spell
+            effects: []
+          - id: level-8
+            name: Level 8 spell
+            effects: []
+          - id: level-9
+            name: Level 9 spell
+            effects: []
+  - id: metamagic-rod-burning-lesser
+    name: Metamagic rod, burning, lesser
+    type: gear
+    section: adventuring
+    price: 900000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Burning Spell to a spell of 3rd level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Burning Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Burning Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+  - id: metamagic-rod-burning-normal
+    name: Metamagic rod, burning
+    type: gear
+    section: adventuring
+    price: 3250000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Burning Spell to a spell of 6th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Burning Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Burning Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+  - id: metamagic-rod-burning-greater
+    name: Metamagic rod, burning, greater
+    type: gear
+    section: adventuring
+    price: 7300000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Burning Spell to a spell of 9th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Burning Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Burning Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+          - id: level-7
+            name: Level 7 spell
+            effects: []
+          - id: level-8
+            name: Level 8 spell
+            effects: []
+          - id: level-9
+            name: Level 9 spell
+            effects: []
+  - id: metamagic-rod-concussive-lesser
+    name: Metamagic rod, concussive, lesser
+    type: gear
+    section: adventuring
+    price: 900000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Concussive Spell to a spell of 3rd level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Concussive Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Concussive Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+  - id: metamagic-rod-concussive-normal
+    name: Metamagic rod, concussive
+    type: gear
+    section: adventuring
+    price: 3250000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Concussive Spell to a spell of 6th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Concussive Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Concussive Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+  - id: metamagic-rod-concussive-greater
+    name: Metamagic rod, concussive, greater
+    type: gear
+    section: adventuring
+    price: 7300000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Concussive Spell to a spell of 9th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Concussive Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Concussive Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+          - id: level-7
+            name: Level 7 spell
+            effects: []
+          - id: level-8
+            name: Level 8 spell
+            effects: []
+          - id: level-9
+            name: Level 9 spell
+            effects: []
+  - id: metamagic-rod-thanatopic-lesser
+    name: Metamagic rod, thanatopic, lesser
+    type: gear
+    section: adventuring
+    price: 900000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Thanatopic Spell to a spell of 3rd level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Thanatopic Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Thanatopic Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+  - id: metamagic-rod-thanatopic-normal
+    name: Metamagic rod, thanatopic
+    type: gear
+    section: adventuring
+    price: 3250000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Thanatopic Spell to a spell of 6th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Thanatopic Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Thanatopic Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+  - id: metamagic-rod-thanatopic-greater
+    name: Metamagic rod, thanatopic, greater
+    type: gear
+    section: adventuring
+    price: 7300000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Thanatopic Spell to a spell of 9th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Thanatopic Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Thanatopic Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+          - id: level-7
+            name: Level 7 spell
+            effects: []
+          - id: level-8
+            name: Level 8 spell
+            effects: []
+          - id: level-9
+            name: Level 9 spell
+            effects: []
+  - id: metamagic-rod-threnodic-lesser
+    name: Metamagic rod, threnodic, lesser
+    type: gear
+    section: adventuring
+    price: 900000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Threnodic Spell to a spell of 3rd level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Threnodic Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Threnodic Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+  - id: metamagic-rod-threnodic-normal
+    name: Metamagic rod, threnodic
+    type: gear
+    section: adventuring
+    price: 3250000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Threnodic Spell to a spell of 6th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Threnodic Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Threnodic Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+  - id: metamagic-rod-threnodic-greater
+    name: Metamagic rod, threnodic, greater
+    type: gear
+    section: adventuring
+    price: 7300000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Threnodic Spell to a spell of 9th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Threnodic Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Threnodic Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+          - id: level-7
+            name: Level 7 spell
+            effects: []
+          - id: level-8
+            name: Level 8 spell
+            effects: []
+          - id: level-9
+            name: Level 9 spell
+            effects: []
+  - id: metamagic-rod-echoing-lesser
+    name: Metamagic rod, echoing, lesser
+    type: gear
+    section: adventuring
+    price: 1400000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Echoing Spell to a spell of 3rd level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Echoing Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Echoing Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+  - id: metamagic-rod-echoing-normal
+    name: Metamagic rod, echoing
+    type: gear
+    section: adventuring
+    price: 5400000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Echoing Spell to a spell of 6th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Echoing Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Echoing Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+  - id: metamagic-rod-echoing-greater
+    name: Metamagic rod, echoing, greater
+    type: gear
+    section: adventuring
+    price: 12150000
+    weight: 5
+    note: Caster level 17. Three times per day, apply Echoing Spell to a spell of 9th level or lower.
+    activationResources:
+      metamagic-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: apply
+        name: Apply Echoing Spell
+        action:
+          kind: free
+          text: "Part of casting the spell. Spontaneous casters: full-round action."
+        placement: held
+        spend:
+          resource: metamagic-uses
+          amount: 1
+        rules: Applies Echoing Spell as the spell is cast without changing its slot. Use one rod per spell. Spell-like abilities are excluded. Holding the rod does not grant the feat, and casting in a threatened square still provokes.
+        outcomes:
+          - id: level-0
+            name: Level 0 spell
+            effects: []
+          - id: level-1
+            name: Level 1 spell
+            effects: []
+          - id: level-2
+            name: Level 2 spell
+            effects: []
+          - id: level-3
+            name: Level 3 spell
+            effects: []
+          - id: level-4
+            name: Level 4 spell
+            effects: []
+          - id: level-5
+            name: Level 5 spell
+            effects: []
+          - id: level-6
+            name: Level 6 spell
+            effects: []
+          - id: level-7
+            name: Level 7 spell
+            effects: []
+          - id: level-8
+            name: Level 8 spell
+            effects: []
+          - id: level-9
+            name: Level 9 spell
+            effects: []

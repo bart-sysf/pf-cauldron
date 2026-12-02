@@ -86,7 +86,16 @@ export type Effect =
   | { kind: 'combat-flag'; flag: CombatFlag; when?: string }
   | { kind: 'feature-modifier'; features: string[]; uses?: Amount; dc?: Amount; value?: string; amount?: Amount; note?: string; minLevel?: number }
   | { kind: 'extra-choice'; grant: string; count: number }
-  | { kind: 'starting-wealth'; gp: number; fixed?: true };
+  | { kind: 'starting-wealth'; gp: number; fixed?: true }
+  | { kind: 'natural-attack'; id: string; name: string; damage: { small: string; medium: string }; damageType: string }
+  | { kind: 'casting-score'; classId: string; value: number; requires: string[] }
+  | { kind: 'domain-caster-level'; options: string[]; value: number };
+
+export const creatureTypes = [
+  'aberration', 'animal', 'construct', 'dragon', 'fey', 'humanoid', 'magical beast', 'monstrous humanoid', 'ooze', 'outsider',
+  'plant', 'undead', 'vermin',
+] as const;
+export type CreatureType = typeof creatureTypes[number];
 
 export const abilityNames: Record<AbilityId, string> = {
   str: 'Strength',
@@ -132,6 +141,8 @@ export interface Entity {
 export interface Race extends Entity {
   size: 'small' | 'medium';
   speed: number;
+  type: CreatureType;
+  subtypes: string[];
   favoredClassCount?: number;
   /** Race feature id; replacing it lowers the favored class count to 1. */
   favoredClassTrait?: string;
@@ -412,12 +423,13 @@ export type ActivationDuration =
   | { kind: 'rounds'; rounds: number }
   /** The player reports a roll between `count + bonus` and `count × sides + bonus`. */
   | { kind: 'dice'; count: number; sides: number; bonus?: number }
-  | { kind: 'per-level'; perLevel: number; casterLevel: number }
+  | { kind: 'per-level'; perLevel: number; casterLevel: number; every?: number; bonus?: number }
   /** Until the start or end of the owner's next turn. */
   | { kind: 'turn-boundary'; boundary: 'start' | 'end' }
   /** Concentration with an optional cap, then an optional tail of rounds after it. */
-  | { kind: 'concentration'; max?: number; tail?: number }
-  | { kind: 'round-pool'; resource: string };
+  | { kind: 'concentration'; max?: number; tail?: number; maxPerLevel?: number; tailPerLevel?: number; casterLevel?: number }
+  | { kind: 'round-pool'; resource: string }
+  | { kind: 'charges-left'; resource: string };
 export type ActivationClock = 'owner-round' | 'owner-turn' | 'reported';
 export type ActivationExpiry = 'deactivate' | 'lose-placement' | 'end-encounter' | 'dismiss';
 export interface ActivationEffect {
@@ -448,6 +460,7 @@ export interface ActivationOutcome {
 export interface ItemActivation {
   id: string;
   name: string;
+  spell?: { id: string; level: number; casterLevel: number };
   action: ActivationAction;
   placement?: ActivationPlacement;
   /** The event that gates the power. The player records the outcome with Record trigger. */
@@ -467,6 +480,7 @@ interface ItemBase extends Entity {
   weight: number;
   smallWeight?: 'half' | 'quarter';
   bundle?: number;
+  singleUnit?: true;
   note?: string;
   /** Trade goods sell at full value. */
   tradeGood?: true;
@@ -477,6 +491,7 @@ interface ItemBase extends Entity {
   /** An effect started when one unit or use is spent at the table. */
   onUse?: { condition: string; rounds?: number };
   effects?: ItemEffect[];
+  heldEffects?: CharacterEffect[];
   /** Has no market price: found as loot only. */
   lootOnly?: true;
   /** Hands this held gear occupies. */
@@ -511,8 +526,22 @@ export interface FirearmAmmo {
   scatterMisfire?: number;
   scatterOnly?: true;
 }
+interface FixedWeaponMagic {
+  enhancement: number;
+  abilities?: string[];
+  second?: { enhancement: number; abilities?: string[] };
+}
+type FormAction = 'free' | 'swift' | 'move';
+export interface WeaponForm extends FixedWeaponMagic {
+  id: string;
+  name: string;
+  weapon: string;
+  action: { kind: FormAction; revert?: FormAction };
+}
 export interface Weapon extends ItemBase {
   type: 'weapon';
+  fixed?: FixedWeaponMagic & { noDamage?: true; choices?: Record<string, string> };
+  weaponForms?: WeaponForm[];
   proficiency: 'simple' | 'martial' | 'exotic';
   category: 'unarmed' | 'light' | 'one-handed' | 'two-handed' | 'ranged';
   damage: { small: string; medium: string } | null;
@@ -542,6 +571,8 @@ export interface Shield extends ItemBase {
 }
 export interface Gear extends ItemBase {
   type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component' | 'food' | 'entertainment' | 'trade' | 'wondrous';
+  holdable?: true;
+  weaponForms?: WeaponForm[];
   priceRange?: PriceRange;
   wornOnly?: true;
   kit?: { item: string; quantity?: number; spell?: string }[];

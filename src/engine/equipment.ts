@@ -5,6 +5,7 @@ import type { ModifierPart } from './features';
 import { customName, effectiveGear, entryWeight, gearEffects, isBasicAmmo, weaponCustom, type CustomEntry } from './customization';
 import { stack, type TypedValue } from './modifiers';
 import { isWeaponProficient, type ProficiencyContext } from './proficiency';
+import { staffWeaponType } from './staves';
 
 export type LoadCategory = 'light' | 'medium' | 'heavy' | 'over';
 export interface Load {
@@ -80,7 +81,7 @@ export function inventoryEffects(inventory: Inventory | undefined, catalog: Cata
       const requiredSlot = item.section === 'wondrous' ? item.wear : undefined;
       if (!equipped || !entry.worn || (requiredSlot && entry.worn !== requiredSlot)) return [];
     }
-    return (item.effects ?? []).map((effect) => ({ effect: effect as Effect, source: item.name }));
+    return [...(item.effects ?? []), ...(equipped && !entry.worn ? item.heldEffects ?? [] : [])].map((effect) => ({ effect: effect as Effect, source: item.name }));
   });
 }
 
@@ -267,6 +268,8 @@ export interface WeaponLineInput {
   proficiency: ProficiencyContext;
   /** Present when the character fights with Improved Unarmed Strike. */
   unarmed?: { damage?: string };
+  /** Racial natural attacks, such as the tengu's bite. */
+  natural?: Extract<Effect, { kind: 'natural-attack' }>[];
   /** Combat view only: carried weapons, option damage, blocked reasons, ammunition and the two-weapon card. */
   combat?: {
     bab: number;
@@ -332,7 +335,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   const combat = input.combat;
   const lines: WeaponLine[] = [];
   const effectTotal = (weapon: Weapon, stat: WeaponEffect['stat']) => {
-    const own = stack(input.effects.filter((effect) => effect.stat === stat && effect.weapon === weapon.id));
+    const own = stack(input.effects.filter((effect) => effect.stat === stat && effect.weapon === staffWeaponType(weapon)));
     const groups = weapon.groups.map((group) => stack(input.effects.filter((effect) => effect.stat === stat && effect.group === group)));
     return own + Math.max(0, ...groups);
   };
@@ -395,7 +398,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     }
     const proficient = Boolean(unarmed) || isWeaponProficient(catalog, weapon.id, input.proficiency);
     if (!proficient) {
-      const penalty = -4 + (input.proficiency.nonproficiencyReductions?.get(weapon.id) ?? 0);
+      const penalty = -4 + (input.proficiency.nonproficiencyReductions?.get(staffWeaponType(weapon)) ?? 0);
       total += penalty;
       notes.push('Not proficient');
       attackParts.push({ label: 'Not proficient', value: penalty });
@@ -458,7 +461,9 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       if (brokenDamage) damageParts.push({ label: 'Broken', value: brokenDamage });
     }
     if (trained) damageParts.push({ label: 'Gun Training (Dexterity)', value: trainingDamage });
-    const dice = unarmed?.damage ?? weapon.damage?.[entry.size];
+    const noDamage = weapon.fixed?.noDamage;
+    if (noDamage) notes.push('No hit point damage');
+    const dice = noDamage ? undefined : unarmed?.damage ?? weapon.damage?.[entry.size];
     const secondDice = weapon.secondDamage?.[entry.size];
     const text = (die: string, enhancement: number, extra: string[]) => {
       const bonus = flat + enhancement;
@@ -482,13 +487,13 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       damage: dice === undefined ? '—' : secondDice
         ? `${text(dice, enhancement, custom?.damage[0] ?? [])}/${text(secondDice, custom?.enhancement[1] ?? 0, custom?.damage[1] ?? [])}`
         : text(dice, enhancement, custom?.damage[0] ?? []),
-      critical: criticalText(weapon, input.criticalWeapons.has(weapon.id) || Boolean(custom?.keen)
+      critical: criticalText(weapon, input.criticalWeapons.has(staffWeaponType(weapon)) || Boolean(custom?.keen)
         || Boolean(mountedCharge && combat?.mightyCharge), Boolean(entry.broken)),
-      notes, hit: total, dice: dice ?? '—', damageBonus: flat + enhancement, inHand, grip, kind: mode,
+      notes, hit: total, dice: dice ?? '—', damageBonus: noDamage ? 0 : flat + enhancement, inHand, grip, kind: mode,
       category: weapon.category, damageType: weapon.damageType, ...(weapon.range ? { range: weapon.range } : {}),
       ...(multiplier ? { multiplier } : {}),
       ...(blockedReason(weapon, grip, mode) ? { blocked: blockedReason(weapon, grip, mode) } : {}),
-      breakdown: { attack: attackParts, damage: damageParts }, ...(ammo ? { ammo } : {}), ...(firearm ? { firearm } : {}),
+      breakdown: { attack: attackParts, damage: noDamage ? [] : damageParts }, ...(ammo ? { ammo } : {}), ...(firearm ? { firearm } : {}),
     };
   };
 
@@ -505,7 +510,15 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   for (const entry of input.inventory?.entries ?? []) {
     if (entry.location !== 'equipped' || !entry.grip) continue;
     const item = catalog.items.find(({ id }) => id === entry.itemId);
-    if (item?.type === 'weapon') equipped.push({ entry, weapon: item });
+    const form = (item?.type === 'gear' || item?.type === 'weapon') && item.weaponForms?.find(({ id }) => id === entry.form);
+    if (form) {
+      const weapon = catalog.items.find(({ id }) => id === form.weapon);
+      if (weapon?.type === 'weapon') equipped.push({
+        entry: { ...entry, enhancement: form.enhancement, abilities: form.abilities, second: form.second, choices: undefined }, weapon,
+      });
+    } else if (item?.type === 'weapon') {
+      equipped.push({ entry, weapon: item });
+    }
   }
   for (const { entry, weapon } of equipped) {
     const mode = weapon.category === 'ranged' ? 'ranged' : 'melee';
@@ -517,6 +530,31 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     if (melee) lines.push(melee);
   }
   if (input.unarmed) lines.push(make('unarmed-strike', unarmedStrike, { size, strengthRating: undefined }, 'main', 'melee', true, input.unarmed));
+  // A natural attack is primary: 1½ × Str when it is the only one and no weapon is wielded. While a manufactured weapon is
+  // wielded it is secondary at −5 with ½ × Str. Natural attacks get no iterative attacks.
+  const natural = input.natural ?? [];
+  const wielding = equipped.length > 0;
+  for (const attack of natural) {
+    const weapon: Weapon = {
+      id: `natural-${attack.id}`, name: attack.name, type: 'weapon', price: 0, weight: 0, proficiency: 'simple', category: 'one-handed',
+      damage: attack.damage, critical: { threat: 20, multiplier: 2 }, damageType: attack.damageType, special: [], hands: 1,
+      strength: 'full', groups: ['natural'], made: [], finesse: true,
+    };
+    const damageGrip = wielding ? 'off' as const : natural.length === 1 ? 'two-handed' as const : 'main' as const;
+    // Passing `unarmed` keeps the stub out of weapon customization and proficiency: natural attacks are always proficient.
+    const line = make(`natural-${attack.id}`, weapon, { size, strengthRating: undefined }, 'main', 'melee', true, {}, damageGrip);
+    const secondary = wielding ? -5 : 0;
+    const label = (part: BreakdownPart) => part.label === strengthLabel(weapon, 'melee', damageGrip, strength)
+      ? { ...part, label: damageGrip === 'off' ? 'Str ×½ (secondary)' : damageGrip === 'two-handed' ? 'Str ×1.5 (sole natural attack)' : 'Str' } : part;
+    lines.push({
+      ...line, category: 'light', hit: line.hit + secondary, attacks: [line.hit + secondary],
+      notes: [...line.notes, ...(wielding ? ['Secondary while wielding weapons'] : [])],
+      breakdown: {
+        attack: [...line.breakdown.attack, ...(secondary ? [{ label: 'Secondary natural attack', value: secondary }] : [])],
+        damage: line.breakdown.damage.map(label),
+      },
+    });
+  }
   {
     // Weapons that are carried count like equipped ones: they are swapped in and out, so they show everywhere and their weight counts.
     for (const entry of input.inventory?.entries ?? []) {

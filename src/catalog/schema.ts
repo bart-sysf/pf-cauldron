@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { alignmentNames, spellSubschools } from './types';
+import { alignmentNames, creatureTypes, spellSubschools } from './types';
 
 const id = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
 const ability = z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha']);
@@ -118,10 +118,24 @@ const startingWealth = z.strictObject({
   gp: z.number().int().min(1).max(100_000),
   fixed: z.literal(true).optional(),
 });
+const naturalDice = z.string().regex(/^\d+d\d+$/);
+/** A racial natural attack, such as the tengu's bite. */
+const naturalAttack = z.strictObject({
+  kind: z.literal('natural-attack'), id, name: z.string().trim().min(1),
+  damage: z.strictObject({ small: naturalDice, medium: naturalDice }), damageType: z.string().trim().min(1),
+});
+/** Raises one class's casting score while any `requires` option or feature is held (ARG elemental affinities). */
+const castingScore = z.strictObject({
+  kind: z.literal('casting-score'), classId: id, value: z.number().int().min(1).max(10), requires: z.array(id).min(1),
+});
+/** Raises the level of the listed domain options' powers and the caster level of their domain-slot spells. */
+const domainCasterLevel = z.strictObject({
+  kind: z.literal('domain-caster-level'), options: z.array(id).min(1), value: z.number().int().min(1).max(10),
+});
 const characterEffect = z.discriminatedUnion('kind', [
   skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
-  extraFeat, featureModifier, extraChoice, startingWealth,
+  extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel,
 ]);
 
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });
@@ -217,6 +231,8 @@ const race = z.strictObject({
   ...descriptions,
   size: z.enum(['small', 'medium']),
   speed: z.number().int().min(5).max(120),
+  type: z.enum(creatureTypes),
+  subtypes: z.array(id),
   favoredClassCount: z.number().int().min(1).max(3).optional(),
   /** Race feature id; replacing it lowers the favored class count to 1. */
   favoredClassTrait: id.optional(),
@@ -349,12 +365,17 @@ const feature = z.strictObject({
 });
 const activationInt = (max: number) => z.number().int().min(1).max(max);
 const activationDuration = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('rounds'), rounds: activationInt(1000) }),
+  z.strictObject({ kind: z.literal('rounds'), rounds: activationInt(14400) }),
   z.strictObject({ kind: z.literal('dice'), count: activationInt(20), sides: z.number().int().min(2).max(100), bonus: z.number().int().min(0).max(100).optional() }),
-  z.strictObject({ kind: z.literal('per-level'), perLevel: activationInt(10), casterLevel: activationInt(30) }),
+  z.strictObject({ kind: z.literal('per-level'), perLevel: activationInt(10), casterLevel: activationInt(30),
+    every: activationInt(20).optional(), bonus: z.number().int().min(0).max(100).optional() }),
   z.strictObject({ kind: z.literal('turn-boundary'), boundary: z.enum(['start', 'end']) }),
-  z.strictObject({ kind: z.literal('concentration'), max: activationInt(1000).optional(), tail: activationInt(100).optional() }),
+  z.strictObject({ kind: z.literal('concentration'), max: activationInt(1000).optional(), tail: activationInt(100).optional(),
+    maxPerLevel: activationInt(10).optional(), tailPerLevel: activationInt(10).optional(), casterLevel: activationInt(30).optional() })
+    .refine((value) => value.casterLevel !== undefined || (value.maxPerLevel === undefined && value.tailPerLevel === undefined),
+      { path: ['casterLevel'], message: 'caster level is required for per-level concentration' }),
   z.strictObject({ kind: z.literal('round-pool'), resource: id }),
+  z.strictObject({ kind: z.literal('charges-left'), resource: id }),
 ]);
 const activationEffect = z.strictObject({
   target: z.enum(['self', 'target']),
@@ -383,6 +404,7 @@ const activationResource = z.discriminatedUnion('kind', [
 const itemActivation = z.strictObject({
   id,
   name: z.string().trim().min(1),
+  spell: z.strictObject({ id, level: z.number().int().min(0).max(9), casterLevel: activationInt(30) }).optional(),
   action: z.strictObject({ kind: z.enum(['free', 'swift', 'immediate', 'move', 'standard', 'full-round', 'minutes', 'trigger', 'at-will']), text: z.string().trim().min(1).optional() }),
   placement: z.enum(['worn', 'wielded', 'held', 'carried']).optional(),
   trigger: z.string().trim().min(1).optional(),
@@ -402,6 +424,7 @@ const itemBase = {
   weight: z.number().min(0).max(10_000),
   smallWeight: z.enum(['half', 'quarter']).optional(),
   bundle: z.number().int().min(1).max(1000).optional(),
+  singleUnit: z.literal(true).optional(),
   note: z.string().trim().min(1).optional(),
   tradeGood: z.literal(true).optional(),
   consumable: z.literal(true).optional(),
@@ -410,6 +433,7 @@ const itemBase = {
   effects: z.array(characterEffect).optional(),
   lootOnly: z.literal(true).optional(),
   heldHands: z.union([z.literal(1), z.literal(2)]).optional(),
+  heldEffects: z.array(characterEffect).optional(),
   ...activationFields,
 };
 const diceText = z.string().regex(/^\d+(?:d\d+)?$/);
@@ -443,9 +467,22 @@ const firearmAmmo = z.strictObject({
   scatterMisfire: z.number().int().min(0).max(4).optional(),
   scatterOnly: z.literal(true).optional(),
 });
+const fixedWeaponMagic = {
+  enhancement: activationInt(5), abilities: z.array(id).optional(),
+  second: z.strictObject({ enhancement: z.number().int().min(0).max(5), abilities: z.array(id).optional() }).optional(),
+};
+const formAction = z.enum(['free', 'swift', 'move']);
+const weaponForms = z.array(z.strictObject({
+  id, name: z.string().trim().min(1), weapon: id, ...fixedWeaponMagic,
+  action: z.strictObject({ kind: formAction, revert: formAction.optional() }),
+})).min(1).optional();
 const weapon = z.strictObject({
   ...itemBase,
   type: z.literal('weapon'),
+  fixed: z.strictObject({
+    ...fixedWeaponMagic, noDamage: z.literal(true).optional(), choices: z.record(id, z.string().min(1)).optional(),
+  }).optional(),
+  weaponForms,
   proficiency: z.enum(['simple', 'martial', 'exotic']),
   category: z.enum(['unarmed', 'light', 'one-handed', 'two-handed', 'ranged']),
   damage: dicePair.nullable(),
@@ -500,6 +537,8 @@ const priceRangeIssue = { path: ['priceRange'], message: 'price must equal the m
 const gear = z.strictObject({
   ...itemBase,
   type: z.literal('gear'),
+  holdable: z.literal(true).optional(),
+  weaponForms,
   section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component', 'food', 'entertainment', 'trade', 'wondrous']),
   priceRange: priceRange.optional(),
   wornOnly: z.literal(true).optional(),
@@ -723,7 +762,7 @@ const manifest = z.strictObject({
   defaultOff: z.literal(true).optional(),
 });
 
-const reprintKind = z.enum(['choice-options', 'choice-grants', 'features']);
+const reprintKind = z.enum(['choice-options', 'choice-grants', 'features', 'items']);
 
 export const documentSchema = z.discriminatedUnion('kind', [
   manifest,

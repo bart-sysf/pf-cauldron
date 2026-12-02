@@ -15,6 +15,7 @@ const ucRoot = new URL('../src/data/pf1e/uc/', import.meta.url);
 const umRoot = new URL('../src/data/pf1e/um/', import.meta.url);
 const uiRoot = new URL('../src/data/pf1e/ui/', import.meta.url);
 const uwRoot = new URL('../src/data/pf1e/uw/', import.meta.url);
+const argRoot = new URL('../src/data/pf1e/arg/', import.meta.url);
 const carrionCrownRoot = new URL('../src/data/pf1e/carrion-crown/', import.meta.url);
 const ucaRoot = new URL('../src/data/pf1e/uca/', import.meta.url);
 const coreBook = 'Pathfinder RPG Core Rulebook';
@@ -85,7 +86,7 @@ describe('catalog', () => {
     expect(coreCatalog).toEqual(loadCatalog({
       ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'),
       ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'), ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'),
-      ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(uwRoot, 'uw/'),
+      ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(uwRoot, 'uw/'), ...yamlFiles(argRoot, 'arg/'),
     }));
   }, 10_000);
   it('owns 100 spells and 94 feats in the Ultimate Intrigue source', () => {
@@ -656,5 +657,89 @@ describe('Ultimate Campaign catalog', () => {
     expect(() => loadCatalog({ ...files(), 'lonely.yaml': feat })).toThrow('lonely.yaml: story feat lonely-story needs a feature with state lonely-story-goal');
     const feature = 'kind: features\nentries:\n  - { id: lonely-story, name: Lonely, source: { kind: feat, featId: lonely-story }, summary: Alone, state: { id: lonely-story-goal, name: Goal completed, story: true }, effects: [] }\n';
     expect(loadCatalog({ ...files(), 'lonely.yaml': feat, 'lonely-features.yaml': feature }).feats.some(({ id }) => id === 'lonely-story')).toBe(true);
+  });
+});
+
+describe('item reprint validation', () => {
+  const manifest = 'kind: manifest\nid: ring-reprint\nname: Ring reprint\nversion: 1.0.0\nruleset: pf1e\nlicense: OGL-1.0a\nsourceUrl: https://example.com\n';
+  it('accepts a foreign item reprint', () => {
+    const catalog = loadCatalog({ ...files(), 'extra/manifest.yaml': manifest, 'extra/reprints.yaml': 'kind: reprints\nentries: [{ kind: items, ids: [ring-of-invisibility] }]\n' });
+    expect(catalog.reprintedIn.items!['ring-of-invisibility']).toEqual(['ring-reprint']);
+  });
+  it('rejects unknown item IDs', () => {
+    expect(() => loadCatalog({ ...files(), 'extra/manifest.yaml': manifest, 'extra/reprints.yaml': 'kind: reprints\nentries: [{ kind: items, ids: [missing-ring] }]\n' })).toThrow(/unknown items missing-ring/);
+  });
+  it('rejects a pack reprinting its own item', () => {
+    expect(() => loadCatalog({ ...files(), 'reprints.yaml': 'kind: reprints\nentries: [{ kind: items, ids: [ring-of-invisibility] }]\n' })).toThrow(/already belongs to core/);
+  });
+});
+
+describe('staff catalog validation', () => {
+  const staff = (fields: string, duration = '{ kind: concentration, tailPerLevel: 1, casterLevel: 8 }') => ({
+    ...files(), 'test-staff.yaml': `kind: items\nentries:\n  - id: test-staff\n    name: Test Staff\n    type: gear\n    section: adventuring\n    price: 100\n    weight: 5\n    ${fields}\n    activations:\n      - id: fireball\n        name: Fireball\n        action: { kind: standard }\n        spell: { id: fireball, level: 3, casterLevel: 8 }\n        rules: Test\n        outcomes: [{ id: cast, effects: [{ target: self, duration: ${duration}, clock: owner-round, expiry: [] }] }]\n`,
+  });
+  it('accepts a weapon form and per-level concentration on a spell power', () => {
+    expect(loadCatalog(staff('weaponForms: [{ id: lance, name: Lance, weapon: lance, enhancement: 2, action: { kind: swift } }]')).items.find(({ id }) => id === 'test-staff')).toBeDefined();
+  });
+  it('rejects a weapon form pointing to a nonweapon', () => {
+    expect(() => loadCatalog(staff('weaponForms: [{ id: lance, name: Lance, weapon: staff-of-transmutation, enhancement: 2, action: { kind: swift } }]'))).toThrow(/unknown reference staff-of-transmutation/);
+  });
+  it('rejects per-level concentration without a caster level', () => {
+    expect(() => loadCatalog(staff('', '{ kind: concentration, tailPerLevel: 1 }'))).toThrow(/casterLevel/);
+  });
+  it('rejects a charges-left timer without a charge pool', () => {
+    expect(() => loadCatalog(staff('', '{ kind: charges-left, resource: charges }'))).toThrow(/unknown charge pool charges/);
+  });
+  it('rejects a power that references an unknown spell', () => {
+    const input = staff('');
+    input['test-staff.yaml'] = input['test-staff.yaml'].replace('id: fireball, level:', 'id: missing-spell, level:');
+    expect(() => loadCatalog(input)).toThrow(/unknown reference missing-spell/);
+  });
+});
+
+describe('fixed rod catalog validation', () => {
+  it('accepts a fixed bane choice and rejects values outside the creature list', () => {
+    const input = ui();
+    const path = 'ue/items-rods.yaml';
+    expect(loadCatalog(input).items.find(({ id }) => id === 'scepter-of-heaven')).toMatchObject({ fixed: { choices: { bane: 'outsider' } } });
+    input[path] = input[path]!.replace('bane: outsider', 'bane: unknown-creature');
+    expect(() => loadCatalog(input)).toThrow(/fixed\.choices\.bane.*invalid/);
+  });
+  it('rejects duplicate forms or unknown form abilities', () => {
+    const input = ui();
+    const path = 'core/items-rods.yaml';
+    const original = input[path]!;
+    input[path] = original.replace('- id: battleaxe', '- id: longsword');
+    expect(() => loadCatalog(input)).toThrow(/duplicate weapon form longsword/);
+    input[path] = original.replace('- flaming', '- missing-ability');
+    expect(() => loadCatalog(input)).toThrow(/unknown reference missing-ability/);
+  });
+});
+
+describe('race catalog validation', () => {
+  const race = (extra = '', effects = '[]') => ({
+    ...files(), 'test-race.yaml': `kind: races\nentries:\n  - id: test-race\n    name: Test Race\n    size: medium\n    speed: 30\n    type: humanoid\n    subtypes: [human]\n    effects: []\n    features: []\n    languages: [common]\n    bonusLanguages: []\n${extra}`,
+    'test-race-features.yaml': `kind: features\nentries:\n  - id: test-race-trait\n    name: Trait\n    source: { kind: race, raceId: test-race }\n    summary: Test.\n    effects: ${effects}\n`,
+  });
+  it('accepts a race with a type, a natural attack and affinity effects', () => {
+    const catalog = loadCatalog(race('', '[{ kind: natural-attack, id: bite, name: Bite, damage: { small: "1d2", medium: "1d3" }, damageType: "B/P/S" }, { kind: casting-score, classId: sorcerer, value: 2, requires: [sorcerer-element-fire] }, { kind: domain-caster-level, options: [cleric-domain-fire], value: 1 }]'));
+    expect(catalog.races.find(({ id }) => id === 'test-race')).toMatchObject({ type: 'humanoid', subtypes: ['human'] });
+  });
+  it('rejects a race without a creature type', () => {
+    const input = race();
+    input['test-race.yaml'] = input['test-race.yaml'].replace('    type: humanoid\n', '');
+    expect(() => loadCatalog(input)).toThrow(/type/);
+  });
+  it('rejects an unknown creature type', () => {
+    const input = race();
+    input['test-race.yaml'] = input['test-race.yaml'].replace('type: humanoid', 'type: elemental');
+    expect(() => loadCatalog(input)).toThrow(/type/);
+  });
+  it('rejects unknown casting-score and domain references', () => {
+    expect(() => loadCatalog(race('', '[{ kind: casting-score, classId: sorcerer, value: 2, requires: [missing-option] }]'))).toThrow(/unknown reference missing-option/);
+    expect(() => loadCatalog(race('', '[{ kind: domain-caster-level, options: [missing-domain], value: 1 }]'))).toThrow(/unknown reference missing-domain/);
+  });
+  it('rejects a natural attack with malformed dice', () => {
+    expect(() => loadCatalog(race('', '[{ kind: natural-attack, id: bite, name: Bite, damage: { small: "d2", medium: "1d3" }, damageType: B }]'))).toThrow(/damage/);
   });
 });

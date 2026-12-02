@@ -2,7 +2,7 @@ import type {
   AbilityId, Armor, Catalog, CustomKind, Effect, Item, ItemAbility, Material, MaterialDamage, MaterialFit, MaterialId,
   MaterialPrice, Shield, Weapon, Wondrous,
 } from '../catalog/types';
-import { weaponGroupNames } from '../catalog/types';
+import { creatureTypes, weaponGroupNames } from '../catalog/types';
 import { spellItemEntryPrice, spellItemName } from './spell-items';
 
 /** Fields a customized weapon, armor, shield or piece of ammunition stores; all optional so plain entries stay small. */
@@ -36,10 +36,7 @@ export interface CustomEntry extends Customization {
 
 export const elementTypes = ['acid', 'cold', 'electricity', 'fire'] as const;
 export const energyTypes = [...elementTypes, 'sonic'] as const;
-export const creatureTypes = [
-  'aberration', 'animal', 'construct', 'dragon', 'fey', 'humanoid', 'magical beast', 'monstrous humanoid', 'ooze', 'outsider',
-  'plant', 'undead', 'vermin',
-] as const;
+export { creatureTypes };
 
 const find = (catalog: Catalog, id: string): Item | undefined => catalog.items.find((item) => item.id === id);
 
@@ -62,7 +59,7 @@ export function customKind(item: Item | undefined): CustomKind | undefined {
   if (item.type === 'ammunition' || item.type === 'armor' || item.type === 'shield') return item.type;
   return undefined;
 }
-export const isCustomizable = (item: Item | undefined) => customKind(item) !== undefined && !(item?.type === 'ammunition' && item.firearm?.powder);
+export const isCustomizable = (item: Item | undefined) => customKind(item) !== undefined && !(item?.type === 'weapon' && item.fixed) && !(item?.type === 'ammunition' && item.firearm?.powder);
 export const isDouble = (item: Item | undefined) => item?.type === 'weapon' && item.special.includes('double');
 
 function hasComposition(item: Item, made: NonNullable<MaterialFit['made']>) {
@@ -304,7 +301,7 @@ export function customPrice(catalog: Catalog, entry: CustomEntry): number {
   if (item.type === 'spell-item') return spellItemEntryPrice(catalog, item.form, entry);
   const base = unitPrice(item, entry.strengthRating);
   const kind = customKind(item);
-  if (!kind || !isCustomized(entry)) return base;
+  if (!kind || !isCustomizable(item) || !isCustomized(entry)) return base;
   const ammunition = kind === 'ammunition';
   const double = isDouble(item);
   const ends = endsOf(catalog, entry, item);

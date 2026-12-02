@@ -80,3 +80,15 @@ The ten Alchemist-only formula records, component doses and Bomber’s Eye remin
 Advanced Player’s Guide, including separate entries for printed price variants.
 The rules notes are original text.
 [Advanced Player’s Guide wondrous items](https://legacy.aonprd.com/advancedPlayersGuide/magicItems/wondrousItems.html)
+
+## Magic rings
+
+`items-rings.yaml` adds 17 ring records from the workspace magic ring ledger (2026-12-02), using original rules summaries and printed variant and pair prices. Existing IDs and owners remain unchanged. Core and APG rings are reprinted in UE; Ring of Maniacal Devices remains UE-owned with an APG reprint. Ring of Continuation uses Paizo’s corrected 10-minutes-per-level threshold. Only the five listed passive bonuses and three configured powers are automated; other mechanics remain reference notes for play at the table.
+
+## Magic staves
+
+`items-staves.yaml` adds 17 APG-owned staves at their Ultimate Equipment market prices. UE reprints every entry. The original APG prices documented by the staff ledger and timer audit include Cackling Wrath (23,600 gp), Hoarding (30,016 gp), Many Rays (52,800 gp), Obstacles (25,800 gp), Performance (26,800 gp), Revelations (20,400 gp), Rigor (13,600 gp), Shrieking (14,400 gp), Stealth (18,400 gp), Toxins (12,600 gp) and Weather (44,200 gp).
+
+## Metamagic rods
+
+`items-metamagic-rods.yaml` adds 51 Advanced Player's Guide metamagic rods, including every grade of each elemental variant. Ultimate Equipment reprints them at the same prices.

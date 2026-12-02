@@ -1,0 +1,9 @@
+kind: choice-grants
+entries:
+  - id: tiefling-language
+    name: Tiefling starting language
+    groupId: tiefling-language
+    owner: { kind: race, id: tiefling }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true

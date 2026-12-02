@@ -1,0 +1,871 @@
+kind: items
+entries:
+  - type: gear
+    section: adventuring
+    id: conduit-rod
+    name: Conduit rod
+    price: 1200000
+    weight: 5
+    singleUnit: true
+    note: Caster level 12. Adds +1 caster level to electricity spells.
+    heldEffects:
+      - kind: defense
+        defense: resist
+        label: electricity
+        value: 5
+    activationResources:
+      conduit-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: conduit
+        name: Ride the lightning
+        action:
+          kind: free
+        placement: held
+        spend:
+          resource: conduit-uses
+          amount: 1
+        rules: Use a lightning spell as a conduit for movement. Resolve the spell and the movement at the table.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: earthbind-rod
+    name: Earthbind rod
+    type: weapon
+    price: 2650000
+    weight: 5
+    singleUnit: true
+    proficiency: simple
+    category: light
+    damage: &a1
+      small: 1d4
+      medium: 1d6
+    critical: &a2
+      threat: 20
+      multiplier: 2
+    damageType: B
+    special: &a3 []
+    hands: 1
+    strength: full
+    groups: &a4
+      - hammers
+    made: &a5
+      - metal
+    note: Caster level 6. The conditional +4 CMD applies as described by its earth and stone rule.
+    fixed:
+      enhancement: 1
+    activationResources:
+      entangle-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: entangle
+        name: Earthbind
+        action:
+          kind: trigger
+        placement: wielded
+        spend:
+          resource: entangle-uses
+          amount: 1
+        rules: On a hit against a creature standing on earth or stone, attempt to entangle it for 1d4 rounds.
+        outcomes:
+          - id: entangled
+            name: Entangled
+            effects:
+              - target: self
+                label: "Earthbind: entangled"
+                duration:
+                  kind: dice
+                  count: 1
+                  sides: 4
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - &a6
+            id: resisted
+            name: Resisted
+            effects: []
+        trigger: You hit a target standing on earth or stone
+  - id: fiery-nimbus-rod
+    name: Fiery nimbus rod
+    type: weapon
+    price: 2230500
+    weight: 3
+    singleUnit: true
+    proficiency: simple
+    category: light
+    damage: *a1
+    critical: *a2
+    damageType: B
+    special: *a3
+    hands: 1
+    strength: full
+    groups: *a4
+    made: *a5
+    note: Caster level 6.
+    fixed:
+      enhancement: 1
+      abilities:
+        - flaming-burst
+    activationResources:
+      nimbus-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: nimbus
+        name: Fiery nimbus
+        action:
+          kind: free
+        placement: wielded
+        spend:
+          resource: nimbus-uses
+          amount: 1
+        rules: On a hit, surround the target with a fiery nimbus for 1d4 rounds.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Fiery nimbus
+                duration:
+                  kind: dice
+                  count: 1
+                  sides: 4
+                clock: owner-round
+                expiry:
+                  - end-encounter
+        trigger: You hit a creature
+  - type: gear
+    section: adventuring
+    id: grounding-rod
+    name: Grounding rod
+    price: 1200000
+    weight: 10
+    singleUnit: true
+    note: Caster level 5.
+    activationResources:
+      anchor-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: anchor
+        name: Anchor
+        action:
+          kind: move
+          text: Move, standard or full-round action by ground
+        placement: held
+        spend:
+          resource: anchor-uses
+          amount: 1
+        rules: Anchoring the rod gives electricity resistance 5 within 40 ft. Electricity spells in the area require a DC 16 caster level check.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: liberators-rod
+    name: Liberator's rod
+    type: weapon
+    price: 3000000
+    weight: 5
+    singleUnit: true
+    proficiency: simple
+    category: light
+    damage: *a1
+    critical: *a2
+    damageType: B
+    special: *a3
+    hands: 1
+    strength: full
+    groups: *a4
+    made: *a5
+    note: Caster level 9.
+    fixed:
+      enhancement: 1
+      abilities:
+        - merciful
+    activations:
+      - id: liberate
+        name: Grant a new save
+        action:
+          kind: standard
+        placement: held
+        rules: Grant a new saving throw against an effect that constrains the target.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: break-enchantment
+        name: Break enchantment
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: break-enchantment-uses
+          amount: 1
+        rules: Use break enchantment at caster level 9.
+        outcomes:
+          - id: cast
+            effects: []
+    activationResources:
+      break-enchantment-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+  - type: gear
+    section: adventuring
+    id: rod-of-balance
+    holdable: true
+    name: Rod of balance
+    price: 1500000
+    weight: 5
+    singleUnit: true
+    note: Caster level 5. Extended form grants +10 Acrobatics on jumps, +4 dodge AC when fighting defensively, immunity to being knocked prone and half falling damage.
+  - type: gear
+    section: adventuring
+    id: rod-of-beguiling
+    name: Rod of beguiling
+    price: 1800000
+    weight: 5
+    singleUnit: true
+    note: Caster level 5. Its bardic performance and charm bonuses are resolved at the table.
+    heldEffects:
+      - kind: skill-modifier
+        skill: bluff
+        value: 5
+        bonusType: competence
+      - kind: skill-modifier
+        skill: sleight-of-hand
+        value: 5
+        bonusType: competence
+  - id: rod-of-dwarven-might
+    name: Rod of dwarven might
+    type: weapon
+    price: 8000000
+    weight: 10
+    singleUnit: true
+    proficiency: martial
+    category: light
+    damage:
+      small: 1d3
+      medium: 1d4
+    critical:
+      threat: 20
+      multiplier: 2
+    range: 20
+    damageType: B
+    special: []
+    hands: 1
+    strength: full
+    groups:
+      - hammers
+      - thrown
+    made:
+      - metal
+      - haft
+    note: Caster level 19. The dwarven longhammer form, dwarf-only +1 bonuses and the pole, ladder and compass buttons are resolved at the table.
+    fixed:
+      enhancement: 1
+      abilities:
+        - returning
+    weaponForms:
+      - id: dwarven-waraxe
+        name: Dwarven waraxe
+        weapon: dwarven-waraxe
+        enhancement: 4
+        action:
+          kind: move
+      - id: light-crossbow
+        name: Light crossbow
+        weapon: light-crossbow
+        enhancement: 2
+        action:
+          kind: move
+      - id: heavy-crossbow
+        name: Heavy crossbow
+        weapon: heavy-crossbow
+        enhancement: 2
+        action:
+          kind: move
+  - type: gear
+    section: adventuring
+    id: rod-of-escape
+    holdable: true
+    name: Rod of escape
+    price: 1500000
+    weight: 5
+    singleUnit: true
+    note: Caster level 5. While held, gain +5 CMD against grapples and immunity to being pinned. Gain +5 Escape Artist against nonmagical restraints.
+  - type: gear
+    section: adventuring
+    id: rod-of-ice
+    name: Rod of ice
+    price: 850000
+    weight: 3
+    singleUnit: true
+    note: Caster level 9.
+    activations:
+      - id: touch
+        name: Cold touch
+        action:
+          kind: standard
+        placement: held
+        rules: Use the rod to deliver a cold touch.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: ice
+        name: Ice sheet
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: ice-uses
+          amount: 1
+        rules: Create a sheet of ice and resolve its movement effects at the table.
+        outcomes:
+          - id: cast
+            effects: []
+    activationResources:
+      ice-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+  - type: gear
+    section: adventuring
+    id: rod-of-mind-mastery
+    name: Rod of mind mastery
+    price: 6700000
+    weight: 5
+    singleUnit: true
+    note: Caster level 7. The holder benefits from constant nondetection.
+    activationResources:
+      detect-thoughts-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+      discern-lies-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: detect-thoughts
+        name: Detect thoughts
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: detect-thoughts-uses
+          amount: 1
+        rules: Read surface thoughts as detect thoughts, concentrating for up to 70 rounds.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Detect thoughts
+                duration:
+                  kind: concentration
+                  max: 70
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: discern-lies
+        name: Discern lies
+        action:
+          kind: immediate
+        placement: held
+        spend:
+          resource: discern-lies-uses
+          amount: 1
+        rules: Detect intentional falsehoods, concentrating for up to 7 rounds.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Discern lies
+                duration:
+                  kind: concentration
+                  max: 7
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - id: rod-of-nettles
+    name: Rod of nettles
+    type: weapon
+    price: 1800000
+    weight: 5
+    singleUnit: true
+    proficiency: simple
+    category: light
+    damage: *a1
+    critical: *a2
+    damageType: B
+    special: *a3
+    hands: 1
+    strength: full
+    groups: *a4
+    made: *a5
+    note: Caster level 8. A venomous touch calls for a DC 14 Fortitude save.
+    fixed:
+      enhancement: 1
+      noDamage: true
+    activationResources:
+      overgrowth-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: overgrowth
+        name: Nettle overgrowth
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: overgrowth-uses
+          amount: 1
+        rules: Create an overgrowth of nettles and resolve the area and effects at the table.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: rod-of-ruin
+    name: Rod of ruin
+    price: 1600000
+    weight: 5
+    singleUnit: true
+    note: Caster level 7.
+    activationResources:
+      ruin-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: ruin
+        name: Ruin an object
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: ruin-uses
+          amount: 1
+        rules: Use the rod to ruin a target object. Resolve its damage at the table.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: rod-of-shadows
+    name: Rod of shadows
+    type: weapon
+    price: 6430500
+    weight: 5
+    singleUnit: true
+    proficiency: simple
+    category: light
+    damage: *a1
+    critical: *a2
+    damageType: B
+    special: *a3
+    hands: 1
+    strength: full
+    groups: *a4
+    made: *a5
+    note: Caster level 8. The holder can see in darkness.
+    fixed:
+      enhancement: 2
+    activationResources:
+      deeper-darkness-uses:
+        kind: uses
+        capacity: 3
+        reset: rest
+    activations:
+      - id: deeper-darkness
+        name: Deeper darkness
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: deeper-darkness-uses
+          amount: 1
+        rules: Create deeper darkness as the spell for 80 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Deeper darkness
+                duration:
+                  kind: rounds
+                  rounds: 800
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - id: rod-of-steadfast-resolve
+    name: Rod of steadfast resolve
+    type: weapon
+    price: 3830500
+    weight: 5
+    singleUnit: true
+    proficiency: simple
+    category: light
+    damage: *a1
+    critical: *a2
+    damageType: B
+    special: *a3
+    hands: 1
+    strength: full
+    groups: *a4
+    made: *a5
+    note: Caster level 9. The aura grants +2 morale, or +4 for humans, against the applicable effects.
+    fixed:
+      enhancement: 2
+    activationResources:
+      reroll-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: reroll
+        name: Steadfast reroll
+        action:
+          kind: immediate
+        placement: held
+        spend:
+          resource: reroll-uses
+          amount: 1
+        rules: Reroll a saving throw covered by the rod’s steadfast resolve.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: rod-of-the-aboleth
+    name: Rod of the aboleth
+    type: weapon
+    price: 2900000
+    weight: 5
+    singleUnit: true
+    proficiency: simple
+    category: light
+    damage: *a1
+    critical: *a2
+    damageType: B
+    special: *a3
+    hands: 1
+    strength: full
+    groups: *a4
+    made: *a5
+    note: Caster level 7.
+    fixed:
+      enhancement: 1
+      abilities:
+        - corrosive
+    activationResources:
+      drain-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+      lung-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+      swim-rounds:
+        kind: round-pool
+        capacity: 10
+        reset: rest
+    activations:
+      - id: drain
+        name: Constitution drain
+        action:
+          kind: free
+        placement: wielded
+        spend:
+          resource: drain-uses
+          amount: 1
+        rules: Drain Constitution from a living creature you hit if it fails its save.
+        outcomes:
+          - id: failed
+            name: Failed save
+            effects: []
+          - *a6
+        trigger: You hit a living creature
+      - id: lung
+        name: Aboleth's lung
+        action:
+          kind: free
+        placement: wielded
+        spend:
+          resource: lung-uses
+          amount: 1
+        rules: A living creature you hit can lose the ability to breathe air if it fails its save.
+        outcomes:
+          - id: failed
+            name: Failed save
+            effects: []
+          - *a6
+        trigger: You hit a living creature
+      - id: swim
+        name: Swim
+        action:
+          kind: standard
+        placement: held
+        rules: Gain a 60-ft. swim speed for up to 10 paid rounds per day.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Swim 60 ft
+                duration:
+                  kind: round-pool
+                  resource: swim-rounds
+                clock: owner-round
+                expiry:
+                  - deactivate
+                  - lose-placement
+                  - end-encounter
+                sheet:
+                  - kind: defense
+                    defense: movement
+                    label: Swim
+                    value: 60
+  - type: gear
+    section: adventuring
+    id: rod-of-the-wayang
+    name: Rod of the wayang
+    price: 1200000
+    weight: 5
+    singleUnit: true
+    note: Caster level 8. Adds +1 to the DC of shadow spells.
+    activationResources:
+      shadow-body-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: shadow-body
+        name: Shadow body
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: shadow-body-uses
+          amount: 1
+        rules: For 10 rounds, positive and negative energy affect you as if you were undead.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Energy as undead
+                duration:
+                  kind: rounds
+                  rounds: 10
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+  - type: gear
+    section: adventuring
+    id: rod-of-thunderous-force
+    name: Rod of thunderous force
+    price: 540000
+    weight: 5
+    singleUnit: true
+    note: Caster level 9.
+    activationResources:
+      slam-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: slam
+        name: Thunderous slam
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: slam-uses
+          amount: 1
+        rules: Creatures in a 20-ft. burst fall prone and are deafened for 1d4 rounds on a failed DC 19 Fortitude save.
+        outcomes:
+          - id: failed
+            name: Prone and deafened
+            effects:
+              - target: self
+                label: Prone and deafened
+                duration:
+                  kind: dice
+                  count: 1
+                  sides: 4
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - *a6
+  - type: gear
+    section: adventuring
+    id: sapling-rod
+    name: Sapling rod
+    price: 1665000
+    weight: 5
+    singleUnit: true
+    note: Caster level 9. Its woodland stride aura and fruit that heal 2d4 are resolved at the table.
+    heldEffects:
+      - kind: skill-modifier
+        skill: survival
+        value: 5
+        bonusType: competence
+    activationResources:
+      plant-uses:
+        kind: uses
+        capacity: 1
+        reset: event
+        event: weekly use
+    activations:
+      - id: plant
+        name: Plant the rod
+        action:
+          kind: minutes
+          text: 1 hour
+        placement: held
+        spend:
+          resource: plant-uses
+          amount: 1
+        rules: Plant the rod to create a sapling tree for 24 hours.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Sapling tree
+                duration:
+                  kind: rounds
+                  rounds: 14400
+                clock: owner-round
+                expiry: []
+  - id: scepter-of-heaven
+    name: Scepter of heaven
+    type: weapon
+    price: 7400000
+    weight: 3
+    singleUnit: true
+    proficiency: simple
+    category: one-handed
+    damage:
+      small: 1d6
+      medium: 1d8
+    critical:
+      threat: 20
+      multiplier: 2
+    damageType: B and P
+    special: []
+    hands: 1
+    strength: full
+    groups:
+      - flails
+    made:
+      - metal
+    note: Caster level 10. Good wielders only. Its bane applies only to evil outsiders. The crown of heaven upgrades are resolved at the table.
+    fixed:
+      enhancement: 1
+      abilities:
+        - bane
+      choices:
+        bane: outsider
+    activations:
+      - id: bless-weapon
+        name: Bless weapon
+        action:
+          kind: standard
+        placement: held
+        rules: Bless a weapon as the spell, making it good for overcoming damage reduction.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: spear-of-purity
+        name: Spear of purity
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: spear-of-purity-uses
+          amount: 1
+        rules: Strike with spear of purity at caster level 10.
+        outcomes:
+          - id: cast
+            effects: []
+    activationResources:
+      spear-of-purity-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+  - type: gear
+    section: adventuring
+    id: suzerain-scepter
+    name: Suzerain scepter
+    price: 2000000
+    weight: 5
+    singleUnit: true
+    note: Caster level 7. Resolve its Leadership and bless benefits at the table.
+    heldEffects:
+      - kind: skill-modifier
+        skill: knowledge-nobility
+        value: 5
+        bonusType: competence
+      - kind: skill-modifier
+        skill: diplomacy
+        value: 5
+        bonusType: competence
+    activationResources:
+      good-hope-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: good-hope
+        name: Good hope
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: good-hope-uses
+          amount: 1
+        rules: Grant the morale bonuses of good hope for 7 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Good hope
+                duration:
+                  kind: rounds
+                  rounds: 70
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - type: gear
+    section: adventuring
+    id: trap-stealers-rod
+    name: Trap-stealer's rod
+    price: 1350000
+    weight: 5
+    singleUnit: true
+    note: Caster level 15. It doubles as a crowbar or thieves’ tools that grant +4 Disable Device.
+    activationResources:
+      steal-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: steal
+        name: Steal a trap
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: steal-uses
+          amount: 1
+        rules: Capture a trap in the rod for up to 24 hours.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Stolen trap
+                duration:
+                  kind: rounds
+                  rounds: 14400
+                clock: owner-round
+                expiry: []

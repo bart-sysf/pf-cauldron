@@ -1,6 +1,7 @@
 import { parseDocument } from 'yaml';
 import { spellItemBasis } from '../engine/spell-items';
 import { domainGrants, subdomainKey } from '../engine/domains';
+import { creatureTypes, elementTypes, energyTypes } from '../engine/customization';
 import { documentSchema } from './schema';
 import {
   abilityNames, combatOptionGates, gateIds, sessionGates, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
@@ -283,6 +284,11 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     catalog.spells[index] = { ...spell, levels: { ...spell.levels, ...levels } };
   }
   catalog.classes.sort((a, b) => a.name.localeCompare(b.name));
+  // Core races and languages lead the pickers; other sources follow in load order.
+  const coreFirst = (kind: string) => (a: { id: string }, b: { id: string }) =>
+    Number(manifestIds.get(kind)?.get(a.id) !== 'core') - Number(manifestIds.get(kind)?.get(b.id) !== 'core');
+  catalog.races.sort(coreFirst('races'));
+  catalog.languages.sort(coreFirst('languages'));
   const reprintedIn: Record<string, Record<string, string[]>> = {};
   for (const { path, manifest: reprinting, kind, ids } of reprints) {
     for (const id of ids) {
@@ -366,6 +372,11 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (effect.kind === 'grant-feat') references(`${at}.id`, [effect.id], feats);
       if (effect.kind === 'language') references(`${at}.id`, [effect.id], languages);
       if (effect.kind === 'cmb-class-level') references(`${at}.classId`, [effect.classId], classes);
+      if (effect.kind === 'casting-score') {
+        references(`${at}.classId`, [effect.classId], classes);
+        references(`${at}.requires`, effect.requires, new Set([...optionIds, ...featureIds]));
+      }
+      if (effect.kind === 'domain-caster-level') references(`${at}.options`, effect.options, optionIds);
       if (effect.kind === 'skill-substitute') {
         references(`${at}.from`, [effect.from], skills);
         references(`${at}.skills`, effect.skills, skills);
@@ -458,7 +469,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   const placements: Record<string, string[]> = {
     wondrous: ['worn', 'held', 'carried'], armor: ['worn', 'carried'], shield: ['worn', 'wielded', 'carried'],
-    weapon: ['wielded', 'carried'], ammunition: ['wielded', 'carried'], gear: ['worn', 'held', 'carried'], 'spell-item': ['held', 'carried'],
+    weapon: ['wielded', 'held', 'carried'], ammunition: ['wielded', 'carried'], gear: ['worn', 'held', 'carried'], 'spell-item': ['held', 'carried'],
   };
   function checkActivations(activations: ItemActivation[] | undefined, resources: Record<string, ActivationResource> | undefined, location: string, owner: Item | undefined) {
     const pools = resources ?? {};
@@ -471,6 +482,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       const at = `${location}.activations.${index}`;
       if (seen.has(power.id)) fail(`${at}.id`, `duplicate activation ${power.id}`);
       seen.add(power.id);
+      if (power.spell) references(`${at}.spell.id`, [power.spell.id], spellIds);
       if (owner && power.placement && !placements[owner.type]!.includes(power.placement)) {
         fail(`${at}.placement`, `${power.placement} is not a placement for ${owner.type} items`);
       }
@@ -504,13 +516,45 @@ export function loadCatalog(files: Record<string, string>): Catalog {
             if (resource?.kind !== 'round-pool') fail(`${here}.duration.resource`, `unknown round pool ${effect.duration.resource}`);
             if (effect.clock === 'reported') fail(`${here}.clock`, 'a round pool is paid by the owner');
           }
+          if (effect.duration.kind === 'charges-left' && pools[effect.duration.resource]?.kind !== 'charges') {
+            fail(`${here}.duration.resource`, `unknown charge pool ${effect.duration.resource}`);
+          }
           if (effect.duration.kind === 'turn-boundary' && effect.clock !== 'owner-turn') fail(`${here}.clock`, 'a turn boundary uses the owner-turn clock');
           if (effect.duration.kind === 'dice' && effect.duration.sides * effect.duration.count < 1) fail(`${here}.duration`, 'empty dice');
         }
       }
     }
   }
+  const spellIds = new Set(catalog.spells.map(({ id }) => id));
+  const weaponIds = new Set(catalog.items.filter(({ type }) => type === 'weapon').map(({ id }) => id));
   for (const entry of catalog.items) {
+    const location = entryLocation('items', entry.id);
+    if (entry.heldEffects) checkEffects(`${location}.heldEffects`, entry.heldEffects);
+    if (entry.type === 'weapon' && entry.fixed) {
+      references(`${location}.fixed.abilities`, entry.fixed.abilities ?? [], abilityIds);
+      references(`${location}.fixed.second.abilities`, entry.fixed.second?.abilities ?? [], abilityIds);
+      const applied = [...(entry.fixed.abilities ?? []), ...(entry.fixed.second?.abilities ?? [])];
+      const choices = entry.fixed.choices ?? {};
+      for (const id of new Set([...applied, ...Object.keys(choices)])) {
+        const choice = applied.includes(id) ? catalog.itemAbilities.find((ability) => ability.id === id)?.choice : undefined;
+        const values: readonly string[] | undefined = choice === 'creature-type' ? creatureTypes
+          : choice === 'element' ? elementTypes : choice ? energyTypes : undefined;
+        if (values ? !values.includes(choices[id] ?? '') : Object.hasOwn(choices, id)) {
+          fail(`${location}.fixed.choices.${id}`, 'invalid fixed ability choice');
+        }
+      }
+    }
+    if (entry.type === 'gear' || entry.type === 'weapon') {
+      const seen = new Set<string>();
+      for (const [index, form] of (entry.weaponForms ?? []).entries()) {
+        const at = `${location}.weaponForms.${index}`;
+        if (seen.has(form.id)) fail(`${at}.id`, `duplicate weapon form ${form.id}`);
+        seen.add(form.id);
+        references(`${at}.weapon`, [form.weapon], weaponIds);
+        references(`${at}.abilities`, form.abilities ?? [], abilityIds);
+        references(`${at}.second.abilities`, form.second?.abilities ?? [], abilityIds);
+      }
+    }
     checkActivations(entry.activations, entry.activationResources, `${entryLocation('items', entry.id)}`, entry);
     if (entry.lootOnly && entry.activations === undefined && entry.type !== 'gear') fail(`${entryLocation('items', entry.id)}.lootOnly`, 'loot-only items must have activations');
   }
@@ -553,7 +597,6 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       }
     }
   }
-  const spellIds = new Set(catalog.spells.map(({ id }) => id));
   for (const condition of catalog.conditions) {
     if (condition.spell) references(`${entryLocation('conditions', condition.id)}.spell`, [condition.spell], spellIds);
   }

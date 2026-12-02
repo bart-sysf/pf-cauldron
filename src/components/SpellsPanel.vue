@@ -5,7 +5,7 @@ import type { PreparedSpell } from '../engine/character';
 import { materialList, returnComponents } from '../engine/spell-components';
 import { concentration, actionLabel, buffForSpell, castCure, castPrepared, cureCandidates, cureDice, cureSpellId, durationLabel, resolveRange, restorePrepared, saveLabel, startBuff } from '../engine/spell-casting';
 import { findSpell, isPreparedCaster, prepContext, validPreparedInstance } from '../engine/spell-preparation';
-import { spellLevelFor } from '../engine/spell-progression';
+import { castingModifier, domainSpellBonus, spellLevelFor } from '../engine/spell-progression';
 import { useSlot } from '../engine/session';
 import { loadSpellTexts } from '../catalog/spell-texts-client';
 import type { SpellText } from '../catalog/spell-texts-client';
@@ -57,7 +57,7 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   const casting = entry.casting;
   if (!casting || !characterClass || casting.casterLevel < 1) return [];
   const prepares = isPreparedCaster(characterClass);
-  const modifier = props.result.currentAbilities[casting.ability].modifier ?? 0;
+  const modifier = castingModifier(props.result.currentAbilities, casting);
   const cl = casting.casterLevel;
   const known = [...casting.granted, ...casting.learned, ...(casting.castOnly ?? [])];
   const unique = (list: typeof known) => [...new Map(list.map((spell) => [spell.id, spell])).values()];
@@ -71,7 +71,8 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
     const found = checksPreparation(entry.id) ? findSpell(props.catalog, spell.spellId) : undefined;
     const base = found && spellLevelFor(found, entry.id, casting);
     const saveLevel = checksPreparation(entry.id) ? spell.heightenTo ?? base ?? spell.slotLevel : spell.slotLevel;
-    return [{ spell, index, dc: 10 + modifier + saveLevel }];
+    const rowCl = spell.slot === 'domain' ? cl + domainSpellBonus(props.result.progression.owned, entry.id, spell.domain) : cl;
+    return [{ spell, index, dc: 10 + modifier + saveLevel, cl: rowCl }];
   });
   const slotLevels = casting.slots.filter(({ level, accessible }) => level >= 1 && accessible);
   const levels = slotLevels.map((slot) => {
@@ -211,12 +212,12 @@ const restoreText = computed(() => {
         </div>
         <ul class="spell-rows">
           <template v-if="caster.prepares">
-            <li v-for="{ spell, index, dc } in level.rows" :key="index" class="spell-row" :class="{ cast: spell.cast }">
+            <li v-for="{ spell, index, dc, cl: rowCl } in level.rows" :key="index" class="spell-row" :class="{ cast: spell.cast }">
               <div class="spell-text">
                 <strong>{{ spellName(spell.spellId) }}<span v-if="spell.slot === 'domain'" class="pill pill-d" title="Domain slot">D</span></strong>
-                <span class="section-note">{{ detail(spell.spellId, caster.cl, dc).line }}</span>
+                <span class="section-note">{{ detail(spell.spellId, rowCl, dc).line }}</span>
                 <span v-if="caster.patronNotes?.[spell.spellId]" class="section-note">{{ caster.patronNotes[spell.spellId] }}</span>
-                <span class="section-note">{{ spell.castAs ? `Cast as ${spellName(spell.castAs)}` : spell.cast ? 'Cast' : detail(spell.spellId, caster.cl, level.dc).duration }}</span>
+                <span class="section-note">{{ spell.castAs ? `Cast as ${spellName(spell.castAs)}` : spell.cast ? 'Cast' : detail(spell.spellId, rowCl, level.dc).duration }}</span>
                 <span v-if="!spell.cast && caster.id === 'witch' && witchFailure(spell)" class="section-note">
                   {{ combat.stats.spellFailure }}% arcane spell failure for somatic spells
                 </span>
@@ -225,7 +226,7 @@ const restoreText = computed(() => {
               <button v-if="spell.cast" type="button" class="button button-quiet" :aria-label="`Restore ${spellName(spell.spellId)}`" @click="openRestore(caster.id, index, caster.cl)">Restore</button>
               <button v-else type="button" class="button button-secondary" :aria-label="`Cast ${spellName(spell.spellId)}${lineOf(spell.spellId, caster.id)?.missing ? ' anyway' : ''}`"
                 :disabled="checksPreparation(caster.id) && !validClassCast(caster.id, index)"
-                @click="castRow(caster.id, index, spell, caster.cl)">{{ lineOf(spell.spellId, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
+                @click="castRow(caster.id, index, spell, rowCl)">{{ lineOf(spell.spellId, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
               <button v-if="spell.cast && caster.id === 'magus' && canRecall" type="button" class="button button-secondary"
                 :aria-label="`Recall ${spellName(spell.spellId)}`" @click="recalling = index">Recall</button>
             </li>

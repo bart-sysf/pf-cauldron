@@ -1,0 +1,3701 @@
+kind: items
+entries:
+  - type: gear
+    section: adventuring
+    id: animate-staff
+    name: Animate Staff
+    price: 4980000
+    weight: 5
+    note: Caster level 11. 10 charges shared by its spells. Recharge with a 6th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+      animate-uses:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: make-whole
+        name: Make Whole
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: make-whole
+          level: 2
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Repair a damaged object or construct, subject to size and magic-item limits.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: mending
+        name: Mending
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: mending
+          level: 0
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Repair minor damage to a small object by touch.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: animate-objects
+        name: Animate Objects
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: animate-objects
+          level: 6
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Bring objects to life and direct them to attack for the spell’s duration.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Animate Objects
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 11
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: animate
+        name: Animate the staff
+        action:
+          kind: standard
+        placement: held
+        rules: Once daily, animate the staff as a Medium animated object with the metal ability for 10 minutes. If destroyed, it reverts and loses all charges. It cannot be used until fully recharged.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Animated staff
+                duration:
+                  kind: rounds
+                  rounds: 100
+                clock: owner-round
+                expiry:
+                  - dismiss
+        spend:
+          resource: animate-uses
+          amount: 1
+  - type: gear
+    section: adventuring
+    id: chaotic-staff
+    name: Chaotic Staff
+    price: 2960000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 4th-level spell or slot. Align weapon is limited to chaotic.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: align-weapon
+        name: Align Weapon
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: align-weapon
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give a weapon the chosen alignment for overcoming damage reduction. The weapon must become chaotic.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: detect-law
+        name: Detect Law
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: detect-law
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Concentrate to locate lawful auras and learn their strength.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: chaos-hammer
+        name: Chaos Hammer
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: chaos-hammer
+          level: 4
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Deal alignment-dependent damage to lawful and neutral creatures and potentially slow lawful targets.
+        outcomes:
+          - id: slowed
+            name: Slowed
+            effects:
+              - target: self
+                label: "Chaos Hammer: slowed"
+                duration:
+                  kind: dice
+                  count: 1
+                  sides: 6
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: no-effect
+            name: No effect
+            effects: []
+      - id: magic-circle-against-law
+        name: Magic Circle against Law
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: magic-circle-against-law
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Protect creatures in the circle against law, or invert the circle to bind a qualifying summoned creature.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: dragon-staff-black
+    name: Dragon staff (black)
+    price: 8100000
+    weight: 7
+    note: Caster level 13. 10 charges shared by its spells. Recharge with a 7th-level spell or slot. Grants a primary bite (1d8 for Medium) while held. Form of the dragon II replaces the staff’s polymorph benefits. Its energy spells use acid.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: fly
+        name: Fly
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: fly
+          level: 3
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give a touched creature a fly speed with good maneuverability.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: protection-from-energy
+        name: Protection from Energy
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: protection-from-energy
+          level: 2
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Absorb up to 12 points per caster level (maximum 120) of one chosen energy type. Use the black dragon’s form or acid energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: dragon-s-breath
+        name: Dragon's Breath
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: dragon-s-breath
+          level: 4
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Exhale an energy cone or line based on the chosen dragon, dealing 1d6 per caster level up to 12d6. Use the black dragon’s form or acid energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: form-of-the-dragon-ii
+        name: Form of the Dragon II
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: form-of-the-dragon-ii
+          level: 7
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 4
+        rules: 4 charges. Become a Large chromatic or metallic dragon with the form’s attacks, movement, breath and defenses. Use the black dragon’s form or acid energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+    heldEffects:
+      - kind: stat-modifier
+        stat: ac
+        value: 2
+        bonusType: natural
+  - type: gear
+    section: adventuring
+    id: dragon-staff-blue
+    name: Dragon staff (blue)
+    price: 8100000
+    weight: 7
+    note: Caster level 13. 10 charges shared by its spells. Recharge with a 7th-level spell or slot. Grants a primary bite (1d8 for Medium) while held. Form of the dragon II replaces the staff’s polymorph benefits. Its energy spells use electricity.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: fly
+        name: Fly
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: fly
+          level: 3
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give a touched creature a fly speed with good maneuverability.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: protection-from-energy
+        name: Protection from Energy
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: protection-from-energy
+          level: 2
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Absorb up to 12 points per caster level (maximum 120) of one chosen energy type. Use the blue dragon’s form or electricity energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: dragon-s-breath
+        name: Dragon's Breath
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: dragon-s-breath
+          level: 4
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Exhale an energy cone or line based on the chosen dragon, dealing 1d6 per caster level up to 12d6. Use the blue dragon’s form or electricity energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: form-of-the-dragon-ii
+        name: Form of the Dragon II
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: form-of-the-dragon-ii
+          level: 7
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 4
+        rules: 4 charges. Become a Large chromatic or metallic dragon with the form’s attacks, movement, breath and defenses. Use the blue dragon’s form or electricity energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+    heldEffects:
+      - kind: stat-modifier
+        stat: ac
+        value: 2
+        bonusType: natural
+  - type: gear
+    section: adventuring
+    id: dragon-staff-green
+    name: Dragon staff (green)
+    price: 8100000
+    weight: 7
+    note: Caster level 13. 10 charges shared by its spells. Recharge with a 7th-level spell or slot. Grants a primary bite (1d8 for Medium) while held. Form of the dragon II replaces the staff’s polymorph benefits. Its energy spells use acid.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: fly
+        name: Fly
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: fly
+          level: 3
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give a touched creature a fly speed with good maneuverability.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: protection-from-energy
+        name: Protection from Energy
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: protection-from-energy
+          level: 2
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Absorb up to 12 points per caster level (maximum 120) of one chosen energy type. Use the green dragon’s form or acid energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: dragon-s-breath
+        name: Dragon's Breath
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: dragon-s-breath
+          level: 4
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Exhale an energy cone or line based on the chosen dragon, dealing 1d6 per caster level up to 12d6. Use the green dragon’s form or acid energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: form-of-the-dragon-ii
+        name: Form of the Dragon II
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: form-of-the-dragon-ii
+          level: 7
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 4
+        rules: 4 charges. Become a Large chromatic or metallic dragon with the form’s attacks, movement, breath and defenses. Use the green dragon’s form or acid energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+    heldEffects:
+      - kind: stat-modifier
+        stat: ac
+        value: 2
+        bonusType: natural
+  - type: gear
+    section: adventuring
+    id: dragon-staff-red
+    name: Dragon staff (red)
+    price: 8100000
+    weight: 7
+    note: Caster level 13. 10 charges shared by its spells. Recharge with a 7th-level spell or slot. Grants a primary bite (1d8 for Medium) while held. Form of the dragon II replaces the staff’s polymorph benefits. Its energy spells use fire.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: fly
+        name: Fly
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: fly
+          level: 3
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give a touched creature a fly speed with good maneuverability.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: protection-from-energy
+        name: Protection from Energy
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: protection-from-energy
+          level: 2
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Absorb up to 12 points per caster level (maximum 120) of one chosen energy type. Use the red dragon’s form or fire energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: dragon-s-breath
+        name: Dragon's Breath
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: dragon-s-breath
+          level: 4
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Exhale an energy cone or line based on the chosen dragon, dealing 1d6 per caster level up to 12d6. Use the red dragon’s form or fire energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: form-of-the-dragon-ii
+        name: Form of the Dragon II
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: form-of-the-dragon-ii
+          level: 7
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 4
+        rules: 4 charges. Become a Large chromatic or metallic dragon with the form’s attacks, movement, breath and defenses. Use the red dragon’s form or fire energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+    heldEffects:
+      - kind: stat-modifier
+        stat: ac
+        value: 2
+        bonusType: natural
+  - type: gear
+    section: adventuring
+    id: dragon-staff-white
+    name: Dragon staff (white)
+    price: 8100000
+    weight: 7
+    note: Caster level 13. 10 charges shared by its spells. Recharge with a 7th-level spell or slot. Grants a primary bite (1d8 for Medium) while held. Form of the dragon II replaces the staff’s polymorph benefits. Its energy spells use cold.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: fly
+        name: Fly
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: fly
+          level: 3
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give a touched creature a fly speed with good maneuverability.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: protection-from-energy
+        name: Protection from Energy
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: protection-from-energy
+          level: 2
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Absorb up to 12 points per caster level (maximum 120) of one chosen energy type. Use the white dragon’s form or cold energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: dragon-s-breath
+        name: Dragon's Breath
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: dragon-s-breath
+          level: 4
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Exhale an energy cone or line based on the chosen dragon, dealing 1d6 per caster level up to 12d6. Use the white dragon’s form or cold energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: form-of-the-dragon-ii
+        name: Form of the Dragon II
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: form-of-the-dragon-ii
+          level: 7
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 4
+        rules: 4 charges. Become a Large chromatic or metallic dragon with the form’s attacks, movement, breath and defenses. Use the white dragon’s form or cold energy as applicable.
+        outcomes:
+          - id: cast
+            effects: []
+    heldEffects:
+      - kind: stat-modifier
+        stat: ac
+        value: 2
+        bonusType: natural
+  - type: gear
+    section: adventuring
+    id: heretics-bane
+    name: Heretic's Bane
+    price: 3200000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 4th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: castigate
+        name: Castigate
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: castigate
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Rebuke a creature, leaving it frightened or shaken according to the save and alignment rules.
+        outcomes:
+          - id: failed
+            name: Failed save
+            effects:
+              - target: self
+                label: "Castigate: failed save"
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: saved
+            name: Shaken
+            effects:
+              - target: self
+                label: "Castigate: shaken"
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: command
+        name: Command
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: command
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give one target a single-word command it must follow for one round on a failed Will save.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Command
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: zone-of-truth
+        name: Zone of Truth
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: zone-of-truth
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Creatures that fail a Will save cannot deliberately lie within the zone.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: denounce
+        name: Denounce
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: denounce
+          level: 4
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Turn listeners’ attitudes against the subject with a spoken denunciation.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: holy-staff
+    name: Holy Staff
+    price: 2960000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 4th-level spell or slot. Align weapon is limited to good.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: align-weapon
+        name: Align Weapon
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: align-weapon
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give a weapon the chosen alignment for overcoming damage reduction. The weapon must become good.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: detect-evil
+        name: Detect Evil
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: detect-evil
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Concentrate to locate evil auras and learn their strength.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: holy-smite
+        name: Holy Smite
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: holy-smite
+          level: 4
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Damage evil and neutral creatures, potentially blinding evil targets.
+        outcomes:
+          - id: blinded
+            name: Blinded
+            effects:
+              - target: self
+                label: "Holy Smite: blinded"
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: no-effect
+            name: No effect
+            effects: []
+      - id: magic-circle-against-evil
+        name: Magic Circle against Evil
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: magic-circle-against-evil
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Protect creatures in the circle against evil, or invert the circle to bind a qualifying summoned creature.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: lawful-staff
+    name: Lawful Staff
+    price: 2960000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 4th-level spell or slot. Align weapon is limited to lawful.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: align-weapon
+        name: Align Weapon
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: align-weapon
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give a weapon the chosen alignment for overcoming damage reduction. The weapon must become lawful.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: detect-chaos
+        name: Detect Chaos
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: detect-chaos
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Concentrate to locate chaotic auras and learn their strength.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: magic-circle-against-chaos
+        name: Magic Circle against Chaos
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: magic-circle-against-chaos
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Protect creatures in the circle against chaos, or invert the circle to bind a qualifying summoned creature.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: order-s-wrath
+        name: Order's Wrath
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: order-s-wrath
+          level: 4
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Deal alignment-dependent damage to chaotic and neutral creatures and potentially daze chaotic targets.
+        outcomes:
+          - id: dazed
+            name: Dazed
+            effects:
+              - target: self
+                label: "Order's Wrath: dazed"
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: no-effect
+            name: No effect
+            effects: []
+  - type: gear
+    section: adventuring
+    id: musical-staff
+    name: Musical Staff
+    price: 3200000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 4th-level spell or slot. Its instrument form grants +5 on Perform checks with it.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: ghost-sound
+        name: Ghost Sound
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: ghost-sound
+          level: 0
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Create an illusory sound at a chosen point.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Ghost Sound
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: piercing-shriek
+        name: Piercing Shriek
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: piercing-shriek
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A creature that can hear takes sonic damage and may be staggered.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Piercing Shriek
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: sculpt-sound
+        name: Sculpt Sound
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: sculpt-sound
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Change existing sounds made by creatures or objects, including making them silent.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: wall-of-sound
+        name: Wall of Sound
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: wall-of-sound
+          level: 4
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Create a sonic barrier that deals damage to nearby creatures and to those that cross it.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Wall of Sound
+                duration:
+                  kind: concentration
+                  tailPerLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - type: gear
+    section: adventuring
+    id: staff-of-accompaniment
+    name: Staff of Accompaniment
+    price: 1480000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 2nd-level spell or slot. Grants +2 on Perform checks made with bardic performance.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: chord-of-shards
+        name: Chord of Shards
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: chord-of-shards
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A 15-ft. cone of shards deals 2d6 piercing damage, Reflex negates.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: saving-finale
+        name: Saving Finale
+        action:
+          kind: immediate
+        placement: held
+        spell:
+          id: saving-finale
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. End your bardic performance to let an affected creature reroll a failed save.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: allegro
+        name: Allegro
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: allegro
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. While performing, give yourself haste, with a special save against later slow effects.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Allegro
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+  - type: gear
+    section: adventuring
+    id: staff-of-acid
+    name: Staff of Acid
+    price: 2860000
+    weight: 5
+    note: Caster level 11. 10 charges shared by its spells. Recharge with a 6th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: corrosive-touch
+        name: Corrosive Touch
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: corrosive-touch
+          level: 1
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A melee touch deals 1d4 acid per caster level (maximum 5d4).
+        outcomes:
+          - id: cast
+            effects: []
+      - id: acid-arrow
+        name: Acid Arrow
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: acid-arrow
+          level: 2
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A ranged touch hit deals 2d4 acid immediately and again each round for the spell’s duration.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Acid Arrow
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 11
+                  every: 3
+                  bonus: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: acid-fog
+        name: Acid Fog
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: acid-fog
+          level: 6
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. A dense acid fog slows movement, obscures sight and deals 2d6 acid each round.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Acid Fog
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 11
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - id: staff-of-aspects
+    name: Staff of Aspects
+    type: weapon
+    price: 3760000
+    weight: 5
+    proficiency: simple
+    category: two-handed
+    damage: &a1
+      small: 1d4
+      medium: 1d6
+    secondDamage: &a2
+      small: 1d4
+      medium: 1d6
+    critical: &a3
+      threat: 20
+      multiplier: 2
+    damageType: B
+    special: &a4
+      - double
+      - monk
+    hands: 2
+    strength: full
+    groups: &a5
+      - double
+      - monk
+    made: &a6
+      - wood
+    note: Caster level 9. 10 charges shared by its spells. Recharge with a 4th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: aspect-of-the-bear
+        name: Aspect of the Bear
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: aspect-of-the-bear
+          level: 2
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Gain +2 enhancement to natural armor and +2 competence on combat maneuvers, and fight normally while grappling.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: aspect-of-the-falcon
+        name: Aspect of the Falcon
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: aspect-of-the-falcon
+          level: 1
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Gain +3 competence on Perception and +1 on ranged attacks, and improve bow or crossbow critical statistics.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: aspect-of-the-stag
+        name: Aspect of the Stag
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: aspect-of-the-stag
+          level: 3
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Gain speed and dodge AC, hinder pursuit through undergrowth, and use antlers against adjacent attackers.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: aspect-of-the-wolf
+        name: Aspect of the Wolf
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: aspect-of-the-wolf
+          level: 4
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. Gain +4 enhancement to Strength and Dexterity, +2 on trip attempts, and a swift trip each round.
+        outcomes:
+          - id: cast
+            effects: []
+    fixed:
+      enhancement: 1
+      second:
+        enhancement: 1
+  - id: staff-of-authority
+    name: Staff of Authority
+    type: weapon
+    price: 2300000
+    weight: 5
+    proficiency: simple
+    category: two-handed
+    damage: *a1
+    secondDamage: *a2
+    critical: *a3
+    damageType: B
+    special: *a4
+    hands: 2
+    strength: full
+    groups: *a5
+    made: *a6
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 2nd-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: forced-quiet
+        name: Forced Quiet
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: forced-quiet
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Muffle the target’s voice and sounds so it cannot shout.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Forced Quiet
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: interrogation
+        name: Interrogation
+        action:
+          kind: minutes
+          text: 1 round
+        placement: held
+        spell:
+          id: interrogation
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Question a restrained creature with magical pain and penalties for refusing to answer.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: oppressive-boredom
+        name: Oppressive Boredom
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: oppressive-boredom
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A failed Will save leaves the subject too bored to take actions, with repeated saves.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Oppressive Boredom
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - end-encounter
+    fixed:
+      enhancement: 1
+      second:
+        enhancement: 1
+  - type: gear
+    section: adventuring
+    id: staff-of-belittling
+    name: Staff of Belittling
+    price: 2000000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 4th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: reduce-person
+        name: Reduce Person
+        action:
+          kind: minutes
+          text: 1 round
+        placement: held
+        spell:
+          id: reduce-person
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Shrink a humanoid one size category, with +2 size Dexterity and −2 size Strength.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: reduce-animal
+        name: Reduce Animal
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: reduce-animal
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Shrink a willing animal one size category and adjust its ability scores and equipment.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: shrink-item
+        name: Shrink Item
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: shrink-item
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Reduce a nonmagical object to a fraction of its size, optionally making it clothlike.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: reduce-person-mass
+        name: Reduce Person, Mass
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: reduce-person-mass
+          level: 4
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 4
+        rules: 4 charges. Apply reduce person to multiple humanoids.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-blessed-relief
+    name: Staff of Blessed Relief
+    price: 720000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 1st-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: create-water
+        name: Create Water
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: create-water
+          level: 0
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Create up to 2 gallons of drinkable water per caster level.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: stabilize
+        name: Stabilize
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: stabilize
+          level: 0
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Make a dying living creature stable.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: bless
+        name: Bless
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: bless
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Allies gain +1 morale on attacks and saves against fear.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: staff-of-curses
+    name: Staff of Curses
+    type: weapon
+    price: 4350000
+    weight: 5
+    proficiency: simple
+    category: two-handed
+    damage: *a1
+    secondDamage: *a2
+    critical: *a3
+    damageType: B
+    special: *a4
+    hands: 2
+    strength: full
+    groups: *a5
+    made: *a6
+    note: Caster level 9. 10 charges shared by its spells. Recharge with a 5th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: blindness-deafness
+        name: Blindness/Deafness
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: blindness-deafness
+          level: 2
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Permanently blind or deafen one living creature on a failed Fortitude save.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: ill-omen
+        name: Ill Omen
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: ill-omen
+          level: 1
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Make the target roll twice and take the worse result on a limited number of upcoming d20 rolls.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Ill Omen
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 9
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: baleful-polymorph
+        name: Baleful Polymorph
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: baleful-polymorph
+          level: 5
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Turn the target into a Small or smaller animal, potentially replacing its mind as well.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: bestow-curse
+        name: Bestow Curse
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: bestow-curse
+          level: 3
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Impose a lasting curse such as an ability penalty, broad roll penalties, or a chance to lose actions.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: curse
+        name: Curse a creature struck
+        action:
+          kind: trigger
+        placement: wielded
+        rules: 1 charge. The target takes −2 to saves against the staff’s spells and −2 AC against its attacks.
+        outcomes:
+          - id: cast
+            effects:
+              - target: target
+                label: Cursed
+                duration:
+                  kind: charges-left
+                  resource: charges
+                clock: reported
+                expiry: []
+        trigger: You hit a creature with the staff
+        spend:
+          resource: charges
+          amount: 1
+    fixed:
+      enhancement: 1
+      second:
+        enhancement: 1
+  - id: staff-of-dark-flame
+    name: Staff of Dark Flame
+    type: weapon
+    price: 4700000
+    weight: 4
+    proficiency: simple
+    category: two-handed
+    damage: *a1
+    secondDamage: *a2
+    critical: *a3
+    damageType: B
+    special: *a4
+    hands: 2
+    strength: full
+    groups: *a5
+    made: *a6
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 3rd-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: false-life
+        name: False Life
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: false-life
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Gain 1d10 temporary hit points plus 1 per caster level (maximum +10).
+        outcomes:
+          - id: cast
+            effects: []
+      - id: ray-of-enfeeblement
+        name: Ray of Enfeeblement
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: ray-of-enfeeblement
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A ranged touch ray penalizes Strength, with a Fortitude save for half the penalty.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Ray of Enfeeblement
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: scorching-ray
+        name: Scorching Ray
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: scorching-ray
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Fire ranged touch rays that each deal 4d6 fire damage.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: fireball
+        name: Fireball
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: fireball
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A 20-ft. radius burst deals 1d6 fire per caster level (maximum 10d6), Reflex half.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: animate-dead
+        name: Animate Dead
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: animate-dead
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. Turn corpses into skeletons or zombies subject to your control and Hit Dice limit.
+        outcomes:
+          - id: cast
+            effects: []
+    fixed:
+      enhancement: 1
+      second:
+        enhancement: 0
+      abilities:
+        - flaming
+  - type: gear
+    section: adventuring
+    id: staff-of-electricity
+    name: Staff of Electricity
+    price: 3190000
+    weight: 5
+    note: Caster level 11. 10 charges shared by its spells. Recharge with a 6th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: shocking-grasp
+        name: Shocking Grasp
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: shocking-grasp
+          level: 1
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A melee touch deals 1d6 electricity per caster level (maximum 5d6), with a bonus to hit metal-armored targets.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: lightning-bolt
+        name: Lightning Bolt
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: lightning-bolt
+          level: 3
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A line deals 1d6 electricity per caster level (maximum 10d6), Reflex half.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: chain-lightning
+        name: Chain Lightning
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: chain-lightning
+          level: 6
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. Strike a primary target for 1d6 electricity per caster level (maximum 20d6), then arc to secondary targets.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-feast-and-famine
+    name: Staff of Feast and Famine
+    price: 2080000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 3rd-level spell or slot. Its leaves can sustain a creature or cause hunger. Resolve their use at the table.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: create-water
+        name: Create Water
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: create-water
+          level: 0
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Create up to 2 gallons of drinkable water per caster level.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: goodberry
+        name: Goodberry
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: goodberry
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Make berries nourish a creature and restore 1 hit point each, with a daily healing cap.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: purify-food-and-drink
+        name: Purify Food and Drink
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: purify-food-and-drink
+          level: 0
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Remove spoilage, poison and contamination from food and water.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: cup-of-dust
+        name: Cup of Dust
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: cup-of-dust
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Curse a creature with unquenchable thirst and the effects of dehydration.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: feast-of-ashes
+        name: Feast of Ashes
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: feast-of-ashes
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Curse a creature with insatiable hunger that food cannot satisfy.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-heaven-and-earth
+    name: Staff of Heaven and Earth
+    price: 5400000
+    weight: 5
+    note: Caster level 9. 10 charges shared by its spells. Recharge with a 5th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: gust-of-wind
+        name: Gust of Wind
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: gust-of-wind
+          level: 2
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Send a strong wind along a line that hinders creatures and disperses gases.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Gust of Wind
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: stone-shape
+        name: Stone Shape
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: stone-shape
+          level: 3
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Reshape a piece of stone into a rough form suited to your purpose.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: air-walk
+        name: Air Walk
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: air-walk
+          level: 4
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. The subject moves on air as if on solid ground, with slopes limited to 45 degrees.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: control-winds
+        name: Control Winds
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: control-winds
+          level: 5
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Alter wind strength and direction in a large area.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: spike-stones
+        name: Spike Stones
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: spike-stones
+          level: 4
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Make stone terrain hard to cross and damage creatures that walk over it.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-hungry-shadows
+    name: Staff of Hungry Shadows
+    price: 6930000
+    weight: 5
+    note: Caster level 13. 10 charges shared by its spells. Recharge with a 6th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: darkness
+        name: Darkness
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: darkness
+          level: 2
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Lower the light level around the touched object.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: ray-of-enfeeblement
+        name: Ray of Enfeeblement
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: ray-of-enfeeblement
+          level: 1
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A ranged touch ray penalizes Strength, with a Fortitude save for half the penalty.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Ray of Enfeeblement
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 13
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: vampiric-touch
+        name: Vampiric touch
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: vampiric-touch
+          level: 3
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A melee touch deals 1d6 per two caster levels and gives temporary hit points equal to the damage dealt.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: enervation
+        name: Enervation
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: enervation
+          level: 4
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A ranged touch ray bestows 1d4 temporary negative levels on a living creature.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: summon-monster-v
+        name: Summon Monster V
+        action:
+          kind: minutes
+          text: 1 round
+        placement: held
+        spell:
+          id: summon-monster-v
+          level: 5
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Summon a creature from the fifth-level list or multiple creatures from a lower list.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Summon Monster V
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 13
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: planar-binding
+        name: Planar Binding
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: planar-binding
+          level: 6
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. Call and bargain with an outsider or elemental through a prepared trap.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-minor-arcana
+    name: Staff of Minor Arcana
+    price: 800000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 1st-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: shield
+        name: Shield
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: shield
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Gain +4 shield AC and immunity to magic missile while the force shield lasts.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: magic-missile
+        name: Magic Missile
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: magic-missile
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Launch force missiles that hit unerringly, each dealing 1d4+1 damage.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: staff-of-mithral-might
+    name: Staff of Mithral Might
+    type: weapon
+    price: 5800000
+    weight: 7
+    proficiency: simple
+    category: two-handed
+    damage: *a1
+    secondDamage: *a2
+    critical: *a3
+    damageType: B
+    special: *a4
+    hands: 2
+    strength: full
+    groups: *a5
+    made: *a6
+    note: Caster level 11. 10 charges shared by its spells. Recharge with a 6th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: bull-s-strength
+        name: Bull's Strength
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: bull-s-strength
+          level: 2
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Increase Strength by +4 enhancement.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: enlarge-person
+        name: Enlarge Person
+        action:
+          kind: minutes
+          text: 1 round
+        placement: held
+        spell:
+          id: enlarge-person
+          level: 1
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Increase a humanoid one size category, with +2 size Strength and −2 size Dexterity.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: telekinesis
+        name: Telekinesis
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: telekinesis
+          level: 5
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. Move an object with concentration, attempt a combat maneuver, or hurl objects in a violent thrust.
+        outcomes:
+          - id: sustained
+            name: Sustained force
+            effects:
+              - target: self
+                label: Telekinesis
+                duration:
+                  kind: concentration
+                  maxPerLevel: 1
+                  casterLevel: 11
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: instant
+            name: Violent thrust or combat maneuver
+            effects: []
+      - id: flesh-to-stone
+        name: Flesh to Stone
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: flesh-to-stone
+          level: 6
+          casterLevel: 11
+        spend:
+          resource: charges
+          amount: 4
+        rules: 4 charges. Petrify a creature and its gear on a failed Fortitude save.
+        outcomes:
+          - id: cast
+            effects: []
+    fixed:
+      enhancement: 2
+      second:
+        enhancement: 2
+    effects:
+      - kind: ability-bonus
+        ability: int
+        value: 2
+        bonusType: enhancement
+  - type: gear
+    section: adventuring
+    id: staff-of-one-hundred-hands
+    name: Staff of One Hundred Hands
+    price: 18020000
+    weight: 5
+    note: Caster level 17. 10 charges shared by its spells. Recharge with a 9th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: forceful-hand
+        name: Forceful Hand
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: forceful-hand
+          level: 6
+          casterLevel: 17
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A magical hand bull rushes a foe or interposes itself between you and the foe.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Forceful Hand
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 17
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: interposing-hand
+        name: Interposing Hand
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: interposing-hand
+          level: 5
+          casterLevel: 17
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Place a magical hand between you and a foe to grant cover against it.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Interposing Hand
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 17
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: clenched-fist
+        name: Clenched Fist
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: clenched-fist
+          level: 8
+          casterLevel: 17
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A magical hand strikes, bull rushes or interposes itself, and its strikes can stun.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Clenched Fist
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 17
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: grasping-hand
+        name: Grasping Hand
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: grasping-hand
+          level: 7
+          casterLevel: 17
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A magical hand grapples, bull rushes or interposes itself against a foe.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Grasping Hand
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 17
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: crushing-hand
+        name: Crushing Hand
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: crushing-hand
+          level: 9
+          casterLevel: 17
+        spend:
+          resource: charges
+          amount: 3
+        rules: 3 charges. A magical hand grapples and crushes creatures or uses the lesser hand spells’ maneuvers.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Crushing Hand
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 17
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: mage-hand
+        name: Mage Hand
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: mage-hand
+          level: 0
+          casterLevel: 17
+        rules: At will. Move a small unattended nonmagical object at a distance while concentrating.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Mage Hand
+                duration:
+                  kind: concentration
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - type: gear
+    section: adventuring
+    id: staff-of-radiance
+    name: Staff of Radiance
+    price: 2320000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 3rd-level spell or slot. Toggle its light as a swift action.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: glitterdust
+        name: Glitterdust
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: glitterdust
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Cover creatures and objects with revealing glitter and potentially blind creatures in the area.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Glitterdust
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: daylight
+        name: Daylight
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: daylight
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Create bright light around the touched object that can counter weaker magical darkness.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: searing-light
+        name: Searing Light
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: searing-light
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A ranged touch ray deals light damage, with extra damage against undead vulnerable to sunlight.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-speaking
+    name: Staff of Speaking
+    price: 3960000
+    weight: 5
+    note: Caster level 9. 10 charges shared by its spells. Recharge with a 5th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: suggestion
+        name: Suggestion
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: suggestion
+          level: 2
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Compel a creature to follow a course of action that sounds reasonable.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: tongues
+        name: Tongues
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: tongues
+          level: 2
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Let one creature speak and understand the languages of intelligent creatures.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: denounce
+        name: Denounce
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: denounce
+          level: 4
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Turn listeners’ attitudes against the subject with a spoken denunciation.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: glibness
+        name: Glibness
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: glibness
+          level: 3
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Gain +20 on Bluff checks to convince someone of a falsehood and resist magic that detects lies.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: suggestion-mass
+        name: Suggestion, Mass
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: suggestion-mass
+          level: 5
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 4
+        rules: 4 charges. Give the same reasonable-sounding suggestion to multiple creatures.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: staff-of-spiders
+    name: Staff of Spiders
+    type: weapon
+    price: 3020000
+    weight: 5
+    proficiency: simple
+    category: two-handed
+    damage: *a1
+    secondDamage: *a2
+    critical: *a3
+    damageType: B
+    special: *a4
+    hands: 2
+    strength: full
+    groups: *a5
+    made: *a6
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 3rd-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: spider-climb
+        name: Spider Climb
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: spider-climb
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Let a creature climb walls and ceilings with a climb speed.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: web
+        name: Web
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: web
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Fill an anchored area with webs that grapple creatures and obstruct movement.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: summon-monster-iii
+        name: Summon Monster III
+        action:
+          kind: minutes
+          text: 1 round
+        placement: held
+        spell:
+          id: summon-monster-iii
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Summon a creature from the third-level list or multiple creatures from a lower list.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Summon Monster III
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+    fixed:
+      enhancement: 1
+      second:
+        enhancement: 1
+  - type: gear
+    section: adventuring
+    id: staff-of-the-avenger
+    name: Staff of the Avenger
+    price: 3731000
+    weight: 5
+    note: Caster level 10. 10 charges shared by its spells. Recharge with a 4th-level spell or slot. Switch to a +2 lance as a swift action and back as a free action.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: bless-weapon
+        name: Bless Weapon
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: bless-weapon
+          level: 1
+          casterLevel: 10
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A weapon counts as good against damage reduction and automatically confirms critical threats against evil foes. Targets the staff only.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: shield-other
+        name: Shield Other
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: shield-other
+          level: 2
+          casterLevel: 10
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Grant the target +1 deflection AC and +1 resistance to saves while taking half its hit point damage yourself.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: discern-lies
+        name: Discern Lies
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: discern-lies
+          level: 3
+          casterLevel: 10
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. While concentrating, tell whether each subject knowingly makes a false statement.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Discern Lies
+                duration:
+                  kind: concentration
+                  maxPerLevel: 1
+                  casterLevel: 10
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: holy-sword
+        name: Holy Sword
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: holy-sword
+          level: 4
+          casterLevel: 10
+        spend:
+          resource: charges
+          amount: 4
+        rules: 4 charges. Turn the weapon into a +5 holy weapon and surround its wielder with a protective circle. Targets the staff only.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Holy Sword
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 10
+                clock: owner-round
+                expiry:
+                  - end-encounter
+    weaponForms:
+      - id: lance
+        name: Lance
+        weapon: lance
+        enhancement: 2
+        action: { kind: swift, revert: free }
+  - id: staff-of-the-hierophant
+    name: Staff of the Hierophant
+    type: weapon
+    price: 22000000
+    weight: 5
+    proficiency: simple
+    category: two-handed
+    damage: *a1
+    secondDamage: *a2
+    critical: *a3
+    damageType: B
+    special: *a4
+    hands: 2
+    strength: full
+    groups: *a5
+    made: *a6
+    note: Caster level 15. 10 charges shared by its spells. Recharge with a 5th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: bless
+        name: Bless
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: bless
+          level: 1
+          casterLevel: 15
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Allies gain +1 morale on attacks and saves against fear.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: cure-moderate-wounds
+        name: Cure Moderate Wounds
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: cure-moderate-wounds
+          level: 2
+          casterLevel: 15
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Heal 2d8 plus 1 per caster level (maximum +10), or deal positive-energy damage to undead.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: freedom-of-movement
+        name: Freedom of Movement
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: freedom-of-movement
+          level: 4
+          casterLevel: 15
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Move and attack normally through restraints, impediments and underwater combat.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: hold-person
+        name: Hold Person (heightened to 5th)
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: hold-person
+          level: 5
+          casterLevel: 15
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Paralyze a humanoid on a failed Will save, with repeated saves to end the spell.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Hold Person
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 15
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: prayer
+        name: Prayer
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: prayer
+          level: 3
+          casterLevel: 15
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Allies gain +1 luck and enemies take −1 on attacks, weapon damage, saves and skill checks.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Prayer
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 15
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: searing-light
+        name: Searing Light
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: searing-light
+          level: 3
+          casterLevel: 15
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A ranged touch ray deals light damage, with extra damage against undead vulnerable to sunlight.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: cure-critical-wounds
+        name: Cure Critical Wounds
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: cure-critical-wounds
+          level: 4
+          casterLevel: 15
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Heal 4d8 plus 1 per caster level (maximum +20), or deal positive-energy damage to undead.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: flame-strike
+        name: Flame Strike
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: flame-strike
+          level: 4
+          casterLevel: 15
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A column deals 1d6 per caster level (maximum 15d6), half fire and half divine damage, Reflex half.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: righteous-might
+        name: Righteous Might
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: righteous-might
+          level: 5
+          casterLevel: 15
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Increase your size, Strength, Constitution and defenses and gain alignment-based damage reduction.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Righteous Might
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 15
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: true-seeing
+        name: True Seeing
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: true-seeing
+          level: 5
+          casterLevel: 15
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. See things as they actually are, including invisible creatures, illusions and transformed shapes.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: double-damage
+        name: Double damage
+        action:
+          kind: free
+        placement: wielded
+        rules: 1 charge. Double damage on a successful strike (triple on a critical hit).
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Double damage (×3 on a critical hit)
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+        spend:
+          resource: charges
+          amount: 1
+      - id: restore-life
+        name: Restore life
+        action:
+          kind: standard
+        placement: held
+        rules: Restore one dead creature as true resurrection. The staff vanishes and the wielder gains +2 luck to ability checks, attack rolls, saving throws and skill checks for one day.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Hierophant’s blessing
+                duration:
+                  kind: rounds
+                  rounds: 14400
+                clock: owner-round
+                expiry: []
+            consume: true
+    fixed:
+      enhancement: 2
+      second:
+        enhancement: 2
+    heldEffects:
+      - kind: stat-modifier
+        stat: ac
+        value: 2
+        bonusType: luck
+      - kind: stat-modifier
+        stat: saves
+        value: 2
+        bonusType: luck
+  - id: staff-of-the-master
+    name: Staff of the Master
+    type: weapon
+    price: 3000000
+    weight: 5
+    proficiency: simple
+    category: two-handed
+    damage: *a1
+    secondDamage: *a2
+    critical: *a3
+    damageType: B
+    special: *a4
+    hands: 2
+    strength: full
+    groups: *a5
+    made: *a6
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 3rd-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: ray-of-enfeeblement
+        name: Ray of Enfeeblement
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: ray-of-enfeeblement
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. A ranged touch ray penalizes Strength, with a Fortitude save for half the penalty.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Ray of Enfeeblement
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: spectral-hand
+        name: Spectral Hand
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: spectral-hand
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Create a spectral hand that delivers low-level touch spells at range.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: vampiric-touch
+        name: Vampiric touch
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: vampiric-touch
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. A melee touch deals 1d6 per two caster levels and gives temporary hit points equal to the damage dealt.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: metamagic
+        name: Metamagic surcharge
+        action:
+          kind: trigger
+        placement: held
+        rules: Spend 1–4 charges for one known metamagic feat on a necromancy spell without increasing casting time or its spell level.
+        outcomes:
+          - id: plus-1
+            name: +1 level
+            effects: []
+            spend:
+              resource: charges
+              amount: 1
+          - id: plus-2
+            name: +2 levels
+            effects: []
+            spend:
+              resource: charges
+              amount: 2
+          - id: plus-3
+            name: +3 levels
+            effects: []
+            spend:
+              resource: charges
+              amount: 3
+          - id: plus-4
+            name: +4 levels
+            effects: []
+            spend:
+              resource: charges
+              amount: 4
+        trigger: You apply a metamagic feat you know to a staff spell
+    fixed:
+      enhancement: 1
+      second:
+        enhancement: 1
+  - type: gear
+    section: adventuring
+    id: staff-of-the-planes
+    name: Staff of the Planes
+    price: 6396000
+    weight: 5
+    note: Caster level 13. 10 charges shared by its spells. Recharge with a 6th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: planar-adaptation
+        name: Planar Adaptation
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: planar-adaptation
+          level: 4
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Protect a creature from harmful environmental traits of its current plane.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: planar-binding
+        name: Planar Binding
+        action:
+          kind: minutes
+          text: 10 minutes
+        placement: held
+        spell:
+          id: planar-binding
+          level: 6
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Call and bargain with an outsider or elemental through a prepared trap.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: plane-shift
+        name: Plane Shift
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: plane-shift
+          level: 5
+          casterLevel: 13
+        spend:
+          resource: charges
+          amount: 5
+        rules: 5 charges. Transport creatures to another plane, with an imprecise arrival point.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: snap
+        name: Snap the staff
+        action:
+          kind: standard
+        placement: held
+        rules: 10 charges. Break the fully charged staff to open a planar gate for 10 rounds.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Planar gate
+                duration:
+                  kind: rounds
+                  rounds: 10
+                clock: owner-round
+                expiry: []
+            consume: true
+        spend:
+          resource: charges
+          amount: 10
+  - type: gear
+    section: adventuring
+    id: staff-of-the-scout
+    name: Staff of the Scout
+    price: 960000
+    weight: 4
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 1st-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: know-direction
+        name: Know Direction
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: know-direction
+          level: 0
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Learn which way is north.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: pass-without-trace
+        name: Pass without Trace
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: pass-without-trace
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Let creatures travel without tracks or scent that could be followed.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: summon-nature-s-ally-i
+        name: Summon Nature's Ally I
+        action:
+          kind: minutes
+          text: 1 round
+        placement: held
+        spell:
+          id: summon-nature-s-ally-i
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Summon one creature from the first-level nature’s ally list.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Summon Nature's Ally I
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+  - type: gear
+    section: adventuring
+    id: staff-of-travel
+    name: Staff of Travel
+    price: 5440000
+    weight: 3
+    note: Caster level 9. 10 charges shared by its spells. Recharge with a 5th-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: dimension-door
+        name: Dimension Door
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: dimension-door
+          level: 4
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Teleport yourself and willing companions a limited distance without acting again until your next turn.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: fly
+        name: Fly
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: fly
+          level: 3
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give a touched creature a fly speed with good maneuverability.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: teleport
+        name: Teleport
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: teleport
+          level: 5
+          casterLevel: 9
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Transport yourself and passengers to a destination, with accuracy based on familiarity.
+        outcomes:
+          - id: cast
+            effects: []
+    heldEffects:
+      - kind: stat-modifier
+        stat: speed
+        value: 10
+        bonusType: enhancement
+  - type: gear
+    section: adventuring
+    id: staff-of-tricks
+    name: Staff of Tricks
+    price: 880000
+    weight: 3
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 1st-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: ghost-sound
+        name: Ghost Sound
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: ghost-sound
+          level: 0
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Create an illusory sound at a chosen point.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Ghost Sound
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - end-encounter
+      - id: mage-hand
+        name: Mage Hand
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: mage-hand
+          level: 0
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Move a small unattended nonmagical object at a distance while concentrating.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Mage Hand
+                duration:
+                  kind: concentration
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: prestidigitation
+        name: Prestidigitation
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: prestidigitation
+          level: 0
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Perform minor tricks such as cleaning, coloring, warming or flavoring objects.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: silent-image
+        name: Silent Image
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: silent-image
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Create and control a visual illusion while concentrating.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Silent Image
+                duration:
+                  kind: concentration
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - type: gear
+    section: adventuring
+    id: staff-of-understanding
+    name: Staff of Understanding
+    price: 1600000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 2nd-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: comprehend-languages
+        name: Comprehend Languages
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: comprehend-languages
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Understand the literal meaning of spoken and written languages without gaining the ability to speak or write them.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: detect-thoughts
+        name: Detect Thoughts
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: detect-thoughts
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Concentrate to sense thinking creatures and read surface thoughts on a failed Will save.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: tongues
+        name: Tongues
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: tongues
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Let one creature speak and understand the languages of intelligent creatures.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: staff-of-courage
+    name: Staff of Courage
+    price: 1920000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 3rd-level spell or slot.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: bless
+        name: Bless
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: bless
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Allies gain +1 morale on attacks and saves against fear.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: remove-fear
+        name: Remove Fear
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: remove-fear
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give +4 morale against fear and suppress an existing fear effect.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: prayer
+        name: Prayer
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: prayer
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Allies gain +1 luck and enemies take −1 on attacks, weapon damage, saves and skill checks.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Prayer
+                duration:
+                  kind: per-level
+                  perLevel: 1
+                  casterLevel: 8
+                clock: owner-round
+                expiry:
+                  - end-encounter
+      - id: remove-paralysis
+        name: Remove Paralysis
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: remove-paralysis
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Free one creature from paralysis or help multiple creatures save against it again.
+        outcomes:
+          - id: cast
+            effects: []
+  - type: gear
+    section: adventuring
+    id: unholy-staff
+    name: Unholy Staff
+    price: 2960000
+    weight: 5
+    note: Caster level 8. 10 charges shared by its spells. Recharge with a 4th-level spell or slot. Align weapon is limited to evil.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: align-weapon
+        name: Align Weapon
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: align-weapon
+          level: 2
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Give a weapon the chosen alignment for overcoming damage reduction. The weapon must become evil.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: detect-good
+        name: Detect Good
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: detect-good
+          level: 1
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 1
+        rules: 1 charge. Concentrate to locate good auras and learn their strength.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: magic-circle-against-good
+        name: Magic Circle against Good
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: magic-circle-against-good
+          level: 3
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Protect creatures in the circle against good, or invert the circle to bind a qualifying summoned creature.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: unholy-blight
+        name: Unholy Blight
+        action:
+          kind: standard
+        placement: held
+        spell:
+          id: unholy-blight
+          level: 4
+          casterLevel: 8
+        spend:
+          resource: charges
+          amount: 2
+        rules: 2 charges. Deal alignment-dependent damage to good and neutral creatures and potentially sicken good targets.
+        outcomes:
+          - id: sickened
+            name: Sickened
+            effects:
+              - target: self
+                label: "Unholy Blight: sickened"
+                duration:
+                  kind: dice
+                  count: 1
+                  sides: 4
+                clock: owner-round
+                expiry:
+                  - end-encounter
+          - id: no-effect
+            name: No effect
+            effects: []
