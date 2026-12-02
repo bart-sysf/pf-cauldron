@@ -141,7 +141,7 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
     case 'skill-unavailable': return 'Some skills are unavailable';
     case 'cmb-class-level': return 'Uses class level for CMB';
     case 'natural-attack': return `${effect.name} (${effect.damage.medium} ${effect.damageType}) natural attack`;
-    case 'casting-score': return `+${effect.value} ${effect.classId} casting ability with the matching bloodline`;
+    case 'casting-score': return `+${effect.value} ${catalog?.classes.find(({ id }) => id === effect.classId)?.name ?? effect.classId} casting ability score with the matching bloodline`;
     case 'domain-caster-level': return `+${effect.value} caster level for the matching domain`;
     case 'extra-choice': {
       const name = catalog?.choiceGrants.find(({ id }) => id === effect.grant)?.name ?? effect.grant.replaceAll('-', ' ');

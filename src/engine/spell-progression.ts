@@ -101,6 +101,14 @@ export function castingScoreBonus(owned: readonly { effect: Effect }[], classId:
     && effect.requires.some(holds) ? sum + effect.value : sum, 0);
 }
 
+/** The casting-score bonus a race's own traits give one class, for paths that run before owned effects are known. */
+export function raceCastingBonus(catalog: Catalog, raceId: string | undefined, classId: string, held: ReadonlySet<string>) {
+  if (!raceId) return 0;
+  const effects = catalog.features.flatMap(({ source, effects: list }) =>
+    source.kind === 'race' && source.raceId === raceId ? list.map((effect) => ({ effect })) : []);
+  return castingScoreBonus(effects, classId, (id) => held.has(id));
+}
+
 /** Extra caster level for a domain-slot spell from an ARG domain affinity (cleric `fire` → `cleric-domain-fire`). */
 export function domainSpellBonus(owned: readonly { effect: Effect }[], classId: string, domain: string | undefined) {
   if (!domain) return 0;

@@ -541,6 +541,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       strength: 'full', groups: ['natural'], made: [], finesse: true,
     };
     const damageGrip = wielding ? 'off' as const : natural.length === 1 ? 'two-handed' as const : 'main' as const;
+    // Passing `unarmed` keeps the stub out of weapon customization and proficiency: natural attacks are always proficient.
     const line = make(`natural-${attack.id}`, weapon, { size, strengthRating: undefined }, 'main', 'melee', true, {}, damageGrip);
     const secondary = wielding ? -5 : 0;
     const label = (part: BreakdownPart) => part.label === strengthLabel(weapon, 'melee', damageGrip, strength)

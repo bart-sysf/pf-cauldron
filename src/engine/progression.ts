@@ -12,7 +12,7 @@ import { classEligibility, featSubject, firstPrerequisite, ruleId, type RuleCont
 import { alternateTraits } from './racial-traits';
 import { favoredEffects, favoredOptions, favoredViews } from './favored';
 import { alignedCasters, opposedSpellReason } from './spell-preparation';
-import { castingScoreBonus, classCasting, highestCastableLevel, learnableSpellLevel, spellChoices, spellReplacement, witchPatronSpells, type MagusSpellOrigin, type OracleSpellContext } from './spell-progression';
+import { castingScoreBonus, classCasting, raceCastingBonus, highestCastableLevel, learnableSpellLevel, spellChoices, spellReplacement, witchPatronSpells, type MagusSpellOrigin, type OracleSpellContext } from './spell-progression';
 import { isWeaponProficient } from './proficiency';
 import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
 import { evaluateScale } from './scale';
@@ -216,7 +216,9 @@ function spellLevelGrants(catalog: Catalog, choices: CharacterChoices, entry: Ch
       ? transaction.spellId : entry.id === 'witch' && transaction.witchLearning?.learned ? transaction.witchLearning.spellId : undefined;
     return id && !recorded.includes(id) ? [id] : [];
   }));
-  return spellChoices(catalog, entry, level, scores[casting.ability].score, features, learned, oracle, paid)
+  const raw = scores[casting.ability].score;
+  const score = raw === null ? null : raw + raceCastingBonus(catalog, choices.raceId, entry.id, features);
+  return spellChoices(catalog, entry, level, score, features, learned, oracle, paid)
     .map((grant) => ({
       id: grant.id, name: grant.name, count: grant.count, optional: grant.optional, groupId: 'class-features', source,
       options: grant.spellIds.flatMap((id) => {
@@ -663,7 +665,9 @@ function replacementOptions(catalog: Catalog, entry: CharacterClass, level: numb
   if (!casting) return [];
   const deity = alignedCasters.includes(entry.id) ? catalog.deities.find(({ id }) => id === context.deityId) : undefined;
   const alignment = alignedCasters.includes(entry.id) ? { alignment: context.alignment, deityAlignment: deity?.alignment } : undefined;
-  return spellReplacement(catalog, entry, level, state.scores[casting.ability].score, context.features ?? new Set(), learned, previousId, alignment,
+  const raw = state.scores[casting.ability].score;
+  const score = raw === null ? null : raw + raceCastingBonus(catalog, context.raceId, entry.id, context.features ?? new Set());
+  return spellReplacement(catalog, entry, level, score, context.features ?? new Set(), learned, previousId, alignment,
     { curseLevel: effectiveCurseLevel(state.classes, state.gnomeOracleRewards) });
 }
 

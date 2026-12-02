@@ -1,6 +1,6 @@
 import type { OwnedEffect } from './effects';
 import { isWeaponProficient } from './proficiency';
-import { highestCastableLevel, learnableSpellLevel } from './spell-progression';
+import { castingScoreBonus, highestCastableLevel, learnableSpellLevel } from './spell-progression';
 import { subdomainRagePowerPrefix } from './domains';
 import { abilityNames, type AbilityId, type Catalog, type CharacterClass, type Feat, type Prerequisite } from '../catalog/types';
 
@@ -47,7 +47,9 @@ function castingClasses(catalog: Catalog, context: RuleContext) {
     const cls = catalog.classes.find(({ id }) => id === classId);
     const casting = cls?.progression?.casting;
     if (!cls || !casting || classId === 'alchemist') return [];
-    const highest = highestCastableLevel(cls, level, context.abilities?.[casting.ability]?.score ?? null);
+    const score = context.abilities?.[casting.ability]?.score ?? null;
+    const bonus = castingScoreBonus(context.owned ?? [], classId, (id) => context.features?.has(id) ?? false);
+    const highest = highestCastableLevel(cls, level, score === null ? null : score + bonus);
     return highest >= 0 ? [{ cls, highest, prepared: casting.mode !== 'known' }] : [];
   });
 }

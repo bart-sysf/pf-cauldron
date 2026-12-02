@@ -297,6 +297,23 @@ export function evaluateSheet(input: SheetInput) {
     oracleCurseLevel: input.oracleCurseLevel,
   });
   const baseModifiers = Object.fromEntries(abilityIds.map((id) => [id, input.scores[id].modifier])) as Modifiers;
+  // ARG affinities: a held casting-score effect raises one class's casting ability for that class's own features.
+  const activeIds = new Set(active.map(({ feature }) => feature.id));
+  const castingBoost = new Map<string, number>();
+  for (const { feature } of active) {
+    for (const effect of feature.effects) {
+      if (effect.kind !== 'casting-score' || !effect.requires.some((id) => input.selected.has(id) || activeIds.has(id))) continue;
+      castingBoost.set(effect.classId, (castingBoost.get(effect.classId) ?? 0) + effect.value);
+    }
+  }
+  const featureModifiers = (feature: Feature): Modifiers => {
+    const { source } = feature;
+    const classId = source.kind === 'class' ? source.classId : source.kind === 'option' ? source.levelOf.find((id) => castingBoost.has(id)) : undefined;
+    const boost = classId ? castingBoost.get(classId) : undefined;
+    const ability = classId ? catalog.classes.find(({ id }) => id === classId)?.progression?.casting?.ability : undefined;
+    const score = ability ? input.scores[ability].score : null;
+    return boost && ability && score !== null ? { ...baseModifiers, [ability]: modifierOf(score + boost) } : baseModifiers;
+  };
   const stanceLimit = input.feats.has('combat-style-master') ? 2 : 1;
   const ownedStances = new Set(active.flatMap(({ feature }) => feature.state?.stance ? [feature.state.id] : []));
   const activeStances = new Set([...new Set(input.activeStates.filter((id) => ownedStances.has(id)))].slice(-stanceLimit));
@@ -715,15 +732,16 @@ export function evaluateSheet(input: SheetInput) {
       }
       if (effect.note) notes.push({ label: source, text: effect.note });
     }
-    const base = feature.dc === undefined ? undefined : evaluateScale(feature.dc, { level, totalLevel, modifiers: baseModifiers });
+    const featureMods = featureModifiers(feature);
+    const base = feature.dc === undefined ? undefined : evaluateScale(feature.dc, { level, totalLevel, modifiers: featureMods });
     const dc = base === undefined || base === null ? base : base + extraDc;
     const rendered = (feature.values ?? []).flatMap((value) => {
       const extra = adjustedValues[value.label];
-      return renderValue(extra ? { ...value, amount: addAmount(value.amount!, extra) } : value, level, baseModifiers, size, totalLevel) ?? [];
+      return renderValue(extra ? { ...value, amount: addAmount(value.amount!, extra) } : value, level, featureMods, size, totalLevel) ?? [];
     });
     const sharedRage = sharedRageLevel && feature.id === 'barbarian-rage' ? sharedRageLevel : 0;
     const uses = sharedRageLevel && feature.id === subdomainRageId
-      ? undefined : renderUses(feature, level, baseModifiers, totalLevel, extraUses + sharedRage);
+      ? undefined : renderUses(feature, level, featureMods, totalLevel, extraUses + sharedRage);
     if (openStories >= 2 && feature.state?.story && !activeStates.has(feature.state.id)) {
       notes.push({ label: 'Note', text: 'Ultimate Campaign allows one uncompleted story feat at a time.' });
     }

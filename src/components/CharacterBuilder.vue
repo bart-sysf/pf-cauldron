@@ -17,7 +17,7 @@ import {
 import type { ChoiceCommand } from '../engine/choices';
 import { evaluateCompanion, oracleMountOptions } from '../engine/companion';
 import { levelCap } from '../engine/progression';
-import { alternateTraits, favoredClassLimit } from '../engine/racial-traits';
+import { alternateTraits, favoredClassLimit, raceTypeText } from '../engine/racial-traits';
 import { exportDocument, exportFileName, rosterDocument, rosterFileName } from '../engine/export-file';
 import { readinessReminders } from '../engine/readiness';
 import { toggleFavoriteSkill, toggleSkillRank } from '../engine/skill-allocation';
@@ -630,6 +630,11 @@ function jumpBack() {
   if (jumpReturn.value?.isConnected) jumpReturn.value.focus();
   else focusHeading();
 }
+/** Race options carry their type, size and speed as a tooltip. */
+const raceOptions = computed(() => catalogOptions(catalog.value.races, choices.value.raceId).map((option) => {
+  const race = catalog.value.races.find(({ id }) => id === option.value);
+  return race ? { ...option, title: `${raceTypeText(race)} · ${race.size === 'small' ? 'Small' : 'Medium'} · ${race.speed} ft` } : option;
+}));
 function catalogOptions(entries: { id: string; name: string }[], selected: string) {
   const options = entries.map(({ id, name }) => ({ value: id, label: name }));
   if (selected && !entries.some(({ id }) => id === selected)) options.unshift({ value: selected, label: `${selected} (unavailable)` });
@@ -799,7 +804,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
                 <label for="character-race">Race</label>
                 <SearchableSelect id="character-race" v-model="choices.raceId" search-label="Search races"
                   placeholder="Select a race" :disabled="committed" :aria-describedby="issue('race') ? 'race-error' : undefined"
-                  :options="catalogOptions(catalog.races, choices.raceId)" />
+                  :options="raceOptions" />
                 <p v-if="committed" class="section-note">The starting race was committed at advancement.</p>
                 <p v-else-if="issue('race')" id="race-error" class="section-note">{{ issue('race') }}</p>
               </div>

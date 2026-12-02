@@ -69,3 +69,9 @@ export function raceTraitNames(catalog: Catalog, race: Race, replaced: ReadonlyM
     .filter((name): name is string => name !== undefined));
   return race.features.filter((name) => !hidden.has(name.toLowerCase()));
 }
+
+/** A race's creature type line, such as `Outsider (native)` or `Humanoid (elf, human)`. */
+export function raceTypeText(race: Pick<Race, 'type' | 'subtypes'>) {
+  const type = race.type[0]!.toUpperCase() + race.type.slice(1);
+  return race.subtypes.length ? `${type} (${race.subtypes.join(', ')})` : type;
+}

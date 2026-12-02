@@ -3,7 +3,11 @@ import { characterCatalog } from '../src/catalog/character-catalog';
 import { coreCatalog } from '../src/catalog/core';
 import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 import { buildWeaponView } from '../src/engine/equipment';
-import { castingModifier, domainSpellBonus } from '../src/engine/spell-progression';
+import { castingModifier, domainSpellBonus, raceCastingBonus } from '../src/engine/spell-progression';
+import { casterClasses } from '../src/engine/staves';
+import { printSheet } from '../src/engine/print-sheet';
+import { raceTypeText } from '../src/engine/racial-traits';
+import { allSpellTexts } from '../src/catalog/spell-texts';
 import { inventoryOf, owned } from './helpers';
 
 type Fixture = {
@@ -244,4 +248,50 @@ it('asks a tiefling for Abyssal or Infernal and keeps the pick out of the bonus 
   const bonus = infernal.choiceGroups.find(({ id }) => id === 'bonus-languages')!.slots[0].options;
   expect(bonus.find(({ id }) => id === 'infernal')?.reason).toMatch(/automatically/);
   expect(bonus.find(({ id }) => id === 'abyssal')?.reason).toBeUndefined();
+});
+
+const elementalSorcerer = (element: string, level = 1, cha = 14) => build('ifrit', 'sorcerer', level, {
+  'sorcerer-bloodline:sorcerer:1': ['sorcerer-bloodline-elemental'], 'sorcerer-element:sorcerer:1': [`sorcerer-element-${element}`],
+}, { baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha } });
+
+it('raises the elemental sorcerer class feature uses and DCs with the matching affinity', () => {
+  const feature = (choices: CharacterChoices, id: string) => sheet(choices).features.find((entry) => entry.id === id);
+  expect(feature(elementalSorcerer('fire'), 'bloodline-elemental-elemental-ray')?.uses).toBe('7/day');
+  expect(feature(elementalSorcerer('water'), 'bloodline-elemental-elemental-ray')?.uses).toBe('6/day');
+  expect(feature(elementalSorcerer('fire', 15), 'bloodline-elemental-elemental-blast')?.dc).toBe(21);
+  expect(feature(elementalSorcerer('water', 15), 'bloodline-elemental-elemental-blast')?.dc).toBe(20);
+});
+
+it('uses the affinity for staff save DCs', () => {
+  const casters = (element: string) => casterClasses(sheet(elementalSorcerer(element)));
+  expect(casters('fire').find(({ id }) => id === 'sorcerer')?.modifier).toBe(4);
+  expect(casters('water').find(({ id }) => id === 'sorcerer')?.modifier).toBe(3);
+});
+
+it('counts the affinity when deciding which spell levels a sorcerer can learn', () => {
+  expect(raceCastingBonus(coreCatalog, 'ifrit', 'sorcerer', new Set(['sorcerer-element-fire']))).toBe(2);
+  expect(raceCastingBonus(coreCatalog, 'ifrit', 'sorcerer', new Set(['sorcerer-element-water']))).toBe(0);
+  expect(raceCastingBonus(coreCatalog, 'human', 'sorcerer', new Set(['sorcerer-element-fire']))).toBe(0);
+  // Base Cha 8 is 10 after the ifrit's racial +2: only the affinity's Cha 12 opens 1st-level spells.
+  const grants = (element: string) => sheet(elementalSorcerer(element, 1, 8)).choiceGroups.find(({ id }) => id === 'class-features')!
+    .slots.filter(({ id }) => id.startsWith('spells:sorcerer:1')).flatMap(({ options }) => options.map(({ id }) => id));
+  const firstLevel = coreCatalog.spells.filter(({ levels }) => levels.sorcerer === 1).map(({ id }) => id);
+  expect(grants('fire').some((id) => firstLevel.includes(id))).toBe(true);
+  expect(grants('water').some((id) => firstLevel.includes(id))).toBe(false);
+});
+
+it('prints a matching domain spell at the raised caster level', () => {
+  const choices = (raceId: string) => build(raceId, 'cleric', 3, { 'cleric-domain:cleric:1': ['cleric-domain-water', 'cleric-domain-healing'] }, {
+    alignment: 'Neutral Good', divineConcept: 'Nature', baseScores: { str: 10, dex: 10, con: 10, int: 10, wis: 14, cha: 10 },
+  });
+  // Cleric 3 fills its 2nd-level Water domain slot with fog cloud (10 minutes per caster level).
+  const line = (raceId: string) => printSheet(coreCatalog, choices(raceId), { spells: true, gear: false, companion: false, spellText: false }, allSpellTexts())
+    .casters[0].levels.find(({ level }) => level === 2)!.spells.find(({ spell }) => spell.id === 'fog-cloud')!.spell.line;
+  expect(line('human')).toMatch(/30 min\./);
+  expect(line('undine')).toMatch(/40 min\./);
+});
+
+it('describes a race type with its subtypes', () => {
+  expect(raceTypeText(race('aasimar')!)).toBe('Outsider (native)');
+  expect(raceTypeText(race('half-elf')!)).toBe('Humanoid (elf, human)');
 });

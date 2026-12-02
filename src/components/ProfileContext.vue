@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { abilityNames, type Alignment, type Catalog } from '../catalog/types';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { alignmentNotes } from '../engine/alignment-notes';
-import { alternateTraits, raceTraitNames } from '../engine/racial-traits';
+import { alternateTraits, raceTraitNames, raceTypeText } from '../engine/racial-traits';
 import DeityDomains from './DeityDomains.vue';
 
 const props = defineProps<{ catalog: Catalog; result: ReturnType<typeof evaluateCharacter>; choices: CharacterChoices; section: string }>();
@@ -34,6 +34,7 @@ const showClass = computed(() => props.section === 'class');
       <section class="context-card" aria-labelledby="context-race">
         <h3 id="context-race">{{ result.race?.name ?? 'Race' }}</h3>
         <template v-if="result.race">
+          <p><strong>Type</strong> {{ raceTypeText(result.race) }}</p>
           <p v-if="raceAdjustments.length"><strong>Ability adjustments</strong> {{ raceAdjustments.join(', ') }}</p>
           <p v-else-if="result.race.id === 'human'"><strong>Ability adjustments</strong> +2 to one ability of your choice</p>
           <p v-if="traitNames.length"><strong>Traits</strong> {{ traitNames.join(', ') }}</p>
