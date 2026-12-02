@@ -8,6 +8,7 @@ import { useTheme, type Theme } from './useTheme';
 
 defineProps<{
   settingsHref?: string;
+  printHref?: string;
   name: string;
   identity: string;
   status: string;
@@ -73,6 +74,7 @@ onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
             <a v-if="settingsHref" class="menu-item" :href="settingsHref" @click="closeMenu()"><FontAwesomeIcon :icon="icons.gear" class="menu-icon" />Settings</a>
             <button type="button" class="menu-item" @click="closeMenu(); emit('sync')"><FontAwesomeIcon :icon="icons.qrcode" class="menu-icon" />Sync to another device</button>
             <button type="button" class="menu-item" @click="closeMenu(); emit('export')"><FontAwesomeIcon :icon="icons.fileExport" class="menu-icon" />Export character</button>
+            <a v-if="printHref" class="menu-item" :href="printHref" @click="closeMenu()"><FontAwesomeIcon :icon="icons.fileDown" class="menu-icon" />Print sheet</a>
             <hr class="menu-divider" />
             <a class="menu-item menu-item-danger" href="#delete-character" aria-haspopup="dialog" @click.prevent="closeMenu(); emit('delete')"><FontAwesomeIcon :icon="icons.trash" class="menu-icon" />Delete this character</a>
           </div>
