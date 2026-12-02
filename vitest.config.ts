@@ -1,4 +1,5 @@
 import { availableParallelism } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
 // scripts/*.test.mjs run with node --test. The 30 s timeout keeps the heavy catalog tests from flaking when the machine is busy.
@@ -9,6 +10,7 @@ const isolated = [
 ];
 
 export default defineConfig({
+  resolve: { alias: { '@cauldron/icon-set': fileURLToPath(new URL('./src/icons/free.ts', import.meta.url)) } },
   test: {
     // Each worker loads its own copy of the merged rules catalog.
     maxWorkers: Math.min(availableParallelism(), 6),

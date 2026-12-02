@@ -1,8 +1,5 @@
 minimumReleaseAge: 2880
 minimumReleaseAgeStrict: true
-# The kit is republished on every kit edit, so the release age wait cannot apply.
-minimumReleaseAgeExclude:
-  - '@awesome.me/kit-0fc3552a74'
 strictDepBuilds: true
 blockExoticSubdeps: true
 trustPolicy: no-downgrade

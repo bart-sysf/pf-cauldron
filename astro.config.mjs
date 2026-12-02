@@ -1,5 +1,7 @@
 // @ts-check
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import vue from '@astrojs/vue';
 import node from '@astrojs/node';
@@ -7,6 +9,10 @@ import { AstroPWAIntegration } from '@vite-pwa/astro';
 
 // CI passes the release version; a local build is `<VERSION>-dev`.
 const appVersion = process.env.APP_VERSION || `${readFileSync(new URL('./VERSION', import.meta.url), 'utf8').trim()}-dev`;
+// Font Awesome Free unless CAULDRON_ICON_KIT names a directory prepared by scripts/icon-kit.sh.
+const iconKit = process.env.CAULDRON_ICON_KIT ? resolve(process.env.CAULDRON_ICON_KIT) : undefined;
+const iconSet = iconKit ? join(iconKit, 'kit.mjs') : fileURLToPath(new URL('./src/icons/free.ts', import.meta.url));
+if (iconKit && !existsSync(iconSet)) throw new Error(`CAULDRON_ICON_KIT is set, but ${iconSet} is missing. Run scripts/icon-kit.sh ${iconKit} first.`);
 // Workbox matches the allowlist against pathname + search.
 const builderPages = /^\/(?:dashboard|table|spells|shop|inventory|craft|companion|equipment|settings|homebrew|level-up)\/?(?:\?|$)/;
 const sectionPages = /^\/(?:create|edit)\/(?:information|abilities|class|skills|languages|feats)\/?(?:\?|$)/;
@@ -44,5 +50,9 @@ export default defineConfig({
       cleanupOutdatedCaches: true,
     },
   })],
-  vite: { define: { __APP_VERSION__: JSON.stringify(appVersion) } },
+  vite: {
+    define: { __APP_VERSION__: JSON.stringify(appVersion) },
+    resolve: { alias: { '@cauldron/icon-set': iconSet } },
+    ...(iconKit ? { server: { fs: { allow: ['.', iconKit] } } } : {}),
+  },
 });

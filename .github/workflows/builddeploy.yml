@@ -58,9 +58,15 @@ jobs:
           pnpm_path="$(command -v pnpm)"
           test "$pnpm_path" = "$HOME/.safe-chain/shims/pnpm" || { echo "pnpm is not routed through Safe Chain: $pnpm_path" >&2; exit 1; }
           pnpm --version
-          echo "::add-mask::$FONTAWESOME_PACKAGE_TOKEN"
-          sh pnpm-config.sh
           pnpm install --frozen-lockfile
+      - name: Install the Font Awesome Pro kit
+        # Fork pull requests get no secrets and build with Font Awesome Free.
+        if: env.FONTAWESOME_PACKAGE_TOKEN != ''
+        run: |
+          export PATH="$HOME/.safe-chain/shims:$HOME/.safe-chain/bin:$PATH"
+          echo "::add-mask::$FONTAWESOME_PACKAGE_TOKEN"
+          sh scripts/icon-kit.sh "$RUNNER_TEMP/icon-kit"
+          echo "CAULDRON_ICON_KIT=$RUNNER_TEMP/icon-kit" >> "$GITHUB_ENV"
       - name: Work out the release version
         id: app_version
         run: echo "version=$(node scripts/release/next-version.mjs)" >> "$GITHUB_OUTPUT"

@@ -1,5 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
+  "compilerOptions": { "paths": { "@cauldron/icon-set": ["./src/icons/free.ts"] } },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  "exclude": ["dist", "src/icons/kit.mjs"]
 }
