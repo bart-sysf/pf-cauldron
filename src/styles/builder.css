@@ -965,6 +965,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .spell-row.is-unavailable .spell-pick-name { color: var(--muted); font-weight: 500; }
 .spell-picker-stack { display: grid; gap: 1rem; min-width: 0; }
 .picker-results { max-block-size: min(26rem, 45dvh); overflow: auto; overscroll-behavior: contain; margin-inline: -.25rem; padding-inline: .25rem; }
+.spell-more { margin-block-start: .75rem; }
 .equipment-side .spell-block { border: 1px solid var(--line); border-radius: .875rem; background: var(--paper); min-width: 0; }
 .spell-selected { padding: 1rem; }
 .spell-sheet .spell-selected { border-block-start: 1px solid var(--line); }
