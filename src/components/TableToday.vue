@@ -18,6 +18,8 @@ import WitchHexes from './WitchHexes.vue';
 import AlchemistPowers from './AlchemistPowers.vue';
 import AlchemistExtracts from './AlchemistExtracts.vue';
 import InspirationPanel from './InspirationPanel.vue';
+import KiPanel from './KiPanel.vue';
+import { kiCounter, ninjaKiFeature } from '../engine/ki';
 import MagusRecall from './MagusRecall.vue';
 import SheetDialog from './SheetDialog.vue';
 import SpellComponentSheet from './SpellComponentSheet.vue';
@@ -54,8 +56,9 @@ const unit = { day: '', rounds: ' rounds', minutes: ' minutes', feet: ' ft', poi
 
 const extractIds = computed(() => extractClassIds(props.result.progression.classHistory, props.choices.spells?.classes));
 // Inspiration has its own panel.
+const ninjaKi = computed(() => props.result.features.some(({ id }) => id === ninjaKiFeature));
 const uses = computed(() => props.result.features.flatMap((feature) => {
-  if (feature.id === 'investigator-inspiration') return [];
+  if (feature.id === 'investigator-inspiration' || feature.id === ninjaKiFeature || (ninjaKi.value && feature.id === kiCounter)) return [];
   if (feature.usesMax === undefined || feature.usesPer === undefined || feature.usesMax < 1) return [];
   const spent = Math.min(feature.usesMax, spentUseCount(state.value, feature.id));
   const step = feature.usesPer === 'feet' ? 5 : 1;
@@ -148,7 +151,7 @@ function confirmRestore(choice: { returnComponents: boolean }) {
     `Restored ${spellName(spell.spellId)}${back ? ` · returned ${restoreComponents.value}` : ''}`);
   restoring.value = undefined;
 }
-const hasToday = computed(() => remedies.value.length || props.result.progression.grit || uses.value.length || unavailable.value.length || casters.value.some(({ levels, prepared, orisons, cantrips }) =>
+const hasToday = computed(() => ninjaKi.value || remedies.value.length || props.result.progression.grit || uses.value.length || unavailable.value.length || casters.value.some(({ levels, prepared, orisons, cantrips }) =>
   levels.length || prepared.length || orisons.length || cantrips.length));
 
 // Rest
@@ -347,6 +350,7 @@ function applyRest() {
   <WitchHexes v-bind="props" />
   <AlchemistPowers v-bind="props" />
   <InspirationPanel v-bind="props" />
+  <KiPanel v-bind="props" />
   <AlchemistExtracts v-for="id in extractIds" :key="id" v-bind="props" :class-id="id" />
   <MagusRecall v-if="recalling !== undefined" :index="recalling" v-bind="props" @close="recalling = undefined" />
   <SheetDialog v-if="open" title="Rest" label-id="rest-title" @close="open = false">

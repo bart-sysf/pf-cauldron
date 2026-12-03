@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import type { PowerCombat } from '../catalog/types';
 import type { FeatureView } from '../engine/features';
+import { ninjaKiFeature } from '../engine/ki';
 import { spendUse } from '../engine/session';
 import { icons } from '../icons';
 import type { CombatProps } from './useCombat';
@@ -29,8 +30,8 @@ const actionLine = (power: PowerCombat) => `${power.action}${power.reach ? ` · 
 const powers = computed(() => props.result.features.flatMap((view) => {
   const owner = props.catalog.features.find(({ id }) => id === view.id);
   if (!owner || view.usesMax === undefined || view.usesPer === undefined || view.usesMax < 1) return [];
-  // Inspiration has its own panel.
-  if (owner.state || view.id === 'investigator-inspiration') return [];
+  // Inspiration and Ninja ki have their own panels.
+  if (owner.state || view.id === 'investigator-inspiration' || view.id === ninjaKiFeature) return [];
   const spent = Math.min(view.usesMax, state.value.spentUses[view.id] ?? 0);
   const lifeChannel = view.id === 'oracle-revelation-life-channel';
   const undeadServitude = view.id === 'oracle-revelation-bones-undead-servitude';

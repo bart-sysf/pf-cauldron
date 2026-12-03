@@ -12,6 +12,7 @@ import { mergeClassFeatures } from './multiclass';
 import { evaluateScale } from './scale';
 import { enhancedInventory } from './magus';
 import { gritPool } from './gunslinger';
+import { kiAbilities, kiCounter, kiLevels, kiPool, ninjaKiFeature } from './ki';
 
 const abilityIds = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
 type Modifiers = Record<AbilityId, number | null>;
@@ -171,6 +172,7 @@ export interface SheetInput {
   magusEnhancement?: NonNullable<TableSession['magus']>['enhancement'];
   tableGrit?: TableSession['grit'];
   extraGrit?: number;
+  spentKi?: number;
   mounted?: boolean;
   sourcedEffects: readonly SourcedEffect[];
   base: { bab: number; fort: number; ref: number; will: number };
@@ -701,6 +703,17 @@ export function evaluateSheet(input: SheetInput) {
   const classOrder = [...classLevels.keys()];
   const modifiers_ = entries.flatMap((entry) => entry.effect.kind === 'feature-modifier'
     ? [{ ...entry, effect: entry.effect }] : []);
+  const { ninjaLevel, monkLevel } = kiLevels(classLevels);
+  const kiTarget = ninjaLevel ? ninjaKiFeature : monkLevel ? kiCounter : undefined;
+  const sharedAbility = kiAbilities.find(({ id }) => input.selected.has(`shared-ki-ability-${id}`))?.id;
+  const extraKi = catalog.feats.find(({ id }) => id === 'extra-ki')?.effects;
+  const kiModifiers = modifiers_.filter(({ effect }) =>
+    (ninjaLevel > 0 && effect.features.includes(ninjaKiFeature))
+    || (monkLevel > 0 && effect.features.includes(kiCounter))
+    || (ninjaLevel > 0 && extraKi?.includes(effect)));
+  const kiAdjustment = kiModifiers.reduce((sum, { effect, level, pickLevel }) => sum + (effect.uses === undefined
+    ? 0 : evaluateScale(effect.uses, { level, pickLevel, totalLevel, modifiers: baseModifiers }) ?? 0), 0);
+  const ki = kiPool(classLevels, sharedAbility, baseModifiers, kiAdjustment, input.spentKi ?? 0);
   const optionName = (ids: string[]) => {
     const id = ids.find((candidate) => input.selected.has(candidate) || input.selected.has(subdomainRagePowerPrefix + candidate));
     const direct = catalog.choiceOptions.find((option) => option.id === id);
@@ -729,7 +742,8 @@ export function evaluateSheet(input: SheetInput) {
           : source.kind === 'homebrew' ? [3000, source.sourceName, 0]
           : [2000, optionName(source.optionIds) ?? feature.name, feature.minLevel ?? 0];
     const oracleChannel = feature.id === 'oracle-revelation-life-channel' || feature.id === 'oracle-revelation-bones-undead-servitude';
-    const mine = modifiers_.filter(({ effect }) => effect.features.includes(feature.id)
+    const kiFeature = feature.id === kiCounter || feature.id === ninjaKiFeature;
+    const mine = kiFeature ? (feature.id === kiTarget ? kiModifiers : []) : modifiers_.filter(({ effect }) => effect.features.includes(feature.id)
       || (oracleChannel && effect.features.includes('cleric-channel-energy') && (effect.uses !== undefined || effect.dc !== undefined)));
     const adjustments: string[] = [];
     const amountOf = (value: Amount, entry: typeof mine[number]) =>
@@ -773,8 +787,12 @@ export function evaluateSheet(input: SheetInput) {
     const score = minimum ? input.scores[minimum.ability].score : null;
     const unavailable = minimum && (score === null || score < minimum.value)
       ? `Needs ${abilityNames[minimum.ability]} ${minimum.value} (yours is ${score ?? '—'}).` : undefined;
-    const uses = unavailable || (sharedRageLevel && feature.id === subdomainRageId)
-      ? undefined : renderUses(feature, level, featureMods, totalLevel, extraUses + sharedRage);
+    const uses = kiFeature ? (feature.id === kiTarget && ki ? { text: `${ki.maximum} points`, max: ki.maximum } : undefined)
+      : unavailable || (sharedRageLevel && feature.id === subdomainRageId)
+        ? undefined : renderUses(feature, level, featureMods, totalLevel, extraUses + sharedRage);
+    if (kiFeature && feature.id === kiTarget && ki && ninjaLevel) {
+      notes.push({ label: 'Ki ability', text: abilityNames[ki.ability] });
+    }
     if (openStories >= 2 && feature.state?.story && !activeStates.has(feature.state.id)) {
       notes.push({ label: 'Note', text: 'Ultimate Campaign allows one uncompleted story feat at a time.' });
     }
@@ -811,5 +829,5 @@ export function evaluateSheet(input: SheetInput) {
   return { stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, saveAbilities, saveParts,
     rangedParts: partsOf([...byStat.get('attack') ?? [], ...byStat.get('ranged') ?? []]),
     damageParts: partsOf(alwaysDamage), meleeDamageParts: partsOf(meleeDamage),
-    skills, conditionals, defenses, features, states, stateChoices, active, equipment: equipmentView, grit };
+    skills, conditionals, defenses, features, states, stateChoices, active, equipment: equipmentView, grit, ki };
 }

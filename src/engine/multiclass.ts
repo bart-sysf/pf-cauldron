@@ -3,9 +3,9 @@ import type { FeatureView } from './features';
 export interface ClassFeatureSource { classId: string; effects: string }
 export interface ClassOrderEntry { id: string; name: string; level: number }
 
-const IUD_SUMMARY = "You can't be flanked unless the attacker has at least four more rogue levels than your levels in classes that grant uncanny dodge.";
-const uncannyDodge = ['barbarian-uncanny-dodge', 'rogue-uncanny-dodge'];
-const improvedUncannyDodge = ['barbarian-improved-uncanny-dodge', 'rogue-improved-uncanny-dodge'];
+const IUD_SUMMARY = "You can't be flanked unless the attacker has at least four more Rogue or Ninja levels than your levels in classes that grant uncanny dodge.";
+const uncannyDodge = ['barbarian-uncanny-dodge', 'rogue-uncanny-dodge', 'ninja-uncanny-dodge'];
+const improvedUncannyDodge = ['barbarian-improved-uncanny-dodge', 'rogue-improved-uncanny-dodge', 'ninja-improved-uncanny-dodge'];
 const insertedId = 'multiclass-improved-uncanny-dodge';
 
 const plain = (view: FeatureView) => view.uses === undefined && view.dc === undefined && !view.state && !view.values.length && !view.adjustments.length;
@@ -23,7 +23,7 @@ export function mergeClassFeatures(
     .sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0)).map(nameOf).join(', ');
   const present = new Set(views.map(({ id }) => id));
   const udClasses = uncannyDodge.filter((id) => present.has(id)).map((id) => sources.get(id)!.classId);
-  const needsInsert = udClasses.length === 2 && !improvedUncannyDodge.some((id) => present.has(id));
+  const needsInsert = udClasses.length >= 2 && !improvedUncannyDodge.some((id) => present.has(id));
 
   const kept = new Map<string, { view: FeatureView; classIds: string[] }>();
   const merged: { view: FeatureView; classIds: string[] }[] = [];
@@ -55,7 +55,7 @@ export function mergeClassFeatures(
     const own = classBreakdown.find(({ id }) => id === sources.get(view.id)?.classId)?.level ?? 0;
     return {
       ...view, summary: IUD_SUMMARY,
-      values: [...view.values, { label: 'Flanked by', text: `Rogue level ${4 + (udClasses.length ? udLevels : own)} or higher` }],
+      values: [...view.values, { label: 'Flanked by', text: `Rogue or Ninja level ${4 + (udClasses.length ? udLevels : own)} or higher` }],
     };
   });
 }

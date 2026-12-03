@@ -380,6 +380,7 @@ entries:
   - id: extra-ki
     name: "Extra Ki"
     category: general
+    repeatable: true
     note: "Benefit: Your ki pool increases by 2. Special: You can gain Extra Ki multiple times. Its effects stack. Prerequisites: Ki pool class feature."
     prerequisites:
       - { kind: "class-feature", id: "ki-pool" }

@@ -33,7 +33,7 @@ describe('uncanny dodge from two classes (R2)', () => {
     expect(improved).toHaveLength(1);
     expect(names.indexOf('Improved uncanny dodge')).toBe(names.indexOf('Uncanny dodge') + 1);
     expect(improved[0]).toMatchObject({ group: 'Rogue', values: [
-      { label: 'Classes', text: 'Rogue, Barbarian' }, { label: 'Flanked by', text: 'Rogue level 10 or higher' },
+      { label: 'Classes', text: 'Rogue, Barbarian' }, { label: 'Flanked by', text: 'Rogue or Ninja level 10 or higher' },
     ] });
     expect(result.stats.flatFootedAc).toBe(15);
     expect(result.stats.flatFootedAc).toBe(result.stats.ac);
@@ -41,7 +41,7 @@ describe('uncanny dodge from two classes (R2)', () => {
 
   it('sets the threshold for a Barbarian 5', () => {
     const result = evaluate(barbarian({ advancement: Array.from({ length: 4 }, () => entry('barbarian')) }));
-    expect(views(result, 'Improved uncanny dodge')[0].values.at(-1)).toEqual({ label: 'Flanked by', text: 'Rogue level 9 or higher' });
+    expect(views(result, 'Improved uncanny dodge')[0].values.at(-1)).toEqual({ label: 'Flanked by', text: 'Rogue or Ninja level 9 or higher' });
   });
 });
 

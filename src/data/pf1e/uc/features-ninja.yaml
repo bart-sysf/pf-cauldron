@@ -1,0 +1,119 @@
+# Ultimate Combat Ninja (pp. 13–17), Open Game Content under OGL 1.0a.
+kind: features
+entries:
+  - id: ninja-poison-use
+    name: Poison use
+    source: { kind: class, classId: ninja, featureId: poison-use }
+    type: Ex
+    summary: "You can apply poison to a weapon without accidentally poisoning yourself."
+    effects: []
+  - id: ninja-sneak-attack
+    name: Sneak attack
+    source: { kind: class, classId: ninja, featureId: sneak-attack }
+    type: Ex
+    summary: "Deal precision damage to a flanked target or one denied Dexterity to AC. You must discern and reach a vital spot and the target must lack concealment. Do not multiply this damage on a critical hit. To deal it nonlethally, use a weapon that normally deals nonlethal damage."
+    combatNote: "when flanking or the target loses Dex"
+    values:
+      - { label: Extra damage, dice: { count: { level: { offset: 1, divisor: 2 } }, sides: 6 } }
+      - { label: Ranged limit, amount: 30, format: feet }
+    effects: []
+  - id: ninja-ki-pool
+    name: Ki pool
+    source: { kind: class, classId: ninja, featureId: ki-pool }
+    type: Su
+    summary: "Gain half your Ninja level rounded down plus your Charisma modifier. While you have ki, jump checks count as having a running start. At Ninja 10, halve jump DCs within your movement limit. For 1 ki as a swift action, add a highest-bonus attack to a full attack, gain 20 ft. of speed for a round, or gain +4 insight on Stealth for a round. Regain ki each morning after eight hours of rest or meditation, which may be split."
+    uses: { amount: { level: { divisor: 2 }, ability: cha }, per: points }
+    effects: []
+  - id: ninja-ninja-tricks
+    name: Ninja tricks
+    source: { kind: class, classId: ninja, featureId: ninja-tricks }
+    summary: "Choose one trick at Ninja 2 and at each subsequent even Ninja level."
+    effects: []
+  - id: ninja-no-trace
+    name: No trace
+    source: { kind: class, classId: ninja, featureId: no-trace }
+    type: Ex
+    summary: "Each three Ninja levels raise the DC to track you and grant insight on Disguise and on opposed Stealth checks after a round stationary without acting."
+    values:
+      - { label: Track DC, amount: { level: { divisor: 3 } }, format: bonus }
+    effects:
+      - { kind: skill-modifier, skill: disguise, value: { level: { divisor: 3 } }, bonusType: insight }
+      - { kind: skill-modifier, skill: stealth, value: { level: { divisor: 3 } }, bonusType: insight, vs: opposed checks after a round stationary without acting }
+  - id: ninja-uncanny-dodge
+    name: Uncanny dodge
+    source: { kind: class, classId: ninja, featureId: uncanny-dodge-ninja }
+    type: Ex
+    summary: "You keep your Dexterity bonus to AC when flat-footed or attacked by an unseen foe. Immobilization or a successful feint can still remove it."
+    effects: [{ kind: flag, flag: uncanny-dodge }]
+  - id: ninja-light-steps
+    name: Light steps
+    source: { kind: class, classId: ninja, featureId: light-steps }
+    type: Ex
+    summary: "As a full-round action, move up to twice your speed over difficult terrain, water or other surfaces without triggering contact hazards or location-triggered mechanical traps. End on a surface that supports you normally. Air and vertical surfaces are outside this ability."
+    effects: []
+  - id: ninja-improved-uncanny-dodge
+    name: Improved uncanny dodge
+    source: { kind: class, classId: ninja, featureId: improved-uncanny-dodge-ninja }
+    type: Ex
+    summary: "A Rogue or Ninja needs four more class levels than your total levels in classes granting uncanny dodge to flank you."
+    effects: []
+  - id: ninja-master-tricks
+    name: Master tricks
+    source: { kind: class, classId: ninja, featureId: master-tricks }
+    summary: "At Ninja 10, the trick you pick at each even Ninja level can be a master trick or advanced Rogue talent."
+    effects: []
+  - id: ninja-hidden-master
+    name: Hidden master
+    source: { kind: class, classId: ninja, featureId: hidden-master }
+    type: Su
+    summary: "Spend 3 ki and a standard action for personal greater invisibility at your Ninja caster level, undetectable by magic. Separately, trade sneak attack dice for the same penalty to one ability score for 1 minute. The penalty cannot stack with itself or lower the score below 1."
+    effects: []
+  - id: ninja-power-choking-bomb
+    name: "Choking Bomb"
+    source: { kind: option, optionIds: [ninja-trick-choking-bomb], levelOf: [ninja] }
+    type: Ex
+    summary: "Ex. Ki: as Smoke Bomb. Alter a Smoke Bomb to stagger living creatures in its cloud for 1d4 rounds on a failed Fortitude save. Poison can be included. Use the Ninja save DC. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    effects: []
+  - id: ninja-power-ki-block
+    name: "Ki Block"
+    source: { kind: option, optionIds: [ninja-trick-ki-block], levelOf: [ninja] }
+    type: Su
+    summary: "Su. Choose before your sneak attack. On a hit, the target saves Will at the Ninja save DC or cannot spend ki for rounds equal to your Charisma modifier. The target keeps its points and abilities that need no spend. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    effects: []
+  - id: ninja-power-ki-charge
+    name: "Ki Charge"
+    source: { kind: option, optionIds: [ninja-trick-ki-charge], levelOf: [ninja] }
+    type: Su
+    summary: "Su. Ki: 1 standard. Throw one infused weapon. A 5-ft. burst deals 1d6 fire plus 1d6 per four Ninja levels above 2, capped at 4d6. Reflex halves at the Ninja save DC. A direct-hit target takes −2 on its save. Use splash targeting on a miss. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    effects: []
+  - id: ninja-power-assassinate
+    name: "Assassinate"
+    source: { kind: option, optionIds: [ninja-trick-assassinate], levelOf: [ninja] }
+    type: Ex
+    summary: "Ex. Study a target for one round as a standard action. On the next round land a sneak attack against that target while it is denied Dexterity to AC and does not recognize you as an enemy. It dies if it fails a Fortitude save at the Ninja save DC. A successful save gives one day of immunity to this Ninja’s Assassinate. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    effects: []
+  - id: ninja-power-blinding-bomb
+    name: "Blinding Bomb"
+    source: { kind: option, optionIds: [ninja-trick-blinding-bomb], levelOf: [ninja] }
+    type: Ex
+    summary: "Ex. Ki: as Smoke Bomb. Alter a Smoke Bomb to blind living creatures for 1d4 rounds on a failed Fortitude save at the Ninja save DC. Can include poison. Choose between Blinding and Choking for that bomb. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    effects: []
+  - id: ninja-power-master-disguise
+    name: "Master Disguise"
+    source: { kind: option, optionIds: [ninja-trick-master-disguise], levelOf: [ninja] }
+    type: Su
+    summary: "Su. Ki: as Sudden Disguise. Extend ordinary Sudden Disguise to ten minutes per Ninja level, or impersonate an individual you have seen for one minute per Ninja level. Familiar observers save Will at the Ninja save DC. You can mimic speech when you have heard the individual and speak the language. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    effects: []
+  - id: ninja-power-shadow-split
+    name: "Shadow Split"
+    source: { kind: option, optionIds: [ninja-trick-shadow-split], levelOf: [ninja] }
+    type: Su
+    summary: "Su. Ki: 1 standard. Send an illusory double in a fixed direction at twice your speed for one round per Ninja level. It can cross walls, pits and other obstacles. Interaction permits a Will save at the Ninja save DC. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    effects: []

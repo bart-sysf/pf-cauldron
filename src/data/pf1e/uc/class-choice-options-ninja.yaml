@@ -1,0 +1,435 @@
+# Ultimate Combat Ninja (pp. 13–17), Open Game Content under OGL 1.0a.
+kind: choice-options
+entries:
+  - id: ninja-trick-acrobatic-master
+    name: "Acrobatic Master"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: 1 swift. Gain +20 on one Acrobatics check before the start of your next turn."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-bleeding-attack
+    name: "Bleeding Attack"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Choose before the sneak attack. A living target hit bleeds for 1 HP per sneak attack die at the start of each of its turns. This bleed bypasses DR and does not stack with itself. DC 15 Heal or HP healing ends it."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-choking-bomb
+    name: "Choking Bomb"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Ki: as Smoke Bomb. Alter a Smoke Bomb to stagger living creatures in its cloud for 1d4 rounds on a failed Fortitude save. Poison can be included. Use the Ninja save DC. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    prerequisites: [{ kind: class-feature, id: ninja-trick-poison-bomb }]
+    effects: []
+  - id: ninja-trick-combat-trick
+    name: "Combat Trick"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Choose one combat feat for which you qualify."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-darkvision
+    name: "Darkvision"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: 1 standard. Gain darkvision 60 ft. for one hour."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-deadly-range
+    name: "Deadly Range"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Extend the maximum ranged sneak attack distance by 10 ft. Each selection adds another 10 ft."
+    repeatable: true
+    prerequisites: []
+    effects: [{ kind: feature-modifier, features: [ninja-sneak-attack], value: Ranged limit, amount: 10 }]
+  - id: ninja-trick-deflect-arrows
+    name: "Deflect Arrows"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Gain Deflect Arrows as a bonus feat."
+    prerequisites: [{ kind: feat, id: improved-unarmed-strike }]
+    effects: [{ kind: grant-feat, id: deflect-arrows }]
+  - id: ninja-trick-fast-stealth
+    name: "Fast Stealth"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Move at full speed while using Stealth without its movement penalty."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-feather-fall
+    name: "Feather Fall"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: 1 immediate. Slow your fall using feather fall at your Ninja level."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-flurry-of-stars
+    name: "Flurry of Stars"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Ki: 1 swift. During a shuriken full attack add two throws at your highest attack bonus. Apply −2 to all shuriken attacks in that full attack."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-forgotten-trick
+    name: "Forgotten Trick"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Ki: 2 plus the selected trick’s normal cost. Temporarily recall one unknown ordinary Ninja trick for one round per Ninja level. The Rogue Talent and master trick lists are unavailable to this power. Pay the recalled trick’s normal ki cost."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-hidden-weapons
+    name: "Hidden Weapons"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Add your Ninja level to opposed Sleight of Hand checks to conceal a weapon. Draw a concealed weapon as a move action."
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: sleight-of-hand, value: { level: {} }, vs: to conceal a weapon }]
+  - id: ninja-trick-high-jumper
+    name: "High Jumper"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Halve the normal DC of a high jump."
+    prerequisites: [{ kind: class-feature, id: ninja-trick-acrobatic-master }]
+    effects: []
+  - id: ninja-trick-ki-block
+    name: "Ki Block"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Choose before your sneak attack. On a hit, the target saves Will at the Ninja save DC or cannot spend ki for rounds equal to your Charisma modifier. The target keeps its points and abilities that need no spend. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-ki-charge
+    name: "Ki Charge"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: 1 standard. Throw one infused weapon. A 5-ft. burst deals 1d6 fire plus 1d6 per four Ninja levels above 2, capped at 4d6. Reflex halves at the Ninja save DC. A direct-hit target takes −2 on its save. Use splash targeting on a miss. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-poison-bomb
+    name: "Poison Bomb"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Ki: as Smoke Bomb. Use one dose of an inhaled poison you own. It affects creatures in the Smoke Bomb cloud for as long as the cloud persists."
+    prerequisites: [{ kind: class-feature, id: ninja-trick-smoke-bomb }]
+    effects: []
+  - id: ninja-trick-pressure-points
+    name: "Pressure Points"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Choose before your sneak attack. On a hit add 1 Strength or Dexterity damage. A DC 15 Heal check removes 1 point caused by the trick. You gain +10 insight on that check."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-shadow-clone
+    name: "Shadow Clone"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: 1 standard. Create 1d4 shadow duplicates as mirror image at your Ninja level."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-slow-metabolism
+    name: "Slow Metabolism"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Hold your breath for four times your Constitution score in rounds. Double the interval between poison saves and the resulting duration."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-slow-reactions
+    name: "Slow Reactions"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Choose before your sneak attack. A hit stops the target from making attacks of opportunity for one round."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-smoke-bomb
+    name: "Smoke Bomb"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Ki: 1 standard. Create a 15-ft.-radius smokestick cloud centered on you, or throw it as a ranged touch attack with a 20-ft. range."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-snatch-arrows
+    name: "Snatch Arrows"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Gain Snatch Arrows as a bonus feat."
+    prerequisites: [{ kind: feat, id: improved-unarmed-strike }, { kind: feat, id: deflect-arrows }]
+    effects: [{ kind: grant-feat, id: snatch-arrows }]
+  - id: ninja-trick-style-master
+    name: "Style Master"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Choose one style feat for which you qualify."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-sudden-disguise
+    name: "Sudden Disguise"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: 1 swift. Use disguise self for one minute per Ninja level."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-unarmed-combat-training
+    name: "Unarmed Combat Training"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Gain Improved Unarmed Strike as a bonus feat."
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: improved-unarmed-strike }]
+  - id: ninja-trick-undetected-sabotage
+    name: "Undetected Sabotage"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. After disabling or sabotaging a device, roll Stealth with a bonus equal to your Ninja level. Someone inspecting the device must beat it with Perception to notice."
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: stealth, value: { level: {} }, vs: to conceal sabotage }]
+  - id: ninja-trick-vanishing-trick
+    name: "Vanishing Trick"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: 1 swift. Use invisibility for one round per Ninja level."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-ventriloquism
+    name: "Ventriloquism"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: 1 swift. Throw your voice as ventriloquism for one minute per Ninja level."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-wall-climber
+    name: "Wall Climber"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Gain a 20-ft. climb speed on vertical surfaces. The ability excludes perfectly smooth surfaces and overhangs."
+    prerequisites: []
+    effects: [{ kind: defense, defense: movement, label: Climb (vertical surfaces), value: 20 }]
+  - id: ninja-trick-weapon-training
+    name: "Weapon Training"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Choose one Weapon Focus bonus feat for an eligible weapon."
+    prerequisites: []
+    effects: []
+  - id: ninja-trick-assassinate
+    name: "Assassinate"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Study a target for one round as a standard action. On the next round land a sneak attack against that target while it is denied Dexterity to AC and does not recognize you as an enemy. It dies if it fails a Fortitude save at the Ninja save DC. A successful save gives one day of immunity to this Ninja’s Assassinate. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }]
+    effects: []
+  - id: ninja-trick-blinding-bomb
+    name: "Blinding Bomb"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. Ki: as Smoke Bomb. Alter a Smoke Bomb to blind living creatures for 1d4 rounds on a failed Fortitude save at the Ninja save DC. Can include poison. Choose between Blinding and Choking for that bomb. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }, { kind: class-feature, id: ninja-trick-choking-bomb }]
+    effects: []
+  - id: ninja-trick-deadly-shuriken
+    name: "Deadly Shuriken"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. As a full-round action throw one shuriken at one target, making your BAB-based iterative rolls. Any hit lands the throw. Each additional hit adds 1d6. Confirm at most one critical using your highest BAB minus 5, reducing that penalty by one per extra threat to a minimum penalty of 0."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }]
+    effects: []
+  - id: ninja-trick-evasion
+    name: "Evasion"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Ex. In light or no armor, a successful Reflex save for half damage avoids all damage. It gives no benefit while helpless."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }]
+    effects: []
+  - id: ninja-trick-feat
+    name: "Feat"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Choose any feat for which you qualify."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }]
+    effects: []
+  - id: ninja-trick-ghost-step
+    name: "Ghost Step"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: 1 swift. Move through solid material up to 5 ft. thick per Ninja level until the end of your turn. Exit the material by the end of that turn."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }]
+    effects: []
+  - id: ninja-trick-invisible-blade
+    name: "Invisible Blade"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: as Vanishing Trick. Vanishing Trick uses greater invisibility instead of invisibility for the same duration."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }, { kind: class-feature, id: ninja-trick-vanishing-trick }]
+    effects: []
+  - id: ninja-trick-master-disguise
+    name: "Master Disguise"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: as Sudden Disguise. Extend ordinary Sudden Disguise to ten minutes per Ninja level, or impersonate an individual you have seen for one minute per Ninja level. Familiar observers save Will at the Ninja save DC. You can mimic speech when you have heard the individual and speak the language. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }, { kind: class-feature, id: ninja-trick-sudden-disguise }]
+    effects: []
+  - id: ninja-trick-see-the-unseen
+    name: "See the Unseen"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: 1 swift. Use see invisibility at your Ninja level."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }]
+    effects: []
+  - id: ninja-trick-shadow-split
+    name: "Shadow Split"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: 1 standard. Send an illusory double in a fixed direction at twice your speed for one round per Ninja level. It can cross walls, pits and other obstacles. Interaction permits a Will save at the Ninja save DC. Save DC is 10 + half your Ninja level (rounded down) + your Charisma modifier."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }, { kind: class-feature, id: ninja-trick-shadow-clone }]
+    effects: []
+  - id: ninja-trick-unarmed-combat-mastery
+    name: "Unarmed Combat Mastery"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Use Monk unarmed damage for an effective Monk level of Ninja level minus four, added to actual Monk levels."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }, { kind: feat, id: improved-unarmed-strike }]
+    effects: []
+  - id: ninja-trick-unbound-steps
+    name: "Unbound Steps"
+    groupId: class-features
+    grantId: ninja-trick
+    note: "Su. Ki: 1 with Light Steps. Use Light Steps to walk on air and change elevation. End the movement on a solid surface."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }]
+    effects: []
+  - id: ninja-rogue-talent-finesse-rogue
+    name: "Finesse Rogue"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-finesse-rogue
+    note: "Gain Weapon Finesse as a bonus feat."
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: weapon-finesse }]
+  - id: ninja-rogue-talent-ledge-walker
+    name: "Ledge Walker"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-ledge-walker
+    note: "Move at full speed while balancing on narrow surfaces and retain your Dexterity bonus against attacks."
+    prerequisites: []
+    effects: []
+  - id: ninja-rogue-talent-major-magic
+    name: "Major Magic"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-major-magic
+    note: "Choose a 1st-level Sorcerer/Wizard spell usable twice per day as a spell-like ability at your Ninja caster level."
+    prerequisites: [{ kind: minimum-ability, ability: int, value: 11 }, { kind: class-feature, id: ninja-rogue-talent-minor-magic }]
+    effects: []
+  - id: ninja-rogue-talent-minor-magic
+    name: "Minor Magic"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-minor-magic
+    note: "Choose a Sorcerer/Wizard cantrip usable three times per day as a spell-like ability at your Ninja caster level."
+    prerequisites: [{ kind: minimum-ability, ability: int, value: 10 }]
+    effects: []
+  - id: ninja-rogue-talent-quick-disable
+    name: "Quick Disable"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-quick-disable
+    note: "Disable traps in half the usual time, to a minimum of one round."
+    prerequisites: []
+    effects: []
+  - id: ninja-rogue-talent-resiliency
+    name: "Resiliency"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-resiliency
+    note: "Once per day when reduced below 0 HP, gain temporary HP equal to your Ninja level for one minute."
+    prerequisites: []
+    effects: []
+  - id: ninja-rogue-talent-rogue-crawl
+    name: "Rogue Crawl"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-rogue-crawl
+    note: "Crawl at half speed while prone and take a five-foot step while crawling."
+    prerequisites: []
+    effects: []
+  - id: ninja-rogue-talent-stand-up
+    name: "Stand Up"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-stand-up
+    note: "Stand from prone as a free action. The movement still provokes when threatened."
+    prerequisites: []
+    effects: []
+  - id: ninja-rogue-talent-surprise-attack
+    name: "Surprise Attack"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-surprise-attack
+    note: "Treat enemies as flat-footed during a surprise round even after they act."
+    prerequisites: []
+    effects: []
+  - id: ninja-rogue-talent-trap-spotter
+    name: "Trap Spotter"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-trap-spotter
+    note: "The GM checks Perception for you when you pass within 10 feet of a trap."
+    prerequisites: []
+    effects: []
+  - id: ninja-rogue-talent-crippling-strike
+    name: "Crippling Strike"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-crippling-strike
+    note: "A target damaged by your sneak attack also takes 2 Strength damage."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }]
+    effects: []
+  - id: ninja-rogue-talent-defensive-roll
+    name: "Defensive Roll"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-defensive-roll
+    note: "Once per day, when an eligible attack would reduce you to 0 HP or lower, roll a Reflex save to take half the damage."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }]
+    effects: []
+  - id: ninja-rogue-talent-dispelling-attack
+    name: "Dispelling Attack"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-dispelling-attack
+    note: "A sneak attack can attempt to dispel the target’s lowest-level active spell effect."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }, { kind: class-feature, id: ninja-rogue-talent-major-magic }]
+    effects: []
+  - id: ninja-rogue-talent-improved-evasion
+    name: "Improved Evasion"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-improved-evasion
+    note: "While able to evade, take half damage on a failed Reflex save that normally halves damage."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }, { kind: any-of, rules: [{ kind: class-feature, id: ninja-trick-evasion }, { kind: minimum-class-level, id: monk, value: 2 }, { kind: minimum-class-level, id: ranger, value: 9 }] }]
+    effects: []
+  - id: ninja-rogue-talent-opportunist
+    name: "Opportunist"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-opportunist
+    note: "Once per round, use an attack of opportunity when an ally deals melee damage to a foe."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }]
+    effects: []
+  - id: ninja-rogue-talent-skill-mastery
+    name: "Skill Mastery"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-skill-mastery
+    note: "Choose 3 + Intelligence modifier skills. Take 10 on them even under pressure. You may select additional skills at later levels."
+    repeatable: true
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }]
+    effects: []
+  - id: ninja-rogue-talent-slippery-mind
+    name: "Slippery Mind"
+    groupId: class-features
+    grantId: ninja-trick
+    featuresOf: rogue-talent-slippery-mind
+    note: "Retry a failed save against an enchantment one round later."
+    prerequisites: [{ kind: minimum-class-level, id: ninja, value: 10 }]
+    effects: []
