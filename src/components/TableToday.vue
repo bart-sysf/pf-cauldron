@@ -17,6 +17,7 @@ import RestoreSpellSheet from './RestoreSpellSheet.vue';
 import WitchHexes from './WitchHexes.vue';
 import AlchemistPowers from './AlchemistPowers.vue';
 import AlchemistExtracts from './AlchemistExtracts.vue';
+import InspirationPanel from './InspirationPanel.vue';
 import MagusRecall from './MagusRecall.vue';
 import SheetDialog from './SheetDialog.vue';
 import SpellComponentSheet from './SpellComponentSheet.vue';
@@ -321,6 +322,7 @@ function applyRest() {
 
   <WitchHexes v-bind="props" />
   <AlchemistPowers v-bind="props" />
+  <InspirationPanel v-bind="props" />
   <AlchemistExtracts v-for="id in extractIds" :key="id" v-bind="props" :class-id="id" />
   <MagusRecall v-if="recalling !== undefined" :index="recalling" v-bind="props" @close="recalling = undefined" />
   <SheetDialog v-if="open" title="Rest" label-id="rest-title" @close="open = false">

@@ -5,6 +5,7 @@ import { combatSummary } from '../engine/progression';
 import ActivatedItems from './ActivatedItems.vue';
 import AttacksPanel from './AttacksPanel.vue';
 import GunslingerPanel from './GunslingerPanel.vue';
+import InspirationPanel from './InspirationPanel.vue';
 import MagusPanel from './MagusPanel.vue';
 import DefensePanel from './DefensePanel.vue';
 import MountedPanel from './MountedPanel.vue';
@@ -35,6 +36,7 @@ const extractIds = computed(() => extractClassIds(props.result.progression.class
       <AttacksPanel v-bind="full" />
       <ActivatedItems v-bind="shared" />
       <GunslingerPanel v-bind="full" />
+      <InspirationPanel v-bind="shared" />
       <OptionsPanel v-bind="full" />
       <MountedPanel v-bind="shared" />
       <SpecialAttacksPanel v-bind="full" />
@@ -59,6 +61,7 @@ const extractIds = computed(() => extractClassIds(props.result.progression.class
     <AttacksPanel v-bind="full" />
     <ActivatedItems v-bind="shared" />
     <GunslingerPanel v-bind="full" />
+    <InspirationPanel v-bind="shared" />
     <OptionsPanel v-bind="full" />
     <MountedPanel v-bind="shared" />
     <SpecialAttacksPanel v-bind="full" />
