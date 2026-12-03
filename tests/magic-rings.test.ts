@@ -26,7 +26,7 @@ const must = <T extends { ok: boolean }>(result: T): Extract<T, { ok: true }> =>
   if (!result.ok) throw new Error(JSON.stringify(result));
   return result as Extract<T, { ok: true }>;
 };
-test('all 115 ledger rings resolve exactly once with the printed prices and weights', () => {
+test('all 116 ledger rings resolve exactly once with the printed prices and weights', () => {
   const ledger = readFileSync(new URL('./fixtures/ring-ledger.md', import.meta.url), 'utf8');
   const rows = ledger.split('\n').filter((line) => line.startsWith('| ') && line.includes('`'));
   expect(rows).toHaveLength(87);
@@ -37,7 +37,7 @@ test('all 115 ledger rings resolve exactly once with the printed prices and weig
     expect(matches[0]).toMatchObject({ name, type: 'wondrous', slot: 'ring', price: Number(price!.replaceAll(',', '')) * 100, weight: Number(weight) });
     expect(matches[0]!.note).toContain(note);
   }
-  expect(coreCatalog.items.filter((item) => item.type === 'wondrous' && item.slot === 'ring')).toHaveLength(115);
+  expect(coreCatalog.items.filter((item) => item.type === 'wondrous' && item.slot === 'ring')).toHaveLength(116);
   expect(coreCatalog.items.filter((item) => item.type === 'wondrous' && item.slot === 'ring' && coreCatalog.reprintedIn.items?.[item.id]?.includes('ue'))).toHaveLength(75);
 });
 test('a pair is one purchase or loot unit and the third equipped ring displaces the first', () => {

@@ -1,0 +1,77 @@
+# Adventurer's Armory 2 wondrous items. See PROVENANCE.md.
+kind: items
+entries:
+  - id: gloves-of-improvised-might-1
+    name: "Gloves of improvised might +1"
+    type: wondrous
+    slot: hands
+    price: 400000
+    weight: 1
+    effects: []
+    note: "+1 enhancement on attack and damage rolls with improvised weapons; with at least +1 they can instead carry melee weapon special abilities, total +5. The −4 improvised penalty still applies without Catch Off-Guard. CL 5."
+  - id: gloves-of-improvised-might-2
+    name: "Gloves of improvised might +2"
+    type: wondrous
+    slot: hands
+    price: 1600000
+    weight: 1
+    effects: []
+    note: "+2 enhancement on attack and damage rolls with improvised weapons; with at least +1 they can instead carry melee weapon special abilities, total +5. The −4 improvised penalty still applies without Catch Off-Guard. CL 5."
+  - id: gloves-of-improvised-might-3
+    name: "Gloves of improvised might +3"
+    type: wondrous
+    slot: hands
+    price: 3600000
+    weight: 1
+    effects: []
+    note: "+3 enhancement on attack and damage rolls with improvised weapons; with at least +1 they can instead carry melee weapon special abilities, total +5. The −4 improvised penalty still applies without Catch Off-Guard. CL 5."
+  - id: gloves-of-improvised-might-4
+    name: "Gloves of improvised might +4"
+    type: wondrous
+    slot: hands
+    price: 6400000
+    weight: 1
+    effects: []
+    note: "+4 enhancement on attack and damage rolls with improvised weapons; with at least +1 they can instead carry melee weapon special abilities, total +5. The −4 improvised penalty still applies without Catch Off-Guard. CL 5."
+  - id: gloves-of-improvised-might-5
+    name: "Gloves of improvised might +5"
+    type: wondrous
+    slot: hands
+    price: 10000000
+    weight: 1
+    effects: []
+    note: "+5 enhancement on attack and damage rolls with improvised weapons; with at least +1 they can instead carry melee weapon special abilities, total +5. The −4 improvised penalty still applies without Catch Off-Guard. CL 5."
+  - id: quickmetal-bracers-silver
+    name: "Quickmetal bracers (silver)"
+    type: wondrous
+    slot: wrists
+    price: 100000
+    weight: 1
+    uses: { count: 1, per: day }
+    effects: []
+    note: "Once a day, on command, coat one two-handed or two one-handed melee weapons for 10 rounds: they overcome DR as silver. Manufactured weapons take −2 on attacks; improvised weapons don't. CL 9."
+  - id: quickmetal-bracers-cold-iron
+    name: "Quickmetal bracers (cold iron)"
+    type: wondrous
+    slot: wrists
+    price: 200000
+    weight: 1
+    uses: { count: 1, per: day }
+    effects: []
+    note: "Once a day, on command, coat one two-handed or two one-handed melee weapons for 10 rounds: they overcome DR as cold iron. Manufactured weapons take −2 on attacks; improvised weapons don't. CL 9."
+  - id: quickmetal-bracers-adamantine
+    name: "Quickmetal bracers (adamantine)"
+    type: wondrous
+    slot: wrists
+    price: 500000
+    weight: 1
+    uses: { count: 1, per: day }
+    effects: []
+    note: "Once a day, on command, coat one two-handed or two one-handed melee weapons for 10 rounds: they overcome DR as adamantine. Manufactured weapons take −2 on attacks; improvised weapons don't. CL 9."
+  - id: scrap-collectors-strap
+    name: "Scrap collector's strap"
+    type: gear
+    section: wondrous
+    price: 50000
+    weight: 0
+    note: "Tied to a broken weapon's grip (full-round action), the weapon ignores the broken condition. CL 3."

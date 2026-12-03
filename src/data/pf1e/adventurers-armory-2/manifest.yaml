@@ -1,0 +1,10 @@
+kind: manifest
+category: player-companion
+id: adventurers-armory-2
+name: "Adventurer's Armory 2"
+book: "Pathfinder Player Companion: Adventurer's Armory 2"
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://aonprd.com/SourceDisplay.aspx?FixedSource=Adventurer%27s%20Armory%202
+defaultOff: true

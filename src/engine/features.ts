@@ -196,7 +196,7 @@ export interface SheetInput {
     /** Class, race and alignment for the wielder variants of specific weapons and armor. */
     wielder?: Wielder;
     /** The Combat view: carried weapons, option damage, blocked reasons, ammunition and the two-weapon card. */
-    combat?: { includeCarried: boolean; freeAmmo: boolean };
+    combat?: { includeCarried: boolean; freeAmmo: boolean; spentUses?: Record<string, number> };
   };
 }
 
@@ -510,7 +510,7 @@ export function evaluateSheet(input: SheetInput) {
   const checkPenalty = Math.min(armorCheck, loadCheckPenalty(load.category));
   const proficient = equipment?.proficiencies;
   const attackPenalty = proficient
-    ? (gear.armor && !proficient.has(gear.armor.proficiency) ? gear.armor.checkPenalty : 0)
+    ? (gear.armor && (!proficient.has(gear.armor.proficiency) || gear.armor.needsAdept) ? gear.armor.checkPenalty : 0)
       + (gear.shield && !proficient.has(gear.shield.proficiency) ? gear.shield.checkPenalty : 0) + (gear.shield?.attackPenalty ?? 0)
     : 0;
   const dodge = stack(acModifiers.filter(({ bonusType }) => bonusType === 'dodge'));
@@ -533,6 +533,8 @@ export function evaluateSheet(input: SheetInput) {
   if (baseSpeed !== null && slowed && !steady) {
     speed = halfSpeed ? Math.floor(baseSpeed / 2 / 5) * 5 : slowedSpeed(baseSpeed);
   }
+  // Armor modification drawbacks take 5 ft. more after armor and load slowing, to a minimum of 5 ft.
+  if (speed !== null && gear.armor?.speedPenalty && speed >= 5) speed = Math.max(5, speed - gear.armor.speedPenalty);
   const afterSlowing = speed;
   if (speed !== null) speed += situationalSpeed;
   const stats = {
@@ -628,7 +630,7 @@ export function evaluateSheet(input: SheetInput) {
     ...(combat ? {
       combat: {
         bab: bab ?? 0, feats: input.feats, options: input.options, flags: combatFlags, includeCarried: combat.includeCarried,
-        freeAmmo: combat.freeAmmo, mounted: input.mounted ?? false, attackPenalty,
+        freeAmmo: combat.freeAmmo, mounted: input.mounted ?? false, attackPenalty, spentUses: combat.spentUses,
         mightyCharge: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'mighty-charge'),
         supremeCharge: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'supreme-charge'),
         attackParts: {
@@ -658,11 +660,14 @@ export function evaluateSheet(input: SheetInput) {
     base: racialSpeed,
     parts: partsOf(byStat.get('speed') ?? []).filter(({ ignored }) => !ignored),
     slowed: baseSpeed !== null && afterSlowing !== null && afterSlowing < baseSpeed
-      ? { source: gear.armor && armorSlows && (halfSpeed || gear.armor.category !== 'light') ? gear.armor.name : 'Load', amount: afterSlowing - baseSpeed } : undefined,
+      ? { source: gear.armor && ((armorSlows && (halfSpeed || gear.armor.category !== 'light')) || gear.armor.speedPenalty) ? gear.armor.name : 'Load', amount: afterSlowing - baseSpeed } : undefined,
   };
   const equipmentView = {
     load,
-    armor: gear.armor ? { name: gear.armor.name, checkPenalty, maxDex, category: gear.armor.category } : undefined,
+    armor: gear.armor ? {
+      name: gear.armor.name, checkPenalty, maxDex, category: gear.armor.category,
+      ...(gear.armor.notes ? { notes: gear.armor.notes } : {}), ...(gear.armor.needsAdept ? { needsAdept: gear.armor.needsAdept } : {}),
+    } : undefined,
     worn: gear.armor || gear.shield ? { checkPenalty, maxDex } : undefined,
     shield: gear.shield ? { name: gear.shield.name } : undefined,
     bardSpellFailure: gear.armor?.category === 'light' && classLevels.has('bard') ? gear.shield?.spellFailure ?? 0 : undefined,

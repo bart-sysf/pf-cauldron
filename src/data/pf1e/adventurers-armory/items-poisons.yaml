@@ -1,0 +1,11 @@
+# Adventurer's Armory poison. See PROVENANCE.md.
+kind: items
+entries:
+  - id: woundweal
+    name: "Woundweal"
+    type: gear
+    section: poison
+    price: 10000
+    weight: 0
+    consumable: true
+    poison: { type: injury, dc: 18, onset: "1 round", every: { count: 1, unit: day }, cure: 2, effect: "Heal checks on you take −10; magical healing needs a DC 25 caster level check." }

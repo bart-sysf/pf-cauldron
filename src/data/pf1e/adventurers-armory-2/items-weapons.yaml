@@ -1,0 +1,396 @@
+# Adventurer's Armory 2 weapons. See PROVENANCE.md.
+kind: items
+entries:
+  - id: gnome-battle-ladder
+    name: "Gnome battle ladder"
+    type: weapon
+    price: 2000
+    weight: 8
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d4", medium: "1d6" }
+    secondDamage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [double, trip]
+    hands: 2
+    strength: full
+    groups: [double]
+    made: [wood]
+    note: "Fights like a quarterstaff."
+  - id: boarding-axe
+    name: "Boarding axe"
+    type: weapon
+    price: 600
+    weight: 3
+    proficiency: martial
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "P or S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [axes]
+    made: [metal]
+    note: "+2 circumstance on Climb checks on wood, ice and similar surfaces while wielded."
+  - id: boarding-gaff
+    name: "Boarding gaff"
+    type: weapon
+    price: 800
+    weight: 8
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d4", medium: "1d6" }
+    secondDamage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "P or S"
+    special: [double, reach, trip]
+    hands: 2
+    strength: full
+    groups: [double, pole-arms]
+    made: [metal, wood]
+  - id: butchering-axe
+    name: "Butchering axe"
+    type: weapon
+    price: 6500
+    weight: 25
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d12", medium: "3d6" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: []
+    hands: 2
+    strength: full
+    groups: [axes]
+    made: [metal]
+    note: "−2 on attacks with Strength below 19 (17 for a Small or smaller one)."
+  - id: cat-o-nine-tails
+    name: "Cat-o'-nine-tails"
+    type: weapon
+    price: 100
+    weight: 1
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S"
+    special: [disarm, nonlethal]
+    hands: 1
+    strength: full
+    groups: [flails]
+    made: []
+    note: "No damage to a target with an armor bonus of +1 or more or natural armor +3 or more."
+  - id: chain-hammer
+    name: "Chain-hammer"
+    type: weapon
+    price: 3400
+    weight: 8
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d4", medium: "1d6" }
+    secondDamage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "B"
+    special: [double]
+    hands: 2
+    strength: full
+    groups: [double, hammers, thrown]
+    made: [metal]
+    note: "One head can be thrown up to 10 ft. and pulled back by the chain; retrieving it is a move action."
+  - id: cutlass
+    name: "Cutlass"
+    type: weapon
+    price: 1500
+    weight: 4
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+    made: [metal]
+    note: "Counts as a scimitar for scimitar effects."
+  - id: dwarven-dorn-dergar
+    name: "Dwarven dorn-dergar"
+    type: weapon
+    price: 5000
+    weight: 15
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [reach]
+    hands: 2
+    strength: full
+    groups: [flails]
+    made: [metal]
+    note: "Switching between reach and normal use is a move action (swift with Darting Viper)."
+  - id: dueling-dagger
+    name: "Dueling dagger"
+    type: weapon
+    price: 1200
+    weight: 1
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 10
+    damageType: "P or S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [light-blades, thrown]
+    made: [metal]
+    note: "+1 AC while fighting defensively or using Combat Expertise when proficient. Dagger rules apply."
+  - id: fauchard
+    name: "Fauchard"
+    type: weapon
+    price: 1400
+    weight: 10
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "S"
+    special: [reach, trip]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+    made: [metal, wood]
+  - id: flask-thrower
+    name: "Flask thrower"
+    type: weapon
+    price: 2500
+    weight: 4
+    proficiency: exotic
+    category: ranged
+    damage: null
+    critical: null
+    range: 20
+    damageType: "—"
+    special: []
+    hands: 2
+    strength: none
+    groups: [thrown]
+    made: [wood]
+    note: "Throws a splash weapon, tanglefoot bag, thunderstone or caltrops with a 20 ft. range increment."
+  - id: flying-talon
+    name: "Flying talon"
+    type: weapon
+    price: 1500
+    weight: 5
+    proficiency: exotic
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "P or S"
+    special: [disarm, reach, trip]
+    hands: 1
+    strength: full
+    groups: [flails]
+    made: [metal]
+    note: "Doesn't threaten squares; no attacks of opportunity with it."
+  - id: orc-hornbow
+    name: "Orc hornbow"
+    type: weapon
+    price: 13000
+    weight: 7
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d8", medium: "2d6" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 80
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: composite
+    ammo: arrows
+    groups: [bows]
+    made: [wood]
+    note: "Longbow and shortbow effects apply."
+  - id: tri-bladed-katar
+    name: "Tri-bladed katar"
+    type: weapon
+    price: 600
+    weight: 2
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 4 }
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [close]
+    made: [metal]
+    note: "Punching dagger rules apply."
+  - id: lantern-staff
+    name: "Lantern staff"
+    type: weapon
+    price: 1500
+    weight: 9
+    proficiency: simple
+    category: two-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "B"
+    special: []
+    hands: 2
+    strength: full
+    groups: [hammers]
+    made: [metal, wood]
+    note: "Burns lamp oil and lights like a hooded lantern; while lit, attacks deal +1 fire damage. Quarterstaff rules apply except double-weapon use."
+  - id: gnome-piston-maul
+    name: "Gnome piston maul"
+    type: weapon
+    price: 7000
+    weight: 15
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: []
+    hands: 2
+    strength: full
+    groups: [hammers]
+    made: [metal]
+    note: "With a thunderstone loaded (standard action; lasts 24 hours, then it is used up), sunder hits deal +4 damage. Otherwise it works as a greatclub."
+  - id: drow-razor
+    name: "Drow razor"
+    type: weapon
+    price: 2500
+    weight: 2
+    proficiency: exotic
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [light-blades]
+    made: [metal]
+    note: "+2 precision damage on a confirmed critical or a sneak attack, not multiplied. Martial for drow with weapon familiarity."
+  - id: gnome-ripsaw-glaive
+    name: "Gnome ripsaw glaive"
+    type: weapon
+    price: 3000
+    weight: 12
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: [reach]
+    hands: 2
+    strength: full
+    groups: [pole-arms]
+    made: [metal, wood]
+    note: "Pulling the cord (move action) spins the blade for rounds equal to your Strength bonus: +2 damage. Otherwise it is a glaive."
+  - id: sanpkhang
+    name: "Sanpkhang"
+    type: weapon
+    price: 6000
+    weight: 1
+    proficiency: exotic
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "P or S"
+    special: [monk]
+    hands: 1
+    strength: full
+    groups: [light-blades, monk]
+    made: [metal]
+    note: "Injury poison delivered with it gets +1 DC (+2 on a critical hit or sneak attack)."
+  - id: sickle-sword
+    name: "Sickle-sword"
+    type: weapon
+    price: 2000
+    weight: 4
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: [distracting]
+    hands: 1
+    strength: full
+    groups: [heavy-blades]
+    made: [metal]
+    note: "With the other hand empty, a swift action gives +2 on your next attack this turn."
+  - id: spiral-rapier
+    name: "Spiral rapier"
+    type: weapon
+    price: 8000
+    weight: 3
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "P"
+    special: [blocking, disarm]
+    hands: 1
+    strength: full
+    finesse: true
+    groups: [light-blades]
+    made: [metal]
+    note: "No 1-1/2 Strength when used two-handed. Rapier rules apply."
+  - id: stormshaft-javelin
+    name: "Stormshaft javelin"
+    type: weapon
+    price: 3500
+    weight: 3
+    consumable: true
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 30
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [spears, thrown]
+    made: [metal, wood]
+    note: "Single use. A hit centers a thunderstone's effect on the target; a miss lands like a splash weapon."
+  - id: switchscythe
+    name: "Switchscythe"
+    type: weapon
+    price: 1800
+    weight: 10
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d6", medium: "2d4" }
+    critical: { threat: 20, multiplier: 4 }
+    damageType: "P or S"
+    special: [trip]
+    hands: 2
+    strength: full
+    groups: [heavy-blades]
+    made: [metal, wood]
+    note: "Opening is a swift action, closing a standard action. Closed, it can be hidden with Bluff or Sleight of Hand (+5 with a 1-minute disguise). Scythe rules apply."
+  - id: waveblade
+    name: "Waveblade"
+    type: weapon
+    price: 500
+    weight: 2
+    proficiency: exotic
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: "P or S"
+    special: [monk]
+    hands: 1
+    strength: full
+    groups: [close, monk]
+    made: [metal]
+    note: "+2 CMD against disarm attempts against it."

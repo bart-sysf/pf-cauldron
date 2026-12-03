@@ -1,0 +1,2083 @@
+# Modified Weapon Proficiency (Adventurer's Armory 2) for every base weapon. A modified weapon counts one category harder;
+# this feat makes every modified weapon of its type proficient. Generated 2026-12-03 by features/cauldron-adventurers-armory/gen-armory-feats.cjs, Open Game Content under the OGL 1.0a.
+kind: feats
+entries:
+  - id: modified-weapon-proficiency-aldori-dueling-sword
+    name: "Modified Weapon Proficiency (Aldori dueling sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: aldori-dueling-sword }
+    note: "Proficient with modified aldori dueling swords."
+    prerequisites:
+      - { kind: proficiency, id: aldori-dueling-sword }
+    effects:
+      - { kind: proficiency, id: modified-aldori-dueling-sword }
+  - id: modified-weapon-proficiency-battle-poi
+    name: "Modified Weapon Proficiency (Battle poi)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: battle-poi }
+    note: "Proficient with modified battle pois."
+    prerequisites:
+      - { kind: proficiency, id: battle-poi }
+    effects:
+      - { kind: proficiency, id: modified-battle-poi }
+  - id: modified-weapon-proficiency-blade-boot
+    name: "Modified Weapon Proficiency (Blade boot)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: blade-boot }
+    note: "Proficient with modified blade boots."
+    prerequisites:
+      - { kind: proficiency, id: blade-boot }
+    effects:
+      - { kind: proficiency, id: modified-blade-boot }
+  - id: modified-weapon-proficiency-bladed-scarf
+    name: "Modified Weapon Proficiency (Bladed scarf)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: bladed-scarf }
+    note: "Proficient with modified bladed scarfs."
+    prerequisites:
+      - { kind: proficiency, id: bladed-scarf }
+    effects:
+      - { kind: proficiency, id: modified-bladed-scarf }
+  - id: modified-weapon-proficiency-butterfly-knife
+    name: "Modified Weapon Proficiency (Butterfly knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: butterfly-knife }
+    note: "Proficient with modified butterfly knifes."
+    prerequisites:
+      - { kind: proficiency, id: butterfly-knife }
+    effects:
+      - { kind: proficiency, id: modified-butterfly-knife }
+  - id: modified-weapon-proficiency-combat-scabbard
+    name: "Modified Weapon Proficiency (Combat scabbard)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: combat-scabbard }
+    note: "Proficient with modified combat scabbards."
+    prerequisites:
+      - { kind: proficiency, id: combat-scabbard }
+    effects:
+      - { kind: proficiency, id: modified-combat-scabbard }
+  - id: modified-weapon-proficiency-sharpened-combat-scabbard
+    name: "Modified Weapon Proficiency (Combat scabbard, sharpened)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sharpened-combat-scabbard }
+    note: "Proficient with modified combat scabbard, sharpeneds."
+    prerequisites:
+      - { kind: proficiency, id: sharpened-combat-scabbard }
+    effects:
+      - { kind: proficiency, id: modified-sharpened-combat-scabbard }
+  - id: modified-weapon-proficiency-dwarven-maulaxe
+    name: "Modified Weapon Proficiency (Dwarven maulaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dwarven-maulaxe }
+    note: "Proficient with modified dwarven maulaxes."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-maulaxe }
+    effects:
+      - { kind: proficiency, id: modified-dwarven-maulaxe }
+  - id: modified-weapon-proficiency-flambard
+    name: "Modified Weapon Proficiency (Flambard)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: flambard }
+    note: "Proficient with modified flambards."
+    prerequisites:
+      - { kind: proficiency, id: flambard }
+    effects:
+      - { kind: proficiency, id: modified-flambard }
+  - id: modified-weapon-proficiency-garrote
+    name: "Modified Weapon Proficiency (Garrote)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: garrote }
+    note: "Proficient with modified garrotes."
+    prerequisites:
+      - { kind: proficiency, id: garrote }
+    effects:
+      - { kind: proficiency, id: modified-garrote }
+  - id: modified-weapon-proficiency-hanbo
+    name: "Modified Weapon Proficiency (Hanbo)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: hanbo }
+    note: "Proficient with modified hanbos."
+    prerequisites:
+      - { kind: proficiency, id: hanbo }
+    effects:
+      - { kind: proficiency, id: modified-hanbo }
+  - id: modified-weapon-proficiency-rope-gauntlet
+    name: "Modified Weapon Proficiency (Rope gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: rope-gauntlet }
+    note: "Proficient with modified rope gauntlets."
+    prerequisites:
+      - { kind: proficiency, id: rope-gauntlet }
+    effects:
+      - { kind: proficiency, id: modified-rope-gauntlet }
+  - id: modified-weapon-proficiency-shoanti-bolas
+    name: "Modified Weapon Proficiency (Shoanti bolas)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: shoanti-bolas }
+    note: "Proficient with modified shoanti bolass."
+    prerequisites:
+      - { kind: proficiency, id: shoanti-bolas }
+    effects:
+      - { kind: proficiency, id: modified-shoanti-bolas }
+  - id: modified-weapon-proficiency-sling-glove
+    name: "Modified Weapon Proficiency (Sling glove)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sling-glove }
+    note: "Proficient with modified sling gloves."
+    prerequisites:
+      - { kind: proficiency, id: sling-glove }
+    effects:
+      - { kind: proficiency, id: modified-sling-glove }
+  - id: modified-weapon-proficiency-switchblade-knife
+    name: "Modified Weapon Proficiency (Switchblade knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: switchblade-knife }
+    note: "Proficient with modified switchblade knifes."
+    prerequisites:
+      - { kind: proficiency, id: switchblade-knife }
+    effects:
+      - { kind: proficiency, id: modified-switchblade-knife }
+  - id: modified-weapon-proficiency-syringe-spear
+    name: "Modified Weapon Proficiency (Syringe spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: syringe-spear }
+    note: "Proficient with modified syringe spears."
+    prerequisites:
+      - { kind: proficiency, id: syringe-spear }
+    effects:
+      - { kind: proficiency, id: modified-syringe-spear }
+  - id: modified-weapon-proficiency-thorn-bow
+    name: "Modified Weapon Proficiency (Thorn bow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: thorn-bow }
+    note: "Proficient with modified thorn bows."
+    prerequisites:
+      - { kind: proficiency, id: thorn-bow }
+    effects:
+      - { kind: proficiency, id: modified-thorn-bow }
+  - id: modified-weapon-proficiency-war-razor
+    name: "Modified Weapon Proficiency (War razor)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: war-razor }
+    note: "Proficient with modified war razors."
+    prerequisites:
+      - { kind: proficiency, id: war-razor }
+    effects:
+      - { kind: proficiency, id: modified-war-razor }
+  - id: modified-weapon-proficiency-gnome-battle-ladder
+    name: "Modified Weapon Proficiency (Gnome battle ladder)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: gnome-battle-ladder }
+    note: "Proficient with modified gnome battle ladders."
+    prerequisites:
+      - { kind: proficiency, id: gnome-battle-ladder }
+    effects:
+      - { kind: proficiency, id: modified-gnome-battle-ladder }
+  - id: modified-weapon-proficiency-boarding-axe
+    name: "Modified Weapon Proficiency (Boarding axe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: boarding-axe }
+    note: "Proficient with modified boarding axes."
+    prerequisites:
+      - { kind: proficiency, id: boarding-axe }
+    effects:
+      - { kind: proficiency, id: modified-boarding-axe }
+  - id: modified-weapon-proficiency-boarding-gaff
+    name: "Modified Weapon Proficiency (Boarding gaff)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: boarding-gaff }
+    note: "Proficient with modified boarding gaffs."
+    prerequisites:
+      - { kind: proficiency, id: boarding-gaff }
+    effects:
+      - { kind: proficiency, id: modified-boarding-gaff }
+  - id: modified-weapon-proficiency-butchering-axe
+    name: "Modified Weapon Proficiency (Butchering axe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: butchering-axe }
+    note: "Proficient with modified butchering axes."
+    prerequisites:
+      - { kind: proficiency, id: butchering-axe }
+    effects:
+      - { kind: proficiency, id: modified-butchering-axe }
+  - id: modified-weapon-proficiency-cat-o-nine-tails
+    name: "Modified Weapon Proficiency (Cat-o'-nine-tails)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: cat-o-nine-tails }
+    note: "Proficient with modified cat-o'-nine-tailss."
+    prerequisites:
+      - { kind: proficiency, id: cat-o-nine-tails }
+    effects:
+      - { kind: proficiency, id: modified-cat-o-nine-tails }
+  - id: modified-weapon-proficiency-chain-hammer
+    name: "Modified Weapon Proficiency (Chain-hammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: chain-hammer }
+    note: "Proficient with modified chain-hammers."
+    prerequisites:
+      - { kind: proficiency, id: chain-hammer }
+    effects:
+      - { kind: proficiency, id: modified-chain-hammer }
+  - id: modified-weapon-proficiency-cutlass
+    name: "Modified Weapon Proficiency (Cutlass)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: cutlass }
+    note: "Proficient with modified cutlasss."
+    prerequisites:
+      - { kind: proficiency, id: cutlass }
+    effects:
+      - { kind: proficiency, id: modified-cutlass }
+  - id: modified-weapon-proficiency-dwarven-dorn-dergar
+    name: "Modified Weapon Proficiency (Dwarven dorn-dergar)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dwarven-dorn-dergar }
+    note: "Proficient with modified dwarven dorn-dergars."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-dorn-dergar }
+    effects:
+      - { kind: proficiency, id: modified-dwarven-dorn-dergar }
+  - id: modified-weapon-proficiency-dueling-dagger
+    name: "Modified Weapon Proficiency (Dueling dagger)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dueling-dagger }
+    note: "Proficient with modified dueling daggers."
+    prerequisites:
+      - { kind: proficiency, id: dueling-dagger }
+    effects:
+      - { kind: proficiency, id: modified-dueling-dagger }
+  - id: modified-weapon-proficiency-fauchard
+    name: "Modified Weapon Proficiency (Fauchard)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: fauchard }
+    note: "Proficient with modified fauchards."
+    prerequisites:
+      - { kind: proficiency, id: fauchard }
+    effects:
+      - { kind: proficiency, id: modified-fauchard }
+  - id: modified-weapon-proficiency-flying-talon
+    name: "Modified Weapon Proficiency (Flying talon)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: flying-talon }
+    note: "Proficient with modified flying talons."
+    prerequisites:
+      - { kind: proficiency, id: flying-talon }
+    effects:
+      - { kind: proficiency, id: modified-flying-talon }
+  - id: modified-weapon-proficiency-orc-hornbow
+    name: "Modified Weapon Proficiency (Orc hornbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: orc-hornbow }
+    note: "Proficient with modified orc hornbows."
+    prerequisites:
+      - { kind: proficiency, id: orc-hornbow }
+    effects:
+      - { kind: proficiency, id: modified-orc-hornbow }
+  - id: modified-weapon-proficiency-tri-bladed-katar
+    name: "Modified Weapon Proficiency (Tri-bladed katar)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: tri-bladed-katar }
+    note: "Proficient with modified tri-bladed katars."
+    prerequisites:
+      - { kind: proficiency, id: tri-bladed-katar }
+    effects:
+      - { kind: proficiency, id: modified-tri-bladed-katar }
+  - id: modified-weapon-proficiency-lantern-staff
+    name: "Modified Weapon Proficiency (Lantern staff)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: lantern-staff }
+    note: "Proficient with modified lantern staffs."
+    prerequisites:
+      - { kind: proficiency, id: lantern-staff }
+    effects:
+      - { kind: proficiency, id: modified-lantern-staff }
+  - id: modified-weapon-proficiency-gnome-piston-maul
+    name: "Modified Weapon Proficiency (Gnome piston maul)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: gnome-piston-maul }
+    note: "Proficient with modified gnome piston mauls."
+    prerequisites:
+      - { kind: proficiency, id: gnome-piston-maul }
+    effects:
+      - { kind: proficiency, id: modified-gnome-piston-maul }
+  - id: modified-weapon-proficiency-drow-razor
+    name: "Modified Weapon Proficiency (Drow razor)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: drow-razor }
+    note: "Proficient with modified drow razors."
+    prerequisites:
+      - { kind: proficiency, id: drow-razor }
+    effects:
+      - { kind: proficiency, id: modified-drow-razor }
+  - id: modified-weapon-proficiency-gnome-ripsaw-glaive
+    name: "Modified Weapon Proficiency (Gnome ripsaw glaive)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: gnome-ripsaw-glaive }
+    note: "Proficient with modified gnome ripsaw glaives."
+    prerequisites:
+      - { kind: proficiency, id: gnome-ripsaw-glaive }
+    effects:
+      - { kind: proficiency, id: modified-gnome-ripsaw-glaive }
+  - id: modified-weapon-proficiency-sanpkhang
+    name: "Modified Weapon Proficiency (Sanpkhang)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sanpkhang }
+    note: "Proficient with modified sanpkhangs."
+    prerequisites:
+      - { kind: proficiency, id: sanpkhang }
+    effects:
+      - { kind: proficiency, id: modified-sanpkhang }
+  - id: modified-weapon-proficiency-sickle-sword
+    name: "Modified Weapon Proficiency (Sickle-sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sickle-sword }
+    note: "Proficient with modified sickle-swords."
+    prerequisites:
+      - { kind: proficiency, id: sickle-sword }
+    effects:
+      - { kind: proficiency, id: modified-sickle-sword }
+  - id: modified-weapon-proficiency-spiral-rapier
+    name: "Modified Weapon Proficiency (Spiral rapier)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: spiral-rapier }
+    note: "Proficient with modified spiral rapiers."
+    prerequisites:
+      - { kind: proficiency, id: spiral-rapier }
+    effects:
+      - { kind: proficiency, id: modified-spiral-rapier }
+  - id: modified-weapon-proficiency-stormshaft-javelin
+    name: "Modified Weapon Proficiency (Stormshaft javelin)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: stormshaft-javelin }
+    note: "Proficient with modified stormshaft javelins."
+    prerequisites:
+      - { kind: proficiency, id: stormshaft-javelin }
+    effects:
+      - { kind: proficiency, id: modified-stormshaft-javelin }
+  - id: modified-weapon-proficiency-switchscythe
+    name: "Modified Weapon Proficiency (Switchscythe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: switchscythe }
+    note: "Proficient with modified switchscythes."
+    prerequisites:
+      - { kind: proficiency, id: switchscythe }
+    effects:
+      - { kind: proficiency, id: modified-switchscythe }
+  - id: modified-weapon-proficiency-waveblade
+    name: "Modified Weapon Proficiency (Waveblade)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: waveblade }
+    note: "Proficient with modified waveblades."
+    prerequisites:
+      - { kind: proficiency, id: waveblade }
+    effects:
+      - { kind: proficiency, id: modified-waveblade }
+  - id: modified-weapon-proficiency-dwarven-double-waraxe
+    name: "Modified Weapon Proficiency (Dwarven double waraxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dwarven-double-waraxe }
+    note: "Proficient with modified dwarven double waraxes."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-double-waraxe }
+    effects:
+      - { kind: proficiency, id: modified-dwarven-double-waraxe }
+  - id: modified-weapon-proficiency-dwarven-longaxe
+    name: "Modified Weapon Proficiency (Dwarven longaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dwarven-longaxe }
+    note: "Proficient with modified dwarven longaxes."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longaxe }
+    effects:
+      - { kind: proficiency, id: modified-dwarven-longaxe }
+  - id: modified-weapon-proficiency-dwarven-longhammer
+    name: "Modified Weapon Proficiency (Dwarven longhammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dwarven-longhammer }
+    note: "Proficient with modified dwarven longhammers."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longhammer }
+    effects:
+      - { kind: proficiency, id: modified-dwarven-longhammer }
+  - id: modified-weapon-proficiency-dwarven-boulder-helmet
+    name: "Modified Weapon Proficiency (Dwarven boulder helmet)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dwarven-boulder-helmet }
+    note: "Proficient with modified dwarven boulder helmets."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-boulder-helmet }
+    effects:
+      - { kind: proficiency, id: modified-dwarven-boulder-helmet }
+  - id: modified-weapon-proficiency-jolting-dart
+    name: "Modified Weapon Proficiency (Jolting dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: jolting-dart }
+    note: "Proficient with modified jolting darts."
+    prerequisites:
+      - { kind: proficiency, id: jolting-dart }
+    effects:
+      - { kind: proficiency, id: modified-jolting-dart }
+  - id: modified-weapon-proficiency-sea-knife
+    name: "Modified Weapon Proficiency (Sea-knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sea-knife }
+    note: "Proficient with modified sea-knifes."
+    prerequisites:
+      - { kind: proficiency, id: sea-knife }
+    effects:
+      - { kind: proficiency, id: modified-sea-knife }
+  - id: modified-weapon-proficiency-ratfolk-tailblade
+    name: "Modified Weapon Proficiency (Ratfolk tailblade)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: ratfolk-tailblade }
+    note: "Proficient with modified ratfolk tailblades."
+    prerequisites:
+      - { kind: proficiency, id: ratfolk-tailblade }
+    effects:
+      - { kind: proficiency, id: modified-ratfolk-tailblade }
+  - id: modified-weapon-proficiency-gauntlet
+    name: "Modified Weapon Proficiency (Gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: gauntlet }
+    note: "Proficient with modified gauntlets."
+    prerequisites:
+      - { kind: proficiency, id: gauntlet }
+    effects:
+      - { kind: proficiency, id: modified-gauntlet }
+  - id: modified-weapon-proficiency-dagger
+    name: "Modified Weapon Proficiency (Dagger)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dagger }
+    note: "Proficient with modified daggers."
+    prerequisites:
+      - { kind: proficiency, id: dagger }
+    effects:
+      - { kind: proficiency, id: modified-dagger }
+  - id: modified-weapon-proficiency-punching-dagger
+    name: "Modified Weapon Proficiency (Punching dagger)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: punching-dagger }
+    note: "Proficient with modified punching daggers."
+    prerequisites:
+      - { kind: proficiency, id: punching-dagger }
+    effects:
+      - { kind: proficiency, id: modified-punching-dagger }
+  - id: modified-weapon-proficiency-spiked-gauntlet
+    name: "Modified Weapon Proficiency (Spiked gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: spiked-gauntlet }
+    note: "Proficient with modified spiked gauntlets."
+    prerequisites:
+      - { kind: proficiency, id: spiked-gauntlet }
+    effects:
+      - { kind: proficiency, id: modified-spiked-gauntlet }
+  - id: modified-weapon-proficiency-light-mace
+    name: "Modified Weapon Proficiency (Light mace)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: light-mace }
+    note: "Proficient with modified light maces."
+    prerequisites:
+      - { kind: proficiency, id: light-mace }
+    effects:
+      - { kind: proficiency, id: modified-light-mace }
+  - id: modified-weapon-proficiency-sickle
+    name: "Modified Weapon Proficiency (Sickle)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sickle }
+    note: "Proficient with modified sickles."
+    prerequisites:
+      - { kind: proficiency, id: sickle }
+    effects:
+      - { kind: proficiency, id: modified-sickle }
+  - id: modified-weapon-proficiency-club
+    name: "Modified Weapon Proficiency (Club)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: club }
+    note: "Proficient with modified clubs."
+    prerequisites:
+      - { kind: proficiency, id: club }
+    effects:
+      - { kind: proficiency, id: modified-club }
+  - id: modified-weapon-proficiency-heavy-mace
+    name: "Modified Weapon Proficiency (Heavy mace)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: heavy-mace }
+    note: "Proficient with modified heavy maces."
+    prerequisites:
+      - { kind: proficiency, id: heavy-mace }
+    effects:
+      - { kind: proficiency, id: modified-heavy-mace }
+  - id: modified-weapon-proficiency-morningstar
+    name: "Modified Weapon Proficiency (Morningstar)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: morningstar }
+    note: "Proficient with modified morningstars."
+    prerequisites:
+      - { kind: proficiency, id: morningstar }
+    effects:
+      - { kind: proficiency, id: modified-morningstar }
+  - id: modified-weapon-proficiency-short-spear
+    name: "Modified Weapon Proficiency (Shortspear)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: short-spear }
+    note: "Proficient with modified shortspears."
+    prerequisites:
+      - { kind: proficiency, id: short-spear }
+    effects:
+      - { kind: proficiency, id: modified-short-spear }
+  - id: modified-weapon-proficiency-long-spear
+    name: "Modified Weapon Proficiency (Longspear)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: long-spear }
+    note: "Proficient with modified longspears."
+    prerequisites:
+      - { kind: proficiency, id: long-spear }
+    effects:
+      - { kind: proficiency, id: modified-long-spear }
+  - id: modified-weapon-proficiency-quarterstaff
+    name: "Modified Weapon Proficiency (Quarterstaff)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: quarterstaff }
+    note: "Proficient with modified quarterstaffs."
+    prerequisites:
+      - { kind: proficiency, id: quarterstaff }
+    effects:
+      - { kind: proficiency, id: modified-quarterstaff }
+  - id: modified-weapon-proficiency-spear
+    name: "Modified Weapon Proficiency (Spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: spear }
+    note: "Proficient with modified spears."
+    prerequisites:
+      - { kind: proficiency, id: spear }
+    effects:
+      - { kind: proficiency, id: modified-spear }
+  - id: modified-weapon-proficiency-blowgun
+    name: "Modified Weapon Proficiency (Blowgun)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: blowgun }
+    note: "Proficient with modified blowguns."
+    prerequisites:
+      - { kind: proficiency, id: blowgun }
+    effects:
+      - { kind: proficiency, id: modified-blowgun }
+  - id: modified-weapon-proficiency-heavy-crossbow
+    name: "Modified Weapon Proficiency (Heavy crossbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: heavy-crossbow }
+    note: "Proficient with modified heavy crossbows."
+    prerequisites:
+      - { kind: proficiency, id: heavy-crossbow }
+    effects:
+      - { kind: proficiency, id: modified-heavy-crossbow }
+  - id: modified-weapon-proficiency-light-crossbow
+    name: "Modified Weapon Proficiency (Light crossbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: light-crossbow }
+    note: "Proficient with modified light crossbows."
+    prerequisites:
+      - { kind: proficiency, id: light-crossbow }
+    effects:
+      - { kind: proficiency, id: modified-light-crossbow }
+  - id: modified-weapon-proficiency-dart
+    name: "Modified Weapon Proficiency (Dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dart }
+    note: "Proficient with modified darts."
+    prerequisites:
+      - { kind: proficiency, id: dart }
+    effects:
+      - { kind: proficiency, id: modified-dart }
+  - id: modified-weapon-proficiency-javelin
+    name: "Modified Weapon Proficiency (Javelin)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: javelin }
+    note: "Proficient with modified javelins."
+    prerequisites:
+      - { kind: proficiency, id: javelin }
+    effects:
+      - { kind: proficiency, id: modified-javelin }
+  - id: modified-weapon-proficiency-sling
+    name: "Modified Weapon Proficiency (Sling)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sling }
+    note: "Proficient with modified slings."
+    prerequisites:
+      - { kind: proficiency, id: sling }
+    effects:
+      - { kind: proficiency, id: modified-sling }
+  - id: modified-weapon-proficiency-throwing-axe
+    name: "Modified Weapon Proficiency (Throwing axe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: throwing-axe }
+    note: "Proficient with modified throwing axes."
+    prerequisites:
+      - { kind: proficiency, id: throwing-axe }
+    effects:
+      - { kind: proficiency, id: modified-throwing-axe }
+  - id: modified-weapon-proficiency-light-hammer
+    name: "Modified Weapon Proficiency (Light hammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: light-hammer }
+    note: "Proficient with modified light hammers."
+    prerequisites:
+      - { kind: proficiency, id: light-hammer }
+    effects:
+      - { kind: proficiency, id: modified-light-hammer }
+  - id: modified-weapon-proficiency-handaxe
+    name: "Modified Weapon Proficiency (Handaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: handaxe }
+    note: "Proficient with modified handaxes."
+    prerequisites:
+      - { kind: proficiency, id: handaxe }
+    effects:
+      - { kind: proficiency, id: modified-handaxe }
+  - id: modified-weapon-proficiency-kukri
+    name: "Modified Weapon Proficiency (Kukri)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: kukri }
+    note: "Proficient with modified kukris."
+    prerequisites:
+      - { kind: proficiency, id: kukri }
+    effects:
+      - { kind: proficiency, id: modified-kukri }
+  - id: modified-weapon-proficiency-light-pick
+    name: "Modified Weapon Proficiency (Light pick)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: light-pick }
+    note: "Proficient with modified light picks."
+    prerequisites:
+      - { kind: proficiency, id: light-pick }
+    effects:
+      - { kind: proficiency, id: modified-light-pick }
+  - id: modified-weapon-proficiency-sap
+    name: "Modified Weapon Proficiency (Sap)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sap }
+    note: "Proficient with modified saps."
+    prerequisites:
+      - { kind: proficiency, id: sap }
+    effects:
+      - { kind: proficiency, id: modified-sap }
+  - id: modified-weapon-proficiency-starknife
+    name: "Modified Weapon Proficiency (Starknife)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: starknife }
+    note: "Proficient with modified starknifes."
+    prerequisites:
+      - { kind: proficiency, id: starknife }
+    effects:
+      - { kind: proficiency, id: modified-starknife }
+  - id: modified-weapon-proficiency-short-sword
+    name: "Modified Weapon Proficiency (Short sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: short-sword }
+    note: "Proficient with modified short swords."
+    prerequisites:
+      - { kind: proficiency, id: short-sword }
+    effects:
+      - { kind: proficiency, id: modified-short-sword }
+  - id: modified-weapon-proficiency-battleaxe
+    name: "Modified Weapon Proficiency (Battleaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: battleaxe }
+    note: "Proficient with modified battleaxes."
+    prerequisites:
+      - { kind: proficiency, id: battleaxe }
+    effects:
+      - { kind: proficiency, id: modified-battleaxe }
+  - id: modified-weapon-proficiency-flail
+    name: "Modified Weapon Proficiency (Flail)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: flail }
+    note: "Proficient with modified flails."
+    prerequisites:
+      - { kind: proficiency, id: flail }
+    effects:
+      - { kind: proficiency, id: modified-flail }
+  - id: modified-weapon-proficiency-longsword
+    name: "Modified Weapon Proficiency (Longsword)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: longsword }
+    note: "Proficient with modified longswords."
+    prerequisites:
+      - { kind: proficiency, id: longsword }
+    effects:
+      - { kind: proficiency, id: modified-longsword }
+  - id: modified-weapon-proficiency-heavy-pick
+    name: "Modified Weapon Proficiency (Heavy pick)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: heavy-pick }
+    note: "Proficient with modified heavy picks."
+    prerequisites:
+      - { kind: proficiency, id: heavy-pick }
+    effects:
+      - { kind: proficiency, id: modified-heavy-pick }
+  - id: modified-weapon-proficiency-rapier
+    name: "Modified Weapon Proficiency (Rapier)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: rapier }
+    note: "Proficient with modified rapiers."
+    prerequisites:
+      - { kind: proficiency, id: rapier }
+    effects:
+      - { kind: proficiency, id: modified-rapier }
+  - id: modified-weapon-proficiency-scimitar
+    name: "Modified Weapon Proficiency (Scimitar)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: scimitar }
+    note: "Proficient with modified scimitars."
+    prerequisites:
+      - { kind: proficiency, id: scimitar }
+    effects:
+      - { kind: proficiency, id: modified-scimitar }
+  - id: modified-weapon-proficiency-trident
+    name: "Modified Weapon Proficiency (Trident)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: trident }
+    note: "Proficient with modified tridents."
+    prerequisites:
+      - { kind: proficiency, id: trident }
+    effects:
+      - { kind: proficiency, id: modified-trident }
+  - id: modified-weapon-proficiency-warhammer
+    name: "Modified Weapon Proficiency (Warhammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: warhammer }
+    note: "Proficient with modified warhammers."
+    prerequisites:
+      - { kind: proficiency, id: warhammer }
+    effects:
+      - { kind: proficiency, id: modified-warhammer }
+  - id: modified-weapon-proficiency-falchion
+    name: "Modified Weapon Proficiency (Falchion)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: falchion }
+    note: "Proficient with modified falchions."
+    prerequisites:
+      - { kind: proficiency, id: falchion }
+    effects:
+      - { kind: proficiency, id: modified-falchion }
+  - id: modified-weapon-proficiency-glaive
+    name: "Modified Weapon Proficiency (Glaive)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: glaive }
+    note: "Proficient with modified glaives."
+    prerequisites:
+      - { kind: proficiency, id: glaive }
+    effects:
+      - { kind: proficiency, id: modified-glaive }
+  - id: modified-weapon-proficiency-greataxe
+    name: "Modified Weapon Proficiency (Greataxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: greataxe }
+    note: "Proficient with modified greataxes."
+    prerequisites:
+      - { kind: proficiency, id: greataxe }
+    effects:
+      - { kind: proficiency, id: modified-greataxe }
+  - id: modified-weapon-proficiency-greatclub
+    name: "Modified Weapon Proficiency (Greatclub)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: greatclub }
+    note: "Proficient with modified greatclubs."
+    prerequisites:
+      - { kind: proficiency, id: greatclub }
+    effects:
+      - { kind: proficiency, id: modified-greatclub }
+  - id: modified-weapon-proficiency-heavy-flail
+    name: "Modified Weapon Proficiency (Heavy flail)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: heavy-flail }
+    note: "Proficient with modified heavy flails."
+    prerequisites:
+      - { kind: proficiency, id: heavy-flail }
+    effects:
+      - { kind: proficiency, id: modified-heavy-flail }
+  - id: modified-weapon-proficiency-greatsword
+    name: "Modified Weapon Proficiency (Greatsword)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: greatsword }
+    note: "Proficient with modified greatswords."
+    prerequisites:
+      - { kind: proficiency, id: greatsword }
+    effects:
+      - { kind: proficiency, id: modified-greatsword }
+  - id: modified-weapon-proficiency-guisarme
+    name: "Modified Weapon Proficiency (Guisarme)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: guisarme }
+    note: "Proficient with modified guisarmes."
+    prerequisites:
+      - { kind: proficiency, id: guisarme }
+    effects:
+      - { kind: proficiency, id: modified-guisarme }
+  - id: modified-weapon-proficiency-halberd
+    name: "Modified Weapon Proficiency (Halberd)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: halberd }
+    note: "Proficient with modified halberds."
+    prerequisites:
+      - { kind: proficiency, id: halberd }
+    effects:
+      - { kind: proficiency, id: modified-halberd }
+  - id: modified-weapon-proficiency-lance
+    name: "Modified Weapon Proficiency (Lance)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: lance }
+    note: "Proficient with modified lances."
+    prerequisites:
+      - { kind: proficiency, id: lance }
+    effects:
+      - { kind: proficiency, id: modified-lance }
+  - id: modified-weapon-proficiency-ranseur
+    name: "Modified Weapon Proficiency (Ranseur)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: ranseur }
+    note: "Proficient with modified ranseurs."
+    prerequisites:
+      - { kind: proficiency, id: ranseur }
+    effects:
+      - { kind: proficiency, id: modified-ranseur }
+  - id: modified-weapon-proficiency-scythe
+    name: "Modified Weapon Proficiency (Scythe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: scythe }
+    note: "Proficient with modified scythes."
+    prerequisites:
+      - { kind: proficiency, id: scythe }
+    effects:
+      - { kind: proficiency, id: modified-scythe }
+  - id: modified-weapon-proficiency-longbow
+    name: "Modified Weapon Proficiency (Longbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: longbow }
+    note: "Proficient with modified longbows."
+    prerequisites:
+      - { kind: proficiency, id: longbow }
+    effects:
+      - { kind: proficiency, id: modified-longbow }
+  - id: modified-weapon-proficiency-composite-longbow
+    name: "Modified Weapon Proficiency (Composite longbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: composite-longbow }
+    note: "Proficient with modified composite longbows."
+    prerequisites:
+      - { kind: proficiency, id: composite-longbow }
+    effects:
+      - { kind: proficiency, id: modified-composite-longbow }
+  - id: modified-weapon-proficiency-shortbow
+    name: "Modified Weapon Proficiency (Shortbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: shortbow }
+    note: "Proficient with modified shortbows."
+    prerequisites:
+      - { kind: proficiency, id: shortbow }
+    effects:
+      - { kind: proficiency, id: modified-shortbow }
+  - id: modified-weapon-proficiency-composite-shortbow
+    name: "Modified Weapon Proficiency (Composite shortbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: composite-shortbow }
+    note: "Proficient with modified composite shortbows."
+    prerequisites:
+      - { kind: proficiency, id: composite-shortbow }
+    effects:
+      - { kind: proficiency, id: modified-composite-shortbow }
+  - id: modified-weapon-proficiency-kama
+    name: "Modified Weapon Proficiency (Kama)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: kama }
+    note: "Proficient with modified kamas."
+    prerequisites:
+      - { kind: proficiency, id: kama }
+    effects:
+      - { kind: proficiency, id: modified-kama }
+  - id: modified-weapon-proficiency-nunchaku
+    name: "Modified Weapon Proficiency (Nunchaku)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: nunchaku }
+    note: "Proficient with modified nunchakus."
+    prerequisites:
+      - { kind: proficiency, id: nunchaku }
+    effects:
+      - { kind: proficiency, id: modified-nunchaku }
+  - id: modified-weapon-proficiency-sai
+    name: "Modified Weapon Proficiency (Sai)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sai }
+    note: "Proficient with modified sais."
+    prerequisites:
+      - { kind: proficiency, id: sai }
+    effects:
+      - { kind: proficiency, id: modified-sai }
+  - id: modified-weapon-proficiency-siangham
+    name: "Modified Weapon Proficiency (Siangham)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: siangham }
+    note: "Proficient with modified sianghams."
+    prerequisites:
+      - { kind: proficiency, id: siangham }
+    effects:
+      - { kind: proficiency, id: modified-siangham }
+  - id: modified-weapon-proficiency-bastard-sword
+    name: "Modified Weapon Proficiency (Bastard sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: bastard-sword }
+    note: "Proficient with modified bastard swords."
+    prerequisites:
+      - { kind: proficiency, id: bastard-sword }
+    effects:
+      - { kind: proficiency, id: modified-bastard-sword }
+  - id: modified-weapon-proficiency-dwarven-waraxe
+    name: "Modified Weapon Proficiency (Dwarven waraxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dwarven-waraxe }
+    note: "Proficient with modified dwarven waraxes."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-waraxe }
+    effects:
+      - { kind: proficiency, id: modified-dwarven-waraxe }
+  - id: modified-weapon-proficiency-whip
+    name: "Modified Weapon Proficiency (Whip)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: whip }
+    note: "Proficient with modified whips."
+    prerequisites:
+      - { kind: proficiency, id: whip }
+    effects:
+      - { kind: proficiency, id: modified-whip }
+  - id: modified-weapon-proficiency-orc-double-axe
+    name: "Modified Weapon Proficiency (Orc double axe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: orc-double-axe }
+    note: "Proficient with modified orc double axes."
+    prerequisites:
+      - { kind: proficiency, id: orc-double-axe }
+    effects:
+      - { kind: proficiency, id: modified-orc-double-axe }
+  - id: modified-weapon-proficiency-spiked-chain
+    name: "Modified Weapon Proficiency (Spiked chain)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: spiked-chain }
+    note: "Proficient with modified spiked chains."
+    prerequisites:
+      - { kind: proficiency, id: spiked-chain }
+    effects:
+      - { kind: proficiency, id: modified-spiked-chain }
+  - id: modified-weapon-proficiency-elven-curve-blade
+    name: "Modified Weapon Proficiency (Elven curve blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: elven-curve-blade }
+    note: "Proficient with modified elven curve blades."
+    prerequisites:
+      - { kind: proficiency, id: elven-curve-blade }
+    effects:
+      - { kind: proficiency, id: modified-elven-curve-blade }
+  - id: modified-weapon-proficiency-dire-flail
+    name: "Modified Weapon Proficiency (Dire flail)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dire-flail }
+    note: "Proficient with modified dire flails."
+    prerequisites:
+      - { kind: proficiency, id: dire-flail }
+    effects:
+      - { kind: proficiency, id: modified-dire-flail }
+  - id: modified-weapon-proficiency-gnome-hooked-hammer
+    name: "Modified Weapon Proficiency (Gnome hooked hammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: gnome-hooked-hammer }
+    note: "Proficient with modified gnome hooked hammers."
+    prerequisites:
+      - { kind: proficiency, id: gnome-hooked-hammer }
+    effects:
+      - { kind: proficiency, id: modified-gnome-hooked-hammer }
+  - id: modified-weapon-proficiency-two-bladed-sword
+    name: "Modified Weapon Proficiency (Two-bladed sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: two-bladed-sword }
+    note: "Proficient with modified two-bladed swords."
+    prerequisites:
+      - { kind: proficiency, id: two-bladed-sword }
+    effects:
+      - { kind: proficiency, id: modified-two-bladed-sword }
+  - id: modified-weapon-proficiency-dwarven-urgrosh
+    name: "Modified Weapon Proficiency (Dwarven urgrosh)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dwarven-urgrosh }
+    note: "Proficient with modified dwarven urgroshs."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-urgrosh }
+    effects:
+      - { kind: proficiency, id: modified-dwarven-urgrosh }
+  - id: modified-weapon-proficiency-bolas
+    name: "Modified Weapon Proficiency (Bolas)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: bolas }
+    note: "Proficient with modified bolass."
+    prerequisites:
+      - { kind: proficiency, id: bolas }
+    effects:
+      - { kind: proficiency, id: modified-bolas }
+  - id: modified-weapon-proficiency-hand-crossbow
+    name: "Modified Weapon Proficiency (Hand crossbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: hand-crossbow }
+    note: "Proficient with modified hand crossbows."
+    prerequisites:
+      - { kind: proficiency, id: hand-crossbow }
+    effects:
+      - { kind: proficiency, id: modified-hand-crossbow }
+  - id: modified-weapon-proficiency-heavy-repeating-crossbow
+    name: "Modified Weapon Proficiency (Repeating heavy crossbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: heavy-repeating-crossbow }
+    note: "Proficient with modified repeating heavy crossbows."
+    prerequisites:
+      - { kind: proficiency, id: heavy-repeating-crossbow }
+    effects:
+      - { kind: proficiency, id: modified-heavy-repeating-crossbow }
+  - id: modified-weapon-proficiency-light-repeating-crossbow
+    name: "Modified Weapon Proficiency (Repeating light crossbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: light-repeating-crossbow }
+    note: "Proficient with modified repeating light crossbows."
+    prerequisites:
+      - { kind: proficiency, id: light-repeating-crossbow }
+    effects:
+      - { kind: proficiency, id: modified-light-repeating-crossbow }
+  - id: modified-weapon-proficiency-shuriken
+    name: "Modified Weapon Proficiency (Shuriken)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: shuriken }
+    note: "Proficient with modified shurikens."
+    prerequisites:
+      - { kind: proficiency, id: shuriken }
+    effects:
+      - { kind: proficiency, id: modified-shuriken }
+  - id: modified-weapon-proficiency-halfling-sling-staff
+    name: "Modified Weapon Proficiency (Halfling sling staff)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: halfling-sling-staff }
+    note: "Proficient with modified halfling sling staffs."
+    prerequisites:
+      - { kind: proficiency, id: halfling-sling-staff }
+    effects:
+      - { kind: proficiency, id: modified-halfling-sling-staff }
+  - id: modified-weapon-proficiency-buckler-gun
+    name: "Modified Weapon Proficiency (Buckler gun)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: buckler-gun }
+    note: "Proficient with modified buckler guns."
+    prerequisites:
+      - { kind: proficiency, id: buckler-gun }
+    effects:
+      - { kind: proficiency, id: modified-buckler-gun }
+  - id: modified-weapon-proficiency-pepperbox
+    name: "Modified Weapon Proficiency (Pepperbox)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: pepperbox }
+    note: "Proficient with modified pepperboxs."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox }
+    effects:
+      - { kind: proficiency, id: modified-pepperbox }
+  - id: modified-weapon-proficiency-pistol
+    name: "Modified Weapon Proficiency (Pistol)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: pistol }
+    note: "Proficient with modified pistols."
+    prerequisites:
+      - { kind: proficiency, id: pistol }
+    effects:
+      - { kind: proficiency, id: modified-pistol }
+  - id: modified-weapon-proficiency-coat-pistol
+    name: "Modified Weapon Proficiency (Coat pistol)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: coat-pistol }
+    note: "Proficient with modified coat pistols."
+    prerequisites:
+      - { kind: proficiency, id: coat-pistol }
+    effects:
+      - { kind: proficiency, id: modified-coat-pistol }
+  - id: modified-weapon-proficiency-dagger-pistol
+    name: "Modified Weapon Proficiency (Dagger pistol)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dagger-pistol }
+    note: "Proficient with modified dagger pistols."
+    prerequisites:
+      - { kind: proficiency, id: dagger-pistol }
+    effects:
+      - { kind: proficiency, id: modified-dagger-pistol }
+  - id: modified-weapon-proficiency-double-barreled-pistol
+    name: "Modified Weapon Proficiency (Double-barreled pistol)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: double-barreled-pistol }
+    note: "Proficient with modified double-barreled pistols."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-pistol }
+    effects:
+      - { kind: proficiency, id: modified-double-barreled-pistol }
+  - id: modified-weapon-proficiency-dragon-pistol
+    name: "Modified Weapon Proficiency (Dragon pistol)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dragon-pistol }
+    note: "Proficient with modified dragon pistols."
+    prerequisites:
+      - { kind: proficiency, id: dragon-pistol }
+    effects:
+      - { kind: proficiency, id: modified-dragon-pistol }
+  - id: modified-weapon-proficiency-sword-cane-pistol
+    name: "Modified Weapon Proficiency (Sword cane pistol)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sword-cane-pistol }
+    note: "Proficient with modified sword cane pistols."
+    prerequisites:
+      - { kind: proficiency, id: sword-cane-pistol }
+    effects:
+      - { kind: proficiency, id: modified-sword-cane-pistol }
+  - id: modified-weapon-proficiency-blunderbuss
+    name: "Modified Weapon Proficiency (Blunderbuss)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: blunderbuss }
+    note: "Proficient with modified blunderbusss."
+    prerequisites:
+      - { kind: proficiency, id: blunderbuss }
+    effects:
+      - { kind: proficiency, id: modified-blunderbuss }
+  - id: modified-weapon-proficiency-culverin
+    name: "Modified Weapon Proficiency (Culverin)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: culverin }
+    note: "Proficient with modified culverins."
+    prerequisites:
+      - { kind: proficiency, id: culverin }
+    effects:
+      - { kind: proficiency, id: modified-culverin }
+  - id: modified-weapon-proficiency-double-hackbut
+    name: "Modified Weapon Proficiency (Double hackbut)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: double-hackbut }
+    note: "Proficient with modified double hackbuts."
+    prerequisites:
+      - { kind: proficiency, id: double-hackbut }
+    effects:
+      - { kind: proficiency, id: modified-double-hackbut }
+  - id: modified-weapon-proficiency-fire-lance
+    name: "Modified Weapon Proficiency (Fire lance)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: fire-lance }
+    note: "Proficient with modified fire lances."
+    prerequisites:
+      - { kind: proficiency, id: fire-lance }
+    effects:
+      - { kind: proficiency, id: modified-fire-lance }
+  - id: modified-weapon-proficiency-musket
+    name: "Modified Weapon Proficiency (Musket)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: musket }
+    note: "Proficient with modified muskets."
+    prerequisites:
+      - { kind: proficiency, id: musket }
+    effects:
+      - { kind: proficiency, id: modified-musket }
+  - id: modified-weapon-proficiency-axe-musket
+    name: "Modified Weapon Proficiency (Axe musket)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: axe-musket }
+    note: "Proficient with modified axe muskets."
+    prerequisites:
+      - { kind: proficiency, id: axe-musket }
+    effects:
+      - { kind: proficiency, id: modified-axe-musket }
+  - id: modified-weapon-proficiency-double-barreled-musket
+    name: "Modified Weapon Proficiency (Double-barreled musket)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: double-barreled-musket }
+    note: "Proficient with modified double-barreled muskets."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-musket }
+    effects:
+      - { kind: proficiency, id: modified-double-barreled-musket }
+  - id: modified-weapon-proficiency-warhammer-musket
+    name: "Modified Weapon Proficiency (Warhammer musket)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: warhammer-musket }
+    note: "Proficient with modified warhammer muskets."
+    prerequisites:
+      - { kind: proficiency, id: warhammer-musket }
+    effects:
+      - { kind: proficiency, id: modified-warhammer-musket }
+  - id: modified-weapon-proficiency-revolver
+    name: "Modified Weapon Proficiency (Revolver)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: revolver }
+    note: "Proficient with modified revolvers."
+    prerequisites:
+      - { kind: proficiency, id: revolver }
+    effects:
+      - { kind: proficiency, id: modified-revolver }
+  - id: modified-weapon-proficiency-rifle
+    name: "Modified Weapon Proficiency (Rifle)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: rifle }
+    note: "Proficient with modified rifles."
+    prerequisites:
+      - { kind: proficiency, id: rifle }
+    effects:
+      - { kind: proficiency, id: modified-rifle }
+  - id: modified-weapon-proficiency-pepperbox-rifle
+    name: "Modified Weapon Proficiency (Pepperbox rifle)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: pepperbox-rifle }
+    note: "Proficient with modified pepperbox rifles."
+    prerequisites:
+      - { kind: proficiency, id: pepperbox-rifle }
+    effects:
+      - { kind: proficiency, id: modified-pepperbox-rifle }
+  - id: modified-weapon-proficiency-shotgun
+    name: "Modified Weapon Proficiency (Shotgun)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: shotgun }
+    note: "Proficient with modified shotguns."
+    prerequisites:
+      - { kind: proficiency, id: shotgun }
+    effects:
+      - { kind: proficiency, id: modified-shotgun }
+  - id: modified-weapon-proficiency-double-barreled-shotgun
+    name: "Modified Weapon Proficiency (Double-barreled shotgun)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: double-barreled-shotgun }
+    note: "Proficient with modified double-barreled shotguns."
+    prerequisites:
+      - { kind: proficiency, id: double-barreled-shotgun }
+    effects:
+      - { kind: proficiency, id: modified-double-barreled-shotgun }
+  - id: modified-weapon-proficiency-battle-aspergillum
+    name: "Modified Weapon Proficiency (Battle aspergillum)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: battle-aspergillum }
+    note: "Proficient with modified battle aspergillums."
+    prerequisites:
+      - { kind: proficiency, id: battle-aspergillum }
+    effects:
+      - { kind: proficiency, id: modified-battle-aspergillum }
+  - id: modified-weapon-proficiency-brass-knuckles
+    name: "Modified Weapon Proficiency (Brass knuckles)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: brass-knuckles }
+    note: "Proficient with modified brass knuckless."
+    prerequisites:
+      - { kind: proficiency, id: brass-knuckles }
+    effects:
+      - { kind: proficiency, id: modified-brass-knuckles }
+  - id: modified-weapon-proficiency-cestus
+    name: "Modified Weapon Proficiency (Cestus)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: cestus }
+    note: "Proficient with modified cestuss."
+    prerequisites:
+      - { kind: proficiency, id: cestus }
+    effects:
+      - { kind: proficiency, id: modified-cestus }
+  - id: modified-weapon-proficiency-wooden-stake
+    name: "Modified Weapon Proficiency (Wooden stake)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: wooden-stake }
+    note: "Proficient with modified wooden stakes."
+    prerequisites:
+      - { kind: proficiency, id: wooden-stake }
+    effects:
+      - { kind: proficiency, id: modified-wooden-stake }
+  - id: modified-weapon-proficiency-mere-club
+    name: "Modified Weapon Proficiency (Mere club)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: mere-club }
+    note: "Proficient with modified mere clubs."
+    prerequisites:
+      - { kind: proficiency, id: mere-club }
+    effects:
+      - { kind: proficiency, id: modified-mere-club }
+  - id: modified-weapon-proficiency-bayonet
+    name: "Modified Weapon Proficiency (Bayonet)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: bayonet }
+    note: "Proficient with modified bayonets."
+    prerequisites:
+      - { kind: proficiency, id: bayonet }
+    effects:
+      - { kind: proficiency, id: modified-bayonet }
+  - id: modified-weapon-proficiency-boar-spear
+    name: "Modified Weapon Proficiency (Boar spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: boar-spear }
+    note: "Proficient with modified boar spears."
+    prerequisites:
+      - { kind: proficiency, id: boar-spear }
+    effects:
+      - { kind: proficiency, id: modified-boar-spear }
+  - id: modified-weapon-proficiency-underwater-heavy-crossbow
+    name: "Modified Weapon Proficiency (Underwater heavy crossbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: underwater-heavy-crossbow }
+    note: "Proficient with modified underwater heavy crossbows."
+    prerequisites:
+      - { kind: proficiency, id: underwater-heavy-crossbow }
+    effects:
+      - { kind: proficiency, id: modified-underwater-heavy-crossbow }
+  - id: modified-weapon-proficiency-underwater-light-crossbow
+    name: "Modified Weapon Proficiency (Underwater light crossbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: underwater-light-crossbow }
+    note: "Proficient with modified underwater light crossbows."
+    prerequisites:
+      - { kind: proficiency, id: underwater-light-crossbow }
+    effects:
+      - { kind: proficiency, id: modified-underwater-light-crossbow }
+  - id: modified-weapon-proficiency-butterfly-sword
+    name: "Modified Weapon Proficiency (Butterfly sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: butterfly-sword }
+    note: "Proficient with modified butterfly swords."
+    prerequisites:
+      - { kind: proficiency, id: butterfly-sword }
+    effects:
+      - { kind: proficiency, id: modified-butterfly-sword }
+  - id: modified-weapon-proficiency-dogslicer
+    name: "Modified Weapon Proficiency (Dogslicer)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dogslicer }
+    note: "Proficient with modified dogslicers."
+    prerequisites:
+      - { kind: proficiency, id: dogslicer }
+    effects:
+      - { kind: proficiency, id: modified-dogslicer }
+  - id: modified-weapon-proficiency-gladius
+    name: "Modified Weapon Proficiency (Gladius)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: gladius }
+    note: "Proficient with modified gladiuss."
+    prerequisites:
+      - { kind: proficiency, id: gladius }
+    effects:
+      - { kind: proficiency, id: modified-gladius }
+  - id: modified-weapon-proficiency-iron-brush
+    name: "Modified Weapon Proficiency (Iron brush)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: iron-brush }
+    note: "Proficient with modified iron brushs."
+    prerequisites:
+      - { kind: proficiency, id: iron-brush }
+    effects:
+      - { kind: proficiency, id: modified-iron-brush }
+  - id: modified-weapon-proficiency-jutte
+    name: "Modified Weapon Proficiency (Jutte)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: jutte }
+    note: "Proficient with modified juttes."
+    prerequisites:
+      - { kind: proficiency, id: jutte }
+    effects:
+      - { kind: proficiency, id: modified-jutte }
+  - id: modified-weapon-proficiency-kerambit
+    name: "Modified Weapon Proficiency (Kerambit)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: kerambit }
+    note: "Proficient with modified kerambits."
+    prerequisites:
+      - { kind: proficiency, id: kerambit }
+    effects:
+      - { kind: proficiency, id: modified-kerambit }
+  - id: modified-weapon-proficiency-lungchuan-tamo
+    name: "Modified Weapon Proficiency (Lungchuan tamo)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: lungchuan-tamo }
+    note: "Proficient with modified lungchuan tamos."
+    prerequisites:
+      - { kind: proficiency, id: lungchuan-tamo }
+    effects:
+      - { kind: proficiency, id: modified-lungchuan-tamo }
+  - id: modified-weapon-proficiency-shang-gou
+    name: "Modified Weapon Proficiency (Shang gou)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: shang-gou }
+    note: "Proficient with modified shang gous."
+    prerequisites:
+      - { kind: proficiency, id: shang-gou }
+    effects:
+      - { kind: proficiency, id: modified-shang-gou }
+  - id: modified-weapon-proficiency-tonfa
+    name: "Modified Weapon Proficiency (Tonfa)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: tonfa }
+    note: "Proficient with modified tonfas."
+    prerequisites:
+      - { kind: proficiency, id: tonfa }
+    effects:
+      - { kind: proficiency, id: modified-tonfa }
+  - id: modified-weapon-proficiency-wushu-dart
+    name: "Modified Weapon Proficiency (Wushu dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: wushu-dart }
+    note: "Proficient with modified wushu darts."
+    prerequisites:
+      - { kind: proficiency, id: wushu-dart }
+    effects:
+      - { kind: proficiency, id: modified-wushu-dart }
+  - id: modified-weapon-proficiency-double-chicken-saber
+    name: "Modified Weapon Proficiency (Double chicken saber)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: double-chicken-saber }
+    note: "Proficient with modified double chicken sabers."
+    prerequisites:
+      - { kind: proficiency, id: double-chicken-saber }
+    effects:
+      - { kind: proficiency, id: modified-double-chicken-saber }
+  - id: modified-weapon-proficiency-nine-ring-broadsword
+    name: "Modified Weapon Proficiency (Nine-ring broadsword)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: nine-ring-broadsword }
+    note: "Proficient with modified nine-ring broadswords."
+    prerequisites:
+      - { kind: proficiency, id: nine-ring-broadsword }
+    effects:
+      - { kind: proficiency, id: modified-nine-ring-broadsword }
+  - id: modified-weapon-proficiency-scizore
+    name: "Modified Weapon Proficiency (Scizore)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: scizore }
+    note: "Proficient with modified scizores."
+    prerequisites:
+      - { kind: proficiency, id: scizore }
+    effects:
+      - { kind: proficiency, id: modified-scizore }
+  - id: modified-weapon-proficiency-sibat
+    name: "Modified Weapon Proficiency (Sibat)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sibat }
+    note: "Proficient with modified sibats."
+    prerequisites:
+      - { kind: proficiency, id: sibat }
+    effects:
+      - { kind: proficiency, id: modified-sibat }
+  - id: modified-weapon-proficiency-sword-cane
+    name: "Modified Weapon Proficiency (Sword cane)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sword-cane }
+    note: "Proficient with modified sword canes."
+    prerequisites:
+      - { kind: proficiency, id: sword-cane }
+    effects:
+      - { kind: proficiency, id: modified-sword-cane }
+  - id: modified-weapon-proficiency-terbutje
+    name: "Modified Weapon Proficiency (Terbutje)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: terbutje }
+    note: "Proficient with modified terbutjes."
+    prerequisites:
+      - { kind: proficiency, id: terbutje }
+    effects:
+      - { kind: proficiency, id: modified-terbutje }
+  - id: modified-weapon-proficiency-bardiche
+    name: "Modified Weapon Proficiency (Bardiche)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: bardiche }
+    note: "Proficient with modified bardiches."
+    prerequisites:
+      - { kind: proficiency, id: bardiche }
+    effects:
+      - { kind: proficiency, id: modified-bardiche }
+  - id: modified-weapon-proficiency-bec-de-corbin
+    name: "Modified Weapon Proficiency (Bec de corbin)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: bec-de-corbin }
+    note: "Proficient with modified bec de corbins."
+    prerequisites:
+      - { kind: proficiency, id: bec-de-corbin }
+    effects:
+      - { kind: proficiency, id: modified-bec-de-corbin }
+  - id: modified-weapon-proficiency-bill
+    name: "Modified Weapon Proficiency (Bill)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: bill }
+    note: "Proficient with modified bills."
+    prerequisites:
+      - { kind: proficiency, id: bill }
+    effects:
+      - { kind: proficiency, id: modified-bill }
+  - id: modified-weapon-proficiency-earth-breaker
+    name: "Modified Weapon Proficiency (Earth breaker)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: earth-breaker }
+    note: "Proficient with modified earth breakers."
+    prerequisites:
+      - { kind: proficiency, id: earth-breaker }
+    effects:
+      - { kind: proficiency, id: modified-earth-breaker }
+  - id: modified-weapon-proficiency-glaive-guisarme
+    name: "Modified Weapon Proficiency (Glaive-guisarme)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: glaive-guisarme }
+    note: "Proficient with modified glaive-guisarmes."
+    prerequisites:
+      - { kind: proficiency, id: glaive-guisarme }
+    effects:
+      - { kind: proficiency, id: modified-glaive-guisarme }
+  - id: modified-weapon-proficiency-hooked-lance
+    name: "Modified Weapon Proficiency (Hooked lance)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: hooked-lance }
+    note: "Proficient with modified hooked lances."
+    prerequisites:
+      - { kind: proficiency, id: hooked-lance }
+    effects:
+      - { kind: proficiency, id: modified-hooked-lance }
+  - id: modified-weapon-proficiency-horsechopper
+    name: "Modified Weapon Proficiency (Horsechopper)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: horsechopper }
+    note: "Proficient with modified horsechoppers."
+    prerequisites:
+      - { kind: proficiency, id: horsechopper }
+    effects:
+      - { kind: proficiency, id: modified-horsechopper }
+  - id: modified-weapon-proficiency-lucerne-hammer
+    name: "Modified Weapon Proficiency (Lucerne hammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: lucerne-hammer }
+    note: "Proficient with modified lucerne hammers."
+    prerequisites:
+      - { kind: proficiency, id: lucerne-hammer }
+    effects:
+      - { kind: proficiency, id: modified-lucerne-hammer }
+  - id: modified-weapon-proficiency-mattock
+    name: "Modified Weapon Proficiency (Mattock)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: mattock }
+    note: "Proficient with modified mattocks."
+    prerequisites:
+      - { kind: proficiency, id: mattock }
+    effects:
+      - { kind: proficiency, id: modified-mattock }
+  - id: modified-weapon-proficiency-monks-spade
+    name: "Modified Weapon Proficiency (Monk's spade)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: monks-spade }
+    note: "Proficient with modified monk's spades."
+    prerequisites:
+      - { kind: proficiency, id: monks-spade }
+    effects:
+      - { kind: proficiency, id: modified-monks-spade }
+  - id: modified-weapon-proficiency-naginata
+    name: "Modified Weapon Proficiency (Naginata)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: naginata }
+    note: "Proficient with modified naginatas."
+    prerequisites:
+      - { kind: proficiency, id: naginata }
+    effects:
+      - { kind: proficiency, id: modified-naginata }
+  - id: modified-weapon-proficiency-nodachi
+    name: "Modified Weapon Proficiency (Nodachi)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: nodachi }
+    note: "Proficient with modified nodachis."
+    prerequisites:
+      - { kind: proficiency, id: nodachi }
+    effects:
+      - { kind: proficiency, id: modified-nodachi }
+  - id: modified-weapon-proficiency-ogre-hook
+    name: "Modified Weapon Proficiency (Ogre hook)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: ogre-hook }
+    note: "Proficient with modified ogre hooks."
+    prerequisites:
+      - { kind: proficiency, id: ogre-hook }
+    effects:
+      - { kind: proficiency, id: modified-ogre-hook }
+  - id: modified-weapon-proficiency-rhomphaia
+    name: "Modified Weapon Proficiency (Rhomphaia)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: rhomphaia }
+    note: "Proficient with modified rhomphaias."
+    prerequisites:
+      - { kind: proficiency, id: rhomphaia }
+    effects:
+      - { kind: proficiency, id: modified-rhomphaia }
+  - id: modified-weapon-proficiency-sansetsukon
+    name: "Modified Weapon Proficiency (Sansetsukon)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sansetsukon }
+    note: "Proficient with modified sansetsukons."
+    prerequisites:
+      - { kind: proficiency, id: sansetsukon }
+    effects:
+      - { kind: proficiency, id: modified-sansetsukon }
+  - id: modified-weapon-proficiency-tepoztopilli
+    name: "Modified Weapon Proficiency (Tepoztopilli)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: tepoztopilli }
+    note: "Proficient with modified tepoztopillis."
+    prerequisites:
+      - { kind: proficiency, id: tepoztopilli }
+    effects:
+      - { kind: proficiency, id: modified-tepoztopilli }
+  - id: modified-weapon-proficiency-tiger-fork
+    name: "Modified Weapon Proficiency (Tiger fork)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: tiger-fork }
+    note: "Proficient with modified tiger forks."
+    prerequisites:
+      - { kind: proficiency, id: tiger-fork }
+    effects:
+      - { kind: proficiency, id: modified-tiger-fork }
+  - id: modified-weapon-proficiency-tri-point-double-edged-sword
+    name: "Modified Weapon Proficiency (Tri-point double-edged sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: tri-point-double-edged-sword }
+    note: "Proficient with modified tri-point double-edged swords."
+    prerequisites:
+      - { kind: proficiency, id: tri-point-double-edged-sword }
+    effects:
+      - { kind: proficiency, id: modified-tri-point-double-edged-sword }
+  - id: modified-weapon-proficiency-atlatl
+    name: "Modified Weapon Proficiency (Atlatl)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: atlatl }
+    note: "Proficient with modified atlatls."
+    prerequisites:
+      - { kind: proficiency, id: atlatl }
+    effects:
+      - { kind: proficiency, id: modified-atlatl }
+  - id: modified-weapon-proficiency-chakram
+    name: "Modified Weapon Proficiency (Chakram)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: chakram }
+    note: "Proficient with modified chakrams."
+    prerequisites:
+      - { kind: proficiency, id: chakram }
+    effects:
+      - { kind: proficiency, id: modified-chakram }
+  - id: modified-weapon-proficiency-hunga-munga
+    name: "Modified Weapon Proficiency (Hunga munga)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: hunga-munga }
+    note: "Proficient with modified hunga mungas."
+    prerequisites:
+      - { kind: proficiency, id: hunga-munga }
+    effects:
+      - { kind: proficiency, id: modified-hunga-munga }
+  - id: modified-weapon-proficiency-pilum
+    name: "Modified Weapon Proficiency (Pilum)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: pilum }
+    note: "Proficient with modified pilums."
+    prerequisites:
+      - { kind: proficiency, id: pilum }
+    effects:
+      - { kind: proficiency, id: modified-pilum }
+  - id: modified-weapon-proficiency-tube-arrow-shooter
+    name: "Modified Weapon Proficiency (Tube arrow shooter)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: tube-arrow-shooter }
+    note: "Proficient with modified tube arrow shooters."
+    prerequisites:
+      - { kind: proficiency, id: tube-arrow-shooter }
+    effects:
+      - { kind: proficiency, id: modified-tube-arrow-shooter }
+  - id: modified-weapon-proficiency-aklys
+    name: "Modified Weapon Proficiency (Aklys)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: aklys }
+    note: "Proficient with modified aklyss."
+    prerequisites:
+      - { kind: proficiency, id: aklys }
+    effects:
+      - { kind: proficiency, id: modified-aklys }
+  - id: modified-weapon-proficiency-dan-bong
+    name: "Modified Weapon Proficiency (Dan bong)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: dan-bong }
+    note: "Proficient with modified dan bongs."
+    prerequisites:
+      - { kind: proficiency, id: dan-bong }
+    effects:
+      - { kind: proficiency, id: modified-dan-bong }
+  - id: modified-weapon-proficiency-emei-piercer
+    name: "Modified Weapon Proficiency (Emei piercer)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: emei-piercer }
+    note: "Proficient with modified emei piercers."
+    prerequisites:
+      - { kind: proficiency, id: emei-piercer }
+    effects:
+      - { kind: proficiency, id: modified-emei-piercer }
+  - id: modified-weapon-proficiency-fighting-fan
+    name: "Modified Weapon Proficiency (Fighting fan)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: fighting-fan }
+    note: "Proficient with modified fighting fans."
+    prerequisites:
+      - { kind: proficiency, id: fighting-fan }
+    effects:
+      - { kind: proficiency, id: modified-fighting-fan }
+  - id: modified-weapon-proficiency-knuckle-axe
+    name: "Modified Weapon Proficiency (Knuckle axe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: knuckle-axe }
+    note: "Proficient with modified knuckle axes."
+    prerequisites:
+      - { kind: proficiency, id: knuckle-axe }
+    effects:
+      - { kind: proficiency, id: modified-knuckle-axe }
+  - id: modified-weapon-proficiency-pata
+    name: "Modified Weapon Proficiency (Pata)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: pata }
+    note: "Proficient with modified patas."
+    prerequisites:
+      - { kind: proficiency, id: pata }
+    effects:
+      - { kind: proficiency, id: modified-pata }
+  - id: modified-weapon-proficiency-quadrens
+    name: "Modified Weapon Proficiency (Quadrens)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: quadrens }
+    note: "Proficient with modified quadrenss."
+    prerequisites:
+      - { kind: proficiency, id: quadrens }
+    effects:
+      - { kind: proficiency, id: modified-quadrens }
+  - id: modified-weapon-proficiency-scorpion-whip
+    name: "Modified Weapon Proficiency (Scorpion whip)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: scorpion-whip }
+    note: "Proficient with modified scorpion whips."
+    prerequisites:
+      - { kind: proficiency, id: scorpion-whip }
+    effects:
+      - { kind: proficiency, id: modified-scorpion-whip }
+  - id: modified-weapon-proficiency-sica
+    name: "Modified Weapon Proficiency (Sica)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sica }
+    note: "Proficient with modified sicas."
+    prerequisites:
+      - { kind: proficiency, id: sica }
+    effects:
+      - { kind: proficiency, id: modified-sica }
+  - id: modified-weapon-proficiency-swordbreaker-dagger
+    name: "Modified Weapon Proficiency (Swordbreaker dagger)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: swordbreaker-dagger }
+    note: "Proficient with modified swordbreaker daggers."
+    prerequisites:
+      - { kind: proficiency, id: swordbreaker-dagger }
+    effects:
+      - { kind: proficiency, id: modified-swordbreaker-dagger }
+  - id: modified-weapon-proficiency-tekko-kagi
+    name: "Modified Weapon Proficiency (Tekko-kagi)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: tekko-kagi }
+    note: "Proficient with modified tekko-kagis."
+    prerequisites:
+      - { kind: proficiency, id: tekko-kagi }
+    effects:
+      - { kind: proficiency, id: modified-tekko-kagi }
+  - id: modified-weapon-proficiency-wakizashi
+    name: "Modified Weapon Proficiency (Wakizashi)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: wakizashi }
+    note: "Proficient with modified wakizashis."
+    prerequisites:
+      - { kind: proficiency, id: wakizashi }
+    effects:
+      - { kind: proficiency, id: modified-wakizashi }
+  - id: modified-weapon-proficiency-falcata
+    name: "Modified Weapon Proficiency (Falcata)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: falcata }
+    note: "Proficient with modified falcatas."
+    prerequisites:
+      - { kind: proficiency, id: falcata }
+    effects:
+      - { kind: proficiency, id: modified-falcata }
+  - id: modified-weapon-proficiency-great-terbutje
+    name: "Modified Weapon Proficiency (Great terbutje)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: great-terbutje }
+    note: "Proficient with modified great terbutjes."
+    prerequisites:
+      - { kind: proficiency, id: great-terbutje }
+    effects:
+      - { kind: proficiency, id: modified-great-terbutje }
+  - id: modified-weapon-proficiency-hooked-axe
+    name: "Modified Weapon Proficiency (Hooked axe)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: hooked-axe }
+    note: "Proficient with modified hooked axes."
+    prerequisites:
+      - { kind: proficiency, id: hooked-axe }
+    effects:
+      - { kind: proficiency, id: modified-hooked-axe }
+  - id: modified-weapon-proficiency-katana
+    name: "Modified Weapon Proficiency (Katana)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: katana }
+    note: "Proficient with modified katanas."
+    prerequisites:
+      - { kind: proficiency, id: katana }
+    effects:
+      - { kind: proficiency, id: modified-katana }
+  - id: modified-weapon-proficiency-khopesh
+    name: "Modified Weapon Proficiency (Khopesh)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: khopesh }
+    note: "Proficient with modified khopeshs."
+    prerequisites:
+      - { kind: proficiency, id: khopesh }
+    effects:
+      - { kind: proficiency, id: modified-khopesh }
+  - id: modified-weapon-proficiency-nine-section-whip
+    name: "Modified Weapon Proficiency (Nine-section whip)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: nine-section-whip }
+    note: "Proficient with modified nine-section whips."
+    prerequisites:
+      - { kind: proficiency, id: nine-section-whip }
+    effects:
+      - { kind: proficiency, id: modified-nine-section-whip }
+  - id: modified-weapon-proficiency-rhoka-sword
+    name: "Modified Weapon Proficiency (Rhoka sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: rhoka-sword }
+    note: "Proficient with modified rhoka swords."
+    prerequisites:
+      - { kind: proficiency, id: rhoka-sword }
+    effects:
+      - { kind: proficiency, id: modified-rhoka-sword }
+  - id: modified-weapon-proficiency-sawtooth-sabre
+    name: "Modified Weapon Proficiency (Sawtooth sabre)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: sawtooth-sabre }
+    note: "Proficient with modified sawtooth sabres."
+    prerequisites:
+      - { kind: proficiency, id: sawtooth-sabre }
+    effects:
+      - { kind: proficiency, id: modified-sawtooth-sabre }
+  - id: modified-weapon-proficiency-shotel
+    name: "Modified Weapon Proficiency (Shotel)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: shotel }
+    note: "Proficient with modified shotels."
+    prerequisites:
+      - { kind: proficiency, id: shotel }
+    effects:
+      - { kind: proficiency, id: modified-shotel }
+  - id: modified-weapon-proficiency-taiaha
+    name: "Modified Weapon Proficiency (Taiaha)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: taiaha }
+    note: "Proficient with modified taiahas."
+    prerequisites:
+      - { kind: proficiency, id: taiaha }
+    effects:
+      - { kind: proficiency, id: modified-taiaha }
+  - id: modified-weapon-proficiency-temple-sword
+    name: "Modified Weapon Proficiency (Temple sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: temple-sword }
+    note: "Proficient with modified temple swords."
+    prerequisites:
+      - { kind: proficiency, id: temple-sword }
+    effects:
+      - { kind: proficiency, id: modified-temple-sword }
+  - id: modified-weapon-proficiency-urumi
+    name: "Modified Weapon Proficiency (Urumi)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: urumi }
+    note: "Proficient with modified urumis."
+    prerequisites:
+      - { kind: proficiency, id: urumi }
+    effects:
+      - { kind: proficiency, id: modified-urumi }
+  - id: modified-weapon-proficiency-wahaika
+    name: "Modified Weapon Proficiency (Wahaika)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: wahaika }
+    note: "Proficient with modified wahaikas."
+    prerequisites:
+      - { kind: proficiency, id: wahaika }
+    effects:
+      - { kind: proficiency, id: modified-wahaika }
+  - id: modified-weapon-proficiency-bo-staff
+    name: "Modified Weapon Proficiency (Bo staff)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: bo-staff }
+    note: "Proficient with modified bo staffs."
+    prerequisites:
+      - { kind: proficiency, id: bo-staff }
+    effects:
+      - { kind: proficiency, id: modified-bo-staff }
+  - id: modified-weapon-proficiency-chain-spear
+    name: "Modified Weapon Proficiency (Chain spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: chain-spear }
+    note: "Proficient with modified chain spears."
+    prerequisites:
+      - { kind: proficiency, id: chain-spear }
+    effects:
+      - { kind: proficiency, id: modified-chain-spear }
+  - id: modified-weapon-proficiency-double-walking-stick-katana
+    name: "Modified Weapon Proficiency (Double walking stick katana)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: double-walking-stick-katana }
+    note: "Proficient with modified double walking stick katanas."
+    prerequisites:
+      - { kind: proficiency, id: double-walking-stick-katana }
+    effects:
+      - { kind: proficiency, id: modified-double-walking-stick-katana }
+  - id: modified-weapon-proficiency-double-chained-kama
+    name: "Modified Weapon Proficiency (Double-chained kama)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: double-chained-kama }
+    note: "Proficient with modified double-chained kamas."
+    prerequisites:
+      - { kind: proficiency, id: double-chained-kama }
+    effects:
+      - { kind: proficiency, id: modified-double-chained-kama }
+  - id: modified-weapon-proficiency-flying-blade
+    name: "Modified Weapon Proficiency (Flying blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: flying-blade }
+    note: "Proficient with modified flying blades."
+    prerequisites:
+      - { kind: proficiency, id: flying-blade }
+    effects:
+      - { kind: proficiency, id: modified-flying-blade }
+  - id: modified-weapon-proficiency-harpoon
+    name: "Modified Weapon Proficiency (Harpoon)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: harpoon }
+    note: "Proficient with modified harpoons."
+    prerequisites:
+      - { kind: proficiency, id: harpoon }
+    effects:
+      - { kind: proficiency, id: modified-harpoon }
+  - id: modified-weapon-proficiency-kusarigama
+    name: "Modified Weapon Proficiency (Kusarigama)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: kusarigama }
+    note: "Proficient with modified kusarigamas."
+    prerequisites:
+      - { kind: proficiency, id: kusarigama }
+    effects:
+      - { kind: proficiency, id: modified-kusarigama }
+  - id: modified-weapon-proficiency-kyoketsu-shoge
+    name: "Modified Weapon Proficiency (Kyoketsu shoge)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: kyoketsu-shoge }
+    note: "Proficient with modified kyoketsu shoges."
+    prerequisites:
+      - { kind: proficiency, id: kyoketsu-shoge }
+    effects:
+      - { kind: proficiency, id: modified-kyoketsu-shoge }
+  - id: modified-weapon-proficiency-mancatcher
+    name: "Modified Weapon Proficiency (Mancatcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: mancatcher }
+    note: "Proficient with modified mancatchers."
+    prerequisites:
+      - { kind: proficiency, id: mancatcher }
+    effects:
+      - { kind: proficiency, id: modified-mancatcher }
+  - id: modified-weapon-proficiency-meteor-hammer
+    name: "Modified Weapon Proficiency (Meteor hammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: meteor-hammer }
+    note: "Proficient with modified meteor hammers."
+    prerequisites:
+      - { kind: proficiency, id: meteor-hammer }
+    effects:
+      - { kind: proficiency, id: modified-meteor-hammer }
+  - id: modified-weapon-proficiency-seven-branched-sword
+    name: "Modified Weapon Proficiency (Seven-branched sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: seven-branched-sword }
+    note: "Proficient with modified seven-branched swords."
+    prerequisites:
+      - { kind: proficiency, id: seven-branched-sword }
+    effects:
+      - { kind: proficiency, id: modified-seven-branched-sword }
+  - id: modified-weapon-proficiency-tetsubo
+    name: "Modified Weapon Proficiency (Tetsubo)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: tetsubo }
+    note: "Proficient with modified tetsubos."
+    prerequisites:
+      - { kind: proficiency, id: tetsubo }
+    effects:
+      - { kind: proficiency, id: modified-tetsubo }
+  - id: modified-weapon-proficiency-boomerang
+    name: "Modified Weapon Proficiency (Boomerang)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: boomerang }
+    note: "Proficient with modified boomerangs."
+    prerequisites:
+      - { kind: proficiency, id: boomerang }
+    effects:
+      - { kind: proficiency, id: modified-boomerang }
+  - id: modified-weapon-proficiency-double-crossbow
+    name: "Modified Weapon Proficiency (Double crossbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: double-crossbow }
+    note: "Proficient with modified double crossbows."
+    prerequisites:
+      - { kind: proficiency, id: double-crossbow }
+    effects:
+      - { kind: proficiency, id: modified-double-crossbow }
+  - id: modified-weapon-proficiency-kestros
+    name: "Modified Weapon Proficiency (Kestros)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: kestros }
+    note: "Proficient with modified kestross."
+    prerequisites:
+      - { kind: proficiency, id: kestros }
+    effects:
+      - { kind: proficiency, id: modified-kestros }
+  - id: modified-weapon-proficiency-repeating-hand-crossbow
+    name: "Modified Weapon Proficiency (Repeating hand crossbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: repeating-hand-crossbow }
+    note: "Proficient with modified repeating hand crossbows."
+    prerequisites:
+      - { kind: proficiency, id: repeating-hand-crossbow }
+    effects:
+      - { kind: proficiency, id: modified-repeating-hand-crossbow }
+  - id: modified-weapon-proficiency-rope-dart
+    name: "Modified Weapon Proficiency (Rope dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: rope-dart }
+    note: "Proficient with modified rope darts."
+    prerequisites:
+      - { kind: proficiency, id: rope-dart }
+    effects:
+      - { kind: proficiency, id: modified-rope-dart }
+  - id: modified-weapon-proficiency-heavy-wrist-launcher
+    name: "Modified Weapon Proficiency (Heavy wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: heavy-wrist-launcher }
+    note: "Proficient with modified heavy wrist launchers."
+    prerequisites:
+      - { kind: proficiency, id: heavy-wrist-launcher }
+    effects:
+      - { kind: proficiency, id: modified-heavy-wrist-launcher }
+  - id: modified-weapon-proficiency-spring-blade
+    name: "Modified Weapon Proficiency (Spring blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: modified-weapon-proficiency, target: spring-blade }
+    note: "Proficient with modified spring blades."
+    prerequisites:
+      - { kind: proficiency, id: spring-blade }
+    effects:
+      - { kind: proficiency, id: modified-spring-blade }

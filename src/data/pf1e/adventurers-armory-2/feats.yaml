@@ -1,0 +1,403 @@
+# Adventurer's Armory 2 feats. Mechanics collected 2026-12-03 from Archives of Nethys; see PROVENANCE.md.
+kind: feats
+entries:
+  - id: armor-adept-burnished-deflecting
+    name: "Armor Adept (Burnished and Deflecting)"
+    category: combat
+    note: "No drawbacks from Burnished and Deflecting armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-burnished }
+      - { kind: proficiency, id: armor-adept-deflecting }
+  - id: armor-adept-burnished-double-plated
+    name: "Armor Adept (Burnished and Double-plated)"
+    category: combat
+    note: "No drawbacks from Burnished and Double-plated armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-burnished }
+      - { kind: proficiency, id: armor-adept-double-plated }
+  - id: armor-adept-burnished-jarring
+    name: "Armor Adept (Burnished and Jarring)"
+    category: combat
+    note: "No drawbacks from Burnished and Jarring armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-burnished }
+      - { kind: proficiency, id: armor-adept-jarring }
+  - id: armor-adept-burnished-nimble
+    name: "Armor Adept (Burnished and Nimble)"
+    category: combat
+    note: "No drawbacks from Burnished and Nimble armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-burnished }
+      - { kind: proficiency, id: armor-adept-nimble }
+  - id: armor-adept-burnished-razored
+    name: "Armor Adept (Burnished and Razored)"
+    category: combat
+    note: "No drawbacks from Burnished and Razored armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-burnished }
+      - { kind: proficiency, id: armor-adept-razored }
+  - id: armor-adept-burnished-slumbering
+    name: "Armor Adept (Burnished and Slumbering)"
+    category: combat
+    note: "No drawbacks from Burnished and Slumbering armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-burnished }
+      - { kind: proficiency, id: armor-adept-slumbering }
+  - id: armor-adept-burnished-vitalguard
+    name: "Armor Adept (Burnished and Vitalguard)"
+    category: combat
+    note: "No drawbacks from Burnished and Vitalguard armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-burnished }
+      - { kind: proficiency, id: armor-adept-vitalguard }
+  - id: armor-adept-deflecting-double-plated
+    name: "Armor Adept (Deflecting and Double-plated)"
+    category: combat
+    note: "No drawbacks from Deflecting and Double-plated armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-deflecting }
+      - { kind: proficiency, id: armor-adept-double-plated }
+  - id: armor-adept-deflecting-jarring
+    name: "Armor Adept (Deflecting and Jarring)"
+    category: combat
+    note: "No drawbacks from Deflecting and Jarring armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-deflecting }
+      - { kind: proficiency, id: armor-adept-jarring }
+  - id: armor-adept-deflecting-nimble
+    name: "Armor Adept (Deflecting and Nimble)"
+    category: combat
+    note: "No drawbacks from Deflecting and Nimble armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-deflecting }
+      - { kind: proficiency, id: armor-adept-nimble }
+  - id: armor-adept-deflecting-razored
+    name: "Armor Adept (Deflecting and Razored)"
+    category: combat
+    note: "No drawbacks from Deflecting and Razored armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-deflecting }
+      - { kind: proficiency, id: armor-adept-razored }
+  - id: armor-adept-deflecting-slumbering
+    name: "Armor Adept (Deflecting and Slumbering)"
+    category: combat
+    note: "No drawbacks from Deflecting and Slumbering armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-deflecting }
+      - { kind: proficiency, id: armor-adept-slumbering }
+  - id: armor-adept-deflecting-vitalguard
+    name: "Armor Adept (Deflecting and Vitalguard)"
+    category: combat
+    note: "No drawbacks from Deflecting and Vitalguard armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-deflecting }
+      - { kind: proficiency, id: armor-adept-vitalguard }
+  - id: armor-adept-double-plated-jarring
+    name: "Armor Adept (Double-plated and Jarring)"
+    category: combat
+    note: "No drawbacks from Double-plated and Jarring armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-double-plated }
+      - { kind: proficiency, id: armor-adept-jarring }
+  - id: armor-adept-double-plated-nimble
+    name: "Armor Adept (Double-plated and Nimble)"
+    category: combat
+    note: "No drawbacks from Double-plated and Nimble armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-double-plated }
+      - { kind: proficiency, id: armor-adept-nimble }
+  - id: armor-adept-double-plated-razored
+    name: "Armor Adept (Double-plated and Razored)"
+    category: combat
+    note: "No drawbacks from Double-plated and Razored armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-double-plated }
+      - { kind: proficiency, id: armor-adept-razored }
+  - id: armor-adept-double-plated-slumbering
+    name: "Armor Adept (Double-plated and Slumbering)"
+    category: combat
+    note: "No drawbacks from Double-plated and Slumbering armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-double-plated }
+      - { kind: proficiency, id: armor-adept-slumbering }
+  - id: armor-adept-double-plated-vitalguard
+    name: "Armor Adept (Double-plated and Vitalguard)"
+    category: combat
+    note: "No drawbacks from Double-plated and Vitalguard armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-double-plated }
+      - { kind: proficiency, id: armor-adept-vitalguard }
+  - id: armor-adept-jarring-nimble
+    name: "Armor Adept (Jarring and Nimble)"
+    category: combat
+    note: "No drawbacks from Jarring and Nimble armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-jarring }
+      - { kind: proficiency, id: armor-adept-nimble }
+  - id: armor-adept-jarring-razored
+    name: "Armor Adept (Jarring and Razored)"
+    category: combat
+    note: "No drawbacks from Jarring and Razored armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-jarring }
+      - { kind: proficiency, id: armor-adept-razored }
+  - id: armor-adept-jarring-slumbering
+    name: "Armor Adept (Jarring and Slumbering)"
+    category: combat
+    note: "No drawbacks from Jarring and Slumbering armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-jarring }
+      - { kind: proficiency, id: armor-adept-slumbering }
+  - id: armor-adept-jarring-vitalguard
+    name: "Armor Adept (Jarring and Vitalguard)"
+    category: combat
+    note: "No drawbacks from Jarring and Vitalguard armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-jarring }
+      - { kind: proficiency, id: armor-adept-vitalguard }
+  - id: armor-adept-nimble-razored
+    name: "Armor Adept (Nimble and Razored)"
+    category: combat
+    note: "No drawbacks from Nimble and Razored armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-nimble }
+      - { kind: proficiency, id: armor-adept-razored }
+  - id: armor-adept-nimble-slumbering
+    name: "Armor Adept (Nimble and Slumbering)"
+    category: combat
+    note: "No drawbacks from Nimble and Slumbering armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-nimble }
+      - { kind: proficiency, id: armor-adept-slumbering }
+  - id: armor-adept-nimble-vitalguard
+    name: "Armor Adept (Nimble and Vitalguard)"
+    category: combat
+    note: "No drawbacks from Nimble and Vitalguard armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-nimble }
+      - { kind: proficiency, id: armor-adept-vitalguard }
+  - id: armor-adept-razored-slumbering
+    name: "Armor Adept (Razored and Slumbering)"
+    category: combat
+    note: "No drawbacks from Razored and Slumbering armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-razored }
+      - { kind: proficiency, id: armor-adept-slumbering }
+  - id: armor-adept-razored-vitalguard
+    name: "Armor Adept (Razored and Vitalguard)"
+    category: combat
+    note: "No drawbacks from Razored and Vitalguard armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-razored }
+      - { kind: proficiency, id: armor-adept-vitalguard }
+  - id: armor-adept-slumbering-vitalguard
+    name: "Armor Adept (Slumbering and Vitalguard)"
+    category: combat
+    note: "No drawbacks from Slumbering and Vitalguard armor modifications. Take the feat again for two more."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: armor-adept-slumbering }
+      - { kind: proficiency, id: armor-adept-vitalguard }
+  - id: weapon-adept-brutally-weighted
+    name: "Weapon Adept (Brutally weighted)"
+    category: combat
+    note: "Weapons with the brutally weighted modification keep their normal category."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: weapon-adept-brutally-weighted }
+  - id: weapon-adept-dual-balanced
+    name: "Weapon Adept (Dual-balanced)"
+    category: combat
+    note: "Weapons with the dual-balanced modification keep their normal category."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: weapon-adept-dual-balanced }
+  - id: weapon-adept-jagged-hooks
+    name: "Weapon Adept (Jagged hooks)"
+    category: combat
+    note: "Weapons with the jagged hooks modification keep their normal category."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: weapon-adept-jagged-hooks }
+  - id: weapon-adept-razor-sharp
+    name: "Weapon Adept (Razor-sharp)"
+    category: combat
+    note: "Weapons with the razor-sharp modification keep their normal category."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: weapon-adept-razor-sharp }
+  - id: weapon-adept-serrated-edge
+    name: "Weapon Adept (Serrated edge)"
+    category: combat
+    note: "Weapons with the serrated edge modification keep their normal category."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: weapon-adept-serrated-edge }
+  - id: weapon-adept-tactically-adapted
+    name: "Weapon Adept (Tactically adapted)"
+    category: combat
+    note: "Weapons with the tactically adapted modification keep their normal category."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: weapon-adept-tactically-adapted }
+  - id: weapon-adept-versatile-design
+    name: "Weapon Adept (Versatile design)"
+    category: combat
+    note: "Weapons with the versatile design modification keep their normal category."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: weapon-adept-versatile-design }
+  - id: creative-armorsmith
+    name: "Creative Armorsmith"
+    category: combat
+    note: "With masterwork armorsmith's tools, 1 hour adds or removes an armor modification for 8 hours at no cost; others wearing it get only the drawbacks."
+    prerequisites:
+      - { kind: skill-ranks, id: craft-armor, value: 3 }
+      - { kind: skill-ranks, id: knowledge-engineering, value: 3 }
+    effects: []
+  - id: creative-weaponsmith
+    name: "Creative Weaponsmith"
+    category: combat
+    note: "As Creative Armorsmith for weapon modifications; others wield it one category harder and get no benefit."
+    prerequisites:
+      - { kind: skill-ranks, id: craft-weapons, value: 3 }
+      - { kind: skill-ranks, id: knowledge-engineering, value: 3 }
+    effects: []
+  - id: modification-master
+    name: "Modification Master"
+    category: combat
+    note: "Creative Armorsmith or Weaponsmith can add a second modification you know from Armor or Weapon Adept; others can use it."
+    prerequisites:
+      - { kind: skill-ranks, id: knowledge-engineering, value: 7 }
+      - { kind: special, note: "Creative Armorsmith, Armor Adept and Craft (armor) 7 ranks, or Creative Weaponsmith, Weapon Adept and Craft (weapons) 7 ranks" }
+    effects: []
+  - id: modification-trainer
+    name: "Modification Trainer"
+    category: combat
+    note: "Once a day, 10 minutes of drill teaches up to Cha modifier allies one modification you know from Adept; they gain its Adept benefit for 8 hours."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+      - { kind: special, note: "Armor Adept or Weapon Adept" }
+    effects: []
+  - id: darting-viper
+    name: "Darting Viper"
+    category: combat
+    note: "Switch a dorn-dergar between reach and normal as a swift action."
+    prerequisites:
+      - { kind: minimum-bab, value: 4 }
+      - { kind: proficiency, id: dwarven-dorn-dergar }
+    effects: []
+  - id: dorn-dergar-master
+    name: "Dorn-Dergar Master"
+    category: combat
+    note: "Wield a dorn-dergar one-handed; switching reach then takes a full-round action (a move action with Darting Viper)."
+    prerequisites:
+      - { kind: feat, id: two-weapon-fighting }
+      - { kind: minimum-bab, value: 4 }
+      - { kind: proficiency, id: dwarven-dorn-dergar }
+    effects: []
+  - id: hook-fighter
+    name: "Hook Fighter"
+    category: combat
+    note: "A grappling hook is a one-handed piercing weapon (heavy pick damage) with disarm and trip and no improvised penalty. With whip proficiency and 10 ft. of rope it is a two-handed 15-ft. reach weapon that threatens nothing."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects: []
+  - id: improvisational-healer
+    name: "Improvisational Healer"
+    category: general
+    note: "No penalty for Heal without a healer's kit; improvised supplies add +2 with one. Cure potions you drink or give use your Heal ranks as caster level (spell limits apply)."
+    prerequisites:
+      - { kind: skill-ranks, id: heal, value: 1 }
+    effects: []
+  - id: tool-optimizer
+    name: "Tool Optimizer"
+    category: general
+    note: "No penalty for improvised tools for a skill you have ranks in; with 3 ranks, normal tools count as masterwork."
+    prerequisites:
+      - { kind: special, note: "1 rank in Craft, Disable Device or Profession" }
+    effects: []
+  - id: equipment-trick-instrument
+    name: "Equipment Trick (instrument)"
+    category: combat
+    note: "Choose one type of equipment; you can use its tricks whose prerequisites you meet, and treat the item as a weapon or an improvised weapon, whichever is better. Take it again for a new type. Attention Grabber (Perform 5; Bluff 5 or bardic performance or raging song): listeners within 30 ft. take −2 on Perception while you play. Goad Animal (Handle Animal 5 or Animal Affinity): commanding a known trick while playing is a free action, pushing an unknown one a standard action. Jaw-Dropping Distraction (Perform 7; Bluff 7 or bardic performance or raging song): feint with Perform; the target is denied Dex against one ally until your next turn, once per creature per day. Play to the Crowd (Perform 3; Diplomacy 3 or bardic performance or raging song): use Perform instead of Diplomacy after a minute of playing, up to friendly. Ruffian's Riff (Catch Off-Guard): the instrument is an improvised weapon with the performance quality; masterwork counts as a masterwork weapon."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects: []
+  - id: equipment-trick-ladder
+    name: "Equipment Trick (ladder)"
+    category: combat
+    note: "Choose one type of equipment; you can use its tricks whose prerequisites you meet, and treat the item as a weapon or an improvised weapon, whichever is better. Take it again for a new type. Guarding Ladder (Combat Expertise, Combat Reflexes): a ladder is a fragile heavy wooden shield; aid another to raise an ally's AC within 10 ft. Ladder Fighter (Catch Off-Guard): a ladder is a fragile quarterstaff with trip. Ladder Lock (Improved Dirty Trick): a successful dirty trick also entangles for as long. Vaulting Ladder (Acrobatics 3, Climb 3 or Acrobatic): +4 on a running jump and add the ladder's length."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects: []
+  - id: equipment-trick-lantern
+    name: "Equipment Trick (lantern)"
+    category: combat
+    note: "Choose one type of equipment; you can use its tricks whose prerequisites you meet, and treat the item as a weapon or an improvised weapon, whichever is better. Take it again for a new type. Intensified Oil (Craft (alchemy) 3): three flasks make one improved fill with 50% more light. Lantern Bash (Shield Focus): a lamp in your light-shield hand adds 1 fire to bashes. Lantern Bomb (Quick Draw): throw a lamp with 4+ hours of oil as alchemist's fire. Lesser Light: dim light only, half the oil. Oil Splash (Improved Dirty Trick): a dirty trick blinds and burns 1 fire a round."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects: []
+  - id: equipment-trick-mirror
+    name: "Equipment Trick (mirror)"
+    category: combat
+    note: "Choose one type of equipment; you can use its tricks whose prerequisites you meet, and treat the item as a weapon or an improvised weapon, whichever is better. Take it again for a new type. Blinding Light (Sleight of Hand 3): move action, a creature within 10 ft. makes Fortitude (DC 10 + your Sleight of Hand ranks) or is dazzled 1 round. Bold Presentation (Knowledge (religion) 5): hold a mirror-shy creature at bay as a move action. Reflect Gaze (Combat Reflexes): immediate or swift action, reflect a gaze attack onto its owner or another creature within 30 ft. Telltale Reflection (Spellcraft 3 or a racial bonus against illusions): an illusion seen in the mirror counts as studied. Trickster's Mirror (Spell Focus (illusion)): a 10 gp mirror as an extra component makes a figment spell one level higher."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects: []
+  - id: equipment-trick-pole
+    name: "Equipment Trick (pole)"
+    category: combat
+    note: "Choose one type of equipment; you can use its tricks whose prerequisites you meet, and treat the item as a weapon or an improvised weapon, whichever is better. Take it again for a new type. Pole Trip (Catch Off-Guard or Improved Trip): a pole is an improvised 1d6 bludgeoning weapon with reach and trip (a folding pole: disarm and trip). Seek the Unseen (Perception 1): standard action, sweep two squares within 10 ft. against AC 10 to pinpoint an unseen creature. Wall Climb (Climb 3): +10 on Climb in narrow passages at half speed."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects: []
+  - id: equipment-trick-smokestick
+    name: "Equipment Trick (smokestick)"
+    category: combat
+    note: "Choose one type of equipment; you can use its tricks whose prerequisites you meet, and treat the item as a weapon or an improvised weapon, whichever is better. Take it again for a new type. Choking Smoke (Improved Dirty Trick): a dirty trick also sickens (Fortitude DC 10 + half BAB + dirty trick bonuses) for up to 1 minute. Slow Burn (Craft (alchemy) 1): the stick lasts 1 hour, making a 1-round cloud as a swift action up to 10 times. Smoke Shadow (Craft (alchemy) 1; Skill Focus (Stealth) or Stealthy): immediate action, a creature that beats your Stealth rerolls. Smoke Strike (Craft (alchemy) 1, Improved Feint): swift action, feint with a burst of smoke."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects: []
+  - id: equipment-trick-tanglefoot-bag
+    name: "Equipment Trick (tanglefoot bag)"
+    category: combat
+    note: "Choose one type of equipment; you can use its tricks whose prerequisites you meet, and treat the item as a weapon or an improvised weapon, whichever is better. Take it again for a new type. Captivating Embrace (Improved Grapple): burst a bag on a successful grapple; no two-hands penalty and the foe takes −4 to break free. Sticky Bombs (Quick Draw, Throw Anything): attach a bag to a thrown alchemical item so it sticks in the target's square. Thieving Shield (Shield Focus or armor training): coat your shield for 2d4 rounds; bashes gain grapple and a near-miss lets you try a free disarm."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects: []
+  - id: equipment-trick-thunderstone
+    name: "Equipment Trick (thunderstone)"
+    category: combat
+    note: "Choose one type of equipment; you can use its tricks whose prerequisites you meet, and treat the item as a weapon or an improvised weapon, whichever is better. Take it again for a new type. Deafening Component (bombs or electricity, fire or sonic spells): a thunderstone as an extra component deafens damaged creatures for 1 hour (DC 15 Fortitude). Evolve Resilience (Knowledge (arcana) 1, eidolon): the eidolon eats a thunderstone for electricity or sonic resistance for 1 hour. Startling Noise (Stealth 3 or stalker specialization): unaware creatures take −4 on saves against your thunderstones, plus nonlethal sneak attack damage if deafened. Thunderclap (Weapon Focus with a hammer): move action to fix a thunderstone to the hammer; it detonates on a hit, +4 on your save and −4 on the foe's."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects: []

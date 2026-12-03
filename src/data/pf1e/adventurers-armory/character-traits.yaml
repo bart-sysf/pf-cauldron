@@ -1,0 +1,107 @@
+# Adventurer's Armory equipment traits. Mechanics collected 2026-12-03 from Archives of Nethys; see PROVENANCE.md.
+kind: choice-options
+entries:
+  - id: "aa-trait-augmented-disguise"
+    name: "Augmented Disguise"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "+2 trait bonus on Disguise with a wig, false beard, costume or similar prop."
+    prerequisites: []
+    effects: []
+  - id: "aa-trait-dealmaker"
+    name: "Dealmaker"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "Once a week, a DC 10 Diplomacy check (+10 per community size step) lets you buy or sell an item above the local base value as in a larger community."
+    prerequisites: []
+    effects: []
+  - id: "aa-trait-extremely-fashionable"
+    name: "Extremely Fashionable"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "+1 trait bonus on Bluff, Diplomacy and Intimidate while wearing 150 gp of clean clothing or jewelry; one of them is a class skill."
+    prerequisites: []
+    effects: []
+  - id: "aa-trait-heirloom-weapon"
+    name: "Heirloom Weapon"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "A family simple or martial weapon: choose proficiency with it, +1 trait on attacks of opportunity with it, or +2 trait on one combat maneuver with it."
+    prerequisites: []
+    effects: []
+  - id: "aa-trait-improvisational-equipment"
+    name: "Improvisational Equipment"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "Improvised item penalties (not weapons) are 2 lower."
+    prerequisites: []
+    effects: []
+  - id: "aa-trait-iron-liver"
+    name: "Iron Liver"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "+2 trait bonus on Fortitude against poison and drugs, +4 against alcohol."
+    prerequisites: []
+    effects: []
+  - id: "aa-trait-power-of-suggestion"
+    name: "Power of Suggestion"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "Bluff (DC 20, +5 per dissimilar size, shape or color) makes observers see an object you hold as another for 1 minute."
+    prerequisites: []
+    effects: []
+  - id: "aa-trait-prehensile-whip"
+    name: "Prehensile Whip"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "Use a whip as a rope with a grappling hook; attaching is a standard action, detaching a full-round action."
+    prerequisites: []
+    effects: []
+  - id: "aa-trait-quick-learner"
+    name: "Quick Learner"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "After your first attack with a nonproficient weapon, its penalty is −2 while you hold it."
+    prerequisites: []
+    effects: []
+  - id: "aa-trait-rough-and-ready"
+    name: "Rough and Ready"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "A tool of a trade you have ranks in is a weapon without the improvised penalty, with +1 trait on attacks."
+    prerequisites: []
+    effects: []
+  - id: "aa-trait-stage-magic"
+    name: "Stage Magic"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "Spending an attention-getting alchemical item in a performance gives +2 trait on that Perform check."
+    prerequisites: []
+    effects: []
+  - id: "aa-trait-stealthy-escape"
+    name: "Stealthy Escape"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "Escape restraints with Sleight of Hand; once free, +2 trait on Bluff to seem still bound."
+    prerequisites: []
+    effects: []
+  - id: "aa-trait-thrown-together-fashion"
+    name: "Thrown-Together Fashion"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "With a sewing or disguise kit, Disguise (DC 10 + gp difference) turns one outfit into another, 10 minutes per gp."
+    prerequisites: []
+    effects: []

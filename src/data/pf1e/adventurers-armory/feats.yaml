@@ -1,0 +1,31 @@
+# Adventurer's Armory feats. Mechanics collected 2026-12-03 from Archives of Nethys; see PROVENANCE.md.
+kind: feats
+entries:
+  - id: sly-draw
+    name: "Sly Draw"
+    category: general
+    note: "When you draw a light weapon, feint with Sleight of Hand instead of Bluff."
+    prerequisites:
+      - { kind: feat, id: quick-draw }
+    effects: []
+  - id: splash-weapon-mastery
+    name: "Splash Weapon Mastery"
+    category: general
+    note: "Splash weapons get Far Shot; a hit splashes one more adjacent square; a miss can shift its direction by one. Counts as Far Shot for splash weapons only."
+    prerequisites: []
+    effects: []
+  - id: equipment-trick-heavy-blade-scabbard
+    name: "Equipment Trick (heavy blade scabbard)"
+    category: combat
+    note: "Choose one type of equipment; you can use its tricks whose prerequisites you meet, and treat the item as a weapon or an improvised weapon, whichever is better. Take it again for a new type. Capture Weapon (Improved Disarm): free action after disarming, flip the weapon into your empty scabbard; −4 if you aren't holding the scabbard. Find the Hidden (Blind-Fight): move action, sweep an adjacent square with a touch attack; a hit lets you attack that creature once at −2 without the invisibility miss chance. Grab Purchase (Climb 5): catch yourself at +10 on a failed Climb; a move action anchors you for +5 CMD against forced movement. Hurl Scabbard (Quick Draw): swift action, throw the scabbard. Steer Opponent (Improved Bull Rush): swift-action bull rush; on success +2 on your next attack against the target (+1 per extra 5 ft.), on failure you are flat-footed against it. Tangle Leg (Improved Trip, Throw Anything): swift action when drawing, thrown trip against a foe no larger than you."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects: []
+  - id: equipment-trick-shield
+    name: "Equipment Trick (shield)"
+    category: combat
+    note: "Choose one type of equipment; you can use its tricks whose prerequisites you meet, and treat the item as a weapon or an improvised weapon, whichever is better. Take it again for a new type. Break Ground (Improved Trip, Throw Anything): throw the shield to trip; its square stays difficult terrain for the foe. Hurl Shield (Throw Anything): throw a held shield as an improvised ranged weapon. Little Wall (Escape Artist 5): total defense gives cover instead of the dodge bonus. Keen Eye (Perception 5): give up the shield bonus for a round to avert one creature's gaze completely (one more per 5 ranks above 5). Release Shield: remove a shield as a swift action (a throwing shield as a free action). Ricochet Shield (Deadly Aim, Throw Anything): bounce a thrown shield, −2 per surface. Shield Gag (Improved Grapple, Throw Anything): wedge the shield in a creature two sizes larger, blocking bites and speech."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+      - { kind: proficiency, id: shields }
+    effects: []

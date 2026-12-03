@@ -64,8 +64,8 @@ it.each([
 });
 
 it('loads the exact APG and UM native list counts', () => {
-  expect(nativeCounts(witch(1, { disabledSources: ['um'] }))).toEqual([16, 24, 34, 32, 30, 28, 26, 22, 22, 15]);
-  expect(nativeCounts(witch(1))).toEqual([16, 45, 52, 52, 45, 35, 32, 29, 24, 20]);
+  expect(nativeCounts(witch(1, { disabledSources: ['um', 'adventurers-armory-2'] }))).toEqual([16, 24, 34, 32, 30, 28, 26, 22, 22, 15]);
+  expect(nativeCounts(witch(1, { disabledSources: ['adventurers-armory-2'] }))).toEqual([16, 45, 52, 52, 45, 35, 32, 29, 24, 20]);
   expect(nativeCounts(witch(1, { disabledSources: ['apg'] }))).toEqual(Array(10).fill(0));
 });
 

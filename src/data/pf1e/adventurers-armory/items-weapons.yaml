@@ -1,0 +1,354 @@
+# Adventurer's Armory weapons and ammunition. See PROVENANCE.md.
+kind: items
+entries:
+  - id: aldori-dueling-sword
+    name: "Aldori dueling sword"
+    type: weapon
+    price: 2000
+    weight: 3
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    finesse: true
+    groups: [heavy-blades]
+    made: [metal]
+    note: "Without the exotic proficiency, wield it as a martial longsword."
+  - id: battle-poi
+    name: "Battle poi"
+    type: weapon
+    price: 500
+    weight: 2
+    proficiency: exotic
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "Fire"
+    special: []
+    hands: 1
+    strength: none
+    groups: [flails]
+    made: []
+    note: "Deals only fire damage. Proficient wielders count as having Two-Weapon Fighting for poi attacks. Putting it out takes a full-round action."
+  - id: blade-boot
+    name: "Blade boot"
+    type: weapon
+    price: 2500
+    weight: 2
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    wornAttack: feet
+    groups: []
+    made: [metal]
+    note: "Extending the blade is a swift action, retracting it a full-round action. While extended, normal terrain counts as difficult and difficult terrain as impassable."
+  - id: bladed-scarf
+    name: "Bladed scarf"
+    type: weapon
+    price: 1200
+    weight: 2
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S"
+    special: [disarm, trip]
+    hands: 2
+    strength: full
+    finesse: true
+    groups: [flails]
+    made: [metal]
+    note: "When proficient, a creature that grapples you takes 1d4 slashing damage."
+  - id: butterfly-knife
+    name: "Butterfly knife"
+    type: weapon
+    price: 500
+    weight: 1
+    proficiency: exotic
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "P or S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [light-blades]
+    made: [metal]
+    note: "Opening it is a free action when proficient or with Quick Draw, otherwise a move action. +2 on Sleight of Hand to conceal it closed. Dagger rules apply."
+  - id: combat-scabbard
+    name: "Combat scabbard"
+    type: weapon
+    price: 100
+    weight: 1
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: []
+    hands: 1
+    strength: full
+    groups: [hammers]
+    made: [metal]
+    note: "An improvised weapon unless you have Equipment Trick (heavy blade scabbard). Removing it from the belt is a swift action when you draw the blade it holds. A light-blade scabbard counts in the close group."
+  - id: sharpened-combat-scabbard
+    name: "Combat scabbard, sharpened"
+    type: weapon
+    price: 1000
+    weight: 1
+    proficiency: martial
+    category: one-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [hammers]
+    made: [metal]
+    note: "A combat scabbard with a sharpened outer edge."
+  - id: dwarven-maulaxe
+    name: "Dwarven maulaxe"
+    type: weapon
+    price: 2500
+    weight: 5
+    proficiency: exotic
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 10
+    damageType: "B or S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [axes, hammers]
+    made: [metal]
+    note: "Proficient wielders can strike with the blunt back for bludgeoning damage."
+  - id: flambard
+    name: "Flambard"
+    type: weapon
+    price: 5000
+    weight: 6
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: [sunder]
+    hands: 2
+    strength: full
+    groups: [heavy-blades]
+    made: [metal]
+    note: "+4 on sunder attempts against weapons with wooden hafts when proficient. Without the proficiency, wield it as a bastard sword."
+  - id: garrote
+    name: "Garrote"
+    type: weapon
+    price: 300
+    weight: 1
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S"
+    special: [grapple]
+    hands: 2
+    strength: full
+    groups: []
+    made: []
+    note: "Only against a helpless or unaware foe; starting needs a grapple check without the −4 for lacking two hands. No sneak attack. A garroted foe needs concentration DC 20 + your CMB + spell level for verbal spells, and must hold its breath while you choke it."
+  - id: hanbo
+    name: "Hanbo"
+    type: weapon
+    price: 100
+    weight: 2
+    proficiency: simple
+    category: light
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: [monk, trip]
+    hands: 1
+    strength: full
+    groups: [monk]
+    made: [wood]
+  - id: launching-crossbow
+    name: "Launching crossbow"
+    type: weapon
+    price: 7500
+    weight: 8
+    proficiency: exotic
+    category: ranged
+    damage: null
+    critical: null
+    range: 30
+    damageType: "—"
+    special: []
+    hands: 2
+    strength: none
+    groups: [crossbows]
+    made: [metal, wood]
+    note: "Launches a splash weapon to 30 ft. Loading is a full-round action."
+  - id: rope-gauntlet
+    name: "Rope gauntlet"
+    type: weapon
+    price: 20
+    weight: 2
+    proficiency: exotic
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B or S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [close]
+    made: []
+    note: "Wrapping and soaking take 1 minute each and last a day; removing it takes a full round. You count as armed. Slashing only when proficient. −2 on precise hand tasks such as opening locks."
+  - id: shoanti-bolas
+    name: "Shoanti bolas"
+    type: weapon
+    price: 1500
+    weight: 2
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "B and P"
+    special: [trip]
+    hands: 1
+    strength: full
+    groups: [thrown]
+    made: [metal]
+    note: "A spiked bolas that deals lethal damage."
+  - id: sling-glove
+    name: "Sling glove"
+    type: weapon
+    price: 500
+    weight: 2
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 50
+    damageType: "B"
+    special: []
+    hands: 1
+    strength: full
+    ammo: sling-bullets
+    groups: [thrown]
+    made: []
+    note: "Loading is a free action with a free hand. −4 against an adjacent target; can't attack a creature in your space."
+  - id: stingchuck
+    name: "Stingchuck"
+    type: weapon
+    price: 0
+    weight: 9
+    consumable: true
+    proficiency: simple
+    category: ranged
+    damage: null
+    critical: null
+    range: 10
+    damageType: "—"
+    special: []
+    hands: 1
+    strength: none
+    groups: []
+    made: []
+    note: "A splash weapon of biting vermin. A hit deals 1d6 and the target makes DC 11 Fortitude or is nauseated for 1d3 rounds, taking 1 damage each nauseated round; splash deals 1. AoN prints no price."
+  - id: switchblade-knife
+    name: "Switchblade knife"
+    type: weapon
+    price: 500
+    weight: 1
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 10
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: [light-blades]
+    made: [metal]
+    note: "Opening it is a free action. A disguised handle needs DC 15 Perception to notice. Dagger rules apply."
+  - id: syringe-spear
+    name: "Syringe spear"
+    type: weapon
+    price: 10000
+    weight: 6
+    proficiency: martial
+    category: two-handed
+    damage: { small: "1d6", medium: "1d8" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 20
+    damageType: "P"
+    special: [brace]
+    hands: 2
+    strength: full
+    groups: [spears]
+    made: [metal, wood]
+    note: "A hit injects the reservoir's poison or potion; refilling takes 1 minute."
+  - id: thorn-bow
+    name: "Thorn bow"
+    type: weapon
+    price: 5000
+    weight: 2
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d4", medium: "1d6" }
+    critical: { threat: 20, multiplier: 3 }
+    range: 40
+    damageType: "P"
+    special: []
+    hands: 2
+    strength: penalty
+    ammo: arrows
+    groups: [bows]
+    made: [wood]
+    note: "Treat as a shortbow."
+  - id: war-razor
+    name: "War razor"
+    type: weapon
+    price: 800
+    weight: 1
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: [light-blades]
+    made: [metal]
+    note: "Folds into its handle: +2 on Sleight of Hand to conceal it."
+  - id: groaning-bullets
+    name: "Bullets, groaning"
+    type: ammunition
+    price: 20
+    weight: 0.5
+    bundle: 10
+    countsAs: sling-bullets
+    made: [metal]
+    note: "Moans audibly within 500 ft. of the flight path."
+  - id: thistle-arrows
+    name: "Thistle arrows"
+    type: ammunition
+    price: 100
+    weight: 0.15
+    bundle: 20
+    countsAs: arrows
+    made: [wood]
+    note: "A hit also deals its damage as bleed for 1d6 rounds. AoN prints no weight; the arrow weight is used."

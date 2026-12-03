@@ -24,7 +24,7 @@ describe('Ultimate Equipment gear', () => {
   it('attributes the gear and services to UE and filters them together', () => {
     const gear = coreCatalog.items.filter((entry) => entry.type === 'gear')
       .filter((entry) => entry.section !== 'wondrous' && coreCatalog.sourceIdByKind.items[entry.id] === 'ue');
-    expect(gear).toHaveLength(586);
+    expect(gear).toHaveLength(587);
     expect(gear.filter((entry) => entry.kit)).toHaveLength(28);
     expect(coreCatalog.services).toHaveLength(44);
     const disabled = characterCatalog(coreCatalog, { ...createCharacter(), disabledSources: ['ue'] });

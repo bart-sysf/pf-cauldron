@@ -141,7 +141,10 @@ function isCustomization(value: Record<string, unknown>): boolean {
     && (value.spikes === undefined || typeof value.spikes === 'boolean')
     && (value.throwing === undefined || typeof value.throwing === 'boolean')
     && (value.amentum === undefined || typeof value.amentum === 'boolean')
-    && (value.barding === undefined || value.barding === 'medium' || value.barding === 'large');
+    && (value.barding === undefined || value.barding === 'medium' || value.barding === 'large')
+    && (value.modification === undefined || idText(value.modification))
+    && (value.modificationChoice === undefined || idText(value.modificationChoice))
+    && (value.kilt === undefined || typeof value.kilt === 'boolean');
 }
 const wornIds = ['head', 'headband', 'eyes', 'neck', 'shoulders', 'body', 'chest', 'belt', 'wrists', 'hands', 'ring', 'feet', 'other'];
 const bonusTypeIds = ['untyped', 'dodge', 'morale', 'enhancement', 'deflection', 'natural', 'racial', 'insight', 'luck',

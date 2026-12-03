@@ -1,0 +1,51 @@
+# Adventurer's Armory 2 traits. Mechanics collected 2026-12-03 from Archives of Nethys; see PROVENANCE.md.
+kind: choice-options
+entries:
+  - id: "aa2-trait-amiable-briber"
+    name: "Amiable Briber"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "The first refused bribe doesn't worsen that person's attitude."
+    prerequisites: [{ kind: "special", note: "Absalom" }]
+    effects: []
+  - id: "aa2-trait-bountiful-herb-lore"
+    name: "Bountiful Herb-Lore"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Once a day, 10 minutes of foraging makes a magical consumable drunk within 1 minute count as a meal."
+    prerequisites: [{ kind: "special", note: "Cassomir" }]
+    effects: []
+  - id: "aa2-trait-eye-for-the-wondrous"
+    name: "Eye for the Wondrous"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "magic"
+    note: "Identify a magic item's properties with detect magic in 1 round."
+    prerequisites: [{ kind: "special", note: "Katapesh" }]
+    effects: []
+  - id: "aa2-trait-gifted-smuggler"
+    name: "Gifted Smuggler"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "Small objects hidden on you count as extraordinarily small for Sleight of Hand."
+    prerequisites: [{ kind: "special", note: "Ostenso" }]
+    effects: []
+  - id: "aa2-trait-master-messenger"
+    name: "Master Messenger"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "social"
+    note: "Failing a Bluff check to pass a message by 5 or more delivers no message instead of a wrong one."
+    prerequisites: [{ kind: "special", note: "Riddleport" }]
+    effects: []
+  - id: "aa2-trait-well-provisioned-adventurer"
+    name: "Well-Provisioned Adventurer"
+    groupId: "character-traits"
+    grantId: "character-traits"
+    traitList: "equipment"
+    note: "Choose an equipment package (arcane adept, daring bravo, holy warrior, lore seeker, mystic guide, questing knight, shadowy stalker, wilderness wanderer). Taken at creation, you get no starting gold."
+    prerequisites: []
+    effects: []

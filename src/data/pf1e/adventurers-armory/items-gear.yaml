@@ -1,0 +1,365 @@
+# Adventurer's Armory gear, alchemical items and animals. See PROVENANCE.md.
+kind: items
+entries:
+  - id: allnight
+    name: "Allnight"
+    type: gear
+    section: substance
+    price: 7500
+    weight: 0
+    consumable: true
+    onUse: { condition: item-allnight }
+    note: "Removes fatigue for 8 hours, then you are exhausted. −2 on skill checks while it lasts."
+  - id: authoritative-vestments
+    name: "Authoritative vestments"
+    type: gear
+    section: tool
+    price: 45000
+    weight: 15
+    wear: body
+    note: "Channel focus. Once activated, a swift-action Diplomacy check changes the attitude of every viewer within 60 ft., once per viewer per day."
+  - id: bachelor-snuff
+    name: "Bachelor snuff"
+    type: gear
+    section: substance
+    price: 100
+    weight: 0
+    consumable: true
+    note: "Inhaled; sterilizes a humanoid male for 1–3 days."
+  - id: barbarian-chew
+    name: "Barbarian chew"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 1
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "One extra round of rage, used first, if you rage within 1 hour; once per 24 hours."
+  - id: beast-lure
+    name: "Beast lure"
+    type: gear
+    section: substance
+    price: 3000
+    weight: 0.5
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "As Kaava musk, but draws one chosen kind of creature."
+  - id: bodybalm
+    name: "Bodybalm"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Boiled and drunk: the healer gets +5 alchemical on Heal checks for long-term care and treating poison or disease."
+  - id: canary
+    name: "Canary"
+    type: gear
+    section: animal
+    price: 4
+    weight: 0.56
+    animal: {}
+    note: "A pet used to detect bad air in mines."
+  - id: caydenbrew
+    name: "Caydenbrew (mug)"
+    type: gear
+    section: food
+    price: 5
+    weight: 0.5
+    consumable: true
+    note: "Absalom's standard beer."
+  - id: chains-of-contrition
+    name: "Chains of contrition"
+    type: gear
+    section: tool
+    price: 20000
+    weight: 2
+    note: "Channel focus: masterwork manacles with a good lock. Activated, +5 to Disable Device, Escape Artist and break DCs, +2 hardness and +4 hp for 24 hours."
+  - id: clear-ear
+    name: "Clear ear"
+    type: gear
+    section: substance
+    price: 1500
+    weight: 0
+    consumable: true
+    onUse: { condition: item-clear-ear }
+    note: "Takes effect after 2 hours for 6 hours: +2 alchemical on Perception and Knowledge, −2 on Charisma-based checks."
+  - id: consecrated-weapon
+    name: "Consecrated weapon (surcharge)"
+    type: gear
+    section: tool
+    price: 15000
+    weight: 2
+    note: "Channel focus added to any weapon. Activated with channel energy, the next hit within 24 hours adds half the channel damage (Will save at the channel DC, as Channel Smite). Usable by non-clerics."
+  - id: corentyn-wine
+    name: "Corentyn wine (bottle)"
+    type: gear
+    section: food
+    price: 1500
+    weight: 0.5
+    consumable: true
+  - id: distilled-terrap-sap
+    name: "Distilled terrap sap"
+    type: gear
+    section: substance
+    price: 3000
+    weight: 0.5
+    consumable: true
+    onUse: { condition: item-distilled-terrap-sap }
+    craft: { skill: craft-alchemy, dc: 15 }
+    note: "For 1d6 rounds, creatures within 20 ft. get +5 alchemical on saves against scent-based attacks and fail scent-based Perception."
+  - id: doctors-mask
+    name: "Doctor's mask"
+    type: gear
+    section: clothing
+    price: 5000
+    weight: 2
+    wear: head
+    effects: [{ kind: stat-modifier, stat: fort, value: 1, bonusType: circumstance, vs: "airborne toxins and scent-based effects" }]
+  - id: doctors-outfit
+    name: "Doctor's outfit"
+    type: gear
+    section: clothing
+    price: 15000
+    weight: 6
+    wear: body
+    effects: [{ kind: stat-modifier, stat: fort, value: 2, bonusType: circumstance, vs: "contact diseases" }]
+  - id: eyeglasses
+    name: "Eyeglasses"
+    type: gear
+    section: tool
+    price: 500
+    weight: 0
+    wear: eyes
+    note: "Corrects poor sight or magnifies detail."
+  - id: flayleaf
+    name: "Flayleaf"
+    type: gear
+    section: substance
+    price: 2000
+    weight: 0
+    consumable: true
+    onUse: { condition: item-flayleaf }
+    note: "Smoked: immune to pain for 4 hours, −5 on saves against mind-affecting effects."
+  - id: flotation-device
+    name: "Flotation device"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 2
+    holdable: true
+    heldHands: 1
+    heldEffects: [{ kind: skill-modifier, skill: swim, value: 1, bonusType: circumstance }]
+  - id: hallowed-chalice
+    name: "Hallowed chalice"
+    type: gear
+    section: tool
+    price: 20000
+    weight: 0
+    note: "Channel focus: charged liquid that a faith member drinks heals or harms as your channel, within 24 hours."
+  - id: instrument-of-the-divine
+    name: "Instrument of the divine"
+    type: gear
+    section: tool
+    price: 20000
+    weight: 3
+    note: "Channel focus: masterwork instrument. Activated, a faith member gets a sacred or profane bonus equal to your channel dice on the next Perform check."
+  - id: kaava-musk
+    name: "Kaava musk"
+    type: gear
+    section: substance
+    price: 4000
+    weight: 0.5
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Marks a target as prey: scent detects it at 5× range, pinpoints it within 25 ft. and tracks it at +5. Washes off in water within 1 round, else fades over days."
+  - id: linnorm-mead
+    name: "Linnorm mead (mug)"
+    type: gear
+    section: food
+    price: 5
+    weight: 0.5
+    consumable: true
+  - id: lock-of-the-saved
+    name: "Lock of the saved (surcharge)"
+    type: gear
+    section: tool
+    price: 5000
+    weight: 1
+    note: "Channel focus added to a lock: +5 Disable Device and break DC, +2 hardness and +4 hp for 24 hours or until opened."
+  - id: meditation-crystal
+    name: "Meditation crystal"
+    type: gear
+    section: tool
+    price: 10000
+    weight: 1
+    note: "Channel focus: a monk or paladin of the faith meditates 1 minute to regain 1 ki point or one lay on hands."
+  - id: mwangi-coffee
+    name: "Mwangi coffee (cup)"
+    type: gear
+    section: food
+    price: 3
+    weight: 0.5
+    consumable: true
+  - id: night-tea
+    name: "Night tea"
+    type: gear
+    section: substance
+    price: 10
+    weight: 0
+    consumable: true
+    note: "Drunk daily, sterilizes a humanoid female."
+  - id: pesh
+    name: "Pesh"
+    type: gear
+    section: substance
+    price: 2000
+    weight: 0
+    consumable: true
+    onUse: { condition: item-pesh }
+    note: "Refined: 15 temporary hp for 1 hour, +2 morale on saves against fear and −4 Dex and Wis for 1 day. Addictive (Fortitude DC 10)."
+  - id: pickle-extractor
+    name: "Pickle extractor"
+    type: gear
+    section: tool
+    price: 2
+    weight: 2
+  - id: pocket-watch
+    name: "Pocket watch"
+    type: gear
+    section: tool
+    price: 25000
+    weight: 1
+  - id: printing-press
+    name: "Printing press (1-page)"
+    type: gear
+    section: tool
+    price: 25000
+    weight: 150
+    note: "About five pages a minute."
+  - id: pump-water-canister
+    name: "Pump water canister"
+    type: gear
+    section: adventuring
+    price: 7500
+    weight: 5
+    note: "Holds 4 gallons (37 lb. full). A standard action sprays 1 gallon up to 10 ft. and puts out a nonmagical fire in one square."
+  - id: sanctified-rings
+    name: "Sanctified rings (pair)"
+    type: gear
+    section: tool
+    price: 500
+    weight: 0
+    note: "Channel focus: if one wearer dies or removes the ring, the other cracks and its wearer knows why."
+  - id: sanctified-shield
+    name: "Sanctified shield (surcharge)"
+    type: gear
+    section: tool
+    price: 10000
+    weight: 0
+    note: "Channel focus added to a shield: +1 sacred or profane bonus to AC for 24 hours or until the wearer is hit."
+  - id: spear-thrower
+    name: "Spear-thrower"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 1
+    note: "Doubles the range increment of a dart, javelin or shortspear; loading is a move action."
+  - id: spiked-focus-ward
+    name: "Spiked focus ward"
+    type: gear
+    section: tool
+    price: 10000
+    weight: 2
+    note: "Channel focus hammered into a surface: releases half-strength channel energy when a Small or larger creature touches it within 24 hours."
+  - id: swim-fins
+    name: "Swim fins"
+    type: gear
+    section: clothing
+    price: 10
+    weight: 5
+    wear: feet
+    note: "+10 ft. swim speed; base speed drops to 5 ft. Donning takes 5 rounds."
+  - id: teaching-staff
+    name: "Teaching staff"
+    type: gear
+    section: tool
+    price: 7500
+    weight: 5
+    note: "Channel focus: faith members get a bonus equal to your channel dice on Knowledge (religion) for 1 minute."
+  - id: prophecies-of-kalistrade
+    name: "The Prophecies of Kalistrade"
+    type: gear
+    section: tool
+    price: 7500
+    weight: 10
+  - id: thermometer
+    name: "Thermometer"
+    type: gear
+    section: tool
+    price: 2500
+    weight: 1
+  - id: trespassers-boot
+    name: "Trespasser's boot"
+    type: gear
+    section: adventuring
+    price: 80
+    weight: 2
+    note: "Trap (CR 1/2): Perception DC 20, Disable Device DC 20; +10 melee, 2d4 and holds the target. Escape: DC 20 Disable Device or Escape Artist, DC 24 Strength."
+  - id: vest
+    name: "Vest"
+    type: gear
+    section: clothing
+    price: 10
+    weight: 0.5
+    priceRange: { min: 10, max: 5000 }
+    wear: body
+  - id: uskwood-bat
+    name: "Bat, Uskwood"
+    type: gear
+    section: animal
+    price: 5000
+    weight: 2
+    animal: {}
+    note: "A pet."
+  - id: osirian-wise-eye-cat
+    name: "Cat, Osirian wise-eye"
+    type: gear
+    section: animal
+    price: 600
+    weight: 8
+    animal: {}
+    note: "A pet."
+  - id: nex-gecko
+    name: "Lizard, Nex gecko"
+    type: gear
+    section: animal
+    price: 1200
+    weight: 0.25
+    animal: {}
+    note: "A pet."
+  - id: verduran-owl
+    name: "Owl, Verduran"
+    type: gear
+    section: animal
+    price: 2000
+    weight: 3
+    animal: {}
+    note: "A pet."
+  - id: blue-rat
+    name: "Rat, blue"
+    type: gear
+    section: animal
+    price: 100
+    weight: 1
+    animal: {}
+    note: "A pet."
+  - id: vision-toad
+    name: "Toad, vision"
+    type: gear
+    section: animal
+    price: 1000
+    weight: 0.31
+    animal: {}
+    note: "Licking its skin is a mild hallucinogen."
