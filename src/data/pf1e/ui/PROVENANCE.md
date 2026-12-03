@@ -30,6 +30,7 @@ its Archives of Nethys page.
   Getaway (vigilante); Cat and Mouse, Enrage Opponent, Lightning Draw and
   Structural Strike (swashbuckler); True Deception (master of disguise talent);
   Fey Spell Lore and Fey Spell Versatility (per-character spell lists).
+- Fencing Grace and Starry Grace now use Dexterity for damage when it gives the higher modifier and the other hand is free.
 - `features-feats.yaml` holds one stance per style feat (Fox, Owl and Street
   Style). The combat Options panel switches it on and off.
 - `class-choice-options.yaml` adds the three teamwork feats to the inquisitor's

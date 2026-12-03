@@ -51,6 +51,8 @@ a GM-approved divine concept with compatible domains.
 - Alignment uses the lawful, neutral and chaotic axis and the good, neutral and
   evil axis, with Neutral at the center. [Alignment](https://legacy.aonprd.com/coreRulebook/additionalRules.html#alignment)
 
+Agile Maneuvers uses Dexterity for CMB, and Intimidating Prowess adds Strength to Intimidate.
+
 ## Passive magic items reprinted in Ultimate Equipment
 
 `items-magic.yaml` holds 19 passive worn items that the Core Rulebook prints and

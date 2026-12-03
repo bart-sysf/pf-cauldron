@@ -19,7 +19,7 @@ const more = computed(() => [
   { id: 'init', label: 'Init', text: signed(stats.value.initiative), tone: tone(stats.value.initiative, plain.value.initiative) },
   { id: 'speed', label: 'Speed', text: stats.value.speed === null ? '—' : `${stats.value.speed} ft`, tone: tone(stats.value.speed, plain.value.speed) },
 ]);
-const parts = computed(() => props.combat.acParts.map(({ label, value }) => `${label} ${signed(value)}`).join(' · '));
+const parts = computed(() => props.combat.acParts.map(({ label, value, source }) => `${label} ${signed(value)}${source ? ` (${source})` : ''}`).join(' · '));
 const flags = computed(() => props.combat.combatFlags);
 const denied = computed(() => flags.value.has('denied-dex') || (flags.value.has('flat-footed') && !props.combat.uncannyDodge));
 const situational = computed(() => {

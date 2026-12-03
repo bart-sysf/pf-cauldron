@@ -21,7 +21,8 @@ entries:
     category: combat
     note: "Benefit: You add your Dexterity bonus to your base attack bonus and size bonus when determining your Combat Maneuver Bonus (see Combat) instead of your Strength bonus."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: "ability-substitute", ability: "dex", from: ["str"], target: "cmb" }
   - id: alertness
     name: "Alertness"
     category: general
@@ -803,7 +804,8 @@ entries:
     category: combat
     note: "Benefit: Add your Strength modifier to Intimidate skill checks in addition to your Charisma modifier."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: "skill-modifier", skill: "intimidate", value: { ability: "str" } }
   - id: iron-will
     name: "Iron Will"
     category: general

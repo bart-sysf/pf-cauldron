@@ -1,0 +1,8 @@
+kind: feats
+entries:
+  - id: test-ability-substitution
+    name: Test ability substitution
+    category: general
+    prerequisites: []
+    effects:
+      - EFFECT

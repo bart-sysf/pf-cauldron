@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { abilityAbbr } from '../engine/ability-substitution';
 import { conditionalAmount, vsText } from '../engine/features';
 import { signed, type TableProps } from './useTable';
 
 const props = defineProps<TableProps>();
 
-const saveAbility = { fort: 'con', ref: 'dex', will: 'wis' } as const;
 const saveNames = { fort: 'Fortitude', ref: 'Reflex', will: 'Will' } as const;
 const saves = computed(() => (['fort', 'ref', 'will'] as const).map((id) => {
   const total = props.result.stats[id];
   const before = props.result.baseline.stats[id];
-  const ability = saveAbility[id];
-  const effects = props.result.abilityEffects[ability];
+  const { ability, source } = props.result.saveAbilities[id];
+  const sources = [...new Set([...(source ? [source] : []), ...props.result.abilityEffects[ability].map((effect) => effect.source)])];
   const modifier = props.result.currentAbilities[ability].modifier;
   const parts = [
     `Base ${signed(props.result.baseSaves[id])}`,
-    ...(modifier === null ? [] : [`${ability[0]!.toUpperCase()}${ability.slice(1)} ${signed(modifier)}${effects.length ? ` (${[...new Set(effects.map(({ source }) => source))].join(', ')})` : ''}`]),
+    ...(modifier === null ? [] : [`${abilityAbbr(ability)} ${signed(modifier)}${sources.length ? ` (${sources.join(', ')})` : ''}`]),
     ...props.result.saveParts[id].filter(({ ignored }) => !ignored).map(({ source, value }) => `${source} ${signed(value)}`),
   ];
   const tone = total === null || before === null || total === before ? undefined : total < before ? 'lower' : 'higher';

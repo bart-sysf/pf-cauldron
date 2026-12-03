@@ -14,6 +14,7 @@ the [Open Game License](../core/OGL-1.0a.txt). All files were collected on
   Vehicle and siege feats, and feats that need a class or
   archetype Cauldron doesn't have yet, are left out until those land.
   [UC feats](https://legacy.aonprd.com/ultimateCombat/ultimateCombatFeats.html)
+- Guided Hand now uses Wisdom on attacks with the deity’s favored weapon when Wisdom gives the higher modifier.
 - `features-feats.yaml` holds one stance per style feat. The combat Options
   panel switches it on and off.
 - `class-choice-options.yaml` adds the 17 Ultimate Combat teamwork feats to the

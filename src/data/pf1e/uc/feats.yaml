@@ -832,7 +832,8 @@ entries:
     prerequisites:
       - { kind: class-feature, id: channel-energy }
       - { kind: feat, id: channel-smite }
-    effects: []
+    effects:
+      - { kind: ability-substitute, ability: wis, from: [str, dex], target: attack, weapon: deity-favored, mode: best }
   - id: hammer-the-gap
     name: "Hammer the Gap"
     category: combat

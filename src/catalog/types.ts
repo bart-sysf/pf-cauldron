@@ -63,6 +63,8 @@ export interface PowerCombat {
   effect?: string;
 }
 
+export type SubstituteTarget = 'skill' | 'fort' | 'ref' | 'will' | 'ac' | 'cmb' | 'cmd' | 'initiative' | 'attack' | 'damage';
+
 export type Effect =
   | { kind: 'ability-adjustment'; ability: AbilityId | 'chosen'; value: number }
   | { kind: 'extra-feat'; id: string; category: 'general' | 'combat'; count: number; trait?: string }
@@ -77,6 +79,8 @@ export type Effect =
   | { kind: 'untrained-skill'; skill: SkillTarget; minLevel?: number }
   | { kind: 'skill-unavailable'; abilities: AbilityId[]; except: string[]; when: string }
   | { kind: 'skill-substitute'; from: string; skills: string[] }
+  | { kind: 'ability-substitute'; ability: AbilityId; from: AbilityId[]; target: SubstituteTarget; skill?: SkillTarget;
+      mode?: 'best'; weapon?: string; attack?: 'melee' | 'thrown' | 'ranged'; oneHanded?: true }
   | { kind: 'defense'; defense: DefenseKind; label: string; value?: Amount; stacks?: boolean; when?: string; minLevel?: number; maxLevel?: number }
   | { kind: 'rule-feature'; id: string }
   | { kind: 'language'; id: string }

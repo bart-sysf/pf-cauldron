@@ -261,7 +261,8 @@ entries:
       - { kind: minimum-ability, ability: dex, value: 13 }
       - { kind: feat, id: weapon-finesse }
       - { kind: feat, id: weapon-focus-rapier }
-    effects: []
+    effects:
+      - { kind: ability-substitute, ability: dex, from: [str], target: damage, weapon: rapier, attack: melee, oneHanded: true, mode: best }
   - id: fleeting-spell
     name: "Fleeting Spell"
     category: general
@@ -695,7 +696,8 @@ entries:
       - { kind: minimum-ability, ability: dex, value: 13 }
       - { kind: feat, id: weapon-finesse }
       - { kind: feat, id: weapon-focus-starknife }
-    effects: []
+    effects:
+      - { kind: ability-substitute, ability: dex, from: [str], target: damage, weapon: starknife, attack: melee, oneHanded: true, mode: best }
   - id: street-carnage
     name: "Street Carnage"
     category: combat
