@@ -1,0 +1,128 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { loadCatalog } from '../src/catalog/load';
+import { files, extension } from './catalog-files';
+
+describe('catalog', () => {
+  it.each([
+    ['unknown-trait', '{ kind: race, raceId: gnome }', /trait: unknown racial trait unknown-trait/],
+    ['dwarf-stonecunning', '{ kind: race, raceId: gnome }', /trait: unknown racial trait dwarf-stonecunning/],
+    ['test-race-power', '{ kind: race, raceId: gnome }', /trait: unknown racial trait test-race-power/],
+    ['gnome-gnome-magic', '{ kind: class, classId: fighter, level: 1 }', /trait: unknown racial trait gnome-gnome-magic/],
+  ])('validates a linked racial trait %s from %s', (trait, source, error) => {
+    const yaml = `kind: features
+entries:
+  - id: test-race-power
+    name: Test racial power
+    source: ${source}
+    trait: ${trait}
+    summary: A test power.
+    effects: []
+`;
+    expect(() => loadCatalog({ ...files(), 'test-features.yaml': yaml })).toThrow(error);
+  });
+
+  it('rejects a minimum ability gate on a feature with effects', () => {
+    const yaml = `kind: features
+entries:
+  - id: test-race-power
+    name: Test racial power
+    source: { kind: race, raceId: gnome }
+    minimumAbility: { ability: cha, value: 11 }
+    summary: A test power.
+    effects: [{ kind: skill-modifier, skill: stealth, value: 2 }]
+`;
+    expect(() => loadCatalog({ ...files(), 'test-features.yaml': yaml }))
+      .toThrow(/minimumAbility only gates uses; move effects to another feature/);
+  });
+
+  it('rejects a natural attack suppressed by an unknown state', () => {
+    const yaml = `kind: features
+entries:
+  - id: test-race-power
+    name: Test racial power
+    source: { kind: race, raceId: gnome }
+    summary: A test power.
+    effects:
+      - { kind: natural-attack, id: bite, name: Bite, damage: { small: 1d3, medium: 1d4 }, damageType: B/P/S, unless: missing-state }
+`;
+    expect(() => loadCatalog({ ...files(), 'test-features.yaml': yaml })).toThrow(/unless: unknown state missing-state/);
+  });
+
+  it('rejects duplicate IDs with file and field', () => {
+    expect(() => loadCatalog({...files(), 'z-duplicate.yaml': 'kind: languages\nentries:\n  - id: common\n    name: Duplicate\n'})).toThrow(/z-duplicate.yaml.*entries.0.id.*duplicate.*languages.yaml/i);
+  });
+  it('rejects a without-class-feature prerequisite for an unknown option', () => {
+    const input = files();
+    input['class-choice-grants.yaml'] = input['class-choice-grants.yaml']!.replace('ids: [ranger-bond-animal]', 'ids: [unknown-bond]');
+    expect(() => loadCatalog(input)).toThrow(/class-choice-grants.yaml.*prerequisites.1.ids.*unknown-bond/);
+  });
+  it('reserves ids that start with hb- for homebrew', () => {
+    expect(() => loadCatalog({ ...files(), 'z-reserved.yaml': 'kind: languages\nentries:\n  - id: hb-reserved\n    name: Reserved\n' }))
+      .toThrow(/z-reserved.yaml.*IDs starting with hb- are reserved for homebrew/);
+  });
+  it('rejects unknown references with file and field', () => {
+    const input = files();
+    input['classes.yaml'] = input['classes.yaml']!.replace('climb', 'unknown-skill');
+    expect(() => loadCatalog(input)).toThrow(/classes.yaml.*classSkills.*unknown-skill/);
+  });
+  it.each([
+    ['missing-mount', /companion.*unknown reference missing-mount/],
+    ['horse', /druid-companion-horse is already listed by horse/],
+  ])('rejects an invalid companion reference %s', (id, error) => {
+    const input = files();
+    input['class-choice-options.yaml'] = input['class-choice-options.yaml']!.replace(
+      '  - id: druid-companion-horse', `  - id: druid-companion-horse
+    companion: ${id}`,
+    );
+    expect(() => loadCatalog(input)).toThrow(error);
+  });
+  it.each([
+    ['missing-class', /alternateOf.*unknown reference missing-class/],
+    ['fighter', /alternateOf.*cannot itself be an alternate class/],
+  ])('rejects an invalid alternate class reference %s', (id, error) => {
+    const input = files();
+    input['classes.yaml'] = input['classes.yaml']!.replace('  - id: fighter', `  - id: fighter
+    alternateOf: ${id}`);
+    expect(() => loadCatalog(input)).toThrow(error);
+  });
+  it('rejects a state ID shared by unrelated classes', () => {
+    const input = files();
+    input['features-classes.yaml'] += `
+  - id: test-fighter-state
+    name: Test fighter state
+    summary: Test state.
+    source: { kind: class, classId: fighter, featureId: bravery }
+    state: { id: rage, name: Raging }
+    effects: []
+`;
+    expect(() => loadCatalog(input)).toThrow(/duplicate state ID rage/);
+  });
+  it('rejects malformed effects with their source path', () => {
+    expect(() => loadCatalog({...files(), 'fixtures/malformed.yaml': readFileSync(new URL('./fixtures/catalog/malformed.yaml', import.meta.url), 'utf8')})).toThrow(/fixtures\/malformed.yaml.*effects.0.kind/);
+  });
+  it('loads a YAML-only extension through the same entry point', () => {
+    const catalog = loadCatalog({ ...files(), ...extension() });
+    expect(catalog.manifests.map(({ id }) => id)).toEqual(['core', 'test-training']);
+    expect(catalog.sourceById['test-resolute']).toBe('Test Training Notes');
+    expect(catalog.feats.find(f => f.id === 'test-resolute')).toMatchObject({category:'combat', prerequisites:[{kind:'minimum-ability',ability:'wis',value:13}],effects:[{kind:'stat-modifier',stat:'will',value:1}]});
+  });
+  it('rejects unsupported prerequisites with their field', () => {
+    const input = files();
+    input['feats.yaml'] = input['feats.yaml']!.replace('minimum-ability', 'unknown-prerequisite');
+    expect(() => loadCatalog(input)).toThrow(/feats.yaml.*prerequisites.\d+.kind/);
+  });
+  it('rejects duplicate slot IDs', () => {
+    const input = files();
+    input['races.yaml'] = input['races.yaml']!.replace('human-bonus', 'fighter-bonus');
+    expect(() => loadCatalog(input)).toThrow(/races.yaml.*effects.0.id.*duplicate slot/);
+  });
+  it('rejects duplicate YAML keys rather than silently replacing content', () => {
+    expect(() => loadCatalog({...files(), 'broken.yaml':'kind: feats\nkind: skills\nentries: []\n'})).toThrow(/broken.yaml.*unique/i);
+  });
+  it('rejects invalid numeric fields', () => {
+    const input = files();
+    input['classes.yaml'] = input['classes.yaml']!.replace('hitDie: 10', 'hitDie: -1');
+    expect(() => loadCatalog(input)).toThrow(/classes.yaml.*hitDie/);
+  });
+});
