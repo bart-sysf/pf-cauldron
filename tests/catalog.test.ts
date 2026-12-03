@@ -782,6 +782,8 @@ describe('archetype options', () => {
     [{ replaces: [{ featureId: 'bravery', levels: [1] }] }, 'archetype.replaces.0.levels: fighter has no bravery at level 1'],
     [{ alters: [{ featureId: 'bravery', levels: [1] }] }, 'archetype.alters.0.levels: fighter has no bravery at level 1'],
     [{ adds: [{ level: 1, features: ['Missing'], featureIds: ['missing'] }] }, 'archetype.adds.0.featureIds: unknown reference missing'],
+    [{ adds: [{ level: 1, features: ['Bravery'], featureIds: ['bravery'] }] }, 'archetype.adds.0.featureIds: unknown reference bravery'],
+    [{ adds: [{ level: 1, features: ['Bravery'], featureIds: ['fighter-bravery'] }] }, 'archetype.adds.0.featureIds: unknown reference fighter-bravery'],
     [{ removesGrants: [{ id: 'missing' }] }, 'archetype.removesGrants.0.id: unknown reference missing'],
     [{ removesGrants: [{ id: 'fighter-weapon-training', levels: [1] }] }, 'archetype.removesGrants.0.levels: fighter-weapon-training has no level 1'],
     [{ bonusFeats: [{ grantId: 'missing', teamwork: true }] }, 'archetype.bonusFeats.0.grantId: unknown reference missing'],

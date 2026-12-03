@@ -360,9 +360,10 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     const added = archetypeFeatures.get(classId) ?? new Set<string>();
     for (const [index, { featureIds }] of (archetype.adds ?? []).entries()) {
       for (const id of featureIds) {
-        const exists = catalog.features.some(({ source }) =>
-          source.kind === 'class' && source.classId === classId && 'featureId' in source && source.featureId === id);
-        if (!exists) fail(`${at}.adds.${index}.featureIds`, `unknown reference ${id}`);
+        const source = powers.get(id)?.source;
+        if (source?.kind !== 'class' || source.classId !== classId || !('featureId' in source) || source.featureId !== id) {
+          fail(`${at}.adds.${index}.featureIds`, `unknown reference ${id}`);
+        }
         added.add(id);
       }
     }
