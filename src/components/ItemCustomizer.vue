@@ -27,6 +27,7 @@ const strengthened = ref(false);
 const spikes = ref(false);
 const throwing = ref(false);
 const amentum = ref(false);
+const barding = ref<'' | 'medium' | 'large'>('');
 const choices = reactive<Record<string, string>>({});
 const abilitySearch = ref('');
 
@@ -52,6 +53,7 @@ function open(target: { item: Item; size: 'small' | 'medium'; strengthRating?: n
   spikes.value = Boolean(entry?.spikes);
   throwing.value = Boolean(entry?.throwing);
   amentum.value = Boolean(entry?.amentum);
+  barding.value = entry?.barding ?? '';
   abilitySearch.value = '';
   for (const key of Object.keys(choices)) delete choices[key];
   Object.assign(choices, entry?.choices ?? {});
@@ -75,6 +77,7 @@ const double = computed(() => isDouble(item.value));
 const canSpike = computed(() => item.value?.type === 'armor' || (item.value?.type === 'shield' && item.value.id !== 'tower-shield' && item.value.id !== 'buckler'));
 const canThrow = computed(() => item.value?.type === 'shield' && Boolean(item.value.bash));
 const canWind = computed(() => item.value?.id === 'javelin');
+const canBard = computed(() => item.value?.type === 'armor');
 const ammunition = computed(() => item.value?.type === 'ammunition');
 
 const custom = computed<Customization>(() => normalizeCustom(props.catalog, {
@@ -82,6 +85,7 @@ const custom = computed<Customization>(() => normalizeCustom(props.catalog, {
   enhancement: first.enhancement, abilities: first.abilities, choices,
   second: double.value ? { enhancement: second.enhancement, abilities: second.abilities } : undefined, spikes: spikes.value,
   throwing: canThrow.value && throwing.value, amentum: canWind.value && amentum.value,
+  barding: canBard.value && barding.value ? barding.value : undefined,
 }));
 const entryLike = computed(() => ({ itemId: item.value?.id ?? '', size: base.size, strengthRating: base.strengthRating, ...custom.value }));
 const problem = computed(() => item.value ? validateCustomization(props.catalog, entryLike.value) : undefined);
@@ -157,6 +161,14 @@ function submit(loot = false) {
         <div v-if="canSpike" class="field customizer-check">
           <span class="check-spacer" aria-hidden="true">&nbsp;</span>
           <label class="check-row"><input v-model="spikes" type="checkbox" /> {{ item.type === 'armor' ? 'Armor spikes' : 'Shield spikes' }}</label>
+        </div>
+        <div v-if="canBard" class="field">
+          <label for="customizer-barding">Barding</label>
+          <select id="customizer-barding" v-model="barding">
+            <option value="">None</option>
+            <option value="medium">Medium mount</option>
+            <option value="large">Large mount</option>
+          </select>
         </div>
         <div v-if="canThrow" class="field customizer-check">
           <span class="check-spacer" aria-hidden="true">&nbsp;</span>
