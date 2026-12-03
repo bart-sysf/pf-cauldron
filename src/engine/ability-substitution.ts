@@ -16,16 +16,20 @@ export interface AbilityChoice {
 export const abilityAbbr = (ability: AbilityId) => ability[0]!.toUpperCase() + ability.slice(1);
 
 /** Select a replacement using a stat's own units, such as scaled weapon damage. */
-export function chooseAbilityValue(ordinary: AbilityChoice, substitutes: readonly (Substitute & { modifier: number | null })[]): AbilityChoice {
+export function chooseAbilityValue(ordinary: AbilityChoice,
+  substitutes: readonly (Substitute & { modifier: number | null; replacePriority?: number })[]): AbilityChoice {
   type Candidate = AbilityChoice & { modifier: number; source: string };
   let replace: Candidate | undefined;
   let best: Candidate | undefined;
-  for (const { ability, from, modifier, source, best: optional } of substitutes) {
+  let highestPriority = -Infinity;
+  for (const { ability, from, modifier, replacePriority, source, best: optional } of substitutes) {
     if (modifier === null || !from.includes(ordinary.ability)) continue;
+    const priority = replacePriority ?? modifier;
     if (optional) {
       if (!best || modifier > best.modifier) best = { ability, modifier, source };
-    } else if (!replace || modifier > replace.modifier) {
+    } else if (priority > highestPriority) {
       replace = { ability, modifier, source };
+      highestPriority = priority;
     }
   }
   const current = replace ?? ordinary;

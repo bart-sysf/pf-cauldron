@@ -462,7 +462,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const ordinaryDamage = strengthDamage(weapon, mode, damageGrip, strength, rating);
     const damageSubstitutes = weapon.strength === 'full' && mode !== 'ranged'
       ? matching.filter(({ target }) => target === 'damage').map((sub) => ({
-        ...sub, modifier: strengthDamage(weapon, mode, damageGrip, sub.modifier, rating),
+        ...sub, replacePriority: sub.modifier, modifier: strengthDamage(weapon, mode, damageGrip, sub.modifier, rating),
       })) : [];
     const damageChoice = chooseAbilityValue({ ability: 'str', modifier: ordinaryDamage }, damageSubstitutes);
     const strengthPart = damageChoice.modifier ?? ordinaryDamage;

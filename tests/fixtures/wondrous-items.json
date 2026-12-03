@@ -4605,6 +4605,15 @@
     "ability": "str",
     "value": 4,
     "bonusType": "enhancement"
+   },
+   {
+    "kind": "ability-substitute",
+    "ability": "str",
+    "from": [
+     "dex"
+    ],
+    "target": "attack",
+    "attack": "thrown"
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/belts.html#Belt-of-Mighty-Hurling-Greater",
@@ -4624,6 +4633,15 @@
     "ability": "str",
     "value": 2,
     "bonusType": "enhancement"
+   },
+   {
+    "kind": "ability-substitute",
+    "ability": "str",
+    "from": [
+     "dex"
+    ],
+    "target": "attack",
+    "attack": "thrown"
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/belts.html#Belt-of-Mighty-Hurling-lesser",

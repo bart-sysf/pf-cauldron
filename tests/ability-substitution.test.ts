@@ -128,6 +128,21 @@ it('compares damage after off-hand scaling and keeps a negative replacement in f
   expect(weaponView([rapier], [{ ...sub, best: false, modifier: -2 }], 2, 3).lines[0]?.damage).toBe('1d6-2');
 });
 
+it('ranks mandatory damage replacements before grip rounding', () => {
+  const substitutes: WeaponSubstitute[] = [
+    { ...fencing, oneHanded: undefined, best: false, modifier: 2 },
+    { ...fencing, oneHanded: undefined, best: false, modifier: 3, ability: 'wis', source: 'Test feat' },
+  ];
+  const view = weaponView([equipped('dagger'), equipped('rapier', 'off')], substitutes, 1, 2, {
+    combat: {
+      bab: 1, feats: new Set(), options: undefined, flags: new Set(), includeCarried: true, freeAmmo: false,
+      mounted: false, mightyCharge: false, supremeCharge: false, attackParts: { melee: [], ranged: [] },
+      damageParts: [], meleeDamageParts: [], attackPenalty: 0, abilityLabels: { str: 'Str', dex: 'Dex' },
+    },
+  });
+  expect(view.twoWeapon?.off.breakdown.damage).toContainEqual({ label: 'Wis (Test feat)', value: 1 });
+});
+
 it('replaces Dexterity with Strength only on the thrown dagger line', () => {
   const dagger = equipped('dagger');
   const plain = weaponView([dagger], [], 3, 1);
