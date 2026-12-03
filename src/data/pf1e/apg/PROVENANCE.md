@@ -102,3 +102,9 @@ The rules notes are original text.
 ## Specific magic armor and shields
 
 `items-specific-armor.yaml` adds 17 Advanced Player's Guide armors and 2 shields with original summaries. Giant-hide armor has one record per giant kind; the stone, fire and frost giant hides share a price. Ultimate Equipment reprints all 19. Mistmail's fog form and Folding plate's brooch stay in the notes, and their powers only record their use.
+
+## Class archetypes
+
+Options are in `class-choice-options-archetypes.yaml` and feature rules are in `features-archetypes.yaml`. Rules checked on 2026-12-03. [Archer](https://www.d20pfsrd.com/classes/core-classes/fighter/archetypes/paizo-fighter-archetypes/archer/), [Two-Handed Fighter](https://www.d20pfsrd.com/classes/core-classes/fighter/archetypes/paizo-fighter-archetypes/two-handed-fighter/), [Scout](https://www.d20pfsrd.com/classes/core-classes/rogue/archetypes/paizo-rogue-archetypes/scout/), [Thug](https://www.d20pfsrd.com/classes/core-classes/rogue/archetypes/paizo-rogue-archetypes/thug/), [Guide](https://www.d20pfsrd.com/classes/core-classes/ranger/archetypes/paizo-ranger-archetypes/guide/).
+
+Other archetypes join with the class options wave.

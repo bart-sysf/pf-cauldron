@@ -9,7 +9,7 @@ Cauldron is a free Pathfinder First Edition (PF1e) character builder and play sh
 - Rules from the Core Rulebook, Advanced Player's Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic, Ultimate Campaign, Ultimate Intrigue and Ultimate Wilderness, plus optional Carrion Crown campaign traits and Dungeoneer's Handbook weapon properties.
 - Ultimate Wilderness adds 90 feats, 49 spells and 51 gear and item property records.
 - A step-by-step builder with traits, feats, spells, skills and languages.
-- Levels 1–20 with multiclassing.
+- Levels 1–20 with multiclassing and archetypes for Fighter, Rogue and Ranger.
 - A play sheet for the table: combat, spells, conditions, rest and an inventory with a gold log.
 - Crafting, companions and mounts.
 - Per-character homebrew items and boons.

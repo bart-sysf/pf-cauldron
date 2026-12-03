@@ -94,8 +94,9 @@ const slotReason = computed(() => isFeats.value ? undefined : slot.value?.reason
 const compactLanguages = (entry?: EvaluatedChoiceGroup) => entry?.id === standardGroups.languages && entry.allowed === 0;
 const tileGroup = (entry?: EvaluatedChoiceGroup) => !!entry && entry.id !== featWorkspaceId && !compactLanguages(entry) && usesTiles(entry);
 const stacked = computed(() => tileGroup(group.value));
+const archetypeSlot = (slot: EvaluatedChoiceSlot) => slot.id.split(':')[0].endsWith('-archetype');
 const hasDetails = computed(() => !stacked.value
-  || (group.value?.slots.some((entry) => entry.options.some(({ id }) => showsTileDetails(entry, id))) ?? false));
+  || (group.value?.slots.some((entry) => !archetypeSlot(entry) && entry.options.some(({ id }) => showsTileDetails(entry, id))) ?? false));
 const singleSlot = computed(() => (group.value?.slots.length ?? 0) === 1);
 const knownLanguages = computed(() => group.value?.id === standardGroups.languages && group.value.granted.length
   ? group.value.granted.map(({ name }) => name).join(', ') : '');
@@ -106,7 +107,8 @@ const firstWithRoom = (slots: EvaluatedChoiceSlot[] | undefined) => slots?.find(
 const openSlot = computed(() => !stacked.value ? undefined
   : singleSlot.value ? group.value?.slots[0] : group.value?.slots.find((entry) => entry.id === openTargetId.value));
 const openTiles = computed(() => openSlot.value ? choiceTiles(openSlot.value) : []);
-const unavailableCount = computed(() => openTiles.value.filter((tile) => tile.unavailable).length);
+const unavailableCount = computed(() => openSlot.value && archetypeSlot(openSlot.value)
+  ? 0 : openTiles.value.filter((tile) => tile.unavailable).length);
 const domainGrant = computed(() => domainGrants.find((grant) => openSlot.value?.id.startsWith(`${grant}:`)));
 const tileSearchable = computed(() => !!domainGrant.value || group.value?.id === traitGrant || (openSlot.value?.options.length ?? 0) > 12);
 function sourceScope(target: EvaluatedChoiceSlot | undefined): SourceSearchScope {
@@ -134,7 +136,8 @@ function sourceScope(target: EvaluatedChoiceSlot | undefined): SourceSearchScope
 const disabledListMatches = computed(() => disabledSourceMatches(props.catalog, search.value, sourceScope(slot.value)));
 const disabledTileMatches = computed(() => disabledSourceMatches(props.catalog, targetSearch.value, sourceScope(openSlot.value)));
 const shownTiles = computed(() => {
-  const tiles = openTiles.value.filter((tile) => showUnavailable.value || !tile.unavailable);
+  const showBlocked = showUnavailable.value || (openSlot.value && archetypeSlot(openSlot.value));
+  const tiles = openTiles.value.filter((tile) => showBlocked || !tile.unavailable);
   if (!tileSearchable.value || !targetSearch.value.trim()) return tiles.map((tile) => ({ tile, indices: [] as number[] }));
   const parents = domainGrant.value ? new Map(props.catalog.choiceOptions.flatMap(({ id, subdomain }) => subdomain ? [[id, subdomain.parentDomainId] as const] : [])) : undefined;
   return fuzzyFilter(tiles, targetSearch.value, (tile) => `${tile.name}${parents?.has(tile.id) ? ' ' + parents.get(tile.id) : ''}`)
@@ -348,10 +351,11 @@ defineExpose({ focusField });
                 {{ target.used }} / {{ target.allowed }}<template v-if="target.allowed > 0 && target.used >= target.allowed && !inactivePatron(target)"> <FontAwesomeIcon :icon="icons.check" /></template>
               </span>
               <span class="choice-target-sub section-note">{{ [target.owner, targetPicks(target).join(', ')].filter(Boolean).join(' · ') }}</span>
+              <span v-if="target.reason && target.selected.length && !target.options.length" class="choice-target-sub section-note">{{ target.reason }}</span>
               <span v-if="inactivePatron(target)" class="choice-target-sub error">Choose a patron from an enabled source</span>
             </button>
           </h3>
-          <h3 v-else-if="group.id === 'character-trait-choices'" class="minor-heading">{{ target.name }}</h3>
+          <h3 v-else-if="group.id === 'character-trait-choices' || archetypeSlot(target)" class="minor-heading">{{ target.name }}</h3>
           <div v-if="singleSlot || openTargetId === target.id" :id="`choice-target-panel-${target.id}`" class="choice-target-body">
             <p v-if="target.rule" class="section-note">{{ target.rule }}</p>
             <p v-if="target.reason && target.reason !== group.reason" class="section-note">{{ target.reason }}</p>
@@ -359,14 +363,14 @@ defineExpose({ focusField });
               <label :for="`choice-tile-search-${target.id}`">Search {{ target.name }}</label>
               <input :id="`choice-tile-search-${target.id}`" v-model="targetSearch" type="search" autocomplete="off" />
             </div>
-            <div :id="`choice-tiles-${target.id}`" class="choice-tiles" :class="{ 'trait-choice-tiles': group.id === 'character-trait-choices' }"
+            <div :id="`choice-tiles-${target.id}`" class="choice-tiles" :class="{ 'trait-choice-tiles': group.id === 'character-trait-choices', 'archetype-choice-tiles': archetypeSlot(target) }"
               tabindex="-1" :role="target.allowed === 1 ? 'radiogroup' : 'group'" :aria-label="target.name">
               <div v-for="{ tile, indices } in shownTiles" :key="tile.id" class="choice-tile-wrap">
                 <button :id="tileField(target, tile) ? `choice-clear-${tileField(target, tile)}` : undefined" type="button"
                   class="choice-tile" :class="{ 'is-radio': target.allowed === 1 }"
                   :role="target.allowed === 1 ? 'radio' : 'checkbox'" :aria-checked="tile.checked"
                   :aria-disabled="tile.disabled || undefined" :data-effective="tile.checked ? tile.effective : undefined"
-                  :aria-describedby="tile.reason ? `tile-reason-${target.id}-${tile.id}` : undefined"
+                  :aria-describedby="tile.reason && !archetypeSlot(target) ? `tile-reason-${target.id}-${tile.id}` : undefined"
                   @click="toggleTile(target, tile)">
                   <span class="choice-tile-box" aria-hidden="true"></span>
                   <span class="choice-tile-text">
@@ -376,11 +380,15 @@ defineExpose({ focusField });
                         <template v-else>{{ part.text }}</template>
                       </template>
                     </span>
+                    <template v-if="archetypeSlot(target)">
+                      <span v-for="line in target.options.find(({ id }) => id === tile.id)?.detail" :key="line" class="choice-tile-sub">{{ line }}</span>
+                      <span v-if="tile.reason" class="choice-tile-sub">{{ tile.reason }}</span>
+                    </template>
                     <span v-if="tileSubline(tile)" class="choice-tile-sub">{{ tileSubline(tile) }}</span>
                   </span>
                 </button>
-                <span v-if="tile.reason" :id="`tile-reason-${target.id}-${tile.id}`" class="visually-hidden">{{ tile.reason }}</span>
-                <button v-if="showsTileDetails(target, tile.id)" type="button" class="choice-tile-info"
+                <span v-if="tile.reason && !archetypeSlot(target)" :id="`tile-reason-${target.id}-${tile.id}`" class="visually-hidden">{{ tile.reason }}</span>
+                <button v-if="!archetypeSlot(target) && showsTileDetails(target, tile.id)" type="button" class="choice-tile-info"
                   :aria-label="`Details for ${tile.name}`" @click="inspectTile(target.id, tile.id, $event)"><FontAwesomeIcon :icon="icons.info" /></button>
               </div>
             </div>

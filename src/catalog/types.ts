@@ -240,6 +240,10 @@ export interface WitchSpellGrant {
 }
 
 export interface CharacterClass extends Entity {
+  archetypeChanges?: {
+    removedGrants: { id: string; levels?: number[]; by: string }[];
+    bonusFeats: Record<string, string[]>;
+  };
   alternateOf?: string;
   hitDie: number;
   skillRanks: number;
@@ -380,7 +384,26 @@ export interface ChoiceGrant extends Entity {
 
 export type TraitList = 'combat' | 'faith' | 'magic' | 'social' | 'race' | 'regional' | 'religion' | 'campaign';
 
+export interface ArchetypeTouch {
+  featureId: string;
+  /** When omitted, the touch covers every row holding the feature. */
+  levels?: number[];
+}
+
+export interface Archetype {
+  classId: string;
+  replaces?: ArchetypeTouch[];
+  alters?: ArchetypeTouch[];
+  adds?: { level: number; features: string[]; featureIds: string[] }[];
+  removesGrants?: { id: string; levels?: number[] }[];
+  classSkills?: { add?: string[]; remove?: string[] };
+  proficiencies?: { add?: string[]; remove?: string[] };
+  skillRanks?: number;
+  bonusFeats?: { grantId: string; feats?: string[]; teamwork?: true }[];
+}
+
 export interface ChoiceOption extends Entity {
+  archetype?: Archetype;
   groupId: string;
   grantId?: string;
   repeatable?: boolean;

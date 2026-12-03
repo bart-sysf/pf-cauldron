@@ -1,0 +1,35 @@
+kind: features
+entries:
+  - id: fighter-tactician-strategic-training
+    name: "Strategic training"
+    source: { kind: class, classId: fighter, featureId: fighter-tactician-strategic-training }
+    type: Ex
+    summary: "Gain 4 + Int modifier skill ranks per fighter level. Add Diplomacy, Knowledge (geography), Knowledge (nobility), Linguistics, and Sense Motive as class skills."
+    effects: []
+  - id: fighter-tactician-tactical-awareness
+    name: "Tactical awareness"
+    source: { kind: class, classId: fighter, featureId: fighter-tactician-tactical-awareness }
+    type: Ex
+    summary: "Gain a scaling bonus on initiative rolls."
+    effects:
+      - {kind: "stat-modifier", stat: "initiative", value: {table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]]}}
+  - id: fighter-tactician-tactician
+    name: "Tactician"
+    source: { kind: class, classId: fighter, featureId: fighter-tactician-tactician }
+    type: Ex
+    summary: "As a standard action, grant a teamwork feat you know to allies within 30 ft. who can see and hear you. It lasts 3 rounds plus 1 round per two fighter levels."
+    uses: {amount: {table: [[5, 1], [10, 2], [15, 3], [20, 4]]}, per: "day"}
+    effects: []
+  - id: fighter-tactician-cooperative-combatant
+    name: "Cooperative combatant"
+    source: { kind: class, classId: fighter, featureId: fighter-tactician-cooperative-combatant }
+    type: Ex
+    summary: "When you aid another, you can affect one additional ally per point of Intelligence bonus. Each receives +2 on attacks or +2 AC."
+    effects: []
+  - id: fighter-tactician-battle-insight
+    name: "Battle insight"
+    source: { kind: class, classId: fighter, featureId: fighter-tactician-battle-insight }
+    type: Ex
+    summary: "As a swift action, give one ally an insight bonus on attacks equal to your Intelligence modifier until your next turn."
+    uses: {amount: {base: 3, ability: "int"}, per: "day"}
+    effects: []

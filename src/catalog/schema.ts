@@ -222,8 +222,36 @@ const choiceGrant = z.strictObject({
   /** Option id; the grant exists only while that option is an effective pick. */
   requiresOption: id.optional(),
 });
+const archetypeTouch = z.strictObject({
+  featureId: id,
+  levels: z.array(level).min(1).optional(),
+});
+const archetypeRow = z.strictObject({
+  level,
+  features: z.array(z.string().trim().min(1)).min(1),
+  featureIds: z.array(id).min(1),
+}).refine((row) => row.features.length === row.featureIds.length, 'features and featureIds must align.');
+const listChange = z.strictObject({
+  add: z.array(id).min(1).optional(),
+  remove: z.array(id).min(1).optional(),
+});
+const archetype = z.strictObject({
+  classId: id,
+  replaces: z.array(archetypeTouch).min(1).optional(),
+  alters: z.array(archetypeTouch).min(1).optional(),
+  adds: z.array(archetypeRow).min(1).optional(),
+  removesGrants: z.array(z.strictObject({ id, levels: z.array(level).min(1).optional() })).min(1).optional(),
+  classSkills: listChange.optional(),
+  proficiencies: listChange.optional(),
+  skillRanks: z.number().int().min(1).max(20).optional(),
+  bonusFeats: z.array(z.strictObject({
+    grantId: id, feats: z.array(id).min(1).optional(), teamwork: z.literal(true).optional(),
+  })).min(1).optional(),
+}).refine((value) => value.replaces || value.alters, 'An archetype must replace or alter at least one class feature.');
+
 const choiceOption = z.strictObject({
   ...entity,
+  archetype: archetype.optional(),
   groupId: id,
   grantId: id.optional(),
   repeatable: z.boolean().optional(),

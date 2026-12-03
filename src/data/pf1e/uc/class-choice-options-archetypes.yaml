@@ -1,0 +1,32 @@
+kind: choice-options
+entries:
+  - id: fighter-archetype-tactician
+    name: Tactician
+    groupId: class-features
+    grantId: fighter-archetype
+    prerequisites: []
+    effects: []
+    note: "A battlefield commander. Bonus feats can also be Skill Focus or teamwork feats."
+    archetype:
+      classId: fighter
+      replaces:
+        - { featureId: bonus-feats-fighter, levels: [1] }
+        - { featureId: bravery }
+        - { featureId: weapon-training, levels: [5] }
+        - { featureId: armor-training, levels: [11, 15] }
+      alters:
+        - { featureId: bonus-feats-fighter }
+      adds:
+        - { level: 1, features: ["Strategic training"], featureIds: [fighter-tactician-strategic-training] }
+        - { level: 2, features: ["Tactical awareness"], featureIds: [fighter-tactician-tactical-awareness] }
+        - { level: 5, features: ["Tactician"], featureIds: [fighter-tactician-tactician] }
+        - { level: 11, features: ["Cooperative combatant"], featureIds: [fighter-tactician-cooperative-combatant] }
+        - { level: 15, features: ["Battle insight"], featureIds: [fighter-tactician-battle-insight] }
+      removesGrants:
+        - { id: fighter-bonus, levels: [1] }
+        - { id: fighter-weapon-training, levels: [5] }
+      classSkills: { add: [diplomacy, knowledge-geography, knowledge-nobility, linguistics, sense-motive] }
+      proficiencies: { remove: [heavy-armor, tower-shields] }
+      skillRanks: 4
+      bonusFeats:
+        - { grantId: fighter-bonus, feats: [skill-focus], teamwork: true }

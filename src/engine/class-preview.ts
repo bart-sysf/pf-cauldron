@@ -18,7 +18,7 @@ export interface NewClassPreview {
 
 const attackNames = { fast: 'Full', medium: 'Three-quarters', slow: 'Half' } as const;
 const saveNames = [['fort', 'Fortitude (CON)'], ['ref', 'Reflex (DEX)'], ['will', 'Will (WIS)']] as const;
-const proficiencyLabels: Record<string, string> = {
+export const proficiencyLabels: Record<string, string> = {
   'simple-weapons': 'Simple weapons', 'martial-weapons': 'Martial weapons', 'light-armor': 'Light armor', 'medium-armor': 'Medium armor',
   'heavy-armor': 'Heavy armor', shields: 'Shields', 'tower-shields': 'Tower shields',
 };

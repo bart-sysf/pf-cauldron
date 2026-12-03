@@ -1,9 +1,9 @@
 import { traitGrant, traitListHolders } from './character-traits';
 import {
   abilityNames, standardGroups, type AbilityId, type Catalog, type CharacterClass, type ChoiceEffect, type Effect,
-  type ChoiceGrant, type ChoicePool, type GrantOwner, type Prerequisite, type Race, type StatTarget, type TraitList,
+  type ChoiceGrant, type ChoicePool, type Feat, type GrantOwner, type Prerequisite, type Race, type StatTarget, type TraitList,
 } from '../catalog/types';
-import { turnedOffMessage, type CharacterCatalog } from '../catalog/character-catalog';
+import { archetypeRemovalMessage, turnedOffMessage, type CharacterCatalog } from '../catalog/character-catalog';
 import { extraAllowance, extraChoiceSources, sameAllowance, type ExtraAllowance, type OwnedEffect } from './effects';
 import type { SourcedEffect } from './features';
 import { featSubject, firstPrerequisite, type RuleContext } from './prerequisites';
@@ -282,6 +282,13 @@ function slotDefinitions(catalog: Catalog, picks: Picks, context: Context,
   });
 }
 
+function allowsFeatCategory(catalog: Catalog, grant: ChoiceGrant, feat: Feat) {
+  if (grant.pool.kind !== 'feats' || grant.pool.category !== 'combat' || feat.category === 'combat') return true;
+  const owner = grant.owner;
+  return owner?.kind === 'class' && catalog.classes.find(({ id }) => id === owner.id)
+    ?.archetypeChanges?.bonusFeats[grant.id]?.includes(feat.id);
+}
+
 function candidateOptions(catalog: Catalog, definition: SlotDefinition, context: Context): Option[] {
   const { grant } = definition;
   const pool = grant.pool;
@@ -299,7 +306,7 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
         ...feat.effects.map((effect) => effectDescription(effect, undefined, catalog)), ...(feat.note ? [feat.note] : []),
       ],
       effects: feat.effects,
-      blocked: pool.category === 'combat' && feat.category !== 'combat'
+      blocked: !allowsFeatCategory(catalog, grant, feat)
         ? 'This slot requires a combat feat.' : firstBlocked(catalog, feat.prerequisites, context, featSubject(feat)),
     }));
   }
@@ -430,7 +437,8 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
 function unavailableSlot(catalog: Catalog, id: string, picks: string[]) {
   const groupId = catalog.choiceGroups.find(({ id }) => id === standardGroups.levelFeat)?.id ?? catalog.choiceGroups[0].id;
   const field = fieldId(id);
-  const reason = turnedOffMessage(catalog, ['choice-grants'], id.split(':')[0]) ?? 'This slot is unavailable in the current catalog.';
+  const reason = archetypeRemovalMessage(catalog, id)
+    ?? turnedOffMessage(catalog, ['choice-grants'], id.split(':')[0]) ?? 'This slot is unavailable in the current catalog.';
   const selected: SelectedChoice[] = picks.map((optionId, index) => {
     const option = [...catalog.feats, ...catalog.choiceOptions, ...catalog.languages].find(({ id }) => id === optionId);
     return {
@@ -491,7 +499,7 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, base: Identi
           changed = false;
           for (const slot of featSlots) {
             const candidate = slot.picks.length === 1 ? catalog.feats.find(({ id }) => id === slot.picks[0]) : undefined;
-            if (!candidate || feats.has(candidate.id) || (slot.grant.pool.kind === 'feats' && slot.grant.pool.category === 'combat' && candidate.category !== 'combat')
+            if (!candidate || feats.has(candidate.id) || !allowsFeatCategory(catalog, slot.grant, candidate)
               || (!candidate.repeatable && featSlots.some((other) => other !== slot && other.picks.includes(candidate.id)))
               || firstBlocked(catalog, candidate.prerequisites, context, featSubject(candidate))) continue;
             if (candidate.parameter) feats.add(candidate.parameter.baseId);

@@ -73,3 +73,9 @@ Ultimate Equipment slotless reprints.
 ## Magic bullets
 
 `items-specific-weapons.yaml` adds the lesser and greater burrowing bullets, which Ultimate Combat owns like the tracer bullet. Ultimate Equipment reprints all three. Each bullet is bought one at a time and counts as a firearm bullet.
+
+## Class archetypes
+
+Options are in `class-choice-options-archetypes.yaml` and feature rules are in `features-archetypes.yaml`. Rules checked on 2026-12-03. [Tactician](https://www.d20pfsrd.com/classes/core-classes/fighter/archetypes/paizo-fighter-archetypes/tactician/).
+
+Other archetypes join with the class options wave.

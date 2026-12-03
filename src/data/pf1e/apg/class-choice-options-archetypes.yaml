@@ -1,0 +1,107 @@
+kind: choice-options
+entries:
+  - id: fighter-archetype-archer
+    name: Archer
+    groupId: class-features
+    grantId: fighter-archetype
+    prerequisites: []
+    effects: []
+    note: "A master of the bow who trades armor training and weapon training for archery tricks. Weapon mastery applies only to a bow."
+    archetype:
+      classId: fighter
+      replaces:
+        - { featureId: bravery }
+        - { featureId: armor-training }
+        - { featureId: weapon-training }
+        - { featureId: armor-mastery }
+      alters:
+        - { featureId: weapon-mastery }
+      adds:
+        - { level: 2, features: ["Hawkeye"], featureIds: [fighter-archer-hawkeye] }
+        - { level: 3, features: ["Trick shot"], featureIds: [fighter-archer-trick-shot] }
+        - { level: 5, features: ["Expert archer"], featureIds: [fighter-archer-expert-archer] }
+        - { level: 9, features: ["Safe shot"], featureIds: [fighter-archer-safe-shot] }
+        - { level: 13, features: ["Evasive archer"], featureIds: [fighter-archer-evasive-archer] }
+        - { level: 17, features: ["Volley"], featureIds: [fighter-archer-volley] }
+        - { level: 19, features: ["Ranged defense"], featureIds: [fighter-archer-ranged-defense] }
+      removesGrants:
+        - { id: fighter-weapon-training }
+  - id: fighter-archetype-two-handed-fighter
+    name: Two-Handed Fighter
+    groupId: class-features
+    grantId: fighter-archetype
+    prerequisites: []
+    effects: []
+    note: "Specializes in two-handed melee weapons. Weapon training applies only to two-handed melee weapons."
+    archetype:
+      classId: fighter
+      replaces:
+        - { featureId: bravery }
+        - { featureId: armor-training }
+        - { featureId: armor-mastery }
+      alters:
+        - { featureId: weapon-training }
+      adds:
+        - { level: 2, features: ["Shattering strike"], featureIds: [fighter-two-handed-shattering-strike] }
+        - { level: 3, features: ["Overhand chop"], featureIds: [fighter-two-handed-overhand-chop] }
+        - { level: 7, features: ["Backswing"], featureIds: [fighter-two-handed-backswing] }
+        - { level: 11, features: ["Piledriver"], featureIds: [fighter-two-handed-piledriver] }
+        - { level: 15, features: ["Greater power attack"], featureIds: [fighter-two-handed-greater-power-attack] }
+        - { level: 19, features: ["Devastating blow"], featureIds: [fighter-two-handed-devastating-blow] }
+  - id: rogue-archetype-scout
+    name: Scout
+    groupId: class-features
+    grantId: rogue-archetype
+    prerequisites: []
+    effects: []
+    note: "Strikes on the move: charges and skirmishing count as catching the target flat-footed."
+    archetype:
+      classId: rogue
+      replaces:
+        - { featureId: uncanny-dodge-rogue }
+        - { featureId: improved-uncanny-dodge-rogue }
+      adds:
+        - { level: 4, features: ["Scout's charge"], featureIds: [rogue-scout-charge] }
+        - { level: 8, features: ["Skirmisher"], featureIds: [rogue-scout-skirmisher] }
+  - id: rogue-archetype-thug
+    name: Thug
+    groupId: class-features
+    grantId: rogue-archetype
+    prerequisites: []
+    effects: []
+    note: "Uses fear and brutality in place of trap expertise."
+    archetype:
+      classId: rogue
+      replaces:
+        - { featureId: trapfinding }
+        - { featureId: trap-sense-rogue }
+      adds:
+        - { level: 1, features: ["Frightening"], featureIds: [rogue-thug-frightening] }
+        - { level: 3, features: ["Brutal beating"], featureIds: [rogue-thug-brutal-beating] }
+  - id: ranger-archetype-guide
+    name: Guide
+    groupId: class-features
+    grantId: ranger-archetype
+    prerequisites: []
+    effects: []
+    note: "A wilderness guide who trades favored enemies and hunter's bond for focus and luck."
+    archetype:
+      classId: ranger
+      replaces:
+        - { featureId: favored-enemy }
+        - { featureId: hunter-s-bond }
+        - { featureId: evasion-ranger }
+        - { featureId: quarry }
+        - { featureId: improved-evasion-ranger }
+        - { featureId: improved-quarry }
+      adds:
+        - { level: 1, features: ["Ranger's focus"], featureIds: [ranger-guide-focus] }
+        - { level: 4, features: ["Terrain bond"], featureIds: [ranger-guide-terrain-bond] }
+        - { level: 9, features: ["Ranger's luck"], featureIds: [ranger-guide-luck] }
+        - { level: 11, features: ["Inspired moment"], featureIds: [ranger-guide-inspired-moment] }
+        - { level: 16, features: ["Improved ranger's luck"], featureIds: [ranger-guide-improved-luck] }
+      removesGrants:
+        - { id: ranger-favored-enemy }
+        - { id: ranger-favored-enemy-increase }
+        - { id: ranger-bond }
+        - { id: ranger-companion }
