@@ -1,3 +1,18 @@
+# [1.52.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.51.0...v1.52.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* count a worn tailblade with natural attacks and flag a wound javelin's proficiency ([557f50a](https://github.com/bart-sysf/pf-cauldron/commit/557f50a142adbd69246d5ffd16d0402eddac0c4f))
+
+
+### Features
+
+* add failing tests for mundane arms, armor and shield attacks ([aeca120](https://github.com/bart-sysf/pf-cauldron/commit/aeca120a2e3c8bb330e719a3a6fe6ace0e69c4dc))
+* add shield bash, armor spikes, throwing shield, amentum and worn weapon attacks ([18230f6](https://github.com/bart-sysf/pf-cauldron/commit/18230f6820fc873ccc3a3aeaa818f0b903053166))
+* add Ultimate Intrigue, Advanced Race Guide and Ultimate Combat arms with weapon feats ([6ec6ff5](https://github.com/bart-sysf/pf-cauldron/commit/6ec6ff5c11f834aa06baec1bc00beac5ca909761))
+* add worn weapon, attack modifier and shield bash catalog fields ([acf8136](https://github.com/bart-sysf/pf-cauldron/commit/acf81361d0ab649170453ca7e2d57c4c19cbd799))
+
 # [1.51.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.50.0...v1.51.0) (2026-12-03)
 
 
