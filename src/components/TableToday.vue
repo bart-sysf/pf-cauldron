@@ -26,11 +26,19 @@ import { ids } from './useInventory';
 import { useSpellComponents } from './useSpellComponents';
 import { useTable, type TableProps } from './useTable';
 import { useTableUndo } from './useTableUndo';
+import { useTableConsumable } from './useTableConsumable';
 
 const props = defineProps<TableProps>();
 const emit = defineEmits<{ grit: [] }>();
 const { state, commit, locked } = useTable(props);
 const { apply } = useTableUndo(props);
+const { error: itemError, useOne } = useTableConsumable(props);
+const remedies = computed(() => (props.choices.inventory?.entries ?? []).flatMap((entry) => {
+  if (entry.location === 'stored') return [];
+  const item = props.catalog.items.find(({ id }) => id === entry.itemId);
+  if (!item?.onUse || !item.consumable) return [];
+  return [{ key: entry.key, name: customName(props.catalog, entry), quantity: entry.quantity }];
+}));
 const casts = useSpellComponents(props);
 const recalling = ref<number>();
 const canRecall = computed(() => (props.result.progression.classHistory.find(({ id }) => id === 'magus')?.level ?? 0) >= 4);
@@ -140,7 +148,7 @@ function confirmRestore(choice: { returnComponents: boolean }) {
     `Restored ${spellName(spell.spellId)}${back ? ` · returned ${restoreComponents.value}` : ''}`);
   restoring.value = undefined;
 }
-const hasToday = computed(() => props.result.progression.grit || uses.value.length || unavailable.value.length || casters.value.some(({ levels, prepared, orisons, cantrips }) =>
+const hasToday = computed(() => remedies.value.length || props.result.progression.grit || uses.value.length || unavailable.value.length || casters.value.some(({ levels, prepared, orisons, cantrips }) =>
   levels.length || prepared.length || orisons.length || cantrips.length));
 
 // Rest
@@ -235,6 +243,17 @@ function applyRest() {
       <button type="button" class="button button-secondary" @click="openRest"><FontAwesomeIcon :icon="icons.moon" class="button-icon" aria-hidden="true" />Rest</button>
     </div>
     <p v-if="!hasToday" class="section-note">Nothing to track yet. Daily powers and spell slots show up here.</p>
+    <p v-if="itemError" class="error" role="alert">{{ itemError }}</p>
+    <template v-if="remedies.length">
+      <h3 class="skill-heading">Remedies</h3>
+      <ul class="inv-list">
+        <li v-for="remedy in remedies" :key="remedy.key">
+          <span class="inv-main"><strong>{{ remedy.name }}</strong></span>
+          <span class="inv-qty">×{{ remedy.quantity }}</span>
+          <button type="button" class="button button-secondary" :aria-label="`Use one ${remedy.name}`" @click="useOne(remedy.key)">Use one</button>
+        </li>
+      </ul>
+    </template>
     <div v-if="result.progression.grit" class="equipment-actions">
       <span>{{ result.progression.grit.points }} of {{ result.progression.grit.maximum }} grit</span>
       <button type="button" class="button button-secondary" @click="emit('grit')">Grit and deeds</button>

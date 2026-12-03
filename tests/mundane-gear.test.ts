@@ -221,6 +221,12 @@ test('unpacks the Vigilante’s kit and undoes the purchase as one transaction',
   });
 });
 
+test('marks the Vigilante’s kit as unavailable when both blanket sources are disabled', () => {
+  const catalog = characterCatalog(coreCatalog, { disabledSources: ['ue', 'apg'] });
+  expect(catalog.items.some(({ id }) => id === 'vigilantes-kit')).toBe(false);
+  expect(catalog.turnedOff['items:vigilantes-kit']?.source).toBe('Pathfinder RPG Ultimate Equipment');
+});
+
 test('accepts a paid price from 2 sp to 400 gp for a Quick-change outfit', () => {
   const buy = (price: number) => acquire(inventory([], 50000), coreCatalog, {
     itemId: 'quick-change-outfit', quantity: 1, size: 'medium', price,
