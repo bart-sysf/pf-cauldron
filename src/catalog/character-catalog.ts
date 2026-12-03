@@ -104,8 +104,9 @@ function applyArchetypes(catalog: CharacterCatalog, choices: Choices): Character
       values: feature.values?.map((value) => ({ ...value, amount: delay(value.amount) })),
       effects: feature.effects.map((effect) => {
         switch (effect.kind) {
-          case 'ability-bonus':
           case 'defense':
+            return { ...effect, value: delay(effect.value) };
+          case 'ability-bonus':
           case 'skill-modifier':
           case 'stat-modifier':
             return { ...effect, value: delay(effect.value) };
