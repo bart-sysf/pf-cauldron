@@ -243,6 +243,13 @@ it('puts barding on a matching mount only', () => {
   expect(putIn(barded, coreCatalog, 'e3', 'e0')).toEqual({ ok: false, message: 'Horse, light already wears barding.' });
 });
 
+it('puts only one barding from a stack on a mount', () => {
+  const inventory = inventoryOf([owned('horse-light'), owned('chainmail', 'carried', { barding: 'large', quantity: 2 })]);
+  expect(putIn(inventory, coreCatalog, 'e1', 'e0', 2)).toEqual({ ok: false, message: 'Horse, light wears one barding.' });
+  const barded = ok(putIn(inventory, coreCatalog, 'e1', 'e0'));
+  expect(barded.entries.filter((entry) => entry.container === 'e0').map(({ quantity }) => quantity)).toEqual([1]);
+});
+
 it('slows a mount for barding and load', () => {
   const heavyLoad = inventoryOf([owned('horse-light'), owned('feed', 'carried', { quantity: 30, container: 'e0' })]);
   expect(mountInfo(coreCatalog, heavyLoad, 'e0')).toMatchObject({ name: 'Horse, light', speed: 35, runTriple: false, grounded: false });

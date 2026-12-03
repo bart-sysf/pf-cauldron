@@ -651,11 +651,13 @@ export function putIn(inventory: Inventory, catalog: Catalog, key: string, conta
   if (!holder || !isContainer(holderItem) || holder.location !== 'equipped') return refuse('Choose an equipped container.');
   if (isContainer(item)) return refuse("A container can't go inside another container.");
   if (entry.location !== 'carried') return refuse('Only carried items can go in a container.');
-  const count = quantity ?? entry.quantity;
+  const animal = carryingAnimal(holderItem);
+  // A mount wears one barding, so a stack of barding goes on one at a time.
+  const count = quantity ?? (animal && entry.barding ? 1 : entry.quantity);
   if (!Number.isInteger(count) || count < 1 || count > entry.quantity) return refuse(`Choose a quantity from 1 to ${entry.quantity}.`);
   const contents = inventory.entries.filter((candidate) => candidate.container === containerKey);
-  const animal = carryingAnimal(holderItem);
   if (animal && entry.barding) {
+    if (count > 1) return refuse(`${holderItem.name} wears one barding.`);
     const size = entry.barding === 'large' ? 'Large' : 'Medium';
     if (animal.size !== entry.barding) return refuse(`${customName(catalog, entry)} fits a ${size} mount.`);
     if (contents.some((candidate) => candidate.barding)) return refuse(`${holderItem.name} already wears barding.`);
