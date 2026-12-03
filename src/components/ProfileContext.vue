@@ -19,6 +19,11 @@ const raceFeatures = computed(() => props.catalog.features.filter(({ id, source 
 const traitNames = computed(() => props.result.race ? raceTraitNames(props.catalog, props.result.race, traits.value.replaced) : []);
 const raceLanguages = computed(() => props.result.race?.languages.map(humanize) ?? []);
 const alignment = computed(() => alignmentNotes[props.choices.alignment as Alignment]);
+const classFeatures = computed(() => {
+  const entry = props.result.characterClass;
+  if (!entry) return [];
+  return entry.archetypeChanges ? entry.progression?.levels[0]?.features ?? entry.features : entry.features;
+});
 const skillNames = computed(() => props.result.characterClass?.classSkills.map((id) =>
   props.catalog.skills.find((skill) => skill.id === id)?.name ?? humanize(id)) ?? []);
 const attackBonus = computed(() => ({ fast: 'Full', medium: 'Three-quarters', slow: 'Half' })[props.result.characterClass?.progression?.bab ?? 'slow']);
@@ -67,7 +72,7 @@ const showClass = computed(() => props.section === 'class');
       <template v-if="result.characterClass">
         <p><strong>Hit die</strong> d{{ result.characterClass.hitDie }} · <strong>Skill ranks</strong> {{ result.characterClass.skillRanks }} + Int per level</p>
         <p><strong>Base attack</strong> {{ attackBonus }} · <strong>Good saves</strong> {{ goodSaves }}</p>
-        <p v-if="result.characterClass.features.length"><strong>Features</strong> {{ result.characterClass.features.join(', ') }}</p>
+        <p v-if="classFeatures.length"><strong>Features</strong> {{ classFeatures.join(', ') }}</p>
         <details v-if="skillNames.length" class="context-skills">
           <summary><strong>Class skills</strong> ({{ skillNames.length }})</summary>
           <p>{{ skillNames.join(', ') }}</p>
