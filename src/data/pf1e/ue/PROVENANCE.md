@@ -109,4 +109,10 @@ Both belts of mighty hurling now use Strength on thrown attack rolls.
 
 ## Advanced Player's Guide gear
 
-`items-gear.yaml` also includes the blanket and five cage sizes as Ultimate Equipment records. `../apg/reprints-gear.yaml` makes them available from either rulebook. Prices and weights were collected from the Archives of Nethys equipment entries on 2026-12-03.
+`items-gear.yaml` also includes the blanket and five cage sizes, and `items-mounts.yaml` the animal harness and dog sled, as Ultimate Equipment records. `../apg/reprints-gear.yaml` makes them available from either rulebook. Prices and weights were collected from the Archives of Nethys equipment entries on 2026-12-03.
+
+## Animals, mounts and transport
+
+`items-mounts.yaml` adds 69 records from "Animals, Mounts, and Related Gear" and its Transport table, collected on 2026-12-03 from the [legacy PRD](https://legacy.aonprd.com/ultimateEquipment/gear/animalsAndTransports.html): 57 animals and eggs, the animal harness and falconry gauntlet, and 10 vehicles. `reprints-mounts.yaml` lists the 26 Core mounts, tack and vehicles the book reprints at the Core price. `services.yaml` adds 17 passage fares, priced per mile, from [Lodging and services](https://legacy.aonprd.com/ultimateEquipment/gear/lodgingAndServices.html). The three chariots share one fare. The raft has no purchase price, so it only has a fare.
+
+Conventions: a printed range uses its midpoint, ounces are converted to pounds and rounded to two decimals, and UE prints no vehicle weights, so vehicles weigh 0. Where two tables differ, the record follows the Mounts, Farm or Guard table over the Pets table, and its note names the other value: the camel weighs 1,500 lb. (Farm table 1,000), the pig costs 20 gp (Pets table 10 gp), and the combat-trained riding dire bat weighs 450 lb. (description table 250). The owl appears twice with different prices and purposes, so it has two records. "Cat, Small" in the Guard table is the hunting cat. Eggs have no `animal` block. Pets have an empty `animal` block, so they stay out of the load but can't be ridden or loaded. The riding gecko uses giant gecko statistics with the giant template, and the yak uses bison statistics. Cages are already Ultimate Equipment records. Barding is the armor customization option. Messenger and road toll already exist as services.
