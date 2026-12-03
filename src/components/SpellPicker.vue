@@ -259,7 +259,7 @@ watch(target, (slot, before) => {
     <button v-if="nextCount > 0" type="button" class="button button-secondary spell-more" @click="loadMore">
       Show next {{ nextCount }} {{ nextCount === 1 ? 'spell' : 'spells' }}
     </button>
-    <DisabledSourceResults :matches="disabledMatches" :settings-href="sourcesHref" />
+    <DisabledSourceResults :matches="disabledMatches" :sources-href="sourcesHref" />
     </div>
   </section>
 

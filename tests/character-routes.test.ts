@@ -17,6 +17,8 @@ describe('character page URLs', () => {
     { mode: 'table' },
     { mode: 'print' },
     { mode: 'settings' },
+    { mode: 'snapshots' },
+    { mode: 'character-sources' },
     { mode: 'homebrew' },
     ...characterSteps.flatMap((section): CharacterView[] => [
       { mode: 'create', section }, { mode: 'edit', section },
@@ -36,6 +38,11 @@ describe('character page URLs', () => {
     expect(characterRoute(new URL('/craft/?character=a', origin))).toEqual({ kind: 'character', view: { mode: 'craft' }, id: 'a' });
     expect(characterRoute(new URL('/craft/', origin))).toEqual({ kind: 'choose', view: { mode: 'craft' } });
     expect(characterHref({ mode: 'spells' }, 'abc')).toBe('/spells/?character=abc');
+  });
+
+  it('links the Sources and Snapshots pages by character ID', () => {
+    expect(characterHref({ mode: 'character-sources' }, 'abc')).toBe('/character-sources/?character=abc');
+    expect(characterHref({ mode: 'snapshots' }, 'abc')).toBe('/snapshots/?character=abc');
   });
 
   it('routes the homebrew editor with its source', () => {

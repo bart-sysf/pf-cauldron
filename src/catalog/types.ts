@@ -346,6 +346,7 @@ export interface Deity extends Entity {
 }
 
 export interface Manifest extends Entity {
+  category: 'rulebook' | 'campaign-setting' | 'player-companion' | 'adventure-path';
   version: string;
   ruleset: 'pf1e';
   license: string;

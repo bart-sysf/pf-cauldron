@@ -824,6 +824,7 @@ const companion = z.strictObject({
 });
 const language = z.strictObject({ ...entity, secret: z.boolean().optional() });
 const manifest = z.strictObject({
+  category: z.enum(['rulebook', 'campaign-setting', 'player-companion', 'adventure-path']),
   kind: z.literal('manifest'),
   ...entity,
   version: z.string().regex(/^\d+\.\d+\.\d+$/),

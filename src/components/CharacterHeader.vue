@@ -8,6 +8,8 @@ import { useTheme, type Theme } from './useTheme';
 
 defineProps<{
   settingsHref?: string;
+  sourcesHref?: string;
+  snapshotsHref?: string;
   printHref?: string;
   name: string;
   identity: string;
@@ -72,6 +74,8 @@ onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
             </div>
             <hr class="menu-divider" />
             <a v-if="settingsHref" class="menu-item" :href="settingsHref" @click="closeMenu()"><FontAwesomeIcon :icon="icons.gear" class="menu-icon" />Settings</a>
+            <a v-if="sourcesHref" class="menu-item" :href="sourcesHref" @click="closeMenu()"><FontAwesomeIcon :icon="icons.bookOpen" class="menu-icon" />Sources</a>
+            <a v-if="snapshotsHref" class="menu-item" :href="snapshotsHref" @click="closeMenu()"><FontAwesomeIcon :icon="icons.clockRotateLeft" class="menu-icon" />Snapshots</a>
             <button type="button" class="menu-item" @click="closeMenu(); emit('sync')"><FontAwesomeIcon :icon="icons.qrcode" class="menu-icon" />Sync to another device</button>
             <button type="button" class="menu-item" @click="closeMenu(); emit('export')"><FontAwesomeIcon :icon="icons.fileExport" class="menu-icon" />Export character</button>
             <a v-if="printHref" class="menu-item" :href="printHref" @click="closeMenu()"><FontAwesomeIcon :icon="icons.fileDown" class="menu-icon" />Print sheet</a>

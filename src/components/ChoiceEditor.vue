@@ -398,7 +398,7 @@ defineExpose({ focusField });
               :aria-pressed="showUnavailable" @click="showUnavailable = !showUnavailable">
               {{ showUnavailable ? 'Hide unavailable' : `Show ${unavailableCount} unavailable` }}
             </button>
-            <DisabledSourceResults :matches="disabledTileMatches" :settings-href="sourcesHref" />
+            <DisabledSourceResults :matches="disabledTileMatches" :sources-href="sourcesHref" />
           </div>
         </section>
       </div>
@@ -449,7 +449,7 @@ defineExpose({ focusField });
               </li>
             </ul>
             <button v-if="visible.length < filtered.length" type="button" class="button button-secondary choice-more" @click="loadMore">Show next {{ Math.min(20, filtered.length - visible.length) }}</button>
-            <DisabledSourceResults :matches="disabledListMatches" :settings-href="sourcesHref" />
+            <DisabledSourceResults :matches="disabledListMatches" :sources-href="sourcesHref" />
           </div>
         </div>
         <div class="choice-side">

@@ -19,7 +19,7 @@ The adventure volumes (#43 to #48) add no player feats, and their magic items,
 monsters and haunts are left out so the source doesn't spoil the campaign. The
 guide's optional Harrow Points system is not included.
 
-Carrion Crown is off for new characters. Turn it on per character in Settings.
+Carrion Crown is off for new characters. Turn it on per character on the Sources page.
 
 The sheet computes the bonuses it has a statistic for. The rest of each trait is
 shown as text.

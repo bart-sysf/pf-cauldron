@@ -35,7 +35,7 @@ const props = defineProps<{
   focusField?: string;
 }>();
 const emit = defineEmits<{ applied: []; reload: [] }>();
-const snapshotsHref = computed(() => `${characterHref({ mode: 'settings' }, props.session.id)}#snapshots`);
+const snapshotsHref = computed(() => characterHref({ mode: 'snapshots' }, props.session.id));
 
 // Editing level n replaces advancement[n - 2]; the character as it stood before that level is the basis.
 const editIndex = computed(() => props.editLevel !== undefined && props.editLevel <= props.result.totalLevel ? props.editLevel - 2 : undefined);
@@ -190,7 +190,7 @@ function replacementName(id: string) {
 function operation(grantId: string) {
   return draft.value.replacements.find((entry) => entry.grantId === grantId);
 }
-const sourcesHref = computed(() => characterHref({ mode: 'settings' }, props.session.id, 'sources-heading'));
+const sourcesHref = computed(() => characterHref({ mode: 'character-sources' }, props.session.id));
 function replacementSourceMatches(grantId: string, kind: 'feat' | 'spell', query: string) {
   if (kind === 'feat') return disabledSourceMatches(props.catalog, query, { feats: 'combat' });
   const classId = draft.value.classId;

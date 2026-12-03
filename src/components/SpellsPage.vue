@@ -21,7 +21,7 @@ const props = defineProps<SpellsProps>();
 const api = useSpells(props);
 const inventory = useInventory(props);
 const { casters, caster, ctx, active } = api;
-const sourcesHref = computed(() => characterHref({ mode: 'settings' }, props.session.id, 'sources-heading'));
+const sourcesHref = computed(() => characterHref({ mode: 'character-sources' }, props.session.id));
 
 const view = ref<'prepared' | 'book'>('prepared');
 const inspected = ref('');

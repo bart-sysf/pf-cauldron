@@ -11,7 +11,7 @@ export const sectionLabels: Record<CharacterStep, string> = {
   feats: 'Feats and other choices',
 };
 
-export type CharacterView = { mode: 'dashboard' | 'table' | 'print' | 'level-up' | 'shop' | 'inventory' | 'craft' | 'companion' | 'spells' | 'settings' | 'homebrew' } | { mode: 'create' | 'edit'; section: CharacterStep };
+export type CharacterView = { mode: 'dashboard' | 'table' | 'print' | 'level-up' | 'shop' | 'inventory' | 'craft' | 'companion' | 'spells' | 'settings' | 'snapshots' | 'character-sources' | 'homebrew' } | { mode: 'create' | 'edit'; section: CharacterStep };
 
 export type CharacterRoute =
   | { kind: 'roster' | 'unknown' }
@@ -30,12 +30,12 @@ export function characterRoute(url: URL): CharacterRoute {
     const view = sectionView(url.hash.slice(1));
     return view ? { kind: 'legacy', view } : { kind: 'roster' };
   }
-  const standalone = /^\/(dashboard|table|print|level-up|shop|inventory|craft|companion|spells|settings|homebrew|equipment)\/?$/.exec(url.pathname);
+  const standalone = /^\/(dashboard|table|print|level-up|shop|inventory|craft|companion|spells|settings|snapshots|character-sources|homebrew|equipment)\/?$/.exec(url.pathname);
   const mode = standalone?.[1];
   // The old equipment page is the inventory now.
   const redirect = mode === 'equipment';
   const view: CharacterView | undefined = mode === 'equipment' ? { mode: 'inventory' }
-    : mode === 'dashboard' || mode === 'table' || mode === 'print' || mode === 'level-up' || mode === 'shop' || mode === 'inventory' || mode === 'craft' || mode === 'companion' || mode === 'spells' || mode === 'settings' || mode === 'homebrew' ? { mode } : sectionView(url.pathname);
+    : mode === 'dashboard' || mode === 'table' || mode === 'print' || mode === 'level-up' || mode === 'shop' || mode === 'inventory' || mode === 'craft' || mode === 'companion' || mode === 'spells' || mode === 'settings' || mode === 'snapshots' || mode === 'character-sources' || mode === 'homebrew' ? { mode } : sectionView(url.pathname);
   if (!view) return { kind: 'unknown' };
   const [id, ...duplicates] = url.searchParams.getAll('character');
   if (!id?.trim() || duplicates.length) return { kind: 'choose', view };

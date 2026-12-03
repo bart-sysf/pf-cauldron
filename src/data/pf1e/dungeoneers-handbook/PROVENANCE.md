@@ -17,4 +17,4 @@ Nothing else from the book is included. The Earthenflail (Ultimate Equipment)
 has shattering as fixed magic, so it stays usable with this source off.
 
 Dungeoneer's Handbook is off for new characters. Turn it on per character in
-Settings to customize weapons with these properties.
+Sources to customize weapons with these properties.

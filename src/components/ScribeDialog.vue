@@ -105,7 +105,7 @@ defineExpose({ open });
         </li>
         <li v-if="!results.length && !disabledMatches.length" class="section-note">No spells left to add.</li>
       </ul>
-      <DisabledSourceResults :matches="disabledMatches" :settings-href="`${characterHref({ mode: 'settings' }, characterId)}#sources-heading`" />
+      <DisabledSourceResults :matches="disabledMatches" :sources-href="characterHref({ mode: 'character-sources' }, characterId)" />
       <fieldset v-if="spell && !alchemist" class="scribe-source">
         <legend>Copy from</legend>
         <label class="check-row"><input v-model="source" type="radio" value="scroll" name="scribe-source" /> A scroll</label>

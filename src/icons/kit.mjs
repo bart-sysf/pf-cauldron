@@ -9,6 +9,7 @@ export const iconSet = {
     info: light.faCircleInfo, ellipsis: light.faEllipsis, diceD20: light.faDiceD20, cauldron: faCauldronDiceD20,
     heart: light.faHeart, heartSolid: faHeartSolid, warning: light.faTriangleExclamation, xmark: light.faXmark,
     unequip: light.faArrowRightFromBracket, minus: light.faMinus, plus: light.faPlus, gear: light.faGear,
+    bookOpen: light.faBookOpen, clockRotateLeft: light.faClockRotateLeft,
     fileExport: light.faFileExport, trash: light.faTrashCan, upload: light.faUpload, sync: light.faArrowsRotate,
     cloudCheck: light.faCloudCheck, cloudSlash: light.faCloudSlash, copy: light.faCopy, share: light.faShareNodes,
     qrcode: light.faQrcode, moon: light.faMoon, eye: light.faEye, fileDown: light.faFileArrowDown, linkSlash: light.faLinkSlash,

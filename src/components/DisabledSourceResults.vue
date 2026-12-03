@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue';
 import type { DisabledSourceMatch } from '../catalog/source-search';
 
-const props = defineProps<{ matches: DisabledSourceMatch[]; settingsHref: string }>();
+const props = defineProps<{ matches: DisabledSourceMatch[]; sourcesHref: string }>();
 const limit = ref(20);
 watch(() => props.matches, () => { limit.value = 20; });
 </script>
@@ -17,7 +17,7 @@ watch(() => props.matches, () => { limit.value = 20; });
       </li>
     </ul>
     <button v-if="matches.length > limit" type="button" class="button button-secondary" @click="limit += 20">Show next {{ Math.min(20, matches.length - limit) }}</button>
-    <a :href="settingsHref">Open Sources in Settings</a>
+    <a :href="sourcesHref">Open Sources</a>
   </section>
 </template>
 
