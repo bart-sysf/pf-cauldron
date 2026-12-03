@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { reactive } from 'vue';
+import { reactive, toRaw } from 'vue';
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { coreCatalog } from '../src/catalog/core';
 import type { AbilityRoll } from '../src/engine/ability-generation';
 import { createCharacter, emptySession, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 import { createDraftSession } from '../src/storage/draft-session';
 import { createCharacterStorage } from '../src/storage/character-storage';
+import { saveSnapshot } from '../src/engine/snapshots';
 import { exportDocument } from '../src/engine/export-file';
 import { temple } from './helpers';
 
@@ -958,6 +959,65 @@ describe('versioned character roster', () => {
       expect((await make().load('broken')).status).toBe('recovery');
       expect(await readRaw(indexedDB)).toEqual(record);
     });
+  });
+});
+
+describe('character snapshots', () => {
+  const savedAt = '2026-12-01T10:00:00.000Z';
+  const snapshot = { id: 's1', name: 'Level 1', savedAt, choices: draft() };
+
+  it('round-trips through storage and a reactive draft session', async () => {
+    const store = setup().make();
+    const choices = { ...draft(), snapshots: [snapshot] };
+    const created = await store.create('hero', choices);
+    if (!created.ok) throw new Error(created.message);
+    const loaded = await store.load('hero');
+    if (loaded.status !== 'restored') throw new Error('Expected character to be restored');
+    expect(loaded.record.choices).toEqual(choices);
+
+    const session = createDraftSession(store, 'hero', loaded.record.choices, loaded.revision);
+    session.choices.inventory = { coins: 500, entries: [], log: [] };
+    session.choices.snapshots = saveSnapshot(session.choices, 'Another version', 's2', savedAt);
+    await session.flush();
+    expect(session.status).toBe('saved');
+    expect(store.exportRecord('hero', toRaw(session.choices)).choices.snapshots?.map(({ id }) => id)).toEqual(['s2', 's1']);
+    expect(await store.load('hero')).toMatchObject({
+      status: 'restored', record: {
+        choices: { snapshots: [
+          { id: 's2', name: 'Another version', choices: { inventory: { coins: 500 } } },
+          snapshot,
+        ] },
+      },
+    });
+    session.stop();
+  });
+
+  it.each([
+    ['more than five snapshots', Array.from({ length: 6 }, (_, index) => ({ ...snapshot, id: String(index) }))],
+    ['duplicate ids', [snapshot, snapshot]],
+    ['a blank name', [{ ...snapshot, name: '' }]],
+    ['a name with outer whitespace', [{ ...snapshot, name: ' Level 1 ' }]],
+    ['a 61-character name', [{ ...snapshot, name: 'a'.repeat(61) }]],
+    ['an empty id', [{ ...snapshot, id: '' }]],
+    ['an unparseable savedAt', [{ ...snapshot, savedAt: 'yesterday' }]],
+    ['invalid snapshot choices', [{ ...snapshot, choices: { ...draft(), advancement: null } }]],
+    ['nested snapshots', [{ ...snapshot, choices: { ...draft(), snapshots: [] } }]],
+    ['snapshot homebrew', [{ ...snapshot, choices: { ...draft(), homebrew: [temple] } }]],
+  ])('rejects %s', async (_label, snapshots) => {
+    const store = setup().make();
+    const choices = { ...draft(), snapshots } as CharacterChoices;
+    expect(await store.create('invalid', choices)).toMatchObject({ ok: false, reason: 'error' });
+  });
+
+  it('keeps snapshots in exports, imports and sync records', async () => {
+    const store = setup().make();
+    const choices = { ...draft(), snapshots: [snapshot] };
+    const record = store.exportRecord('hero', choices);
+    expect(record.choices.snapshots).toEqual([snapshot]);
+    const file = JSON.stringify(exportDocument(record, '1.34.1', new Date(savedAt)));
+    expect(store.readImport(file)).toEqual({ ok: true, choices });
+    await store.replaceFromSync('hero', record);
+    expect(await store.load('hero')).toMatchObject({ status: 'restored', record: { choices } });
   });
 });
 

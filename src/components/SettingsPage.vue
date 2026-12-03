@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, toRaw } from 'vue';
+import { computed, onMounted, ref, toRaw } from 'vue';
 import type { Catalog } from '../catalog/types';
 import { characterCatalog } from '../catalog/character-catalog';
 import { homebrewByteLimit, homebrewBytes, homebrewExportSchema } from '../catalog/homebrew-schema';
@@ -12,6 +12,7 @@ import { setTrackTurns } from '../engine/session';
 import { evaluateCharacter, type CharacterChoices } from '../engine/character';
 import { download } from './download';
 import SheetDialog from './SheetDialog.vue';
+import CharacterSnapshots from './CharacterSnapshots.vue';
 import { useTheme, type Theme } from './useTheme';
 import { flash } from './useFlash';
 import type { TableProps } from './useTable';
@@ -23,6 +24,12 @@ const { theme, setTheme } = useTheme();
 const themes: { id: Theme; label: string }[] = [{ id: 'system', label: 'System' }, { id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }];
 
 const locked = computed(() => props.session.status === 'conflict');
+onMounted(() => {
+  if (location.hash !== '#snapshots') return;
+  const heading = document.getElementById('snapshots-heading');
+  heading?.focus({ preventScroll: true });
+  heading?.scrollIntoView({ block: 'start' });
+});
 const name = computed(() => props.choices.name.trim() || 'Unnamed character');
 const house = computed(() => props.choices.house ?? {});
 const trackTurns = computed(() => props.choices.trackTurns !== false);
@@ -214,6 +221,7 @@ function chooseTaps(id: 'cycle' | 'turn' | 'kept') {
     <div><h1 id="character-view-heading" tabindex="-1">Settings</h1></div>
   </div>
   <div class="settings-stack">
+    <CharacterSnapshots :catalog="catalog" :choices="choices" :session="session" :locked="locked" />
     <section class="table-panel" aria-labelledby="sources-heading">
       <div class="panel-heading">
         <h2 id="sources-heading" tabindex="-1">Sources</h2>

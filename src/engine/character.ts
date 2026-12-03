@@ -310,6 +310,18 @@ export interface CompanionChoices {
   skillRanks?: Record<string, number>;
 }
 
+/** The character as it was when the snapshot was saved, without its own snapshots and homebrew. */
+export type SnapshotChoices = Omit<CharacterChoices, 'snapshots' | 'homebrew'>;
+
+export interface CharacterSnapshot {
+  id: string;
+  /** Trimmed, 1 to 60 characters. */
+  name: string;
+  /** ISO timestamp. */
+  savedAt: string;
+  choices: SnapshotChoices;
+}
+
 export interface CharacterChoices {
   name: string;
   gender: string;
@@ -358,6 +370,8 @@ export interface CharacterChoices {
   disabledSources?: string[];
   /** The character's own homebrew sources, in the order the player created or imported them. */
   homebrew?: HomebrewSource[];
+  /** Saved versions of this character, newest first. Absent means none. */
+  snapshots?: CharacterSnapshot[];
   spells?: {
     /** Spell ids, in the order they were starred. */
     favorites: string[];

@@ -1,10 +1,11 @@
 import { pointBuyBudgets, pointBuyCosts, rolledTotal, type AbilityRoll, type PointBuyBudget } from '../engine/ability-generation.ts';
-import { abilities, alignments, characterSteps, combatOptionIds, customStats, handednessOptions, type CharacterChoices } from '../engine/character.ts';
+import { abilities, alignments, characterSteps, combatOptionIds, customStats, handednessOptions, type CharacterChoices, type CharacterSnapshot } from '../engine/character.ts';
 import type { AbilityId } from '../catalog/types.ts';
 import { companionTricks } from '../engine/companion-tricks.ts';
 import { oracleMountIds } from '../engine/companion';
 import { homebrewSourcesSchema } from '../catalog/homebrew-schema.ts';
 import { validMutagenDose } from '../engine/alchemist';
+import { snapshotLimit, snapshotNameLimit } from '../engine/snapshots';
 
 const SCHEMA_VERSION = 4;
 const DATABASE_VERSION = 3;
@@ -400,6 +401,17 @@ function isCompanionChoices(value: unknown): boolean {
       && new Set(value.tricks).size === value.tricks.length && value.tricks.every((id) => trickIds.includes(id as string))))
     && (value.skillRanks === undefined || (object(value.skillRanks) && Object.values(value.skillRanks).every((rank) => whole(rank, 1, 20))));
 }
+function isSnapshots(value: unknown): value is CharacterSnapshot[] {
+  return Array.isArray(value) && value.length <= snapshotLimit
+    && Array.from(value).every((snapshot) =>
+      object(snapshot) && typeof snapshot.id === 'string' && snapshot.id.length > 0
+      && typeof snapshot.name === 'string' && snapshot.name.trim() === snapshot.name
+      && snapshot.name.length > 0 && snapshot.name.length <= snapshotNameLimit
+      && typeof snapshot.savedAt === 'string' && Number.isFinite(Date.parse(snapshot.savedAt))
+      && object(snapshot.choices) && !('snapshots' in snapshot.choices) && !('homebrew' in snapshot.choices)
+      && isChoices(snapshot.choices))
+    && new Set(value.map(({ id }) => id)).size === value.length;
+}
 function isChoices(value: unknown): value is CharacterChoices {
   return isV3Choices(value) && ['gender', 'region', 'bio'].every((key) => typeof value[key] === 'string')
     && handednessOptions.some((option) => option === value.handedness)
@@ -416,7 +428,8 @@ function isChoices(value: unknown): value is CharacterChoices {
     && (value.favoriteSkills === undefined || stringList(value.favoriteSkills))
     && (value.spells === undefined || isSpells(value.spells))
     && (value.homebrew === undefined || homebrewSourcesSchema.safeParse(value.homebrew).success)
-    && (value.disabledSources === undefined || stringList(value.disabledSources));
+    && (value.disabledSources === undefined || stringList(value.disabledSources))
+    && (value.snapshots === undefined || isSnapshots(value.snapshots));
 }
 // Stays in code: migration defaults for records saved before these fields existed.
 function addProfileAndHistory(choices: Record<string, unknown>): CharacterChoices {

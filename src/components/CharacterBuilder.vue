@@ -149,6 +149,8 @@ const companion = computed(() => evaluateCompanion(catalog.value, choices.value,
 const companionLabel = computed(() => companion.value?.label
   ?? (oracleMountOptions(catalog.value, current.value).length ? 'Mount' : undefined));
 const levelUpHref = computed(() => characterHref({ mode: 'level-up' }, activeId.value));
+const snapshotsHref = computed(() => `${characterHref({ mode: 'settings' }, activeId.value)}#snapshots`);
+const snapshotCount = computed(() => choices.value.snapshots?.length ?? 0);
 const reminders = computed(() => readinessReminders(catalog.value, choices.value, current.value));
 const showActions = computed(() => current.value.issues.length > 0 || reminders.value.length > 0);
 const classLine = computed(() => current.value.classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / '));
@@ -782,6 +784,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
                 <p><strong>Level {{ current.totalLevel }}</strong><template v-if="overviewIdentity"> · {{ overviewIdentity }}</template></p>
                 <a v-if="!levelUpBlock" :href="levelUpHref" class="edit-link">Level up</a>
                 <p v-else-if="current.totalLevel >= levelCap" class="section-note">Level 20 cap reached</p>
+                <a :href="snapshotsHref" class="edit-link">{{ snapshotCount ? `Snapshots (${snapshotCount})` : 'Snapshots' }}</a>
               </div>
             </section>
           </template>
