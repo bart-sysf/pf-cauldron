@@ -32,6 +32,7 @@ The maintainer merges. Workflows on pull requests from forks need maintainer app
 
    ```yaml
    kind: manifest
+   category: adventure-path
    id: carrion-crown
    name: Carrion Crown campaign traits
    book: Carrion Crown Player's Guide
@@ -42,7 +43,7 @@ The maintainer merges. Workflows on pull requests from forks need maintainer app
    defaultOff: true
    ```
 
-   `defaultOff: true` leaves the source disabled for new characters until the player enables it. Omit it for a source that is on by default.
+   Use `rulebook`, `campaign-setting`, `player-companion` or `adventure-path` to group the book on the Sources page. `defaultOff: true` leaves the source disabled for new characters until the player enables it. Omit it for a source that is on by default.
 2. Add data documents. Each document has a `kind`. IDs are unique across all sources and stable forever. See [docs/catalog-authoring.md](docs/catalog-authoring.md).
 3. Put spell texts in `<id>/texts/spells.yaml`.
 4. Write `PROVENANCE.md`: the book, its copyright line, the collection date, what each file holds, what is left out and any corrections to the source.

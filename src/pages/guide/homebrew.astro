@@ -3,12 +3,12 @@ export const prerender = true;
 import GuidePage from '../../layouts/GuidePage.astro';
 ---
 <GuidePage slug="homebrew">
-  <p>Every character chooses which rules sources it uses and can carry its own homebrew: roleplay items and boons that grant real effects, such as an amulet that gives a cleric a third domain. Both live in <strong>Settings</strong>, under <strong>Sources</strong>.</p>
+  <p>Every character chooses which rules sources it uses and can carry its own homebrew: roleplay items and boons that grant real effects, such as an amulet that gives a cleric a third domain. Both live on the <strong>Sources</strong> page in the character menu. Books are grouped by product line, each group shows how many are on and lets you turn them all on or off, and <strong>Find a source</strong> narrows the list.</p>
 
   <h2>Turn a source on or off</h2>
   <p>The Core Rulebook is always on. Every other book and every homebrew source has a switch. Turning a source off takes effect at once. Its entries stop counting and can no longer be selected.</p>
-  <p>When you search for a domain, feat, trait, or spell, matching options from switched-off books appear under <strong>From disabled rules sources</strong>. Each match names the books that provide it and links to <strong>Settings</strong> → <strong>Sources</strong>. A reprinted choice remains available while any book that provides it is on. Turn on the <strong>Advanced Player's Guide</strong> to use its subdomains. The deity panels on Information and Class list subdomain permissions for the 20 Core deities.</p>
-  <p>Turn on the <strong>Carrion Crown Player's Guide</strong> in Settings to add its campaign traits. Open <strong>Character traits</strong> on the Feats step, then choose <strong>Campaign</strong> in the trait category filter when it appears.</p>
+  <p>When you search for a domain, feat, trait, or spell, matching options from switched-off books appear under <strong>From disabled rules sources</strong>. Each match names the books that provide it and links to the <strong>Sources</strong> page in the character menu. A reprinted choice remains available while any book that provides it is on. Turn on the <strong>Advanced Player's Guide</strong> to use its subdomains. The deity panels on Information and Class list subdomain permissions for the 20 Core deities.</p>
+  <p>Turn on the <strong>Carrion Crown Player's Guide</strong> on the <strong>Sources</strong> page in the character menu to add its campaign traits. Open <strong>Character traits</strong> on the Feats step, then choose <strong>Campaign</strong> in the trait category filter when it appears.</p>
   <p>Anything this character already chose from that source becomes an open action on the Dashboard. A feat or class option shows why it no longer counts. An inventory item shows up under <strong>Not available</strong> on the Inventory page with a <strong>Remove</strong> button, and Undo brings it back. Turn the source back on and the choices work again, so nothing is lost unless you remove it.</p>
 
   <h2>Make a homebrew source</h2>
@@ -23,5 +23,5 @@ import GuidePage from '../../layouts/GuidePage.astro';
   <p><strong>Export</strong> saves a source as a file. <strong>Import file…</strong> adds it to another character. If the character already has that source and the content differs, Cauldron asks before replacing it and lists the entries that would disappear.</p>
 
   <h2>Copy from another character</h2>
-  <p>When another character in this browser has a homebrew source this one lacks, Settings offers <strong>Import from</strong> that character. When both have the same source with different content, it offers <strong>Update from</strong> that character, which replaces the entries and keeps their ids, so items already in your inventory keep working.</p>
+  <p>When another character in this browser has a homebrew source this one lacks, the <strong>Sources</strong> page offers <strong>Import from</strong> that character. When both have the same source with different content, it offers <strong>Update from</strong> that character, which replaces the entries and keeps their ids, so items already in your inventory keep working.</p>
 </GuidePage>

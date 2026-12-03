@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const builderPage = /^(?:index\.html|(?:dashboard|companion|craft|equipment|inventory|level-up|settings|homebrew|shop|spells|table|print)\/index\.html|(?:create|edit)\/[^/]+\/index\.html)$/;
+const builderPage = /^(?:index\.html|(?:dashboard|companion|craft|equipment|inventory|level-up|settings|snapshots|character-sources|homebrew|shop|spells|table|print)\/index\.html|(?:create|edit)\/[^/]+\/index\.html)$/;
 const versionedData = /^data\/.+\.json$/;
 const clientBundle = /^_astro\/[^/]+\.js$/;
 const catalogYaml = /\bkind: (?:feats|spells|races|spell-texts)\b/;

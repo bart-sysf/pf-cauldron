@@ -14,7 +14,7 @@ const iconKit = process.env.CAULDRON_ICON_KIT ? resolve(process.env.CAULDRON_ICO
 const iconSet = iconKit ? join(iconKit, 'kit.mjs') : fileURLToPath(new URL('./src/icons/free.ts', import.meta.url));
 if (iconKit && !existsSync(iconSet)) throw new Error(`CAULDRON_ICON_KIT is set, but ${iconSet} is missing. Run scripts/icon-kit.sh ${iconKit} first.`);
 // Workbox matches the allowlist against pathname + search.
-const builderPages = /^\/(?:dashboard|table|print|spells|shop|inventory|craft|companion|equipment|settings|homebrew|level-up)\/?(?:\?|$)/;
+const builderPages = /^\/(?:dashboard|table|print|spells|shop|inventory|craft|companion|equipment|settings|snapshots|character-sources|homebrew|level-up)\/?(?:\?|$)/;
 const sectionPages = /^\/(?:create|edit)\/(?:information|abilities|class|skills|languages|feats)\/?(?:\?|$)/;
 
 // Bundle the server so dist/server runs without node_modules.
@@ -41,7 +41,7 @@ export default defineConfig({
       cacheId: 'cauldron',
       globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest}', 'data/**/*.json'],
       // Every builder page is the same shell as index.html, so only that copy is cached.
-      globIgnores: ['create/**', 'edit/**', 'companion/**', 'craft/**', 'dashboard/**', 'equipment/**', 'inventory/**', 'level-up/**', 'settings/**', 'homebrew/**', 'shop/**', 'spells/**', 'print/**', 'table/**', 'link/**', 'view/**'],
+      globIgnores: ['create/**', 'edit/**', 'companion/**', 'craft/**', 'dashboard/**', 'equipment/**', 'inventory/**', 'level-up/**', 'settings/**', 'snapshots/**', 'character-sources/**', 'homebrew/**', 'shop/**', 'spells/**', 'print/**', 'table/**', 'link/**', 'view/**'],
       // The Astro integration records index.html at its route, /.
       navigateFallback: '/',
       navigateFallbackDenylist: [/^\/api\//],

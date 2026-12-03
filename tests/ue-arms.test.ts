@@ -95,10 +95,10 @@ describe('Ultimate Equipment catalog and shop', () => {
     ], 'human', 14, ['ue']);
     const issues = result.mechanicalIssues.filter(({ field }) => field.startsWith('inventory:'));
     expect(issues).toEqual([
-      { field: 'inventory:e0', message: 'Katana comes from Pathfinder RPG Ultimate Equipment, which is turned off for this character. Remove it from the inventory, or turn Pathfinder RPG Ultimate Equipment back on in Settings.' },
-      { field: 'inventory:e1', message: 'Angelskin comes from Pathfinder RPG Ultimate Equipment, which is turned off for this character. Change its material, or turn Pathfinder RPG Ultimate Equipment back on in Settings.' },
-      { field: 'inventory:e2', message: 'Brawling comes from Pathfinder RPG Ultimate Equipment, which is turned off for this character. Remove the ability, or turn Pathfinder RPG Ultimate Equipment back on in Settings.' },
-      { field: 'inventory:e3', message: 'Corrosive comes from Pathfinder RPG Ultimate Equipment, which is turned off for this character. Remove the ability, or turn Pathfinder RPG Ultimate Equipment back on in Settings.' },
+      { field: 'inventory:e0', message: 'Katana comes from Pathfinder RPG Ultimate Equipment, which is turned off for this character. Remove it from the inventory, or turn Pathfinder RPG Ultimate Equipment back on from the Sources page.' },
+      { field: 'inventory:e1', message: 'Angelskin comes from Pathfinder RPG Ultimate Equipment, which is turned off for this character. Change its material, or turn Pathfinder RPG Ultimate Equipment back on from the Sources page.' },
+      { field: 'inventory:e2', message: 'Brawling comes from Pathfinder RPG Ultimate Equipment, which is turned off for this character. Remove the ability, or turn Pathfinder RPG Ultimate Equipment back on from the Sources page.' },
+      { field: 'inventory:e3', message: 'Corrosive comes from Pathfinder RPG Ultimate Equipment, which is turned off for this character. Remove the ability, or turn Pathfinder RPG Ultimate Equipment back on from the Sources page.' },
     ]);
   });
 

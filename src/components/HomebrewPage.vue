@@ -14,7 +14,7 @@ import { ids, slotNames, useInventory } from './useInventory';
 
 const props = defineProps<TableProps & { characterId: string; sourceId?: string }>();
 const locked = computed(() => props.session.status === 'conflict');
-const settingsHref = computed(() => characterHref({ mode: 'settings' }, props.characterId));
+const sourcesHref = computed(() => characterHref({ mode: 'character-sources' }, props.characterId));
 const shopHref = computed(() => characterHref({ mode: 'shop' }, props.characterId));
 const state = useInventory(props);
 
@@ -196,9 +196,9 @@ const bonusLabel = (type: BonusType) => type === 'natural-enhancement' ? 'Natura
   <div class="editor-heading">
     <div><h1 id="character-view-heading" tabindex="-1">Homebrew</h1></div>
   </div>
-  <p v-if="!source" class="section-note" role="alert">This homebrew source doesn't exist on this character. <a :href="settingsHref">Back to Settings</a></p>
+  <p v-if="!source" class="section-note" role="alert">This homebrew source doesn't exist on this character. <a :href="sourcesHref">Back to Sources</a></p>
   <div v-else class="settings-stack">
-    <p><a :href="settingsHref">← Settings</a></p>
+    <p><a :href="sourcesHref">← Sources</a></p>
     <section class="table-panel" aria-labelledby="homebrew-source-heading">
       <div class="panel-heading">
         <h2 id="homebrew-source-heading">Source</h2>

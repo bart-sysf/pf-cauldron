@@ -1,4 +1,5 @@
 kind: manifest
+category: player-companion
 id: dungeoneers-handbook
 name: Dungeoneer's Handbook weapon properties
 book: "Pathfinder Player Companion: Dungeoneer's Handbook"

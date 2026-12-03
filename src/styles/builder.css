@@ -1200,8 +1200,12 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .switch { flex: none; min-inline-size: 4.5rem; min-block-size: 2.75rem; padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--field-line); background: var(--paper); color: var(--spruce); font: 650 .875rem/1.2 var(--sans); cursor: pointer; }
 .switch[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--on-green); }
 /* Sources and homebrew */
+.sources-stack .setting-text { overflow-wrap: anywhere; }
+.source-group-heading { flex-wrap: wrap; gap: .5rem 1rem; }
+.source-group-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .source-actions, .source-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .4rem; }
 .source-buttons { margin-block-start: .9rem; }
+[data-snapshots] { max-inline-size: 40rem; margin-block-end: 2rem; }
 .snapshot-save { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
 .snapshot-save label { flex-basis: 100%; }
 .snapshot-save input { flex: 1 1 12rem; min-inline-size: 0; }

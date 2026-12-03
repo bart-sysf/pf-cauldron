@@ -35,4 +35,4 @@ height and weight tables, and the Race Builder. Race point values appear only
 on the Race Builder's example page and are not used.
 
 The Advanced Race Guide is on for new characters. Turn it off per character in
-Settings.
+Sources.

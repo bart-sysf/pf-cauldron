@@ -35,7 +35,7 @@ Desperate Speed, Greater Link, Linked Surge and Twinned Presence) are left out
 because Cauldron has no summoner. Retraining, downtime, kingdom building, mass
 combat, honor and young characters are not included.
 
-Ultimate Campaign is on by default. Turn it off per character in Settings.
+Ultimate Campaign is on by default. Turn it off per character on the Sources page.
 
 The sheet computes the bonuses it has a statistic for. The rest of each entry is
 shown as text.

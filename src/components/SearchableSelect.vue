@@ -223,7 +223,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
       </ul>
       <p v-if="pageCount <= 1 && status" class="combo-status" role="status">{{ status }}</p>
       <div v-if="sourceResults.length && sourcesHref" class="combo-source-results">
-        <DisabledSourceResults :matches="sourceResults" :settings-href="sourcesHref" />
+        <DisabledSourceResults :matches="sourceResults" :sources-href="sourcesHref" />
       </div>
     </div>
   </div>

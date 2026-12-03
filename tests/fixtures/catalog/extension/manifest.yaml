@@ -1,4 +1,5 @@
 kind: manifest
+category: rulebook
 id: test-training
 name: Test Training catalog
 book: Test Training Notes

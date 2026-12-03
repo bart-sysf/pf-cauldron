@@ -226,7 +226,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
 
       <section v-if="unavailable.length" class="form-section equipment-block" aria-labelledby="unavailable-heading">
         <h2 id="unavailable-heading">Not available</h2>
-        <p class="section-note">These items no longer count for {{ characterName }}. Remove them, or turn their source back on in Settings.</p>
+        <p class="section-note">These items no longer count for {{ characterName }}. Remove them, or turn their source back on from the Sources page.</p>
         <ul class="equipment-list">
           <li v-for="{ entry, name, source } in unavailable" :key="entry.key" class="inventory-row">
             <div class="equipment-name">

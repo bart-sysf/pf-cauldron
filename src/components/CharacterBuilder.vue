@@ -47,7 +47,9 @@ import CompanionPage from './CompanionPage.vue';
 import SpellsPage from './SpellsPage.vue';
 import TablePage from './TablePage.vue';
 import InstallHint from './InstallHint.vue';
+import CharacterSnapshots from './CharacterSnapshots.vue';
 import SettingsPage from './SettingsPage.vue';
+import SourcesPage from './SourcesPage.vue';
 import HomebrewPage from './HomebrewPage.vue';
 import type { HomebrewPeer } from '../engine/homebrew';
 import SyncConflictSheet from './SyncConflictSheet.vue';
@@ -149,7 +151,8 @@ const companion = computed(() => evaluateCompanion(catalog.value, choices.value,
 const companionLabel = computed(() => companion.value?.label
   ?? (oracleMountOptions(catalog.value, current.value).length ? 'Mount' : undefined));
 const levelUpHref = computed(() => characterHref({ mode: 'level-up' }, activeId.value));
-const snapshotsHref = computed(() => `${characterHref({ mode: 'settings' }, activeId.value)}#snapshots`);
+const snapshotsHref = computed(() => characterHref({ mode: 'snapshots' }, activeId.value));
+const sourcesHref = computed(() => characterHref({ mode: 'character-sources' }, activeId.value));
 const snapshotCount = computed(() => choices.value.snapshots?.length ?? 0);
 const reminders = computed(() => readinessReminders(catalog.value, choices.value, current.value));
 const showActions = computed(() => current.value.issues.length > 0 || reminders.value.length > 0);
@@ -162,7 +165,7 @@ const overviewIdentity = computed(() => [
 const editorLabel = computed(() => section.value
   ? `${sectionLabels[section.value]}${view.value.mode === 'create' ? ` · Step ${stepIndex.value + 1} of ${characterSteps.length}` : ''}` : undefined);
 const destinationTitle = computed(() => destination.value.mode === 'dashboard' ? 'Dashboard'
-  : destination.value.mode === 'settings' || destination.value.mode === 'homebrew' ? 'Choose a character'
+  : ['settings', 'snapshots', 'character-sources', 'homebrew'].includes(destination.value.mode) ? 'Choose a character'
   : destination.value.mode === 'table' ? 'Choose a character for the table'
   : destination.value.mode === 'print' ? 'Choose a character to print'
   : destination.value.mode === 'level-up' ? 'Choose a character to level up'
@@ -185,12 +188,15 @@ const appearance = [
 ] as const;
 
 const characterName = (name: string) => name.trim() || 'Unnamed character';
-/** Other characters in this browser that hold homebrew, read each time Settings opens. */
+/** Other characters in this browser that hold homebrew, read each time Sources opens. */
 const peers = shallowRef<HomebrewPeer[]>([]);
-watch(() => phase.value === 'character' && view.value.mode === 'settings' ? activeId.value : '', async (id) => {
+watch(() => phase.value === 'character' && view.value.mode === 'character-sources' ? activeId.value : '', async (id, _, onCleanup) => {
+  peers.value = [];
   if (!id) return;
+  let cancelled = false;
+  onCleanup(() => { cancelled = true; });
   const list = await storage.list();
-  if (list.status !== 'listed' || activeId.value !== id) return;
+  if (cancelled || list.status !== 'listed' || activeId.value !== id) return;
   peers.value = list.characters.filter((entry) => entry.id !== id && entry.choices.homebrew?.length)
     .map((entry) => ({ id: entry.id, name: characterName(entry.choices.name), homebrew: structuredClone(toRaw(entry.choices.homebrew!)) }));
 }, { immediate: true });
@@ -295,7 +301,7 @@ async function showLocation({ journey, focus = true, reload = false }: {
     phase.value = 'character';
     if (journey === 'checkpoint' && route.view.mode === 'create') session.choices.creationStep = route.view.section;
     if (journey === 'finish') session.choices.creationStep = null;
-    title(route.view.mode === 'level-up' ? (route.level ? `Edit level ${route.level}` : 'Level up') : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'print' ? 'Print sheet' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'homebrew' ? 'Homebrew' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'craft' ? 'Craft' : route.view.mode === 'companion' ? (companion.value?.label ?? 'Companion') : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
+    title(route.view.mode === 'level-up' ? (route.level ? `Edit level ${route.level}` : 'Level up') : route.view.mode === 'table' ? 'At the table' : route.view.mode === 'print' ? 'Print sheet' : route.view.mode === 'settings' ? 'Settings' : route.view.mode === 'snapshots' ? 'Snapshots' : route.view.mode === 'character-sources' ? 'Sources' : route.view.mode === 'homebrew' ? 'Homebrew' : route.view.mode === 'shop' ? 'Shop' : route.view.mode === 'inventory' ? 'Inventory' : route.view.mode === 'craft' ? 'Craft' : route.view.mode === 'companion' ? (companion.value?.label ?? 'Companion') : route.view.mode === 'spells' ? 'Spells' : section.value ? sectionLabels[section.value] : characterName(session.choices.name));
     await nextTick();
     if (navigation !== routeSequence) return;
     if (route.field) {
@@ -647,7 +653,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
 <template>
   <CharacterHeader v-if="phase === 'character' && active" :name="characterName(choices.name)" :identity="identityLine"
     :status="saveState.label" :status-tone="saveState.tone" :status-action="saveState.action" :heading="false"
-    :settings-href="characterHref({ mode: 'settings' }, activeId)" :print-href="characterHref({ mode: 'print' }, activeId)"
+    :settings-href="characterHref({ mode: 'settings' }, activeId)" :sources-href="sourcesHref" :snapshots-href="snapshotsHref" :print-href="characterHref({ mode: 'print' }, activeId)"
     :sync-status="activeSyncStatus" @sync="openSyncDialog" @sync-status="openSyncStatus"
     @retry="save()" @reload="showLocation({ reload: true })" @delete="openDelete" @export="exportCharacter" />
   <header v-else class="app-header">
@@ -734,7 +740,17 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   </main>
 
   <main v-else-if="active && view.mode === 'settings'" class="editor editor-sheet">
-    <SettingsPage :key="activeId" :catalog="catalog" :base-catalog="baseCatalog" :peers="peers" :choices="choices" :result="current"
+    <SettingsPage :key="activeId" :catalog="catalog" :choices="choices" :result="current"
+      :session="active" :character-id="activeId" />
+  </main>
+
+  <main v-else-if="active && view.mode === 'snapshots'" class="editor editor-sheet">
+    <div class="editor-heading"><div><h1 id="character-view-heading" tabindex="-1">Snapshots</h1></div></div>
+    <CharacterSnapshots :key="activeId" :catalog="catalog" :choices="choices" :session="active" :locked="active.status === 'conflict'" />
+  </main>
+
+  <main v-else-if="active && view.mode === 'character-sources'" class="editor editor-sheet">
+    <SourcesPage :key="activeId" :catalog="catalog" :base-catalog="baseCatalog" :peers="peers" :choices="choices" :result="current"
       :session="active" :character-id="activeId" @navigate="navigate" />
   </main>
 
@@ -912,7 +928,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
           <SkillsEditor v-else-if="section === 'skills'"
             :catalog="catalog" :choices="choices" :result="current" :character-id="activeId" @toggle="toggleSkill" @favorite="toggleFavorite" />
           <ChoiceEditor v-if="sectionGroups.length" ref="choiceEditor" v-model:active-group="activeGroup"
-            :catalog="catalog" :sources-href="characterHref({ mode: 'settings' }, activeId, 'sources-heading')"
+            :catalog="catalog" :sources-href="sourcesHref"
             :groups="sectionGroups" :inspector-target="inspectorTarget" @select="selectChoice" />
         </div>
         <nav v-if="section && view.mode === 'create'" class="form-end step-actions" aria-label="Creation steps">
