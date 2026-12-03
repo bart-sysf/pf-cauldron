@@ -18,6 +18,7 @@ import { useSpellComponents, type CastResult } from './useSpellComponents';
 import type { CombatProps } from './useCombat';
 import { signed, useTable } from './useTable';
 import { useTableUndo } from './useTableUndo';
+import { isExtractCaster } from '../engine/extracts';
 
 const props = defineProps<CombatProps>();
 const { state } = useTable(props);
@@ -52,7 +53,7 @@ function detail(spellId: string, casterLevel: number, dc: number) {
 }
 
 const casters = computed(() => props.result.progression.classHistory.flatMap((entry) => {
-  if (entry.id === 'alchemist') return [];
+  if (isExtractCaster(entry.id)) return [];
   const characterClass = props.catalog.classes.find(({ id }) => id === entry.id);
   const casting = entry.casting;
   if (!casting || !characterClass || casting.casterLevel < 1) return [];

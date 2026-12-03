@@ -1,0 +1,189 @@
+# Pathfinder RPG Advanced Class Guide Investigator. See PROVENANCE.md.
+kind: classes
+entries:
+  - id: investigator
+    name: Investigator
+    hitDie: 8
+    skillRanks: 6
+    bab: 0
+    fort: 0
+    ref: 2
+    will: 2
+    classSkills:
+      - acrobatics
+      - appraise
+      - bluff
+      - climb
+      - craft-alchemy
+      - craft-armor
+      - craft-baskets
+      - craft-books
+      - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
+      - craft-clothing
+      - craft-glass
+      - craft-jewelry
+      - craft-leather
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
+      - craft-traps
+      - craft-weapons
+      - diplomacy
+      - disable-device
+      - disguise
+      - escape-artist
+      - heal
+      - intimidate
+      - knowledge-arcana
+      - knowledge-dungeoneering
+      - knowledge-engineering
+      - knowledge-geography
+      - knowledge-history
+      - knowledge-local
+      - knowledge-nature
+      - knowledge-nobility
+      - knowledge-planes
+      - knowledge-religion
+      - linguistics
+      - perception
+      - perform-act
+      - perform-comedy
+      - perform-dance
+      - perform-keyboard-instruments
+      - perform-oratory
+      - perform-percussion-instruments
+      - perform-sing
+      - perform-string-instruments
+      - perform-wind-instruments
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
+      - profession-farmer
+      - profession-fisherman
+      - profession-gambler
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
+      - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
+      - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
+      - profession-warden
+      - profession-woodcutter
+      - sense-motive
+      - sleight-of-hand
+      - spellcraft
+      - stealth
+      - use-magic-device
+    effects: []
+    features: [Alchemy, Inspiration, Trapfinding, Investigator Talent, Studied Combat, Studied Strike]
+    proficiencies: [simple-weapons, hand-crossbow, rapier, sap, shortbow, short-sword, sword-cane, light-armor]
+    progression:
+      bab: medium
+      goodSaves: [ref, will]
+      casting: { ability: int, firstLevel: 1, casterLevelOffset: 0, mode: spellbook, atWill: false, spellList: alchemist }
+      levels:
+        - level: 1
+          features: ["Alchemy", "Inspiration", "Trapfinding"]
+          featureIds: [investigator-alchemy, investigator-inspiration, investigator-trapfinding]
+          slots: [null, 1, null, null, null, null, null]
+        - level: 2
+          features: ["Poison lore", "Poison resistance +2"]
+          featureIds: [investigator-poison-lore, investigator-poison-resistance]
+          slots: [null, 2, null, null, null, null, null]
+        - level: 3
+          features: ["Investigator talent", "Keen recollection", "Trap sense +1"]
+          featureIds: [investigator-talent, investigator-keen-recollection, investigator-trap-sense]
+          slots: [null, 3, null, null, null, null, null]
+        - level: 4
+          features: ["Studied combat", "Studied strike +1d6", "Swift alchemy"]
+          featureIds: [investigator-studied-combat, investigator-studied-strike, investigator-swift-alchemy]
+          slots: [null, 3, 1, null, null, null, null]
+        - level: 5
+          features: ["Investigator talent", "Poison resistance +4"]
+          featureIds: [investigator-talent, investigator-poison-resistance]
+          slots: [null, 4, 2, null, null, null, null]
+        - level: 6
+          features: ["Studied strike +2d6", "Trap sense +2"]
+          featureIds: [investigator-studied-strike, investigator-trap-sense]
+          slots: [null, 4, 3, null, null, null, null]
+        - level: 7
+          features: ["Investigator talent"]
+          featureIds: [investigator-talent]
+          slots: [null, 4, 3, 1, null, null, null]
+        - level: 8
+          features: ["Poison resistance +6", "Studied strike +3d6"]
+          featureIds: [investigator-poison-resistance, investigator-studied-strike]
+          slots: [null, 4, 4, 2, null, null, null]
+        - level: 9
+          features: ["Investigator talent", "Trap sense +3"]
+          featureIds: [investigator-talent, investigator-trap-sense]
+          slots: [null, 5, 4, 3, null, null, null]
+        - level: 10
+          features: ["Studied strike +4d6"]
+          featureIds: [investigator-studied-strike]
+          slots: [null, 5, 4, 3, 1, null, null]
+        - level: 11
+          features: ["Investigator talent", "Poison immunity"]
+          featureIds: [investigator-talent, investigator-poison-resistance]
+          slots: [null, 5, 4, 4, 2, null, null]
+        - level: 12
+          features: ["Studied strike +5d6", "Trap sense +4"]
+          featureIds: [investigator-studied-strike, investigator-trap-sense]
+          slots: [null, 5, 5, 4, 3, null, null]
+        - level: 13
+          features: ["Investigator talent"]
+          featureIds: [investigator-talent]
+          slots: [null, 5, 5, 4, 3, 1, null]
+        - level: 14
+          features: ["Studied strike +6d6"]
+          featureIds: [investigator-studied-strike]
+          slots: [null, 5, 5, 4, 4, 2, null]
+        - level: 15
+          features: ["Investigator talent", "Trap sense +5"]
+          featureIds: [investigator-talent, investigator-trap-sense]
+          slots: [null, 5, 5, 5, 4, 3, null]
+        - level: 16
+          features: ["Studied strike +7d6"]
+          featureIds: [investigator-studied-strike]
+          slots: [null, 5, 5, 5, 4, 3, 1]
+        - level: 17
+          features: ["Investigator talent"]
+          featureIds: [investigator-talent]
+          slots: [null, 5, 5, 5, 4, 4, 2]
+        - level: 18
+          features: ["Studied strike +8d6", "Trap sense +6"]
+          featureIds: [investigator-studied-strike, investigator-trap-sense]
+          slots: [null, 5, 5, 5, 5, 4, 3]
+        - level: 19
+          features: ["Investigator talent"]
+          featureIds: [investigator-talent]
+          slots: [null, 5, 5, 5, 5, 5, 4]
+        - level: 20
+          features: ["Studied strike +9d6", "True inspiration"]
+          featureIds: [investigator-studied-strike, investigator-true-inspiration]
+          slots: [null, 5, 5, 5, 5, 5, 5]

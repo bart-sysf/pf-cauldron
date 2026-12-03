@@ -1,0 +1,62 @@
+# Pathfinder RPG Advanced Class Guide favored class options for the Core races with the Investigator. See PROVENANCE.md.
+# `favored.perPicks`: the effects apply once for every that many picks, rounded down.
+kind: choice-options
+entries:
+  - id: acg-favored-dwarf-investigator
+    name: "+1/4 Perception underground"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 4 }
+    note: "Add 1/4 to Perception checks made underground, and 1/2 to trap sense against traps of stone or earth."
+    prerequisites: [{ kind: race, id: dwarf }, { kind: class, id: investigator }]
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 1, vs: underground }
+  - id: acg-favored-elf-investigator
+    name: "+1/3 inspiration point"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 3 }
+    note: "Add 1/3 to the investigator's inspiration pool."
+    prerequisites: [{ kind: race, id: elf }, { kind: class, id: investigator }]
+    effects:
+      - { kind: feature-modifier, features: [investigator-inspiration], uses: 1 }
+  - id: acg-favored-gnome-investigator
+    name: "+1 formula in the book"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add one formula to the formula book. It must be at least one level below the highest formula level the investigator can make."
+    prerequisites: [{ kind: race, id: gnome }, { kind: class, id: investigator }]
+    effects: []
+  - id: acg-favored-half-elf-investigator
+    name: "+1/4 on inspiration rolls"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add 1/4 to the result of each inspiration die."
+    prerequisites: [{ kind: race, id: half-elf }, { kind: class, id: investigator }]
+    effects: []
+  - id: acg-favored-half-orc-investigator
+    name: "+1/3 crit confirmation while studying"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add 1/3 to critical hit confirmation rolls against the target of studied combat, to a maximum of +5."
+    prerequisites: [{ kind: race, id: half-orc }, { kind: class, id: investigator }]
+    effects: []
+  - id: acg-favored-halfling-investigator
+    name: "+1 formula in the book"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add one formula to the formula book. It must be at least one level below the highest formula level the investigator can make."
+    prerequisites: [{ kind: race, id: halfling }, { kind: class, id: investigator }]
+    effects: []
+  - id: acg-favored-human-investigator
+    name: "+1 formula in the book"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add one formula to the formula book. It must be at least one level below the highest formula level the investigator can make."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: investigator }]
+    effects: []

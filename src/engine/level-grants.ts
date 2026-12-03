@@ -6,6 +6,7 @@ import { archetypeSummary, classFeatureName, sharedFeature } from './archetypes'
 import { effectDescription, turnedOffName, type CharacterIssue, type EvaluatedChoiceGroup, type EvaluatedChoiceSlot } from './choices';
 import type { ExtraAllowance } from './effects';
 import { featSubject, firstPrerequisite, type RuleContext } from './prerequisites';
+import { isExtractCaster } from './extracts';
 
 export interface LevelOption {
   id: string;
@@ -73,7 +74,7 @@ function classRestriction(catalog: Catalog, choices: CharacterChoices, optionId:
     return 'Choose an opposition school different from your specialization.';
   }
   if (optionId === 'magus-arcana-broad-study' && !catalog.classes.some(({ id, progression }) =>
-    !['magus', 'alchemist'].includes(id) && progression?.casting && context.classLevels?.has(id))) {
+    id !== 'magus' && !isExtractCaster(id) && progression?.casting && context.classLevels?.has(id))) {
     return 'Requires levels in another enabled spellcasting class.';
   }
 }

@@ -9,6 +9,7 @@ import { arcaneClasses, divineClasses, spellItemBasis } from '../engine/spell-it
 import { ids, useInventory } from './useInventory';
 import type { TableProps } from './useTable';
 import { useTableUndo } from './useTableUndo';
+import { isExtractCaster } from '../engine/extracts';
 
 const props = defineProps<TableProps & { quick?: boolean }>();
 const api = useInventory(props);
@@ -35,7 +36,7 @@ const scrollNote = (entry: InventoryEntry, item: Item) => {
   const spell = props.catalog.spells.find(({ id }) => id === entry.spellId);
   if (!spell) return undefined;
   const classes = entry.spellKind === 'arcane' ? arcaneClasses : entry.spellKind === 'divine' ? divineClasses : undefined;
-  const levels = props.result.progression.classHistory.filter(({ id, casting }) => id !== 'alchemist' && casting && (!classes || classes.includes(id)) && spellLevelFor(spell, id, casting) !== undefined)
+  const levels = props.result.progression.classHistory.filter(({ id, casting }) => !isExtractCaster(id) && casting && (!classes || classes.includes(id)) && spellLevelFor(spell, id, casting) !== undefined)
     .map(({ casting }) => casting!.casterLevel);
   if (!levels.length) return 'Not on your list: Use Magic Device';
   return entry.casterLevel > Math.max(...levels) ? `Caster level check DC ${entry.casterLevel + 1}` : undefined;

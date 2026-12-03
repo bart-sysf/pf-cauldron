@@ -10,12 +10,14 @@ import { materialList, returnComponents } from '../engine/spell-components';
 import { castPrepared, restorePrepared } from '../engine/spell-casting';
 import { isPreparedCaster, prepContext, validPreparedInstance } from '../engine/spell-preparation';
 import { spellLevelFor } from '../engine/spell-progression';
+import { extractClassIds, isExtractCaster } from '../engine/extracts';
 import { fullRestHealing, rest, restPresets, spendUse, spentUseCount, useSlot } from '../engine/session';
 import { icons } from '../icons';
 import RestoreSpellSheet from './RestoreSpellSheet.vue';
 import WitchHexes from './WitchHexes.vue';
 import AlchemistPowers from './AlchemistPowers.vue';
 import AlchemistExtracts from './AlchemistExtracts.vue';
+import InspirationPanel from './InspirationPanel.vue';
 import MagusRecall from './MagusRecall.vue';
 import SheetDialog from './SheetDialog.vue';
 import SpellComponentSheet from './SpellComponentSheet.vue';
@@ -42,7 +44,10 @@ const silent = computed(() => props.result.progression.ownedFeatureIds.has('orac
 
 const unit = { day: '', rounds: ' rounds', minutes: ' minutes', feet: ' ft', points: ' points' } as const;
 
+const extractIds = computed(() => extractClassIds(props.result.progression.classHistory, props.choices.spells?.classes));
+// Inspiration has its own panel.
 const uses = computed(() => props.result.features.flatMap((feature) => {
+  if (feature.id === 'investigator-inspiration') return [];
   if (feature.usesMax === undefined || feature.usesPer === undefined || feature.usesMax < 1) return [];
   const spent = Math.min(feature.usesMax, spentUseCount(state.value, feature.id));
   const step = feature.usesPer === 'feet' ? 5 : 1;
@@ -57,7 +62,7 @@ function step(entry: typeof uses.value[number], direction: 1 | -1) {
 }
 
 const casters = computed(() => props.result.progression.classHistory.flatMap((entry) => {
-  if (entry.id === 'alchemist') return [];
+  if (isExtractCaster(entry.id)) return [];
   const characterClass = props.catalog.classes.find(({ id }) => id === entry.id);
   const casting = entry.casting;
   if (!casting || !characterClass) return [];
@@ -317,7 +322,8 @@ function applyRest() {
 
   <WitchHexes v-bind="props" />
   <AlchemistPowers v-bind="props" />
-  <AlchemistExtracts v-bind="props" />
+  <InspirationPanel v-bind="props" />
+  <AlchemistExtracts v-for="id in extractIds" :key="id" v-bind="props" :class-id="id" />
   <MagusRecall v-if="recalling !== undefined" :index="recalling" v-bind="props" @close="recalling = undefined" />
   <SheetDialog v-if="open" title="Rest" label-id="rest-title" @close="open = false">
     <form id="rest-form" class="sheet-form" @submit.prevent="applyRest">

@@ -9,6 +9,7 @@ import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
 import { pageProblem, scribeCost, type ScribeSource } from '../engine/inventory';
 import { spellAvailability, wizardSchool, type PrepContext } from '../engine/spell-preparation';
 import { characterHref } from '../engine/character-sections';
+import { isExtractCaster } from '../engine/extracts';
 
 const props = defineProps<{ catalog: Catalog; ctx: PrepContext; inventory?: Inventory; characterId: string }>();
 const emit = defineEmits<{ add: [spellId: string, source: ScribeSource, free: boolean, confirmation?: { accessConfirmed: boolean; studySucceeded: boolean; wizardBook: boolean }] }>();
@@ -22,8 +23,8 @@ const studySucceeded = ref(false);
 const wizardBook = ref(false);
 let opener: HTMLElement | undefined;
 
-const owner = computed(() => props.ctx.characterClass.id === 'alchemist' ? 'alchemist' : props.ctx.characterClass.id === 'magus' ? 'magus' : 'wizard');
-const alchemist = computed(() => owner.value === 'alchemist');
+const owner = computed(() => isExtractCaster(props.ctx.characterClass.id) ? props.ctx.characterClass.id : props.ctx.characterClass.id === 'magus' ? 'magus' : 'wizard');
+const alchemist = computed(() => isExtractCaster(owner.value));
 const levelOf = (spell: Spell) => spell.levels[owner.value];
 const missing = computed(() => props.catalog.spells.filter((spell) => levelOf(spell) !== undefined && !props.ctx.spellbook?.has(spell.id))
   .sort((a, b) => (levelOf(a) - levelOf(b)) || a.name.localeCompare(b.name)));

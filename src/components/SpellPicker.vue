@@ -14,6 +14,7 @@ import SpellInspector from './SpellInspector.vue';
 import DisabledSourceResults from './DisabledSourceResults.vue';
 import { disabledSourceMatches } from '../catalog/source-search';
 import type { SpellsApi } from './useSpells';
+import { isExtractCaster } from '../engine/extracts';
 
 const props = defineProps<{ catalog: Catalog; api: SpellsApi; inventory?: Inventory; sourcesHref: string }>();
 const emit = defineEmits<{ prepared: [] }>();
@@ -61,7 +62,7 @@ const heading = computed(() => {
   return label;
 });
 const schools = computed(() => [...new Set(props.catalog.spells.filter((spell) => slotLevelOf(spell) !== undefined).map(({ school }) => school))].sort());
-const owned = computed(() => classId.value === 'alchemist' ? [] : props.catalog.feats.filter((feat) => feat.metamagic !== undefined && ctx.value.feats.has(feat.id)));
+const owned = computed(() => isExtractCaster(classId.value) ? [] : props.catalog.feats.filter((feat) => feat.metamagic !== undefined && ctx.value.feats.has(feat.id)));
 const secondFormulae = computed(() => props.catalog.spells.filter((spell) => slotLevelOf(spell) !== undefined
   && spellAvailability(spell, ctx.value, { level: slotLevelOf(spell)!, slot: 'regular' }).ok));
 
@@ -264,7 +265,7 @@ watch(target, (slot, before) => {
   </section>
 
   <section class="spell-block spell-selected" aria-label="Selected spell">
-    <fieldset v-if="classId === 'alchemist'"><legend>Extract mixing · one minute per dose</legend>
+    <fieldset v-if="isExtractCaster(classId)"><legend>Extract mixing · one minute per dose</legend>
       <label v-if="ctx.features.has('alchemist-discovery-infusion')" class="check-row"><input v-model="infuse" type="checkbox" />Infuse</label>
       <label v-if="ctx.features.has('alchemist-discovery-combine-extracts')" class="check-row"><input v-model="combine" type="checkbox" />Combine extracts</label>
       <label v-if="combine" class="field">Second formula<select v-model="combinedFormulaId"><option value="">Choose a known formula</option><option v-for="formula in secondFormulae" :key="formula.id" :value="formula.id">{{ formula.name }} (level {{ slotLevelOf(formula) }})</option></select></label>

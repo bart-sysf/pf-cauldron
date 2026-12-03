@@ -14,6 +14,8 @@ const props = defineProps<{
   favorite: boolean;
   open: boolean;
   conditionals: Result['conditionals'];
+  /** Inspiration die when inspiration costs nothing on this skill, such as `1d6`. */
+  inspiration?: string;
 }>();
 defineEmits<{ heart: []; toggle: [] }>();
 
@@ -56,6 +58,7 @@ const panel = computed(() => `breakdown-${props.skill.id}`);
     </button>
     <button type="button" class="skill-button" :aria-expanded="open" :aria-controls="panel" @click="$emit('toggle')">
       <span class="skill-name">{{ label }}</span>
+      <span v-if="inspiration" class="skill-inspiration" title="Inspiration without spending a use">+{{ inspiration }}</span>
       <span v-if="skill.blocked" class="skill-total blocked">{{ skill.blocked }}</span>
       <span v-else class="skill-total" :class="tone">{{ signed(skill.total) }}</span>
     </button>

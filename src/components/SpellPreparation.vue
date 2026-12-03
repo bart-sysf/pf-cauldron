@@ -12,6 +12,7 @@ import { componentLine, slotWarning } from '../engine/spell-components';
 import { icons } from '../icons';
 import SavedPreparationsMenu from './SavedPreparationsMenu.vue';
 import type { SpellsApi } from './useSpells';
+import { isExtractCaster } from '../engine/extracts';
 
 const props = defineProps<{ catalog: Catalog; api: SpellsApi; channelHref: string; compact: boolean; inventory?: Inventory }>();
 const ctx = computed(() => props.api.ctx.value!);
@@ -67,7 +68,7 @@ const unavailable = (row: Row) => {
   if (!row.entry || row.index === undefined) return;
   const disabled = sourceProblem(row.entry.spellId);
   if (disabled) return disabled.message;
-  if (row.entry.slot !== 'domain' && !['witch', 'alchemist'].includes(ctx.value.characterClass.id)) return;
+  if (row.entry.slot !== 'domain' && ctx.value.characterClass.id !== 'witch' && !isExtractCaster(ctx.value.characterClass.id)) return;
   const spell = findSpell(props.catalog, row.entry.spellId);
   if (!spell) return 'This spell is unavailable.';
   const domainProblem = preparedDomainProblem(row.entry, ctx.value);
@@ -171,7 +172,7 @@ const status = computed(() => props.api.basedOnName.value
               </span>
               <span v-if="row.entry.combinedFormulaId" class="slot-note">+ {{ api.spellName(row.entry.combinedFormulaId) }} · combined</span>
               <span v-if="row.entry.infused" class="slot-note">Infused<template v-if="row.entry.infusion"> · {{ row.entry.infusion.recipient }} · {{ row.entry.infusion.state }}</template></span>
-              <span v-if="ctx.characterClass.id === 'alchemist' && row.entry.cast" class="slot-note">Committed until rest</span>
+              <span v-if="isExtractCaster(ctx.characterClass.id) && row.entry.cast" class="slot-note">Committed until rest</span>
               <span v-if="unavailable(row)" class="slot-warning">{{ unavailable(row) }}</span>
               <span v-if="domainNote(row.entry)" class="slot-note">{{ domainNote(row.entry) }}</span>
               <span v-if="ctx.casting.patronNotes?.[row.entry.spellId]" class="slot-note">{{ ctx.casting.patronNotes[row.entry.spellId] }}</span>
@@ -183,7 +184,7 @@ const status = computed(() => props.api.basedOnName.value
             <span v-else class="slot-empty">{{ emptyLabel(row) }}</span>
           </span>
           <span v-if="row.entry && row.index !== undefined" class="row-tools" @click.stop>
-            <button type="button" class="button-icon-only" :disabled="ctx.characterClass.id === 'alchemist' && row.entry.cast" :aria-label="`Remove ${api.spellName(row.entry.spellId)}`" @click="api.removeAt(row.index!)">
+            <button type="button" class="button-icon-only" :disabled="isExtractCaster(ctx.characterClass.id) && row.entry.cast" :aria-label="`Remove ${api.spellName(row.entry.spellId)}`" @click="api.removeAt(row.index!)">
               <FontAwesomeIcon :icon="icons.xmark" /></button>
           </span>
         </li>

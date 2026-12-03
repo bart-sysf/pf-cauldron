@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { fuzzyMatch } from '../engine/fuzzy';
+import { inspirationView } from '../engine/investigator';
 import {
   compressFamily, groupFavorites, groupSkills, skillFamilies, toggleFavoriteSkill, type SkillFamily,
 } from '../engine/skill-allocation';
@@ -8,7 +9,11 @@ import TableSkillRow from './TableSkillRow.vue';
 import { signed, useTable, type TableProps } from './useTable';
 
 const props = defineProps<TableProps>();
-const { locked } = useTable(props);
+const { locked, state } = useTable(props);
+const inspiration = computed(() => inspirationView(props.catalog, props.result, state.value));
+const freeSkills = computed(() => new Set(inspiration.value?.freeSkills));
+/** The inspiration die on skills where spending costs nothing. */
+const inspirationFor = (id: string) => inspiration.value && (inspiration.value.allSkills || freeSkills.value.has(id)) ? inspiration.value.die : undefined;
 
 const query = ref('');
 const open = ref<string[]>([]);
@@ -83,7 +88,7 @@ const familyHeading = computed(() => groups.value.favorite.length ? 'h4' : 'h3')
     <template v-if="results">
       <p v-if="!results.length" class="section-note" role="status">No skills match.</p>
       <ul v-else class="skill-list">
-        <TableSkillRow v-for="row in results" :key="row.skill.id" :skill="row.skill" :label="row.label" :baseline="baseline.get(row.skill.id)" :favorite="favorites.includes(row.skill.id)"
+        <TableSkillRow v-for="row in results" :key="row.skill.id" :skill="row.skill" :label="row.label" :inspiration="inspirationFor(row.skill.id)" :baseline="baseline.get(row.skill.id)" :favorite="favorites.includes(row.skill.id)"
             :open="open.includes(row.skill.id)" :conditionals="result.conditionals" @heart="toggleHeart(row.skill.id)" @toggle="toggleOpen(row.skill.id)" />
       </ul>
     </template>
@@ -93,7 +98,7 @@ const familyHeading = computed(() => groups.value.favorite.length ? 'h4' : 'h3')
         <template v-for="section in groups.favorite" :key="section.id">
           <component :is="familyHeading" v-if="section.heading" class="skill-family">{{ section.heading }}</component>
           <ul class="skill-list">
-            <TableSkillRow v-for="row in section.rows" :key="row.skill.id" :skill="row.skill" :label="row.label" :baseline="baseline.get(row.skill.id)" :favorite="favorites.includes(row.skill.id)"
+            <TableSkillRow v-for="row in section.rows" :key="row.skill.id" :skill="row.skill" :label="row.label" :inspiration="inspirationFor(row.skill.id)" :baseline="baseline.get(row.skill.id)" :favorite="favorites.includes(row.skill.id)"
             :open="open.includes(row.skill.id)" :conditionals="result.conditionals" @heart="toggleHeart(row.skill.id)" @toggle="toggleOpen(row.skill.id)" />
           </ul>
         </template>
@@ -102,7 +107,7 @@ const familyHeading = computed(() => groups.value.favorite.length ? 'h4' : 'h3')
       <template v-for="section in groups.others" :key="section.id">
         <component :is="familyHeading" v-if="section.heading" class="skill-family">{{ section.heading }}</component>
         <ul class="skill-list">
-          <TableSkillRow v-for="row in section.rows" :key="row.skill.id" :skill="row.skill" :label="row.label" :baseline="baseline.get(row.skill.id)" :favorite="favorites.includes(row.skill.id)"
+          <TableSkillRow v-for="row in section.rows" :key="row.skill.id" :skill="row.skill" :label="row.label" :inspiration="inspirationFor(row.skill.id)" :baseline="baseline.get(row.skill.id)" :favorite="favorites.includes(row.skill.id)"
             :open="open.includes(row.skill.id)" :conditionals="result.conditionals" @heart="toggleHeart(row.skill.id)" @toggle="toggleOpen(row.skill.id)" />
           <li v-if="section.other" class="skill-row other-row">
             <span class="skill-name">{{ section.other.name }}</span>

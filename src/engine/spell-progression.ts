@@ -2,6 +2,7 @@ import type { AbilityId, Catalog, CharacterClass, Effect, Spell } from '../catal
 import { opposedSpellReason } from './spell-preparation';
 import { cureSpellId } from './spell-casting';
 import { domainSpellGrants } from './domains';
+import { isExtractCaster } from './extracts';
 
 export interface SpellSlot { level: number; base: number | null; bonus: number; extra: number; atWill: boolean; accessible: boolean }
 export interface OracleSpellContext { curseLevel: number; favoredSpell?: boolean }
@@ -238,7 +239,7 @@ export function spellChoices(catalog: Catalog, characterClass: CharacterClass, l
     const spellIds = catalog.spells.filter(spell =>
       learnableSpellLevel(spell, characterClass.id, featureIds) === spellLevel && !ids.has(spell.id) && !paid.has(spell.id)).map(spell => spell.id);
     const allowance = Math.min(count, spellIds.length);
-    if (allowance > 0) result.push({ id: `spells:${characterClass.id}:${level}:${spellLevel}`, name: spellLevel === 0 ? 'Cantrips' : `Level ${spellLevel} ${characterClass.id === 'alchemist' ? 'formulae' : 'spells'}`, count: allowance, spellIds });
+    if (allowance > 0) result.push({ id: `spells:${characterClass.id}:${level}:${spellLevel}`, name: spellLevel === 0 ? 'Cantrips' : `Level ${spellLevel} ${isExtractCaster(characterClass.id) ? 'formulae' : 'spells'}`, count: allowance, spellIds });
   };
   if (casting.mode === 'known') {
     for (let sl = 0; sl <= max; sl++) {
@@ -248,12 +249,12 @@ export function spellChoices(catalog: Catalog, characterClass: CharacterClass, l
     }
   } else if (casting.mode === 'spellbook') {
     if (level === 1 && (characterClass.id === 'wizard' || max >= 1)) {
-      add(1, (characterClass.id === 'alchemist' ? 2 : 3) + Math.max(0, Math.floor(((score ?? 10) - 10) / 2)));
+      add(1, (isExtractCaster(characterClass.id) ? 2 : 3) + Math.max(0, Math.floor(((score ?? 10) - 10) / 2)));
     } else if (level > 1) {
       const spellIds = catalog.spells.filter((spell) =>
         eligible(spell, characterClass, max, featureIds) && !ids.has(spell.id) && !paid.has(spell.id)).map(({ id }) => id);
       if (spellIds.length > 0) result.push({
-        id: `spells:${characterClass.id}:${level}:book`, name: characterClass.id === 'witch' ? 'Familiar spell additions' : characterClass.id === 'alchemist' ? 'Formula additions' : 'Spellbook additions', count: Math.min(characterClass.id === 'alchemist' ? 1 : 2, spellIds.length), spellIds, optional: characterClass.id === 'witch',
+        id: `spells:${characterClass.id}:${level}:book`, name: characterClass.id === 'witch' ? 'Familiar spell additions' : isExtractCaster(characterClass.id) ? 'Formula additions' : 'Spellbook additions', count: Math.min(isExtractCaster(characterClass.id) ? 1 : 2, spellIds.length), spellIds, optional: characterClass.id === 'witch',
       });
     }
   }

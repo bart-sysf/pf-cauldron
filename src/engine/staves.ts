@@ -1,11 +1,12 @@
 import type { Catalog, Item, ItemActivation, Weapon } from '../catalog/types';
 import type { evaluateCharacter } from './character';
 import { castingModifier, spellLevelFor } from './spell-progression';
+import { isExtractCaster } from './extracts';
 
 type Result = ReturnType<typeof evaluateCharacter>;
 
 export function casterClasses(result: Result) {
-  return result.progression.classHistory.flatMap(({ id, casting }) => id === 'alchemist' || !casting ? [] : [{
+  return result.progression.classHistory.flatMap(({ id, casting }) => isExtractCaster(id) || !casting ? [] : [{
     id, casting, casterLevel: casting.casterLevel, modifier: castingModifier(result.currentAbilities, casting),
   }]);
 }

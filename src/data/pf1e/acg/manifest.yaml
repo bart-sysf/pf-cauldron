@@ -1,0 +1,9 @@
+kind: manifest
+category: rulebook
+id: acg
+name: Advanced Class Guide catalog
+book: Pathfinder RPG Advanced Class Guide
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://aonprd.com/ClassDisplay.aspx?ItemName=Investigator

@@ -5,6 +5,7 @@ import { spellbookIds } from './inventory';
 import type { CharacterIssue } from './choices';
 import { spellLevelFor, type classCasting } from './spell-progression';
 import { domainSpellGrants } from './domains';
+import { isExtractCaster } from './extracts';
 
 export type SlotKind = PreparedSpell['slot'];
 /** Prepared spells, saved sets and the based-on id of one class. */
@@ -145,7 +146,7 @@ export function preparationLevel(spell: Spell, ctx: PrepContext, slot: SlotKind)
 
 export function spellAvailability(spell: Spell, ctx: PrepContext, target: Target): Availability {
   const classId = ctx.characterClass.id;
-  if (classId === 'alchemist' && spell.components?.foci?.length) return { ok: false, reason: 'Extracts cannot supply a mandatory non-divine focus.' };
+  if (isExtractCaster(classId) && spell.components?.foci?.length) return { ok: false, reason: 'Extracts cannot supply a mandatory non-divine focus.' };
   const granted = domainLevel(spell.id, ctx, target.slot === 'domain' ? target.level : undefined);
   const level = target.slot === 'domain' ? granted?.level ?? preparationLevel(spell, ctx, target.slot) : preparationLevel(spell, ctx, target.slot);
   if (alignedCasters.includes(classId)) {
@@ -199,14 +200,14 @@ export const metamagicTag = (featId: string) => tags[featId] ?? featId;
 export function effectiveLevel(spellLevel: number, options: PrepareOptions, ctx: PrepContext): { ok: true; level: number } | { ok: false; message: string } {
   let level = spellLevel;
   const chosen = options.metamagic ?? [];
-  if (ctx.characterClass.id === 'alchemist' && chosen.length) return { ok: false, message: 'Extracts cannot use metamagic.' };
+  if (isExtractCaster(ctx.characterClass.id) && chosen.length) return { ok: false, message: 'Extracts cannot use metamagic.' };
   if (options.infused || options.combinedFormulaId) {
-    if (ctx.characterClass.id !== 'alchemist') return { ok: false, message: 'Only Alchemist extracts can be combined or infused.' };
+    if (!isExtractCaster(ctx.characterClass.id)) return { ok: false, message: 'Only extracts can be combined or infused.' };
     if (options.infused && !ctx.features.has('alchemist-discovery-infusion')) return { ok: false, message: 'Infusion is unavailable.' };
     if (options.combinedFormulaId) {
       if (!ctx.features.has('alchemist-discovery-combine-extracts')) return { ok: false, message: 'Combine Extracts is unavailable.' };
       const other = findSpell(ctx.catalog, options.combinedFormulaId);
-      const otherLevel = other?.levels.alchemist;
+      const otherLevel = other?.levels[ctx.characterClass.id];
       if (!other || otherLevel === undefined || !spellAvailability(other, ctx, { level: otherLevel, slot: 'regular' }).ok) return { ok: false, message: 'The second formula must be known and mixable.' };
       if (options.infused && other.id === 'universal-formula') return { ok: false, message: 'Universal Formula cannot be infused.' };
       level = Math.max(level, otherLevel) + 2;
@@ -239,7 +240,7 @@ export function prepare(prepared: PreparedSpell[], spellId: string, target: Targ
   if (!availability.ok) return { ok: false, message: availability.reason };
   const grant = target.slot === 'domain' ? domainPreparation(spellId, ctx, target.level, options) : undefined;
   const spellLevel = grant?.level ?? preparationLevel(spell, ctx, target.slot) ?? 0;
-  if (ctx.characterClass.id === 'alchemist' && (target.slot !== 'regular' || (options.infused && spellId === 'universal-formula'))) {
+  if (isExtractCaster(ctx.characterClass.id) && (target.slot !== 'regular' || (options.infused && spellId === 'universal-formula'))) {
     return { ok: false, message: 'Extracts need regular slots; Universal Formula cannot be infused.' };
   }
   const effective = effectiveLevel(spellLevel, options, ctx);
@@ -360,7 +361,7 @@ export function fillEmpty(prepared: PreparedSpell[], favorites: string[], ctx: P
   return { prepared: result, filled, open };
 }
 export const clearAll = (prepared: PreparedSpell[], ctx?: PrepContext): PreparedSpell[] => prepared.filter((entry) =>
-  entry.slot === 'domain' || (ctx?.characterClass.id === 'alchemist' && entry.cast));
+  entry.slot === 'domain' || (isExtractCaster(ctx?.characterClass.id) && entry.cast));
 
 function validKnowledge(entry: PreparedSpell, ctx: PrepContext) {
   if (entry.knowledgePool) return ctx.knowledge?.has(entry.spellId) === true;
@@ -458,7 +459,7 @@ export function update(state: ClassSpells, id: string): Change {
 export function load(state: ClassSpells, id: string, ctx: PrepContext): { ok: true; state: ClassSpells; dropped: string[] } | { ok: false; message: string } {
   const set = state.saved.find((candidate) => candidate.id === id);
   if (!set) return { ok: false, message: 'That saved preparation no longer exists.' };
-  const kept: PreparedSpell[] = ctx.characterClass.id === 'alchemist' ? state.prepared.filter(({ cast }) => cast) : [];
+  const kept: PreparedSpell[] = isExtractCaster(ctx.characterClass.id) ? state.prepared.filter(({ cast }) => cast) : [];
   const committed = [...kept];
   const dropped: string[] = [];
   const rows = preparationSlots(ctx);
@@ -514,11 +515,11 @@ export function prepContext(catalog: Catalog, choices: CharacterChoices, progres
   const level = (choices.advancement.filter((advance) => advance.classId === classId).length) + (choices.classId === classId ? 1 : 0);
   return {
     catalog, characterClass, casting: entry.casting, classLevel: level,
-    abilityScore: withScoreBonus((['witch', 'alchemist'].includes(classId) && progression.currentAbilities ? progression.currentAbilities : progression.state.scores)[entry.casting.ability]?.score ?? null,
+    abilityScore: withScoreBonus(((classId === 'witch' || isExtractCaster(classId)) && progression.currentAbilities ? progression.currentAbilities : progression.state.scores)[entry.casting.ability]?.score ?? null,
       entry.casting.scoreBonus),
     features: progression.ownedFeatureIds, feats: progression.ownedFeatIds, alignment: choices.alignment,
     deityName: deity?.name, deityAlignment: deity?.alignment,
-    ...(classId === 'wizard' || classId === 'magus' || classId === 'witch' || classId === 'alchemist' ? { spellbook: spellbookIds(choices, catalog, entry.casting, classId) } : {}),
+    ...(classId === 'wizard' || classId === 'magus' || classId === 'witch' || isExtractCaster(classId) ? { spellbook: spellbookIds(choices, catalog, entry.casting, classId) } : {}),
     ...(classId === 'witch' ? { missingFamiliar: !catalog.companions.some(({ type, optionIds }) =>
       type === 'familiar' && optionIds.some((id) => progression.ownedFeatureIds.has(id))) } : {}),
     ...(classId === 'magus' && level >= 7 ? { knowledge: new Set(choices.session?.magus?.knowledge) } : {}),

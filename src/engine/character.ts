@@ -144,7 +144,7 @@ export interface InventoryTransaction {
   /** Scribe only: the spell written into the spellbook. */
   spellId?: string;
   /** Scribe only: absent for Wizard spellbooks. */
-  spellbookClass?: 'magus' | 'alchemist';
+  spellbookClass?: 'magus' | 'alchemist' | 'investigator';
   /** Scribe only: where the spell was copied from. */
   source?: 'scroll' | 'spellbook' | 'other';
   /** This transaction is part of a table action and must be undone there. */

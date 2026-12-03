@@ -16,6 +16,7 @@ import SpellPreparation from './SpellPreparation.vue';
 import { trapFocus } from './useFocusTrap';
 import { ids, useInventory } from './useInventory';
 import { useSpells, type SpellsProps } from './useSpells';
+import { isExtractCaster } from '../engine/extracts';
 
 const props = defineProps<SpellsProps>();
 const api = useSpells(props);
@@ -29,10 +30,10 @@ const board = ref<InstanceType<typeof SpellPreparation>>();
 const scribeDialog = ref<InstanceType<typeof ScribeDialog>>();
 const learnDialog = ref<InstanceType<typeof WitchLearnDialog>>();
 const isWitch = computed(() => caster.value?.id === 'witch');
-const isAlchemist = computed(() => caster.value?.id === 'alchemist');
+const isAlchemist = computed(() => isExtractCaster(caster.value?.id));
 const latestLearning = computed(() => {
   const latest = props.choices.inventory?.log.findLast(({ undone }) => !undone);
-  return latest?.kind === 'learn-witch' || (isAlchemist.value && latest?.kind === 'scribe' && latest.spellbookClass === 'alchemist') ? latest : undefined;
+  return latest?.kind === 'learn-witch' || (isAlchemist.value && latest?.kind === 'scribe' && latest.spellbookClass === caster.value?.id) ? latest : undefined;
 });
 const sheet = ref<HTMLElement>();
 
@@ -68,7 +69,7 @@ function addScribed(spellId: string, source: ScribeSource, free: boolean,
   const current = props.choices.inventory;
   const owner = caster.value?.id;
   const book = ctx.value;
-  if (!current || !book || (owner !== 'wizard' && owner !== 'magus' && owner !== 'alchemist')) return;
+  if (!current || !book || (owner !== 'wizard' && owner !== 'magus' && !isExtractCaster(owner))) return;
   const outcome = scribe(current, props.catalog, spellId, source,
     { free, book: book.spellbook, casting: book.casting, abilityScore: book.abilityScore, ...confirmation }, ids(), owner);
   const spell = props.catalog.spells.find(({ id }) => id === spellId);

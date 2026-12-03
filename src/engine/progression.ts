@@ -16,6 +16,7 @@ import { castingScoreBonus, classCasting, raceCastingBonus, highestCastableLevel
 import { isWeaponProficient } from './proficiency';
 import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
 import { evaluateScale } from './scale';
+import { isExtractCaster } from './extracts';
 
 export const levelCap = 20;
 const gnomeOracleReward = 'apg-favored-gnome-oracle';
@@ -83,6 +84,10 @@ function rawClasses(choices: CharacterChoices) {
 
 function classFeatures(catalog: Catalog, classes: ReadonlyMap<string, number>, picked: ReadonlySet<string>) {
   const features = new Set(picked);
+  // Investigator talents borrow alchemist discoveries and rogue talents; rules such as Infusion read the borrowed id.
+  for (const { id, grantId, featuresOf } of catalog.choiceOptions) {
+    if (featuresOf && grantId === 'investigator-talent' && picked.has(id)) features.add(featuresOf);
+  }
   for (const [id, level] of classes) {
     const entry = catalog.classes.find((candidate) => candidate.id === id);
     for (const row of entry?.progression?.levels.slice(0, level) ?? []) {
@@ -112,7 +117,7 @@ function maxCasterLevel(catalog: Catalog, classes: ReadonlyMap<string, number>) 
   let highest = 0;
   for (const [id, level] of classes) {
     const casting = catalog.classes.find((candidate) => candidate.id === id)?.progression?.casting;
-    if (id !== 'alchemist' && casting && level >= casting.firstLevel) highest = Math.max(highest, level - casting.casterLevelOffset);
+    if (!isExtractCaster(id) && casting && level >= casting.firstLevel) highest = Math.max(highest, level - casting.casterLevelOffset);
   }
   return highest;
 }
@@ -212,7 +217,7 @@ function spellLevelGrants(catalog: Catalog, choices: CharacterChoices, entry: Ch
   const recorded = picks[`spells:${entry.id}:${level}:${level === 1 ? '1' : 'book'}`] ?? [];
   const paid = new Set(choices.inventory?.log.flatMap((transaction) => {
     if (transaction.undone) return [];
-    const id = ['magus', 'alchemist'].includes(entry.id) && transaction.kind === 'scribe' && transaction.spellbookClass === entry.id
+    const id = (entry.id === 'magus' || isExtractCaster(entry.id)) && transaction.kind === 'scribe' && transaction.spellbookClass === entry.id
       ? transaction.spellId : entry.id === 'witch' && transaction.witchLearning?.learned ? transaction.witchLearning.spellId : undefined;
     return id && !recorded.includes(id) ? [id] : [];
   }));
@@ -263,7 +268,7 @@ function magusChoices(catalog: Catalog, entry: CharacterClass, level: number, co
   if (took('broad-study')) result.push({
     id: `magus-broad-study:magus:${level}`, name: 'Broad Study class', source, groupId, count: 1,
     options: catalog.classes.filter(({ id, progression }) =>
-      !['magus', 'alchemist'].includes(id) && progression?.casting && context.classLevels?.has(id)).map(({ id, name }) => ({
+      id !== 'magus' && !isExtractCaster(id) && progression?.casting && context.classLevels?.has(id)).map(({ id, name }) => ({
         id: `magus-study-${id}`, name, source: catalog.sourceByKind.classes[id], detail: [], effects: [], prerequisites: [],
       })),
   });
@@ -314,6 +319,29 @@ function secondaryChoices(catalog: Catalog, entry: CharacterClass, classLevel: n
       options: catalog.skills.map((skill) => ({
         id: `rogue-skill-mastery-${skill.id}`, name: skill.name, source: catalog.sourceByKind.skills[skill.id],
         detail: ['You can take 10 with this skill under pressure.'], effects: [], prerequisites: [],
+      })),
+    });
+  }
+  if (entry.id === 'investigator') {
+    for (const [talent, spellLevel] of [['minor', 0], ['major', 1]] as const) {
+      if (!granted(`investigator-rogue-talent-${talent}-magic`)) continue;
+      result.push({
+        id: `investigator-${talent}-magic:investigator:${classLevel}`,
+        name: talent === 'minor' ? 'Minor Magic cantrip' : 'Major Magic spell',
+        source, groupId, count: 1,
+        options: catalog.spells.filter(({ levels }) => levels.wizard === spellLevel || levels.sorcerer === spellLevel)
+          .map((spell) => ({
+            id: `investigator-${talent}-magic-${spell.id}`, name: spell.name, source: catalog.sourceByKind.spells[spell.id],
+            detail: [spell.school, ...spell.descriptors], effects: [], prerequisites: [],
+          })),
+      });
+    }
+    if (granted('investigator-talent-unconventional-inspiration')) result.push({
+      id: `investigator-unconventional-inspiration:investigator:${classLevel}`, name: 'Unconventional Inspiration skill',
+      source, groupId, count: 1,
+      options: catalog.skills.map((skill) => ({
+        id: `investigator-unconventional-inspiration-${skill.id}`, name: skill.name, source: catalog.sourceByKind.skills[skill.id],
+        detail: ['Inspiration costs nothing on this skill.'], effects: [], prerequisites: [],
       })),
     });
   }
@@ -929,7 +957,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
       detail: adjustedFlurry && detail ? { ...detail, 'Flurry of blows': adjustedFlurry } : detail,
       restriction: classEligibility(catalog, entry, choices.alignment, choices.deityId, choices.divineConcept)?.message,
       casting: casting && classCasting(catalog, entry, level,
-        boosted((['witch', 'alchemist'].includes(id) ? sheet.scores : state.scores)[casting.ability].score, scoreBonus(id)), context.features ?? new Set(),
+        boosted((id === 'witch' || isExtractCaster(id) ? sheet.scores : state.scores)[casting.ability].score, scoreBonus(id)), context.features ?? new Set(),
         state.learned.get(entry.id) ?? new Set(), { curseLevel: effectiveCurseLevel(state.classes, state.gnomeOracleRewards) },
         id === 'magus' ? state.magusOrigins : undefined, scoreBonus(id)),
     }];
@@ -948,15 +976,16 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const selectedFeatures = [...state.selected].flatMap((id) => {
     const option = catalog.choiceOptions.find((option) => id === option.id || id.startsWith(option.id + ':'));
     if (option) return [{ id, name: option.name, note: option.note, source: option.source }];
-    const magic = /^rogue-(minor|major)-magic-(.+)$/.exec(id);
+    const magic = /^(?:rogue|investigator)-(minor|major)-magic-(.+)$/.exec(id);
     const spell = magic && catalog.spells.find(({ id }) => id === magic[2]);
     if (magic && spell) return [{
       id, name: spell.name, note: `${magic[1] === 'minor' ? 'Minor Magic' : 'Major Magic'} spell-like ability`,
       source: catalog.sourceByKind.spells[spell.id],
     }];
-    const mastered = id.match(/^rogue-skill-mastery-(.+)$/)?.[1];
-    const skill = mastered && catalog.skills.find(({ id }) => id === mastered);
-    return skill ? [{ id, name: skill.name, note: 'Skill Mastery', source: catalog.sourceByKind.skills[skill.id] }] : [];
+    const [, prefix, skillId] = /^(rogue-skill-mastery|investigator-unconventional-inspiration)-(.+)$/.exec(id) ?? [];
+    const skill = skillId && catalog.skills.find(({ id }) => id === skillId);
+    const note = prefix === 'rogue-skill-mastery' ? 'Skill Mastery' : 'Unconventional Inspiration';
+    return skill ? [{ id, name: skill.name, note, source: catalog.sourceByKind.skills[skill.id] }] : [];
   });
   const feats = catalog.feats.filter(({ id }) => context.feats?.has(id));
   const extraRevelation = feats.find(({ id }) => id === 'extra-revelation');

@@ -29,7 +29,8 @@ const actionLine = (power: PowerCombat) => `${power.action}${power.reach ? ` · 
 const powers = computed(() => props.result.features.flatMap((view) => {
   const owner = props.catalog.features.find(({ id }) => id === view.id);
   if (!owner || view.usesMax === undefined || view.usesPer === undefined || view.usesMax < 1) return [];
-  if (owner.state) return [];
+  // Inspiration has its own panel.
+  if (owner.state || view.id === 'investigator-inspiration') return [];
   const spent = Math.min(view.usesMax, state.value.spentUses[view.id] ?? 0);
   const lifeChannel = view.id === 'oracle-revelation-life-channel';
   const undeadServitude = view.id === 'oracle-revelation-bones-undead-servitude';

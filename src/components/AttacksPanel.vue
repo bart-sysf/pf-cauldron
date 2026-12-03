@@ -27,6 +27,20 @@ function sneak(line: WeaponLine) {
   return `Sneak attack +${sneakDice.value} ${sneakNote.value}${line.kind === 'melee' ? '' : ' within 30 ft'}`;
 }
 
+/** Investigator studied strike while Studying a target is on, with the owned studied-strike talents. */
+const studiedStrikeTalents = ['blinding-strike', 'confusing-strike', 'deafening-strike', 'repositioning-strike',
+  'sapping-offensive', 'sickening-offensive', 'stealing-strike', 'toppling-strike'].map((slug) => `investigator-talent-${slug}`);
+const studiedDice = computed(() => props.result.states.some(({ id, active }) => id === 'studied-combat' && active)
+  ? props.result.features.find(({ id }) => id === 'investigator-studied-strike')?.values.find(({ label }) => label === 'Extra damage')?.text
+  : undefined);
+const studiedTalents = computed(() => props.catalog.choiceOptions
+  .filter(({ id }) => studiedStrikeTalents.includes(id) && props.result.progression.ownedFeatureIds.has(id)).map(({ name }) => name));
+function studied(line: WeaponLine) {
+  if (!studiedDice.value || line.kind !== 'melee') return undefined;
+  return [`Studied strike +${studiedDice.value} (ends studied combat)`, ...studiedTalents.value].join(' · ');
+}
+const extraDamage = (line: WeaponLine) => [sneak(line), studied(line)].filter(Boolean).join(' · ') || undefined;
+
 const bab = computed(() => props.combat.stats.bab);
 const subtitle = computed(() => `BAB ${signed(bab.value)} · CMB ${signed(props.combat.stats.cmb)}`);
 
@@ -76,7 +90,7 @@ const twoOpen = ref(false);
     <p v-for="maneuver in combat.magusManeuvers" :key="maneuver.name" class="section-note">Maneuver Mastery · {{ maneuver.name }} CMB {{ signed(maneuver.cmb) }}</p>
     <p v-if="!weapons.length" class="section-note">No weapon in hand. Equip one on the Inventory page.</p>
     <ul class="weapon-list">
-      <WeaponCard v-for="line in inHand" :key="line.key" :line="line" :plain="plain(line)" :sneak="sneak(line)" @broken="(on, cause) => setBrokenLine(line, on, cause)" />
+      <WeaponCard v-for="line in inHand" :key="line.key" :line="line" :plain="plain(line)" :sneak="extraDamage(line)" @broken="(on, cause) => setBrokenLine(line, on, cause)" />
       <li v-if="two" class="weapon weapon-hand weapon-both" :class="{ blocked: two.blocked }">
         <button type="button" class="weapon-main" :aria-expanded="twoOpen" @click="twoOpen = !twoOpen">
           <span class="weapon-name">Both weapons<small>{{ twoNote }}</small></span>
@@ -97,7 +111,7 @@ const twoOpen = ref(false);
     <template v-if="carried.length">
       <h3 class="skill-heading">Carried · draw first</h3>
       <ul class="weapon-list">
-        <WeaponCard v-for="line in carried" :key="line.key" :line="line" :plain="plain(line)" :sneak="sneak(line)" carried @draw="draw(line)" @broken="(on, cause) => setBrokenLine(line, on, cause)" />
+        <WeaponCard v-for="line in carried" :key="line.key" :line="line" :plain="plain(line)" :sneak="extraDamage(line)" carried @draw="draw(line)" @broken="(on, cause) => setBrokenLine(line, on, cause)" />
       </ul>
       <p class="section-note">Drawing a weapon is a move action, or part of a move with BAB +1 or higher.</p>
     </template>
