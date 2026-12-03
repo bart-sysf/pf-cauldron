@@ -539,3 +539,10 @@ entries:
     craft: { skill: craft-alchemy, dc: 25 }
     consumable: true
     note: "Spend one launcher to throw a bomb with a 30-ft. range increment, or 70 ft. for a rocket bomb."
+  - id: training-harness
+    name: "Training harness"
+    type: gear
+    section: tack
+    price: 1000
+    weight: 10
+    note: "Made for one kind of animal. +2 on Handle Animal checks with an animal of that kind wearing it."

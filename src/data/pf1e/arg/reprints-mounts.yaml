@@ -1,0 +1,5 @@
+# Ultimate Equipment mounts that the Pathfinder RPG Advanced Race Guide also prints. See PROVENANCE.md.
+kind: reprints
+entries:
+  - kind: items
+    ids: [dire-bat-riding, dire-bat-riding-combat-trained, gecko-riding, gecko-riding-combat-trained]

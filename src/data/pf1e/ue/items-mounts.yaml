@@ -1,0 +1,556 @@
+# Pathfinder RPG Ultimate Equipment animals, animal gear and transport. See PROVENANCE.md.
+kind: items
+entries:
+  - id: axe-beak-combat-trained
+    name: "Axe beak (combat trained)"
+    type: gear
+    section: animal
+    price: 150000
+    weight: 500
+    animal: { size: large, strength: 18, speed: { land: 50 }, riders: [small, medium], combatTrained: true }
+    container: { carrier: true }
+    note: "A Large avian predator, trained for combat."
+  - id: axe-beak-egg
+    name: "Axe beak egg"
+    type: gear
+    section: animal
+    price: 100000
+    weight: 10
+    note: "Hatches into an axe beak."
+  - id: badger
+    name: "Badger"
+    type: gear
+    section: animal
+    price: 1500
+    weight: 20
+    animal: {}
+    note: "A pet."
+  - id: bat
+    name: "Bat"
+    type: gear
+    section: animal
+    price: 500
+    weight: 1
+    animal: {}
+    note: "A pet."
+  - id: camel
+    name: "Camel"
+    type: gear
+    section: animal
+    price: 15000
+    weight: 1500
+    animal: { size: large, quadruped: true, strength: 18, speed: { land: 50 }, riders: [small, medium] }
+    container: { carrier: true }
+    note: "A Large desert mount. The Farm table lists it at 1,000 lb."
+  - id: cat
+    name: "Cat"
+    type: gear
+    section: animal
+    price: 3
+    weight: 8
+    animal: {}
+    note: "A pet."
+  - id: cat-hunting
+    name: "Cat, hunting"
+    type: gear
+    section: animal
+    price: 10000
+    weight: 100
+    animal: {}
+    note: "A Small hunting cat. The Guard table lists it as \"Cat, Small\"."
+  - id: cattle
+    name: "Cattle"
+    type: gear
+    section: animal
+    price: 5000
+    weight: 1500
+    animal: {}
+    note: "Kept for meat and milk, or used as a beast of burden."
+  - id: centipede-house
+    name: "Centipede, house"
+    type: gear
+    section: animal
+    price: 1
+    weight: 0.19
+    animal: {}
+    note: "A pet."
+  - id: chicken
+    name: "Chicken"
+    type: gear
+    section: animal
+    price: 100
+    weight: 6
+    animal: {}
+    note: "A farm animal."
+  - id: crab
+    name: "Crab"
+    type: gear
+    section: animal
+    price: 2000
+    weight: 6
+    animal: {}
+    note: "A pet."
+  - id: dire-bat-riding
+    name: "Dire bat, riding"
+    type: gear
+    section: animal
+    price: 30000
+    weight: 400
+    animal: { size: large, strength: 17, speed: { land: 20, fly: 40, flyManeuver: good }, riders: [small, medium], exoticSaddle: true }
+    container: { carrier: true }
+    note: "The fastest mount in the underground. Needs an exotic saddle. Can't fly in medium or heavy barding."
+  - id: dire-bat-riding-combat-trained
+    name: "Dire bat, riding (combat trained)"
+    type: gear
+    section: animal
+    price: 45000
+    weight: 450
+    animal: { size: large, strength: 17, speed: { land: 20, fly: 40, flyManeuver: good }, riders: [small, medium], combatTrained: true, exoticSaddle: true }
+    container: { carrier: true }
+    note: "A riding dire bat trained for combat. Needs an exotic saddle. The description table lists it at 250 lb."
+  - id: dog-lap
+    name: "Dog, lap"
+    type: gear
+    section: animal
+    price: 1500
+    weight: 5
+    animal: {}
+    note: "A pet. It can't be trained for combat."
+  - id: donkey-rat
+    name: "Donkey rat"
+    type: gear
+    section: animal
+    price: 100
+    weight: 50
+    animal: {}
+    note: "A pet."
+  - id: duck
+    name: "Duck"
+    type: gear
+    section: animal
+    price: 200
+    weight: 3
+    animal: {}
+    note: "A farm animal."
+  - id: elephant
+    name: "Elephant"
+    type: gear
+    section: animal
+    price: 100000
+    weight: 10000
+    animal: { size: huge, quadruped: true, strength: 30, speed: { land: 40 }, riders: [small, medium] }
+    container: { carrier: true }
+    note: "A Huge animal."
+  - id: falcon
+    name: "Falcon"
+    type: gear
+    section: animal
+    price: 4000
+    weight: 2
+    animal: {}
+    note: "A trained hunting bird."
+  - id: fox
+    name: "Fox"
+    type: gear
+    section: animal
+    price: 800
+    weight: 12
+    animal: {}
+    note: "A pet."
+  - id: gecko-riding
+    name: "Gecko, riding"
+    type: gear
+    section: animal
+    price: 30000
+    weight: 1200
+    animal: { size: large, quadruped: true, strength: 17, speed: { land: 40, climb: 40 }, riders: [small, medium], exoticSaddle: true }
+    container: { carrier: true }
+    note: "Runs along cave walls and ceilings. Uses giant gecko statistics with the giant template. Needs an exotic saddle."
+  - id: gecko-riding-combat-trained
+    name: "Gecko, riding (combat trained)"
+    type: gear
+    section: animal
+    price: 40000
+    weight: 1500
+    animal: { size: large, quadruped: true, strength: 17, speed: { land: 40, climb: 40 }, riders: [small, medium], combatTrained: true, exoticSaddle: true }
+    container: { carrier: true }
+    note: "A riding gecko trained for combat. Needs an exotic saddle."
+  - id: goat
+    name: "Goat"
+    type: gear
+    section: animal
+    price: 600
+    weight: 50
+    animal: {}
+    note: "A farm animal or pet."
+  - id: griffon-combat-trained
+    name: "Griffon (combat trained)"
+    type: gear
+    section: animal
+    price: 800000
+    weight: 500
+    animal: { size: large, quadruped: true, strength: 16, speed: { land: 30, fly: 80, flyManeuver: average }, riders: [small, medium], combatTrained: true, exoticSaddle: true }
+    container: { carrier: true }
+    note: "A winged mount trained for combat. Needs an exotic saddle. Can't fly in medium or heavy barding."
+  - id: griffon-egg
+    name: "Griffon egg"
+    type: gear
+    section: animal
+    price: 350000
+    weight: 10
+    note: "Hatches into a griffon."
+  - id: hawk
+    name: "Hawk"
+    type: gear
+    section: animal
+    price: 1800
+    weight: 2
+    animal: {}
+    note: "A trained hunting bird."
+  - id: hedgehog
+    name: "Hedgehog"
+    type: gear
+    section: animal
+    price: 500
+    weight: 3
+    animal: {}
+    note: "A pet."
+  - id: hippogriff-combat-trained
+    name: "Hippogriff (combat trained)"
+    type: gear
+    section: animal
+    price: 500000
+    weight: 500
+    animal: { size: large, quadruped: true, strength: 15, speed: { land: 40, fly: 100, flyManeuver: average }, riders: [small, medium], combatTrained: true, exoticSaddle: true }
+    container: { carrier: true }
+    note: "A winged mount trained for combat. Needs an exotic saddle. Can't fly in medium or heavy barding."
+  - id: hippogriff-egg
+    name: "Hippogriff egg"
+    type: gear
+    section: animal
+    price: 20000
+    weight: 10
+    note: "Hatches into a hippogriff."
+  - id: lizard
+    name: "Lizard"
+    type: gear
+    section: animal
+    price: 5
+    weight: 0.13
+    animal: {}
+    note: "A pet."
+  - id: mastodon
+    name: "Mastodon"
+    type: gear
+    section: animal
+    price: 200000
+    weight: 16000
+    animal: { size: huge, quadruped: true, strength: 34, speed: { land: 40 }, riders: [small, medium] }
+    container: { carrier: true }
+    note: "Larger and stronger than an elephant; mostly used as a mount."
+  - id: monkey
+    name: "Monkey"
+    type: gear
+    section: animal
+    price: 300
+    weight: 5
+    animal: {}
+    note: "A pet."
+  - id: octopus
+    name: "Octopus"
+    type: gear
+    section: animal
+    price: 2500
+    weight: 2
+    animal: {}
+    note: "A pet."
+  - id: otter
+    name: "Otter"
+    type: gear
+    section: animal
+    price: 2000
+    weight: 10
+    animal: {}
+    note: "A pet."
+  - id: owl
+    name: "Owl"
+    type: gear
+    section: animal
+    price: 1000
+    weight: 2
+    animal: {}
+    note: "A pet."
+  - id: owl-hunting
+    name: "Owl (hunting)"
+    type: gear
+    section: animal
+    price: 2000
+    weight: 4
+    animal: {}
+    note: "A trained hunting or guard owl."
+  - id: parrot
+    name: "Parrot"
+    type: gear
+    section: animal
+    price: 5000
+    weight: 4
+    animal: {}
+    note: "A pet."
+  - id: pig
+    name: "Pig"
+    type: gear
+    section: animal
+    price: 2000
+    weight: 200
+    animal: {}
+    note: "A farm animal. The Pets table lists it at 10 gp."
+  - id: pseudodragon
+    name: "Pseudodragon"
+    type: gear
+    section: animal
+    price: 20000
+    weight: 7
+    animal: {}
+    note: "A pet or guard."
+  - id: rabbit
+    name: "Rabbit"
+    type: gear
+    section: animal
+    price: 200
+    weight: 3
+    animal: {}
+    note: "A pet."
+  - id: raccoon
+    name: "Raccoon"
+    type: gear
+    section: animal
+    price: 500
+    weight: 7
+    animal: {}
+    note: "A pet."
+  - id: rat
+    name: "Rat"
+    type: gear
+    section: animal
+    price: 1
+    weight: 1
+    animal: {}
+    note: "A pet."
+  - id: rat-dire
+    name: "Rat, dire"
+    type: gear
+    section: animal
+    price: 500
+    weight: 50
+    animal: {}
+    note: "A pet."
+  - id: raven
+    name: "Raven"
+    type: gear
+    section: animal
+    price: 200
+    weight: 3
+    animal: {}
+    note: "A pet."
+  - id: scorpion-greensting
+    name: "Scorpion, greensting"
+    type: gear
+    section: animal
+    price: 1500
+    weight: 0.56
+    animal: {}
+    note: "A pet."
+  - id: sheep
+    name: "Sheep"
+    type: gear
+    section: animal
+    price: 2000
+    weight: 150
+    animal: {}
+    note: "A farm animal with goat statistics."
+  - id: skunk
+    name: "Skunk"
+    type: gear
+    section: animal
+    price: 1000
+    weight: 10
+    animal: {}
+    note: "A pet."
+  - id: snake-constrictor
+    name: "Snake, constrictor"
+    type: gear
+    section: animal
+    price: 500
+    weight: 60
+    animal: {}
+    note: "A pet."
+  - id: snake-viper
+    name: "Snake, viper"
+    type: gear
+    section: animal
+    price: 500
+    weight: 0.63
+    animal: {}
+    note: "A venomous pet."
+  - id: spider
+    name: "Spider"
+    type: gear
+    section: animal
+    price: 2500
+    weight: 0.5
+    animal: {}
+    note: "A pet."
+  - id: squirrel-common
+    name: "Squirrel, common"
+    type: gear
+    section: animal
+    price: 100
+    weight: 2
+    animal: {}
+    note: "A pet."
+  - id: squirrel-flying
+    name: "Squirrel, flying"
+    type: gear
+    section: animal
+    price: 2000
+    weight: 1
+    animal: {}
+    note: "A pet."
+  - id: stirge
+    name: "Stirge"
+    type: gear
+    section: animal
+    price: 2000
+    weight: 1
+    animal: {}
+    note: "A pet or guard."
+  - id: thrush
+    name: "Thrush"
+    type: gear
+    section: animal
+    price: 10
+    weight: 0.44
+    animal: {}
+    note: "A songbird."
+  - id: toad
+    name: "Toad"
+    type: gear
+    section: animal
+    price: 2
+    weight: 0.44
+    animal: {}
+    note: "A pet."
+  - id: turtle
+    name: "Turtle"
+    type: gear
+    section: animal
+    price: 300
+    weight: 4
+    animal: {}
+    note: "A pet."
+  - id: weasel
+    name: "Weasel"
+    type: gear
+    section: animal
+    price: 200
+    weight: 0.5
+    animal: {}
+    note: "A pet."
+  - id: yak
+    name: "Yak"
+    type: gear
+    section: animal
+    price: 2400
+    weight: 1000
+    animal: { size: large, quadruped: true, strength: 27, speed: { land: 40 } }
+    container: { carrier: true }
+    note: "A pack animal with bison statistics."
+  - id: animal-harness
+    name: "Animal harness"
+    type: gear
+    section: tack
+    price: 200
+    weight: 2
+    note: "Restrains and controls a domesticated animal; standard gear for Handle Animal training."
+  - id: falconry-gauntlet
+    name: "Falconry gauntlet"
+    type: gear
+    section: tack
+    price: 1000
+    weight: 1
+    note: "Worn on the off hand so a falcon or hawk can perch on it."
+  - id: chariot-light
+    name: "Chariot, light"
+    type: gear
+    section: transport
+    price: 5000
+    weight: 0
+    note: "Two wheels, drawn by a horse. A racing car or a platform for one archer."
+  - id: chariot-medium
+    name: "Chariot, medium"
+    type: gear
+    section: transport
+    price: 10000
+    weight: 0
+    note: "Two wheels, drawn by horses. Breaks infantry lines or serves as a fast fighting platform."
+  - id: chariot-heavy
+    name: "Chariot, heavy"
+    type: gear
+    section: transport
+    price: 20000
+    weight: 0
+    note: "Two wheels, drawn by horses. A fighting platform or fast cargo carrier."
+  - id: dog-sled
+    name: "Dog sled"
+    type: gear
+    section: transport
+    price: 2000
+    weight: 0
+    container: { carrier: true }
+    note: "Pulled by a team of riding dogs and carries up to their combined capacity. The musher stands on the runners."
+  - id: junk
+    name: "Junk"
+    type: gear
+    section: transport
+    price: 1500000
+    weight: 0
+    note: "A sea-going ship worked by a small crew."
+  - id: ships-boat
+    name: "Ship's boat"
+    type: gear
+    section: transport
+    price: 50000
+    weight: 0
+    note: "A boat carried by a larger ship to ferry passengers and cargo."
+  - id: sleigh
+    name: "Sleigh"
+    type: gear
+    section: transport
+    price: 5000
+    weight: 0
+    container: { carrier: true }
+    note: "Runners for snow and ice; pulled by two horses or beasts of burden. Comes with the harness."
+  - id: wagon-light
+    name: "Wagon, light"
+    type: gear
+    section: transport
+    price: 5000
+    weight: 0
+    container: { carrier: true, pounds: 1000 }
+    note: "Four wheels, harness included. Pulled by two Medium or one Large creature."
+  - id: wagon-medium
+    name: "Wagon, medium"
+    type: gear
+    section: transport
+    price: 7500
+    weight: 0
+    container: { carrier: true, pounds: 2000 }
+    note: "Four wheels, harness included. Pulled by four Medium or two Large creatures."
+  - id: wagon-heavy
+    name: "Wagon, heavy"
+    type: gear
+    section: transport
+    price: 10000
+    weight: 0
+    container: { carrier: true, pounds: 4000 }
+    note: "Four wheels, harness included. Pulled by eight Medium or four Large creatures."

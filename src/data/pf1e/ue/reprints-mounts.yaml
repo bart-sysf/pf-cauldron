@@ -1,0 +1,7 @@
+# Core mounts, tack and transport that Pathfinder RPG Ultimate Equipment reprints at the Core price. See PROVENANCE.md.
+kind: reprints
+entries:
+  - kind: items
+    ids: [dog-guard, dog-riding, donkey-mule, horse-heavy, horse-heavy-combat-trained, horse-light, horse-light-combat-trained, pony,
+      pony-combat-trained, bit-and-bridle, feed, saddle-military, saddle-pack, saddle-riding, saddle-exotic-military, saddle-exotic-pack,
+      saddle-exotic-riding, saddlebags, carriage, cart, galley, keelboat, longship, rowboat, sailing-ship, warship]

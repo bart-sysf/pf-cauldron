@@ -290,3 +290,39 @@ entries:
     price: 2500
     weight: 0.5
     note: "Wind the crank for 1 round for a melody lasting 4 rounds."
+  - id: riding-bee-worker
+    name: "Riding bee (worker)"
+    type: gear
+    section: animal
+    price: 30000
+    weight: 60
+    animal: { size: medium, quadruped: true, strength: 11, speed: { land: 20, fly: 60, flyManeuver: good }, riders: [small], exoticSaddle: true }
+    container: { carrier: true }
+    note: "A domesticated giant bee. Needs an exotic saddle, a basket slung under the abdomen. Can't fly in medium or heavy barding."
+  - id: riding-bee-worker-combat-trained
+    name: "Riding bee (combat-trained worker)"
+    type: gear
+    section: animal
+    price: 45000
+    weight: 60
+    animal: { size: medium, quadruped: true, strength: 11, speed: { land: 20, fly: 60, flyManeuver: good }, riders: [small], combatTrained: true, exoticSaddle: true }
+    container: { carrier: true }
+    note: "A riding bee worker trained for combat. Needs an exotic saddle."
+  - id: riding-bee-queen
+    name: "Riding bee (queen)"
+    type: gear
+    section: animal
+    price: 800000
+    weight: 140
+    animal: { size: large, quadruped: true, strength: 19, speed: { land: 20, fly: 60, flyManeuver: good }, riders: [small, medium], exoticSaddle: true }
+    container: { carrier: true }
+    note: "A spare queen trained to haul heavy gear or a retinue. Needs an exotic saddle."
+  - id: riding-bee-queen-combat-trained
+    name: "Riding bee (combat-trained queen)"
+    type: gear
+    section: animal
+    price: 1200000
+    weight: 140
+    animal: { size: large, quadruped: true, strength: 19, speed: { land: 20, fly: 60, flyManeuver: good }, riders: [small, medium], combatTrained: true, exoticSaddle: true }
+    container: { carrier: true }
+    note: "A riding bee queen trained for combat. Needs an exotic saddle."
