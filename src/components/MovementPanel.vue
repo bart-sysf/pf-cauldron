@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { movement } from '../engine/combat';
+import { mountInfo, rideableMounts, terrains, travelPace, travelPaths, type MountInfo, type TravelPath } from '../engine/mounts';
 import { canRide, evaluateCompanion } from '../engine/companion';
 import type { TableSession } from '../engine/character';
 import { signed, useTable, type TableProps } from './useTable';
@@ -16,12 +17,33 @@ const mounted = computed(() => state.value.mounted);
 const companion = computed(() => evaluateCompanion(props.catalog, props.choices, props.result));
 const rideable = computed(() => canRide(companion.value, props.result.stats.size));
 const ridingCompanion = computed(() => mounted.value?.mount === 'companion' && rideable.value);
-const mountSpeed = computed(() => ridingCompanion.value ? companion.value!.speed.land : mounted.value?.speed ?? 50);
+const riderSize = computed(() => props.result.stats.size === 'small' ? 'small' : 'medium');
+/** Equipped owned animals this character can ride. */
+const ownedMounts = computed(() => rideableMounts(props.catalog, props.choices.inventory, riderSize.value));
+/** The chosen owned mount; undefined once it is sold, stored or dropped, which falls back to "Other mount". */
+const ownedMount = computed(() => mounted.value?.mount === 'other' && mounted.value.key
+  ? mountInfo(props.catalog, props.choices.inventory, mounted.value.key) : undefined);
+const mountSpeed = computed(() => ridingCompanion.value ? companion.value!.speed.land : ownedMount.value?.speed ?? mounted.value?.speed ?? 50);
+const runTriple = computed(() => mounted.value ? Boolean(ownedMount.value?.runTriple) : props.result.equipment.armor?.category === 'heavy');
 const moves = computed(() => mounted.value
-  ? movement(mountSpeed.value, new Set(), terrain.value, false)
-  : movement(props.result.stats.speed, flags.value, terrain.value, props.result.equipment.armor?.category === 'heavy'));
-const riding = computed(() => mounted.value
-  ? `${ridingCompanion.value ? `Riding ${companion.value!.name}` : 'Riding a mount'}: speed ${mountSpeed.value} ft.` : '');
+  ? movement(mountSpeed.value, new Set(), terrain.value, runTriple.value)
+  : movement(props.result.stats.speed, flags.value, terrain.value, runTriple.value));
+const mountName = computed(() => ridingCompanion.value ? companion.value!.name : ownedMount.value?.name);
+const riding = computed(() => mounted.value ? `${mountName.value ? `Riding ${mountName.value}` : 'Riding a mount'}: speed ${mountSpeed.value} ft.` : '');
+function mountLabel(mount: MountInfo) {
+  const extra = [mount.fly ? `fly ${mount.fly.speed} ft.${mount.fly.maneuver ? ` ${mount.fly.maneuver}` : ''}` : '', mount.climb ? `climb ${mount.climb} ft.` : '']
+    .filter(Boolean);
+  return `${mount.name} (${[`${mount.speed} ft.`, ...extra].join(', ')})`;
+}
+const mountNotes = computed(() => {
+  const mount = ownedMount.value;
+  if (!mount) return [];
+  return [
+    ...(mount.grounded ? ["Can't fly in this barding."] : []),
+    ...(mount.combatTrained ? [] : ['Not combat trained: controlling it in a fight takes a DC 20 Ride check each round.']),
+    ...(mount.exoticSaddle ? ['Needs an exotic saddle.'] : []),
+  ];
+});
 function setMounted(next: TableSession['mounted']) {
   const { mounted: _old, ...rest } = state.value;
   commit(next ? { ...rest, mounted: next } : rest);
@@ -29,14 +51,18 @@ function setMounted(next: TableSession['mounted']) {
 function toggleMounted() {
   setMounted(mounted.value ? undefined : rideable.value ? { mount: 'companion' } : { mount: 'other', speed: 50 });
 }
-function chooseMount(kind: 'companion' | 'other') {
-  setMounted(kind === 'companion' ? { mount: 'companion', ...(mounted.value?.move ? { move: mounted.value.move } : {}) }
-    : { mount: 'other', speed: mounted.value?.speed ?? 50, ...(mounted.value?.move ? { move: mounted.value.move } : {}) });
+function chooseMount(kind: 'companion' | 'other', key?: string) {
+  const move = mounted.value?.move ? { move: mounted.value.move } : {};
+  if (kind === 'companion') setMounted({ mount: 'companion', ...move });
+  // An owned mount keeps the last typed speed, so "Other mount" can fall back to it.
+  else if (key) setMounted({ mount: 'other', key, ...(mounted.value?.speed ? { speed: mounted.value.speed } : {}), ...move });
+  else setMounted({ mount: 'other', speed: mounted.value?.speed ?? 50, ...move });
 }
 function setSpeed(event: Event) {
   const value = Number((event.target as HTMLInputElement).value);
   if (!Number.isInteger(value) || value < 5 || value > 120 || mounted.value?.mount !== 'other') return;
-  setMounted({ ...mounted.value, speed: value });
+  const { key: _key, ...rest } = mounted.value;
+  setMounted({ ...rest, speed: value });
 }
 const mountMoves = [
   { id: undefined, label: 'Up to speed' }, { id: 'double', label: 'Double move' }, { id: 'run', label: 'Running' },
@@ -62,11 +88,23 @@ const cells = computed(() => {
   return [
     { id: 'move', label: 'Move', ...feet(m.move) },
     { id: 'double', label: 'Double move', ...feet(m.double) },
-    { id: 'run', label: flags.value.has('no-run') || m.run === 0 ? 'Run' : `Run ×${props.result.equipment.armor?.category === 'heavy' ? 3 : 4}`, ...feet(m.run) },
+    { id: 'run', label: (!mounted.value && flags.value.has('no-run')) || m.run === 0 ? 'Run' : `Run ×${runTriple.value ? 3 : 4}`, ...feet(m.run) },
     { id: 'charge', label: 'Charge', ...feet(m.charge, 'straight line') },
   ];
 });
 const step = computed(() => `5-foot step: ${moves.value.step ? 'yes' : 'no'} · Climb and swim ${moves.value.climb} ft with a check`);
+
+// Overland travel: local only, not saved.
+const travelTerrain = ref('plains');
+const travelPath = ref<TravelPath>('road');
+const travelSpeed = computed(() => mounted.value ? mountSpeed.value : props.result.stats.speed);
+const miles = (value: number) => `${Number(value.toFixed(2))} ${value === 1 ? 'mile' : 'miles'}`;
+const pace = computed(() => travelSpeed.value ? travelPace(travelSpeed.value, travelTerrain.value, travelPath.value) : undefined);
+const travelNotes = computed(() => mounted.value
+  ? ['A mount can hustle, but it takes lethal damage and becomes fatigued.',
+    "In a forced march, the mount's Constitution checks fail automatically and the damage is lethal."]
+  : ['Hustling a second hour deals 1 nonlethal damage, doubling each hour after; it makes you fatigued.',
+    'Each hour past 8 needs a Constitution check (DC 10 + 2 per extra hour); failure deals 1d6 nonlethal damage and fatigue.']);
 function toggleTerrain() {
   commit({ ...state.value, difficultTerrain: !terrain.value });
 }
@@ -88,6 +126,28 @@ function toggleTerrain() {
       </li>
     </ul>
     <p class="section-note">{{ step }}</p>
+    <div class="overland" role="group" aria-labelledby="overland-heading">
+      <h3 id="overland-heading" class="overland-heading">Overland travel</h3>
+      <div class="overland-fields">
+        <div class="field">
+          <label for="overland-terrain">Terrain</label>
+          <select id="overland-terrain" v-model="travelTerrain">
+            <option v-for="entry in terrains" :key="entry.id" :value="entry.id">{{ entry.name }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="overland-path">Path</label>
+          <select id="overland-path" v-model="travelPath">
+            <option v-for="entry in travelPaths" :key="entry.id" :value="entry.id">{{ entry.name }}</option>
+          </select>
+        </div>
+      </div>
+      <template v-if="pace">
+        <p class="overland-pace" data-testid="overland-walk">Walk: {{ miles(pace.walkHour) }} an hour, {{ miles(pace.walkDay) }} a day (8 hours)</p>
+        <p class="overland-pace" data-testid="overland-hustle">Hustle: {{ miles(pace.hustleHour) }} an hour</p>
+      </template>
+      <p v-for="note in travelNotes" :key="note" class="section-note">{{ note }}</p>
+    </div>
     <div class="setting-row terrain-row" :class="{ on: terrain }">
       <div class="setting-text">
         <strong id="terrain-label">Difficult terrain</strong>
@@ -109,14 +169,19 @@ function toggleTerrain() {
           <input type="radio" name="mount" :checked="ridingCompanion" @change="chooseMount('companion')" />
           {{ companion.name }} ({{ companion.speed.land }} ft.)
         </label>
+        <label v-for="mount in ownedMounts" :key="mount.key" class="check-row">
+          <input type="radio" name="mount" :checked="ownedMount?.key === mount.key" @change="chooseMount('other', mount.key)" />
+          {{ mountLabel(mount) }}
+        </label>
         <label class="check-row">
-          <input type="radio" name="mount" :checked="!ridingCompanion" @change="chooseMount('other')" />
+          <input type="radio" name="mount" :checked="!ridingCompanion && !ownedMount" @change="chooseMount('other')" />
           Other mount
         </label>
-        <label v-if="!ridingCompanion" class="inline-field mount-speed">Speed (ft.)
+        <label v-if="!ridingCompanion && !ownedMount" class="inline-field mount-speed">Speed (ft.)
           <input type="number" inputmode="numeric" min="5" max="120" step="5" :value="mountSpeed" @change="setSpeed" />
         </label>
       </fieldset>
+      <p v-for="note in mountNotes" :key="note" class="section-note mount-note">{{ note }}</p>
       <div class="mount-move">
         <span id="mount-move-label" class="mount-move-label">Mount moves this turn</span>
         <div class="seg" role="group" aria-labelledby="mount-move-label">

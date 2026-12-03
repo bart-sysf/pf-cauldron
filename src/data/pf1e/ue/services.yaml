@@ -122,3 +122,71 @@ entries:
     price: 100
     per: day
     note: "A butler, steward, secretary or similar trusted servant."
+  - id: passage-carriage
+    name: "Passage (carriage)"
+    price: 3
+    per: mile
+  - id: passage-cart
+    name: "Passage (cart)"
+    price: 1
+    per: mile
+  - id: passage-chariot
+    name: "Passage (chariot)"
+    price: 2
+    per: mile
+  - id: passage-dog-sled
+    name: "Passage (dog sled)"
+    price: 3
+    per: mile
+  - id: passage-sleigh
+    name: "Passage (sleigh)"
+    price: 2
+    per: mile
+  - id: passage-wagon-light
+    name: "Passage (light wagon)"
+    price: 2
+    per: mile
+  - id: passage-wagon-medium
+    name: "Passage (medium wagon)"
+    price: 2
+    per: mile
+  - id: passage-wagon-heavy
+    name: "Passage (heavy wagon)"
+    price: 3
+    per: mile
+  - id: passage-galley
+    name: "Passage (galley)"
+    price: 10
+    per: mile
+  - id: passage-junk
+    name: "Passage (junk)"
+    price: 10
+    per: mile
+  - id: passage-keelboat
+    name: "Passage (keelboat)"
+    price: 10
+    per: mile
+  - id: passage-longship
+    name: "Passage (longship)"
+    price: 5
+    per: mile
+  - id: passage-raft
+    name: "Passage (raft)"
+    price: 1
+    per: mile
+  - id: passage-rowboat
+    name: "Passage (rowboat)"
+    price: 2
+    per: mile
+  - id: passage-sailing-ship
+    name: "Passage (sailing ship)"
+    price: 20
+    per: mile
+  - id: passage-ships-boat
+    name: "Passage (ship's boat)"
+    price: 2
+    per: mile
+  - id: passage-warship
+    name: "Passage (warship)"
+    price: 20
+    per: mile

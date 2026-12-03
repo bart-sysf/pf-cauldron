@@ -27,7 +27,7 @@ it('bundles Ultimate Wilderness and the complete selected catalog by default', (
   expect(createCharacter(coreCatalog).disabledSources).toEqual(['carrion-crown', 'dungeoneers-handbook']);
   expect(owned('feats')).toHaveLength(90);
   expect(owned('spells')).toHaveLength(49);
-  expect(owned('items')).toHaveLength(48);
+  expect(owned('items')).toHaveLength(52);
   expect(owned('item-abilities')).toHaveLength(3);
   expect(owned('features')).toHaveLength(4);
   expect(owned('choice-options')).toHaveLength(8);

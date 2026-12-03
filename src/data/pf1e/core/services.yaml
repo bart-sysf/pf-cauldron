@@ -1,0 +1,8 @@
+# Pathfinder RPG Core Rulebook services. See PROVENANCE.md.
+kind: services
+entries:
+  - id: stabling
+    name: "Stabling"
+    price: 50
+    per: day
+    note: "One Large or smaller animal at a typical stable. Exotic or larger animals cost double."

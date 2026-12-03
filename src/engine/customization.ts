@@ -24,6 +24,8 @@ export interface Customization {
   throwing?: boolean;
   /** A javelin wound with an amentum. */
   amentum?: boolean;
+  /** Armor made for a Medium or Large mount. */
+  barding?: 'medium' | 'large';
 }
 export interface CustomEntry extends Customization {
   itemId: string;
@@ -212,7 +214,7 @@ export const applicableAbilities = (catalog: Catalog, item: Item) =>
 
 export const isCustomized = (entry: Customization) =>
   Boolean(entry.masterwork || entry.material || entry.strengthened || entry.enhancement || entry.abilities?.length || entry.spikes
-    || entry.throwing || entry.amentum || entry.second?.enhancement || entry.second?.abilities?.length);
+    || entry.throwing || entry.amentum || entry.barding || entry.second?.enhancement || entry.second?.abilities?.length);
 
 const materialForcesMasterwork = (material: Material | undefined) => Boolean(material && material.masterwork !== 'none');
 
@@ -251,6 +253,8 @@ export function validateCustomization(catalog: Catalog, entry: CustomEntry, { te
   }
   if (entry.throwing && !(item.type === 'shield' && item.bash)) return 'Only a light or heavy shield can be a throwing shield.';
   if (entry.amentum && item.id !== 'javelin') return 'An amentum fits a javelin.';
+  if (entry.barding && item.type !== 'armor') return 'Only armor can be made as barding.';
+  if (entry.barding && entry.spikes) return "Barding can't have armor spikes.";
   if (entry.material) {
     const material = materialOf(catalog, entry.material);
     if (!material) return 'That material is not in the catalog.';
@@ -323,12 +327,13 @@ export function normalizeCustom(catalog: Catalog, custom: Customization): Custom
   if (custom.spikes) result.spikes = true;
   if (custom.throwing) result.throwing = true;
   if (custom.amentum) result.amentum = true;
+  if (custom.barding === 'medium' || custom.barding === 'large') result.barding = custom.barding;
   return result;
 }
 
 export const customFields = (entry: Customization): Customization => {
-  const { masterwork, material, strengthened, enhancement, abilities, choices, second, spikes, throwing, amentum } = entry;
-  return Object.fromEntries(Object.entries({ masterwork, material, strengthened, enhancement, abilities, choices, second, spikes, throwing, amentum })
+  const { masterwork, material, strengthened, enhancement, abilities, choices, second, spikes, throwing, amentum, barding } = entry;
+  return Object.fromEntries(Object.entries({ masterwork, material, strengthened, enhancement, abilities, choices, second, spikes, throwing, amentum, barding })
     .filter(([, value]) => value !== undefined)) as Customization;
 };
 export const customKey = (entry: Customization) => JSON.stringify(customFields(entry));
@@ -373,6 +378,8 @@ export function customPrice(catalog: Catalog, entry: CustomEntry): number {
   }
   if (entry.spikes) total += kind === 'armor' ? 5000 : 1000;
   if (entry.throwing) total += 5000;
+  // Barding costs the armor's base price twice (Medium mount) or four times (Large); other costs don't scale.
+  if (entry.barding) total += base * (entry.barding === 'large' ? 3 : 1);
   return total;
 }
 
@@ -381,8 +388,10 @@ export function entryWeight(catalog: Catalog, entry: CustomEntry): number {
   const item = find(catalog, entry.itemId);
   if (!item) return 0;
   // A specific item's printed weight already includes its material.
-  let weight = unitWeight(item, entry.size) * (fixedOf(item) ? 1 : materialOf(catalog, entry.material)?.weight ?? 1);
+  let weight = unitWeight(item, entry.barding ? 'medium' : entry.size) * (fixedOf(item) ? 1 : materialOf(catalog, entry.material)?.weight ?? 1);
   if (fixedOf(item)) return weight;
+  // Barding weighs the Medium armor's weight for a Medium mount and twice that for a Large one, whoever buys it.
+  if (entry.barding) return weight * (entry.barding === 'large' ? 2 : 1);
   if (entry.spikes) weight += (item.type === 'armor' ? 10 : 5) * (entry.size === 'small' ? 0.5 : 1);
   return weight;
 }
@@ -421,6 +430,7 @@ export function customName(catalog: Catalog, entry: CustomEntry): string {
     ...(entry.throwing ? ['throwing'] : []),
     item.name[0].toLowerCase() + item.name.slice(1),
     ...(entry.amentum ? ['with amentum'] : []),
+    ...(entry.barding ? [`barding (${entry.barding === 'large' ? 'Large' : 'Medium'})`] : []),
   ];
   const text = words.join(' ');
   return text.startsWith('+') ? text : text[0].toUpperCase() + text.slice(1);

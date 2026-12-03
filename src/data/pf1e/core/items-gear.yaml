@@ -349,7 +349,7 @@ entries:
   - id: saddlebags
     name: "Saddlebags"
     type: gear
-    section: adventuring
+    section: tack
     price: 400
     weight: 8
     container: { volume: "20 lb per side", pounds: 40 }

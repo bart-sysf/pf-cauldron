@@ -15,7 +15,7 @@ summarize the published mechanics in original wording.
 - `spells.yaml` contains 49 spells with the levels Cauldron supports. Oracles
   use cleric levels, and alchemists use extracts. `texts/spells.yaml` contains
   their stat lines and summaries.
-- `items-gear.yaml` contains 38 mundane items, `items-wondrous.yaml` contains
+- `items-gear.yaml` contains 42 mundane items, `items-wondrous.yaml` contains
   10 wondrous items, and `item-abilities.yaml` contains three magic properties.
 
 ## Deferred entries
@@ -96,10 +96,6 @@ summarize the published mechanics in original wording.
 | [Moly](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Moly) | Herbalism subsystem |
 | [Nepenthe](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Nepenthe) | Herbalism subsystem |
 | [Nightsage](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Nightsage) | Herbalism subsystem |
-| [Riding bee (combat-trained queen)](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Riding%20bee%20%28combat-trained%20queen%29) | Riding bee purchase and mount rules |
-| [Riding bee (combat-trained worker)](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Riding%20bee%20%28combat-trained%20worker%29) | Riding bee purchase and mount rules |
-| [Riding bee (queen)](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Riding%20bee%20%28queen%29) | Riding bee purchase and mount rules |
-| [Riding bee (worker)](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Riding%20bee%20%28worker%29) | Riding bee purchase and mount rules |
 | [Seeing Slime](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Seeing%20Slime) | Herbalism subsystem |
 | [Wing hooks](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Wing%20hooks) | Race, companion or Shifter equipment |
 | [Winterbite](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Winterbite) | Herbalism subsystem |
@@ -111,3 +107,7 @@ The Shifter, new races and archetypes, new class choices, companions and mounts,
 ritual casting, herbalism, poison harvesting, magic plant cultivation,
 exploration, and hazards are outside this catalog. Terrain and encounter
 outcomes and activated effects are described in the rules notes.
+
+## Riding bees
+
+`items-gear.yaml` adds the four riding bee rows (worker and queen, each also combat trained), collected on 2026-12-03 from the Archives of Nethys equipment entries, with original notes. Their `animal` blocks use the giant bee and giant queen bee statistics. A worker carries a Small rider; a queen carries a Small or Medium rider. Both need an exotic saddle and can't fly in medium or heavy barding.

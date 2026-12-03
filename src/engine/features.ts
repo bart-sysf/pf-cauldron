@@ -18,6 +18,9 @@ const abilityIds = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
 type Modifiers = Record<AbilityId, number | null>;
 type Scores = Record<AbilityId, { score: number | null; modifier: number | null }>;
 
+/** Speed in medium or heavy armor or under a medium or heavy load: 30 → 20, 40 → 30, 50 → 35. */
+export const slowedSpeed = (base: number) => Math.ceil(base * 2 / 3 / 5) * 5;
+
 export type { TwoWeapon, WeaponLine };
 export interface SourcedEffect {
   effect: Effect;
@@ -523,9 +526,9 @@ export function evaluateSheet(input: SheetInput) {
     || (!lame && load.category !== 'light');
   let speed = baseSpeed;
   if (baseSpeed !== null && slowed && !steady) {
-    speed = halfSpeed ? Math.floor(baseSpeed / 2 / 5) * 5 : Math.ceil(baseSpeed * 2 / 3 / 5) * 5;
+    speed = halfSpeed ? Math.floor(baseSpeed / 2 / 5) * 5 : slowedSpeed(baseSpeed);
   }
-  const slowedSpeed = speed;
+  const afterSlowing = speed;
   if (speed !== null) speed += situationalSpeed;
   const stats = {
     hp,
@@ -649,8 +652,8 @@ export function evaluateSheet(input: SheetInput) {
   const speedInfo = {
     base: racialSpeed,
     parts: partsOf(byStat.get('speed') ?? []).filter(({ ignored }) => !ignored),
-    slowed: baseSpeed !== null && slowedSpeed !== null && slowedSpeed < baseSpeed
-      ? { source: gear.armor && armorSlows && (halfSpeed || gear.armor.category !== 'light') ? gear.armor.name : 'Load', amount: slowedSpeed - baseSpeed } : undefined,
+    slowed: baseSpeed !== null && afterSlowing !== null && afterSlowing < baseSpeed
+      ? { source: gear.armor && armorSlows && (halfSpeed || gear.armor.category !== 'light') ? gear.armor.name : 'Load', amount: afterSlowing - baseSpeed } : undefined,
   };
   const equipmentView = {
     load,

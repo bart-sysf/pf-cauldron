@@ -56,4 +56,8 @@ Sources.
 
 ## Mundane gear
 
-`items-gear.yaml` adds 67 gear entries and `conditions.yaml` adds six item-only buffs. The gear statistics were collected on 2026-12-03 from the Archives of Nethys equipment entries and the rules notes use original wording. Undine weaponshaft and Fleshgem (spikes) are deferred to racial options. Mounts and tack go to the mounts and transport spec, and poisons go to the poisons spec.
+`items-gear.yaml` adds 68 gear entries and `conditions.yaml` adds six item-only buffs. The gear statistics were collected on 2026-12-03 from the Archives of Nethys equipment entries and the rules notes use original wording. Undine weaponshaft and Fleshgem (spikes) are deferred to racial options. Mounts and tack go to the mounts and transport spec, and poisons go to the poisons spec.
+
+## Mounts and tack
+
+`items-gear.yaml` adds the training harness. `reprints-mounts.yaml` lists the riding dire bat and riding gecko records, which Ultimate Equipment owns, so they stay available when only one of the two books is on. The training whip goes to the racial options spec, because it is a weapon with a 10 ft. reach that the weapon model has no field for. Collected on 2026-12-03 from the Archives of Nethys equipment entries, with original notes.

@@ -24,11 +24,11 @@ describe('Ultimate Equipment gear', () => {
   it('attributes the gear and services to UE and filters them together', () => {
     const gear = coreCatalog.items.filter((entry) => entry.type === 'gear')
       .filter((entry) => entry.section !== 'wondrous' && coreCatalog.sourceIdByKind.items[entry.id] === 'ue');
-    expect(gear).toHaveLength(514);
+    expect(gear).toHaveLength(583);
     expect(gear.filter((entry) => entry.kit)).toHaveLength(28);
-    expect(coreCatalog.services).toHaveLength(26);
+    expect(coreCatalog.services).toHaveLength(44);
     const disabled = characterCatalog(coreCatalog, { ...createCharacter(), disabledSources: ['ue'] });
-    expect(disabled.services).toEqual([]);
+    expect(disabled.services.map(({ id }) => id)).toEqual(['stabling']);
     expect(disabled.items.some(({ id }) => id === 'compass')).toBe(false);
     expect(disabled.items.some(({ id }) => id === 'hemp-rope')).toBe(true);
   });

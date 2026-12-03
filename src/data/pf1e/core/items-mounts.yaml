@@ -1,0 +1,222 @@
+# Pathfinder RPG Core Rulebook mounts, tack and transport. See PROVENANCE.md.
+kind: items
+entries:
+  - id: dog-guard
+    name: "Dog, guard"
+    type: gear
+    section: animal
+    price: 2500
+    weight: 25
+    animal: { size: small, quadruped: true, strength: 13, speed: { land: 40 }, combatTrained: true }
+    container: { carrier: true }
+    note: "A Small dog trained to guard and fight. Too small to ride."
+  - id: dog-riding
+    name: "Dog, riding"
+    type: gear
+    section: animal
+    price: 15000
+    weight: 50
+    animal: { size: medium, quadruped: true, strength: 15, speed: { land: 40 }, riders: [small], combatTrained: true }
+    container: { carrier: true }
+    note: "A Medium dog trained to carry a Small rider and to fight. A rider who falls from it takes no falling damage. Riding dogs eat meat, not grain."
+  - id: donkey-mule
+    name: "Donkey or mule"
+    type: gear
+    section: animal
+    price: 800
+    weight: 700
+    animal: { size: medium, quadruped: true, strength: 13, speed: { land: 40 }, riders: [small] }
+    container: { carrier: true }
+    note: "Hardy and surefooted. Uses pony statistics. It will enter a dungeon, though not eagerly."
+  - id: horse-heavy
+    name: "Horse, heavy"
+    type: gear
+    section: animal
+    price: 20000
+    weight: 2000
+    animal: { size: large, quadruped: true, strength: 20, speed: { land: 50 }, riders: [small, medium] }
+    container: { carrier: true }
+    note: "A draft or riding horse for Medium riders. Not trained for combat: controlling it in a fight takes a DC 20 Ride check each round."
+  - id: horse-heavy-combat-trained
+    name: "Horse, heavy (combat trained)"
+    type: gear
+    section: animal
+    price: 30000
+    weight: 3000
+    animal: { size: large, quadruped: true, strength: 20, speed: { land: 50 }, riders: [small, medium], combatTrained: true }
+    container: { carrier: true }
+    note: "A heavy horse trained to stay calm and fight in combat."
+  - id: horse-light
+    name: "Horse, light"
+    type: gear
+    section: animal
+    price: 7500
+    weight: 900
+    animal: { size: large, quadruped: true, strength: 16, speed: { land: 50 }, riders: [small, medium] }
+    container: { carrier: true }
+    note: "A riding horse for Medium riders. Not trained for combat: controlling it in a fight takes a DC 20 Ride check each round."
+  - id: horse-light-combat-trained
+    name: "Horse, light (combat trained)"
+    type: gear
+    section: animal
+    price: 11000
+    weight: 1200
+    animal: { size: large, quadruped: true, strength: 16, speed: { land: 50 }, riders: [small, medium], combatTrained: true }
+    container: { carrier: true }
+    note: "A light horse trained to stay calm and fight in combat."
+  - id: pony
+    name: "Pony"
+    type: gear
+    section: animal
+    price: 3000
+    weight: 800
+    animal: { size: medium, quadruped: true, strength: 13, speed: { land: 40 }, riders: [small] }
+    container: { carrier: true }
+    note: "A mount for Small riders such as gnomes and halflings. Not trained for combat."
+  - id: pony-combat-trained
+    name: "Pony (combat trained)"
+    type: gear
+    section: animal
+    price: 4500
+    weight: 900
+    animal: { size: medium, quadruped: true, strength: 13, speed: { land: 40 }, riders: [small], combatTrained: true }
+    container: { carrier: true }
+    note: "A pony trained to stay calm and fight in combat."
+  - id: bit-and-bridle
+    name: "Bit and bridle"
+    type: gear
+    section: tack
+    price: 200
+    weight: 1
+    note: "Headgear for steering a mount."
+  - id: feed
+    name: "Feed (per day)"
+    type: gear
+    section: tack
+    price: 5
+    weight: 10
+    consumable: true
+    note: "One day of feed. Large animals eat twice as much and Huge animals four times. Horses, donkeys, mules and ponies can graze instead."
+  - id: saddle-military
+    name: "Saddle, military"
+    type: gear
+    section: tack
+    price: 2000
+    weight: 30
+    note: "+2 circumstance on Ride checks to stay in the saddle. If you are knocked unconscious, you stay in the saddle 75% of the time."
+  - id: saddle-pack
+    name: "Saddle, pack"
+    type: gear
+    section: tack
+    price: 500
+    weight: 15
+    note: "Carries gear, not a rider."
+  - id: saddle-riding
+    name: "Saddle, riding"
+    type: gear
+    section: tack
+    price: 1000
+    weight: 25
+    note: "If you are knocked unconscious, you stay in the saddle 50% of the time."
+  - id: saddle-exotic-military
+    name: "Saddle, exotic (military)"
+    type: gear
+    section: tack
+    price: 6000
+    weight: 40
+    note: "A military saddle for an unusual mount."
+  - id: saddle-exotic-pack
+    name: "Saddle, exotic (pack)"
+    type: gear
+    section: tack
+    price: 1500
+    weight: 20
+    note: "A pack saddle for an unusual mount."
+  - id: saddle-exotic-riding
+    name: "Saddle, exotic (riding)"
+    type: gear
+    section: tack
+    price: 3000
+    weight: 30
+    note: "A riding saddle for an unusual mount."
+  - id: carriage
+    name: "Carriage"
+    type: gear
+    section: transport
+    price: 10000
+    weight: 600
+    container: { carrier: true }
+    note: "Four wheels and an enclosed cab for four passengers, plus two drivers. Usually pulled by two horses."
+  - id: cart
+    name: "Cart"
+    type: gear
+    section: transport
+    price: 1500
+    weight: 200
+    container: { carrier: true }
+    note: "Two wheels, pulled by one horse or other beast of burden."
+  - id: galley
+    name: "Galley"
+    type: gear
+    section: transport
+    price: 3000000
+    weight: 0
+    note: "130 ft. long with 70 oars a side; crew 200. Carries 150 tons or 250 soldiers at about 4 miles an hour. Coastal waters only."
+  - id: keelboat
+    name: "Keelboat"
+    type: gear
+    section: transport
+    price: 300000
+    weight: 0
+    note: "50–75 ft. long; crew 8–15. Carries 40–50 tons or 100 soldiers at about 1 mile an hour, on rivers or at sea."
+  - id: longship
+    name: "Longship"
+    type: gear
+    section: transport
+    price: 1000000
+    weight: 0
+    note: "75 ft. long with 40 oars; crew 50. Carries 50 tons or 120 soldiers at about 3 miles an hour, and can cross the sea."
+  - id: oar
+    name: "Oar"
+    type: gear
+    section: transport
+    price: 200
+    weight: 10
+    note: "A spare oar."
+  - id: rowboat
+    name: "Rowboat"
+    type: gear
+    section: transport
+    price: 5000
+    weight: 100
+    note: "8–12 ft. long with two oars. Carries two or three Medium passengers at about 1½ miles an hour."
+  - id: sailing-ship
+    name: "Sailing ship"
+    type: gear
+    section: transport
+    price: 1000000
+    weight: 0
+    note: "75–90 ft. long; crew 20. Carries 150 tons at about 2 miles an hour, and can cross the sea."
+  - id: sled
+    name: "Sled"
+    type: gear
+    section: transport
+    price: 2000
+    weight: 300
+    container: { carrier: true }
+    note: "A wagon on runners for snow and ice, pulled by two horses or other beasts of burden."
+  - id: wagon
+    name: "Wagon"
+    type: gear
+    section: transport
+    price: 3500
+    weight: 400
+    container: { carrier: true }
+    note: "An open four-wheeled wagon pulled by two horses or other beasts of burden."
+  - id: warship
+    name: "Warship"
+    type: gear
+    section: transport
+    price: 2500000
+    weight: 0
+    note: "100 ft. long with 60–80 rowers. Carries 160 soldiers on short trips at about 2½ miles an hour. Coastal waters only; no cargo."

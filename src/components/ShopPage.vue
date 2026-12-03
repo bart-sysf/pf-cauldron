@@ -38,6 +38,7 @@ const baseCategories = [
   { id: 'shield', label: 'Shields' }, { id: 'adventuring', label: 'Adventuring gear' }, { id: 'substance', label: 'Substances' }, { id: 'component', label: 'Spell components' },
   { id: 'tool', label: 'Tools and kits' }, { id: 'clothing', label: 'Clothing' },
   { id: 'food', label: 'Food and drink' }, { id: 'entertainment', label: 'Entertainment' }, { id: 'trade', label: 'Trade goods' },
+  { id: 'animal', label: 'Animals and mounts' }, { id: 'tack', label: 'Tack and animal gear' }, { id: 'transport', label: 'Vehicles' },
   { id: 'service', label: 'Lodging and services' }, { id: 'wondrous', label: 'Magic items' },
   { id: 'spell-item', label: 'Potions, scrolls and wands' },
 ] as const;

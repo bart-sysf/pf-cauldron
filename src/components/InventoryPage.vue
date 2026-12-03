@@ -10,6 +10,7 @@ import {
   setBroken, setUses, wornSlots, type EquipLocation, type WornSlot,
 } from '../engine/inventory';
 import { customName } from '../engine/customization';
+import { carrierLoad, isCarrier } from '../engine/mounts';
 import { allowedGrips } from '../engine/inventory';
 import EquipButton from './EquipButton.vue';
 import EquipDialog from './EquipDialog.vue';
@@ -44,7 +45,10 @@ const contentsOf = (key: string) => rows.value.filter(({ entry }) => entry.conta
 const carried = computed(() => rows.value.filter(({ entry }) => entry.location === 'carried'
   && (!entry.container || !holderOf(entry) || holderOf(entry)!.entry.location === 'stored')));
 const stored = computed(() => rows.value.filter(({ entry }) => entry.location === 'stored'));
-const equippedContainers = computed(() => rows.value.filter(({ entry, item }) => entry.location === 'equipped' && isContainer(item)));
+const equippedHolders = computed(() => rows.value.filter(({ entry, item }) => entry.location === 'equipped' && isContainer(item)));
+const equippedContainers = computed(() => equippedHolders.value.filter(({ item }) => !isCarrier(item)));
+/** Equipped pack animals and vehicles. */
+const equippedCarriers = computed(() => equippedHolders.value.filter(({ item }) => isCarrier(item)));
 const equippedRows = computed(() => rows.value.filter(({ entry }) => entry.location === 'equipped'));
 const main = computed(() => equippedRows.value.find(({ entry, item }) => item.type === 'weapon' && (entry.grip === 'main' || entry.grip === 'two-handed')));
 const off = computed(() => equippedRows.value.find(({ entry, item }) => item.type === 'weapon' && entry.grip === 'off'));
@@ -71,6 +75,13 @@ const contentSummary = (key: string, item: Item) => {
   return [`${inside.reduce((sum, { entry }) => sum + entry.quantity, 0)} ${inside.length === 1 && inside[0].entry.quantity === 1 ? 'item' : 'items'}`,
     `${pounds} lb`, capacityText(item)].filter(Boolean).join(' · ');
 };
+
+/** An animal's load against its limits, or a vehicle's contents and capacity. */
+function carrierSummary(key: string, item: Item) {
+  const load = carrierLoad(props.catalog, inventory.value, key);
+  if (!load?.limits) return contentSummary(key, item);
+  return `Load ${load.weight} lb. · light up to ${load.limits.light} lb. · heavy up to ${load.limits.heavy} lb. (plus the rider)`;
+}
 
 const equipDialog = ref<InstanceType<typeof EquipDialog>>();
 const equippable = (item: Item) => gripsFor(item).length > 0 || canEquip(item) || isWearable(item);
@@ -260,11 +271,11 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                 <EquipButton v-if="equippable(item)" :name="state.displayName(entry)" :location="suggestion(entry, item)"
                   :swap="swapFor(entry, suggestion(entry, item))" @equip="equipHere(entry, item)"
                   @elsewhere="equipDialog?.open(entry, item, $event)" />
-                <template v-if="equippedContainers.length && !isContainer(item)">
+                <template v-if="equippedHolders.length && !isContainer(item)">
                   <label :for="`put-${entry.key}`" class="visually-hidden">Put in</label>
                   <select :id="`put-${entry.key}`" class="row-select" @change="onPutIn(entry, $event)">
                     <option value="">Put in…</option>
-                    <option v-for="holder in equippedContainers" :key="holder.entry.key" :value="holder.entry.key">{{ plain(holder.item.name) }}</option>
+                    <option v-for="holder in equippedHolders" :key="holder.entry.key" :value="holder.entry.key">{{ plain(holder.item.name) }}</option>
                   </select>
                 </template>
                 <button type="button" class="button button-secondary" @click="relocate(entry, 'stored')">Store</button>
@@ -401,6 +412,23 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
             </li>
           </ul>
         </section>
+        <template v-if="equippedCarriers.length">
+          <h3 class="group-heading">Animals and vehicles</h3>
+          <section v-for="{ entry, item } in equippedCarriers" :key="entry.key" class="container-group carrier-group" :aria-label="item.name">
+            <div class="container-heading">
+              <h4 class="carrier-heading">{{ state.displayName(entry) }}</h4>
+              <button type="button" class="button-icon-only" :aria-label="`Unequip ${state.displayName(entry)}`" title="Unequip" @click="relocate(entry, 'carried')"><FontAwesomeIcon :icon="icons.unequip" /></button>
+            </div>
+            <p class="section-note carrier-load">{{ carrierSummary(entry.key, item) }}</p>
+            <ul v-if="contentsOf(entry.key).length" class="equipped-list">
+              <li v-for="inside in contentsOf(entry.key)" :key="inside.entry.key">
+                <span class="equipment-name"><strong>{{ state.displayName(inside.entry) }}</strong>
+                  <span class="section-note">× {{ inside.entry.quantity }} · {{ state.entryWeight(inside.entry) }} lb</span></span>
+                <button type="button" class="button button-secondary" @click="out(inside.entry)">Take out</button>
+              </li>
+            </ul>
+          </section>
+        </template>
         <p class="section-note equipment-load">Load: {{ state.loadText.value }}</p>
       </section>
     </aside>

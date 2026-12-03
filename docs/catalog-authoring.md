@@ -90,6 +90,25 @@ entries:
 
 Items can set `consumable: true` (spent one at a time and removed at zero) or `uses: { count: 10 }` (a counter that stays at zero; `per: day` restores it on rest). A `type: spell-item` item with `form: potion`, `scroll` or `wand` lets the player pick a spell; code prices it from the spell level and caster level, so its `price` is 0. Spells with `potion: true` are offered as potions. Wands take spells of 4th level or lower and 50 charges.
 
+## Containers, animals and vehicles
+
+A `type: gear` item can set `container`: `volume` is guide text, `pounds` an enforced capacity (1 to 20,000), and `extradimensional: true` keeps the contents out of the owner's load. `carrier: true` marks a pack animal or land vehicle: once equipped, it holds gear like a backpack, and neither it nor its contents count toward the owner's load. A carrier can't be extradimensional. A carrier without an `animal` needs `section: transport`; a vehicle without `pounds` has no limit.
+
+An item with `section: animal` can set `animal`. A pet is `animal: {}`, which keeps it out of the owner's load. A mount or pack animal gives `size`, `strength` and `speed` (`land`, plus optional `climb`, `swim`, `fly` and `flyManeuver`), with `quadruped: true` for creatures with more than two legs. Its carrying capacity is the Strength row times the size multiplier, and its heavy load caps what goes on it. `riders` lists the rider sizes (`small`, `medium`) it can carry; the Movement panel offers it as a mount to those characters. `combatTrained: true` and `exoticSaddle: true` show as notes. A carrier with an `animal` needs `animal.strength`.
+
+```yaml
+  - id: horse-light-combat-trained
+    name: "Horse, light (combat trained)"
+    type: gear
+    section: animal
+    price: 11000
+    weight: 1200
+    animal: { size: large, quadruped: true, strength: 16, speed: { land: 50 }, riders: [small, medium], combatTrained: true }
+    container: { carrier: true }
+```
+
+Barding is not a record. Any armor that can be customized has a Barding option (`barding: medium` or `large` on the inventory entry): the base price ×2 or ×4 and the Medium weight ×1 or ×2, with other costs unchanged. The character can't equip barding. Put on an animal, it must match the animal's size, and medium or heavy barding slows the mount and grounds a flyer.
+
 ## Add a class, race or feat feature
 
 A `features` document describes what a feature does on the sheet. Put it in a file such as `features-classes.yaml`. Each entry needs a `source` (a class `featureId` from the progression table, a class `level`, a `race`, a `feat`, or selected `option` IDs), a plain-words `summary`, and a list of `effects`. A feature is active while its source is present and the owner's level reaches `minLevel`. Inactive features never appear on the sheet.
