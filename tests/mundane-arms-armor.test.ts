@@ -248,10 +248,10 @@ it('grants proficiency through the new Exotic and Martial Weapon Proficiency fea
   });
   expect(feat('martial-weapon-proficiency-sea-knife')).toMatchObject({ prerequisites: [], effects: [{ kind: 'proficiency', id: 'sea-knife' }] });
   expect(feat('exotic-weapon-proficiency-throwing-shield')).toBeDefined();
-  const longaxe = (feats: string[]) => line(character([owned('dwarven-longaxe', 'equipped', { grip: 'two-handed' })], { feats }), 'Dwarven longaxe');
+  const longaxe = (feats: string[]) => line(character([owned('dwarven-longaxe', 'equipped', { grip: 'two-handed' })], { feats }), 'Dwarven longaxe')!;
   expect(longaxe([]).notes).toContain('Not proficient');
   expect(longaxe(['exotic-weapon-proficiency-dwarven-longaxe']).notes).not.toContain('Not proficient');
-  const tail = (feats: string[]) => line(character([worn('ratfolk-tailblade', 'other')], { classId: 'cleric', feats }), 'Ratfolk tailblade');
+  const tail = (feats: string[]) => line(character([worn('ratfolk-tailblade', 'other')], { classId: 'cleric', feats }), 'Ratfolk tailblade')!;
   expect(tail([]).notes).toContain('Not proficient');
   expect(tail(['martial-weapon-proficiency-ratfolk-tailblade']).notes).not.toContain('Not proficient');
 });
