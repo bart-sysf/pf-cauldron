@@ -1,3 +1,18 @@
+# [1.48.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.47.0...v1.48.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* preserve effect types when delaying archetype tables ([fe33e93](https://github.com/bart-sysf/pf-cauldron/commit/fe33e93a7dbf76783c723eaf99878230e27cc0fb))
+* preserve optional defense values in archetype effects ([b215a57](https://github.com/bart-sysf/pf-cauldron/commit/b215a575f95f0984423a184288ae087755dc1db9))
+* show archetype features in the class preview ([1ec55a4](https://github.com/bart-sysf/pf-cauldron/commit/1ec55a47ff1ede700df3176e616e2f97fc26307d))
+* validate archetype feature record IDs ([823bcbd](https://github.com/bart-sysf/pf-cauldron/commit/823bcbda5edce77dc0291598c900e0b1aceac1a4))
+
+
+### Features
+
+* add class archetypes to Cauldron ([4713f57](https://github.com/bart-sysf/pf-cauldron/commit/4713f570739d858529845ff018240b1c92ab4c94))
+
 # [1.47.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.46.0...v1.47.0) (2026-12-03)
 
 
