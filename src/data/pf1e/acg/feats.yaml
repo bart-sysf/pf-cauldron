@@ -1,0 +1,21 @@
+# Pathfinder RPG Advanced Class Guide feats for the Investigator. See PROVENANCE.md.
+kind: feats
+entries:
+  - id: extra-inspiration
+    name: "Extra Inspiration"
+    category: general
+    repeatable: true
+    note: "Gain 3 more inspiration points. You can take this feat more than once only if you have investigator levels."
+    prerequisites:
+      - { kind: class-feature, id: investigator-inspiration }
+    effects:
+      - { kind: feature-modifier, features: [investigator-inspiration], uses: 3 }
+  - id: extra-investigator-talent
+    name: "Extra Investigator Talent"
+    category: general
+    repeatable: true
+    note: "Gain one more investigator talent. You must meet its prerequisites. You can take this feat more than once."
+    prerequisites:
+      - { kind: class-feature, id: investigator-talent }
+    effects:
+      - { kind: extra-choice, grant: investigator-talent, count: 1 }

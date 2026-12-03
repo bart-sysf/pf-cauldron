@@ -83,6 +83,10 @@ function rawClasses(choices: CharacterChoices) {
 
 function classFeatures(catalog: Catalog, classes: ReadonlyMap<string, number>, picked: ReadonlySet<string>) {
   const features = new Set(picked);
+  // Investigator talents borrow alchemist discoveries and rogue talents; rules such as Infusion read the borrowed id.
+  for (const { id, grantId, featuresOf } of catalog.choiceOptions) {
+    if (featuresOf && grantId === 'investigator-talent' && picked.has(id)) features.add(featuresOf);
+  }
   for (const [id, level] of classes) {
     const entry = catalog.classes.find((candidate) => candidate.id === id);
     for (const row of entry?.progression?.levels.slice(0, level) ?? []) {

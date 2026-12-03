@@ -10,5 +10,6 @@ import uiProvenance from '../data/pf1e/ui/PROVENANCE.md?raw';
 import uwProvenance from '../data/pf1e/uw/PROVENANCE.md?raw';
 import carrionCrownProvenance from '../data/pf1e/carrion-crown/PROVENANCE.md?raw';
 import argProvenance from '../data/pf1e/arg/PROVENANCE.md?raw';
+import acgProvenance from '../data/pf1e/acg/PROVENANCE.md?raw';
 import dungeoneersHandbookProvenance from '../data/pf1e/dungeoneers-handbook/PROVENANCE.md?raw';
-export { openGameLicense, provenance, apgProvenance, ueProvenance, ucProvenance, umProvenance, ucaProvenance, uiProvenance, uwProvenance, carrionCrownProvenance, argProvenance, dungeoneersHandbookProvenance };
+export { openGameLicense, provenance, apgProvenance, ueProvenance, ucProvenance, umProvenance, ucaProvenance, uiProvenance, uwProvenance, carrionCrownProvenance, argProvenance, acgProvenance, dungeoneersHandbookProvenance };

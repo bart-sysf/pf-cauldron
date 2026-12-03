@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { characterCatalog } from '../src/catalog/character-catalog';
 import { coreCatalog } from '../src/catalog/core';
 import { createCharacter, emptySession, evaluateCharacter, type AdvancementEntry, type CharacterChoices } from '../src/engine/character';
+import { evaluateAdvancement } from '../src/engine/progression';
 import { inspirationView, spendInspiration } from '../src/engine/investigator';
 
 const empiricistSlot = 'investigator-archetype:investigator:1';
@@ -27,10 +28,16 @@ const catalogOf = (choices: CharacterChoices) => characterCatalog(coreCatalog, c
 const sheet = (choices: CharacterChoices) => evaluateCharacter(catalogOf(choices), choices);
 const view = (choices: CharacterChoices, session = emptySession()) =>
   inspirationView(catalogOf(choices), sheet(choices), session);
-const slots = (result: ReturnType<typeof sheet>) => result.choiceGroups.flatMap(({ slots }) => slots);
-const slot = (result: ReturnType<typeof sheet>, id: string) => slots(result).find((entry) => entry.id === id);
-const option = (result: ReturnType<typeof sheet>, slotId: string, optionId: string) =>
-  slot(result, slotId)?.options.find(({ id }) => id === optionId);
+/** The slots of the character's last level-up, evaluated as a draft on top of the earlier levels. */
+function levelUp(choices: CharacterChoices) {
+  const prior = { ...choices, advancement: choices.advancement.slice(0, -1) };
+  const catalog = catalogOf(choices);
+  return evaluateAdvancement(catalog, prior, evaluateCharacter(catalog, prior), choices.advancement.at(-1)!)
+    .groups.flatMap(({ slots }) => slots);
+}
+const slot = (choices: CharacterChoices, id: string) => levelUp(choices).find((entry) => entry.id === id);
+const option = (choices: CharacterChoices, slotId: string, optionId: string) =>
+  slot(choices, slotId)?.options.find(({ id }) => id === optionId);
 const talents = { 3: { 'investigator-talent:investigator:3': ['investigator-talent-expanded-inspiration'] },
   5: { 'investigator-talent:investigator:5': ['investigator-talent-underworld-inspiration'] } };
 
@@ -114,10 +121,11 @@ it('resists poison at 5 as a base investigator and not as an Empiricist', () => 
 
 it('enforces talent prerequisites', () => {
   const amazing = 'investigator-talent-amazing-inspiration';
-  const atFive = sheet(investigator(5));
-  expect(option(atFive, 'investigator-talent:investigator:5', amazing)?.reason).toBeTruthy();
-  const atSeven = sheet(investigator(7));
-  expect(option(atSeven, 'investigator-talent:investigator:7', amazing)?.reason).toBeFalsy();
+  const atFive = option(investigator(5), 'investigator-talent:investigator:5', amazing);
+  expect(atFive?.reason).toBeTruthy();
+  const atSeven = option(investigator(7), 'investigator-talent:investigator:7', amazing);
+  expect(atSeven).toBeDefined();
+  expect(atSeven?.reason).toBeFalsy();
 });
 
 it('turns on an alchemist discovery at investigator level', () => {
@@ -127,18 +135,18 @@ it('turns on an alchemist discovery at investigator level', () => {
 });
 
 it('asks for the Minor Magic cantrip and the Unconventional Inspiration skill', () => {
-  const minor = sheet(investigator(3, { 3: { 'investigator-talent:investigator:3': ['investigator-rogue-talent-minor-magic'] } }));
+  const minor = investigator(3, { 3: { 'investigator-talent:investigator:3': ['investigator-rogue-talent-minor-magic'] } });
   expect(option(minor, 'investigator-minor-magic:investigator:3', 'investigator-minor-magic-detect-magic')).toBeDefined();
   const picks = { 3: { 'investigator-talent:investigator:3': ['investigator-talent-unconventional-inspiration'],
     'investigator-unconventional-inspiration:investigator:3': ['investigator-unconventional-inspiration-stealth'] } };
   const choices = investigator(3, picks);
-  expect(slot(sheet(choices), 'investigator-unconventional-inspiration:investigator:3')?.allowed).toBe(1);
+  expect(slot(choices, 'investigator-unconventional-inspiration:investigator:3')?.allowed).toBe(1);
   expect(view(choices)?.freeSkills).toContain('stealth');
 });
 
 it('adds one talent pick with Extra Investigator Talent', () => {
-  const result = sheet(investigator(5, { 5: { 'level-feat:character:5': ['extra-investigator-talent'] } }));
-  expect(slot(result, 'investigator-talent:investigator:5')?.allowed).toBe(2);
+  const choices = investigator(5, { 5: { 'level-feat:character:5': ['extra-investigator-talent'] } });
+  expect(slot(choices, 'investigator-talent:investigator:5')?.allowed).toBe(2);
 });
 
 it('gives elves one inspiration point per three favored class picks', () => {

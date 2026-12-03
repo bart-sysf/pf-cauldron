@@ -179,6 +179,8 @@ export interface ClassProgression {
     casterLevelOffset: number;
     mode: 'known' | 'spellbook' | 'list';
     atWill: boolean;
+    /** Cast every spell on this class's list at the same level, such as the investigator's `alchemist`. */
+    spellList?: string;
   };
   levels: ClassLevel[];
 }

@@ -307,6 +307,8 @@ const classProgression = z.strictObject({
     casterLevelOffset: z.number().int().min(0).max(19),
     mode: z.enum(['known', 'spellbook', 'list']),
     atWill: z.boolean(),
+    /** Cast every spell on this class's list at the same level, such as the investigator's `alchemist`. */
+    spellList: id.optional(),
   }).optional(),
   levels: z.array(classLevel).min(1).max(20)
     .refine((rows) => rows.every((row, index) => row.level === index + 1), 'Class levels must start at 1 and increase contiguously.'),

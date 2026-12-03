@@ -283,6 +283,15 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     }
     catalog.spells[index] = { ...spell, levels: { ...spell.levels, ...levels } };
   }
+  // A class with `casting.spellList` casts every spell on that class's list at the same level (the investigator uses the alchemist formulae).
+  const castingClasses = new Set(catalog.classes.map(({ id }) => id));
+  for (const entry of catalog.classes) {
+    const list = entry.progression?.casting?.spellList;
+    if (!list) continue;
+    if (!castingClasses.has(list)) fail(`${entities.get(`classes:${entry.id}`)!.replace(/\.id$/, '')}.progression.casting.spellList`, `unknown reference ${list}`);
+    catalog.spells = catalog.spells.map((spell) => Object.hasOwn(spell.levels, list) && !Object.hasOwn(spell.levels, entry.id)
+      ? { ...spell, levels: { ...spell.levels, [entry.id]: spell.levels[list]! } } : spell);
+  }
   catalog.classes.sort((a, b) => a.name.localeCompare(b.name));
   // Core races and languages lead the pickers; other sources follow in load order.
   const coreFirst = (kind: string) => (a: { id: string }, b: { id: string }) =>

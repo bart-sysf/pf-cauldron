@@ -1,0 +1,154 @@
+# Pathfinder RPG Advanced Class Guide Investigator features, talents and the Empiricist. See PROVENANCE.md.
+# Summaries and notes are original wording. `src/engine/investigator.ts` reads the inspiration talents by option id.
+kind: features
+entries:
+  - id: investigator-alchemy
+    name: "Alchemy"
+    source: { kind: class, classId: investigator, featureId: investigator-alchemy }
+    type: Su
+    summary: "Keep a formula book and mix extracts from the alchemist formula list. Mixing takes one minute. Extracts go inert after a day or once they leave your possession. Add your investigator level as a competence bonus to Craft (alchemy) when making alchemical items."
+    effects: []
+  - id: investigator-inspiration
+    name: "Inspiration"
+    source: { kind: class, classId: investigator, featureId: investigator-inspiration }
+    type: Ex
+    summary: "After rolling a check, add 1d6 as a free action. Trained Knowledge, Linguistics and Spellcraft checks cost nothing. An attack roll or saving throw costs 2 points, and on a save it takes an immediate action. Use it once per roll."
+    uses: { amount: { level: { divisor: 2 }, ability: int, min: 1 }, per: points }
+    effects: []
+  - id: investigator-trapfinding
+    name: "Trapfinding"
+    source: { kind: class, classId: investigator, featureId: investigator-trapfinding }
+    type: Ex
+    summary: "Add half your investigator level (minimum 1) to Disable Device, and to Perception checks made to find traps. You can disable magic traps."
+    effects:
+      - { kind: skill-modifier, skill: disable-device, value: { level: { divisor: 2 }, min: 1 } }
+      - { kind: skill-modifier, skill: perception, value: { level: { divisor: 2 }, min: 1 }, vs: to find traps }
+  - id: investigator-poison-lore
+    name: "Poison lore"
+    source: { kind: class, classId: investigator, featureId: investigator-poison-lore }
+    type: Ex
+    summary: "Identify a poison with a Knowledge check in one minute, and neutralize a dose with a Craft (alchemy) check."
+    effects: []
+  - id: investigator-poison-resistance
+    name: "Poison resistance"
+    source: { kind: class, classId: investigator, featureId: investigator-poison-resistance }
+    type: Ex
+    summary: "A bonus on saves against poison that grows to +6 at 8th level. At 11th level you are immune to poison."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { table: [[2, 2], [5, 4], [8, 6]] }, vs: poison, maxLevel: 10 }
+      - { kind: defense, defense: immunity, label: Poison, minLevel: 11 }
+  - id: investigator-talent
+    name: "Investigator talent"
+    source: { kind: class, classId: investigator, featureId: investigator-talent }
+    summary: "Choose an investigator talent at 3rd level and every two levels after."
+    effects: []
+  - id: investigator-keen-recollection
+    name: "Keen recollection"
+    source: { kind: class, classId: investigator, featureId: investigator-keen-recollection }
+    type: Ex
+    summary: "Make Knowledge checks untrained."
+    effects:
+      - { kind: untrained-skill, skill: knowledge }
+  - id: investigator-trap-sense
+    name: "Trap sense"
+    source: { kind: class, classId: investigator, featureId: investigator-trap-sense }
+    type: Ex
+    summary: "Bonus on Reflex saves and a dodge bonus to AC against traps. Stacks with trap sense from other classes."
+    effects:
+      - { kind: stat-modifier, stat: ref, value: { level: { divisor: 3 } }, vs: traps }
+      - { kind: stat-modifier, stat: ac, value: { level: { divisor: 3 } }, bonusType: dodge, vs: attacks made by traps }
+  - id: investigator-studied-combat
+    name: "Studied combat"
+    source: { kind: class, classId: investigator, featureId: investigator-studied-combat }
+    type: Ex
+    summary: "As a move action, study one foe you can see for rounds equal to your Intelligence modifier (minimum 1), or until a studied strike lands. Gain an insight bonus on melee attacks and a bonus on melee damage against it equal to half your level. The damage is precision and is not multiplied on a critical hit. Studying the same foe again within a day costs 1 inspiration."
+    state: { id: studied-combat, name: "Studying a target", encounter: true }
+    values:
+      - { label: "Insight bonus", amount: { level: { divisor: 2 } }, format: bonus, text: "on melee attack and damage against the studied target" }
+    effects:
+      - { kind: stat-modifier, stat: melee, value: { level: { divisor: 2 } }, bonusType: insight, when: studied-combat }
+      - { kind: stat-modifier, stat: melee-damage, value: { level: { divisor: 2 } }, when: studied-combat }
+  - id: investigator-studied-strike
+    name: "Studied strike"
+    source: { kind: class, classId: investigator, featureId: investigator-studied-strike }
+    type: Ex
+    summary: "After a melee hit on your studied target, end studied combat as a free action to add extra precision damage. It can be nonlethal, and it fails against targets immune to sneak attack or with concealment."
+    values:
+      - { label: "Extra damage", dice: { count: { level: { offset: -2, divisor: 2 } }, sides: 6 } }
+    combatNote: "against your studied target; ends studied combat"
+    effects: []
+  - id: investigator-swift-alchemy
+    name: "Swift alchemy"
+    source: { kind: class, classId: investigator, featureId: investigator-swift-alchemy }
+    type: Ex
+    summary: "Alchemical items take half the time to make, and applying poison to a weapon is a move action."
+    effects: []
+  - id: investigator-true-inspiration
+    name: "True inspiration"
+    source: { kind: class, classId: investigator, featureId: investigator-true-inspiration }
+    type: Ex
+    summary: "Inspiration costs nothing on every skill and ability check, and the inspiration die becomes 2d6."
+    effects: []
+  # Empiricist archetype features.
+  - id: investigator-ceaseless-observation
+    name: "Ceaseless Observation"
+    source: { kind: class, classId: investigator, featureId: investigator-ceaseless-observation }
+    type: Ex
+    summary: "Use your Intelligence modifier instead of the usual ability on Disable Device, Perception, Sense Motive and Use Magic Device, and on Diplomacy to gather information."
+    effects:
+      - { kind: ability-substitute, ability: int, from: [dex], target: skill, skill: disable-device }
+      - { kind: ability-substitute, ability: int, from: [wis], target: skill, skill: perception }
+      - { kind: ability-substitute, ability: int, from: [wis], target: skill, skill: sense-motive }
+      - { kind: ability-substitute, ability: int, from: [cha], target: skill, skill: use-magic-device }
+  - id: investigator-unfailing-logic
+    name: "Unfailing Logic"
+    source: { kind: class, classId: investigator, featureId: investigator-unfailing-logic }
+    type: Ex
+    summary: "An insight bonus on Will saves against illusions that allow a disbelief save. As an immediate action, spend 1 inspiration to use Intelligence instead of Wisdom on those saves for 1 round. At 16th level you are immune to such illusions."
+    effects:
+      - { kind: stat-modifier, stat: will, value: { table: [[4, 2], [8, 4]] }, bonusType: insight, vs: "against illusions that allow a disbelief save" }
+      - { kind: defense, defense: immunity, label: "Illusions that allow disbelief", minLevel: 16 }
+  - id: investigator-master-intellect
+    name: "Master Intellect"
+    source: { kind: class, classId: investigator, featureId: investigator-master-intellect }
+    type: Ex
+    summary: "Inspiration costs nothing on every skill and ability check, including initiative."
+    effects: []
+  # Talents with their own feature records.
+  - id: investigator-talent-blinding-strike
+    name: "Blinding Strike"
+    source: { kind: option, optionIds: [investigator-talent-blinding-strike], levelOf: [investigator] }
+    summary: "A studied strike can blind the target. It is blinded permanently on a failed Fortitude save, or dazzled for 1d4 rounds on a success."
+    dc: { base: 10, level: { divisor: 2 }, ability: int }
+    effects: []
+  - id: investigator-talent-confusing-strike
+    name: "Confusing Strike"
+    source: { kind: option, optionIds: [investigator-talent-confusing-strike], levelOf: [investigator] }
+    summary: "A studied strike can confuse the target for 1d4+1 rounds on a failed save, or for 1 round on a success."
+    dc: { base: 10, level: { divisor: 2 }, ability: int }
+    effects: []
+  - id: investigator-talent-deafening-strike
+    name: "Deafening Strike"
+    source: { kind: option, optionIds: [investigator-talent-deafening-strike], levelOf: [investigator] }
+    summary: "A studied strike can deafen the target permanently on a failed save, or for 1 round on a success."
+    dc: { base: 10, level: { divisor: 2 }, ability: int }
+    effects: []
+  - id: investigator-talent-device-talent
+    name: "Device Talent"
+    source: { kind: option, optionIds: [investigator-talent-device-talent], levelOf: [investigator] }
+    summary: "Use Magic Device can be used untrained, and inspiration on trained Use Magic Device checks costs nothing."
+    effects:
+      - { kind: untrained-skill, skill: use-magic-device }
+  - id: investigator-talent-empathy
+    name: "Empathy"
+    source: { kind: option, optionIds: [investigator-talent-empathy], levelOf: [investigator] }
+    summary: "Roll Sense Motive twice and keep the higher result. Once a day, spend 1 inspiration to read the surface thoughts of a creature within 30 feet."
+    uses: { amount: 1, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: int }
+    effects: []
+  - id: investigator-talent-perceptive-tracking
+    name: "Perceptive Tracking"
+    source: { kind: option, optionIds: [investigator-talent-perceptive-tracking], levelOf: [investigator] }
+    summary: "Use Perception instead of Survival to follow tracks, at the usual Survival DCs."
+    effects:
+      - { kind: skill-substitute, from: perception, skills: [survival] }

@@ -1,0 +1,346 @@
+# Pathfinder RPG Advanced Class Guide investigator talents and the Empiricist archetype. See PROVENANCE.md.
+# Notes are original wording. `featuresOf` turns on the alchemist discovery or rogue talent feature at investigator level.
+kind: choice-options
+entries:
+  - id: investigator-talent-amazing-inspiration
+    name: "Amazing Inspiration"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Your inspiration die becomes a d8 (2d8 with true inspiration)."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 7 }]
+    effects: []
+  - id: investigator-talent-blinding-strike
+    name: "Blinding Strike"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Studied strike talent: the target saves on Fortitude or is blinded permanently, and is dazzled for 1d4 rounds on a success. Only one studied strike talent applies per attack."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 17 }]
+    effects: []
+  - id: investigator-talent-combat-inspiration
+    name: "Combat Inspiration"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Inspiration on an attack roll or saving throw costs 1 point instead of 2."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 9 }]
+    effects: []
+  - id: investigator-talent-confusing-strike
+    name: "Confusing Strike"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Studied strike talent: the target is confused for 1d4+1 rounds on a failed save, or for 1 round on a success. Only one studied strike talent applies per attack."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 19 }]
+    effects: []
+  - id: investigator-talent-deafening-strike
+    name: "Deafening Strike"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Studied strike talent: the target is deafened permanently on a failed save, or for 1 round on a success. Only one studied strike talent applies per attack."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 15 }]
+    effects: []
+  - id: investigator-talent-device-talent
+    name: "Device Talent"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Use Use Magic Device untrained, and inspiration on trained Use Magic Device checks costs nothing."
+    prerequisites: []
+    effects: []
+  - id: investigator-talent-effortless-aid
+    name: "Effortless Aid"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Aid another is a move action, or a swift action for 1 inspiration."
+    prerequisites: []
+    effects: []
+  - id: investigator-talent-eidetic-recollection
+    name: "Eidetic Recollection"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Always take 10 on Knowledge checks, or spend 1 inspiration to take 20."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 11 }]
+    effects: []
+  - id: investigator-talent-empathy
+    name: "Empathy"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Roll Sense Motive twice and keep the higher result. Once a day, spend 1 inspiration to read the surface thoughts of a nearby creature."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 5 }]
+    effects: []
+  - id: investigator-talent-expanded-inspiration
+    name: "Expanded Inspiration"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Inspiration costs nothing on trained Diplomacy, Heal, Perception, Profession and Sense Motive checks."
+    prerequisites: []
+    effects: []
+  - id: investigator-talent-greater-combat-inspiration
+    name: "Greater Combat Inspiration"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Choose a weapon type. With it, combat inspiration costs nothing while you have at least 1 inspiration left."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 19 }, { kind: class-feature, id: investigator-talent-combat-inspiration }]
+    effects: []
+  - id: investigator-talent-hidden-agendas
+    name: "Hidden Agendas"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Roll inspiration twice on Bluff checks to pass secret messages and Linguistics checks to forge, and inspiration on saves against divination costs nothing."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 11 }]
+    effects: []
+  - id: investigator-talent-inspirational-expertise
+    name: "Inspirational Expertise"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "After identifying a monster, spend 1 inspiration as a swift action to give allies within 30 feet a +4 insight bonus on attacks against it for 1 round."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 7 }]
+    effects: []
+  - id: investigator-talent-inspired-alertness
+    name: "Inspired Alertness"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Spend 1 inspiration to avoid becoming flat-footed."
+    prerequisites: []
+    effects: []
+  - id: investigator-talent-inspired-intelligence
+    name: "Inspired Intelligence"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Inspiration costs nothing on every Knowledge, Linguistics and Spellcraft check, trained or not."
+    prerequisites: []
+    effects: []
+  - id: investigator-talent-inspired-intimidator
+    name: "Inspired Intimidator"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "After a successful demoralize, each inspiration you spend adds 5 to the result for working out the duration."
+    prerequisites: [{ kind: skill-ranks, id: intimidate, value: 1 }]
+    effects: []
+  - id: investigator-talent-item-lore
+    name: "Item Lore"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Identify the properties of magic items with Spellcraft without detect magic."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 7 }]
+    effects: []
+  - id: investigator-talent-perceptive-tracking
+    name: "Perceptive Tracking"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Follow tracks with Perception instead of Survival, at the Survival DCs."
+    prerequisites: [{ kind: skill-ranks, id: perception, value: 1 }]
+    effects: []
+  - id: investigator-talent-quick-study
+    name: "Quick Study"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Studied combat is a swift action instead of a move action."
+    prerequisites: []
+    effects: []
+  - id: investigator-talent-repositioning-strike
+    name: "Repositioning Strike"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Studied strike talent: after a studied strike, attempt a free reposition that does not provoke. Only one studied strike talent applies per attack."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 13 }]
+    effects: []
+  - id: investigator-talent-sapping-offensive
+    name: "Sapping Offensive"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Studied strike talent: the target cannot make attacks of opportunity for 1 round. Only one studied strike talent applies per attack."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 5 }]
+    effects: []
+  - id: investigator-talent-sickening-offensive
+    name: "Sickening Offensive"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Studied strike talent: the target is sickened for 1 round. Only one studied strike talent applies per attack."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 7 }]
+    effects: []
+  - id: investigator-talent-stealing-strike
+    name: "Stealing Strike"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Studied strike talent: after a studied strike, attempt a free steal that does not provoke. Only one studied strike talent applies per attack."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 13 }]
+    effects: []
+  - id: investigator-talent-studied-defense
+    name: "Studied Defense"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "While studying a foe, apply the insight bonus to AC against it instead of to attacks. The damage bonus remains."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 9 }]
+    effects: []
+  - id: investigator-talent-tenacious-inspiration
+    name: "Tenacious Inspiration"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Roll one extra inspiration die and keep the higher result."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 13 }]
+    effects: []
+  - id: investigator-talent-toppling-strike
+    name: "Toppling Strike"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Studied strike talent: after a studied strike, attempt a free trip that does not provoke. Only one studied strike talent applies per attack."
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 9 }]
+    effects: []
+  - id: investigator-talent-unconventional-inspiration
+    name: "Unconventional Inspiration"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Choose a skill. Inspiration on it costs nothing, trained or not."
+    prerequisites: []
+    effects: []
+  - id: investigator-talent-underworld-inspiration
+    name: "Underworld Inspiration"
+    groupId: class-features
+    grantId: investigator-talent
+    note: "Inspiration costs nothing on trained Bluff, Disable Device, Disguise, Intimidate and Sleight of Hand checks."
+    prerequisites: []
+    effects: []
+  - id: investigator-discovery-combine-extracts
+    name: "Alchemist Discovery: Combine Extracts"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: alchemist-discovery-combine-extracts
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 8 }]
+    effects: []
+  - id: investigator-discovery-concentrate-poison
+    name: "Alchemist Discovery: Concentrate Poison"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: alchemist-discovery-concentrate-poison
+    prerequisites: []
+    effects: []
+  - id: investigator-discovery-dilution
+    name: "Alchemist Discovery: Dilution"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: alchemist-discovery-dilution
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 12 }]
+    effects: []
+  - id: investigator-discovery-elixir-of-life
+    name: "Alchemist Discovery: Elixir of Life"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: alchemist-discovery-elixir-of-life
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 16 }]
+    effects: []
+  - id: investigator-discovery-enhance-potion
+    name: "Alchemist Discovery: Enhance Potion"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: alchemist-discovery-enhance-potion
+    prerequisites: []
+    effects: []
+  - id: investigator-discovery-eternal-potion
+    name: "Alchemist Discovery: Eternal Potion"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: alchemist-discovery-eternal-potion
+    prerequisites: [{ kind: minimum-class-level, id: investigator, value: 16 }, { kind: class-feature, id: alchemist-discovery-extend-potion }]
+    effects: []
+  - id: investigator-discovery-extend-potion
+    name: "Alchemist Discovery: Extend Potion"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: alchemist-discovery-extend-potion
+    prerequisites: []
+    effects: []
+  - id: investigator-discovery-infusion
+    name: "Alchemist Discovery: Infusion"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: alchemist-discovery-infusion
+    prerequisites: []
+    effects: []
+  - id: investigator-rogue-talent-fast-stealth
+    name: "Rogue Talent: Fast Stealth"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: rogue-talent-fast-stealth
+    note: "Move at full speed while using Stealth without a movement penalty."
+    prerequisites: []
+    effects: []
+  - id: investigator-rogue-talent-ledge-walker
+    name: "Rogue Talent: Ledge Walker"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: rogue-talent-ledge-walker
+    note: "Move at full speed while balancing on narrow surfaces and retain your Dexterity bonus against attacks."
+    prerequisites: []
+    effects: []
+  - id: investigator-rogue-talent-major-magic
+    name: "Rogue Talent: Major Magic"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: rogue-talent-major-magic
+    note: "Choose a 1st-level Sorcerer/Wizard spell usable twice per day as a spell-like ability."
+    prerequisites: [{ kind: minimum-ability, ability: int, value: 11 }, { kind: class-feature, id: investigator-rogue-talent-minor-magic }]
+    effects: []
+  - id: investigator-rogue-talent-minor-magic
+    name: "Rogue Talent: Minor Magic"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: rogue-talent-minor-magic
+    note: "Choose a Sorcerer/Wizard cantrip usable three times per day as a spell-like ability."
+    prerequisites: [{ kind: minimum-ability, ability: int, value: 10 }]
+    effects: []
+  - id: investigator-rogue-talent-quick-disable
+    name: "Rogue Talent: Quick Disable"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: rogue-talent-quick-disable
+    note: "Disable traps in half the usual time, to a minimum of one round."
+    prerequisites: []
+    effects: []
+  - id: investigator-rogue-talent-resiliency
+    name: "Rogue Talent: Resiliency"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: rogue-talent-resiliency
+    note: "Once per day when reduced below 0 HP, gain temporary HP equal to your rogue level for one minute."
+    prerequisites: []
+    effects: []
+  - id: investigator-rogue-talent-rogue-crawl
+    name: "Rogue Talent: Rogue Crawl"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: rogue-talent-rogue-crawl
+    note: "Crawl at half speed while prone and take a five-foot step while crawling."
+    prerequisites: []
+    effects: []
+  - id: investigator-rogue-talent-stand-up
+    name: "Rogue Talent: Stand Up"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: rogue-talent-stand-up
+    note: "Stand from prone as a free action. The movement still provokes when threatened."
+    prerequisites: []
+    effects: []
+  - id: investigator-rogue-talent-trap-spotter
+    name: "Rogue Talent: Trap Spotter"
+    groupId: class-features
+    grantId: investigator-talent
+    featuresOf: rogue-talent-trap-spotter
+    note: "The GM checks Perception for you when you pass within 10 feet of a trap."
+    prerequisites: []
+    effects: []
+  - id: investigator-archetype-empiricist
+    name: "Empiricist"
+    groupId: class-features
+    grantId: investigator-archetype
+    note: "Replaces poison lore, poison resistance, swift alchemy and true inspiration."
+    prerequisites: []
+    effects: []
+    archetype:
+      classId: investigator
+      replaces:
+        - { featureId: investigator-poison-lore }
+        - { featureId: investigator-poison-resistance }
+        - { featureId: investigator-swift-alchemy }
+        - { featureId: investigator-true-inspiration }
+      adds:
+        - { level: 2, features: ["Ceaseless observation"], featureIds: [investigator-ceaseless-observation] }
+        - { level: 4, features: ["Unfailing logic"], featureIds: [investigator-unfailing-logic] }
+        - { level: 20, features: ["Master intellect"], featureIds: [investigator-master-intellect] }
