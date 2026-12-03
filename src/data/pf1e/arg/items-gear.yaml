@@ -1,0 +1,541 @@
+# Pathfinder RPG Advanced Race Guide
+kind: items
+entries:
+  - id: alchemical-coal-blinding-cinders
+    name: "Alchemical coal (blinding cinders)"
+    type: gear
+    section: substance
+    price: 10000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "A kobold takes a full-round action to chew the coal, then has 1 minute to breathe a 30-ft. line for 1d6 fire and 1 round of blindness (Reflex DC 15 halves the damage and prevents blindness). A kobold that lets the minute pass without using the breath is sickened for 1 hour."
+  - id: alchemical-coal-choking-smoke
+    name: "Alchemical coal (choking smoke)"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "A kobold takes a full-round action to chew the coal, then has 1 minute to breathe a 15-ft. cone for 1d6 acid and 1d4 rounds of sickness (Reflex DC 15 halves the damage and prevents sickness). A kobold that lets the minute pass without using the breath is sickened for 1 hour."
+  - id: alchemical-preserves
+    name: "Alchemical preserves"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Eating a serving ends a halfling’s fatigue. Other creatures are sickened for 1 round."
+  - id: ambrosia
+    name: "Ambrosia (vial)"
+    type: gear
+    section: substance
+    price: 10000
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 25 }
+    consumable: true
+    onUse: { condition: item-ambrosia }
+    note: "Grants a +2 sacred bonus on saves against negative energy, energy drain and death effects for 1 hour. It also works as holy water against undead and evil outsiders."
+  - id: anointing-oil
+    name: "Anointing oil"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Use the oil when casting a harmless divine touch spell to increase its caster level by 1 and make casting it a full-round action."
+  - id: arcane-family-workbook
+    name: "Arcane family workbook"
+    type: gear
+    section: tool
+    price: 30000
+    weight: 3
+    note: "Spend 1d4 rounds consulting the workbook for a +2 circumstance bonus on Spellcraft, or study it for 1d4 hours for a +4 bonus instead."
+  - id: portable-artificers-lab
+    name: "Artificer's lab (portable)"
+    type: gear
+    section: tool
+    price: 30000
+    weight: 40
+    note: "Four hours of work during the night count as 3 hours of crafting. Take a −5 penalty on checks to craft magic items with this lab."
+  - id: battle-mask
+    name: "Battle mask"
+    type: gear
+    section: clothing
+    price: 5000
+    weight: 2
+    wornOnly: true
+    effects:
+      - { kind: skill-modifier, skill: intimidate, value: 1, vs: "to demoralize" }
+    note: "While wearing the mask, gain +1 on Intimidate checks to demoralize."
+  - id: billow-cape
+    name: "Billow cape"
+    type: gear
+    section: clothing
+    price: 10000
+    weight: 4
+    note: "A Small or smaller wearer treats falls as deliberate jumps. In strong wind, the wearer treats all terrain as difficult and takes a −4 penalty on Fly checks."
+  - id: black-fester
+    name: "Black fester (vial)"
+    type: gear
+    section: substance
+    price: 3000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Apply it to a weapon to affect the first creature it hits. For the next hour, magical healing on that creature requires a DC 10 caster level check."
+  - id: blight-tonic
+    name: "Blight tonic"
+    type: gear
+    section: substance
+    price: 15000
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "For 10 minutes after drinking, increase the DC of the next save against the drinker’s disease by 2."
+  - id: brewed-reek
+    name: "Brewed reek"
+    type: gear
+    section: substance
+    price: 4000
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 25 }
+    consumable: true
+    note: "Throw as a splash weapon with a 10-ft. range increment. A direct hit sickens for 2d6 rounds and calls for another save against 1 round of nausea, while splash sickens for 1 round (Fortitude DC 15 negates each effect)."
+  - id: camouflage-lichen
+    name: "Camouflage lichen"
+    type: gear
+    section: substance
+    price: 10000
+    weight: 0
+    note: "The lichen sprouts on an oread after 24 hours and grants +4 on Stealth in green forests and jungles for 3 days."
+  - id: cave-whistle
+    name: "Cave whistle"
+    type: gear
+    section: adventuring
+    price: 2000
+    weight: 0
+    note: "The whistle’s tone is audible only to kobolds and dragons."
+  - id: celestial-censer
+    name: "Celestial censer"
+    type: gear
+    section: tool
+    price: 5000
+    weight: 3
+    note: "Load up to 10 incense sticks and burn one each hour. Adding a smokestick makes the smoke dazzle evil creatures."
+  - id: celestial-lamp
+    name: "Celestial lamp"
+    type: gear
+    section: tool
+    price: 30000
+    weight: 2
+    note: "The lamp houses a continual flame. Add holy water to raise the save DC of positive energy channeled within 30 ft. by 1 for 24 hours."
+  - id: chain-belt
+    name: "Chain belt"
+    type: gear
+    section: clothing
+    price: 1500
+    weight: 0.25
+    note: "Wrap the belt around your waist to hold up to 30 lb. of small items. While swimming, you can unwrap it as a swift action."
+  - id: compact-spellbook
+    name: "Compact spellbook"
+    type: gear
+    section: tool
+    price: 5000
+    weight: 1
+    note: "The lightweight binding holds 70 pages for recording spells."
+  - id: darklight-lantern
+    name: "Darklight lantern"
+    type: gear
+    section: tool
+    price: 2000
+    weight: 3
+    note: "One flask of shadowcloy fuels the lantern for 1 minute, reducing the light level by one step within 30 ft."
+  - id: dilettantes-outfit
+    name: "Dilettante's outfit"
+    type: gear
+    section: clothing
+    price: 2000
+    weight: 8
+    wornOnly: true
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 2, bonusType: circumstance, vs: "to conceal a small object on your body" }
+    note: "While wearing the outfit, gain a +2 circumstance bonus on Sleight of Hand checks to hide a small object on your body."
+  - id: elemental-breath
+    name: "Elemental breath"
+    type: gear
+    section: substance
+    price: 8000
+    weight: 0.5
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    note: "Open and inhale it to go without breathing for 10 rounds."
+  - id: elemental-flux
+    name: "Elemental flux (flask)"
+    type: gear
+    section: substance
+    price: 2000
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    note: "Add a suli’s blood to make an acid-like splash weapon that deals a random energy type for the next 24 hours."
+  - id: common-fetters
+    name: "Fetters (common)"
+    type: gear
+    section: adventuring
+    price: 1500
+    weight: 2
+    note: "The captive is entangled and moves at half speed. Moving farther requires Acrobatics DC 15, with failure by 5 or more leaving the captive prone."
+  - id: masterwork-fetters
+    name: "Fetters (masterwork)"
+    type: gear
+    section: adventuring
+    price: 5000
+    weight: 2
+    note: "The captive is entangled and moves at half speed. Moving farther requires Acrobatics DC 15, with failure by 5 or more leaving the captive prone."
+  - id: fiendgore-unguent
+    name: "Fiendgore unguent"
+    type: gear
+    section: substance
+    price: 7500
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    onUse: { condition: item-fiendgore-unguent, rounds: 10 }
+    note: "On a wounded tiefling or evil outsider, it grants a +2 circumstance bonus on Intimidate and increases fear spell DCs by 1 for 10 rounds. Other users are sickened."
+  - id: fire-ink
+    name: "Fire ink"
+    type: gear
+    section: substance
+    price: 100
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 15 }
+    consumable: true
+    note: "Tattoo the wearer with one dose for candlelight or four for torchlight, lasting 24 hours. A successful Heal DC 15 check prevents the wearer from becoming sickened."
+  - id: decorative-fleshgem
+    name: "Fleshgem (decorative)"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0
+    note: "An ornamental gem worn in the flesh."
+  - id: gloom-sight-goggles
+    name: "Gloom sight goggles"
+    type: gear
+    section: tool
+    price: 20000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "A fetchling wearing the goggles in the eyes slot has darkvision out to 90 ft. and light sensitivity."
+  - id: golden-maple-leaves
+    name: "Golden maple leaves"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 0.5
+    consumable: true
+    note: "One dose reduces the Craft (alchemy) DC for three items by 5 and increases each item’s save DC by 1."
+  - id: halfling-jugglesticks
+    name: "Halfling jugglesticks"
+    type: gear
+    section: entertainment
+    price: 2500
+    weight: 1
+    note: "Halfling performers gain a +2 circumstance bonus on Perform (comedy) when they use the sticks."
+  - id: half-orc-disguise-kit
+    name: "Half-orc disguise kit"
+    type: gear
+    section: tool
+    price: 7500
+    weight: 1
+    note: "Grants +3 on Disguise checks to pass as human for half-orcs, or +1 for orcs. Contains 10 uses."
+  - id: hobgoblin-war-draught
+    name: "Hobgoblin war draught"
+    type: gear
+    section: substance
+    price: 1000
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    note: "A hobgoblin ignores the penalties for being fatigued or shaken for 10 minutes, then attempts a Fortitude DC 15 save to avoid being sickened for 1 hour. Other drinkers attempt the save before gaining the benefit."
+  - id: hounds-blood
+    name: "Hound's blood (vial)"
+    type: gear
+    section: substance
+    price: 11000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    onUse: { condition: item-hounds-blood }
+    note: "Grants a +2 alchemical bonus on Perception for 1 hour. Gnomes first gain scent for 5 minutes."
+  - id: ifrits-blood
+    name: "Ifrit's blood"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    note: "An applied dose burns on the weapon for 1 minute, adding 1 fire damage per hit and dealing 1 fire damage to the weapon."
+  - id: incense-10
+    name: "Incense (10 sticks)"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 1
+    note: "Contains 10 sticks, each with a burn time of 1 hour."
+  - id: manacle-barbs
+    name: "Manacle barbs"
+    type: gear
+    section: adventuring
+    price: 1500
+    weight: 1
+    note: "Fit the barbs to manacles or fetters. The captive takes 1 piercing damage when moving more than a move action and 1d4 piercing damage when breaking free."
+  - id: mellowroot
+    name: "Mellowroot (vial)"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    onUse: { condition: item-mellowroot }
+    note: "Grants a +5 alchemical bonus on saves against fear for 1 hour. Leaving a threatened square requires a DC 15 Will save during that time."
+  - id: moonrod
+    name: "Moonrod"
+    type: gear
+    section: substance
+    price: 1000
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 25 }
+    consumable: true
+    note: "Glows for 6 hours, providing dim light out to 30 ft. and raising the light level one step out to 60 ft. for creatures with low-light vision."
+  - id: neck-guard
+    name: "Neck guard"
+    type: gear
+    section: clothing
+    price: 1000
+    weight: 0.25
+    wornOnly: true
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: armor, vs: "vampire bites and other throat attacks" }
+    note: "Provides a +1 armor bonus to AC against vampire bites and other attacks to the throat while worn without heavy armor."
+  - id: obsession-log
+    name: "Obsession log"
+    type: gear
+    section: tool
+    price: 2500
+    weight: 1
+    note: "After 1 minute of study, the gnome gains a +2 circumstance bonus on the next check with their obsession skill."
+  - id: potion-sponge
+    name: "Potion sponge"
+    type: gear
+    section: substance
+    price: 200
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 15 }
+    consumable: true
+    note: "Absorbs one potion dose. Chew it as a full-round action to take the potion, even underwater. The sponge cannot shatter."
+  - id: pox-burster
+    name: "Pox burster"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    note: "Throw as a splash weapon with a 10-ft. range increment. A hit exposes the target to filth fever (Fortitude DC 13), and the area remains infectious for 1 minute."
+  - id: roar-cord
+    name: "Roar cord"
+    type: gear
+    section: tool
+    price: 1500
+    weight: 1
+    note: "Use a standard action to impose −2 on sound-based Perception and −1 on saves against fear within 60 ft. for 1 round. As an instrument, it grants +2 for countersong."
+  - id: samsaran-life-wheel
+    name: "Samsaran life wheel"
+    type: gear
+    section: tool
+    price: 2500
+    weight: 0.5
+    note: "Meditate for 10 minutes to gain a +1 insight bonus on a Knowledge (history) check about a past life."
+  - id: scentbane-incense
+    name: "Scentbane incense"
+    type: gear
+    section: substance
+    price: 8000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    note: "In the smoke, a creature using scent must roll Perception opposed by Stealth to detect a target."
+  - id: shadow-stencil-set
+    name: "Shadow stencil set"
+    type: gear
+    section: tool
+    price: 3000
+    weight: 2
+    note: "The save DC of a wayang’s shadow effect increases by 1 when made with a stencil."
+  - id: shadowcloy
+    name: "Shadowcloy flask"
+    type: gear
+    section: substance
+    price: 2500
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    note: "Throw as a splash weapon with a 10-ft. range increment to reduce the light level by one step for 1 round."
+  - id: sheriffs-whistle
+    name: "Sheriff's whistle"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0
+    note: "Badgers, dogs and gnomes can hear it up to 1,000 ft. away."
+  - id: signal-kite-kit
+    name: "Signal kite kit"
+    type: gear
+    section: entertainment
+    price: 500
+    weight: 0
+    note: "Contains six kites, a spool and 300 ft. of twine. Sending a message calls for Bluff and requires both sides to know Tengu."
+  - id: softpaw-boots
+    name: "Softpaw boots"
+    type: gear
+    section: clothing
+    price: 2500
+    weight: 1
+    note: "A catfolk wearer gains a +1 circumstance bonus on Stealth, and the DC to track them increases by 2."
+  - id: spider-sac
+    name: "Spider sac"
+    type: gear
+    section: substance
+    price: 3000
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    note: "Squirts a sticky strand up to 10 ft. that hardens into a rope or lasso."
+  - id: star-charts
+    name: "Star charts"
+    type: gear
+    section: tool
+    price: 20000
+    weight: 0.5
+    note: "On a clear night, a DC 20 Knowledge (geography) check identifies the location and month and grants a +2 circumstance bonus on Survival to avoid getting lost."
+  - id: stillgut
+    name: "Stillgut (vial)"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 25 }
+    consumable: true
+    onUse: { condition: item-stillgut }
+    note: "Grants a +5 alchemical bonus on Fortitude saves against nausea and sickness for 1 hour. A nauseated drinker can attempt a second save."
+  - id: arcane-stink-ink
+    name: "Stink ink (arcane)"
+    type: gear
+    section: substance
+    price: 0
+    weight: 1
+    note: "Scribing spells in this ink costs 10% more than usual. Only readers with scent can decipher the writing."
+  - id: common-stink-ink
+    name: "Stink ink (common)"
+    type: gear
+    section: substance
+    price: 500
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 15 }
+    note: "Only creatures with scent or keen senses can read this ink. Both reading and writing take twice the usual time."
+  - id: stonechipper-salve
+    name: "Stonechipper salve"
+    type: gear
+    section: substance
+    price: 15000
+    weight: 1
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    note: "Softens stone for 10 minutes, lowering its hardness by 3."
+  - id: hanging-tent
+    name: "Tent, hanging"
+    type: gear
+    section: adventuring
+    price: 2000
+    weight: 15
+    note: "Suspend this one-person shelter from a rope. Entering or leaving requires Climb DC 10."
+  - id: terror-kite
+    name: "Terror kite"
+    type: gear
+    section: entertainment
+    price: 2000
+    weight: 0
+    note: "A kite built for kite fights, with hardness 5 and 3 hp."
+  - id: trailscent-kit
+    name: "Trailscent kit"
+    type: gear
+    section: substance
+    price: 1000
+    weight: 5
+    craft: { skill: craft-alchemy, dc: 25 }
+    note: "Contains 10 applications of a lasting scent marker that catfolk can detect from 30 ft. away."
+  - id: tribal-standard
+    name: "Tribal standard"
+    type: gear
+    section: tool
+    price: 5000
+    weight: 20
+    note: "Orcs of the standard’s tribe gain a +1 morale bonus on fear saves within 60 ft. If the standard falls, they take −1 on attack rolls and fear saves."
+  - id: unstable-accelerant
+    name: "Unstable accelerant"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 0.5
+    craft: { skill: craft-alchemy, dc: 25 }
+    consumable: true
+    note: "Mix it into a bomb for 1d6 additional fire damage, or throw it on its own as alchemist’s fire."
+  - id: vampire-slayers-kit
+    name: "Vampire slayer's kit"
+    type: gear
+    section: tool
+    price: 50000
+    weight: 8
+    note: "Includes garlic, four masterwork stakes, a hammer, a silvered mirror, four doses of holy water, silversheen and a masterwork holy symbol. Display it for +2 on Charisma checks to seek vampires."
+  - id: war-spirit-pouch
+    name: "War spirit pouch"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    note: "Crush the pouch and record 1d4+1 temporary hp for 10 minutes."
+  - id: training-whip
+    name: "Whip, training"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 2
+    note: "Grants a +2 circumstance bonus on Handle Animal checks to push animals and Intimidate checks to demoralize animals within 10 ft."
+  - id: wing-cloak
+    name: "Wing cloak"
+    type: gear
+    section: clothing
+    price: 120000
+    weight: 1
+    note: "A sylph can attempt a DC 15 Fly check to fall safely or glide while wearing the cloak."
+  - id: wing-oil
+    name: "Wing oil"
+    type: gear
+    section: substance
+    price: 100
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    onUse: { condition: item-wing-oil }
+    note: "Feathered creatures gain +1 on saves against cold weather for 24 hours. Remove the buff when that time has passed."
+  - id: bomb-launcher
+    name: "Bomb launcher"
+    type: gear
+    section: substance
+    price: 1000
+    weight: 0.5
+    craft: { skill: craft-alchemy, dc: 25 }
+    consumable: true
+    note: "Spend one launcher to throw a bomb with a 30-ft. range increment, or 70 ft. for a rocket bomb."

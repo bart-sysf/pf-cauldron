@@ -3724,3 +3724,45 @@ entries:
     effects:
       - { kind: skill-modifier, skill: heal, value: 1, bonusType: circumstance }
       - { kind: skill-modifier, skill: heal, value: 3, bonusType: circumstance, vs: "to treat animals" }
+  - id: blanket
+    name: "Blanket"
+    type: gear
+    section: adventuring
+    price: 50
+    weight: 3
+    note: "Use it as padding or roll it up inside a bedroll."
+  - id: cage-fine
+    name: "Cage (Diminutive or Fine)"
+    type: gear
+    section: adventuring
+    price: 1000
+    weight: 2
+    note: "Holds one creature of the listed size or five smaller creatures. Add their weight to the load. An aquatic cage costs twice as much and weighs four times as much when full."
+  - id: cage-tiny
+    name: "Cage (Tiny)"
+    type: gear
+    section: adventuring
+    price: 200
+    weight: 5
+    note: "Holds one creature of the listed size or five smaller creatures. Add their weight to the load. An aquatic cage costs twice as much and weighs four times as much when full."
+  - id: cage-medium
+    name: "Cage (Small or Medium)"
+    type: gear
+    section: adventuring
+    price: 1500
+    weight: 60
+    note: "Holds one creature of the listed size or five smaller creatures. Add their weight to the load. An aquatic cage costs twice as much and weighs four times as much when full."
+  - id: cage-large
+    name: "Cage (Large)"
+    type: gear
+    section: adventuring
+    price: 3000
+    weight: 240
+    note: "Holds one creature of the listed size or five smaller creatures. Add their weight to the load. An aquatic cage costs twice as much and weighs four times as much when full."
+  - id: cage-huge
+    name: "Cage (Huge)"
+    type: gear
+    section: adventuring
+    price: 6000
+    weight: 960
+    note: "Holds one creature of the listed size or five smaller creatures. Add their weight to the load. An aquatic cage costs twice as much and weighs four times as much when full."

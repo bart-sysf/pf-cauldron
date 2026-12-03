@@ -3,17 +3,14 @@ import { computed } from 'vue';
 import type { Item } from '../catalog/types';
 import type { InventoryEntry } from '../engine/character';
 import { customName, isBasicAmmo } from '../engine/customization';
-import { useTableItem } from '../engine/item-use';
 import { spellLevelFor } from '../engine/spell-progression';
 import { arcaneClasses, divineClasses, spellItemBasis } from '../engine/spell-items';
-import { ids, useInventory } from './useInventory';
 import type { TableProps } from './useTable';
-import { useTableUndo } from './useTableUndo';
+import { useTableConsumable } from './useTableConsumable';
 import { isExtractCaster } from '../engine/extracts';
 
 const props = defineProps<TableProps & { quick?: boolean }>();
-const api = useInventory(props);
-const { apply } = useTableUndo(props);
+const { error, useOne } = useTableConsumable(props);
 
 const freeAmmo = computed(() => props.choices.house?.freeAmmo === true);
 /** Basic ammunition isn't counted under the free-ammunition house rule, so it is plain gear. */
@@ -54,17 +51,6 @@ function wandMastery(entry: InventoryEntry, item: Item) {
   const basis = spell && spellItemBasis(props.catalog, spell, 'wand');
   if (basis) return `Wand Mastery · save DC ${10 + basis.level + (props.result.currentAbilities.int.modifier ?? 0)}`;
 }
-function useOne(key: string) {
-  if (props.session.status === 'conflict') return;
-  const outcome = useTableItem(props.catalog, props.session.choices, key, ids());
-  if (!outcome.ok || !outcome.session) {
-    api.commitWithUndo(outcome);
-    return;
-  }
-  api.error.value = '';
-  const used = outcome.inventory.log.at(-1)!;
-  apply({ inventory: outcome.inventory, session: outcome.session }, `${used.label} · ${outcome.effectName} active`);
-}
 const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ? 'Equipped' : '';
 </script>
 
@@ -74,7 +60,7 @@ const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ?
     <p v-if="!choices.inventory" class="section-note">No inventory yet. Start one on the Inventory page.</p>
     <p v-else-if="!rows.length" class="section-note">Nothing carried.</p>
     <p v-else-if="quick && !consumables.length && !freeAmmo" class="section-note">No consumables.</p>
-    <p v-if="api.error.value" class="error" role="alert">{{ api.error.value }}</p>
+    <p v-if="error" class="error" role="alert">{{ error }}</p>
     <p v-if="result.progression.ownedFeatureIds.has('alchemist-throw-anything')" class="section-note">Other thrown splash weapons: add Intelligence modifier ({{ result.currentAbilities.int.modifier }}) to direct and splash damage. Apply Bomber’s Eye’s thrown benefits when active.</p>
     <p v-for="{ entry, item } in rows.filter(({ entry, item }) => alchemistNote(entry, item))" :key="`alchemist-${entry.key}`" class="section-note">{{ name(entry) }} · {{ alchemistNote(entry, item) }}</p>
 
