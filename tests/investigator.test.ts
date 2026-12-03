@@ -58,7 +58,7 @@ it('follows the medium attack and good Reflex and Will progression', () => {
 
 it('mixes five first-level and three second-level extracts at level 5 with Int 18', () => {
   const casting = sheet(investigator(5)).progression.classHistory.find(({ id }) => id === 'investigator')?.casting;
-  expect(casting?.slots.slice(1, 3).map(({ base, bonus }) => base + bonus)).toEqual([5, 3]);
+  expect(casting?.slots.slice(1, 3).map(({ base, bonus }) => (base ?? 0) + bonus)).toEqual([5, 3]);
 });
 
 it('derives investigator formula levels from the alchemist list', () => {

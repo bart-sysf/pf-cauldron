@@ -16,6 +16,7 @@ import { castingScoreBonus, classCasting, raceCastingBonus, highestCastableLevel
 import { isWeaponProficient } from './proficiency';
 import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
 import { evaluateScale } from './scale';
+import { isExtractCaster } from './extracts';
 
 export const levelCap = 20;
 const gnomeOracleReward = 'apg-favored-gnome-oracle';
@@ -116,7 +117,7 @@ function maxCasterLevel(catalog: Catalog, classes: ReadonlyMap<string, number>) 
   let highest = 0;
   for (const [id, level] of classes) {
     const casting = catalog.classes.find((candidate) => candidate.id === id)?.progression?.casting;
-    if (id !== 'alchemist' && casting && level >= casting.firstLevel) highest = Math.max(highest, level - casting.casterLevelOffset);
+    if (!isExtractCaster(id) && casting && level >= casting.firstLevel) highest = Math.max(highest, level - casting.casterLevelOffset);
   }
   return highest;
 }
@@ -216,7 +217,7 @@ function spellLevelGrants(catalog: Catalog, choices: CharacterChoices, entry: Ch
   const recorded = picks[`spells:${entry.id}:${level}:${level === 1 ? '1' : 'book'}`] ?? [];
   const paid = new Set(choices.inventory?.log.flatMap((transaction) => {
     if (transaction.undone) return [];
-    const id = ['magus', 'alchemist'].includes(entry.id) && transaction.kind === 'scribe' && transaction.spellbookClass === entry.id
+    const id = (entry.id === 'magus' || isExtractCaster(entry.id)) && transaction.kind === 'scribe' && transaction.spellbookClass === entry.id
       ? transaction.spellId : entry.id === 'witch' && transaction.witchLearning?.learned ? transaction.witchLearning.spellId : undefined;
     return id && !recorded.includes(id) ? [id] : [];
   }));
@@ -267,7 +268,7 @@ function magusChoices(catalog: Catalog, entry: CharacterClass, level: number, co
   if (took('broad-study')) result.push({
     id: `magus-broad-study:magus:${level}`, name: 'Broad Study class', source, groupId, count: 1,
     options: catalog.classes.filter(({ id, progression }) =>
-      !['magus', 'alchemist'].includes(id) && progression?.casting && context.classLevels?.has(id)).map(({ id, name }) => ({
+      id !== 'magus' && !isExtractCaster(id) && progression?.casting && context.classLevels?.has(id)).map(({ id, name }) => ({
         id: `magus-study-${id}`, name, source: catalog.sourceByKind.classes[id], detail: [], effects: [], prerequisites: [],
       })),
   });
@@ -933,7 +934,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
       detail: adjustedFlurry && detail ? { ...detail, 'Flurry of blows': adjustedFlurry } : detail,
       restriction: classEligibility(catalog, entry, choices.alignment, choices.deityId, choices.divineConcept)?.message,
       casting: casting && classCasting(catalog, entry, level,
-        boosted((['witch', 'alchemist'].includes(id) ? sheet.scores : state.scores)[casting.ability].score, scoreBonus(id)), context.features ?? new Set(),
+        boosted((id === 'witch' || isExtractCaster(id) ? sheet.scores : state.scores)[casting.ability].score, scoreBonus(id)), context.features ?? new Set(),
         state.learned.get(entry.id) ?? new Set(), { curseLevel: effectiveCurseLevel(state.classes, state.gnomeOracleRewards) },
         id === 'magus' ? state.magusOrigins : undefined, scoreBonus(id)),
     }];

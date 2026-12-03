@@ -12,6 +12,7 @@ import { consumeComponents, craftComponents } from './spell-components';
 import { isPreparedCaster, prepContext, validPreparedInstance } from './spell-preparation';
 import { arcaneClasses, minCasterLevel, spellItemBasis, spellItemName, spellItemPrice, type SpellKind } from './spell-items';
 import { spellLevelFor } from './spell-progression';
+import { isExtractCaster } from './extracts';
 
 type Evaluated = ReturnType<typeof evaluateCharacter>;
 type ClassView = Evaluated['progression']['classHistory'][number];
@@ -39,7 +40,7 @@ const forms: CraftForm[] = ['potion', 'scroll', 'wand'];
 
 export function ownedForms(result: Evaluated): CraftForm[] {
   return forms.filter((form) => result.progression.ownedFeatIds.has(craftFeats[form])
-    && (form === 'potion' || result.progression.classHistory.some(({ id, casting }) => id !== 'alchemist' && casting)));
+    && (form === 'potion' || result.progression.classHistory.some(({ id, casting }) => !isExtractCaster(id) && casting)));
 }
 
 /** Classes that can cast at caster level 1 or more. */
@@ -51,13 +52,13 @@ export function craftingClasses(result: Evaluated): { id: string; name: string; 
 export const scrollKindFor = (classId: string): SpellKind => arcaneClasses.includes(classId) ? 'arcane' : 'divine';
 
 export function eligibleSpells(catalog: Catalog, choices: CharacterChoices, result: Evaluated, form: CraftForm, classId: string): { spell: Spell; level: number }[] {
-  if (classId === 'alchemist' && form !== 'potion') return [];
+  if (isExtractCaster(classId) && form !== 'potion') return [];
   const crafter = craftingClasses(result).find(({ id }) => id === classId);
   const characterClass = catalog.classes.find(({ id }) => id === classId);
   if (!crafter || !characterClass || (classId === 'witch' && prepContext(catalog, choices, result.progression, classId)?.missingFamiliar)) return [];
   const casting = crafter.casting;
   const prepared = isPreparedCaster(characterClass);
-  const book = classId === 'wizard' || classId === 'magus' || classId === 'witch' || classId === 'alchemist' ? spellbookIds(choices, catalog, casting, classId) : undefined;
+  const book = classId === 'wizard' || classId === 'magus' || classId === 'witch' || isExtractCaster(classId) ? spellbookIds(choices, catalog, casting, classId) : undefined;
   const known = new Set([...casting.granted, ...casting.learned].map(({ id }) => id));
   return catalog.spells.flatMap((spell) => {
     const level = classId === 'oracle' ? casting.learnableLevels?.[spell.id] : classId === 'witch' ? spellLevelFor(spell, classId, casting) : spell.levels[classId];
@@ -197,7 +198,7 @@ export function startMagic(catalog: Catalog, choices: CharacterChoices, result: 
   const crafter = craftingClasses(result).find(({ id }) => id === classId);
   const option = crafter && eligibleSpells(catalog, choices, result, form, classId).find(({ spell }) => spell.id === input.spellId);
   if (!crafter || !option) return refuse(`That spell can't be made into a ${form} with ${crafter?.name ?? 'that class'}.`);
-  const min = classId === 'alchemist' ? crafter.casting.casterLevel : minCasterLevel(catalog, classId, option.level) ?? 1;
+  const min = isExtractCaster(classId) ? crafter.casting.casterLevel : minCasterLevel(catalog, classId, option.level) ?? 1;
   const max = crafter.casting.casterLevel;
   if (!Number.isInteger(input.casterLevel) || input.casterLevel < min || input.casterLevel > max) return refuse(`Choose a caster level from ${min} to ${max}.`);
   if (!Number.isSafeInteger(input.componentCp) || input.componentCp < 0) return refuse('Enter the component cost as coins, for example 25 gp.');
@@ -357,7 +358,7 @@ const slotTotal = (casting: Casting, level: number) => {
 function preparedIndex(choices: CharacterChoices, project: MagicProject): number | undefined {
   const list = choices.spells?.classes[project.classId]?.prepared ?? [];
   const index = list.findIndex((spell) => spell.spellId === project.spellId
-    && (project.classId !== 'alchemist' || (!spell.combinedFormulaId && !spell.infusion))
+    && (!isExtractCaster(project.classId) || (!spell.combinedFormulaId && !spell.infusion))
     && (project.spellLevel === 0 || (!spell.cast && !spell.castAs && !spell.metamagic?.length && spell.heightenTo === undefined)));
   return index < 0 ? undefined : index;
 }
@@ -373,10 +374,10 @@ export function dayBlocker(catalog: Catalog, choices: CharacterChoices, result: 
   const crafter = craftingClasses(result).find(({ id }) => id === project.classId);
   if (!characterClass || !crafter) return `You can't cast as ${project.classId} yet.`;
   if (isPreparedCaster(characterClass)) {
-    if (project.classId === 'alchemist') {
-      const ctx = prepContext(catalog, choices, result.progression, 'alchemist');
+    if (isExtractCaster(project.classId)) {
+      const ctx = prepContext(catalog, choices, result.progression, project.classId);
       const index = preparedIndex(choices, project);
-      if (!ctx || index === undefined || !validPreparedInstance(choices.spells?.classes.alchemist?.prepared ?? [], index, ctx)) return 'No available single prepared extract for this potion.';
+      if (!ctx || index === undefined || !validPreparedInstance(choices.spells?.classes[project.classId]?.prepared ?? [], index, ctx)) return 'No available single prepared extract for this potion.';
     }
     return preparedIndex(choices, project) === undefined
       ? `No prepared ${spellName(catalog, project.spellId)} left today. Prepare it on the Spells page or rest on the At the table page.` : undefined;
@@ -438,7 +439,7 @@ export function finishMagic(catalog: Catalog, choices: CharacterChoices, result:
     itemId: project.form, quantity: 1, size: result.stats.size, crafted: true, ...(cursed ? { cursed: true as const } : {}),
     spell: {
       spellId: project.spellId, casterLevel: project.casterLevel, ...(project.spellKind ? { kind: project.spellKind } : {}),
-      ...(project.classId === 'witch' || project.classId === 'alchemist' ? { craftedBasis: { level: project.spellLevel, minCl: minCasterLevel(catalog, project.classId, project.spellLevel) ?? 1 } } : {}),
+      ...(project.classId === 'witch' || isExtractCaster(project.classId) ? { craftedBasis: { level: project.spellLevel, minCl: minCasterLevel(catalog, project.classId, project.spellLevel) ?? 1 } } : {}),
     },
   }, ids);
   if (!made.ok) return made;
@@ -450,8 +451,10 @@ export interface AlchemyCheck { period: 'week' | 'day'; harder: boolean; total: 
 export function alchemySkillTotal(result: Evaluated): number | null {
   const skill = result.skills.find(({ id }) => id === 'craft-alchemy');
   if (skill?.total == null) return null;
-  const level = result.progression.ownedFeatureIds.has('alchemist-alchemy')
-    ? result.progression.classHistory.find(({ id }) => id === 'alchemist')?.level ?? 0 : 0;
+  // Alchemist and Investigator alchemy are competence bonuses, so only the higher class level counts.
+  const classLevel = (feature: string, classId: string) => result.progression.ownedFeatureIds.has(feature)
+    ? result.progression.classHistory.find(({ id }) => id === classId)?.level ?? 0 : 0;
+  const level = Math.max(classLevel('alchemist-alchemy', 'alchemist'), classLevel('investigator-alchemy', 'investigator'));
   const competence = Math.max(0, ...skill.parts.filter(({ bonusType, value }) => bonusType === 'competence' && value > 0).map(({ value }) => value));
   return skill.total + Math.max(0, level - competence);
 }
@@ -476,7 +479,7 @@ export function alchemyCheck(catalog: Catalog, choices: CharacterChoices, input:
   });
   if (input.total >= dc) {
     const gross = input.total * dc * 10;
-    const gain = input.instant ? project.targetCp : (period === 'week' ? gross : Math.floor(gross / 7)) * (features.has('alchemist-swift-alchemy') ? 2 : 1);
+    const gain = input.instant ? project.targetCp : (period === 'week' ? gross : Math.floor(gross / 7)) * (features.has('alchemist-swift-alchemy') || features.has('investigator-swift-alchemy') ? 2 : 1);
     const progressCp = project.progressCp + gain;
     if (progressCp < project.targetCp) return update({ progressCp }, {}, `Progress ${formatCoins(gain)} · ${formatCoins(project.targetCp - progressCp)} left`);
     const made = acquire(inventory, catalog, { itemId: project.itemId, quantity: project.quantity, size: 'medium', crafted: true }, ids);

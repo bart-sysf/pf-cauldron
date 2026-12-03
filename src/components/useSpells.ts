@@ -9,6 +9,7 @@ import {
 } from '../engine/spell-preparation';
 import type { DraftSession } from '../storage/draft-session';
 import { flash } from './useFlash';
+import { isExtractCaster } from '../engine/extracts';
 
 export interface SpellsProps {
   catalog: Catalog;
@@ -128,7 +129,7 @@ export function useSpells(props: SpellsProps) {
   function removeAt(index: number) {
     const entry = prepared.value[index];
     if (!entry) return;
-    if (classId.value === 'alchemist' && entry.cast) return;
+    if (isExtractCaster(classId.value) && entry.cast) return;
     const drop = new Set([index]);
     // An opposition spell holds two slots; removing one frees both.
     if (entry.slot === 'regular' && isOpposition(entry)) {

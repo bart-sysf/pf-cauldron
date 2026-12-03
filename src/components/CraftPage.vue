@@ -22,6 +22,7 @@ import SheetDialog from './SheetDialog.vue';
 import { signed } from './useTable';
 import { useTableUndo } from './useTableUndo';
 import { ids } from './useInventory';
+import { isExtractCaster } from '../engine/extracts';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -53,7 +54,7 @@ function run(outcome: CraftOutcome): boolean {
 
 const formLabels: Record<CraftForm, string> = { potion: 'Potion (Brew Potion)', scroll: 'Scroll (Scribe Scroll)', wand: 'Wand (Craft Wand)' };
 const forms = computed(() => ownedForms(props.result));
-const classes = computed(() => craftingClasses(props.result).filter(({ id }) => id !== 'alchemist' || form.value === 'potion'));
+const classes = computed(() => craftingClasses(props.result).filter(({ id }) => !isExtractCaster(id) || form.value === 'potion'));
 const form = ref<CraftForm>(forms.value[0] ?? 'potion');
 const classId = ref(craftingClasses(props.result)[0]?.id ?? '');
 const spellId = ref('');
@@ -69,7 +70,7 @@ const eligible = computed(() => activeForm.value && activeClass.value
   ? eligibleSpells(props.catalog, props.choices, props.result, activeForm.value, activeClass.value.id) : []);
 const spellOptions = computed(() => eligible.value.map(({ spell, level }) => ({ value: spell.id, label: `${spell.name} (level ${level})` })));
 const chosen = computed(() => eligible.value.find(({ spell }) => spell.id === spellId.value));
-const minLevel = computed(() => chosen.value && activeClass.value ? activeClass.value.id === 'alchemist' ? activeClass.value.casting.casterLevel : minCasterLevel(props.catalog, activeClass.value.id, chosen.value.level) ?? 1 : 1);
+const minLevel = computed(() => chosen.value && activeClass.value ? isExtractCaster(activeClass.value.id) ? activeClass.value.casting.casterLevel : minCasterLevel(props.catalog, activeClass.value.id, chosen.value.level) ?? 1 : 1);
 const maxLevel = computed(() => activeClass.value?.casting.casterLevel ?? 1);
 const levelProblem = computed(() => chosen.value && (!Number.isInteger(casterLevel.value) || casterLevel.value < minLevel.value || casterLevel.value > maxLevel.value)
   ? `Choose a caster level from ${minLevel.value} to ${maxLevel.value}.` : '');
@@ -386,7 +387,7 @@ const when = (at: string) => new Date(at).toLocaleDateString();
 
     <section class="form-section equipment-block" aria-labelledby="craft-alchemy-heading">
       <h2 id="craft-alchemy-heading">Alchemy</h2>
-      <p v-if="result.progression.ownedFeatureIds.has('alchemist-alchemy')" class="section-note">The check for making alchemical gear includes your Alchemist level as a competence bonus, respecting other competence bonuses. Potion identification is a separate Craft (alchemy) check, resolved at the table.</p>
+      <p v-if="result.progression.ownedFeatureIds.has('alchemist-alchemy') || result.progression.ownedFeatureIds.has('investigator-alchemy')" class="section-note">The check for making alchemical gear includes your Alchemist or Investigator level as a competence bonus, respecting other competence bonuses. Potion identification is a separate Craft (alchemy) check, resolved at the table.</p>
       <form class="craft-form" @submit.prevent="startAlchemyProject">
         <div class="field">
           <label for="craft-item">Item</label>

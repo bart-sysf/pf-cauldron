@@ -7,6 +7,7 @@ import { spellbookCapacity, spellPages } from '../engine/inventory';
 import { isOpposition, type PrepContext } from '../engine/spell-preparation';
 import { spellLevelFor } from '../engine/spell-progression';
 import type { SpellsApi } from './useSpells';
+import { isExtractCaster } from '../engine/extracts';
 
 const props = defineProps<{ catalog: Catalog; api: SpellsApi; inspected: string; log: InventoryTransaction[]; canUndo?: boolean; locked?: boolean }>();
 const emit = defineEmits<{ inspect: [id: string]; add: []; undo: [] }>();
@@ -15,8 +16,8 @@ const open = reactive<Record<number, boolean>>({});
 const sourceNames = { scroll: 'Scroll', spellbook: 'Another spellbook', other: 'Research' } as const;
 
 const ids = computed(() => [...(ctx.value.spellbook ?? [])]);
-const owner = computed(() => ctx.value.characterClass.id === 'alchemist' ? 'alchemist' : ctx.value.characterClass.id === 'magus' ? 'magus' : 'wizard');
-const alchemist = computed(() => owner.value === 'alchemist');
+const owner = computed(() => isExtractCaster(ctx.value.characterClass.id) ? ctx.value.characterClass.id : ctx.value.characterClass.id === 'magus' ? 'magus' : 'wizard');
+const alchemist = computed(() => isExtractCaster(owner.value));
 const witch = computed(() => ctx.value.characterClass.id === 'witch');
 const pagesOf = (id: string) => witch.value ? 0 : spellPages(props.catalog, id, owner.value, ctx.value.casting);
 const levelOf = (id: string) => {

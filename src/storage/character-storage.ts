@@ -6,6 +6,7 @@ import { oracleMountIds } from '../engine/companion';
 import { homebrewSourcesSchema } from '../catalog/homebrew-schema.ts';
 import { validMutagenDose } from '../engine/alchemist';
 import { snapshotLimit, snapshotNameLimit } from '../engine/snapshots';
+import { isExtractCaster } from '../engine/extracts';
 
 const SCHEMA_VERSION = 4;
 const DATABASE_VERSION = 3;
@@ -216,7 +217,7 @@ function isInventory(value: unknown): boolean {
     && (entry.tableEffect === undefined || (entry.tableEffect === true && (entry.kind === 'use'
       || ((entry.kind === 'buy' || entry.kind === 'loot') && typeof entry.key === 'string' && typeof entry.itemId === 'string' && entry.quantity === 1))))
     && (entry.spellId === undefined || (entry.kind === 'scribe' && typeof entry.spellId === 'string'))
-    && (entry.spellbookClass === undefined || (entry.kind === 'scribe' && ['magus', 'alchemist'].includes(String(entry.spellbookClass))))
+    && (entry.spellbookClass === undefined || (entry.kind === 'scribe' && ['magus', 'alchemist', 'investigator'].includes(String(entry.spellbookClass))))
     && (entry.source === undefined || (entry.kind === 'scribe' && scribeSources.includes(entry.source as string))));
 }
 function isPreparedSpell(value: unknown, owner?: string, saved = false): boolean {
@@ -229,9 +230,9 @@ function isPreparedSpell(value: unknown, owner?: string, saved = false): boolean
       || (Number.isInteger(value.heightenTo) && (value.heightenTo as number) >= 1 && (value.heightenTo as number) <= 9))
     && (value.backup === undefined || typeof value.backup === 'boolean') // Older records: ignored.
     && (value.cast === undefined || typeof value.cast === 'boolean')
-    && (value.infused === undefined || (owner === 'alchemist' && value.infused === true))
-    && (value.combinedFormulaId === undefined || (owner === 'alchemist' && typeof value.combinedFormulaId === 'string' && value.combinedFormulaId.length > 0))
-    && (value.infusion === undefined || (owner === 'alchemist' && !saved && value.infused === true && value.cast === true
+    && (value.infused === undefined || (isExtractCaster(owner) && value.infused === true))
+    && (value.combinedFormulaId === undefined || (isExtractCaster(owner) && typeof value.combinedFormulaId === 'string' && value.combinedFormulaId.length > 0))
+    && (value.infusion === undefined || (isExtractCaster(owner) && !saved && value.infused === true && value.cast === true
       && object(value.infusion) && witchHexLabel(value.infusion.recipient)
       && value.infusion.recipient === (value.infusion.recipient as string).trim()
       && ['outstanding', 'used', 'discarded'].includes(String(value.infusion.state))))

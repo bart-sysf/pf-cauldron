@@ -28,7 +28,7 @@ describe('APG source', () => {
     expect(apg('feats')).toHaveLength(162);
     expect(apg('spells')).toHaveLength(252);
     expect(coreCatalog.choiceOptions.filter(({ replaces }) => replaces)).toHaveLength(50);
-    expect(coreCatalog.choiceOptions.filter(({ favored }) => favored)).toHaveLength(51);
+    expect(coreCatalog.choiceOptions.filter(({ id, favored }) => favored && !id.startsWith('acg-'))).toHaveLength(51);
   });
 
   it('carries the metamagic level increases', () => {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { extractClassIds } from '../engine/extracts';
 import { combatSummary } from '../engine/progression';
 import ActivatedItems from './ActivatedItems.vue';
 import AttacksPanel from './AttacksPanel.vue';
@@ -25,6 +26,7 @@ const props = defineProps<TableProps & { wide: boolean }>();
 const combat = computed(() => combatSummary(props.catalog, props.choices, props.result.progression));
 const shared = computed(() => ({ catalog: props.catalog, choices: props.choices, result: props.result, session: props.session }));
 const full = computed(() => ({ ...shared.value, combat: combat.value }));
+const extractIds = computed(() => extractClassIds(props.result.progression.classHistory, props.choices.spells?.classes));
 </script>
 
 <template>
@@ -39,7 +41,7 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
       <MagusPanel v-if="combat.classHistory.some(({ id }) => id === 'magus')" v-bind="full" />
       <WitchHexes v-bind="shared" />
       <AlchemistPowers v-bind="shared" />
-      <AlchemistExtracts v-bind="shared" />
+      <AlchemistExtracts v-for="id in extractIds" :key="id" v-bind="shared" :class-id="id" />
       <SpellsPanel v-bind="full" />
     </div>
     <aside class="equipment-side" aria-label="Defense and status">
@@ -63,7 +65,7 @@ const full = computed(() => ({ ...shared.value, combat: combat.value }));
     <MagusPanel v-if="combat.classHistory.some(({ id }) => id === 'magus')" v-bind="full" />
     <WitchHexes v-bind="shared" />
     <AlchemistPowers v-bind="shared" />
-    <AlchemistExtracts v-bind="shared" />
+    <AlchemistExtracts v-for="id in extractIds" :key="id" v-bind="shared" :class-id="id" />
     <SpellsPanel v-bind="full" />
     <DefensePanel v-bind="full" />
     <TableSaves v-bind="shared" />

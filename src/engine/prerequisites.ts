@@ -3,6 +3,7 @@ import { isWeaponProficient } from './proficiency';
 import { castingScoreBonus, highestCastableLevel, learnableSpellLevel } from './spell-progression';
 import { subdomainRagePowerPrefix } from './domains';
 import { abilityNames, type AbilityId, type Catalog, type CharacterClass, type Feat, type Prerequisite } from '../catalog/types';
+import { isExtractCaster } from './extracts';
 
 export interface RuleContext {
   raceId?: string;
@@ -46,7 +47,7 @@ function castingClasses(catalog: Catalog, context: RuleContext) {
   return [...(context.classLevels ?? new Map<string, number>())].flatMap(([classId, level]) => {
     const cls = catalog.classes.find(({ id }) => id === classId);
     const casting = cls?.progression?.casting;
-    if (!cls || !casting || classId === 'alchemist') return [];
+    if (!cls || !casting || isExtractCaster(classId)) return [];
     const score = context.abilities?.[casting.ability]?.score ?? null;
     const bonus = castingScoreBonus(context.owned ?? [], classId, (id) => context.features?.has(id) ?? false);
     const highest = highestCastableLevel(cls, level, score === null ? null : score + bonus);

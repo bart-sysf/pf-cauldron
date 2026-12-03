@@ -2,6 +2,7 @@ import { turnedOffExpansionSpell } from '../catalog/character-catalog';
 import type { Catalog } from '../catalog/types';
 import { emptySession, type CharacterChoices, type PreparedSpell } from './character';
 import { setRounds, toggleEffect } from './session';
+import { isExtractCaster } from './extracts';
 
 /** Close, Medium and Long resolve to feet at the caster level; other text loses its trailing period. */
 export function resolveRange(text: string | undefined, casterLevel: number): string {
@@ -87,7 +88,7 @@ export function castPrepared(choices: CharacterChoices, classId: string, index: 
 
 /** Indexes of the uncast, non-domain prepared spells of `level` or higher that a cleric can give up for a cure. */
 export function cureCandidates(choices: CharacterChoices, classId: string, level: number, catalog?: Catalog): number[] {
-  if (classId === 'alchemist') return [];
+  if (isExtractCaster(classId)) return [];
   return (choices.spells?.classes[classId]?.prepared ?? []).flatMap((spell, index) =>
     spell.slotLevel >= level && spell.slot !== 'domain' && !spell.cast
       && !(catalog && turnedOffExpansionSpell(catalog, spell.spellId)) ? [index] : []);
@@ -98,7 +99,7 @@ export const castCure = (choices: CharacterChoices, classId: string, index: numb
 
 /** Gives a cast prepared spell back. With `endBuff`, the buff it started ends too. */
 export function restorePrepared(catalog: Catalog, choices: CharacterChoices, classId: string, index: number, { endBuff }: { endBuff: boolean }): CharacterChoices {
-  if (classId === 'alchemist') return choices;
+  if (isExtractCaster(classId)) return choices;
   const spell = choices.spells?.classes[classId]?.prepared[index];
   const next = withPrepared(choices, classId, (list) => list.map((entry, at) => {
     if (at !== index) return entry;

@@ -54,6 +54,7 @@ import HomebrewPage from './HomebrewPage.vue';
 import type { HomebrewPeer } from '../engine/homebrew';
 import SyncConflictSheet from './SyncConflictSheet.vue';
 import SyncDialog from './SyncDialog.vue';
+import { isExtractCaster } from '../engine/extracts';
 
 const { baseCatalog } = defineProps<{ baseCatalog: Catalog }>();
 const storage = createCharacterStorage({
@@ -901,7 +902,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
                 :options="catalogOptions(catalog.classes, choices.classId)" />
               <p v-if="committed" class="section-note">Class and favored classes were set when this character advanced. You can still change the choices below.</p>
               <p v-if="issue('class')" id="class-error" class="section-note">{{ issue('class') }}</p>
-              <p v-if="choices.classId === 'alchemist'" class="section-note">Formulae require Intelligence of at least 10 plus their level. If your historical Intelligence is below 11, no opening formula choice is available; improve the score to recover it.</p>
+              <p v-if="isExtractCaster(choices.classId)" class="section-note">Formulae require Intelligence of at least 10 plus their level. If your historical Intelligence is below 11, no opening formula choice is available; improve the score to recover it.</p>
             </div>
             <p v-for="field in ['alignment', 'deity', 'divine-concept']" :key="field" class="section-note">
               <template v-if="current.mechanicalIssues.some((entry) => entry.field === field)">

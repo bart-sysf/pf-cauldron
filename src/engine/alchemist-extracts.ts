@@ -8,10 +8,10 @@ import type { Ids } from './inventory';
 type Evaluated = ReturnType<typeof evaluateCharacter>;
 export type ExtractAction = { kind: 'handoff'; recipient: string } | { kind: 'discard' }
   | { kind: 'drink' | 'consumed'; universalFormulaId?: string; components?: Choice[]; overrideMissing?: boolean; holdEffect?: boolean };
-export function changeExtract(catalog: Catalog, choices: CharacterChoices, result: Evaluated, index: number, action: ExtractAction, ids: () => Ids):
-  { ok: true; choices: CharacterChoices } | { ok: false; message: string } {
-  const ctx = prepContext(catalog, choices, result.progression, 'alchemist');
-  const state = choices.spells?.classes.alchemist;
+export function changeExtract(catalog: Catalog, choices: CharacterChoices, result: Evaluated, index: number, action: ExtractAction, ids: () => Ids,
+  classId = 'alchemist'): { ok: true; choices: CharacterChoices } | { ok: false; message: string } {
+  const ctx = prepContext(catalog, choices, result.progression, classId);
+  const state = choices.spells?.classes[classId];
   const row = state?.prepared[index];
   if (!ctx || !state || !row || !validPreparedInstance(state.prepared, index, ctx)) return { ok: false, message: 'This extract is unavailable. Restore its class, formula or discovery requirements.' };
   const outstanding = row.infusion?.state === 'outstanding';
@@ -31,18 +31,18 @@ export function changeExtract(catalog: Catalog, choices: CharacterChoices, resul
     for (const id of formulaIds) {
       if (id !== 'universal-formula') { effects.push(id); continue; }
       const selected = catalog.spells.find(({ id }) => id === action.universalFormulaId);
-      const level = selected?.levels.alchemist;
+      const level = selected?.levels[classId];
       if (!selected || level === undefined || level < 1 || level > 3 || !spellAvailability(selected, ctx, { level, slot: 'regular' }).ok) return { ok: false, message: 'Choose a known mixable formula of level 1–3 for Universal Formula.' };
       effects.push(selected.id);
     }
     const needs = new Map<string, Need>();
     const materialFormulae = formulaIds.flatMap((id) => id === 'universal-formula' ? [id, action.universalFormulaId!] : [id]);
     for (const [at, id] of materialFormulae.entries()) {
-      const ask = componentAsk(catalog, id, 'alchemist');
+      const ask = componentAsk(catalog, id, classId);
       const choice = action.components?.[at];
       if ((choice?.count !== undefined && (!Number.isSafeInteger(choice.count) || choice.count < (ask?.per?.min ?? 1) || choice.count > 99))
         || (choice?.variant !== undefined && (!Number.isSafeInteger(choice.variant) || choice.variant < 0 || choice.variant >= (ask?.variants?.length ?? 0)))) return { ok: false, message: 'Choose valid component quantities and variants.' };
-      for (const need of componentNeeds(catalog, id, 'alchemist', choice).needs.filter(({ kind }) => kind === 'material')) {
+      for (const need of componentNeeds(catalog, id, classId, choice).needs.filter(({ kind }) => kind === 'material')) {
         const key = need.itemIds.join(':');
         const previous = needs.get(key);
         needs.set(key, { ...need, quantity: need.quantity + (previous?.quantity ?? 0) });
@@ -65,5 +65,5 @@ export function changeExtract(catalog: Catalog, choices: CharacterChoices, resul
     }
   }
   return { ok: true, choices: { ...next, spells: { ...choices.spells!, classes: { ...choices.spells!.classes,
-    alchemist: { ...state, prepared: state.prepared.map((entry, at) => at === index ? changed : entry) } } } } };
+    [classId]: { ...state, prepared: state.prepared.map((entry, at) => at === index ? changed : entry) } } } } };
 }
