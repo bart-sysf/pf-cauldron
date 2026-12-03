@@ -42,6 +42,8 @@ test.each(rows.map((row) => [row.id, row] as const))('%s matches its ledger row'
   const base = find(row.base)!;
   expect(item.type).toBe(base.type);
   for (const [key, value] of Object.entries(base)) {
+    // Elven chain is light armor outright, so its proficiency differs from chainmail's.
+    if (id === 'elven-chain' && key === 'proficiency') continue;
     if (!copiedExcept.has(key)) expect((item as unknown as Record<string, unknown>)[key], key).toEqual(value);
   }
   if (item.type !== 'armor' && item.type !== 'shield') throw new Error(`${id} is not armor`);
@@ -85,10 +87,13 @@ test('the darkwood buckler follows the material rule, not the misprinted 203 gp'
   expect(customPrice(coreCatalog, { itemId: 'buckler', size: 'medium', material: 'darkwood' })).toBe(20500);
 });
 
-test('Elven chain keeps its printed price above mithral chainmail', () => {
-  // The Core Rulebook calls Elven chain light armor, which may include proficiency, so it isn't certainly mithral chainmail.
+test('Elven chain is light armor for proficiency too, and keeps its printed price above mithral chainmail', () => {
+  // The Core Rulebook calls Elven chain light armor outright; mithral chainmail stays medium armor for proficiency.
   expect(customPrice(coreCatalog, { itemId: 'chainmail', size: 'medium', material: 'mithral' })).toBe(415000);
   expect(coreCatalog.items.find(({ id }) => id === 'elven-chain')?.price).toBe(515000);
+  const chainmail = find('chainmail') as Armor;
+  expect(effectiveGear(coreCatalog, chainmail, { itemId: 'chainmail', size: 'medium', material: 'mithral' }).proficiency).toBe('medium-armor');
+  expect(gearOf('elven-chain').proficiency).toBe('light-armor');
 });
 
 const must = <T extends { ok: boolean }>(result: T): Extract<T, { ok: true }> => {

@@ -10,12 +10,12 @@ entries:
     maxDex: 2
     checkPenalty: -5
     spellFailure: 30
-    proficiency: medium-armor
+    proficiency: light-armor
     made: [ metal ]
     price: 515000
     weight: 20
     fixed: { enhancement: 0, material: mithral }
-    note: Mithral chainmail. Counts as light armor apart from proficiency.
+    note: Mithral chainmail that counts as light armor, including for proficiency.
   - id: dwarven-plate
     name: Dwarven plate
     type: armor
