@@ -6,10 +6,11 @@ Cauldron is a free Pathfinder First Edition (PF1e) character builder and play sh
 
 ## Features
 
-- Rules from the Core Rulebook, Advanced Player's Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic, Ultimate Campaign, Ultimate Intrigue and Ultimate Wilderness, plus optional Carrion Crown campaign traits and Dungeoneer's Handbook weapon properties.
+- Rules from the Core Rulebook, Advanced Player's Guide, Advanced Class Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic, Ultimate Campaign, Ultimate Intrigue and Ultimate Wilderness, plus optional Carrion Crown campaign traits and Dungeoneer's Handbook weapon properties.
 - Ultimate Wilderness adds 90 feats, 49 spells and 51 gear and item property records.
 - A step-by-step builder with traits, feats, spells, skills and languages.
 - Levels 1–20 with multiclassing and archetypes for Fighter, Rogue and Ranger.
+- The Advanced Class Guide Investigator with its talents and the Empiricist archetype, with inspiration and studied combat at the table.
 - A play sheet for the table: combat, spells, conditions, rest and an inventory with a gold log.
 - Crafting, companions and mounts.
 - Per-character homebrew items and boons.
@@ -84,7 +85,7 @@ A self-hosted kit must contain the Pro light icons and a custom icon exported as
 ## Licenses and notices
 
 - **Code:** MIT, see [LICENSE](LICENSE).
-- **Rules data** under `src/data/pf1e/`: Open Game Content under the [Open Game License 1.0a](src/data/pf1e/core/OGL-1.0a.txt). Provenance: [core](src/data/pf1e/core/PROVENANCE.md) · [APG](src/data/pf1e/apg/PROVENANCE.md) · [Ultimate Equipment](src/data/pf1e/ue/PROVENANCE.md) · [Ultimate Combat](src/data/pf1e/uc/PROVENANCE.md) · [Ultimate Magic](src/data/pf1e/um/PROVENANCE.md) · [Ultimate Campaign](src/data/pf1e/uca/PROVENANCE.md) · [Ultimate Intrigue](src/data/pf1e/ui/PROVENANCE.md) · [Ultimate Wilderness](src/data/pf1e/uw/PROVENANCE.md) · [Carrion Crown](src/data/pf1e/carrion-crown/PROVENANCE.md) · [Dungeoneer's Handbook](src/data/pf1e/dungeoneers-handbook/PROVENANCE.md).
+- **Rules data** under `src/data/pf1e/`: Open Game Content under the [Open Game License 1.0a](src/data/pf1e/core/OGL-1.0a.txt). Provenance: [core](src/data/pf1e/core/PROVENANCE.md) · [APG](src/data/pf1e/apg/PROVENANCE.md) · [Advanced Class Guide](src/data/pf1e/acg/PROVENANCE.md) · [Ultimate Equipment](src/data/pf1e/ue/PROVENANCE.md) · [Ultimate Combat](src/data/pf1e/uc/PROVENANCE.md) · [Ultimate Magic](src/data/pf1e/um/PROVENANCE.md) · [Ultimate Campaign](src/data/pf1e/uca/PROVENANCE.md) · [Ultimate Intrigue](src/data/pf1e/ui/PROVENANCE.md) · [Ultimate Wilderness](src/data/pf1e/uw/PROVENANCE.md) · [Carrion Crown](src/data/pf1e/carrion-crown/PROVENANCE.md) · [Dungeoneer's Handbook](src/data/pf1e/dungeoneers-handbook/PROVENANCE.md).
 - **Deity names and the Harrow deck** (deities, deity prerequisites, subdomain deity lists) are used under Paizo's Community Use Policy. Cauldron uses trademarks and/or copyrights owned by Paizo Inc., used under Paizo's Community Use Policy ([paizo.com/licenses/communityuse](https://paizo.com/licenses/communityuse)). We are expressly prohibited from charging you to use or access this content. Cauldron is not published, endorsed, or specifically approved by Paizo. For more information about Paizo Inc. and Paizo products, visit [paizo.com](https://paizo.com).
 - **Third-party assets:** Font Awesome Free (icons CC BY 4.0, code MIT) and Bitter (SIL Open Font License).
 - **Contributions** are accepted under the same terms: code is MIT, and data contributed to `src/data/pf1e/` is Open Game Content under OGL 1.0a.
