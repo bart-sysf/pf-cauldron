@@ -37,6 +37,8 @@ export interface CustomEntry extends Customization {
   spellKind?: 'arcane' | 'divine';
   cursed?: true;
   usesLeft?: number;
+  /** Antivenom: the poison it is made for. */
+  poisonId?: string;
   size: 'small' | 'medium';
   strengthRating?: number;
 }
@@ -355,6 +357,7 @@ export function customPrice(catalog: Catalog, entry: CustomEntry): number {
   if (!item) return 0;
   if (item.type === 'gear' && item.priceRange && entry.paid !== undefined) return entry.paid;
   if (item.type === 'spell-item') return spellItemEntryPrice(catalog, item.form, entry);
+  if (item.type === 'gear' && item.antivenom) return Math.floor((find(catalog, entry.poisonId ?? '')?.price ?? 0) / 2);
   const base = unitPrice(item, entry.strengthRating);
   const kind = customKind(item);
   if (!kind || !isCustomizable(item) || !isCustomized(entry)) return base;
@@ -409,6 +412,10 @@ export function customName(catalog: Catalog, entry: CustomEntry): string {
   if (!item) return entry.itemId;
   if (entry.battered) return `Battered ${item.name.toLowerCase()}`;
   if (item.type === 'spell-item') return spellItemName(catalog, item.form, entry);
+  if (item.type === 'gear' && item.antivenom) {
+    const poison = find(catalog, entry.poisonId ?? '');
+    return poison ? `${item.name} (${poison.name})` : item.name;
+  }
   if (item.type === 'wondrous') {
     const picks = (entry.choices?.abilities ?? '').split(',').filter(Boolean);
     return picks.length ? `${item.name} (${picks.map((pick) => pick[0].toUpperCase() + pick.slice(1)).join(', ')})` : item.name;

@@ -41,7 +41,7 @@ export function allowedGrips(item: Weapon): Grip[] {
 
 /** Mundane gear that can be worn on a body slot, and weapons worn on the body. */
 export const isWearable = (item: Item | undefined) => (item?.type === 'weapon' && Boolean(item.wornAttack))
-  || (item?.type === 'gear' && !isContainer(item) && !['substance', 'component', 'food', 'entertainment', 'trade', 'animal', 'tack', 'transport'].includes(item.section));
+  || (item?.type === 'gear' && !isContainer(item) && !['substance', 'component', 'food', 'entertainment', 'trade', 'animal', 'tack', 'transport', 'poison'].includes(item.section));
 
 /** The one body slot a worn weapon goes on; a tail weapon uses the "other" slot. */
 export function wornSlotFor(item: Item | undefined): WornSlot | undefined {
@@ -149,6 +149,8 @@ export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders:
   && entry.spellId === other.spellId && entry.spellLevel === other.spellLevel && entry.casterLevel === other.casterLevel && entry.spellKind === other.spellKind
   && entry.cursed === other.cursed && entry.broken === other.broken && entry.breakCause === other.breakCause
   && !entry.battered && !other.battered
+  && entry.poisonId === other.poisonId && entry.harvested === other.harvested && entry.poisonDc === other.poisonDc
+  && entry.poisoned?.itemId === other.poisoned?.itemId && entry.poisoned?.dc === other.poisoned?.dc
   && entry.strengthRating === other.strengthRating && entry.location === other.location && !entry.grip && !other.grip
   && entry.worn === other.worn
   && entry.container === other.container && !holders.has(entry.key) && !holders.has(other.key)
@@ -181,6 +183,10 @@ export interface Purchase {
   /** A spell item from a failed crafting check. */
   cursed?: true;
   tableEffect?: true;
+  /** Antivenom: the poison it is made for. */
+  poisonId?: string;
+  /** A harvested poison dose: the ISO time of the harvest. */
+  harvested?: string;
 }
 
 function acquireKit(inventory: Inventory, catalog: Catalog, kit: Gear & { kit: NonNullable<Gear['kit']> },
@@ -233,6 +239,9 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
     return refuse(`${item.name} is bought one at a time.`);
   }
   if (item.lootOnly && !purchase.free && !purchase.crafted) return refuse(`${item.name} has no market price. Loot it instead.`);
+  const antivenom = item.type === 'gear' && item.antivenom;
+  const poisonFor = antivenom ? find(catalog, purchase.poisonId ?? '') : undefined;
+  if (antivenom && (poisonFor?.type !== 'gear' || !poisonFor.poison)) return refuse('Choose the poison this antivenom is for.');
   let paid: number | undefined;
   if (item.type === 'gear') {
     if (item.priceRange) {
@@ -274,7 +283,7 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
   const unit = item.type === 'spell-item' && item.form === 'wand' && spellFields.spellId
     ? spellItemPrice('wand', spellFields.spellLevel ?? spellItemBasis(catalog, catalog.spells.find(({ id }) => id === spellFields.spellId)!, 'wand')!.level,
       spellFields.casterLevel!, charges)
-    : customPrice(catalog, { ...wanted, paid });
+    : customPrice(catalog, { ...wanted, paid, ...(poisonFor ? { poisonId: poisonFor.id } : {}) });
   const cost = purchase.free || purchase.crafted || (purchase.freeAmmo && isBasicAmmo(wanted, item)) ? 0 : unit * purchase.quantity;
   const held = inventory.entries.filter((entry) => entry.itemId === item.id).reduce((sum, entry) => sum + entry.quantity, 0);
   if (!safe(purchase.quantity + held) || !safe(cost)) return refuse('That quantity is too large.');
@@ -290,11 +299,13 @@ export function acquire(inventory: Inventory, catalog: Catalog, purchase: Purcha
       : item.uses ? { usesLeft: item.uses.count, usesTotal: item.uses.count } : {}),
     // A copy with its own resources never joins a stack.
     ...(item.activationResources || item.singleUnit ? { activationState: {} } : {}),
+    ...(poisonFor ? { poisonId: poisonFor.id } : {}),
+    ...(purchase.harvested && item.type === 'gear' && item.poison ? { harvested: purchase.harvested } : {}),
   };
   const entries = merge(inventory.entries, added);
   const target = entries.find((entry) => entry.key === added.key)
     ?? entries.find((entry) => sameStack(entry, added, holdersOf(inventory.entries)))!;
-  const verb = purchase.crafted ? 'Crafted' : purchase.free ? 'Looted' : 'Bought';
+  const verb = purchase.crafted ? 'Crafted' : added.harvested ? 'Harvested' : purchase.free ? 'Looted' : 'Bought';
   const label = `${verb} ${purchase.quantity > 1 ? `${purchase.quantity} ` : ''}${customName(catalog, added)}`;
   return {
     ok: true,
