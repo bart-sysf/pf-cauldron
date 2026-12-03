@@ -1,3 +1,11 @@
+# [1.54.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.53.0...v1.54.0) (2026-12-03)
+
+
+### Features
+
+* add mundane gear from three rulebooks ([f1a596c](https://github.com/bart-sysf/pf-cauldron/commit/f1a596c2e1e0a9614f5c582ba9aa756d804a7a66))
+* make item buffs usable from Today ([b56d142](https://github.com/bart-sysf/pf-cauldron/commit/b56d1428683dda5626a18be0f322883ed1f6068f))
+
 # [1.53.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.52.0...v1.53.0) (2026-12-03)
 
 
