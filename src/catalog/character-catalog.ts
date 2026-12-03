@@ -102,8 +102,17 @@ function applyArchetypes(catalog: CharacterCatalog, choices: Choices): Character
       uses: feature.uses && { ...feature.uses, amount: delay(feature.uses.amount) },
       dc: delay(feature.dc),
       values: feature.values?.map((value) => ({ ...value, amount: delay(value.amount) })),
-      effects: feature.effects.map((effect) => 'value' in effect && typeof effect.value === 'object'
-        ? { ...effect, value: delay(effect.value) } : effect),
+      effects: feature.effects.map((effect) => {
+        switch (effect.kind) {
+          case 'ability-bonus':
+          case 'defense':
+          case 'skill-modifier':
+          case 'stat-modifier':
+            return { ...effect, value: delay(effect.value) };
+          default:
+            return effect;
+        }
+      }),
     };
   });
   return { ...catalog, classes, features, choiceGrants, archetypeRemovals };
