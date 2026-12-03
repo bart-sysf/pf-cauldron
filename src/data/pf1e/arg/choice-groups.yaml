@@ -1,3 +1,6 @@
 kind: choice-groups
 entries:
   - { id: tiefling-language, name: Tiefling starting language, order: 65 }
+  - { id: changeling-hag-heritage, name: "Hag heritage", order: 66 }
+  - { id: samsaran-shards-of-the-past, name: "Shards of the past", order: 67 }
+  - { id: suli-language, name: "Suli elemental language", order: 68 }

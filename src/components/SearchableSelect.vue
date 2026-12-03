@@ -11,7 +11,7 @@ defineOptions({ inheritAttrs: false });
 const props = defineProps<{
   id: string;
   searchLabel: string;
-  options: { value: string; label: string; disabled?: boolean; title?: string }[];
+  options: { value: string; label: string; disabled?: boolean; title?: string; group?: string; detail?: string }[];
   placeholder?: string;
   disabled?: boolean;
   disabledMatches?: (query: string) => DisabledSourceMatch[];
@@ -207,19 +207,25 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
       </div>
       <ul v-if="entries.length" :id="listboxId" ref="listbox" class="combo-list" role="listbox" :aria-label="searchLabel" tabindex="-1"
         @mousedown.prevent>
-        <li v-for="entry in visibleEntries" :id="`${id}-opt-${entry.index}`" :key="entry.value || '__placeholder'"
-          role="option" class="combo-option" :class="{ 'is-active': entry.index === active }"
-          :aria-posinset="entry.index + 1" :aria-setsize="entries.length"
-          :aria-selected="entry.value === model" :aria-disabled="entry.disabled || undefined" :title="entry.title"
-          @click="pick(entry.index)" @mousemove="!entry.disabled && (active = entry.index)">
-          <span class="combo-label">
-            <template v-for="(part, partIndex) in entry.parts" :key="partIndex">
-              <mark v-if="part.mark">{{ part.text }}</mark>
-              <template v-else>{{ part.text }}</template>
-            </template>
-          </span>
-          <FontAwesomeIcon v-if="entry.value === model" :icon="icons.check" class="combo-check" />
-        </li>
+        <template v-for="(entry, offset) in visibleEntries" :key="entry.value || '__placeholder'">
+          <li v-if="entry.group && entry.group !== visibleEntries[offset - 1]?.group"
+            class="combo-group" role="presentation">{{ entry.group }}</li>
+          <li :id="`${id}-opt-${entry.index}`"
+            role="option" class="combo-option" :class="{ 'is-active': entry.index === active }"
+            :aria-posinset="entry.index + 1" :aria-setsize="entries.length"
+            :aria-selected="entry.value === model" :aria-disabled="entry.disabled || undefined" :title="entry.title"
+            :aria-label="entry.group ? [entry.label, entry.group, entry.detail].join(', ') : undefined"
+            @click="pick(entry.index)" @mousemove="!entry.disabled && (active = entry.index)">
+            <span class="combo-label">
+              <template v-for="(part, partIndex) in entry.parts" :key="partIndex">
+                <mark v-if="part.mark">{{ part.text }}</mark>
+                <template v-else>{{ part.text }}</template>
+              </template>
+              <span v-if="entry.detail" class="combo-detail">{{ entry.detail }}</span>
+            </span>
+            <FontAwesomeIcon v-if="entry.value === model" :icon="icons.check" class="combo-check" />
+          </li>
+        </template>
       </ul>
       <p v-if="pageCount <= 1 && status" class="combo-status" role="status">{{ status }}</p>
       <div v-if="sourceResults.length && sourcesHref" class="combo-source-results">
@@ -245,6 +251,9 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
   min-width: 100%; width: max-content; max-width: min(26rem, calc(100vw - 2rem)); padding: .375rem;
   background: var(--paper); border: 1px solid var(--field-line); border-radius: .375rem; box-shadow: 0 .5rem 1.5rem var(--shadow);
 }
+@media (max-width: 36rem) {
+  #character-race + .combo-pop { inset-inline: auto 0; max-width: calc(100vw - 3.5rem); }
+}
 .combo-search {
   width: 100%; min-width: 0; min-height: 2.5rem; padding: .35rem .625rem; border: 1px solid var(--field-line); border-radius: .375rem;
   background: var(--field-bg); color: var(--ink); font: inherit; caret-color: var(--green);
@@ -254,6 +263,8 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
   display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 2.75rem; padding: .35rem .625rem;
   border-radius: .375rem; cursor: pointer; overflow-wrap: anywhere;
 }
+.combo-group { margin: .25rem .625rem; color: var(--muted); font-size: .875rem; font-weight: 650; }
+.combo-detail { display: block; color: var(--muted); font-size: .8125rem; font-weight: 400; }
 .combo-option.is-active { background: var(--selected); }
 .combo-option[aria-selected="true"] { font-weight: 650; }
 .combo-option[aria-disabled="true"] { color: var(--muted); cursor: not-allowed; opacity: .7; }

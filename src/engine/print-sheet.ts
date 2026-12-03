@@ -151,6 +151,7 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
       feature.uses,
       feature.dc === undefined ? undefined : feature.dc === null ? 'DC —' : `DC ${feature.dc}`,
       ...feature.values.map(({ label, text }) => `${label} ${text}`),
+      feature.unavailable,
     ].filter(Boolean).join(' · ');
     const max = feature.usesMax;
     group.items.push({

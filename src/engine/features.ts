@@ -1,7 +1,7 @@
 import { abilityAbbr, chooseAbility } from './ability-substitution';
 import { traitGrant } from './character-traits';
 import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
-import { combatOptionGates, gateIds, weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, type FeatureValue, type Race, type Skill, type SubstituteTarget } from '../catalog/types';
+import { abilityNames, combatOptionGates, gateIds, weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, type FeatureValue, type Race, type Skill, type SubstituteTarget } from '../catalog/types';
 import type { Inventory, TableSession } from './character';
 import {
   buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, type TwoWeapon, type WeaponEffect, type WeaponLine, type WeaponSubstitute,
@@ -51,6 +51,7 @@ export interface FeatureView {
   /** Daily amount including feat and item adjustments; undefined when at will or unresolved. */
   usesMax?: number;
   usesPer?: NonNullable<Feature['uses']>['per'];
+  unavailable?: string;
   dc?: number | null;
   /** Feat and item adjustments already included in uses, DC and values, such as `Extra Channel +2/day`. */
   adjustments: string[];
@@ -120,7 +121,8 @@ export function activeFeatures(catalog: Catalog, input: ActivationInput): Active
       if (unlock === undefined || classLevel < unlock) continue;
       level = classLevel;
     } else if (source.kind === 'race') {
-      if (source.raceId === input.raceId && !input.replaced.has(feature.id)) level = input.totalLevel;
+      if (source.raceId === input.raceId && !input.replaced.has(feature.id)
+        && !(feature.trait && input.replaced.has(feature.trait))) level = input.totalLevel;
     } else if (source.kind === 'feat') {
       if (input.feats.has(source.featId)) level = input.totalLevel;
     } else if (source.kind === 'homebrew') {
@@ -355,10 +357,11 @@ export function evaluateSheet(input: SheetInput) {
     ...input.sourcedEffects.map(({ effect, source, classId, pickLevel, session }) => ({ effect, source, level: levelOf(classId), pickLevel, session })),
   ].filter(({ effect }) => !suspendedGritEffects?.has(effect));
   const gatesFor = (states: ReadonlySet<string>) => (entry: Entry) => {
-    const effect = entry.effect as { when?: string | string[]; minLevel?: number; maxLevel?: number };
+    const effect = entry.effect as { when?: string | string[]; unless?: string; minLevel?: number; maxLevel?: number };
     return !(effect.minLevel !== undefined && entry.level < effect.minLevel)
       && !(effect.maxLevel !== undefined && entry.level > effect.maxLevel)
-      && gateIds(effect.when).every((id) => states.has(id));
+      && gateIds(effect.when).every((id) => states.has(id))
+      && !gateIds(effect.unless).some((id) => states.has(id));
   };
   const equipment = input.equipment;
   const inventory = equipment?.inventory;
@@ -766,7 +769,11 @@ export function evaluateSheet(input: SheetInput) {
       return renderValue(extra ? { ...value, amount: addAmount(value.amount!, extra) } : value, level, featureMods, size, totalLevel) ?? [];
     });
     const sharedRage = sharedRageLevel && feature.id === 'barbarian-rage' ? sharedRageLevel : 0;
-    const uses = sharedRageLevel && feature.id === subdomainRageId
+    const minimum = feature.minimumAbility;
+    const score = minimum ? input.scores[minimum.ability].score : null;
+    const unavailable = minimum && (score === null || score < minimum.value)
+      ? `Needs ${abilityNames[minimum.ability]} ${minimum.value} (yours is ${score ?? '—'}).` : undefined;
+    const uses = unavailable || (sharedRageLevel && feature.id === subdomainRageId)
       ? undefined : renderUses(feature, level, featureMods, totalLevel, extraUses + sharedRage);
     if (openStories >= 2 && feature.state?.story && !activeStates.has(feature.state.id)) {
       notes.push({ label: 'Note', text: 'Ultimate Campaign allows one uncompleted story feat at a time.' });
@@ -788,6 +795,7 @@ export function evaluateSheet(input: SheetInput) {
       state: feature.state ? { ...feature.state, active: activeStates.has(feature.state.id) } : undefined,
     };
     if (dc !== undefined) view.dc = dc;
+    if (unavailable) view.unavailable = unavailable;
     return { view, rank, group, unlock: Math.max(unlock, feature.minLevel ?? 0) };
   });
   const groupRank = new Map<string, number>();

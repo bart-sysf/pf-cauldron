@@ -1,5 +1,5 @@
-# Advanced Race Guide featured race traits. Collected 2026-12-02 from the legacy PRD
-# (https://legacy.aonprd.com/advancedRaceGuide/featuredRaces.html), Open Game Content under the OGL 1.0a.
+# Advanced Race Guide featured and uncommon races, collected from the legacy PRD.
+# Open Game Content under the OGL 1.0a. See PROVENANCE.md.
 kind: features
 entries:
   # Aasimar
@@ -501,9 +501,10 @@ entries:
   - id: undine-swim
     name: "Swim"
     source: { kind: race, raceId: undine }
-    summary: "Swim speed 30 feet; Swim is always a class skill."
+    summary: "Swim at a speed of 30 feet with a +8 racial bonus on Swim checks. Swim is always a class skill."
     effects:
       - {"kind": "defense", "defense": "movement", "label": "Swim", "value": 30}
+      - { kind: skill-modifier, skill: swim, value: 8, bonusType: racial }
       - {"kind": "class-skill", "skill": "swim"}
   - id: undine-darkvision
     name: "Darkvision"
@@ -531,3 +532,567 @@ entries:
     effects:
       - {"kind": "casting-score", "classId": "sorcerer", "value": 2, "requires": ["sorcerer-element-water"]}
       - {"kind": "domain-caster-level", "options": ["cleric-domain-water"], "value": 1}
+  # Changeling
+  - id: changeling-darkvision
+    name: Darkvision
+    source: { kind: race, raceId: changeling }
+    summary: "See up to 60 feet in darkness."
+    effects:
+      - { kind: defense, defense: sense, label: Darkvision, value: 60 }
+  - id: changeling-claws
+    name: Claws
+    source: { kind: race, raceId: changeling }
+    summary: "Two primary claw attacks each deal 1d4 damage for a Medium changeling."
+    effects:
+      - { kind: natural-attack, id: claw, name: Claws, damage: { small: "1d3", medium: "1d4" }, damageType: B/S, count: 2 }
+  - id: changeling-natural-armor
+    name: "Natural armor"
+    source: { kind: race, raceId: changeling }
+    summary: "A +1 natural armor bonus increases AC."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: natural }
+  - id: changeling-hag-racial-trait
+    name: "Hag racial trait"
+    source: { kind: race, raceId: changeling }
+    summary: "Choose Hag heritage to gain the trait associated with your hag mother."
+    effects: []
+  # Duergar
+  - id: duergar-slow-and-steady
+    name: "Slow and steady"
+    source: { kind: race, raceId: duergar }
+    summary: "Armor and encumbrance do not reduce your 20-foot land speed."
+    effects:
+      - { kind: flag, flag: steady-speed }
+  - id: duergar-darkvision
+    name: "Superior darkvision"
+    source: { kind: race, raceId: duergar }
+    summary: "See up to 120 feet in darkness."
+    effects:
+      - { kind: defense, defense: sense, label: Darkvision, value: 120 }
+  - id: duergar-immunities
+    name: "Duergar immunities"
+    source: { kind: race, raceId: duergar }
+    summary: "Immune to paralysis, phantasms and poison, with a +2 racial bonus on saves against spells and spell-like abilities."
+    effects:
+      - { kind: defense, defense: immunity, label: Paralysis }
+      - { kind: defense, defense: immunity, label: Phantasms }
+      - { kind: defense, defense: immunity, label: Poison }
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: "spells and spell-like abilities" }
+  - id: duergar-stability
+    name: Stability
+    source: { kind: race, raceId: duergar }
+    summary: "Gain +4 racial CMD against bull rush or trip on solid ground."
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 4, bonusType: racial, vs: "against bull rush or trip while standing on solid ground" }
+  - id: duergar-enlarge-person
+    name: "Enlarge person"
+    source: { kind: race, raceId: duergar }
+    type: Sp
+    uses: { amount: 1, per: day }
+    summary: "Cast enlarge person on yourself at a caster level equal to your character level."
+    effects: []
+  - id: duergar-invisibility
+    name: Invisibility
+    source: { kind: race, raceId: duergar }
+    type: Sp
+    uses: { amount: 1, per: day }
+    summary: "Cast invisibility on yourself at a caster level equal to your character level."
+    effects: []
+  - id: duergar-light-sensitivity
+    name: "Light sensitivity"
+    source: { kind: race, raceId: duergar }
+    summary: "Bright sunlight or a daylight spell dazzles you."
+    effects: []
+  # Gillman
+  - id: gillman-amphibious
+    name: Amphibious
+    source: { kind: race, raceId: gillman }
+    summary: "Breathe both air and water."
+    effects: []
+  - id: gillman-swim
+    name: Swim
+    source: { kind: race, raceId: gillman }
+    summary: "Swim at a speed of 30 feet with a +8 racial bonus on Swim checks. Swim is always a class skill."
+    effects:
+      - { kind: defense, defense: movement, label: Swim, value: 30 }
+      - { kind: skill-modifier, skill: swim, value: 8, bonusType: racial }
+      - { kind: class-skill, skill: swim }
+  - id: gillman-enchantment-resistance
+    name: "Enchantment resistance"
+    source: { kind: race, raceId: gillman }
+    summary: "Gain +2 racial on saves against most enchantments and take a −2 penalty against aboleth enchantments."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: "non-aboleth enchantment spells and effects" }
+      - { kind: stat-modifier, stat: saves, value: -2, vs: "enchantments from aboleths" }
+  - id: gillman-water-dependent
+    name: "Water dependent"
+    source: { kind: race, raceId: gillman }
+    summary: "You must immerse yourself in water at least once per day to avoid organ failure."
+    effects: []
+  # Grippli
+  - id: grippli-darkvision
+    name: Darkvision
+    source: { kind: race, raceId: grippli }
+    summary: "See up to 60 feet in darkness."
+    effects:
+      - { kind: defense, defense: sense, label: Darkvision, value: 60 }
+  - id: grippli-camouflage
+    name: Camouflage
+    source: { kind: race, raceId: grippli }
+    summary: "Gain +4 racial on Stealth checks in marshes and forests."
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: 4, bonusType: racial, vs: "in marshes and forests" }
+  - id: grippli-climb
+    name: Climb
+    source: { kind: race, raceId: grippli }
+    summary: "Climb at a speed of 20 feet with a +8 racial bonus on Climb checks."
+    effects:
+      - { kind: defense, defense: movement, label: Climb, value: 20 }
+      - { kind: skill-modifier, skill: climb, value: 8, bonusType: racial }
+  - id: grippli-swamp-stride
+    name: "Swamp stride"
+    source: { kind: race, raceId: grippli }
+    type: Ex
+    summary: "Move at normal speed through nonmagical difficult terrain in a swamp."
+    effects: []
+  - id: grippli-weapon-familiarity
+    name: "Weapon familiarity"
+    source: { kind: race, raceId: grippli }
+    summary: "You are proficient with nets."
+    effects:
+      - { kind: proficiency, id: net }
+  # Kitsune
+  - id: kitsune-low-light-vision
+    name: "Low-light vision"
+    source: { kind: race, raceId: kitsune }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - { kind: rule-feature, id: low-light-vision }
+      - { kind: defense, defense: sense, label: "Low-light vision" }
+  - id: kitsune-change-shape
+    name: "Change shape"
+    source: { kind: race, raceId: kitsune }
+    type: Su
+    state: { id: kitsune-human-form, name: "In human form" }
+    summary: "Take a particular human form, losing your bite and gaining +10 racial on Disguise checks to appear human."
+    effects:
+      - { kind: skill-modifier, skill: disguise, value: 10, bonusType: racial, vs: "to appear human", when: kitsune-human-form }
+  - id: kitsune-agile
+    name: Agile
+    source: { kind: race, raceId: kitsune }
+    summary: "Gain +2 racial on Acrobatics checks."
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 2, bonusType: racial }
+  - id: kitsune-kitsune-magic
+    name: "Kitsune magic"
+    source: { kind: race, raceId: kitsune }
+    summary: "Your enchantment spells gain +1 to their save DCs."
+    effects: []
+  - id: kitsune-dancing-lights
+    name: "Dancing lights"
+    source: { kind: race, raceId: kitsune }
+    type: Sp
+    uses: { amount: 3, per: day }
+    trait: kitsune-kitsune-magic
+    minimumAbility: { ability: cha, value: 11 }
+    summary: "Cast dancing lights at a caster level equal to your kitsune level."
+    effects: []
+  - id: kitsune-natural-weapons
+    name: "Natural weapons"
+    source: { kind: race, raceId: kitsune }
+    summary: "In kitsune form, your bite deals 1d4 damage."
+    effects:
+      - { kind: natural-attack, id: bite, name: Bite, damage: { small: "1d3", medium: "1d4" }, damageType: B/P/S, unless: kitsune-human-form }
+  # Merfolk
+  - id: merfolk-amphibious
+    name: Amphibious
+    source: { kind: race, raceId: merfolk }
+    summary: "Breathe both air and water."
+    effects: []
+  - id: merfolk-swim
+    name: Swim
+    source: { kind: race, raceId: merfolk }
+    summary: "Swim at a speed of 50 feet with a +8 racial bonus on Swim checks."
+    effects:
+      - { kind: defense, defense: movement, label: Swim, value: 50 }
+      - { kind: skill-modifier, skill: swim, value: 8, bonusType: racial }
+  - id: merfolk-low-light-vision
+    name: "Low-light vision"
+    source: { kind: race, raceId: merfolk }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - { kind: rule-feature, id: low-light-vision }
+      - { kind: defense, defense: sense, label: "Low-light vision" }
+  - id: merfolk-armor
+    name: Armor
+    source: { kind: race, raceId: merfolk }
+    summary: "A +2 natural armor bonus increases AC."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: natural }
+  - id: merfolk-legless
+    name: Legless
+    source: { kind: race, raceId: merfolk }
+    summary: "You cannot be tripped."
+    effects:
+      - { kind: defense, defense: immunity, label: Trip }
+  # Nagaji
+  - id: nagaji-low-light-vision
+    name: "Low-light vision"
+    source: { kind: race, raceId: nagaji }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - { kind: rule-feature, id: low-light-vision }
+      - { kind: defense, defense: sense, label: "Low-light vision" }
+  - id: nagaji-armored-scales
+    name: "Armored scales"
+    source: { kind: race, raceId: nagaji }
+    summary: "A +1 natural armor bonus increases AC."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: natural }
+  - id: nagaji-resistant
+    name: Resistant
+    source: { kind: race, raceId: nagaji }
+    summary: "Gain +2 racial on saves against mind-affecting effects and poison."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: "mind-affecting effects and poison" }
+  - id: nagaji-serpents-sense
+    name: "Serpent's sense"
+    source: { kind: race, raceId: nagaji }
+    summary: "Gain +2 racial on Perception checks and on Handle Animal checks with reptiles."
+    effects:
+      - { kind: skill-modifier, skill: handle-animal, value: 2, bonusType: racial, vs: "with reptiles" }
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial }
+  # Samsaran
+  - id: samsaran-low-light-vision
+    name: "Low-light vision"
+    source: { kind: race, raceId: samsaran }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - { kind: rule-feature, id: low-light-vision }
+      - { kind: defense, defense: sense, label: "Low-light vision" }
+  - id: samsaran-lifebound
+    name: Lifebound
+    source: { kind: race, raceId: samsaran }
+    summary: "Gain +2 racial on saves against death and negative energy, Fortitude saves to remove negative levels, and Constitution checks to stabilize."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: "death effects, negative energy effects and Fortitude saves to remove negative levels" }
+  - id: samsaran-samsaran-magic
+    name: "Samsaran magic"
+    source: { kind: race, raceId: samsaran }
+    summary: "With Charisma 11 or higher, cast comprehend languages, deathwatch and stabilize once per day each."
+    effects: []
+  - id: samsaran-comprehend-languages
+    name: "Comprehend languages"
+    source: { kind: race, raceId: samsaran }
+    type: Sp
+    uses: { amount: 1, per: day }
+    trait: samsaran-samsaran-magic
+    minimumAbility: { ability: cha, value: 11 }
+    summary: "Cast comprehend languages at a caster level equal to your samsaran level."
+    effects: []
+  - id: samsaran-deathwatch
+    name: Deathwatch
+    source: { kind: race, raceId: samsaran }
+    type: Sp
+    uses: { amount: 1, per: day }
+    trait: samsaran-samsaran-magic
+    minimumAbility: { ability: cha, value: 11 }
+    summary: "Cast deathwatch at a caster level equal to your samsaran level."
+    effects: []
+  - id: samsaran-stabilize
+    name: Stabilize
+    source: { kind: race, raceId: samsaran }
+    type: Sp
+    uses: { amount: 1, per: day }
+    trait: samsaran-samsaran-magic
+    minimumAbility: { ability: cha, value: 11 }
+    summary: "Cast stabilize at a caster level equal to your samsaran level."
+    effects: []
+  - id: samsaran-shards-of-the-past
+    name: "Shards of the past"
+    source: { kind: race, raceId: samsaran }
+    summary: "Choose two skills from past lives. Each becomes a class skill and gains a +2 racial bonus."
+    effects: []
+  # Strix
+  - id: strix-low-light-vision
+    name: "Low-light vision"
+    source: { kind: race, raceId: strix }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - { kind: rule-feature, id: low-light-vision }
+      - { kind: defense, defense: sense, label: "Low-light vision" }
+  - id: strix-darkvision
+    name: Darkvision
+    source: { kind: race, raceId: strix }
+    summary: "See up to 60 feet in darkness."
+    effects:
+      - { kind: defense, defense: sense, label: Darkvision, value: 60 }
+  - id: strix-flight
+    name: Flight
+    source: { kind: race, raceId: strix }
+    summary: "Fly at a speed of 60 feet with average maneuverability."
+    effects:
+      - { kind: defense, defense: movement, label: "Fly (average)", value: 60 }
+  - id: strix-hatred
+    name: Hatred
+    source: { kind: race, raceId: strix }
+    summary: "Gain +1 racial on attack rolls against humanoids of the human subtype."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: racial, vs: "humanoids of the human subtype" }
+  - id: strix-nocturnal
+    name: Nocturnal
+    source: { kind: race, raceId: strix }
+    summary: "Gain +2 racial on Perception and Stealth checks in dim light or darkness."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial, vs: "in dim light or darkness" }
+      - { kind: skill-modifier, skill: stealth, value: 2, bonusType: racial, vs: "in dim light or darkness" }
+  - id: strix-suspicious
+    name: Suspicious
+    source: { kind: race, raceId: strix }
+    summary: "Gain +2 racial on saves against illusions."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: "illusion spells and effects" }
+  # Suli
+  - id: suli-low-light-vision
+    name: "Low-light vision"
+    source: { kind: race, raceId: suli }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - { kind: rule-feature, id: low-light-vision }
+      - { kind: defense, defense: sense, label: "Low-light vision" }
+  - id: suli-negotiator
+    name: Negotiator
+    source: { kind: race, raceId: suli }
+    summary: "Gain +2 racial on Diplomacy and Sense Motive checks."
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 2, bonusType: racial }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, bonusType: racial }
+  - id: suli-elemental-assault
+    name: "Elemental assault"
+    source: { kind: race, raceId: suli }
+    type: Su
+    uses: { amount: 1, per: day }
+    values: [{ label: "Extra damage", dice: { count: 1, sides: 6 } }]
+    combat: { action: Swift, effect: "+{dice} acid, cold, electricity or fire on unarmed strikes and weapons in your hands for 1 round per level" }
+    summary: "Once per day, channel one element through your hands and the weapons they hold for 1 round per character level."
+    effects: []
+  - id: suli-energy-resistance
+    name: "Energy resistance"
+    source: { kind: race, raceId: suli }
+    summary: "Reduce damage from acid, cold, electricity and fire by 5 each."
+    effects:
+      - { kind: defense, defense: resist, label: Acid, value: 5 }
+      - { kind: defense, defense: resist, label: Cold, value: 5 }
+      - { kind: defense, defense: resist, label: Electricity, value: 5 }
+      - { kind: defense, defense: resist, label: Fire, value: 5 }
+  # Svirfneblin
+  - id: svirfneblin-defensive-training
+    name: "Defensive training"
+    source: { kind: race, raceId: svirfneblin }
+    summary: "Gain a +2 dodge bonus to AC."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: dodge }
+  - id: svirfneblin-senses
+    name: Senses
+    source: { kind: race, raceId: svirfneblin }
+    summary: "See in darkness out to 120 feet and twice as far as a human in dim light."
+    effects:
+      - { kind: defense, defense: sense, label: Darkvision, value: 120 }
+      - { kind: rule-feature, id: low-light-vision }
+      - { kind: defense, defense: sense, label: "Low-light vision" }
+  - id: svirfneblin-fortunate
+    name: Fortunate
+    source: { kind: race, raceId: svirfneblin }
+    summary: "Gain +2 racial on all saving throws."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial }
+  - id: svirfneblin-skilled
+    name: Skilled
+    source: { kind: race, raceId: svirfneblin }
+    summary: "Gain +2 racial on Craft (alchemy), Perception and Stealth checks. The Stealth bonus rises to +4 underground."
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: 2, bonusType: racial }
+      - { kind: skill-modifier, skill: stealth, value: 2, bonusType: racial, vs: underground }
+      - { kind: skill-modifier, skill: craft-alchemy, value: 2, bonusType: racial }
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial }
+  - id: svirfneblin-hatred
+    name: Hatred
+    source: { kind: race, raceId: svirfneblin }
+    summary: "Gain +1 on attack rolls against humanoids of the reptilian and dwarf subtypes."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, vs: "humanoids of the reptilian and dwarf subtypes" }
+  - id: svirfneblin-stonecunning
+    name: Stonecunning
+    source: { kind: race, raceId: svirfneblin }
+    summary: "Gain +2 racial on Perception to spot unusual stonework, including an automatic check within 10 feet."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial, vs: "to notice unusual stonework" }
+  - id: svirfneblin-spell-resistance
+    name: "Spell resistance"
+    source: { kind: race, raceId: svirfneblin }
+    summary: "Your spell resistance equals 11 plus your character level."
+    effects:
+      - { kind: defense, defense: sr, label: "Spell resistance", value: { base: 11, level: {  } } }
+  - id: svirfneblin-svirfneblin-magic
+    name: "Svirfneblin magic"
+    source: { kind: race, raceId: svirfneblin }
+    summary: "Your illusion spells gain +1 to their save DCs. Nondetection is always active."
+    effects: []
+  - id: svirfneblin-blindness-deafness
+    name: Blindness/deafness
+    source: { kind: race, raceId: svirfneblin }
+    type: Sp
+    uses: { amount: 1, per: day }
+    trait: svirfneblin-svirfneblin-magic
+    summary: "Cast blindness/deafness at a caster level equal to your class levels. The save DC is 12 + your Charisma modifier."
+    effects: []
+  - id: svirfneblin-blur
+    name: Blur
+    source: { kind: race, raceId: svirfneblin }
+    type: Sp
+    uses: { amount: 1, per: day }
+    trait: svirfneblin-svirfneblin-magic
+    summary: "Cast blur at a caster level equal to your class levels."
+    effects: []
+  - id: svirfneblin-disguise-self
+    name: "Disguise self"
+    source: { kind: race, raceId: svirfneblin }
+    type: Sp
+    uses: { amount: 1, per: day }
+    trait: svirfneblin-svirfneblin-magic
+    summary: "Cast disguise self at a caster level equal to your class levels."
+    effects: []
+  # Vanara
+  - id: vanara-low-light-vision
+    name: "Low-light vision"
+    source: { kind: race, raceId: vanara }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - { kind: rule-feature, id: low-light-vision }
+      - { kind: defense, defense: sense, label: "Low-light vision" }
+  - id: vanara-climb
+    name: Climb
+    source: { kind: race, raceId: vanara }
+    summary: "Climb at a speed of 20 feet with a +8 racial bonus on Climb checks."
+    effects:
+      - { kind: defense, defense: movement, label: Climb, value: 20 }
+      - { kind: skill-modifier, skill: climb, value: 8, bonusType: racial }
+  - id: vanara-nimble
+    name: Nimble
+    source: { kind: race, raceId: vanara }
+    summary: "Gain +2 racial on Acrobatics and Stealth checks."
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 2, bonusType: racial }
+      - { kind: skill-modifier, skill: stealth, value: 2, bonusType: racial }
+  - id: vanara-prehensile-tail
+    name: "Prehensile tail"
+    source: { kind: race, raceId: vanara }
+    summary: "Use your tail to retrieve a small stowed item as a swift action."
+    effects: []
+  # Vishkanya
+  - id: vishkanya-low-light-vision
+    name: "Low-light vision"
+    source: { kind: race, raceId: vishkanya }
+    summary: "See twice as far as a human in dim light."
+    effects:
+      - { kind: rule-feature, id: low-light-vision }
+      - { kind: defense, defense: sense, label: "Low-light vision" }
+  - id: vishkanya-keen-senses
+    name: "Keen senses"
+    source: { kind: race, raceId: vishkanya }
+    summary: "Gain +2 racial on Perception checks."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial }
+  - id: vishkanya-limber
+    name: Limber
+    source: { kind: race, raceId: vishkanya }
+    summary: "Gain +2 racial on Escape Artist and Stealth checks."
+    effects:
+      - { kind: skill-modifier, skill: escape-artist, value: 2, bonusType: racial }
+      - { kind: skill-modifier, skill: stealth, value: 2, bonusType: racial }
+  - id: vishkanya-poison-resistance
+    name: "Poison resistance"
+    source: { kind: race, raceId: vishkanya }
+    summary: "Gain a racial bonus equal to your character level on saves against poison."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { level: {  } }, bonusType: racial, vs: poison }
+  - id: vishkanya-poison-use
+    name: "Poison use"
+    source: { kind: race, raceId: vishkanya }
+    summary: "Apply poison to a weapon without risking accidental exposure."
+    effects: []
+  - id: vishkanya-toxic
+    name: Toxic
+    source: { kind: race, raceId: vishkanya }
+    uses: { amount: { ability: con, min: 1 }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: con }
+    combat: { action: Swift, effect: "Envenom a wielded weapon: injury, Fort DC {dc}, 1/round for 6 rounds, 1d2 Dex, cure 1 save" }
+    summary: "Coat a wielded weapon with your own poison as a swift action."
+    effects: []
+  - id: vishkanya-weapon-familiarity
+    name: "Weapon familiarity"
+    source: { kind: race, raceId: vishkanya }
+    summary: "You are proficient with blowguns, kukris and shuriken."
+    effects:
+      - { kind: proficiency, id: blowgun }
+      - { kind: proficiency, id: kukri }
+      - { kind: proficiency, id: shuriken }
+  # Wayang
+  - id: wayang-darkvision
+    name: Darkvision
+    source: { kind: race, raceId: wayang }
+    summary: "See up to 60 feet in darkness."
+    effects:
+      - { kind: defense, defense: sense, label: Darkvision, value: 60 }
+  - id: wayang-light-and-dark
+    name: "Light and dark"
+    source: { kind: race, raceId: wayang }
+    type: Su
+    uses: { amount: 1, per: day }
+    summary: "As an immediate action, let positive and negative energy affect you as if you were undead for 1 minute."
+    effects: []
+  - id: wayang-lurker
+    name: Lurker
+    source: { kind: race, raceId: wayang }
+    summary: "Gain +2 racial on Perception and Stealth checks."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial }
+      - { kind: skill-modifier, skill: stealth, value: 2, bonusType: racial }
+  - id: wayang-shadow-magic
+    name: "Shadow magic"
+    source: { kind: race, raceId: wayang }
+    summary: "Your shadow-subschool spells gain +1 to their save DCs."
+    effects: []
+  - id: wayang-ghost-sound
+    name: "Ghost sound"
+    source: { kind: race, raceId: wayang }
+    type: Sp
+    uses: { amount: 1, per: day }
+    trait: wayang-shadow-magic
+    minimumAbility: { ability: cha, value: 11 }
+    summary: "Cast ghost sound at a caster level equal to your wayang level. The save DC is 10 + spell level + your Charisma modifier."
+    effects: []
+  - id: wayang-pass-without-trace
+    name: "Pass without trace"
+    source: { kind: race, raceId: wayang }
+    type: Sp
+    uses: { amount: 1, per: day }
+    trait: wayang-shadow-magic
+    minimumAbility: { ability: cha, value: 11 }
+    summary: "Cast pass without trace at a caster level equal to your wayang level. The save DC is 10 + spell level + your Charisma modifier."
+    effects: []
+  - id: wayang-ventriloquism
+    name: Ventriloquism
+    source: { kind: race, raceId: wayang }
+    type: Sp
+    uses: { amount: 1, per: day }
+    trait: wayang-shadow-magic
+    minimumAbility: { ability: cha, value: 11 }
+    summary: "Cast ventriloquism at a caster level equal to your wayang level. The save DC is 10 + spell level + your Charisma modifier."
+    effects: []
+  - id: wayang-shadow-resistance
+    name: "Shadow resistance"
+    source: { kind: race, raceId: wayang }
+    summary: "Gain +2 racial on saves against spells of the shadow subschool."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: "shadow-subschool spells" }

@@ -1121,6 +1121,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .use-row .use-count { grid-column: 2; grid-row: 1; align-self: center; }
 .use-row .stepper .use-count { grid-column: auto; grid-row: auto; }
 .use-row .pips { grid-column: 1 / -1; grid-row: 2; }
+.use-row .use-unavailable { grid-column: 1 / -1; grid-row: 2; }
 .use-name { font-weight: 600; }
 .use-count { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pips { display: inline-flex; flex-wrap: wrap; gap: .1rem; }

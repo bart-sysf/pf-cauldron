@@ -115,6 +115,42 @@ entries:
     type: Sp
     summary: "Illusion spells you cast are harder to resist (+1 DC). With Charisma 11 or more, cast dancing lights, ghost sound, prestidigitation and speak with animals once per day each."
     effects: []
+  - id: gnome-dancing-lights
+    name: "Dancing lights"
+    source: { kind: race, raceId: gnome }
+    type: Sp
+    uses: { amount: 1, per: day }
+    trait: gnome-gnome-magic
+    minimumAbility: { ability: cha, value: 11 }
+    summary: "Cast dancing lights at a caster level equal to your gnome level. The save DC is 10 + spell level + your Charisma modifier."
+    effects: []
+  - id: gnome-ghost-sound
+    name: "Ghost sound"
+    source: { kind: race, raceId: gnome }
+    type: Sp
+    uses: { amount: 1, per: day }
+    trait: gnome-gnome-magic
+    minimumAbility: { ability: cha, value: 11 }
+    summary: "Cast ghost sound at a caster level equal to your gnome level. The save DC is 10 + spell level + your Charisma modifier."
+    effects: []
+  - id: gnome-prestidigitation
+    name: Prestidigitation
+    source: { kind: race, raceId: gnome }
+    type: Sp
+    uses: { amount: 1, per: day }
+    trait: gnome-gnome-magic
+    minimumAbility: { ability: cha, value: 11 }
+    summary: "Cast prestidigitation at a caster level equal to your gnome level. The save DC is 10 + spell level + your Charisma modifier."
+    effects: []
+  - id: gnome-speak-with-animals
+    name: "Speak with animals"
+    source: { kind: race, raceId: gnome }
+    type: Sp
+    uses: { amount: 1, per: day }
+    trait: gnome-gnome-magic
+    minimumAbility: { ability: cha, value: 11 }
+    summary: "Cast speak with animals at a caster level equal to your gnome level. The save DC is 10 + spell level + your Charisma modifier."
+    effects: []
   - id: gnome-hatred
     name: Hatred
     source: { kind: race, raceId: gnome }

@@ -250,11 +250,12 @@ describe('rule-aware choice categories', () => {
     const dwarfRogue = evaluateCharacter(coreCatalog, { ...createCharacter(), raceId: 'dwarf', classId: 'rogue' });
     const ids = ['level-feat', 'racial-bonus-feats', 'class-bonus-feats', 'class-features', 'favored-benefit',
       'alternate-racial-traits', 'alternate-trait-choices', 'character-traits', 'character-trait-choices', 'drawbacks',
-      'racial-adjustment', 'bonus-languages', 'tiefling-language', 'gnome-obsessive', 'half-elf-adaptability'];
+      'racial-adjustment', 'bonus-languages', 'tiefling-language', 'changeling-hag-heritage', 'samsaran-shards-of-the-past',
+      'suli-language', 'gnome-obsessive', 'half-elf-adaptability'];
     expect(blank.choiceGroups.map(({ id }) => id)).toEqual(ids);
     expect(active.choiceGroups.map(({ id }) => id)).toEqual(ids);
     expect(dwarfRogue.choiceGroups.map(({ id }) => id)).toEqual(ids);
-    expect(blank.choiceGroups.map(({ allowed }) => allowed)).toEqual([1, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0]);
+    expect(blank.choiceGroups.map(({ allowed }) => allowed)).toEqual([1, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]);
     const group = (id: string) => blank.choiceGroups.find((group) => group.id === id)!;
     expect(group('favored-benefit').slots[0].options.map(({ id }) => id)).toEqual(['favored-hp', 'favored-skill']);
     expect(group('racial-adjustment').slots).toEqual([]);

@@ -466,10 +466,13 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         const targets = effect.kind === 'skill-focus' ? skills : effect.kind === 'ability-substitute' ? substituteSkills : skillTargets;
         references(`${at}.skill`, [effect.skill], targets);
       }
-      if ('when' in effect) {
-        for (const gate of gateIds(effect.when)) {
+      for (const [field, gates] of [
+        ['when', 'when' in effect ? effect.when : undefined],
+        ['unless', effect.kind === 'natural-attack' ? effect.unless : undefined],
+      ] as const) {
+        for (const gate of gateIds(gates)) {
           if (!stateLocations.has(gate) && !equipmentStates.has(gate) && !optionGates.has(gate)) {
-            fail(`${at}.when`, `unknown state ${gate}`);
+            fail(`${at}.${field}`, `unknown state ${gate}`);
           }
         }
       }
@@ -784,7 +787,13 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   for (const feature of catalog.features) {
     const location = entryLocation('features', feature.id);
-    const { source } = feature;
+    const { source, trait, minimumAbility } = feature;
+    if (trait && (source.kind !== 'race' || trait === feature.id || raceFeatureRaces.get(trait) !== source.raceId)) {
+      fail(`${location}.trait`, `unknown racial trait ${trait}`);
+    }
+    if (minimumAbility && feature.effects.length) {
+      fail(`${location}.minimumAbility`, 'minimumAbility only gates uses; move effects to another feature');
+    }
     if (feature.state?.stance && (source.kind !== 'feat' || feature.uses || feature.state.choices)) {
       fail(`${location}.state`, 'stances belong to a feat and have no uses or choices');
     }

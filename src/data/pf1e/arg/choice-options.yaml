@@ -12,3 +12,804 @@ entries:
     grantId: tiefling-language
     prerequisites: []
     effects: [{ kind: language, id: infernal }]
+  - id: changeling-hag-annis
+    name: "Hulking Changeling (annis hag)"
+    groupId: changeling-hag-heritage
+    grantId: changeling-hag-heritage
+    prerequisites: []
+    effects:
+      - { kind: stat-modifier, stat: melee-damage, value: 1, bonusType: racial }
+  - id: changeling-hag-green
+    name: "Green Widow (green hag)"
+    groupId: changeling-hag-heritage
+    grantId: changeling-hag-heritage
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, bonusType: racial, vs: "against creatures attracted to you" }
+  - id: changeling-hag-sea
+    name: "Sea Lungs (sea hag)"
+    groupId: changeling-hag-heritage
+    grantId: changeling-hag-heritage
+    note: "Hold your breath for 3 × Constitution rounds before you risk drowning."
+    prerequisites: []
+    effects: []
+  - id: samsaran-shards-acrobatics
+    name: Acrobatics
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: acrobatics }
+  - id: samsaran-shards-appraise
+    name: Appraise
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: appraise, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: appraise }
+  - id: samsaran-shards-bluff
+    name: Bluff
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: bluff }
+  - id: samsaran-shards-climb
+    name: Climb
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: climb, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: climb }
+  - id: samsaran-shards-craft-alchemy
+    name: "Craft (alchemy)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-alchemy, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-alchemy }
+  - id: samsaran-shards-craft-armor
+    name: "Craft (armor)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-armor, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-armor }
+  - id: samsaran-shards-craft-baskets
+    name: "Craft (baskets)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-baskets, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-baskets }
+  - id: samsaran-shards-craft-books
+    name: "Craft (books)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-books, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-books }
+  - id: samsaran-shards-craft-bows
+    name: "Craft (bows)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-bows, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-bows }
+  - id: samsaran-shards-craft-calligraphy
+    name: "Craft (calligraphy)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-calligraphy, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-calligraphy }
+  - id: samsaran-shards-craft-carpentry
+    name: "Craft (carpentry)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-carpentry, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-carpentry }
+  - id: samsaran-shards-craft-cloth
+    name: "Craft (cloth)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-cloth, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-cloth }
+  - id: samsaran-shards-craft-clothing
+    name: "Craft (clothing)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-clothing, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-clothing }
+  - id: samsaran-shards-craft-glass
+    name: "Craft (glass)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-glass, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-glass }
+  - id: samsaran-shards-craft-jewelry
+    name: "Craft (jewelry)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-jewelry, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-jewelry }
+  - id: samsaran-shards-craft-leather
+    name: "Craft (leather)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-leather, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-leather }
+  - id: samsaran-shards-craft-locks
+    name: "Craft (locks)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-locks, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-locks }
+  - id: samsaran-shards-craft-paintings
+    name: "Craft (paintings)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-paintings, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-paintings }
+  - id: samsaran-shards-craft-pottery
+    name: "Craft (pottery)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-pottery, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-pottery }
+  - id: samsaran-shards-craft-sculptures
+    name: "Craft (sculptures)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-sculptures, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-sculptures }
+  - id: samsaran-shards-craft-ships
+    name: "Craft (ships)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-ships, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-ships }
+  - id: samsaran-shards-craft-shoes
+    name: "Craft (shoes)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-shoes, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-shoes }
+  - id: samsaran-shards-craft-stonemasonry
+    name: "Craft (stonemasonry)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-stonemasonry, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-stonemasonry }
+  - id: samsaran-shards-craft-traps
+    name: "Craft (traps)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-traps, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-traps }
+  - id: samsaran-shards-craft-weapons
+    name: "Craft (weapons)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: craft-weapons, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: craft-weapons }
+  - id: samsaran-shards-diplomacy
+    name: Diplomacy
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: diplomacy }
+  - id: samsaran-shards-disable-device
+    name: "Disable Device"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: disable-device, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: disable-device }
+  - id: samsaran-shards-disguise
+    name: Disguise
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: disguise, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: disguise }
+  - id: samsaran-shards-escape-artist
+    name: "Escape Artist"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: escape-artist, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: escape-artist }
+  - id: samsaran-shards-fly
+    name: Fly
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: fly, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: fly }
+  - id: samsaran-shards-handle-animal
+    name: "Handle Animal"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: handle-animal, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: handle-animal }
+  - id: samsaran-shards-heal
+    name: Heal
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: heal, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: heal }
+  - id: samsaran-shards-intimidate
+    name: Intimidate
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: intimidate, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: intimidate }
+  - id: samsaran-shards-knowledge-arcana
+    name: "Knowledge (arcana)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge-arcana, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: knowledge-arcana }
+  - id: samsaran-shards-knowledge-dungeoneering
+    name: "Knowledge (dungeoneering)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge-dungeoneering, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: knowledge-dungeoneering }
+  - id: samsaran-shards-knowledge-engineering
+    name: "Knowledge (engineering)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge-engineering, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: knowledge-engineering }
+  - id: samsaran-shards-knowledge-geography
+    name: "Knowledge (geography)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: knowledge-geography }
+  - id: samsaran-shards-knowledge-history
+    name: "Knowledge (history)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge-history, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: knowledge-history }
+  - id: samsaran-shards-knowledge-local
+    name: "Knowledge (local)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge-local, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: knowledge-local }
+  - id: samsaran-shards-knowledge-nature
+    name: "Knowledge (nature)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge-nature, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: knowledge-nature }
+  - id: samsaran-shards-knowledge-nobility
+    name: "Knowledge (nobility)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge-nobility, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: knowledge-nobility }
+  - id: samsaran-shards-knowledge-planes
+    name: "Knowledge (planes)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge-planes, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: knowledge-planes }
+  - id: samsaran-shards-knowledge-religion
+    name: "Knowledge (religion)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge-religion, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: knowledge-religion }
+  - id: samsaran-shards-linguistics
+    name: Linguistics
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: linguistics, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: linguistics }
+  - id: samsaran-shards-perception
+    name: Perception
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: perception }
+  - id: samsaran-shards-perform-act
+    name: "Perform (act)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: perform-act, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: perform-act }
+  - id: samsaran-shards-perform-comedy
+    name: "Perform (comedy)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: perform-comedy, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: perform-comedy }
+  - id: samsaran-shards-perform-dance
+    name: "Perform (dance)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: perform-dance, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: perform-dance }
+  - id: samsaran-shards-perform-keyboard-instruments
+    name: "Perform (keyboard instruments)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: perform-keyboard-instruments, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: perform-keyboard-instruments }
+  - id: samsaran-shards-perform-oratory
+    name: "Perform (oratory)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: perform-oratory, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: perform-oratory }
+  - id: samsaran-shards-perform-percussion-instruments
+    name: "Perform (percussion instruments)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: perform-percussion-instruments, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: perform-percussion-instruments }
+  - id: samsaran-shards-perform-sing
+    name: "Perform (sing)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: perform-sing, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: perform-sing }
+  - id: samsaran-shards-perform-string-instruments
+    name: "Perform (string instruments)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: perform-string-instruments, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: perform-string-instruments }
+  - id: samsaran-shards-perform-wind-instruments
+    name: "Perform (wind instruments)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: perform-wind-instruments, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: perform-wind-instruments }
+  - id: samsaran-shards-profession-architect
+    name: "Profession (architect)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-architect, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-architect }
+  - id: samsaran-shards-profession-baker
+    name: "Profession (baker)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-baker, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-baker }
+  - id: samsaran-shards-profession-barrister
+    name: "Profession (barrister)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-barrister, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-barrister }
+  - id: samsaran-shards-profession-brewer
+    name: "Profession (brewer)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-brewer, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-brewer }
+  - id: samsaran-shards-profession-butcher
+    name: "Profession (butcher)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-butcher, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-butcher }
+  - id: samsaran-shards-profession-clerk
+    name: "Profession (clerk)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-clerk, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-clerk }
+  - id: samsaran-shards-profession-cook
+    name: "Profession (cook)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-cook, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-cook }
+  - id: samsaran-shards-profession-courtesan
+    name: "Profession (courtesan)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-courtesan, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-courtesan }
+  - id: samsaran-shards-profession-driver
+    name: "Profession (driver)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-driver, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-driver }
+  - id: samsaran-shards-profession-engineer
+    name: "Profession (engineer)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-engineer, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-engineer }
+  - id: samsaran-shards-profession-farmer
+    name: "Profession (farmer)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-farmer, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-farmer }
+  - id: samsaran-shards-profession-fisherman
+    name: "Profession (fisherman)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-fisherman, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-fisherman }
+  - id: samsaran-shards-profession-gambler
+    name: "Profession (gambler)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-gambler, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-gambler }
+  - id: samsaran-shards-profession-gardener
+    name: "Profession (gardener)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-gardener, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-gardener }
+  - id: samsaran-shards-profession-herbalist
+    name: "Profession (herbalist)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-herbalist, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-herbalist }
+  - id: samsaran-shards-profession-hunter
+    name: "Profession (hunter)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-hunter, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-hunter }
+  - id: samsaran-shards-profession-innkeeper
+    name: "Profession (innkeeper)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-innkeeper, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-innkeeper }
+  - id: samsaran-shards-profession-librarian
+    name: "Profession (librarian)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-librarian, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-librarian }
+  - id: samsaran-shards-profession-merchant
+    name: "Profession (merchant)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-merchant, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-merchant }
+  - id: samsaran-shards-profession-midwife
+    name: "Profession (midwife)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-midwife, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-midwife }
+  - id: samsaran-shards-profession-miller
+    name: "Profession (miller)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-miller, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-miller }
+  - id: samsaran-shards-profession-miner
+    name: "Profession (miner)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-miner, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-miner }
+  - id: samsaran-shards-profession-porter
+    name: "Profession (porter)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-porter, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-porter }
+  - id: samsaran-shards-profession-sailor
+    name: "Profession (sailor)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-sailor, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-sailor }
+  - id: samsaran-shards-profession-scribe
+    name: "Profession (scribe)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-scribe, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-scribe }
+  - id: samsaran-shards-profession-shepherd
+    name: "Profession (shepherd)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-shepherd, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-shepherd }
+  - id: samsaran-shards-profession-soldier
+    name: "Profession (soldier)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-soldier, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-soldier }
+  - id: samsaran-shards-profession-stable-master
+    name: "Profession (stable master)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-stable-master, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-stable-master }
+  - id: samsaran-shards-profession-tanner
+    name: "Profession (tanner)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-tanner, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-tanner }
+  - id: samsaran-shards-profession-trapper
+    name: "Profession (trapper)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-trapper, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-trapper }
+  - id: samsaran-shards-profession-warden
+    name: "Profession (warden)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-warden, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-warden }
+  - id: samsaran-shards-profession-woodcutter
+    name: "Profession (woodcutter)"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: profession-woodcutter, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: profession-woodcutter }
+  - id: samsaran-shards-ride
+    name: Ride
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: ride, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: ride }
+  - id: samsaran-shards-sense-motive
+    name: "Sense Motive"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: sense-motive, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: sense-motive }
+  - id: samsaran-shards-sleight-of-hand
+    name: "Sleight of Hand"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: sleight-of-hand }
+  - id: samsaran-shards-spellcraft
+    name: Spellcraft
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: spellcraft, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: spellcraft }
+  - id: samsaran-shards-stealth
+    name: Stealth
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: stealth }
+  - id: samsaran-shards-survival
+    name: Survival
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: survival }
+  - id: samsaran-shards-swim
+    name: Swim
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: swim, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: swim }
+  - id: samsaran-shards-use-magic-device
+    name: "Use Magic Device"
+    groupId: samsaran-shards-of-the-past
+    grantId: samsaran-shards-of-the-past
+    prerequisites: []
+    effects:
+      - { kind: skill-modifier, skill: use-magic-device, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: use-magic-device }
+  - id: suli-language-aquan
+    name: Aquan
+    groupId: suli-language
+    grantId: suli-language
+    prerequisites: []
+    effects:
+      - { kind: language, id: aquan }
+  - id: suli-language-auran
+    name: Auran
+    groupId: suli-language
+    grantId: suli-language
+    prerequisites: []
+    effects:
+      - { kind: language, id: auran }
+  - id: suli-language-ignan
+    name: Ignan
+    groupId: suli-language
+    grantId: suli-language
+    prerequisites: []
+    effects:
+      - { kind: language, id: ignan }
+  - id: suli-language-terran
+    name: Terran
+    groupId: suli-language
+    grantId: suli-language
+    prerequisites: []
+    effects:
+      - { kind: language, id: terran }

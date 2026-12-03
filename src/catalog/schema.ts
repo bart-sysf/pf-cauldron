@@ -123,6 +123,8 @@ const naturalDice = z.string().regex(/^\d+d\d+$/);
 const naturalAttack = z.strictObject({
   kind: z.literal('natural-attack'), id, name: z.string().trim().min(1),
   damage: z.strictObject({ small: naturalDice, medium: naturalDice }), damageType: z.string().trim().min(1),
+  count: z.number().int().min(2).max(4).optional(),
+  unless: id.optional(),
 });
 /** Raises one class's casting score while any `requires` option or feature is held (ARG elemental affinities). */
 const castingScore = z.strictObject({
@@ -376,6 +378,9 @@ const featureSource = z.union([
 const feature = z.strictObject({
   ...entity,
   source: featureSource,
+  /** Race feature id; this feature is inactive while that trait is replaced. */
+  trait: id.optional(),
+  minimumAbility: z.strictObject({ ability, value: z.number().int().min(3).max(30) }).optional(),
   witchHex: z.strictObject({
     tier: z.enum(['basic', 'major', 'grand']),
     action: z.string().trim().min(1),
