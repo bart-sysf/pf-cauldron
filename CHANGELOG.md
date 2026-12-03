@@ -1,3 +1,17 @@
+# [1.56.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.55.0...v1.56.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* put one barding from a stack on a mount ([ee5fd77](https://github.com/bart-sysf/pf-cauldron/commit/ee5fd771bc4612f33b3f1d4df62a98dcee182230))
+
+
+### Features
+
+* add Core, UE, ARG, APG and UW mounts, tack, vehicles and passage ([2bf95a6](https://github.com/bart-sysf/pf-cauldron/commit/2bf95a6cbb50c217b7b49917ecc9036bb65dce2e))
+* add mount, barding and carrier rules ([c1d0831](https://github.com/bart-sysf/pf-cauldron/commit/c1d0831f25630493b0aff2a441f338ceab33511c))
+* shop, carry and ride owned mounts, with overland travel ([7f5d222](https://github.com/bart-sysf/pf-cauldron/commit/7f5d22288c28a094742762fd5264198fd459bc3b))
+
 # [1.55.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.54.1...v1.55.0) (2026-12-03)
 
 
