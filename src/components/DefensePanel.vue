@@ -25,6 +25,9 @@ const denied = computed(() => flags.value.has('denied-dex') || (flags.value.has(
 const situational = computed(() => {
   const lines: string[] = [];
   if (props.combat.uncannyDodge) lines.push('Uncanny dodge: you keep your Dex bonus to AC when caught flat-footed or attacked by an unseen foe.');
+  const armor = props.combat.equipment.armor;
+  if (armor?.needsAdept) lines.push(`Needs ${armor.needsAdept}`);
+  lines.push(...armor?.notes ?? []);
   const against = props.result.conditionals.filter(({ target, vs }) => target === 'ac' && vs.startsWith('against '));
   if (flags.value.has('prone') && against.length) {
     lines.push(against.map(({ value, vs }, index) => `${signed(value)}${index === 0 ? ' AC' : ''} ${vs}`).join(', '));
