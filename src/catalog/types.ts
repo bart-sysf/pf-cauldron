@@ -91,7 +91,7 @@ export type Effect =
   | { kind: 'feature-modifier'; features: string[]; uses?: Amount; dc?: Amount; value?: string; amount?: Amount; note?: string; minLevel?: number }
   | { kind: 'extra-choice'; grant: string; count: number }
   | { kind: 'starting-wealth'; gp: number; fixed?: true }
-  | { kind: 'natural-attack'; id: string; name: string; damage: { small: string; medium: string }; damageType: string }
+  | { kind: 'natural-attack'; id: string; name: string; damage: { small: string; medium: string }; damageType: string; count?: number; unless?: string }
   | { kind: 'casting-score'; classId: string; value: number; requires: string[] }
   | { kind: 'domain-caster-level'; options: string[]; value: number };
 
@@ -310,6 +310,9 @@ export interface WitchHex {
 export interface Feature extends Entity {
   witchHex?: WitchHex;
   source: FeatureSource;
+  /** Race feature ID whose replacement also removes this feature. */
+  trait?: string;
+  minimumAbility?: { ability: AbilityId; value: number };
   minLevel?: number;
   type?: 'Ex' | 'Su' | 'Sp';
   summary: string;

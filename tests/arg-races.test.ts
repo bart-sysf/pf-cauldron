@@ -129,8 +129,9 @@ it('lists the tengu with its bite and swordtrained proficiencies', () => {
 it('bundles the 16 featured races in an ARG pack that is on by default', () => {
   expect(coreCatalog.manifests).toContainEqual(expect.objectContaining({ id: 'arg', book: 'Pathfinder RPG Advanced Race Guide' }));
   expect(createCharacter(coreCatalog).disabledSources).not.toContain('arg');
-  const owned = Object.entries(coreCatalog.sourceIdByKind.races ?? {}).filter(([, source]) => source === 'arg').map(([id]) => id);
-  expect(owned.sort()).toEqual(Object.keys(races).sort());
+  for (const id of Object.keys(races)) {
+    expect(coreCatalog.sourceIdByKind.races[id], id).toBe('arg');
+  }
   for (const id of ['catfolk', 'tengu', 'drow-sign-language', 'dziriak']) {
     expect(coreCatalog.sourceByKind.languages[id], id).toBeDefined();
   }

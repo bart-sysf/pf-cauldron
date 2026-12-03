@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { abilityAbbr } from '../engine/ability-substitution';
 import { toggleStateIds } from '../engine/session';
 import SearchableSelect from './SearchableSelect.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
@@ -639,10 +640,14 @@ function jumpBack() {
   if (jumpReturn.value?.isConnected) jumpReturn.value.focus();
   else focusHeading();
 }
-/** Race options carry their type, size and speed as a tooltip. */
 const raceOptions = computed(() => catalogOptions(catalog.value.races, choices.value.raceId).map((option) => {
   const race = catalog.value.races.find(({ id }) => id === option.value);
-  return race ? { ...option, title: `${raceTypeText(race)} · ${race.size === 'small' ? 'Small' : 'Medium'} · ${race.speed} ft` } : option;
+  if (!race) return option;
+  const title = `${raceTypeText(race)} · ${race.size === 'small' ? 'Small' : 'Medium'} · ${race.speed} ft`;
+  if (catalog.value.sourceIdByKind.races?.[race.id] !== 'arg') return { ...option, title };
+  const adjustments = race.effects.flatMap((effect) => effect.kind === 'ability-adjustment' && effect.ability !== 'chosen'
+    ? [`${effect.value > 0 ? '+' : ''}${effect.value} ${abilityAbbr(effect.ability)}`] : []);
+  return { ...option, title, group: 'Advanced Race Guide', detail: [adjustments.join(', '), title].filter(Boolean).join(' · ') };
 }));
 function catalogOptions(entries: { id: string; name: string }[], selected: string) {
   const options = entries.map(({ id, name }) => ({ value: id, label: name }));

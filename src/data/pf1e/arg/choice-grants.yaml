@@ -7,3 +7,26 @@ entries:
     allowance: { kind: fixed, count: 1 }
     pool: { kind: options }
     required: true
+  - id: changeling-hag-heritage
+    name: "Hag heritage"
+    groupId: changeling-hag-heritage
+    owner: { kind: race, id: changeling }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trait: changeling-hag-racial-trait
+  - id: samsaran-shards-of-the-past
+    name: "Shards of the past"
+    groupId: samsaran-shards-of-the-past
+    owner: { kind: race, id: samsaran }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: true
+    trait: samsaran-shards-of-the-past
+  - id: suli-language
+    name: "Suli elemental language"
+    groupId: suli-language
+    owner: { kind: race, id: suli }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true

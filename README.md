@@ -7,6 +7,7 @@ Cauldron is a free Pathfinder First Edition (PF1e) character builder and play sh
 ## Features
 
 - Rules from the Core Rulebook, Advanced Player's Guide, Advanced Class Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic, Ultimate Campaign, Ultimate Intrigue and Ultimate Wilderness, plus optional Carrion Crown campaign traits and Dungeoneer's Handbook weapon properties.
+- The Advanced Race Guide adds 16 featured and 14 uncommon races with their standard racial traits.
 - Ultimate Wilderness adds 90 feats, 49 spells and 51 gear and item property records.
 - A step-by-step builder with traits, feats, spells, skills and languages.
 - Levels 1–20 with multiclassing and archetypes for Fighter, Rogue and Ranger.

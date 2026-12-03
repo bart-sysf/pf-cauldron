@@ -1,7 +1,17 @@
-# Advanced Race Guide languages of the featured races (legacy PRD featured race pages), Open Game Content under the OGL 1.0a.
+# Advanced Race Guide featured and uncommon races, collected from the legacy PRD.
+# Open Game Content under the OGL 1.0a. See PROVENANCE.md.
 kind: languages
 entries:
   - { id: catfolk, name: Catfolk }
   - { id: tengu, name: Tengu }
   - { id: drow-sign-language, name: Drow Sign Language }
   - { id: dziriak, name: "D'ziriak" }
+  - { id: aboleth, name: Aboleth }
+  - { id: boggard, name: Boggard }
+  - { id: grippli, name: Grippli }
+  - { id: nagaji, name: Nagaji }
+  - { id: samsaran, name: Samsaran }
+  - { id: strix, name: Strix }
+  - { id: vanaran, name: Vanaran }
+  - { id: vishkanya, name: Vishkanya }
+  - { id: wayang, name: Wayang }

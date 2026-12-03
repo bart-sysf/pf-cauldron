@@ -141,6 +141,51 @@ describe('catalog', () => {
       expect(entry.features.filter((name) => name.includes('\n') || name.endsWith('.')), entry.id).toEqual([]);
     }
   });
+  it.each([
+    ['unknown-trait', '{ kind: race, raceId: gnome }', /trait: unknown racial trait unknown-trait/],
+    ['dwarf-stonecunning', '{ kind: race, raceId: gnome }', /trait: unknown racial trait dwarf-stonecunning/],
+    ['test-race-power', '{ kind: race, raceId: gnome }', /trait: unknown racial trait test-race-power/],
+    ['gnome-gnome-magic', '{ kind: class, classId: fighter, level: 1 }', /trait: unknown racial trait gnome-gnome-magic/],
+  ])('validates a linked racial trait %s from %s', (trait, source, error) => {
+    const yaml = `kind: features
+entries:
+  - id: test-race-power
+    name: Test racial power
+    source: ${source}
+    trait: ${trait}
+    summary: A test power.
+    effects: []
+`;
+    expect(() => loadCatalog({ ...files(), 'test-features.yaml': yaml })).toThrow(error);
+  });
+
+  it('rejects a minimum ability gate on a feature with effects', () => {
+    const yaml = `kind: features
+entries:
+  - id: test-race-power
+    name: Test racial power
+    source: { kind: race, raceId: gnome }
+    minimumAbility: { ability: cha, value: 11 }
+    summary: A test power.
+    effects: [{ kind: skill-modifier, skill: stealth, value: 2 }]
+`;
+    expect(() => loadCatalog({ ...files(), 'test-features.yaml': yaml }))
+      .toThrow(/minimumAbility only gates uses; move effects to another feature/);
+  });
+
+  it('rejects a natural attack suppressed by an unknown state', () => {
+    const yaml = `kind: features
+entries:
+  - id: test-race-power
+    name: Test racial power
+    source: { kind: race, raceId: gnome }
+    summary: A test power.
+    effects:
+      - { kind: natural-attack, id: bite, name: Bite, damage: { small: 1d3, medium: 1d4 }, damageType: B/P/S, unless: missing-state }
+`;
+    expect(() => loadCatalog({ ...files(), 'test-features.yaml': yaml })).toThrow(/unless: unknown state missing-state/);
+  });
+
   it('rejects duplicate IDs with file and field', () => {
     expect(() => loadCatalog({...files(), 'z-duplicate.yaml': 'kind: languages\nentries:\n  - id: common\n    name: Duplicate\n'})).toThrow(/z-duplicate.yaml.*entries.0.id.*duplicate.*languages.yaml/i);
   });

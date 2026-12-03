@@ -584,6 +584,8 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   });
   const tails = wornWeapons.filter(({ weapon }) => weapon.wornAttack === 'tail').length;
   const natural = input.natural ?? [];
+  // Worn tail weapons count as natural attacks too.
+  const soleNaturalAttack = natural.reduce((sum, attack) => sum + (attack.count ?? 1), 0) + tails === 1;
   const wielding = equipped.length > 0;
   for (const attack of natural) {
     const weapon: Weapon = {
@@ -591,14 +593,15 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       damage: attack.damage, critical: { threat: 20, multiplier: 2 }, damageType: attack.damageType, special: [], hands: 1,
       strength: 'full', groups: ['natural'], made: [], finesse: true,
     };
-    const damageGrip = wielding ? 'off' as const : natural.length + tails === 1 ? 'two-handed' as const : 'main' as const;
+    const damageGrip = wielding ? 'off' as const : soleNaturalAttack ? 'two-handed' as const : 'main' as const;
     // Passing `unarmed` keeps the stub out of weapon customization and proficiency: natural attacks are always proficient.
     const line = make(`natural-${attack.id}`, weapon, { size, strengthRating: undefined }, 'main', 'melee', true, {}, damageGrip);
     const secondary = wielding ? -5 : 0;
+    const hit = line.hit + secondary;
     const label = (part: BreakdownPart) => part.label === strengthLabel(weapon, 'melee', damageGrip, strength)
       ? { ...part, label: damageGrip === 'off' ? 'Str ×½ (secondary)' : damageGrip === 'two-handed' ? 'Str ×1.5 (sole natural attack)' : 'Str' } : part;
     lines.push({
-      ...line, category: 'light', hit: line.hit + secondary, attacks: [line.hit + secondary],
+      ...line, category: 'light', hit, attacks: Array.from({ length: attack.count ?? 1 }, () => hit),
       notes: [...line.notes, ...(wielding ? ['Secondary while wielding weapons'] : [])],
       breakdown: {
         attack: [...line.breakdown.attack, ...(secondary ? [{ label: 'Secondary natural attack', value: secondary }] : [])],
@@ -611,7 +614,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       lines.push(make(entry.key, weapon, entry, 'main', 'melee', true, undefined, wielding ? 'off' : 'main'));
       continue;
     }
-    const damageGrip = wielding ? 'off' as const : natural.length + tails === 1 ? 'two-handed' as const : 'main' as const;
+    const damageGrip = wielding ? 'off' as const : soleNaturalAttack ? 'two-handed' as const : 'main' as const;
     // Counted as one-handed so a sole tail attack adds 1½ × Str, like a natural attack.
     const asNatural: Weapon = { ...weapon, category: 'one-handed', finesse: true };
     const line = make(entry.key, asNatural, entry, 'main', 'melee', true, undefined, damageGrip);

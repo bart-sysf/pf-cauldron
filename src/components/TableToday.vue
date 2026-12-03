@@ -53,6 +53,7 @@ const uses = computed(() => props.result.features.flatMap((feature) => {
   const step = feature.usesPer === 'feet' ? 5 : 1;
   return [{ id: feature.id, name: feature.name, max: feature.usesMax, left: feature.usesMax - spent, per: feature.usesPer, step, unit: unit[feature.usesPer] }];
 }));
+const unavailable = computed(() => props.result.features.filter((feature) => feature.unavailable));
 function pip(entry: typeof uses.value[number], index: number) {
   // The first pips are available; a click on one spends it, and a click on a spent one gives it back.
   commit(spendUse(state.value, entry.id, index < entry.left ? 1 : -1, entry.max));
@@ -139,7 +140,7 @@ function confirmRestore(choice: { returnComponents: boolean }) {
     `Restored ${spellName(spell.spellId)}${back ? ` · returned ${restoreComponents.value}` : ''}`);
   restoring.value = undefined;
 }
-const hasToday = computed(() => props.result.progression.grit || uses.value.length || casters.value.some(({ levels, prepared, orisons, cantrips }) =>
+const hasToday = computed(() => props.result.progression.grit || uses.value.length || unavailable.value.length || casters.value.some(({ levels, prepared, orisons, cantrips }) =>
   levels.length || prepared.length || orisons.length || cantrips.length));
 
 // Rest
@@ -239,7 +240,7 @@ function applyRest() {
       <button type="button" class="button button-secondary" @click="emit('grit')">Grit and deeds</button>
     </div>
 
-    <template v-if="uses.length">
+    <template v-if="uses.length || unavailable.length">
       <h3 class="skill-heading">Feature uses</h3>
       <ul class="use-list">
         <li v-for="entry in uses" :key="entry.id" class="use-row">
@@ -262,6 +263,10 @@ function applyRest() {
             </span>
             <span class="meter" aria-hidden="true"><span :style="{ inlineSize: `${entry.left / entry.max * 100}%` }" /></span>
           </template>
+        </li>
+        <li v-for="feature in unavailable" :key="feature.id" class="use-row">
+          <span class="use-name">{{ feature.name }}</span>
+          <span class="use-count use-unavailable">{{ feature.unavailable }}</span>
         </li>
       </ul>
     </template>

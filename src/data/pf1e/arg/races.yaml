@@ -1,5 +1,5 @@
-# Advanced Race Guide featured races. Collected 2026-12-02 from the legacy PRD
-# (https://legacy.aonprd.com/advancedRaceGuide/featuredRaces.html), Open Game Content under the OGL 1.0a.
+# Advanced Race Guide featured and uncommon races, collected from the legacy PRD.
+# Open Game Content under the OGL 1.0a. See PROVENANCE.md.
 kind: races
 entries:
   - id: aasimar
@@ -211,3 +211,186 @@ entries:
     features: ["Swim", "Darkvision", "Spell-like ability", "Energy resistance", "Water affinity"]
     languages: [common, aquan]
     bonusLanguages: [auran, dwarven, elven, gnome, halfling, ignan, terran]
+  - id: changeling
+    name: Changeling
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [changeling]
+    effects:
+      - { kind: ability-adjustment, ability: wis, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+      - { kind: ability-adjustment, ability: con, value: -2 }
+    features: [Darkvision, Claws, "Natural armor", "Hag racial trait"]
+    languages: [common]
+    bonusLanguages: [aklo, draconic, dwarven, elven, giant, gnoll, goblin, orc]
+    situational: ["Changelings are always female."]
+  - id: duergar
+    name: Duergar
+    size: medium
+    speed: 20
+    type: humanoid
+    subtypes: [dwarf]
+    effects:
+      - { kind: ability-adjustment, ability: con, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: -4 }
+    features: ["Slow and steady", "Superior darkvision", "Duergar immunities", Stability, "Enlarge person", Invisibility, "Light sensitivity"]
+    languages: [common, dwarven, undercommon]
+    bonusLanguages: [aklo, draconic, giant, goblin, orc, terran]
+  - id: gillman
+    name: Gillman
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [aquatic]
+    effects:
+      - { kind: ability-adjustment, ability: con, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: -2 }
+    features: [Amphibious, Swim, "Enchantment resistance", "Water dependent"]
+    languages: [common, aboleth]
+    bonusLanguages: [aklo, aquan, draconic, elven]
+  - id: grippli
+    name: Grippli
+    size: small
+    speed: 30
+    type: humanoid
+    subtypes: [grippli]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: 2 }
+      - { kind: ability-adjustment, ability: str, value: -2 }
+    features: [Darkvision, Camouflage, Climb, "Swamp stride", "Weapon familiarity"]
+    languages: [common, grippli]
+    bonusLanguages: [boggard, draconic, elven, gnome, goblin, sylvan]
+  - id: kitsune
+    name: Kitsune
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [kitsune, shapechanger]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+      - { kind: ability-adjustment, ability: str, value: -2 }
+    features: ["Low-light vision", "Change shape", Agile, "Kitsune magic", "Dancing lights", "Natural weapons"]
+    languages: [common, sylvan]
+    bonusLanguages: [aklo, celestial, elven, gnome, tengu]
+  - id: merfolk
+    name: Merfolk
+    size: medium
+    speed: 5
+    type: humanoid
+    subtypes: [aquatic]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: con, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+    features: [Amphibious, Swim, "Low-light vision", Armor, Legless]
+    languages: [common, aquan]
+    bonusLanguages: [aboleth, aklo, draconic, elven, sylvan]
+  - id: nagaji
+    name: Nagaji
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [reptilian]
+    effects:
+      - { kind: ability-adjustment, ability: str, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+      - { kind: ability-adjustment, ability: int, value: -2 }
+    features: ["Low-light vision", "Armored scales", Resistant, "Serpent's sense"]
+    languages: [common, draconic]
+    bonusLanguages: [abyssal, aklo, celestial, giant, infernal, sylvan]
+  - id: samsaran
+    name: Samsaran
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [samsaran]
+    effects:
+      - { kind: ability-adjustment, ability: int, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: 2 }
+      - { kind: ability-adjustment, ability: con, value: -2 }
+    features: ["Low-light vision", Lifebound, "Samsaran magic", "Comprehend languages", Deathwatch, Stabilize, "Shards of the past"]
+    languages: [common, samsaran]
+    bonusLanguages: [abyssal, aquan, auran, celestial, draconic, giant, ignan, infernal, nagaji, tengu, terran]
+  - id: strix
+    name: Strix
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [strix]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: -2 }
+    features: ["Low-light vision", Darkvision, Flight, Hatred, Nocturnal, Suspicious]
+    languages: [strix]
+    bonusLanguages: [auran, common, draconic, giant, gnome, goblin, infernal]
+  - id: suli
+    name: Suli
+    size: medium
+    speed: 30
+    type: outsider
+    subtypes: [native]
+    effects:
+      - { kind: ability-adjustment, ability: str, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+      - { kind: ability-adjustment, ability: int, value: -2 }
+    features: ["Low-light vision", Negotiator, "Elemental assault", "Energy resistance"]
+    languages: [common]
+    bonusLanguages: [aquan, auran, draconic, ignan, terran]
+  - id: svirfneblin
+    name: Svirfneblin
+    size: small
+    speed: 20
+    type: humanoid
+    subtypes: [gnome]
+    effects:
+      - { kind: ability-adjustment, ability: str, value: -2 }
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: -4 }
+    features: ["Defensive training", Senses, Fortunate, Skilled, Hatred, Stonecunning, "Spell resistance", "Svirfneblin magic", Blindness/deafness, Blur, "Disguise self"]
+    languages: [gnome, undercommon]
+    bonusLanguages: [aklo, common, draconic, dwarven, elven, giant, goblin, orc, terran]
+  - id: vanara
+    name: Vanara
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [vanara]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: -2 }
+    features: ["Low-light vision", Climb, Nimble, "Prehensile tail"]
+    languages: [common, vanaran]
+    bonusLanguages: [aklo, celestial, elven, gnome, goblin, sylvan]
+  - id: vishkanya
+    name: Vishkanya
+    size: medium
+    speed: 30
+    type: humanoid
+    subtypes: [vishkanya]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: cha, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: -2 }
+    features: ["Low-light vision", "Keen senses", Limber, "Poison resistance", "Poison use", Toxic, "Weapon familiarity"]
+    languages: [common, vishkanya]
+    bonusLanguages: [aklo, draconic, elven, goblin, sylvan, undercommon]
+  - id: wayang
+    name: Wayang
+    size: small
+    speed: 20
+    type: humanoid
+    subtypes: [wayang]
+    effects:
+      - { kind: ability-adjustment, ability: dex, value: 2 }
+      - { kind: ability-adjustment, ability: int, value: 2 }
+      - { kind: ability-adjustment, ability: wis, value: -2 }
+    features: [Darkvision, "Light and dark", Lurker, "Shadow magic", "Ghost sound", "Pass without trace", Ventriloquism, "Shadow resistance"]
+    languages: [common, wayang]
+    bonusLanguages: [abyssal, aklo, draconic, goblin, infernal, nagaji, samsaran, tengu]
