@@ -1,3 +1,14 @@
+# [1.51.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.50.0...v1.51.0) (2026-12-03)
+
+
+### Features
+
+* add the Advanced Class Guide pack with the Investigator class ([f8bc8b9](https://github.com/bart-sysf/pf-cauldron/commit/f8bc8b9680505f7aa0ca4034191dd46680e6cb6f))
+* ask for Investigator Minor Magic, Major Magic and Unconventional Inspiration picks ([a678189](https://github.com/bart-sysf/pf-cauldron/commit/a678189392f90ec2bca4c71c65d45bae75dd1e22))
+* share extract preparation between Alchemist and Investigator ([4856cf0](https://github.com/bart-sysf/pf-cauldron/commit/4856cf0d99436f938e5a7e792ed5f3e8acd20f26))
+* toggle studied combat in Combat options and show inspiration once ([e1cad3a](https://github.com/bart-sysf/pf-cauldron/commit/e1cad3a23fbe72e80c9a33e21f77bd1bdca3d86e))
+* track Investigator inspiration and studied strike at the table ([258afa1](https://github.com/bart-sysf/pf-cauldron/commit/258afa106aedd23b424c2d247ca2de22a4786957))
+
 # [1.50.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.49.0...v1.50.0) (2026-12-03)
 
 
