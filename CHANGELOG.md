@@ -1,3 +1,10 @@
+# [1.53.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.52.0...v1.53.0) (2026-12-03)
+
+
+### Features
+
+* add Advanced Race Guide uncommon races ([24fb67b](https://github.com/bart-sysf/pf-cauldron/commit/24fb67bbb26dddc51c19220a72293bc98020535d))
+
 # [1.52.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.51.0...v1.52.0) (2026-12-03)
 
 
