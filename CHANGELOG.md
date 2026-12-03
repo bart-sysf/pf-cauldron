@@ -1,3 +1,17 @@
+# [1.57.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.56.0...v1.57.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* ask the rolled saves on exposure to a dice-save poison and keep a stacked dose's higher DC ([d05eb11](https://github.com/bart-sysf/pf-cauldron/commit/d05eb110eedaf5b879c9bac05c3b7f8e54b70e35))
+
+
+### Features
+
+* add the Core, UE, ARG and UW poisons, antivenom and poison harvesting feats ([0151f41](https://github.com/bart-sysf/pf-cauldron/commit/0151f41a330ea092d38486be5e48067a7e0c7b0d))
+* poison, affliction and ability damage engine ([4375c31](https://github.com/bart-sysf/pf-cauldron/commit/4375c314f9ea5b4902b71ef9fb7bd5e0cc6a9f1d))
+* poisoned weapons, affliction tracker, ability damage and poison harvesting at the table ([9b96110](https://github.com/bart-sysf/pf-cauldron/commit/9b9611095b4400655e802f67ccac9da5005afd43))
+
 # [1.56.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.55.0...v1.56.0) (2026-12-03)
 
 
