@@ -1,0 +1,157 @@
+kind: features
+entries:
+  - id: fighter-archer-hawkeye
+    name: "Hawkeye"
+    source: { kind: class, classId: fighter, featureId: fighter-archer-hawkeye }
+    type: Ex
+    summary: "Your Perception and the range increment of bows you use improve as you gain fighter levels."
+    values:
+      - {label: "Bow range increment", amount: {table: [[2, 5], [6, 10], [10, 15], [14, 20], [18, 25]]}, format: "feet"}
+    effects:
+      - {kind: "skill-modifier", skill: "perception", value: {table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]]}}
+  - id: fighter-archer-trick-shot
+    name: "Trick shot"
+    source: { kind: class, classId: fighter, featureId: fighter-archer-trick-shot }
+    type: Ex
+    summary: "Use a bow to disarm, feint, or sunder within 30 ft. at a −4 CMB penalty. Learn another trick every four levels after 3rd. At 11th level, add bull rush, grapple, and trip to the available tricks."
+    effects: []
+  - id: fighter-archer-expert-archer
+    name: "Expert archer"
+    source: { kind: class, classId: fighter, featureId: fighter-archer-expert-archer }
+    type: Ex
+    summary: "Gain a scaling bonus to attack and damage rolls with bows."
+    effects:
+      - {kind: "stat-modifier", stat: "attack", value: {table: [[5, 1], [9, 2], [13, 3], [17, 4]]}, weaponGroup: "bows", vs: "with bows"}
+      - {kind: "stat-modifier", stat: "damage", value: {table: [[5, 1], [9, 2], [13, 3], [17, 4]]}, weaponGroup: "bows", vs: "with bows"}
+  - id: fighter-archer-safe-shot
+    name: "Safe shot"
+    source: { kind: class, classId: fighter, featureId: fighter-archer-safe-shot }
+    type: Ex
+    summary: "Ranged attacks with a bow do not provoke attacks of opportunity."
+    effects: []
+  - id: fighter-archer-evasive-archer
+    name: "Evasive archer"
+    source: { kind: class, classId: fighter, featureId: fighter-archer-evasive-archer }
+    type: Ex
+    summary: "Gain a dodge bonus to AC against ranged attacks."
+    effects:
+      - {kind: "stat-modifier", stat: "ac", value: {table: [[13, 2], [17, 4]]}, bonusType: "dodge", vs: "against ranged attacks"}
+  - id: fighter-archer-volley
+    name: "Volley"
+    source: { kind: class, classId: fighter, featureId: fighter-archer-volley }
+    type: Ex
+    summary: "As a full-round action, roll one bow attack at your highest bonus against each creature in a 15-ft.-radius burst."
+    effects: []
+  - id: fighter-archer-ranged-defense
+    name: "Ranged defense"
+    source: { kind: class, classId: fighter, featureId: fighter-archer-ranged-defense }
+    type: Ex
+    summary: "Gain DR 5/— against ranged attacks. Once per round, you can catch an incoming arrow and fire it back as an immediate action, as with Snatch Arrows."
+    values:
+      - {label: "DR against ranged attacks", amount: 5, text: "5/—"}
+    effects: []
+  - id: fighter-two-handed-shattering-strike
+    name: "Shattering strike"
+    source: { kind: class, classId: fighter, featureId: fighter-two-handed-shattering-strike }
+    type: Ex
+    summary: "Gain a scaling bonus on sunder combat maneuvers and damage against objects, and to CMD against sunder."
+    values:
+      - {label: "Damage against objects", amount: {table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]]}, format: "bonus"}
+    effects:
+      - {kind: "stat-modifier", stat: "cmb", value: {table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]]}, vs: "to sunder"}
+      - {kind: "stat-modifier", stat: "cmd", value: {table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]]}, vs: "to sunder"}
+  - id: fighter-two-handed-overhand-chop
+    name: "Overhand chop"
+    source: { kind: class, classId: fighter, featureId: fighter-two-handed-overhand-chop }
+    type: Ex
+    summary: "When making a single attack with a two-handed weapon as an attack action or charge, add double your Strength bonus to damage."
+    effects: []
+  - id: fighter-two-handed-backswing
+    name: "Backswing"
+    source: { kind: class, classId: fighter, featureId: fighter-two-handed-backswing }
+    type: Ex
+    summary: "During a full attack with a two-handed weapon, add double your Strength bonus to damage on attacks after the first."
+    effects: []
+  - id: fighter-two-handed-piledriver
+    name: "Piledriver"
+    source: { kind: class, classId: fighter, featureId: fighter-two-handed-piledriver }
+    type: Ex
+    summary: "Make one attack with a two-handed weapon as a standard action. On a hit, you can bull rush or trip the target as a free action without provoking."
+    effects: []
+  - id: fighter-two-handed-greater-power-attack
+    name: "Greater power attack"
+    source: { kind: class, classId: fighter, featureId: fighter-two-handed-greater-power-attack }
+    type: Ex
+    summary: "With a two-handed melee weapon, Power Attack increases its damage bonus by 100% instead of 50%."
+    effects: []
+  - id: fighter-two-handed-devastating-blow
+    name: "Devastating blow"
+    source: { kind: class, classId: fighter, featureId: fighter-two-handed-devastating-blow }
+    type: Ex
+    summary: "As a standard action, make one two-handed weapon attack at −5. A hit threatens a critical, with effects that trigger only on critical hits suppressed."
+    effects: []
+  - id: rogue-scout-charge
+    name: "Scout's charge"
+    source: { kind: class, classId: rogue, featureId: rogue-scout-charge }
+    type: Ex
+    summary: "Your charge attacks can deal sneak attack damage as though the target were flat-footed. Creatures with uncanny dodge are immune."
+    combatNote: "Charge attacks deal sneak attack as if the target were flat-footed"
+    effects: []
+  - id: rogue-scout-skirmisher
+    name: "Skirmisher"
+    source: { kind: class, classId: rogue, featureId: rogue-scout-skirmisher }
+    type: Ex
+    summary: "After moving more than 10 ft., your first attack this turn deals sneak attack damage as though the target were flat-footed. Creatures with uncanny dodge are immune."
+    combatNote: "After moving more than 10 ft., your first attack this turn deals sneak attack as if the target were flat-footed"
+    effects: []
+  - id: rogue-thug-frightening
+    name: "Frightening"
+    source: { kind: class, classId: rogue, featureId: rogue-thug-frightening }
+    type: Ex
+    summary: "A successful Intimidate check to demoralize keeps the target shaken for one extra round. If it would be shaken for at least 4 rounds, you can make it frightened for 1 round instead."
+    effects: []
+  - id: rogue-thug-brutal-beating
+    name: "Brutal beating"
+    source: { kind: class, classId: rogue, featureId: rogue-thug-brutal-beating }
+    type: Ex
+    summary: "Give up 1d6 sneak attack damage to sicken the target. Repeated applications do not stack."
+    values:
+      - {label: "Sickened rounds", amount: {level: {divisor: 2}, min: 1}}
+    combatNote: "Trade 1d6 sneak attack damage to sicken the target"
+    effects: []
+  - id: ranger-guide-focus
+    name: "Ranger's focus"
+    source: { kind: class, classId: ranger, featureId: ranger-guide-focus }
+    type: Ex
+    summary: "As a swift action, focus on one enemy in line of sight until it dies or the day ends."
+    uses: {amount: {table: [[1, 1], [4, 2], [7, 3], [10, 4], [13, 5], [16, 6], [19, 7]]}, per: "day"}
+    state: {id: "ranger-guide-focus", name: "Focusing a target", encounter: true}
+    effects:
+      - {kind: "stat-modifier", stat: "attack", value: {table: [[1, 2], [5, 4], [10, 6], [15, 8], [20, 10]]}, vs: "against your focus target", when: "ranger-guide-focus"}
+      - {kind: "stat-modifier", stat: "damage", value: {table: [[1, 2], [5, 4], [10, 6], [15, 8], [20, 10]]}, vs: "against your focus target", when: "ranger-guide-focus"}
+  - id: ranger-guide-terrain-bond
+    name: "Terrain bond"
+    source: { kind: class, classId: ranger, featureId: ranger-guide-terrain-bond }
+    type: Ex
+    summary: "In a favored terrain, allies who can see and hear you gain +2 on initiative, Perception, Stealth, and Survival. Allies traveling with you leave no trail."
+    effects: []
+  - id: ranger-guide-luck
+    name: "Ranger's luck"
+    source: { kind: class, classId: ranger, featureId: ranger-guide-luck }
+    type: Ex
+    summary: "As an immediate action, reroll your missed attack or failed save, or make an enemy reroll an attack against you. Use the second result."
+    uses: {amount: {table: [[9, 1], [14, 2], [19, 3]]}, per: "day"}
+    effects: []
+  - id: ranger-guide-inspired-moment
+    name: "Inspired moment"
+    source: { kind: class, classId: ranger, featureId: ranger-guide-inspired-moment }
+    type: Ex
+    summary: "As a free action, gain +10 ft. speed, an extra move or swift action, and +4 to AC, attacks, and checks until the end of your next turn. Critical threats confirm automatically for the duration."
+    uses: {amount: {table: [[11, 1], [19, 2]]}, per: "day"}
+    effects: []
+  - id: ranger-guide-improved-luck
+    name: "Improved ranger's luck"
+    source: { kind: class, classId: ranger, featureId: ranger-guide-improved-luck }
+    type: Ex
+    summary: "Your Ranger's luck rerolls gain +4, and enemy rerolls take −4. The ability also applies to critical confirmation rolls."
+    effects: []

@@ -761,3 +761,63 @@ describe('race catalog validation', () => {
     expect(() => loadCatalog(race('', '[{ kind: natural-attack, id: bite, name: Bite, damage: { small: "d2", medium: "1d3" }, damageType: B }]'))).toThrow(/damage/);
   });
 });
+
+describe('archetype options', () => {
+  const option = (patch: Record<string, unknown>, grantId = 'fighter-archetype', groupId = 'class-features') =>
+    JSON.stringify({
+      kind: 'choice-options',
+      entries: [{
+        id: 'test-archetype', name: 'Test archetype', groupId, grantId, effects: [], prerequisites: [],
+        archetype: { classId: 'fighter', replaces: [{ featureId: 'bravery' }], ...patch },
+      }],
+    });
+
+  it.each([
+    [{ classId: 'missing' }, 'archetype.classId: unknown reference missing'],
+    [{ classId: 'fighter' }, 'grantId: archetype options use fighter-archetype', 'wrong-grant'],
+    [{ classId: 'fighter' }, 'grantId: archetype options use fighter-archetype', 'fighter-archetype', 'wrong-group'],
+    [{ classId: 'monk' }, 'archetype: monk rows must align features and featureIds', 'monk-archetype'],
+    [{ replaces: [{ featureId: 'missing' }] }, 'archetype.replaces.0.featureId: unknown reference missing'],
+    [{ alters: [{ featureId: 'missing' }] }, 'archetype.alters.0.featureId: unknown reference missing'],
+    [{ replaces: [{ featureId: 'bravery', levels: [1] }] }, 'archetype.replaces.0.levels: fighter has no bravery at level 1'],
+    [{ alters: [{ featureId: 'bravery', levels: [1] }] }, 'archetype.alters.0.levels: fighter has no bravery at level 1'],
+    [{ adds: [{ level: 1, features: ['Missing'], featureIds: ['missing'] }] }, 'archetype.adds.0.featureIds: unknown reference missing'],
+    [{ adds: [{ level: 1, features: ['Bravery'], featureIds: ['bravery'] }] }, 'archetype.adds.0.featureIds: unknown reference bravery'],
+    [{ adds: [{ level: 1, features: ['Bravery'], featureIds: ['fighter-bravery'] }] }, 'archetype.adds.0.featureIds: unknown reference fighter-bravery'],
+    [{ removesGrants: [{ id: 'missing' }] }, 'archetype.removesGrants.0.id: unknown reference missing'],
+    [{ removesGrants: [{ id: 'fighter-weapon-training', levels: [1] }] }, 'archetype.removesGrants.0.levels: fighter-weapon-training has no level 1'],
+    [{ bonusFeats: [{ grantId: 'missing', teamwork: true }] }, 'archetype.bonusFeats.0.grantId: unknown reference missing'],
+    [{ classSkills: { add: ['missing'] } }, 'archetype.classSkills.add.0: unknown reference missing'],
+    [{ classSkills: { remove: ['missing'] } }, 'archetype.classSkills.remove.0: unknown reference missing'],
+  ] as const)('rejects %j with %s', (patch, message, grantId?, groupId?) => {
+    expect(() => loadCatalog({ ...files(), 'archetypes.yaml': option(patch, grantId, groupId) }))
+      .toThrow(`archetypes.yaml: entries.0.${message}`);
+  });
+
+  it('generates the optional grant under the class source', () => {
+    const catalog = loadCatalog({
+      ...yamlFiles(root, 'core/'),
+      'apg/manifest.yaml': readFileSync(new URL('manifest.yaml', apgRoot), 'utf8'),
+      'apg/test-archetypes.yaml': option({}),
+    });
+    const grant = catalog.choiceGrants.find(({ id }) => id === 'fighter-archetype');
+    expect(grant).toMatchObject({
+      name: 'Archetype', owner: { kind: 'class', id: 'fighter' }, required: false,
+      trigger: { kind: 'class-level', classId: 'fighter', levels: [1] },
+    });
+    expect(catalog.sourceIdByKind['choice-grants']['fighter-archetype']).toBe('core');
+  });
+
+  it('rejects a data grant with the same id as the generated one', () => {
+    expect(() => loadCatalog({
+      ...files(), 'archetypes.yaml': option({}),
+      'duplicate-archetype.yaml': JSON.stringify({
+        kind: 'choice-grants',
+        entries: [{
+          id: 'fighter-archetype', name: 'Duplicate', groupId: 'class-features', required: false,
+          allowance: { kind: 'fixed', count: 1 }, pool: { kind: 'options' },
+        }],
+      }),
+    })).toThrow(/duplicate slot ID fighter-archetype/);
+  });
+});

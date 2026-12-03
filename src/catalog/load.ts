@@ -326,6 +326,76 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const skills = new Set(catalog.skills.map(({ id }) => id));
   const languages = new Set(catalog.languages.map(({ id }) => id));
   const entryLocation = (kind: string, id: string) => entities.get(`${kind}:${id}`)!.replace(/\.id$/, '');
+  const archetypeCounts = new Map<string, number>();
+  const archetypeFeatures = new Map<string, Set<string>>();
+  const existingGrants = new Map(catalog.choiceGrants.map((grant) => [grant.id, grant]));
+  const knownArchetypeGrant = (id: string) => existingGrants.has(id) || id === 'wizard-bonus' || id === 'magus-bonus';
+  for (const option of catalog.choiceOptions) {
+    const archetype = option.archetype;
+    if (!archetype) continue;
+    const location = entryLocation('choice-options', option.id);
+    const at = `${location}.archetype`;
+    const { classId } = archetype;
+    const entry = classes.get(classId) ?? fail(`${at}.classId`, `unknown reference ${classId}`);
+    const grantId = `${classId}-archetype`;
+    if (option.grantId !== grantId || option.groupId !== 'class-features') {
+      fail(`${location}.grantId`, `archetype options use ${grantId}`);
+    }
+    const rows = entry.progression?.levels ?? [];
+    if (rows.some(({ features, featureIds }) => features.length !== (featureIds?.length ?? 0))) {
+      fail(at, `${classId} rows must align features and featureIds`);
+    }
+    for (const kind of ['replaces', 'alters'] as const) {
+      for (const [index, { featureId, levels }] of (archetype[kind] ?? []).entries()) {
+        const path = `${at}.${kind}.${index}`;
+        const matching = rows.filter(({ featureIds }) => featureIds?.includes(featureId));
+        if (!matching.length) fail(`${path}.featureId`, `unknown reference ${featureId}`);
+        for (const level of levels ?? []) {
+          if (!matching.some((row) => row.level === level)) {
+            fail(`${path}.levels`, `${classId} has no ${featureId} at level ${level}`);
+          }
+        }
+      }
+    }
+    const added = archetypeFeatures.get(classId) ?? new Set<string>();
+    for (const [index, { featureIds }] of (archetype.adds ?? []).entries()) {
+      for (const id of featureIds) {
+        const source = powers.get(id)?.source;
+        if (source?.kind !== 'class' || source.classId !== classId || !('featureId' in source) || source.featureId !== id) {
+          fail(`${at}.adds.${index}.featureIds`, `unknown reference ${id}`);
+        }
+        added.add(id);
+      }
+    }
+    archetypeFeatures.set(classId, added);
+    for (const [index, { id, levels }] of (archetype.removesGrants ?? []).entries()) {
+      const path = `${at}.removesGrants.${index}`;
+      if (!knownArchetypeGrant(id)) fail(`${path}.id`, `unknown reference ${id}`);
+      const trigger = existingGrants.get(id)?.trigger;
+      if (trigger?.kind === 'class-level') {
+        for (const level of levels ?? []) {
+          if (!trigger.levels.includes(level)) fail(`${path}.levels`, `${id} has no level ${level}`);
+        }
+      }
+    }
+    for (const [index, bonus] of (archetype.bonusFeats ?? []).entries()) {
+      if (!knownArchetypeGrant(bonus.grantId)) {
+        fail(`${at}.bonusFeats.${index}.grantId`, `unknown reference ${bonus.grantId}`);
+      }
+    }
+    references(`${at}.classSkills.add`, archetype.classSkills?.add ?? [], skills);
+    references(`${at}.classSkills.remove`, archetype.classSkills?.remove ?? [], skills);
+    archetypeCounts.set(classId, (archetypeCounts.get(classId) ?? 0) + 1);
+  }
+  for (const [classId, count] of archetypeCounts) {
+    currentManifest = manifestIds.get('classes')!.get(classId)!;
+    addGrant({
+      id: `${classId}-archetype`, name: 'Archetype', groupId: 'class-features',
+      owner: { kind: 'class', id: classId }, allowance: { kind: 'fixed', count: Math.min(3, count) },
+      pool: { kind: 'options' }, required: false, trigger: { kind: 'class-level', classId, levels: [1] },
+      source: typedSources.get('classes')!.get(classId)!,
+    }, `${entryLocation('classes', classId)}.archetype`);
+  }
   const optionIds = new Set(catalog.choiceOptions.map(({ id }) => id));
   const stateLocations = new Map<string, string>();
   const stateOwners = new Map<string, { classId: string; name: string; encounter?: boolean }>();
@@ -713,7 +783,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       references(`${location}.source.classId`, [source.classId], classes);
       if ('featureId' in source) {
         const rows = catalog.classes.find(({ id }) => id === source.classId)?.progression?.levels ?? [];
-        if (!rows.some((row) => row.featureIds?.includes(source.featureId))) {
+        if (!rows.some((row) => row.featureIds?.includes(source.featureId))
+          && !archetypeFeatures.get(source.classId)?.has(source.featureId)) {
           fail(`${location}.source.featureId`, `unknown reference ${source.featureId}`);
         }
       }

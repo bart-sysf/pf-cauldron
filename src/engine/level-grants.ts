@@ -1,7 +1,8 @@
-import { standardGroups, type Catalog, type CharacterClass, type ChoiceEffect, type ChoiceGrant, type Feat, type Prerequisite, type SubdomainChoice } from '../catalog/types';
+import { standardGroups, type Archetype, type Catalog, type CharacterClass, type ChoiceEffect, type ChoiceGrant, type Feat, type Prerequisite, type SubdomainChoice } from '../catalog/types';
 import { domainPick, subdomainRagePowerPrefix } from './domains';
 import type { CharacterChoices } from './character';
-import { turnedOffMessage, turnedOffExpansionSpell } from '../catalog/character-catalog';
+import { archetypeRemovalMessage, turnedOffMessage, turnedOffExpansionSpell, unfilteredCatalog } from '../catalog/character-catalog';
+import { archetypeSummary, classFeatureName, sharedFeature } from './archetypes';
 import { effectDescription, turnedOffName, type CharacterIssue, type EvaluatedChoiceGroup, type EvaluatedChoiceSlot } from './choices';
 import type { ExtraAllowance } from './effects';
 import { featSubject, firstPrerequisite, type RuleContext } from './prerequisites';
@@ -20,6 +21,7 @@ export interface LevelOption {
   repeat?: boolean;
   subdomainOf?: string;
   subdomain?: SubdomainChoice;
+  archetype?: Archetype;
 }
 export interface LevelGrant {
   id: string;
@@ -92,7 +94,11 @@ export function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOp
       });
       const base: LevelOption = {
         id: option.id, name: option.name, source: option.source,
-        detail: [...(option.note ? [option.note] : []), ...patronSpells],
+        detail: [
+          ...(option.archetype ? archetypeSummary(unfilteredCatalog(catalog), option.archetype) : []),
+          ...(option.note ? [option.note] : []), ...patronSpells,
+        ],
+        archetype: option.archetype,
         effects: option.effects.filter((effect) => effect.kind !== 'grant-feat' && !scorpionUpdate),
         prerequisites: option.prerequisites, companion: option.companion,
         subdomainOf: option.subdomainOf,
@@ -167,7 +173,18 @@ export function levelGrants(catalog: Catalog, characterClass: CharacterClass, cl
       options: featPool(catalog, 'general').filter(({ id }) => eligible.has(id)),
     });
   }
-  return result;
+  const changes = characterClass.archetypeChanges;
+  if (!changes) return result;
+  return result.filter(({ id }) => !changes.removedGrants.some((removal) =>
+    id === `${removal.id}:${characterClass.id}:${classLevel}` && (!removal.levels || removal.levels.includes(classLevel))))
+    .map((grant) => {
+      const additions = changes.bonusFeats[grant.id.split(':')[0]];
+      if (!additions?.length) return grant;
+      const existing = new Set(grant.options.map(({ id }) => id));
+      const extraOptions = catalog.feats.filter(({ id }) => additions.includes(id) && !existing.has(id))
+        .map((feat) => featToOption(catalog, feat));
+      return { ...grant, options: [...grant.options, ...extraOptions] };
+    });
 }
 
 export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, grants: LevelGrant[],
@@ -218,6 +235,17 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
     for (const { classId } of choices.advancement) recorded.set(classId, (recorded.get(classId) ?? 0) + 1);
     for (const [classId, level] of recorded) mountLevels.set(classId, Math.max(level, mountLevels.get(classId) ?? 0));
   }
+  function archetypeConflict(grant: LevelGrant, option: LevelOption) {
+    if (!option.archetype) return undefined;
+    for (const pick of selected.values()) {
+      if (pick.grant !== grant || pick.option.id === option.id || !pick.option.archetype) continue;
+      const feature = sharedFeature(option.archetype, pick.option.archetype);
+      if (feature) {
+        const name = classFeatureName(unfilteredCatalog(catalog), option.archetype.classId, feature);
+        return `Conflicts with ${pick.option.name}: both change ${name}.`;
+      }
+    }
+  }
   function optionReason(grant: LevelGrant, option: LevelOption) {
     return grantReason(grant)
       ?? (validateProfile || option.id === 'magus-arcana-broad-study' ? classRestriction(catalog, choices, option.id, context) : undefined)
@@ -228,7 +256,8 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
         ? 'Already selected as a Rage subdomain power.' : undefined)
       ?? (option.featId === 'extra-grit' && feats.has('extra-grit') && !features.has('gunslinger-grit')
         ? 'Only a Gunslinger can take Extra Grit more than once.' : undefined)
-      ?? firstPrerequisite(catalog, option.prerequisites, option.companion ? { ...context, classLevels: mountLevels } : context, option.featSubject);
+      ?? firstPrerequisite(catalog, option.prerequisites, option.companion ? { ...context, classLevels: mountLevels } : context, option.featSubject)
+      ?? archetypeConflict(grant, option);
   }
   function discoveryOrderReason(grant: LevelGrant, option: LevelOption, index: number) {
     if (!option.id.startsWith('alchemist-discovery-') && !option.id.startsWith('alchemist-grand-discovery-')) return undefined;
@@ -307,7 +336,33 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
     groups.set(grant.groupId, group);
   }
   for (const [id, values] of Object.entries(picks)) {
-    if (!known.has(id) && values.length) issues.push({ field: `choice:${id}`, message: turnedOffMessage(catalog, ['choice-grants'], id.split(':')[0]) ?? 'This grant is unavailable. Enable its source or clear the selection.' });
+    if (known.has(id) || !values.length) continue;
+    const field = `choice:${id}`;
+    const grantId = id.split(':')[0];
+    const reason = archetypeRemovalMessage(catalog, id);
+    if (!reason) {
+      issues.push({ field, message: turnedOffMessage(catalog, ['choice-grants'], grantId)
+        ?? 'This grant is unavailable. Enable its source or clear the selection.' });
+      continue;
+    }
+    const original = unfilteredCatalog(catalog).choiceGrants.find((grant) => grant.id === grantId);
+    const groupId = original?.trigger ? original.groupId : 'class-features';
+    const group = groups.get(groupId) ?? {
+      id: groupId, name: catalog.choiceGroups.find(({ id }) => id === groupId)?.name ?? 'Class features',
+      slots: [], granted: [], used: 0, allowed: 0,
+    };
+    issues.push({ field, message: reason, groupId });
+    group.slots.push({
+      id, field, name: original?.name ?? grantId, source: original?.source ?? 'Saved character', poolKind: 'options',
+      allowed: 0, used: values.length, replaceable: false, reason, options: [],
+      selected: values.map((id, index) => {
+        const option = catalog.choiceOptions.find((option) => option.id === id) ?? catalog.feats.find((feat) => feat.id === id);
+        return { id, index, field: `${field}:${index}`, name: option?.name ?? turnedOffName(catalog, id) ?? id,
+          detail: [], effective: false, reason, source: catalog.sourceById[id] };
+      }),
+    });
+    group.used += values.length;
+    groups.set(groupId, group);
   }
   return { groups: [...groups.values()], selected: [...selected.values()], features, feats, issues };
 }

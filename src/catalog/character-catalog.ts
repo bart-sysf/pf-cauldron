@@ -1,14 +1,19 @@
 import { traitGrant } from '../engine/character-traits';
 import { homebrewBoon, homebrewItem, type HomebrewSource } from '../engine/homebrew';
 import type { CharacterChoices } from '../engine/character';
-import type { Catalog } from './types';
+import { archetypePicks, delayTable, effectiveArchetypes } from '../engine/archetypes';
+import type { Amount, Catalog, CharacterClass } from './types';
+
+interface ArchetypeRemoval { classId: string; grantId: string; levels?: number[]; by: string }
 
 export interface TurnedOff { name: string; source: string }
 export interface CharacterCatalog extends Catalog {
   /** `${kind}:${id}` → the entry's name and source label, for entries removed because their source is off. */
   turnedOff: Record<string, TurnedOff>;
+  archetypeRemovals: ArchetypeRemoval[];
 }
-type Choices = Pick<CharacterChoices, 'disabledSources' | 'homebrew' | 'house'>;
+type Choices = Pick<CharacterChoices, 'disabledSources' | 'homebrew' | 'house'>
+  & Partial<Pick<CharacterChoices, 'picks' | 'advancement'>>;
 
 /** Catalog list → the key kind used in `sourceIdByKind` and `turnedOff`. */
 const lists = {
@@ -24,7 +29,104 @@ const keep = 8;
 
 export const unfilteredCatalog = (catalog: Catalog) => baseCatalogs.get(catalog) ?? catalog;
 
-function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[], rarity: 'commonplace' | 'everywhere' | undefined): CharacterCatalog {
+const changeList = (current: string[], change: { add?: string[]; remove?: string[] } | undefined) =>
+  change ? [...new Set([...current.filter((id) => !change.remove?.includes(id)), ...change.add ?? []])] : current;
+
+function applyArchetypes(catalog: CharacterCatalog, choices: Choices): CharacterCatalog {
+  const applied = effectiveArchetypes(archetypePicks(catalog, choices));
+  if (!applied.length) return catalog;
+
+  const replacedSteps = new Map<string, Set<number>>();
+  const archetypeRemovals: ArchetypeRemoval[] = [];
+  const classes = catalog.classes.map((entry): CharacterClass => {
+    const picks = applied.filter(({ classId }) => classId === entry.id);
+    if (!picks.length || !entry.progression) return entry;
+    const replacements = picks.flatMap(({ option }) => option.archetype.replaces ?? []);
+    const additions = picks.flatMap(({ option }) => option.archetype.adds ?? []);
+    for (const { featureId, levels } of replacements) {
+      if (!levels) continue;
+      const key = `${entry.id}:${featureId}`;
+      const steps = replacedSteps.get(key) ?? new Set<number>();
+      for (const level of levels) steps.add(level);
+      replacedSteps.set(key, steps);
+    }
+    const levels = entry.progression.levels.map((row) => {
+      const ids = row.featureIds ?? [];
+      const removed = ids.map((id) => replacements.some(({ featureId, levels }) =>
+        featureId === id && (!levels || levels.includes(row.level))));
+      const added = additions.filter(({ level }) => row.level === level);
+      if (!removed.includes(true) && !added.length) return row;
+      return {
+        ...row,
+        features: row.features.filter((_, index) => !removed[index]).concat(added.flatMap(({ features }) => features)),
+        featureIds: ids.filter((_, index) => !removed[index]).concat(added.flatMap(({ featureIds }) => featureIds)),
+      };
+    });
+    let { classSkills, proficiencies, skillRanks } = entry;
+    const removedGrants: NonNullable<CharacterClass['archetypeChanges']>['removedGrants'] = [];
+    const bonusFeats: Record<string, string[]> = {};
+    for (const { option } of picks) {
+      const archetype = option.archetype;
+      classSkills = changeList(classSkills, archetype.classSkills);
+      if (archetype.proficiencies) proficiencies = changeList(proficiencies ?? [], archetype.proficiencies);
+      skillRanks = archetype.skillRanks ?? skillRanks;
+      for (const removal of archetype.removesGrants ?? []) {
+        removedGrants.push({ ...removal, by: option.name });
+        archetypeRemovals.push({ classId: entry.id, grantId: removal.id, levels: removal.levels, by: option.name });
+      }
+      for (const rule of archetype.bonusFeats ?? []) {
+        const ids = catalog.feats.filter(({ id, parameter, note }) =>
+          rule.feats?.includes(id) || (parameter && rule.feats?.includes(parameter.baseId))
+          || (rule.teamwork && note?.startsWith('Teamwork feat.'))).map(({ id }) => id);
+        bonusFeats[rule.grantId] = [...new Set([...bonusFeats[rule.grantId] ?? [], ...ids])];
+      }
+    }
+    return {
+      ...entry, classSkills, proficiencies, skillRanks,
+      progression: { ...entry.progression, levels }, archetypeChanges: { removedGrants, bonusFeats },
+    };
+  });
+
+  const choiceGrants = catalog.choiceGrants.filter(({ id, trigger, owner }) =>
+    trigger || owner?.kind !== 'class' || !archetypeRemovals.some(({ classId, grantId, levels }) =>
+      owner.id === classId && grantId === id && (!levels || levels.includes(1))));
+  const features = catalog.features.map((feature) => {
+    const { source } = feature;
+    if (source.kind !== 'class' || !('featureId' in source)) return feature;
+    const replaced = replacedSteps.get(`${source.classId}:${source.featureId}`);
+    if (!replaced) return feature;
+    const delay = <T extends Amount | undefined>(amount: T): T =>
+      typeof amount === 'object' && amount.table ? { ...amount, table: delayTable(amount.table, replaced) } : amount;
+    return {
+      ...feature,
+      uses: feature.uses && { ...feature.uses, amount: delay(feature.uses.amount) },
+      dc: delay(feature.dc),
+      values: feature.values?.map((value) => ({ ...value, amount: delay(value.amount) })),
+      effects: feature.effects.map((effect) => {
+        switch (effect.kind) {
+          case 'defense':
+            return { ...effect, value: delay(effect.value) };
+          case 'ability-bonus':
+          case 'skill-modifier':
+          case 'stat-modifier':
+            return { ...effect, value: delay(effect.value) };
+          default:
+            return effect;
+        }
+      }),
+    };
+  });
+  return { ...catalog, classes, features, choiceGrants, archetypeRemovals };
+}
+
+export function archetypeRemovalMessage(catalog: Catalog, slotId: string): string | undefined {
+  const [id, classId, level = '1'] = slotId.split(':');
+  const removal = (catalog as Partial<CharacterCatalog>).archetypeRemovals?.find(({ grantId, classId: owner, levels }) =>
+    id === grantId && (!classId || owner === classId) && (!levels || levels.includes(Number(level))));
+  return removal && `Replaced by ${removal.by}. Clear this choice.`;
+}
+
+function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[], rarity: 'commonplace' | 'everywhere' | undefined, choices: Choices): CharacterCatalog {
   const turnedOff: Record<string, TurnedOff> = {};
   const labels = new Map(base.manifests.map((manifest) => [manifest.id, manifest.book ?? manifest.name]));
   const catalog: Catalog = { ...base, spellGrants: {
@@ -149,7 +251,11 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
     turnedOff[`items:${item.id}`] = { name: item.name, source: (manifest && labels.get(manifest)) ?? missing.item };
     return false;
   });
-  return { ...catalog, items: kept, features, sourceById, sourceByKind, turnedOff };
+  const availableArchetypeGrants = new Set(catalog.choiceOptions.filter(({ archetype }) => archetype).map(({ grantId }) => grantId));
+  const savedArchetypeClasses = new Set(archetypePicks(base, choices).map(({ classId }) => classId));
+  catalog.choiceGrants = catalog.choiceGrants.filter(({ id, trigger }) => trigger?.kind !== 'class-level'
+    || id !== `${trigger.classId}-archetype` || availableArchetypeGrants.has(id) || savedArchetypeClasses.has(trigger.classId));
+  return applyArchetypes({ ...catalog, items: kept, features, sourceById, sourceByKind, turnedOff, archetypeRemovals: [] }, choices);
 }
 
 /** The catalog one character plays with: the bundled one minus turned-off sources, plus its enabled homebrew. */
@@ -157,16 +263,17 @@ export function characterCatalog(base: Catalog, choices: Choices): CharacterCata
   const disabled = new Set((choices.disabledSources ?? []).filter((id) => id !== 'core'));
   const homebrew = choices.homebrew ?? [];
   const rarity = choices.house?.firearms;
-  if (!homebrew.length && !disabled.size && rarity === undefined) {
+  const archetypeIds = archetypePicks(base, choices).map(({ option }) => option.id);
+  if (!homebrew.length && !disabled.size && rarity === undefined && !archetypeIds.length) {
     let result = plain.get(base);
     if (!result) {
-      result = { ...base, turnedOff: {} };
+      result = { ...base, turnedOff: {}, archetypeRemovals: [] };
       plain.set(base, result);
       baseCatalogs.set(result, base);
     }
     return result;
   }
-  const key = JSON.stringify({ d: [...disabled].sort(), h: homebrew, f: rarity ?? null });
+  const key = JSON.stringify({ d: [...disabled].sort(), h: homebrew, f: rarity ?? null, a: archetypeIds });
   let byKey = cached.get(base);
   if (!byKey) cached.set(base, byKey = new Map());
   let result = byKey.get(key);
@@ -175,7 +282,7 @@ export function characterCatalog(base: Catalog, choices: Choices): CharacterCata
     byKey.set(key, result);
     return result;
   }
-  result = build(base, disabled, homebrew, rarity);
+  result = build(base, disabled, homebrew, rarity, choices);
   baseCatalogs.set(result, base);
   byKey.set(key, result);
   while (byKey.size > keep) byKey.delete(byKey.keys().next().value!);

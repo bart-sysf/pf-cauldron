@@ -8,6 +8,7 @@ import { changePicks, type ChoiceCommand } from '../engine/choices';
 import { evaluateAdvancement, rollHitDie } from '../engine/progression';
 import { favoredOptions } from '../engine/favored';
 import { learnableSpellLevel, spellLevelFor } from '../engine/spell-progression';
+import { characterCatalog, unfilteredCatalog } from '../catalog/character-catalog';
 import { disabledSourceMatches } from '../catalog/source-search';
 import { evaluateLevelEdit, levelRows } from '../engine/level-edit';
 import { newClassPreview } from '../engine/class-preview';
@@ -54,9 +55,18 @@ const activeGroup = ref('');
 const choiceEditor = ref<InstanceType<typeof ChoiceEditor>>();
 const inspector = ref<HTMLElement>();
 const skillSearch = ref('');
-const evaluation = computed(() => editIndex.value === undefined
-  ? evaluateAdvancement(props.catalog, props.choices, props.result, draft.value)
-  : evaluateLevelEdit(props.catalog, props.choices, editIndex.value, draft.value));
+function catalogWithDraft(choices: CharacterChoices, pending: AdvancementEntry, index?: number) {
+  const advancement = index === undefined ? [...choices.advancement, pending]
+    : choices.advancement.map((entry, at) => at === index ? pending : entry);
+  return characterCatalog(unfilteredCatalog(props.catalog), { ...choices, advancement });
+}
+const draftCatalog = computed(() => catalogWithDraft(props.choices, draft.value, editIndex.value));
+const evaluation = computed(() => {
+  const catalog = draftCatalog.value;
+  if (editIndex.value !== undefined) return evaluateLevelEdit(catalog, props.choices, editIndex.value, draft.value);
+  const current = catalog === props.catalog ? props.result : evaluateCharacter(catalog, props.choices);
+  return evaluateAdvancement(catalog, props.choices, current, draft.value);
+});
 const classOptions = computed(() => {
   if (editIndex.value !== undefined) {
     const row = levelRows(props.catalog, props.choices)[editIndex.value];
@@ -207,13 +217,17 @@ async function apply() {
   try {
     const pending = JSON.parse(JSON.stringify(draft.value)) as AdvancementEntry;
     const index = editIndex.value;
-    const result = await props.session.commit((current) => index === undefined
-      ? evaluateAdvancement(props.catalog, current, evaluateCharacter(props.catalog, current), pending).commit
-      : evaluateLevelEdit(props.catalog, current, index, pending).commit);
+    const result = await props.session.commit((current) => {
+      const catalog = catalogWithDraft(current, pending, index);
+      return index === undefined
+        ? evaluateAdvancement(catalog, current, evaluateCharacter(catalog, current), pending).commit
+        : evaluateLevelEdit(catalog, current, index, pending).commit;
+    });
     if (result.ok) {
       if (index !== undefined) {
         const level = index + 2;
-        const later = evaluateCharacter(props.catalog, result.record.choices).mechanicalIssues
+        const savedCatalog = characterCatalog(unfilteredCatalog(props.catalog), result.record.choices);
+        const later = evaluateCharacter(savedCatalog, result.record.choices).mechanicalIssues
           .some((issue) => issue.level !== undefined && issue.level > level);
         flash(later ? `Saved level ${level} · Check the open actions for later levels` : `Saved level ${level}`);
       }
