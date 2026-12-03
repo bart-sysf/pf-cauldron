@@ -79,12 +79,16 @@ test.each([
   expect(customPrice(coreCatalog, { itemId, size: 'medium', ...custom })).toBe(price);
 });
 
-// Findings in the spec: customization prices these builds differently from the table, and the prices are not adjusted to pass.
-test.fails.each([
-  ['buckler', { material: 'darkwood' }, 20300],
-  ['chainmail', { material: 'mithral' }, 515000],
-] as const)('customizing %s with %o costs its table price (known mismatch)', (itemId, custom, price) => {
-  expect(customPrice(coreCatalog, { itemId, size: 'medium', ...custom })).toBe(price);
+// Accepted differences from the printed tables.
+test('the darkwood buckler follows the material rule, not the misprinted 203 gp', () => {
+  // UE prints 203 gp, which is the light wooden shield's darkwood price (3 + 50 + 150); a buckler is 5 + 50 + 150.
+  expect(customPrice(coreCatalog, { itemId: 'buckler', size: 'medium', material: 'darkwood' })).toBe(20500);
+});
+
+test('Elven chain keeps its printed price above mithral chainmail', () => {
+  // Elven chain counts as light armor outright, so it is its own item rather than a name for mithral chainmail.
+  expect(customPrice(coreCatalog, { itemId: 'chainmail', size: 'medium', material: 'mithral' })).toBe(415000);
+  expect(coreCatalog.items.find(({ id }) => id === 'elven-chain')?.price).toBe(515000);
 });
 
 const must = <T extends { ok: boolean }>(result: T): Extract<T, { ok: true }> => {
