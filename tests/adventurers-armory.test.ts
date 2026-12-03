@@ -619,3 +619,14 @@ it('round-trips modifications and the armored kilt through file exports', () => 
   broken.record.choices.inventory.entries[0].modification = 7;
   expect(storage.readImport(JSON.stringify(broken)).ok).toBe(false);
 });
+
+it('checks ammunition damage, ammunition weight, a kilted double-plated suit and barding', () => {
+  expect(validateCustomization(coreCatalog, entry('sling-bullets', { modification: 'razor-sharp' }))).toBe('Razor-sharp needs a piercing or slashing weapon.');
+  expect(applicableModifications(coreCatalog, item('sling-bullets')).map(({ id }) => id)).toEqual([]);
+  expect(validateCustomization(coreCatalog, entry('arrows', { modification: 'razor-sharp' }))).toBeUndefined();
+  expect(entryWeight(coreCatalog, entry('arrows', { modification: 'jagged-hooks' }))).toBeCloseTo(0.17);
+  const kilted = effectiveGear(coreCatalog, item<Armor>('chain-shirt'), entry('chain-shirt', { modification: 'double-plated', kilt: true }),
+    { classIds: new Set<string>(), proficiencies: new Set<string>() });
+  expect(kilted).toMatchObject({ category: 'heavy', needsAdept: 'Armor Adept (double-plated)' });
+  expect(validateCustomization(coreCatalog, entry('leather', { barding: 'medium', modification: 'nimble' }))).toBe("Barding can't take a modification or an armored kilt.");
+});

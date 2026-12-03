@@ -237,12 +237,15 @@ const choiceLabel = (modification: ItemModification, value: string) =>
   modification.choice === 'group' ? (weaponGroupNames[value as WeaponGroup] ?? value).toLowerCase() : value;
 
 /** Whether a modification may go on an item, as a message, or undefined when it fits. `choice` is checked unless it is `false`. */
-export function modificationProblem(modification: ItemModification, item: Item, choice: string | undefined | false): string | undefined {
+export function modificationProblem(catalog: Catalog, modification: ItemModification, item: Item, choice: string | undefined | false): string | undefined {
   const { name, requires } = modification;
   const kind = customKind(item);
   if (!kind || kind === 'shield' || !modification.appliesTo.includes(kind)) return `${name} only fits ${appliesText(modification.appliesTo)}.`;
   const weapon = item.type === 'weapon' ? item : undefined;
-  if (requires?.damageTypes && weapon && !requires.damageTypes.some((letter) => damageLetters(weapon).includes(letter))) {
+  // Ammunition deals the damage type of the weapons that fire it.
+  const letters = weapon ? damageLetters(weapon) : item.type === 'ammunition' ? catalog.items.flatMap((launcher) => launcher.type === 'weapon'
+    && launcher.ammo !== undefined && (launcher.ammo === item.id || launcher.ammo === item.countsAs) ? damageLetters(launcher) : []) : [];
+  if (requires?.damageTypes && (weapon || letters.length) && !requires.damageTypes.some((letter) => letters.includes(letter))) {
     return `${name} needs a ${requires.damageTypes.map((letter) => damageWords[letter]).join(' or ')} weapon.`;
   }
   if (requires?.notProjectile && weapon?.ammo) return `${name} can't go on a projectile weapon; modify its ammunition instead.`;
@@ -261,7 +264,7 @@ export function modificationProblem(modification: ItemModification, item: Item, 
 }
 /** Modifications that fit an item, in catalog order, before any choice is made. */
 export const applicableModifications = (catalog: Catalog, item: Item) =>
-  isCustomizable(item) ? catalog.modifications.filter((modification) => !modificationProblem(modification, item, false)) : [];
+  isCustomizable(item) ? catalog.modifications.filter((modification) => !modificationProblem(catalog, modification, item, false)) : [];
 const adept = (wielder: Wielder | undefined, modification: ItemModification) => Boolean(wielder?.proficiencies?.has(`armor-adept-${modification.id}`));
 
 export const isCustomized = (entry: Customization) =>
@@ -313,10 +316,11 @@ export function validateCustomization(catalog: Catalog, entry: CustomEntry, { te
   if (entry.amentum && item.id !== 'javelin') return 'An amentum fits a javelin.';
   if (entry.barding && item.type !== 'armor') return 'Only armor can be made as barding.';
   if (entry.barding && entry.spikes) return "Barding can't have armor spikes.";
+  if (entry.barding && (entry.modification || entry.kilt)) return "Barding can't take a modification or an armored kilt.";
   if (entry.modification) {
     const modification = modificationOf(catalog, entry.modification);
     if (!modification) return 'That modification is not in the catalog.';
-    const problem = modificationProblem(modification, item, entry.modificationChoice);
+    const problem = modificationProblem(catalog, modification, item, entry.modificationChoice);
     if (problem) return problem;
   }
   if (entry.kilt && !(item.type === 'armor' && item.category !== 'heavy')) return 'An armored kilt only adds to light or medium armor.';
@@ -481,7 +485,8 @@ export function entryWeight(catalog: Catalog, entry: CustomEntry): number {
   const scale = entry.size === 'small' ? 0.5 : 1;
   const modification = modificationOf(catalog, entry.modification);
   if (entry.spikes && !modification?.armor?.spikes) weight += (item.type === 'armor' ? 10 : 5) * scale;
-  if (modification) weight += modification.weight * scale;
+  // Ammunition is modified in sets of 50, so one piece carries a fiftieth of the weight.
+  if (modification) weight += (item.type === 'ammunition' ? modification.weight / 50 : modification.weight) * scale;
   if (entry.kilt) weight += 10 * scale;
   return weight;
 }
@@ -573,13 +578,16 @@ function modifyArmor(catalog: Catalog, result: Armor, item: Armor, entry: Custom
     result.checkPenalty = Math.min(0, result.checkPenalty + (change.checkPenalty ?? 0) + (drawback?.checkPenalty ?? 0));
     if (drawback?.heavier) result.category = heavier(result.category);
     if (drawback?.speed) result.speedPenalty = drawback.speed;
-    if (drawback?.heavier && result.category === 'heavy') result.needsAdept = `Armor Adept (${modification.name.toLowerCase()})`;
     if (change.note) notes.push(change.note);
     if (drawback?.note) notes.push(drawback.note);
   }
   if (entry.kilt) {
     result.bonus += 1;
     result.category = heavier(result.category);
+  }
+  // Heavy double-plated armor, also through an armored kilt, needs Armor Adept to count as worn with proficiency.
+  if (modification?.drawback?.heavier && !adept(wielder, modification) && result.category === 'heavy') {
+    result.needsAdept = `Armor Adept (${modification.name.toLowerCase()})`;
   }
   if (notes.length) result.notes = notes;
 }
