@@ -92,10 +92,13 @@ export function evaluateLoad(inventory: Inventory | undefined, catalog: Catalog,
   let weight = 0;
   for (const entry of entries) {
     if (entry.location === 'stored') continue;
+    // Animals and vehicles carry themselves, and what they hold.
+    const own = catalog.items.find(({ id }) => id === entry.itemId);
+    if (own?.type === 'gear' && (own.animal || own.container?.carrier)) continue;
     if (entry.container) {
       const holder = byKey.get(entry.container);
       const item = holder && catalog.items.find(({ id }) => id === holder.itemId);
-      if (item?.type === 'gear' && item.container?.extradimensional) continue;
+      if (item?.type === 'gear' && (item.container?.extradimensional || item.container?.carrier)) continue;
     }
     weight += entryWeight(catalog, entry) * entry.quantity;
   }

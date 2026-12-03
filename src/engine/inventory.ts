@@ -8,6 +8,7 @@ import {
   type Customization,
 } from './customization';
 import { isExtractCaster } from './extracts';
+import { animalLimits, carryingAnimal } from './mounts';
 
 export { isBasicAmmo, unitPrice, unitWeight };
 
@@ -40,7 +41,7 @@ export function allowedGrips(item: Weapon): Grip[] {
 
 /** Mundane gear that can be worn on a body slot, and weapons worn on the body. */
 export const isWearable = (item: Item | undefined) => (item?.type === 'weapon' && Boolean(item.wornAttack))
-  || (item?.type === 'gear' && !isContainer(item) && !['substance', 'component', 'food', 'entertainment', 'trade'].includes(item.section));
+  || (item?.type === 'gear' && !isContainer(item) && !['substance', 'component', 'food', 'entertainment', 'trade', 'animal', 'tack', 'transport'].includes(item.section));
 
 /** The one body slot a worn weapon goes on; a tail weapon uses the "other" slot. */
 export function wornSlotFor(item: Item | undefined): WornSlot | undefined {
@@ -153,7 +154,7 @@ export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders:
   && entry.container === other.container && !holders.has(entry.key) && !holders.has(other.key)
   && customKey(entry) === customKey(other);
 
-const customNames = ['masterwork', 'material', 'strengthened', 'enhancement', 'abilities', 'choices', 'second', 'spikes', 'throwing', 'amentum'] as const;
+const customNames = ['masterwork', 'material', 'strengthened', 'enhancement', 'abilities', 'choices', 'second', 'spikes', 'throwing', 'amentum', 'barding'] as const;
 const withoutCustom = (entry: InventoryEntry): InventoryEntry => {
   const copy = { ...entry };
   for (const name of customNames) delete copy[name];
@@ -450,6 +451,7 @@ export function equip(inventory: Inventory, catalog: Catalog, key: string, grip?
   const entry = inventory.entries.find((candidate) => candidate.key === key);
   const item = entry && find(catalog, entry.itemId);
   if (!entry || !item) return refuse('That item is no longer in your inventory.');
+  if (entry.barding) return refuse('Barding is worn by a mount. Put it on the animal instead.');
   if (item.type !== 'weapon' && item.type !== 'armor' && item.type !== 'shield' && item.type !== 'wondrous' && !isContainer(item) && !isHoldableGear(item)) {
     return refuse(`${item.name} can't be equipped.`);
   }
@@ -651,12 +653,22 @@ export function putIn(inventory: Inventory, catalog: Catalog, key: string, conta
   if (entry.location !== 'carried') return refuse('Only carried items can go in a container.');
   const count = quantity ?? entry.quantity;
   if (!Number.isInteger(count) || count < 1 || count > entry.quantity) return refuse(`Choose a quantity from 1 to ${entry.quantity}.`);
+  const contents = inventory.entries.filter((candidate) => candidate.container === containerKey);
+  const animal = carryingAnimal(holderItem);
+  if (animal && entry.barding) {
+    const size = entry.barding === 'large' ? 'Large' : 'Medium';
+    if (animal.size !== entry.barding) return refuse(`${customName(catalog, entry)} fits a ${size} mount.`);
+    if (contents.some((candidate) => candidate.barding)) return refuse(`${holderItem.name} already wears barding.`);
+  }
+  const held = contents.reduce((sum, candidate) => sum + entryWeight(catalog, candidate) * candidate.quantity, 0);
+  const total = held + entryWeight(catalog, entry) * count;
+  if (animal) {
+    const { heavy } = animalLimits(animal);
+    if (total > heavy) return refuse(`${holderItem.name} can carry up to ${heavy} lb.; this would make ${poundsText(total)} lb.`);
+  }
   const capacity = holderItem.container.pounds;
-  if (capacity !== undefined) {
-    const held = inventory.entries.filter((candidate) => candidate.container === containerKey)
-      .reduce((sum, candidate) => sum + entryWeight(catalog, candidate) * candidate.quantity, 0);
-    const total = held + entryWeight(catalog, entry) * count;
-    if (total > capacity) return refuse(`${holderItem.name} hold up to ${capacity} lb; this would make ${poundsText(total)} lb.`);
+  if (capacity !== undefined && total > capacity) {
+    return refuse(`${holderItem.name} hold up to ${capacity} lb; this would make ${poundsText(total)} lb.`);
   }
   const keys = new Set(inventory.entries.map((candidate) => candidate.key));
   let counter = 1;

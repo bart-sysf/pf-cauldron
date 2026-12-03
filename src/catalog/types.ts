@@ -658,18 +658,33 @@ export interface Shield extends ItemBase {
   fixed?: FixedGear; modes?: GearMode[];
 }
 export interface Gear extends ItemBase {
-  type: 'gear'; section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component' | 'food' | 'entertainment' | 'trade' | 'wondrous';
+  type: 'gear';
+  section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component' | 'food' | 'entertainment' | 'trade' | 'wondrous'
+    | 'animal' | 'tack' | 'transport';
   holdable?: true;
   weaponForms?: WeaponForm[];
   priceRange?: PriceRange;
   wornOnly?: true;
   kit?: { item: string; quantity?: number; spell?: string }[];
-  /** A container; `volume` is guide text, `pounds` an enforced capacity. */
-  container?: { volume?: string; pounds?: number; extradimensional?: true };
+  /** A container; `volume` is guide text, `pounds` an enforced capacity. A `carrier` is a pack animal or land vehicle. */
+  container?: { volume?: string; pounds?: number; extradimensional?: true; carrier?: true };
+  /** A bought animal; mounts and pack animals carry their size, Strength and speed. */
+  animal?: AnimalStats;
   /** Where this gear is worn. */
   wear?: Slot | 'other';
   /** Craft (alchemy) check DC for items a character can make. */
   craft?: { skill: 'craft-alchemy'; dc: number };
+}
+export type AnimalSize = 'fine' | 'diminutive' | 'tiny' | 'small' | 'medium' | 'large' | 'huge';
+export interface AnimalStats {
+  size?: AnimalSize;
+  quadruped?: true;
+  strength?: number;
+  speed?: { land: number; climb?: number; swim?: number; fly?: number; flyManeuver?: 'clumsy' | 'poor' | 'average' | 'good' | 'perfect' };
+  /** Rider sizes it can carry. */
+  riders?: ('small' | 'medium')[];
+  combatTrained?: true;
+  exoticSaddle?: true;
 }
 export interface PriceRange { min: number; max?: number }
 export interface Service extends Entity {

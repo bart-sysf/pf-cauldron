@@ -473,7 +473,7 @@ const cp = z.number().int().min(0).max(100_000_000);
 const itemBase = {
   ...entity,
   price: cp,
-  weight: z.number().min(0).max(10_000),
+  weight: z.number().min(0).max(20_000),
   smallWeight: z.enum(['half', 'quarter']).optional(),
   bundle: z.number().int().min(1).max(1000).optional(),
   singleUnit: z.literal(true).optional(),
@@ -627,13 +627,31 @@ const gear = z.strictObject({
   type: z.literal('gear'),
   holdable: z.literal(true).optional(),
   weaponForms,
-  section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component', 'food', 'entertainment', 'trade', 'wondrous']),
+  section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component', 'food', 'entertainment', 'trade', 'wondrous', 'animal', 'tack', 'transport']),
   priceRange: priceRange.optional(),
   wornOnly: z.literal(true).optional(),
   kit: z.array(z.strictObject({
     item: id, quantity: z.number().int().min(1).max(100).optional(), spell: id.optional(),
   })).min(1).optional(),
-  container: z.strictObject({ volume: z.string().trim().min(1).optional(), pounds: z.number().min(1).max(10_000).optional(), extradimensional: z.literal(true).optional() }).optional(),
+  container: z.strictObject({
+    volume: z.string().trim().min(1).optional(), pounds: z.number().min(1).max(20_000).optional(),
+    extradimensional: z.literal(true).optional(),
+    /** A pack animal or land vehicle: what it holds leaves the owner's load. */
+    carrier: z.literal(true).optional(),
+  }).optional(),
+  /** A bought animal. Mounts and pack animals carry their size, Strength and speed. */
+  animal: z.strictObject({
+    size: z.enum(['fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge']).optional(),
+    quadruped: z.literal(true).optional(),
+    strength: z.number().int().min(1).max(60).optional(),
+    speed: z.strictObject({
+      land: z.number().int().min(0), climb: z.number().int().optional(), swim: z.number().int().optional(),
+      fly: z.number().int().optional(), flyManeuver: z.enum(['clumsy', 'poor', 'average', 'good', 'perfect']).optional(),
+    }).optional(),
+    riders: z.array(z.enum(['small', 'medium'])).min(1).optional(),
+    combatTrained: z.literal(true).optional(),
+    exoticSaddle: z.literal(true).optional(),
+  }).optional(),
   /** Where this gear is worn. Clothing and items worn in one obvious place carry it. */
   wear: z.enum(['belt', 'body', 'chest', 'eyes', 'feet', 'hands', 'head', 'headband', 'neck', 'ring', 'shoulders', 'wrists', 'other']).optional(),
   /** Craft (alchemy) check DC for items a character can make. */
@@ -641,7 +659,17 @@ const gear = z.strictObject({
 }).refine(validPriceRange, priceRangeIssue).refine(
   (gear) => !gear.kit || (!gear.container && !gear.uses && !gear.wornOnly),
   { path: ['kit'], message: 'kit cannot have container, uses or wornOnly' },
-);
+).refine((gear) => !gear.animal || gear.section === 'animal', { path: ['animal'], message: 'animal needs section animal' })
+  .refine((gear) => !gear.animal?.strength || (gear.animal.size && gear.animal.speed), {
+    path: ['animal', 'strength'], message: 'strength needs size and speed',
+  })
+  .refine((gear) => !gear.animal?.riders || gear.animal.strength, { path: ['animal', 'riders'], message: 'riders needs strength' })
+  .refine((gear) => !gear.container?.carrier || (gear.animal ? gear.animal.strength : gear.section === 'transport'), {
+    path: ['container', 'carrier'], message: 'carrier needs animal.strength or section transport',
+  })
+  .refine((gear) => !(gear.container?.carrier && gear.container.extradimensional), {
+    path: ['container', 'carrier'], message: 'carrier excludes extradimensional',
+  });
 const service = z.strictObject({
   ...entity,
   price: cp,

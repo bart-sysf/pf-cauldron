@@ -140,7 +140,8 @@ function isCustomization(value: Record<string, unknown>): boolean {
       && (second.abilities === undefined || (stringList(second.abilities) && (second.abilities as string[]).length <= 12))))
     && (value.spikes === undefined || typeof value.spikes === 'boolean')
     && (value.throwing === undefined || typeof value.throwing === 'boolean')
-    && (value.amentum === undefined || typeof value.amentum === 'boolean');
+    && (value.amentum === undefined || typeof value.amentum === 'boolean')
+    && (value.barding === undefined || value.barding === 'medium' || value.barding === 'large');
 }
 const wornIds = ['head', 'headband', 'eyes', 'neck', 'shoulders', 'body', 'chest', 'belt', 'wrists', 'hands', 'ring', 'feet', 'other'];
 const bonusTypeIds = ['untyped', 'dodge', 'morale', 'enhancement', 'deflection', 'natural', 'racial', 'insight', 'luck',
@@ -309,6 +310,7 @@ function isCombatSession(value: Record<string, unknown>): boolean {
 function isMounted(value: unknown): boolean {
   return object(value) && (value.mount === 'companion' || value.mount === 'other')
     && (value.speed === undefined || whole(value.speed, 5, 120))
+    && (value.key === undefined || (typeof value.key === 'string' && value.key.length > 0 && value.key.length <= 120))
     && (value.move === undefined || value.move === 'double' || value.move === 'run');
 }
 function isHouse(value: unknown): boolean {
