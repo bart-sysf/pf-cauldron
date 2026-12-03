@@ -309,3 +309,11 @@ it('rejects a worn weapon that needs two hands or is ranged', () => {
   expect(() => loadCatalog({ ...files, 'core/test.yaml': bad('category: ranged, hands: 1') })).toThrow(/wornAttack/);
   expect(() => loadCatalog({ ...files, 'core/test.yaml': bad('category: light, hands: 1') })).not.toThrow();
 });
+
+it('counts a worn tailblade beside a racial natural attack, so neither adds 1½ × Str', () => {
+  const choices = character([worn('ratfolk-tailblade', 'other')], { raceId: 'tengu' });
+  expect(line(choices, 'Ratfolk tailblade')).toMatchObject({ damage: '1d3+2' });
+  const bite = line(choices, 'Bite')!;
+  expect(bite.damage).toBe('1d3+2');
+  expect(bite.breakdown.damage.map(({ label }) => label)).not.toContain('Str ×1.5 (sole natural attack)');
+});

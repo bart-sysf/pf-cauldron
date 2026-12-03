@@ -575,6 +575,14 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   if (input.unarmed) lines.push(make('unarmed-strike', unarmedStrike, { size, strengthRating: undefined }, 'main', 'melee', true, input.unarmed));
   // A natural attack is primary: 1½ × Str when it is the only one and no weapon is wielded. While a manufactured weapon is
   // wielded it is secondary at −5 with ½ × Str. Natural attacks get no iterative attacks.
+  // Weapons worn on the body attack without a hand. Head and feet weapons work like an off-hand weapon beside a wielded one;
+  // a tail weapon follows the natural attack rule.
+  const wornWeapons = (input.inventory?.entries ?? []).flatMap((entry) => {
+    if (entry.location !== 'equipped' || !entry.worn) return [];
+    const item = catalog.items.find(({ id }) => id === entry.itemId);
+    return item?.type === 'weapon' && item.wornAttack ? [{ entry, weapon: item }] : [];
+  });
+  const tails = wornWeapons.filter(({ weapon }) => weapon.wornAttack === 'tail').length;
   const natural = input.natural ?? [];
   const wielding = equipped.length > 0;
   for (const attack of natural) {
@@ -583,7 +591,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       damage: attack.damage, critical: { threat: 20, multiplier: 2 }, damageType: attack.damageType, special: [], hands: 1,
       strength: 'full', groups: ['natural'], made: [], finesse: true,
     };
-    const damageGrip = wielding ? 'off' as const : natural.length === 1 ? 'two-handed' as const : 'main' as const;
+    const damageGrip = wielding ? 'off' as const : natural.length + tails === 1 ? 'two-handed' as const : 'main' as const;
     // Passing `unarmed` keeps the stub out of weapon customization and proficiency: natural attacks are always proficient.
     const line = make(`natural-${attack.id}`, weapon, { size, strengthRating: undefined }, 'main', 'melee', true, {}, damageGrip);
     const secondary = wielding ? -5 : 0;
@@ -598,14 +606,6 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       },
     });
   }
-  // Weapons worn on the body attack without a hand. Head and feet weapons work like an off-hand weapon beside a wielded one;
-  // a tail weapon follows the natural attack rule.
-  const wornWeapons = (input.inventory?.entries ?? []).flatMap((entry) => {
-    if (entry.location !== 'equipped' || !entry.worn) return [];
-    const item = catalog.items.find(({ id }) => id === entry.itemId);
-    return item?.type === 'weapon' && item.wornAttack ? [{ entry, weapon: item }] : [];
-  });
-  const tails = wornWeapons.filter(({ weapon }) => weapon.wornAttack === 'tail').length;
   for (const { entry, weapon } of wornWeapons) {
     if (weapon.wornAttack !== 'tail') {
       lines.push(make(entry.key, weapon, entry, 'main', 'melee', true, undefined, wielding ? 'off' : 'main'));
@@ -616,10 +616,15 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const asNatural: Weapon = { ...weapon, category: 'one-handed', finesse: true };
     const line = make(entry.key, asNatural, entry, 'main', 'melee', true, undefined, damageGrip);
     const secondary = wielding ? -5 : 0;
+    const label = (part: BreakdownPart) => part.label === strengthLabel(asNatural, 'melee', damageGrip, strength)
+      ? { ...part, label: damageGrip === 'off' ? 'Str ×½ (secondary)' : damageGrip === 'two-handed' ? 'Str ×1.5 (sole natural attack)' : 'Str' } : part;
     lines.push({
       ...line, category: weapon.category, hit: line.hit + secondary, attacks: [line.hit + secondary],
       notes: [...line.notes, ...(wielding ? ['Secondary while wielding weapons'] : [])],
-      breakdown: { ...line.breakdown, attack: [...line.breakdown.attack, ...(secondary ? [{ label: 'Secondary natural attack', value: secondary }] : [])] },
+      breakdown: {
+        attack: [...line.breakdown.attack, ...(secondary ? [{ label: 'Secondary natural attack', value: secondary }] : [])],
+        damage: line.breakdown.damage.map(label),
+      },
     });
   }
 
