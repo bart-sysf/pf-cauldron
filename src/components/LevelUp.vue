@@ -34,6 +34,7 @@ const props = defineProps<{
   focusField?: string;
 }>();
 const emit = defineEmits<{ applied: []; reload: [] }>();
+const snapshotsHref = computed(() => `${characterHref({ mode: 'settings' }, props.session.id)}#snapshots`);
 
 // Editing level n replaces advancement[n - 2]; the character as it stood before that level is the basis.
 const editIndex = computed(() => props.editLevel !== undefined && props.editLevel <= props.result.totalLevel ? props.editLevel - 2 : undefined);
@@ -254,6 +255,7 @@ async function apply() {
   <div v-else-if="block" class="form-section">
     <p role="status">{{ block }}</p>
   </div>
+  <p v-if="editLevel === undefined && !block" class="section-note level-up-snapshot">Want to keep this version? <a :href="snapshotsHref">Save a snapshot</a> before you level up, so you can roll back.</p>
   <div v-if="!block && !noSuchLevel && earlier.length" class="earlier-actions">
     <p>{{ earlier.length }} open {{ earlier.length === 1 ? 'action' : 'actions' }} from earlier levels won't block this level up.
       <button type="button" class="button button-secondary" :aria-expanded="earlierOpen" aria-controls="earlier-actions-list"
