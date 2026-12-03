@@ -15,6 +15,7 @@ import { fullRestHealing, rest, restPresets, spendUse, spentUseCount, useSlot } 
 import { icons } from '../icons';
 import RestoreSpellSheet from './RestoreSpellSheet.vue';
 import WitchHexes from './WitchHexes.vue';
+import AfflictionsPanel from './AfflictionsPanel.vue';
 import AlchemistPowers from './AlchemistPowers.vue';
 import AlchemistExtracts from './AlchemistExtracts.vue';
 import InspirationPanel from './InspirationPanel.vue';
@@ -218,7 +219,8 @@ function applyRest() {
     return;
   }
   if (locked.value) return;
-  const next = rest(props.catalog, props.choices, amount, companionHealing.value, preset.value.endsWith('day') ? 24 : 8, Boolean(props.result.progression.grit));
+  const next = rest(props.catalog, props.choices, amount, companionHealing.value, preset.value.endsWith('day') ? 24 : 8, Boolean(props.result.progression.grit),
+    presets.value.find((entry) => entry.id === preset.value)?.mult ?? 1);
   props.session.choices.activeStates = next.activeStates;
   props.session.choices.session = next.session;
   if (next.spells) props.session.choices.spells = next.spells;
@@ -347,6 +349,7 @@ function applyRest() {
     </template>
   </section>
 
+  <AfflictionsPanel v-bind="props" />
   <WitchHexes v-bind="props" />
   <AlchemistPowers v-bind="props" />
   <InspirationPanel v-bind="props" />

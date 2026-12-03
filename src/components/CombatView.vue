@@ -21,6 +21,7 @@ import WitchHexes from './WitchHexes.vue';
 import AlchemistPowers from './AlchemistPowers.vue';
 import AlchemistExtracts from './AlchemistExtracts.vue';
 import TableStatus from './TableStatus.vue';
+import AfflictionsPanel from './AfflictionsPanel.vue';
 import type { TableProps } from './useTable';
 
 const props = defineProps<TableProps & { wide: boolean }>();
@@ -50,6 +51,7 @@ const extractIds = computed(() => extractClassIds(props.result.progression.class
     </div>
     <aside class="equipment-side" aria-label="Defense and status">
       <TableStatus v-bind="shared" />
+      <AfflictionsPanel v-bind="shared" />
       <TableCompanion v-bind="shared" />
       <DefensePanel v-bind="full" />
       <TableSaves v-bind="shared" />
@@ -59,6 +61,7 @@ const extractIds = computed(() => extractClassIds(props.result.progression.class
   </div>
   <div v-else class="table-stack">
     <TableStatus v-bind="shared" />
+    <AfflictionsPanel v-bind="shared" />
     <TableCompanion v-bind="shared" />
     <AttacksPanel v-bind="full" />
     <ActivatedItems v-bind="shared" />

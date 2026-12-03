@@ -490,6 +490,22 @@ const itemBase = {
 };
 const diceText = z.string().regex(/^\d+(?:d\d+)?$/);
 const dicePair = z.strictObject({ small: diceText, medium: diceText });
+const poisonInterval = z.strictObject({ count: z.number().int().min(1).max(60), unit: z.enum(['round', 'minute', 'hour', 'day']) });
+const poisonStats = z.strictObject({
+  type: z.enum(['contact', 'ingested', 'inhaled', 'injury']),
+  dc: z.number().int().min(1).max(60),
+  onset: z.string().trim().min(1).optional(),
+  every: poisonInterval.optional(),
+  saves: z.union([z.number().int().min(1).max(100), diceText]).optional(),
+  cure: z.number().int().min(1).max(5).optional(),
+  effect: z.string().trim().min(1),
+  damage: z.array(z.strictObject({
+    target: z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha', 'hp']),
+    amount: z.union([z.number().int().min(1), diceText]),
+    drain: z.literal(true).optional(),
+    when: z.enum(['initial', 'secondary']).optional(),
+  }).refine((entry) => !(entry.drain && entry.target === 'hp'), { path: ['drain'], message: 'hit points cannot be drained' })).optional(),
+}).refine((poison) => poison.saves === undefined || poison.every, { path: ['saves'], message: 'saves needs every' });
 const multiplier = z.union([z.literal(2), z.literal(3), z.literal(4)]);
 const weaponMade = z.array(z.enum(['metal', 'wood', 'haft']));
 const armorMade = z.array(z.enum(['metal', 'metal-parts', 'wood', 'leather', 'hide', 'cloth', 'bone', 'stone'])).min(1);
@@ -627,7 +643,7 @@ const gear = z.strictObject({
   type: z.literal('gear'),
   holdable: z.literal(true).optional(),
   weaponForms,
-  section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component', 'food', 'entertainment', 'trade', 'wondrous', 'animal', 'tack', 'transport']),
+  section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component', 'food', 'entertainment', 'trade', 'wondrous', 'animal', 'tack', 'transport', 'poison']),
   priceRange: priceRange.optional(),
   wornOnly: z.literal(true).optional(),
   kit: z.array(z.strictObject({
@@ -656,6 +672,10 @@ const gear = z.strictObject({
   wear: z.enum(['belt', 'body', 'chest', 'eyes', 'feet', 'hands', 'head', 'headband', 'neck', 'ring', 'shoulders', 'wrists', 'other']).optional(),
   /** Craft (alchemy) check DC for items a character can make. */
   craft: z.strictObject({ skill: z.literal('craft-alchemy'), dc: z.number().int().min(5).max(40) }).optional(),
+  /** A poison's affliction statistics. */
+  poison: poisonStats.optional(),
+  /** Antivenom: made for one poison and priced at half of it. */
+  antivenom: z.literal(true).optional(),
 }).refine(validPriceRange, priceRangeIssue).refine(
   (gear) => !gear.kit || (!gear.container && !gear.uses && !gear.wornOnly),
   { path: ['kit'], message: 'kit cannot have container, uses or wornOnly' },
@@ -669,7 +689,8 @@ const gear = z.strictObject({
   })
   .refine((gear) => !(gear.container?.carrier && gear.container.extradimensional), {
     path: ['container', 'carrier'], message: 'carrier excludes extradimensional',
-  });
+  })
+  .refine((gear) => Boolean(gear.poison) === (gear.section === 'poison'), { path: ['poison'], message: 'poison needs section poison and section poison needs poison' });
 const service = z.strictObject({
   ...entity,
   price: cp,

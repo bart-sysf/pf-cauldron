@@ -1,0 +1,10 @@
+# Pathfinder RPG Ultimate Wilderness. See PROVENANCE.md.
+kind: conditions
+entries:
+  - id: item-antivenom
+    name: "Antivenom"
+    category: buff
+    itemOnly: true
+    summary: "+8 alchemical on Fortitude saves against the poison it was made for, dropping by 1 each hour for 8 hours."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 8, bonusType: alchemical, vs: "the antivenom's poison" }

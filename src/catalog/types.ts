@@ -660,7 +660,7 @@ export interface Shield extends ItemBase {
 export interface Gear extends ItemBase {
   type: 'gear';
   section: 'adventuring' | 'substance' | 'tool' | 'clothing' | 'component' | 'food' | 'entertainment' | 'trade' | 'wondrous'
-    | 'animal' | 'tack' | 'transport';
+    | 'animal' | 'tack' | 'transport' | 'poison';
   holdable?: true;
   weaponForms?: WeaponForm[];
   priceRange?: PriceRange;
@@ -674,6 +674,35 @@ export interface Gear extends ItemBase {
   wear?: Slot | 'other';
   /** Craft (alchemy) check DC for items a character can make. */
   craft?: { skill: 'craft-alchemy'; dc: number };
+  /** A poison's affliction statistics; only with `section: 'poison'`. */
+  poison?: PoisonStats;
+  /** Antivenom: made for one poison and priced at half of it. */
+  antivenom?: true;
+}
+export type PoisonType = 'contact' | 'ingested' | 'inhaled' | 'injury';
+export type AfflictionUnit = 'round' | 'minute' | 'hour' | 'day';
+export interface AfflictionInterval { count: number; unit: AfflictionUnit }
+export interface PoisonDamage {
+  /** An ability id or `hp`. */
+  target: AbilityId | 'hp';
+  /** A whole number or dice text such as `1d2`. */
+  amount: number | string;
+  drain?: true;
+  /** `initial` applies on the first failed save only, `secondary` on every later one; absent on every failed save. */
+  when?: 'initial' | 'secondary';
+}
+export interface PoisonStats {
+  type: PoisonType;
+  dc: number;
+  onset?: string;
+  /** The save interval; absent means a single save. */
+  every?: AfflictionInterval;
+  /** Ongoing saves: a number or dice text; absent means until cured. */
+  saves?: number | string;
+  /** Consecutive saves to cure; absent means none. */
+  cure?: number;
+  effect: string;
+  damage?: PoisonDamage[];
 }
 export type AnimalSize = 'fine' | 'diminutive' | 'tiny' | 'small' | 'medium' | 'large' | 'huge';
 export interface AnimalStats {

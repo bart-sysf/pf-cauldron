@@ -177,6 +177,9 @@ export interface SheetInput {
   extraGrit?: number;
   spentKi?: number;
   mounted?: boolean;
+  /** Ability damage lowers the modifier by 1 per 2 points; drain lowers the score. */
+  abilityDamage?: TableSession['abilityDamage'];
+  abilityDrain?: TableSession['abilityDrain'];
   sourcedEffects: readonly SourcedEffect[];
   base: { bab: number; fort: number; ref: number; will: number };
   hasClass: boolean;
@@ -385,8 +388,10 @@ export function evaluateSheet(input: SheetInput) {
   }
   const current = {} as Scores;
   for (const id of abilityIds) {
-    const score = input.scores[id].score === null ? null : input.scores[id].score! + stack(abilityBonuses.get(id) ?? []);
-    current[id] = { score, modifier: modifierOf(score) };
+    const score = input.scores[id].score === null ? null
+      : input.scores[id].score! + stack(abilityBonuses.get(id) ?? []) - (input.abilityDrain?.[id] ?? 0);
+    const modifier = modifierOf(score);
+    current[id] = { score, modifier: modifier === null ? null : modifier - Math.floor((input.abilityDamage?.[id] ?? 0) / 2) };
   }
   const modifiers = Object.fromEntries(abilityIds.map((id) => [id, current[id].modifier])) as Modifiers;
 

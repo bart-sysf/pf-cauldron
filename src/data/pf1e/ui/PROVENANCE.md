@@ -74,4 +74,4 @@ individual Archives of Nethys wondrous item entries.
 
 ## Mundane gear
 
-`items-gear.yaml` adds 30 records from the Archives of Nethys equipment entries collected on 2026-12-03, including three puzzle heel variants and the Vigilante's kit. The rules notes use original wording. Poison lip paint is deferred to the poisons spec.
+`items-gear.yaml` adds 31 records from the Archives of Nethys equipment entries collected on 2026-12-03, including three puzzle heel variants and the Vigilante's kit. The rules notes use original wording. Poison lip paint (collected on 2026-12-03) is adventuring gear; the poison mixed into it is bought separately, and its delivery stays in the note.

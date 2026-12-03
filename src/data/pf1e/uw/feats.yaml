@@ -761,3 +761,29 @@ entries:
       - { kind: feat, id: dodge }
       - { kind: minimum-bab, value: 6 }
     effects: []
+  - id: natural-poison-harvester
+    name: "Natural Poison Harvester"
+    category: general
+    note: "+2 on Craft (alchemy) checks to preserve poison harvested from creatures, and poison you preserve this way has its DC raised by 2."
+    prerequisites:
+      - { kind: skill-ranks, id: craft-alchemy, value: 6 }
+      - { kind: skill-ranks, id: survival, value: 6 }
+    effects: []
+  - id: improved-natural-poison-harvester
+    name: "Improved Natural Poison Harvester"
+    category: general
+    note: "A successful harvest from a dead creature or hazard gives 1d4 extra doses."
+    prerequisites:
+      - { kind: feat, id: natural-poison-harvester }
+      - { kind: skill-ranks, id: craft-alchemy, value: 9 }
+      - { kind: skill-ranks, id: survival, value: 9 }
+    effects: []
+  - id: natural-poison-antitoxin
+    name: "Natural Poison Antitoxin"
+    category: general
+    note: "Antitoxin you make from a harvested poison lasts 4 hours, plus 1 hour per 5 by which your Craft (alchemy) check beats the DC."
+    prerequisites:
+      - { kind: feat, id: natural-poison-harvester }
+      - { kind: skill-ranks, id: craft-alchemy, value: 8 }
+      - { kind: skill-ranks, id: survival, value: 8 }
+    effects: []

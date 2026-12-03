@@ -546,3 +546,12 @@ entries:
     price: 1000
     weight: 10
     note: "Made for one kind of animal. +2 on Handle Animal checks with an animal of that kind wearing it."
+  - id: poison-tattoo
+    name: "Poison tattoo"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "A henna-like tattoo that raises the DC of the next weapon a vishkanya envenoms by 2, then fades. Craft (alchemy) DC 20."

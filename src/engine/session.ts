@@ -3,6 +3,7 @@ import { customStatNames, emptySession, evaluateCharacter, type CharacterChoices
 import { combatOptionNames, optionDisabled, optionEffects, type OptionContext } from './combat';
 import type { FeatureView, SourcedEffect, StateView } from './features';
 import { advanceMutagen } from './alchemist';
+import { healAbilityDamage } from './afflictions';
 import { activationSheet, activationSuspended, endEncounterActivations, rebaseActivations, restActivations, startTurnActivations } from './activation';
 import { subdomainRageId } from './domains';
 
@@ -189,7 +190,8 @@ function clearEncounterStates(catalog: Catalog, active: CharacterChoices['active
 }
 
 /** Settles a rest: heals, clears temporary effects, restores uses, and ends buffs and fatigue. */
-export function rest(catalog: Catalog, choices: CharacterChoices, healed: number, companionHealed = 0, restHours = 8, gritAccess?: boolean): CharacterChoices {
+export function rest(catalog: Catalog, choices: CharacterChoices, healed: number, companionHealed = 0, restHours = 8, gritAccess?: boolean,
+  abilityHeal = 1): CharacterChoices {
   const session = choices.session ?? emptySession();
   const { companion, mounted: _mounted, magus: _magus, ...combatless } = clearCombat(session);
   const companionDamage = Math.max(0, (companion?.damage ?? 0) - Math.max(0, companionHealed));
@@ -221,7 +223,7 @@ export function rest(catalog: Catalog, choices: CharacterChoices, healed: number
   }
   const renewed = restActivations(catalog, { ...next, inventory: choices.inventory }, restHours);
   const { itemActivations: _records, rechargedToday: _recharged, activationEvents: _events, ...remaining } = next.session!;
-  next.session = { ...remaining, ...(renewed.session!.itemActivations ? { itemActivations: renewed.session!.itemActivations } : {}) };
+  next.session = healAbilityDamage({ ...remaining, ...(renewed.session!.itemActivations ? { itemActivations: renewed.session!.itemActivations } : {}) }, abilityHeal);
   if (renewed.inventory) next.inventory = renewed.inventory;
   if (choices.inventory) {
     const perDay = new Set(catalog.items.filter((item) => item.uses?.per === 'day').map(({ id }) => id));

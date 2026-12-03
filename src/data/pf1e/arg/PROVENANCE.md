@@ -61,3 +61,7 @@ Sources.
 ## Mounts and tack
 
 `items-gear.yaml` adds the training harness. `reprints-mounts.yaml` lists the riding dire bat and riding gecko records, which Ultimate Equipment owns, so they stay available when only one of the two books is on. The training whip goes to the racial options spec, because it is a weapon with a 10 ft. reach that the weapon model has no field for. Collected on 2026-12-03 from the Archives of Nethys equipment entries, with original notes.
+
+## Poisons
+
+`items-poisons.yaml` adds black spider marsh poison and spellscorch, and `items-gear.yaml` the poison tattoo, collected on 2026-12-03 from the Archives of Nethys poison and equipment entries, with original notes. The tattoo's DC increase stays in its note.

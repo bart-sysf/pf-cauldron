@@ -1440,3 +1440,30 @@ summary.sync-link-heading { cursor: pointer; }
   html, body { background: #fff !important; color: #000 !important; }
   .print-page { padding: 0 !important; margin: 0 !important; background: #fff !important; }
 }
+
+/* Poisons, afflictions and ability damage */
+.inv-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: .4rem; }
+.poison-exposure, .affliction-result { display: grid; gap: .5rem; margin-block: .5rem; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: .5rem; }
+.poison-exposure p, .affliction-result p { margin: 0; }
+.affliction-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+.affliction { display: grid; gap: .4rem; padding-block: .5rem; border-block-start: 1px solid var(--line); }
+.affliction:first-child { border-block-start: 0; }
+.affliction-main { display: grid; min-width: 0; }
+.affliction-main small { color: var(--muted); }
+.affliction-damage { display: grid; gap: .5rem; }
+.inline-pair { display: flex; gap: .4rem; }
+.inline-pair > * { min-width: 0; flex: 1 1 0; }
+.ability-losses { margin-block-start: .6rem; }
+.ability-losses > .section-note { margin-block: .4rem 0; }
+.loss-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.loss-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.loss-chip { cursor: default; display: inline-flex; align-items: center; }
+.loss-button { min-height: 2.75rem; }
+.loss-warning { flex-basis: 100%; margin: 0; }
+.weapon-poison { display: grid; gap: .3rem; margin-block: .3rem; }
+.weapon-poison .weapon-note { margin: 0; }
+.harvest-dc { margin-block: .5rem 0; }
+@media (max-width: 24rem) {
+  .inv-list li:has(.inv-actions) { grid-template-columns: minmax(0, 1fr) auto; }
+  .inv-list li:has(.inv-actions) .inv-actions { grid-column: 1 / -1; justify-content: start; }
+}

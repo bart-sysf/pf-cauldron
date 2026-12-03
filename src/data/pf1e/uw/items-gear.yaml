@@ -326,3 +326,13 @@ entries:
     animal: { size: large, quadruped: true, strength: 19, speed: { land: 20, fly: 60, flyManeuver: good }, riders: [small, medium], combatTrained: true, exoticSaddle: true }
     container: { carrier: true }
     note: "A riding bee queen trained for combat. Needs an exotic saddle."
+  - id: antivenom
+    name: "Antivenom"
+    type: gear
+    section: substance
+    price: 0
+    weight: 0
+    consumable: true
+    antivenom: true
+    onUse: { condition: item-antivenom }
+    note: "Made for one poison. It neutralizes your first exposure to that poison and gives +8 alchemical on later saves against it, dropping by 1 each hour for 8 hours. Costs half the poison's price."

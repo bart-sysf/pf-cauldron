@@ -9,13 +9,13 @@ Catalog values follow the Cauldron ledger for the [Archives of Nethys source ind
 The spell text links to individual rules entries. Feat and equipment notes
 summarize the published mechanics in original wording.
 
-- `feats.yaml` contains 90 feats. `features-feats.yaml` provides four style
+- `feats.yaml` contains 93 feats. `features-feats.yaml` provides four style
   stances. `class-choice-options.yaml` adds four teamwork feats each to the
   cavalier and inquisitor choices.
 - `spells.yaml` contains 49 spells with the levels Cauldron supports. Oracles
   use cleric levels, and alchemists use extracts. `texts/spells.yaml` contains
   their stat lines and summaries.
-- `items-gear.yaml` contains 42 mundane items, `items-wondrous.yaml` contains
+- `items-gear.yaml` contains 43 mundane items, `items-wondrous.yaml` contains
   10 wondrous items, and `item-abilities.yaml` contains three magic properties.
 
 ## Deferred entries
@@ -39,13 +39,10 @@ summarize the published mechanics in original wording.
 | [Greater Wilding Strike](https://aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Wilding%20Strike) | First-level-only and alignment prerequisites |
 | [Green Tongue](https://aonprd.com/FeatDisplay.aspx?ItemName=Green%20Tongue) | Wilderness race prerequisite |
 | [Group Shared Spells](https://aonprd.com/FeatDisplay.aspx?ItemName=Group%20Shared%20Spells) | Companion effective-level, selected feature, or creature-specific prerequisite |
-| [Improved Natural Poison Harvester](https://aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Natural%20Poison%20Harvester) | Harvesting or wilderness subsystem |
 | [Improved Wilding Strike](https://aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Wilding%20Strike) | First-level-only and alignment prerequisites |
 | [Inner Light (UW)](https://aonprd.com/FeatDisplay.aspx?ItemName=Inner%20Light%20%28UW%29) | Wilderness race prerequisite |
 | [Intimidate Animals](https://aonprd.com/FeatDisplay.aspx?ItemName=Intimidate%20Animals) | Missing Greater Wild Empathy prerequisite |
 | [Kudzu Grappler](https://aonprd.com/FeatDisplay.aspx?ItemName=Kudzu%20Grappler) | Wilderness race prerequisite |
-| [Natural Poison Antitoxin](https://aonprd.com/FeatDisplay.aspx?ItemName=Natural%20Poison%20Antitoxin) | Harvesting or wilderness subsystem |
-| [Natural Poison Harvester](https://aonprd.com/FeatDisplay.aspx?ItemName=Natural%20Poison%20Harvester) | Harvesting or wilderness subsystem |
 | [Night Sky Hex](https://aonprd.com/FeatDisplay.aspx?ItemName=Night%20Sky%20Hex) | Selected hex and patron dependencies |
 | [Photosynthetic Healing](https://aonprd.com/FeatDisplay.aspx?ItemName=Photosynthetic%20Healing) | Wilderness race prerequisite |
 | [Reactive Reversion](https://aonprd.com/FeatDisplay.aspx?ItemName=Reactive%20Reversion) | Wilderness race prerequisite |
@@ -78,7 +75,6 @@ summarize the published mechanics in original wording.
 | [Wooden Wing Shield](https://aonprd.com/SpellDisplay.aspx?ItemName=Wooden%20Wing%20Shield) | Gathlain spell access |
 | [Angelstep](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Angelstep) | Herbalism subsystem |
 | [Animal repellent](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Animal%20repellent) | Race, companion or Shifter equipment |
-| [Antivenom](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Antivenom) | Poison-specific variable pricing and crafting |
 | [Black Amaranth](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Black%20Amaranth) | Herbalism subsystem |
 | [Bloody Mandrake](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Bloody%20Mandrake) | Herbalism subsystem |
 | [Bone Reed](https://aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Bone%20Reed) | Herbalism subsystem |
@@ -104,10 +100,18 @@ summarize the published mechanics in original wording.
 | [Propagation Pod](https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Propagation%20Pod) | Race, companion or Shifter equipment |
 
 The Shifter, new races and archetypes, new class choices, companions and mounts,
-ritual casting, herbalism, poison harvesting, magic plant cultivation,
+ritual casting, herbalism, magic plant cultivation,
 exploration, and hazards are outside this catalog. Terrain and encounter
 outcomes and activated effects are described in the rules notes.
 
 ## Riding bees
 
 `items-gear.yaml` adds the four riding bee rows (worker and queen, each also combat trained), collected on 2026-12-03 from the Archives of Nethys equipment entries, with original notes. Their `animal` blocks use the giant bee and giant queen bee statistics. A worker carries a Small rider; a queen carries a Small or Medium rider. Both need an exotic saddle and can't fly in medium or heavy barding.
+
+## Poisons and harvesting
+
+Collected on 2026-12-03 from the Archives of Nethys poison, equipment and feat entries and the "Harvesting Poison" rules (pg. 142), with original notes.
+
+- `items-poisons.yaml` adds 14 poisons (`section: poison`). Each `poison` block holds the type, save DC, onset, save frequency, number of saves, consecutive saves to cure, the effect and its ability or hit point damage. Jackalroot essence keeps its `1d6` rounds as dice text; the player enters the roll.
+- `items-gear.yaml` adds Antivenom (`antivenom: true`). Its price is half the poison it is made for, chosen when it is bought. `conditions.yaml` adds its buff, `item-antivenom`.
+- `feats.yaml` adds Natural Poison Harvester, Improved Natural Poison Harvester and Natural Poison Antitoxin. The harvest helper on the Inventory page applies the harvesting rules and the first two feats.

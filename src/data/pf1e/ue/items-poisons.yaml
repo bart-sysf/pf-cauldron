@@ -1,0 +1,30 @@
+# Pathfinder RPG Ultimate Equipment poisons. See PROVENANCE.md.
+kind: items
+entries:
+  - id: azure-lily-pollen
+    name: "Azure lily pollen"
+    type: gear
+    section: poison
+    price: 150000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    poison: { type: inhaled, dc: 15, every: { count: 1, unit: minute }, saves: 2, cure: 1, effect: "Nauseated for 1 minute at first, then paralyzed for 2d4 hours" }
+  - id: indigo-dreams
+    name: "Indigo dreams"
+    type: gear
+    section: poison
+    price: 15000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 13 }
+    poison: { type: ingested, dc: 13, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 6, cure: 2, effect: "1d3 Wis damage", damage: [{ target: wis, amount: "1d3" }] }
+  - id: swampseer-poison
+    name: "Swampseer poison"
+    type: gear
+    section: poison
+    price: 40000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 18 }
+    poison: { type: ingested, dc: 18, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 3, cure: 2, effect: "1d4 Wis damage at first, then 1d2 Wis damage and confused for 1 minute", damage: [{ target: wis, amount: "1d4", when: initial }, { target: wis, amount: "1d2", when: secondary }] }

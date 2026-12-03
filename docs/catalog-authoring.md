@@ -90,6 +90,24 @@ entries:
 
 Items can set `consumable: true` (spent one at a time and removed at zero) or `uses: { count: 10 }` (a counter that stays at zero; `per: day` restores it on rest). A `type: spell-item` item with `form: potion`, `scroll` or `wand` lets the player pick a spell; code prices it from the spell level and caster level, so its `price` is 0. Spells with `potion: true` are offered as potions. Wands take spells of 4th level or lower and 50 charges.
 
+## Poisons and antivenom
+
+A poison is `type: gear` with `section: poison` and a `poison` block; each needs the other. The block holds `type` (`contact`, `ingested`, `inhaled` or `injury`), the Fortitude `dc`, an optional `onset` text, `every` (the save interval as `{ count, unit }` with `round`, `minute`, `hour` or `day`; omit it for a single save), `saves` (the number of ongoing saves, or dice text such as `1d6` the player rolls; it needs `every`, and without it the poison lasts until cured), `cure` (consecutive saves to end it; omit for none), the `effect` in plain words and an optional `damage` list. Each damage entry names a `target` ability or `hp`, an `amount` (a number or dice text), `drain: true` for ability drain (not for `hp`), and `when: initial` or `when: secondary` when it applies only on the first or on later failed saves. The Shop and Inventory show the block as one line, the affliction tracker runs the saves, and failed saves ask the player for the rolled damage.
+
+```yaml
+  - id: medium-spider-venom
+    name: "Medium spider venom"
+    type: gear
+    section: poison
+    price: 15000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 14 }
+    poison: { type: injury, dc: 14, every: { count: 1, unit: round }, saves: 4, cure: 1, effect: "1d2 Str damage", damage: [{ target: str, amount: "1d2" }] }
+```
+
+`antivenom: true` marks gear that is made for one poison. The shop asks which poison, prices it at half that poison's price (so its own `price` is 0) and names it after the poison, and each poison makes its own stack.
+
 ## Containers, animals and vehicles
 
 A `type: gear` item can set `container`: `volume` is guide text, `pounds` an enforced capacity (1 to 20,000), and `extradimensional: true` keeps the contents out of the owner's load. `carrier: true` marks a pack animal or land vehicle: once equipped, it holds gear like a backpack, and neither it nor its contents count toward the owner's load. A carrier can't be extradimensional. A carrier without an `animal` needs `section: transport`; a vehicle without `pounds` has no limit.

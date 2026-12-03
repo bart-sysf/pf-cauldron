@@ -13,6 +13,7 @@ import { turnedOffMessage } from '../catalog/character-catalog';
 import type { SourcedEffect } from './features';
 import type { Customization } from './customization';
 import type { HomebrewSource } from './homebrew';
+import type { Affliction } from './afflictions';
 
 export { abilityNames };
 export const alignments = ['', ...alignmentNames] as const;
@@ -115,6 +116,14 @@ export interface InventoryEntry extends Customization {
   broken?: true;
   breakCause?: 'misfire';
   battered?: true;
+  /** A weapon or ammunition unit coated with a poison dose. */
+  poisoned?: { itemId: string; dc: number };
+  /** Antivenom: the poison it is made for. */
+  poisonId?: string;
+  /** ISO time a poison dose was harvested; it spoils after 24 hours unless preserved. */
+  harvested?: string;
+  /** A preserved dose's DC when it differs from the item's. */
+  poisonDc?: number;
 }
 export interface WitchLearning {
   spellId: string;
@@ -236,6 +245,11 @@ export interface TableSession {
    * animal in the inventory and is set only with `mount: 'other'`.
    */
   mounted?: { mount: 'companion' | 'other'; key?: string; speed?: number; move?: 'double' | 'run' };
+  /** Poisons affecting the character. They last through rest and the end of an encounter. */
+  afflictions?: Affliction[];
+  /** Ability damage and drain, 1 to 99 per ability. */
+  abilityDamage?: Partial<Record<AbilityId, number>>;
+  abilityDrain?: Partial<Record<AbilityId, number>>;
 }
 export function emptySession(): TableSession {
   return { damage: 0, nonlethal: 0, temp: 0, effects: [], custom: [], spentUses: {}, slotsUsed: {}, notes: '' };

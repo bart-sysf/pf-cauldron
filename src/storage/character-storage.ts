@@ -181,6 +181,11 @@ function isInventoryEntry(value: unknown): boolean {
     && (value.container === undefined || (typeof value.container === 'string' && value.container.length > 0))
     && (value.battered === undefined || (value.battered === true && value.quantity === 1))
     && (value.breakCause === undefined || (value.breakCause === 'misfire' && value.broken === true))
+    && (value.poisoned === undefined || (object(value.poisoned) && Object.keys(value.poisoned).every((key) => key === 'itemId' || key === 'dc')
+      && idText(value.poisoned.itemId) && whole(value.poisoned.dc, 1, 200)))
+    && (value.poisonId === undefined || idText(value.poisonId))
+    && (value.harvested === undefined || isoTime(value.harvested))
+    && (value.poisonDc === undefined || whole(value.poisonDc, 1, 200))
     && (value.activationState === undefined || isActivationState(value.activationState))
     && isUses(value)
     && isCustomization(value);
@@ -343,7 +348,34 @@ function isSession(value: unknown): boolean {
       && (value.alchemist.dose === undefined || validMutagenDose(value.alchemist.dose))
       && (value.alchemist.active === undefined || (validMutagenDose(value.alchemist.active)
         && whole((value.alchemist.active as unknown as Record<string, unknown>).roundsLeft, 1, 12000)))))
-    && (value.witchHexes === undefined || isWitchHexSession(value.witchHexes));
+    && (value.witchHexes === undefined || isWitchHexSession(value.witchHexes))
+    && (value.afflictions === undefined || (Array.isArray(value.afflictions) && value.afflictions.length <= 50 && value.afflictions.every(isAffliction)))
+    && (value.abilityDamage === undefined || isAbilityLoss(value.abilityDamage))
+    && (value.abilityDrain === undefined || isAbilityLoss(value.abilityDrain));
+}
+const idText = (value: unknown) => typeof value === 'string' && value.length >= 1 && value.length <= 120;
+const isoTime = (value: unknown) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(value) && !Number.isNaN(Date.parse(value));
+const lossTargets = ['str', 'dex', 'con', 'int', 'wis', 'cha', 'hp'];
+const afflictionUnits = ['round', 'minute', 'hour', 'day'];
+function isAbilityLoss(value: unknown): boolean {
+  return object(value) && Object.entries(value).every(([ability, amount]) => (abilities as readonly string[]).includes(ability) && whole(amount, 1, 99));
+}
+function isAffliction(value: unknown): boolean {
+  if (!object(value)) return false;
+  const every = value.every;
+  return idText(value.id) && typeof value.name === 'string' && value.name.trim().length >= 1 && value.name.length <= 80
+    && (value.itemId === undefined || idText(value.itemId)) && whole(value.dc, 1, 200) && whole(value.doses, 1, 99)
+    && (value.phase === 'initial' || value.phase === 'ongoing')
+    && (every === undefined || (object(every) && whole(every.count, 1, 60) && afflictionUnits.includes(every.unit as string)))
+    && (value.left === undefined || whole(value.left, 0, 10_000)) && (value.total === undefined || whole(value.total, 1, 10_000))
+    && (value.cure === undefined || whole(value.cure, 1, 5)) && whole(value.streak, 0, 10_000) && whole(value.failures, 0, 10_000)
+    && (value.onset === undefined || (typeof value.onset === 'string' && value.onset.length <= 80))
+    && typeof value.effect === 'string' && value.effect.length <= 500
+    && (value.damage === undefined || (Array.isArray(value.damage) && value.damage.length <= 10 && value.damage.every((entry) => object(entry)
+      && lossTargets.includes(entry.target as string)
+      && (whole(entry.amount, 1, 1000) || (typeof entry.amount === 'string' && /^\d+(?:d\d+)?$/.test(entry.amount)))
+      && (entry.drain === undefined || (entry.drain === true && entry.target !== 'hp'))
+      && (entry.when === undefined || entry.when === 'initial' || entry.when === 'secondary'))));
 }
 function uniqueIds(value: unknown, max: number): boolean {
   return Array.isArray(value) && value.length <= max && stringList(value)
