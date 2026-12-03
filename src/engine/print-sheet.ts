@@ -1,6 +1,7 @@
 import type { SpellText } from '../catalog/spell-texts';
 import type { AbilityId, Catalog, Spell } from '../catalog/types';
 import { evaluateCharacter, type CharacterChoices } from './character';
+import { proficiencyLabels } from './class-preview';
 import { formatCoins } from './coins';
 import { evaluateCompanion, type CompanionView } from './companion';
 import { customName, entryWeight } from './customization';
@@ -24,16 +25,52 @@ export function cleanChoices(choices: CharacterChoices): CharacterChoices {
 }
 
 export interface PrintSpell { id: string; name: string; school: string; line: string; tag?: string }
+export interface PrintHeader {
+  level: string; race: string; genderAge: string; heightSize: string; weight: string;
+  deityAlignment: string; languages: string;
+}
+export interface PrintSave {
+  name: 'Fortitude' | 'Reflex' | 'Will'; ability: string; total: string; base: string; abilityMod: string; misc: string;
+}
+export interface PrintSkill {
+  name: string; ability: string; abilityMod: string; total: string; ranks: number; misc: string;
+  classSkill: boolean; untrained: boolean; armorCheck: boolean;
+}
+export interface PrintWeapon {
+  name: string; light: boolean; type: string; attack: string; damage: string; critical: string; range: string;
+  increments?: string; special?: string;
+}
+export interface PrintSpellRow {
+  spell: PrintSpell; uses: number | 'at-will'; save: string; range: string;
+  time: string; timeAndDuration: string; effect: string; metamagic: string;
+}
+type PrintLocation = 'Equipped' | 'Carried' | 'Stored';
 export interface PrintCaster {
-  classId: string; name: string; casterLevel: number; ability: string;
+  classId: string; name: string; casterLevel: number; ability: string; prepares: boolean;
   levels: {
     level: number; boxes: number; marks: ('D' | 'S')[]; atWill: boolean; dc: number | null;
     spells: { spell: PrintSpell; box: boolean }[];
+    head: string; rows: PrintSpellRow[];
   }[];
   spellbook?: { level: number; spells: PrintSpell[] }[];
 }
 export interface PrintSheet {
   name: string;
+  header: PrintHeader;
+  basics: { maxHp: string; initiative: string; speed: string; dr: string };
+  ac: { total: string; touch: string; flat: string; parts: { label: string; value: string }[] };
+  attackRow: { label: 'BAB' | 'Melee' | 'Ranged' | 'Hit Die' | 'CMB' | 'CMD' | 'SR'; value: string }[];
+  saves: PrintSave[];
+  saveNotes: string[];
+  combatNotes: string[];
+  printedSkills: PrintSkill[];
+  skillNotes: string[];
+  weapons: PrintWeapon[];
+  twoWeapon?: { attacks: string; damage: string };
+  armorRows: { name: string; type: string; bonus: string }[];
+  armorLine?: string;
+  proficiencies: { weapons: string; armor: string; shields: string };
+  bio: string;
   identity: { label: string; value: string }[];
   abilities: { id: AbilityId; name: string; score: string; modifier: string }[];
   combat: { label: string; value: string }[];
@@ -45,11 +82,12 @@ export interface PrintSheet {
   skills: { name: string; ability: string; classSkill: boolean; trainedOnly: boolean; ranks: number; total: string; notes: string[] }[];
   languages: string[];
   feats: { name: string; note: string }[];
-  features: { group: string; items: { name: string; type?: string; meta: string; boxes: number; summary: string }[] }[];
+  features: { group: string; items: { name: string; type?: string; meta: string; uses?: string; boxes: number; summary: string }[] }[];
   casters: PrintCaster[];
   gear?: {
     coins: string;
-    groups: { label: 'Equipped' | 'Carried' | 'Stored'; rows: { name: string; quantity: number; weight: string; charges?: string }[] }[];
+    coinsText: string;
+    groups: { label: PrintLocation; rows: { name: string; location: PrintLocation; quantity: number; weight: string; charges?: string }[] }[];
     load: { weight: string; category: string; limits: string };
   };
   companion?: CompanionView;
@@ -63,6 +101,8 @@ const signed = (value: number | null | undefined) =>
   value === null || value === undefined ? '—' : value >= 0 ? `+${value}` : `-${-value}`;
 const plain = (value: number | null | undefined) => value === null || value === undefined ? '—' : String(value);
 const saveTargets: Record<string, string> = { fort: 'Fortitude', ref: 'Reflex', will: 'Will', saves: 'saves', ac: 'AC' };
+const saves = [['fort', 'Fortitude'], ['ref', 'Reflex'], ['will', 'Will']] as const;
+const parenthetical = (value: string, detail: string) => value && detail ? `${value} (${detail})` : value || detail;
 
 export function printSheet(catalog: Catalog, choices: CharacterChoices, options: PrintOptions,
   texts?: ReadonlyMap<string, SpellText>): PrintSheet {
@@ -71,6 +111,8 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
   const combat = combatSummary(catalog, clean, result.progression);
   const { stats } = result;
   const skillNotes = new Map<string, string[]>();
+  const saveNotes: string[] = [];
+  const combatNotes: string[] = [];
 
   const situational = result.conditionals.flatMap((entry) => {
     const text = `${conditionalAmount(entry)} `;
@@ -79,7 +121,9 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
       skillNotes.set(skillId, [...skillNotes.get(skillId) ?? [], `${text}vs ${entry.vs} (${entry.sources.join(', ')})`]);
       return [];
     }
-    return [`${text}${saveTargets[entry.target] ?? entry.target} vs ${entry.vs} (${entry.sources.join(', ')})`];
+    const note = `${text}${saveTargets[entry.target] ?? entry.target} vs ${entry.vs} (${entry.sources.join(', ')})`;
+    (['fort', 'ref', 'will', 'saves'].includes(entry.target) ? saveNotes : combatNotes).push(note);
+    return [note];
   });
 
   const identity = [
@@ -110,7 +154,7 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
     ].filter(Boolean).join(' · ');
     const max = feature.usesMax;
     group.items.push({
-      name: feature.name, ...(feature.type ? { type: feature.type } : {}), meta,
+      name: feature.name, ...(feature.type ? { type: feature.type } : {}), meta, uses: feature.uses,
       boxes: feature.usesPer === 'day' && max !== undefined && max >= 1 && max <= 20 ? max : 0,
       summary: feature.summary,
     });
@@ -149,17 +193,50 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
         const slot = ctx.casting.slots.find(({ level }) => level === row.level);
         const atWill = slot?.atWill ?? false;
         const marks: ('D' | 'S')[] = [...(row.domain ? ['D' as const] : []), ...(row.school ? ['S' as const] : [])];
-        const spells = prepares
+        const entries = prepares
           ? prepared.filter(({ slotLevel }) => slotLevel === row.level).map((spell) => {
             const feats = (spell.metamagic ?? []).map((id) => catalog.feats.find((feat) => feat.id === id)?.name ?? id);
+            const cl = spell.slot === 'domain'
+              ? casterLevel + domainSpellBonus(result.progression.owned, entry.id, spell.domain) : casterLevel;
             const base = printSpell(spell.spellId, spell.slot === 'domain' ? { tag: 'D' } : spell.slot === 'school' ? { tag: 'S' } : {},
-              spell.slot === 'domain' ? casterLevel + domainSpellBonus(result.progression.owned, entry.id, spell.domain) : casterLevel);
+              cl);
             const line = feats.length ? [base.line, `+ ${feats.join(', ')}`].filter(Boolean).join(' · ') : base.line;
-            return { spell: { ...base, line }, box: true };
+            return { spell: { ...base, line }, cl, metamagic: feats.join(', ') };
           })
           : known.filter((spell) => spellLevelFor(spell, entry.id, ctx.casting) === row.level)
-            .sort((a, b) => a.name.localeCompare(b.name)).map((spell) => ({ spell: printSpell(spell.id), box: false }));
-        return { level: row.level, boxes: atWill ? 0 : row.regular, marks, atWill, dc: row.dc, spells };
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .map((spell) => ({ spell: printSpell(spell.id), cl: casterLevel, metamagic: '' }));
+        const boxes = atWill ? 0 : row.regular;
+        const levelName = `Level ${row.level}`;
+        const slotsText = [String(boxes), ...marks].join(' + ');
+        const head = row.level === 0 ? 'Cantrips (Level 0) — at will'
+          : atWill ? `${levelName} — at will`
+          : prepares ? `${levelName} — Prepared: ${slotsText}` : `${levelName} — ${slotsText} per day`;
+        const rows = new Map<string, PrintSpellRow>();
+        for (const { spell, cl, metamagic } of entries) {
+          const key = JSON.stringify([spell.id, spell.line, spell.tag]);
+          const existing = rows.get(key);
+          if (existing) {
+            if (prepares && typeof existing.uses === 'number') existing.uses++;
+            continue;
+          }
+          const text = texts?.get(spell.id);
+          const range = text?.range && resolveRange(text.range, cl);
+          const duration = text?.duration && durationLabel(text.duration, cl);
+          rows.set(key, {
+            spell, metamagic, uses: prepares ? (row.level === 0 ? 'at-will' : 1) : 0,
+            save: text ? [text.save, row.dc !== null ? `DC ${row.dc}` : '', text.spellResistance && `SR ${text.spellResistance}`]
+              .filter(Boolean).join(', ') || '—' : '—',
+            range: range || '—',
+            time: [range, text?.castingTime, duration].filter(Boolean).join(' · ') || '—',
+            timeAndDuration: [text?.castingTime, duration].filter(Boolean).join(' · ') || '—',
+            effect: text?.target ?? text?.area ?? text?.effect ?? '—',
+          });
+        }
+        return {
+          level: row.level, boxes, marks, atWill, dc: row.dc, head, rows: [...rows.values()],
+          spells: entries.map(({ spell }) => ({ spell, box: prepares })),
+        };
       });
       let spellbook: PrintCaster['spellbook'];
       if (prepares && ctx.spellbook) {
@@ -174,7 +251,7 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
         }));
       }
       casters.push({
-        classId: entry.id, name: entry.name, casterLevel, ability: capital(ctx.casting.ability), levels,
+        classId: entry.id, name: entry.name, casterLevel, ability: capital(ctx.casting.ability), prepares, levels,
         ...(spellbook ? { spellbook } : {}),
       });
     }
@@ -183,17 +260,18 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
   let gear: PrintSheet['gear'];
   if (options.gear && clean.inventory) {
     const inventory = clean.inventory;
-    const rows = (location: 'equipped' | 'carried' | 'stored') => inventory.entries.filter((entry) => entry.location === location)
+    const rows = (label: PrintLocation, location: 'equipped' | 'carried' | 'stored') => inventory.entries.filter((entry) => entry.location === location)
       .map((entry) => ({
-        name: customName(catalog, entry), quantity: entry.quantity,
+        name: customName(catalog, entry), location: label, quantity: entry.quantity,
         weight: `${Math.round(entryWeight(catalog, entry) * entry.quantity * 100) / 100} lb.`,
         ...(entry.usesLeft !== undefined && entry.usesTotal !== undefined ? { charges: `${entry.usesLeft}/${entry.usesTotal}` } : {}),
       }));
     const { load } = result.equipment;
+    const coins = formatCoins(inventory.coins);
     gear = {
-      coins: formatCoins(inventory.coins),
+      coins, coinsText: coins,
       groups: ([['Equipped', 'equipped'], ['Carried', 'carried'], ['Stored', 'stored']] as const)
-        .map(([label, location]) => ({ label, rows: rows(location) })).filter(({ rows }) => rows.length),
+        .map(([label, location]) => ({ label, rows: rows(label, location) })).filter(({ rows }) => rows.length),
       load: {
         weight: `${load.weight} lb.`, category: capital(load.category),
         limits: `Light ${load.limits.light} · Medium ${load.limits.medium} · Heavy ${load.limits.heavy} lb.`,
@@ -213,8 +291,103 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
     })
     : [];
 
+  const { classBreakdown } = result;
+  const classLevels = classBreakdown.map(({ name, level }) => `${name} ${level}`).join(' / ');
+  const hitDice = new Set(classBreakdown.flatMap(({ id }) => {
+    const cls = catalog.classes.find((entry) => entry.id === id);
+    return cls ? [`d${cls.hitDie}`] : [];
+  }));
+  const languages = [...new Set([...result.languages.automatic, ...result.languages.validChoices])]
+    .map((id) => catalog.languages.find((language) => language.id === id)?.name ?? id);
+  const defenses = result.defenses.map(({ label, sources }) => `${label} (${sources.join(', ')})`);
+  const attacks = combat.equipment.weapons.map((weapon) => ({
+    name: weapon.name, attack: weapon.attacks.map(signed).join('/'), damage: weapon.damage, critical: weapon.critical,
+    range: weapon.range ? `${weapon.range} ft.` : '', type: weapon.damageType, notes: weapon.notes.join('; '),
+    ...(weapon.ammo ? { ammo: weapon.ammo.quantity === 'free' ? `${weapon.ammo.name}, free` : `${weapon.ammo.name} ×${weapon.ammo.quantity}` } : {}),
+  }));
+  const weapons = combat.equipment.weapons.map((weapon, index): PrintWeapon => {
+    const { notes, ammo, ...attack } = attacks[index];
+    const special = [notes, ammo].filter(Boolean).join('; ');
+    const increments = weapon.kind !== 'melee' && weapon.range
+      ? [2, 3, 4, 5].map((step) => `${step}× ${signed(weapon.hit - 2 * (step - 1))}`).join(' · ')
+      : undefined;
+    return { ...attack, light: weapon.category === 'light', ...(special ? { special } : {}), ...(increments ? { increments } : {}) };
+  });
+  const { armor, shield, worn } = result.equipment;
+  const armorRow = (name: string, type: string) => ({
+    name, type, bonus: signed(combat.acParts.find((part) => part.label === name)?.value),
+  });
+  const armorRows = [
+    ...(armor ? [armorRow(armor.name, armor.category.toUpperCase())] : []),
+    ...(shield ? [armorRow(shield.name, 'Shield')] : []),
+  ];
+  const proficiencies: Record<keyof PrintSheet['proficiencies'], string[]> = { weapons: [], armor: [], shields: [] };
+  for (const id of result.progression.proficiencies) {
+    const type = ['light-armor', 'medium-armor', 'heavy-armor'].includes(id) ? 'armor'
+      : ['shields', 'tower-shields'].includes(id) ? 'shields' : 'weapons';
+    proficiencies[type].push(proficiencyLabels[id] ?? catalog.items.find((item) => item.id === id)?.name ?? id);
+  }
+  const proficiencyText = (type: keyof typeof proficiencies) =>
+    proficiencies[type].sort((a, b) => a.localeCompare(b)).join(', ') || 'None';
+  const hp = plain(stats.hp);
+  const speed = stats.speed == null ? '—' : `${stats.speed} ft.`;
+  const { twoWeapon } = combat.equipment;
+
   return {
     name: clean.name.trim() || 'Unnamed character',
+    header: {
+      level: classBreakdown.length > 1 ? `${classLevels} (${result.totalLevel})` : classLevels,
+      race: result.race?.name ?? '',
+      genderAge: parenthetical(clean.gender.trim(), clean.age.trim()),
+      heightSize: parenthetical(clean.height.trim(), stats.size ? capital(String(stats.size)) : ''),
+      weight: clean.weight.trim(),
+      deityAlignment: [result.deity?.name, clean.alignment.trim()].filter(Boolean).join(', '),
+      languages: languages.join(', '),
+    },
+    basics: {
+      maxHp: hp, initiative: signed(stats.initiative), speed,
+      dr: result.defenses.filter(({ kind }) => kind === 'dr').map(({ label }) => label).join(', ') || '—',
+    },
+    ac: {
+      total: plain(stats.ac), touch: plain(stats.touchAc), flat: plain(stats.flatFootedAc),
+      parts: combat.acParts.map(({ label, value }) => ({ label, value: signed(value) })),
+    },
+    attackRow: [
+      { label: 'BAB', value: signed(stats.bab) }, { label: 'Melee', value: signed(stats.melee) },
+      { label: 'Ranged', value: signed(stats.ranged) }, { label: 'Hit Die', value: [...hitDice].join(' / ') || '—' },
+      { label: 'CMB', value: signed(stats.cmb) }, { label: 'CMD', value: plain(stats.cmd) },
+      { label: 'SR', value: result.defenses.find(({ kind }) => kind === 'sr')?.label.replace(/^SR /, '') ?? '—' },
+    ],
+    saves: saves.map(([id, name]) => {
+      const { ability } = result.saveAbilities[id];
+      const base = combat.baseSaves[id];
+      const mod = result.currentAbilities[ability].modifier;
+      const total = stats[id];
+      const known = total != null && mod != null;
+      return {
+        name, ability: ability.toUpperCase(), base: signed(base), total: signed(known ? total : null),
+        abilityMod: signed(known ? mod : null), misc: signed(known ? total - base - mod : null),
+      };
+    }),
+    saveNotes,
+    combatNotes: [...combatNotes, ...defenses],
+    printedSkills: result.skills.filter(({ rank, trainedOnly, id }) =>
+      rank >= 1 || (!trainedOnly && !/^(craft|perform|profession)-/.test(id))).map((skill) => ({
+      name: skill.name, ability: skill.ability.toUpperCase(), abilityMod: signed(skill.bits.abilityModifier),
+      total: signed(skill.total), ranks: skill.rank,
+      misc: signed(skill.total === null || skill.bits.abilityModifier === null
+        ? null : skill.total - skill.rank - skill.bits.abilityModifier),
+      classSkill: skill.classSkill, untrained: !skill.trainedOnly, armorCheck: skill.ability === 'str' || skill.ability === 'dex',
+    })),
+    skillNotes: result.skills.flatMap(({ id, name }) => (skillNotes.get(id) ?? []).map((note) => `${name}: ${note}`)),
+    weapons,
+    ...(twoWeapon ? { twoWeapon: {
+      attacks: twoWeapon.attacks.map(signed).join('/'), damage: `Main ${twoWeapon.main.damage} · Off ${twoWeapon.off.damage}`,
+    } } : {}),
+    armorRows,
+    ...(armorRows.length ? { armorLine: `Check penalty ${worn?.checkPenalty ?? 0} · Max Dex ${signed(worn?.maxDex)} · Spell failure ${stats.spellFailure}%` } : {}),
+    proficiencies: { weapons: proficiencyText('weapons'), armor: proficiencyText('armor'), shields: proficiencyText('shields') },
+    bio: clean.bio.trim(),
     identity,
     abilities: abilityOrder.map((id) => ({
       id, name: capital(id), score: plain(result.currentAbilities[id]?.score), modifier: signed(result.currentAbilities[id]?.modifier),
@@ -226,28 +399,23 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
       { label: 'Melee', value: signed(stats.melee) }, { label: 'Ranged', value: signed(stats.ranged) },
       { label: 'CMB', value: signed(stats.cmb) }, { label: 'CMD', value: plain(stats.cmd) },
       { label: 'Fortitude', value: signed(stats.fort) }, { label: 'Reflex', value: signed(stats.ref) }, { label: 'Will', value: signed(stats.will) },
-      { label: 'Speed', value: stats.speed === null || stats.speed === undefined ? '—' : `${stats.speed} ft.` },
+      { label: 'Speed', value: speed },
     ],
-    hp: String(stats.hp ?? '—'),
-    ...(result.equipment.armor || result.equipment.shield ? {
+    hp,
+    ...(armor || shield ? {
       armor: {
-        checkPenalty: result.equipment.worn?.checkPenalty ?? 0, maxDex: result.equipment.worn?.maxDex ?? null,
+        checkPenalty: worn?.checkPenalty ?? 0, maxDex: worn?.maxDex ?? null,
         spellFailure: stats.spellFailure,
       },
     } : {}),
     situational,
-    defenses: result.defenses.map(({ label, sources }) => `${label} (${sources.join(', ')})`),
-    attacks: combat.equipment.weapons.map((weapon) => ({
-      name: weapon.name, attack: weapon.attacks.map(signed).join('/'), damage: weapon.damage, critical: weapon.critical,
-      range: weapon.range ? `${weapon.range} ft.` : '', type: weapon.damageType, notes: weapon.notes.join('; '),
-      ...(weapon.ammo ? { ammo: weapon.ammo.quantity === 'free' ? `${weapon.ammo.name}, free` : `${weapon.ammo.name} ×${weapon.ammo.quantity}` } : {}),
-    })),
+    defenses,
+    attacks,
     skills: result.skills.map((skill) => ({
       name: skill.name, ability: capital(skill.ability), classSkill: skill.classSkill, trainedOnly: skill.trainedOnly,
       ranks: skill.rank, total: skill.total === null ? '—' : signed(skill.total), notes: skillNotes.get(skill.id) ?? [],
     })),
-    languages: [...new Set([...result.languages.automatic, ...result.languages.validChoices])]
-      .map((id) => catalog.languages.find((language) => language.id === id)?.name ?? id),
+    languages,
     feats: result.progression.feats.filter(({ id }) => !featureIds.has(id)).map(({ name, note }) => ({ name, note: note ?? '' })),
     features: groups,
     casters,
