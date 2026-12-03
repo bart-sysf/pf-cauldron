@@ -1,9 +1,9 @@
 import type {
-  ActivationAction, ActivationDuration, ActivationEffect, ActivationOutcome, ActivationPlacement, ActivationResource, Catalog, CharacterEffect, Item,
-  ItemActivation,
+  ActivationAction, ActivationDuration, ActivationEffect, ActivationOutcome, ActivationPlacement, ActivationResource, Armor, Catalog, CharacterEffect, Item,
+  ItemActivation, Shield,
 } from '../catalog/types';
 import { emptySession, type ActivationRecord, type CharacterChoices, type Inventory, type InventoryEntry, type TableSession } from './character';
-import { customName } from './customization';
+import { abilitySource, customName } from './customization';
 import { allowedGrips, handsTaken, removeEntry, use, type Ids } from './inventory';
 import { rechargeLevel, staffCasting, type casterClasses } from './staves';
 
@@ -38,7 +38,7 @@ export function powersOf(catalog: Catalog, entry: InventoryEntry): PowerRef[] {
     entry, item, ownerName: customName(catalog, entry), activation, resources: item.activationResources ?? {},
   }));
   for (const id of [...entry.abilities ?? [], ...entry.second?.abilities ?? []]) {
-    const property = catalog.itemAbilities.find((ability) => ability.id === id);
+    const property = abilitySource(catalog, item).itemAbilities.find((ability) => ability.id === id);
     for (const activation of property?.activations ?? []) {
       refs.push({ entry, item, propertyId: id, ownerName: property!.name, activation, resources: property!.activationResources ?? {} });
     }
@@ -152,6 +152,9 @@ export interface ActivationRow {
   casting?: ReturnType<typeof staffCasting> & { level: number };
   forms?: { id?: string; label: string; action: string }[];
   formName?: string;
+  /** Worn armor or a shield with modes: the modes it can switch to, and the current one. */
+  modes?: { id: string; label: string; action: string }[];
+  modeName?: string;
   /** Set when the power can't start now. */
   unmet?: string;
   trigger?: string;
@@ -224,6 +227,17 @@ export function activationRows(catalog: Catalog, choices: CharacterChoices, cast
     if (first) Object.assign(first, { forms, formName });
     else rows.push({ id: `${entry.key}:forms`, entryKey: entry.key, power: '', itemName: item.name, name: '', action: '',
       rules: '', durations: [], outcomes: [], records: [], active: false, forms, formName });
+  }
+  for (const entry of choices.inventory?.entries ?? []) {
+    if (entry.location !== 'equipped') continue;
+    const item = catalog.items.find(({ id }) => id === entry.itemId);
+    if (!item || (item.type !== 'armor' && item.type !== 'shield') || !item.modes) continue;
+    const current = currentMode(item, entry);
+    const modes = item.modes.filter(({ id }) => id !== current.id).map((mode) => ({ id: mode.id, label: mode.name, action: actionText(mode.action) }));
+    const first = rows.find((row) => row.entryKey === entry.key);
+    if (first) Object.assign(first, { modes, modeName: current.name });
+    else rows.push({ id: `${entry.key}:modes`, entryKey: entry.key, power: '', itemName: customName(catalog, entry), name: 'Mode',
+      action: actionText(current.action), rules: '', durations: [], outcomes: [], records: [], active: false, modes, modeName: current.name });
   }
   return rows;
 }
@@ -327,7 +341,8 @@ export function activate(catalog: Catalog, choices: CharacterChoices, request: A
     };
     next = { ...removed, log };
   } else if (consumed) {
-    const used = use(next, catalog, entry.key, ids);
+    // A power that destroys its item, such as a weapon's sacrifice, spends one unit even when the item isn't a consumable.
+    const used = use(next, catalog, entry.key, ids, { anyUnit: true });
     if (!used.ok) return refuse(used.message);
     const log = used.inventory.log.slice();
     log[log.length - 1] = { ...log[log.length - 1]!, tableEffect: true };
@@ -400,6 +415,25 @@ export function switchForm(catalog: Catalog, choices: CharacterChoices, entryKey
   const updated: InventoryEntry = { ...fields, ...(form ? { form: form.id } : {}), ...(grip ? { grip } : {}) };
   return {
     ok: true, note: `${item.name} · ${form?.name ?? item.name}`,
+    choices: { ...choices, inventory: { ...inventory, entries: inventory.entries.map((other) => other === entry ? updated : other) } },
+  };
+}
+
+const currentMode = (item: Armor | Shield, entry: InventoryEntry) => item.modes!.find(({ id }) => id === entry.mode) ?? item.modes![0]!;
+
+/** Changes the mode of worn armor or a shield, such as Invincible armor's form. The first mode applies when none is set. */
+export function switchMode(catalog: Catalog, choices: CharacterChoices, entryKey: string, modeId: string): ActivationResult {
+  const inventory = choices.inventory;
+  const entry = inventory?.entries.find(({ key }) => key === entryKey);
+  const item = entry && catalog.items.find(({ id }) => id === entry.itemId);
+  if (!inventory || !entry || !item || (item.type !== 'armor' && item.type !== 'shield') || !item.modes) return refuse('That item has no modes.');
+  if (entry.location !== 'equipped') return refuse(`Wear ${item.name} first.`);
+  const mode = item.modes.find(({ id }) => id === modeId);
+  if (!mode) return refuse('That mode is unavailable.');
+  if (currentMode(item, entry).id === mode.id) return refuse('That mode is already active.');
+  const updated: InventoryEntry = { ...entry, mode: mode.id };
+  return {
+    ok: true, note: `${item.name} · ${mode.name}`,
     choices: { ...choices, inventory: { ...inventory, entries: inventory.entries.map((other) => other === entry ? updated : other) } },
   };
 }
@@ -618,7 +652,7 @@ export function reconcileActivations(catalog: Catalog, choices: CharacterChoices
     if (record.kind === 'cooldown') return true;
     const item = catalog.items.find(({ id }) => id === record.itemId);
     if (!item) return false;
-    if (record.propertyId && !catalog.itemAbilities.some(({ id }) => id === record.propertyId)) return false;
+    if (record.propertyId && !abilitySource(catalog, item).itemAbilities.some(({ id }) => id === record.propertyId)) return false;
     if (!record.expiry.includes('lose-placement')) return true;
     const entry = choices.inventory?.entries.find(({ key }) => key === record.entryKey);
     if (!entry) return false;

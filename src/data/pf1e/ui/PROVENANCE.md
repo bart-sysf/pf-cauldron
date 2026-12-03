@@ -56,3 +56,13 @@ individual Archives of Nethys wondrous item entries.
 ## Magic rings
 
 `items-rings.yaml` adds 6 ring records from the workspace magic ring ledger (2026-12-02), using original rules summaries and printed variant and pair prices. Existing IDs and owners remain unchanged. Core and APG rings are reprinted in UE; Ring of Maniacal Devices remains UE-owned with an APG reprint. Ring of Continuation uses Paizo’s corrected 10-minutes-per-level threshold. Only the five listed passive bonuses and three configured powers are automated; other mechanics remain reference notes for play at the table.
+
+## Specific magic weapons and properties
+
+`items-specific-weapons.yaml` adds 6 Ultimate Intrigue weapons, and `item-abilities.yaml` adds the peaceful, silencing, slithering, truthful, umbral and unseen weapon properties, with original summaries from the d20pfsrd pages that carry the Ultimate Intrigue Section 15 line. The Launcher of Distraction waits for the heavy wrist launcher. Liberating comes from Weapon Master's Handbook, not Ultimate Intrigue, and is left out.
+[Specific magic weapons](https://www.d20pfsrd.com/magic-items/magic-weapons/specific-magic-weapons/) · [Weapon special abilities](https://www.d20pfsrd.com/magic-items/magic-weapons/magic-weapon-special-abilities/)
+
+## Specific magic armor and shields
+
+`items-specific-armor.yaml` adds Diviner's blight and the Lockpick shield with original summaries from their d20pfsrd pages, which carry the Ultimate Intrigue Section 15 line.
+[Diviner's blight](https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-armor/diviner-s-blight/) · [Lockpick shield](https://www.d20pfsrd.com/magic-items/magic-armor/specific-magic-shields/lockpick-shield/)

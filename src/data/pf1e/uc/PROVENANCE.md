@@ -69,3 +69,7 @@ PCGen identifies the Ultimate Combat printings. The item descriptions use the
 Ultimate Equipment slotless reprints.
 [PCGen Ultimate Combat item data](https://github.com/PCGen/pcgen/blob/49f3c0529821/data/pathfinder/paizo/roleplaying_game/ultimate_combat/uc_equip_magic_items.lst)
 [Ultimate Equipment slotless items](https://legacy.aonprd.com/ultimateEquipment/wondrousItems/slotless.html)
+
+## Magic bullets
+
+`items-specific-weapons.yaml` adds the lesser and greater burrowing bullets, which Ultimate Combat owns like the tracer bullet. Ultimate Equipment reprints all three. Each bullet is bought one at a time and counts as a firearm bullet.

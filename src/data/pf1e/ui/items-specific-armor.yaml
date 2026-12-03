@@ -1,0 +1,55 @@
+# Ultimate Intrigue specific magic armor and shields, from d20pfsrd (https://www.d20pfsrd.com/magic-items/magic-armor/),
+# Open Game Content under the OGL 1.0a. Summaries are original; the player rolls every die.
+kind: items
+entries:
+  - id: diviners-blight
+    name: Diviner's blight
+    type: armor
+    category: light
+    bonus: 2
+    maxDex: 6
+    checkPenalty: 0
+    spellFailure: 10
+    proficiency: light-armor
+    made: [ leather ]
+    price: 3116000
+    weight: 15
+    fixed: { enhancement: 4 }
+    note: Redirects scrying and location detection.
+    activationResources: { imitate-uses: { kind: uses, capacity: 1, reset: event, event: weekly use } }
+    activations:
+      - id: imitate
+        name: Imitate a creature
+        action:
+          kind: minutes
+          text: 1 minute
+        placement: worn
+        spend:
+          resource: imitate-uses
+          amount: 1
+        rules: Make divinations read you as another creature.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: lockpick-shield
+    name: Lockpick shield
+    type: shield
+    bonus: 1
+    checkPenalty: -1
+    spellFailure: 5
+    proficiency: shields
+    made: [ metal ]
+    price: 715900
+    weight: 6
+    fixed: { enhancement: 2 }
+    note: Disable Device +10 total; you lose the shield bonus while you work.
+    activations:
+      - id: pick
+        name: Pick or disable
+        action:
+          kind: standard
+        placement: worn
+        rules: At will. The shield works a lock or trap.
+        outcomes:
+          - id: cast
+            effects: []

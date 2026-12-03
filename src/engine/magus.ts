@@ -60,7 +60,7 @@ function enhancementCheck(catalog: Catalog, inventory: Inventory | undefined, le
     ...entry, enhancement: permanent.enhancement[0] + pick.bonus,
     abilities: [...entry.abilities ?? [], ...pick.abilities],
   };
-  const problem = validateCustomization(catalog, adjusted);
+  const problem = validateCustomization(catalog, adjusted, { temporary: true });
   return problem ? { message: problem } : { entry: adjusted };
 }
 

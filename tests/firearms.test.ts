@@ -56,11 +56,12 @@ const held = (id: string, extra: Partial<InventoryEntry> = {}) => owned(id, 'equ
 const ewp = ['exotic-weapon-proficiency-firearms'];
 
 describe('firearm data', () => {
-  it('lists 21 firearms, 12 kinds of ammunition and the firearm gear', () => {
-    const guns = coreCatalog.items.filter((value) => value.type === 'weapon' && value.firearm);
+  it('lists 21 firearms, 14 kinds of ammunition and the firearm gear', () => {
+    // Named pistols (Ultimate Equipment) copy the pistol's firearm fields but aren't extra kinds of firearm.
+    const guns = coreCatalog.items.filter((value) => value.type === 'weapon' && value.firearm && !value.fixed);
     expect(guns.filter((gun) => (gun as Weapon).firearm!.kind === 'early')).toHaveLength(16);
     expect(guns.filter((gun) => (gun as Weapon).firearm!.kind === 'advanced')).toHaveLength(5);
-    expect(coreCatalog.items.filter((value) => value.type === 'ammunition' && value.firearm)).toHaveLength(12);
+    expect(coreCatalog.items.filter((value) => value.type === 'ammunition' && value.firearm)).toHaveLength(14);
     for (const id of ['gunsmiths-kit', 'powder-horn', 'gunslingers-kit']) expect(item(id)).toBeDefined();
     expect(weaponOf('musket')).toMatchObject({ price: 150000, proficiency: 'exotic', groups: ['firearms'] });
     expect(item('pistol').price).toBe(100000);
@@ -74,7 +75,8 @@ describe('firearm data', () => {
 
   it('removes every firearm entry with UC off, and drops the gunslinger kit with UE off', () => {
     const off = characterCatalog(coreCatalog, { disabledSources: ['uc'] });
-    expect(off.items.some((value) => value.type === 'weapon' && value.firearm)).toBe(false);
+    // Ultimate Equipment's named pistols stay with their own source.
+    expect(off.items.filter((value) => value.type === 'weapon' && value.firearm).map(({ id }) => id)).toEqual(['firedrake-pistol', 'pistol-of-the-infinite-sky']);
     expect(off.items.some((value) => value.id === 'gunsmiths-kit' || value.id === 'powder-horn')).toBe(false);
     expect(off.feats.some(({ id }) => id === 'gunsmithing' || id === 'weapon-focus-musket')).toBe(false);
     expect(off.itemAbilities.some(({ id }) => id === 'reliable')).toBe(false);

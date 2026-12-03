@@ -8,6 +8,7 @@ import { arcanePoolId, enhanceWeapon, enhancedInventory, enhancementBudget, know
 import { combatSummary } from '../src/engine/progression';
 import { rest, startEncounter, startTurn } from '../src/engine/session';
 import { prepare, prepContext, saveAs } from '../src/engine/spell-preparation';
+import { acquire } from '../src/engine/inventory';
 import { entry, inventory, worn } from './seeds';
 
 const texts = allSpellTexts();
@@ -220,4 +221,21 @@ it('tags a Knowledge Pool replacement, clears prior cast fields and charges the 
   if (!outcome.ok) throw new Error(outcome.message);
   expect(outcome.choices.spells?.classes.magus?.prepared).toEqual([row('mirror-image', 2, { knowledgePool: true })]);
   expect(outcome.choices.session?.spentUses[arcanePoolId]).toBe(2);
+});
+
+it('enhances a specific weapon on top of its printed magic, up to a +5 enhancement', () => {
+  const bought = acquire(inventory([]), coreCatalog, { itemId: 'flame-tongue', quantity: 1, size: 'medium', free: true },
+    { key: 'f', id: 'f', at: '2026-12-03T00:00:00Z' });
+  if (!bought.ok) throw new Error(bought.message);
+  const held = { ...bought.inventory.entries[0]!, location: 'equipped' as const, grip: 'main' as const };
+  const choices = character(17, { inventory: { ...bought.inventory, entries: [held] } });
+  const { catalog, combat } = evaluate(choices);
+  const before = combat.equipment.weapons.find(({ key }) => key === 'f')!;
+  expect(enhanceWeapon(catalog, choices, combat, { key: 'f', bonus: 5, abilities: [] })).toMatchObject({ ok: false });
+  const enhanced = enhanceWeapon(catalog, choices, combat, { key: 'f', bonus: 2, abilities: ['keen'] });
+  if (!enhanced.ok) throw new Error(enhanced.message);
+  const after = evaluate(enhanced.choices).combat.equipment.weapons.find(({ key }) => key === 'f')!;
+  expect(after.hit).toBe(before.hit + 2);
+  expect(after.critical).toBe('17–20/×2');
+  expect(after.name).toBe('Flame tongue');
 });

@@ -6,6 +6,7 @@ import type { Inventory, TableSession } from './character';
 import {
   buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, type TwoWeapon, type WeaponEffect, type WeaponLine, type WeaponSubstitute,
 } from './equipment';
+import type { Wielder } from './customization';
 import { stack, type TypedValue } from './modifiers';
 import { mergeClassFeatures } from './multiclass';
 import { evaluateScale } from './scale';
@@ -182,6 +183,8 @@ export interface SheetInput {
   /** Gold and gear; without an inventory the equipment states are on and no armor or load applies. */
   equipment?: {
     inventory?: Inventory; proficiencies: ReadonlySet<string>; iterativeAttacks: number[];
+    /** Class, race and alignment for the wielder variants of specific weapons and armor. */
+    wielder?: Wielder;
     /** The Combat view: carried weapons, option damage, blocked reasons, ammunition and the two-weapon card. */
     combat?: { includeCarried: boolean; freeAmmo: boolean };
   };
@@ -359,7 +362,7 @@ export function evaluateSheet(input: SheetInput) {
   };
   const equipment = input.equipment;
   const inventory = equipment?.inventory;
-  const itemEffects: Entry[] = inventoryEffects(inventory, catalog).map(({ effect, source }) => ({ effect, source, level: totalLevel }));
+  const itemEffects: Entry[] = inventoryEffects(inventory, catalog, equipment?.wielder).map(({ effect, source }) => ({ effect, source, level: totalLevel }));
   // Ability bonuses never depend on equipment, so they settle the scores the load needs.
   const abilityEntries = [...raw.filter(gatesFor(activeStates)), ...itemEffects.filter(({ effect }) => effect.kind === 'ability-bonus')];
 
@@ -379,7 +382,7 @@ export function evaluateSheet(input: SheetInput) {
   }
   const modifiers = Object.fromEntries(abilityIds.map((id) => [id, current[id].modifier])) as Modifiers;
 
-  const gear = equippedGear(inventory, catalog);
+  const gear = equippedGear(inventory, catalog, equipment?.wielder);
   const gunslingerLevel = classLevels.get('gunslinger') ?? 0;
   const grit = gritPool(gunslingerLevel > 0, input.feats.has('amateur-gunslinger'), current.wis.modifier, input.extraGrit ?? 0, input.tableGrit);
   const hasGrit = (grit?.points ?? 0) > 0;
@@ -604,6 +607,7 @@ export function evaluateSheet(input: SheetInput) {
     gunTraining: new Set([...input.selected].flatMap((id) => id.startsWith('gunslinger-training-') ? [id.slice('gunslinger-training-'.length)] : [])),
     finesse: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'weapon-finesse'),
     proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies, nonproficiencyReductions: input.nonproficiencyReductions },
+    wielder: equipment.wielder,
     natural: entries.flatMap(({ effect }) => effect.kind === 'natural-attack' ? [effect] : []),
     unarmed: showUnarmed || (combat && magusLevel)
       ? { damage: unarmedFeature && unarmedRows ? pickRow(unarmedRows, unarmedFeature.level) : undefined } : undefined,

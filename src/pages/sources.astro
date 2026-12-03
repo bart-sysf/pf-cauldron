@@ -2,7 +2,7 @@
 export const prerender = true;
 import '@fontsource-variable/bitter';
 import '../styles/builder.css';
-import { apgProvenance, argProvenance, carrionCrownProvenance, openGameLicense, provenance, ucProvenance, ucaProvenance, ueProvenance, uiProvenance, umProvenance, uwProvenance } from '../catalog/notices';
+import { apgProvenance, argProvenance, carrionCrownProvenance, dungeoneersHandbookProvenance, openGameLicense, provenance, ucProvenance, ucaProvenance, ueProvenance, uiProvenance, umProvenance, uwProvenance } from '../catalog/notices';
 import AppIcons from '../components/AppIcons.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import Wordmark from '../components/Wordmark.astro';
@@ -25,7 +25,7 @@ import SiteFooter from '../components/SiteFooter.astro';
     </header>
     <main class="app-shell sources-page">
       <h1>Rules sources and license</h1>
-      <p>Core Rulebook, Advanced Player's Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic, Ultimate Campaign, Ultimate Intrigue and Ultimate Wilderness catalogs for Pathfinder First Edition, and the optional Carrion Crown campaign traits.</p>
+      <p>Core Rulebook, Advanced Player's Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic, Ultimate Campaign, Ultimate Intrigue and Ultimate Wilderness catalogs for Pathfinder First Edition, and the optional Carrion Crown campaign traits and Dungeoneer's Handbook weapon properties.</p>
       <section class="community-use-notice" aria-labelledby="community-use-heading">
         <h2 id="community-use-heading">Paizo Community Use Policy</h2>
         <p>
@@ -62,6 +62,8 @@ import SiteFooter from '../components/SiteFooter.astro';
         <pre>{argProvenance}</pre>
         <h3>Carrion Crown Player's Guide</h3>
         <pre>{carrionCrownProvenance}</pre>
+        <h3>Dungeoneer's Handbook</h3>
+        <pre>{dungeoneersHandbookProvenance}</pre>
         <details>
           <summary>Open Game License Version 1.0a</summary>
           <pre>{openGameLicense}</pre>

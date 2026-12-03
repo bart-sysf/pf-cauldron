@@ -28,7 +28,7 @@ const reason = (rule: Parameters<typeof prerequisiteReason>[1], classId: string,
 
 it('bundles Ultimate Intrigue on by default', () => {
   expect(coreCatalog.manifests).toContainEqual(expect.objectContaining({ id: 'ui', name: 'Ultimate Intrigue catalog', book }));
-  expect(createCharacter(coreCatalog).disabledSources).toEqual(['carrion-crown']);
+  expect(createCharacter(coreCatalog).disabledSources).toEqual(['carrion-crown', 'dungeoneers-handbook']);
 });
 
 it('turns off saved UI spell picks and prepared rows and restores them', () => {

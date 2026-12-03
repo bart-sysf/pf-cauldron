@@ -1,8 +1,9 @@
 import type {
-  AbilityId, Armor, Catalog, CustomKind, Effect, Item, ItemAbility, Material, MaterialDamage, MaterialFit, MaterialId,
+  AbilityId, Armor, Catalog, CustomKind, Effect, FixedWielder, Item, ItemAbility, Material, MaterialDamage, MaterialFit, MaterialId,
   MaterialPrice, Shield, Weapon, Wondrous,
 } from '../catalog/types';
 import { creatureTypes, weaponGroupNames } from '../catalog/types';
+import { unfilteredCatalog } from '../catalog/character-catalog';
 import { spellItemEntryPrice, spellItemName } from './spell-items';
 
 /** Fields a customized weapon, armor, shield or piece of ammunition stores; all optional so plain entries stay small. */
@@ -59,7 +60,42 @@ export function customKind(item: Item | undefined): CustomKind | undefined {
   if (item.type === 'ammunition' || item.type === 'armor' || item.type === 'shield') return item.type;
   return undefined;
 }
-export const isCustomizable = (item: Item | undefined) => customKind(item) !== undefined && !(item?.type === 'weapon' && item.fixed) && !(item?.type === 'ammunition' && item.firearm?.powder);
+/** The fixed magic of a specific weapon, piece of ammunition, armor or shield. */
+export const fixedOf = (item: Item | undefined) =>
+  item?.type === 'weapon' || item?.type === 'ammunition' || item?.type === 'armor' || item?.type === 'shield' ? item.fixed : undefined;
+export const isCustomizable = (item: Item | undefined) => customKind(item) !== undefined && !fixedOf(item) && !(item?.type === 'ammunition' && item.firearm?.powder);
+
+/** Who holds or wears an item, for fixed wielder variants such as the holy avenger's paladin form. */
+export interface Wielder {
+  classIds: ReadonlySet<string>;
+  raceId?: string;
+  /** The character's alignment text, such as `Neutral Evil`. */
+  alignment?: string;
+}
+const alignmentWords = (alignment: string | undefined) => new Set((alignment ?? '').toLowerCase().split(/\s+/).filter(Boolean));
+/** The first wielder variant that matches, if any. */
+export function wielderVariant(item: Item | undefined, wielder: Wielder | undefined): FixedWielder | undefined {
+  const variants = fixedOf(item)?.wielder;
+  if (!variants || !wielder) return undefined;
+  const words = alignmentWords(wielder.alignment);
+  return variants.find((variant) => (variant.class !== undefined && wielder.classIds.has(variant.class))
+    || (variant.race !== undefined && variant.race === wielder.raceId)
+    || (variant.alignment !== undefined && words.has(variant.alignment)));
+}
+/**
+ * The entry with a matching wielder variant's enhancement and abilities on its first end. A temporary bonus above the printed
+ * magic, such as an Arcane Pool enhancement, stays on top of the variant, up to +5.
+ */
+export function forWielder<T extends Customization>(item: Item | undefined, entry: T, wielder: Wielder | undefined): T {
+  const variant = wielderVariant(item, wielder);
+  if (!variant) return entry;
+  const fixed = fixedOf(item)!;
+  const extra = Math.max(0, (entry.enhancement ?? 0) - fixed.enhancement);
+  const printed = new Set(fixed.abilities ?? []);
+  const added = (entry.abilities ?? []).filter((id) => !printed.has(id) && !variant.abilities?.includes(id));
+  const abilities = added.length ? [...variant.abilities ?? [], ...added] : variant.abilities;
+  return { ...entry, enhancement: Math.min(5, variant.enhancement + extra), abilities };
+}
 export const isDouble = (item: Item | undefined) => item?.type === 'weapon' && item.special.includes('double');
 
 function hasComposition(item: Item, made: NonNullable<MaterialFit['made']>) {
@@ -183,20 +219,27 @@ export function isMasterwork(catalog: Catalog, entry: Customization) {
 }
 
 interface End { enhancement: number; abilities: ItemAbility[] }
+/** Where an item's abilities are looked up: a specific item keeps its printed abilities even when their source is turned off. */
+export const abilitySource = (catalog: Catalog, item: Item | undefined) => fixedOf(item) ? unfilteredCatalog(catalog) : catalog;
 function endsOf(catalog: Catalog, entry: Customization, item: Item | undefined): End[] {
-  const list = (ids: string[] | undefined) => (ids ?? []).flatMap((id) => abilityOf(catalog, id) ?? []);
+  const source = abilitySource(catalog, item);
+  const list = (ids: string[] | undefined) => (ids ?? []).flatMap((id) => abilityOf(source, id) ?? []);
   const ends: End[] = [{ enhancement: entry.enhancement ?? 0, abilities: list(entry.abilities) }];
   if (isDouble(item) && entry.second) ends.push({ enhancement: entry.second.enhancement ?? 0, abilities: list(entry.second.abilities) });
   return ends;
 }
 const totalBonus = (end: End) => end.enhancement + end.abilities.reduce((sum, ability) => sum + abilityBonus(ability), 0);
 
-/** The first problem with a customization as a message, or undefined when it is legal. */
-export function validateCustomization(catalog: Catalog, entry: CustomEntry): string | undefined {
+/**
+ * The first problem with a customization as a message, or undefined when it is legal. `temporary` checks a short-lived bonus
+ * on top of a specific item's printed magic, such as an Arcane Pool enhancement, which a specific item allows.
+ */
+export function validateCustomization(catalog: Catalog, entry: CustomEntry, { temporary = false } = {}): string | undefined {
   const item = find(catalog, entry.itemId);
   if (!item) return 'That item is not in the catalog.';
   if (item.type === 'wondrous') return validateChoice(item, entry.choices);
-  if (!isCustomizable(item)) return isCustomized(entry) ? `${item.name} can't be customized.` : undefined;
+  if (!isCustomizable(item) && !(temporary && fixedOf(item))) return isCustomized(entry) ? `${item.name} can't be customized.` : undefined;
+  const source = abilitySource(catalog, item);
   const enhancement = (value: number | undefined) => value === undefined || (Number.isInteger(value) && value >= 0 && value <= 5);
   if (!enhancement(entry.enhancement) || !enhancement(entry.second?.enhancement)) return 'The enhancement must be between +0 and +5.';
   if (entry.spikes && !(item.type === 'armor' || (item.type === 'shield' && item.id !== 'tower-shield' && item.id !== 'buckler'))) {
@@ -216,7 +259,7 @@ export function validateCustomization(catalog: Catalog, entry: CustomEntry): str
   for (const [ids = [], enhanced] of groups) {
     const abilities: ItemAbility[] = [];
     for (const id of ids) {
-      const ability = abilityOf(catalog, id);
+      const ability = abilityOf(source, id);
       if (!ability) return `Unknown ability ${id}.`;
       if (abilities.some(({ id: other }) => other === id)) return `${ability.name} can't be applied twice.`;
       const problem = abilityProblem(catalog, ability, item);
@@ -328,7 +371,9 @@ export function customPrice(catalog: Catalog, entry: CustomEntry): number {
 export function entryWeight(catalog: Catalog, entry: CustomEntry): number {
   const item = find(catalog, entry.itemId);
   if (!item) return 0;
-  let weight = unitWeight(item, entry.size) * (materialOf(catalog, entry.material)?.weight ?? 1);
+  // A specific item's printed weight already includes its material.
+  let weight = unitWeight(item, entry.size) * (fixedOf(item) ? 1 : materialOf(catalog, entry.material)?.weight ?? 1);
+  if (fixedOf(item)) return weight;
   if (entry.spikes) weight += (item.type === 'armor' ? 10 : 5) * (entry.size === 'small' ? 0.5 : 1);
   return weight;
 }
@@ -371,13 +416,15 @@ export function customName(catalog: Catalog, entry: CustomEntry): string {
 }
 
 /** Armor or shield with enhancement, masterwork and material applied; proficiency stays with the base item. */
-export function effectiveGear<T extends Armor | Shield>(catalog: Catalog, item: T, entry: CustomEntry): T {
-  if (!isCustomized(entry)) return item;
+export function effectiveGear<T extends Armor | Shield>(catalog: Catalog, item: T, stored: CustomEntry, wielder?: Wielder): T {
+  const entry = forWielder(item, stored, wielder);
+  const overrides = item.fixed?.overrides;
+  if (!isCustomized(entry)) return overrides ? withOverrides(item, overrides) : item;
   const material = materialOf(catalog, entry.material);
   const changes = material?.[item.type];
   const armor = item.type === 'armor' ? material?.armor : undefined;
   const penalty = entry.strengthened && material?.strengthened ? undefined : material?.penalty;
-  const checkPenalty = Math.min(0, item.checkPenalty + (isMasterwork(catalog, entry) ? 1 : 0)
+  const checkPenalty = Math.min(0, item.checkPenalty + (isMasterwork(catalog, entry) && !changes?.masterworkIncluded ? 1 : 0)
     + (changes?.checkPenalty ?? 0) + (armor?.checkPenaltyItems?.[item.id] ?? 0) + (penalty?.checkPenalty ?? 0));
   const result = {
     ...item, name: customName(catalog, entry),
@@ -387,6 +434,26 @@ export function effectiveGear<T extends Armor | Shield>(catalog: Catalog, item: 
   };
   if (item.maxDex !== undefined && armor?.maxDex !== undefined) result.maxDex = item.maxDex + armor.maxDex;
   if (item.type === 'armor' && armor?.lighter) (result as Armor).category = item.category === 'heavy' ? 'medium' : 'light';
+  if (item.fixed) result.name = fixedGearName(catalog, item, wielder);
+  return overrides ? withOverrides(result, overrides) : result;
+}
+
+/** A specific armor's name, with the magic a matching wielder variant gives, such as `Mail of malevolence (+2 unrighteous)`. */
+function fixedGearName(catalog: Catalog, item: Armor | Shield, wielder: Wielder | undefined) {
+  const variant = wielderVariant(item, wielder);
+  if (!variant) return item.name;
+  const abilities = (variant.abilities ?? []).flatMap((id) => abilityOf(unfilteredCatalog(catalog), id)?.name.toLowerCase() ?? []);
+  return `${item.name} (${[`+${variant.enhancement}`, ...abilities].join(' ')})`;
+}
+
+/** Printed statistics of a specific armor or shield, applied after material and enhancement. */
+function withOverrides<T extends Armor | Shield>(item: T, overrides: NonNullable<Armor['fixed']>['overrides'] & object): T {
+  const result = { ...item };
+  if (overrides.checkPenalty !== undefined) result.checkPenalty = overrides.checkPenalty;
+  if (overrides.spellFailure !== undefined) result.spellFailure = overrides.spellFailure;
+  if (overrides.maxDex === null) delete result.maxDex;
+  else if (overrides.maxDex !== undefined) result.maxDex = overrides.maxDex;
+  if (overrides.category && result.type === 'armor') (result as Armor).category = overrides.category;
   return result;
 }
 
@@ -394,8 +461,11 @@ const withEnergy = (effect: Effect, choice: string | undefined): Effect =>
   effect.kind === 'defense' && choice ? { ...effect, label: effect.label.replace('{energy}', choice) } : effect;
 
 /** Effects of a worn item, including its abilities and material. */
-export function gearEffects(catalog: Catalog, item: Armor | Shield, entry: CustomEntry): Effect[] {
+export function gearEffects(catalog: Catalog, item: Armor | Shield, stored: CustomEntry & { mode?: string }, wielder?: Wielder): Effect[] {
+  const entry = forWielder(item, stored, wielder);
   const effects: Effect[] = [...(item.effects ?? [])];
+  const mode = item.modes?.find(({ id }) => id === entry.mode) ?? item.modes?.[0];
+  effects.push(...(mode?.effects ?? []));
   for (const end of endsOf(catalog, entry, item)) {
     for (const ability of end.abilities) {
       for (const effect of ability.effects ?? []) effects.push(withEnergy(effect, entry.choices?.[ability.id]));
@@ -418,6 +488,8 @@ export interface WeaponCustom {
   keen: boolean;
   speed: boolean;
   throwing: boolean;
+  /** Thrown range increment in feet that a wielder variant gives a melee weapon, such as the dwarven thrower's 30 ft. */
+  range?: number;
   tags: string[];
   /** Extra damage dice per end, for example `1d6 fire`. */
   damage: [string[], string[]];
@@ -429,7 +501,9 @@ export interface WeaponCustom {
   misfire: number;
 }
 
-export function weaponCustom(catalog: Catalog, item: Weapon, entry: CustomEntry): WeaponCustom {
+export function weaponCustom(catalog: Catalog, item: Weapon, stored: CustomEntry, wielder?: Wielder): WeaponCustom {
+  const entry = forWielder(item, stored, wielder);
+  const range = item.range === undefined ? wielderVariant(item, wielder)?.range : undefined;
   const ends = endsOf(catalog, entry, item);
   const all = ends.flatMap((end) => end.abilities);
   const material = materialOf(catalog, entry.material);
@@ -448,13 +522,14 @@ export function weaponCustom(catalog: Catalog, item: Weapon, entry: CustomEntry)
     abilities: [ends[0].abilities, ends[1]?.abilities ?? []],
     keen: all.some(({ weapon }) => weapon?.keen),
     speed: all.some(({ weapon }) => weapon?.speed),
-    throwing: all.some(({ weapon }) => weapon?.throwing) && item.range === undefined,
+    throwing: (all.some(({ weapon }) => weapon?.throwing) || range !== undefined) && item.range === undefined,
+    ...(range !== undefined ? { range } : {}),
     tags: [...new Set(tags)],
     damage: [ends[0].abilities.flatMap(({ weapon }) => weapon?.damage ? [weapon.damage] : []),
       (ends[1]?.abilities ?? []).flatMap(({ weapon }) => weapon?.damage ? [weapon.damage] : [])],
     critical: [...new Set(all.flatMap(({ weapon }) => weapon?.critical ? [weapon.critical] : []))],
     materialDamage,
-    notes: [...(note ? [note] : []), ...(material?.fragile && !strengthened ? ['fragile'] : [])],
+    notes: [...(note ? [note] : []), ...(material?.fragile && !strengthened ? ['fragile'] : []), ...(item.fixed?.notes ?? [])],
     adaptive: all.some(({ weapon }) => weapon?.adaptive),
     misfire: all.reduce((sum, { weapon }) => sum + (weapon?.misfire ?? 0), 0),
   };

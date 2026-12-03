@@ -1,0 +1,833 @@
+# Ultimate Equipment specific magic weapons (https://legacy.aonprd.com/ultimateEquipment/magicArmsAndArmor/specificMagicWeapons.html),
+# Open Game Content under the OGL 1.0a. Summaries are original; the player rolls every die.
+kind: items
+entries:
+  - id: alchemists-bullet
+    name: Alchemist's bullet
+    type: ammunition
+    made: [ metal ]
+    price: 33000
+    weight: 0.5
+    bundle: 1
+    countsAs: sling-bullets
+    fixed: { enhancement: 1 }
+    note: Holds one splash weapon that also strikes on a hit.
+  - id: hushing-arrow
+    name: Hushing arrow
+    type: ammunition
+    made: [ metal, wood ]
+    price: 54700
+    weight: 0.05
+    bundle: 1
+    countsAs: arrows
+    fixed: { enhancement: 1 }
+    note: DC 13 Will or silenced 5 rounds.
+  - id: hushing-arrow-greater
+    name: "Hushing arrow, greater"
+    type: ammunition
+    made: [ metal, wood ]
+    price: 104700
+    weight: 0.05
+    bundle: 1
+    countsAs: arrows
+    fixed: { enhancement: 1 }
+    note: DC 16.
+  - id: dust-bolt
+    name: Dust bolt
+    type: ammunition
+    made: [ metal, wood ]
+    price: 173000
+    weight: 0.1
+    bundle: 1
+    countsAs: crossbow-bolts
+    fixed: { enhancement: 1, abilities: [ bane ], choices: { bane: outsider } }
+    note: "Cup of dust, DC 14 Fortitude. Its outsider bane applies only to waters."
+  - id: bloodletting-kukri
+    name: Bloodletting kukri
+    type: weapon
+    proficiency: martial
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades ]
+    made: [ metal ]
+    price: 630800
+    weight: 2
+    fixed: { enhancement: 1, notes: [ "Critical: 2 bleed, gain temporary hp equal to bleed." ] }
+  - id: fighters-fork
+    name: Fighter's fork
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: P
+    special: [ brace ]
+    hands: 1
+    strength: full
+    groups: [ spears, thrown ]
+    made: [ metal, haft ]
+    price: 731500
+    weight: 4
+    fixed: { enhancement: 1 }
+    note: Lengthen for reach or shorten to light as a swift action.
+  - id: everflowing-aspergillum
+    name: Everflowing aspergillum
+    type: weapon
+    proficiency: simple
+    category: light
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: B
+    special: []
+    hands: 1
+    strength: full
+    groups: [ hammers ]
+    made: [ metal ]
+    price: 780500
+    weight: 4
+    fixed: { enhancement: 1 }
+    note: "Holy water as a ranged touch, full-round action."
+  - id: hurricane-quarterstaff
+    name: Hurricane quarterstaff
+    type: weapon
+    proficiency: simple
+    category: two-handed
+    damage: { small: 1d4, medium: 1d6 }
+    secondDamage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: B
+    special: [ double, monk ]
+    hands: 2
+    strength: full
+    groups: [ double, monk ]
+    made: [ wood ]
+    price: 784000
+    weight: 4
+    fixed: { enhancement: 1, second: { enhancement: 1 } }
+    activationResources: { gust-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: gust
+        name: Gust of wind
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: gust-uses
+          amount: 1
+        rules: Gust of wind (DC 13). A monk or ninja can spend 1 ki point for another use.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Gust of wind
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - id: gloom-blade
+    name: Gloom blade
+    type: weapon
+    proficiency: martial
+    category: light
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades ]
+    made: [ metal ]
+    price: 881000
+    weight: 2
+    fixed: { enhancement: 1, notes: [ +2 in darkness; masterwork in bright light. ] }
+  - id: frostbite-sling
+    name: Frostbite sling
+    type: weapon
+    proficiency: simple
+    category: ranged
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 20, multiplier: 2 }
+    range: 50
+    damageType: B
+    special: []
+    hands: 1
+    strength: full
+    ammo: sling-bullets
+    groups: [ thrown ]
+    made: []
+    price: 938000
+    weight: 0
+    fixed: { enhancement: 1, abilities: [ frost ] }
+    activationResources: { snowball-uses: { kind: uses, capacity: 3, reset: rest } }
+    activations:
+      - id: snowball
+        name: Snowball
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: snowball-uses
+          amount: 1
+        rules: A ranged touch attack that deals 1d6+6 nonlethal cold damage and fatigues the target.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: dagger-of-doubling
+    name: Dagger of doubling
+    type: weapon
+    proficiency: simple
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 19, multiplier: 2 }
+    range: 10
+    damageType: P or S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades, thrown ]
+    made: [ metal ]
+    price: 1030200
+    weight: 1
+    fixed: { enhancement: 1 }
+    note: Splits into two +1 daggers as a swift action.
+  - id: earthenflail
+    name: Earthenflail
+    type: weapon
+    proficiency: martial
+    category: two-handed
+    damage: { small: 1d8, medium: 1d10 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: B
+    special: [ disarm, trip ]
+    hands: 2
+    strength: full
+    groups: [ flails ]
+    made: [ metal ]
+    price: 1131500
+    weight: 10
+    fixed: { enhancement: 1, abilities: [ shattering ] }
+    note: Suppress shattering as a swift action to phase through earth and stone.
+  - id: swift-obsidian-greataxe
+    name: Swift obsidian greataxe
+    type: weapon
+    proficiency: martial
+    category: two-handed
+    damage: { small: 1d10, medium: 1d12 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: S
+    special: []
+    hands: 2
+    strength: full
+    groups: [ axes ]
+    made: [ metal, haft ]
+    price: 1132000
+    weight: 12
+    fixed: { enhancement: 1, abilities: [ keen ], notes: [ +10 ft speed when charging. ] }
+    activationResources: { rally-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: rally
+        name: Swift allies
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: rally-uses
+          amount: 1
+        rules: Allies nearby gain +10 ft. speed for 1 round.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Swift allies
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - id: polarity-hammer
+    name: Polarity hammer
+    type: weapon
+    proficiency: exotic
+    category: two-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: B
+    special: [ reach, trip ]
+    hands: 2
+    strength: full
+    groups: [ flails ]
+    made: [ metal ]
+    price: 1231000
+    weight: 10
+    fixed: { enhancement: 1, second: { enhancement: 1 } }
+    note: Meteor and fortress mode bonuses vs metal foes.
+  - id: dragoncatch-guisarme
+    name: Dragoncatch guisarme
+    type: weapon
+    proficiency: martial
+    category: two-handed
+    damage: { small: 1d6, medium: 2d4 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: S
+    special: [ reach, trip ]
+    hands: 2
+    strength: full
+    groups: [ pole-arms ]
+    made: [ metal, haft ]
+    price: 1330800
+    weight: 5
+    fixed: { enhancement: 1, abilities: [ bane ], choices: { bane: dragon } }
+    note: Trip winged flyers to prone and entangled.
+  - id: ten-ring-sword
+    name: Ten-ring sword
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: S
+    special: [ monk ]
+    hands: 1
+    strength: full
+    groups: [ heavy-blades, monk ]
+    made: [ metal ]
+    price: 1431500
+    weight: 4
+    fixed: { enhancement: 2 }
+    note: Tenth ring slot.
+  - id: tritons-trident
+    name: Triton's trident
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: P
+    special: [ brace ]
+    hands: 1
+    strength: full
+    groups: [ spears, thrown ]
+    made: [ metal, haft ]
+    price: 1506500
+    weight: 4
+    fixed: { enhancement: 1, abilities: [ bane ], choices: { bane: monstrous humanoid } }
+    activationResources: { push-uses: { kind: uses, capacity: 3, reset: rest }, torrent-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: push
+        name: Hydraulic push
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: push-uses
+          amount: 1
+        rules: A bull rush with CMB +6.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: torrent
+        name: Hydraulic torrent
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: torrent-uses
+          amount: 1
+        rules: A 60-ft. line bull rush with CMB +6.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: mace-of-smiting-lesser
+    name: "Mace of smiting, lesser"
+    type: weapon
+    proficiency: simple
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: B
+    special: []
+    hands: 1
+    strength: full
+    groups: [ hammers ]
+    made: [ metal ]
+    price: 1601200
+    weight: 8
+    fixed: { enhancement: 1, material: adamantine, notes: [ +3 vs constructs; ×4 crit vs constructs; ×3 vs outsiders. ] }
+  - id: disarming-blade
+    name: Disarming blade
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades ]
+    made: [ metal ]
+    finesse: true
+    price: 1782000
+    weight: 2
+    fixed: { enhancement: 1, abilities: [ dueling ] }
+    note: Move a disarmed weapon 5 ft as a swift action.
+  - id: lash-of-the-howler
+    name: Lash of the howler
+    type: weapon
+    proficiency: exotic
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: S
+    special: [ performance ]
+    hands: 1
+    strength: full
+    groups: [ flails ]
+    made: [ metal ]
+    price: 1830500
+    weight: 3
+    fixed: { enhancement: 1, abilities: [ vicious ] }
+    note: "Quills sicken, DC 14 Reflex."
+  - id: quarterstaff-of-vaulting
+    name: Quarterstaff of vaulting
+    type: weapon
+    proficiency: simple
+    category: two-handed
+    damage: { small: 1d4, medium: 1d6 }
+    secondDamage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: B
+    special: [ double, monk ]
+    hands: 2
+    strength: full
+    groups: [ double, monk ]
+    made: [ wood ]
+    price: 1910000
+    weight: 4
+    fixed: { enhancement: 1, second: { enhancement: 1 }, material: darkwood }
+    heldEffects: [ { kind: skill-modifier, skill: acrobatics, value: 5, bonusType: competence } ]
+  - id: firedrake-pistol
+    name: Firedrake pistol
+    type: weapon
+    proficiency: exotic
+    category: ranged
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 4 }
+    range: 20
+    damageType: B and P
+    special: []
+    hands: 1
+    strength: none
+    ammo: firearm-bullet
+    groups: [ firearms ]
+    made: [ metal, wood ]
+    firearm: { kind: early, misfire: 1, burst: 5, capacity: 1 }
+    price: 2030000
+    weight: 4
+    fixed: { enhancement: 1, abilities: [ flaming ] }
+    note: "Burning hands cone for one ammunition, standard action."
+  - id: spirit-caller
+    name: Spirit caller
+    type: weapon
+    proficiency: simple
+    category: one-handed
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: B or P
+    special: [ fragile ]
+    hands: 1
+    strength: full
+    groups: [ close, hammers ]
+    made: []
+    price: 2530200
+    weight: 2
+    fixed: { enhancement: 1, abilities: [ ghost-touch ] }
+    note: Traps a spirit (DC 16 Will); +2 undead bane while holding one.
+  - id: dwarfbond-hammer
+    name: Dwarfbond hammer
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: B
+    special: []
+    hands: 1
+    strength: full
+    groups: [ hammers ]
+    made: [ metal, haft ]
+    price: 2531200
+    weight: 5
+    fixed: { enhancement: 1, wielder: [ { race: dwarf, enhancement: 2, abilities: [ returning ] } ], notes: [ Hurled 20 ft; +1d8 vs giants. ] }
+  - id: cutthroats-apprentice
+    name: Cutthroat's apprentice
+    type: weapon
+    proficiency: martial
+    category: light
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades ]
+    made: [ metal ]
+    price: 3391000
+    weight: 2
+    fixed: { enhancement: 1, abilities: [ dancing ] }
+    note: Dances 8 rounds twice per day and flanks.
+  - id: ghouls-lament
+    name: Ghoul's lament
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: B
+    special: []
+    hands: 1
+    strength: full
+    groups: [ hammers ]
+    made: [ metal, haft ]
+    price: 3531200
+    weight: 5
+    fixed: { enhancement: 1, abilities: [ ghost-touch, disruption ] }
+    activationResources: { topple-uses: { kind: uses, capacity: 3, reset: rest } }
+    activations:
+      - id: topple
+        name: Topple undead
+        action:
+          kind: free
+        placement: wielded
+        trigger: You hit an undead
+        spend:
+          resource: topple-uses
+          amount: 1
+        rules: The undead you hit makes a DC 20 Fortitude save or falls prone.
+        outcomes:
+          - id: failed
+            name: Failed
+            effects: []
+          - id: resisted
+            name: Resisted
+            effects: []
+  - id: hellscourge
+    name: Hellscourge
+    type: weapon
+    proficiency: exotic
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: S
+    special: [ performance ]
+    hands: 1
+    strength: full
+    groups: [ flails ]
+    made: [ metal ]
+    price: 3930500
+    weight: 3
+    fixed: { enhancement: 1, abilities: [ unholy ] }
+    note: Fear escalation; hamatula hide synergy.
+    heldEffects: [ { kind: skill-modifier, skill: intimidate, value: 5, bonusType: competence } ]
+  - id: dragons-doom
+    name: Dragon's doom
+    type: weapon
+    proficiency: martial
+    category: two-handed
+    damage: { small: 1d8, medium: 1d10 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: P or S
+    special: [ brace, trip ]
+    hands: 2
+    strength: full
+    groups: [ pole-arms ]
+    made: [ metal, haft ]
+    price: 4031000
+    weight: 12
+    fixed: { enhancement: 2, abilities: [ bane ], choices: { bane: dragon } }
+    activationResources: { pierce-uses: { kind: uses, capacity: 3, reset: rest } }
+    activations:
+      - id: pierce
+        name: Ignore dragon DR
+        action:
+          kind: free
+        placement: wielded
+        spend:
+          resource: pierce-uses
+          amount: 1
+        rules: One attack ignores a dragon's damage reduction.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: valors-minion
+    name: Valor's minion
+    type: weapon
+    proficiency: exotic
+    category: one-handed
+    damage: { small: 1d8, medium: 1d10 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 4133500
+    weight: 6
+    fixed: { enhancement: 2, abilities: [ holy ] }
+    note: Spend an extra challenge or smite for +3 effective levels.
+  - id: summoners-sorrow
+    name: Summoner's sorrow
+    type: weapon
+    proficiency: martial
+    category: two-handed
+    damage: { small: 1d8, medium: 1d10 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: S
+    special: [ reach ]
+    hands: 2
+    strength: full
+    groups: [ pole-arms ]
+    made: [ metal, haft ]
+    price: 4281600
+    weight: 10
+    fixed: { enhancement: 2, material: cold-iron, notes: [ +2d6 vs summoned creatures. ] }
+    activationResources: { dismiss-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: dismiss
+        name: Dismissal
+        action:
+          kind: free
+        placement: wielded
+        spend:
+          resource: dismiss-uses
+          amount: 1
+        rules: Dismiss a summoned creature you hit (DC 17 Will).
+        outcomes:
+          - id: cast
+            effects: []
+  - id: heartswood-spear
+    name: Heartswood spear
+    type: weapon
+    proficiency: simple
+    category: two-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 3 }
+    range: 20
+    damageType: P
+    special: [ brace ]
+    hands: 2
+    strength: full
+    groups: [ spears, thrown ]
+    made: [ metal, wood ]
+    price: 5030200
+    weight: 6
+    fixed: { enhancement: 2, abilities: [ bane ], choices: { bane: undead } }
+    note: "Swung as a staff, it deals bludgeoning with disruption."
+  - id: blade-of-the-rising-sun
+    name: Blade of the rising sun
+    type: weapon
+    proficiency: exotic
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: S
+    special: [ deadly ]
+    hands: 1
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 5185000
+    weight: 6
+    fixed: { enhancement: 1, abilities: [ glorious, bane ], choices: { bane: undead } }
+    activations:
+      - id: sacrifice
+        name: Sacrificial strike
+        action:
+          kind: standard
+        placement: wielded
+        rules: Break the blade to release a sunburst (DC 22). The sword is destroyed.
+        outcomes:
+          - id: cast
+            effects: []
+            consume: true
+  - id: bloodthirst-dagger
+    name: Bloodthirst dagger
+    type: weapon
+    proficiency: simple
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 19, multiplier: 2 }
+    range: 10
+    damageType: P or S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades, thrown ]
+    made: [ metal ]
+    price: 6080200
+    weight: 1
+    fixed: { enhancement: 2, abilities: [ wounding ], notes: [ +1 damage per bleeding wound (max +10). ] }
+  - id: warbringer
+    name: Warbringer
+    type: weapon
+    proficiency: martial
+    category: two-handed
+    damage: { small: 1d6, medium: 2d4 }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 2
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 6137500
+    weight: 8
+    fixed: { enhancement: 3, abilities: [ keen, vicious ] }
+    note: A critical grants 1 round of rage; target DC 14 Will.
+  - id: pistol-of-the-infinite-sky
+    name: Pistol of the infinite sky
+    type: weapon
+    proficiency: exotic
+    category: ranged
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 4 }
+    range: 20
+    damageType: B and P
+    special: []
+    hands: 1
+    strength: none
+    ammo: firearm-bullet
+    groups: [ firearms ]
+    made: [ metal, wood ]
+    firearm: { kind: early, misfire: 1, burst: 5, capacity: 1 }
+    price: 7330000
+    weight: 4
+    fixed: { enhancement: 5 }
+    note: Never needs reloading and never misfires.
+  - id: blade-of-the-sword-saint
+    name: Blade of the sword-saint
+    type: weapon
+    proficiency: exotic
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: S
+    special: [ deadly ]
+    hands: 1
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 7535000
+    weight: 6
+    fixed: { enhancement: 3, abilities: [ ki-intensifying ] }
+    note: Usable as unarmed for Deflect and Snatch Arrows; monk weapon.
+  - id: scimitar-of-the-spellthief
+    name: Scimitar of the spellthief
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 7581500
+    weight: 4
+    fixed: { enhancement: 1, abilities: [ keen, heartseeker, spellstealing ] }
+    heldEffects: [ { kind: skill-modifier, skill: spellcraft, value: 2, bonusType: competence }, { kind: skill-modifier, skill: use-magic-device, value: 2, bonusType: competence } ]
+  - id: spiders-fang
+    name: Spider's fang
+    type: weapon
+    proficiency: simple
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ close ]
+    made: [ metal ]
+    price: 7910200
+    weight: 1
+    fixed: { enhancement: 2, abilities: [ keen, wounding ] }
+    activationResources: { poison-uses: { kind: uses, capacity: 2, reset: rest } }
+    activations:
+      - id: poison
+        name: Poison
+        action:
+          kind: free
+          text: Free action after you hit a living creature
+        placement: wielded
+        spend:
+          resource: poison-uses
+          amount: 1
+        rules: Poison the creature you hit (DC 20).
+        outcomes:
+          - id: cast
+            effects: []
+  - id: demonsorrow-curve-blade
+    name: Demonsorrow curve blade
+    type: weapon
+    proficiency: exotic
+    category: two-handed
+    damage: { small: 1d8, medium: 1d10 }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 2
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 9046900
+    weight: 7
+    fixed: { enhancement: 3, abilities: [ holy, bane ], choices: { bane: outsider }, material: cold-iron }
+    note: Demons within 60 ft cannot teleport. Its outsider bane applies only to demons.
+  - id: void-scythe
+    name: Void scythe
+    type: weapon
+    proficiency: martial
+    category: two-handed
+    damage: { small: 1d6, medium: 2d4 }
+    critical: { threat: 20, multiplier: 4 }
+    damageType: P or S
+    special: [ trip ]
+    hands: 2
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal, haft ]
+    price: 9531800
+    weight: 10
+    fixed: { enhancement: 1, abilities: [ brilliant-energy ] }
+    note: Channel negative energy to charge the blade.
+  - id: bastards-sting
+    name: Bastard's sting
+    type: weapon
+    proficiency: exotic
+    category: one-handed
+    damage: { small: 1d8, medium: 1d10 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 12303500
+    weight: 6
+    fixed: { enhancement: 2, material: adamantine, wielder: [ { class: antipaladin, enhancement: 5, abilities: [ unholy ] } ] }
+    note: Antipaladin aura of negative energy and unholy blight.

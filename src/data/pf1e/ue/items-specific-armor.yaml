@@ -1,0 +1,677 @@
+# Ultimate Equipment specific magic armor and shields (https://legacy.aonprd.com/ultimateEquipment/magicArmsAndArmor/specificMagicArmorShields.html),
+# Open Game Content under the OGL 1.0a. Summaries are original; the player rolls every die.
+kind: items
+entries:
+  - id: otyugh-hide
+    name: Otyugh hide
+    type: armor
+    category: medium
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -3
+    spellFailure: 20
+    proficiency: medium-armor
+    made: [ hide ]
+    price: 256500
+    weight: 25
+    fixed: { enhancement: 1 }
+    note: Sickening aura (DC 13).
+    effects: [ { kind: stat-modifier, stat: saves, value: 2, bonusType: competence, vs: "disease, poison, nausea and sickness" } ]
+  - id: morlock-hide
+    name: Morlock hide
+    type: armor
+    category: light
+    bonus: 2
+    maxDex: 6
+    checkPenalty: 0
+    spellFailure: 10
+    proficiency: light-armor
+    made: [ leather ]
+    price: 891000
+    weight: 15
+    fixed: { enhancement: 1, abilities: [ shadow ] }
+    note: Caster level 5.
+    effects: [ { kind: skill-modifier, skill: acrobatics, value: 2, bonusType: circumstance }, { kind: skill-modifier, skill: climb, value: 2, bonusType: circumstance }, { kind: skill-modifier, skill: escape-artist, value: 2, bonusType: circumstance } ]
+  - id: equestrian-plate
+    name: Equestrian plate
+    type: armor
+    category: heavy
+    bonus: 9
+    maxDex: 1
+    checkPenalty: -6
+    spellFailure: 35
+    proficiency: heavy-armor
+    made: [ metal ]
+    price: 1065000
+    weight: 50
+    fixed: { enhancement: 2 }
+    note: Splits into +2 banded mail and +1 banded barding.
+  - id: enchanted-eelskin
+    name: Enchanted eelskin
+    type: armor
+    category: light
+    bonus: 2
+    maxDex: 6
+    checkPenalty: 0
+    spellFailure: 10
+    proficiency: light-armor
+    made: [ leather ]
+    price: 1116000
+    weight: 15
+    fixed: { enhancement: 1, abilities: [ slick ] }
+    note: "Underwater it grants a shadow, swim 30 ft. and water breathing."
+  - id: breastplate-of-vanishing
+    name: Breastplate of vanishing
+    type: armor
+    category: medium
+    bonus: 6
+    maxDex: 3
+    checkPenalty: -4
+    spellFailure: 25
+    proficiency: medium-armor
+    made: [ metal ]
+    price: 1520000
+    weight: 15
+    fixed: { enhancement: 1, material: mithral }
+    note: Folds into a pocket space on command.
+    activations:
+      - id: vanish
+        name: Vanish into the armor
+        action:
+          kind: standard
+        placement: worn
+        rules: At will. Store the armor in its pocket space; the effect stays in the notes.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: catskin-leather
+    name: Catskin leather
+    type: armor
+    category: light
+    bonus: 2
+    maxDex: 6
+    checkPenalty: 0
+    spellFailure: 10
+    proficiency: light-armor
+    made: [ leather ]
+    price: 1891000
+    weight: 15
+    fixed: { enhancement: 1, abilities: [ shadow ], overrides: { checkPenalty: 0, maxDex: null } }
+    note: "Take half damage from falls; once per day, reroll a failed save as a sacrifice."
+    effects: [ { kind: skill-modifier, skill: acrobatics, value: 5, bonusType: competence } ]
+  - id: warden-of-the-woods
+    name: Warden of the woods
+    type: armor
+    category: heavy
+    bonus: 7
+    maxDex: 0
+    checkPenalty: -7
+    spellFailure: 40
+    proficiency: heavy-armor
+    made: [ metal ]
+    price: 2935000
+    weight: 25
+    fixed: { enhancement: 3, material: greenwood }
+    note: Detach strips as +1 greenwood weapons; each one lowers the armor's enhancement by 1.
+  - id: scarab-breastplate
+    name: Scarab breastplate
+    type: armor
+    category: medium
+    bonus: 6
+    maxDex: 3
+    checkPenalty: -4
+    spellFailure: 25
+    proficiency: medium-armor
+    made: [ metal ]
+    price: 3235000
+    weight: 30
+    fixed: { enhancement: 3 }
+    note: Take half damage from swarms.
+    activationResources: { swarm-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: swarm
+        name: Scarab swarm
+        action:
+          kind: move
+        placement: worn
+        spend:
+          resource: swarm-uses
+          amount: 1
+        rules: Release a scarab swarm; it stays in the notes.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: hamatula-hide
+    name: Hamatula hide
+    type: armor
+    category: medium
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -3
+    spellFailure: 20
+    proficiency: medium-armor
+    made: [ hide ]
+    price: 4421500
+    weight: 12
+    fixed: { enhancement: 2, spikes: true }
+    note: "While raging, barbs deal 1d8+6 and you gain fire resistance 10."
+  - id: mail-of-malevolence
+    name: Mail of malevolence
+    type: armor
+    category: medium
+    bonus: 6
+    maxDex: 2
+    checkPenalty: -5
+    spellFailure: 30
+    proficiency: medium-armor
+    made: [ metal ]
+    price: 6130000
+    weight: 40
+    fixed: { enhancement: 0, wielder: [ { alignment: evil, enhancement: 2, abilities: [ unrighteous ] } ] }
+    note: "Evil wearers only: SR 21 against good spells and healing from negative channeling."
+  - id: invincible-armor
+    name: Invincible armor
+    type: armor
+    category: heavy
+    bonus: 9
+    maxDex: 1
+    checkPenalty: -6
+    spellFailure: 35
+    proficiency: heavy-armor
+    made: [ metal ]
+    price: 13765000
+    weight: 50
+    fixed: { enhancement: 2, abilities: [ impervious-armor, moderate-fortification ] }
+    note: Caster level 13. Change its form as an immediate action.
+    effects: [ { kind: defense, defense: resist, label: acid, value: 5 }, { kind: defense, defense: resist, label: cold, value: 5 }, { kind: defense, defense: resist, label: electricity, value: 5 }, { kind: defense, defense: resist, label: fire, value: 5 }, { kind: defense, defense: resist, label: sonic, value: 5 } ]
+    modes:
+      - id: plate
+        name: Heavy plate
+        action:
+          kind: immediate
+        effects:
+          - kind: defense
+            defense: dr
+            label: bludgeoning or piercing
+            value: 10
+      - id: chain
+        name: Chainmail
+        action:
+          kind: immediate
+        effects:
+          - kind: defense
+            defense: dr
+            label: bludgeoning or slashing
+            value: 10
+      - id: scales
+        name: Metal scales
+        action:
+          kind: immediate
+        effects:
+          - kind: defense
+            defense: dr
+            label: piercing or slashing
+            value: 10
+  - id: prismatic-plate
+    name: Prismatic plate
+    type: armor
+    category: heavy
+    bonus: 9
+    maxDex: 1
+    checkPenalty: -6
+    spellFailure: 35
+    proficiency: heavy-armor
+    made: [ metal ]
+    price: 16065000
+    weight: 50
+    fixed: { enhancement: 3 }
+    note: Caster level 17. Change its color as a swift action. Violet works as dimensional anchor.
+    modes:
+      - id: red
+        name: Red
+        action:
+          kind: swift
+        effects:
+          - kind: defense
+            defense: resist
+            label: fire
+            value: 30
+      - id: orange
+        name: Orange
+        action:
+          kind: swift
+        effects:
+          - kind: defense
+            defense: resist
+            label: acid
+            value: 30
+      - id: yellow
+        name: Yellow
+        action:
+          kind: swift
+        effects:
+          - kind: defense
+            defense: resist
+            label: electricity
+            value: 30
+      - id: green
+        name: Green
+        action:
+          kind: swift
+        effects:
+          - kind: defense
+            defense: immunity
+            label: poison
+      - id: blue
+        name: Blue
+        action:
+          kind: swift
+        effects:
+          - kind: defense
+            defense: immunity
+            label: petrification
+      - id: indigo
+        name: Indigo
+        action:
+          kind: swift
+        effects:
+          - kind: stat-modifier
+            stat: saves
+            value: 8
+            bonusType: resistance
+            vs: mind-affecting
+      - id: violet
+        name: Violet
+        action:
+          kind: swift
+        effects: []
+  - id: zombie-skin-shield
+    name: Zombie skin shield
+    type: shield
+    bonus: 1
+    checkPenalty: -1
+    spellFailure: 5
+    proficiency: shields
+    made: [ metal ]
+    price: 215900
+    weight: 15
+    fixed: { enhancement: 1 }
+    note: Caster level 5.
+    activationResources: { zombie-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: zombie
+        name: Animate zombie
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: zombie-uses
+          amount: 1
+        rules: The shield animates as a zombie for 5 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Zombie
+                duration:
+                  kind: rounds
+                  rounds: 50
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - id: burglars-buckler
+    name: Burglar's buckler
+    type: shield
+    bonus: 1
+    checkPenalty: -1
+    spellFailure: 5
+    proficiency: shields
+    made: [ metal ]
+    handsFree: true
+    price: 465500
+    weight: 5
+    fixed: { enhancement: 1 }
+    note: Caster level 5.
+    effects: [ { kind: skill-modifier, skill: disable-device, value: 2, bonusType: competence }, { kind: skill-modifier, skill: sleight-of-hand, value: 2, bonusType: competence } ]
+    activationResources: { tool-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: tool
+        name: Become a tool
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: tool-uses
+          amount: 1
+        rules: The buckler becomes a set of masterwork thieves' tools or a crowbar.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: dragonslayers-shield
+    name: Dragonslayer's shield
+    type: shield
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    made: [ metal ]
+    price: 717000
+    weight: 15
+    fixed: { enhancement: 2 }
+    note: Caster level 5.
+    effects: [ { kind: stat-modifier, stat: ref, value: 2, vs: effects from outside your square }, { kind: stat-modifier, stat: will, value: 2, bonusType: morale, vs: frightful presence } ]
+  - id: collapsible-tower
+    name: Collapsible tower
+    type: shield
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    made: [ metal ]
+    price: 817000
+    weight: 15
+    fixed: { enhancement: 2 }
+    note: Caster level 5.
+    activationResources: { tower-uses: { kind: uses, capacity: 3, reset: rest } }
+    activations:
+      - id: tower
+        name: Become a tower shield
+        action:
+          kind: swift
+        placement: worn
+        spend:
+          resource: tower-uses
+          amount: 1
+        rules: Unfold into a tower shield for 1 minute.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Tower shield
+                duration:
+                  kind: rounds
+                  rounds: 10
+                clock: owner-round
+                expiry:
+                  - dismiss
+                  - lose-placement
+                  - end-encounter
+                sheet:
+                  - kind: stat-modifier
+                    stat: ac
+                    value: 2
+  - id: casters-shield-greater
+    name: "Caster's shield, greater"
+    type: shield
+    bonus: 1
+    checkPenalty: -1
+    spellFailure: 5
+    proficiency: shields
+    made: [ wood ]
+    price: 1015300
+    weight: 5
+    fixed: { enhancement: 3, overrides: { spellFailure: 5 } }
+    note: Holds one scroll spell of up to 5th level.
+  - id: celestial-shield
+    name: Celestial shield
+    type: shield
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    made: [ metal ]
+    price: 1317000
+    weight: 7
+    fixed: { enhancement: 2, abilities: [ blinding ], overrides: { checkPenalty: 0, spellFailure: 0 } }
+    note: Caster level 5.
+    activationResources: { feather-fall-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: feather-fall
+        name: Feather fall
+        action:
+          kind: immediate
+        placement: worn
+        spend:
+          resource: feather-fall-uses
+          amount: 1
+        rules: Cast feather fall.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: maelstrom-shield
+    name: Maelstrom shield
+    type: shield
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    made: [ metal ]
+    price: 1417000
+    weight: 10
+    fixed: { enhancement: 1, abilities: [ bashing ] }
+    note: Caster level 5.
+    activationResources: { push-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: push
+        name: Hydraulic push
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: push-uses
+          amount: 1
+        rules: Cast hydraulic push.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: volcanic-shield
+    name: Volcanic shield
+    type: shield
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    made: [ metal ]
+    price: 1417000
+    weight: 10
+    fixed: { enhancement: 1, abilities: [ bashing ] }
+    note: A shield bash deals fire damage.
+    activationResources: { flames-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: flames
+        name: Burning hands
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: flames-uses
+          amount: 1
+        rules: Cast burning hands.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: tempest-shield
+    name: Tempest shield
+    type: shield
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    made: [ metal ]
+    price: 1517000
+    weight: 10
+    fixed: { enhancement: 1, abilities: [ bashing ] }
+    note: Caster level 5.
+    activationResources: { gust-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: gust
+        name: Gust of wind
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: gust-uses
+          amount: 1
+        rules: Cast gust of wind.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Gust of wind
+                duration:
+                  kind: rounds
+                  rounds: 1
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - id: avalanche-shield
+    name: Avalanche shield
+    type: shield
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    made: [ metal ]
+    price: 1917000
+    weight: 10
+    fixed: { enhancement: 1, abilities: [ bashing ] }
+    note: Caster level 9.
+    activationResources: { petrify-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: petrify
+        name: Petrify
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: petrify-uses
+          amount: 1
+        rules: A bashed creature makes a DC 16 Fortitude save or is petrified.
+        outcomes:
+          - id: failed
+            name: Failed
+            effects: []
+          - id: resisted
+            name: Resisted
+            effects: []
+  - id: wyrmslayers-shield
+    name: Wyrmslayer's shield
+    type: shield
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    made: [ metal ]
+    price: 2017000
+    weight: 15
+    fixed: { enhancement: 4 }
+    note: Caster level 10.
+    effects: [ { kind: stat-modifier, stat: ref, value: 2, vs: effects from outside your square }, { kind: stat-modifier, stat: will, value: 6, bonusType: morale, vs: frightful presence } ]
+  - id: spell-ward-tower-shield
+    name: Spell ward tower shield
+    type: shield
+    bonus: 4
+    maxDex: 2
+    checkPenalty: -10
+    spellFailure: 50
+    proficiency: tower-shields
+    made: [ wood ]
+    attackPenalty: -2
+    price: 2518000
+    weight: 15
+    fixed: { enhancement: 2, abilities: [ spell-resistance-13 ] }
+    note: Caster level 15.
+    effects: [ { kind: stat-modifier, stat: ref, value: 4, bonusType: resistance, vs: spells and spell-like abilities } ]
+    activationResources: { ward-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: ward
+        name: Spell ward
+        action:
+          kind: immediate
+        placement: worn
+        spend:
+          resource: ward-uses
+          amount: 1
+        rules: Ward yourself against one spell.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: quick-block-buckler
+    name: Quick block buckler
+    type: shield
+    bonus: 1
+    checkPenalty: -1
+    spellFailure: 5
+    proficiency: shields
+    made: [ metal ]
+    handsFree: true
+    price: 3615500
+    weight: 15
+    fixed: { enhancement: 3, abilities: [ arrow-deflection ] }
+    note: Block a melee attack as an immediate action.
+  - id: belligerent-shield
+    name: Belligerent shield
+    type: shield
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    made: [ metal ]
+    price: 3617000
+    weight: 15
+    fixed: { enhancement: 1, abilities: [ animated, bashing ] }
+    note: Bashes on its own each round.
+  - id: force-tower
+    name: Force tower
+    type: shield
+    bonus: 4
+    maxDex: 2
+    checkPenalty: -10
+    spellFailure: 50
+    proficiency: tower-shields
+    made: [ wood ]
+    attackPenalty: -2
+    price: 4603000
+    weight: 22
+    fixed: { enhancement: 1, abilities: [ arrow-deflection, ghost-touch-armor ], material: mithral }
+    note: Deflects rays (DC 20 + spell level).
+  - id: elysian-shield
+    name: Elysian shield
+    type: shield
+    bonus: 4
+    maxDex: 2
+    checkPenalty: -10
+    spellFailure: 50
+    proficiency: tower-shields
+    made: [ wood ]
+    attackPenalty: -2
+    price: 5262000
+    weight: 45
+    fixed: { enhancement: 2, abilities: [ ghost-touch-armor ] }
+    note: Caster level 11.
+    activationResources: { negate-uses: { kind: uses, capacity: 1, reset: rest }, turn-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: negate
+        name: Negate drain
+        action:
+          kind: immediate
+        placement: worn
+        spend:
+          resource: negate-uses
+          amount: 1
+        rules: Negate one energy drain or negative level.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: turn
+        name: Turn undead
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: turn-uses
+          amount: 1
+        rules: Turn undead as a cleric of the caster level.
+        outcomes:
+          - id: cast
+            effects: []

@@ -1,0 +1,26 @@
+# Ultimate Combat magic bullets, as printed in Ultimate Equipment (https://legacy.aonprd.com/ultimateEquipment/magicArmsAndArmor/specificMagicWeapons.html),
+# Open Game Content under the OGL 1.0a. Summaries are original; the player rolls every die.
+kind: items
+entries:
+  - id: burrowing-bullet-lesser
+    name: "Burrowing bullet, lesser"
+    type: ammunition
+    made: [ metal ]
+    firearm: { kind: early }
+    price: 172200
+    weight: 0
+    bundle: 1
+    countsAs: firearm-bullet
+    fixed: { enhancement: 1 }
+    note: The target is staggered 1d3 rounds; Heal DC 15 removes it.
+  - id: burrowing-bullet-greater
+    name: "Burrowing bullet, greater"
+    type: ammunition
+    made: [ metal ]
+    firearm: { kind: early }
+    price: 344700
+    weight: 0
+    bundle: 1
+    countsAs: firearm-bullet
+    fixed: { enhancement: 1 }
+    note: Staggered 1d3+2 rounds; Heal DC 20.

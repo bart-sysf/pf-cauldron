@@ -147,3 +147,11 @@ The rules notes are original text.
 ## Magic rods
 
 `items-rods.yaml` adds 18 ordinary rods. `items-metamagic-rods.yaml` adds 18 metamagic rods. Ultimate Equipment reprints both sets at the same prices. Absorption tracks spell levels at the table pending spell storage support, and the Python's snake is deferred to companion work.
+
+## Specific magic weapons
+
+`items-specific-weapons.yaml` adds 30 Core specific weapons and ammunition from the workspace weapon ledger (2026-12-02), with original summaries. Each record copies its base weapon and carries its fixed enhancement, special abilities and material, so it can't be customized and sells for its printed price. Ultimate Equipment reprints all 30 at the same prices. The holy avenger attacks as +5 holy only for a character with paladin levels and as a +2 cold iron longsword otherwise; the dwarven thrower is +3 returning for a dwarf. The luck blade uses the 3-wish price (142,960 gp) from the Ultimate Equipment table. The sword of life stealing's black iron is description only. Masterwork silver daggers and masterwork cold iron longswords are customization builds; their customized prices match the table.
+
+## Specific magic armor and shields
+
+`items-specific-armor.yaml` adds 6 Core specific armors, 5 specific shields and two named builds from the workspace armor ledger (2026-12-02), with original summaries. A nonmagical item gets a record only when its printed name differs from the name customization gives it: Elven chain (mithral chainmail) and Dwarven plate (adamantine full plate) qualify, while the mithral shirt, dragonhide plate, adamantine breastplate and the darkwood, mithral and living steel shields stay customization builds. Each record copies its base armor or shield and carries its fixed enhancement, special abilities, material, spikes and printed statistics, so it can't be customized and sells for its printed price. `items-activated.yaml` keeps Mithral full plate of speed under its ID as +1 mithral full plate with its haste pool. Mithral's −3 armor check penalty now includes its masterwork point, so the computed statistics match the printed ones. Ultimate Equipment reprints all 14 records. Price parity: Dwarven plate matches adamantine full plate (16,500 gp), but Elven chain (5,150 gp) costs more than mithral chainmail (4,150 gp).

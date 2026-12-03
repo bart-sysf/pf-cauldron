@@ -1,0 +1,15 @@
+# Dungeoneer's Handbook weapon special abilities, summarized from d20pfsrd
+# (https://www.d20pfsrd.com/magic-items/magic-weapons/magic-weapon-special-abilities/breaking/), Open Game Content under the OGL 1.0a.
+kind: item-abilities
+entries:
+  - id: breaking
+    name: "Breaking"
+    appliesTo: [melee, ranged, ammunition]
+    price: { bonus: 1 }
+    note: "On command, deals +2d6 damage against objects and crystalline creatures and ignores hardness of 5 or less."
+  - id: shattering
+    name: "Shattering"
+    appliesTo: [melee, ranged, ammunition]
+    price: { bonus: 2 }
+    excludes: [breaking]
+    note: "Works as breaking; a critical hit deals +1d10 more (×3: 2d10, ×4: 3d10) against objects and crystalline creatures, and it ignores hardness of 10 or less."

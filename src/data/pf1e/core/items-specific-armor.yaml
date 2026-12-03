@@ -1,0 +1,281 @@
+# Core Rulebook specific magic armor and shields (https://legacy.aonprd.com/coreRulebook/magicItems/armor.html),
+# Open Game Content under the OGL 1.0a. Summaries are original; the player rolls every die.
+kind: items
+entries:
+  - id: elven-chain
+    name: Elven chain
+    type: armor
+    category: medium
+    bonus: 6
+    maxDex: 2
+    checkPenalty: -5
+    spellFailure: 30
+    proficiency: light-armor
+    made: [ metal ]
+    price: 515000
+    weight: 20
+    fixed: { enhancement: 0, material: mithral }
+    note: Mithral chainmail that counts as light armor, including for proficiency.
+  - id: dwarven-plate
+    name: Dwarven plate
+    type: armor
+    category: heavy
+    bonus: 9
+    maxDex: 1
+    checkPenalty: -6
+    spellFailure: 35
+    proficiency: heavy-armor
+    made: [ metal ]
+    price: 1650000
+    weight: 50
+    fixed: { enhancement: 0, material: adamantine }
+    note: Adamantine full plate with DR 3/—.
+  - id: rhino-hide
+    name: Rhino hide
+    type: armor
+    category: medium
+    bonus: 4
+    maxDex: 4
+    checkPenalty: -3
+    spellFailure: 20
+    proficiency: medium-armor
+    made: [ hide ]
+    price: 516500
+    weight: 25
+    fixed: { enhancement: 2, overrides: { checkPenalty: -1 } }
+    note: +2d6 damage on a charge.
+  - id: banded-mail-of-luck
+    name: Banded mail of luck
+    type: armor
+    category: heavy
+    bonus: 7
+    maxDex: 1
+    checkPenalty: -6
+    spellFailure: 35
+    proficiency: heavy-armor
+    made: [ metal ]
+    price: 1890000
+    weight: 35
+    fixed: { enhancement: 3 }
+    note: Caster level 12.
+    activationResources: { luck-uses: { kind: uses, capacity: 1, reset: event, event: weekly use } }
+    activations:
+      - id: luck
+        name: Force a reroll
+        action:
+          kind: immediate
+        placement: worn
+        spend:
+          resource: luck-uses
+          amount: 1
+        rules: Force an attack roll made against you to be rerolled.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: celestial-armor
+    name: Celestial armor
+    type: armor
+    category: medium
+    bonus: 6
+    maxDex: 2
+    checkPenalty: -5
+    spellFailure: 30
+    proficiency: medium-armor
+    made: [ metal ]
+    price: 2240000
+    weight: 20
+    fixed: { enhancement: 3, overrides: { category: light, maxDex: 8, checkPenalty: -2, spellFailure: 15 } }
+    note: Good aura. Counts as light armor.
+    activationResources: { fly-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: fly
+        name: Fly
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: fly-uses
+          amount: 1
+        rules: Fly at 60 ft. for 5 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Fly
+                duration:
+                  kind: rounds
+                  rounds: 50
+                clock: owner-round
+                expiry:
+                  - end-encounter
+                sheet:
+                  - kind: defense
+                    defense: movement
+                    label: Fly
+                    value: 60
+  - id: plate-armor-of-the-deep
+    name: Plate armor of the deep
+    type: armor
+    category: heavy
+    bonus: 9
+    maxDex: 1
+    checkPenalty: -6
+    spellFailure: 35
+    proficiency: heavy-armor
+    made: [ metal ]
+    price: 2465000
+    weight: 50
+    fixed: { enhancement: 1 }
+    note: Treated as unarmored for Swim checks; breathe water and speak with water-breathing creatures.
+  - id: breastplate-of-command
+    name: Breastplate of command
+    type: armor
+    category: medium
+    bonus: 6
+    maxDex: 3
+    checkPenalty: -4
+    spellFailure: 25
+    proficiency: medium-armor
+    made: [ metal ]
+    price: 2540000
+    weight: 30
+    fixed: { enhancement: 2 }
+    note: +2 competence bonus on Charisma checks and to your Leadership score; allies within 360 ft. get +2 on saves against fear.
+  - id: demon-armor
+    name: Demon armor
+    type: armor
+    category: heavy
+    bonus: 9
+    maxDex: 1
+    checkPenalty: -6
+    spellFailure: 35
+    proficiency: heavy-armor
+    made: [ metal ]
+    price: 5226000
+    weight: 50
+    fixed: { enhancement: 4 }
+    note: Claws deal 1d10 as +1 weapons and carry contagion (DC 14 Fortitude). A wearer who isn't evil gains 1 negative level.
+  - id: spined-shield
+    name: Spined shield
+    type: shield
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    made: [ metal ]
+    price: 558000
+    weight: 15
+    fixed: { enhancement: 1, spikes: true }
+    note: Spiked.
+    activationResources: { spine-uses: { kind: uses, capacity: 3, reset: rest } }
+    activations:
+      - id: spine
+        name: Fire a spine
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: spine-uses
+          amount: 1
+        rules: A +1 ranged attack, 120 ft., 1d10 damage (19–20/×2).
+        outcomes:
+          - id: cast
+            effects: []
+  - id: casters-shield
+    name: Caster's shield
+    type: shield
+    bonus: 1
+    checkPenalty: -1
+    spellFailure: 5
+    proficiency: shields
+    made: [ wood ]
+    price: 315300
+    weight: 5
+    fixed: { enhancement: 1, overrides: { spellFailure: 5 } }
+    note: Holds one scroll spell of up to 3rd level.
+  - id: lions-shield
+    name: Lion's shield
+    type: shield
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    made: [ metal ]
+    price: 917000
+    weight: 15
+    fixed: { enhancement: 2 }
+    note: Caster level 10.
+    activationResources: { bite-uses: { kind: uses, capacity: 3, reset: rest } }
+    activations:
+      - id: bite
+        name: Lion's bite
+        action:
+          kind: free
+        placement: worn
+        spend:
+          resource: bite-uses
+          amount: 1
+        rules: The lion's head bites for 2d6 at your base attack bonus.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: winged-shield
+    name: Winged shield
+    type: shield
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    made: [ wood ]
+    price: 1725700
+    weight: 10
+    fixed: { enhancement: 3 }
+    note: Caster level 5.
+    activationResources: { fly-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: fly
+        name: Fly
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: fly-uses
+          amount: 1
+        rules: Fly at 60 ft. for 5 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Winged flight
+                duration:
+                  kind: rounds
+                  rounds: 50
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - id: absorbing-shield
+    name: Absorbing shield
+    type: shield
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    made: [ metal ]
+    price: 5017000
+    weight: 15
+    fixed: { enhancement: 1 }
+    note: Caster level 17.
+    activationResources: { disintegrate-uses: { kind: uses, capacity: 1, reset: event, event: two-day recharge } }
+    activations:
+      - id: disintegrate
+        name: Disintegrate
+        action:
+          kind: standard
+        placement: worn
+        spend:
+          resource: disintegrate-uses
+          amount: 1
+        rules: A melee touch disintegrates a creature or object.
+        outcomes:
+          - id: cast
+            effects: []

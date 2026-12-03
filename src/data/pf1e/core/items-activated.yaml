@@ -32,13 +32,14 @@ entries:
     type: armor
     price: 2650000
     weight: 25
-    category: medium
-    bonus: 10
-    maxDex: 3
-    checkPenalty: -3
-    spellFailure: 25
+    category: heavy
+    bonus: 9
+    maxDex: 1
+    checkPenalty: -6
+    spellFailure: 35
     proficiency: heavy-armor
     made: [metal]
+    fixed: { enhancement: 1, material: mithral }
     note: "+1 mithral full plate. Treated as medium armor apart from proficiency."
     activationResources:
       speed-rounds: { kind: round-pool, capacity: 10, reset: rest }

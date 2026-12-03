@@ -382,7 +382,7 @@ const feature = z.strictObject({
 });
 const activationInt = (max: number) => z.number().int().min(1).max(max);
 const activationDuration = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('rounds'), rounds: activationInt(14400) }),
+  z.strictObject({ kind: z.literal('rounds'), rounds: activationInt(100_800) }),
   z.strictObject({ kind: z.literal('dice'), count: activationInt(20), sides: z.number().int().min(2).max(100), bonus: z.number().int().min(0).max(100).optional() }),
   z.strictObject({ kind: z.literal('per-level'), perLevel: activationInt(10), casterLevel: activationInt(30),
     every: activationInt(20).optional(), bonus: z.number().int().min(0).max(100).optional() }),
@@ -493,12 +493,35 @@ const weaponForms = z.array(z.strictObject({
   id, name: z.string().trim().min(1), weapon: id, ...fixedWeaponMagic,
   action: z.strictObject({ kind: formAction, revert: formAction.optional() }),
 })).min(1).optional();
+const fixedWielder = z.array(z.strictObject({
+  class: id.optional(), race: id.optional(), alignment: z.enum(['good', 'evil', 'lawful', 'chaotic']).optional(),
+  enhancement: z.number().int().min(0).max(5), abilities: z.array(id).optional(), range: z.number().int().positive().max(1000).optional(),
+}).refine((entry) => [entry.class, entry.race, entry.alignment].filter(Boolean).length === 1, {
+  message: 'a wielder variant names exactly one of class, race or alignment',
+})).min(1).optional();
+const fixedNotes = z.array(z.string().trim().min(1)).min(1).optional();
+const fixedWeapon = z.strictObject({
+  ...fixedWeaponMagic, enhancement: z.number().int().min(0).max(5),
+  noDamage: z.literal(true).optional(), choices: z.record(id, z.string().min(1)).optional(),
+  material: id.optional(), strengthRating: z.number().int().min(0).max(10).optional(), wielder: fixedWielder, notes: fixedNotes,
+}).optional();
+const fixedGear = z.strictObject({
+  enhancement: z.number().int().min(0).max(5), abilities: z.array(id).optional(), choices: z.record(id, z.string().min(1)).optional(),
+  material: id.optional(), spikes: z.literal(true).optional(),
+  overrides: z.strictObject({
+    category: z.enum(['light', 'medium', 'heavy']).optional(), maxDex: z.number().int().min(0).max(20).nullable().optional(),
+    checkPenalty: z.number().int().min(-20).max(0).optional(), spellFailure: z.number().int().min(0).max(100).optional(),
+  }).optional(),
+  wielder: fixedWielder, notes: fixedNotes,
+}).optional();
+const gearModes = z.array(z.strictObject({
+  id, name: z.string().trim().min(1), action: z.strictObject({ kind: z.enum(['free', 'swift', 'immediate', 'move', 'standard']) }),
+  effects: z.array(characterEffect),
+})).min(2).optional();
 const weapon = z.strictObject({
   ...itemBase,
   type: z.literal('weapon'),
-  fixed: z.strictObject({
-    ...fixedWeaponMagic, noDamage: z.literal(true).optional(), choices: z.record(id, z.string().min(1)).optional(),
-  }).optional(),
+  fixed: fixedWeapon,
   weaponForms,
   proficiency: z.enum(['simple', 'martial', 'exotic']),
   category: z.enum(['unarmed', 'light', 'one-handed', 'two-handed', 'ranged']),
@@ -521,7 +544,7 @@ const weapon = z.strictObject({
 const ammunition = z.strictObject({
   ...itemBase, type: z.literal('ammunition'), bundle: z.number().int().min(1).max(1000),
   made: weaponMade, countsAs: id.optional(), notFree: z.literal(true).optional(),
-  firearm: firearmAmmo.optional(),
+  firearm: firearmAmmo.optional(), fixed: fixedWeapon,
 });
 const armor = z.strictObject({
   ...itemBase,
@@ -534,6 +557,7 @@ const armor = z.strictObject({
   proficiency: z.enum(['light-armor', 'medium-armor', 'heavy-armor']),
   made: armorMade,
   speed: z.literal('half').optional(),
+  fixed: fixedGear, modes: gearModes,
 });
 const shield = z.strictObject({
   ...itemBase,
@@ -546,6 +570,7 @@ const shield = z.strictObject({
   attackPenalty: z.number().int().min(-20).max(0).optional(),
   handsFree: z.boolean().optional(),
   made: armorMade,
+  fixed: fixedGear, modes: gearModes,
 });
 const priceRange = z.strictObject({ min: cp, max: cp.optional() });
 const validPriceRange = ({ price, priceRange }: { price: number; priceRange?: { min: number; max?: number } }) =>
@@ -626,9 +651,11 @@ const material = z.strictObject({
     checkPenalty: z.number().int().optional(), maxDex: z.number().int().optional(), spellFailure: z.number().int().optional(),
     spellFailureMin: z.number().int().optional(), lighter: z.literal(true).optional(), dr: z.string().min(1).optional(),
     checkPenaltyItems: z.record(id, z.number().int()).optional(), effects: z.array(characterEffect).optional(),
+    masterworkIncluded: z.literal(true).optional(),
   }).optional(),
   shield: z.strictObject({
     checkPenalty: z.number().int().optional(), spellFailure: z.number().int().optional(), effects: z.array(characterEffect).optional(),
+    masterworkIncluded: z.literal(true).optional(),
   }).optional(),
   weapon: z.strictObject({
     tag: z.string().min(1).optional(), note: z.string().min(1).optional(), damage: materialDamage.optional(),

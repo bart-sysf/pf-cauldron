@@ -18,11 +18,12 @@ const uwRoot = new URL('../src/data/pf1e/uw/', import.meta.url);
 const argRoot = new URL('../src/data/pf1e/arg/', import.meta.url);
 const carrionCrownRoot = new URL('../src/data/pf1e/carrion-crown/', import.meta.url);
 const ucaRoot = new URL('../src/data/pf1e/uca/', import.meta.url);
+const dungeoneersRoot = new URL('../src/data/pf1e/dungeoneers-handbook/', import.meta.url);
 const coreBook = 'Pathfinder RPG Core Rulebook';
 const isCore = (kind: 'spells' | 'feats', id: string) => coreCatalog.sourceByKind[kind][id] === coreBook;
 const ui = () => ({
   ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'), ...yamlFiles(ucRoot, 'uc/'),
-  ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'), ...yamlFiles(uiRoot, 'ui/'),
+  ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'), ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
 });
 const extension = () => yamlFiles(new URL('./fixtures/catalog/extension/', import.meta.url), 'extension/');
 
@@ -86,7 +87,7 @@ describe('catalog', () => {
     expect(coreCatalog).toEqual(loadCatalog({
       ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'),
       ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'), ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'),
-      ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(uwRoot, 'uw/'), ...yamlFiles(argRoot, 'arg/'),
+      ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(uwRoot, 'uw/'), ...yamlFiles(argRoot, 'arg/'), ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
     }));
   }, 10_000);
   it('owns 100 spells and 94 feats in the Ultimate Intrigue source', () => {
@@ -324,6 +325,7 @@ entries:
   describe('APG schema support', () => {
     const apgFiles = () => ({
       ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(ueRoot, 'ue/'), ...yamlFiles(umRoot, 'um/'),
+      ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
     });
     it('rejects an unknown replaces id', () => {
       const input = apgFiles();
@@ -704,6 +706,22 @@ describe('fixed rod catalog validation', () => {
     expect(loadCatalog(input).items.find(({ id }) => id === 'scepter-of-heaven')).toMatchObject({ fixed: { choices: { bane: 'outsider' } } });
     input[path] = input[path]!.replace('bane: outsider', 'bane: unknown-creature');
     expect(() => loadCatalog(input)).toThrow(/fixed\.choices\.bane.*invalid/);
+  });
+  it('rejects unknown fixed materials, wielder classes and races, misfit abilities and duplicate modes', () => {
+    const weapons = 'core/items-specific-weapons.yaml';
+    const armor = 'ue/items-specific-armor.yaml';
+    const broken = (path: string, from: string, to: string) => {
+      const input = ui();
+      expect(input[path]).toContain(from);
+      input[path] = input[path]!.replace(from, to);
+      return () => loadCatalog(input);
+    };
+    expect(broken(weapons, 'material: cold-iron', 'material: missing-metal')).toThrow(/fixed\.material.*unknown reference missing-metal/);
+    expect(broken(weapons, 'class: paladin', 'class: missing-class')).toThrow(/wielder\.0\.class.*unknown reference missing-class/);
+    expect(broken(weapons, 'race: dwarf', 'race: missing-race')).toThrow(/wielder\.0\.race.*unknown reference missing-race/);
+    expect(broken(weapons, '{ class: paladin,', '{ class: paladin, race: dwarf,')).toThrow(/exactly one of class, race or alignment/);
+    expect(broken(weapons, 'abilities: [ flaming-burst ]', 'abilities: [ moderate-fortification ]')).toThrow(/moderate-fortification does not apply to melee/);
+    expect(broken(armor, '- id: chain\n        name: Chainmail', '- id: plate\n        name: Chainmail')).toThrow(/duplicate mode plate/);
   });
   it('rejects duplicate forms or unknown form abilities', () => {
     const input = ui();

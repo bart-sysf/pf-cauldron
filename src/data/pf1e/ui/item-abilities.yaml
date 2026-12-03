@@ -1,0 +1,34 @@
+# Ultimate Intrigue weapon special abilities, summarized from d20pfsrd
+# (https://www.d20pfsrd.com/magic-items/magic-weapons/magic-weapon-special-abilities/), Open Game Content under the OGL 1.0a.
+kind: item-abilities
+entries:
+  - id: peaceful
+    name: "Peaceful"
+    appliesTo: [melee, ranged, ammunition]
+    price: { bonus: 2 }
+    note: "A creature with nonlethal damage from this weapon is shaken for 1 round each time it deals lethal damage to a living creature."
+  - id: silencing
+    name: "Silencing"
+    appliesTo: [melee, ranged, ammunition]
+    price: { bonus: 2 }
+    note: "Drawn and used silently; a hit can muffle the target. On a critical hit the target is silenced (DC 13 Will, +2 per multiplier above ×2) for rounds equal to the multiplier."
+  - id: slithering
+    name: "Slithering"
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: "Halves the target's AC bonus from cover and the attack penalty for squeezing; adds its enhancement bonus to CMD against disarm and sunder."
+  - id: truthful
+    name: "Truthful"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    note: "Ignores miss chances from illusions and passes through figments; dispels figments and shadow conjurations it hits."
+  - id: umbral
+    name: "Umbral"
+    appliesTo: [melee]
+    price: { bonus: 3 }
+    note: "Attacks against the weapon have concealment; darkvision 30 ft. while you grasp it; creates 20-ft. darkness on command."
+  - id: unseen
+    name: "Unseen"
+    appliesTo: [melee]
+    price: { bonus: 2 }
+    note: "Turns invisible on command; −1 on attack rolls without Blind-Fight; the first attack each combat denies the target its Dexterity bonus to AC."

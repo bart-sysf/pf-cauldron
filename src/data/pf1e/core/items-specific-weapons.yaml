@@ -1,0 +1,735 @@
+# Core Rulebook specific magic weapons (https://legacy.aonprd.com/coreRulebook/magicItems/weapons.html),
+# Open Game Content under the OGL 1.0a. Summaries are original; the player rolls every die.
+kind: items
+entries:
+  - id: sleep-arrow
+    name: Sleep arrow
+    type: ammunition
+    made: [ metal, wood ]
+    price: 13200
+    weight: 0.1
+    bundle: 1
+    countsAs: arrows
+    fixed: { enhancement: 1 }
+    note: Nonlethal; DC 11 Will or asleep.
+  - id: screaming-bolt
+    name: Screaming bolt
+    type: ammunition
+    made: [ metal, wood ]
+    price: 26700
+    weight: 0.1
+    bundle: 1
+    countsAs: crossbow-bolts
+    fixed: { enhancement: 2 }
+    note: "Enemies within 20 ft of the path, DC 14 Will or shaken."
+  - id: javelin-of-lightning
+    name: Javelin of lightning
+    type: weapon
+    proficiency: simple
+    category: ranged
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 20, multiplier: 2 }
+    range: 30
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ spears, thrown ]
+    made: [ metal, wood ]
+    price: 150000
+    weight: 2
+    consumable: true
+    fixed: { enhancement: 0 }
+    activations:
+      - id: bolt
+        name: Lightning bolt
+        action:
+          kind: standard
+        placement: wielded
+        rules: Throw it to become a 5d6 lightning bolt (DC 14 Reflex half). The javelin is spent.
+        outcomes:
+          - id: cast
+            effects: []
+            consume: true
+  - id: slaying-arrow
+    name: Slaying arrow
+    type: ammunition
+    made: [ metal, wood ]
+    price: 228200
+    weight: 0.1
+    bundle: 1
+    countsAs: arrows
+    fixed: { enhancement: 1 }
+    note: Keyed creature type chosen when found; DC 20 Fortitude or 50 damage.
+  - id: slaying-arrow-greater
+    name: "Slaying arrow, greater"
+    type: ammunition
+    made: [ metal, wood ]
+    price: 405700
+    weight: 0.1
+    bundle: 1
+    countsAs: arrows
+    fixed: { enhancement: 1 }
+    note: As slaying arrow; DC 23 or 100 damage.
+  - id: shatterspike
+    name: Shatterspike
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 431500
+    weight: 4
+    fixed: { enhancement: 1, notes: [ +4 on sunder with Improved Sunder; damages weapons up to +4. ] }
+  - id: dagger-of-venom
+    name: Dagger of venom
+    type: weapon
+    proficiency: simple
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 19, multiplier: 2 }
+    range: 10
+    damageType: P or S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades, thrown ]
+    made: [ metal ]
+    price: 830200
+    weight: 1
+    fixed: { enhancement: 1 }
+    activationResources: { poison-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: poison
+        name: Poison
+        action:
+          kind: free
+          text: Free action after you hit this round
+        placement: wielded
+        spend:
+          resource: poison-uses
+          amount: 1
+        rules: Poison the creature you hit (DC 14).
+        outcomes:
+          - id: cast
+            effects: []
+  - id: trident-of-warning
+    name: Trident of warning
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: P
+    special: [ brace ]
+    hands: 1
+    strength: full
+    groups: [ spears, thrown ]
+    made: [ metal, haft ]
+    price: 1011500
+    weight: 4
+    fixed: { enhancement: 2 }
+    note: Detects aquatic predators within 680 ft.
+  - id: assassins-dagger
+    name: Assassin's dagger
+    type: weapon
+    proficiency: simple
+    category: light
+    damage: { small: 1d3, medium: 1d4 }
+    critical: { threat: 19, multiplier: 2 }
+    range: 10
+    damageType: P or S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades, thrown ]
+    made: [ metal ]
+    price: 1030200
+    weight: 1
+    fixed: { enhancement: 2, notes: [ +1 DC to death attacks. ] }
+  - id: shifters-sorrow
+    name: Shifter's sorrow
+    type: weapon
+    proficiency: exotic
+    category: two-handed
+    damage: { small: 1d6, medium: 1d8 }
+    secondDamage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: S
+    special: [ double ]
+    hands: 2
+    strength: full
+    groups: [ heavy-blades, double ]
+    made: [ metal ]
+    price: 1278000
+    weight: 10
+    fixed: { enhancement: 1, second: { enhancement: 1 }, material: alchemical-silver, notes: [ +2d6 vs shapechangers; DC 15 Will or revert. ] }
+  - id: trident-of-fish-command
+    name: Trident of fish command
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: P
+    special: [ brace ]
+    hands: 1
+    strength: full
+    groups: [ spears, thrown ]
+    made: [ metal, haft ]
+    price: 1865000
+    weight: 4
+    fixed: { enhancement: 1 }
+    activationResources: { command-uses: { kind: uses, capacity: 3, reset: rest } }
+    activations:
+      - id: command
+        name: Charm aquatic animals
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: command-uses
+          amount: 1
+        rules: Charm aquatic animals with up to 14 total HD within 60 ft. (DC 16 Will).
+        outcomes:
+          - id: cast
+            effects: []
+  - id: flame-tongue
+    name: Flame tongue
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 2071500
+    weight: 4
+    fixed: { enhancement: 1, abilities: [ flaming-burst ] }
+    activationResources: { ray-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: ray
+        name: Fiery ray
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: ray-uses
+          amount: 1
+        rules: A 30-ft. ranged touch attack that deals 4d6 fire damage.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: luck-blade-0
+    name: Luck blade (0 wishes)
+    type: weapon
+    proficiency: martial
+    category: light
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades ]
+    made: [ metal ]
+    price: 2206000
+    weight: 2
+    fixed: { enhancement: 2 }
+    heldEffects: [ { kind: stat-modifier, stat: saves, value: 1, bonusType: luck } ]
+    activationResources: { good-fortune-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: good-fortune
+        name: Good fortune
+        action:
+          kind: immediate
+        placement: wielded
+        spend:
+          resource: good-fortune-uses
+          amount: 1
+        rules: Reroll one roll you just made and take the second result.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: sword-of-subtlety
+    name: Sword of subtlety
+    type: weapon
+    proficiency: martial
+    category: light
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades ]
+    made: [ metal ]
+    price: 2231000
+    weight: 2
+    fixed: { enhancement: 1, notes: [ +4 attack and damage on sneak attacks. ] }
+  - id: sword-of-the-planes
+    name: Sword of the planes
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 2231500
+    weight: 4
+    fixed: { enhancement: 1, notes: [ "+2 on elemental planes or vs their natives, +3 Astral/Ethereal, +4 other planes or vs outsiders." ] }
+  - id: nine-lives-stealer
+    name: Nine lives stealer
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 2305700
+    weight: 4
+    fixed: { enhancement: 2 }
+    note: Evil; good wielders gain 2 negative levels.
+    activationResources: { lives: { kind: uses, capacity: 9, reset: never } }
+    activations:
+      - id: steal
+        name: Steal a life
+        action:
+          kind: trigger
+          text: On a confirmed critical hit
+        placement: wielded
+        trigger: Confirmed critical hit
+        rules: The target makes a DC 20 Fortitude save or dies. A slain creature spends one of the sword's lives.
+        outcomes:
+          - id: slain
+            name: Slain
+            spend:
+              resource: lives
+              amount: 1
+            effects: []
+          - id: resisted
+            name: Resisted
+            effects: []
+  - id: oathbow
+    name: Oathbow
+    type: weapon
+    proficiency: martial
+    category: ranged
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 3 }
+    range: 110
+    damageType: P
+    special: []
+    hands: 2
+    strength: composite
+    ammo: arrows
+    groups: [ bows ]
+    made: [ wood ]
+    price: 2560000
+    weight: 3
+    fixed: { enhancement: 2, strengthRating: 2, notes: [ "Vs sworn enemy +5, +2d6, ×4 crit; masterwork vs others." ] }
+    activationResources: { oath-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: oath
+        name: Swear an oath
+        action:
+          kind: free
+        placement: wielded
+        spend:
+          resource: oath-uses
+          amount: 1
+        rules: Name one target as your sworn enemy for 7 days or until it dies.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Sworn enemy
+                duration:
+                  kind: rounds
+                  rounds: 100800
+                clock: owner-round
+                expiry:
+                  - dismiss
+  - id: sword-of-life-stealing
+    name: Sword of life stealing
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 2571500
+    weight: 4
+    fixed: { enhancement: 2 }
+    note: "Black iron, descriptive only; a critical hit bestows a negative level and grants 1d6 temporary hp."
+  - id: mace-of-terror
+    name: Mace of terror
+    type: weapon
+    proficiency: simple
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: B
+    special: []
+    hands: 1
+    strength: full
+    groups: [ hammers ]
+    made: [ metal ]
+    price: 3855200
+    weight: 8
+    fixed: { enhancement: 2 }
+    activationResources: { terror-uses: { kind: uses, capacity: 3, reset: rest } }
+    activations:
+      - id: terror
+        name: Terror
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: terror-uses
+          amount: 1
+        rules: A 30-ft. cone of fear (DC 16 Will partial).
+        outcomes:
+          - id: cast
+            effects: []
+  - id: life-drinker
+    name: Life-drinker
+    type: weapon
+    proficiency: martial
+    category: two-handed
+    damage: { small: 1d10, medium: 1d12 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: S
+    special: []
+    hands: 2
+    strength: full
+    groups: [ axes ]
+    made: [ metal, haft ]
+    price: 4032000
+    weight: 12
+    fixed: { enhancement: 1, notes: [ 2 negative levels per hit; wielder gains 1 for 1 hour. ] }
+  - id: sylvan-scimitar
+    name: Sylvan scimitar
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 4731500
+    weight: 4
+    fixed: { enhancement: 3, notes: [ "Outdoors in temperate climate: Cleave and +1d6." ] }
+  - id: rapier-of-puncturing
+    name: Rapier of puncturing
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 18, multiplier: 2 }
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades ]
+    made: [ metal ]
+    finesse: true
+    price: 5032000
+    weight: 2
+    fixed: { enhancement: 2, abilities: [ wounding ] }
+    activationResources: { puncture-uses: { kind: uses, capacity: 3, reset: rest } }
+    activations:
+      - id: puncture
+        name: Puncture
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: puncture-uses
+          amount: 1
+        rules: A touch attack that deals 1d6 Constitution damage.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: sun-blade
+    name: Sun blade
+    type: weapon
+    proficiency: exotic
+    category: one-handed
+    damage: { small: 1d8, medium: 1d10 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 5033500
+    weight: 2
+    fixed: { enhancement: 2, notes: [ +4 vs evil; double damage vs undead; wielded as a short sword. ] }
+    activationResources: { sunlight-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: sunlight
+        name: Sunlight
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: sunlight-uses
+          amount: 1
+        rules: The blade blazes with sunlight in a 10-ft. radius for 2 minutes.
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: Sunlight
+                duration:
+                  kind: rounds
+                  rounds: 20
+                clock: owner-round
+                expiry:
+                  - end-encounter
+  - id: frost-brand
+    name: Frost brand
+    type: weapon
+    proficiency: martial
+    category: two-handed
+    damage: { small: 1d10, medium: 2d6 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 2
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 5447500
+    weight: 8
+    fixed: { enhancement: 3, abilities: [ frost ], notes: [ Absorbs the first 10 fire damage per round. ] }
+    activations:
+      - id: dispel
+        name: Dispel fire
+        action:
+          kind: standard
+        placement: wielded
+        rules: At will. Roll 1d20+14 against DC 11 + caster level to put out a fire effect.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: dwarven-thrower
+    name: Dwarven thrower
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: B
+    special: []
+    hands: 1
+    strength: full
+    groups: [ hammers ]
+    made: [ metal, haft ]
+    price: 6031200
+    weight: 5
+    fixed: { enhancement: 2, wielder: [ { race: dwarf, enhancement: 3, abilities: [ returning ], range: 30 } ], notes: [ "Hurled 30 ft; +2d8 vs giants, +1d8 others." ] }
+  - id: luck-blade-1
+    name: Luck blade (1 wish)
+    type: weapon
+    proficiency: martial
+    category: light
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades ]
+    made: [ metal ]
+    price: 6236000
+    weight: 2
+    fixed: { enhancement: 2 }
+    heldEffects: [ { kind: stat-modifier, stat: saves, value: 1, bonusType: luck } ]
+    activationResources: { wishes: { kind: uses, capacity: 1, reset: never }, good-fortune-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: good-fortune
+        name: Good fortune
+        action:
+          kind: immediate
+        placement: wielded
+        spend:
+          resource: good-fortune-uses
+          amount: 1
+        rules: Reroll one roll you just made and take the second result.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: wish
+        name: Wish
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: wishes
+          amount: 1
+        rules: Cast wish. The blade holds no more wishes once they are spent.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: mace-of-smiting
+    name: Mace of smiting
+    type: weapon
+    proficiency: simple
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: B
+    special: []
+    hands: 1
+    strength: full
+    groups: [ hammers ]
+    made: [ metal ]
+    price: 7531200
+    weight: 8
+    fixed: { enhancement: 3, material: adamantine, notes: [ +5 vs constructs; destroys a construct on a critical; ×4 vs outsiders. ] }
+  - id: luck-blade-2
+    name: Luck blade (2 wishes)
+    type: weapon
+    proficiency: martial
+    category: light
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades ]
+    made: [ metal ]
+    price: 10266000
+    weight: 2
+    fixed: { enhancement: 2 }
+    heldEffects: [ { kind: stat-modifier, stat: saves, value: 1, bonusType: luck } ]
+    activationResources: { wishes: { kind: uses, capacity: 2, reset: never }, good-fortune-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: good-fortune
+        name: Good fortune
+        action:
+          kind: immediate
+        placement: wielded
+        spend:
+          resource: good-fortune-uses
+          amount: 1
+        rules: Reroll one roll you just made and take the second result.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: wish
+        name: Wish
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: wishes
+          amount: 1
+        rules: Cast wish. The blade holds no more wishes once they are spent.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: holy-avenger
+    name: Holy avenger
+    type: weapon
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: full
+    groups: [ heavy-blades ]
+    made: [ metal ]
+    price: 12063000
+    weight: 4
+    fixed: { enhancement: 2, material: cold-iron, wielder: [ { class: paladin, enhancement: 5, abilities: [ holy ] } ], notes: [ "Paladin: SR 5 + paladin level to wielder and adjacent allies." ] }
+    activations:
+      - id: dispel
+        name: Greater dispel magic
+        action:
+          kind: standard
+        placement: wielded
+        rules: Paladin only. Area greater dispel magic at paladin class level, once per round.
+        outcomes:
+          - id: cast
+            effects: []
+  - id: luck-blade-3
+    name: Luck blade (3 wishes)
+    type: weapon
+    proficiency: martial
+    category: light
+    damage: { small: 1d4, medium: 1d6 }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: P
+    special: []
+    hands: 1
+    strength: full
+    groups: [ light-blades ]
+    made: [ metal ]
+    price: 14296000
+    weight: 2
+    fixed: { enhancement: 2 }
+    heldEffects: [ { kind: stat-modifier, stat: saves, value: 1, bonusType: luck } ]
+    activationResources: { wishes: { kind: uses, capacity: 3, reset: never }, good-fortune-uses: { kind: uses, capacity: 1, reset: rest } }
+    activations:
+      - id: good-fortune
+        name: Good fortune
+        action:
+          kind: immediate
+        placement: wielded
+        spend:
+          resource: good-fortune-uses
+          amount: 1
+        rules: Reroll one roll you just made and take the second result.
+        outcomes:
+          - id: cast
+            effects: []
+      - id: wish
+        name: Wish
+        action:
+          kind: standard
+        placement: wielded
+        spend:
+          resource: wishes
+          amount: 1
+        rules: Cast wish. The blade holds no more wishes once they are spent.
+        outcomes:
+          - id: cast
+            effects: []
