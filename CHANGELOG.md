@@ -1,3 +1,10 @@
+# [1.50.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.49.0...v1.50.0) (2026-12-03)
+
+
+### Features
+
+* add a compact character print sheet ([f73f78c](https://github.com/bart-sysf/pf-cauldron/commit/f73f78ca66b6a71a0576325c5886641a946ff1d8))
+
 # [1.49.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.48.0...v1.49.0) (2026-12-03)
 
 
