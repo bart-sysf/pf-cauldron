@@ -3,6 +3,7 @@ import type {
   MaterialPrice, Shield, Weapon, Wondrous,
 } from '../catalog/types';
 import { creatureTypes, weaponGroupNames } from '../catalog/types';
+import { unfilteredCatalog } from '../catalog/character-catalog';
 import { spellItemEntryPrice, spellItemName } from './spell-items';
 
 /** Fields a customized weapon, armor, shield or piece of ammunition stores; all optional so plain entries stay small. */
@@ -81,10 +82,19 @@ export function wielderVariant(item: Item | undefined, wielder: Wielder | undefi
     || (variant.race !== undefined && variant.race === wielder.raceId)
     || (variant.alignment !== undefined && words.has(variant.alignment)));
 }
-/** The entry with a matching wielder variant's enhancement and abilities on its first end. */
+/**
+ * The entry with a matching wielder variant's enhancement and abilities on its first end. A temporary bonus above the printed
+ * magic, such as an Arcane Pool enhancement, stays on top of the variant, up to +5.
+ */
 export function forWielder<T extends Customization>(item: Item | undefined, entry: T, wielder: Wielder | undefined): T {
   const variant = wielderVariant(item, wielder);
-  return variant ? { ...entry, enhancement: variant.enhancement, abilities: variant.abilities } : entry;
+  if (!variant) return entry;
+  const fixed = fixedOf(item)!;
+  const extra = Math.max(0, (entry.enhancement ?? 0) - fixed.enhancement);
+  const printed = new Set(fixed.abilities ?? []);
+  const added = (entry.abilities ?? []).filter((id) => !printed.has(id) && !variant.abilities?.includes(id));
+  const abilities = added.length ? [...variant.abilities ?? [], ...added] : variant.abilities;
+  return { ...entry, enhancement: Math.min(5, variant.enhancement + extra), abilities };
 }
 export const isDouble = (item: Item | undefined) => item?.type === 'weapon' && item.special.includes('double');
 
@@ -209,20 +219,27 @@ export function isMasterwork(catalog: Catalog, entry: Customization) {
 }
 
 interface End { enhancement: number; abilities: ItemAbility[] }
+/** Where an item's abilities are looked up: a specific item keeps its printed abilities even when their source is turned off. */
+export const abilitySource = (catalog: Catalog, item: Item | undefined) => fixedOf(item) ? unfilteredCatalog(catalog) : catalog;
 function endsOf(catalog: Catalog, entry: Customization, item: Item | undefined): End[] {
-  const list = (ids: string[] | undefined) => (ids ?? []).flatMap((id) => abilityOf(catalog, id) ?? []);
+  const source = abilitySource(catalog, item);
+  const list = (ids: string[] | undefined) => (ids ?? []).flatMap((id) => abilityOf(source, id) ?? []);
   const ends: End[] = [{ enhancement: entry.enhancement ?? 0, abilities: list(entry.abilities) }];
   if (isDouble(item) && entry.second) ends.push({ enhancement: entry.second.enhancement ?? 0, abilities: list(entry.second.abilities) });
   return ends;
 }
 const totalBonus = (end: End) => end.enhancement + end.abilities.reduce((sum, ability) => sum + abilityBonus(ability), 0);
 
-/** The first problem with a customization as a message, or undefined when it is legal. */
-export function validateCustomization(catalog: Catalog, entry: CustomEntry): string | undefined {
+/**
+ * The first problem with a customization as a message, or undefined when it is legal. `temporary` checks a short-lived bonus
+ * on top of a specific item's printed magic, such as an Arcane Pool enhancement, which a specific item allows.
+ */
+export function validateCustomization(catalog: Catalog, entry: CustomEntry, { temporary = false } = {}): string | undefined {
   const item = find(catalog, entry.itemId);
   if (!item) return 'That item is not in the catalog.';
   if (item.type === 'wondrous') return validateChoice(item, entry.choices);
-  if (!isCustomizable(item)) return isCustomized(entry) ? `${item.name} can't be customized.` : undefined;
+  if (!isCustomizable(item) && !(temporary && fixedOf(item))) return isCustomized(entry) ? `${item.name} can't be customized.` : undefined;
+  const source = abilitySource(catalog, item);
   const enhancement = (value: number | undefined) => value === undefined || (Number.isInteger(value) && value >= 0 && value <= 5);
   if (!enhancement(entry.enhancement) || !enhancement(entry.second?.enhancement)) return 'The enhancement must be between +0 and +5.';
   if (entry.spikes && !(item.type === 'armor' || (item.type === 'shield' && item.id !== 'tower-shield' && item.id !== 'buckler'))) {
@@ -242,7 +259,7 @@ export function validateCustomization(catalog: Catalog, entry: CustomEntry): str
   for (const [ids = [], enhanced] of groups) {
     const abilities: ItemAbility[] = [];
     for (const id of ids) {
-      const ability = abilityOf(catalog, id);
+      const ability = abilityOf(source, id);
       if (!ability) return `Unknown ability ${id}.`;
       if (abilities.some(({ id: other }) => other === id)) return `${ability.name} can't be applied twice.`;
       const problem = abilityProblem(catalog, ability, item);
@@ -425,7 +442,7 @@ export function effectiveGear<T extends Armor | Shield>(catalog: Catalog, item: 
 function fixedGearName(catalog: Catalog, item: Armor | Shield, wielder: Wielder | undefined) {
   const variant = wielderVariant(item, wielder);
   if (!variant) return item.name;
-  const abilities = (variant.abilities ?? []).flatMap((id) => abilityOf(catalog, id)?.name.toLowerCase() ?? []);
+  const abilities = (variant.abilities ?? []).flatMap((id) => abilityOf(unfilteredCatalog(catalog), id)?.name.toLowerCase() ?? []);
   return `${item.name} (${[`+${variant.enhancement}`, ...abilities].join(' ')})`;
 }
 
@@ -471,6 +488,8 @@ export interface WeaponCustom {
   keen: boolean;
   speed: boolean;
   throwing: boolean;
+  /** Thrown range increment in feet that a wielder variant gives a melee weapon, such as the dwarven thrower's 30 ft. */
+  range?: number;
   tags: string[];
   /** Extra damage dice per end, for example `1d6 fire`. */
   damage: [string[], string[]];
@@ -484,6 +503,7 @@ export interface WeaponCustom {
 
 export function weaponCustom(catalog: Catalog, item: Weapon, stored: CustomEntry, wielder?: Wielder): WeaponCustom {
   const entry = forWielder(item, stored, wielder);
+  const range = item.range === undefined ? wielderVariant(item, wielder)?.range : undefined;
   const ends = endsOf(catalog, entry, item);
   const all = ends.flatMap((end) => end.abilities);
   const material = materialOf(catalog, entry.material);
@@ -502,7 +522,8 @@ export function weaponCustom(catalog: Catalog, item: Weapon, stored: CustomEntry
     abilities: [ends[0].abilities, ends[1]?.abilities ?? []],
     keen: all.some(({ weapon }) => weapon?.keen),
     speed: all.some(({ weapon }) => weapon?.speed),
-    throwing: all.some(({ weapon }) => weapon?.throwing) && item.range === undefined,
+    throwing: (all.some(({ weapon }) => weapon?.throwing) || range !== undefined) && item.range === undefined,
+    ...(range !== undefined ? { range } : {}),
     tags: [...new Set(tags)],
     damage: [ends[0].abilities.flatMap(({ weapon }) => weapon?.damage ? [weapon.damage] : []),
       (ends[1]?.abilities ?? []).flatMap(({ weapon }) => weapon?.damage ? [weapon.damage] : [])],

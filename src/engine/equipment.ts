@@ -524,7 +524,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       critical: criticalText(weapon, input.criticalWeapons.has(staffWeaponType(weapon)) || Boolean(custom?.keen)
         || Boolean(mountedCharge && combat?.mightyCharge), Boolean(entry.broken)),
       notes, hit: total, dice: dice ?? '—', damageBonus: noDamage ? 0 : flat + enhancement, inHand, grip, kind: mode,
-      category: weapon.category, damageType: weapon.damageType, ...(weapon.range ? { range: weapon.range } : {}),
+      category: weapon.category, damageType: weapon.damageType, ...(weapon.range ?? custom?.range ? { range: weapon.range ?? custom?.range } : {}),
       ...(multiplier ? { multiplier } : {}),
       ...(blockedReason(weapon, grip, mode) ? { blocked: blockedReason(weapon, grip, mode) } : {}),
       breakdown: { attack: attackParts, damage: noDamage ? [] : damageParts }, ...(ammo ? { ammo } : {}), ...(firearm ? { firearm } : {}),
@@ -558,7 +558,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const mode = weapon.category === 'ranged' ? 'ranged' : 'melee';
     // In the combat view an off-hand weapon shows its numbers as if it were wielded alone.
     lines.push(make(entry.key, weapon, entry, entry.grip!, mode, true, undefined, combat && entry.grip === 'off' ? 'main' : entry.grip!));
-    const throwing = weapon.category !== 'ranged' && (weapon.range || weaponCustom(catalog, weapon, entry).throwing);
+    const throwing = weapon.category !== 'ranged' && (weapon.range || weaponCustom(catalog, weapon, entry, input.wielder).throwing);
     if (throwing) lines.push(make(`${entry.key}:thrown`, weapon, entry, 'main', 'thrown', true));
     const melee = meleeLine(entry, weapon, entry.grip!, true);
     if (melee) lines.push(melee);
@@ -597,7 +597,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       if (weapon?.type !== 'weapon') continue;
       const grip = weapon.category === 'two-handed' || (weapon.category === 'ranged' && weapon.hands === 2) ? 'two-handed' as const : 'main' as const;
       lines.push(make(entry.key, weapon, entry, grip, weapon.category === 'ranged' ? 'ranged' : 'melee', false));
-      const throwing = weapon.category !== 'ranged' && (weapon.range || weaponCustom(catalog, weapon, entry).throwing);
+      const throwing = weapon.category !== 'ranged' && (weapon.range || weaponCustom(catalog, weapon, entry, input.wielder).throwing);
       if (throwing) lines.push(make(`${entry.key}:thrown`, weapon, entry, 'main', 'thrown', false));
       const melee = meleeLine(entry, weapon, grip, false);
       if (melee) lines.push(melee);

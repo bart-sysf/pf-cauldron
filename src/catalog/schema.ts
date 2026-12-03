@@ -495,7 +495,7 @@ const weaponForms = z.array(z.strictObject({
 })).min(1).optional();
 const fixedWielder = z.array(z.strictObject({
   class: id.optional(), race: id.optional(), alignment: z.enum(['good', 'evil', 'lawful', 'chaotic']).optional(),
-  enhancement: z.number().int().min(0).max(5), abilities: z.array(id).optional(),
+  enhancement: z.number().int().min(0).max(5), abilities: z.array(id).optional(), range: z.number().int().positive().max(1000).optional(),
 }).refine((entry) => [entry.class, entry.race, entry.alignment].filter(Boolean).length === 1, {
   message: 'a wielder variant names exactly one of class, race or alignment',
 })).min(1).optional();

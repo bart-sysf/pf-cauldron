@@ -6,6 +6,7 @@ import type { Item, Weapon } from '../src/catalog/types';
 import { activate, activationRows } from '../src/engine/activation';
 import { evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 import { acquire } from '../src/engine/inventory';
+import { inventoryIssues } from '../src/engine/source-issues';
 import { rest } from '../src/engine/session';
 import { barbarian, entry, inventory } from './seeds';
 import { readLedger } from './ledger';
@@ -224,4 +225,28 @@ test('the new weapon properties customize with their prices and fits; shattering
   const off = characterCatalog(coreCatalog, { disabledSources: ['dungeoneers-handbook'] });
   expect(fits(off)).not.toContain('shattering');
   expect(off.items.some(({ id }) => id === 'earthenflail')).toBe(true);
+});
+
+test('the dwarven thrower gets a 30 ft thrown line for a dwarf only', () => {
+  const holder = (raceId: string) => knight('fighter', {
+    raceId, picks: {}, inventory: { coins: 0, log: [], entries: [owned('dwarven-thrower')] },
+  });
+  const dwarf = evaluateCharacter(coreCatalog, holder('dwarf')).equipment.weapons.find(({ key }) => key === 'k:thrown');
+  expect(dwarf).toMatchObject({ kind: 'thrown', range: 30, name: 'Dwarven thrower (thrown)' });
+  expect(evaluateCharacter(coreCatalog, holder('human')).equipment.weapons.some(({ key }) => key === 'k:thrown')).toBe(false);
+});
+
+test('a specific weapon keeps a printed ability whose source is turned off', () => {
+  const off = characterCatalog(coreCatalog, { disabledSources: ['dungeoneers-handbook'] });
+  const flail = off.items.find(({ id }) => id === 'earthenflail') as Weapon;
+  const entry = owned('earthenflail', 'two-handed');
+  expect(weaponCustom(off, flail, entry).abilities[0].map(({ id }) => id)).toEqual(['shattering']);
+  expect(inventoryIssues(off, { inventory: { coins: 0, log: [], entries: [entry] } })).toEqual([]);
+});
+
+test('a wielder variant keeps a temporary bonus above the printed magic, capped at +5', () => {
+  const item = find('dwarven-thrower') as Weapon;
+  const boosted = { ...owned('dwarven-thrower'), enhancement: 4, abilities: ['keen'] };
+  const dwarf = weaponCustom(coreCatalog, item, boosted, wielder(['magus'], 'dwarf'));
+  expect([dwarf.enhancement[0], dwarf.abilities[0].map(({ id }) => id)]).toEqual([5, ['returning', 'keen']]);
 });

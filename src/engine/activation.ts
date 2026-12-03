@@ -3,7 +3,7 @@ import type {
   ItemActivation, Shield,
 } from '../catalog/types';
 import { emptySession, type ActivationRecord, type CharacterChoices, type Inventory, type InventoryEntry, type TableSession } from './character';
-import { customName } from './customization';
+import { abilitySource, customName } from './customization';
 import { allowedGrips, handsTaken, removeEntry, use, type Ids } from './inventory';
 import { rechargeLevel, staffCasting, type casterClasses } from './staves';
 
@@ -38,7 +38,7 @@ export function powersOf(catalog: Catalog, entry: InventoryEntry): PowerRef[] {
     entry, item, ownerName: customName(catalog, entry), activation, resources: item.activationResources ?? {},
   }));
   for (const id of [...entry.abilities ?? [], ...entry.second?.abilities ?? []]) {
-    const property = catalog.itemAbilities.find((ability) => ability.id === id);
+    const property = abilitySource(catalog, item).itemAbilities.find((ability) => ability.id === id);
     for (const activation of property?.activations ?? []) {
       refs.push({ entry, item, propertyId: id, ownerName: property!.name, activation, resources: property!.activationResources ?? {} });
     }
@@ -652,7 +652,7 @@ export function reconcileActivations(catalog: Catalog, choices: CharacterChoices
     if (record.kind === 'cooldown') return true;
     const item = catalog.items.find(({ id }) => id === record.itemId);
     if (!item) return false;
-    if (record.propertyId && !catalog.itemAbilities.some(({ id }) => id === record.propertyId)) return false;
+    if (record.propertyId && !abilitySource(catalog, item).itemAbilities.some(({ id }) => id === record.propertyId)) return false;
     if (!record.expiry.includes('lose-placement')) return true;
     const entry = choices.inventory?.entries.find(({ key }) => key === record.entryKey);
     if (!entry) return false;

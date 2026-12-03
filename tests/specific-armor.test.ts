@@ -86,7 +86,7 @@ test('the darkwood buckler follows the material rule, not the misprinted 203 gp'
 });
 
 test('Elven chain keeps its printed price above mithral chainmail', () => {
-  // Elven chain counts as light armor outright, so it is its own item rather than a name for mithral chainmail.
+  // The Core Rulebook calls Elven chain light armor, which may include proficiency, so it isn't certainly mithral chainmail.
   expect(customPrice(coreCatalog, { itemId: 'chainmail', size: 'medium', material: 'mithral' })).toBe(415000);
   expect(coreCatalog.items.find(({ id }) => id === 'elven-chain')?.price).toBe(515000);
 });

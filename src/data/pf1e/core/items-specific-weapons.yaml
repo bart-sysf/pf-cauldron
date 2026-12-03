@@ -561,7 +561,7 @@ entries:
     made: [ metal, haft ]
     price: 6031200
     weight: 5
-    fixed: { enhancement: 2, wielder: [ { race: dwarf, enhancement: 3, abilities: [ returning ] } ], notes: [ "Hurled 30 ft; +2d8 vs giants, +1d8 others." ] }
+    fixed: { enhancement: 2, wielder: [ { race: dwarf, enhancement: 3, abilities: [ returning ], range: 30 } ], notes: [ "Hurled 30 ft; +2d8 vs giants, +1d8 others." ] }
   - id: luck-blade-1
     name: Luck blade (1 wish)
     type: weapon

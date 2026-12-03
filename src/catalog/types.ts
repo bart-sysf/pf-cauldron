@@ -550,6 +550,8 @@ export interface FixedWielder {
   alignment?: WielderAlignment;
   enhancement: number;
   abilities?: string[];
+  /** Weapons only: a thrown range increment in feet for this wielder. */
+  range?: number;
 }
 /** The fixed magic of a specific weapon or piece of ammunition. */
 export interface FixedWeapon extends FixedWeaponMagic {
