@@ -322,6 +322,29 @@ function secondaryChoices(catalog: Catalog, entry: CharacterClass, classLevel: n
       })),
     });
   }
+  if (entry.id === 'investigator') {
+    for (const [talent, spellLevel] of [['minor', 0], ['major', 1]] as const) {
+      if (!granted(`investigator-rogue-talent-${talent}-magic`)) continue;
+      result.push({
+        id: `investigator-${talent}-magic:investigator:${classLevel}`,
+        name: talent === 'minor' ? 'Minor Magic cantrip' : 'Major Magic spell',
+        source, groupId, count: 1,
+        options: catalog.spells.filter(({ levels }) => levels.wizard === spellLevel || levels.sorcerer === spellLevel)
+          .map((spell) => ({
+            id: `investigator-${talent}-magic-${spell.id}`, name: spell.name, source: catalog.sourceByKind.spells[spell.id],
+            detail: [spell.school, ...spell.descriptors], effects: [], prerequisites: [],
+          })),
+      });
+    }
+    if (granted('investigator-talent-unconventional-inspiration')) result.push({
+      id: `investigator-unconventional-inspiration:investigator:${classLevel}`, name: 'Unconventional Inspiration skill',
+      source, groupId, count: 1,
+      options: catalog.skills.map((skill) => ({
+        id: `investigator-unconventional-inspiration-${skill.id}`, name: skill.name, source: catalog.sourceByKind.skills[skill.id],
+        detail: ['Inspiration costs nothing on this skill.'], effects: [], prerequisites: [],
+      })),
+    });
+  }
   if (entry.id === 'fighter' && classLevel === 20) {
     result.push({
       id: 'fighter-weapon-mastery:fighter:20', name: 'Weapon mastery', source, groupId, count: 1,
@@ -953,15 +976,16 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const selectedFeatures = [...state.selected].flatMap((id) => {
     const option = catalog.choiceOptions.find((option) => id === option.id || id.startsWith(option.id + ':'));
     if (option) return [{ id, name: option.name, note: option.note, source: option.source }];
-    const magic = /^rogue-(minor|major)-magic-(.+)$/.exec(id);
+    const magic = /^(?:rogue|investigator)-(minor|major)-magic-(.+)$/.exec(id);
     const spell = magic && catalog.spells.find(({ id }) => id === magic[2]);
     if (magic && spell) return [{
       id, name: spell.name, note: `${magic[1] === 'minor' ? 'Minor Magic' : 'Major Magic'} spell-like ability`,
       source: catalog.sourceByKind.spells[spell.id],
     }];
-    const mastered = id.match(/^rogue-skill-mastery-(.+)$/)?.[1];
-    const skill = mastered && catalog.skills.find(({ id }) => id === mastered);
-    return skill ? [{ id, name: skill.name, note: 'Skill Mastery', source: catalog.sourceByKind.skills[skill.id] }] : [];
+    const [, prefix, skillId] = /^(rogue-skill-mastery|investigator-unconventional-inspiration)-(.+)$/.exec(id) ?? [];
+    const skill = skillId && catalog.skills.find(({ id }) => id === skillId);
+    const note = prefix === 'rogue-skill-mastery' ? 'Skill Mastery' : 'Unconventional Inspiration';
+    return skill ? [{ id, name: skill.name, note, source: catalog.sourceByKind.skills[skill.id] }] : [];
   });
   const feats = catalog.feats.filter(({ id }) => context.feats?.has(id));
   const extraRevelation = feats.find(({ id }) => id === 'extra-revelation');
