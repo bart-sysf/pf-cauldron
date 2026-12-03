@@ -25,7 +25,8 @@ test('lists Elven chain with Core ownership and a UE reprint', () => {
   expect(coreCatalog.reprintedIn.items?.['elven-chain']).toEqual(['ue']);
 });
 
-const copiedExcept = new Set(['id', 'name', 'price', 'weight', 'note', 'fixed', 'modes', 'effects', 'activations', 'activationResources']);
+// Specific magic shields don't bash yet; that is follow-up work to the mundane arms and armor feature.
+const copiedExcept = new Set(['id', 'name', 'price', 'weight', 'note', 'fixed', 'modes', 'effects', 'activations', 'activationResources', 'bash']);
 const modes: Record<string, string[]> = {
   'invincible-armor': ['plate', 'chain', 'scales'],
   'prismatic-plate': ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'],

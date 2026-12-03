@@ -25,6 +25,8 @@ const masterwork = ref(false);
 const material = ref('');
 const strengthened = ref(false);
 const spikes = ref(false);
+const throwing = ref(false);
+const amentum = ref(false);
 const choices = reactive<Record<string, string>>({});
 const abilitySearch = ref('');
 
@@ -48,6 +50,8 @@ function open(target: { item: Item; size: 'small' | 'medium'; strengthRating?: n
   material.value = entry?.material ?? '';
   strengthened.value = Boolean(entry?.strengthened && materialOf(props.catalog, entry.material)?.strengthened);
   spikes.value = Boolean(entry?.spikes);
+  throwing.value = Boolean(entry?.throwing);
+  amentum.value = Boolean(entry?.amentum);
   abilitySearch.value = '';
   for (const key of Object.keys(choices)) delete choices[key];
   Object.assign(choices, entry?.choices ?? {});
@@ -69,12 +73,15 @@ const visibleAbilities = (end: EndState) => abilities.value.filter((ability) => 
 const unavailableAbilities = (end: EndState) => end.abilities.filter((id) => !abilities.value.some((ability) => ability.id === id));
 const double = computed(() => isDouble(item.value));
 const canSpike = computed(() => item.value?.type === 'armor' || (item.value?.type === 'shield' && item.value.id !== 'tower-shield' && item.value.id !== 'buckler'));
+const canThrow = computed(() => item.value?.type === 'shield' && Boolean(item.value.bash));
+const canWind = computed(() => item.value?.id === 'javelin');
 const ammunition = computed(() => item.value?.type === 'ammunition');
 
 const custom = computed<Customization>(() => normalizeCustom(props.catalog, {
   masterwork: masterwork.value, material: material.value || undefined, strengthened: strengthened.value,
   enhancement: first.enhancement, abilities: first.abilities, choices,
   second: double.value ? { enhancement: second.enhancement, abilities: second.abilities } : undefined, spikes: spikes.value,
+  throwing: canThrow.value && throwing.value, amentum: canWind.value && amentum.value,
 }));
 const entryLike = computed(() => ({ itemId: item.value?.id ?? '', size: base.size, strengthRating: base.strengthRating, ...custom.value }));
 const problem = computed(() => item.value ? validateCustomization(props.catalog, entryLike.value) : undefined);
@@ -150,6 +157,14 @@ function submit(loot = false) {
         <div v-if="canSpike" class="field customizer-check">
           <span class="check-spacer" aria-hidden="true">&nbsp;</span>
           <label class="check-row"><input v-model="spikes" type="checkbox" /> {{ item.type === 'armor' ? 'Armor spikes' : 'Shield spikes' }}</label>
+        </div>
+        <div v-if="canThrow" class="field customizer-check">
+          <span class="check-spacer" aria-hidden="true">&nbsp;</span>
+          <label class="check-row"><input v-model="throwing" type="checkbox" /> Throwing shield</label>
+        </div>
+        <div v-if="canWind" class="field customizer-check">
+          <span class="check-spacer" aria-hidden="true">&nbsp;</span>
+          <label class="check-row"><input v-model="amentum" type="checkbox" /> Amentum</label>
         </div>
       </div>
 

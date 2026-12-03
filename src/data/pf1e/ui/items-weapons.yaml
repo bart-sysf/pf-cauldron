@@ -1,0 +1,67 @@
+# Ultimate Intrigue weapons and ammunition. Collected 2026-12-03 from the Archives of Nethys equipment pages
+# (https://aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Wrist%20launcher), Open Game Content under the OGL 1.0a.
+# Notes are original summaries; the player rolls every die.
+kind: items
+entries:
+  - id: wrist-launcher
+    name: "Wrist launcher"
+    type: weapon
+    price: 20000
+    weight: 1
+    proficiency: exotic
+    category: ranged
+    damage: null
+    critical: null
+    range: 20
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: featherweight-dart
+    groups: []
+    made: [metal]
+    note: "Strapped under the sleeve. Reloading takes a full-round action. After firing, a Sleight of Hand check keeps it hidden. Hand crossbow proficiency covers it."
+  - id: heavy-wrist-launcher
+    name: "Heavy wrist launcher"
+    type: weapon
+    price: 25000
+    weight: 2
+    proficiency: exotic
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 19, multiplier: 2 }
+    range: 30
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: none
+    ammo: crossbow-bolts
+    groups: []
+    made: [metal]
+    note: "A larger wrist launcher that fires crossbow bolts. Hand crossbow proficiency covers it."
+  - id: spring-blade
+    name: "Spring blade"
+    type: weapon
+    price: 7000
+    weight: 1
+    proficiency: simple
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 10
+    damageType: "P or S"
+    special: []
+    hands: 1
+    strength: full
+    groups: []
+    made: [metal]
+    note: "A blade hidden in the sleeve. Releasing it is a free action and resetting it a move action. +4 on Sleight of Hand checks to conceal it."
+  - id: featherweight-dart
+    name: "Featherweight dart"
+    type: ammunition
+    price: 10
+    weight: 0
+    bundle: 10
+    made: [metal]
+    countsAs: blowgun-darts
+    note: "Delivers a poison but deals no damage of its own; any damage reduction or hardness stops it."

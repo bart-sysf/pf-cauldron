@@ -91,10 +91,11 @@ describe('catalog', () => {
       ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(uwRoot, 'uw/'), ...yamlFiles(argRoot, 'arg/'), ...yamlFiles(acgRoot, 'acg/'), ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
     }));
   }, 10_000);
-  it('owns 100 spells and 94 feats in the Ultimate Intrigue source', () => {
+  // 94 book feats, plus 32 weapon feats for the wrist launchers and the spring blade.
+  it('owns 100 spells and 126 feats in the Ultimate Intrigue source', () => {
     const owned = (kind: 'spells' | 'feats') => Object.values(coreCatalog.sourceIdByKind[kind]).filter((id) => id === 'ui');
     expect(owned('spells')).toHaveLength(100);
-    expect(owned('feats')).toHaveLength(94);
+    expect(owned('feats')).toHaveLength(126);
   });
   it('rejects a castable-spell prerequisite naming an unknown spell', () => {
     const input = ui();
@@ -123,6 +124,17 @@ describe('catalog', () => {
   ] as const)('validates item on-use metadata %j', (onUse, consumable, error) => {
     const yaml = `kind: items\nentries:\n  - { id: test-item, name: Test, type: gear, section: substance, price: 1, weight: 0${consumable ? ', consumable: true' : ''}, onUse: ${JSON.stringify(onUse)} }\n`;
     expect(() => loadCatalog({ ...files(), 'test-item.yaml': yaml })).toThrow(error);
+  });
+  it.each([
+    ['category: two-handed, hands: 2', true],
+    ['category: one-handed, hands: 2', true],
+    ['category: ranged, hands: 1', true],
+    ['category: light, hands: 1', false],
+  ] as const)('checks worn weapons: %s', (fields, rejected) => {
+    const yaml = `kind: items\nentries:\n  - { id: test-worn, name: Test, type: weapon, price: 1, weight: 1, proficiency: martial, ${fields}, damage: { small: "1d3", medium: "1d4" }, critical: { threat: 20, multiplier: 2 }, damageType: B, special: [], strength: full, groups: [], made: [metal], wornAttack: feet }\n`;
+    const load = () => loadCatalog({ ...files(), 'test-worn.yaml': yaml });
+    if (rejected) expect(load).toThrow(/wornAttack.*worn weapon/);
+    else expect(load).not.toThrow();
   });
   it('keeps class feature names free of leftover sentences', () => {
     for (const entry of loadCatalog(files()).classes) {

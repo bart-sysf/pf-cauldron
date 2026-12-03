@@ -609,6 +609,7 @@ export function evaluateSheet(input: SheetInput) {
     proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies, nonproficiencyReductions: input.nonproficiencyReductions },
     wielder: equipment.wielder,
     natural: entries.flatMap(({ effect }) => effect.kind === 'natural-attack' ? [effect] : []),
+    improvedShieldBash: input.feats.has('improved-shield-bash'),
     unarmed: showUnarmed || (combat && magusLevel)
       ? { damage: unarmedFeature && unarmedRows ? pickRow(unarmedRows, unarmedFeature.level) : undefined } : undefined,
     ...(combat ? {

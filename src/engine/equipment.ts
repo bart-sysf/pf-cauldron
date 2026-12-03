@@ -282,6 +282,8 @@ export interface WeaponLineInput {
   wielder?: Wielder;
   /** Racial natural attacks, such as the tengu's bite. */
   natural?: Extract<Effect, { kind: 'natural-attack' }>[];
+  /** The character has Improved Shield Bash, so a bash keeps the shield's AC bonus. */
+  improvedShieldBash?: boolean;
   /** Combat view only: carried weapons, option damage, blocked reasons, ammunition and the two-weapon card. */
   combat?: {
     bab: number;
@@ -379,8 +381,10 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   /** One weapon's line. `damageGrip` is the grip that decides Strength damage. */
   const make = (key: string, weapon: Weapon, entry: Pick<InventoryEntry, 'size' | 'strengthRating' | 'broken' | 'breakCause' | 'grip'> & Partial<CustomEntry>,
     grip: NonNullable<InventoryEntry['grip']>, mode: 'melee' | 'thrown' | 'ranged', inHand: boolean,
-    unarmed?: { damage?: string }, damageGrip: NonNullable<InventoryEntry['grip']> = grip): WeaponLine => {
+    unarmed?: { damage?: string }, damageGrip: NonNullable<InventoryEntry['grip']> = grip, stubProficient?: boolean): WeaponLine => {
     const notes: string[] = [];
+    // An amentum lengthens a javelin's range, but winding it is a martial skill.
+    const amentum = Boolean(entry.amentum && weapon.id === 'javelin');
     const attackParts: BreakdownPart[] = [];
     const damageParts: BreakdownPart[] = [];
     const custom = unarmed ? undefined : weaponCustom(catalog, weapon, { ...entry, itemId: weapon.id }, input.wielder);
@@ -420,8 +424,11 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       const weaponBonus = effectTotal(weapon, 'attack');
       if (weaponBonus) attackParts.push({ label: 'Weapon bonus', value: weaponBonus });
       if (enhancementBonus) attackParts.push({ label: custom?.enhancement[0] ? 'Enhancement' : 'Masterwork', value: enhancementBonus });
+      if (weapon.attackModifier) attackParts.push({ label: 'Weapon', value: weapon.attackModifier });
     }
-    const proficient = Boolean(unarmed) || isWeaponProficient(catalog, weapon.id, input.proficiency);
+    total += weapon.attackModifier ?? 0;
+    const proficient = stubProficient ?? (amentum ? Boolean(input.proficiency.proficiencies?.has('martial-weapons'))
+      : Boolean(unarmed) || isWeaponProficient(catalog, weapon.id, input.proficiency));
     if (!proficient) {
       const penalty = -4 + (input.proficiency.nonproficiencyReductions?.get(staffWeaponType(weapon)) ?? 0);
       total += penalty;
@@ -445,6 +452,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       attackParts.push({ label: 'Strength below bow rating', value: -2 });
     }
     if (weapon.special.includes('nonlethal') && !unarmed) notes.push('Nonlethal');
+    if (amentum) notes.push('Winding the amentum takes a full-round action');
     const second = custom?.enhancement[1];
     if (second !== undefined && endBonus(second) !== endBonus(custom!.enhancement[0])) {
       notes.push(`Other end: ${signed(total + endBonus(second) - endBonus(custom!.enhancement[0]))}`);
@@ -524,7 +532,8 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       critical: criticalText(weapon, input.criticalWeapons.has(staffWeaponType(weapon)) || Boolean(custom?.keen)
         || Boolean(mountedCharge && combat?.mightyCharge), Boolean(entry.broken)),
       notes, hit: total, dice: dice ?? '—', damageBonus: noDamage ? 0 : flat + enhancement, inHand, grip, kind: mode,
-      category: weapon.category, damageType: weapon.damageType, ...(weapon.range ?? custom?.range ? { range: weapon.range ?? custom?.range } : {}),
+      category: weapon.category, damageType: weapon.damageType,
+      ...(amentum ? { range: 50 } : weapon.range ?? custom?.range ? { range: weapon.range ?? custom?.range } : {}),
       ...(multiplier ? { multiplier } : {}),
       ...(blockedReason(weapon, grip, mode) ? { blocked: blockedReason(weapon, grip, mode) } : {}),
       breakdown: { attack: attackParts, damage: noDamage ? [] : damageParts }, ...(ammo ? { ammo } : {}), ...(firearm ? { firearm } : {}),
@@ -550,7 +559,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       if (weapon?.type === 'weapon') equipped.push({
         entry: { ...entry, enhancement: form.enhancement, abilities: form.abilities, second: form.second, choices: undefined }, weapon,
       });
-    } else if (item?.type === 'weapon') {
+    } else if (item?.type === 'weapon' && !item.wornAttack) {
       equipped.push({ entry, weapon: item });
     }
   }
@@ -566,6 +575,14 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   if (input.unarmed) lines.push(make('unarmed-strike', unarmedStrike, { size, strengthRating: undefined }, 'main', 'melee', true, input.unarmed));
   // A natural attack is primary: 1½ × Str when it is the only one and no weapon is wielded. While a manufactured weapon is
   // wielded it is secondary at −5 with ½ × Str. Natural attacks get no iterative attacks.
+  // Weapons worn on the body attack without a hand. Head and feet weapons work like an off-hand weapon beside a wielded one;
+  // a tail weapon follows the natural attack rule.
+  const wornWeapons = (input.inventory?.entries ?? []).flatMap((entry) => {
+    if (entry.location !== 'equipped' || !entry.worn) return [];
+    const item = catalog.items.find(({ id }) => id === entry.itemId);
+    return item?.type === 'weapon' && item.wornAttack ? [{ entry, weapon: item }] : [];
+  });
+  const tails = wornWeapons.filter(({ weapon }) => weapon.wornAttack === 'tail').length;
   const natural = input.natural ?? [];
   const wielding = equipped.length > 0;
   for (const attack of natural) {
@@ -574,7 +591,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       damage: attack.damage, critical: { threat: 20, multiplier: 2 }, damageType: attack.damageType, special: [], hands: 1,
       strength: 'full', groups: ['natural'], made: [], finesse: true,
     };
-    const damageGrip = wielding ? 'off' as const : natural.length === 1 ? 'two-handed' as const : 'main' as const;
+    const damageGrip = wielding ? 'off' as const : natural.length + tails === 1 ? 'two-handed' as const : 'main' as const;
     // Passing `unarmed` keeps the stub out of weapon customization and proficiency: natural attacks are always proficient.
     const line = make(`natural-${attack.id}`, weapon, { size, strengthRating: undefined }, 'main', 'melee', true, {}, damageGrip);
     const secondary = wielding ? -5 : 0;
@@ -589,12 +606,82 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       },
     });
   }
+  for (const { entry, weapon } of wornWeapons) {
+    if (weapon.wornAttack !== 'tail') {
+      lines.push(make(entry.key, weapon, entry, 'main', 'melee', true, undefined, wielding ? 'off' : 'main'));
+      continue;
+    }
+    const damageGrip = wielding ? 'off' as const : natural.length + tails === 1 ? 'two-handed' as const : 'main' as const;
+    // Counted as one-handed so a sole tail attack adds 1½ × Str, like a natural attack.
+    const asNatural: Weapon = { ...weapon, category: 'one-handed', finesse: true };
+    const line = make(entry.key, asNatural, entry, 'main', 'melee', true, undefined, damageGrip);
+    const secondary = wielding ? -5 : 0;
+    const label = (part: BreakdownPart) => part.label === strengthLabel(asNatural, 'melee', damageGrip, strength)
+      ? { ...part, label: damageGrip === 'off' ? 'Str ×½ (secondary)' : damageGrip === 'two-handed' ? 'Str ×1.5 (sole natural attack)' : 'Str' } : part;
+    lines.push({
+      ...line, category: weapon.category, hit: line.hit + secondary, attacks: [line.hit + secondary],
+      notes: [...line.notes, ...(wielding ? ['Secondary while wielding weapons'] : [])],
+      breakdown: {
+        attack: [...line.breakdown.attack, ...(secondary ? [{ label: 'Secondary natural attack', value: secondary }] : [])],
+        damage: line.breakdown.damage.map(label),
+      },
+    });
+  }
+
+  // Shield bashes, armor spikes and a throwing shield are weapons without an inventory entry of their own. Beside a main-hand
+  // melee weapon the bash or spikes are the off-hand weapon. The shield's or armor's enhancement never applies.
+  const mainMelee = equipped.some(({ entry, weapon }) => entry.grip === 'main' && weapon.category !== 'ranged');
+  const stubGrip = mainMelee ? 'off' as const : 'main' as const;
+  const martial = Boolean(input.proficiency.proficiencies?.has('martial-weapons'));
+  const stub = (fields: Pick<Weapon, 'id' | 'name' | 'category' | 'damage' | 'damageType' | 'groups'> & Partial<Weapon>): Weapon => ({
+    type: 'weapon', price: 0, weight: 0, proficiency: 'martial', critical: { threat: 20, multiplier: 2 }, special: [], hands: 1,
+    strength: 'full', made: [], ...fields,
+  });
+  const offStubs: { line: WeaponLine; light: boolean }[] = [];
+  for (const entry of input.inventory?.entries ?? []) {
+    if (entry.location !== 'equipped') continue;
+    const item = catalog.items.find(({ id }) => id === entry.itemId);
+    const spiked = Boolean(entry.spikes || (item?.type === 'armor' || item?.type === 'shield' ? item.fixed?.spikes : false));
+    if (item?.type === 'shield' && item.bash) {
+      const { bash } = item;
+      const spikedBash = spiked && bash.spiked;
+      const profile = item.id === 'klar' ? 'klar' : `${bash.category === 'light' ? 'light' : 'heavy'}${spikedBash ? '-spiked' : ''}-shield`;
+      const weapon = stub({
+        id: profile, name: spikedBash ? 'Spiked shield bash' : 'Shield bash', category: bash.category,
+        damage: spikedBash ? bash.spiked! : bash.damage, damageType: spikedBash ? 'P' : bash.damageType, groups: bash.groups,
+      });
+      const line = make('shield-bash', weapon, { size: entry.size, strengthRating: undefined }, stubGrip, 'melee', true, {}, stubGrip,
+        martial || isWeaponProficient(catalog, profile, input.proficiency));
+      line.notes.push(input.improvedShieldBash ? "Keeps the shield's AC bonus (Improved Shield Bash)" : "Loses the shield's AC bonus until your next turn");
+      lines.push(line);
+      offStubs.unshift({ line, light: bash.category === 'light' });
+      if (entry.throwing) {
+        const thrown = stub({
+          id: 'throwing-shield', name: 'Thrown shield', proficiency: 'exotic', category: bash.category, damage: { small: '1d4', medium: '1d6' },
+          damageType: 'B', range: 20, groups: ['thrown'],
+        });
+        lines.push(make('thrown-shield', thrown, { size: entry.size, strengthRating: undefined }, 'main', 'thrown', true, {}, 'main',
+          isWeaponProficient(catalog, 'throwing-shield', input.proficiency)));
+      }
+    }
+    if (item?.type === 'armor' && spiked) {
+      const weapon = stub({
+        id: 'spiked-armor', name: 'Armor spikes', category: 'light', damage: { small: '1d4', medium: '1d6' }, damageType: 'P', groups: ['close'],
+      });
+      const line = make('armor-spikes', weapon, { size: entry.size, strengthRating: undefined }, stubGrip, 'melee', true, {}, stubGrip,
+        martial || isWeaponProficient(catalog, 'spiked-armor', input.proficiency));
+      line.notes.push('Also deals damage on a successful grapple');
+      lines.push(line);
+      offStubs.push({ line, light: true });
+    }
+  }
   {
     // Weapons that are carried count like equipped ones: they are swapped in and out, so they show everywhere and their weight counts.
     for (const entry of input.inventory?.entries ?? []) {
       if (entry.location !== 'carried') continue;
       const weapon = catalog.items.find(({ id }) => id === entry.itemId);
-      if (weapon?.type !== 'weapon') continue;
+      // A worn weapon attacks once it is worn; it can't be drawn.
+      if (weapon?.type !== 'weapon' || weapon.wornAttack) continue;
       const grip = weapon.category === 'two-handed' || (weapon.category === 'ranged' && weapon.hands === 2) ? 'two-handed' as const : 'main' as const;
       lines.push(make(entry.key, weapon, entry, grip, weapon.category === 'ranged' ? 'ranged' : 'melee', false));
       const throwing = weapon.category !== 'ranged' && (weapon.range || weaponCustom(catalog, weapon, entry, input.wielder).throwing);
@@ -607,13 +694,19 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   let twoWeapon: TwoWeapon | undefined;
   const mainEntry = equipped.find(({ entry, weapon }) => entry.grip === 'main' && weapon.category !== 'ranged');
   const offEntry = equipped.find(({ entry, weapon }) => entry.grip === 'off' && weapon.category !== 'ranged');
-  if (combat?.includeCarried && mainEntry && offEntry) {
+  // Without an off-hand weapon, a shield bash (or else armor spikes) is the off-hand attack. Its line already uses ½ × Str.
+  const off = offEntry ? {
+    alone: lines.find(({ key }) => key === offEntry.entry.key)!,
+    line: make(offEntry.entry.key, offEntry.weapon, offEntry.entry, 'off', 'melee', true),
+    light: isLight(offEntry.weapon),
+  } : offStubs[0] ? { alone: offStubs[0].line, line: offStubs[0].line, light: offStubs[0].light } : undefined;
+  if (combat?.includeCarried && mainEntry && off) {
     const feat = combat.feats.has('two-weapon-fighting');
-    const light = isLight(offEntry.weapon);
+    const light = off.light;
     const penalties = twoWeaponPenalties(feat, light);
     const mainLine = lines.find(({ key }) => key === mainEntry.entry.key)!;
-    const offAlone = lines.find(({ key }) => key === offEntry.entry.key)!;
-    const offLine = make(offEntry.entry.key, offEntry.weapon, offEntry.entry, 'off', 'melee', true);
+    const offAlone = off.alone;
+    const offLine = off.line;
     const improved = combat.feats.has('improved-two-weapon-fighting');
     const greater = combat.feats.has('greater-two-weapon-fighting');
     const mainAttacks = mainLine.attacks.map((attack) => attack + penalties[0]);

@@ -1,0 +1,355 @@
+# Exotic Weapon Proficiency and the Core one-weapon feats for the Ultimate Intrigue weapons, written like the Core entries
+# (the one-weapon feats like those for the longbow). Generated 2026-12-03 by features/cauldron-mundane-arms-armor/gen-weapon-feats.cjs from the Core Rulebook feats, Open Game Content under the OGL 1.0a.
+kind: feats
+entries:
+  - id: exotic-weapon-proficiency-wrist-launcher
+    name: "Exotic Weapon Proficiency (Wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: wrist-launcher }
+    note: "Proficient with the selected exotic weapon: Wrist launcher. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: wrist-launcher }
+  - id: exotic-weapon-proficiency-heavy-wrist-launcher
+    name: "Exotic Weapon Proficiency (Heavy wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: heavy-wrist-launcher }
+    note: "Proficient with the selected exotic weapon: Heavy wrist launcher. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: heavy-wrist-launcher }
+  - id: weapon-focus-wrist-launcher
+    name: "Weapon Focus (Wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: wrist-launcher }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Wrist launcher. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: wrist-launcher }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: wrist-launcher }
+  - id: weapon-focus-heavy-wrist-launcher
+    name: "Weapon Focus (Heavy wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: heavy-wrist-launcher }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Heavy wrist launcher. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: heavy-wrist-launcher }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-wrist-launcher }
+  - id: weapon-focus-spring-blade
+    name: "Weapon Focus (Spring blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: spring-blade }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Spring blade. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: spring-blade }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: spring-blade }
+  - id: greater-weapon-focus-wrist-launcher
+    name: "Greater Weapon Focus (Wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: wrist-launcher }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Wrist launcher."
+    prerequisites:
+      - { kind: proficiency, id: wrist-launcher }
+      - { kind: feat, id: weapon-focus-wrist-launcher }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: wrist-launcher }
+  - id: greater-weapon-focus-heavy-wrist-launcher
+    name: "Greater Weapon Focus (Heavy wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: heavy-wrist-launcher }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Heavy wrist launcher."
+    prerequisites:
+      - { kind: proficiency, id: heavy-wrist-launcher }
+      - { kind: feat, id: weapon-focus-heavy-wrist-launcher }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: heavy-wrist-launcher }
+  - id: greater-weapon-focus-spring-blade
+    name: "Greater Weapon Focus (Spring blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: spring-blade }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Spring blade."
+    prerequisites:
+      - { kind: proficiency, id: spring-blade }
+      - { kind: feat, id: weapon-focus-spring-blade }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: spring-blade }
+  - id: weapon-specialization-wrist-launcher
+    name: "Weapon Specialization (Wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: wrist-launcher }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Wrist launcher. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: wrist-launcher }
+      - { kind: feat, id: weapon-focus-wrist-launcher }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: wrist-launcher }
+  - id: weapon-specialization-heavy-wrist-launcher
+    name: "Weapon Specialization (Heavy wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: heavy-wrist-launcher }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Heavy wrist launcher. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: heavy-wrist-launcher }
+      - { kind: feat, id: weapon-focus-heavy-wrist-launcher }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-wrist-launcher }
+  - id: weapon-specialization-spring-blade
+    name: "Weapon Specialization (Spring blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: spring-blade }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Spring blade. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: spring-blade }
+      - { kind: feat, id: weapon-focus-spring-blade }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: spring-blade }
+  - id: greater-weapon-specialization-wrist-launcher
+    name: "Greater Weapon Specialization (Wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: wrist-launcher }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Wrist launcher."
+    prerequisites:
+      - { kind: proficiency, id: wrist-launcher }
+      - { kind: feat, id: greater-weapon-focus-wrist-launcher }
+      - { kind: feat, id: weapon-focus-wrist-launcher }
+      - { kind: feat, id: weapon-specialization-wrist-launcher }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: wrist-launcher }
+  - id: greater-weapon-specialization-heavy-wrist-launcher
+    name: "Greater Weapon Specialization (Heavy wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: heavy-wrist-launcher }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Heavy wrist launcher."
+    prerequisites:
+      - { kind: proficiency, id: heavy-wrist-launcher }
+      - { kind: feat, id: greater-weapon-focus-heavy-wrist-launcher }
+      - { kind: feat, id: weapon-focus-heavy-wrist-launcher }
+      - { kind: feat, id: weapon-specialization-heavy-wrist-launcher }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: heavy-wrist-launcher }
+  - id: greater-weapon-specialization-spring-blade
+    name: "Greater Weapon Specialization (Spring blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: spring-blade }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Spring blade."
+    prerequisites:
+      - { kind: proficiency, id: spring-blade }
+      - { kind: feat, id: greater-weapon-focus-spring-blade }
+      - { kind: feat, id: weapon-focus-spring-blade }
+      - { kind: feat, id: weapon-specialization-spring-blade }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: spring-blade }
+  - id: improved-critical-wrist-launcher
+    name: "Improved Critical (Wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: wrist-launcher }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Wrist launcher. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: wrist-launcher }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: wrist-launcher }
+  - id: improved-critical-heavy-wrist-launcher
+    name: "Improved Critical (Heavy wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: heavy-wrist-launcher }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Heavy wrist launcher. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: heavy-wrist-launcher }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: heavy-wrist-launcher }
+  - id: improved-critical-spring-blade
+    name: "Improved Critical (Spring blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: spring-blade }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Spring blade. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: spring-blade }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: spring-blade }
+  - id: dazzling-display-wrist-launcher
+    name: "Dazzling Display (Wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: wrist-launcher }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Wrist launcher. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: wrist-launcher }
+      - { kind: feat, id: weapon-focus-wrist-launcher }
+    effects: []
+  - id: dazzling-display-heavy-wrist-launcher
+    name: "Dazzling Display (Heavy wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: heavy-wrist-launcher }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Heavy wrist launcher. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: heavy-wrist-launcher }
+      - { kind: feat, id: weapon-focus-heavy-wrist-launcher }
+    effects: []
+  - id: dazzling-display-spring-blade
+    name: "Dazzling Display (Spring blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: spring-blade }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Spring blade. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: spring-blade }
+      - { kind: feat, id: weapon-focus-spring-blade }
+    effects: []
+  - id: deadly-stroke-wrist-launcher
+    name: "Deadly Stroke (Wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: wrist-launcher }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Wrist launcher. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: wrist-launcher }
+      - { kind: feat, id: dazzling-display-wrist-launcher }
+      - { kind: feat, id: greater-weapon-focus-wrist-launcher }
+      - { kind: feat, id: shatter-defenses-wrist-launcher }
+      - { kind: feat, id: weapon-focus-wrist-launcher }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-heavy-wrist-launcher
+    name: "Deadly Stroke (Heavy wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: heavy-wrist-launcher }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Heavy wrist launcher. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: heavy-wrist-launcher }
+      - { kind: feat, id: dazzling-display-heavy-wrist-launcher }
+      - { kind: feat, id: greater-weapon-focus-heavy-wrist-launcher }
+      - { kind: feat, id: shatter-defenses-heavy-wrist-launcher }
+      - { kind: feat, id: weapon-focus-heavy-wrist-launcher }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-spring-blade
+    name: "Deadly Stroke (Spring blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: spring-blade }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Spring blade. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: spring-blade }
+      - { kind: feat, id: dazzling-display-spring-blade }
+      - { kind: feat, id: greater-weapon-focus-spring-blade }
+      - { kind: feat, id: shatter-defenses-spring-blade }
+      - { kind: feat, id: weapon-focus-spring-blade }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: penetrating-strike-wrist-launcher
+    name: "Penetrating Strike (Wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: wrist-launcher }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Wrist launcher. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: wrist-launcher }
+      - { kind: feat, id: weapon-focus-wrist-launcher }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-heavy-wrist-launcher
+    name: "Penetrating Strike (Heavy wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: heavy-wrist-launcher }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Heavy wrist launcher. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: heavy-wrist-launcher }
+      - { kind: feat, id: weapon-focus-heavy-wrist-launcher }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-spring-blade
+    name: "Penetrating Strike (Spring blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: spring-blade }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Spring blade. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: spring-blade }
+      - { kind: feat, id: weapon-focus-spring-blade }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: greater-penetrating-strike-wrist-launcher
+    name: "Greater Penetrating Strike (Wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: wrist-launcher }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Wrist launcher. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: wrist-launcher }
+      - { kind: feat, id: penetrating-strike-wrist-launcher }
+      - { kind: feat, id: weapon-focus-wrist-launcher }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-heavy-wrist-launcher
+    name: "Greater Penetrating Strike (Heavy wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: heavy-wrist-launcher }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Heavy wrist launcher. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: heavy-wrist-launcher }
+      - { kind: feat, id: penetrating-strike-heavy-wrist-launcher }
+      - { kind: feat, id: weapon-focus-heavy-wrist-launcher }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-spring-blade
+    name: "Greater Penetrating Strike (Spring blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: spring-blade }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Spring blade. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: spring-blade }
+      - { kind: feat, id: penetrating-strike-spring-blade }
+      - { kind: feat, id: weapon-focus-spring-blade }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: shatter-defenses-wrist-launcher
+    name: "Shatter Defenses (Wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: wrist-launcher }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Wrist launcher. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: wrist-launcher }
+      - { kind: feat, id: weapon-focus-wrist-launcher }
+      - { kind: feat, id: dazzling-display-wrist-launcher }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-heavy-wrist-launcher
+    name: "Shatter Defenses (Heavy wrist launcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: heavy-wrist-launcher }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Heavy wrist launcher. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: heavy-wrist-launcher }
+      - { kind: feat, id: weapon-focus-heavy-wrist-launcher }
+      - { kind: feat, id: dazzling-display-heavy-wrist-launcher }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-spring-blade
+    name: "Shatter Defenses (Spring blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: spring-blade }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Spring blade. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: spring-blade }
+      - { kind: feat, id: weapon-focus-spring-blade }
+      - { kind: feat, id: dazzling-display-spring-blade }
+      - { kind: minimum-bab, value: 6 }
+    effects: []

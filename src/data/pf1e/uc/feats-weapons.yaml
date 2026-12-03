@@ -1,0 +1,13 @@
+# Exotic Weapon Proficiency (Throwing shield), written like the Core entries; the throwing shield is a shield customization.
+# Generated 2026-12-03 by features/cauldron-mundane-arms-armor/gen-weapon-feats.cjs from the Core Rulebook feats, Open Game Content under the OGL 1.0a.
+kind: feats
+entries:
+  - id: exotic-weapon-proficiency-throwing-shield
+    name: "Exotic Weapon Proficiency (Throwing shield)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: throwing-shield }
+    note: "Proficient with the selected exotic weapon: Throwing shield. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: throwing-shield }

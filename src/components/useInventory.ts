@@ -180,7 +180,9 @@ export function useInventory(props: InventoryProps) {
     if (latest) undoTransaction(latest.id);
   }
   const proficiency = computed(() => ({ raceId: props.choices.raceId, proficiencies: props.result.proficiencies }));
-  function notProficient(item: Item) {
+  function notProficient(item: Item, entry?: { amentum?: boolean }) {
+    // A javelin wound with an amentum needs martial weapon proficiency.
+    if (item.type === 'weapon' && entry?.amentum && item.id === 'javelin') return !props.result.proficiencies.has('martial-weapons');
     if (item.type === 'weapon') return !isWeaponProficient(props.catalog, item.id, proficiency.value);
     if (item.type === 'armor' || item.type === 'shield') return !props.result.proficiencies.has(item.proficiency);
     return false;

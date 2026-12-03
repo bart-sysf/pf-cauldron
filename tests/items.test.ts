@@ -56,13 +56,13 @@ describe('item loading', () => {
   });
   it('rejects an unknown ammunition reference', () => {
     const input = { ...files() };
-    const key = Object.keys(input).find((path) => path.endsWith('items-weapons.yaml'))!;
+    const key = Object.keys(input).find((path) => path.endsWith('/core/items-weapons.yaml'))!;
     input[key] = input[key].replace('ammo: arrows', 'ammo: longsword');
     expect(() => loadCatalog(input)).toThrow(/ammo.*unknown reference longsword/);
   });
   it('rejects an unknown weapon group', () => {
     const input = { ...files() };
-    const key = Object.keys(input).find((path) => path.endsWith('items-weapons.yaml'))!;
+    const key = Object.keys(input).find((path) => path.endsWith('/core/items-weapons.yaml'))!;
     input[key] = input[key].replace('groups: [heavy-blades]', 'groups: [swords]');
     expect(() => loadCatalog(input)).toThrow(/items-weapons.yaml/);
   });

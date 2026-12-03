@@ -1,0 +1,841 @@
+# Exotic and Martial Weapon Proficiency and the Core one-weapon feats for the Advanced Race Guide weapons, written like the
+# Core entries (the one-weapon feats like those for the longbow). Generated 2026-12-03 by features/cauldron-mundane-arms-armor/gen-weapon-feats.cjs from the Core Rulebook feats, Open Game Content under the OGL 1.0a.
+kind: feats
+entries:
+  - id: exotic-weapon-proficiency-dwarven-double-waraxe
+    name: "Exotic Weapon Proficiency (Dwarven double waraxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: dwarven-double-waraxe }
+    note: "Proficient with the selected exotic weapon: Dwarven double waraxe. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: dwarven-double-waraxe }
+  - id: exotic-weapon-proficiency-dwarven-longaxe
+    name: "Exotic Weapon Proficiency (Dwarven longaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: dwarven-longaxe }
+    note: "Proficient with the selected exotic weapon: Dwarven longaxe. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: dwarven-longaxe }
+  - id: exotic-weapon-proficiency-dwarven-longhammer
+    name: "Exotic Weapon Proficiency (Dwarven longhammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: dwarven-longhammer }
+    note: "Proficient with the selected exotic weapon: Dwarven longhammer. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: dwarven-longhammer }
+  - id: exotic-weapon-proficiency-dwarven-boulder-helmet
+    name: "Exotic Weapon Proficiency (Dwarven boulder helmet)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: dwarven-boulder-helmet }
+    note: "Proficient with the selected exotic weapon: Dwarven boulder helmet. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: dwarven-boulder-helmet }
+  - id: martial-weapon-proficiency-jolting-dart
+    name: "Martial Weapon Proficiency (Jolting dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: jolting-dart }
+    note: "Proficient with the selected martial weapon: Jolting dart."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: jolting-dart }
+  - id: martial-weapon-proficiency-sea-knife
+    name: "Martial Weapon Proficiency (Sea-knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: sea-knife }
+    note: "Proficient with the selected martial weapon: Sea-knife."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: sea-knife }
+  - id: martial-weapon-proficiency-ratfolk-tailblade
+    name: "Martial Weapon Proficiency (Ratfolk tailblade)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: ratfolk-tailblade }
+    note: "Proficient with the selected martial weapon: Ratfolk tailblade."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: ratfolk-tailblade }
+  - id: weapon-focus-dwarven-double-waraxe
+    name: "Weapon Focus (Dwarven double waraxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: dwarven-double-waraxe }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven double waraxe. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-double-waraxe }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-double-waraxe }
+  - id: weapon-focus-dwarven-longaxe
+    name: "Weapon Focus (Dwarven longaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: dwarven-longaxe }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven longaxe. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longaxe }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-longaxe }
+  - id: weapon-focus-dwarven-longhammer
+    name: "Weapon Focus (Dwarven longhammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: dwarven-longhammer }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven longhammer. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longhammer }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-longhammer }
+  - id: weapon-focus-dwarven-boulder-helmet
+    name: "Weapon Focus (Dwarven boulder helmet)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: dwarven-boulder-helmet }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven boulder helmet. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-boulder-helmet }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-boulder-helmet }
+  - id: weapon-focus-jolting-dart
+    name: "Weapon Focus (Jolting dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: jolting-dart }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Jolting dart. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: jolting-dart }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: jolting-dart }
+  - id: weapon-focus-sea-knife
+    name: "Weapon Focus (Sea-knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: sea-knife }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sea-knife. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: sea-knife }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sea-knife }
+  - id: weapon-focus-ratfolk-tailblade
+    name: "Weapon Focus (Ratfolk tailblade)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: ratfolk-tailblade }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Ratfolk tailblade. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: ratfolk-tailblade }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: ratfolk-tailblade }
+  - id: greater-weapon-focus-dwarven-double-waraxe
+    name: "Greater Weapon Focus (Dwarven double waraxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: dwarven-double-waraxe }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven double waraxe."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-double-waraxe }
+      - { kind: feat, id: weapon-focus-dwarven-double-waraxe }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-double-waraxe }
+  - id: greater-weapon-focus-dwarven-longaxe
+    name: "Greater Weapon Focus (Dwarven longaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: dwarven-longaxe }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven longaxe."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longaxe }
+      - { kind: feat, id: weapon-focus-dwarven-longaxe }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-longaxe }
+  - id: greater-weapon-focus-dwarven-longhammer
+    name: "Greater Weapon Focus (Dwarven longhammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: dwarven-longhammer }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven longhammer."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longhammer }
+      - { kind: feat, id: weapon-focus-dwarven-longhammer }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-longhammer }
+  - id: greater-weapon-focus-dwarven-boulder-helmet
+    name: "Greater Weapon Focus (Dwarven boulder helmet)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: dwarven-boulder-helmet }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven boulder helmet."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-boulder-helmet }
+      - { kind: feat, id: weapon-focus-dwarven-boulder-helmet }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-boulder-helmet }
+  - id: greater-weapon-focus-jolting-dart
+    name: "Greater Weapon Focus (Jolting dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: jolting-dart }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Jolting dart."
+    prerequisites:
+      - { kind: proficiency, id: jolting-dart }
+      - { kind: feat, id: weapon-focus-jolting-dart }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: jolting-dart }
+  - id: greater-weapon-focus-sea-knife
+    name: "Greater Weapon Focus (Sea-knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: sea-knife }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sea-knife."
+    prerequisites:
+      - { kind: proficiency, id: sea-knife }
+      - { kind: feat, id: weapon-focus-sea-knife }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sea-knife }
+  - id: greater-weapon-focus-ratfolk-tailblade
+    name: "Greater Weapon Focus (Ratfolk tailblade)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: ratfolk-tailblade }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Ratfolk tailblade."
+    prerequisites:
+      - { kind: proficiency, id: ratfolk-tailblade }
+      - { kind: feat, id: weapon-focus-ratfolk-tailblade }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: ratfolk-tailblade }
+  - id: weapon-specialization-dwarven-double-waraxe
+    name: "Weapon Specialization (Dwarven double waraxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: dwarven-double-waraxe }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven double waraxe. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-double-waraxe }
+      - { kind: feat, id: weapon-focus-dwarven-double-waraxe }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-double-waraxe }
+  - id: weapon-specialization-dwarven-longaxe
+    name: "Weapon Specialization (Dwarven longaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: dwarven-longaxe }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven longaxe. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longaxe }
+      - { kind: feat, id: weapon-focus-dwarven-longaxe }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-longaxe }
+  - id: weapon-specialization-dwarven-longhammer
+    name: "Weapon Specialization (Dwarven longhammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: dwarven-longhammer }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven longhammer. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longhammer }
+      - { kind: feat, id: weapon-focus-dwarven-longhammer }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-longhammer }
+  - id: weapon-specialization-dwarven-boulder-helmet
+    name: "Weapon Specialization (Dwarven boulder helmet)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: dwarven-boulder-helmet }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven boulder helmet. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-boulder-helmet }
+      - { kind: feat, id: weapon-focus-dwarven-boulder-helmet }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-boulder-helmet }
+  - id: weapon-specialization-jolting-dart
+    name: "Weapon Specialization (Jolting dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: jolting-dart }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Jolting dart. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: jolting-dart }
+      - { kind: feat, id: weapon-focus-jolting-dart }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: jolting-dart }
+  - id: weapon-specialization-sea-knife
+    name: "Weapon Specialization (Sea-knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: sea-knife }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sea-knife. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: sea-knife }
+      - { kind: feat, id: weapon-focus-sea-knife }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sea-knife }
+  - id: weapon-specialization-ratfolk-tailblade
+    name: "Weapon Specialization (Ratfolk tailblade)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: ratfolk-tailblade }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Ratfolk tailblade. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: ratfolk-tailblade }
+      - { kind: feat, id: weapon-focus-ratfolk-tailblade }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: ratfolk-tailblade }
+  - id: greater-weapon-specialization-dwarven-double-waraxe
+    name: "Greater Weapon Specialization (Dwarven double waraxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: dwarven-double-waraxe }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven double waraxe."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-double-waraxe }
+      - { kind: feat, id: greater-weapon-focus-dwarven-double-waraxe }
+      - { kind: feat, id: weapon-focus-dwarven-double-waraxe }
+      - { kind: feat, id: weapon-specialization-dwarven-double-waraxe }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-double-waraxe }
+  - id: greater-weapon-specialization-dwarven-longaxe
+    name: "Greater Weapon Specialization (Dwarven longaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: dwarven-longaxe }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven longaxe."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longaxe }
+      - { kind: feat, id: greater-weapon-focus-dwarven-longaxe }
+      - { kind: feat, id: weapon-focus-dwarven-longaxe }
+      - { kind: feat, id: weapon-specialization-dwarven-longaxe }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-longaxe }
+  - id: greater-weapon-specialization-dwarven-longhammer
+    name: "Greater Weapon Specialization (Dwarven longhammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: dwarven-longhammer }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven longhammer."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longhammer }
+      - { kind: feat, id: greater-weapon-focus-dwarven-longhammer }
+      - { kind: feat, id: weapon-focus-dwarven-longhammer }
+      - { kind: feat, id: weapon-specialization-dwarven-longhammer }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-longhammer }
+  - id: greater-weapon-specialization-dwarven-boulder-helmet
+    name: "Greater Weapon Specialization (Dwarven boulder helmet)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: dwarven-boulder-helmet }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven boulder helmet."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-boulder-helmet }
+      - { kind: feat, id: greater-weapon-focus-dwarven-boulder-helmet }
+      - { kind: feat, id: weapon-focus-dwarven-boulder-helmet }
+      - { kind: feat, id: weapon-specialization-dwarven-boulder-helmet }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-boulder-helmet }
+  - id: greater-weapon-specialization-jolting-dart
+    name: "Greater Weapon Specialization (Jolting dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: jolting-dart }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Jolting dart."
+    prerequisites:
+      - { kind: proficiency, id: jolting-dart }
+      - { kind: feat, id: greater-weapon-focus-jolting-dart }
+      - { kind: feat, id: weapon-focus-jolting-dart }
+      - { kind: feat, id: weapon-specialization-jolting-dart }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: jolting-dart }
+  - id: greater-weapon-specialization-sea-knife
+    name: "Greater Weapon Specialization (Sea-knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: sea-knife }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sea-knife."
+    prerequisites:
+      - { kind: proficiency, id: sea-knife }
+      - { kind: feat, id: greater-weapon-focus-sea-knife }
+      - { kind: feat, id: weapon-focus-sea-knife }
+      - { kind: feat, id: weapon-specialization-sea-knife }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sea-knife }
+  - id: greater-weapon-specialization-ratfolk-tailblade
+    name: "Greater Weapon Specialization (Ratfolk tailblade)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: ratfolk-tailblade }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Ratfolk tailblade."
+    prerequisites:
+      - { kind: proficiency, id: ratfolk-tailblade }
+      - { kind: feat, id: greater-weapon-focus-ratfolk-tailblade }
+      - { kind: feat, id: weapon-focus-ratfolk-tailblade }
+      - { kind: feat, id: weapon-specialization-ratfolk-tailblade }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: ratfolk-tailblade }
+  - id: improved-critical-dwarven-double-waraxe
+    name: "Improved Critical (Dwarven double waraxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: dwarven-double-waraxe }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven double waraxe. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-double-waraxe }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: dwarven-double-waraxe }
+  - id: improved-critical-dwarven-longaxe
+    name: "Improved Critical (Dwarven longaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: dwarven-longaxe }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven longaxe. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longaxe }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: dwarven-longaxe }
+  - id: improved-critical-dwarven-longhammer
+    name: "Improved Critical (Dwarven longhammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: dwarven-longhammer }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven longhammer. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longhammer }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: dwarven-longhammer }
+  - id: improved-critical-dwarven-boulder-helmet
+    name: "Improved Critical (Dwarven boulder helmet)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: dwarven-boulder-helmet }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven boulder helmet. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-boulder-helmet }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: dwarven-boulder-helmet }
+  - id: improved-critical-jolting-dart
+    name: "Improved Critical (Jolting dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: jolting-dart }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Jolting dart. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: jolting-dart }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: jolting-dart }
+  - id: improved-critical-sea-knife
+    name: "Improved Critical (Sea-knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: sea-knife }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sea-knife. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: sea-knife }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: sea-knife }
+  - id: improved-critical-ratfolk-tailblade
+    name: "Improved Critical (Ratfolk tailblade)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: ratfolk-tailblade }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Ratfolk tailblade. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: ratfolk-tailblade }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: ratfolk-tailblade }
+  - id: dazzling-display-dwarven-double-waraxe
+    name: "Dazzling Display (Dwarven double waraxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: dwarven-double-waraxe }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Dwarven double waraxe. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-double-waraxe }
+      - { kind: feat, id: weapon-focus-dwarven-double-waraxe }
+    effects: []
+  - id: dazzling-display-dwarven-longaxe
+    name: "Dazzling Display (Dwarven longaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: dwarven-longaxe }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Dwarven longaxe. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longaxe }
+      - { kind: feat, id: weapon-focus-dwarven-longaxe }
+    effects: []
+  - id: dazzling-display-dwarven-longhammer
+    name: "Dazzling Display (Dwarven longhammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: dwarven-longhammer }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Dwarven longhammer. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longhammer }
+      - { kind: feat, id: weapon-focus-dwarven-longhammer }
+    effects: []
+  - id: dazzling-display-dwarven-boulder-helmet
+    name: "Dazzling Display (Dwarven boulder helmet)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: dwarven-boulder-helmet }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Dwarven boulder helmet. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-boulder-helmet }
+      - { kind: feat, id: weapon-focus-dwarven-boulder-helmet }
+    effects: []
+  - id: dazzling-display-jolting-dart
+    name: "Dazzling Display (Jolting dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: jolting-dart }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Jolting dart. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: jolting-dart }
+      - { kind: feat, id: weapon-focus-jolting-dart }
+    effects: []
+  - id: dazzling-display-sea-knife
+    name: "Dazzling Display (Sea-knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: sea-knife }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Sea-knife. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: sea-knife }
+      - { kind: feat, id: weapon-focus-sea-knife }
+    effects: []
+  - id: dazzling-display-ratfolk-tailblade
+    name: "Dazzling Display (Ratfolk tailblade)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: ratfolk-tailblade }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Ratfolk tailblade. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: ratfolk-tailblade }
+      - { kind: feat, id: weapon-focus-ratfolk-tailblade }
+    effects: []
+  - id: deadly-stroke-dwarven-double-waraxe
+    name: "Deadly Stroke (Dwarven double waraxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: dwarven-double-waraxe }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Dwarven double waraxe. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-double-waraxe }
+      - { kind: feat, id: dazzling-display-dwarven-double-waraxe }
+      - { kind: feat, id: greater-weapon-focus-dwarven-double-waraxe }
+      - { kind: feat, id: shatter-defenses-dwarven-double-waraxe }
+      - { kind: feat, id: weapon-focus-dwarven-double-waraxe }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-dwarven-longaxe
+    name: "Deadly Stroke (Dwarven longaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: dwarven-longaxe }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Dwarven longaxe. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longaxe }
+      - { kind: feat, id: dazzling-display-dwarven-longaxe }
+      - { kind: feat, id: greater-weapon-focus-dwarven-longaxe }
+      - { kind: feat, id: shatter-defenses-dwarven-longaxe }
+      - { kind: feat, id: weapon-focus-dwarven-longaxe }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-dwarven-longhammer
+    name: "Deadly Stroke (Dwarven longhammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: dwarven-longhammer }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Dwarven longhammer. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longhammer }
+      - { kind: feat, id: dazzling-display-dwarven-longhammer }
+      - { kind: feat, id: greater-weapon-focus-dwarven-longhammer }
+      - { kind: feat, id: shatter-defenses-dwarven-longhammer }
+      - { kind: feat, id: weapon-focus-dwarven-longhammer }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-dwarven-boulder-helmet
+    name: "Deadly Stroke (Dwarven boulder helmet)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: dwarven-boulder-helmet }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Dwarven boulder helmet. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-boulder-helmet }
+      - { kind: feat, id: dazzling-display-dwarven-boulder-helmet }
+      - { kind: feat, id: greater-weapon-focus-dwarven-boulder-helmet }
+      - { kind: feat, id: shatter-defenses-dwarven-boulder-helmet }
+      - { kind: feat, id: weapon-focus-dwarven-boulder-helmet }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-jolting-dart
+    name: "Deadly Stroke (Jolting dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: jolting-dart }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Jolting dart. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: jolting-dart }
+      - { kind: feat, id: dazzling-display-jolting-dart }
+      - { kind: feat, id: greater-weapon-focus-jolting-dart }
+      - { kind: feat, id: shatter-defenses-jolting-dart }
+      - { kind: feat, id: weapon-focus-jolting-dart }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-sea-knife
+    name: "Deadly Stroke (Sea-knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: sea-knife }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Sea-knife. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: sea-knife }
+      - { kind: feat, id: dazzling-display-sea-knife }
+      - { kind: feat, id: greater-weapon-focus-sea-knife }
+      - { kind: feat, id: shatter-defenses-sea-knife }
+      - { kind: feat, id: weapon-focus-sea-knife }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-ratfolk-tailblade
+    name: "Deadly Stroke (Ratfolk tailblade)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: ratfolk-tailblade }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Ratfolk tailblade. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: ratfolk-tailblade }
+      - { kind: feat, id: dazzling-display-ratfolk-tailblade }
+      - { kind: feat, id: greater-weapon-focus-ratfolk-tailblade }
+      - { kind: feat, id: shatter-defenses-ratfolk-tailblade }
+      - { kind: feat, id: weapon-focus-ratfolk-tailblade }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: penetrating-strike-dwarven-double-waraxe
+    name: "Penetrating Strike (Dwarven double waraxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: dwarven-double-waraxe }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Dwarven double waraxe. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-double-waraxe }
+      - { kind: feat, id: weapon-focus-dwarven-double-waraxe }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-dwarven-longaxe
+    name: "Penetrating Strike (Dwarven longaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: dwarven-longaxe }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Dwarven longaxe. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longaxe }
+      - { kind: feat, id: weapon-focus-dwarven-longaxe }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-dwarven-longhammer
+    name: "Penetrating Strike (Dwarven longhammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: dwarven-longhammer }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Dwarven longhammer. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longhammer }
+      - { kind: feat, id: weapon-focus-dwarven-longhammer }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-dwarven-boulder-helmet
+    name: "Penetrating Strike (Dwarven boulder helmet)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: dwarven-boulder-helmet }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Dwarven boulder helmet. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-boulder-helmet }
+      - { kind: feat, id: weapon-focus-dwarven-boulder-helmet }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-jolting-dart
+    name: "Penetrating Strike (Jolting dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: jolting-dart }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Jolting dart. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: jolting-dart }
+      - { kind: feat, id: weapon-focus-jolting-dart }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-sea-knife
+    name: "Penetrating Strike (Sea-knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: sea-knife }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Sea-knife. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: sea-knife }
+      - { kind: feat, id: weapon-focus-sea-knife }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-ratfolk-tailblade
+    name: "Penetrating Strike (Ratfolk tailblade)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: ratfolk-tailblade }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Ratfolk tailblade. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: ratfolk-tailblade }
+      - { kind: feat, id: weapon-focus-ratfolk-tailblade }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: greater-penetrating-strike-dwarven-double-waraxe
+    name: "Greater Penetrating Strike (Dwarven double waraxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: dwarven-double-waraxe }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Dwarven double waraxe. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-double-waraxe }
+      - { kind: feat, id: penetrating-strike-dwarven-double-waraxe }
+      - { kind: feat, id: weapon-focus-dwarven-double-waraxe }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-dwarven-longaxe
+    name: "Greater Penetrating Strike (Dwarven longaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: dwarven-longaxe }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Dwarven longaxe. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longaxe }
+      - { kind: feat, id: penetrating-strike-dwarven-longaxe }
+      - { kind: feat, id: weapon-focus-dwarven-longaxe }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-dwarven-longhammer
+    name: "Greater Penetrating Strike (Dwarven longhammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: dwarven-longhammer }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Dwarven longhammer. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longhammer }
+      - { kind: feat, id: penetrating-strike-dwarven-longhammer }
+      - { kind: feat, id: weapon-focus-dwarven-longhammer }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-dwarven-boulder-helmet
+    name: "Greater Penetrating Strike (Dwarven boulder helmet)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: dwarven-boulder-helmet }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Dwarven boulder helmet. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-boulder-helmet }
+      - { kind: feat, id: penetrating-strike-dwarven-boulder-helmet }
+      - { kind: feat, id: weapon-focus-dwarven-boulder-helmet }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-jolting-dart
+    name: "Greater Penetrating Strike (Jolting dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: jolting-dart }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Jolting dart. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: jolting-dart }
+      - { kind: feat, id: penetrating-strike-jolting-dart }
+      - { kind: feat, id: weapon-focus-jolting-dart }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-sea-knife
+    name: "Greater Penetrating Strike (Sea-knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: sea-knife }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Sea-knife. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: sea-knife }
+      - { kind: feat, id: penetrating-strike-sea-knife }
+      - { kind: feat, id: weapon-focus-sea-knife }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-ratfolk-tailblade
+    name: "Greater Penetrating Strike (Ratfolk tailblade)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: ratfolk-tailblade }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Ratfolk tailblade. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: ratfolk-tailblade }
+      - { kind: feat, id: penetrating-strike-ratfolk-tailblade }
+      - { kind: feat, id: weapon-focus-ratfolk-tailblade }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: shatter-defenses-dwarven-double-waraxe
+    name: "Shatter Defenses (Dwarven double waraxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: dwarven-double-waraxe }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Dwarven double waraxe. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-double-waraxe }
+      - { kind: feat, id: weapon-focus-dwarven-double-waraxe }
+      - { kind: feat, id: dazzling-display-dwarven-double-waraxe }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-dwarven-longaxe
+    name: "Shatter Defenses (Dwarven longaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: dwarven-longaxe }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Dwarven longaxe. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longaxe }
+      - { kind: feat, id: weapon-focus-dwarven-longaxe }
+      - { kind: feat, id: dazzling-display-dwarven-longaxe }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-dwarven-longhammer
+    name: "Shatter Defenses (Dwarven longhammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: dwarven-longhammer }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Dwarven longhammer. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-longhammer }
+      - { kind: feat, id: weapon-focus-dwarven-longhammer }
+      - { kind: feat, id: dazzling-display-dwarven-longhammer }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-dwarven-boulder-helmet
+    name: "Shatter Defenses (Dwarven boulder helmet)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: dwarven-boulder-helmet }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Dwarven boulder helmet. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-boulder-helmet }
+      - { kind: feat, id: weapon-focus-dwarven-boulder-helmet }
+      - { kind: feat, id: dazzling-display-dwarven-boulder-helmet }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-jolting-dart
+    name: "Shatter Defenses (Jolting dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: jolting-dart }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Jolting dart. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: jolting-dart }
+      - { kind: feat, id: weapon-focus-jolting-dart }
+      - { kind: feat, id: dazzling-display-jolting-dart }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-sea-knife
+    name: "Shatter Defenses (Sea-knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: sea-knife }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Sea-knife. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: sea-knife }
+      - { kind: feat, id: weapon-focus-sea-knife }
+      - { kind: feat, id: dazzling-display-sea-knife }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-ratfolk-tailblade
+    name: "Shatter Defenses (Ratfolk tailblade)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: ratfolk-tailblade }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Ratfolk tailblade. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: ratfolk-tailblade }
+      - { kind: feat, id: weapon-focus-ratfolk-tailblade }
+      - { kind: feat, id: dazzling-display-ratfolk-tailblade }
+      - { kind: minimum-bab, value: 6 }
+    effects: []

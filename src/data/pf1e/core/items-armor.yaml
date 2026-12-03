@@ -164,6 +164,7 @@ entries:
     checkPenalty: -1
     spellFailure: 5
     proficiency: shields
+    bash: { category: light, damage: { small: "1d2", medium: "1d3" }, spiked: { small: "1d3", medium: "1d4" }, damageType: "B", groups: [close] }
     made: [wood]
   - id: light-steel-shield
     name: "Light steel shield"
@@ -174,6 +175,7 @@ entries:
     checkPenalty: -1
     spellFailure: 5
     proficiency: shields
+    bash: { category: light, damage: { small: "1d2", medium: "1d3" }, spiked: { small: "1d3", medium: "1d4" }, damageType: "B", groups: [close] }
     made: [metal]
   - id: heavy-wooden-shield
     name: "Heavy wooden shield"
@@ -184,6 +186,7 @@ entries:
     checkPenalty: -2
     spellFailure: 15
     proficiency: shields
+    bash: { category: one-handed, damage: { small: "1d3", medium: "1d4" }, spiked: { small: "1d4", medium: "1d6" }, damageType: "B", groups: [close] }
     made: [wood]
   - id: heavy-steel-shield
     name: "Heavy steel shield"
@@ -194,6 +197,7 @@ entries:
     checkPenalty: -2
     spellFailure: 15
     proficiency: shields
+    bash: { category: one-handed, damage: { small: "1d3", medium: "1d4" }, spiked: { small: "1d4", medium: "1d6" }, damageType: "B", groups: [close] }
     made: [metal]
   - id: tower-shield
     name: "Tower shield"

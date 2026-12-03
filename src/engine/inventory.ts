@@ -30,6 +30,7 @@ export const isContainer = (item: Item | undefined): item is Extract<Item, { typ
   item?.type === 'gear' && item.container !== undefined;
 
 export function allowedGrips(item: Weapon): Grip[] {
+  if (item.wornAttack) return [];
   if (item.firearm?.buckler) return ['off'];
   if (item.category === 'two-handed') return ['two-handed'];
   if (item.category === 'one-handed') return ['main', 'off', 'two-handed'];
@@ -37,9 +38,15 @@ export function allowedGrips(item: Weapon): Grip[] {
   return ['main', 'off'];
 }
 
-/** Mundane gear that can be worn on a body slot. */
-export const isWearable = (item: Item | undefined) => item?.type === 'gear' && !isContainer(item)
-  && !['substance', 'component', 'food', 'entertainment', 'trade'].includes(item.section);
+/** Mundane gear that can be worn on a body slot, and weapons worn on the body. */
+export const isWearable = (item: Item | undefined) => (item?.type === 'weapon' && Boolean(item.wornAttack))
+  || (item?.type === 'gear' && !isContainer(item) && !['substance', 'component', 'food', 'entertainment', 'trade'].includes(item.section));
+
+/** The one body slot a worn weapon goes on; a tail weapon uses the "other" slot. */
+export function wornSlotFor(item: Item | undefined): WornSlot | undefined {
+  if (item?.type !== 'weapon' || !item.wornAttack) return undefined;
+  return item.wornAttack === 'tail' ? 'other' : item.wornAttack;
+}
 
 /** Drops what only means something while equipped. */
 const withoutUse = ({ form: _form, grip: _grip, worn: _worn, ...rest }: InventoryEntry): InventoryEntry => rest;
@@ -146,7 +153,7 @@ export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders:
   && entry.container === other.container && !holders.has(entry.key) && !holders.has(other.key)
   && customKey(entry) === customKey(other);
 
-const customNames = ['masterwork', 'material', 'strengthened', 'enhancement', 'abilities', 'choices', 'second', 'spikes'] as const;
+const customNames = ['masterwork', 'material', 'strengthened', 'enhancement', 'abilities', 'choices', 'second', 'spikes', 'throwing', 'amentum'] as const;
 const withoutCustom = (entry: InventoryEntry): InventoryEntry => {
   const copy = { ...entry };
   for (const name of customNames) delete copy[name];
@@ -447,6 +454,7 @@ export function equip(inventory: Inventory, catalog: Catalog, key: string, grip?
     return refuse(`${item.name} can't be equipped.`);
   }
   if (item.type === 'weapon') {
+    if (item.wornAttack) return refuse(`${item.name} is worn, not held.`);
     if (!grip || !allowedGrips(item).includes(grip)) return refuse(`${item.name} can't be held that way.`);
   }
   const { entries: split, target } = takeOne(inventory.entries, key, new Set(inventory.entries.map((candidate) => candidate.key)));
@@ -486,6 +494,8 @@ export function wear(inventory: Inventory, catalog: Catalog, key: string, slot: 
   if (!entry || !item) return refuse('That item is no longer in your inventory.');
   if (!isWearable(item)) return refuse(`${item.name} can't be worn.`);
   if (!wornSlots.includes(slot)) return refuse('Choose where to wear it.');
+  const weaponSlot = wornSlotFor(item);
+  if (weaponSlot && slot !== weaponSlot && item.type === 'weapon') return refuse(`Wear ${item.name} on the ${item.wornAttack}.`);
   const { entries: split, target } = takeOne(inventory.entries, key, new Set(inventory.entries.map((candidate) => candidate.key)));
   const holders = holdersOf(inventory.entries);
   const moved: InventoryEntry = { ...withoutContainer(target), location: 'equipped', worn: slot };
@@ -566,6 +576,8 @@ export function handsTaken(inventory: Inventory | undefined, catalog: Catalog, e
 
 /** The one place a single click puts an item, or undefined when the player has to choose. */
 export function suggestedLocation(entry: InventoryEntry, item: Item, inventory: Inventory, catalog: Catalog): EquipLocation | undefined {
+  const weaponSlot = wornSlotFor(item);
+  if (weaponSlot) return { kind: 'wear', slot: weaponSlot };
   if (item.type === 'weapon') {
     const grips = allowedGrips(item);
     if (grips.length === 1 && grips[0] === 'two-handed') return { kind: 'grip', grip: 'two-handed' };

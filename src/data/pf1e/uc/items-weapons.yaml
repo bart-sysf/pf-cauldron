@@ -1,0 +1,14 @@
+# Ultimate Combat ammunition. Collected 2026-12-03 from the Archives of Nethys equipment pages
+# (https://aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Arrow,%20iron-tipped%20distance), Open Game Content under the OGL 1.0a.
+# Notes are original summaries.
+kind: items
+entries:
+  - id: iron-tipped-distance-arrows
+    name: "Arrow, iron-tipped distance"
+    type: ammunition
+    price: 5
+    weight: 0.2
+    bundle: 20
+    made: [metal, wood]
+    countsAs: arrows
+    note: "+10 ft. to the bow's range increment. -1 damage for each range increment (minimum 1)."
