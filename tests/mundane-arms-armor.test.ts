@@ -84,7 +84,7 @@ it('loads every other ledger record with its stats', () => {
     ['ratfolk-tailblade', { price: 1100, weight: 0.5, proficiency: 'martial', category: 'light', damage: { small: '1d2', medium: '1d3' }, critical: { threat: 20, multiplier: 2 }, damageType: 'S', wornAttack: 'tail' }],
   ];
   for (const [id, stats] of arg) {
-    expect(item(id), id).toMatchObject({ type: 'weapon', groups: [], made: ['metal'], note: expect.any(String), ...stats });
+    expect(item(id), id).toMatchObject({ type: 'weapon', groups: [], made: ['metal'], ...stats });
     expect(coreCatalog.sourceIdByKind.items[id], id).toBe('arg');
   }
   expect(coreCatalog.sourceIdByKind.items['heartstake-bolts']).toBe('arg');

@@ -100,7 +100,8 @@ it('offers four weapons and counts only the selected weapon for feat prerequisit
 });
 
 it('loads ten one-weapon feats per UE weapon, with focused bonuses only on that weapon', () => {
-  const feats = coreCatalog.feats.filter(({ id }) => coreCatalog.sourceIdByKind.feats[id] === 'ue');
+  const feats = coreCatalog.feats.filter(({ id, parameter }) => coreCatalog.sourceIdByKind.feats[id] === 'ue'
+    && !parameter?.baseId.endsWith('weapon-proficiency'));
   expect(feats).toHaveLength(930);
   const weapons = coreCatalog.items.filter((item) => item.type === 'weapon' && !item.fixed && coreCatalog.sourceIdByKind.items[item.id] === 'ue');
   for (const { id } of weapons) expect(feats.filter(({ parameter }) => parameter?.target === id)).toHaveLength(10);

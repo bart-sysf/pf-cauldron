@@ -58,6 +58,8 @@ description; the catalog uses the table. Trade good pelts have no listed weight
 and weigh 0, as does livestock, which is not carried.
 
 - `feats.yaml` adds 930 weapon-specific feats for the 93 Ultimate Equipment weapons from the Core longbow feat entries. [Core feats](https://legacy.aonprd.com/coreRulebook/feats.html)
+- `feats-proficiency.yaml` adds Exotic Weapon Proficiency for 44 and Martial Weapon Proficiency for 40 Ultimate Equipment base weapons, written like the Core entries. The workspace script `features/cauldron-mundane-arms-armor/gen-weapon-feats.cjs` generates it.
+- The light and heavy shields, the quickdraw shields and the klar carry a `bash` profile from the Core Rulebook weapon table. The buckler, tower shield and madu don't bash; a nonproficient madu bash stays as text.
 - `class-choice-options-samurai.yaml` adds weapon expertise for the katana, naginata and wakizashi. [Samurai](https://legacy.aonprd.com/ultimateCombat/classes/samurai.html)
 
 ## Wondrous items

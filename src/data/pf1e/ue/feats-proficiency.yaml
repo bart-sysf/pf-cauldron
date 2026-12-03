@@ -1,0 +1,720 @@
+# Exotic and Martial Weapon Proficiency for each Ultimate Equipment base weapon that has no Core entry, written like the Core
+# entries. Generated 2026-12-03 by features/cauldron-mundane-arms-armor/gen-weapon-feats.cjs from the Core Rulebook feats, Open Game Content under the OGL 1.0a.
+kind: feats
+entries:
+  - id: martial-weapon-proficiency-butterfly-sword
+    name: "Martial Weapon Proficiency (Butterfly sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: butterfly-sword }
+    note: "Proficient with the selected martial weapon: Butterfly sword."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: butterfly-sword }
+  - id: martial-weapon-proficiency-dogslicer
+    name: "Martial Weapon Proficiency (Dogslicer)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: dogslicer }
+    note: "Proficient with the selected martial weapon: Dogslicer."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: dogslicer }
+  - id: martial-weapon-proficiency-gladius
+    name: "Martial Weapon Proficiency (Gladius)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: gladius }
+    note: "Proficient with the selected martial weapon: Gladius."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: gladius }
+  - id: martial-weapon-proficiency-iron-brush
+    name: "Martial Weapon Proficiency (Iron brush)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: iron-brush }
+    note: "Proficient with the selected martial weapon: Iron brush."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: iron-brush }
+  - id: martial-weapon-proficiency-jutte
+    name: "Martial Weapon Proficiency (Jutte)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: jutte }
+    note: "Proficient with the selected martial weapon: Jutte."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: jutte }
+  - id: martial-weapon-proficiency-kerambit
+    name: "Martial Weapon Proficiency (Kerambit)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: kerambit }
+    note: "Proficient with the selected martial weapon: Kerambit."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: kerambit }
+  - id: martial-weapon-proficiency-lungchuan-tamo
+    name: "Martial Weapon Proficiency (Lungchuan tamo)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: lungchuan-tamo }
+    note: "Proficient with the selected martial weapon: Lungchuan tamo."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: lungchuan-tamo }
+  - id: martial-weapon-proficiency-shang-gou
+    name: "Martial Weapon Proficiency (Shang gou)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: shang-gou }
+    note: "Proficient with the selected martial weapon: Shang gou."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: shang-gou }
+  - id: martial-weapon-proficiency-tonfa
+    name: "Martial Weapon Proficiency (Tonfa)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: tonfa }
+    note: "Proficient with the selected martial weapon: Tonfa."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: tonfa }
+  - id: martial-weapon-proficiency-wushu-dart
+    name: "Martial Weapon Proficiency (Wushu dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: wushu-dart }
+    note: "Proficient with the selected martial weapon: Wushu dart."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: wushu-dart }
+  - id: martial-weapon-proficiency-double-chicken-saber
+    name: "Martial Weapon Proficiency (Double chicken saber)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: double-chicken-saber }
+    note: "Proficient with the selected martial weapon: Double chicken saber."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: double-chicken-saber }
+  - id: martial-weapon-proficiency-nine-ring-broadsword
+    name: "Martial Weapon Proficiency (Nine-ring broadsword)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: nine-ring-broadsword }
+    note: "Proficient with the selected martial weapon: Nine-ring broadsword."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: nine-ring-broadsword }
+  - id: martial-weapon-proficiency-scizore
+    name: "Martial Weapon Proficiency (Scizore)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: scizore }
+    note: "Proficient with the selected martial weapon: Scizore."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: scizore }
+  - id: martial-weapon-proficiency-sibat
+    name: "Martial Weapon Proficiency (Sibat)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: sibat }
+    note: "Proficient with the selected martial weapon: Sibat."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: sibat }
+  - id: martial-weapon-proficiency-sword-cane
+    name: "Martial Weapon Proficiency (Sword cane)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: sword-cane }
+    note: "Proficient with the selected martial weapon: Sword cane."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: sword-cane }
+  - id: martial-weapon-proficiency-terbutje
+    name: "Martial Weapon Proficiency (Terbutje)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: terbutje }
+    note: "Proficient with the selected martial weapon: Terbutje."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: terbutje }
+  - id: martial-weapon-proficiency-bardiche
+    name: "Martial Weapon Proficiency (Bardiche)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: bardiche }
+    note: "Proficient with the selected martial weapon: Bardiche."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: bardiche }
+  - id: martial-weapon-proficiency-bec-de-corbin
+    name: "Martial Weapon Proficiency (Bec de corbin)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: bec-de-corbin }
+    note: "Proficient with the selected martial weapon: Bec de corbin."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: bec-de-corbin }
+  - id: martial-weapon-proficiency-bill
+    name: "Martial Weapon Proficiency (Bill)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: bill }
+    note: "Proficient with the selected martial weapon: Bill."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: bill }
+  - id: martial-weapon-proficiency-earth-breaker
+    name: "Martial Weapon Proficiency (Earth breaker)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: earth-breaker }
+    note: "Proficient with the selected martial weapon: Earth breaker."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: earth-breaker }
+  - id: martial-weapon-proficiency-glaive-guisarme
+    name: "Martial Weapon Proficiency (Glaive-guisarme)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: glaive-guisarme }
+    note: "Proficient with the selected martial weapon: Glaive-guisarme."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: glaive-guisarme }
+  - id: martial-weapon-proficiency-hooked-lance
+    name: "Martial Weapon Proficiency (Hooked lance)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: hooked-lance }
+    note: "Proficient with the selected martial weapon: Hooked lance."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: hooked-lance }
+  - id: martial-weapon-proficiency-horsechopper
+    name: "Martial Weapon Proficiency (Horsechopper)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: horsechopper }
+    note: "Proficient with the selected martial weapon: Horsechopper."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: horsechopper }
+  - id: martial-weapon-proficiency-lucerne-hammer
+    name: "Martial Weapon Proficiency (Lucerne hammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: lucerne-hammer }
+    note: "Proficient with the selected martial weapon: Lucerne hammer."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: lucerne-hammer }
+  - id: martial-weapon-proficiency-mattock
+    name: "Martial Weapon Proficiency (Mattock)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: mattock }
+    note: "Proficient with the selected martial weapon: Mattock."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: mattock }
+  - id: martial-weapon-proficiency-monks-spade
+    name: "Martial Weapon Proficiency (Monk's spade)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: monks-spade }
+    note: "Proficient with the selected martial weapon: Monk's spade."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: monks-spade }
+  - id: martial-weapon-proficiency-naginata
+    name: "Martial Weapon Proficiency (Naginata)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: naginata }
+    note: "Proficient with the selected martial weapon: Naginata."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: naginata }
+  - id: martial-weapon-proficiency-nodachi
+    name: "Martial Weapon Proficiency (Nodachi)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: nodachi }
+    note: "Proficient with the selected martial weapon: Nodachi."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: nodachi }
+  - id: martial-weapon-proficiency-ogre-hook
+    name: "Martial Weapon Proficiency (Ogre hook)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: ogre-hook }
+    note: "Proficient with the selected martial weapon: Ogre hook."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: ogre-hook }
+  - id: martial-weapon-proficiency-rhomphaia
+    name: "Martial Weapon Proficiency (Rhomphaia)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: rhomphaia }
+    note: "Proficient with the selected martial weapon: Rhomphaia."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: rhomphaia }
+  - id: martial-weapon-proficiency-sansetsukon
+    name: "Martial Weapon Proficiency (Sansetsukon)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: sansetsukon }
+    note: "Proficient with the selected martial weapon: Sansetsukon."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: sansetsukon }
+  - id: martial-weapon-proficiency-tepoztopilli
+    name: "Martial Weapon Proficiency (Tepoztopilli)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: tepoztopilli }
+    note: "Proficient with the selected martial weapon: Tepoztopilli."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: tepoztopilli }
+  - id: martial-weapon-proficiency-tiger-fork
+    name: "Martial Weapon Proficiency (Tiger fork)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: tiger-fork }
+    note: "Proficient with the selected martial weapon: Tiger fork."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: tiger-fork }
+  - id: martial-weapon-proficiency-tri-point-double-edged-sword
+    name: "Martial Weapon Proficiency (Tri-point double-edged sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: tri-point-double-edged-sword }
+    note: "Proficient with the selected martial weapon: Tri-point double-edged sword."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: tri-point-double-edged-sword }
+  - id: martial-weapon-proficiency-atlatl
+    name: "Martial Weapon Proficiency (Atlatl)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: atlatl }
+    note: "Proficient with the selected martial weapon: Atlatl."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: atlatl }
+  - id: martial-weapon-proficiency-chakram
+    name: "Martial Weapon Proficiency (Chakram)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: chakram }
+    note: "Proficient with the selected martial weapon: Chakram."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: chakram }
+  - id: martial-weapon-proficiency-hunga-munga
+    name: "Martial Weapon Proficiency (Hunga munga)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: hunga-munga }
+    note: "Proficient with the selected martial weapon: Hunga munga."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: hunga-munga }
+  - id: martial-weapon-proficiency-pilum
+    name: "Martial Weapon Proficiency (Pilum)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: pilum }
+    note: "Proficient with the selected martial weapon: Pilum."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: pilum }
+  - id: martial-weapon-proficiency-poisoned-sand-tube
+    name: "Martial Weapon Proficiency (Poisoned sand tube)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: poisoned-sand-tube }
+    note: "Proficient with the selected martial weapon: Poisoned sand tube."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: poisoned-sand-tube }
+  - id: martial-weapon-proficiency-tube-arrow-shooter
+    name: "Martial Weapon Proficiency (Tube arrow shooter)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: tube-arrow-shooter }
+    note: "Proficient with the selected martial weapon: Tube arrow shooter."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: tube-arrow-shooter }
+  - id: exotic-weapon-proficiency-aklys
+    name: "Exotic Weapon Proficiency (Aklys)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: aklys }
+    note: "Proficient with the selected exotic weapon: Aklys. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: aklys }
+  - id: exotic-weapon-proficiency-dan-bong
+    name: "Exotic Weapon Proficiency (Dan bong)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: dan-bong }
+    note: "Proficient with the selected exotic weapon: Dan bong. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: dan-bong }
+  - id: exotic-weapon-proficiency-emei-piercer
+    name: "Exotic Weapon Proficiency (Emei piercer)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: emei-piercer }
+    note: "Proficient with the selected exotic weapon: Emei piercer. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: emei-piercer }
+  - id: exotic-weapon-proficiency-fighting-fan
+    name: "Exotic Weapon Proficiency (Fighting fan)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: fighting-fan }
+    note: "Proficient with the selected exotic weapon: Fighting fan. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: fighting-fan }
+  - id: exotic-weapon-proficiency-knuckle-axe
+    name: "Exotic Weapon Proficiency (Knuckle axe)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: knuckle-axe }
+    note: "Proficient with the selected exotic weapon: Knuckle axe. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: knuckle-axe }
+  - id: exotic-weapon-proficiency-pata
+    name: "Exotic Weapon Proficiency (Pata)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: pata }
+    note: "Proficient with the selected exotic weapon: Pata. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: pata }
+  - id: exotic-weapon-proficiency-quadrens
+    name: "Exotic Weapon Proficiency (Quadrens)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: quadrens }
+    note: "Proficient with the selected exotic weapon: Quadrens. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: quadrens }
+  - id: exotic-weapon-proficiency-scorpion-whip
+    name: "Exotic Weapon Proficiency (Scorpion whip)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: scorpion-whip }
+    note: "Proficient with the selected exotic weapon: Scorpion whip. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: scorpion-whip }
+  - id: exotic-weapon-proficiency-sica
+    name: "Exotic Weapon Proficiency (Sica)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: sica }
+    note: "Proficient with the selected exotic weapon: Sica. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: sica }
+  - id: exotic-weapon-proficiency-swordbreaker-dagger
+    name: "Exotic Weapon Proficiency (Swordbreaker dagger)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: swordbreaker-dagger }
+    note: "Proficient with the selected exotic weapon: Swordbreaker dagger. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: swordbreaker-dagger }
+  - id: exotic-weapon-proficiency-tekko-kagi
+    name: "Exotic Weapon Proficiency (Tekko-kagi)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: tekko-kagi }
+    note: "Proficient with the selected exotic weapon: Tekko-kagi. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: tekko-kagi }
+  - id: exotic-weapon-proficiency-wakizashi
+    name: "Exotic Weapon Proficiency (Wakizashi)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: wakizashi }
+    note: "Proficient with the selected exotic weapon: Wakizashi. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: wakizashi }
+  - id: exotic-weapon-proficiency-falcata
+    name: "Exotic Weapon Proficiency (Falcata)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: falcata }
+    note: "Proficient with the selected exotic weapon: Falcata. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: falcata }
+  - id: exotic-weapon-proficiency-great-terbutje
+    name: "Exotic Weapon Proficiency (Great terbutje)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: great-terbutje }
+    note: "Proficient with the selected exotic weapon: Great terbutje. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: great-terbutje }
+  - id: exotic-weapon-proficiency-hooked-axe
+    name: "Exotic Weapon Proficiency (Hooked axe)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: hooked-axe }
+    note: "Proficient with the selected exotic weapon: Hooked axe. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: hooked-axe }
+  - id: exotic-weapon-proficiency-katana
+    name: "Exotic Weapon Proficiency (Katana)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: katana }
+    note: "Proficient with the selected exotic weapon: Katana. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: katana }
+  - id: exotic-weapon-proficiency-khopesh
+    name: "Exotic Weapon Proficiency (Khopesh)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: khopesh }
+    note: "Proficient with the selected exotic weapon: Khopesh. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: khopesh }
+  - id: exotic-weapon-proficiency-nine-section-whip
+    name: "Exotic Weapon Proficiency (Nine-section whip)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: nine-section-whip }
+    note: "Proficient with the selected exotic weapon: Nine-section whip. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: nine-section-whip }
+  - id: exotic-weapon-proficiency-rhoka-sword
+    name: "Exotic Weapon Proficiency (Rhoka sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: rhoka-sword }
+    note: "Proficient with the selected exotic weapon: Rhoka sword. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: rhoka-sword }
+  - id: exotic-weapon-proficiency-sawtooth-sabre
+    name: "Exotic Weapon Proficiency (Sawtooth sabre)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: sawtooth-sabre }
+    note: "Proficient with the selected exotic weapon: Sawtooth sabre. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: sawtooth-sabre }
+  - id: exotic-weapon-proficiency-shotel
+    name: "Exotic Weapon Proficiency (Shotel)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: shotel }
+    note: "Proficient with the selected exotic weapon: Shotel. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: shotel }
+  - id: exotic-weapon-proficiency-taiaha
+    name: "Exotic Weapon Proficiency (Taiaha)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: taiaha }
+    note: "Proficient with the selected exotic weapon: Taiaha. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: taiaha }
+  - id: exotic-weapon-proficiency-temple-sword
+    name: "Exotic Weapon Proficiency (Temple sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: temple-sword }
+    note: "Proficient with the selected exotic weapon: Temple sword. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: temple-sword }
+  - id: exotic-weapon-proficiency-urumi
+    name: "Exotic Weapon Proficiency (Urumi)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: urumi }
+    note: "Proficient with the selected exotic weapon: Urumi. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: urumi }
+  - id: exotic-weapon-proficiency-wahaika
+    name: "Exotic Weapon Proficiency (Wahaika)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: wahaika }
+    note: "Proficient with the selected exotic weapon: Wahaika. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: wahaika }
+  - id: exotic-weapon-proficiency-bo-staff
+    name: "Exotic Weapon Proficiency (Bo staff)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: bo-staff }
+    note: "Proficient with the selected exotic weapon: Bo staff. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: bo-staff }
+  - id: exotic-weapon-proficiency-chain-spear
+    name: "Exotic Weapon Proficiency (Chain spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: chain-spear }
+    note: "Proficient with the selected exotic weapon: Chain spear. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: chain-spear }
+  - id: exotic-weapon-proficiency-double-walking-stick-katana
+    name: "Exotic Weapon Proficiency (Double walking stick katana)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: double-walking-stick-katana }
+    note: "Proficient with the selected exotic weapon: Double walking stick katana. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: double-walking-stick-katana }
+  - id: exotic-weapon-proficiency-double-chained-kama
+    name: "Exotic Weapon Proficiency (Double-chained kama)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: double-chained-kama }
+    note: "Proficient with the selected exotic weapon: Double-chained kama. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: double-chained-kama }
+  - id: exotic-weapon-proficiency-flying-blade
+    name: "Exotic Weapon Proficiency (Flying blade)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: flying-blade }
+    note: "Proficient with the selected exotic weapon: Flying blade. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: flying-blade }
+  - id: exotic-weapon-proficiency-harpoon
+    name: "Exotic Weapon Proficiency (Harpoon)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: harpoon }
+    note: "Proficient with the selected exotic weapon: Harpoon. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: harpoon }
+  - id: exotic-weapon-proficiency-kusarigama
+    name: "Exotic Weapon Proficiency (Kusarigama)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: kusarigama }
+    note: "Proficient with the selected exotic weapon: Kusarigama. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: kusarigama }
+  - id: exotic-weapon-proficiency-kyoketsu-shoge
+    name: "Exotic Weapon Proficiency (Kyoketsu shoge)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: kyoketsu-shoge }
+    note: "Proficient with the selected exotic weapon: Kyoketsu shoge. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: kyoketsu-shoge }
+  - id: exotic-weapon-proficiency-mancatcher
+    name: "Exotic Weapon Proficiency (Mancatcher)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: mancatcher }
+    note: "Proficient with the selected exotic weapon: Mancatcher. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: mancatcher }
+  - id: exotic-weapon-proficiency-meteor-hammer
+    name: "Exotic Weapon Proficiency (Meteor hammer)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: meteor-hammer }
+    note: "Proficient with the selected exotic weapon: Meteor hammer. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: meteor-hammer }
+  - id: exotic-weapon-proficiency-seven-branched-sword
+    name: "Exotic Weapon Proficiency (Seven-branched sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: seven-branched-sword }
+    note: "Proficient with the selected exotic weapon: Seven-branched sword. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: seven-branched-sword }
+  - id: exotic-weapon-proficiency-tetsubo
+    name: "Exotic Weapon Proficiency (Tetsubo)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: tetsubo }
+    note: "Proficient with the selected exotic weapon: Tetsubo. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: tetsubo }
+  - id: exotic-weapon-proficiency-boomerang
+    name: "Exotic Weapon Proficiency (Boomerang)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: boomerang }
+    note: "Proficient with the selected exotic weapon: Boomerang. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: boomerang }
+  - id: exotic-weapon-proficiency-double-crossbow
+    name: "Exotic Weapon Proficiency (Double crossbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: double-crossbow }
+    note: "Proficient with the selected exotic weapon: Double crossbow. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: double-crossbow }
+  - id: exotic-weapon-proficiency-kestros
+    name: "Exotic Weapon Proficiency (Kestros)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: kestros }
+    note: "Proficient with the selected exotic weapon: Kestros. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: kestros }
+  - id: exotic-weapon-proficiency-lasso
+    name: "Exotic Weapon Proficiency (Lasso)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: lasso }
+    note: "Proficient with the selected exotic weapon: Lasso. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: lasso }
+  - id: exotic-weapon-proficiency-repeating-hand-crossbow
+    name: "Exotic Weapon Proficiency (Repeating hand crossbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: repeating-hand-crossbow }
+    note: "Proficient with the selected exotic weapon: Repeating hand crossbow. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: repeating-hand-crossbow }
+  - id: exotic-weapon-proficiency-rope-dart
+    name: "Exotic Weapon Proficiency (Rope dart)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: rope-dart }
+    note: "Proficient with the selected exotic weapon: Rope dart. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: rope-dart }
+  - id: exotic-weapon-proficiency-snag-net
+    name: "Exotic Weapon Proficiency (Snag net)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: snag-net }
+    note: "Proficient with the selected exotic weapon: Snag net. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: snag-net }

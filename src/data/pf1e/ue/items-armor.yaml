@@ -287,6 +287,7 @@ entries:
     spellFailure: 5
     bonus: 1
     proficiency: shields
+    bash: { category: light, damage: { small: "1d4", medium: "1d6" }, damageType: "S", groups: [heavy-blades, close] }
     made: [bone, metal-parts]
     note: "A blade bound to a horned lizard skull: counts as a light wooden shield with armor spikes (a metal klar counts as a light steel shield)."
   - id: light-steel-quickdraw-shield
@@ -298,6 +299,7 @@ entries:
     spellFailure: 5
     bonus: 1
     proficiency: shields
+    bash: { category: light, damage: { small: "1d2", medium: "1d3" }, spiked: { small: "1d3", medium: "1d4" }, damageType: "B", groups: [close] }
     made: [metal]
     note: "With BAB +1, don or stow it as a swift action combined with a move; as a free action with Quick Draw."
   - id: light-wooden-quickdraw-shield
@@ -309,6 +311,7 @@ entries:
     spellFailure: 5
     bonus: 1
     proficiency: shields
+    bash: { category: light, damage: { small: "1d2", medium: "1d3" }, spiked: { small: "1d3", medium: "1d4" }, damageType: "B", groups: [close] }
     made: [wood]
     note: "With BAB +1, don or stow it as a swift action combined with a move; as a free action with Quick Draw."
   - id: madu-leather

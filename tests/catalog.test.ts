@@ -91,10 +91,11 @@ describe('catalog', () => {
       ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(uwRoot, 'uw/'), ...yamlFiles(argRoot, 'arg/'), ...yamlFiles(acgRoot, 'acg/'), ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
     }));
   }, 10_000);
-  it('owns 100 spells and 94 feats in the Ultimate Intrigue source', () => {
+  // 94 book feats, plus 32 weapon feats for the wrist launchers and the spring blade.
+  it('owns 100 spells and 126 feats in the Ultimate Intrigue source', () => {
     const owned = (kind: 'spells' | 'feats') => Object.values(coreCatalog.sourceIdByKind[kind]).filter((id) => id === 'ui');
     expect(owned('spells')).toHaveLength(100);
-    expect(owned('feats')).toHaveLength(94);
+    expect(owned('feats')).toHaveLength(126);
   });
   it('rejects a castable-spell prerequisite naming an unknown spell', () => {
     const input = ui();

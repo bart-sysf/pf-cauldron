@@ -1,0 +1,130 @@
+# Advanced Race Guide weapons and ammunition. Collected 2026-12-03 from the Archives of Nethys equipment pages
+# (https://aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Sea-knife), Open Game Content under the OGL 1.0a.
+# Notes are original summaries; the player rolls every die.
+kind: items
+entries:
+  - id: heartstake-bolts
+    name: "Bolts, heartstake"
+    type: ammunition
+    price: 2000
+    weight: 0.6
+    bundle: 5
+    made: [wood]
+    countsAs: crossbow-bolts
+    note: "-2 on attack rolls and half the range increment. A vampire it hits saves (Fort DC 20) or is helpless for 1 round."
+  - id: dwarven-double-waraxe
+    name: "Dwarven double waraxe"
+    type: weapon
+    price: 6000
+    weight: 12
+    proficiency: exotic
+    category: one-handed
+    damage: { small: "1d8", medium: "1d10" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: []
+    made: [metal]
+    note: "With Cleave or Great Cleave, +1 on each attack after the first."
+  - id: dwarven-longaxe
+    name: "Dwarven longaxe"
+    type: weapon
+    price: 5000
+    weight: 14
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d10", medium: "1d12" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "S"
+    special: [reach]
+    hands: 2
+    strength: full
+    groups: []
+    made: [metal]
+  - id: dwarven-longhammer
+    name: "Dwarven longhammer"
+    type: weapon
+    price: 7000
+    weight: 20
+    proficiency: exotic
+    category: two-handed
+    damage: { small: "1d10", medium: "2d6" }
+    critical: { threat: 20, multiplier: 3 }
+    damageType: "B"
+    special: [reach]
+    hands: 2
+    strength: full
+    groups: []
+    made: [metal]
+  - id: dwarven-boulder-helmet
+    name: "Dwarven boulder helmet"
+    type: weapon
+    price: 2000
+    weight: 10
+    proficiency: exotic
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "B"
+    special: []
+    hands: 1
+    strength: full
+    groups: []
+    made: [metal]
+    wornAttack: head
+    note: "A head-butting helmet. +2 circumstance bonus on bull rush, after which you are staggered until your next turn. +2 AC against critical hit confirmation. 20% arcane spell failure."
+  - id: jolting-dart
+    name: "Jolting dart"
+    type: weapon
+    price: 10000
+    weight: 0.5
+    consumable: true
+    proficiency: martial
+    category: ranged
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 20, multiplier: 2 }
+    range: 20
+    damageType: "P"
+    special: []
+    hands: 1
+    strength: full
+    groups: []
+    made: [metal]
+    note: "A hit deals +1d6 electricity damage. Dart proficiency is enough to use it. Destroyed when thrown."
+  - id: sea-knife
+    name: "Sea-knife"
+    type: weapon
+    price: 800
+    weight: 1
+    proficiency: martial
+    category: light
+    damage: { small: "1d3", medium: "1d4" }
+    critical: { threat: 19, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: []
+    made: [metal]
+    wornAttack: feet
+    attackModifier: -2
+    note: "A blade strapped to the leg. Putting it on is a full-round action, and that leg can't be used for walking. Works while swimming, flying or prone."
+  - id: ratfolk-tailblade
+    name: "Ratfolk tailblade"
+    type: weapon
+    price: 1100
+    weight: 0.5
+    proficiency: martial
+    category: light
+    damage: { small: "1d2", medium: "1d3" }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: "S"
+    special: []
+    hands: 1
+    strength: full
+    groups: []
+    made: [metal]
+    wornAttack: tail
+    note: "A blade fixed to a ratfolk's tail for a tail attack. A full attack treats it as a secondary attack."
