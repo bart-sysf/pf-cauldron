@@ -6,7 +6,7 @@ import { createCharacter, type Inventory } from '../src/engine/character';
 import { customName, customPrice } from '../src/engine/customization';
 import { acquire, type Outcome } from '../src/engine/inventory';
 import {
-  applyPoison, clearPoison, harvest, harvestDc, harvestResult, hasPoisonUse, poisonDc, poisonLine, preservePoison, spoiled,
+  applyPoison, clearPoison, harvest, harvestDc, harvestResult, hasPoisonUse, poisonDc, poisonLine, poisonTargets, preservePoison, spoiled,
 } from '../src/engine/poisons';
 import { inventoryOf, owned } from './helpers';
 
@@ -259,4 +259,11 @@ it('follows the reprints and source toggles', () => {
   expect(has(noArg, 'spellscorch')).toBe(false);
   expect(has(noArg, 'poison-tattoo')).toBe(false);
   expect(has(without('ui'), 'poison-lip-paint')).toBe(false);
+});
+
+it('lists poisoned weapons as targets so applying explains the refusal', () => {
+  const start = inventoryOf([
+    owned('longsword', 'carried', { poisoned: { itemId: 'medium-spider-venom', dc: 14 } }), owned('dagger', 'stored'), owned('backpack', 'carried'),
+  ]);
+  expect(poisonTargets(start, coreCatalog).map(({ key }) => key)).toEqual(['e0']);
 });

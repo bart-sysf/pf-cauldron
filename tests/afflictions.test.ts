@@ -187,3 +187,11 @@ it('stores the new session and inventory fields', () => {
   expect(bad((copy) => { affliction(copy).name = ''; })).toBeUndefined();
   expect(bad((copy) => { copy.choices.session!.afflictions = {} as never; })).toBeUndefined();
 });
+
+it('keeps a higher dose DC when stacking and refuses dice saves without a roll', () => {
+  const plain = spider();
+  const stacked = addAffliction(plain, coreCatalog, { itemId: 'medium-spider-venom', dc: 16 }, 'a2');
+  expect(only(stacked)).toMatchObject({ dc: 18, doses: 2 });
+  const none = emptySession();
+  expect(addAffliction(none, coreCatalog, { itemId: 'jackalroot-essence' }, 'j')).toBe(none);
+});

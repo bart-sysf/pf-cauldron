@@ -56,11 +56,11 @@ export function damageLabel(damage: PoisonDamage): string {
 /** Contact and injury poisons go on a weapon. */
 export const appliesToWeapon = (item: Item | undefined) => isPoison(item) && (item.poison.type === 'contact' || item.poison.type === 'injury');
 
-/** Weapons and ammunition a poison can go on: not stored and not poisoned yet. */
+/** Weapons and ammunition a poison can go on: not stored. An already poisoned one is listed and refused on apply. */
 export function poisonTargets(inventory: Inventory | undefined, catalog: Catalog): InventoryEntry[] {
   return (inventory?.entries ?? []).filter((entry) => {
     const item = find(catalog, entry.itemId);
-    return (item?.type === 'weapon' || item?.type === 'ammunition') && entry.location !== 'stored' && !entry.poisoned;
+    return (item?.type === 'weapon' || item?.type === 'ammunition') && entry.location !== 'stored';
   });
 }
 

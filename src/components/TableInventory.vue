@@ -65,7 +65,12 @@ const poisonUse = computed(() => hasPoisonUse(props.result.progression.ownedFeat
 const applying = ref<InventoryEntry>();
 const targets = computed(() => poisonTargets(props.choices.inventory, props.catalog));
 /** After applying without poison use: the poison the player may have been exposed to. */
-const exposure = ref<{ itemId: string; dc: number; name: string }>();
+const exposure = ref<{ itemId: string; dc: number; name: string; dice?: string }>();
+const exposureSaves = ref<number | string>('');
+const diceSaves = (itemId: string) => {
+  const item = props.catalog.items.find(({ id }) => id === itemId);
+  return isPoison(item) && typeof item.poison.saves === 'string' ? item.poison.saves : undefined;
+};
 function applyTo(weaponKey: string) {
   const dose = applying.value;
   const inventory = props.choices.inventory;
@@ -78,13 +83,26 @@ function applyTo(weaponKey: string) {
   }
   error.value = '';
   apply({ inventory: outcome.inventory }, outcome.inventory.log.at(-1)!.label);
-  exposure.value = poisonUse.value ? undefined : { itemId: dose.itemId, dc: poisonDc(props.catalog, dose), name: name(dose) };
+  exposureSaves.value = '';
+  exposure.value = poisonUse.value ? undefined
+    : { itemId: dose.itemId, dc: poisonDc(props.catalog, dose), name: name(dose), dice: diceSaves(dose.itemId) };
 }
 function exposed() {
   const poison = exposure.value;
-  exposure.value = undefined;
   if (!poison) return;
-  const session = addAffliction(props.choices.session ?? emptySession(), props.catalog, { itemId: poison.itemId, dc: poison.dc }, ids().id);
+  const saves = Number(exposureSaves.value);
+  if (poison.dice && (!Number.isInteger(saves) || saves < 1 || saves > 100)) {
+    error.value = `Enter the number you rolled on ${poison.dice}.`;
+    return;
+  }
+  exposure.value = undefined;
+  const before = props.choices.session ?? emptySession();
+  const session = addAffliction(before, props.catalog, { itemId: poison.itemId, dc: poison.dc, ...(poison.dice ? { saves } : {}) }, ids().id);
+  if (session === before) {
+    error.value = `${poison.name} could not be added to Afflictions.`;
+    return;
+  }
+  error.value = '';
   apply({ session }, `${poison.name} added to Afflictions`);
 }
 </script>
@@ -98,6 +116,10 @@ function exposed() {
     <p v-if="error" class="error" role="alert">{{ error }}</p>
     <div v-if="exposure" class="poison-exposure" role="status">
       <p>Roll d%: on 1–5 you're exposed to {{ exposure.name }} (Fort DC {{ exposure.dc }}). The dose stays on the weapon.</p>
+      <div v-if="exposure.dice" class="field">
+        <label for="exposure-saves">Rounds of saves ({{ exposure.dice }})</label>
+        <input id="exposure-saves" v-model="exposureSaves" type="number" inputmode="numeric" min="1" max="100" step="1" />
+      </div>
       <div class="equipment-actions">
         <button type="button" class="button button-secondary" @click="exposed">I was exposed</button>
         <button type="button" class="button button-secondary" @click="exposure = undefined">Not exposed</button>
@@ -147,10 +169,10 @@ function exposed() {
     </template>
     <p v-if="quick && freeAmmo" class="section-note">Basic ammunition is free (house rule), so it isn't counted here.</p>
     <SheetDialog v-if="applying" :title="`Apply ${name(applying)}`" label-id="apply-poison-title" @close="applying = undefined">
-      <p v-if="!targets.length" class="section-note">No weapon or ammunition to coat. Stored and already poisoned ones are left out.</p>
+      <p v-if="!targets.length" class="section-note">No weapon or ammunition to coat. Stored ones are left out.</p>
       <ul v-else class="inv-list apply-targets">
         <li v-for="target in targets" :key="target.key">
-          <span class="inv-main"><strong>{{ name(target) }}</strong><small>{{ target.quantity > 1 ? `One of ${target.quantity}` : equippedLabel(target) || 'Carried' }}</small></span>
+          <span class="inv-main"><strong>{{ name(target) }}</strong><small>{{ target.poisoned ? 'Already poisoned' : target.quantity > 1 ? `One of ${target.quantity}` : equippedLabel(target) || 'Carried' }}</small></span>
           <button type="button" class="button button-primary" :aria-label="`Apply to ${name(target)}`" @click="applyTo(target.key)">Apply</button>
         </li>
       </ul>

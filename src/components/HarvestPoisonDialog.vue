@@ -5,7 +5,7 @@ import { harvestDc, harvestResult, isPoison, type HarvestMethod } from '../engin
 import SearchableSelect from './SearchableSelect.vue';
 
 const props = defineProps<{ catalog: Catalog; poisonUse: boolean; improved: boolean }>();
-const emit = defineEmits<{ harvest: [itemId: string, doses: number]; exposed: [itemId: string, doses: number] }>();
+const emit = defineEmits<{ harvest: [itemId: string, doses: number]; exposed: [itemId: string, doses: number, saves?: number] }>();
 
 const dialog = ref<HTMLDialogElement>();
 const method = ref<HarvestMethod>('dead');
@@ -18,6 +18,7 @@ const total = ref<number | string>('');
 const extra = ref<number | string>('');
 const exposedDoses = ref<number | string>(1);
 const askingExposure = ref(false);
+const exposedSaves = ref<number | string>('');
 
 function open() {
   method.value = 'dead';
@@ -30,6 +31,7 @@ function open() {
   extra.value = '';
   exposedDoses.value = 1;
   askingExposure.value = false;
+  exposedSaves.value = '';
   dialog.value?.showModal();
 }
 defineExpose({ open });
@@ -81,10 +83,17 @@ function take() {
   emit('harvest', chosen.value.id, result.doses);
   dialog.value?.close();
 }
+const diceSaves = computed(() => typeof chosen.value?.poison.saves === 'string' ? chosen.value.poison.saves : undefined);
 function exposed() {
   if (!chosen.value) return;
+  const saves = whole(exposedSaves.value);
+  const rolled = diceSaves.value ? (saves !== undefined && saves >= 1 && saves <= 100 ? saves : undefined) : undefined;
+  if (diceSaves.value && (method.value === 'living' || askingExposure.value) && rolled === undefined) {
+    askingExposure.value = true;
+    return;
+  }
   if (method.value === 'living') {
-    emit('exposed', chosen.value.id, 1);
+    emit('exposed', chosen.value.id, 1, rolled);
     dialog.value?.close();
     return;
   }
@@ -94,7 +103,7 @@ function exposed() {
     return;
   }
   if (doses === undefined || doses < 1 || doses > 3) return;
-  emit('exposed', chosen.value.id, doses);
+  emit('exposed', chosen.value.id, doses, rolled);
   dialog.value?.close();
 }
 </script>
@@ -146,7 +155,11 @@ function exposed() {
       </div>
       <p v-if="resultText" class="harvest-result" role="status">{{ resultText }}</p>
       <div v-if="outcome && !outcome.ok && outcome.exposed" class="harvest-exposure">
-        <div v-if="askingExposure" class="field">
+        <div v-if="askingExposure && diceSaves" class="field">
+          <label for="harvest-exposed-saves">Rounds of saves ({{ diceSaves }})</label>
+          <input id="harvest-exposed-saves" v-model="exposedSaves" type="number" min="1" max="100" step="1" inputmode="numeric" />
+        </div>
+        <div v-if="askingExposure && method !== 'living'" class="field">
           <label for="harvest-exposed">Doses (1d3)</label>
           <input id="harvest-exposed" v-model="exposedDoses" type="number" min="1" max="3" step="1" inputmode="numeric" />
         </div>

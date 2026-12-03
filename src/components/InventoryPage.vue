@@ -185,10 +185,16 @@ const poisonNotes = (entry: InventoryEntry, item: Item) => [
 function takeHarvest(itemId: string, doses: number) {
   if (inventory.value) state.commitWithUndo(harvest(inventory.value, props.catalog, itemId, doses, ids()));
 }
-function addExposure(itemId: string, doses: number) {
+function addExposure(itemId: string, doses: number, saves?: number) {
   if (props.session.status === 'conflict') return;
   const name = props.catalog.items.find(({ id }) => id === itemId)?.name ?? itemId;
-  props.session.choices.session = addAffliction(props.session.choices.session ?? emptySession(), props.catalog, { itemId, doses }, ids().id);
+  const before = props.session.choices.session ?? emptySession();
+  const next = addAffliction(before, props.catalog, { itemId, doses, ...(saves ? { saves } : {}) }, ids().id);
+  if (next === before) {
+    error.value = `${name} could not be added to Afflictions.`;
+    return;
+  }
+  props.session.choices.session = next;
   void props.session.flush();
   flash(`${name} added to Afflictions at the table`);
 }
@@ -389,6 +395,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
             <div class="equipment-actions">
               <button v-if="isFirearm(item)" type="button" class="button button-secondary" @click="toggleBroken(entry)">{{ entry.broken ? 'Mark repaired' : 'Mark broken' }}</button>
               <button v-if="entry.usesTotal !== undefined" type="button" class="button button-secondary" @click="openUses(entry)">Set uses…</button>
+              <button v-if="entry.harvested && !spoiled(entry, now())" type="button" class="button button-secondary" @click="openPreserve(entry)">Preserve</button>
               <button type="button" class="button button-secondary" @click="relocate(entry, 'carried')">Carry</button>
               <ScrapSale v-if="entry.battered" :name="state.displayName(entry)" :disabled="restoring === entry.key" @sell="(gp) => remove('sell', entry, gp)" />
               <button v-else-if="!item.lootOnly" type="button" class="button button-secondary" @click="remove('sell', entry)">Sell</button>

@@ -64,7 +64,7 @@ export function addAffliction(session: TableSession, catalog: Catalog, input: Af
   const active = list(session).find((entry) => entry.itemId === item.id);
   if (active) {
     const stacked: Affliction = {
-      ...active, doses: active.doses + doses, dc: active.dc + 2 * doses,
+      ...active, doses: active.doses + doses, dc: Math.max(active.dc, (input.dc ?? 0) + 2 * (active.doses - 1)) + 2 * doses,
       ...(active.left !== undefined ? { left: active.left + Math.ceil((active.total ?? 0) / 2) * doses } : {}),
     };
     return { ...session, afflictions: list(session).map((entry) => entry === active ? stacked : entry) };
