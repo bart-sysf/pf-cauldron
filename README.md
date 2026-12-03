@@ -11,6 +11,7 @@ Cauldron is a free Pathfinder First Edition (PF1e) character builder and play sh
 - Ultimate Wilderness adds 90 feats, 49 spells and 51 gear and item property records.
 - A step-by-step builder with traits, feats, spells, skills and languages.
 - Levels 1–20 with multiclassing and archetypes for Fighter, Rogue and Ranger.
+- The Ultimate Combat Ninja through level 20, with ordinary and master tricks and a shared ki pool for Ninja/Monk characters.
 - The Advanced Class Guide Investigator with its talents and the Empiricist archetype, with inspiration and studied combat at the table.
 - A play sheet for the table: combat, spells, conditions, rest and an inventory with a gold log.
 - Crafting, companions and mounts.

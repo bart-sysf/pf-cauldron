@@ -225,9 +225,9 @@ const levelLabel = (level: number) => level === 0 ? 'Level 0' : `Level ${level}`
                 </td>
                 <td class="feature-uses">
                   <template v-if="item.boxes">
-                    <div>Uses/day {{ item.boxes }}</div>
+                    <div>{{ item.ki ? item.uses : `Uses/day ${item.boxes}` }}</div>
                     <span v-for="box in item.boxes" :key="box" class="tick" aria-hidden="true"></span>
-                    <span class="visually-hidden">{{ item.boxes }} per day</span>
+                    <span class="visually-hidden">{{ item.ki ? item.uses : `${item.boxes} per day` }}</span>
                   </template>
                   <template v-else>{{ item.uses }}</template>
                 </td>

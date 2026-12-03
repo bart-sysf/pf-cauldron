@@ -839,7 +839,7 @@ export function undoLast(inventory: Inventory, catalog: Catalog): Outcome {
 }
 
 export const startingWealth: Record<string, number> = {
-  alchemist: 3, barbarian: 3, bard: 3, cleric: 4, druid: 2, fighter: 5, gunslinger: 5, investigator: 3, magus: 4, monk: 1, oracle: 3, paladin: 5, ranger: 5, rogue: 4, sorcerer: 2, witch: 3, wizard: 2,
+  alchemist: 3, barbarian: 3, bard: 3, cleric: 4, druid: 2, fighter: 5, gunslinger: 5, investigator: 3, magus: 4, monk: 1, ninja: 4, oracle: 3, paladin: 5, ranger: 5, rogue: 4, sorcerer: 2, witch: 3, wizard: 2,
 };
 export function startingGold(catalog: Catalog, classId: string) {
   const dice = startingWealth[classId];

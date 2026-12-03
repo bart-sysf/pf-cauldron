@@ -1,3 +1,4 @@
+import { kiCounter, ninjaKiFeature } from './ki';
 import type { SpellText } from '../catalog/spell-texts';
 import type { AbilityId, Catalog, Spell } from '../catalog/types';
 import { evaluateCharacter, type CharacterChoices } from './character';
@@ -82,7 +83,7 @@ export interface PrintSheet {
   skills: { name: string; ability: string; classSkill: boolean; trainedOnly: boolean; ranks: number; total: string; notes: string[] }[];
   languages: string[];
   feats: { name: string; note: string }[];
-  features: { group: string; items: { name: string; type?: string; meta: string; uses?: string; boxes: number; summary: string }[] }[];
+  features: { group: string; items: { name: string; type?: string; meta: string; uses?: string; boxes: number; ki?: true; summary: string }[] }[];
   casters: PrintCaster[];
   gear?: {
     coins: string;
@@ -154,10 +155,14 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
       feature.unavailable,
     ].filter(Boolean).join(' · ');
     const max = feature.usesMax;
+    const ki = feature.id === ninjaKiFeature;
+    const sharedStrike = feature.id === kiCounter && result.progression.ki?.ninjaLevel;
+    const strike = sharedStrike ? feature.values.find(({ label }) => label === 'Ki strike')?.text : undefined;
     group.items.push({
-      name: feature.name, ...(feature.type ? { type: feature.type } : {}), meta, uses: feature.uses,
-      boxes: feature.usesPer === 'day' && max !== undefined && max >= 1 && max <= 20 ? max : 0,
-      summary: feature.summary,
+      name: sharedStrike ? 'Ki strike' : feature.name, ...(feature.type ? { type: feature.type } : {}), meta, uses: feature.uses,
+      boxes: (feature.usesPer === 'day' || ki) && max !== undefined && max >= 1 && max <= 20 ? max : 0,
+      ...(ki ? { ki: true as const } : {}),
+      summary: strike ? `Unarmed strikes count as ${strike}.` : feature.summary,
     });
   }
 

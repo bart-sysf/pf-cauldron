@@ -18,13 +18,14 @@ const carried = computed(() => weapons.value.filter((line) => !line.inHand));
 const two = computed(() => props.combat.equipment.twoWeapon);
 const flanking = computed(() => Boolean(props.choices.session?.options?.flanking));
 
-/** The sneak attack dice, when the character has the feature. */
-const sneakDice = computed(() => props.result.features.find(({ id }) => id === 'rogue-sneak-attack')?.values.find(({ label }) => label === 'Extra damage')?.text);
-const sneakNote = computed(() => props.catalog.features.find(({ id }) => id === 'rogue-sneak-attack')?.combatNote ?? '');
+const sneakAttack = computed(() => props.result.features.find(({ id }) => id === 'rogue-sneak-attack' || id === 'ninja-sneak-attack'));
+const sneakDice = computed(() => sneakAttack.value?.values.find(({ label }) => label === 'Extra damage')?.text);
+const sneakNote = computed(() => props.catalog.features.find(({ id }) => id === sneakAttack.value?.id)?.combatNote ?? '');
+const sneakRange = computed(() => sneakAttack.value?.values.find(({ label }) => label === 'Ranged limit')?.text ?? '30 ft');
 function sneak(line: WeaponLine) {
   if (!sneakDice.value) return undefined;
   if (line.kind === 'melee' && flanking.value) return `Sneak attack +${sneakDice.value} (flanking)`;
-  return `Sneak attack +${sneakDice.value} ${sneakNote.value}${line.kind === 'melee' ? '' : ' within 30 ft'}`;
+  return `Sneak attack +${sneakDice.value} ${sneakNote.value}${line.kind === 'melee' ? '' : ` within ${sneakRange.value}`}`;
 }
 
 /** Investigator studied strike while Studying a target is on, with the owned studied-strike talents. */

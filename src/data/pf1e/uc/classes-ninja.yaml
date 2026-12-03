@@ -1,0 +1,148 @@
+# Ultimate Combat Ninja (pp. 13–17), Open Game Content under OGL 1.0a.
+kind: classes
+entries:
+  - id: ninja
+    name: Ninja
+    alternateOf: rogue
+    hitDie: 8
+    skillRanks: 8
+    bab: 0
+    fort: 0
+    ref: 2
+    will: 0
+    classSkills:
+      - acrobatics
+      - appraise
+      - bluff
+      - climb
+      - craft-alchemy
+      - craft-armor
+      - craft-baskets
+      - craft-books
+      - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
+      - craft-clothing
+      - craft-glass
+      - craft-jewelry
+      - craft-leather
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
+      - craft-traps
+      - craft-weapons
+      - diplomacy
+      - disable-device
+      - disguise
+      - escape-artist
+      - intimidate
+      - knowledge-local
+      - knowledge-nobility
+      - linguistics
+      - perception
+      - perform-act
+      - perform-comedy
+      - perform-dance
+      - perform-keyboard-instruments
+      - perform-oratory
+      - perform-percussion-instruments
+      - perform-sing
+      - perform-string-instruments
+      - perform-wind-instruments
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
+      - profession-farmer
+      - profession-fisherman
+      - profession-gambler
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
+      - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
+      - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
+      - profession-warden
+      - profession-woodcutter
+      - sense-motive
+      - sleight-of-hand
+      - stealth
+      - swim
+      - use-magic-device
+    proficiencies: [simple-weapons, light-armor, kama, katana, kusarigama, nunchaku, sai, shortbow, short-sword, shuriken, siangham, wakizashi]
+    features: [Poison use, Sneak attack +1d6]
+    effects: []
+    progression:
+      bab: medium
+      goodSaves: [ref]
+      levels:
+        - level: 1
+          features: ["Poison use", "Sneak attack +1d6"]
+          featureIds: [poison-use, sneak-attack]
+        - level: 2
+          features: ["Ki pool", "Ninja tricks"]
+          featureIds: [ki-pool, ninja-tricks]
+        - level: 3
+          features: ["Sneak attack +2d6", "No trace +1"]
+          featureIds: [no-trace]
+        - level: 4
+          features: ["Uncanny dodge", "Ninja trick"]
+          featureIds: [uncanny-dodge-ninja]
+        - level: 5
+          features: ["Sneak attack +3d6"]
+        - level: 6
+          features: ["Light steps", "No trace +2", "Ninja trick"]
+          featureIds: [light-steps]
+        - level: 7
+          features: ["Sneak attack +4d6"]
+        - level: 8
+          features: ["Improved uncanny dodge", "Ninja trick"]
+          featureIds: [improved-uncanny-dodge-ninja]
+        - level: 9
+          features: ["Sneak attack +5d6", "No trace +3"]
+        - level: 10
+          features: ["Master tricks", "Ninja trick"]
+          featureIds: [master-tricks]
+        - level: 11
+          features: ["Sneak attack +6d6"]
+        - level: 12
+          features: ["No trace +4", "Ninja trick"]
+        - level: 13
+          features: ["Sneak attack +7d6"]
+        - level: 14
+          features: ["Ninja trick"]
+        - level: 15
+          features: ["Sneak attack +8d6", "No trace +5"]
+        - level: 16
+          features: ["Ninja trick"]
+        - level: 17
+          features: ["Sneak attack +9d6"]
+        - level: 18
+          features: ["No trace +6", "Ninja trick"]
+        - level: 19
+          features: ["Sneak attack +10d6"]
+        - level: 20
+          features: ["Hidden master", "Ninja trick"]
+          featureIds: [hidden-master]

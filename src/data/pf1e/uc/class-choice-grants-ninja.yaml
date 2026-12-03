@@ -1,0 +1,11 @@
+# Ultimate Combat Ninja (pp. 13–17), Open Game Content under OGL 1.0a.
+kind: choice-grants
+entries:
+  - id: ninja-trick
+    name: Ninja trick
+    groupId: class-features
+    owner: { kind: class, id: ninja }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: ninja, levels: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20] }
