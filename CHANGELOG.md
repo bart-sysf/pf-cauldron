@@ -1,3 +1,15 @@
+# [1.49.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.48.0...v1.49.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* preserve source imports and save bulk changes once ([2702bca](https://github.com/bart-sysf/pf-cauldron/commit/2702bca8cb0eaf24a8a18c0ed6a4174e59d3a699))
+
+
+### Features
+
+* add character Sources and Snapshots pages ([6cd9727](https://github.com/bart-sysf/pf-cauldron/commit/6cd9727e4381efd8dfb02441078e729cec472465))
+
 # [1.48.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.47.0...v1.48.0) (2026-12-03)
 
 
