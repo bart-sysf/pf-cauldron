@@ -18,7 +18,7 @@ const option = (result: ReturnType<typeof sheet>, id: string, slotId = 'characte
 // Requirement 1
 it('bundles Ultimate Campaign on by default', () => {
   expect(coreCatalog.manifests).toContainEqual({
-    id: 'uca', name: 'Ultimate Campaign catalog', book: 'Pathfinder RPG Ultimate Campaign',
+    id: 'uca', name: 'Ultimate Campaign catalog', book: 'Pathfinder RPG Ultimate Campaign', category: 'rulebook',
     version: '1.0.0', ruleset: 'pf1e', license: 'OGL-1.0a', sourceUrl: 'https://aonprd.com/Traits.aspx',
   });
   expect(createCharacter(coreCatalog).disabledSources).toEqual(['carrion-crown', 'dungeoneers-handbook']);
@@ -31,7 +31,7 @@ it('hides Ultimate Campaign entries and explains saved picks when the source is 
   expect(slot(result)?.options.some(({ id }) => id.startsWith('uca-trait-'))).toBe(false);
   expect(slot(result)?.selected[0]).toMatchObject({
     effective: false,
-    reason: 'Seeker comes from Pathfinder RPG Ultimate Campaign, which is turned off for this character. Remove or change it, or turn Pathfinder RPG Ultimate Campaign back on in Settings.',
+    reason: 'Seeker comes from Pathfinder RPG Ultimate Campaign, which is turned off for this character. Remove or change it, or turn Pathfinder RPG Ultimate Campaign back on from the Sources page.',
   });
   expect(slot(result, 'drawbacks')).toBeUndefined();
   const catalog = characterCatalog(coreCatalog, choices);
@@ -57,7 +57,7 @@ it('keeps reprinted APG traits while either book is on', () => {
   expect(option(bothOff, 'apg-trait-reactionary')).toBeUndefined();
   expect(slot(bothOff)?.selected[0]).toMatchObject({
     effective: false,
-    reason: "Reactionary comes from Pathfinder RPG Advanced Player's Guide, which is turned off for this character. Remove or change it, or turn Pathfinder RPG Advanced Player's Guide back on in Settings.",
+    reason: "Reactionary comes from Pathfinder RPG Advanced Player's Guide, which is turned off for this character. Remove or change it, or turn Pathfinder RPG Advanced Player's Guide back on from the Sources page.",
   });
   const catalog = characterCatalog(coreCatalog, { disabledSources: ['apg'] });
   expect(catalog.feats.some(({ id }) => id === 'additional-traits')).toBe(false);

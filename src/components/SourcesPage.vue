@@ -37,8 +37,8 @@ const offers = computed(() => homebrewOffers(homebrew.value, props.peers));
 const importOffers = computed(() => offers.value.filter(({ kind, source }) => kind === 'import' && source.name.toLowerCase().includes(query.value)));
 const hasMatches = computed(() => showCore.value || importOffers.value.length > 0 || groups.value.some(({ rows }) => rows.length > 0));
 const updateOffers = (id: string) => offers.value.filter((offer) => offer.kind === 'update' && offer.source.id === id);
-const conflictCount = (choices: CharacterChoices) =>
-  dashboardActions(evaluateCharacter(characterCatalog(props.baseCatalog, choices), choices)).filter(({ conflict }) => conflict).length;
+const conflictCount = (choices: CharacterChoices, catalog = characterCatalog(props.baseCatalog, choices)) =>
+  dashboardActions(evaluateCharacter(catalog, choices)).filter(({ conflict }) => conflict).length;
 const noRoom = "This character can't hold more homebrew (max 20 sources, 100 KB).";
 const fits = (sources: HomebrewSource[]) => sources.length <= 20 && homebrewBytes(sources) <= homebrewByteLimit;
 function saveHomebrew(sources: HomebrewSource[] | undefined, disabledSources?: string[]) {
@@ -47,15 +47,14 @@ function saveHomebrew(sources: HomebrewSource[] | undefined, disabledSources?: s
   void props.session.flush();
 }
 function applyDisabled(next: string[]) {
-  const raw = toRaw(props.choices);
-  const before = conflictCount(raw);
-  const after = conflictCount({ ...raw, disabledSources: next });
-  props.session.choices.disabledSources = next.length ? next : undefined;
-  // A source that is off takes its item effects off the table, and keeps balances and cooldowns.
-  const reconciled = reconcileActivations(characterCatalog(props.baseCatalog, toRaw(props.session.choices) as CharacterChoices), toRaw(props.session.choices) as CharacterChoices);
-  if (reconciled.session !== props.session.choices.session) props.session.choices.session = reconciled.session;
+  const current = toRaw(props.choices);
+  const updated = { ...current, disabledSources: next.length ? next : undefined };
+  const catalog = characterCatalog(props.baseCatalog, updated);
+  const added = conflictCount(updated, catalog) - conflictCount(current);
+  // Remove active effects from disabled sources in the same save as the source switches.
+  props.session.choices = reconcileActivations(catalog, updated);
   void props.session.flush();
-  return after - before;
+  return added;
 }
 const conflictNotice = (added: number) => added > 0 ? ` · ${added} open ${added === 1 ? 'action' : 'actions'} to fix on the dashboard` : '';
 function toggleSource(id: string, sourceName: string) {
@@ -146,6 +145,7 @@ const entryCount = (source: HomebrewSource) => `${source.entries.length} ${sourc
     </div>
   </div>
   <div class="settings-stack sources-stack">
+    <input ref="fileInput" type="file" accept=".json,application/json" hidden @change="importFile" />
     <div class="field">
       <label for="source-filter">Find a source</label>
       <input id="source-filter" v-model="filter" type="search" autocomplete="off" />
@@ -194,7 +194,6 @@ const entryCount = (source: HomebrewSource) => `${source.entries.length} ${sourc
       <div v-if="group.id === 'homebrew'" class="source-buttons">
         <button type="button" class="button button-secondary" @click="newSource">New homebrew source</button>
         <button type="button" class="button button-secondary" @click="fileInput?.click()">Import file…</button>
-        <input ref="fileInput" type="file" accept=".json,application/json" hidden @change="importFile" />
       </div>
     </section>
   </div>

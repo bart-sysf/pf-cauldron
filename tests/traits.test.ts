@@ -26,7 +26,7 @@ it('hides disabled campaign traits and explains saved campaign picks', () => {
   expect(slot(result)?.options.some(({ id }) => id.startsWith('cc-trait-'))).toBe(false);
   expect(slot(result)?.selected[0]).toMatchObject({
     effective: false,
-    reason: "Chance Savior comes from Carrion Crown Player's Guide, which is turned off for this character. Remove or change it, or turn Carrion Crown Player's Guide back on in Settings.",
+    reason: "Chance Savior comes from Carrion Crown Player's Guide, which is turned off for this character. Remove or change it, or turn Carrion Crown Player's Guide back on from the Sources page.",
   });
 });
 

@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { characterHref } from '../engine/character-sections';
 import { setTrackTurns } from '../engine/session';
-import { type CharacterChoices } from '../engine/character';
+import type { CharacterChoices } from '../engine/character';
 import { useTheme, type Theme } from './useTheme';
 import { flash } from './useFlash';
 import type { TableProps } from './useTable';

@@ -290,7 +290,7 @@ export function characterCatalog(base: Catalog, choices: Choices): CharacterCata
 }
 
 function inactiveSourceMessage(entry: TurnedOff, action: string) {
-  return `${entry.name} comes from ${entry.source}, which is turned off for this character. ${action}, or turn ${entry.source} back on in Settings.`;
+  return `${entry.name} comes from ${entry.source}, which is turned off for this character. ${action}, or turn ${entry.source} back on from the Sources page.`;
 }
 
 export function turnedOffMessage(catalog: Catalog, kinds: string[], id: string, action = 'Remove or change it'): string | undefined {

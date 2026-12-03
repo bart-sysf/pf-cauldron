@@ -35,13 +35,13 @@ describe('turned-off sources', () => {
     const off = slot(choices);
     expect(off.slot.selected[0]).toMatchObject({
       id: 'test-resolute', name: 'Test Resolute', effective: false,
-      reason: 'Test Resolute comes from Test Training Notes, which is turned off for this character. Remove or change it, or turn Test Training Notes back on in Settings.',
+      reason: 'Test Resolute comes from Test Training Notes, which is turned off for this character. Remove or change it, or turn Test Training Notes back on from the Sources page.',
     });
     expect(off.slot.options.map(({ id }) => id)).not.toContain('test-resolute');
     expect(off.result.stats.will).toBe(on.result.stats.will! - 1);
     expect(off.result.mechanicalIssues).toContainEqual({
       field: 'inventory:e0',
-      message: 'Test Gauntlets comes from Test Training Notes, which is turned off for this character. Remove it from the inventory, or turn Test Training Notes back on in Settings.',
+      message: 'Test Gauntlets comes from Test Training Notes, which is turned off for this character. Remove it from the inventory, or turn Test Training Notes back on from the Sources page.',
     });
     expect(dashboardActions(off.result).find(({ field }) => field === 'inventory:e0')).toMatchObject({
       section: 'inventory', conflict: true, label: 'Inventory',
