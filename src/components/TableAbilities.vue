@@ -11,10 +11,15 @@ const cells = computed(() => abilities.map((id) => {
   const before = props.result.baseline.scores[id];
   const sources = props.result.abilityEffects[id];
   const delta = now.score !== null && before.score !== null ? now.score - before.score : 0;
-  const tone = delta < 0 ? 'lower' : delta > 0 ? 'higher' : undefined;
+  const session = props.choices.session;
+  const loss = [
+    ...(session?.abilityDamage?.[id] ? [`${session.abilityDamage[id]} damage`] : []),
+    ...(session?.abilityDrain?.[id] ? [`${session.abilityDrain[id]} drain`] : []),
+  ].join(', ');
+  const tone = delta < 0 || loss ? 'lower' : delta > 0 ? 'higher' : undefined;
   return {
     id, name: abilityNames[id], score: now.score, modifier: now.modifier, tone,
-    line: tone ? `${before.score} ${signed(delta)} ${[...new Set(sources.map(({ source }) => source))].join(', ')}` : '',
+    line: [delta ? `${before.score} ${signed(delta)} ${[...new Set(sources.map(({ source }) => source))].join(', ')}` : '', loss].filter(Boolean).join(' · '),
   };
 }));
 

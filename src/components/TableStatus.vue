@@ -6,7 +6,8 @@ import {
   addCustom, addOngoing, applyDamage, applyHeal, applyNonlethal, applyTemp, damageAmountPattern, hpState, hpStateNames, removeCustom,
   removeOngoing, removeReminder, setAmount, setRounds, toggleEffect,
 } from '../engine/session';
-import type { BonusType } from '../catalog/types';
+import type { AbilityId, BonusType } from '../catalog/types';
+import { addAbilityLoss, clearAbilityLoss, lowerAbilityLoss } from '../engine/afflictions';
 import EncounterRow from './EncounterRow.vue';
 import SheetDialog from './SheetDialog.vue';
 import { saveNames, useTable, type TableProps } from './useTable';
@@ -172,6 +173,39 @@ function addOngoingDamage() {
     ongoingRounds.value = '';
   }
 }
+// Ability damage and drain
+const shortNames: Record<AbilityId, string> = { str: 'Str', dex: 'Dex', con: 'Con', int: 'Int', wis: 'Wis', cha: 'Cha' };
+const losses = computed(() => (['damage', 'drain'] as const).flatMap((kind) =>
+  abilities.flatMap((ability) => {
+    const value = (kind === 'drain' ? state.value.abilityDrain : state.value.abilityDamage)?.[ability];
+    if (!value) return [];
+    const score = props.result.currentAbilities[ability].score;
+    const warning = kind === 'damage' && score !== null && value >= score
+      ? `${shortNames[ability]} damage equals your ${abilityNames[ability]}: ${ability === 'con' ? 'you die' : 'you fall unconscious'}.` : undefined;
+    return [{ key: `${kind}-${ability}`, ability, drain: kind === 'drain', label: `${shortNames[ability]} ${kind} ${value}`, warning }];
+  })));
+function lowerLoss(ability: AbilityId, drain: boolean, label: string) {
+  apply({ session: lowerAbilityLoss(state.value, ability, drain, 1) }, `${label}: 1 point removed`);
+}
+function clearLoss(ability: AbilityId, drain: boolean, label: string) {
+  apply({ session: clearAbilityLoss(state.value, ability, drain) }, `${label} removed`);
+}
+const lossAbility = ref<AbilityId>('str');
+const lossKind = ref<'damage' | 'drain'>('damage');
+const lossAmount = ref<number | string>(1);
+const lossError = ref('');
+function addLoss() {
+  const value = Number(lossAmount.value);
+  if (!Number.isInteger(value) || value < 1 || value > 20) {
+    lossError.value = 'Enter a whole number from 1 to 20.';
+    return;
+  }
+  lossError.value = '';
+  apply({ session: addAbilityLoss(state.value, lossAbility.value, value, lossKind.value === 'drain') },
+    `${value} ${shortNames[lossAbility.value]} ${lossKind.value}`);
+  lossAmount.value = 1;
+}
+
 const tagClass = computed(() => tag.value === 'dead' || tag.value === 'dying' ? 'danger' : 'warn');
 </script>
 
@@ -217,6 +251,17 @@ const tagClass = computed(() => tag.value === 'dead' || tag.value === 'dying' ? 
       </li>
       <li><button type="button" class="chip chip-add" @click="openEffects">+ Condition or buff</button></li>
     </ul>
+    <div v-if="losses.length" class="ability-losses">
+      <ul class="loss-list" aria-label="Ability damage and drain">
+        <li v-for="loss in losses" :key="loss.key" class="loss-row">
+          <span class="chip chip-condition loss-chip">{{ loss.label }}</span>
+          <button type="button" class="button button-secondary loss-button" :aria-label="`Lower ${loss.label} by 1`" @click="lowerLoss(loss.ability, loss.drain, loss.label)">−1</button>
+          <button type="button" class="button button-secondary loss-button" :aria-label="`Remove ${loss.label}`" @click="clearLoss(loss.ability, loss.drain, loss.label)">Remove</button>
+          <p v-if="loss.warning" class="error loss-warning" role="alert">{{ loss.warning }}</p>
+        </li>
+      </ul>
+      <p class="section-note">Lesser restoration removes 1d4 damage from one ability. Restoration removes all damage, and all drain from one ability.</p>
+    </div>
   </section>
 
   <SheetDialog v-if="adjustOpen" :title="from ? `Damage from ${from.label}` : 'Adjust hit points'" label-id="adjust-title" @close="closeAdjust">
@@ -302,6 +347,25 @@ const tagClass = computed(() => tag.value === 'dead' || tag.value === 'dying' ? 
         </div>
         <p v-if="customError" class="error" role="alert">{{ customError }}</p>
         <button type="submit" class="button button-primary">Add modifier</button>
+      </form>
+      <form class="custom-form" @submit.prevent="addLoss">
+        <h3>Ability damage or drain</h3>
+        <div class="detail-grid">
+          <div class="field">
+            <label for="loss-ability">Ability</label>
+            <select id="loss-ability" v-model="lossAbility"><option v-for="ability in abilities" :key="ability" :value="ability">{{ abilityNames[ability] }}</option></select>
+          </div>
+          <div class="field">
+            <label for="loss-kind">Kind</label>
+            <select id="loss-kind" v-model="lossKind"><option value="damage">Damage</option><option value="drain">Drain</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="loss-amount">Amount</label>
+          <input id="loss-amount" v-model="lossAmount" type="number" inputmode="numeric" min="1" max="20" step="1" />
+        </div>
+        <p v-if="lossError" class="error" role="alert">{{ lossError }}</p>
+        <button type="submit" class="button button-primary">Add ability damage or drain</button>
       </form>
       <form v-if="tracked" class="custom-form" @submit.prevent="addOngoingDamage">
         <h3>Ongoing damage</h3>

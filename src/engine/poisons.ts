@@ -151,3 +151,19 @@ export function preservePoison(inventory: Inventory, catalog: Catalog, key: stri
   const { harvested: _harvested, ...preserved } = entry;
   return { ok: true, inventory: settle(inventory, naturalHarvester ? { ...preserved, poisonDc: dc + 2 } : preserved) };
 }
+
+const harvestTime = (at: string) => new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+/** "Harvested 3 Dec 2026, 14:05: potent for 24 hours. Preserve: Craft (alchemy) DC 18.", or "Spoiled". */
+export function harvestNote(catalog: Catalog, entry: InventoryEntry, now: string): string | undefined {
+  if (!entry.harvested) return undefined;
+  if (spoiled(entry, now)) return 'Spoiled';
+  return `Harvested ${harvestTime(entry.harvested)}: potent for 24 hours. Preserve: Craft (alchemy) DC ${poisonDc(catalog, entry)}.`;
+}
+
+/** "Poisoned: Medium spider venom (Fort DC 14, 1d2 Str damage)" for a coated weapon. */
+export function poisonedText(catalog: Catalog, entry: InventoryEntry): string | undefined {
+  if (!entry.poisoned) return undefined;
+  const item = find(catalog, entry.poisoned.itemId);
+  const name = item?.name ?? 'Unknown poison';
+  return `Poisoned: ${name} (Fort DC ${entry.poisoned.dc}${isPoison(item) ? `, ${item.poison.effect}` : ''})`;
+}

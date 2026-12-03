@@ -15,6 +15,8 @@ import { payService, type ServicePayment } from '../engine/services';
 import { icons } from '../icons';
 import ItemCustomizer from './ItemCustomizer.vue';
 import SpellItemDialog, { type SpellItemPurchase } from './SpellItemDialog.vue';
+import AntivenomDialog, { type AntivenomPurchase } from './AntivenomDialog.vue';
+import { poisonLine } from '../engine/poisons';
 import type { DraftSession } from '../storage/draft-session';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { ids, slotNames, useInventory } from './useInventory';
@@ -35,7 +37,8 @@ const {
 
 const baseCategories = [
   { id: 'weapon', label: 'Weapons' }, { id: 'ammunition', label: 'Ammunition' }, { id: 'armor', label: 'Armor' },
-  { id: 'shield', label: 'Shields' }, { id: 'adventuring', label: 'Adventuring gear' }, { id: 'substance', label: 'Substances' }, { id: 'component', label: 'Spell components' },
+  { id: 'shield', label: 'Shields' }, { id: 'adventuring', label: 'Adventuring gear' }, { id: 'substance', label: 'Substances' }, { id: 'poison', label: 'Poisons' },
+  { id: 'component', label: 'Spell components' },
   { id: 'tool', label: 'Tools and kits' }, { id: 'clothing', label: 'Clothing' },
   { id: 'food', label: 'Food and drink' }, { id: 'entertainment', label: 'Entertainment' }, { id: 'trade', label: 'Trade goods' },
   { id: 'animal', label: 'Animals and mounts' }, { id: 'tack', label: 'Tack and animal gear' }, { id: 'transport', label: 'Vehicles' },
@@ -69,6 +72,14 @@ function takeSpellItem(purchase: SpellItemPurchase) {
     itemId: purchase.itemId, quantity: purchase.quantity, size: size.value, free: looting.value || purchase.loot, spell: purchase.spell,
   }, ids());
   state.commitWithUndo(outcome);
+}
+
+const antivenomDialog = ref<InstanceType<typeof AntivenomDialog>>();
+function takeAntivenom(purchase: AntivenomPurchase) {
+  if (!inventory.value) return;
+  state.commitWithUndo(acquire(inventory.value, props.catalog, {
+    itemId: purchase.itemId, quantity: purchase.quantity, size: size.value, free: looting.value || purchase.loot, poisonId: purchase.poisonId,
+  }, ids()));
 }
 
 function pay(payment: ServicePayment) {
@@ -284,9 +295,11 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
           <div class="equipment-name">
             <strong><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
             <span v-if="item.type === 'spell-item'" class="section-note">Priced from the spell and caster level<span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
+            <span v-else-if="item.type === 'gear' && item.antivenom" class="section-note">Half the price of its poison<span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
             <span v-else-if="item.lootOnly" class="section-note">No market price · {{ unitWeight(item, size) }} lb<span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
             <span v-else class="section-note">{{ isFree(item) ? 'Free (house rule)' : formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template>
               <span v-if="notProficient(item)" class="equipment-tag equipment-tag-inline">Not proficient</span><span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
+            <span v-if="item.type === 'gear' && item.poison" class="section-note poison-line">{{ poisonLine(item) }}</span>
             <span v-if="item.type === 'gear' && item.container?.volume" class="section-note">Holds {{ item.container.volume }}</span>
             <span v-if="item.type === 'wondrous'" class="section-note">{{ [`${slotNames[item.slot]} slot`, effectSummary(item)].filter(Boolean).join(' · ') }}</span>
             <span v-if="query && item.type === 'gear'" class="section-note">{{ categories.find(({ id }) => id === categoryOf(item))?.label }}</span>
@@ -314,6 +327,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
               </template>
             </template>
             <button v-if="item.type === 'spell-item'" type="button" class="button button-primary" @click="spellDialog?.open(item)">{{ item.name }}…</button>
+            <button v-else-if="item.type === 'gear' && item.antivenom" type="button" class="button button-primary" @click="antivenomDialog?.open(item)">{{ item.name }}…</button>
             <template v-else>
             <button v-if="isCustomizable(item)" type="button" class="button button-secondary" @click="openCustomizer(item)">Customize</button>
             <label :for="`buy-${item.id}`" class="visually-hidden">Quantity</label>
@@ -328,7 +342,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
             <button type="button" class="button button-primary" :disabled="short(item) || Boolean(pickProblem(item))" @click="take(item)">{{ looting || item.lootOnly ? 'Loot' : 'Buy' }}</button>
             </template>
            </div>
-           <p v-if="item.type !== 'spell-item' && short(item)" class="loot-row"><button type="button" class="link-button" @click="take(item, undefined, true)">Treat as loot</button> · <button type="button" class="link-button" @click="take(item, undefined, false, true)">Buy with debt</button></p>
+           <p v-if="item.type !== 'spell-item' && !(item.type === 'gear' && item.antivenom) && short(item)" class="loot-row"><button type="button" class="link-button" @click="take(item, undefined, true)">Treat as loot</button> · <button type="button" class="link-button" @click="take(item, undefined, false, true)">Buy with debt</button></p>
           </div>
         </li>
         <li v-for="{ service, parts } in serviceRows" :key="`service-${service.id}`" class="inventory-row">
@@ -404,5 +418,6 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
     </aside>
   </div>
   <ItemCustomizer ref="customizer" :catalog="catalog" :balance="balance" :looting="looting" :debt="debt" @submit="applyCustom" />
+  <AntivenomDialog ref="antivenomDialog" :catalog="catalog" :balance="balance" :looting="looting" :debt="debt" @submit="takeAntivenom" />
   <SpellItemDialog ref="spellDialog" :catalog="catalog" :balance="balance" :looting="looting" :debt="debt" @submit="takeSpellItem" @pay="pay" />
 </template>

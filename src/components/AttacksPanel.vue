@@ -7,6 +7,7 @@ import WeaponCard from './WeaponCard.vue';
 import { type CombatProps } from './useCombat';
 import { signed } from './useTable';
 import { useTableUndo } from './useTableUndo';
+import { clearPoison, poisonedText } from '../engine/poisons';
 
 const props = defineProps<CombatProps>();
 const { apply } = useTableUndo(props);
@@ -71,6 +72,34 @@ function setBrokenLine(line: WeaponLine, on: boolean, cause?: 'misfire') {
   const name = customName(props.catalog, entry);
   apply({ inventory: outcome.inventory }, cause ? `${name} misfired` : on ? `${name} is broken` : `${name} is repaired`);
 }
+/** Poison on the line's weapon, and on ammunition it fires that isn't stored. */
+function poisonsFor(line: WeaponLine) {
+  const inventory = props.choices.inventory;
+  const entry = inventory?.entries.find((candidate) => candidate.key === line.key.replace(/:(thrown|melee)$/, ''));
+  if (!inventory || !entry) return [];
+  const own = entry.poisoned ? [{ key: entry.key, text: poisonedText(props.catalog, entry)! }] : [];
+  const weapon = props.catalog.items.find(({ id }) => id === entry.itemId);
+  if (weapon?.type !== 'weapon' || !weapon.ammo) return own;
+  const ammo = inventory.entries.filter((candidate) => {
+    const item = candidate.poisoned && candidate.location !== 'stored' ? props.catalog.items.find(({ id }) => id === candidate.itemId) : undefined;
+    return item?.type === 'ammunition' && (item.id === weapon.ammo || item.countsAs === weapon.ammo);
+  });
+  return [...own, ...ammo.map((candidate) => ({
+    key: candidate.key, text: `${customName(props.catalog, candidate)} ×${candidate.quantity} · ${poisonedText(props.catalog, candidate)}`,
+  }))];
+}
+function endPoison(key: string, used: boolean) {
+  const inventory = props.choices.inventory;
+  const entry = inventory?.entries.find((candidate) => candidate.key === key);
+  if (!inventory || !entry?.poisoned) return;
+  const outcome = clearPoison(inventory, key);
+  if (!outcome.ok) {
+    props.session.message = outcome.message;
+    return;
+  }
+  const poison = props.catalog.items.find(({ id }) => id === entry.poisoned!.itemId)?.name ?? 'The poison';
+  apply({ inventory: outcome.inventory }, used ? `${poison} used up` : `Wiped ${poison} off ${customName(props.catalog, entry)}`);
+}
 const twoNote = computed(() => {
   const t = two.value;
   if (!t) return '';
@@ -91,7 +120,8 @@ const twoOpen = ref(false);
     <p v-for="maneuver in combat.magusManeuvers" :key="maneuver.name" class="section-note">Maneuver Mastery · {{ maneuver.name }} CMB {{ signed(maneuver.cmb) }}</p>
     <p v-if="!weapons.length" class="section-note">No weapon in hand. Equip one on the Inventory page.</p>
     <ul class="weapon-list">
-      <WeaponCard v-for="line in inHand" :key="line.key" :line="line" :plain="plain(line)" :sneak="extraDamage(line)" @broken="(on, cause) => setBrokenLine(line, on, cause)" />
+      <WeaponCard v-for="line in inHand" :key="line.key" :line="line" :plain="plain(line)" :sneak="extraDamage(line)" :poisons="poisonsFor(line)"
+        @poison-used="(key) => endPoison(key, true)" @poison-wiped="(key) => endPoison(key, false)" @broken="(on, cause) => setBrokenLine(line, on, cause)" />
       <li v-if="two" class="weapon weapon-hand weapon-both" :class="{ blocked: two.blocked }">
         <button type="button" class="weapon-main" :aria-expanded="twoOpen" @click="twoOpen = !twoOpen">
           <span class="weapon-name">Both weapons<small>{{ twoNote }}</small></span>
@@ -112,7 +142,8 @@ const twoOpen = ref(false);
     <template v-if="carried.length">
       <h3 class="skill-heading">Carried · draw first</h3>
       <ul class="weapon-list">
-        <WeaponCard v-for="line in carried" :key="line.key" :line="line" :plain="plain(line)" :sneak="extraDamage(line)" carried @draw="draw(line)" @broken="(on, cause) => setBrokenLine(line, on, cause)" />
+        <WeaponCard v-for="line in carried" :key="line.key" :line="line" :plain="plain(line)" :sneak="extraDamage(line)" :poisons="poisonsFor(line)" carried
+          @poison-used="(key) => endPoison(key, true)" @poison-wiped="(key) => endPoison(key, false)" @draw="draw(line)" @broken="(on, cause) => setBrokenLine(line, on, cause)" />
       </ul>
       <p class="section-note">Drawing a weapon is a move action, or part of a move with BAB +1 or higher.</p>
     </template>

@@ -11,8 +11,10 @@ const props = defineProps<{
   sneak?: string;
   /** A carried weapon: compact, with a Draw button. */
   carried?: boolean;
+  /** Poison on this weapon or its ammunition: the entry key and the text to show. */
+  poisons?: { key: string; text: string }[];
 }>();
-const emit = defineEmits<{ draw: []; broken: [on: boolean, cause?: 'misfire'] }>();
+const emit = defineEmits<{ draw: []; broken: [on: boolean, cause?: 'misfire']; 'poison-used': [key: string]; 'poison-wiped': [key: string] }>();
 const open = ref(false);
 
 const categoryNames = { unarmed: 'Unarmed', light: 'Light', 'one-handed': 'One-handed', 'two-handed': 'Two-handed', ranged: 'Ranged' } as const;
@@ -66,6 +68,14 @@ const f = computed(() => props.line.firearm);
         <button type="button" class="button button-secondary" data-testid="weapon-broken" :aria-pressed="f.broken"
           @click="emit('broken', !f.broken)">{{ f.broken ? 'Mark repaired' : 'Mark broken' }}</button>
         <button v-if="f.breakCause !== 'misfire'" type="button" class="button button-secondary" @click="emit('broken', true, 'misfire')">Mark misfire</button>
+      </div>
+    </div>
+    <div v-for="poison in poisons ?? []" :key="poison.key" class="weapon-poison">
+      <p class="weapon-note"><strong>{{ poison.text }}</strong></p>
+      <p class="weapon-note">A natural 1 exposes you and uses up the poison.</p>
+      <div class="equipment-actions">
+        <button type="button" class="button button-secondary" @click="emit('poison-used', poison.key)">Hit: poison used</button>
+        <button type="button" class="button button-secondary" @click="emit('poison-wiped', poison.key)">Wipe off</button>
       </div>
     </div>
     <p v-if="sneak" class="weapon-note">{{ sneak }}</p>

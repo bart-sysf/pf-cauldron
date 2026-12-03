@@ -1,13 +1,18 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import type { Item } from '../catalog/types';
-import type { InventoryEntry } from '../engine/character';
+import { emptySession, type InventoryEntry } from '../engine/character';
 import { customName, isBasicAmmo } from '../engine/customization';
 import { spellLevelFor } from '../engine/spell-progression';
 import { arcaneClasses, divineClasses, spellItemBasis } from '../engine/spell-items';
 import type { TableProps } from './useTable';
 import { useTableConsumable } from './useTableConsumable';
 import { isExtractCaster } from '../engine/extracts';
+import { addAffliction } from '../engine/afflictions';
+import { appliesToWeapon, applyPoison, harvestNote, hasPoisonUse, isPoison, poisonDc, poisonLine, poisonTargets, spoiled } from '../engine/poisons';
+import { ids } from './useInventory';
+import { useTableUndo } from './useTableUndo';
+import SheetDialog from './SheetDialog.vue';
 
 const props = defineProps<TableProps & { quick?: boolean }>();
 const { error, useOne } = useTableConsumable(props);
@@ -52,6 +57,36 @@ function wandMastery(entry: InventoryEntry, item: Item) {
   if (basis) return `Wand Mastery · save DC ${10 + basis.level + (props.result.currentAbilities.int.modifier ?? 0)}`;
 }
 const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ? 'Equipped' : '';
+
+const { apply } = useTableUndo(props);
+const now = () => new Date().toISOString();
+const poisonUse = computed(() => hasPoisonUse(props.result.progression.ownedFeatureIds));
+/** The poison dose being applied, while the weapon list is open. */
+const applying = ref<InventoryEntry>();
+const targets = computed(() => poisonTargets(props.choices.inventory, props.catalog));
+/** After applying without poison use: the poison the player may have been exposed to. */
+const exposure = ref<{ itemId: string; dc: number; name: string }>();
+function applyTo(weaponKey: string) {
+  const dose = applying.value;
+  const inventory = props.choices.inventory;
+  applying.value = undefined;
+  if (!dose || !inventory || props.session.status === 'conflict') return;
+  const outcome = applyPoison(inventory, props.catalog, dose.key, weaponKey, ids(), now());
+  if (!outcome.ok) {
+    error.value = outcome.message;
+    return;
+  }
+  error.value = '';
+  apply({ inventory: outcome.inventory }, outcome.inventory.log.at(-1)!.label);
+  exposure.value = poisonUse.value ? undefined : { itemId: dose.itemId, dc: poisonDc(props.catalog, dose), name: name(dose) };
+}
+function exposed() {
+  const poison = exposure.value;
+  exposure.value = undefined;
+  if (!poison) return;
+  const session = addAffliction(props.choices.session ?? emptySession(), props.catalog, { itemId: poison.itemId, dc: poison.dc }, ids().id);
+  apply({ session }, `${poison.name} added to Afflictions`);
+}
 </script>
 
 <template>
@@ -61,6 +96,13 @@ const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ?
     <p v-else-if="!rows.length" class="section-note">Nothing carried.</p>
     <p v-else-if="quick && !consumables.length && !freeAmmo" class="section-note">No consumables.</p>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
+    <div v-if="exposure" class="poison-exposure" role="status">
+      <p>Roll d%: on 1–5 you're exposed to {{ exposure.name }} (Fort DC {{ exposure.dc }}). The dose stays on the weapon.</p>
+      <div class="equipment-actions">
+        <button type="button" class="button button-secondary" @click="exposed">I was exposed</button>
+        <button type="button" class="button button-secondary" @click="exposure = undefined">Not exposed</button>
+      </div>
+    </div>
     <p v-if="result.progression.ownedFeatureIds.has('alchemist-throw-anything')" class="section-note">Other thrown splash weapons: add Intelligence modifier ({{ result.currentAbilities.int.modifier }}) to direct and splash damage. Apply Bomber’s Eye’s thrown benefits when active.</p>
     <p v-for="{ entry, item } in rows.filter(({ entry, item }) => alchemistNote(entry, item))" :key="`alchemist-${entry.key}`" class="section-note">{{ name(entry) }} · {{ alchemistNote(entry, item) }}</p>
 
@@ -68,9 +110,15 @@ const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ?
       <h3 class="skill-heading">Consumables</h3>
       <ul class="inv-list">
         <li v-for="{ entry, item } in consumables" :key="entry.key">
-          <span class="inv-main"><strong>{{ name(entry) }}</strong><small v-if="note(item)">{{ note(item) }}</small><small v-if="scrollNote(entry, item)" class="inv-flag">{{ scrollNote(entry, item) }}</small></span>
+          <span class="inv-main"><strong>{{ name(entry) }}</strong><small v-if="isPoison(item)" class="poison-line">{{ poisonLine(item, poisonDc(catalog, entry)) }}</small>
+            <small v-if="note(item)">{{ note(item) }}</small><small v-if="scrollNote(entry, item)" class="inv-flag">{{ scrollNote(entry, item) }}</small>
+            <small v-if="entry.harvested" :class="{ 'inv-flag': spoiled(entry, now()) }">{{ harvestNote(catalog, entry, now()) }}</small></span>
           <span class="inv-qty">×{{ entry.quantity }}</span>
-          <button type="button" class="button button-secondary" :aria-label="`Use one ${name(entry)}`" @click="useOne(entry.key)">Use one</button>
+          <span class="inv-actions">
+            <button v-if="appliesToWeapon(item)" type="button" class="button button-secondary" :aria-label="`Apply ${name(entry)} to a weapon`"
+              @click="applying = entry">Apply to weapon</button>
+            <button type="button" class="button button-secondary" :aria-label="`Use one ${name(entry)}`" @click="useOne(entry.key)">Use one</button>
+          </span>
         </li>
       </ul>
     </template>
@@ -98,5 +146,14 @@ const equippedLabel = (entry: InventoryEntry) => entry.location === 'equipped' ?
       </ul>
     </template>
     <p v-if="quick && freeAmmo" class="section-note">Basic ammunition is free (house rule), so it isn't counted here.</p>
+    <SheetDialog v-if="applying" :title="`Apply ${name(applying)}`" label-id="apply-poison-title" @close="applying = undefined">
+      <p v-if="!targets.length" class="section-note">No weapon or ammunition to coat. Stored and already poisoned ones are left out.</p>
+      <ul v-else class="inv-list apply-targets">
+        <li v-for="target in targets" :key="target.key">
+          <span class="inv-main"><strong>{{ name(target) }}</strong><small>{{ target.quantity > 1 ? `One of ${target.quantity}` : equippedLabel(target) || 'Carried' }}</small></span>
+          <button type="button" class="button button-primary" :aria-label="`Apply to ${name(target)}`" @click="applyTo(target.key)">Apply</button>
+        </li>
+      </ul>
+    </SheetDialog>
   </section>
 </template>

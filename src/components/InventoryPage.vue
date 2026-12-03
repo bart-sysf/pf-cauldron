@@ -21,6 +21,10 @@ import type { DraftSession } from '../storage/draft-session';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { flash } from './useFlash';
 import { ids, slotNames, useInventory, wornLabels } from './useInventory';
+import HarvestPoisonDialog from './HarvestPoisonDialog.vue';
+import { addAffliction } from '../engine/afflictions';
+import { emptySession } from '../engine/character';
+import { harvest, harvestNote, hasPoisonUse, isPoison, poisonDc, poisonedText, poisonLine, preservePoison, spoiled } from '../engine/poisons';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -168,6 +172,46 @@ const usesText = (entry: InventoryEntry) => entry.usesTotal === undefined ? '' :
 function out(entry: InventoryEntry) {
   if (inventory.value) state.commit(takeOut(inventory.value, entry.key));
 }
+// Poisons
+const harvestDialog = ref<InstanceType<typeof HarvestPoisonDialog>>();
+const poisonUse = computed(() => hasPoisonUse(props.result.progression.ownedFeatureIds));
+const hasFeat = (id: string) => props.result.progression.ownedFeatIds.has(id);
+const now = () => new Date().toISOString();
+const poisonNotes = (entry: InventoryEntry, item: Item) => [
+  ...(isPoison(item) ? [poisonLine(item, poisonDc(props.catalog, entry))] : []),
+  ...(entry.harvested ? [harvestNote(props.catalog, entry, now())!] : []),
+  ...(entry.poisoned ? [poisonedText(props.catalog, entry)!] : []),
+];
+function takeHarvest(itemId: string, doses: number) {
+  if (inventory.value) state.commitWithUndo(harvest(inventory.value, props.catalog, itemId, doses, ids()));
+}
+function addExposure(itemId: string, doses: number) {
+  if (props.session.status === 'conflict') return;
+  const name = props.catalog.items.find(({ id }) => id === itemId)?.name ?? itemId;
+  props.session.choices.session = addAffliction(props.session.choices.session ?? emptySession(), props.catalog, { itemId, doses }, ids().id);
+  void props.session.flush();
+  flash(`${name} added to Afflictions at the table`);
+}
+/** The Preserve form: which harvested dose, and the Craft (alchemy) total typed so far. */
+const preserving = ref<{ key: string; total: number | string }>();
+const preserveError = ref('');
+const preservingEntry = computed(() => inventory.value?.entries.find(({ key }) => key === preserving.value?.key));
+function openPreserve(entry: InventoryEntry) {
+  preserveError.value = '';
+  preserving.value = { key: entry.key, total: '' };
+}
+function savePreserve() {
+  const form = preserving.value;
+  const entry = preservingEntry.value;
+  if (!form || !entry || !inventory.value) return;
+  const outcome = preservePoison(inventory.value, props.catalog, form.key, Number(form.total), hasFeat('natural-poison-harvester'), now());
+  if (!outcome.ok) {
+    preserveError.value = outcome.message;
+    return;
+  }
+  preserving.value = undefined;
+  state.commit(outcome, `Preserved ${state.displayName(entry)}`);
+}
 function openCustomizer(entry: InventoryEntry, item: Item) {
   customizing.value = entry;
   customizer.value?.open({ item, size: entry.size, strengthRating: entry.strengthRating, quantity: entry.quantity, entry });
@@ -249,8 +293,23 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
         </ul>
       </section>
 
+      <section v-if="preserving && preservingEntry" class="form-section equipment-block" aria-labelledby="preserve-heading">
+        <h2 id="preserve-heading">Preserve {{ state.displayName(preservingEntry) }}</h2>
+        <form class="uses-form" @submit.prevent="savePreserve">
+          <div class="field"><label for="preserve-total">Craft (alchemy) total</label>
+            <input id="preserve-total" v-model="preserving.total" type="number" step="1" inputmode="numeric" /></div>
+          <button type="submit" class="button button-primary">Preserve</button>
+          <button type="button" class="button button-secondary" @click="preserving = undefined">Cancel</button>
+          <p class="section-note">DC {{ poisonDc(catalog, preservingEntry) }}.<template v-if="hasFeat('natural-poison-harvester')"> +2 from Natural Poison Harvester (add it to your total).</template></p>
+          <p v-if="preserveError" class="error" role="alert">{{ preserveError }}</p>
+        </form>
+      </section>
+
       <section class="form-section equipment-block panel-carried" aria-labelledby="carried-heading">
-        <h2 id="carried-heading">Carried</h2>
+        <div class="container-heading">
+          <h2 id="carried-heading">Carried</h2>
+          <button type="button" class="button button-secondary" @click="harvestDialog?.open()">Harvest poison</button>
+        </div>
         <p v-if="!carried.length" class="section-note">Nothing carried.</p>
         <ul v-else class="equipment-list">
           <template v-for="{ entry, item } in carried" :key="entry.key">
@@ -262,10 +321,12 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                 <span v-if="state.notProficient(item, entry)" class="equipment-tag">Not proficient</span>
                 <span class="section-note">× {{ entry.quantity }}{{ usesText(entry) }} · {{ state.entryWeight(entry) }} lb · {{ formatCoins(state.entryValue(entry)) }}</span>
                 <span v-if="item.type === 'gear' && item.note" class="section-note">{{ item.note }}</span>
+                <span v-for="note in poisonNotes(entry, item)" :key="note" class="section-note poison-line">{{ note }}</span>
                 <span v-for="note in state.activationNotes(entry)" :key="note" class="section-note">{{ note }}</span>
                 <span v-for="note in state.abilityNotes(entry)" :key="note" class="section-note">{{ note }}</span>
               </div>
               <div class="equipment-actions">
+                <button v-if="entry.harvested && !spoiled(entry, now())" type="button" class="button button-secondary" @click="openPreserve(entry)">Preserve</button>
                 <button v-if="isHoldableGear(item)" type="button" class="button button-secondary"
                   @click="inventory && state.commit(equipAt(inventory, catalog, entry.key, { kind: 'hold' }))">Hold</button>
                 <EquipButton v-if="equippable(item)" :name="state.displayName(entry)" :location="suggestion(entry, item)"
@@ -322,6 +383,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
               <span v-if="state.notProficient(item, entry)" class="equipment-tag">Not proficient</span>
               <span class="section-note">× {{ entry.quantity }}{{ usesText(entry) }} · {{ formatCoins(state.entryValue(entry)) }}</span>
               <span v-if="item.type === 'gear' && item.note" class="section-note">{{ item.note }}</span>
+              <span v-for="note in poisonNotes(entry, item)" :key="note" class="section-note poison-line">{{ note }}</span>
               <span v-for="note in state.activationNotes(entry)" :key="note" class="section-note">{{ note }}</span>
             </div>
             <div class="equipment-actions">
@@ -407,7 +469,8 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
               <span class="equipment-name"><strong>{{ state.displayName(inside.entry) }}</strong>
                 <span v-if="state.notProficient(inside.item, inside.entry)" class="equipment-tag">Not proficient</span>
                 <span class="section-note">× {{ inside.entry.quantity }}</span>
-                <span v-if="inside.item.type === 'gear' && inside.item.note" class="section-note">{{ inside.item.note }}</span></span>
+                <span v-if="inside.item.type === 'gear' && inside.item.note" class="section-note">{{ inside.item.note }}</span>
+                <span v-for="note in poisonNotes(inside.entry, inside.item)" :key="note" class="section-note poison-line">{{ note }}</span></span>
               <button type="button" class="button button-secondary" @click="out(inside.entry)">Take out</button>
             </li>
           </ul>
@@ -435,4 +498,6 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
   </div>
   <EquipDialog v-if="inventory" ref="equipDialog" :catalog="catalog" :inventory="inventory" @confirm="equipAtLocation" />
   <ItemCustomizer ref="customizer" :catalog="catalog" :balance="balance" :looting="looting" :debt="debt" @submit="applyCustom" />
+  <HarvestPoisonDialog ref="harvestDialog" :catalog="catalog" :poison-use="poisonUse" :improved="hasFeat('improved-natural-poison-harvester')"
+    @harvest="takeHarvest" @exposed="addExposure" />
 </template>
