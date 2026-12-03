@@ -1,3 +1,5 @@
+## [1.54.1](https://github.com/bart-sysf/pf-cauldron/compare/v1.54.0...v1.54.1) (2026-12-03)
+
 # [1.54.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.53.0...v1.54.0) (2026-12-03)
 
 
