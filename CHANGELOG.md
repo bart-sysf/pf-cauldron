@@ -1,3 +1,10 @@
+# [1.46.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.45.0...v1.46.0) (2026-12-03)
+
+
+### Features
+
+* add character snapshots ([a080c52](https://github.com/bart-sysf/pf-cauldron/commit/a080c523a336e94442ee3e620981af7d7bd60623))
+
 # [1.45.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.44.0...v1.45.0) (2026-12-03)
 
 
