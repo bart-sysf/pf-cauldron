@@ -1,3 +1,15 @@
+# [1.45.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.44.0...v1.45.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* rank mandatory damage swaps before grip scaling ([16e356e](https://github.com/bart-sysf/pf-cauldron/commit/16e356e6299551df1106fb499d5a960245b1fa95))
+
+
+### Features
+
+* apply catalog ability substitutions to character sheets ([956a986](https://github.com/bart-sysf/pf-cauldron/commit/956a986346fcce7275defcf46f92c183dfce87af))
+
 # [1.44.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.43.0...v1.44.0) (2026-12-02)
 
 
