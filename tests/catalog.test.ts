@@ -124,6 +124,17 @@ describe('catalog', () => {
     const yaml = `kind: items\nentries:\n  - { id: test-item, name: Test, type: gear, section: substance, price: 1, weight: 0${consumable ? ', consumable: true' : ''}, onUse: ${JSON.stringify(onUse)} }\n`;
     expect(() => loadCatalog({ ...files(), 'test-item.yaml': yaml })).toThrow(error);
   });
+  it.each([
+    ['category: two-handed, hands: 2', true],
+    ['category: one-handed, hands: 2', true],
+    ['category: ranged, hands: 1', true],
+    ['category: light, hands: 1', false],
+  ] as const)('checks worn weapons: %s', (fields, rejected) => {
+    const yaml = `kind: items\nentries:\n  - { id: test-worn, name: Test, type: weapon, price: 1, weight: 1, proficiency: martial, ${fields}, damage: { small: "1d3", medium: "1d4" }, critical: { threat: 20, multiplier: 2 }, damageType: B, special: [], strength: full, groups: [], made: [metal], wornAttack: feet }\n`;
+    const load = () => loadCatalog({ ...files(), 'test-worn.yaml': yaml });
+    if (rejected) expect(load).toThrow(/wornAttack.*worn weapon/);
+    else expect(load).not.toThrow();
+  });
   it('keeps class feature names free of leftover sentences', () => {
     for (const entry of loadCatalog(files()).classes) {
       expect(entry.features.filter((name) => name.includes('\n') || name.endsWith('.')), entry.id).toEqual([]);

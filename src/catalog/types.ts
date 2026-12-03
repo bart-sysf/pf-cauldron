@@ -628,6 +628,17 @@ export interface Weapon extends ItemBase {
   made: WeaponMade[];
   finesse?: boolean;
   firearm?: FirearmWeapon;
+  /** A weapon worn on the body that attacks without a hand. */
+  wornAttack?: 'head' | 'feet' | 'tail';
+  /** A flat adjustment on attack rolls, such as the sea-knife's -2. */
+  attackModifier?: number;
+}
+export interface ShieldBash {
+  category: 'light' | 'one-handed';
+  damage: { small: string; medium: string };
+  damageType: string;
+  spiked?: { small: string; medium: string };
+  groups: WeaponGroup[];
 }
 export interface Ammunition extends ItemBase {
   type: 'ammunition'; bundle: number; made: WeaponMade[]; countsAs?: string; notFree?: true; firearm?: FirearmAmmo;
@@ -640,7 +651,7 @@ export interface Armor extends ItemBase {
 }
 export interface Shield extends ItemBase {
   type: 'shield'; bonus: number; maxDex?: number; checkPenalty: number; spellFailure: number;
-  proficiency: 'shields' | 'tower-shields'; attackPenalty?: number; handsFree?: boolean; made: ArmorMade[];
+  proficiency: 'shields' | 'tower-shields'; attackPenalty?: number; handsFree?: boolean; bash?: ShieldBash; made: ArmorMade[];
   fixed?: FixedGear; modes?: GearMode[];
 }
 export interface Gear extends ItemBase {

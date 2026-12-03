@@ -570,6 +570,12 @@ const weapon = z.strictObject({
   made: weaponMade,
   finesse: z.boolean().optional(),
   firearm: firearmWeapon.optional(),
+  /** A weapon worn on the body that attacks without a hand. */
+  wornAttack: z.enum(['head', 'feet', 'tail']).optional(),
+  /** A flat adjustment on attack rolls, such as the sea-knife's -2. */
+  attackModifier: z.number().int().min(-10).max(10).optional(),
+}).refine((value) => !value.wornAttack || (value.hands === 1 && value.category !== 'ranged' && value.category !== 'two-handed'), {
+  path: ['wornAttack'], message: 'a worn weapon is a one-handed or light melee weapon',
 });
 const ammunition = z.strictObject({
   ...itemBase, type: z.literal('ammunition'), bundle: z.number().int().min(1).max(1000),
@@ -599,6 +605,11 @@ const shield = z.strictObject({
   proficiency: z.enum(['shields', 'tower-shields']),
   attackPenalty: z.number().int().min(-20).max(0).optional(),
   handsFree: z.boolean().optional(),
+  /** The shield's bash attack; bucklers and tower shields have none. */
+  bash: z.strictObject({
+    category: z.enum(['light', 'one-handed']), damage: dicePair, damageType: z.string().trim().min(1),
+    spiked: dicePair.optional(), groups: z.array(weaponGroup),
+  }).optional(),
   made: armorMade,
   fixed: fixedGear, modes: gearModes,
 });

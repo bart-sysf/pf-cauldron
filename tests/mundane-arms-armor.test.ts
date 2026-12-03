@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { characterCatalog } from '../src/catalog/character-catalog';
 import { coreCatalog } from '../src/catalog/core';
 import { loadCatalog } from '../src/catalog/load';
@@ -301,8 +301,9 @@ it('leaves characters without the new gear unchanged', () => {
 });
 
 it('rejects a worn weapon that needs two hands or is ranged', () => {
-  const files = Object.fromEntries(['manifest.yaml', 'items-weapons.yaml'].map((name) =>
-    [`core/${name}`, readFileSync(new URL(`../src/data/pf1e/core/${name}`, import.meta.url), 'utf8')]));
+  const root = new URL('../src/data/pf1e/core/', import.meta.url);
+  const files = Object.fromEntries(readdirSync(root).filter((name) => name.endsWith('.yaml'))
+    .map((name) => [`core/${name}`, readFileSync(new URL(name, root), 'utf8')]));
   const bad = (fields: string) => `kind: items\nentries:\n  - { id: test-worn, name: Test, type: weapon, price: 1, weight: 1, proficiency: martial, ${fields}, damage: { small: "1d3", medium: "1d4" }, critical: { threat: 20, multiplier: 2 }, damageType: B, special: [], strength: full, groups: [], made: [metal], wornAttack: head }\n`;
   expect(() => loadCatalog({ ...files, 'core/test.yaml': bad('category: two-handed, hands: 2') })).toThrow(/wornAttack/);
   expect(() => loadCatalog({ ...files, 'core/test.yaml': bad('category: ranged, hands: 1') })).toThrow(/wornAttack/);
