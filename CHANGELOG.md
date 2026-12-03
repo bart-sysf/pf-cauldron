@@ -1,3 +1,15 @@
+# [1.55.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.54.1...v1.55.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* show one Ninja ki pool and selected trick rules ([09ee649](https://github.com/bart-sysf/pf-cauldron/commit/09ee649b4f9f91f6810eafe0a5aa876ca54c2d21))
+
+
+### Features
+
+* add the Ultimate Combat Ninja ([4e58597](https://github.com/bart-sysf/pf-cauldron/commit/4e585970358c6a05342e4c8625e4e4db8f3d89ae))
+
 ## [1.54.1](https://github.com/bart-sysf/pf-cauldron/compare/v1.54.0...v1.54.1) (2026-12-03)
 
 # [1.54.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.53.0...v1.54.0) (2026-12-03)
