@@ -8,15 +8,21 @@ const props = defineProps<TableProps>();
 const { state } = useTable(props);
 const { apply } = useTableUndo(props);
 const allStates = computed(() => [...props.result.states, ...props.result.stateChoices]);
+/** Encounter states without uses, such as studied combat, toggle here without spending anything. */
+const freeEncounterState = (id: string) => {
+  const state = props.catalog.features.find((feature) => feature.id === id)?.state;
+  return Boolean(state?.encounter && !state.stance && !state.story);
+};
 const blocks = computed(() => props.result.features.flatMap((feature) => {
-  if (!feature.state || feature.usesPer !== 'day' || feature.usesMax === undefined) return [];
+  const free = feature.usesPer === undefined && freeEncounterState(feature.id);
+  if (!feature.state || (!free && (feature.usesPer !== 'day' || feature.usesMax === undefined))) return [];
   const view = props.result.states.find(({ id }) => id === feature.state?.id);
   if (!view) return [];
-  const max = feature.usesMax;
-  const left = Math.max(0, max - (state.value.spentUses[feature.id] ?? 0));
+  const max = free ? undefined : feature.usesMax!;
+  const left = max === undefined ? undefined : Math.max(0, max - (state.value.spentUses[feature.id] ?? 0));
   return [{
-    id: feature.id, name: feature.name, view, max, left,
-    blocked: view.active ? undefined : dayStateBlocked(props.catalog, props.choices, feature.id, props.result),
+    id: feature.id, name: feature.name, view, max, left, free,
+    blocked: view.active || free ? undefined : dayStateBlocked(props.catalog, props.choices, feature.id, props.result),
     choices: props.result.stateChoices.filter(({ parent }) => parent === view.id).map((choice) => ({
       ...choice, text: feature.values.find(({ label }) => label === choice.name)?.text,
     })),
@@ -25,8 +31,8 @@ const blocks = computed(() => props.result.features.flatMap((feature) => {
 
 function toggle(block: typeof blocks.value[number], choiceId?: string) {
   if (block.blocked) return;
-  if (block.view.active && choiceId) {
-    const result = toggleStateIds(allStates.value, props.choices.activeStates ?? [], choiceId);
+  if (block.free || (block.view.active && choiceId)) {
+    const result = toggleStateIds(allStates.value, props.choices.activeStates ?? [], choiceId ?? block.view.id);
     if (result.note) apply({ session: state.value, activeStates: result.active }, result.note);
     return;
   }
@@ -42,7 +48,8 @@ function toggle(block: typeof blocks.value[number], choiceId?: string) {
     <div class="rage-block" :class="{ on: block.view.active }">
       <div class="rage-text">
         <strong>{{ block.name }}</strong>
-        <span class="section-note">{{ block.left }} of {{ block.max }} uses left today</span>
+        <span v-if="block.free" class="section-note">Ends with the encounter</span>
+        <span v-else class="section-note">{{ block.left }} of {{ block.max }} uses left today</span>
         <span v-if="block.blocked" class="section-note">{{ block.blocked }}</span>
       </div>
       <button type="button" class="switch" :aria-pressed="block.view.active" :disabled="Boolean(block.blocked)" @click="toggle(block)">
