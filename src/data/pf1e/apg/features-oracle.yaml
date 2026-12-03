@@ -1247,7 +1247,8 @@ entries:
       levelOf:
         - oracle
     summary: Use your Charisma modifier on Knowledge checks when it exceeds your Intelligence modifier.
-    effects: []
+    effects:
+      - { kind: ability-substitute, ability: cha, from: [int], target: skill, skill: knowledge, mode: best }
   - id: oracle-revelation-lore-mental-acuity
     name: Mental Acuity
     source:
@@ -1267,7 +1268,9 @@ entries:
       levelOf:
         - oracle
     summary: Use your Charisma modifier in place of Dexterity for Armor Class and Reflex saves. Armor still caps the modifier to Armor Class.
-    effects: []
+    effects:
+      - { kind: ability-substitute, ability: cha, from: [dex], target: ac }
+      - { kind: ability-substitute, ability: cha, from: [dex], target: ref }
   - id: oracle-revelation-lore-spontaneous-symbology
     name: Spontaneous Symbology
     source:
@@ -1405,7 +1408,9 @@ entries:
       levelOf:
         - oracle
     summary: Use Charisma in place of Dexterity for Armor Class and CMD when it gives a better modifier. Existing restrictions on Dexterity bonuses still apply.
-    effects: []
+    effects:
+      - { kind: ability-substitute, ability: cha, from: [dex], target: ac, mode: best }
+      - { kind: ability-substitute, ability: cha, from: [dex], target: cmd, mode: best }
   - id: oracle-revelation-nature-speak-with-animals
     name: Speak with Animals
     source:

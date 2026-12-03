@@ -29,7 +29,10 @@ const detail = computed(() => {
   const { bits } = skill;
   const rows: { text: string; session?: boolean; ignored?: boolean }[] = [{ text: `Ranks ${signed(skill.rank)}` }];
   if (bits.classBonus) rows.push({ text: `Class skill ${signed(bits.classBonus)}` });
-  if (bits.abilityModifier !== null) rows.push({ text: `${skill.ability.toUpperCase()} modifier ${signed(bits.abilityModifier)}` });
+  if (bits.abilityModifier !== null) {
+    const source = skill.abilitySource ? ` (${skill.abilitySource})` : '';
+    rows.push({ text: `${skill.ability.toUpperCase()} modifier ${signed(bits.abilityModifier)}${source}` });
+  }
   if (bits.focus) rows.push({ text: `Skill Focus ${signed(bits.focus)}` });
   if (bits.size) rows.push({ text: `Size ${signed(bits.size)}` });
   if (bits.penalty) rows.push({ text: `Armor check penalty ${signed(bits.penalty)}` });

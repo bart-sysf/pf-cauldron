@@ -64,6 +64,8 @@ shown as text.
 - `spell-grants-oracle.yaml` records the mystery and Haunted curse spells at their Oracle spell levels. The grants reuse the Open Game Content spell entries in the enabled sources. [Oracle](https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/oracle.html)
 - `feats.yaml` includes Extra Revelation (APG p. 158). `favored-class-options.yaml` includes the dwarf, gnome and human Oracle rewards. [APG feats](https://legacy.aonprd.com/advancedPlayersGuide/advancedFeats.html) · [Advanced races](https://legacy.aonprd.com/advancedPlayersGuide/advancedRaces.html)
 
+Lore Keeper, Sidestep Secret and Nature’s Whispers now use catalog effects for their ability substitutions.
+
 ## Witch
 
 Witch progression, spell overlays, 12 patrons, 27 hexes and Extra Hex are summarized from the [Advanced Player’s Guide Witch](https://legacy.aonprd.com/advancedPlayersGuide/baseClasses/witch.html) and [APG feats](https://legacy.aonprd.com/advancedPlayersGuide/advancedFeats.html#extra-hex). New spell stat lines retain individual PRD references in the text entries. Familiar profiles use the [published familiar statistics](https://legacy.aonprd.com/ultimateMagic/magic/newFamiliars.html) or the Bestiary’s dog and octopus with the young template, as directed by APG. The APG greensting scorpion benefit grants +2 initiative.

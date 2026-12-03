@@ -236,7 +236,8 @@ entries:
     name: "Planar Savant"
     source: { kind: "option", optionIds: ["uca-trait-planar-savant"], levelOf: [] }
     summary: "Use your Charisma modifier instead of Intelligence on Knowledge (planes) checks."
-    effects: []
+    effects:
+      - { kind: "ability-substitute", ability: "cha", from: ["int"], target: "skill", skill: "knowledge-planes" }
   - id: "uca-trait-principled"
     name: "Principled"
     source: { kind: "option", optionIds: ["uca-trait-principled"], levelOf: [] }
@@ -431,13 +432,15 @@ entries:
     name: "Pragmatic Activator"
     source: { kind: "option", optionIds: ["uca-trait-pragmatic-activator"], levelOf: [] }
     summary: "Use your Intelligence modifier instead of Charisma on Use Magic Device checks."
-    effects: []
+    effects:
+      - { kind: "ability-substitute", ability: "int", from: ["cha"], target: "skill", skill: "use-magic-device" }
   - id: "uca-trait-precise-treatment"
     name: "Precise Treatment"
     source: { kind: "option", optionIds: ["uca-trait-precise-treatment"], levelOf: [] }
     summary: "+1 trait bonus on Heal checks. Use your Intelligence modifier instead of Wisdom on Heal checks."
     effects:
       - { kind: "skill-modifier", skill: "heal", value: 1, bonusType: "trait" }
+      - { kind: "ability-substitute", ability: "int", from: ["wis"], target: "skill", skill: "heal" }
   - id: "uca-trait-reluctant-apprentice"
     name: "Reluctant Apprentice"
     source: { kind: "option", optionIds: ["uca-trait-reluctant-apprentice"], levelOf: [] }
@@ -542,6 +545,7 @@ entries:
     summary: "Intimidate is always a class skill. Use your Intelligence modifier instead of Charisma on Intimidate checks."
     effects:
       - { kind: "class-skill", skill: "intimidate" }
+      - { kind: "ability-substitute", ability: "int", from: ["cha"], target: "skill", skill: "intimidate" }
   - id: "uca-trait-civilized"
     name: "Civilized"
     source: { kind: "option", optionIds: ["uca-trait-civilized"], levelOf: [] }

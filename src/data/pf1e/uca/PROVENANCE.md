@@ -39,3 +39,5 @@ Ultimate Campaign is on by default. Turn it off per character in Settings.
 
 The sheet computes the bonuses it has a statistic for. The rest of each entry is
 shown as text.
+
+Planar Savant, Pragmatic Activator, Precise Treatment and Bruising Intellect now use their alternate skill abilities on the sheet.

@@ -348,7 +348,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       register(stateLocations, id, `${entryLocation('features', feature.id)}.state.choices.${index}.id`, 'state ID');
     });
   }
-  const skillTargets = new Set([...skills, 'knowledge', 'craft', 'perform', 'all']);
+  const substituteSkills = new Set([...skills, 'knowledge', 'craft', 'perform']);
+  const skillTargets = new Set([...substituteSkills, 'all']);
   const equipmentStates = new Set(['equipment-unarmored', 'equipment-not-heavy']);
   const optionGates = new Set<string>([...combatOptionGates, ...sessionGates]);
   const weaponTargets = new Set([
@@ -382,7 +383,10 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         references(`${at}.skills`, effect.skills, skills);
       }
       if (effect.kind === 'skill-unavailable') references(`${at}.except`, effect.except, skills);
-      else if ('skill' in effect) references(`${at}.skill`, [effect.skill], effect.kind === 'skill-focus' ? skills : skillTargets);
+      else if ('skill' in effect && effect.skill !== undefined) {
+        const targets = effect.kind === 'skill-focus' ? skills : effect.kind === 'ability-substitute' ? substituteSkills : skillTargets;
+        references(`${at}.skill`, [effect.skill], targets);
+      }
       if ('when' in effect) {
         for (const gate of gateIds(effect.when)) {
           if (!stateLocations.has(gate) && !equipmentStates.has(gate) && !optionGates.has(gate)) {
@@ -395,6 +399,9 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       }
       if (effect.kind === 'weapon-critical') references(`${at}.weapon`, [effect.weapon], weaponTargets);
       if (effect.kind === 'stat-modifier' && effect.weapon) references(`${at}.weapon`, [effect.weapon], weaponTargets);
+      if (effect.kind === 'ability-substitute' && effect.weapon && effect.weapon !== 'deity-favored') {
+        references(`${at}.weapon`, [effect.weapon], weaponTargets);
+      }
     });
   }
   for (const entry of catalog.classes) {

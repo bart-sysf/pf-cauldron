@@ -130,3 +130,33 @@ The APG Witch prepares from the familiar’s separate spell collection. The APG 
 The APG Alchemist keeps a class-specific formula book, mixes extracts and brews eligible known formulae as potions. Extract progression does not satisfy spellcasting prerequisites or permit scroll and wand creation. Infusion records the recipient while keeping the daily slot committed; Combine Extracts spends one slot two levels above the higher formula. Rest starts the next preparation day and clears recipient and consumption state. Bomb throws use a shared daily counter. Mutagen doses, derived bonuses and remaining in-game time are shared between Combat and Today. Use Start my turn or Advance mutagen time to advance the timer; ending an encounter preserves it. Discovery cards describe effects the player resolves at the table. APG source toggles suspend actions and effects while retaining stored choices and doses. Keep character exports before opening Alchemist records in an older build.
 
 The Ultimate Combat Gunslinger advances through level 20, with firearm training and deed choices on the character sheet. In emerging or commonplace gun settings, claim the battered starting firearm in Inventory. You can sell it for the rolled scrap value or restore it through Gunsmithing in Craft. In At the table, use **Grit and deeds** to track the Gunslinger or Amateur Gunslinger pool, record recoveries, and spend grit on deeds. Undo restores grit together with any recorded change to your character or inventory.
+
+## Substitute an ability
+
+Use `ability-substitute` when a rule uses a different ability modifier for an existing statistic.
+
+| Field | Values |
+| --- | --- |
+| `kind` | `ability-substitute` |
+| `ability` | The new ability, one of `str`, `dex`, `con`, `int`, `wis` or `cha` |
+| `from` | One or more ordinary abilities the effect can replace. Omit the new ability from this list. |
+| `target` | `skill`, `fort`, `ref`, `will`, `ac`, `cmb`, `cmd`, `initiative`, `attack` or `damage` |
+| `skill` | Required for `skill` only. Use a skill ID or the `knowledge`, `craft` or `perform` family. |
+| `mode` | Omit for a mandatory replacement. Use `best` when the new ability applies only if it gives a higher value. |
+| `weapon` | Optional weapon ID or `deity-favored`, which uses the character's chosen deity's favored weapon. |
+| `attack` | Optional attack mode, one of `melee`, `thrown` or `ranged`. |
+| `oneHanded` | Optional `true`. Requires the main-hand grip, a free off hand and no worn shield. |
+
+The weapon fields apply to `attack` and `damage` only. The sheet checks `from` against the ordinary ability for the stat or weapon line, including Weapon Finesse for melee attacks. It uses the highest applicable mandatory replacement first, with ties going to the first in record order. An applicable `best` effect can then replace that result if its value is strictly higher. Weapon damage swaps apply to melee and thrown weapons with `strength: full`. They compare the damage contribution after grip scaling, including half damage in the off hand and one-and-a-half damage with a qualifying two-handed grip.
+
+Pragmatic Activator always uses Intelligence for Use Magic Device.
+
+```yaml
+- { kind: ability-substitute, ability: int, from: [cha], target: skill, skill: use-magic-device }
+```
+
+Fencing Grace uses Dexterity for melee damage with a one-handed rapier when it gives a higher value.
+
+```yaml
+- { kind: ability-substitute, ability: dex, from: [str], target: damage, weapon: rapier, attack: melee, oneHanded: true, mode: best }
+```

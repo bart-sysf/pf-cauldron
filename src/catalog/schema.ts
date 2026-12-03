@@ -132,10 +132,27 @@ const castingScore = z.strictObject({
 const domainCasterLevel = z.strictObject({
   kind: z.literal('domain-caster-level'), options: z.array(id).min(1), value: z.number().int().min(1).max(10),
 });
+const substituteTarget = z.enum(['skill', 'fort', 'ref', 'will', 'ac', 'cmb', 'cmd', 'initiative', 'attack', 'damage']);
+const abilitySubstitute = z.strictObject({
+  kind: z.literal('ability-substitute'),
+  ability,
+  from: z.array(ability).min(1),
+  target: substituteTarget,
+  skill: id.optional(),
+  mode: z.literal('best').optional(),
+  weapon: id.optional(),
+  attack: z.enum(['melee', 'thrown', 'ranged']).optional(),
+  oneHanded: z.literal(true).optional(),
+}).refine((effect) => (effect.target === 'skill') === (effect.skill !== undefined),
+  { path: ['skill'], error: 'A skill substitute needs skill, and only skill targets take it.' })
+  .refine((effect) => !effect.from.includes(effect.ability), { path: ['from'], error: 'from must not contain ability.' })
+  .refine((effect) => effect.target === 'attack' || effect.target === 'damage' || (!effect.weapon && !effect.attack && !effect.oneHanded),
+    { path: ['target'], error: 'weapon, attack and oneHanded apply to attack and damage targets only.' });
+
 const characterEffect = z.discriminatedUnion('kind', [
   skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
-  extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel,
+  extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel, abilitySubstitute,
 ]);
 
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });
@@ -222,7 +239,7 @@ const choiceOption = z.strictObject({
   effects: z.array(z.discriminatedUnion('kind', [
     abilityAdjustment.extend({ ability }), skillRanks, statModifier, skillModifier, skillFocus, grantFeat, proficiency,
     abilityBonus, classSkill, untrainedSkill, skillSubstitute, defense, ruleFeature, languageEffect,
-    featureModifier, extraChoice,
+    featureModifier, extraChoice, abilitySubstitute,
   ])),
 });
 

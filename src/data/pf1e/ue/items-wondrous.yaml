@@ -52,6 +52,7 @@ entries:
     note: "Use Str in place of Dex for thrown attacks and add 10 ft. to their range increment. Proficient thrown weapons gain returning, except improvised or splash weapons."
     effects:
       - { kind: "ability-bonus", ability: "str", value: 4, bonusType: "enhancement" }
+      - { kind: "ability-substitute", ability: "str", from: ["dex"], target: "attack", attack: "thrown" }
   - id: belt-of-mighty-hurling-lesser
     name: "Belt of mighty hurling, lesser"
     type: wondrous
@@ -61,6 +62,7 @@ entries:
     note: "Use Strength instead of Dexterity on thrown weapon attack rolls and add 10 ft. to thrown weapon range increments."
     effects:
       - { kind: "ability-bonus", ability: "str", value: 2, bonusType: "enhancement" }
+      - { kind: "ability-substitute", ability: "str", from: ["dex"], target: "attack", attack: "thrown" }
   - id: belt-of-stoneskin
     name: "Belt of stoneskin"
     type: wondrous

@@ -126,6 +126,16 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
     case 'starting-wealth': return effect.fixed ? `Starting wealth ${effect.gp} gp` : `+${effect.gp} gp starting wealth`;
     case 'skill-ranks': return `+${effect.value} skill ${effect.value === 1 ? 'rank' : 'ranks'}`;
     case 'ability-adjustment': return `${effect.value >= 0 ? '+' : ''}${effect.value} ${effect.ability === 'chosen' ? 'chosen ability' : abilityNames[effect.ability]}`;
+    case 'ability-substitute': {
+      const { target, skill, weapon } = effect;
+      const name = target === 'skill'
+        ? skillName ?? catalog?.skills.find(({ id }) => id === skill)?.name ?? capital((skill ?? '').replaceAll('-', ' '))
+        : target === 'fort' || target === 'ref' || target === 'will' ? `${stats[target]}s` : stats[target];
+      const condition = weapon === 'deity-favored' ? " with your deity's favored weapon"
+        : weapon ? ` with ${catalog?.items.find(({ id }) => id === weapon)?.name ?? capital(weapon.replaceAll('-', ' '))}` : '';
+      const from = effect.from.map((ability) => abilityNames[ability]).join(' or ');
+      return `Use ${abilityNames[effect.ability]} instead of ${from} for ${name}${condition}${effect.mode === 'best' ? ' when it is higher' : ''}`;
+    }
     case 'ability-bonus': return `${amountText(effect.value)} ${abilityNames[effect.ability]}`;
     case 'class-skill': return `${skillName ?? effect.skill} is a class skill`;
     case 'untrained-skill': return `${skillName ?? effect.skill} can be used untrained`;

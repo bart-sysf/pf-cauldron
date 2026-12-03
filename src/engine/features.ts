@@ -1,9 +1,10 @@
+import { abilityAbbr, chooseAbility } from './ability-substitution';
 import { traitGrant } from './character-traits';
 import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
-import { combatOptionGates, gateIds, weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, type FeatureValue, type Race, type Skill } from '../catalog/types';
+import { combatOptionGates, gateIds, weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, type FeatureValue, type Race, type Skill, type SubstituteTarget } from '../catalog/types';
 import type { Inventory, TableSession } from './character';
 import {
-  buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, type TwoWeapon, type WeaponEffect, type WeaponLine,
+  buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, type TwoWeapon, type WeaponEffect, type WeaponLine, type WeaponSubstitute,
 } from './equipment';
 import { stack, type TypedValue } from './modifiers';
 import { mergeClassFeatures } from './multiclass';
@@ -154,6 +155,7 @@ export interface SheetInput {
   totalLevel: number;
   selected: ReadonlySet<string>;
   oracleCurseLevel?: number;
+  deityFavoredWeapon?: string;
   nonproficiencyReductions?: ReadonlyMap<string, number>;
   feats: ReadonlySet<string>;
   /** Race feature ids replaced by alternate racial traits. */
@@ -456,15 +458,25 @@ export function evaluateSheet(input: SheetInput) {
 
   const str = current.str.modifier;
   const dex = current.dex.modifier;
-  const cha = current.cha.modifier;
-  const sidestep = input.selected.has('oracle-revelation-lore-sidestep-secret');
-  const natureWhispers = input.selected.has('oracle-revelation-nature-natures-whispers') && dex !== null && cha !== null && cha > dex;
-  const loreKeeper = input.selected.has('oracle-revelation-lore-lore-keeper');
-  const acAbility = sidestep || natureWhispers ? cha : dex;
-  const reflexAbility = sidestep ? cha : dex;
-  const cmdAbility = natureWhispers ? cha : dex;
+  const abilitySubstitutes = entries.flatMap(({ effect, source }) => effect.kind === 'ability-substitute'
+    ? [{ ...effect, source, best: effect.mode === 'best' }] : []);
+  const choice = (ordinary: AbilityId, target: SubstituteTarget, skill?: string) =>
+    chooseAbility(ordinary, abilitySubstitutes.filter((sub) => sub.target === target
+      && (skill === undefined || (sub.skill !== undefined && matchesSkill(sub.skill, skill)))), modifiers);
+  const acChoice = choice('dex', 'ac');
+  const cmdChoice = choice('dex', 'cmd');
+  const saveChoices = { fort: choice('con', 'fort'), ref: choice('dex', 'ref'), will: choice('wis', 'will') };
+  const saveAbility = ({ ability, source }: typeof acChoice) => ({ ability, ...(source !== undefined ? { source } : {}) });
+  const saveAbilities = {
+    fort: saveAbility(saveChoices.fort), ref: saveAbility(saveChoices.ref), will: saveAbility(saveChoices.will),
+  };
+  const acAbility = acChoice.modifier;
+  const fortAbility = saveChoices.fort.modifier;
+  const reflexAbility = saveChoices.ref.modifier;
+  const willAbility = saveChoices.will.modifier;
+  const cmbAbility = choice('str', 'cmb').modifier;
+  const initAbility = choice('dex', 'initiative').modifier;
   const con = current.con.modifier;
-  const wis = current.wis.modifier;
   const sizeModifier = small ? 1 : 0;
   const specialSize = small ? -1 : 0;
   const bab = input.hasClass ? input.base.bab : null;
@@ -474,7 +486,10 @@ export function evaluateSheet(input: SheetInput) {
   const shieldBonus = stack(acModifiers.filter(({ bonusType }) => bonusType === 'shield'));
   const maxDexCaps = [gear.armor?.maxDex, gear.shield?.maxDex, loadMaxDex(load.category)].filter((value) => value !== undefined);
   const maxDex = maxDexCaps.length ? Math.min(...maxDexCaps) : undefined;
-  const dexToAc = acAbility === null ? null : maxDex === undefined ? acAbility : Math.min(acAbility, maxDex);
+  const capAbility = (modifier: number | null) => modifier === null || maxDex === undefined ? modifier : Math.min(modifier, maxDex);
+  const dexToAc = capAbility(acAbility);
+  // Apply the cap to substituted CMD contributions while preserving the ordinary CMD calculation.
+  const cmdAbility = cmdChoice.source === undefined ? cmdChoice.modifier : capAbility(cmdChoice.modifier);
   const armorCheck = (gear.armor?.checkPenalty ?? 0) + (gear.shield?.checkPenalty ?? 0);
   const checkPenalty = Math.min(armorCheck, loadCheckPenalty(load.category));
   const proficient = equipment?.proficiencies;
@@ -506,15 +521,15 @@ export function evaluateSheet(input: SheetInput) {
   if (speed !== null) speed += situationalSpeed;
   const stats = {
     hp,
-    initiative: dex === null ? null : dex + stat('initiative'),
+    initiative: initAbility === null ? null : initAbility + stat('initiative'),
     ac,
     touchAc: ac === null ? null : ac - natural - armorBonus - shieldBonus,
     flatFootedAc: ac === null || fullAc === null || dexToAc === null ? null : flatFootedKept ? ac : fullAc - Math.max(0, dexToAc) - dodge,
     bab,
-    fort: input.hasClass && con !== null ? input.base.fort + con + stat('fort', 'saves') : null,
+    fort: input.hasClass && fortAbility !== null ? input.base.fort + fortAbility + stat('fort', 'saves') : null,
     ref: input.hasClass && reflexAbility !== null ? input.base.ref + reflexAbility + stat('ref', 'saves') : null,
-    will: input.hasClass && wis !== null ? input.base.will + wis + stat('will', 'saves') : null,
-    cmb: bab === null || str === null ? null : bab + cmbAdjustment + str + specialSize + stat('cmb'),
+    will: input.hasClass && willAbility !== null ? input.base.will + willAbility + stat('will', 'saves') : null,
+    cmb: bab === null || cmbAbility === null ? null : bab + cmbAdjustment + cmbAbility + specialSize + stat('cmb'),
     cmd: bab === null || str === null || cmdAbility === null ? null
       : 10 + bab + str + (deniedDex ? Math.min(0, cmdAbility) : cmdAbility) + specialSize
         + stack(acModifiers.filter(({ bonusType = 'untyped', value }) =>
@@ -532,21 +547,19 @@ export function evaluateSheet(input: SheetInput) {
   const skillTotals = catalog.skills.map((skill: Skill) => {
     const rank = Object.hasOwn(input.ranks, skill.id) ? input.ranks[skill.id] : 0;
     const classSkill = input.classSkills.has(skill.id) || found('class-skill', skill.id);
-    const ordinary = current[skill.ability].modifier;
-    const useCharisma = loreKeeper && skill.id.startsWith('knowledge-') && cha !== null && ordinary !== null && cha > ordinary;
-    const ability = useCharisma ? cha : ordinary;
+    const { ability, modifier, source } = choice(skill.ability, 'skill', skill.id);
     const unavailable = skill.trainedOnly && !rank && !found('untrained-skill', skill.id);
     const passive = stack([...bySkill].filter(([target]) => matchesSkill(target, skill.id)).flatMap(([, list]) => list));
     const focus = entries.some(({ effect }) => effect.kind === 'skill-focus' && effect.skill === skill.id) ? (rank >= 10 ? 6 : 3) : 0;
     const sizeBonus = small ? ({ stealth: 4, fly: 2 } as Record<string, number>)[skill.id] ?? 0 : 0;
     const penalty = skill.ability === 'str' || skill.ability === 'dex' ? checkPenalty : 0;
-    const total = ability === null || unavailable ? null
-      : ability + rank + (classSkill && rank ? 3 : 0) + passive + focus + sizeBonus + penalty;
+    const total = modifier === null || unavailable ? null
+      : modifier + rank + (classSkill && rank ? 3 : 0) + passive + focus + sizeBonus + penalty;
     const block = blocks.find((effect) => effect.abilities.includes(skill.ability) && !effect.except.includes(skill.id));
     const parts = partsOf([...bySkill].filter(([target]) => matchesSkill(target, skill.id)).flatMap(([, list]) => list));
     return {
-      ...skill, ...(useCharisma ? { ability: 'cha' as const } : {}), rank, classSkill, unavailable, total, parts,
-      bits: { classBonus: classSkill && rank ? 3 : 0, abilityModifier: ability, focus, size: sizeBonus, penalty },
+      ...skill, ability, ...(source !== undefined ? { abilitySource: source } : {}), rank, classSkill, unavailable, total, parts,
+      bits: { classBonus: classSkill && rank ? 3 : 0, abilityModifier: modifier, focus, size: sizeBonus, penalty },
       blocked: block ? `Unavailable while ${stateNames.get(block.when)}` : undefined,
     };
   });
@@ -576,10 +589,17 @@ export function evaluateSheet(input: SheetInput) {
     const sources = abilityEffects[id].map(({ source, value }) => `${source} ${signed(value)}`);
     return `${name} ${current[id].score}${sources.length ? ` (${sources.join(', ')})` : ''}`;
   };
+  const weaponSubstitutes = abilitySubstitutes.flatMap<WeaponSubstitute>(({ target, ability, from, weapon, attack, oneHanded, best, source }) => {
+    if (target !== 'attack' && target !== 'damage') return [];
+    const match = weapon === 'deity-favored' ? input.deityFavoredWeapon : weapon;
+    const modifier = modifiers[ability];
+    if (modifier === null || (weapon === 'deity-favored' && !match)) return [];
+    return [{ target, ability, from, weapon: match, attack, oneHanded, best, source, modifier }];
+  });
   const weaponView = equipment ? buildWeaponView({
     catalog, inventory: enhancedInventory(catalog, inventory, magusLevel, input.magusEnhancement),
     size, strength: str, dexterity: dex, melee: stats.melee, ranged: stats.ranged, shield: gear.shield,
-    iterativeAttacks: equipment.iterativeAttacks, effects: weaponEffects, alwaysDamage: stack(alwaysDamage), alwaysMeleeDamage: stack(meleeDamage),
+    iterativeAttacks: equipment.iterativeAttacks, effects: weaponEffects, substitutes: weaponSubstitutes, alwaysDamage: stack(alwaysDamage), alwaysMeleeDamage: stack(meleeDamage),
     criticalWeapons: new Set(entries.flatMap(({ effect }) => effect.kind === 'weapon-critical' ? [effect.weapon] : [])),
     gunTraining: new Set([...input.selected].flatMap((id) => id.startsWith('gunslinger-training-') ? [id.slice('gunslinger-training-'.length)] : [])),
     finesse: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'weapon-finesse'),
@@ -605,16 +625,17 @@ export function evaluateSheet(input: SheetInput) {
   const magusUnarmed = magusLevel && combat ? weaponView.lines.find(({ key }) => key === 'unarmed-strike') : undefined;
   const weapons = magusUnarmed && !showUnarmed ? weaponView.lines.filter((line) => line !== magusUnarmed) : weaponView.lines;
   // What makes up AC and speed, for the Combat view.
-  const acParts: { label: string; value: number }[] = [
+  type AcPart = { label: string; value: number; source?: string };
+  const acParts = ([
     ...(gear.armor ? [{ label: gear.armor.name, value: gear.armor.bonus }] : []),
     ...partsOf(acModifiers.filter(({ bonusType }) => bonusType === 'shield'))
       .filter(({ ignored }) => !ignored).map(({ source, value }) => ({ label: source, value })),
-    ...(dexToAc !== null && !(deniedDex && dexToAc > 0) ? [{ label: sidestep || natureWhispers ? 'Cha' : 'Dex', value: dexToAc }] : []),
+    ...(dexToAc !== null && !(deniedDex && dexToAc > 0) ? [{ label: abilityAbbr(acChoice.ability), value: dexToAc, ...(acChoice.source !== undefined ? { source: acChoice.source } : {}) }] : []),
     ...(sizeModifier ? [{ label: 'Size', value: sizeModifier }] : []),
     ...partsOf(acModifiers.filter(({ bonusType }) => bonusType !== 'armor' && bonusType !== 'shield'))
       .filter(({ ignored, bonusType, value }) => !ignored && !(deniedDex && bonusType === 'dodge' && value > 0))
       .map(({ source, value }) => ({ label: source, value })),
-  ].filter(({ value }) => value !== 0);
+  ] as AcPart[]).filter(({ value, source }) => value !== 0 || source !== undefined);
   const speedInfo = {
     base: racialSpeed,
     parts: partsOf(byStat.get('speed') ?? []).filter(({ ignored }) => !ignored),
@@ -774,7 +795,7 @@ export function evaluateSheet(input: SheetInput) {
     .map(({ view }) => view), classSources, [...classLevels].map(([id, level]) => ({
     id, level, name: catalog.classes.find((entry) => entry.id === id)?.name ?? id,
   })));
-  return { stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, saveParts,
+  return { stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, saveAbilities, saveParts,
     rangedParts: partsOf([...byStat.get('attack') ?? [], ...byStat.get('ranged') ?? []]),
     damageParts: partsOf(alwaysDamage), meleeDamageParts: partsOf(meleeDamage),
     skills, conditionals, defenses, features, states, stateChoices, active, equipment: equipmentView, grit };

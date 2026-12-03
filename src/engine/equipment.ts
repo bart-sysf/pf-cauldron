@@ -1,4 +1,4 @@
-import { weaponGroupNames, type Armor, type Catalog, type CombatFlag, type Effect, type Item, type Shield, type Weapon, type WeaponGroup } from '../catalog/types';
+import { weaponGroupNames, type AbilityId, type Armor, type Catalog, type CombatFlag, type Effect, type Item, type Shield, type Weapon, type WeaponGroup } from '../catalog/types';
 import type { Inventory, InventoryEntry, TableSession } from './character';
 import { optionDamage, twoWeaponPenalties } from './combat';
 import type { ModifierPart } from './features';
@@ -6,6 +6,7 @@ import { customName, effectiveGear, entryWeight, gearEffects, isBasicAmmo, weapo
 import { stack, type TypedValue } from './modifiers';
 import { isWeaponProficient, type ProficiencyContext } from './proficiency';
 import { staffWeaponType } from './staves';
+import { abilityAbbr, chooseAbilityValue, type Substitute } from './ability-substitution';
 
 export type LoadCategory = 'light' | 'medium' | 'heavy' | 'over';
 export interface Load {
@@ -248,6 +249,14 @@ export interface WeaponEffect {
   group?: WeaponGroup;
 }
 
+export interface WeaponSubstitute extends Substitute {
+  target: 'attack' | 'damage';
+  modifier: number;
+  weapon?: string;
+  attack?: 'melee' | 'thrown' | 'ranged';
+  oneHanded?: true;
+}
+
 export interface WeaponLineInput {
   catalog: Catalog;
   inventory: Inventory | undefined;
@@ -259,6 +268,7 @@ export interface WeaponLineInput {
   shield?: Shield;
   iterativeAttacks: number[];
   effects: WeaponEffect[];
+  substitutes?: readonly WeaponSubstitute[];
   criticalWeapons: ReadonlySet<string>;
   gunTraining?: ReadonlySet<string>;
   /** Total of damage conditionals that always apply. */
@@ -333,6 +343,8 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   const { catalog, size, strength, dexterity, iterativeAttacks } = input;
   if (strength === null || dexterity === null || input.melee === null || input.ranged === null || !iterativeAttacks.length) return { lines: [] };
   const combat = input.combat;
+  const offHandBusy = Boolean(input.shield) || input.inventory?.entries.some(({ location, grip }) =>
+    location === 'equipped' && grip === 'off');
   const lines: WeaponLine[] = [];
   const effectTotal = (weapon: Weapon, stat: WeaponEffect['stat']) => {
     const own = stack(input.effects.filter((effect) => effect.stat === stat && effect.weapon === staffWeaponType(weapon)));
@@ -363,7 +375,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     return undefined;
   };
   /** One weapon's line. `damageGrip` is the grip that decides Strength damage. */
-  const make = (key: string, weapon: Weapon, entry: Pick<InventoryEntry, 'size' | 'strengthRating' | 'broken' | 'breakCause'> & Partial<CustomEntry>,
+  const make = (key: string, weapon: Weapon, entry: Pick<InventoryEntry, 'size' | 'strengthRating' | 'broken' | 'breakCause' | 'grip'> & Partial<CustomEntry>,
     grip: NonNullable<InventoryEntry['grip']>, mode: 'melee' | 'thrown' | 'ranged', inHand: boolean,
     unarmed?: { damage?: string }, damageGrip: NonNullable<InventoryEntry['grip']> = grip): WeaponLine => {
     const notes: string[] = [];
@@ -374,18 +386,29 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const endBonus = (enhancement: number) => Math.max(enhancement, custom?.masterwork ? 1 : 0);
     const eligible = weapon.category === 'light' || weapon.category === 'unarmed' || weapon.finesse;
     const finesse = mode === 'melee' && input.finesse && eligible && entry.size === size;
+    const matching = input.substitutes?.filter((sub) => (!sub.weapon || sub.weapon === staffWeaponType(weapon))
+      && (!sub.attack || sub.attack === mode)
+      && (!sub.oneHanded || (grip === 'main' && (entry.grip ?? grip) === 'main' && !offHandBusy))) ?? [];
+    const ordinaryAttack: AbilityId = mode !== 'melee' || (finesse && dexterity > strength) ? 'dex' : 'str';
+    const ordinaryAttackModifier = ordinaryAttack === 'dex' ? dexterity : strength;
+    const attackChoice = chooseAbilityValue({ ability: ordinaryAttack, modifier: ordinaryAttackModifier },
+      matching.filter(({ target }) => target === 'attack'));
+    const attackDelta = (attackChoice.modifier ?? ordinaryAttackModifier) - ordinaryAttackModifier;
     const sheetParts = combat ? (mode === 'melee' ? combat.attackParts.melee : combat.attackParts.ranged) : [];
-    let base = (mode === 'melee' ? input.melee : input.ranged)!;
-    if (finesse) base = base - strength + Math.max(strength, dexterity) + (input.shield?.checkPenalty ?? 0);
+    const finesseDelta = finesse ? Math.max(strength, dexterity) - strength + (input.shield?.checkPenalty ?? 0) : 0;
+    const base = (mode === 'melee' ? input.melee : input.ranged)! + finesseDelta + attackDelta;
     const enhancementBonus = endBonus(custom?.enhancement[0] ?? 0);
     let total = base + effectTotal(weapon, 'attack') + enhancementBonus;
     if (combat) {
       const usesDex = mode !== 'melee';
       attackParts.push({ label: 'Base attack bonus', value: combat.bab });
       attackParts.push({ label: usesDex ? combat.abilityLabels.dex : combat.abilityLabels.str, value: usesDex ? dexterity : strength });
-      if (finesse) {
-        const swap = Math.max(strength, dexterity) - strength + (input.shield?.checkPenalty ?? 0);
-        if (swap) attackParts.push({ label: 'Weapon Finesse (Dex instead of Str)', value: swap });
+      if (finesseDelta) attackParts.push({ label: 'Weapon Finesse (Dex instead of Str)', value: finesseDelta });
+      if (attackDelta) {
+        attackParts.push({
+          label: `${attackChoice.source} (${abilityAbbr(attackChoice.ability)} instead of ${abilityAbbr(ordinaryAttack)})`,
+          value: attackDelta,
+        });
       }
       if (size === 'small') attackParts.push({ label: 'Small size', value: 1 });
       for (const part of sheetParts) {
@@ -436,7 +459,13 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     if (multiplier) notes.push(`Mounted charge: ×${multiplier} damage`);
 
     const rating = adaptive ? Math.max(0, strength) : entry.strengthRating;
-    const strengthPart = strengthDamage(weapon, mode, damageGrip, strength, rating);
+    const ordinaryDamage = strengthDamage(weapon, mode, damageGrip, strength, rating);
+    const damageSubstitutes = weapon.strength === 'full' && mode !== 'ranged'
+      ? matching.filter(({ target }) => target === 'damage').map((sub) => ({
+        ...sub, modifier: strengthDamage(weapon, mode, damageGrip, sub.modifier, rating),
+      })) : [];
+    const damageChoice = chooseAbilityValue({ ability: 'str', modifier: ordinaryDamage }, damageSubstitutes);
+    const strengthPart = damageChoice.modifier ?? ordinaryDamage;
     const optionPart = combat ? optionDamage({ options: combat.options } as TableSession, combat.bab, mode, damageGrip, isLight(weapon)) : 0;
     const weaponDamage = effectTotal(weapon, 'damage');
     const brokenDamage = entry.broken ? -2 : 0;
@@ -445,7 +474,10 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const trainingDamage = trained ? dexterity : 0;
     const flat = strengthPart + weaponDamage + sheetDamage + (materialDamage?.value ?? 0) + optionPart + brokenDamage + trainingDamage;
     if (combat) {
-      damageParts.push({ label: strengthLabel(weapon, mode, damageGrip, strength), value: strengthPart });
+      const label = damageChoice.source
+        ? `${abilityAbbr(damageChoice.ability)} (${damageChoice.source})`
+        : strengthLabel(weapon, mode, damageGrip, strength);
+      damageParts.push({ label, value: strengthPart });
       if (optionPart) {
         const picked = combat.options ?? {};
         const name = mode === 'melee' ? 'Power Attack' : picked['deadly-aim'] && picked['point-blank-shot'] ? 'Deadly Aim and Point-Blank Shot'
