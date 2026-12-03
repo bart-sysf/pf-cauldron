@@ -1,3 +1,14 @@
+# [1.47.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.46.0...v1.47.0) (2026-12-03)
+
+
+### Features
+
+* add the specific magic armor and shields ([58d225a](https://github.com/bart-sysf/pf-cauldron/commit/58d225ae422a02cd4470dfbf282eef46dc50d370))
+* add the specific magic weapons and ammunition ([c6f2c72](https://github.com/bart-sysf/pf-cauldron/commit/c6f2c72648a4dd920ef96ae44a65d34416091b77))
+* give named weapons thrown lines, off-source abilities and Arcane Pool bonuses ([698b364](https://github.com/bart-sysf/pf-cauldron/commit/698b364cf6dd168e0a907aa90a941d54b74585b5))
+* make Elven chain light armor for proficiency ([c45f5e0](https://github.com/bart-sysf/pf-cauldron/commit/c45f5e0ab536441775dd90c9495210402801efec))
+* show damage reduction and spell resistance in the table's Defense panel ([deeb8e1](https://github.com/bart-sysf/pf-cauldron/commit/deeb8e15b42533b48c20f0a9eea7ad832df9813b))
+
 # [1.46.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.45.0...v1.46.0) (2026-12-03)
 
 
