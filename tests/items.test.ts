@@ -20,7 +20,7 @@ describe('equipment catalog', () => {
   });
 
   it('gives the eight Core alchemical items their Craft (alchemy) DC', () => {
-    const dcs = Object.fromEntries(coreItems.flatMap((item) => item.type === 'gear' && item.craft ? [[item.id, item.craft.dc]] : []));
+    const dcs = Object.fromEntries(coreItems.flatMap((item) => item.type === 'gear' && item.craft && item.section !== 'poison' ? [[item.id, item.craft.dc]] : []));
     expect(dcs).toEqual({
       acid: 15, 'alchemists-fire': 20, smokestick: 20, tindertwig: 20,
       antitoxin: 25, sunrod: 25, 'tanglefoot-bag': 25, thunderstone: 25,

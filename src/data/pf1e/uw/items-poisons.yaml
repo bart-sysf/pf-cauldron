@@ -1,0 +1,129 @@
+# Pathfinder RPG Ultimate Wilderness poisons. See PROVENANCE.md.
+kind: items
+entries:
+  - id: blistercap-spore
+    name: "Blistercap spore"
+    type: gear
+    section: poison
+    price: 112500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    poison: { type: contact, dc: 20, every: { count: 1, unit: round }, saves: 6, cure: 2, effect: "1d2 Dex damage and 1 Con drain, and sickened for 1 minute", damage: [{ target: dex, amount: "1d2" }, { target: con, amount: 1, drain: true }] }
+  - id: blue-star
+    name: "Blue star"
+    type: gear
+    section: poison
+    price: 50000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    poison: { type: ingested, dc: 15, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 6, cure: 2, effect: "1d2 Con damage, and \u22122 on saves against poison for 1 week", damage: [{ target: con, amount: "1d2" }] }
+  - id: cloudthorn-venom
+    name: "Cloudthorn venom"
+    type: gear
+    section: poison
+    price: 40000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 14 }
+    poison: { type: injury, dc: 14, onset: "1d4 rounds", every: { count: 1, unit: hour }, saves: 3, cure: 1, effect: "1d3 Str and 1d3 Dex damage, and numb to pain for 1 hour", damage: [{ target: str, amount: "1d3" }, { target: dex, amount: "1d3" }] }
+  - id: crones-curse
+    name: "Crone's curse"
+    type: gear
+    section: poison
+    price: 60000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 16 }
+    poison: { type: inhaled, dc: 16, onset: "1d4 hours", every: { count: 1, unit: day }, saves: 6, cure: 2, effect: "1 Dex and 1 Wis damage, \u22124 on saves against extreme heat or cold, and vulnerable to cold and fire", damage: [{ target: dex, amount: 1 }, { target: wis, amount: 1 }] }
+  - id: draughtcap-fungus
+    name: "Draughtcap fungus"
+    type: gear
+    section: poison
+    price: 15000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 16 }
+    poison: { type: ingested, dc: 16, onset: "4d6 hours", every: { count: 1, unit: hour }, saves: 8, cure: 2, effect: "1d2 Str damage, and the body can't take in liquids", damage: [{ target: str, amount: "1d2" }] }
+  - id: goblins-eye
+    name: "Goblin's eye"
+    type: gear
+    section: poison
+    price: 7500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 13 }
+    poison: { type: ingested, dc: 13, onset: "1 minute", every: { count: 1, unit: minute }, saves: 6, cure: 1, effect: "1 Con damage and nauseated for 1 minute", damage: [{ target: con, amount: 1 }] }
+  - id: jackalroot-essence
+    name: "Jackalroot essence"
+    type: gear
+    section: poison
+    price: 60000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 18 }
+    poison: { type: injury, dc: 18, every: { count: 1, unit: round }, saves: "1d6", cure: 2, effect: "Helpless laughter, as hideous laughter" }
+  - id: nymphs-lure
+    name: "Nymph's lure"
+    type: gear
+    section: poison
+    price: 25000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    poison: { type: ingested, dc: 15, onset: "1d4 hours", every: { count: 1, unit: hour }, saves: 8, cure: 1, effect: "1d2 Str and 1d2 Wis damage; creatures tracking by scent find you more easily", damage: [{ target: str, amount: "1d2" }, { target: wis, amount: "1d2" }] }
+  - id: red-bedlam
+    name: "Red bedlam"
+    type: gear
+    section: poison
+    price: 120000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    poison: { type: ingested, dc: 15, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 10, cure: 2, effect: "Confused" }
+  - id: starving-nettle
+    name: "Starving nettle"
+    type: gear
+    section: poison
+    price: 30000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    poison: { type: injury, dc: 15, every: { count: 1, unit: day }, saves: 8, cure: 2, effect: "1d3 Dex and 1d3 Con damage, and nauseated by food for 24 hours", damage: [{ target: dex, amount: "1d3" }, { target: con, amount: "1d3" }] }
+  - id: styx-sap
+    name: "Styx sap"
+    type: gear
+    section: poison
+    price: 260000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 18 }
+    poison: { type: contact, dc: 18, onset: "1d4 minutes", every: { count: 10, unit: minute }, saves: 6, cure: 1, effect: "1d4 Wis damage, and the last 10 minutes are forgotten", damage: [{ target: wis, amount: "1d4" }] }
+  - id: third-eye
+    name: "Third eye"
+    type: gear
+    section: poison
+    price: 90000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 17 }
+    poison: { type: contact, dc: 17, onset: "1 minute", every: { count: 1, unit: round }, saves: 6, cure: 2, effect: "1d3 Wis damage; each point taken needs a DC 17 Will save or you're confused that round", damage: [{ target: wis, amount: "1d3" }] }
+  - id: violet-venom
+    name: "Violet venom"
+    type: gear
+    section: poison
+    price: 80000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 13 }
+    poison: { type: contact, dc: 13, every: { count: 1, unit: minute }, saves: 6, cure: 1, effect: "1d2 Str and 1d2 Con damage", damage: [{ target: str, amount: "1d2" }, { target: con, amount: "1d2" }] }
+  - id: witch-hunters-sword
+    name: "Witch-hunter's sword"
+    type: gear
+    section: poison
+    price: 65000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 19 }
+    poison: { type: ingested, dc: 19, onset: "10 minutes", every: { count: 1, unit: hour }, saves: 8, cure: 2, effect: "1 Int, Wis and Cha damage; \u22125 on concentration checks, and casting needs a DC 20 + 2 \u00d7 spell level concentration check", damage: [{ target: int, amount: 1 }, { target: wis, amount: 1 }, { target: cha, amount: 1 }] }

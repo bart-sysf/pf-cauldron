@@ -1,0 +1,21 @@
+# Pathfinder RPG Advanced Race Guide poisons. See PROVENANCE.md.
+kind: items
+entries:
+  - id: black-spider-marsh-poison
+    name: "Black spider marsh poison"
+    type: gear
+    section: poison
+    price: 80000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 14 }
+    poison: { type: injury, dc: 14, every: { count: 1, unit: round }, saves: 6, cure: 2, effect: "1d4 Dex damage and confused for 1 round", damage: [{ target: dex, amount: "1d4" }] }
+  - id: spellscorch
+    name: "Spellscorch"
+    type: gear
+    section: poison
+    price: 20000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 14 }
+    poison: { type: injury, dc: 14, every: { count: 1, unit: round }, saves: 4, cure: 1, effect: "For 1 minute, concentration checks to cast spells are harder and other concentration checks take \u22125" }

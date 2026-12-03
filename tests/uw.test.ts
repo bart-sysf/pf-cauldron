@@ -25,9 +25,9 @@ const owned = (kind: string) => Object.values(coreCatalog.sourceIdByKind[kind] ?
 it('bundles Ultimate Wilderness and the complete selected catalog by default', () => {
   expect(coreCatalog.manifests).toContainEqual(expect.objectContaining({ id: 'uw', name: 'Ultimate Wilderness catalog', book }));
   expect(createCharacter(coreCatalog).disabledSources).toEqual(['carrion-crown', 'dungeoneers-handbook']);
-  expect(owned('feats')).toHaveLength(90);
+  expect(owned('feats')).toHaveLength(93);
   expect(owned('spells')).toHaveLength(49);
-  expect(owned('items')).toHaveLength(52);
+  expect(owned('items')).toHaveLength(67);
   expect(owned('item-abilities')).toHaveLength(3);
   expect(owned('features')).toHaveLength(4);
   expect(owned('choice-options')).toHaveLength(8);

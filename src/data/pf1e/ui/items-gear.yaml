@@ -257,3 +257,10 @@ entries:
       - { item: trail-rations, quantity: 5 }
       - { item: waterskin }
     note: "Unpacks into a backpack, belt pouch, blanket, 10 torches, 5 days of trail rations and a waterskin."
+  - id: poison-lip-paint
+    name: "Poison lip paint"
+    type: gear
+    section: adventuring
+    price: 500
+    weight: 0
+    note: "Base and paint for 10 doses. Mix in a contact or ingested poison bought separately, and a kiss delivers one full dose."

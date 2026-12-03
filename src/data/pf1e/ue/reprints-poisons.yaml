@@ -1,0 +1,39 @@
+# Core Rulebook poisons that Ultimate Equipment also prints. See PROVENANCE.md.
+kind: reprints
+entries:
+  - kind: items
+    ids:
+      - arsenic
+      - belladonna
+      - black-adder-venom
+      - black-lotus-extract
+      - bloodroot
+      - blue-whinnis
+      - burnt-othur-fumes
+      - dark-reaver-powder
+      - deathblade
+      - dragon-bile
+      - drow-poison
+      - giant-wasp-poison
+      - greenblood-oil
+      - hemlock
+      - id-moss
+      - insanity-mist
+      - kings-sleep
+      - large-scorpion-venom
+      - lich-dust
+      - malyass-root-paste
+      - medium-spider-venom
+      - nightmare-vapor
+      - nitharit
+      - oil-of-taggit
+      - purple-worm-poison
+      - sassone-leaf-residue
+      - shadow-essence
+      - small-centipede-poison
+      - striped-toadstool
+      - tears-of-death
+      - terinav-root
+      - ungol-dust
+      - wolfsbane
+      - wyvern-poison

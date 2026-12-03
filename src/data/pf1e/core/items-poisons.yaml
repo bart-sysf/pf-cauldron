@@ -1,0 +1,310 @@
+# Pathfinder RPG Core Rulebook poisons. See PROVENANCE.md.
+kind: items
+entries:
+  - id: arsenic
+    name: "Arsenic"
+    type: gear
+    section: poison
+    price: 12000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 13 }
+    poison: { type: ingested, dc: 13, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 4, cure: 1, effect: "1d2 Con damage", damage: [{ target: con, amount: "1d2" }] }
+  - id: belladonna
+    name: "Belladonna"
+    type: gear
+    section: poison
+    price: 10000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 14 }
+    poison: { type: ingested, dc: 14, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 6, cure: 1, effect: "1d2 Str damage; it can also help against lycanthropy (see the Core entry)", damage: [{ target: str, amount: "1d2" }] }
+  - id: black-adder-venom
+    name: "Black adder venom"
+    type: gear
+    section: poison
+    price: 12000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 11 }
+    poison: { type: injury, dc: 11, every: { count: 1, unit: round }, saves: 6, cure: 1, effect: "1d2 Con damage", damage: [{ target: con, amount: "1d2" }] }
+  - id: black-lotus-extract
+    name: "Black lotus extract"
+    type: gear
+    section: poison
+    price: 450000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    poison: { type: contact, dc: 20, onset: "1 minute", every: { count: 1, unit: round }, saves: 6, cure: 2, effect: "1d6 Con damage", damage: [{ target: con, amount: "1d6" }] }
+  - id: bloodroot
+    name: "Bloodroot"
+    type: gear
+    section: poison
+    price: 10000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 12 }
+    note: "Ultimate Equipment adds confusion for 1 round."
+    poison: { type: injury, dc: 12, onset: "1 round", every: { count: 1, unit: round }, saves: 4, cure: 1, effect: "1 Con and 1 Wis damage", damage: [{ target: con, amount: 1 }, { target: wis, amount: 1 }] }
+  - id: blue-whinnis
+    name: "Blue whinnis"
+    type: gear
+    section: poison
+    price: 12000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 14 }
+    poison: { type: injury, dc: 14, every: { count: 1, unit: round }, saves: 2, cure: 1, effect: "1 Con damage at first, then unconscious for 1d3 hours", damage: [{ target: con, amount: 1, when: initial }] }
+  - id: burnt-othur-fumes
+    name: "Burnt othur fumes"
+    type: gear
+    section: poison
+    price: 210000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 18 }
+    poison: { type: inhaled, dc: 18, every: { count: 1, unit: round }, saves: 6, cure: 2, effect: "1 Con drain at first, then 1d3 Con damage", damage: [{ target: con, amount: 1, drain: true, when: initial }, { target: con, amount: "1d3", when: secondary }] }
+  - id: dark-reaver-powder
+    name: "Dark reaver powder"
+    type: gear
+    section: poison
+    price: 80000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 18 }
+    poison: { type: ingested, dc: 18, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 6, cure: 2, effect: "1d3 Con and 1 Str damage", damage: [{ target: con, amount: "1d3" }, { target: str, amount: 1 }] }
+  - id: deathblade
+    name: "Deathblade"
+    type: gear
+    section: poison
+    price: 180000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    poison: { type: injury, dc: 20, every: { count: 1, unit: round }, saves: 6, cure: 2, effect: "1d3 Con damage", damage: [{ target: con, amount: "1d3" }] }
+  - id: dragon-bile
+    name: "Dragon bile"
+    type: gear
+    section: poison
+    price: 150000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 26 }
+    poison: { type: contact, dc: 26, every: { count: 1, unit: round }, saves: 6, effect: "1d3 Str damage", damage: [{ target: str, amount: "1d3" }] }
+  - id: drow-poison
+    name: "Drow poison"
+    type: gear
+    section: poison
+    price: 7500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 13 }
+    poison: { type: injury, dc: 13, every: { count: 1, unit: minute }, saves: 2, cure: 1, effect: "Unconscious for 1 minute at first, then for 2d4 hours" }
+  - id: giant-wasp-poison
+    name: "Giant wasp poison"
+    type: gear
+    section: poison
+    price: 21000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 18 }
+    poison: { type: injury, dc: 18, every: { count: 1, unit: round }, saves: 6, cure: 1, effect: "1d2 Dex damage", damage: [{ target: dex, amount: "1d2" }] }
+  - id: greenblood-oil
+    name: "Greenblood oil"
+    type: gear
+    section: poison
+    price: 10000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 13 }
+    poison: { type: injury, dc: 13, every: { count: 1, unit: round }, saves: 4, cure: 1, effect: "1 Con damage", damage: [{ target: con, amount: 1 }] }
+  - id: hemlock
+    name: "Hemlock"
+    type: gear
+    section: poison
+    price: 250000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 18 }
+    poison: { type: ingested, dc: 18, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 6, cure: 2, effect: "1d6 Dex damage; a creature at 0 Dex suffocates", damage: [{ target: dex, amount: "1d6" }] }
+  - id: id-moss
+    name: "Id moss"
+    type: gear
+    section: poison
+    price: 12500
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 14 }
+    poison: { type: ingested, dc: 14, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 6, cure: 1, effect: "1d3 Int damage", damage: [{ target: int, amount: "1d3" }] }
+  - id: insanity-mist
+    name: "Insanity mist"
+    type: gear
+    section: poison
+    price: 150000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    poison: { type: inhaled, dc: 15, every: { count: 1, unit: round }, saves: 6, cure: 1, effect: "1d3 Wis damage", damage: [{ target: wis, amount: "1d3" }] }
+  - id: kings-sleep
+    name: "King's sleep"
+    type: gear
+    section: poison
+    price: 500000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 19 }
+    poison: { type: ingested, dc: 19, onset: "1 day", every: { count: 1, unit: day }, cure: 2, effect: "1 Con drain", damage: [{ target: con, amount: 1, drain: true }] }
+  - id: large-scorpion-venom
+    name: "Large scorpion venom"
+    type: gear
+    section: poison
+    price: 20000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 17 }
+    poison: { type: injury, dc: 17, every: { count: 1, unit: round }, saves: 6, cure: 1, effect: "1d2 Str damage", damage: [{ target: str, amount: "1d2" }] }
+  - id: lich-dust
+    name: "Lich dust"
+    type: gear
+    section: poison
+    price: 40000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 17 }
+    poison: { type: ingested, dc: 17, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 6, cure: 2, effect: "1d3 Str damage", damage: [{ target: str, amount: "1d3" }] }
+  - id: malyass-root-paste
+    name: "Malyass root paste"
+    type: gear
+    section: poison
+    price: 25000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 16 }
+    poison: { type: contact, dc: 16, onset: "1 minute", every: { count: 1, unit: minute }, saves: 6, cure: 1, effect: "1d2 Dex damage", damage: [{ target: dex, amount: "1d2" }] }
+  - id: medium-spider-venom
+    name: "Medium spider venom"
+    type: gear
+    section: poison
+    price: 15000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 14 }
+    poison: { type: injury, dc: 14, every: { count: 1, unit: round }, saves: 4, cure: 1, effect: "1d2 Str damage", damage: [{ target: str, amount: "1d2" }] }
+  - id: nightmare-vapor
+    name: "Nightmare vapor"
+    type: gear
+    section: poison
+    price: 180000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 20 }
+    poison: { type: inhaled, dc: 20, every: { count: 1, unit: round }, saves: 6, cure: 2, effect: "1 Wis damage and confused for 1 round", damage: [{ target: wis, amount: 1 }] }
+  - id: nitharit
+    name: "Nitharit"
+    type: gear
+    section: poison
+    price: 65000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 13 }
+    poison: { type: contact, dc: 13, onset: "1 minute", every: { count: 1, unit: minute }, saves: 6, cure: 1, effect: "1d3 Con damage", damage: [{ target: con, amount: "1d3" }] }
+  - id: oil-of-taggit
+    name: "Oil of taggit"
+    type: gear
+    section: poison
+    price: 9000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    poison: { type: ingested, dc: 15, onset: "1 minute", cure: 1, effect: "Unconscious for 1d3 hours" }
+  - id: purple-worm-poison
+    name: "Purple worm poison"
+    type: gear
+    section: poison
+    price: 70000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 24 }
+    poison: { type: injury, dc: 24, every: { count: 1, unit: round }, saves: 6, cure: 2, effect: "1d3 Str damage", damage: [{ target: str, amount: "1d3" }] }
+  - id: sassone-leaf-residue
+    name: "Sassone leaf residue"
+    type: gear
+    section: poison
+    price: 30000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 16 }
+    poison: { type: contact, dc: 16, onset: "1 minute", every: { count: 1, unit: minute }, saves: 6, cure: 1, effect: "2d12 hit points at first, then 1 Con damage", damage: [{ target: hp, amount: "2d12", when: initial }, { target: con, amount: 1, when: secondary }] }
+  - id: shadow-essence
+    name: "Shadow essence"
+    type: gear
+    section: poison
+    price: 25000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 17 }
+    poison: { type: injury, dc: 17, every: { count: 1, unit: round }, saves: 6, cure: 1, effect: "1 Str drain at first, then 1d2 Str damage", damage: [{ target: str, amount: 1, drain: true, when: initial }, { target: str, amount: "1d2", when: secondary }] }
+  - id: small-centipede-poison
+    name: "Small centipede poison"
+    type: gear
+    section: poison
+    price: 9000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 11 }
+    poison: { type: injury, dc: 11, every: { count: 1, unit: round }, saves: 4, cure: 1, effect: "1 Dex damage", damage: [{ target: dex, amount: 1 }] }
+  - id: striped-toadstool
+    name: "Striped toadstool"
+    type: gear
+    section: poison
+    price: 18000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 11 }
+    poison: { type: ingested, dc: 11, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 4, cure: 1, effect: "1d3 Wis and 1 Int damage", damage: [{ target: wis, amount: "1d3" }, { target: int, amount: 1 }] }
+  - id: tears-of-death
+    name: "Tears of death"
+    type: gear
+    section: poison
+    price: 650000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 22 }
+    poison: { type: contact, dc: 22, onset: "1 minute", every: { count: 1, unit: minute }, saves: 6, effect: "1d6 Con damage and paralyzed for 1 minute", damage: [{ target: con, amount: "1d6" }] }
+  - id: terinav-root
+    name: "Terinav root"
+    type: gear
+    section: poison
+    price: 40000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 16 }
+    poison: { type: contact, dc: 16, onset: "1 minute", every: { count: 1, unit: minute }, saves: 6, cure: 1, effect: "1d3 Dex damage", damage: [{ target: dex, amount: "1d3" }] }
+  - id: ungol-dust
+    name: "Ungol dust"
+    type: gear
+    section: poison
+    price: 100000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 15 }
+    poison: { type: inhaled, dc: 15, every: { count: 1, unit: round }, saves: 4, cure: 1, effect: "1 Cha drain at first, then 1d2 Cha damage", damage: [{ target: cha, amount: 1, drain: true, when: initial }, { target: cha, amount: "1d2", when: secondary }] }
+  - id: wolfsbane
+    name: "Wolfsbane"
+    type: gear
+    section: poison
+    price: 50000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 16 }
+    poison: { type: ingested, dc: 16, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 6, cure: 1, effect: "1d3 Con damage", damage: [{ target: con, amount: "1d3" }] }
+  - id: wyvern-poison
+    name: "Wyvern poison"
+    type: gear
+    section: poison
+    price: 300000
+    weight: 0
+    consumable: true
+    craft: { skill: craft-alchemy, dc: 17 }
+    poison: { type: injury, dc: 17, every: { count: 1, unit: round }, saves: 6, cure: 2, effect: "1d4 Con damage", damage: [{ target: con, amount: "1d4" }] }
