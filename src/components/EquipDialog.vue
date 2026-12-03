@@ -3,7 +3,7 @@ import { computed, nextTick, ref } from 'vue';
 import type { Catalog, Item } from '../catalog/types';
 import type { Inventory, InventoryEntry } from '../engine/character';
 import { customName } from '../engine/customization';
-import { allowedGrips, isContainer, isWearable, slotOccupants, suggestedLocation, swapTarget, wornSlots, type EquipLocation } from '../engine/inventory';
+import { allowedGrips, isContainer, isWearable, slotOccupants, suggestedLocation, swapTarget, wornSlotFor, wornSlots, type EquipLocation } from '../engine/inventory';
 import { wornLabels } from './useInventory';
 
 const props = defineProps<{ catalog: Catalog; inventory: Inventory }>();
@@ -48,7 +48,8 @@ const choices = computed<Choice[]>(() => {
   });
   for (const slot of wornSlots) {
     const occupants = slotOccupants(props.inventory, props.catalog, slot);
-    const usable = item.type === 'wondrous' ? item.slot === slot : isWearable(item);
+    const weaponSlot = wornSlotFor(item);
+    const usable = item.type === 'wondrous' ? item.slot === slot : weaponSlot ? weaponSlot === slot : isWearable(item);
     list.push({
       id: slot, label: wornLabels[slot], group: 'body', dot: dots[slot], disabled: !usable,
       location: item.type === 'wondrous' ? (slot === 'other' ? undefined : { kind: 'slot', slot }) : { kind: 'wear', slot },
@@ -70,6 +71,7 @@ const subline = computed(() => {
     const there = slotOccupants(props.inventory, props.catalog, item.slot).filter((entry) => entry.key !== current.entry.key);
     return `A ${wornLabels[item.slot].toLowerCase()} item.${there.length ? ` ${name(there)} ${there.length > 1 ? 'are' : 'is'} there now.` : ''}`;
   }
+  if (item.type === 'weapon' && item.wornAttack) return `A weapon worn on the ${item.wornAttack}. It leaves both hands free.`;
   if (item.type === 'weapon') return 'A weapon. Choose which hand holds it.';
   if (item.type === 'armor' || item.type === 'shield') return `${item.type === 'armor' ? 'Armor' : 'A shield'} goes in one place.`;
   if (isContainer(item)) return 'A container.';

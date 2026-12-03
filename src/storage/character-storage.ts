@@ -138,7 +138,9 @@ function isCustomization(value: Record<string, unknown>): boolean {
     && (value.choices === undefined || (object(value.choices) && Object.values(value.choices).every((entry) => typeof entry === 'string')))
     && (second === undefined || (object(second) && (second.enhancement === undefined || enhancementValue(second.enhancement))
       && (second.abilities === undefined || (stringList(second.abilities) && (second.abilities as string[]).length <= 12))))
-    && (value.spikes === undefined || typeof value.spikes === 'boolean');
+    && (value.spikes === undefined || typeof value.spikes === 'boolean')
+    && (value.throwing === undefined || typeof value.throwing === 'boolean')
+    && (value.amentum === undefined || typeof value.amentum === 'boolean');
 }
 const wornIds = ['head', 'headband', 'eyes', 'neck', 'shoulders', 'body', 'chest', 'belt', 'wrists', 'hands', 'ring', 'feet', 'other'];
 const bonusTypeIds = ['untyped', 'dodge', 'morale', 'enhancement', 'deflection', 'natural', 'racial', 'insight', 'luck',

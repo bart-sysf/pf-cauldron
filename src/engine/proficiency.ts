@@ -11,12 +11,16 @@ const racialFamiliarity: Record<string, string> = {
   dwarf: 'dwarven', elf: 'elven', gnome: 'gnome', 'half-orc': 'orc', halfling: 'halfling',
 };
 
+const wristLaunchers = new Set(['wrist-launcher', 'heavy-wrist-launcher']);
+
 /** Whether the character is proficient with a weapon: named, by category, or by racial weapon familiarity. */
 export function isWeaponProficient(catalog: Catalog, weaponId: string, context: ProficiencyContext) {
   const proficiencies = context.proficiencies;
   if (weaponId === 'ray' || weaponId === 'grapple' || weaponId === 'unarmed-strike') return true;
   if (!proficiencies) return false;
   if (proficiencies.has(weaponId)) return true;
+  // Hand crossbow proficiency covers the wrist launchers.
+  if (wristLaunchers.has(weaponId) && isWeaponProficient(catalog, 'hand-crossbow', context)) return true;
   const item = catalog.items.find(({ id }) => id === weaponId);
   if (item?.type === 'weapon' && item.firearm && proficiencies.has('firearms')) return true;
   if (item?.type === 'weapon') {

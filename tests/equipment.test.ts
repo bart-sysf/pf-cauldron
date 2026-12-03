@@ -44,10 +44,10 @@ describe('human fighter in scale mail (worked example 1)', () => {
   it('reports the load', () => {
     expect(result.equipment.load).toMatchObject({ weight: 74, category: 'light', limit: 76 });
   });
-  it('lists the wielded weapon', () => {
+  it('lists the wielded weapon and the shield bash', () => {
     expect(result.equipment.weapons).toEqual([expect.objectContaining({
       name: 'Longsword', attacks: [5], damage: '1d8+3', critical: '19–20/×2',
-    })]);
+    }), expect.objectContaining({ name: 'Shield bash', damage: '1d4+1' })]);
   });
   it('keeps today’s numbers without an inventory', () => {
     const plain = evaluate(fighter());
