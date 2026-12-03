@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { allSpellTexts } from '../src/catalog/spell-texts';
 import { createCharacter } from '../src/engine/character';
 import { cleanChoices, printSheet, type PrintOptions } from '../src/engine/print-sheet';
+import { combatSummary } from '../src/engine/progression';
 import { prepContext, preparationSlots } from '../src/engine/spell-preparation';
 import { barbarian, cleric, coreCatalog, evaluate, withSession } from './seeds';
 
@@ -11,6 +12,55 @@ const sheet = (choices = barbarian(), options = all, withTexts = false) =>
   printSheet(coreCatalog, choices, options, withTexts ? texts : undefined);
 const blessed = () => cleric({
   spells: { favorites: [], classes: { cleric: { prepared: [{ spellId: 'bless', slotLevel: 1, slot: 'regular', cast: true }], saved: [] } } },
+});
+
+it('builds the compact header, saves, AC parts and weapons', () => {
+  const choices = barbarian();
+  const result = evaluate(choices);
+  const combat = combatSummary(coreCatalog, choices, result.progression);
+  const compact = sheet(choices);
+  expect(compact.header).toMatchObject({ level: 'Barbarian 3', race: 'Human' });
+  const [fortitude] = compact.saves;
+  expect(fortitude).toMatchObject({ name: 'Fortitude', ability: 'CON', base: '+3' });
+  expect(Number(fortitude.total)).toBe(result.stats.fort);
+  expect(Number(fortitude.total)).toBe(Number(fortitude.base) + Number(fortitude.abilityMod) + Number(fortitude.misc));
+  expect(compact.ac.parts[0]).toEqual({ label: combat.acParts[0].label, value: '+4' });
+  expect(compact.ac.parts[0].label).toMatch(/chain shirt/i);
+  expect(compact.attackRow).toContainEqual({ label: 'Hit Die', value: 'd12' });
+  expect(compact.weapons.find(({ name }) => /longbow/i.test(name))?.increments).toMatch(/^2× /);
+  expect(compact.weapons.find(({ name }) => /greatsword/i.test(name))?.increments).toBeUndefined();
+});
+
+describe('compact sheet', () => {
+  it('prints ranked skills and eligible untrained skills with their misc modifiers', () => {
+    const { printedSkills } = sheet();
+    expect(printedSkills.some(({ name }) => name === 'Acrobatics')).toBe(true);
+    expect(printedSkills.some(({ name }) => /craft \(alchemy\)/i.test(name))).toBe(false);
+    const arcana = printedSkills.find(({ name }) => /knowledge \(arcana\)/i.test(name));
+    expect(arcana?.ranks ?? 0).toBe(evaluate(barbarian()).skills.find(({ id }) => id === 'knowledge-arcana')?.rank);
+    const ranked = sheet(barbarian({ skillRanks: { 'knowledge-arcana': 1 } })).printedSkills;
+    expect(ranked.find(({ name }) => /knowledge \(arcana\)/i.test(name))?.ranks).toBe(1);
+    for (const skill of printedSkills) {
+      expect(Number(skill.misc), skill.name).toBe(Number(skill.total) - skill.ranks - Number(skill.abilityMod));
+    }
+  });
+
+  it('groups prepared copies of Bless and labels cantrips', () => {
+    const choices = blessed();
+    const state = choices.spells!.classes.cleric!;
+    state.prepared.push({ ...state.prepared[0] });
+    const [{ levels }] = sheet(choices).casters;
+    expect(levels.find(({ level }) => level === 0)?.head).toBe('Cantrips (Level 0) — at will');
+    const rows = levels.find(({ level }) => level === 1)?.rows.filter(({ spell }) => spell.id === 'bless');
+    expect(rows).toEqual([expect.objectContaining({ uses: 2 })]);
+  });
+
+  it('leaves unavailable compact values empty or marked with a dash', () => {
+    const empty = sheet(createCharacter());
+    expect(empty.header.level).toBe('');
+    expect(empty.saves.map(({ total }) => total)).toEqual(['—', '—', '—']);
+    expect(empty.proficiencies.weapons).toBe('None');
+  });
 });
 
 describe('clean state', () => {
