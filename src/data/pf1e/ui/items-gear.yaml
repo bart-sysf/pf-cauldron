@@ -1,0 +1,259 @@
+# Pathfinder RPG Ultimate Intrigue
+kind: items
+entries:
+  - id: accuracy-lozenge
+    name: "Accuracy lozenge"
+    type: gear
+    section: substance
+    price: 33000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 25 }
+    consumable: true
+    note: "For 5 minutes, you can take alchemical burn to use your full base attack bonus on the second attack of a full attack."
+  - id: age-ointment
+    name: "Age ointment"
+    type: gear
+    section: substance
+    price: 8000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 15 }
+    consumable: true
+    note: "For 1d4+1 days, reduce the Disguise penalty for appearing older or younger by 2."
+  - id: alchemical-dye-kit
+    name: "Alchemical dye kit"
+    type: gear
+    section: tool
+    price: 16000
+    weight: 6
+    craft: { skill: craft-alchemy, dc: 20 }
+    note: "Contains 10 uses for dyeing hair or skin. Halve the Disguise penalty for changing race and reduce the time required by 1d6 minutes."
+  - id: boars-bellow
+    name: "Boar's bellow"
+    type: gear
+    section: substance
+    price: 19000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 15 }
+    consumable: true
+    note: "Gain 1d4 uses of alchemical inspiration on Intimidate checks. For 1 hour, roll each Diplomacy check twice and use the lower result."
+  - id: code-rod
+    name: "Code rod"
+    type: gear
+    section: adventuring
+    price: 10
+    weight: 1
+    note: "Use one rod to encode a message and its matched rod to decode it."
+  - id: concealable-thieves-tools
+    name: "Concealable thieves' tools"
+    type: gear
+    section: tool
+    price: 19000
+    weight: 0.5
+    effects:
+      - { kind: skill-modifier, skill: disable-device, value: 2, bonusType: circumstance }
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 4, vs: "to conceal these tools" }
+    note: "Carry these tools for a +2 circumstance bonus on Disable Device. Gain +4 on Sleight of Hand checks to hide the tools themselves."
+  - id: concealment-coin
+    name: "Concealment coin"
+    type: gear
+    section: adventuring
+    price: 1200
+    weight: 0.1
+    note: "Hide a small object inside the hollow coin. Detecting the compartment requires Perception DC 25."
+  - id: efreeti-cord
+    name: "Efreeti cord"
+    type: gear
+    section: substance
+    price: 5000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 10 }
+    consumable: true
+    note: "Each 18-in. length can be lit with an efreeti switch to burn through an object. It deals 3d6, then 2d6, then 1d6 fire damage, ignoring hardness below 10."
+  - id: efreeti-switch
+    name: "Efreeti switch"
+    type: gear
+    section: tool
+    price: 2500
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 10 }
+    note: "Use the switch repeatedly to light efreeti cord. Keying a switch and cord to each other doubles both prices."
+  - id: esquire-attache-case
+    name: "Esquire attaché case"
+    type: gear
+    section: tool
+    price: 10000
+    weight: 8
+    note: "Choose a nation for the case. It grants a +2 circumstance bonus when drafting that nation’s legal or diplomatic documents."
+  - id: falsehood-fizz
+    name: "Falsehood fizz"
+    type: gear
+    section: substance
+    price: 19000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 15 }
+    consumable: true
+    note: "Gain 1d4 uses of alchemical inspiration on Bluff checks to lie or pass secret messages. For 1 hour, roll Sense Motive checks twice and use the lower result."
+  - id: fellowship-film
+    name: "Fellowship film"
+    type: gear
+    section: substance
+    price: 19000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 15 }
+    consumable: true
+    note: "Gain 1d4 uses of alchemical inspiration on Diplomacy checks. For 1 hour, roll Intimidate checks twice and use the lower result."
+  - id: flash-seeds
+    name: "Flash seeds"
+    type: gear
+    section: substance
+    price: 3500
+    weight: 0.5
+    craft: { skill: craft-alchemy, dc: 15 }
+    consumable: true
+    note: "The flash blinds creatures within 5 ft. for 1 round unless they succeed at a DC 11 Fortitude save."
+  - id: hollow-book
+    name: "Hollow book"
+    type: gear
+    section: adventuring
+    price: 1500
+    weight: 3
+    note: "Stash an object inside the fake book. Finding the hidden space requires Perception DC 20."
+  - id: intuition-serum
+    name: "Intuition serum"
+    type: gear
+    section: substance
+    price: 19000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 15 }
+    consumable: true
+    note: "Gain 1d4 uses of alchemical inspiration on Sense Motive checks. For 1 hour, roll Bluff checks twice and use the lower result."
+  - id: night-stalkers-tonic
+    name: "Night stalker's tonic"
+    type: gear
+    section: substance
+    price: 20000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    note: "For 1 hour, take alchemical burn to add 1d6 to sneak attack or hidden strike damage for 1 round."
+  - id: perfume-kit
+    name: "Perfume kit"
+    type: gear
+    section: tool
+    price: 4000
+    weight: 10
+    note: "Use one of its 10 applications and spend 1 minute to gain a +1 circumstance bonus on one kind of Charisma-based check for 4 hours."
+  - id: puzzle-heel-3
+    name: "Puzzle heel (3-step)"
+    type: gear
+    section: adventuring
+    price: 2000
+    weight: 0
+    note: "The heel conceals an object with a +4 bonus on Sleight of Hand. Opening it requires Disable Device DC 20."
+  - id: puzzle-heel-4
+    name: "Puzzle heel (4-step)"
+    type: gear
+    section: adventuring
+    price: 4000
+    weight: 0
+    note: "The heel conceals an object with a +6 bonus on Sleight of Hand. Opening it requires Disable Device DC 25."
+  - id: puzzle-heel-5
+    name: "Puzzle heel (5-step)"
+    type: gear
+    section: adventuring
+    price: 8000
+    weight: 0
+    note: "The heel conceals an object with a +8 bonus on Sleight of Hand. Opening it requires Disable Device DC 30."
+  - id: quick-change-outfit
+    name: "Quick-change outfit"
+    type: gear
+    section: clothing
+    price: 20
+    weight: 5
+    priceRange: { min: 20, max: 40000 }
+    note: "Costs twice the price of the outfit it imitates. Turn it as a full-round action, and use Perception DC 20 to spot the disguise."
+  - id: rakes-friend
+    name: "Rake's friend"
+    type: gear
+    section: substance
+    price: 12000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 15 }
+    consumable: true
+    note: "Take alchemical burn to gain 1 grit or panache for 1 hour."
+  - id: scroll-belt
+    name: "Scroll belt"
+    type: gear
+    section: adventuring
+    price: 30
+    weight: 0
+    note: "The reusable belt carries one scribed spell on its inside surface."
+  - id: sentry-seeds
+    name: "Sentry seeds"
+    type: gear
+    section: adventuring
+    price: 700
+    weight: 0.5
+    consumable: true
+    note: "Scatter the seeds over eight squares. They pop underfoot and can be heard with Perception DC 10."
+  - id: singers-solution
+    name: "Singer's solution"
+    type: gear
+    section: substance
+    price: 12000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 15 }
+    consumable: true
+    note: "Take alchemical burn to gain 4 more rounds of bardic performance or raging song for the day."
+  - id: speech-resin
+    name: "Speech resin"
+    type: gear
+    section: substance
+    price: 41000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 25 }
+    consumable: true
+    note: "Gain 1d4 uses of alchemical inspiration on Charisma-based checks. For 1 hour, roll Wisdom-based checks twice and use the lower result."
+  - id: subversive-vest
+    name: "Subversive vest (vest)"
+    type: gear
+    section: clothing
+    price: 4500
+    weight: 1
+    wornOnly: true
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 2, bonusType: circumstance, vs: "to conceal thieves' tools" }
+    note: "Wear the vest for a +2 circumstance bonus on Sleight of Hand checks to conceal thieves’ tools."
+  - id: subversive-vestment
+    name: "Subversive vest (vestment)"
+    type: gear
+    section: clothing
+    price: 9000
+    weight: 2
+    wornOnly: true
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 2, bonusType: circumstance, vs: "to conceal thieves' tools" }
+    note: "Wear the vestment for a +2 circumstance bonus on Sleight of Hand checks to conceal thieves’ tools. It also holds two 1-pint flasks."
+  - id: swift-hands-tonic
+    name: "Swift hands tonic"
+    type: gear
+    section: substance
+    price: 25000
+    weight: 0
+    craft: { skill: craft-alchemy, dc: 20 }
+    consumable: true
+    note: "Gain 1d4 uses of alchemical inspiration on Disable Device and Sleight of Hand checks. For 1 hour, roll Acrobatics and Escape Artist checks twice and use the lower result."
+  - id: vigilantes-kit
+    name: "Vigilante's kit"
+    type: gear
+    section: adventuring
+    price: 800
+    weight: 22
+    kit:
+      - { item: backpack }
+      - { item: belt-pouch }
+      - { item: blanket }
+      - { item: torch, quantity: 10 }
+      - { item: trail-rations, quantity: 5 }
+      - { item: waterskin }
+    note: "Unpacks into a backpack, belt pouch, blanket, 10 torches, 5 days of trail rations and a waterskin."

@@ -106,3 +106,7 @@ Both belts of mighty hurling now use Strength on thrown attack rolls.
 ## Specific magic armor and shields
 
 `items-specific-armor.yaml` adds 12 armors and 16 shields first printed in Ultimate Equipment, and `reprints-armor.yaml` lists the 33 Core and APG records the book reprints at the same prices. The generic special material row and the material shields are customization builds. Their customized prices match the table except the darkwood buckler (customization 205 gp, table 203 gp). Invincible armor and Prismatic plate have player-chosen modes whose effects apply while they are worn. The Collapsible tower's tower form is a timed power. Mail of malevolence is +2 unrighteous for an evil wearer and nonmagical chainmail for anyone else. Structural transforms stay in the notes: Equestrian plate's barding, Warden of the woods' weapons, the Scarab breastplate's swarm and the Breastplate of vanishing's pocket space. So do the Caster's shield scroll, rage-dependent Hamatula hide effects and shield-bash extras.
+
+## Advanced Player's Guide gear
+
+`items-gear.yaml` also includes the blanket and five cage sizes as Ultimate Equipment records. `../apg/reprints-gear.yaml` makes them available from either rulebook. Prices and weights were collected from the Archives of Nethys equipment entries on 2026-12-03.

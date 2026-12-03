@@ -1,0 +1,45 @@
+# Pathfinder RPG Advanced Race Guide
+kind: conditions
+entries:
+  - id: item-ambrosia
+    name: "Ambrosia"
+    category: buff
+    itemOnly: true
+    summary: "+2 sacred on saves against negative energy, energy drain and death effects for 1 hour."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: sacred, vs: "negative energy, energy drain and death effects" }
+  - id: item-fiendgore-unguent
+    name: "Fiendgore unguent"
+    category: buff
+    itemOnly: true
+    summary: "+2 circumstance on Intimidate checks for 10 rounds."
+    effects:
+      - { kind: skill-modifier, skill: intimidate, value: 2, bonusType: circumstance }
+  - id: item-hounds-blood
+    name: "Hound's blood"
+    category: buff
+    itemOnly: true
+    summary: "+2 alchemical bonus on Perception checks for 1 hour."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: alchemical }
+  - id: item-mellowroot
+    name: "Mellowroot"
+    category: buff
+    itemOnly: true
+    summary: "+5 alchemical on saves against fear for 1 hour."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 5, bonusType: alchemical, vs: fear }
+  - id: item-stillgut
+    name: "Stillgut"
+    category: buff
+    itemOnly: true
+    summary: "+5 alchemical on Fortitude saves against nausea and sickness for 1 hour."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 5, bonusType: alchemical, vs: "nausea and sickness" }
+  - id: item-wing-oil
+    name: "Wing oil"
+    category: buff
+    itemOnly: true
+    summary: "+1 on saves against cold weather for 24 hours."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 1, vs: "cold weather" }

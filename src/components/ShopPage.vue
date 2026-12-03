@@ -288,6 +288,8 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
               <span v-if="notProficient(item)" class="equipment-tag equipment-tag-inline">Not proficient</span><span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
             <span v-if="item.type === 'gear' && item.container?.volume" class="section-note">Holds {{ item.container.volume }}</span>
             <span v-if="item.type === 'wondrous'" class="section-note">{{ [`${slotNames[item.slot]} slot`, effectSummary(item)].filter(Boolean).join(' · ') }}</span>
+            <span v-if="query && item.type === 'gear'" class="section-note">{{ categories.find(({ id }) => id === categoryOf(item))?.label }}</span>
+            <span v-if="item.type === 'gear' && item.craft" class="section-note">Craft (alchemy) DC {{ item.craft.dc }}</span>
             <span v-if="item.note" class="section-note">{{ item.note }}</span>
             <span v-for="power in item.activations" :key="power.id" class="section-note" :data-testid="`power-${item.id}-${power.id}`">{{ power.name }} · {{ actionText(power.action) }} · {{ power.rules }}</span>
             <p v-if="item.type === 'gear' && item.kit" class="section-note" :data-testid="`kit-${item.id}`">Contents: {{ kitContents(item.kit) }}.</p>

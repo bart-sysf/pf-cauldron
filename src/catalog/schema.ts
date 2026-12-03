@@ -639,8 +639,8 @@ const gear = z.strictObject({
   /** Craft (alchemy) check DC for items a character can make. */
   craft: z.strictObject({ skill: z.literal('craft-alchemy'), dc: z.number().int().min(5).max(40) }).optional(),
 }).refine(validPriceRange, priceRangeIssue).refine(
-  (gear) => !gear.kit || (gear.weight === 0 && !gear.container && !gear.uses && !gear.wornOnly),
-  { path: ['kit'], message: 'kit must have zero weight and cannot have container, uses or wornOnly' },
+  (gear) => !gear.kit || (!gear.container && !gear.uses && !gear.wornOnly),
+  { path: ['kit'], message: 'kit cannot have container, uses or wornOnly' },
 );
 const service = z.strictObject({
   ...entity,

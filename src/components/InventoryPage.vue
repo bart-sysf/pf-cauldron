@@ -250,6 +250,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                 <span v-if="entry.battered" class="section-note">Anyone else treats this firearm as broken.</span>
                 <span v-if="state.notProficient(item, entry)" class="equipment-tag">Not proficient</span>
                 <span class="section-note">× {{ entry.quantity }}{{ usesText(entry) }} · {{ state.entryWeight(entry) }} lb · {{ formatCoins(state.entryValue(entry)) }}</span>
+                <span v-if="item.type === 'gear' && item.note" class="section-note">{{ item.note }}</span>
                 <span v-for="note in state.activationNotes(entry)" :key="note" class="section-note">{{ note }}</span>
                 <span v-for="note in state.abilityNotes(entry)" :key="note" class="section-note">{{ note }}</span>
               </div>
@@ -309,6 +310,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
               <span v-if="entry.broken" class="section-note">Broken</span>
               <span v-if="state.notProficient(item, entry)" class="equipment-tag">Not proficient</span>
               <span class="section-note">× {{ entry.quantity }}{{ usesText(entry) }} · {{ formatCoins(state.entryValue(entry)) }}</span>
+              <span v-if="item.type === 'gear' && item.note" class="section-note">{{ item.note }}</span>
               <span v-for="note in state.activationNotes(entry)" :key="note" class="section-note">{{ note }}</span>
             </div>
             <div class="equipment-actions">
@@ -378,7 +380,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
             <li v-for="{ entry, item, slot } in worn" :key="entry.key">
               <span class="slot-label">{{ wornLabels[slot] }}</span>
               <span class="equipment-name"><strong>{{ state.displayName(entry) }}</strong>
-                <span v-if="item.note && (item.type === 'wondrous' || (item.type === 'gear' && item.section === 'wondrous'))" class="section-note">{{ item.note }}</span></span>
+                <span v-if="item.note && (item.type === 'wondrous' || item.type === 'gear')" class="section-note">{{ item.note }}</span></span>
               <button type="button" class="button-icon-only" :aria-label="`Unequip ${state.displayName(entry)}`" title="Unequip" @click="relocate(entry, 'carried')"><FontAwesomeIcon :icon="icons.unequip" /></button>
             </li>
           </ul>
@@ -393,7 +395,8 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
             <li v-for="inside in contentsOf(entry.key)" :key="inside.entry.key">
               <span class="equipment-name"><strong>{{ state.displayName(inside.entry) }}</strong>
                 <span v-if="state.notProficient(inside.item, inside.entry)" class="equipment-tag">Not proficient</span>
-                <span class="section-note">× {{ inside.entry.quantity }}</span></span>
+                <span class="section-note">× {{ inside.entry.quantity }}</span>
+                <span v-if="inside.item.type === 'gear' && inside.item.note" class="section-note">{{ inside.item.note }}</span></span>
               <button type="button" class="button button-secondary" @click="out(inside.entry)">Take out</button>
             </li>
           </ul>
