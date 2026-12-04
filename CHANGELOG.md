@@ -1,3 +1,17 @@
+# [1.58.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.57.0...v1.58.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* check modified ammunition's damage type and weight, kilted double-plated armor, barding and the inventory proficiency tag ([f98417c](https://github.com/bart-sysf/pf-cauldron/commit/f98417c1a406c6fb25c66ed7811b3400c8fe6291))
+* let the slow gunslinger round tests use the 30s default timeout ([7f3f0c0](https://github.com/bart-sysf/pf-cauldron/commit/7f3f0c0f122cd2ec4bfcf5b201ffb55669ca07f6))
+
+
+### Features
+
+* add the Adventurer's Armory packs with weapon and armor modifications ([c8c8267](https://github.com/bart-sysf/pf-cauldron/commit/c8c82672435ca4a7f025406794a54563faa7f19a))
+* customize modifications and track razor-sharp edges in the UI ([94133c0](https://github.com/bart-sysf/pf-cauldron/commit/94133c04ac1e3d12444486b670390fea46105f86))
+
 # [1.57.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.56.0...v1.57.0) (2026-12-03)
 
 
