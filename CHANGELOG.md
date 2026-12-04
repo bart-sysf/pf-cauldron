@@ -1,3 +1,15 @@
+# [1.59.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.58.0...v1.59.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* hide the bottle's gain control when full and say No charges left for an empty charge pool ([447e1d3](https://github.com/bart-sysf/pf-cauldron/commit/447e1d3a6614de3a14df161be2a25cd08cb89141))
+
+
+### Features
+
+* add batch 1 item activations for wondrous items, rings and armor and weapon properties ([c886000](https://github.com/bart-sysf/pf-cauldron/commit/c886000af2f44974a3955ea3a1368768534ee9db))
+
 # [1.58.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.57.0...v1.58.0) (2026-12-04)
 
 
