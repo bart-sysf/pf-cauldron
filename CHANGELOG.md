@@ -1,3 +1,14 @@
+# [1.60.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.59.0...v1.60.0) (2026-12-04)
+
+
+### Features
+
+* add the companion catalog tests ([fa21d17](https://github.com/bart-sysf/pf-cauldron/commit/fa21d17b10409f970a6d78a45410bb320ac6cb99))
+* add the Ultimate Wilderness and Ultimate Magic companions and familiars, Animal domain companions and Boon Companion ([9292e86](https://github.com/bart-sysf/pf-cauldron/commit/9292e86693e34339c78bbc813c1b2588185f4208))
+* companion engine for Animal domain, Boon Companion and the Dex/Con advancement option ([afd13fd](https://github.com/bart-sysf/pf-cauldron/commit/afd13fda8a7fe3b326b86a3e267efc0619607597))
+* Dex and Con advancement option and companion level line on the Companion page ([350e8f8](https://github.com/bart-sysf/pf-cauldron/commit/350e8f87e56b5b94b17a9a15e58f66a936024afc))
+* match the Boon Companion prerequisite and companion grant checks in the catalog tests ([ef44c73](https://github.com/bart-sysf/pf-cauldron/commit/ef44c73a7cdf583dce96b52400c86db46e8a811d))
+
 # [1.59.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.58.0...v1.59.0) (2026-12-04)
 
 
