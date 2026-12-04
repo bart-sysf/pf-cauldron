@@ -72,8 +72,8 @@ function chooseMount(id: string) {
 const subLine = computed(() => {
   const companion = view.value;
   if (!companion) return '';
-  const parts = [companion.species, companion.subLabel, companion.levelParts.join(' + ')];
-  if (companion.kind !== 'familiar' && (companion.classId !== 'druid' || companion.levelParts.length > 1)) {
+  const parts = [companion.species, companion.subLabel, companion.levelParts.join(', ')];
+  if (companion.kind !== 'familiar' && (companion.classId !== 'druid' || companion.level !== companion.classLevel || companion.levelParts.length > 1)) {
     parts.push(`as a level ${companion.level} druid companion`);
   }
   if (companion.kind === 'familiar' && companion.levelParts.length > 1) parts.push(`familiar level ${companion.level}`);
@@ -87,6 +87,13 @@ const speedText = computed(() => {
   return [speed.land > 0 ? `${speed.land} ft.` : '', speed.climb ? `climb ${speed.climb} ft.` : '', speed.swim ? `swim ${speed.swim} ft.` : '',
     speed.burrow ? `burrow ${speed.burrow} ft.` : '', fly].filter(Boolean).join(', ');
 });
+
+const dexConLabel = computed(() => view.value?.advancementLevel
+  ? `Take +2 Dex and +2 Con instead of the ${view.value.advancementLevel}th-level advancement` : '');
+function setDexCon(checked: boolean) {
+  change({ dexCon: checked ? true : undefined },
+    checked ? `${view.value?.name} takes +2 Dex and +2 Con instead of its advancement` : `${view.value?.name} takes its advancement`);
+}
 
 /** Saves picks through the shared Undo. */
 function change(patch: Partial<CompanionChoices>, message: string) {
@@ -226,6 +233,13 @@ function stepRank(id: string, name: string, delta: number) {
       <ul v-if="view.issues.length" class="companion-issues" role="status">
         <li v-for="issue in view.issues" :key="issue" class="error">{{ issue }}</li>
       </ul>
+
+      <div v-if="view.kind !== 'familiar' && view.advancementLevel" class="companion-group">
+        <label class="check-row companion-dex-con" for="companion-dex-con">
+          <input id="companion-dex-con" type="checkbox" :checked="view.dexCon" @change="setDexCon(($event.target as HTMLInputElement).checked)" />
+          <span>{{ dexConLabel }}</span>
+        </label>
+      </div>
 
       <fieldset v-if="increaseSlots.length" class="field companion-group">
         <legend>Ability increases</legend>
