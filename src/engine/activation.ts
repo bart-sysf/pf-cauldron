@@ -3,7 +3,7 @@ import type {
   ItemActivation, Shield,
 } from '../catalog/types';
 import { emptySession, type ActivationRecord, type CharacterChoices, type Inventory, type InventoryEntry, type TableSession } from './character';
-import { abilitySource, customName } from './customization';
+import { abilitySource, customName, fixedOf } from './customization';
 import { allowedGrips, handsTaken, removeEntry, use, type Ids } from './inventory';
 import { rechargeLevel, staffCasting, type casterClasses } from './staves';
 
@@ -37,7 +37,8 @@ export function powersOf(catalog: Catalog, entry: InventoryEntry): PowerRef[] {
   const refs: PowerRef[] = (item.activations ?? []).map((activation) => ({
     entry, item, ownerName: customName(catalog, entry), activation, resources: item.activationResources ?? {},
   }));
-  for (const id of [...entry.abilities ?? [], ...entry.second?.abilities ?? []]) {
+  const propertyIds = new Set([...entry.abilities ?? [], ...entry.second?.abilities ?? [], ...fixedOf(item)?.abilities ?? []]);
+  for (const id of propertyIds) {
     const property = abilitySource(catalog, item).itemAbilities.find((ability) => ability.id === id);
     for (const activation of property?.activations ?? []) {
       refs.push({ entry, item, propertyId: id, ownerName: property!.name, activation, resources: property!.activationResources ?? {} });
@@ -163,6 +164,8 @@ export interface ActivationRow {
   active: boolean;
   /** Recovery that happens at the table and the first row that shows it. */
   recovery?: { resource: string; kind: 'restore' | 'recharge'; label: string };
+  /** A table event that gives back one unit of the resource, such as the Bottle of shadows' kill. */
+  gain?: { resource: string; label: string };
 }
 
 export function activationRows(catalog: Catalog, choices: CharacterChoices, casters: ReturnType<typeof casterClasses> = []): ActivationRow[] {
@@ -192,14 +195,18 @@ export function activationRows(catalog: Catalog, choices: CharacterChoices, cast
     const recovery = recoverable && !shownRecovery.has(recoveryKey) && resourceId
       ? { resource: resourceId, kind: definition.reset === 'recharge' ? 'recharge' as const : 'restore' as const,
         label: definition.reset === 'recharge' ? rechargeLabel : `Recover ${definition.event ?? 'allowance'}` } : undefined;
+    const gain = recovery && definition && definition.kind !== 'round-pool' && definition.gain && (balance ?? 0) < definition.capacity
+      ? { resource: recovery.resource, label: definition.gain } : undefined;
     if (recovery) shownRecovery.add(recoveryKey);
-    const unmet = placement ?? (cooldown ? `Ready again in ${plural(cooldown.rounds ?? 0, 'round')}.` : undefined);
+    // An empty round pool, such as a spent Hourglass of last chances, reads as such and can't start.
+    const drained = poolResource !== undefined && poolResource === resourceId && balance === 0 && !own.some(({ kind }) => kind === 'active');
+    const unmet = placement ?? (cooldown ? `Ready again in ${plural(cooldown.rounds ?? 0, 'round')}.` : drained ? `No ${definition?.kind === 'charges' ? 'charges' : 'rounds'} left` : undefined);
     return [{
       id, entryKey: entry.key, ...(ref.propertyId ? { propertyId: ref.propertyId } : {}), power: activation.id,
       itemName: ref.ownerName, name: activation.name, action: actionText(activation.action), rules: activation.rules,
       durations: [...new Set(activation.outcomes.flatMap(({ effects }) => effects.map(({ duration }) => durationText(duration, casting?.casterLevel))))],
       ...(casting ? { casting } : {}),
-      ...(definition && balance !== undefined ? { resource: resourceText(definition, balance, resourceId) } : {}),
+      ...(definition && balance !== undefined && !drained ? { resource: resourceText(definition, balance, resourceId) } : {}),
       ...(unmet ? { unmet } : {}),
       ...(activation.trigger ? { trigger: activation.trigger } : {}),
       outcomes: activation.outcomes.map((outcome) => {
@@ -211,6 +218,7 @@ export function activationRows(catalog: Catalog, choices: CharacterChoices, cast
       records: own.filter(({ kind }) => kind !== 'cooldown'),
       active: own.some(({ kind }) => kind === 'active'),
       ...(recovery ? { recovery } : {}),
+      ...(gain ? { gain } : {}),
     }];
   });
   for (const entry of choices.inventory?.entries ?? []) {
@@ -494,12 +502,23 @@ export function renameTarget(choices: CharacterChoices, key: string, name: strin
   return replaceRecords(choices, recordsOf(choices).map((record) => record.key === key && record.target ? { ...record, target: { ...record.target, name: text } } : record));
 }
 
-/** A printed recovery that happens at the table, such as sundown or a week passing: restores the resource and clears its markers. */
-export function restore(catalog: Catalog, choices: CharacterChoices, entryKey: string, propertyId: string | undefined, resource: string): ActivationResult {
+/**
+ * A printed recovery that happens at the table, such as sundown or a week passing: restores the resource. With `amount`,
+ * the resource's `gain` event gives back that many units, up to its capacity.
+ */
+export function restore(catalog: Catalog, choices: CharacterChoices, entryKey: string, propertyId: string | undefined, resource: string, amount?: number): ActivationResult {
   const ref = choices.inventory && (powersOf(catalog, choices.inventory.entries.find(({ key }) => key === entryKey) ?? ({} as InventoryEntry)))
     .find((power) => power.propertyId === propertyId && power.resources[resource]);
   const definition = ref?.resources[resource];
   if (!ref || !definition || !choices.inventory) return refuse('That item is no longer in your inventory.');
+  if (amount !== undefined) {
+    if (definition.kind === 'round-pool' || !definition.gain) return refuse(`${ref.ownerName} doesn't recover that way.`);
+    const left = balanceOf(ref.entry, propertyId, ref.resources, resource);
+    if (left >= definition.capacity) return refuse(`${ref.ownerName} is already full.`);
+    const next = Math.min(definition.capacity, left + amount);
+    const inventory = withBalance(choices.inventory, entryKey, resourceKey(propertyId, resource), next);
+    return { ok: true, choices: { ...choices, inventory }, note: `${ref.ownerName} · ${definition.gain} · ${next} of ${definition.capacity} left` };
+  }
   if (definition.reset !== 'event') return refuse(`${ref.ownerName} doesn't recover that way.`);
   const inventory = withBalance(choices.inventory, entryKey, resourceKey(propertyId, resource), definition.capacity);
   return { ok: true, choices: { ...choices, inventory }, note: `${ref.ownerName} recovered ${definition.event ?? 'its allowance'}` };

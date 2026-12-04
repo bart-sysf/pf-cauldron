@@ -108,3 +108,7 @@ The rules notes are original text.
 Options are in `class-choice-options-archetypes.yaml` and feature rules are in `features-archetypes.yaml`. Rules checked on 2026-12-03. [Archer](https://www.d20pfsrd.com/classes/core-classes/fighter/archetypes/paizo-fighter-archetypes/archer/), [Two-Handed Fighter](https://www.d20pfsrd.com/classes/core-classes/fighter/archetypes/paizo-fighter-archetypes/two-handed-fighter/), [Scout](https://www.d20pfsrd.com/classes/core-classes/rogue/archetypes/paizo-rogue-archetypes/scout/), [Thug](https://www.d20pfsrd.com/classes/core-classes/rogue/archetypes/paizo-rogue-archetypes/thug/), [Guide](https://www.d20pfsrd.com/classes/core-classes/ranger/archetypes/paizo-ranger-archetypes/guide/).
 
 Other archetypes join with the class options wave.
+
+## Item activations, batch 1
+
+Activated powers were added on 2026-12-04 to existing records, following the workspace item activations batch 1 ledger, which re-read the rules from the legacy PRD on 2026-12-03. Records, prices and notes are unchanged. `items-wondrous.yaml` adds powers to the Horn of antagonism, Clamor box and Scabbard of vigor, and `items-specific-weapons.yaml` to the Guarding blade and Dustburst bullet.

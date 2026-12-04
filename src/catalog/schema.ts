@@ -450,8 +450,12 @@ const activationOutcome = z.strictObject({
 });
 const activationResource = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('round-pool'), capacity: activationInt(1000), reset: z.enum(['rest', 'never']) }),
-  z.strictObject({ kind: z.literal('uses'), capacity: activationInt(1000), reset: z.enum(['rest', 'event', 'never']), event: z.string().trim().min(1).optional() }),
-  z.strictObject({ kind: z.literal('charges'), capacity: activationInt(1000), reset: z.enum(['recharge', 'event', 'never']), event: z.string().trim().min(1).optional() }),
+  z.strictObject({ kind: z.literal('uses'), capacity: activationInt(1000), reset: z.enum(['rest', 'event', 'never']), event: z.string().trim().min(1).optional(),
+    /** A table event that gives back one unit, such as a kill, shown as its own control. */
+    gain: z.string().trim().min(1).optional() }),
+  z.strictObject({ kind: z.literal('charges'), capacity: activationInt(1000), reset: z.enum(['recharge', 'event', 'never']), event: z.string().trim().min(1).optional(),
+    /** A table event that gives back one unit, such as a kill, shown as its own control. */
+    gain: z.string().trim().min(1).optional() }),
 ]);
 const itemActivation = z.strictObject({
   id,

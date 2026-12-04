@@ -120,3 +120,7 @@ Conventions: a printed range uses its midpoint, ounces are converted to pounds a
 ## Poisons
 
 `items-poisons.yaml` adds azure lily pollen, indigo dreams and swampseer poison, collected on 2026-12-03 from the [Ultimate Equipment poisons](https://legacy.aonprd.com/ultimateEquipment/gear/poisons.html). `reprints-poisons.yaml` lists the 34 Core poisons the book reprints, so they stay available with either book on. Where Core and Ultimate Equipment differ, the Core records follow Ultimate Equipment (see the Core provenance).
+
+## Item activations, batch 1
+
+Activated powers were added on 2026-12-04 to existing records, following the workspace item activations batch 1 ledger, which re-read the rules from the legacy PRD on 2026-12-03. Records, prices and notes are unchanged. `items-wondrous.yaml` and `items-rings.yaml` add powers to 23 wondrous items and the Decoy ring. `item-abilities.yaml` adds the expeditious, adhesive, righteous, unrighteous, unbound and vigilant powers, and `conditions.yaml` adds the item-only *righteous might* condition. The Decoy ring record moved from one-line to block form.

@@ -192,6 +192,16 @@ entries:
     price: { bonus: 2 }
     requires: { notTower: true }
     note: "On command the shield defends you without being held."
+    activations:
+      - id: animate
+        name: "Loose the shield"
+        action: { kind: move }
+        placement: wielded
+        rules: "Let go of the shield and it defends you on its own for 4 rounds. After you grasp it again it can't animate for 4 rounds."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Animated shield defends you", duration: { kind: rounds, rounds: 4 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: reflecting
     name: "Reflecting"
     appliesTo: [shield]
@@ -349,6 +359,16 @@ entries:
     appliesTo: [melee]
     price: { bonus: 4 }
     note: "Fights on its own for 4 rounds when released."
+    activations:
+      - id: dance
+        name: "Loose the weapon"
+        action: { kind: standard }
+        placement: wielded
+        rules: "Let go of the weapon and it fights on its own for 4 rounds with your base attack bonus; you aren't armed with it. After you grasp it again it can't dance for 4 rounds."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Dancing: attacks on its own with your BAB", duration: { kind: rounds, rounds: 4 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: vorpal
     name: "Vorpal"
     appliesTo: [melee]

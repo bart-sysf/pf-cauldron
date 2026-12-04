@@ -608,7 +608,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
           if (effect.target === 'target' && !effect.label) fail(`${here}.label`, 'a target effect needs a label');
           if (effect.duration.kind === 'round-pool') {
             const resource = pools[effect.duration.resource];
-            if (resource?.kind !== 'round-pool') fail(`${here}.duration.resource`, `unknown round pool ${effect.duration.resource}`);
+            // A charge pool can pay rounds too, such as the Bottle of shadows' one charge per round of service.
+            if (resource?.kind !== 'round-pool' && resource?.kind !== 'charges') fail(`${here}.duration.resource`, `unknown round pool ${effect.duration.resource}`);
             if (effect.clock === 'reported') fail(`${here}.clock`, 'a round pool is paid by the owner');
           }
           if (effect.duration.kind === 'charges-left' && pools[effect.duration.resource]?.kind !== 'charges') {

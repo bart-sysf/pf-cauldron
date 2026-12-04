@@ -152,6 +152,29 @@ entries:
     price: 200000
     weight: 2
     note: "Use commands to select battle, fire, massacre or riot and delay it by 1 round to 20 minutes. The box plays for 2d6 rounds at the volume of 40 people."
+    activations:
+      - id: clamor
+        name: "Set the clamor"
+        action: { kind: standard }
+        placement: held
+        rules: "Choose a sound and a delay of 1 round to 20 minutes; the timer starts when it begins to play. It plays for 2d6 rounds at the volume of 40 people."
+        outcomes:
+          - id: battle
+            name: "Battle"
+            effects:
+              - { target: self, label: "Clamor box: battle", duration: { kind: dice, count: 2, sides: 6 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter, dismiss] }
+          - id: fire
+            name: "Fire"
+            effects:
+              - { target: self, label: "Clamor box: fire", duration: { kind: dice, count: 2, sides: 6 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter, dismiss] }
+          - id: massacre
+            name: "Massacre"
+            effects:
+              - { target: self, label: "Clamor box: massacre", duration: { kind: dice, count: 2, sides: 6 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter, dismiss] }
+          - id: riot
+            name: "Riot"
+            effects:
+              - { target: self, label: "Clamor box: riot", duration: { kind: dice, count: 2, sides: 6 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter, dismiss] }
   - id: construct-channel-brick
     name: "Construct channel brick"
     type: gear
@@ -246,6 +269,23 @@ entries:
     price: 2000000
     weight: 4
     note: "As a standard action once per day, a hunter dazes one kind of favored enemy within 90 ft. for 1d4 rounds. Foes that hear it save at Will DC 13 with a penalty equal to the favored enemy bonus."
+    activationResources:
+      antagonize-uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: antagonize
+        name: "Sound the horn"
+        action: { kind: standard }
+        placement: held
+        spend: { resource: antagonize-uses, amount: 1 }
+        rules: "Once per day, creatures of one favored enemy type within 90 ft. that hear it are dazed for 1d4 rounds unless they make a DC 13 Will save, with a penalty equal to your favored enemy bonus."
+        outcomes:
+          - id: dazed
+            name: "Failed Will save"
+            effects:
+              - { target: target, label: "Dazed", duration: { kind: dice, count: 1, sides: 4 }, clock: reported, expiry: [] }
+          - id: no-effect
+            name: "Save made"
+            effects: []
   - id: horn-of-the-huntmaster
     name: "Horn of the huntmaster"
     type: gear
@@ -419,6 +459,33 @@ entries:
     weight: 3
     note: "Once per day on drawing a weapon from it, grant an enhancement bonus to attack and damage of +4 for 1 round, +3 for 3, +2 for 5 or +1 for 10."
     effects: []
+    activationResources:
+      vigor-uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: vigor
+        name: "Draw with vigor"
+        action: { kind: free }
+        placement: worn
+        trigger: "Drawing a weapon from the scabbard"
+        spend: { resource: vigor-uses, amount: 1 }
+        rules: "Once per day on drawing a weapon from the scabbard, choose an enhancement bonus on attack and damage rolls with that weapon."
+        outcomes:
+          - id: plus-4
+            name: "+4 for 1 round"
+            effects:
+              - { target: self, label: "Scabbard of vigor +4", duration: { kind: rounds, rounds: 1 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter], sheet: [{ kind: stat-modifier, stat: attack, value: 4, bonusType: enhancement, vs: "with the drawn weapon" }, { kind: stat-modifier, stat: damage, value: 4, bonusType: enhancement, vs: "with the drawn weapon" }] }
+          - id: plus-3
+            name: "+3 for 3 rounds"
+            effects:
+              - { target: self, label: "Scabbard of vigor +3", duration: { kind: rounds, rounds: 3 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter], sheet: [{ kind: stat-modifier, stat: attack, value: 3, bonusType: enhancement, vs: "with the drawn weapon" }, { kind: stat-modifier, stat: damage, value: 3, bonusType: enhancement, vs: "with the drawn weapon" }] }
+          - id: plus-2
+            name: "+2 for 5 rounds"
+            effects:
+              - { target: self, label: "Scabbard of vigor +2", duration: { kind: rounds, rounds: 5 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter], sheet: [{ kind: stat-modifier, stat: attack, value: 2, bonusType: enhancement, vs: "with the drawn weapon" }, { kind: stat-modifier, stat: damage, value: 2, bonusType: enhancement, vs: "with the drawn weapon" }] }
+          - id: plus-1
+            name: "+1 for 10 rounds"
+            effects:
+              - { target: self, label: "Scabbard of vigor +1", duration: { kind: rounds, rounds: 10 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter], sheet: [{ kind: stat-modifier, stat: attack, value: 1, bonusType: enhancement, vs: "with the drawn weapon" }, { kind: stat-modifier, stat: damage, value: 1, bonusType: enhancement, vs: "with the drawn weapon" }] }
   - id: sheath-of-bladestealth
     name: "Sheath of bladestealth"
     type: wondrous

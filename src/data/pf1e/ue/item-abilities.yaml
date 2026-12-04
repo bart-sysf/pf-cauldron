@@ -431,6 +431,19 @@ entries:
     appliesTo: [armor]
     price: { gp: 4000 }
     note: "Three times per day as a swift action, +10 ft. enhancement bonus to all speeds for 1 round."
+    activationResources:
+      expedite-uses: { kind: uses, capacity: 3, reset: rest }
+    activations:
+      - id: expedite
+        name: "Expeditious"
+        action: { kind: swift }
+        placement: worn
+        spend: { resource: expedite-uses, amount: 1 }
+        rules: "Three times per day, +10 ft. enhancement bonus to all speeds for 1 round."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "+10 ft. to all speeds", duration: { kind: rounds, rounds: 1 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter], sheet: [{ kind: stat-modifier, stat: speed, value: 10, bonusType: enhancement }] }
   - id: creeping
     name: "Creeping"
     appliesTo: [armor]
@@ -453,6 +466,18 @@ entries:
     price: { gp: 7000 }
     excludes: [slick, improved-slick, greater-slick]
     note: "10 rounds per day: climb speed 20 ft. and +2 on natural or unarmed disarm, grapple, reposition, steal and trip."
+    activationResources:
+      adhere-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: adhere
+        name: "Adhesive"
+        action: { kind: free, text: "Command word" }
+        placement: worn
+        rules: "Up to 10 rounds per day: a climb speed of 20 ft. and +2 enhancement on natural or unarmed disarm, grapple, reposition, steal and trip combat maneuvers."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Adhesive", duration: { kind: round-pool, resource: adhere-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter], sheet: [{ kind: defense, defense: movement, label: "Climb 20 ft." }, { kind: stat-modifier, stat: cmb, value: 2, bonusType: enhancement, vs: "natural or unarmed disarm, grapple, reposition, steal and trip" }] }
   - id: hosteling
     name: "Hosteling"
     appliesTo: [armor, shield]
@@ -500,24 +525,76 @@ entries:
     price: { gp: 27000 }
     excludes: [unbound, unrighteous, vigilant]
     note: "Once per day, righteous might (good) for 10 rounds. An evil wearer gains a negative level."
+    activationResources:
+      might-uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: might
+        name: "Righteous might"
+        action: { kind: standard, text: "Command word" }
+        placement: worn
+        spend: { resource: might-uses, amount: 1 }
+        rules: "Once per day, righteous might for 10 rounds with DR 5/evil. The armor is caster level 10, so the DR stays 5. Space and reach grow with size; weapon damage dice are not changed on the sheet."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, condition: righteous-might, duration: { kind: rounds, rounds: 10 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter], sheet: [{ kind: defense, defense: dr, label: evil, value: 5 }] }
   - id: unbound
     name: "Unbound"
     appliesTo: [armor]
     price: { gp: 27000 }
     excludes: [righteous, unrighteous, vigilant]
     note: "Once per day, righteous might with DR 5/lawful for 10 rounds. A lawful wearer gains a negative level."
+    activationResources:
+      might-uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: might
+        name: "Righteous might"
+        action: { kind: standard, text: "Command word" }
+        placement: worn
+        spend: { resource: might-uses, amount: 1 }
+        rules: "Once per day, righteous might for 10 rounds with DR 5/lawful. The armor is caster level 10, so the DR stays 5. Space and reach grow with size; weapon damage dice are not changed on the sheet."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, condition: righteous-might, duration: { kind: rounds, rounds: 10 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter], sheet: [{ kind: defense, defense: dr, label: lawful, value: 5 }] }
   - id: unrighteous
     name: "Unrighteous"
     appliesTo: [armor]
     price: { gp: 27000 }
     excludes: [righteous, unbound, vigilant]
     note: "Once per day, righteous might (evil) for 10 rounds. A good wearer gains a negative level."
+    activationResources:
+      might-uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: might
+        name: "Righteous might"
+        action: { kind: standard, text: "Command word" }
+        placement: worn
+        spend: { resource: might-uses, amount: 1 }
+        rules: "Once per day, righteous might for 10 rounds with DR 5/good. The armor is caster level 10, so the DR stays 5. Space and reach grow with size; weapon damage dice are not changed on the sheet."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, condition: righteous-might, duration: { kind: rounds, rounds: 10 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter], sheet: [{ kind: defense, defense: dr, label: good, value: 5 }] }
   - id: vigilant
     name: "Vigilant"
     appliesTo: [armor]
     price: { gp: 27000 }
     excludes: [righteous, unbound, unrighteous]
     note: "Once per day, righteous might with DR 5/chaotic for 10 rounds. A chaotic wearer gains a negative level."
+    activationResources:
+      might-uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: might
+        name: "Righteous might"
+        action: { kind: standard, text: "Command word" }
+        placement: worn
+        spend: { resource: might-uses, amount: 1 }
+        rules: "Once per day, righteous might for 10 rounds with DR 5/chaotic. The armor is caster level 10, so the DR stays 5. Space and reach grow with size; weapon damage dice are not changed on the sheet."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, condition: righteous-might, duration: { kind: rounds, rounds: 10 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter], sheet: [{ kind: defense, defense: dr, label: chaotic, value: 5 }] }
   - id: determination
     name: "Determination"
     appliesTo: [armor, shield]

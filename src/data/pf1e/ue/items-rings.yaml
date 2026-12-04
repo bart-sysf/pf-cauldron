@@ -16,7 +16,25 @@ entries:
   - {"id": "ring-of-transposition", "name": "Ring of transposition", "type": "wondrous", "slot": "ring", "price": 1080000, "weight": 0.0, "note": "On command, touch another ring to bind it, replacing any previous bond. Once per day, exchange places and rings with its willing wearer within 800 feet, ending the bond. The bond can be dispelled.", "effects": []}
   - {"id": "ring-of-tactical-precision", "name": "Ring of tactical precision", "type": "wondrous", "slot": "ring", "price": 1100000, "weight": 0.0, "note": "+5 competence on Profession (soldier) and increase a numeric teamwork or aid another bonus you give or receive by 1. A wearer can imprint a known teamwork feat by wearing the ring for an hour. For 24 hours, its wearer can use that feat when cooperating with the person who imprinted it.", "effects": []}
   - {"id": "ring-of-the-sophisticate", "name": "Ring of the sophisticate", "type": "wondrous", "slot": "ring", "price": 1100000, "weight": 0.0, "note": "+4 competence on Sense Motive and Knowledge (local). Once per day, use locate creature or locate object. On command at will, learn the direction to the nearest tavern in a settlement of at least village size within 20 miles.", "effects": [{"kind": "skill-modifier", "skill": "sense-motive", "value": 4, "bonusType": "competence"}, {"kind": "skill-modifier", "skill": "knowledge-local", "value": 4, "bonusType": "competence"}], "activationResources": {"daily-uses": {"kind": "uses", "capacity": 1, "reset": "rest"}}, "activations": [{"id": "locate", "name": "Locate", "action": {"kind": "standard"}, "placement": "worn", "spend": {"resource": "daily-uses", "amount": 1}, "rules": "Locate Creature and Locate Object share one daily use. Resolve the chosen spell at caster level 8 at the table.", "outcomes": [{"id": "locate-creature", "name": "Locate Creature", "effects": []}, {"id": "locate-object", "name": "Locate Object", "effects": []}]}]}
-  - {"id": "decoy-ring", "name": "Decoy ring", "type": "wondrous", "slot": "ring", "price": 1200000, "weight": 0.0, "note": "Withdrawing or becoming helpless grants invisibility and makes four illusory decoys for three rounds. Each disappears if hit (AC 10) or disbelieved (Will DC 19). Allies know your real location.", "effects": []}
+  - id: decoy-ring
+    name: "Decoy ring"
+    type: wondrous
+    slot: ring
+    price: 1200000
+    weight: 0.0
+    effects: []
+    note: "Withdrawing or becoming helpless grants invisibility and makes four illusory decoys for three rounds. Each disappears if hit (AC 10) or disbelieved (Will DC 19). Allies know your real location."
+    activations:
+      - id: decoy
+        name: "Decoys"
+        action: { kind: trigger }
+        placement: worn
+        trigger: "You withdraw or become helpless"
+        rules: "Withdrawing or becoming helpless makes you invisible with four illusory decoys for 3 rounds. Each disappears if hit (AC 10) or disbelieved (Will DC 19). Allies know where you are."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Invisible, with four decoys (AC 10, Will DC 19)", duration: { kind: rounds, rounds: 3 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter, dismiss] }
   - {"id": "ring-of-craft-magic", "name": "Ring of craft magic", "type": "wondrous", "slot": "ring", "price": 1200000, "weight": 0.0, "note": "Use the relevant Craft skill instead of Spellcraft to identify an item it can create. Spend a prepared spell or slot to gain an enhancement bonus equal to its level on one Craft or Profession check.", "effects": []}
   - {"id": "ring-of-ectoplasmic-invigoration", "name": "Ring of ectoplasmic invigoration", "type": "wondrous", "slot": "ring", "price": 1200000, "weight": 0.0, "note": "Use maker's call to absorb and dismiss an eidolon in range for lesser restoration and 2 temporary HP per eidolon Hit Die for one hour or until it returns. Transposition can move you to its space before absorbing it.", "effects": []}
   - {"id": "ring-of-the-troglodyte", "name": "Ring of the troglodyte", "type": "wondrous", "slot": "ring", "price": 1200000, "weight": 0.0, "note": "Twice daily on command, emit a 10-foot stench until dismissed as a free action. Other living creatures starting a turn inside save Fortitude DC 14 or become sickened for one round, or nauseated if already sickened. This is poison.", "effects": []}

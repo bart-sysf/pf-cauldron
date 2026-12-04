@@ -116,7 +116,6 @@ it.each([[1, 1, 1, 'magic', 2], [5, 2, 2, 'magic', 4], [10, 4, 3, 'opposed align
     expect(judging('resiliency').defenses.map(({ label }) => label)).toContain(`DR ${bonus}/${dr}`);
     expect(judging('resistance').defenses.map(({ label }) => label)).toContain(`Resist chosen energy ${resistance}`);
   },
-  10_000,
 );
 
 it('counts the half-orc favored bonus every two picks and offers the human option', () => {

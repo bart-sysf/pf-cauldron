@@ -12,6 +12,23 @@ entries:
     countsAs: sling-bullets
     fixed: { enhancement: 1 }
     note: A dust cloud follows the target for 1d6 rounds; DC 13 Fortitude.
+    activations:
+      - id: dust
+        name: "Dust cloud"
+        action: { kind: trigger, text: "When fired" }
+        placement: carried
+        trigger: "Hit with this ammunition"
+        rules: "One bullet is spent whether it hits or misses. On a hit a dust cloud follows the target for 1d6 rounds: each turn, Fort DC 13 or sickened and blinded for 1 round."
+        outcomes:
+          - id: hit
+            name: "Hit"
+            consume: true
+            effects:
+              - { target: target, label: "Dust cloud (Fort DC 13: sickened and blinded 1 round)", duration: { kind: dice, count: 1, sides: 6 }, clock: reported, expiry: [] }
+          - id: miss
+            name: "Miss"
+            consume: true
+            effects: []
   - id: tangle-bolt
     name: Tangle bolt
     type: ammunition
@@ -300,3 +317,14 @@ entries:
     weight: 2
     fixed: { enhancement: 1, abilities: [ dancing ] }
     note: Guards an unconscious wielder for 4 rounds.
+    activations:
+      - id: guard
+        name: "Guard the fallen wielder"
+        action: { kind: trigger }
+        placement: wielded
+        trigger: "You are unconscious or dead and a nonally attacks or touches you"
+        rules: "When you are unconscious or dead and a nonally attacks or touches you, the blade dances and defends you for 4 rounds."
+        outcomes:
+          - id: guarding
+            effects:
+              - { target: self, label: "Guarding blade fights for you", duration: { kind: rounds, rounds: 4 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
