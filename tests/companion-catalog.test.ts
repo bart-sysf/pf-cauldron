@@ -162,7 +162,7 @@ const score = (view: ReturnType<typeof evaluateCompanion>, id: 'str' | 'dex' | '
 const erastil = { deityId: 'erastil', alignment: 'Lawful Neutral' } as const;
 const clericAnimal = { 'cleric-domain:cleric:1': ['cleric-domain-animal', 'cleric-domain-plant'] };
 const cleric = (level: number, animal = 'wolfdog', extra: PicksByLevel = {}) =>
-  single('cleric', level, { 1: clericAnimal, 4: { 'cleric-companion:cleric:4': [`cleric-companion-${animal}`] }, ...extra }, erastil);
+  single('cleric', level, { 1: clericAnimal, 4: animal ? { 'cleric-companion:cleric:4': [`cleric-companion-${animal}`] } : {}, ...extra }, erastil);
 const inquisitor = (level: number) => single('inquisitor', level, {
   1: { 'inquisitor-domain:inquisitor:1': ['inquisitor-domain-animal'] },
   4: { 'inquisitor-companion:inquisitor:4': ['inquisitor-companion-wolfdog'] },
@@ -207,7 +207,9 @@ it('links every companion option to a record and leaves vermin and plants withou
 
 it('gives an Animal domain cleric a companion at cleric level minus 3', () => {
   const { result, companion } = evaluate(cleric(4));
-  expect(result.choiceGroups.flatMap(({ slots }) => slots).find(({ id }) => id === 'cleric-companion:cleric:4')?.name).toBe('Cleric animal companion');
+  expect(coreCatalog.choiceGrants.find(({ id }) => id === 'cleric-companion')?.name).toBe('Cleric animal companion');
+  expect(result.issues.map(({ message }) => message).filter((message) => message.includes('animal companion'))).toEqual([]);
+  expect(evaluate(cleric(4, '')).result.issues.map(({ message }) => message)).toContain('Level 4: Choose 1 for Cleric animal companion.');
   expect(companion).toMatchObject({ entryId: 'wolfdog', kind: 'animal', level: 1, levelParts: ['Cleric 4'], hd: 2, bab: 1, ac: 14 });
   expect(attacks(companion)).toEqual(['Bite +3 (1d6+3)']);
 });
@@ -218,7 +220,8 @@ it('gives Animal domain inquisitors and druids their companion three levels lowe
     1: { 'druid-bond:druid:1': ['druid-bond-animal'] }, 4: { 'druid-domain-companion:druid:4': ['druid-domain-companion-wolfdog'] },
   }, { alignment: 'Neutral' });
   const { result, companion } = evaluate(domainDruid);
-  expect(result.choiceGroups.flatMap(({ slots }) => slots).find(({ id }) => id === 'druid-domain-companion:druid:4')?.name).toBe('Animal domain companion');
+  expect(coreCatalog.choiceGrants.find(({ id }) => id === 'druid-domain-companion')?.name).toBe('Animal domain companion');
+  expect(result.issues.map(({ message }) => message).filter((message) => message.includes('companion'))).toEqual([]);
   expect(companion).toMatchObject({ level: 2, levelParts: ['Druid 5'] });
 });
 
@@ -229,7 +232,7 @@ it('stacks a druid nature bond with the cleric Animal domain into one companion'
   ], erastil);
   const { result, companion } = evaluate(choices);
   expect(companion).toMatchObject({ entryId: 'wolfdog', level: 5, levelParts: ['Druid 4', 'Cleric 4'] });
-  expect(result.choiceGroups.flatMap(({ slots }) => slots).some(({ id }) => id === 'cleric-companion:cleric:4')).toBe(false);
+  expect(result.issues.map(({ message }) => message).filter((message) => message.includes('companion'))).toEqual([]);
 });
 
 it('shows the Animal domain companion power for inquisitors from level 4', () => {
@@ -249,8 +252,8 @@ it('applies the new familiars’ master benefits', () => {
   expect(performs).toHaveLength(9);
   for (const { id } of performs) expect(skill(butterfly, id) - skill(cat, id), id).toBe(3);
   expect(sheet('turtle').stats.ac! - cat.stats.ac!).toBe(1);
-  expect(sheet('mole').conditionals).toContainEqual(expect.objectContaining({ target: 'perception', value: 3, vs: 'smell, taste and touch' }));
-  expect(sheet('dweomer-cap').conditionals).toContainEqual(expect.objectContaining({ target: 'spellcraft', value: 3, vs: 'to identify magic items' }));
+  expect(sheet('mole').conditionals).toContainEqual(expect.objectContaining({ target: 'skill:perception', value: 3, vs: 'smell, taste and touch' }));
+  expect(sheet('dweomer-cap').conditionals).toContainEqual(expect.objectContaining({ target: 'skill:spellcraft', value: 3, vs: 'to identify magic items' }));
   for (const id of ['wizard-familiar-ravenous-tumbleweed', 'wizard-familiar-spiny-starfish']) {
     const option = coreCatalog.choiceOptions.find((candidate) => candidate.id === id);
     expect(option?.effects, id).toEqual([]);
@@ -276,7 +279,7 @@ it('shows the new familiars’ stat blocks, with copies named for themselves', (
 it('raises the companion level with Boon Companion up to the character level', () => {
   const boon = { 'level-feat:character:3': ['boon-companion'] };
   const feat = coreCatalog.feats.find(({ id }) => id === 'boon-companion');
-  expect(feat).toMatchObject({ repeatable: true, prerequisites: [{ kind: 'special', note: 'Animal companion or familiar class feature' }] });
+  expect(feat).toMatchObject({ repeatable: true, prerequisites: [{ kind: 'any-of', label: 'Animal companion or familiar class feature' }] });
   expect(coreCatalog.sourceIdByKind.feats['boon-companion']).toBe('uw');
   expect(evaluate(cleric(5)).companion?.level).toBe(2);
   expect(evaluate(cleric(5, 'wolfdog', { 3: boon })).companion).toMatchObject({
