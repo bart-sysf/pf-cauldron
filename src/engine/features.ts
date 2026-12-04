@@ -380,10 +380,15 @@ export function evaluateSheet(input: SheetInput) {
   const abilityBonuses = new Map<AbilityId, TypedValue[]>();
   const abilityEffects = Object.fromEntries(abilityIds.map((id) => [id, [] as { source: string; value: number }[]])) as
     Record<AbilityId, { source: string; value: number }[]>;
+  // Every bonus on top of the built score, permanent items and features included, for the dashboard's score line.
+  const abilitySources = Object.fromEntries(abilityIds.map((id) => [id, [] as { source: string; value: number }[]])) as
+    Record<AbilityId, { source: string; value: number }[]>;
   for (const { effect, level, pickLevel, session, source } of abilityEntries) {
     if (effect.kind !== 'ability-bonus') continue;
     const value = evaluateScale(effect.value, { level, pickLevel, modifiers: baseModifiers });
-    if (value && session) abilityEffects[effect.ability].push({ source, value });
+    // Table effects and state-gated bonuses (Rage) are named on the sheet; permanent bonuses are part of the built score.
+    if (value && (session || effect.when !== undefined)) abilityEffects[effect.ability].push({ source, value });
+    if (value) abilitySources[effect.ability].push({ source, value });
     if (value) abilityBonuses.set(effect.ability, [...abilityBonuses.get(effect.ability) ?? [], { value, bonusType: effect.bonusType }]);
   }
   const current = {} as Scores;
@@ -840,7 +845,7 @@ export function evaluateSheet(input: SheetInput) {
     .map(({ view }) => view), classSources, [...classLevels].map(([id, level]) => ({
     id, level, name: catalog.classes.find((entry) => entry.id === id)?.name ?? id,
   })));
-  return { stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, saveAbilities, saveParts,
+  return { stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, abilitySources, saveAbilities, saveParts,
     rangedParts: partsOf([...byStat.get('attack') ?? [], ...byStat.get('ranged') ?? []]),
     damageParts: partsOf(alwaysDamage), meleeDamageParts: partsOf(meleeDamage),
     skills, conditionals, defenses, features, states, stateChoices, active, equipment: equipmentView, grit, ki };

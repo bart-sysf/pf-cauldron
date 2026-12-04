@@ -132,7 +132,7 @@ export function startingRuleContext(catalog: Catalog, choices: CharacterChoices,
 
 function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: Map<string, number>,
   scores: AbilityScores, ranks: Record<string, number>, selected: ReadonlySet<string>, featIds: string[],
-  oracleWeapons: ReadonlyMap<string, number> = new Map()): RuleContext {
+  oracleWeapons: ReadonlyMap<string, number> = new Map(), picked: ReadonlyMap<string, ReadonlyMap<string, ListAddition>> = new Map()): RuleContext {
   const features = classFeatures(catalog, classes, selected);
   const level = [...classes.values()].reduce((sum, value) => sum + value, 0);
   const feats = new Set<string>();
@@ -191,7 +191,8 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
     raceId: choices.raceId, classId: choices.classId, classLevels: classes, abilities: scores,
     level, skillRanks: ranks,
     bab: baseTotals(catalog, classes).bab, casterLevel: maxCasterLevel(catalog, classes),
-    features, feats, proficiencies, owned,
+    features, feats, proficiencies, owned, selected,
+    listAdditions: new Map([...classes.keys()].map((id) => [id, listAdditions(owned, id, picked.get(id))])),
     deityId: choices.deityId || undefined, alignment: choices.alignment || undefined,
   };
 }
@@ -837,7 +838,7 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
     spent += count;
   }
   const context = makeRuleContext(catalog, choices, next.classes, permanentScores(next), next.ranks, next.selected,
-    next.purchasedFeats.map(({ id }) => id), next.oracleWeapons);
+    next.purchasedFeats.map(({ id }) => id), next.oracleWeapons, next.listAdditions);
   const replacementDeedPrefix = `gunslinger-amateur:character:${totalLevel}:replacement:`;
   const levelPicks = Object.fromEntries(Object.entries(draft.picks).filter(([id]) => !id.startsWith(replacementDeedPrefix)));
   const evaluated = evaluateNewGrants(catalog, choices, entry, classLevel, totalLevel, context,
@@ -868,7 +869,7 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
   if (fighterId) {
     for (const feat of previous.purchasedFeats.filter(({ grantId }) => grantId.startsWith('fighter-bonus'))) {
       const remaining = next.purchasedFeats.filter((option) => option !== feat);
-      const nextContext = makeRuleContext(catalog, choices, next.classes, permanentScores(next), next.ranks, next.selected, remaining.map(({ id }) => id), next.oracleWeapons);
+      const nextContext = makeRuleContext(catalog, choices, next.classes, permanentScores(next), next.ranks, next.selected, remaining.map(({ id }) => id), next.oracleWeapons, next.listAdditions);
       const options = featPool(catalog, 'combat').filter((option) => !nextContext.feats?.has(option.id)
         && option.id !== feat.id && !firstPrerequisite(catalog, option.prerequisites, nextContext, option.featSubject));
       if (options.length) replacements.push({ kind: 'feat', grantId: fighterId, previousId: feat.id, options: options.map(({ id }) => id) });
@@ -892,7 +893,7 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
     const newFeat = catalog.feats.find(({ id }) => id === operation.optionId)!;
     const updated = next.purchasedFeats.filter((feat) => feat !== removed);
     updated.push({ ...removed, id: newFeat.id });
-    const replaced = makeRuleContext(catalog, choices, next.classes, next.scores, next.ranks, next.selected, updated.map(({ id }) => id));
+    const replaced = makeRuleContext(catalog, choices, next.classes, next.scores, next.ranks, next.selected, updated.map(({ id }) => id), undefined, next.listAdditions);
     const stranded = updated.find(({ id }) => {
       const other = catalog.feats.find((candidate) => candidate.id === id);
       return other?.prerequisites.some((rule) => (rule.kind === 'any-of' ? rule.rules : [rule]).some((part) => part.kind === 'feat'
@@ -958,7 +959,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const startingEntry = startingClass(catalog, choices);
   const totalLevel = 1 + choices.advancement.length;
   const context = makeRuleContext(catalog, choices, state.classes, permanentScores(state), state.ranks, state.selected,
-    state.purchasedFeats.map(({ id }) => id), state.oracleWeapons);
+    state.purchasedFeats.map(({ id }) => id), state.oracleWeapons, state.listAdditions);
   const classBreakdown = [...recordedClasses.entries()].map(([id, level]) => ({
     id, name: catalog.classes.find((entry) => entry.id === id)?.name ?? id, level,
   }));
@@ -1094,7 +1095,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
       }), ...featViews,
     ], states: sheet.states, stateChoices: sheet.stateChoices, masteredManeuver, magusManeuvers, grapple,
     baseSaves: { fort: basis.fort, ref: basis.ref, will: basis.will },
-    currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, saveAbilities: sheet.saveAbilities, saveParts: sheet.saveParts,
+    currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, abilitySources: sheet.abilitySources, saveAbilities: sheet.saveAbilities, saveParts: sheet.saveParts,
     rangedParts: sheet.rangedParts, damageParts: sheet.damageParts, meleeDamageParts: sheet.meleeDamageParts,
     baseline: { stats: baseline.stats, scores: baseline.scores, skills: baseline.skills, saveParts: baseline.saveParts },
     automaticLanguages, equipment: sheet.equipment, owned: context.owned ?? [], combatFlags: sheet.combatFlags, uncannyDodge: sheet.uncannyDodge, acParts: sheet.acParts, speedInfo: sheet.speedInfo,

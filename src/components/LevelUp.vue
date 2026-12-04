@@ -17,9 +17,11 @@ import type { DraftSession } from '../storage/draft-session';
 import ChoiceEditor from './ChoiceEditor.vue';
 import { fuzzyMatch, highlightParts } from '../engine/fuzzy';
 import { dashboardActions } from '../engine/dashboard-actions';
-import { groupSkills, toggleFavoriteSkill } from '../engine/skill-allocation';
+import { familyCount, groupSkills, toggleFavoriteSkill } from '../engine/skill-allocation';
 import HeartIcon from './HeartIcon.vue';
 import RankStepper from './RankStepper.vue';
+import SkillFamilyHeading from './SkillFamilyHeading.vue';
+import { revealElement, useSkillFamilies } from './useSkillFamilies';
 import { hitDieIcon, icons } from '../icons';
 import { characterHref } from '../engine/character-sections';
 
@@ -113,6 +115,8 @@ async function focusNeeded(field: string) {
   };
   const direct = document.getElementById(targets[field] ?? field);
   if (direct) {
+    revealElement(direct);
+    await nextTick();
     direct.focus();
     return;
   }
@@ -132,6 +136,14 @@ const remainingRanks = computed(() => (evaluation.value.rankBudget ?? 0) - rankC
 const canAddRank = (skill: { id: string; rank: number }) => remainingRanks.value > 0
   && skill.rank + (draft.value.skillRanks[skill.id] ?? 0) < rankCap.value;
 const addedOf = (id: string) => draft.value.skillRanks[id] ?? 0;
+const skillLists = computed(() => [
+  { id: 'general', heading: '', skills: skillGroups.value.general.map((skill) => ({ ...skill, label: skill.name })) }, ...skillGroups.value.families,
+]);
+// A family starts collapsed unless a skill in it gets ranks on this level, is a favorite or has an issue. A search shows every match.
+const skillIssue = (id: string) => evaluation.value.issues.some(({ field }) => field === `skill:${id}`);
+const { isExpanded, toggle: toggleFamily, expand } = useSkillFamilies(() => props.session.id, () => skillGroups.value.families
+  .filter(({ skills }) => skills.some((skill) => addedOf(skill.id) > 0 || favorites.value.has(skill.id) || skillIssue(skill.id))).map(({ id }) => id));
+const familyOpen = (id: string) => isExpanded(id) || skillSearch.value.trim() !== '';
 function stepRank(id: string, by: number) {
   updateRanks(id, String(Math.max(0, addedOf(id) + by)));
 }
@@ -348,10 +360,12 @@ async function apply() {
           <label for="advance-skill-search">Find a skill</label>
           <input id="advance-skill-search" v-model="skillSearch" type="search" />
         </div>
-        <template v-for="(list, index) in [{ id: 'general', heading: '', skills: skillGroups.general.map((skill) => ({ ...skill, label: skill.name })) }, ...skillGroups.families]" :key="list.id">
+        <template v-for="(list, index) in skillLists" :key="list.id">
           <section v-if="list.skills.length" :class="index ? 'skill-family' : undefined" :aria-labelledby="index ? `advance-skills-${list.id}` : undefined">
-            <h3 v-if="index" :id="`advance-skills-${list.id}`">{{ list.heading }}</h3>
-            <div class="rank-tiles">
+            <SkillFamilyHeading v-if="index" level="h3" :heading-id="`advance-skills-${list.id}`" :controls="`family-${list.id}`" :heading="list.heading"
+              :count="familyCount(list.skills.map(({ id }) => ({ rank: addedOf(id) })))" :expanded="familyOpen(list.id)" @toggle="toggleFamily(list.id)" />
+            <div v-show="!index || familyOpen(list.id)" :id="index ? `family-${list.id}` : undefined" class="rank-tiles"
+              @cauldron-reveal="index && expand(list.id)">
               <div v-for="skill in list.skills" :id="`skill:${skill.id}`" :key="skill.id" class="rank-tile" tabindex="-1" :data-added="addedOf(skill.id) > 0">
                 <button type="button" class="heart-button heart-inline" :class="{ on: favorites.has(skill.id) }" :aria-pressed="favorites.has(skill.id)"
                   :aria-label="favorites.has(skill.id) ? `Remove ${skill.name} from favorites` : `Add ${skill.name} to favorites`" @click="toggleHeart(skill.id)">

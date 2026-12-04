@@ -53,6 +53,9 @@ const featOption = (catalog: Catalog, id: string, ignorePrerequisites = false) =
   catalog.feats.filter((feat) => feat.id === id || feat.parameter?.baseId === id)
     .map((feat) => featToOption(catalog, feat, ignorePrerequisites));
 
+/** Grants that give an animal companion; `companion.ts` sums their classes' levels into one companion. */
+export const animalCompanionGrants = ['druid-companion', 'ranger-companion', 'cleric-companion', 'inquisitor-companion', 'druid-domain-companion'];
+
 export function featPool(catalog: Catalog, category: 'general' | 'combat') {
   return catalog.feats.filter((feat) => category === 'general' || feat.category === 'combat')
     .map((feat) => featToOption(catalog, feat));
@@ -124,7 +127,11 @@ export function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOp
 export function levelGrants(catalog: Catalog, characterClass: CharacterClass, classLevel: number, totalLevel: number,
   extra: ReadonlyMap<string, ExtraAllowance> = new Map(), priorFeatures?: ReadonlySet<string>): LevelGrant[] {
   const core = catalog.manifest.book ?? catalog.manifest.name;
+  // Animal companion levels from several classes add up into one companion, so the first companion grant wins.
+  const companionPicked = (grantId: string) => priorFeatures !== undefined && catalog.choiceOptions.some((option) =>
+    option.grantId !== undefined && option.grantId !== grantId && animalCompanionGrants.includes(option.grantId) && priorFeatures.has(option.id));
   const result = catalog.choiceGrants.flatMap((grant): LevelGrant[] => {
+    if (animalCompanionGrants.includes(grant.id) && companionPicked(grant.id)) return [];
     if (grant.id === 'witch-familiar' && ['wizard-bond-familiar', 'sorcerer-bond-familiar', 'magus-arcana-familiar']
       .some((id) => priorFeatures?.has(id))) return [];
     if ((grant.id === 'wizard-familiar' || grant.id === 'sorcerer-familiar') && priorFeatures?.has('witch-familiar-bond')) return [];

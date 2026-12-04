@@ -109,7 +109,7 @@ Companion to the [specific weapons spec](../cauldron-specific-weapons.md). These
 | Firedrake pistol | `firedrake-pistol` | 20,300 | 4 | `pistol` +1 [flaming] | Note: burning hands cone for one ammunition, standard action. |
 | Spirit caller | `spirit-caller` | 25,302 | 2 | `mere-club` +1 [ghost-touch] | Note: traps a spirit (DC 16 Will); +2 undead bane while holding one. |
 | Dwarfbond hammer | `dwarfbond-hammer` | 25,312 | 5 | `warhammer` +1 | W: race `dwarf` → +2 [returning]. N: "hurled 20 ft; +1d8 vs giants". |
-| Cutthroat's apprentice | `cutthroats-apprentice` | 33,910 | 2 | `short-sword` +1 [dancing] | Note: dances 8 rounds twice per day and flanks. |
+| Cutthroat's apprentice | `cutthroats-apprentice` | 33,910 | 2 | `short-sword` +1 [dancing] | `dance` "Dance" standard, wielded, 2/day → `active`, 8 rounds; hides the dancing property's power. Note: dances 8 rounds twice per day and flanks. |
 | Ghoul's lament | `ghouls-lament` | 35,312 | 5 | `warhammer` +1 [ghost-touch, disruption] | `topple` "Topple undead" free, trigger "You hit an undead", 3/day → `failed`, `resisted`. Rules: DC 20 Fortitude or prone. |
 | Hellscourge | `hellscourge` | 39,305 | 3 | `scorpion-whip` +1 [unholy] | `heldEffects`: `intimidate` +5 competence. Note: fear escalation; hamatula hide synergy. |
 | Dragon's doom | `dragons-doom` | 40,310 | 12 | `halberd` +2 [bane(dragon)] | `pierce` "Ignore dragon DR" free, 3/day → `cast`. |

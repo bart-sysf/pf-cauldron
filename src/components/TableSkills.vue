@@ -3,9 +3,11 @@ import { computed, ref } from 'vue';
 import { fuzzyMatch } from '../engine/fuzzy';
 import { inspirationView } from '../engine/investigator';
 import {
-  compressFamily, groupFavorites, groupSkills, skillFamilies, toggleFavoriteSkill, type SkillFamily,
+  compressFamily, familyCount, groupFavorites, groupSkills, skillFamilies, toggleFavoriteSkill, type SkillFamily,
 } from '../engine/skill-allocation';
+import SkillFamilyHeading from './SkillFamilyHeading.vue';
 import TableSkillRow from './TableSkillRow.vue';
+import { useSkillFamilies } from './useSkillFamilies';
 import { signed, useTable, type TableProps } from './useTable';
 
 const props = defineProps<TableProps>();
@@ -25,13 +27,13 @@ const visible = computed(() => props.result.skills.filter(({ unavailable }) => !
 const sorted = (skills: Skill[]) => [...skills].sort((a, b) => a.name.localeCompare(b.name));
 
 interface Row { skill: Skill; label: string }
-interface Section { id: string; heading?: string; rows: Row[]; other?: { name: string; total: number; from: boolean } }
+interface Section { id: string; heading?: string; count?: string; rows: Row[]; other?: { name: string; total: number; from: boolean } }
 
 const full = (skill: Skill): Row => ({ skill, label: skill.name });
 function familySection(family: SkillFamily, heading: string, skills: Skill[], hearts: readonly string[] = []): Section {
   const label = (skill: Skill) => /\(([^)]+)\)$/.exec(skill.name)?.[1]?.replace(/^./, (c) => c.toUpperCase()) ?? skill.name;
   const { rows, other } = compressFamily(skills, hearts, family);
-  return { id: family, heading, rows: rows.map((skill) => ({ skill, label: label(skill) })), other };
+  return { id: family, heading, count: familyCount(skills), rows: rows.map((skill) => ({ skill, label: label(skill) })), other };
 }
 const groups = computed(() => {
   const all = visible.value;
@@ -40,7 +42,8 @@ const groups = computed(() => {
   const favorite: Section[] = [
     ...(favored.general.length ? [{ id: 'fav-general', rows: favored.general.map(full) } as Section] : []),
     ...favored.families.map((family) => ({
-      id: `fav-${family.id}`, heading: family.heading, rows: family.skills.map((skill) => ({ skill: all.find(({ id }) => id === skill.id)!, label: skill.label })),
+      id: `fav-${family.id}`, heading: family.heading, count: familyCount(family.skills.map(({ id }) => all.find((skill) => skill.id === id)!)),
+      rows: family.skills.map((skill) => ({ skill: all.find(({ id }) => id === skill.id)!, label: skill.label })),
     } as Section)),
   ];
   const rest = all.filter(({ id }) => !favoriteIds.has(id));
@@ -67,14 +70,25 @@ const results = computed(() => {
 
 function toggleHeart(id: string) {
   if (locked.value) return;
+  // A new favorite opens its Favorites family, so the skill doesn't seem to vanish.
+  const family = familyOf(id);
+  if (family && !favorites.value.includes(id)) expandFamily(`fav-${family}`);
   props.session.choices.favoriteSkills = toggleFavoriteSkill(props.choices, id);
   void props.session.flush();
 }
 function toggleOpen(id: string) {
   open.value = open.value.includes(id) ? open.value.filter((entry) => entry !== id) : [...open.value, id];
 }
+// Craft and Perform keep their compression and start expanded; Knowledge and Profession start collapsed unless a skill in
+// them is ranked or a favorite. Favorites families always hold favorites, so they start expanded.
+const familyOf = (id: string) => skillFamilies.find((family) => id.startsWith(`${family.id}-`))?.id;
+const { isExpanded, toggle: toggleFamily, expand: expandFamily } = useSkillFamilies(() => props.session.id, () => {
+  const sections = [...groups.value.favorite, ...groups.value.others].filter(({ heading }) => heading);
+  const open = new Set(visible.value.filter(({ id, rank }) => rank > 0 || favorites.value.includes(id)).flatMap(({ id }) => familyOf(id) ?? []));
+  return sections.filter(({ id }) => id.startsWith('fav-') || id === 'craft' || id === 'perform' || open.has(id as SkillFamily)).map(({ id }) => id);
+});
 /** Family headings sit under Favorites / All skills when favorites exist, else straight under Skills. */
-const familyHeading = computed(() => groups.value.favorite.length ? 'h4' : 'h3');
+const familyHeading = computed(() => (groups.value.favorite.length ? 'h4' : 'h3') as 'h3' | 'h4');
 </script>
 
 <template>
@@ -96,8 +110,9 @@ const familyHeading = computed(() => groups.value.favorite.length ? 'h4' : 'h3')
       <template v-if="groups.favorite.length">
         <h3 class="skill-heading">Favorites</h3>
         <template v-for="section in groups.favorite" :key="section.id">
-          <component :is="familyHeading" v-if="section.heading" class="skill-family">{{ section.heading }}</component>
-          <ul class="skill-list">
+          <SkillFamilyHeading v-if="section.heading" class="skill-family" :level="familyHeading" :controls="`family-${section.id}`" :heading="section.heading"
+            :count="section.count!" :expanded="isExpanded(section.id)" @toggle="toggleFamily(section.id)" />
+          <ul v-show="!section.heading || isExpanded(section.id)" :id="section.heading ? `family-${section.id}` : undefined" class="skill-list">
             <TableSkillRow v-for="row in section.rows" :key="row.skill.id" :skill="row.skill" :label="row.label" :inspiration="inspirationFor(row.skill.id)" :baseline="baseline.get(row.skill.id)" :favorite="favorites.includes(row.skill.id)"
             :open="open.includes(row.skill.id)" :conditionals="result.conditionals" @heart="toggleHeart(row.skill.id)" @toggle="toggleOpen(row.skill.id)" />
           </ul>
@@ -105,8 +120,9 @@ const familyHeading = computed(() => groups.value.favorite.length ? 'h4' : 'h3')
       </template>
       <h3 v-if="groups.favorite.length" class="skill-heading">All skills</h3>
       <template v-for="section in groups.others" :key="section.id">
-        <component :is="familyHeading" v-if="section.heading" class="skill-family">{{ section.heading }}</component>
-        <ul class="skill-list">
+        <SkillFamilyHeading v-if="section.heading" class="skill-family" :level="familyHeading" :controls="`family-${section.id}`" :heading="section.heading"
+          :count="section.count!" :expanded="isExpanded(section.id)" @toggle="toggleFamily(section.id)" />
+        <ul v-show="!section.heading || isExpanded(section.id)" :id="section.heading ? `family-${section.id}` : undefined" class="skill-list">
           <TableSkillRow v-for="row in section.rows" :key="row.skill.id" :skill="row.skill" :label="row.label" :inspiration="inspirationFor(row.skill.id)" :baseline="baseline.get(row.skill.id)" :favorite="favorites.includes(row.skill.id)"
             :open="open.includes(row.skill.id)" :conditionals="result.conditionals" @heart="toggleHeart(row.skill.id)" @toggle="toggleOpen(row.skill.id)" />
           <li v-if="section.other" class="skill-row other-row">

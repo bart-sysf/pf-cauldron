@@ -271,7 +271,9 @@ test('a specific item\'s fixed properties provide their powers', () => {
   const powers = activationRows(catalogOf(blade), blade).filter(({ entryKey }) => entryKey === 'e0').map(({ power, name }) => [power, name]);
   expect(powers).toEqual([['guard', 'Guard the fallen wielder'], ['dance', 'Loose the weapon']]);
   const apprentice = fighter([worn('cutthroats-apprentice', 'main')]);
-  expect(rowOf(apprentice, 'dance')).toMatchObject({ name: 'Loose the weapon' });
+  // Cutthroat's apprentice dances 8 rounds twice per day with its own power instead of the dancing property's.
+  expect(rowOf(apprentice, 'dance')).toMatchObject({ name: 'Dance' });
+  expect(rowOf(apprentice, 'dance')?.propertyId).toBeUndefined();
 });
 
 test('disabling apg hides the APG items\' powers with the items', () => {

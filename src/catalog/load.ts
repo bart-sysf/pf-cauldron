@@ -324,6 +324,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (predicate.kind === 'feat-count') references(`${location}.ids`, predicate.ids, feats);
     if (predicate.kind === 'any-of') predicate.rules.forEach((rule, index) => checkOwner(`${location}.rules.${index}`, rule));
     if (predicate.kind === 'without-class-feature') references(`${location}.ids`, predicate.ids, new Set([...optionIds, ...featureIds]));
+    if (predicate.kind === 'without-choice') references(`${location}.ids`, predicate.ids, optionIds);
     if (predicate.kind === 'races') references(`${location}.ids`, predicate.ids, races);
     if (predicate.kind === 'castable-spell') references(`${location}.ids`, predicate.ids, spellIds);
     if (predicate.kind === 'racial-trait') references(`${location}.ids`, predicate.ids, raceFeatureIds);
@@ -635,6 +636,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     const location = entryLocation('items', entry.id);
     if (entry.heldEffects) checkEffects(`${location}.heldEffects`, entry.heldEffects);
     const fixed = entry.type === 'weapon' || entry.type === 'ammunition' || entry.type === 'armor' || entry.type === 'shield' ? entry.fixed : undefined;
+    if (entry.type === 'weapon' && entry.hidesPropertyPowers && !fixed) fail(`${location}.hidesPropertyPowers`, 'requires fixed properties');
     if (fixed) {
       const second = 'second' in fixed ? fixed.second : undefined;
       references(`${location}.fixed.abilities`, fixed.abilities ?? [], abilityIds);
@@ -654,6 +656,9 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         references(`${at}.abilities`, variant.abilities ?? [], abilityIds);
         if (variant.class && !futureClasses.has(variant.class)) references(`${at}.class`, [variant.class], classIds);
         if (variant.race) references(`${at}.race`, [variant.race], raceIds);
+      }
+      for (const id of entry.type === 'weapon' ? entry.hidesPropertyPowers ?? [] : []) {
+        if (!applied.includes(id)) fail(`${location}.hidesPropertyPowers`, `${id} is not one of the item's fixed properties`);
       }
       const choices = fixed.choices ?? {};
       for (const id of new Set([...applied, ...Object.keys(choices)])) {

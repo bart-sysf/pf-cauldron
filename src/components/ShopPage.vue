@@ -21,6 +21,7 @@ import type { DraftSession } from '../storage/draft-session';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { ids, slotNames, useInventory } from './useInventory';
 import { characterHref } from '../engine/character-sections';
+import { materialHint, materialHintText } from '../engine/material-hint';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -53,6 +54,11 @@ const categoryOf = (item: Item): CategoryId => item.id.startsWith('hb-') ? 'home
 
 const search = ref('');
 const query = computed(() => search.value.trim());
+/** Materials aren't items: a search naming one points to Customize on the base armor or weapon. */
+const materialNote = computed(() => {
+  const names = materialHint(props.catalog.materials, query.value);
+  return names && materialHintText(names);
+});
 const panel = ref<'shop' | 'owned' | 'gold'>('shop');
 const owned = computed(() => new Map([...new Set((inventory.value?.entries ?? []).map(({ itemId }) => itemId))].map((id) => [id, ownedCount(inventory.value, id)])));
 const category = ref<CategoryId>('weapon');
@@ -282,6 +288,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
         <button v-for="entry in categories" :key="entry.id" type="button" class="button button-secondary"
           :aria-pressed="category === entry.id" @click="category = entry.id">{{ entry.label }}</button>
       </div>
+      <p v-if="materialNote" class="section-note shop-material-hint" data-testid="shop-material-hint">{{ materialNote }}</p>
       <p v-if="!matchingItems.length && !serviceRows.length" class="section-note">{{ category === 'service' && !query ? 'No services available.' : 'No matching items.' }}</p>
       <nav v-if="matchingItems.length > itemsPerPage" id="shop-item-pager" class="equipment-actions" aria-label="Item result pages">
         <button id="shop-previous-page" type="button" class="button button-secondary" aria-controls="shop-results"

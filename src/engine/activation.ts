@@ -3,7 +3,7 @@ import type {
   ItemActivation, Shield,
 } from '../catalog/types';
 import { emptySession, type ActivationRecord, type CharacterChoices, type Inventory, type InventoryEntry, type TableSession } from './character';
-import { abilitySource, customName, fixedOf } from './customization';
+import { abilitySource, customName, fixedOf, wielderVariant, type Wielder } from './customization';
 import { allowedGrips, handsTaken, removeEntry, use, type Ids } from './inventory';
 import { rechargeLevel, staffCasting, type casterClasses } from './staves';
 
@@ -31,14 +31,25 @@ export interface PowerRef {
 export const resourceKey = (propertyId: string | undefined, resource: string) => propertyId ? `${propertyId}/${resource}` : resource;
 export const powerId = (entryKey: string, propertyId: string | undefined, power: string) => [entryKey, propertyId, power].filter(Boolean).join(':');
 
-export function powersOf(catalog: Catalog, entry: InventoryEntry): PowerRef[] {
+/** Who holds the character's items, for fixed wielder variants such as Mail of malevolence's unrighteous form. */
+export function choicesWielder(choices: CharacterChoices): Wielder {
+  return {
+    classIds: new Set([choices.classId, ...choices.advancement.map(({ classId }) => classId)].filter(Boolean)),
+    raceId: choices.raceId, alignment: choices.alignment,
+  };
+}
+
+export function powersOf(catalog: Catalog, entry: InventoryEntry, wielder?: Wielder): PowerRef[] {
   const item = catalog.items.find(({ id }) => id === entry.itemId);
   if (!item) return [];
   const refs: PowerRef[] = (item.activations ?? []).map((activation) => ({
     entry, item, ownerName: customName(catalog, entry), activation, resources: item.activationResources ?? {},
   }));
-  const propertyIds = new Set([...entry.abilities ?? [], ...entry.second?.abilities ?? [], ...fixedOf(item)?.abilities ?? []]);
+  const hidden = new Set(item.type === 'weapon' ? item.hidesPropertyPowers ?? [] : []);
+  const propertyIds = new Set([...entry.abilities ?? [], ...entry.second?.abilities ?? [], ...fixedOf(item)?.abilities ?? [],
+    ...wielderVariant(item, wielder)?.abilities ?? []]);
   for (const id of propertyIds) {
+    if (hidden.has(id)) continue;
     const property = abilitySource(catalog, item).itemAbilities.find((ability) => ability.id === id);
     for (const activation of property?.activations ?? []) {
       refs.push({ entry, item, propertyId: id, ownerName: property!.name, activation, resources: property!.activationResources ?? {} });
@@ -46,12 +57,12 @@ export function powersOf(catalog: Catalog, entry: InventoryEntry): PowerRef[] {
   }
   return refs;
 }
-export const allPowers = (catalog: Catalog, inventory: Inventory | undefined) =>
-  (inventory?.entries ?? []).flatMap((entry) => powersOf(catalog, entry));
+export const allPowers = (catalog: Catalog, inventory: Inventory | undefined, wielder?: Wielder) =>
+  (inventory?.entries ?? []).flatMap((entry) => powersOf(catalog, entry, wielder));
 
 export function findPower(catalog: Catalog, choices: CharacterChoices, entryKey: string, propertyId: string | undefined, power: string) {
   const entry = choices.inventory?.entries.find(({ key }) => key === entryKey);
-  return entry && powersOf(catalog, entry).find((ref) => ref.propertyId === propertyId && ref.activation.id === power);
+  return entry && powersOf(catalog, entry, choicesWielder(choices)).find((ref) => ref.propertyId === propertyId && ref.activation.id === power);
 }
 
 /** Why the entry can't start a power from where it is, if it can't. */
@@ -128,8 +139,8 @@ export function resourceText(definition: ActivationResource, left: number, id?: 
 }
 
 /** Counters for the Inventory page: what each resource of an entry has left. */
-export function counterNotes(catalog: Catalog, entry: InventoryEntry): string[] {
-  return powersOf(catalog, entry).flatMap(({ propertyId, resources }) => Object.entries(resources).map(([id, definition]) => ({ id, definition, propertyId })))
+export function counterNotes(catalog: Catalog, entry: InventoryEntry, wielder?: Wielder): string[] {
+  return powersOf(catalog, entry, wielder).flatMap(({ propertyId, resources }) => Object.entries(resources).map(([id, definition]) => ({ id, definition, propertyId })))
     .filter(({ id, propertyId }, index, all) => all.findIndex((other) => other.id === id && other.propertyId === propertyId) === index)
     .map(({ id, definition, propertyId }) => resourceText(definition, balanceOf(entry, propertyId, { [id]: definition }, id), id));
 }
@@ -171,7 +182,7 @@ export interface ActivationRow {
 export function activationRows(catalog: Catalog, choices: CharacterChoices, casters: ReturnType<typeof casterClasses> = []): ActivationRow[] {
   const records = choices.session?.itemActivations ?? [];
   const shownRecovery = new Set<string>();
-  const rows = allPowers(catalog, choices.inventory).flatMap((ref): ActivationRow[] => {
+  const rows = allPowers(catalog, choices.inventory, choicesWielder(choices)).flatMap((ref): ActivationRow[] => {
     if (ref.entry.location === 'stored') return [];
     const { activation, entry } = ref;
     const casting = activation.spell && { ...staffCasting(catalog, casters, activation.spell), level: activation.spell.level };
@@ -483,15 +494,15 @@ export function spendRound(catalog: Catalog, choices: CharacterChoices, key: str
   const entry = record && choices.inventory?.entries.find(({ key: entryKey }) => entryKey === record.entryKey);
   if (!record || !entry || !choices.inventory) return refuse('That effect already ended.');
   if (tracked(choices)) return refuse('Start my turn pays for rounds during an encounter.');
-  const left = entry.activationState?.balances?.[record.pool!] ?? poolCapacity(catalog, entry, record);
+  const left = entry.activationState?.balances?.[record.pool!] ?? poolCapacity(catalog, entry, record, choicesWielder(choices));
   if (left < 1) {
     return { ok: true, choices: replaceRecords(choices, recordsOf(choices).filter(({ key: other }) => other !== key)), note: `${record.label} ended · no rounds left` };
   }
   const inventory = withBalance(choices.inventory, entry.key, record.pool!, left - 1);
   return { ok: true, choices: { ...choices, inventory }, note: `${record.label} · ${left - 1} rounds left` };
 }
-function poolCapacity(catalog: Catalog, entry: InventoryEntry, record: ActivationRecord): number {
-  const ref = powersOf(catalog, entry).find(({ propertyId, activation }) => propertyId === record.propertyId && activation.id === record.power);
+function poolCapacity(catalog: Catalog, entry: InventoryEntry, record: ActivationRecord, wielder: Wielder): number {
+  const ref = powersOf(catalog, entry, wielder).find(({ propertyId, activation }) => propertyId === record.propertyId && activation.id === record.power);
   const resource = record.pool!.split('/').at(-1)!;
   return ref?.resources[resource]?.capacity ?? 0;
 }
@@ -507,7 +518,7 @@ export function renameTarget(choices: CharacterChoices, key: string, name: strin
  * the resource's `gain` event gives back that many units, up to its capacity.
  */
 export function restore(catalog: Catalog, choices: CharacterChoices, entryKey: string, propertyId: string | undefined, resource: string, amount?: number): ActivationResult {
-  const ref = choices.inventory && (powersOf(catalog, choices.inventory.entries.find(({ key }) => key === entryKey) ?? ({} as InventoryEntry)))
+  const ref = choices.inventory && (powersOf(catalog, choices.inventory.entries.find(({ key }) => key === entryKey) ?? ({} as InventoryEntry), choicesWielder(choices)))
     .find((power) => power.propertyId === propertyId && power.resources[resource]);
   const definition = ref?.resources[resource];
   if (!ref || !definition || !choices.inventory) return refuse('That item is no longer in your inventory.');
@@ -527,7 +538,7 @@ export function restore(catalog: Catalog, choices: CharacterChoices, entryKey: s
 /** Recharges a staff by one charge, at most once for the staff and once for the caster each day. The caller confirms the spell or slot spent. */
 export function recharge(catalog: Catalog, choices: CharacterChoices, entryKey: string, propertyId: string | undefined, resource: string): ActivationResult {
   const entry = choices.inventory?.entries.find(({ key }) => key === entryKey);
-  const ref = entry && powersOf(catalog, entry).find((power) => power.propertyId === propertyId && power.resources[resource]);
+  const ref = entry && powersOf(catalog, entry, choicesWielder(choices)).find((power) => power.propertyId === propertyId && power.resources[resource]);
   const definition = ref?.resources[resource];
   if (!entry || !ref || !definition || !choices.inventory || definition.kind !== 'charges' || definition.reset !== 'recharge') return refuse('That item has no recharge.');
   if (entry.activationState?.recharged) return refuse(`${ref.ownerName} already took a charge today.`);
@@ -563,7 +574,7 @@ export function startTurnActivations(catalog: Catalog, choices: CharacterChoices
   const session = sessionOf(choices);
   if (!session.encounter) return { choices, notes: [] };
   // Only characters with activated items keep turn ordinals.
-  const relevant = session.itemActivations?.length || (choices.inventory?.entries ?? []).some((entry) => powersOf(catalog, entry).length);
+  const relevant = session.itemActivations?.length || (choices.inventory?.entries ?? []).some((entry) => powersOf(catalog, entry, choicesWielder(choices)).length);
   if (!relevant) return { choices, notes: [] };
   const notes: string[] = [];
   let next = choices;
@@ -579,7 +590,7 @@ export function startTurnActivations(catalog: Catalog, choices: CharacterChoices
     if (record.clock !== 'owner-round' || !roundAdvanced) { kept.push(record); continue; }
     if (record.pool) {
       const entry = inventory?.entries.find(({ key }) => key === record.entryKey);
-      const left = entry ? entry.activationState?.balances?.[record.pool] ?? poolCapacity(catalog, entry, record) : 0;
+      const left = entry ? entry.activationState?.balances?.[record.pool] ?? poolCapacity(catalog, entry, record, choicesWielder(choices)) : 0;
       if (!entry || !inventory || left < 1) { notes.push(`${record.label} ended · no rounds left`); continue; }
       inventory = withBalance(inventory, entry.key, record.pool, left - 1);
       notes.push(`${record.label} · ${left - 1} rounds left`);
@@ -644,11 +655,12 @@ export function restActivations(catalog: Catalog, choices: CharacterChoices, res
   });
   const next = replaceRecords(choices, kept);
   const { rechargedToday: _recharged, activationEvents: _events, ...session } = next.session ?? emptySession();
+  const wielder = choicesWielder(choices);
   const inventory = choices.inventory && {
     ...choices.inventory,
     entries: choices.inventory.entries.map((entry): InventoryEntry => {
       if (!entry.activationState) return entry;
-      const resets = new Set(powersOf(catalog, entry).flatMap(({ propertyId, resources }) =>
+      const resets = new Set(powersOf(catalog, entry, wielder).flatMap(({ propertyId, resources }) =>
         Object.entries(resources).filter(([, definition]) => (definition.kind !== 'charges' && definition.reset === 'rest')).map(([id]) => resourceKey(propertyId, id))));
       const balances = Object.fromEntries(Object.entries(entry.activationState.balances ?? {}).filter(([key]) => !resets.has(key)));
       const { recharged: _r, ...state } = entry.activationState;
@@ -675,7 +687,7 @@ export function reconcileActivations(catalog: Catalog, choices: CharacterChoices
     if (!record.expiry.includes('lose-placement')) return true;
     const entry = choices.inventory?.entries.find(({ key }) => key === record.entryKey);
     if (!entry) return false;
-    const ref = powersOf(catalog, entry).find(({ propertyId, activation }) => propertyId === record.propertyId && activation.id === record.power);
+    const ref = powersOf(catalog, entry, choicesWielder(choices)).find(({ propertyId, activation }) => propertyId === record.propertyId && activation.id === record.power);
     return ref !== undefined && placementProblem(ref) === undefined;
   });
   return kept.length === records.length ? choices : replaceRecords(choices, kept);

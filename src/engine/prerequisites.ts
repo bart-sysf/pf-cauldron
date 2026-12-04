@@ -1,6 +1,6 @@
 import type { OwnedEffect } from './effects';
 import { isWeaponProficient } from './proficiency';
-import { castingScoreBonus, highestCastableLevel, learnableSpellLevel } from './spell-progression';
+import { castingScoreBonus, highestCastableLevel, learnableSpellLevel, type ListAddition } from './spell-progression';
 import { subdomainRagePowerPrefix } from './domains';
 import { abilityNames, type AbilityId, type Catalog, type CharacterClass, type Feat, type Prerequisite } from '../catalog/types';
 import { isExtractCaster } from './extracts';
@@ -21,6 +21,10 @@ export interface RuleContext {
   alignment?: string;
   /** Effects of owned features, picked options, feats and items. */
   owned?: readonly OwnedEffect[];
+  /** Option ids the character picked, without features borrowed through `featuresOf`. */
+  selected?: ReadonlySet<string>;
+  /** Spells that feats and picks add to each class's list, by class id. */
+  listAdditions?: ReadonlyMap<string, ReadonlyMap<string, ListAddition>>;
 }
 
 export const ruleId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -141,6 +145,11 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
       }
       if (!hasFeature(catalog, context, rule.id)) return `Requires ${catalog.choiceOptions.find(({ id }) => id === rule.id)?.name ?? rule.id.replaceAll('-', ' ')}.`;
       break;
+    case 'without-choice': {
+      const owned = rule.ids.find((id) => context.selected?.has(id));
+      if (owned) return `Already covered by ${catalog.choiceOptions.find(({ id }) => id === owned)?.name ?? owned.replaceAll('-', ' ')}.`;
+      break;
+    }
     case 'without-class-feature': {
       const owned = rule.ids.find((id) => hasFeature(catalog, context, id));
       if (owned) return `Already covered by ${catalog.choiceOptions.find(({ id }) => id === owned)?.name ?? owned.replaceAll('-', ' ')}.`;
@@ -175,7 +184,7 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
       const ok = rule.ids.some((spellId) => {
         const spell = catalog.spells.find(({ id }) => id === spellId);
         return spell && classes.some(({ cls, highest }) => {
-          const at = learnableSpellLevel(spell, cls.id, context.features ?? new Set());
+          const at = learnableSpellLevel(spell, cls.id, context.features ?? new Set()) ?? context.listAdditions?.get(cls.id)?.get(spell.id)?.level;
           return at !== undefined && at <= highest;
         });
       });

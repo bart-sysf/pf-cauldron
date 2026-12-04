@@ -6,7 +6,10 @@ import { conditionalAmount, vsText } from '../engine/features';
 type Result = ReturnType<typeof evaluateCharacter>;
 const props = defineProps<{
   stats: Result['stats'];
-  abilities?: Result['abilities'];
+  /** Built or current scores: the dashboard passes the current ones, such as raged Strength. */
+  abilities?: Record<keyof Result['abilities'], { score: number | null; modifier: number | null }>;
+  /** A line under a score that differs from the built one, such as `18 +4 Rage`. */
+  abilityLines?: Partial<Record<keyof Result['abilities'], string>>;
   iterativeAttacks: number[];
   conditionals: Result['conditionals'];
   defenses: Result['defenses'];
@@ -26,9 +29,9 @@ const targetLabels: Record<string, string> = {
 };
 const lines = computed(() => props.conditionals.filter(({ target }) => !target.startsWith('skill:')).map((entry) =>
   `${targetLabels[entry.target] ?? entry.target} ${conditionalAmount(entry)}${entry.vs === 'always' ? '' : ` ${vsText(entry.vs)}`} (${entry.sources.join(', ')})`));
-const abilityCells = computed<[string, string | number, string?][]>(() => props.abilities ? abilityIds.map((id) => {
+const abilityCells = computed<[string, string | number, string?, string?][]>(() => props.abilities ? abilityIds.map((id) => {
   const ability = props.abilities![id];
-  return [abilityNames[id], ability.score ?? '—', signed(ability.modifier)];
+  return [abilityNames[id], ability.score ?? '—', signed(ability.modifier), props.abilityLines?.[id]];
 }) : []);
 const groups = computed(() => [
   ...(abilityCells.value.length ? [{ name: 'Abilities', cells: abilityCells.value }] : []),
@@ -56,7 +59,7 @@ const groups = computed(() => [
     ...(props.equipment?.magusSpellFailure !== undefined
       ? [['Magus arcane spell failure', `${props.equipment.magusSpellFailure}% for somatic spells`]] : []),
   ] },
-] as { name: string; cells: [string, string | number, string?][] }[]);
+] as { name: string; cells: [string, string | number, string?, string?][] }[]);
 
 const attackText = (attacks: number[]) => attacks.map(signed).join('/');
 const gearCells = computed<[string, string | number][]>(() => {
@@ -82,7 +85,10 @@ const gearCells = computed<[string, string | number][]>(() => {
     <section v-for="group in groups" :key="group.name" class="stat-group" :aria-label="group.name">
       <h3 class="stat-subhead">{{ group.name }}</h3>
       <dl class="stat-grid">
-        <div v-for="[label, value, note] in group.cells" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd><small v-if="note" class="stat-note">{{ note }}</small></div>
+        <div v-for="[label, value, note, line] in group.cells" :key="label">
+          <dt>{{ label }}</dt><dd>{{ value }}</dd><small v-if="note" class="stat-note">{{ note }}</small>
+          <small v-if="line" class="stat-note stat-line">{{ line }}</small>
+        </div>
       </dl>
     </section>
     <section v-if="gearCells.length" class="stat-group" aria-label="Gear">

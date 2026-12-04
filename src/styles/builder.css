@@ -466,6 +466,12 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .skill-tile { padding-inline: .5rem; gap: .4rem; }
 .skill-family { margin-block-start: 1.25rem; }
 .skill-family > h2 { margin: 0 0 .5rem; font-size: 1.0625rem; line-height: 1.3; }
+.skill-family-heading { margin: 0 0 .5rem; }
+.skill-family-toggle { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.25rem; padding: .25rem .25rem .25rem 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.skill-family-toggle:hover { color: var(--spruce); }
+.skill-family-chevron { font-size: .75em; transition: rotate .15s ease; }
+.skill-family-chevron.collapsed { rotate: -90deg; }
+@media (prefers-reduced-motion: reduce) { .skill-family-chevron { transition: none; } }
 .skill-class-badge { font-size: .75rem; font-weight: 600; color: var(--spruce); }
 .known-languages { margin-block: .5rem; }
 @media (max-width: 42rem) {

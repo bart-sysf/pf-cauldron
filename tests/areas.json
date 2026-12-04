@@ -1,0 +1,234 @@
+{
+  "$comment": "Focused verification for scripts/workspace_check.py test-affected in sysf-workspace. A changed TypeScript file selects the test files that import it directly; a changed test file runs itself. Data and fixture paths need an area. Paths in 'untested' have no unit tests (astro check, build and browser scenarios cover them). CI runs the full suite. A path in 'full' needs the whole suite.",
+  "full": [
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "vitest.config.*",
+    "vite.config.*",
+    "astro.config.*",
+    "tsconfig.json"
+  ],
+  "base": [
+    "tests/catalog.test.ts",
+    "tests/catalog-validation.test.ts",
+    "tests/character.test.ts"
+  ],
+  "untested": [
+    "src/components/**",
+    "src/styles/**",
+    "src/pages/**",
+    "src/layouts/**",
+    "public/**",
+    "*.md",
+    "docs/**",
+    "src/data/pf1e/*/OGL-1.0a.txt",
+    "src/data/pf1e/*/PROVENANCE.md"
+  ],
+  "areas": [
+    {
+      "name": "engine core",
+      "paths": [
+        "src/engine/features.ts",
+        "src/engine/progression.ts",
+        "src/engine/character.ts",
+        "src/engine/choices.ts",
+        "src/engine/prerequisites.ts",
+        "src/engine/effects.ts",
+        "src/engine/level-grants.ts",
+        "src/engine/modifiers.ts",
+        "src/engine/scale.ts",
+        "src/catalog/load.ts",
+        "src/catalog/schema.ts",
+        "src/catalog/types.ts",
+        "src/catalog/core.ts",
+        "src/catalog/character-catalog.ts"
+      ],
+      "tests": [
+        "tests/sheet-stats.test.ts",
+        "tests/combat-sheet.test.ts",
+        "tests/combat.test.ts",
+        "tests/class-features.test.ts",
+        "tests/class-powers.test.ts",
+        "tests/feature-modifiers.test.ts",
+        "tests/ability-substitution.test.ts",
+        "tests/advancement.test.ts",
+        "tests/multiclass.test.ts",
+        "tests/extra-choice.test.ts",
+        "tests/catalog-choices.test.ts",
+        "tests/session.test.ts",
+        "tests/level-edit.test.ts",
+        "tests/readiness.test.ts",
+        "tests/races.test.ts",
+        "tests/companion.test.ts"
+      ]
+    },
+    {
+      "name": "items",
+      "paths": [
+        "src/data/pf1e/*/items-*.yaml",
+        "src/data/pf1e/*/item-*.yaml",
+        "tests/fixtures/*-ledger.md",
+        "tests/fixtures/*.json",
+        "src/data/pf1e/*/reprints*.yaml"
+      ],
+      "tests": [
+        "tests/items.test.ts",
+        "tests/equipment.test.ts",
+        "tests/inventory.test.ts",
+        "tests/item-use.test.ts",
+        "tests/customization.test.ts",
+        "tests/activated-items.test.ts",
+        "tests/item-activations-1.test.ts",
+        "tests/specific-weapons.test.ts",
+        "tests/specific-armor.test.ts",
+        "tests/magic-equipment.test.ts",
+        "tests/wondrous-items.test.ts",
+        "tests/magic-rings.test.ts",
+        "tests/magic-staves.test.ts",
+        "tests/metamagic-rods.test.ts",
+        "tests/ordinary-rods.test.ts",
+        "tests/mundane-arms-armor.test.ts",
+        "tests/mundane-gear.test.ts",
+        "tests/adventurers-armory.test.ts",
+        "tests/ue-arms.test.ts",
+        "tests/ue-gear.test.ts",
+        "tests/ue-passive-magic.test.ts",
+        "tests/poisons.test.ts",
+        "tests/firearms.test.ts",
+        "tests/mounts-transport.test.ts",
+        "tests/spell-items.test.ts",
+        "tests/catalog-items-races.test.ts"
+      ]
+    },
+    {
+      "name": "spells",
+      "paths": [
+        "src/data/pf1e/*/spells*.yaml",
+        "src/data/pf1e/*/spell-*.yaml",
+        "src/data/pf1e/*/texts/**"
+      ],
+      "tests": [
+        "tests/spell-lists.test.ts",
+        "tests/spell-casting.test.ts",
+        "tests/spell-progression.test.ts",
+        "tests/spell-preparation.test.ts",
+        "tests/spell-components.test.ts",
+        "tests/spell-subschool.test.ts",
+        "tests/spell-items.test.ts",
+        "tests/crafting.test.ts",
+        "tests/magic-staves.test.ts",
+        "tests/witch.test.ts",
+        "tests/um-magus.test.ts",
+        "tests/alchemist.test.ts",
+        "tests/apg-oracle.test.ts"
+      ]
+    },
+    {
+      "name": "classes",
+      "paths": [
+        "src/data/pf1e/*/classes*.yaml",
+        "src/data/pf1e/*/class-*.yaml",
+        "src/data/pf1e/*/features-*.yaml",
+        "src/data/pf1e/*/archetypes*.yaml",
+        "src/data/pf1e/*/companions*.yaml",
+        "src/data/pf1e/*/favored-class-options*.yaml",
+        "src/data/pf1e/*/subdomains*.yaml"
+      ],
+      "tests": [
+        "tests/class-features.test.ts",
+        "tests/class-powers.test.ts",
+        "tests/class-preview.test.ts",
+        "tests/archetypes.test.ts",
+        "tests/advancement.test.ts",
+        "tests/multiclass.test.ts",
+        "tests/cleric-domains.test.ts",
+        "tests/companion.test.ts",
+        "tests/companion-catalog.test.ts",
+        "tests/catalog-choices.test.ts",
+        "tests/apg.test.ts",
+        "tests/apg-cavalier.test.ts",
+        "tests/apg-inquisitor.test.ts",
+        "tests/apg-oracle.test.ts",
+        "tests/alchemist.test.ts",
+        "tests/witch.test.ts",
+        "tests/um.test.ts",
+        "tests/um-magus.test.ts",
+        "tests/uc.test.ts",
+        "tests/uc-samurai.test.ts",
+        "tests/ninja.test.ts",
+        "tests/gunslinger.test.ts",
+        "tests/investigator.test.ts",
+        "tests/magus-combat.test.ts",
+        "tests/sheet-stats.test.ts",
+        "tests/combat-sheet.test.ts"
+      ]
+    },
+    {
+      "name": "feats and choices",
+      "paths": [
+        "src/data/pf1e/*/feats*.yaml",
+        "src/data/pf1e/*/choice-*.yaml",
+        "src/data/pf1e/*/trait-choice-*.yaml",
+        "src/data/pf1e/*/character-traits.yaml",
+        "src/data/pf1e/*/features-feats.yaml",
+        "src/data/pf1e/*/features-traits.yaml",
+        "src/data/pf1e/*/features-drawbacks.yaml",
+        "src/data/pf1e/*/features-story.yaml",
+        "src/data/pf1e/*/drawbacks*.yaml"
+      ],
+      "tests": [
+        "tests/catalog-choices.test.ts",
+        "tests/extra-choice.test.ts",
+        "tests/feature-modifiers.test.ts",
+        "tests/traits.test.ts",
+        "tests/ability-substitution.test.ts",
+        "tests/combat.test.ts",
+        "tests/sheet-stats.test.ts",
+        "tests/spell-lists.test.ts",
+        "tests/uca.test.ts",
+        "tests/uw.test.ts"
+      ]
+    },
+    {
+      "name": "races",
+      "paths": [
+        "src/data/pf1e/*/races.yaml",
+        "src/data/pf1e/*/features-races.yaml",
+        "src/data/pf1e/*/alternate-racial-traits.yaml",
+        "src/data/pf1e/*/languages.yaml",
+        "src/data/pf1e/*/alternate-trait-choices.yaml"
+      ],
+      "tests": [
+        "tests/races.test.ts",
+        "tests/arg-races.test.ts",
+        "tests/arg-uncommon-races.test.ts",
+        "tests/catalog-items-races.test.ts",
+        "tests/choice-tiles.test.ts"
+      ]
+    },
+    {
+      "name": "rules data",
+      "paths": [
+        "src/data/pf1e/*/skills.yaml",
+        "src/data/pf1e/*/conditions*.yaml",
+        "src/data/pf1e/*/deities.yaml",
+        "src/data/pf1e/*/services.yaml",
+        "src/data/pf1e/*/manifest.yaml",
+        "src/data/pf1e/*/afflictions*.yaml",
+        "tests/fixtures/catalog/**"
+      ],
+      "tests": [
+        "tests/skill-allocation.test.ts",
+        "tests/session.test.ts",
+        "tests/afflictions.test.ts",
+        "tests/cleric-domains.test.ts",
+        "tests/sources.test.ts",
+        "tests/source-groups.test.ts",
+        "tests/source-search.test.ts",
+        "tests/catalog-extensions.test.ts",
+        "tests/extension.test.ts"
+      ]
+    }
+  ]
+}

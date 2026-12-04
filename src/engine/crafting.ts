@@ -61,7 +61,9 @@ export function eligibleSpells(catalog: Catalog, choices: CharacterChoices, resu
   const book = classId === 'wizard' || classId === 'magus' || classId === 'witch' || isExtractCaster(classId) ? spellbookIds(choices, catalog, casting, classId) : undefined;
   const known = new Set([...casting.granted, ...casting.learned].map(({ id }) => id));
   return catalog.spells.flatMap((spell) => {
-    const level = classId === 'oracle' ? casting.learnableLevels?.[spell.id] : classId === 'witch' ? spellLevelFor(spell, classId, casting) : spell.levels[classId];
+    // Feat list additions (Fey Spell Lore) count; a Magus's borrowed wizard spells don't.
+    const level = classId === 'oracle' ? casting.learnableLevels?.[spell.id] : classId === 'witch' ? spellLevelFor(spell, classId, casting)
+      : spell.levels[classId] ?? (casting.listOrigins?.[spell.id] ? casting.spellLevels?.[spell.id] : undefined);
     if (level === undefined) return [];
     if (classId === 'oracle' && (spellLevelFor(spell, classId, casting) !== level
       || spellItemBasis(catalog, spell, form, form === 'scroll' ? 'divine' : undefined)?.level !== level)) return [];

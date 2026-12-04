@@ -233,7 +233,7 @@ entries:
     name: "Bestow Curse"
     levels: { cleric: 3, sorcerer: 4, wizard: 4 }
     school: necromancy
-    descriptors: []
+    descriptors: [curse]
   - id: binding
     name: "Binding"
     levels: { sorcerer: 8, wizard: 8 }

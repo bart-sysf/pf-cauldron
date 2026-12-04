@@ -128,6 +128,8 @@ type BasePrerequisite =
   | { kind: 'skill-ranks'; id: string; value: number }
   | { kind: 'feat' | 'class-feature' | 'proficiency'; id: string }
   | { kind: 'without-class-feature'; ids: string[] }
+  /** None of these options is picked. Unlike `without-class-feature`, an option borrowed through `featuresOf` doesn't count. */
+  | { kind: 'without-choice'; ids: string[] }
   | { kind: 'races' | 'racial-trait'; ids: string[] }
   | { kind: 'deity-domain'; id: string; subdomain?: string }
   | { kind: 'deity'; id: string }
@@ -620,6 +622,8 @@ export interface GearMode {
 export interface Weapon extends ItemBase {
   type: 'weapon';
   fixed?: FixedWeapon;
+  /** Fixed properties whose powers the item replaces with its own. */
+  hidesPropertyPowers?: string[];
   weaponForms?: WeaponForm[];
   proficiency: 'simple' | 'martial' | 'exotic';
   category: 'unarmed' | 'light' | 'one-handed' | 'two-handed' | 'ranged';
