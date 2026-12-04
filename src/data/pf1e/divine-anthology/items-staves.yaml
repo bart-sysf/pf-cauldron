@@ -1,0 +1,48 @@
+kind: items
+entries:
+  - id: staff-of-nethys
+    name: Staff of Nethys
+    type: gear
+    section: adventuring
+    price: 13155000
+    weight: 5
+    note: Caster level 13. 10 charges shared by its spells. Recharge with a 5th-level spell or slot. Also allows channel the gift, fractions of heal and harm and spell gauge (1 charge each) and spell scourge (3 charges), which are not in Cauldron. Stores up to 5 levels of spells cast into it; a stored spell needs no charge, but its user's class list must include it.
+    activationResources:
+      charges:
+        kind: charges
+        capacity: 10
+        reset: recharge
+    activations:
+      - id: arcane-sight
+        name: Arcane sight
+        action:
+          kind: standard
+        placement: held
+        spend:
+          resource: charges
+          amount: 1
+        rules: Spend 1 charge to cast arcane sight.
+        outcomes:
+          - id: cast
+            effects: []
+        spell:
+          id: arcane-sight
+          level: 3
+          casterLevel: 13
+      - id: prying-eyes
+        name: Prying eyes
+        action:
+          kind: minutes
+          text: 1 minute
+        placement: held
+        spend:
+          resource: charges
+          amount: 2
+        rules: Spend 2 charges to cast prying eyes.
+        outcomes:
+          - id: cast
+            effects: []
+        spell:
+          id: prying-eyes
+          level: 5
+          casterLevel: 13

@@ -1,0 +1,272 @@
+kind: feats
+entries:
+  - id: spell-denial-abjuration
+    name: Spell Denial (Abjuration)
+    category: general
+    prerequisites:
+      - kind: any-of
+        rules:
+          - kind: minimum-ability
+            ability: con
+            value: 13
+          - kind: minimum-ability
+            ability: dex
+            value: 13
+          - kind: minimum-ability
+            ability: wis
+            value: 13
+    note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
+    effects: []
+    parameter:
+      kind: school
+      baseId: spell-denial
+      target: abjuration
+  - id: spell-denial-conjuration
+    name: Spell Denial (Conjuration)
+    category: general
+    prerequisites:
+      - kind: any-of
+        rules:
+          - kind: minimum-ability
+            ability: con
+            value: 13
+          - kind: minimum-ability
+            ability: dex
+            value: 13
+          - kind: minimum-ability
+            ability: wis
+            value: 13
+    note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
+    effects: []
+    parameter:
+      kind: school
+      baseId: spell-denial
+      target: conjuration
+  - id: spell-denial-divination
+    name: Spell Denial (Divination)
+    category: general
+    prerequisites:
+      - kind: any-of
+        rules:
+          - kind: minimum-ability
+            ability: con
+            value: 13
+          - kind: minimum-ability
+            ability: dex
+            value: 13
+          - kind: minimum-ability
+            ability: wis
+            value: 13
+    note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
+    effects: []
+    parameter:
+      kind: school
+      baseId: spell-denial
+      target: divination
+  - id: spell-denial-enchantment
+    name: Spell Denial (Enchantment)
+    category: general
+    prerequisites:
+      - kind: any-of
+        rules:
+          - kind: minimum-ability
+            ability: con
+            value: 13
+          - kind: minimum-ability
+            ability: dex
+            value: 13
+          - kind: minimum-ability
+            ability: wis
+            value: 13
+    note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
+    effects: []
+    parameter:
+      kind: school
+      baseId: spell-denial
+      target: enchantment
+  - id: spell-denial-evocation
+    name: Spell Denial (Evocation)
+    category: general
+    prerequisites:
+      - kind: any-of
+        rules:
+          - kind: minimum-ability
+            ability: con
+            value: 13
+          - kind: minimum-ability
+            ability: dex
+            value: 13
+          - kind: minimum-ability
+            ability: wis
+            value: 13
+    note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
+    effects: []
+    parameter:
+      kind: school
+      baseId: spell-denial
+      target: evocation
+  - id: spell-denial-illusion
+    name: Spell Denial (Illusion)
+    category: general
+    prerequisites:
+      - kind: any-of
+        rules:
+          - kind: minimum-ability
+            ability: con
+            value: 13
+          - kind: minimum-ability
+            ability: dex
+            value: 13
+          - kind: minimum-ability
+            ability: wis
+            value: 13
+    note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
+    effects: []
+    parameter:
+      kind: school
+      baseId: spell-denial
+      target: illusion
+  - id: spell-denial-necromancy
+    name: Spell Denial (Necromancy)
+    category: general
+    prerequisites:
+      - kind: any-of
+        rules:
+          - kind: minimum-ability
+            ability: con
+            value: 13
+          - kind: minimum-ability
+            ability: dex
+            value: 13
+          - kind: minimum-ability
+            ability: wis
+            value: 13
+    note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
+    effects: []
+    parameter:
+      kind: school
+      baseId: spell-denial
+      target: necromancy
+  - id: spell-denial-transmutation
+    name: Spell Denial (Transmutation)
+    category: general
+    prerequisites:
+      - kind: any-of
+        rules:
+          - kind: minimum-ability
+            ability: con
+            value: 13
+          - kind: minimum-ability
+            ability: dex
+            value: 13
+          - kind: minimum-ability
+            ability: wis
+            value: 13
+    note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
+    effects: []
+    parameter:
+      kind: school
+      baseId: spell-denial
+      target: transmutation
+  - id: avid-spellbook-reader
+    name: Avid Spellbook Reader
+    category: general
+    prerequisites:
+      - kind: any-of
+        label: the ability to prepare arcane spells or formulae
+        rules:
+          - kind: minimum-class-level
+            id: wizard
+            value: 1
+          - kind: minimum-class-level
+            id: magus
+            value: 1
+          - kind: minimum-class-level
+            id: witch
+            value: 1
+          - kind: minimum-class-level
+            id: alchemist
+            value: 1
+    effects:
+      - kind: skill-modifier
+        value: 2
+        skill: spellcraft
+        vs: to decipher arcane writing
+    note: "Benefit: +2 on Spellcraft to decipher arcane writing. Gain the boons of two preparation rituals at once, if both books are at hand and you prepare at least three 1st-level or higher spells from each."
+  - id: mask-focus
+    name: Mask Focus
+    category: general
+    prerequisites:
+      - kind: feat
+        id: extend-spell
+      - kind: feat
+        id: nameless-one
+      - kind: castable-spell-level
+        value: 3
+    effects: []
+    note: "Benefit: While Nameless One applies, your mask is the focus for spells needing a mask, and once a day you may apply Extend Spell to an arcane spell without raising its level; the extension affects only you."
+  - id: masked-by-fear
+    name: Masked by Fear
+    category: general
+    prerequisites:
+      - kind: feat
+        id: nameless-one
+      - kind: any-of
+        label: a base Will save of +6 or bravery
+        rules:
+          - kind: class-feature
+            id: bravery
+          - kind: special
+            note: Base Will save +6
+    effects:
+      - kind: skill-modifier
+        value: 3
+        skill: intimidate
+        vs: to demoralize, while masked
+    note: "Benefit: While Nameless One applies, cowering, frightened and panicked affect you as shaken instead, and you gain +3 on Intimidate to demoralize."
+  - id: masked-intent
+    name: Masked Intent
+    category: general
+    prerequisites:
+      - kind: feat
+        id: nameless-one
+    effects: []
+    note: "Benefit: While Nameless One applies, +4 circumstance on opposed Bluff checks, and the DCs to gather information about you, recall Knowledge about you or identify your spells rise by 4 (+8 with 10 ranks in the skill)."
+  - id: nameless-one
+    name: Nameless One
+    category: general
+    prerequisites: []
+    effects: []
+    note: "Benefit: An 8-hour, 200 gp ritual gives up your names for a descriptive title. While you wear the ritual mask, scrying on your old identities fails and name-based effects can't affect you, but you can't wear a head-slot item. Revealing your past ends the benefit and gives 1d4 permanent negative levels until atonement."
+  - id: painful-blow
+    name: Painful Blow
+    category: combat
+    prerequisites:
+      - kind: feat
+        id: vital-strike
+      - kind: minimum-bab
+        value: 6
+      - kind: skill-ranks
+        id: knowledge-arcana
+        value: 3
+    effects: []
+    note: "Benefit: When a Vital Strike hits, its damage counts as continuous damage until the start of your next turn, so a caster must make concentration checks. Twice per day, three times at BAB +12."
+  - id: ritualistic-preparation
+    name: Ritualistic Preparation
+    category: general
+    prerequisites:
+      - kind: skill-ranks
+        id: knowledge-arcana
+        value: 1
+      - kind: skill-ranks
+        id: linguistics
+        value: 1
+      - kind: skill-ranks
+        id: spellcraft
+        value: 1
+      - kind: castable-spell
+        ids:
+          - read-magic
+        label: the ability to cast read magic
+    effects: []
+    note: "Benefit: Use spellbooks with preparation rituals as prayer or meditation books. You may take Avid Spellbook Reader without its prerequisites."

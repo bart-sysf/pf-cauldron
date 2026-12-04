@@ -64,8 +64,9 @@ it.each([
 });
 
 it('loads the exact APG and UM native list counts', () => {
-  expect(nativeCounts(witch(1, { disabledSources: ['um', 'adventurers-armory-2'] }))).toEqual([16, 24, 34, 32, 30, 28, 26, 22, 22, 15]);
-  expect(nativeCounts(witch(1, { disabledSources: ['adventurers-armory-2'] }))).toEqual([16, 45, 53, 52, 45, 35, 32, 29, 24, 20]);
+  const companions = ['adventurers-armory-2', 'arcane-anthology', 'divine-anthology'];
+  expect(nativeCounts(witch(1, { disabledSources: ['um', ...companions] }))).toEqual([16, 24, 34, 32, 30, 28, 26, 22, 22, 15]);
+  expect(nativeCounts(witch(1, { disabledSources: companions }))).toEqual([16, 45, 53, 52, 45, 35, 32, 29, 24, 20]);
   expect(nativeCounts(witch(1, { disabledSources: ['apg'] }))).toEqual(Array(10).fill(0));
 });
 
@@ -95,7 +96,8 @@ it.each(progression.map((slots, index) => ({ level: index + 1, slots })))('provi
 
 it.each(Object.keys(coreCatalog.spellGrants.witch))('unlocks the patron progression for %s', (id) => {
   const choices = witch(18);
-  choices.picks['witch-patron:witch:1'] = [id];
+  if (id.startsWith('witch-archetype-')) choices.picks['witch-archetype:witch:1'] = [id];
+  else choices.picks['witch-patron:witch:1'] = [id];
   if (id === 'witch-patron-water') choices.picks['witch-water:witch:1'] = ['witch-water-bless-water'];
   const result = casting(choices);
   const grants = coreCatalog.spellGrants.witch[id].filter(({ choice }) => !choice || choice === 'witch-water-bless-water');

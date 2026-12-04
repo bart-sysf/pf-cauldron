@@ -131,8 +131,16 @@ export function loadCatalog(files: Record<string, string>): Catalog {
           catalog.subdomains.push(entry);
         }
         for (const [deity, grants] of Object.entries(document.deities)) {
-          if (Object.hasOwn(catalog.deitySubdomains, deity)) fail(file, `duplicate subdomain permissions for ${deity}`);
-          catalog.deitySubdomains[deity] = grants;
+          if (!Object.hasOwn(catalog.deitySubdomains, deity)) catalog.deitySubdomains[deity] = {};
+          const permissions = catalog.deitySubdomains[deity];
+          for (const [parent, variants] of Object.entries(grants)) {
+            if (!Object.hasOwn(permissions, parent)) permissions[parent] = [];
+            const allowed = permissions[parent];
+            for (const id of variants) {
+              if (allowed.includes(id)) fail(file, `duplicate subdomain permission ${deity}.${parent}.${id}`);
+              allowed.push(id);
+            }
+          }
         }
         continue;
       }
@@ -252,12 +260,15 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       for (const grantId of domainGrants) {
         const option = baseChoices.get(`${grantId}-${parent.domain}`);
         if (!option || (grantId === 'druid-bond' && entry.id === 'metal')) continue;
+        const parentName = option.name.replace(/ domain$/i, '');
+        const prefix = entry.apocryphal ? 'Apocryphal ' : '';
         addOption({
           id: `${grantId}-${key}`, grantId, groupId: option.groupId, source,
           name: entry.parents.length > 1 ? `${entry.name} (${option.name})` : entry.name,
           subdomainOf: option.id, subdomain: { subdomainId: entry.id, parentDomainId: parent.domain, spellKey: key },
-          note: `${option.name.replace(/ domain$/i, '')} subdomain. ${grantId === 'inquisitor-domain' ? 'Gain its powers.' : 'Gain its powers and domain spells.'}`,
+          note: `${prefix}${parentName} subdomain. ${grantId === 'inquisitor-domain' ? 'Gain its powers.' : 'Gain its powers and domain spells.'}`,
           prerequisites: [
+            ...(entry.prerequisites ?? []),
             { kind: 'deity-domain', id: parent.domain, subdomain: entry.id },
             ...option.prerequisites.filter(({ kind }) => kind !== 'deity-domain'),
           ],
@@ -585,7 +596,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (owner && power.placement && !placements[owner.type]!.includes(power.placement)) {
         fail(`${at}.placement`, `${power.placement} is not a placement for ${owner.type} items`);
       }
-      if (power.trigger !== undefined && power.outcomes.length < 2 && !power.outcomes.some(({ effects }) => effects.length)) {
+      if (power.trigger !== undefined && !(power.spell && power.spend)
+        && power.outcomes.length < 2 && !power.outcomes.some(({ effects }) => effects.length)) {
         fail(`${at}.trigger`, 'a trigger needs outcomes to record');
       }
       const outcomeIds = new Set<string>();
@@ -689,6 +701,10 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         references(`${at}.second.abilities`, form.second?.abilities ?? [], abilityIds);
       }
     }
+    if (entry.type === 'gear' && entry.spellbook) {
+      entry.spellbook.spells.forEach(({ id }, index) =>
+        references(`${location}.spellbook.spells.${index}.id`, [id], spellIds));
+    }
     checkActivations(entry.activations, entry.activationResources, `${entryLocation('items', entry.id)}`, entry);
     if (entry.lootOnly && entry.activations === undefined && entry.type !== 'gear') fail(`${entryLocation('items', entry.id)}.lootOnly`, 'loot-only items must have activations');
   }
@@ -773,7 +789,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   for (const [id, rows] of Object.entries(catalog.spellGrants.witch)) {
     const location = spellGrantLocations.witch.get(id)!;
-    if (!catalog.choiceOptions.some((option) => option.id === id && option.grantId === 'witch-patron')) {
+    if (!catalog.choiceOptions.some((option) => option.id === id
+      && (option.grantId === 'witch-patron' || option.archetype?.classId === 'witch'))) {
       fail(location, `unknown Witch patron ${id}`);
     }
     references(location, rows.map(({ spell }) => spell), spellIds);
@@ -844,6 +861,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       fail(location.split(': ')[0], `story feat ${feat.id} needs a feature with state ${feat.id}-goal`);
     }
     if (feat.parameter?.kind === 'skill') references(`${location}.parameter.target`, [feat.parameter.target], skills);
+    if (feat.parameter?.kind === 'deity') references(`${location}.parameter.target`, [feat.parameter.target], deities);
     feat.prerequisites.forEach((predicate, index) => checkOwner(`${entryLocation('feats', feat.id)}.prerequisites.${index}`, predicate));
   }
 

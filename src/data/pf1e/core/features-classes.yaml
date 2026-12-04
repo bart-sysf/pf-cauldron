@@ -844,7 +844,7 @@ entries:
   # Sorcerer and wizard
   - id: sorcerer-eschew-materials
     name: Eschew Materials
-    source: { kind: class, classId: sorcerer, level: 1 }
+    source: { kind: class, classId: sorcerer, featureId: eschew-materials }
     summary: "You gain Eschew Materials as a bonus feat."
     effects:
       - { kind: grant-feat, id: eschew-materials }

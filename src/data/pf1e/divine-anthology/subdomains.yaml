@@ -1,0 +1,489 @@
+kind: subdomains
+entries:
+  - id: alchemy
+    name: Alchemy
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-alchemy
+    parents:
+      - domain: artifice
+        replaceFeatureIds:
+          - domain-artifice-artificers-touch
+        spellOverrides:
+          "2":
+            - spellId: touch-injection
+          "4":
+            - spellId: amplify-elixir
+          "6":
+            - spellId: delayed-consumption
+      - domain: magic
+        replaceFeatureIds:
+          - domain-magic-hand-of-the-acolyte
+        spellOverrides:
+          "2":
+            - spellId: touch-injection
+          "4":
+            - spellId: amplify-elixir
+          "6":
+            - spellId: delayed-consumption
+  - id: captivation
+    name: Captivation
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-captivation
+    parents:
+      - domain: charm
+        replaceFeatureIds:
+          - domain-charm-charming-smile
+        spellOverrides:
+          "1":
+            - spellId: hypnotism
+          "2":
+            - spellId: hypnotic-pattern
+          "4":
+            - spellId: rainbow-pattern
+  - id: hubris
+    name: Hubris
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-hubris
+    parents:
+      - domain: glory
+        replaceFeatureIds:
+          - domain-glory-divine-presence
+          - domain-glory-channel-bonus
+        spellOverrides:
+          "2":
+            - spellId: bless-weapon
+              note: Non-evil only.
+            - spellId: aid
+              note: Evil only.
+          "4":
+            - spellId: hollow-heroism
+          "7":
+            - spellId: hollow-heroism-greater
+          "8":
+            - spellId: holy-aura
+              note: Non-evil only.
+            - spellId: unholy-aura
+              note: Evil only.
+          "9":
+            - spellId: overwhelming-presence
+      - domain: nobility
+        replaceFeatureIds:
+          - domain-nobility-leadership
+        spellOverrides:
+          "4":
+            - spellId: hollow-heroism
+          "7":
+            - spellId: hollow-heroism-greater
+          "9":
+            - spellId: overwhelming-presence
+  - id: insect
+    name: Insect
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-insect
+    parents:
+      - domain: animal
+        replaceFeatureIds:
+          - domain-animal-speak-with-animals
+        spellOverrides:
+          "4":
+            - spellId: giant-vermin
+          "5":
+            - spellId: vermin-shape-ii
+          "8":
+            - spellId: summon-nature-s-ally-viii
+              note: 1d3 goliath stag beetles.
+  - id: legend
+    name: Legend
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-legend
+    parents:
+      - domain: glory
+        replaceFeatureIds:
+          - domain-glory-divine-presence
+          - domain-glory-channel-bonus
+        spellOverrides:
+          "2":
+            - spellId: aid
+          "4":
+            - spellId: righteous-vigor
+          "7":
+            - spellId: holy-sword
+              note: Evil clerics take unholy sword, which is not in Cauldron.
+          "8":
+            - spellId: holy-aura
+              note: Non-evil only.
+            - spellId: unholy-aura
+              note: Evil only.
+  - id: lightning
+    name: Lightning
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-lightning
+    parents:
+      - domain: air
+        replaceFeatureIds:
+          - domain-air-electricity-resistance
+        spellOverrides:
+          "1":
+            - spellId: shocking-grasp
+          "2":
+            - spellId: flame-blade
+              note: Deals electricity damage instead of fire.
+          "3":
+            - spellId: lightning-bolt
+  - id: medicine
+    name: Medicine
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-medicine
+    parents:
+      - domain: healing
+        replaceFeatureIds:
+          - domain-healing-rebuke-death
+        spellOverrides:
+          "1":
+            - spellId: diagnose-disease
+  - id: monsoon
+    name: Monsoon
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-monsoon
+    parents:
+      - domain: weather
+        replaceFeatureIds:
+          - domain-weather-lightning-lord
+        spellOverrides:
+          "3":
+            - spellId: hydraulic-torrent
+          "4":
+            - spellId: control-water
+          "5":
+            - spellId: fickle-winds
+          "9":
+            - spellId: tsunami
+  - id: petrification
+    name: Petrification
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-petrification
+    parents:
+      - domain: earth
+        replaceFeatureIds:
+          - domain-earth-acid-dart
+        spellOverrides:
+          "4":
+            - spellId: calcific-touch
+          "5":
+            - spellId: stoneskin
+          "6":
+            - spellId: flesh-to-stone
+          "8":
+            - spellId: statue
+  - id: portal
+    name: Portal
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-portal
+      - domain-subdomain-portal-travel-as-one
+    parents:
+      - domain: travel
+        replaceFeatureIds:
+          - domain-travel-speed
+          - domain-travel-agile-feet
+        spellOverrides:
+          "1":
+            - spellId: open-and-shut
+          "2":
+            - spellId: knock
+          "3":
+            - spellId: urban-step
+          "9":
+            - spellId: teleportation-circle
+  - id: rites
+    name: Rites
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-rites
+    parents:
+      - domain: magic
+        replaceFeatureIds:
+          - domain-magic-hand-of-the-acolyte
+        spellOverrides:
+          "1":
+            - spellId: sanctify-corpse
+          "5":
+            - spellId: permanency
+          "8":
+            - spellId: binding
+  - id: self-realization
+    name: Self-Realization
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-self-realization
+    parents:
+      - domain: liberation
+        replaceFeatureIds:
+          - domain-liberation-liberation
+        spellOverrides:
+          "4":
+            - spellId: paragon-surge
+              note: Always your own race.
+          "6":
+            - spellId: primal-scream
+          "7":
+            - spellId: transformation
+      - domain: strength
+        replaceFeatureIds:
+          - domain-strength-strength-surge
+        spellOverrides:
+          "4":
+            - spellId: paragon-surge
+              note: Always your own race.
+          "6":
+            - spellId: primal-scream
+          "7":
+            - spellId: transformation
+  - id: thirst
+    name: Thirst
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-thirst
+      - domain-subdomain-thirst-nimbus
+    parents:
+      - domain: sun
+        replaceFeatureIds:
+          - domain-sun-suns-blessing
+          - domain-sun-nimbus-of-light
+        spellOverrides:
+          "3":
+            - spellId: cup-of-dust
+          "9":
+            - spellId: horrid-wilting
+  - id: thorns
+    name: Thorns
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-thorns
+    parents:
+      - domain: plant
+        replaceFeatureIds:
+          - domain-plant-wooden-fist
+        spellOverrides:
+          "4":
+            - spellId: thorn-body
+  - id: truth
+    name: Truth
+    apocryphal: true
+    prerequisites:
+      - kind: class-feature
+        id: dan-trait-acolyte-of-apocrypha
+    powerIds:
+      - domain-subdomain-truth
+    parents:
+      - domain: madness
+        replaceFeatureIds:
+          - domain-madness-aura-of-madness
+        spellOverrides:
+          "5":
+            - spellId: contact-other-plane
+          "6":
+            - spellId: litany-of-madness
+deities:
+  abadar:
+    travel:
+      - portal
+  asmodeus:
+    magic:
+      - rites
+  calistria:
+    charm:
+      - captivation
+  gorum:
+    glory:
+      - legend
+  gozreh:
+    air:
+      - lightning
+    weather:
+      - monsoon
+  iomedae:
+    glory:
+      - hubris
+  irori:
+    healing:
+      - medicine
+    strength:
+      - self-realization
+  lamashtu:
+    madness:
+      - truth
+  nethys:
+    magic:
+      - rites
+  norgorber:
+    charm:
+      - captivation
+  sarenrae:
+    healing:
+      - medicine
+    sun:
+      - thirst
+  shelyn:
+    charm:
+      - captivation
+  urgathoa:
+    strength:
+      - self-realization
+  andoletta:
+    good:
+      - archon
+    law:
+      - archon
+    protection:
+      - defense
+      - purity
+    knowledge:
+      - memory
+  angradd:
+    good:
+      - archon
+    law:
+      - archon
+    fire:
+      - ash
+      - smoke
+    war:
+      - tactics
+  arqueros:
+    good:
+      - archon
+    law:
+      - archon
+    protection:
+      - defense
+    war:
+      - tactics
+  chaldira:
+    good:
+      - agathion
+    luck:
+      - fate
+    war:
+      - tactics
+  folgrit:
+    good:
+      - archon
+    law:
+      - archon
+    community:
+      - family
+      - home
+    nobility:
+      - martyr
+  kols:
+    law:
+      - inevitable
+    nobility:
+      - leadership
+    strength:
+      - resolve
+  ragathiel:
+    good:
+      - archon
+    law:
+      - archon
+    nobility:
+      - martyr
+    destruction:
+      - rage
+  shizuru:
+    repose:
+      - ancestors
+    good:
+      - archon
+    law:
+      - archon
+    sun:
+      - day
+      - light
+    glory:
+      - heroism
+      - honor
+      - legend
+  trudd:
+    good:
+      - agathion
+    protection:
+      - defense
+    nobility:
+      - martyr
+    strength:
+      - resolve
+  vildeis:
+    good:
+      - archon
+    law:
+      - archon
+    destruction:
+      - rage
+    healing:
+      - resurrection
+  yuelral:
+    magic:
+      - arcane
+      - divine
+    good:
+      - azata
+    earth:
+      - caves
+    artifice:
+      - construct
+    knowledge:
+      - memory

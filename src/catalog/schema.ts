@@ -187,6 +187,7 @@ const basePrerequisites = [
   z.strictObject({ kind: z.literal('without-choice'), ids: z.array(id).min(1) }),
   z.strictObject({ kind: z.literal('races'), ids: z.array(id).min(2) }),
   z.strictObject({ kind: z.literal('racial-trait'), ids: z.array(id).min(1) }),
+  z.strictObject({ kind: z.literal('deity-alignment') }),
   z.strictObject({ kind: z.literal('deity-domain'), id, subdomain: id.optional() }),
   z.strictObject({ kind: z.literal('deity'), id }),
   z.strictObject({ kind: z.literal('alignment-domain'), component: z.enum(['Lawful', 'Chaotic', 'Good', 'Evil']) }),
@@ -255,6 +256,7 @@ const archetype = z.strictObject({
   replaces: z.array(archetypeTouch).min(1).optional(),
   alters: z.array(archetypeTouch).min(1).optional(),
   adds: z.array(archetypeRow).min(1).optional(),
+  removesBloodlineSpellAt: z.array(level).min(1).optional(),
   removesGrants: z.array(z.strictObject({ id, levels: z.array(level).min(1).optional() })).min(1).optional(),
   classSkills: listChange.optional(),
   proficiencies: listChange.optional(),
@@ -358,7 +360,7 @@ const feat = z.strictObject({
   category,
   prerequisites: z.array(prerequisite),
   effects: z.array(characterEffect),
-  parameter: z.strictObject({ kind: z.enum(['skill', 'weapon', 'school']), baseId: id, target: id }).optional(),
+  parameter: z.strictObject({ kind: z.enum(['skill', 'weapon', 'school', 'deity']), baseId: id, target: id }).optional(),
   /** Metamagic feats: spell levels added to the slot, or 'heighten' for a chosen level. */
   metamagic: z.union([z.number().int().min(0).max(4), z.literal('heighten')]).optional(),
   spends: id.optional(),
@@ -670,6 +672,15 @@ const gear = z.strictObject({
   weaponForms,
   section: z.enum(['adventuring', 'substance', 'tool', 'clothing', 'component', 'food', 'entertainment', 'trade', 'wondrous', 'animal', 'tack', 'transport', 'poison']),
   priceRange: priceRange.optional(),
+  spellbook: z.strictObject({
+    kind: z.enum(['spellbook', 'formula-book', 'meditation-book']),
+    spells: z.array(z.strictObject({ id, level: z.number().int().min(0).max(9) })).min(1),
+    missing: z.string().trim().min(1).optional(),
+    ritual: z.strictObject({
+      name: z.string().trim().min(1),
+      summary: z.string().trim().min(1),
+    }).optional(),
+  }).optional(),
   wornOnly: z.literal(true).optional(),
   kit: z.array(z.strictObject({
     item: id, quantity: z.number().int().min(1).max(100).optional(), spell: id.optional(),
@@ -978,6 +989,8 @@ export const documentSchema = z.discriminatedUnion('kind', [
     entries: z.array(z.strictObject({
       ...entity,
       powerIds: z.array(id).min(1),
+      apocryphal: z.literal(true).optional(),
+      prerequisites: z.array(prerequisite).optional(),
       parents: z.array(z.strictObject({
         domain: id,
         replaceFeatureIds: z.array(id).min(1),

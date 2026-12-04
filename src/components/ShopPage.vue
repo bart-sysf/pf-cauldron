@@ -11,6 +11,7 @@ import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
 import { actionText } from '../engine/activation';
 import { acquire, gunsmithUpgradeKey, isBasicAmmo, ownedCount, priceRangeProblem, sell, unitPrice, unitWeight } from '../engine/inventory';
 import ScrapSale from './ScrapSale.vue';
+import SpellbookContents from './SpellbookContents.vue';
 import { payService, type ServicePayment } from '../engine/services';
 import { icons } from '../icons';
 import ItemCustomizer from './ItemCustomizer.vue';
@@ -312,6 +313,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
             <span v-if="query && item.type === 'gear'" class="section-note">{{ categories.find(({ id }) => id === categoryOf(item))?.label }}</span>
             <span v-if="item.type === 'gear' && item.craft" class="section-note">Craft (alchemy) DC {{ item.craft.dc }}</span>
             <span v-if="item.note" class="section-note">{{ item.note }}</span>
+            <SpellbookContents v-if="item.type === 'gear' && item.spellbook" :catalog="catalog" :book="item.spellbook" />
             <span v-for="power in item.activations" :key="power.id" class="section-note" :data-testid="`power-${item.id}-${power.id}`">{{ power.name }} · {{ actionText(power.action) }} · {{ power.rules }}</span>
             <p v-if="item.type === 'gear' && item.kit" class="section-note" :data-testid="`kit-${item.id}`">Contents: {{ kitContents(item.kit) }}.</p>
             <span v-if="source" class="section-note">{{ source }}</span>

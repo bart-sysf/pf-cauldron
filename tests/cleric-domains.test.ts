@@ -26,10 +26,12 @@ it('Gozreh clerics can choose the APG Oceans subdomain', () => {
 });
 
 it('registers all APG subdomain pairings and generated choice sources', () => {
-  expect(coreCatalog.subdomains).toHaveLength(66);
-  expect(coreCatalog.subdomains.flatMap(({ parents }) => parents)).toHaveLength(70);
-  expect(Object.keys(coreCatalog.deitySubdomains)).toHaveLength(20);
-  const clericChoices = coreCatalog.choiceOptions.filter(({ grantId, subdomain }) => grantId === 'cleric-domain' && subdomain);
+  const catalog = characterCatalog(coreCatalog, { disabledSources: ['divine-anthology'] });
+  const apgSubdomains = catalog.subdomains.filter(({ id }) => catalog.sourceIdByKind.subdomains[id] === 'apg');
+  expect(apgSubdomains).toHaveLength(66);
+  expect(apgSubdomains.flatMap(({ parents }) => parents)).toHaveLength(70);
+  expect(catalog.deities.filter(({ id }) => catalog.deitySubdomains[id])).toHaveLength(20);
+  const clericChoices = catalog.choiceOptions.filter(({ grantId, subdomain }) => grantId === 'cleric-domain' && subdomain);
   expect(clericChoices).toHaveLength(70);
   for (const { id } of clericChoices) expect(coreCatalog.sourceIdByKind['choice-options'][id]).toBe('apg');
 });

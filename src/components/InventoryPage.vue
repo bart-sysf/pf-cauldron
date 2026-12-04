@@ -17,6 +17,7 @@ import EquipDialog from './EquipDialog.vue';
 import { icons } from '../icons';
 import ItemCustomizer from './ItemCustomizer.vue';
 import ScrapSale from './ScrapSale.vue';
+import SpellbookContents from './SpellbookContents.vue';
 import type { DraftSession } from '../storage/draft-session';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { flash } from './useFlash';
@@ -327,6 +328,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                 <span v-if="state.notProficient(item, entry)" class="equipment-tag">Not proficient</span>
                 <span class="section-note">× {{ entry.quantity }}{{ usesText(entry) }} · {{ state.entryWeight(entry) }} lb · {{ formatCoins(state.entryValue(entry)) }}</span>
                 <span v-if="item.type === 'gear' && item.note" class="section-note">{{ item.note }}</span>
+                <SpellbookContents v-if="item.type === 'gear' && item.spellbook" :catalog="catalog" :book="item.spellbook" />
                 <span v-for="note in poisonNotes(entry, item)" :key="note" class="section-note poison-line">{{ note }}</span>
                 <span v-for="note in state.activationNotes(entry)" :key="note" class="section-note">{{ note }}</span>
                 <span v-for="note in state.abilityNotes(entry)" :key="note" class="section-note">{{ note }}</span>
@@ -369,6 +371,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                 <strong>{{ state.displayName(inside.entry) }}</strong>
                 <span v-if="state.notProficient(inside.item, inside.entry)" class="equipment-tag">Not proficient</span>
                 <span class="section-note">× {{ inside.entry.quantity }} · in {{ plain(item.name) }}</span>
+                <SpellbookContents v-if="inside.item.type === 'gear' && inside.item.spellbook" :catalog="catalog" :book="inside.item.spellbook" />
               </div>
               <button type="button" class="button button-secondary" @click="out(inside.entry)">Take out</button>
             </li>
@@ -389,6 +392,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
               <span v-if="state.notProficient(item, entry)" class="equipment-tag">Not proficient</span>
               <span class="section-note">× {{ entry.quantity }}{{ usesText(entry) }} · {{ formatCoins(state.entryValue(entry)) }}</span>
               <span v-if="item.type === 'gear' && item.note" class="section-note">{{ item.note }}</span>
+              <SpellbookContents v-if="item.type === 'gear' && item.spellbook" :catalog="catalog" :book="item.spellbook" />
               <span v-for="note in poisonNotes(entry, item)" :key="note" class="section-note poison-line">{{ note }}</span>
               <span v-for="note in state.activationNotes(entry)" :key="note" class="section-note">{{ note }}</span>
             </div>
@@ -477,6 +481,7 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                 <span v-if="state.notProficient(inside.item, inside.entry)" class="equipment-tag">Not proficient</span>
                 <span class="section-note">× {{ inside.entry.quantity }}</span>
                 <span v-if="inside.item.type === 'gear' && inside.item.note" class="section-note">{{ inside.item.note }}</span>
+                <SpellbookContents v-if="inside.item.type === 'gear' && inside.item.spellbook" :catalog="catalog" :book="inside.item.spellbook" />
                 <span v-for="note in poisonNotes(inside.entry, inside.item)" :key="note" class="section-note poison-line">{{ note }}</span></span>
               <button type="button" class="button button-secondary" @click="out(inside.entry)">Take out</button>
             </li>

@@ -1,0 +1,65 @@
+kind: features
+entries:
+  - id: alchemist-discovery-eldritch-enhancement
+    name: Eldritch Enhancement (anointing)
+    source:
+      kind: option
+      optionIds:
+        - alchemist-discovery-eldritch-enhancement
+      levelOf:
+        - alchemist
+    type: Su
+    summary: "Anoint a weapon, shield or armor: its magical abilities use a caster level higher by your Int modifier."
+    effects: []
+  - id: alchemist-discovery-essence-booster
+    name: Essence Booster (anointing)
+    source:
+      kind: option
+      optionIds:
+        - alchemist-discovery-essence-booster
+      levelOf:
+        - alchemist
+    type: Su
+    summary: "Anoint a weapon or armor: one graded special ability goes up a grade, or its enhancement bonus rises by 1 if it has none."
+    effects: []
+  - id: alchemist-discovery-mercurial-oil
+    name: Mercurial Oil (anointing)
+    source:
+      kind: option
+      optionIds:
+        - alchemist-discovery-mercurial-oil
+      levelOf:
+        - alchemist
+    type: Su
+    summary: "Anoint a magic metal weapon or armor: a weapon deals damage as one size larger; armor gives DR 2/— and impact resistance."
+    effects: []
+  - id: alchemist-discovery-orichalcum-dust
+    name: Orichalcum Dust (anointing)
+    source:
+      kind: option
+      optionIds:
+        - alchemist-discovery-orichalcum-dust
+      levelOf:
+        - alchemist
+    type: Su
+    summary: "Anoint a weapon: change the energy type it deals (a fire bomb can deal acid) until the anointing ends."
+    effects: []
+  - id: alchemist-anointing
+    name: Anointing
+    source:
+      kind: option
+      optionIds:
+        - alchemist-discovery-eldritch-enhancement
+        - alchemist-discovery-essence-booster
+        - alchemist-discovery-mercurial-oil
+        - alchemist-discovery-orichalcum-dust
+      levelOf:
+        - alchemist
+    type: Su
+    summary: Apply an anointing you know as a standard action that provokes attacks of opportunity. It lasts 1 minute per alchemist level.
+    uses:
+      amount:
+        base: 3
+        level: {}
+      per: day
+    effects: []

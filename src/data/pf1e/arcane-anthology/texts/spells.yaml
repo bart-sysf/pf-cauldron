@@ -1,0 +1,451 @@
+kind: spell-texts
+entries:
+  - id: aroden-s-magic-army
+    castingTime: 1 standard action
+    components: V, S, DF
+    range: long (400 ft. + 40 ft./level)
+    duration: 1 hour/level
+    save: Will negates (harmless, object)
+    spellResistance: yes (harmless, object)
+    target: weapons carried by allies
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Aroden's%20Magic%20Army
+    description:
+      - Allies' manufactured weapons gain a +1 enhancement bonus on attack and damage per 5 caster levels, to a maximum of +4.
+  - id: aroden-s-spellsword
+    castingTime: 1 round
+    components: V, S, F (a magic rod or staff)
+    range: touch
+    duration: 10 minutes/level
+    save: Will negates (harmless, object)
+    spellResistance: yes (harmless, object)
+    effect: one melee weapon sized appropriately for you
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Aroden's%20Spellsword
+    description:
+      - Merges a rod or staff into a melee weapon, so its wielder also wields the rod or staff for the duration.
+  - id: artificer-s-curse
+    castingTime: 1 standard action
+    components: V, S, M (a blank scroll or page from a spellbook)
+    range: close (25 ft. + 5 ft./2 levels)
+    duration: 1 minute/level (D)
+    save: Will negates (object)
+    spellResistance: yes
+    target: 1 magical item
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Artificer's%20Curse
+    description:
+      - Lowers a magic item's caster level by yours, suppressing it at 0, and reduces its numeric bonuses by 1 per 4 levels lost.
+  - id: banishing-blade
+    castingTime: 1 standard action
+    components: V, S
+    range: close (25 ft. + 5 ft./2 levels)
+    duration: 1 round/level or until discharged
+    save: none and Will partial (see text)
+    spellResistance: yes (see text)
+    effect: one melee weapon
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Banishing%20Blade
+    description:
+      - Each hit with the weapon makes a free bull rush; an extraplanar creature pushed 10 ft. or more may be sent home on a failed Will save.
+  - id: celestial-healing
+    castingTime: 1 round
+    components: V, S, M (1 drop of blood from a good outsider or 1 dose of holy water)
+    range: touch
+    duration: 1 round/2 levels
+    save: Will negates (harmless)
+    spellResistance: yes (harmless)
+    target: creature touched
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Celestial%20Healing
+    description:
+      - The touched creature gains fast healing 1 and a faint good aura for the duration.
+  - id: celestial-healing-greater
+    castingTime: 1 round
+    components: V, S, M (1 drop of blood from a good outsider or 1 dose of holy water)
+    range: touch
+    duration: 1 round/2 levels
+    save: Will negates (harmless)
+    spellResistance: yes (harmless)
+    target: creature touched
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Celestial%20Healing%2C%20Greater
+    description:
+      - As celestial healing, but the creature gains fast healing 4 and the aura of a good cleric.
+  - id: create-armaments
+    castingTime: 1 minute
+    components: V, S, M (diamonds worth the price of the arms to be created)
+    range: 0 ft.
+    duration: instantaneous
+    save: none
+    spellResistance: no
+    effect: one nonmagical weapon, shield, or set of armor
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Create%20Armaments
+    description:
+      - Creates one nonmagical weapon, shield or suit of armor (not cold iron), which is broken if a Craft check fails.
+  - id: cyclic-reincarnation
+    castingTime: 10 minutes
+    components: V, S, M, DF (oils worth 5,000 gp)
+    range: touch
+    duration: instantaneous
+    save: none, see text
+    spellResistance: yes (harmless)
+    target: dead creature touched
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Cyclic%20Reincarnation
+    description:
+      - Returns a creature dead up to 1 year to life in a new body of its own race; non-humanoids usually return young.
+  - id: deft-digits
+    castingTime: 1 standard action
+    components: V, S
+    range: medium (100 ft. + 10 ft./level)
+    duration: 10 minutes/level
+    save: none (harmless, object)
+    spellResistance: no
+    target: 1 unattended gauntlet or glove
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Deft%20Digits
+    description:
+      - Animates an unattended glove that flies and makes Disable Device and Sleight of Hand checks at range, or lifts and drags small objects.
+  - id: dissolution
+    castingTime: 1 standard action
+    components: V, S, M (vial of alchemical reagents worth 50 gp)
+    range: touch
+    duration: 10 minutes/level (D)
+    save: Fortitude negates (object)
+    spellResistance: no
+    target: Tiny or smaller object touched
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Dissolution
+    description:
+      - A touched Tiny or smaller object vanishes and can't be affected, except by miracle or wish, until the spell ends.
+  - id: emblem-of-greed
+    castingTime: 1 standard action
+    components: V, S, M (a masterwork or magical melee weapon)
+    range: touch
+    duration: 1 minute/level
+    save: none (object)
+    spellResistance: no
+    target: 1 masterwork melee weapon touched
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Emblem%20of%20Greed
+    description:
+      - Turns a masterwork melee weapon into a flaming glaive whose enhancement bonus starts at +1 and rises with caster level.
+  - id: expeditious-construction
+    castingTime: 1 standard action
+    components: V, S, M (a handful of earth or stone)
+    range: close (25 ft. + 5 ft./2 levels)
+    duration: instantaneous
+    save: none
+    spellResistance: no
+    effect: a low wall 10 feet long per 3 levels (minimum 10 feet) (S)
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Expeditious%20Construction
+    description:
+      - Raises a low wall of earth or stone, 10 ft. long per 3 caster levels, that gives cover.
+  - id: find-fault
+    castingTime: 1 standard action
+    components: V, S
+    range: medium (100 ft. + 10 ft./level)
+    duration: instantaneous
+    save: none
+    spellResistance: yes
+    target: 1 creature
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Find%20Fault
+    description:
+      - Reveals a creature's weaknesses as a Knowledge check and gives your next attack against it a +5 insight bonus.
+  - id: fool-s-gold
+    castingTime: 1 standard action
+    components: V, S, F (a lump of gold worth 5 gp)
+    range: touch
+    duration: 10 minutes/level
+    save: Fortitude negates (object, see text)
+    spellResistance: yes
+    target: 1 gold piece/level touched
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Fool's%20Gold%20(AA)
+    description:
+      - Creatures holding the enchanted gold who fail a Will save take −2 on saves against your magic and suffer doubled durations from it.
+  - id: force-sword
+    castingTime: 1 standard action
+    components: V, S
+    range: 0 ft.
+    duration: 1 minute/level
+    save: none
+    spellResistance: yes
+    effect: one sword-shaped weapon of force
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Force%20Sword
+    description:
+      - Creates a +1 force longsword (+2 at 8th, +3 at 13th) that physical attacks can't harm; its first hit on a creature needs a check against spell resistance.
+  - id: foretell-failure
+    castingTime: 1 swift action
+    components: V, S
+    range: personal
+    duration: instantaneous
+    target: you
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Foretell%20Failure
+    description:
+      - Before a d20 roll, learn whether the action would succeed on a roll of 10, and choose a different action if it would fail.
+  - id: full-pouch
+    castingTime: 1 swift action
+    components: V, S, M (alchemical reagents or herbs worth 1 gp)
+    range: touch
+    duration: instantaneous
+    save: Fortitude negates (object)
+    spellResistance: no
+    target: 1 object touched
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Full%20Pouch
+    description:
+      - Splits a consumable alchemical item in two, putting a slightly weaker copy in your hand.
+  - id: grand-destiny
+    castingTime: 1 standard action
+    components: V, S
+    range: medium (100 ft. + 10 ft./level)
+    duration: 10 minutes/level or until discharged
+    save: none (harmless)
+    spellResistance: yes (harmless)
+    effect: one willing creature
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Grand%20Destiny
+    description:
+      - A willing creature gains a +4 competence bonus it can add to two rolls, plus one more use at 12th and 15th level.
+  - id: guardian-monument-greater
+    castingTime: 1 full round
+    components: V, S, F (an unattended, nonmagical object)
+    range: touch
+    duration: 1 hour/level
+    save: Will negates (harmless)
+    spellResistance: yes
+    area: 40-ft. radius from touched object or 60-ft. radius from touched object; see text
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Guardian%20Monument%2C%20Greater
+    description:
+      - As lesser guardian monument, but human defenders gain DR 4/magic.
+  - id: guardian-monument-lesser
+    castingTime: 1 full round
+    components: V, S, F (an unattended, nonmagical object)
+    range: touch
+    duration: 1 hour/level
+    save: Will negates (harmless)
+    spellResistance: yes
+    area: 40-ft. radius from touched object or 60-ft. radius from touched object; see text
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Guardian%20Monument%2C%20Lesser
+    description:
+      - Human defenders in the area gain DR 2/magic; moving the object suppresses the effect.
+  - id: heckle
+    castingTime: 1 standard action
+    components: V, S, M (a tomato)
+    range: medium (100 ft. + 10 ft./level)
+    duration: 1 minute/level
+    save: Will negates
+    spellResistance: yes
+    target: 1 creature
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Heckle
+    description:
+      - The target's attitude shifts one step toward hostile and it takes −2 on attacks, saves and Int-, Wis- and Cha-based checks.
+  - id: human-potential
+    castingTime: 1 standard action
+    components: V, S, M (a human hair)
+    range: touch
+    duration: 1 minute/level
+    save: Will negates (harmless)
+    spellResistance: yes
+    target: creature touched
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Human%20Potential
+    description:
+      - The touched creature gains a +2 enhancement bonus to one ability score of your choice.
+  - id: human-potential-mass
+    castingTime: 1 standard action
+    components: V, S, M (a human hair)
+    range: close (25 ft. + 5 ft./2 levels)
+    duration: 1 minute/level
+    save: Will negates (harmless)
+    spellResistance: yes
+    target: one creature/level, no two of which can be more than 30 ft. apart
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Human%20Potential%2C%20Mass
+    description:
+      - Each target gains a +2 enhancement bonus to one ability score chosen for it.
+  - id: jatembe-s-ire
+    castingTime: 1 standard action
+    components: V, S, M (octopus or squid tentacle)
+    range: medium (100 ft. + 10 ft./level)
+    duration: 1 round/level (D)
+    save: none
+    spellResistance: no
+    area: 120-ft.-radius spread
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Jatembe's%20Ire
+    description:
+      - Plants in the area attack and grapple evil creatures and damage structures each round, leaving other creatures alone.
+  - id: last-azlanti-s-defending-sword
+    castingTime: 1 standard action
+    components: V, S, F (a miniature platinum sword worth 250 gp)
+    range: close (25 ft. + 5 ft./2 levels)
+    duration: 1 round/level (D)
+    save: none
+    spellResistance: yes
+    effect: one sword
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Last%20Azlanti's%20Defending%20Sword
+    description:
+      - A hovering force sword gives you a +4 shield bonus to AC until a foe harms you, then attacks that foe.
+  - id: last-azlanti-s-defending-sword-mass
+    castingTime: 1 standard action
+    components: V, S, F (a miniature platinum sword worth 250 gp)
+    range: close (25 ft. + 5 ft./2 levels)
+    duration: 1 round/level (D)
+    save: none
+    spellResistance: yes
+    effect: up to one sword per 3 levels
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Last%20Azlanti's%20Defending%20Sword%2C%20Mass
+    description:
+      - Creates several defending force swords, each guarding and avenging a different creature in range.
+  - id: legendary-proportions
+    castingTime: 1 standard action
+    components: V, S, M (a dinosaur bone and powdered amber worth at least 200 gp)
+    range: close (25 ft. + 5 ft./2 levels)
+    duration: 1 minute/level
+    save: Fortitude negates (harmless)
+    spellResistance: no
+    target: 1 creature (see text)
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Legendary%20Proportions
+    description:
+      - A creature grows one size category and gains Str, Con and natural armor bonuses and DR 10/adamantine.
+  - id: linked-legacy
+    castingTime: 1 round
+    components: V, S
+    range: close (25 ft. + 5 ft./2 levels)
+    duration: 10 minutes/level
+    save: none
+    spellResistance: yes
+    target: two willing creatures plus another creature per 6 levels, no two of which can be more than 30 feet apart
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Linked%20Legacy
+    description:
+      - What one linked creature learns from a Knowledge check is shared with every other linked target in range.
+  - id: liquefy
+    castingTime: 1 standard action
+    components: V, S, M (a specially prepared glass bottle)
+    range: close (25 ft. + 5 ft./2 levels)
+    duration: 1 round/level (D)
+    save: Fortitude negates (object)
+    spellResistance: no
+    target: 1 object weighing up to 1 pound/level
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Liquefy
+    description:
+      - Turns a light object into inert liquid, suspending its magic; diluting the liquid can break the object.
+  - id: mask-from-divination
+    castingTime: 1 standard action
+    components: V, S, F (an eyeless mask), M (diamond dust worth 200 gp)
+    range: touch
+    duration: 24 hours
+    save: Will negates (harmless, object)
+    spellResistance: yes (harmless, object)
+    target: creature touched
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Mask%20from%20Divination
+    description:
+      - Binds a mask to a creature that works like nondetection and adds 4 to the DCs of checks to learn about the wearer.
+  - id: open-arms
+    castingTime: 1 immediate action
+    components: V, S, F (a magical or masterwork melee weapon)
+    range: touch
+    duration: 1 minute/level
+    save: none
+    spellResistance: no
+    target: melee weapon touched
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Open%20Arms
+    description:
+      - In answer to one creature's challenge or smite, the wielder gains a +5 insight bonus to AC and CMD against that creature.
+  - id: perfect-placement
+    castingTime: 1 standard action
+    components: V, S, M (a chess piece)
+    range: close (25 ft. + 5 ft./2 levels)
+    duration: 1 round/level
+    save: Will negates (harmless)
+    spellResistance: yes (harmless)
+    target: one creature/level, no two of which can be more than 30 ft. apart
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Perfect%20Placement
+    description:
+      - Each target gains a +1 insight bonus to AC and Reflex saves, or +3 to AC against attacks of opportunity.
+  - id: planar-inquiry
+    castingTime: 10 minutes
+    components: V, S, M (offerings worth 100 gp per HD of the creature called)
+    range: close (25 ft. + 5 ft./2 levels)
+    duration: instantaneous; see text
+    save: none
+    spellResistance: no
+    effect: one called outsider who answers questions
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Planar%20Inquiry
+    description:
+      - Calls an outsider of up to your caster level in HD that answers questions or gathers information on one topic for offerings.
+  - id: rags-to-riches
+    castingTime: 1 standard action
+    components: V, S, M (a bit of burlap wrapped over a copper coin)
+    range: touch
+    duration: 10 minutes/level
+    save: Fortitude negates (object)
+    spellResistance: no
+    target: 1 weapon, suit of armor, shield, tool, or skill kit touched/5 levels
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Rags%20to%20Riches
+    description:
+      - "Touched gear becomes masterwork and gains extra benefits: insight bonuses for kits, temporary hit points, +1 enhancement or +5 hardness."
+  - id: rune-of-ruin
+    castingTime: 1 standard action
+    components: V, S, M (a self-portrait on a thin sheet of paper)
+    range: medium (100 ft. + 10 ft./level)
+    duration: instantaneous
+    save: Fortitude negates (object)
+    spellResistance: no
+    target: 1 object
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Rune%20of%20Ruin
+    description:
+      - Curses a magic item to one-quarter hit points and the broken condition, weakening its bonuses and making its other magic fail half the time.
+  - id: splinter-spell-resistance
+    castingTime: 1 standard action
+    components: V, S
+    range: touch
+    duration: 1 minute/level
+    save: Fortitude negates
+    spellResistance: no
+    target: melee or thrown weapon or up to 50 pieces of ammunition touched
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Splinter%20Spell%20Resistance
+    description:
+      - The weapon's first hit each round on a creature with spell resistance lowers that resistance by 5 for 1 round.
+  - id: stage-fright
+    castingTime: 1 standard action
+    components: V, S
+    range: medium (100 ft. + 10 ft./level)
+    duration: 1 round/level
+    save: Will negates
+    spellResistance: yes
+    target: 1 creature/level, no two of which may be more than 30 ft. apart
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Stage%20Fright
+    description:
+      - Creatures that fail the save take −4 on ability checks, skill checks and concentration checks.
+  - id: tears-to-wine
+    castingTime: 1 standard action
+    components: V, S, M (a single grape)
+    range: 10 ft.
+    duration: 10 minutes/level
+    save: Will negates (object)
+    spellResistance: yes (object)
+    target: 1 cu. ft./2 levels of liquid (see text)
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Tears%20to%20Wine
+    description:
+      - Turns nonmagical liquid into wine or mead; drinkers gain a scaling enhancement bonus on Int- and Wis-based skill checks.
+  - id: tough-crowd
+    castingTime: 1 standard action
+    components: V, S
+    range: medium (100 ft. + 10 ft./level)
+    duration: 10 minutes/level
+    save: Will negates (harmless)
+    spellResistance: yes (harmless)
+    target: 1 creature/level
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Tough%20Crowd
+    description:
+      - Targets gain +4 insight on their next save against enchantment or illusion, and the DCs to influence them with Bluff, Diplomacy, Disguise or Intimidate rise by 4.
+  - id: transmute-golem
+    castingTime: 8 hours
+    components: V, S, M (powdered metals with a variable cost, see text)
+    range: touch
+    duration: instantaneous
+    save: none
+    spellResistance: no
+    target: golem touched
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Transmute%20Golem
+    description:
+      - Turns a willing golem into another golem type with the same subtypes, for 150% of the difference in creation cost.
+  - id: winged-sword
+    castingTime: 1 standard action
+    components: V, S
+    range: close (25 ft. + 5 ft./2 levels)
+    duration: 10 minutes/level
+    save: Will negates (harmless, object)
+    spellResistance: yes (harmless, object)
+    target: one melee weapon
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Winged%20Sword
+    description:
+      - A melee weapon sprouts small wings and gains the throwing special ability.

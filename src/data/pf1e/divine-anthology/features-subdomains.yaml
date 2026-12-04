@@ -1,0 +1,354 @@
+kind: features
+entries:
+  - id: domain-subdomain-alchemy
+    name: Divine Alchemy
+    type: Su
+    summary: In a 1-minute ritual, infuse a flask of water with a prepared spell that targets creatures. This makes an improvised potion of a spell up to level 1 + 1 per 4 cleric levels.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-alchemy-artifice
+        - inquisitor-domain-alchemy-artifice
+        - cleric-domain-alchemy-magic
+        - inquisitor-domain-alchemy-magic
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+    uses:
+      amount:
+        base: 3
+        ability: wis
+        min: 0
+      per: day
+  - id: domain-subdomain-captivation
+    name: Entrancing Aura
+    type: Su
+    summary: Enemies within 30 ft. take −5 on Perception and count as 2 Hit Dice lower (3 lower at 16th) for your fascination effects.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-captivation
+        - inquisitor-domain-captivation
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+    minLevel: 8
+    uses:
+      amount:
+        level: {}
+      per: rounds
+  - id: domain-subdomain-hubris
+    name: Divine Demand
+    type: Su
+    summary: As a swift action when casting a spell with a reduced effect on a save, gain +2 DC and +2 on checks against spell resistance. A successful save negates the effect entirely.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-hubris-glory
+        - inquisitor-domain-hubris-glory
+        - cleric-domain-hubris-nobility
+        - inquisitor-domain-hubris-nobility
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+    minLevel: 6
+    uses:
+      amount:
+        level:
+          offset: -2
+          divisor: 4
+      per: day
+  - id: domain-subdomain-hubris-intimidate
+    name: "Hubris: Intimidate"
+    type: Su
+    summary: Intimidate is a class skill.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-hubris-glory
+        - inquisitor-domain-hubris-glory
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects:
+      - kind: class-skill
+        skill: intimidate
+  - id: domain-subdomain-insect
+    name: Exoskeleton
+    type: Su
+    summary: As a swift action gain +1 enhancement to natural armor and 1d4 + 1 per 2 cleric levels temporary hit points for 1 round. Your domain spells affect vermin instead of animals.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-insect
+        - inquisitor-domain-insect
+        - druid-bond-insect
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+    uses:
+      amount:
+        base: 3
+        ability: wis
+        min: 0
+      per: day
+  - id: domain-subdomain-legend
+    name: Witness the Legend
+    type: Su
+    summary: As a move action, extol yourself or an ally within 60 ft. The target sheds light and gains touch of glory's bonus as a d6 (d12 on critical confirmations and fear saves). Hero's Fortune and Marked for Glory, the bonus feat options, are not in Cauldron. Contagious zeal and unshakable zeal (Occult Adventures) are not either, so the Glory spells stay at 3rd and 6th.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-legend
+        - inquisitor-domain-legend
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+    minLevel: 8
+    uses:
+      amount:
+        level:
+          offset: -4
+          divisor: 4
+      per: day
+  - id: domain-subdomain-lightning
+    name: Lightning Rod
+    type: Su
+    summary: As a swift action when casting an electricity spell, one creature in sight takes 50% more damage, as with Empower Spell. You take the same electricity damage.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-lightning
+        - inquisitor-domain-lightning
+        - druid-bond-lightning
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+    minLevel: 8
+    uses:
+      amount:
+        level:
+          offset: -4
+          divisor: 4
+      per: day
+  - id: domain-subdomain-medicine
+    name: Blessed Surgery
+    type: Su
+    summary: Roll a Heal check twice and take the higher result. Heal tasks of 1 hour take at most 1 minute. Placebo effect (Occult Adventures) is not in Cauldron, so the Healing spell stays at 2nd.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-medicine
+        - inquisitor-domain-medicine
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+    uses:
+      amount:
+        base: 3
+        ability: wis
+        min: 0
+      per: day
+  - id: domain-subdomain-monsoon
+    name: Refreshing Rain
+    type: Su
+    summary: As a standard action, a 30-ft. shower heals nonlethal damage equal to twice your cleric level and removes exhausted, fatigued, nauseated and sickened.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-monsoon
+        - inquisitor-domain-monsoon
+        - druid-bond-monsoon
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+    minLevel: 8
+    uses:
+      amount:
+        level:
+          offset: -4
+          divisor: 4
+      per: day
+  - id: domain-subdomain-petrification
+    name: Fossil Form
+    type: Su
+    summary: As a swift action at the start of your turn, become staggered until your next turn and gain hardness 2 and +2 on saves against petrification. The hardness increases by 2 and the save bonus by 1 every 4 cleric levels.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-petrification
+        - inquisitor-domain-petrification
+        - druid-bond-petrification
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+    uses:
+      amount:
+        base: 3
+        ability: wis
+        min: 0
+      per: day
+  - id: domain-subdomain-portal
+    name: Sacred Threshold
+    type: Su
+    summary: Change a portal's lock or force DC by half your cleric level for 1 minute. The first ally through gains temporary hit points.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-portal
+        - inquisitor-domain-portal
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+  - id: domain-subdomain-portal-travel-as-one
+    name: Travel as One
+    type: Su
+    summary: Count your caster level as 3 higher for how many creatures your teleportation can carry. When you teleport, gain temporary hit points equal to your level.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-portal
+        - inquisitor-domain-portal
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+  - id: domain-subdomain-rites
+    name: Enduring Ritual
+    type: Su
+    summary: As a swift action, gain +1 effective caster level for the duration and dispel DC of a spell lasting at least 1 minute per level (+1 per 10 cleric levels, maximum +3). Costly components of Rites domain spells and permanency on domain spells cost 20% less.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-rites
+        - inquisitor-domain-rites
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+  - id: domain-subdomain-self-realization
+    name: Perfected Form
+    type: Su
+    summary: Gain +1 sacred (profane for an evil patron) on saves against polymorph, petrification and transmutation, +1 per 5 cleric levels to +5. Once per day after succeeding at such a save, gain temporary hit points equal to your cleric level and +2 morale for 1 minute.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-self-realization-liberation
+        - inquisitor-domain-self-realization-liberation
+        - cleric-domain-self-realization-strength
+        - inquisitor-domain-self-realization-strength
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+  - id: domain-subdomain-thirst
+    name: Wilting Glare
+    type: Su
+    summary: As a standard action, a creature within 30 ft. takes 1d6 + 1 per 2 cleric levels nonlethal damage and is fatigued (Fortitude negates). Plants and water creatures take lethal damage.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-thirst
+        - inquisitor-domain-thirst
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+    uses:
+      amount:
+        base: 3
+        ability: wis
+        min: 0
+      per: day
+    dc:
+      base: 10
+      level:
+        divisor: 2
+      ability: wis
+  - id: domain-subdomain-thirst-nimbus
+    name: Withering Nimbus
+    type: Su
+    summary: As nimbus of light, with damage to plants and water creatures instead of undead.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-thirst
+        - inquisitor-domain-thirst
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+    minLevel: 8
+  - id: domain-subdomain-thorns
+    name: Cruel Thicket
+    type: Su
+    summary: As a standard action, create a 5-ft. burst of thorny vines for 1 minute. Creatures crossing it move at half speed or take bleed equal to half your cleric level. Plant-filled areas become difficult terrain. Thorn javelin and thorny entanglement (Advanced Class Guide) are not in Cauldron, so the Plant spells stay at 1st and 3rd.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-thorns
+        - inquisitor-domain-thorns
+        - druid-bond-thorns
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+    uses:
+      amount:
+        base: 3
+        ability: wis
+        min: 0
+      per: day
+  - id: domain-subdomain-truth
+    name: Dawning Realization
+    type: Su
+    summary: Share a vision by touch. You are dazed and the target confused for 1 round, then both are staggered, then you are confused and the target dazed. The target can save each round. Wall of nausea (Advanced Class Guide) is not in Cauldron, so the Madness spell stays at 3rd.
+    source:
+      kind: option
+      optionIds:
+        - cleric-domain-truth
+        - inquisitor-domain-truth
+      levelOf:
+        - cleric
+        - druid
+        - inquisitor
+    effects: []
+    minLevel: 8
+    uses:
+      amount:
+        level:
+          offset: 0
+          divisor: 2
+      per: day
+    dc:
+      base: 10
+      level:
+        divisor: 2
+      ability: wis

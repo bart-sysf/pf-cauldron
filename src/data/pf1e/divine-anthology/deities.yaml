@@ -1,0 +1,162 @@
+kind: deities
+entries:
+  - id: andoletta
+    name: Andoletta
+    description: Empyreal lord of consolation, respect and security.
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - good
+      - knowledge
+      - law
+      - protection
+    favoredWeapon: quarterstaff
+  - id: angradd
+    name: Angradd
+    description: Dwarven god of fire, tradition and war.
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - fire
+      - good
+      - law
+      - war
+    favoredWeapon: greataxe
+  - id: arqueros
+    name: Arqueros
+    description: Empyreal lord of bodyguards, protection and watchfulness.
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - good
+      - law
+      - protection
+      - war
+    favoredWeapon: long-spear
+  - id: chaldira
+    name: Chaldira
+    description: Halfling goddess of battle, luck and mischief.
+    alignment: Neutral Good
+    allowedAlignments:
+      - Neutral Good
+      - Lawful Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - good
+      - luck
+      - trickery
+      - war
+    favoredWeapon: short-sword
+  - id: folgrit
+    name: Folgrit
+    description: Dwarven goddess of children, hearths and mothers.
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - community
+      - good
+      - law
+      - nobility
+    favoredWeapon: quarterstaff
+  - id: kols
+    name: Kols
+    description: Dwarven god of duty, honor and promises.
+    alignment: Lawful Neutral
+    allowedAlignments:
+      - Lawful Neutral
+      - Lawful Good
+      - Neutral
+      - Lawful Evil
+    domains:
+      - glory
+      - law
+      - nobility
+      - strength
+    favoredWeapon: warhammer
+  - id: ragathiel
+    name: Ragathiel
+    description: Empyreal lord of chivalry, duty and vengeance.
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - destruction
+      - good
+      - law
+      - nobility
+    favoredWeapon: bastard-sword
+  - id: shizuru
+    name: Shizuru
+    description: Goddess of ancestors, honor, the sun and swordplay.
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - glory
+      - good
+      - law
+      - repose
+      - sun
+    favoredWeapon: katana
+  - id: trudd
+    name: Trudd
+    description: Dwarven god of bravery, defense and strength.
+    alignment: Neutral Good
+    allowedAlignments:
+      - Neutral Good
+      - Lawful Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - good
+      - nobility
+      - protection
+      - strength
+    favoredWeapon: warhammer
+  - id: vildeis
+    name: Vildeis
+    description: Empyreal lord of devotion, sacrifice and scars.
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - destruction
+      - good
+      - healing
+      - law
+    favoredWeapon: dagger
+  - id: yuelral
+    name: Yuelral
+    description: Elven goddess of crystals, jewelers and magic.
+    alignment: Neutral Good
+    allowedAlignments:
+      - Neutral Good
+      - Lawful Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - artifice
+      - earth
+      - good
+      - knowledge
+      - magic
+    favoredWeapon: dagger

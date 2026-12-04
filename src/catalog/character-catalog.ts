@@ -43,6 +43,7 @@ function applyArchetypes(catalog: CharacterCatalog, choices: Choices): Character
     if (!picks.length || !entry.progression) return entry;
     const replacements = picks.flatMap(({ option }) => option.archetype.replaces ?? []);
     const additions = picks.flatMap(({ option }) => option.archetype.adds ?? []);
+    const bloodlineSpellLevels = new Set(picks.flatMap(({ option }) => option.archetype.removesBloodlineSpellAt ?? []));
     for (const { featureId, levels } of replacements) {
       if (!levels) continue;
       const key = `${entry.id}:${featureId}`;
@@ -52,8 +53,8 @@ function applyArchetypes(catalog: CharacterCatalog, choices: Choices): Character
     }
     const levels = entry.progression.levels.map((row) => {
       const ids = row.featureIds ?? [];
-      const removed = ids.map((id) => replacements.some(({ featureId, levels }) =>
-        featureId === id && (!levels || levels.includes(row.level))));
+      const removed = ids.map((id) => id === 'bloodline-spell' && bloodlineSpellLevels.has(row.level)
+        || replacements.some(({ featureId, levels }) => featureId === id && (!levels || levels.includes(row.level))));
       const added = additions.filter(({ level }) => row.level === level);
       if (!removed.includes(true) && !added.length) return row;
       return {
@@ -155,6 +156,14 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
       return false;
     });
   }
+  catalog.choiceOptions = catalog.choiceOptions.filter((option) => {
+    if (option.grantId !== 'wizard-sword-binder-sword') return true;
+    const weapon = option.effects.find((effect) => effect.kind === 'proficiency');
+    const manifest = weapon && off('items', weapon.id);
+    if (!manifest) return true;
+    turnedOff[`choice-options:${option.id}`] = { name: option.name, source: labels.get(manifest) ?? manifest };
+    return false;
+  });
   const sourceByKind: Record<string, Record<string, string>> = {
     ...base.sourceByKind, items: { ...base.sourceByKind.items }, features: { ...base.sourceByKind.features },
   };
@@ -263,7 +272,7 @@ export function characterCatalog(base: Catalog, choices: Choices): CharacterCata
   const disabled = new Set((choices.disabledSources ?? []).filter((id) => id !== 'core'));
   const homebrew = choices.homebrew ?? [];
   const rarity = choices.house?.firearms;
-  const archetypeIds = archetypePicks(base, choices).map(({ option }) => option.id);
+  const archetypeIds = archetypePicks(base, choices).map(({ option, eligible }) => [option.id, eligible]);
   if (!homebrew.length && !disabled.size && rarity === undefined && !archetypeIds.length) {
     let result = plain.get(base);
     if (!result) {
@@ -307,7 +316,8 @@ export function turnedOffExpansionSpell(catalog: Catalog, id: string, action = '
   const overlay = classId === 'witch' ? turnedOff?.[`spell-levels:witch:${id}`] : undefined;
   if (overlay) return { ...overlay, message: inactiveSourceMessage(overlay, action) };
   const sourceId = catalog.sourceIdByKind.spells?.[id];
-  if (!['arg', 'uc', 'um', 'ui', 'uw'].includes(sourceId ?? '') && !((classId === 'magus' || classId === 'witch') && sourceId === 'apg')) return;
+  if (!['arg', 'uc', 'um', 'ui', 'uw', 'arcane-anthology', 'divine-anthology'].includes(sourceId ?? '')
+    && !((classId === 'magus' || classId === 'witch') && sourceId === 'apg')) return;
   const entry = (catalog as Partial<CharacterCatalog>).turnedOff?.[`spells:${id}`];
   if (entry) return { ...entry, message: inactiveSourceMessage(entry, action) };
 }

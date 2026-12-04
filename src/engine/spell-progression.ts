@@ -81,16 +81,20 @@ export function highestCastableLevel(cls: CharacterClass, level: number, score: 
 }
 
 function bloodlineSpells(catalog: Catalog, level: number, features: ReadonlySet<string>) {
+  const removed = new Set(catalog.choiceOptions.flatMap((option) =>
+    features.has(option.id) ? option.archetype?.removesBloodlineSpellAt ?? [] : []));
   return picked(features, 'sorcerer-bloodline-').flatMap((bloodline) =>
     Object.entries(catalog.spellGrants.bloodlines[bloodline] ?? {})
-      .filter(([at]) => Number(at) <= level)
+      .filter(([at]) => Number(at) <= level && !removed.has(Number(at)))
       .map(([, id]) => id));
 }
 
 export function witchPatronSpells(catalog: Catalog, level: number, features: ReadonlySet<string>) {
-  const patron = [...features].find((id) => id.startsWith('witch-patron-'));
-  return patron ? (catalog.spellGrants.witch[patron] ?? []).filter((row) =>
-    row.at <= level && (!row.choice || features.has(row.choice))) : [];
+  const held = [...features];
+  const source = held.find((id) => id.startsWith('witch-archetype-') && catalog.spellGrants.witch[id])
+    ?? held.find((id) => id.startsWith('witch-patron-'));
+  const grants = source ? catalog.spellGrants.witch[source] ?? [] : [];
+  return grants.filter((row) => row.at <= level && (!row.choice || features.has(row.choice)));
 }
 
 function startingCantrips(catalog: Catalog, classId: string, features: ReadonlySet<string>) {

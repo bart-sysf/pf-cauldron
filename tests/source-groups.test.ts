@@ -24,8 +24,8 @@ it('groups bundled sources by category', () => {
     ['acg', true], ['apg', true], ['arg', true], ['uca', true], ['uc', true], ['ue', true], ['ui', true], ['um', true], ['uw', false],
   ]);
   expect(companion).toMatchObject({
-    label: 'Player Companion', on: 3, total: 3,
-    rows: [{ id: 'adventurers-armory' }, { id: 'adventurers-armory-2' }, { id: 'dungeoneers-handbook' }],
+    label: 'Player Companion', on: 5, total: 5,
+    rows: [{ id: 'adventurers-armory' }, { id: 'adventurers-armory-2' }, { id: 'arcane-anthology' }, { id: 'divine-anthology' }, { id: 'dungeoneers-handbook' }],
   });
   expect(adventurePath).toMatchObject({ label: 'Adventure Path', on: 0, total: 1, rows: [{ id: 'carrion-crown' }] });
   expect(homebrew).toEqual({ id: 'homebrew', label: 'Homebrew', on: 0, total: 0, rows: [] });

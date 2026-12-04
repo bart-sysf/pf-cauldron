@@ -1,0 +1,102 @@
+kind: features
+entries:
+  - id: witch-rhetorician-debater
+    name: Debater
+    source:
+      kind: class
+      classId: witch
+      featureId: witch-rhetorician-debater
+    summary: When an opponent uses Diplomacy to change a creature's attitude or ask for aid, counter as an immediate action with a Diplomacy check against its result. If you succeed, its check fails. The target must see and hear you.
+    effects: []
+    type: Ex
+  - id: witch-rhetorician-public-speaker
+    name: Public speaker
+    source:
+      kind: class
+      classId: witch
+      featureId: witch-rhetorician-public-speaker
+    summary: Perform is a class skill. The DC for others to hear you in difficult conditions drops by your witch level + Int modifier (minimum 0).
+    effects: []
+    type: Ex
+  - id: witch-rhetorician-eldritch-glibness
+    name: Eldritch glibness
+    source:
+      kind: class
+      classId: witch
+      featureId: witch-rhetorician-eldritch-glibness
+    summary: "Your patron grants persuasion spells in place of its usual ones: lesser confusion at 2nd level, then detect thoughts, glibness, sculpt sound, modify memory, symbol of persuasion, song of discord, greater shout and weird every two levels."
+    effects: []
+  - id: wizard-sword-binder-sword-of-the-mage
+    name: Sword of the mage
+    source:
+      kind: class
+      classId: wizard
+      featureId: wizard-sword-binder-sword-of-the-mage
+    summary: "Use hand of the apprentice with your bonded sword only, at close range. At 5th level deliver touch spells through the sword, even at range with a use. At 8th level send the sword with ranged touch spells: on a hit it deals damage and delivers the spell. On a miss the spell stays on the sword."
+    effects: []
+    type: Su
+    uses:
+      amount:
+        base: 3
+        ability: int
+        level:
+          divisor: 2
+      per: day
+  - id: wizard-sword-binder-telekinetic-sword
+    name: Telekinetic sword
+    source:
+      kind: class
+      classId: wizard
+      featureId: wizard-sword-binder-telekinetic-sword
+    summary: Move your bonded sword as telekinesis's sustained force for 2 rounds per level, and watch through it with clairaudience/clairvoyance as a swift action.
+    effects: []
+    type: Sp
+    uses:
+      amount:
+        table:
+          - - 10
+            - 1
+          - - 15
+            - 2
+          - - 20
+            - 3
+      per: day
+  - id: sorcerer-stone-warder-power-of-stone
+    name: Power of stone
+    source:
+      kind: class
+      classId: sorcerer
+      featureId: sorcerer-stone-warder-power-of-stone
+    summary: +1 caster level in hills, mountains and underground (+2 at 5th, +1 more every 5 levels). You can't cast spells with the air, cold, electricity, fire or water descriptor.
+    effects: []
+    type: Su
+    values:
+      - label: Caster level in hills, mountains or underground
+        amount:
+          table:
+            - - 1
+              - 1
+            - - 5
+              - 2
+            - - 10
+              - 3
+            - - 15
+              - 4
+            - - 20
+              - 5
+        format: bonus
+  - id: sorcerer-stone-warder-rune-of-warding
+    name: Rune of warding
+    source:
+      kind: class
+      classId: sorcerer
+      featureId: sorcerer-stone-warder-rune-of-warding
+    summary: "Store a known spell at least one level below your highest in an invisible rune in an adjacent square for 1 round per level (1 minute per level on stone). The spell must target creatures and take a standard action or less. The first creature to enter is its only target. The rune is a magic trap: Perception and Disable Device DC 25 + the spell's level."
+    effects: []
+    type: Sp
+    uses:
+      amount:
+        base: 3
+        ability: cha
+        min: 0
+      per: day

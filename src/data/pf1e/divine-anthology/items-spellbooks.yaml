@@ -1,0 +1,71 @@
+kind: items
+entries:
+  - id: the-prying-eye
+    name: The Prying Eye
+    type: gear
+    section: adventuring
+    price: 194000
+    weight: 3
+    note: Spellbook (universalist 7). Contains 16 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: arcane-eye
+          level: 4
+        - id: medusa-s-bane
+          level: 4
+        - id: arcane-sight
+          level: 3
+        - id: darkvision
+          level: 2
+        - id: burning-gaze
+          level: 2
+        - id: see-invisibility
+          level: 2
+        - id: countless-eyes
+          level: 1
+        - id: detect-secret-doors
+          level: 1
+        - id: identify
+          level: 1
+        - id: see-alignment
+          level: 1
+        - id: true-strike
+          level: 1
+      missing: eyes of the void (4); channel the gift (3); fractions of heal and harm (3); spell gauge (2); invisibility alarm (1)
+  - id: the-prying-eye-with-ritual
+    name: The Prying Eye (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 220000
+    weight: 3
+    note: Spellbook (universalist 7). Contains 16 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: arcane-eye
+          level: 4
+        - id: medusa-s-bane
+          level: 4
+        - id: arcane-sight
+          level: 3
+        - id: darkvision
+          level: 2
+        - id: burning-gaze
+          level: 2
+        - id: see-invisibility
+          level: 2
+        - id: countless-eyes
+          level: 1
+        - id: detect-secret-doors
+          level: 1
+        - id: identify
+          level: 1
+        - id: see-alignment
+          level: 1
+        - id: true-strike
+          level: 1
+      missing: eyes of the void (4); channel the gift (3); fractions of heal and harm (3); spell gauge (2); invisibility alarm (1)
+      ritual:
+        name: Keen Perception (Su)
+        summary: Spend for +2 insight on one Perception or Sense Motive check.
