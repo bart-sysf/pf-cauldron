@@ -8,6 +8,8 @@ import { type CombatProps } from './useCombat';
 import { signed } from './useTable';
 import { useTableUndo } from './useTableUndo';
 import { clearPoison, poisonedText } from '../engine/poisons';
+import { emptySession } from '../engine/character';
+import { spendRazorEdge } from '../engine/session';
 
 const props = defineProps<CombatProps>();
 const { apply } = useTableUndo(props);
@@ -88,6 +90,13 @@ function poisonsFor(line: WeaponLine) {
     key: candidate.key, text: `${customName(props.catalog, candidate)} ×${candidate.quantity} · ${poisonedText(props.catalog, candidate)}`,
   }))];
 }
+/** Spends one razor-sharp edge; rest restores them. */
+function useEdge(line: WeaponLine) {
+  const razor = line.razor;
+  if (!razor || razor.left < 1) return;
+  apply({ session: spendRazorEdge(props.choices.session ?? emptySession(), razor.key, razor.max) },
+    `${line.name}: edge used · ${razor.left - 1} of ${razor.max} left`);
+}
 function endPoison(key: string, used: boolean) {
   const inventory = props.choices.inventory;
   const entry = inventory?.entries.find((candidate) => candidate.key === key);
@@ -121,7 +130,8 @@ const twoOpen = ref(false);
     <p v-if="!weapons.length" class="section-note">No weapon in hand. Equip one on the Inventory page.</p>
     <ul class="weapon-list">
       <WeaponCard v-for="line in inHand" :key="line.key" :line="line" :plain="plain(line)" :sneak="extraDamage(line)" :poisons="poisonsFor(line)"
-        @poison-used="(key) => endPoison(key, true)" @poison-wiped="(key) => endPoison(key, false)" @broken="(on, cause) => setBrokenLine(line, on, cause)" />
+        @poison-used="(key) => endPoison(key, true)" @poison-wiped="(key) => endPoison(key, false)" @broken="(on, cause) => setBrokenLine(line, on, cause)"
+        @edge-used="useEdge(line)" />
       <li v-if="two" class="weapon weapon-hand weapon-both" :class="{ blocked: two.blocked }">
         <button type="button" class="weapon-main" :aria-expanded="twoOpen" @click="twoOpen = !twoOpen">
           <span class="weapon-name">Both weapons<small>{{ twoNote }}</small></span>

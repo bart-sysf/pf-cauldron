@@ -1,0 +1,10 @@
+# Adventurer's Armory trait sub-choices. See PROVENANCE.md.
+kind: choice-grants
+entries:
+  - id: "aa-trait-extremely-fashionable-choice"
+    name: "Extremely Fashionable class skill"
+    groupId: "character-trait-choices"
+    requiresOption: "aa-trait-extremely-fashionable"
+    allowance: { kind: "fixed", count: 1 }
+    pool: { kind: "options" }
+    required: true

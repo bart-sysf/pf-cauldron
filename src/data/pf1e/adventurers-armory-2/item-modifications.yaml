@@ -1,0 +1,122 @@
+# Adventurer's Armory 2 weapon and armor modifications. Rules from the d20PFSRD modification pages (OGL); see PROVENANCE.md.
+kind: item-modifications
+entries:
+  - id: brutally-weighted
+    name: "Brutally weighted"
+    appliesTo: [melee]
+    price: 150000
+    weight: 1
+    requires: { bludgeoningMelee: true }
+    noShift: [greatclub, tetsubo]
+    weapon: { note: "Brutally weighted: a creature you hit takes −2 CMD against bull rush, reposition and trip until the end of its next turn." }
+    note: "A creature you hit takes −2 CMD against bull rush, reposition and trip until the end of its next turn or until one of those is tried on it. On a greatclub or tetsubo it costs double and doesn't raise the category."
+  - id: dual-balanced
+    name: "Dual-balanced"
+    appliesTo: [melee]
+    price: 200000
+    weight: 0
+    weapon: { dualBalanced: true }
+    note: "When both weapons you wield have it, two-weapon fighting penalties are 1 lower for both."
+  - id: jagged-hooks
+    name: "Jagged hooks"
+    appliesTo: [melee, ranged, ammunition]
+    price: 100000
+    weight: 1
+    requires: { damageTypes: [P, S], notProjectile: true }
+    weapon: { critical: multiplier }
+    note: "A confirmed critical hit deals extra damage equal to the critical multiplier, not multiplied."
+  - id: razor-sharp
+    name: "Razor-sharp"
+    appliesTo: [melee, ranged, ammunition]
+    price: 100000
+    weight: 0
+    requires: { damageTypes: [P, S], notProjectile: true }
+    weapon: { razor: true }
+    note: "+1 damage for 3 + base attack bonus attacks a day; whetting it for 15 minutes after rest resets it."
+  - id: serrated-edge
+    name: "Serrated edge"
+    appliesTo: [melee]
+    price: 200000
+    weight: 0
+    requires: { damageTypes: [P, S] }
+    noShift: [sawtooth-sabre, rhoka-sword]
+    weapon: { note: "Serrated edge: take −2 on the attack; if it deals damage, 1 bleed (stacks to ×{multiplier})" }
+    note: "Take −2 on an attack: if it deals damage, the target bleeds 1, stacking up to the weapon's critical multiplier. On a sawtooth sabre or rhoka sword it costs double and doesn't raise the category."
+  - id: tactically-adapted
+    name: "Tactically adapted"
+    appliesTo: [melee]
+    price: 200000
+    weight: 0
+    choice: quality
+    note: "Gains one chosen quality: blocking, brace, disarm, distracting, nonlethal, performance or trip."
+  - id: versatile-design
+    name: "Versatile design"
+    appliesTo: [melee, ranged]
+    price: 50000
+    weight: 0
+    choice: group
+    note: "Counts as a member of one chosen fighter weapon group: a melee group for a melee weapon; bows, crossbows, thrown or firearms for a ranged one."
+  - id: burnished
+    name: "Burnished"
+    appliesTo: [armor]
+    price: 50000
+    weight: 5
+    armor: { note: "Burnished: in bright light, enemies within 30 ft. that see you make a Will save (DC 10 + your BAB) or are dazzled for 1 round, once per creature per day." }
+    drawback: { effects: [{ kind: skill-modifier, skill: stealth, value: -10, vs: "in bright or normal light" }] }
+    note: "In bright light, enemies within 30 ft. that see you make a Will save (DC 10 + your BAB) or are dazzled for 1 round, once per creature per day. Drawback: −10 on Stealth in bright or normal light."
+  - id: deflecting
+    name: "Deflecting"
+    appliesTo: [armor]
+    price: 100000
+    weight: 10
+    armor: { note: "Deflecting: when a bludgeoning or slashing melee attack misses you by 5 or less, +1 circumstance on your first melee attack against that foe next turn." }
+    drawback: { speed: 5 }
+    note: "When a bludgeoning or slashing melee attack misses you by 5 or less, +1 circumstance on your first melee attack against that foe next turn. Drawback: −5 ft. speed."
+  - id: double-plated
+    name: "Double-plated"
+    appliesTo: [armor]
+    price: 100000
+    weight: 20
+    armor: { bonus: 1, maxDex: -2 }
+    drawback: { heavier: true }
+    note: "Armor bonus +1, maximum Dex bonus −2. Drawback: counts as one category heavier; heavy double-plated armor needs Armor Adept (double-plated) to wear."
+  - id: jarring
+    name: "Jarring"
+    appliesTo: [armor]
+    price: 100000
+    weight: 20
+    armor: { note: "Jarring: a foe using Power Attack that misses you by 5 or less makes a Fortitude save (DC 10 + its Power Attack damage bonus) or is sickened for 1 round." }
+    drawback: { speed: 5 }
+    note: "A foe using Power Attack that misses you by 5 or less makes a Fortitude save (DC 10 + its Power Attack damage bonus) or is sickened for 1 round. Drawback: −5 ft. speed."
+  - id: nimble
+    name: "Nimble"
+    appliesTo: [armor]
+    price: 100000
+    weight: 5
+    armor: { maxDex: 2, checkPenalty: 1 }
+    drawback: { bonus: -1 }
+    note: "Maximum Dex bonus +2, armor check penalty 1 better. Drawback: armor bonus −1."
+  - id: razored
+    name: "Razored"
+    appliesTo: [armor]
+    price: 135000
+    weight: 10
+    armor: { spikes: true, note: "Razored: counts as masterwork armor spikes. A creature that hits you with a melee touch attack or wins a grapple check against you makes a Reflex save (DC 10 + your BAB) or takes 1d6 piercing plus the armor's enhancement bonus." }
+    drawback: { speed: 5, note: "Donning and removing take twice as long." }
+    note: "Counts as masterwork armor spikes; touching or grappling you risks 1d6 piercing plus the enhancement bonus (Reflex DC 10 + your BAB). Drawback: −5 ft. speed, and donning and removing take twice as long."
+  - id: slumbering
+    name: "Slumbering"
+    appliesTo: [armor]
+    price: 50000
+    weight: 5
+    armor: { note: "Slumbering: sleeping in it counts as one category lighter (medium without penalty; heavy with Endurance)." }
+    drawback: { checkPenalty: -1 }
+    note: "Sleeping in it counts as one category lighter (medium without penalty; heavy with Endurance). Drawback: armor check penalty 1 worse."
+  - id: vitalguard
+    name: "Vitalguard"
+    appliesTo: [armor]
+    price: 50000
+    weight: 15
+    armor: { note: "Vitalguard: +2 armor bonus against attack rolls to confirm a critical hit against you." }
+    drawback: { speed: 5 }
+    note: "+2 armor bonus against attack rolls to confirm a critical hit against you. Drawback: −5 ft. speed."

@@ -1,0 +1,73 @@
+# Adventurer's Armory equipment traits. Mechanics collected 2026-12-03 from Archives of Nethys; see PROVENANCE.md.
+kind: features
+entries:
+  - id: "aa-trait-augmented-disguise"
+    name: "Augmented Disguise"
+    source: { kind: "option", optionIds: ["aa-trait-augmented-disguise"], levelOf: [] }
+    summary: "+2 trait bonus on Disguise with a wig, false beard, costume or similar prop."
+    effects:
+      - { kind: "skill-modifier", skill: "disguise", value: 2, bonusType: "trait", vs: "with a large prop or costume" }
+  - id: "aa-trait-dealmaker"
+    name: "Dealmaker"
+    source: { kind: "option", optionIds: ["aa-trait-dealmaker"], levelOf: [] }
+    summary: "Once a week, a DC 10 Diplomacy check (+10 per community size step) lets you buy or sell an item above the local base value as in a larger community."
+    effects: []
+  - id: "aa-trait-extremely-fashionable"
+    name: "Extremely Fashionable"
+    source: { kind: "option", optionIds: ["aa-trait-extremely-fashionable"], levelOf: [] }
+    summary: "+1 trait bonus on Bluff, Diplomacy and Intimidate while wearing 150 gp of clean clothing or jewelry; one of them is a class skill."
+    effects:
+      - { kind: "skill-modifier", skill: "bluff", value: 1, bonusType: "trait", vs: "in 150 gp of clean clothing or jewelry" }
+      - { kind: "skill-modifier", skill: "diplomacy", value: 1, bonusType: "trait", vs: "in 150 gp of clean clothing or jewelry" }
+      - { kind: "skill-modifier", skill: "intimidate", value: 1, bonusType: "trait", vs: "in 150 gp of clean clothing or jewelry" }
+  - id: "aa-trait-heirloom-weapon"
+    name: "Heirloom Weapon"
+    source: { kind: "option", optionIds: ["aa-trait-heirloom-weapon"], levelOf: [] }
+    summary: "A family simple or martial weapon: choose proficiency with it, +1 trait on attacks of opportunity with it, or +2 trait on one combat maneuver with it."
+    effects: []
+  - id: "aa-trait-improvisational-equipment"
+    name: "Improvisational Equipment"
+    source: { kind: "option", optionIds: ["aa-trait-improvisational-equipment"], levelOf: [] }
+    summary: "Improvised item penalties (not weapons) are 2 lower."
+    effects: []
+  - id: "aa-trait-iron-liver"
+    name: "Iron Liver"
+    source: { kind: "option", optionIds: ["aa-trait-iron-liver"], levelOf: [] }
+    summary: "+2 trait bonus on Fortitude against poison and drugs, +4 against alcohol."
+    effects:
+      - { kind: "stat-modifier", stat: "fort", value: 2, bonusType: "trait", vs: "poison and drugs" }
+  - id: "aa-trait-power-of-suggestion"
+    name: "Power of Suggestion"
+    source: { kind: "option", optionIds: ["aa-trait-power-of-suggestion"], levelOf: [] }
+    summary: "Bluff (DC 20, +5 per dissimilar size, shape or color) makes observers see an object you hold as another for 1 minute."
+    effects: []
+  - id: "aa-trait-prehensile-whip"
+    name: "Prehensile Whip"
+    source: { kind: "option", optionIds: ["aa-trait-prehensile-whip"], levelOf: [] }
+    summary: "Use a whip as a rope with a grappling hook; attaching is a standard action, detaching a full-round action."
+    effects: []
+  - id: "aa-trait-quick-learner"
+    name: "Quick Learner"
+    source: { kind: "option", optionIds: ["aa-trait-quick-learner"], levelOf: [] }
+    summary: "After your first attack with a nonproficient weapon, its penalty is −2 while you hold it."
+    effects: []
+  - id: "aa-trait-rough-and-ready"
+    name: "Rough and Ready"
+    source: { kind: "option", optionIds: ["aa-trait-rough-and-ready"], levelOf: [] }
+    summary: "A tool of a trade you have ranks in is a weapon without the improvised penalty, with +1 trait on attacks."
+    effects: []
+  - id: "aa-trait-stage-magic"
+    name: "Stage Magic"
+    source: { kind: "option", optionIds: ["aa-trait-stage-magic"], levelOf: [] }
+    summary: "Spending an attention-getting alchemical item in a performance gives +2 trait on that Perform check."
+    effects: []
+  - id: "aa-trait-stealthy-escape"
+    name: "Stealthy Escape"
+    source: { kind: "option", optionIds: ["aa-trait-stealthy-escape"], levelOf: [] }
+    summary: "Escape restraints with Sleight of Hand; once free, +2 trait on Bluff to seem still bound."
+    effects: []
+  - id: "aa-trait-thrown-together-fashion"
+    name: "Thrown-Together Fashion"
+    source: { kind: "option", optionIds: ["aa-trait-thrown-together-fashion"], levelOf: [] }
+    summary: "With a sewing or disguise kit, Disguise (DC 10 + gp difference) turns one outfit into another, 10 minutes per gp."
+    effects: []

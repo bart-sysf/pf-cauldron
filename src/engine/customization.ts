@@ -1,6 +1,6 @@
 import type {
-  AbilityId, Armor, Catalog, CustomKind, Effect, FixedWielder, Item, ItemAbility, Material, MaterialDamage, MaterialFit, MaterialId,
-  MaterialPrice, Shield, Weapon, Wondrous,
+  AbilityId, Armor, Catalog, CustomKind, Effect, FixedWielder, Item, ItemAbility, ItemModification, Material, MaterialDamage, MaterialFit,
+  MaterialId, MaterialPrice, Shield, Weapon, WeaponGroup, Wondrous,
 } from '../catalog/types';
 import { creatureTypes, weaponGroupNames } from '../catalog/types';
 import { unfilteredCatalog } from '../catalog/character-catalog';
@@ -26,6 +26,12 @@ export interface Customization {
   amentum?: boolean;
   /** Armor made for a Medium or Large mount. */
   barding?: 'medium' | 'large';
+  /** ItemModification id: one weapon or armor modification. */
+  modification?: string;
+  /** The modification's chosen quality or weapon group. */
+  modificationChoice?: string;
+  /** An armored kilt added to light or medium armor. */
+  kilt?: boolean;
 }
 export interface CustomEntry extends Customization {
   itemId: string;
@@ -50,7 +56,7 @@ export { creatureTypes };
 const find = (catalog: Catalog, id: string): Item | undefined => catalog.items.find((item) => item.id === id);
 
 export function unitPrice(item: Item, strengthRating = 0) {
-  if (item.id === 'composite-longbow') return item.price + strengthRating * 10000;
+  if (item.id === 'composite-longbow' || item.id === 'orc-hornbow') return item.price + strengthRating * 10000;
   if (item.id === 'composite-shortbow') return item.price + strengthRating * 7500;
   return item.price;
 }
@@ -79,6 +85,8 @@ export interface Wielder {
   raceId?: string;
   /** The character's alignment text, such as `Neutral Evil`. */
   alignment?: string;
+  /** Evaluated proficiencies, for Armor Adept. */
+  proficiencies?: ReadonlySet<string>;
 }
 const alignmentWords = (alignment: string | undefined) => new Set((alignment ?? '').toLowerCase().split(/\s+/).filter(Boolean));
 /** The first wielder variant that matches, if any. */
@@ -214,16 +222,67 @@ export const applicableMaterials = (catalog: Catalog, item: Item) =>
 export const applicableAbilities = (catalog: Catalog, item: Item) =>
   isCustomizable(item) ? catalog.itemAbilities.filter((ability) => !abilityProblem(catalog, ability, item)) : [];
 
+export const modificationOf = (catalog: Catalog, id: string | undefined): ItemModification | undefined =>
+  id === undefined ? undefined : catalog.modifications.find((modification) => modification.id === id);
+/** The qualities a tactically adapted weapon can gain. */
+export const tacticalQualities = ['blocking', 'brace', 'disarm', 'distracting', 'nonlethal', 'performance', 'trip'] as const;
+const rangedGroups: WeaponGroup[] = ['bows', 'crossbows', 'thrown', 'firearms'];
+const meleeGroups: WeaponGroup[] = ['axes', 'heavy-blades', 'light-blades', 'close', 'double', 'flails', 'hammers', 'monk', 'pole-arms', 'spears'];
+/** The weapon groups a versatile design weapon can join: melee groups for a melee weapon, the ranged groups otherwise. */
+export const versatileGroups = (item: Item | undefined): WeaponGroup[] => item?.type === 'weapon' && item.category === 'ranged' ? rangedGroups : meleeGroups;
+/** The values a modification's choice can take on an item. */
+export const modificationChoices = (modification: ItemModification | undefined, item: Item | undefined): readonly string[] =>
+  modification?.choice === 'quality' ? tacticalQualities : modification?.choice === 'group' ? versatileGroups(item) : [];
+const choiceLabel = (modification: ItemModification, value: string) =>
+  modification.choice === 'group' ? (weaponGroupNames[value as WeaponGroup] ?? value).toLowerCase() : value;
+
+/** Whether a modification may go on an item, as a message, or undefined when it fits. `choice` is checked unless it is `false`. */
+export function modificationProblem(catalog: Catalog, modification: ItemModification, item: Item, choice: string | undefined | false): string | undefined {
+  const { name, requires } = modification;
+  const kind = customKind(item);
+  if (!kind || kind === 'shield' || !modification.appliesTo.includes(kind)) return `${name} only fits ${appliesText(modification.appliesTo)}.`;
+  const weapon = item.type === 'weapon' ? item : undefined;
+  // Ammunition deals the damage type of the weapons that fire it.
+  const letters = weapon ? damageLetters(weapon) : item.type === 'ammunition' ? catalog.items.flatMap((launcher) => launcher.type === 'weapon'
+    && launcher.ammo !== undefined && (launcher.ammo === item.id || launcher.ammo === item.countsAs) ? damageLetters(launcher) : []) : [];
+  if (requires?.damageTypes && (weapon || letters.length) && !requires.damageTypes.some((letter) => letters.includes(letter))) {
+    return `${name} needs a ${requires.damageTypes.map((letter) => damageWords[letter]).join(' or ')} weapon.`;
+  }
+  if (requires?.notProjectile && weapon?.ammo) return `${name} can't go on a projectile weapon; modify its ammunition instead.`;
+  if (requires?.bludgeoningMelee && !(weapon && kind === 'melee' && damageLetters(weapon).includes('B'))) {
+    return `${name} needs a bludgeoning melee weapon.`;
+  }
+  if (choice === false || !modification.choice) return undefined;
+  if (modification.choice === 'quality') {
+    return choice && (tacticalQualities as readonly string[]).includes(choice) ? undefined : `Choose a quality for ${name}.`;
+  }
+  if (!choice || !(choice in weaponGroupNames)) return `Choose a weapon group for ${name}.`;
+  if (!versatileGroups(item).includes(choice as WeaponGroup)) {
+    return kind === 'melee' ? 'Melee weapons join a melee group.' : 'Ranged weapons join bows, crossbows, thrown or firearms.';
+  }
+  return undefined;
+}
+/** Modifications that fit an item, in catalog order, before any choice is made. */
+export const applicableModifications = (catalog: Catalog, item: Item) =>
+  isCustomizable(item) ? catalog.modifications.filter((modification) => !modificationProblem(catalog, modification, item, false)) : [];
+const adept = (wielder: Wielder | undefined, modification: ItemModification) => Boolean(wielder?.proficiencies?.has(`armor-adept-${modification.id}`));
+
 export const isCustomized = (entry: Customization) =>
   Boolean(entry.masterwork || entry.material || entry.strengthened || entry.enhancement || entry.abilities?.length || entry.spikes
-    || entry.throwing || entry.amentum || entry.barding || entry.second?.enhancement || entry.second?.abilities?.length);
+    || entry.throwing || entry.amentum || entry.barding || entry.second?.enhancement || entry.second?.abilities?.length
+    || entry.modification || entry.kilt);
 
 const materialForcesMasterwork = (material: Material | undefined) => Boolean(material && material.masterwork !== 'none');
 
-/** The item is masterwork on its own, through enhancement, or through its material. */
+const includesMasterwork = (catalog: Catalog, entry: Customization) => {
+  const id = (entry as Partial<CustomEntry>).itemId;
+  const item = id === undefined ? undefined : find(catalog, id);
+  return item?.type === 'armor' && Boolean(item.masterworkIncluded);
+};
+/** The item is masterwork on its own, through enhancement, through its material, or always (leaf armor). */
 export function isMasterwork(catalog: Catalog, entry: Customization) {
   return Boolean(entry.masterwork) || (entry.enhancement ?? 0) >= 1 || (entry.second?.enhancement ?? 0) >= 1
-    || materialForcesMasterwork(materialOf(catalog, entry.material));
+    || materialForcesMasterwork(materialOf(catalog, entry.material)) || includesMasterwork(catalog, entry);
 }
 
 interface End { enhancement: number; abilities: ItemAbility[] }
@@ -257,14 +316,25 @@ export function validateCustomization(catalog: Catalog, entry: CustomEntry, { te
   if (entry.amentum && item.id !== 'javelin') return 'An amentum fits a javelin.';
   if (entry.barding && item.type !== 'armor') return 'Only armor can be made as barding.';
   if (entry.barding && entry.spikes) return "Barding can't have armor spikes.";
+  if (entry.barding && (entry.modification || entry.kilt)) return "Barding can't take a modification or an armored kilt.";
+  if (entry.modification) {
+    const modification = modificationOf(catalog, entry.modification);
+    if (!modification) return 'That modification is not in the catalog.';
+    const problem = modificationProblem(catalog, modification, item, entry.modificationChoice);
+    if (problem) return problem;
+  }
+  if (entry.kilt && !(item.type === 'armor' && item.category !== 'heavy')) return 'An armored kilt only adds to light or medium armor.';
   if (entry.material) {
     const material = materialOf(catalog, entry.material);
     if (!material) return 'That material is not in the catalog.';
     const problem = materialProblem(material, item, entry.strengthened);
     if (problem) return problem;
+    if (item.type === 'armor' && item.keepsCategory && material.armor?.lighter) return `${item.name} can't be made lighter.`;
   } else if (entry.strengthened) {
     return 'Choose a material to magically strengthen.';
   }
+  if (entry.spikes && item.type === 'armor' && item.builtInSpikes) return `${item.name} already has spikes.`;
+  if (entry.spikes && item.type === 'shield' && item.bash?.weapon) return `${item.name} can't take shield spikes.`;
   if (entry.second && !isDouble(item)) return 'Only a double weapon has a second end.';
   const groups: [string[] | undefined, number][] = [[entry.abilities, entry.enhancement ?? 0]];
   if (entry.second) groups.push([entry.second.abilities, entry.second.enhancement ?? 0]);
@@ -330,13 +400,20 @@ export function normalizeCustom(catalog: Catalog, custom: Customization): Custom
   if (custom.throwing) result.throwing = true;
   if (custom.amentum) result.amentum = true;
   if (custom.barding === 'medium' || custom.barding === 'large') result.barding = custom.barding;
+  const modification = modificationOf(catalog, custom.modification);
+  if (custom.modification) result.modification = custom.modification;
+  if (custom.modificationChoice && modification?.choice) result.modificationChoice = custom.modificationChoice;
+  if (custom.kilt) result.kilt = true;
   return result;
 }
 
 export const customFields = (entry: Customization): Customization => {
-  const { masterwork, material, strengthened, enhancement, abilities, choices, second, spikes, throwing, amentum, barding } = entry;
-  return Object.fromEntries(Object.entries({ masterwork, material, strengthened, enhancement, abilities, choices, second, spikes, throwing, amentum, barding })
-    .filter(([, value]) => value !== undefined)) as Customization;
+  const {
+    masterwork, material, strengthened, enhancement, abilities, choices, second, spikes, throwing, amentum, barding, modification, modificationChoice, kilt,
+  } = entry;
+  return Object.fromEntries(Object.entries({
+    masterwork, material, strengthened, enhancement, abilities, choices, second, spikes, throwing, amentum, barding, modification, modificationChoice, kilt,
+  }).filter(([, value]) => value !== undefined)) as Customization;
 };
 export const customKey = (entry: Customization) => JSON.stringify(customFields(entry));
 
@@ -369,7 +446,7 @@ export function customPrice(catalog: Catalog, entry: CustomEntry): number {
   const surcharge = materialCost(material?.price, item, base, enhanced)
     + (entry.strengthened ? materialCost(material?.strengthened?.price, item, base, enhanced) : 0);
   let total = base + Math.round(surcharge);
-  if (isMasterwork(catalog, entry) && material?.masterwork !== 'included') {
+  if (isMasterwork(catalog, entry) && material?.masterwork !== 'included' && !(item.type === 'armor' && item.masterworkIncluded)) {
     const masterwork = ammunition ? 600 : item.type === 'weapon' ? (double ? 60000 : 30000) : 15000;
     total += masterwork * (material?.price?.masterworkTimes ?? 1);
   }
@@ -381,6 +458,16 @@ export function customPrice(catalog: Catalog, entry: CustomEntry): number {
   }
   if (entry.spikes) total += kind === 'armor' ? 5000 : 1000;
   if (entry.throwing) total += 5000;
+  const modification = modificationOf(catalog, entry.modification);
+  if (modification) {
+    // A magic item (enhancement or any ability) pays half again; ammunition is modified in sets of 50.
+    const magic = ends.some(({ enhancement, abilities }) => enhancement >= 1 || abilities.length > 0);
+    const cost = modification.price * (modification.noShift?.includes(item.id) ? 2 : 1) * (magic ? 1.5 : 1);
+    total += Math.round(ammunition ? cost / 50 : cost);
+    // Razored armor counts as armor spikes, so spikes already on it aren't paid twice.
+    if (modification.armor?.spikes && entry.spikes) total -= 5000;
+  }
+  if (entry.kilt) total += 2000;
   // Barding costs the armor's base price twice (Medium mount) or four times (Large); other costs don't scale.
   if (entry.barding) total += base * (entry.barding === 'large' ? 3 : 1);
   return total;
@@ -395,7 +482,12 @@ export function entryWeight(catalog: Catalog, entry: CustomEntry): number {
   if (fixedOf(item)) return weight;
   // Barding weighs the Medium armor's weight for a Medium mount and twice that for a Large one, whoever buys it.
   if (entry.barding) return weight * (entry.barding === 'large' ? 2 : 1);
-  if (entry.spikes) weight += (item.type === 'armor' ? 10 : 5) * (entry.size === 'small' ? 0.5 : 1);
+  const scale = entry.size === 'small' ? 0.5 : 1;
+  const modification = modificationOf(catalog, entry.modification);
+  if (entry.spikes && !modification?.armor?.spikes) weight += (item.type === 'armor' ? 10 : 5) * scale;
+  // Ammunition is modified in sets of 50, so one piece carries a fiftieth of the weight.
+  if (modification) weight += (item.type === 'ammunition' ? modification.weight / 50 : modification.weight) * scale;
+  if (entry.kilt) weight += 10 * scale;
   return weight;
 }
 
@@ -428,15 +520,18 @@ export function customName(catalog: Catalog, entry: CustomEntry): string {
   const material = materialOf(catalog, entry.material);
   const ids = [...new Set([...(entry.abilities ?? []), ...(entry.second?.abilities ?? [])])];
   const abilities = catalog.itemAbilities.filter(({ id }) => ids.includes(id)).map((ability) => abilityLabel(ability, entry.choices));
+  const modification = modificationOf(catalog, entry.modification);
   const words = [
     ...(enhanced ? [differs ? `+${first}/+${other}` : `+${Math.max(first, other)}`]
       : entry.masterwork && !materialForcesMasterwork(material) ? ['masterwork'] : []),
     ...abilities,
+    ...(modification ? [`${modification.name.toLowerCase()}${entry.modificationChoice ? ` (${choiceLabel(modification, entry.modificationChoice)})` : ''}`] : []),
     ...(material ? [`${entry.strengthened && material.strengthened ? 'strengthened ' : ''}${material.label ?? material.name.toLowerCase()}`] : []),
     ...(entry.spikes ? ['spiked'] : []),
     ...(entry.throwing ? ['throwing'] : []),
     item.name[0].toLowerCase() + item.name.slice(1),
     ...(entry.amentum ? ['with amentum'] : []),
+    ...(entry.kilt ? ['with armored kilt'] : []),
     ...(entry.barding ? [`barding (${entry.barding === 'large' ? 'Large' : 'Medium'})`] : []),
   ];
   const text = words.join(' ');
@@ -447,7 +542,10 @@ export function customName(catalog: Catalog, entry: CustomEntry): string {
 export function effectiveGear<T extends Armor | Shield>(catalog: Catalog, item: T, stored: CustomEntry, wielder?: Wielder): T {
   const entry = forWielder(item, stored, wielder);
   const overrides = item.fixed?.overrides;
-  if (!isCustomized(entry)) return overrides ? withOverrides(item, overrides) : item;
+  if (!isCustomized(entry)) {
+    const plain = overrides ? withOverrides(item, overrides) : item;
+    return item.type === 'armor' && item.noteOnCard && item.note ? { ...plain, notes: [item.note] } : plain;
+  }
   const material = materialOf(catalog, entry.material);
   const changes = material?.[item.type];
   const armor = item.type === 'armor' ? material?.armor : undefined;
@@ -461,9 +559,37 @@ export function effectiveGear<T extends Armor | Shield>(catalog: Catalog, item: 
     spellFailure: Math.max(armor?.spellFailureMin ?? 0, item.spellFailure + (changes?.spellFailure ?? 0)),
   };
   if (item.maxDex !== undefined && armor?.maxDex !== undefined) result.maxDex = item.maxDex + armor.maxDex;
-  if (item.type === 'armor' && armor?.lighter) (result as Armor).category = item.category === 'heavy' ? 'medium' : 'light';
+  if (item.type === 'armor' && armor?.lighter && !item.keepsCategory) (result as Armor).category = item.category === 'heavy' ? 'medium' : 'light';
+  if (item.type === 'armor') modifyArmor(catalog, result as Armor, item, entry, wielder);
   if (item.fixed) result.name = fixedGearName(catalog, item, wielder);
   return overrides ? withOverrides(result, overrides) : result;
+}
+
+const heavier = (category: Armor['category']): Armor['category'] => category === 'light' ? 'medium' : 'heavy';
+/** Applies an armor modification, its drawback unless the wearer has Armor Adept for it, and an armored kilt. */
+function modifyArmor(catalog: Catalog, result: Armor, item: Armor, entry: CustomEntry, wielder: Wielder | undefined) {
+  const modification = modificationOf(catalog, entry.modification);
+  const notes: string[] = item.noteOnCard && item.note ? [item.note] : [];
+  if (modification) {
+    const change = modification.armor ?? {};
+    const drawback = adept(wielder, modification) ? undefined : modification.drawback;
+    result.bonus = Math.max(0, result.bonus + (change.bonus ?? 0) + (drawback?.bonus ?? 0));
+    if (result.maxDex !== undefined) result.maxDex = Math.max(0, result.maxDex + (change.maxDex ?? 0));
+    result.checkPenalty = Math.min(0, result.checkPenalty + (change.checkPenalty ?? 0) + (drawback?.checkPenalty ?? 0));
+    if (drawback?.heavier) result.category = heavier(result.category);
+    if (drawback?.speed) result.speedPenalty = drawback.speed;
+    if (change.note) notes.push(change.note);
+    if (drawback?.note) notes.push(drawback.note);
+  }
+  if (entry.kilt) {
+    result.bonus += 1;
+    result.category = heavier(result.category);
+  }
+  // Heavy double-plated armor, also through an armored kilt, needs Armor Adept to count as worn with proficiency.
+  if (modification?.drawback?.heavier && !adept(wielder, modification) && result.category === 'heavy') {
+    result.needsAdept = `Armor Adept (${modification.name.toLowerCase()})`;
+  }
+  if (notes.length) result.notes = notes;
 }
 
 /** A specific armor's name, with the magic a matching wielder variant gives, such as `Mail of malevolence (+2 unrighteous)`. */
@@ -501,6 +627,8 @@ export function gearEffects(catalog: Catalog, item: Armor | Shield, stored: Cust
   }
   const material = materialOf(catalog, entry.material);
   effects.push(...(material?.[item.type]?.effects ?? []));
+  const modification = item.type === 'armor' ? modificationOf(catalog, entry.modification) : undefined;
+  if (modification && !adept(wielder, modification)) effects.push(...(modification.drawback?.effects ?? []));
   const dr = material?.armor?.dr;
   if (item.type === 'armor' && dr) {
     effects.push({ kind: 'defense', defense: 'dr', label: dr, value: { light: 1, medium: 2, heavy: 3 }[item.category] });
@@ -527,6 +655,14 @@ export interface WeaponCustom {
   adaptive: boolean;
   /** Change to a firearm's misfire value: 0, -1 or -4. */
   misfire: number;
+  /** The weapon's groups, plus a versatile design group. */
+  groups: WeaponGroup[];
+  /** The weapon's special qualities, plus a tactically adapted quality. */
+  special: string[];
+  /** Razor-sharp: +1 damage for 3 + base attack bonus attacks a day. */
+  razor?: true;
+  /** Dual-balanced: lower two-weapon penalties beside another dual-balanced weapon. */
+  dualBalanced?: true;
 }
 
 export function weaponCustom(catalog: Catalog, item: Weapon, stored: CustomEntry, wielder?: Wielder): WeaponCustom {
@@ -544,6 +680,12 @@ export function weaponCustom(catalog: Catalog, item: Weapon, stored: CustomEntry
   const tag = material?.weapon?.tag;
   const tags = [...(tag ? [tag] : []), ...all.flatMap(({ weapon }) => weapon?.tag ? [weapon.tag] : [])];
   const note = material?.weapon?.note;
+  const modification = modificationOf(catalog, entry.modification);
+  const choice = modification?.choice ? entry.modificationChoice : undefined;
+  const multiplier = item.critical?.multiplier ?? 2;
+  const modificationNote = modification?.weapon?.note?.replace('{multiplier}', String(multiplier));
+  const modificationCritical = modification?.weapon?.critical === 'multiplier'
+    ? `${modification.name}: +${multiplier} damage on a confirmed critical (not multiplied)` : undefined;
   return {
     enhancement: [ends[0].enhancement, ends[1]?.enhancement],
     masterwork: isMasterwork(catalog, entry),
@@ -555,11 +697,16 @@ export function weaponCustom(catalog: Catalog, item: Weapon, stored: CustomEntry
     tags: [...new Set(tags)],
     damage: [ends[0].abilities.flatMap(({ weapon }) => weapon?.damage ? [weapon.damage] : []),
       (ends[1]?.abilities ?? []).flatMap(({ weapon }) => weapon?.damage ? [weapon.damage] : [])],
-    critical: [...new Set(all.flatMap(({ weapon }) => weapon?.critical ? [weapon.critical] : []))],
+    critical: [...new Set([...all.flatMap(({ weapon }) => weapon?.critical ? [weapon.critical] : []), ...(modificationCritical ? [modificationCritical] : [])])],
     materialDamage,
-    notes: [...(note ? [note] : []), ...(material?.fragile && !strengthened ? ['fragile'] : []), ...(item.fixed?.notes ?? [])],
+    notes: [...(note ? [note] : []), ...(material?.fragile && !strengthened ? ['fragile'] : []), ...(item.fixed?.notes ?? []),
+      ...(modificationNote ? [modificationNote] : [])],
     adaptive: all.some(({ weapon }) => weapon?.adaptive),
     misfire: all.reduce((sum, { weapon }) => sum + (weapon?.misfire ?? 0), 0),
+    groups: choice && modification?.choice === 'group' && !item.groups.includes(choice as WeaponGroup) ? [...item.groups, choice as WeaponGroup] : item.groups,
+    special: choice && modification?.choice === 'quality' && !item.special.includes(choice) ? [...item.special, choice] : item.special,
+    ...(modification?.weapon?.razor ? { razor: true as const } : {}),
+    ...(modification?.weapon?.dualBalanced ? { dualBalanced: true as const } : {}),
   };
 }
 

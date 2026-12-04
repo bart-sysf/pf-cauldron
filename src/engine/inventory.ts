@@ -156,7 +156,8 @@ export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders:
   && entry.container === other.container && !holders.has(entry.key) && !holders.has(other.key)
   && customKey(entry) === customKey(other);
 
-const customNames = ['masterwork', 'material', 'strengthened', 'enhancement', 'abilities', 'choices', 'second', 'spikes', 'throwing', 'amentum', 'barding'] as const;
+const customNames = ['masterwork', 'material', 'strengthened', 'enhancement', 'abilities', 'choices', 'second', 'spikes', 'throwing', 'amentum', 'barding',
+  'modification', 'modificationChoice', 'kilt'] as const;
 const withoutCustom = (entry: InventoryEntry): InventoryEntry => {
   const copy = { ...entry };
   for (const name of customNames) delete copy[name];
@@ -202,12 +203,18 @@ function acquireKit(inventory: Inventory, catalog: Catalog, kit: Gear & { kit: N
   for (let copy = 0; copy < quantity; copy += 1) {
     for (const content of kit.kit) {
       const spell = content.spell && catalog.spells.find(({ id }) => id === content.spell);
-      const basis = spell ? spellItemBasis(catalog, spell, 'potion') : undefined;
+      const holder = find(catalog, content.item);
+      const form = holder?.type === 'spell-item' ? holder.form : 'potion';
+      const basis = spell ? spellItemBasis(catalog, spell, form, content.kind) : undefined;
       if (content.spell && !basis) return refuse('A kit spell is not in the catalog.');
       const suffix = `-k${parts.length + 1}`;
       const result = acquire(unpacked, catalog, {
         itemId: content.item, quantity: content.quantity ?? 1, size, free: true,
-        ...(spell && basis ? { spell: { spellId: spell.id, casterLevel: basis.minCl } } : {}),
+        ...(spell && basis ? { spell: {
+          spellId: spell.id, casterLevel: basis.minCl, ...(content.kind ? { kind: content.kind } : {}),
+          ...(content.uses ? { charges: content.uses } : {}),
+        } } : {}),
+        ...(content.custom ? { custom: content.custom } : {}),
       }, { key: ids.key + suffix, id: ids.id + suffix, at: ids.at });
       if (!result.ok) return result;
       const transaction = result.inventory.log.at(-1)!;

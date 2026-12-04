@@ -1,0 +1,59 @@
+# Adventurer's Armory 2 poisons. See PROVENANCE.md.
+kind: items
+entries:
+  - id: grinding-joint-paste
+    name: "Grinding joint paste"
+    type: gear
+    section: poison
+    price: 210000
+    weight: 0
+    consumable: true
+    poison: { type: ingested, dc: 16, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 6, cure: 1, effect: "1d4 Dex damage. While you have this Dex damage, attacking with a two-handed weapon or moving more than 10 ft. in a round deals 2d6 damage.", damage: [{ target: dex, amount: "1d4" }] }
+  - id: halo-mushroom-toxin
+    name: "Halo mushroom toxin"
+    type: gear
+    section: poison
+    price: 50000
+    weight: 0
+    consumable: true
+    poison: { type: ingested, dc: 18, onset: "10 minutes", every: { count: 1, unit: minute }, saves: 6, cure: 2, effect: "Initial: all targets have concealment (20% miss chance) until cured or the poison ends. Secondary: 1d4 Wis damage.", damage: [{ target: wis, amount: "1d4", when: secondary }] }
+  - id: lengs-tears
+    name: "Leng's tears"
+    type: gear
+    section: poison
+    price: 150000
+    weight: 0
+    consumable: true
+    poison: { type: contact, dc: 18, onset: "1 round", every: { count: 10, unit: minute }, saves: 6, cure: 1, effect: "1d2 Wis damage; paralyzed until cured or the poison runs its course.", damage: [{ target: wis, amount: "1d2" }] }
+  - id: nights-eye-dust
+    name: "Nights-eye dust"
+    type: gear
+    section: poison
+    price: 90000
+    weight: 0
+    consumable: true
+    poison: { type: inhaled, dc: 13, every: { count: 1, unit: round }, saves: 6, cure: 2, effect: "Initial: shaken. Secondary: blinded for 6 rounds. Fear-immune creatures aren't shaken and get +4 against the blindness." }
+  - id: rainbow-scarab-shell
+    name: "Rainbow scarab shell"
+    type: gear
+    section: poison
+    price: 15000
+    weight: 0
+    consumable: true
+    poison: { type: injury, dc: 14, onset: "1 round", every: { count: 1, unit: round }, saves: 4, cure: 1, effect: "1d4 Str damage. Strength 0 suffocates; creatures that don't breathe still take the damage.", damage: [{ target: str, amount: "1d4" }] }
+  - id: skinsap-extract
+    name: "Skinsap extract"
+    type: gear
+    section: poison
+    price: 140000
+    weight: 0
+    consumable: true
+    poison: { type: injury, dc: 16, every: { count: 1, unit: round }, saves: 6, cure: 1, effect: "Initial: staggered and confused. Secondary: 1d2 Dex damage. Two failed saves in a row confuse you until cured (mind-affecting).", damage: [{ target: dex, amount: "1d2", when: secondary }] }
+  - id: sweetdream
+    name: "Sweetdream"
+    type: gear
+    section: poison
+    price: 90000
+    weight: 0
+    consumable: true
+    poison: { type: inhaled, dc: 19, onset: "1 round", every: { count: 1, unit: minute }, saves: 2, cure: 1, effect: "Initial: asleep 1 minute and forget the 1d4 rounds before exposure. Secondary: asleep 1d4 hours. Not habit-forming." }

@@ -1,0 +1,56 @@
+# Adventurer's Armory armor. See PROVENANCE.md.
+kind: items
+entries:
+  - id: armored-kilt
+    name: "Armored kilt"
+    type: armor
+    price: 2000
+    weight: 10
+    category: light
+    bonus: 1
+    maxDex: 6
+    checkPenalty: 0
+    spellFailure: 0
+    proficiency: light-armor
+    made: [metal, leather]
+    note: "Worn alone or added to light or medium armor (the armored kilt customization): on light armor the suit counts as medium, on medium as heavy."
+  - id: field-plate
+    name: "Field plate"
+    type: armor
+    price: 120000
+    weight: 50
+    category: heavy
+    bonus: 7
+    maxDex: 1
+    checkPenalty: -5
+    spellFailure: 35
+    proficiency: heavy-armor
+    made: [metal]
+  - id: leaf-armor
+    name: "Leaf armor"
+    type: armor
+    price: 50000
+    weight: 20
+    category: light
+    bonus: 3
+    maxDex: 5
+    checkPenalty: 0
+    spellFailure: 15
+    proficiency: light-armor
+    made: [wood]
+    masterworkIncluded: true
+    note: "Alchemically treated leaves; always masterwork."
+  - id: rosewood-armor
+    name: "Rosewood armor"
+    type: armor
+    price: 5000
+    weight: 15
+    category: light
+    bonus: 2
+    maxDex: 6
+    checkPenalty: 0
+    spellFailure: 10
+    proficiency: light-armor
+    made: [leather, wood]
+    builtInSpikes: true
+    note: "Leather armor wrapped in living rose vines that act as armor spikes. Water it with a gallon a day, or the vines wither and it becomes leather armor."

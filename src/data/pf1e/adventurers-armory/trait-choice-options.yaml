@@ -1,0 +1,6 @@
+# Adventurer's Armory trait sub-choice options. See PROVENANCE.md.
+kind: choice-options
+entries:
+  - { id: "aa-trait-extremely-fashionable-bluff", name: "Bluff", groupId: "character-trait-choices", grantId: "aa-trait-extremely-fashionable-choice", prerequisites: [], effects: [{ kind: "class-skill", skill: "bluff" }] }
+  - { id: "aa-trait-extremely-fashionable-diplomacy", name: "Diplomacy", groupId: "character-trait-choices", grantId: "aa-trait-extremely-fashionable-choice", prerequisites: [], effects: [{ kind: "class-skill", skill: "diplomacy" }] }
+  - { id: "aa-trait-extremely-fashionable-intimidate", name: "Intimidate", groupId: "character-trait-choices", grantId: "aa-trait-extremely-fashionable-choice", prerequisites: [], effects: [{ kind: "class-skill", skill: "intimidate" }] }

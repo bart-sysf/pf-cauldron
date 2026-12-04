@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue';
-import type { Catalog, Item, ItemAbility } from '../catalog/types';
+import { weaponGroupNames, type Catalog, type Item, type ItemAbility, type WeaponGroup } from '../catalog/types';
 import type { InventoryEntry } from '../engine/character';
 import { formatCoins } from '../engine/coins';
 import {
-  applicableAbilities, applicableMaterials, creatureTypes, customName, customPrice, elementTypes, energyTypes, entryWeight, isDouble,
-  isMasterwork, materialOf, normalizeCustom, validateCustomization, type Customization,
+  applicableAbilities, applicableMaterials, applicableModifications, creatureTypes, customName, customPrice, elementTypes, energyTypes, entryWeight,
+  isDouble, isMasterwork, materialOf, modificationChoices, modificationOf, normalizeCustom, validateCustomization, type Customization,
 } from '../engine/customization';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
 
@@ -28,6 +28,9 @@ const spikes = ref(false);
 const throwing = ref(false);
 const amentum = ref(false);
 const barding = ref<'' | 'medium' | 'large'>('');
+const modification = ref('');
+const modificationChoice = ref('');
+const kilt = ref(false);
 const choices = reactive<Record<string, string>>({});
 const abilitySearch = ref('');
 
@@ -54,6 +57,9 @@ function open(target: { item: Item; size: 'small' | 'medium'; strengthRating?: n
   throwing.value = Boolean(entry?.throwing);
   amentum.value = Boolean(entry?.amentum);
   barding.value = entry?.barding ?? '';
+  modification.value = entry?.modification ?? '';
+  modificationChoice.value = entry?.modificationChoice ?? '';
+  kilt.value = Boolean(entry?.kilt);
   abilitySearch.value = '';
   for (const key of Object.keys(choices)) delete choices[key];
   Object.assign(choices, entry?.choices ?? {});
@@ -74,7 +80,16 @@ const visibleAbilities = (end: EndState) => abilities.value.filter((ability) => 
   .map((ability) => ({ ability, parts: abilityMatches.value.get(ability.id) ?? [{ text: ability.name, mark: false }] }));
 const unavailableAbilities = (end: EndState) => end.abilities.filter((id) => !abilities.value.some((ability) => ability.id === id));
 const double = computed(() => isDouble(item.value));
-const canSpike = computed(() => item.value?.type === 'armor' || (item.value?.type === 'shield' && item.value.id !== 'tower-shield' && item.value.id !== 'buckler'));
+const canSpike = computed(() => (item.value?.type === 'armor' && !item.value.builtInSpikes)
+  || (item.value?.type === 'shield' && item.value.id !== 'tower-shield' && item.value.id !== 'buckler' && !item.value.bash?.weapon));
+const modifications = computed(() => item.value ? applicableModifications(props.catalog, item.value) : []);
+const selectedModification = computed(() => modificationOf(props.catalog, modification.value || undefined));
+const choiceOptions = computed(() => modificationChoices(selectedModification.value, item.value));
+watch(selectedModification, (selected, previous) => {
+  if (previous && selected?.id !== previous.id) modificationChoice.value = '';
+});
+const choiceText = (value: string) => selectedModification.value?.choice === 'group' ? weaponGroupNames[value as WeaponGroup] : value[0]!.toUpperCase() + value.slice(1);
+const canKilt = computed(() => item.value?.type === 'armor' && item.value.category !== 'heavy' && item.value.id !== 'armored-kilt');
 const canThrow = computed(() => item.value?.type === 'shield' && Boolean(item.value.bash));
 const canWind = computed(() => item.value?.id === 'javelin');
 const canBard = computed(() => item.value?.type === 'armor');
@@ -86,6 +101,8 @@ const custom = computed<Customization>(() => normalizeCustom(props.catalog, {
   second: double.value ? { enhancement: second.enhancement, abilities: second.abilities } : undefined, spikes: spikes.value,
   throwing: canThrow.value && throwing.value, amentum: canWind.value && amentum.value,
   barding: canBard.value && barding.value ? barding.value : undefined,
+  modification: modification.value || undefined, modificationChoice: modificationChoice.value || undefined,
+  kilt: canKilt.value && kilt.value,
 }));
 const entryLike = computed(() => ({ itemId: item.value?.id ?? '', size: base.size, strengthRating: base.strengthRating, ...custom.value }));
 const problem = computed(() => item.value ? validateCustomization(props.catalog, entryLike.value) : undefined);
@@ -169,6 +186,26 @@ function submit(loot = false) {
             <option value="medium">Medium mount</option>
             <option value="large">Large mount</option>
           </select>
+        </div>
+        <div v-if="modifications.length" class="field">
+          <label for="customizer-modification">Modification</label>
+          <select id="customizer-modification" v-model="modification" :aria-describedby="selectedModification ? 'customizer-modification-note' : undefined">
+            <option value="">None</option>
+            <option v-for="entry in modifications" :key="entry.id" :value="entry.id">{{ entry.name }}</option>
+          </select>
+        </div>
+        <div v-if="selectedModification?.choice" class="field">
+          <label for="customizer-modification-choice">{{ selectedModification.choice === 'group' ? 'Weapon group' : 'Quality' }}</label>
+          <select id="customizer-modification-choice" v-model="modificationChoice">
+            <option value="">Choose…</option>
+            <option v-for="value in choiceOptions" :key="value" :value="value">{{ choiceText(value) }}</option>
+          </select>
+        </div>
+        <p v-if="selectedModification" id="customizer-modification-note" class="section-note customizer-material-note"
+          data-testid="customizer-modification-note">{{ selectedModification.note }}</p>
+        <div v-if="canKilt" class="field customizer-check">
+          <span class="check-spacer" aria-hidden="true">&nbsp;</span>
+          <label class="check-row"><input v-model="kilt" type="checkbox" /> Armored kilt</label>
         </div>
         <div v-if="canThrow" class="field customizer-check">
           <span class="check-spacer" aria-hidden="true">&nbsp;</span>

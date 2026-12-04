@@ -19,7 +19,7 @@ type Choices = Pick<CharacterChoices, 'disabledSources' | 'homebrew' | 'house'>
 const lists = {
   races: 'races', features: 'features', classes: 'classes', skills: 'skills', feats: 'feats', deities: 'deities',
   languages: 'languages', spells: 'spells', items: 'items', services: 'services', conditions: 'conditions', companions: 'companions',
-  materials: 'item-materials', itemAbilities: 'item-abilities', choiceOptions: 'choice-options', choiceGrants: 'choice-grants',
+  materials: 'item-materials', itemAbilities: 'item-abilities', modifications: 'item-modifications', choiceOptions: 'choice-options', choiceGrants: 'choice-grants',
 } as const;
 
 const plain = new WeakMap<Catalog, CharacterCatalog>();

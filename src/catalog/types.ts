@@ -388,7 +388,7 @@ export interface ChoiceGrant extends Entity {
 }
 
 
-export type TraitList = 'combat' | 'faith' | 'magic' | 'social' | 'race' | 'regional' | 'religion' | 'campaign';
+export type TraitList = 'combat' | 'faith' | 'magic' | 'social' | 'race' | 'regional' | 'religion' | 'campaign' | 'equipment';
 
 export interface ArchetypeTouch {
   featureId: string;
@@ -536,7 +536,7 @@ export type ItemEffect = CharacterEffect;
 export type AbilityEffect = ItemEffect;
 type WeaponMade = 'metal' | 'wood' | 'haft';
 type ArmorMade = 'metal' | 'metal-parts' | 'wood' | 'leather' | 'hide' | 'cloth' | 'bone' | 'stone';
-type DamageLetter = 'P' | 'S' | 'B';
+export type DamageLetter = 'P' | 'S' | 'B';
 export type CustomKind = 'melee' | 'ranged' | 'ammunition' | 'armor' | 'shield';
 export interface FirearmWeapon {
   kind: 'early' | 'advanced';
@@ -642,6 +642,10 @@ export interface ShieldBash {
   damageType: string;
   spiked?: { small: string; medium: string };
   groups: WeaponGroup[];
+  /** Special qualities of the bash, such as the snarlshield's disarm. */
+  special?: string[];
+  /** Weapon id whose proficiency the bash needs, such as `dwarven-war-shield`. */
+  weapon?: string;
 }
 export interface Ammunition extends ItemBase {
   type: 'ammunition'; bundle: number; made: WeaponMade[]; countsAs?: string; notFree?: true; firearm?: FirearmAmmo;
@@ -651,6 +655,20 @@ export interface Armor extends ItemBase {
   type: 'armor'; category: 'light' | 'medium' | 'heavy'; bonus: number; maxDex?: number; checkPenalty: number;
   spellFailure: number; proficiency: 'light-armor' | 'medium-armor' | 'heavy-armor'; made: ArmorMade[]; speed?: 'half';
   fixed?: FixedGear; modes?: GearMode[];
+  /** Always masterwork: its price includes masterwork, which is never added again. */
+  masterworkIncluded?: true;
+  /** Armor spikes are part of the armor. */
+  builtInSpikes?: true;
+  /** Materials can't make it one category lighter. */
+  keepsCategory?: true;
+  /** Its note is a rule the armor card shows. */
+  noteOnCard?: true;
+  /** Computed by `effectiveGear` only; never in YAML. Feet taken off speed after armor and load slowing. */
+  speedPenalty?: number;
+  /** Computed by `effectiveGear` only: the feat this heavy armor needs before it counts as worn with proficiency. */
+  needsAdept?: string;
+  /** Computed by `effectiveGear` only: modification notes for the armor card. */
+  notes?: string[];
 }
 export interface Shield extends ItemBase {
   type: 'shield'; bonus: number; maxDex?: number; checkPenalty: number; spellFailure: number;
@@ -665,7 +683,7 @@ export interface Gear extends ItemBase {
   weaponForms?: WeaponForm[];
   priceRange?: PriceRange;
   wornOnly?: true;
-  kit?: { item: string; quantity?: number; spell?: string }[];
+  kit?: KitContent[];
   /** A container; `volume` is guide text, `pounds` an enforced capacity. A `carrier` is a pack animal or land vehicle. */
   container?: { volume?: string; pounds?: number; extradimensional?: true; carrier?: true };
   /** A bought animal; mounts and pack animals carry their size, Strength and speed. */
@@ -678,6 +696,15 @@ export interface Gear extends ItemBase {
   poison?: PoisonStats;
   /** Antivenom: made for one poison and priced at half of it. */
   antivenom?: true;
+}
+/** One part of a kit. `kind` picks an arcane or divine scroll, `uses` a wand's charges, `custom` a customized weapon or armor. */
+export interface KitContent {
+  item: string;
+  quantity?: number;
+  spell?: string;
+  kind?: 'arcane' | 'divine';
+  uses?: number;
+  custom?: { masterwork?: true; material?: string };
 }
 export type PoisonType = 'contact' | 'ingested' | 'inhaled' | 'injury';
 export type AfflictionUnit = 'round' | 'minute' | 'hour' | 'day';
@@ -819,6 +846,24 @@ export interface ItemAbility extends Entity {
   weapon?: { damage?: string; critical?: string; keen?: true; speed?: true; throwing?: true; tag?: string; adaptive?: true; misfire?: number };
 }
 
+export type ModificationKind = 'melee' | 'ranged' | 'ammunition' | 'armor';
+/** A weapon or armor modification (Adventurer's Armory 2): one per item, priced in cp for a mundane item. */
+export interface ItemModification extends Entity {
+  appliesTo: ModificationKind[];
+  price: number;
+  /** Pounds added. */
+  weight: number;
+  requires?: { damageTypes?: DamageLetter[]; notProjectile?: true; bludgeoningMelee?: true };
+  /** Weapon ids that keep their category and pay the price twice. */
+  noShift?: string[];
+  choice?: 'quality' | 'group';
+  weapon?: { note?: string; critical?: 'multiplier'; razor?: true; dualBalanced?: true };
+  armor?: { bonus?: number; maxDex?: number; checkPenalty?: number; spikes?: true; note?: string };
+  /** Removed by Armor Adept for this modification. */
+  drawback?: { bonus?: number; checkPenalty?: number; heavier?: true; speed?: number; effects?: CharacterEffect[]; note?: string };
+  note: string;
+}
+
 export type CompanionSize = 'diminutive' | 'tiny' | 'small' | 'medium' | 'large';
 export interface CompanionAttack {
   name: string; count: number; damage?: string; secondary?: true; ranged?: true; touch?: true; or?: true; note?: string;
@@ -870,6 +915,7 @@ export interface Catalog {
   services: Service[];
   materials: Material[];
   itemAbilities: ItemAbility[];
+  modifications: ItemModification[];
   conditions: Condition[];
   companions: Companion[];
 }

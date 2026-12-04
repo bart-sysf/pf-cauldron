@@ -1,0 +1,124 @@
+# Adventurer's Armory 2 armor and shields. See PROVENANCE.md.
+kind: items
+entries:
+  - id: alkenstar-fortress-plate
+    name: "Alkenstar fortress plate"
+    type: armor
+    price: 210000
+    weight: 75
+    category: heavy
+    bonus: 8
+    maxDex: 0
+    checkPenalty: -7
+    spellFailure: 40
+    proficiency: heavy-armor
+    made: [metal]
+    keepsCategory: true
+    noteOnCard: true
+    note: "Against ranged attacks that ignore armor (not energy attacks or rays), add half the armor bonus, including enhancement, to AC; dwarves with weapon familiarity add 1 more. Includes gauntlets and a helm."
+  - id: chain-coat
+    name: "Chain coat"
+    type: armor
+    price: 7500
+    weight: 40
+    category: medium
+    bonus: 4
+    maxDex: 5
+    checkPenalty: -2
+    spellFailure: 30
+    proficiency: medium-armor
+    made: [metal]
+    note: "A proficient wearer can fix a spiked chain to one hand as a locked gauntlet and wield it one-handed."
+  - id: erutaki-coat
+    name: "Erutaki coat"
+    type: armor
+    price: 8000
+    weight: 24
+    category: medium
+    bonus: 4
+    maxDex: 3
+    checkPenalty: -2
+    spellFailure: 20
+    proficiency: medium-armor
+    made: [leather, hide]
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: 2, bonusType: circumstance, vs: "in snowy terrain" }
+    note: "Counts as an armored coat and a cold-weather outfit. Donning or removing it is a move action."
+  - id: reinforced-tunic
+    name: "Reinforced tunic"
+    type: armor
+    price: 100
+    weight: 5
+    category: light
+    bonus: 1
+    maxDex: 5
+    checkPenalty: 0
+    spellFailure: 5
+    proficiency: light-armor
+    made: [cloth]
+    noteOnCard: true
+    note: "+2 armor bonus against attack rolls to confirm a critical hit against you."
+  - id: spider-silk-bodysuit
+    name: "Spider-silk bodysuit"
+    type: armor
+    price: 85000
+    weight: 4
+    category: light
+    bonus: 3
+    maxDex: 6
+    checkPenalty: -1
+    spellFailure: 10
+    proficiency: light-armor
+    made: [cloth]
+    note: "Maximum Dexterity bonus +2 higher for a wearer with the drow weapon familiarity trait."
+  - id: varisian-dancing-scarves
+    name: "Varisian dancing scarves"
+    type: armor
+    price: 15000
+    weight: 8
+    category: light
+    bonus: 0
+    checkPenalty: 0
+    spellFailure: 0
+    proficiency: light-armor
+    made: [cloth, leather]
+    modes:
+      - { id: still, name: "Standing still", action: { kind: free }, effects: [] }
+      - { id: moving, name: "Moved 10 ft. this turn", action: { kind: free }, effects: [{ kind: stat-modifier, stat: ac, value: 2, bonusType: armor }] }
+    note: "+2 circumstance on Bluff checks to feint. While you have moved 10 ft. this turn, +2 armor bonus to AC."
+  - id: steel-snarlshield
+    name: "Snarlshield, steel"
+    type: shield
+    price: 5000
+    weight: 20
+    bonus: 2
+    checkPenalty: -3
+    spellFailure: 15
+    proficiency: shields
+    bash: { category: one-handed, damage: { small: "1d3", medium: "1d4" }, spiked: { small: "1d4", medium: "1d6" }, damageType: "B", groups: [close], special: [disarm] }
+    made: [metal]
+    note: "Its shield bash has the disarm quality."
+  - id: wooden-snarlshield
+    name: "Snarlshield, wooden"
+    type: shield
+    price: 3700
+    weight: 15
+    bonus: 2
+    checkPenalty: -3
+    spellFailure: 15
+    proficiency: shields
+    bash: { category: one-handed, damage: { small: "1d3", medium: "1d4" }, spiked: { small: "1d4", medium: "1d6" }, damageType: "B", groups: [close], special: [disarm] }
+    made: [wood]
+    note: "Its shield bash has the disarm quality."
+  - id: dwarven-war-shield
+    name: "War-shield, dwarven"
+    type: shield
+    price: 5000
+    weight: 8
+    bonus: 1
+    checkPenalty: -1
+    spellFailure: 20
+    proficiency: shields
+    bash: { category: light, damage: { small: "1d4", medium: "1d6" }, damageType: "P or S", groups: [close], weapon: dwarven-war-shield }
+    made: [metal]
+    note: "The hand holding it can't do anything else. With Two-Weapon Fighting and two war-shields, the higher shield bonus is +1, lost for 1 round after a bash unless you have Improved Shield Bash. Shield spikes give no benefit."

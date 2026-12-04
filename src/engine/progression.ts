@@ -960,8 +960,8 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     },
     equipment: {
       inventory: choices.inventory, proficiencies: context.proficiencies ?? new Set(), iterativeAttacks,
-      wielder: { classIds: new Set(classes.keys()), raceId: choices.raceId, alignment: choices.alignment },
-      ...(combat ? { combat: { includeCarried: true, freeAmmo: choices.house?.freeAmmo === true } } : {}),
+      wielder: { classIds: new Set(classes.keys()), raceId: choices.raceId, alignment: choices.alignment, proficiencies: context.proficiencies },
+      ...(combat ? { combat: { includeCarried: true, freeAmmo: choices.house?.freeAmmo === true, spentUses: session.spentUses } } : {}),
     },
   };
   const sheet = evaluateSheet(sheetInput);

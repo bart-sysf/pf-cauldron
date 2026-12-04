@@ -1,0 +1,34 @@
+# Adventurer's Armory 2 traits. Mechanics collected 2026-12-03 from Archives of Nethys; see PROVENANCE.md.
+kind: features
+entries:
+  - id: "aa2-trait-amiable-briber"
+    name: "Amiable Briber"
+    source: { kind: "option", optionIds: ["aa2-trait-amiable-briber"], levelOf: [] }
+    summary: "The first refused bribe doesn't worsen that person's attitude."
+    effects: []
+  - id: "aa2-trait-bountiful-herb-lore"
+    name: "Bountiful Herb-Lore"
+    source: { kind: "option", optionIds: ["aa2-trait-bountiful-herb-lore"], levelOf: [] }
+    summary: "Once a day, 10 minutes of foraging makes a magical consumable drunk within 1 minute count as a meal."
+    effects: []
+  - id: "aa2-trait-eye-for-the-wondrous"
+    name: "Eye for the Wondrous"
+    source: { kind: "option", optionIds: ["aa2-trait-eye-for-the-wondrous"], levelOf: [] }
+    summary: "Identify a magic item's properties with detect magic in 1 round."
+    effects: []
+  - id: "aa2-trait-gifted-smuggler"
+    name: "Gifted Smuggler"
+    source: { kind: "option", optionIds: ["aa2-trait-gifted-smuggler"], levelOf: [] }
+    summary: "Small objects hidden on you count as extraordinarily small for Sleight of Hand."
+    effects: []
+  - id: "aa2-trait-master-messenger"
+    name: "Master Messenger"
+    source: { kind: "option", optionIds: ["aa2-trait-master-messenger"], levelOf: [] }
+    summary: "Failing a Bluff check to pass a message by 5 or more delivers no message instead of a wrong one."
+    effects: []
+  - id: "aa2-trait-well-provisioned-adventurer"
+    name: "Well-Provisioned Adventurer"
+    source: { kind: "option", optionIds: ["aa2-trait-well-provisioned-adventurer"], levelOf: [] }
+    summary: "Choose an equipment package (arcane adept, daring bravo, holy warrior, lore seeker, mystic guide, questing knight, shadowy stalker, wilderness wanderer). Taken at creation, you get no starting gold."
+    effects:
+      - { kind: "starting-wealth", gp: 0, fixed: true }

@@ -1,0 +1,25 @@
+# Adventurer's Armory 2 special materials (pp. 28-29), from the d20PFSRD special materials page (OGL). See PROVENANCE.md.
+kind: item-materials
+entries:
+  - id: singing-steel
+    name: "Singing steel"
+    masterwork: included
+    fits:
+      - { kinds: [melee, ranged, armor], made: [metal] }
+      - { kinds: [shield], made: [metal] }
+    fitsText: "Singing steel needs a metal weapon, armor or shield."
+    price: { light: 75000, medium: 900000, heavy: 1200000, shield: 700000, weapon: 600000 }
+    armor: { lighter: true, maxDex: 1, checkPenalty: 1, spellFailure: -5 }
+    shield: { checkPenalty: 1, spellFailure: -5 }
+    weapon: { tag: "silver", damage: { value: -1, label: "Silver", note: "silver: -1 damage, minimum 1", damageTypes: [P, S] } }
+    note: "Counts as alchemical silver (−1 damage). Armor counts one category lighter (light stays light), +1 max Dex, check penalty 1 better, spell failure −5%. Striking it while starting a bardic performance makes a standard-action start a move action and a move-action start a swift action (not in silence); then brush it for 10 minutes. Hardness 10, 20 hp per inch."
+  - id: sunsilver
+    name: "Sunsilver"
+    masterwork: added
+    fits:
+      - { kinds: [melee, ranged, armor], made: [metal] }
+      - { kinds: [shield], made: [metal] }
+    fitsText: "Sunsilver needs a metal weapon, armor or shield."
+    price: { perPound: 2500 }
+    weapon: { tag: "silver", damage: { value: -1, label: "Silver", note: "silver: -1 damage, minimum 1", damageTypes: [P, S] } }
+    note: "Counts as alchemical silver. Immune to rust effects. In bright light, sunsilver armor or a shield can reflect light as a move action: adjacent creatures make DC 12 Fortitude or are dazzled for 1 round. Hardness 8, 10 hp per inch."

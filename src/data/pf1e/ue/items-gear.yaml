@@ -243,6 +243,13 @@ entries:
     price: 40
     weight: 10
     note: "A 10-ft. plank that holds 250 lbs. and folds as a standard action."
+  - id: copy-of-a-key
+    name: "Copy of a key"
+    type: gear
+    section: adventuring
+    price: 100
+    weight: 0
+    note: "A working copy takes 1 hour; an exact-looking duplicate needs DC 25 Craft and a day."
   - id: compass
     name: "Compass"
     type: gear

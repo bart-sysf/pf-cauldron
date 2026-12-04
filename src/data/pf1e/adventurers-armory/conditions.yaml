@@ -1,0 +1,41 @@
+# Adventurer's Armory buffs started by using an item. See PROVENANCE.md.
+kind: conditions
+entries:
+  - id: item-allnight
+    name: "Allnight"
+    category: buff
+    itemOnly: true
+    summary: "No fatigue and −2 on skill checks for 8 hours; exhausted afterward."
+    effects:
+      - { kind: skill-modifier, skill: all, value: -2 }
+  - id: item-clear-ear
+    name: "Clear ear"
+    category: buff
+    itemOnly: true
+    summary: "+2 alchemical on Perception and Knowledge checks and −2 on Charisma-based checks for 6 hours, starting 2 hours after use."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: alchemical }
+      - { kind: skill-modifier, skill: knowledge, value: 2, bonusType: alchemical }
+  - id: item-distilled-terrap-sap
+    name: "Distilled terrap sap"
+    category: buff
+    itemOnly: true
+    summary: "+5 alchemical on saves against scent-based attacks; scent-based Perception fails. 1d6 rounds."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 5, bonusType: alchemical, vs: "scent-based attacks" }
+  - id: item-flayleaf
+    name: "Flayleaf"
+    category: buff
+    itemOnly: true
+    summary: "Immune to pain; −5 on saves against mind-affecting effects. 4 hours."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: -5, vs: "mind-affecting effects" }
+  - id: item-pesh
+    name: "Pesh"
+    category: buff
+    itemOnly: true
+    summary: "+2 morale on saves against fear and −4 Dex and Wis for 1 day; 15 temporary hit points for 1 hour (enter them yourself)."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: morale, vs: "fear" }
+      - { kind: ability-bonus, ability: dex, value: -4, bonusType: untyped }
+      - { kind: ability-bonus, ability: wis, value: -4, bonusType: untyped }

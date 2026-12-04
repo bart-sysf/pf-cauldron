@@ -2,9 +2,9 @@ import { weaponGroupNames, type AbilityId, type Armor, type Catalog, type Combat
 import type { Inventory, InventoryEntry, TableSession } from './character';
 import { optionDamage, twoWeaponPenalties } from './combat';
 import type { ModifierPart } from './features';
-import { customName, effectiveGear, entryWeight, gearEffects, isBasicAmmo, weaponCustom, type CustomEntry, type Wielder } from './customization';
+import { customName, effectiveGear, entryWeight, gearEffects, isBasicAmmo, modificationOf, weaponCustom, type CustomEntry, type Wielder } from './customization';
 import { stack, type TypedValue } from './modifiers';
-import { isWeaponProficient, type ProficiencyContext } from './proficiency';
+import { isEntryProficient, isWeaponProficient, type ProficiencyContext } from './proficiency';
 import { staffWeaponType } from './staves';
 import { abilityAbbr, chooseAbilityValue, type Substitute } from './ability-substitution';
 
@@ -151,6 +151,8 @@ export interface WeaponLine {
   ammo?: { name: string; quantity: number | 'free' };
   /** Firearms only: misfire, capacity, range, loading and the ammunition carried. */
   firearm?: FirearmLine;
+  /** Razor-sharp edges left today, in the combat view; `key` is the session counter. */
+  razor?: { key: string; left: number; max: number };
 }
 
 export interface FirearmLine {
@@ -307,6 +309,8 @@ export interface WeaponLineInput {
     /** Armor and shield penalties already inside `melee` and `ranged`. */
     attackPenalty: number;
     abilityLabels: { str: string; dex: string };
+    /** Session counters, such as spent razor-sharp edges. */
+    spentUses?: Record<string, number>;
   };
 }
 
@@ -353,9 +357,9 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   const offHandBusy = Boolean(input.shield) || input.inventory?.entries.some(({ location, grip }) =>
     location === 'equipped' && grip === 'off');
   const lines: WeaponLine[] = [];
-  const effectTotal = (weapon: Weapon, stat: WeaponEffect['stat']) => {
+  const effectTotal = (weapon: Weapon, stat: WeaponEffect['stat'], weaponGroups: readonly WeaponGroup[] = weapon.groups) => {
     const own = stack(input.effects.filter((effect) => effect.stat === stat && effect.weapon === staffWeaponType(weapon)));
-    const groups = weapon.groups.map((group) => stack(input.effects.filter((effect) => effect.stat === stat && effect.group === group)));
+    const groups = weaponGroups.map((group) => stack(input.effects.filter((effect) => effect.stat === stat && effect.group === group)));
     return own + Math.max(0, ...groups);
   };
   const ammoLine = (weapon: Weapon) => {
@@ -391,6 +395,8 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const attackParts: BreakdownPart[] = [];
     const damageParts: BreakdownPart[] = [];
     const custom = unarmed ? undefined : weaponCustom(catalog, weapon, { ...entry, itemId: weapon.id }, input.wielder);
+    const groups = custom?.groups ?? weapon.groups;
+    const special = custom?.special ?? weapon.special;
     // Enhancement and masterwork attack bonuses do not stack; the higher applies.
     const endBonus = (enhancement: number) => Math.max(enhancement, custom?.masterwork ? 1 : 0);
     const eligible = weapon.category === 'light' || weapon.category === 'unarmed' || weapon.finesse;
@@ -407,7 +413,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const finesseDelta = finesse ? Math.max(strength, dexterity) - strength + (input.shield?.checkPenalty ?? 0) : 0;
     const base = (mode === 'melee' ? input.melee : input.ranged)! + finesseDelta + attackDelta;
     const enhancementBonus = endBonus(custom?.enhancement[0] ?? 0);
-    let total = base + effectTotal(weapon, 'attack') + enhancementBonus;
+    let total = base + effectTotal(weapon, 'attack', groups) + enhancementBonus;
     if (combat) {
       const usesDex = mode !== 'melee';
       attackParts.push({ label: 'Base attack bonus', value: combat.bab });
@@ -424,14 +430,14 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
         attackParts.push({ label: `${part.source}${part.bonusType !== 'untyped' ? ` (${part.bonusType})` : ''}`, value: part.ignored ? 0 : part.value, ...(part.ignored ? { ignored: true as const } : {}) });
       }
       if (combat.attackPenalty) attackParts.push({ label: 'Armor or shield without proficiency', value: combat.attackPenalty });
-      const weaponBonus = effectTotal(weapon, 'attack');
+      const weaponBonus = effectTotal(weapon, 'attack', groups);
       if (weaponBonus) attackParts.push({ label: 'Weapon bonus', value: weaponBonus });
       if (enhancementBonus) attackParts.push({ label: custom?.enhancement[0] ? 'Enhancement' : 'Masterwork', value: enhancementBonus });
       if (weapon.attackModifier) attackParts.push({ label: 'Weapon', value: weapon.attackModifier });
     }
     total += weapon.attackModifier ?? 0;
     const proficient = stubProficient ?? (amentum ? Boolean(input.proficiency.proficiencies?.has('martial-weapons'))
-      : Boolean(unarmed) || isWeaponProficient(catalog, weapon.id, input.proficiency));
+      : Boolean(unarmed) || isEntryProficient(catalog, weapon, entry, input.proficiency));
     if (!proficient) {
       const penalty = -4 + (input.proficiency.nonproficiencyReductions?.get(staffWeaponType(weapon)) ?? 0);
       total += penalty;
@@ -454,7 +460,11 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       notes.push('Strength below bow rating (-2)');
       attackParts.push({ label: 'Strength below bow rating', value: -2 });
     }
-    if (weapon.special.includes('nonlethal') && !unarmed) notes.push('Nonlethal');
+    if (special.includes('nonlethal') && !unarmed) notes.push('Nonlethal');
+    // A tactically adapted quality joins the line's special qualities.
+    for (const quality of special.filter((value) => !weapon.special.includes(value) && value !== 'nonlethal')) {
+      notes.push(quality[0]!.toUpperCase() + quality.slice(1));
+    }
     if (amentum) notes.push('Winding the amentum takes a full-round action');
     const second = custom?.enhancement[1];
     if (second !== undefined && endBonus(second) !== endBonus(custom!.enhancement[0])) {
@@ -480,12 +490,20 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const damageChoice = chooseAbilityValue({ ability: 'str', modifier: ordinaryDamage }, damageSubstitutes);
     const strengthPart = damageChoice.modifier ?? ordinaryDamage;
     const optionPart = combat ? optionDamage({ options: combat.options } as TableSession, combat.bab, mode, damageGrip, isLight(weapon)) : 0;
-    const weaponDamage = effectTotal(weapon, 'damage');
+    const weaponDamage = effectTotal(weapon, 'damage', groups);
+    // Razor-sharp: +1 damage for 3 + BAB attacks a day, counted in the combat view.
+    const entryKey = key.split(':')[0]!;
+    const razorMax = combat ? 3 + combat.bab : 0;
+    const razor = custom?.razor && combat ? { key: `razor-sharp:${entryKey}`, max: razorMax,
+      left: Math.max(0, razorMax - (combat.spentUses?.[`razor-sharp:${entryKey}`] ?? 0)) } : undefined;
+    const razorDamage = custom?.razor && (!razor || razor.left > 0) ? 1 : 0;
+    if (custom?.razor && !combat) notes.push('Razor-sharp: 3 + BAB attacks a day');
+    if (razor && !razor.left) notes.push('Edge dulled: whet it after rest.');
     const brokenDamage = entry.broken ? -2 : 0;
     const sheetDamage = mode === 'melee' ? input.alwaysMeleeDamage : input.alwaysDamage;
     const trained = Boolean(mode === 'ranged' && weapon.firearm && input.gunTraining?.has(weapon.id));
     const trainingDamage = trained ? dexterity : 0;
-    const flat = strengthPart + weaponDamage + sheetDamage + (materialDamage?.value ?? 0) + optionPart + brokenDamage + trainingDamage;
+    const flat = strengthPart + weaponDamage + sheetDamage + (materialDamage?.value ?? 0) + optionPart + brokenDamage + trainingDamage + razorDamage;
     if (combat) {
       const label = damageChoice.source
         ? `${abilityAbbr(damageChoice.ability)} (${damageChoice.source})`
@@ -504,6 +522,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       if (weaponDamage) damageParts.push({ label: 'Weapon bonus', value: weaponDamage });
       if (materialDamage) damageParts.push({ label: materialDamage.label, value: materialDamage.value });
       if (brokenDamage) damageParts.push({ label: 'Broken', value: brokenDamage });
+      if (razorDamage) damageParts.push({ label: 'Razor-sharp', value: razorDamage });
     }
     if (trained) damageParts.push({ label: 'Gun Training (Dexterity)', value: trainingDamage });
     const noDamage = weapon.fixed?.noDamage;
@@ -540,6 +559,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       ...(multiplier ? { multiplier } : {}),
       ...(blockedReason(weapon, grip, mode) ? { blocked: blockedReason(weapon, grip, mode) } : {}),
       breakdown: { attack: attackParts, damage: noDamage ? [] : damageParts }, ...(ammo ? { ammo } : {}), ...(firearm ? { firearm } : {}),
+      ...(razor ? { razor } : {}),
     };
   };
 
@@ -647,7 +667,10 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   for (const entry of input.inventory?.entries ?? []) {
     if (entry.location !== 'equipped') continue;
     const item = catalog.items.find(({ id }) => id === entry.itemId);
-    const spiked = Boolean(entry.spikes || (item?.type === 'armor' || item?.type === 'shield' ? item.fixed?.spikes : false));
+    const modification = modificationOf(catalog, entry.modification);
+    const razored = item?.type === 'armor' && Boolean(modification?.armor?.spikes);
+    const spiked = Boolean(entry.spikes || razored || (item?.type === 'armor' && item.builtInSpikes)
+      || (item?.type === 'armor' || item?.type === 'shield' ? item.fixed?.spikes : false));
     if (item?.type === 'shield' && item.bash) {
       const { bash } = item;
       const spikedBash = spiked && bash.spiked;
@@ -656,8 +679,11 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
         id: profile, name: spikedBash ? 'Spiked shield bash' : 'Shield bash', category: bash.category,
         damage: spikedBash ? bash.spiked! : bash.damage, damageType: spikedBash ? 'P' : bash.damageType, groups: bash.groups,
       });
-      const line = make('shield-bash', weapon, { size: entry.size, strengthRating: undefined }, stubGrip, 'melee', true, {}, stubGrip,
-        martial || isWeaponProficient(catalog, profile, input.proficiency));
+      // A bash with its own weapon, such as the dwarven war-shield, needs that weapon's proficiency.
+      const bashProficient = bash.weapon ? isWeaponProficient(catalog, bash.weapon, input.proficiency)
+        : martial || isWeaponProficient(catalog, profile, input.proficiency);
+      const line = make('shield-bash', weapon, { size: entry.size, strengthRating: undefined }, stubGrip, 'melee', true, {}, stubGrip, bashProficient);
+      for (const quality of bash.special ?? []) line.notes.push(quality[0]!.toUpperCase() + quality.slice(1));
       line.notes.push(input.improvedShieldBash ? "Keeps the shield's AC bonus (Improved Shield Bash)" : "Loses the shield's AC bonus until your next turn");
       lines.push(line);
       offStubs.unshift({ line, light: bash.category === 'light' });
@@ -677,6 +703,12 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       const line = make('armor-spikes', weapon, { size: entry.size, strengthRating: undefined }, stubGrip, 'melee', true, {}, stubGrip,
         martial || isWeaponProficient(catalog, 'spiked-armor', input.proficiency));
       line.notes.push('Also deals damage on a successful grapple');
+      // Razored armor counts as masterwork armor spikes.
+      if (razored) {
+        line.hit += 1;
+        line.attacks = line.attacks.map((value) => value + 1);
+        line.breakdown.attack.push({ label: 'Masterwork', value: 1 });
+      }
       lines.push(line);
       offStubs.push({ line, light: true });
     }
@@ -709,7 +741,11 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
   if (combat?.includeCarried && mainEntry && off) {
     const feat = combat.feats.has('two-weapon-fighting');
     const light = off.light;
-    const penalties = twoWeaponPenalties(feat, light);
+    // Two dual-balanced weapons make both penalties 1 smaller.
+    const dualBalanced = Boolean(offEntry && weaponCustom(catalog, mainEntry.weapon, mainEntry.entry, input.wielder).dualBalanced
+      && weaponCustom(catalog, offEntry.weapon, offEntry.entry, input.wielder).dualBalanced);
+    const base = twoWeaponPenalties(feat, light);
+    const penalties: [number, number] = dualBalanced ? [base[0] + 1, base[1] + 1] : base;
     const mainLine = lines.find(({ key }) => key === mainEntry.entry.key)!;
     const offAlone = off.alone;
     const offLine = off.line;
@@ -722,6 +758,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const rows = [{ label: 'Normal', main: normal[0], off: normal[1] }];
     if (light) rows.push({ label: 'Light off-hand weapon', main: 2, off: 2 });
     if (feat) rows.push({ label: 'Two-Weapon Fighting', main: 2, off: 6 });
+    if (dualBalanced) rows.push({ label: 'Dual-balanced', main: 1, off: 1 });
     rows.push({ label: 'Result', main: penalties[0], off: penalties[1] });
     twoWeapon = {
       main: { ...mainLine, attacks: mainAttacks }, off: { ...offLine, attacks: offAttacks, hit: first }, penalties, feat, improved, greater, light,

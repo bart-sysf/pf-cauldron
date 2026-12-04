@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadCatalog } from '../src/catalog/load';
 import { coreCatalog } from '../src/catalog/core';
 import { allSpellTexts } from '../src/catalog/spell-texts';
-import { yamlFiles, root, files, apgRoot, ueRoot, ucRoot, umRoot, uiRoot, uwRoot, argRoot, acgRoot, carrionCrownRoot, ucaRoot, dungeoneersRoot, ui, coreOnly } from './catalog-files';
+import { yamlFiles, root, files, apgRoot, ueRoot, ucRoot, umRoot, uiRoot, uwRoot, argRoot, acgRoot, carrionCrownRoot, ucaRoot, dungeoneersRoot, armoryRoot, armory2Root, ui, coreOnly } from './catalog-files';
 
 describe('catalog', () => {
   it('can serialize the full catalog without losing data', () => {
@@ -65,6 +65,7 @@ describe('catalog', () => {
       ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'),
       ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'), ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'),
       ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(uwRoot, 'uw/'), ...yamlFiles(argRoot, 'arg/'), ...yamlFiles(acgRoot, 'acg/'), ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
+      ...yamlFiles(armoryRoot, 'adventurers-armory/'), ...yamlFiles(armory2Root, 'adventurers-armory-2/'),
     }));
   }, 10_000);
   // 94 book feats, plus 32 weapon feats for the wrist launchers and the spring blade.

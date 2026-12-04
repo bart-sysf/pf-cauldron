@@ -1,0 +1,91 @@
+# Adventurer's Armory 2 buffs started by using an item. See PROVENANCE.md.
+kind: conditions
+entries:
+  - id: item-crystal-sweet-concoction
+    name: "Crystal-sweet concoction"
+    category: buff
+    itemOnly: true
+    summary: "+2 alchemical on Diplomacy, −4 on Sense Motive. 1 hour. Drinking a second concoction within the hour: roll on the miscibility table (−10% per extra concoction)."
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 2, bonusType: alchemical }
+      - { kind: skill-modifier, skill: sense-motive, value: -4 }
+  - id: item-darting-eye-concoction
+    name: "Darting-eye concoction"
+    category: buff
+    itemOnly: true
+    summary: "+2 alchemical on Perception, −1 on Will saves. 1 hour. Drinking a second concoction within the hour: roll on the miscibility table (−10% per extra concoction)."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: alchemical }
+      - { kind: stat-modifier, stat: will, value: -1 }
+  - id: item-fear-killer-concoction
+    name: "Fear-killer concoction"
+    category: buff
+    itemOnly: true
+    summary: "+2 alchemical on saves against fear. Healing restores 2 fewer hit points (minimum 1). 1 hour. Drinking a second concoction within the hour: roll on the miscibility table (−10% per extra concoction)."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: alchemical, vs: "fear" }
+  - id: item-quick-step-concoction
+    name: "Quick-step concoction"
+    category: buff
+    itemOnly: true
+    summary: "+2 alchemical on Acrobatics and on CMD against trip, −2 on Perception. 1 hour. Drinking a second concoction within the hour: roll on the miscibility table (−10% per extra concoction)."
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 2, bonusType: alchemical }
+      - { kind: stat-modifier, stat: cmd, value: 2, bonusType: alchemical, vs: "trip" }
+      - { kind: skill-modifier, skill: perception, value: -2 }
+  - id: item-slow-heart-concoction
+    name: "Slow-heart concoction"
+    category: buff
+    itemOnly: true
+    summary: "−1 on Reflex saves. Bleed damage you take is 2 lower and you stabilize automatically. 1 hour. Drinking a second concoction within the hour: roll on the miscibility table (−10% per extra concoction)."
+    effects:
+      - { kind: stat-modifier, stat: ref, value: -1 }
+  - id: item-snake-tongue-concoction
+    name: "Snake-tongue concoction"
+    category: buff
+    itemOnly: true
+    summary: "−1 on Fortitude saves. Once, as a swift action, coat a held weapon with a dose of black adder venom (a vishkanya uses its toxic trait instead). 1 hour. Drinking a second concoction within the hour: roll on the miscibility table (−10% per extra concoction)."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: -1 }
+  - id: item-sphere-song-concoction
+    name: "Sphere-song concoction"
+    category: buff
+    itemOnly: true
+    summary: "+1 alchemical on Will saves, −2 on initiative. 1 hour. Drinking a second concoction within the hour: roll on the miscibility table (−10% per extra concoction)."
+    effects:
+      - { kind: stat-modifier, stat: will, value: 1, bonusType: alchemical }
+      - { kind: stat-modifier, stat: initiative, value: -2 }
+  - id: item-wild-blood-concoction
+    name: "Wild-blood concoction"
+    category: buff
+    itemOnly: true
+    summary: "+2 alchemical on melee damage, −2 AC. 1 hour. Drinking a second concoction within the hour: roll on the miscibility table (−10% per extra concoction)."
+    effects:
+      - { kind: stat-modifier, stat: melee-damage, value: 2, bonusType: alchemical }
+      - { kind: stat-modifier, stat: ac, value: -2 }
+  - id: item-anesthetic-wine
+    name: "Anesthetic wine"
+    category: buff
+    itemOnly: true
+    summary: "+5 on saves against pain effects; each time you take nonlethal damage, take 1 less. 1 hour."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 5, vs: "pain effects" }
+  - id: item-beast-scent
+    name: "Beast-scent"
+    category: buff
+    itemOnly: true
+    summary: "+2 on wild empathy. Trackers following your own scent take −5, those following the beast-scent get +10. Goes inert 1 hour after opening."
+    effects:
+      - { kind: skill-modifier, skill: handle-animal, value: 2, bonusType: circumstance }
+  - id: item-liquid-breeze
+    name: "Liquid breeze"
+    category: buff
+    itemOnly: true
+    summary: "Endure elements against heat only, 8 hours. Nonmagical."
+    effects: []
+  - id: item-troll-styptic
+    name: "Troll styptic"
+    category: buff
+    itemOnly: true
+    summary: "Fast healing 2 for 2d4 rounds; closes wounds and stops bleed. DC 15 Fortitude or sickened as long."
+    effects: []

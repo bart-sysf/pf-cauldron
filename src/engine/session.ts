@@ -156,6 +156,11 @@ export function spendUse(session: TableSession, featureId: string, delta: number
   } else spentUses[featureId] = spent;
   return { ...session, spentUses };
 }
+/** Spends one razor-sharp edge (`razor-sharp:<entry key>`), up to `max`; rest restores them. */
+export function spendRazorEdge(session: TableSession, key: string, max: number): TableSession {
+  const spent = Math.min(Math.max(0, max), (session.spentUses[key] ?? 0) + 1);
+  return { ...session, spentUses: { ...session.spentUses, [key]: spent } };
+}
 /** Changes the used count of one spell level for a class, kept between 0 and `max`. */
 export function useSlot(session: TableSession, classId: string, level: number, delta: number, max: number): TableSession {
   const used = [...session.slotsUsed[classId] ?? []];

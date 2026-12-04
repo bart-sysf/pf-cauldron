@@ -62,7 +62,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind' | 'sourceIdByKind' | 'reprintedIn'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
     spellGrants: { domains: {}, bloodlines: {}, oracle: {}, witch: {} }, subdomains: [], deitySubdomains: {},
-    choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], conditions: [], companions: [],
+    choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], modifications: [], conditions: [], companions: [],
   };
   const entities = new Map<string, string>();
   const groupLocations = new Map<string, string>();
@@ -216,6 +216,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         case 'services': catalog.services.push(...document.entries); break;
         case 'item-materials': catalog.materials.push(...document.entries); break;
         case 'item-abilities': catalog.itemAbilities.push(...document.entries); break;
+        case 'item-modifications': catalog.modifications.push(...document.entries); break;
         case 'conditions': catalog.conditions.push(...document.entries); break;
         case 'companions': catalog.companions.push(...document.entries); break;
         case 'deities': catalog.deities.push(...document.entries); break;
@@ -551,6 +552,11 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     references(`${location}.requires.items`, ability.requires?.items ?? [], itemIds);
     if (ability.excludes?.includes(ability.id)) fail(`${location}.excludes`, 'an ability cannot exclude itself');
     if (ability.effects) checkEffects(`${location}.effects`, ability.effects);
+  }
+  for (const modification of catalog.modifications) {
+    const location = entryLocation('item-modifications', modification.id);
+    references(`${location}.noShift`, modification.noShift ?? [], itemIds);
+    if (modification.drawback?.effects) checkEffects(`${location}.drawback.effects`, modification.drawback.effects);
   }
   const conditionIds = new Set(catalog.conditions.map(({ id }) => id));
   for (const entry of catalog.items) {
@@ -913,12 +919,13 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (content.type === 'gear' && content.kit) fail(`${at}.item`, 'kit contents must be individual items');
       if (part.spell !== undefined) {
         const spell = spells.get(part.spell) ?? fail(`${at}.spell`, `unknown reference ${part.spell}`);
-        if (content.type !== 'spell-item' || content.form !== 'potion' || !spellItemBasis(loaded, spell, 'potion')) {
-          fail(`${at}.spell`, 'kit spells must be available as potions');
+        if (content.type !== 'spell-item' || !spellItemBasis(loaded, spell, content.form, part.kind)) {
+          fail(`${at}.spell`, `kit spells must be available as ${content.type === 'spell-item' ? content.form : 'potion'}s`);
         }
       } else if (content.type === 'spell-item') {
-        fail(`${at}.spell`, 'a kit potion requires a spell');
+        fail(`${at}.spell`, 'a kit potion, scroll or wand requires a spell');
       }
+      if (part.custom?.material && !materialIds.has(part.custom.material)) fail(`${at}.custom.material`, `unknown reference ${part.custom.material}`);
     }
   }
   return loaded;

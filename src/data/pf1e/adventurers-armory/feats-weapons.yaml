@@ -1,0 +1,2158 @@
+# Exotic and Martial Weapon Proficiency and the Core one-weapon feats for the Adventurer's Armory weapons, written like the
+# Core entries (the one-weapon feats like those for the longbow). Generated 2026-12-03 by features/cauldron-adventurers-armory/gen-armory-feats.cjs from the Core Rulebook feats, Open Game Content under the OGL 1.0a.
+kind: feats
+entries:
+  - id: exotic-weapon-proficiency-aldori-dueling-sword
+    name: "Exotic Weapon Proficiency (Aldori dueling sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: aldori-dueling-sword }
+    note: "Proficient with the selected exotic weapon: Aldori dueling sword. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: aldori-dueling-sword }
+  - id: exotic-weapon-proficiency-battle-poi
+    name: "Exotic Weapon Proficiency (Battle poi)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: battle-poi }
+    note: "Proficient with the selected exotic weapon: Battle poi. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: battle-poi }
+  - id: martial-weapon-proficiency-blade-boot
+    name: "Martial Weapon Proficiency (Blade boot)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: blade-boot }
+    note: "Proficient with the selected martial weapon: Blade boot."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: blade-boot }
+  - id: exotic-weapon-proficiency-bladed-scarf
+    name: "Exotic Weapon Proficiency (Bladed scarf)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: bladed-scarf }
+    note: "Proficient with the selected exotic weapon: Bladed scarf. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: bladed-scarf }
+  - id: exotic-weapon-proficiency-butterfly-knife
+    name: "Exotic Weapon Proficiency (Butterfly knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: butterfly-knife }
+    note: "Proficient with the selected exotic weapon: Butterfly knife. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: butterfly-knife }
+  - id: martial-weapon-proficiency-combat-scabbard
+    name: "Martial Weapon Proficiency (Combat scabbard)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: combat-scabbard }
+    note: "Proficient with the selected martial weapon: Combat scabbard."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: combat-scabbard }
+  - id: martial-weapon-proficiency-sharpened-combat-scabbard
+    name: "Martial Weapon Proficiency (Combat scabbard, sharpened)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: sharpened-combat-scabbard }
+    note: "Proficient with the selected martial weapon: Combat scabbard, sharpened."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: sharpened-combat-scabbard }
+  - id: exotic-weapon-proficiency-dwarven-maulaxe
+    name: "Exotic Weapon Proficiency (Dwarven maulaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: dwarven-maulaxe }
+    note: "Proficient with the selected exotic weapon: Dwarven maulaxe. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: dwarven-maulaxe }
+  - id: exotic-weapon-proficiency-flambard
+    name: "Exotic Weapon Proficiency (Flambard)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: flambard }
+    note: "Proficient with the selected exotic weapon: Flambard. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: flambard }
+  - id: exotic-weapon-proficiency-garrote
+    name: "Exotic Weapon Proficiency (Garrote)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: garrote }
+    note: "Proficient with the selected exotic weapon: Garrote. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: garrote }
+  - id: exotic-weapon-proficiency-launching-crossbow
+    name: "Exotic Weapon Proficiency (Launching crossbow)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: launching-crossbow }
+    note: "Proficient with the selected exotic weapon: Launching crossbow. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: launching-crossbow }
+  - id: exotic-weapon-proficiency-rope-gauntlet
+    name: "Exotic Weapon Proficiency (Rope gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: rope-gauntlet }
+    note: "Proficient with the selected exotic weapon: Rope gauntlet. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: rope-gauntlet }
+  - id: exotic-weapon-proficiency-shoanti-bolas
+    name: "Exotic Weapon Proficiency (Shoanti bolas)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: shoanti-bolas }
+    note: "Proficient with the selected exotic weapon: Shoanti bolas. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: shoanti-bolas }
+  - id: exotic-weapon-proficiency-sling-glove
+    name: "Exotic Weapon Proficiency (Sling glove)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: sling-glove }
+    note: "Proficient with the selected exotic weapon: Sling glove. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: sling-glove }
+  - id: martial-weapon-proficiency-switchblade-knife
+    name: "Martial Weapon Proficiency (Switchblade knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: switchblade-knife }
+    note: "Proficient with the selected martial weapon: Switchblade knife."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: switchblade-knife }
+  - id: martial-weapon-proficiency-syringe-spear
+    name: "Martial Weapon Proficiency (Syringe spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: syringe-spear }
+    note: "Proficient with the selected martial weapon: Syringe spear."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: syringe-spear }
+  - id: exotic-weapon-proficiency-thorn-bow
+    name: "Exotic Weapon Proficiency (Thorn bow)"
+    category: combat
+    parameter: { kind: weapon, baseId: exotic-weapon-proficiency, target: thorn-bow }
+    note: "Proficient with the selected exotic weapon: Thorn bow. Prerequisites: Base attack bonus +1."
+    prerequisites:
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: proficiency, id: thorn-bow }
+  - id: martial-weapon-proficiency-war-razor
+    name: "Martial Weapon Proficiency (War razor)"
+    category: combat
+    parameter: { kind: weapon, baseId: martial-weapon-proficiency, target: war-razor }
+    note: "Proficient with the selected martial weapon: War razor."
+    prerequisites: []
+    effects:
+      - { kind: proficiency, id: war-razor }
+  - id: weapon-focus-aldori-dueling-sword
+    name: "Weapon Focus (Aldori dueling sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: aldori-dueling-sword }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Aldori dueling sword. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: aldori-dueling-sword }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: aldori-dueling-sword }
+  - id: weapon-focus-battle-poi
+    name: "Weapon Focus (Battle poi)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: battle-poi }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Battle poi. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: battle-poi }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: battle-poi }
+  - id: weapon-focus-blade-boot
+    name: "Weapon Focus (Blade boot)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: blade-boot }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Blade boot. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: blade-boot }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: blade-boot }
+  - id: weapon-focus-bladed-scarf
+    name: "Weapon Focus (Bladed scarf)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: bladed-scarf }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Bladed scarf. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: bladed-scarf }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: bladed-scarf }
+  - id: weapon-focus-butterfly-knife
+    name: "Weapon Focus (Butterfly knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: butterfly-knife }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Butterfly knife. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: butterfly-knife }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: butterfly-knife }
+  - id: weapon-focus-combat-scabbard
+    name: "Weapon Focus (Combat scabbard)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: combat-scabbard }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Combat scabbard. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: combat-scabbard }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: combat-scabbard }
+  - id: weapon-focus-sharpened-combat-scabbard
+    name: "Weapon Focus (Combat scabbard, sharpened)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: sharpened-combat-scabbard }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Combat scabbard, sharpened. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: sharpened-combat-scabbard }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sharpened-combat-scabbard }
+  - id: weapon-focus-dwarven-maulaxe
+    name: "Weapon Focus (Dwarven maulaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: dwarven-maulaxe }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven maulaxe. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-maulaxe }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-maulaxe }
+  - id: weapon-focus-flambard
+    name: "Weapon Focus (Flambard)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: flambard }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Flambard. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: flambard }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: flambard }
+  - id: weapon-focus-garrote
+    name: "Weapon Focus (Garrote)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: garrote }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Garrote. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: garrote }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: garrote }
+  - id: weapon-focus-hanbo
+    name: "Weapon Focus (Hanbo)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: hanbo }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Hanbo. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: hanbo }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: hanbo }
+  - id: weapon-focus-rope-gauntlet
+    name: "Weapon Focus (Rope gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: rope-gauntlet }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Rope gauntlet. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: rope-gauntlet }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: rope-gauntlet }
+  - id: weapon-focus-shoanti-bolas
+    name: "Weapon Focus (Shoanti bolas)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: shoanti-bolas }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Shoanti bolas. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: shoanti-bolas }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: shoanti-bolas }
+  - id: weapon-focus-sling-glove
+    name: "Weapon Focus (Sling glove)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: sling-glove }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sling glove. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: sling-glove }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sling-glove }
+  - id: weapon-focus-switchblade-knife
+    name: "Weapon Focus (Switchblade knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: switchblade-knife }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Switchblade knife. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: switchblade-knife }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: switchblade-knife }
+  - id: weapon-focus-syringe-spear
+    name: "Weapon Focus (Syringe spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: syringe-spear }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Syringe spear. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: syringe-spear }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: syringe-spear }
+  - id: weapon-focus-thorn-bow
+    name: "Weapon Focus (Thorn bow)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: thorn-bow }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Thorn bow. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: thorn-bow }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: thorn-bow }
+  - id: weapon-focus-war-razor
+    name: "Weapon Focus (War razor)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-focus, target: war-razor }
+    note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: War razor. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
+    prerequisites:
+      - { kind: proficiency, id: war-razor }
+      - { kind: minimum-bab, value: 1 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: war-razor }
+  - id: greater-weapon-focus-aldori-dueling-sword
+    name: "Greater Weapon Focus (Aldori dueling sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: aldori-dueling-sword }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Aldori dueling sword."
+    prerequisites:
+      - { kind: proficiency, id: aldori-dueling-sword }
+      - { kind: feat, id: weapon-focus-aldori-dueling-sword }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: aldori-dueling-sword }
+  - id: greater-weapon-focus-battle-poi
+    name: "Greater Weapon Focus (Battle poi)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: battle-poi }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Battle poi."
+    prerequisites:
+      - { kind: proficiency, id: battle-poi }
+      - { kind: feat, id: weapon-focus-battle-poi }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: battle-poi }
+  - id: greater-weapon-focus-blade-boot
+    name: "Greater Weapon Focus (Blade boot)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: blade-boot }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Blade boot."
+    prerequisites:
+      - { kind: proficiency, id: blade-boot }
+      - { kind: feat, id: weapon-focus-blade-boot }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: blade-boot }
+  - id: greater-weapon-focus-bladed-scarf
+    name: "Greater Weapon Focus (Bladed scarf)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: bladed-scarf }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Bladed scarf."
+    prerequisites:
+      - { kind: proficiency, id: bladed-scarf }
+      - { kind: feat, id: weapon-focus-bladed-scarf }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: bladed-scarf }
+  - id: greater-weapon-focus-butterfly-knife
+    name: "Greater Weapon Focus (Butterfly knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: butterfly-knife }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Butterfly knife."
+    prerequisites:
+      - { kind: proficiency, id: butterfly-knife }
+      - { kind: feat, id: weapon-focus-butterfly-knife }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: butterfly-knife }
+  - id: greater-weapon-focus-combat-scabbard
+    name: "Greater Weapon Focus (Combat scabbard)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: combat-scabbard }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Combat scabbard."
+    prerequisites:
+      - { kind: proficiency, id: combat-scabbard }
+      - { kind: feat, id: weapon-focus-combat-scabbard }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: combat-scabbard }
+  - id: greater-weapon-focus-sharpened-combat-scabbard
+    name: "Greater Weapon Focus (Combat scabbard, sharpened)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: sharpened-combat-scabbard }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Combat scabbard, sharpened."
+    prerequisites:
+      - { kind: proficiency, id: sharpened-combat-scabbard }
+      - { kind: feat, id: weapon-focus-sharpened-combat-scabbard }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sharpened-combat-scabbard }
+  - id: greater-weapon-focus-dwarven-maulaxe
+    name: "Greater Weapon Focus (Dwarven maulaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: dwarven-maulaxe }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven maulaxe."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-maulaxe }
+      - { kind: feat, id: weapon-focus-dwarven-maulaxe }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: dwarven-maulaxe }
+  - id: greater-weapon-focus-flambard
+    name: "Greater Weapon Focus (Flambard)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: flambard }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Flambard."
+    prerequisites:
+      - { kind: proficiency, id: flambard }
+      - { kind: feat, id: weapon-focus-flambard }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: flambard }
+  - id: greater-weapon-focus-garrote
+    name: "Greater Weapon Focus (Garrote)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: garrote }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Garrote."
+    prerequisites:
+      - { kind: proficiency, id: garrote }
+      - { kind: feat, id: weapon-focus-garrote }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: garrote }
+  - id: greater-weapon-focus-hanbo
+    name: "Greater Weapon Focus (Hanbo)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: hanbo }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Hanbo."
+    prerequisites:
+      - { kind: proficiency, id: hanbo }
+      - { kind: feat, id: weapon-focus-hanbo }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: hanbo }
+  - id: greater-weapon-focus-rope-gauntlet
+    name: "Greater Weapon Focus (Rope gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: rope-gauntlet }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Rope gauntlet."
+    prerequisites:
+      - { kind: proficiency, id: rope-gauntlet }
+      - { kind: feat, id: weapon-focus-rope-gauntlet }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: rope-gauntlet }
+  - id: greater-weapon-focus-shoanti-bolas
+    name: "Greater Weapon Focus (Shoanti bolas)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: shoanti-bolas }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Shoanti bolas."
+    prerequisites:
+      - { kind: proficiency, id: shoanti-bolas }
+      - { kind: feat, id: weapon-focus-shoanti-bolas }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: shoanti-bolas }
+  - id: greater-weapon-focus-sling-glove
+    name: "Greater Weapon Focus (Sling glove)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: sling-glove }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sling glove."
+    prerequisites:
+      - { kind: proficiency, id: sling-glove }
+      - { kind: feat, id: weapon-focus-sling-glove }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: sling-glove }
+  - id: greater-weapon-focus-switchblade-knife
+    name: "Greater Weapon Focus (Switchblade knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: switchblade-knife }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Switchblade knife."
+    prerequisites:
+      - { kind: proficiency, id: switchblade-knife }
+      - { kind: feat, id: weapon-focus-switchblade-knife }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: switchblade-knife }
+  - id: greater-weapon-focus-syringe-spear
+    name: "Greater Weapon Focus (Syringe spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: syringe-spear }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Syringe spear."
+    prerequisites:
+      - { kind: proficiency, id: syringe-spear }
+      - { kind: feat, id: weapon-focus-syringe-spear }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: syringe-spear }
+  - id: greater-weapon-focus-thorn-bow
+    name: "Greater Weapon Focus (Thorn bow)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: thorn-bow }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Thorn bow."
+    prerequisites:
+      - { kind: proficiency, id: thorn-bow }
+      - { kind: feat, id: weapon-focus-thorn-bow }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: thorn-bow }
+  - id: greater-weapon-focus-war-razor
+    name: "Greater Weapon Focus (War razor)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-focus, target: war-razor }
+    note: "Benefit: You gain a +1 bonus on attack rolls you make using the selected weapon. This bonus stacks with other bonuses on attack rolls, including those from Weapon Focus. Special: You can gain Greater Weapon Focus multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: War razor."
+    prerequisites:
+      - { kind: proficiency, id: war-razor }
+      - { kind: feat, id: weapon-focus-war-razor }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 8 }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, weapon: war-razor }
+  - id: weapon-specialization-aldori-dueling-sword
+    name: "Weapon Specialization (Aldori dueling sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: aldori-dueling-sword }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Aldori dueling sword. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: aldori-dueling-sword }
+      - { kind: feat, id: weapon-focus-aldori-dueling-sword }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: aldori-dueling-sword }
+  - id: weapon-specialization-battle-poi
+    name: "Weapon Specialization (Battle poi)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: battle-poi }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Battle poi. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: battle-poi }
+      - { kind: feat, id: weapon-focus-battle-poi }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: battle-poi }
+  - id: weapon-specialization-blade-boot
+    name: "Weapon Specialization (Blade boot)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: blade-boot }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Blade boot. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: blade-boot }
+      - { kind: feat, id: weapon-focus-blade-boot }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: blade-boot }
+  - id: weapon-specialization-bladed-scarf
+    name: "Weapon Specialization (Bladed scarf)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: bladed-scarf }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Bladed scarf. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: bladed-scarf }
+      - { kind: feat, id: weapon-focus-bladed-scarf }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: bladed-scarf }
+  - id: weapon-specialization-butterfly-knife
+    name: "Weapon Specialization (Butterfly knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: butterfly-knife }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Butterfly knife. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: butterfly-knife }
+      - { kind: feat, id: weapon-focus-butterfly-knife }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: butterfly-knife }
+  - id: weapon-specialization-combat-scabbard
+    name: "Weapon Specialization (Combat scabbard)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: combat-scabbard }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Combat scabbard. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: combat-scabbard }
+      - { kind: feat, id: weapon-focus-combat-scabbard }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: combat-scabbard }
+  - id: weapon-specialization-sharpened-combat-scabbard
+    name: "Weapon Specialization (Combat scabbard, sharpened)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: sharpened-combat-scabbard }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Combat scabbard, sharpened. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: sharpened-combat-scabbard }
+      - { kind: feat, id: weapon-focus-sharpened-combat-scabbard }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sharpened-combat-scabbard }
+  - id: weapon-specialization-dwarven-maulaxe
+    name: "Weapon Specialization (Dwarven maulaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: dwarven-maulaxe }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven maulaxe. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-maulaxe }
+      - { kind: feat, id: weapon-focus-dwarven-maulaxe }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-maulaxe }
+  - id: weapon-specialization-flambard
+    name: "Weapon Specialization (Flambard)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: flambard }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Flambard. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: flambard }
+      - { kind: feat, id: weapon-focus-flambard }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: flambard }
+  - id: weapon-specialization-garrote
+    name: "Weapon Specialization (Garrote)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: garrote }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Garrote. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: garrote }
+      - { kind: feat, id: weapon-focus-garrote }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: garrote }
+  - id: weapon-specialization-hanbo
+    name: "Weapon Specialization (Hanbo)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: hanbo }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Hanbo. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: hanbo }
+      - { kind: feat, id: weapon-focus-hanbo }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: hanbo }
+  - id: weapon-specialization-rope-gauntlet
+    name: "Weapon Specialization (Rope gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: rope-gauntlet }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Rope gauntlet. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: rope-gauntlet }
+      - { kind: feat, id: weapon-focus-rope-gauntlet }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: rope-gauntlet }
+  - id: weapon-specialization-shoanti-bolas
+    name: "Weapon Specialization (Shoanti bolas)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: shoanti-bolas }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Shoanti bolas. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: shoanti-bolas }
+      - { kind: feat, id: weapon-focus-shoanti-bolas }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: shoanti-bolas }
+  - id: weapon-specialization-sling-glove
+    name: "Weapon Specialization (Sling glove)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: sling-glove }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sling glove. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: sling-glove }
+      - { kind: feat, id: weapon-focus-sling-glove }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sling-glove }
+  - id: weapon-specialization-switchblade-knife
+    name: "Weapon Specialization (Switchblade knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: switchblade-knife }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Switchblade knife. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: switchblade-knife }
+      - { kind: feat, id: weapon-focus-switchblade-knife }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: switchblade-knife }
+  - id: weapon-specialization-syringe-spear
+    name: "Weapon Specialization (Syringe spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: syringe-spear }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Syringe spear. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: syringe-spear }
+      - { kind: feat, id: weapon-focus-syringe-spear }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: syringe-spear }
+  - id: weapon-specialization-thorn-bow
+    name: "Weapon Specialization (Thorn bow)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: thorn-bow }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Thorn bow. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: thorn-bow }
+      - { kind: feat, id: weapon-focus-thorn-bow }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: thorn-bow }
+  - id: weapon-specialization-war-razor
+    name: "Weapon Specialization (War razor)"
+    category: combat
+    parameter: { kind: weapon, baseId: weapon-specialization, target: war-razor }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: War razor. Prerequisites: Proficiency with selected weapon, Weapon Focus with selected weapon, fighter level 4th."
+    prerequisites:
+      - { kind: proficiency, id: war-razor }
+      - { kind: feat, id: weapon-focus-war-razor }
+      - { kind: minimum-class-level, id: fighter, value: 4 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: war-razor }
+  - id: greater-weapon-specialization-aldori-dueling-sword
+    name: "Greater Weapon Specialization (Aldori dueling sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: aldori-dueling-sword }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Aldori dueling sword."
+    prerequisites:
+      - { kind: proficiency, id: aldori-dueling-sword }
+      - { kind: feat, id: greater-weapon-focus-aldori-dueling-sword }
+      - { kind: feat, id: weapon-focus-aldori-dueling-sword }
+      - { kind: feat, id: weapon-specialization-aldori-dueling-sword }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: aldori-dueling-sword }
+  - id: greater-weapon-specialization-battle-poi
+    name: "Greater Weapon Specialization (Battle poi)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: battle-poi }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Battle poi."
+    prerequisites:
+      - { kind: proficiency, id: battle-poi }
+      - { kind: feat, id: greater-weapon-focus-battle-poi }
+      - { kind: feat, id: weapon-focus-battle-poi }
+      - { kind: feat, id: weapon-specialization-battle-poi }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: battle-poi }
+  - id: greater-weapon-specialization-blade-boot
+    name: "Greater Weapon Specialization (Blade boot)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: blade-boot }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Blade boot."
+    prerequisites:
+      - { kind: proficiency, id: blade-boot }
+      - { kind: feat, id: greater-weapon-focus-blade-boot }
+      - { kind: feat, id: weapon-focus-blade-boot }
+      - { kind: feat, id: weapon-specialization-blade-boot }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: blade-boot }
+  - id: greater-weapon-specialization-bladed-scarf
+    name: "Greater Weapon Specialization (Bladed scarf)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: bladed-scarf }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Bladed scarf."
+    prerequisites:
+      - { kind: proficiency, id: bladed-scarf }
+      - { kind: feat, id: greater-weapon-focus-bladed-scarf }
+      - { kind: feat, id: weapon-focus-bladed-scarf }
+      - { kind: feat, id: weapon-specialization-bladed-scarf }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: bladed-scarf }
+  - id: greater-weapon-specialization-butterfly-knife
+    name: "Greater Weapon Specialization (Butterfly knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: butterfly-knife }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Butterfly knife."
+    prerequisites:
+      - { kind: proficiency, id: butterfly-knife }
+      - { kind: feat, id: greater-weapon-focus-butterfly-knife }
+      - { kind: feat, id: weapon-focus-butterfly-knife }
+      - { kind: feat, id: weapon-specialization-butterfly-knife }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: butterfly-knife }
+  - id: greater-weapon-specialization-combat-scabbard
+    name: "Greater Weapon Specialization (Combat scabbard)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: combat-scabbard }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Combat scabbard."
+    prerequisites:
+      - { kind: proficiency, id: combat-scabbard }
+      - { kind: feat, id: greater-weapon-focus-combat-scabbard }
+      - { kind: feat, id: weapon-focus-combat-scabbard }
+      - { kind: feat, id: weapon-specialization-combat-scabbard }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: combat-scabbard }
+  - id: greater-weapon-specialization-sharpened-combat-scabbard
+    name: "Greater Weapon Specialization (Combat scabbard, sharpened)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: sharpened-combat-scabbard }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Combat scabbard, sharpened."
+    prerequisites:
+      - { kind: proficiency, id: sharpened-combat-scabbard }
+      - { kind: feat, id: greater-weapon-focus-sharpened-combat-scabbard }
+      - { kind: feat, id: weapon-focus-sharpened-combat-scabbard }
+      - { kind: feat, id: weapon-specialization-sharpened-combat-scabbard }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sharpened-combat-scabbard }
+  - id: greater-weapon-specialization-dwarven-maulaxe
+    name: "Greater Weapon Specialization (Dwarven maulaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: dwarven-maulaxe }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven maulaxe."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-maulaxe }
+      - { kind: feat, id: greater-weapon-focus-dwarven-maulaxe }
+      - { kind: feat, id: weapon-focus-dwarven-maulaxe }
+      - { kind: feat, id: weapon-specialization-dwarven-maulaxe }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: dwarven-maulaxe }
+  - id: greater-weapon-specialization-flambard
+    name: "Greater Weapon Specialization (Flambard)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: flambard }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Flambard."
+    prerequisites:
+      - { kind: proficiency, id: flambard }
+      - { kind: feat, id: greater-weapon-focus-flambard }
+      - { kind: feat, id: weapon-focus-flambard }
+      - { kind: feat, id: weapon-specialization-flambard }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: flambard }
+  - id: greater-weapon-specialization-garrote
+    name: "Greater Weapon Specialization (Garrote)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: garrote }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Garrote."
+    prerequisites:
+      - { kind: proficiency, id: garrote }
+      - { kind: feat, id: greater-weapon-focus-garrote }
+      - { kind: feat, id: weapon-focus-garrote }
+      - { kind: feat, id: weapon-specialization-garrote }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: garrote }
+  - id: greater-weapon-specialization-hanbo
+    name: "Greater Weapon Specialization (Hanbo)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: hanbo }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Hanbo."
+    prerequisites:
+      - { kind: proficiency, id: hanbo }
+      - { kind: feat, id: greater-weapon-focus-hanbo }
+      - { kind: feat, id: weapon-focus-hanbo }
+      - { kind: feat, id: weapon-specialization-hanbo }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: hanbo }
+  - id: greater-weapon-specialization-rope-gauntlet
+    name: "Greater Weapon Specialization (Rope gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: rope-gauntlet }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Rope gauntlet."
+    prerequisites:
+      - { kind: proficiency, id: rope-gauntlet }
+      - { kind: feat, id: greater-weapon-focus-rope-gauntlet }
+      - { kind: feat, id: weapon-focus-rope-gauntlet }
+      - { kind: feat, id: weapon-specialization-rope-gauntlet }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: rope-gauntlet }
+  - id: greater-weapon-specialization-shoanti-bolas
+    name: "Greater Weapon Specialization (Shoanti bolas)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: shoanti-bolas }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Shoanti bolas."
+    prerequisites:
+      - { kind: proficiency, id: shoanti-bolas }
+      - { kind: feat, id: greater-weapon-focus-shoanti-bolas }
+      - { kind: feat, id: weapon-focus-shoanti-bolas }
+      - { kind: feat, id: weapon-specialization-shoanti-bolas }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: shoanti-bolas }
+  - id: greater-weapon-specialization-sling-glove
+    name: "Greater Weapon Specialization (Sling glove)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: sling-glove }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sling glove."
+    prerequisites:
+      - { kind: proficiency, id: sling-glove }
+      - { kind: feat, id: greater-weapon-focus-sling-glove }
+      - { kind: feat, id: weapon-focus-sling-glove }
+      - { kind: feat, id: weapon-specialization-sling-glove }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: sling-glove }
+  - id: greater-weapon-specialization-switchblade-knife
+    name: "Greater Weapon Specialization (Switchblade knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: switchblade-knife }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Switchblade knife."
+    prerequisites:
+      - { kind: proficiency, id: switchblade-knife }
+      - { kind: feat, id: greater-weapon-focus-switchblade-knife }
+      - { kind: feat, id: weapon-focus-switchblade-knife }
+      - { kind: feat, id: weapon-specialization-switchblade-knife }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: switchblade-knife }
+  - id: greater-weapon-specialization-syringe-spear
+    name: "Greater Weapon Specialization (Syringe spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: syringe-spear }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Syringe spear."
+    prerequisites:
+      - { kind: proficiency, id: syringe-spear }
+      - { kind: feat, id: greater-weapon-focus-syringe-spear }
+      - { kind: feat, id: weapon-focus-syringe-spear }
+      - { kind: feat, id: weapon-specialization-syringe-spear }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: syringe-spear }
+  - id: greater-weapon-specialization-thorn-bow
+    name: "Greater Weapon Specialization (Thorn bow)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: thorn-bow }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Thorn bow."
+    prerequisites:
+      - { kind: proficiency, id: thorn-bow }
+      - { kind: feat, id: greater-weapon-focus-thorn-bow }
+      - { kind: feat, id: weapon-focus-thorn-bow }
+      - { kind: feat, id: weapon-specialization-thorn-bow }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: thorn-bow }
+  - id: greater-weapon-specialization-war-razor
+    name: "Greater Weapon Specialization (War razor)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-weapon-specialization, target: war-razor }
+    note: "Benefit: You gain a +2 bonus on all damage rolls you make using the selected weapon. This bonus to damage stacks with other damage roll bonuses, including any you gain from Weapon Specialization. Special: You can gain Greater Weapon Specialization multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: War razor."
+    prerequisites:
+      - { kind: proficiency, id: war-razor }
+      - { kind: feat, id: greater-weapon-focus-war-razor }
+      - { kind: feat, id: weapon-focus-war-razor }
+      - { kind: feat, id: weapon-specialization-war-razor }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, weapon: war-razor }
+  - id: improved-critical-aldori-dueling-sword
+    name: "Improved Critical (Aldori dueling sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: aldori-dueling-sword }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Aldori dueling sword. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: aldori-dueling-sword }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: aldori-dueling-sword }
+  - id: improved-critical-battle-poi
+    name: "Improved Critical (Battle poi)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: battle-poi }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Battle poi. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: battle-poi }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: battle-poi }
+  - id: improved-critical-blade-boot
+    name: "Improved Critical (Blade boot)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: blade-boot }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Blade boot. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: blade-boot }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: blade-boot }
+  - id: improved-critical-bladed-scarf
+    name: "Improved Critical (Bladed scarf)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: bladed-scarf }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Bladed scarf. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: bladed-scarf }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: bladed-scarf }
+  - id: improved-critical-butterfly-knife
+    name: "Improved Critical (Butterfly knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: butterfly-knife }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Butterfly knife. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: butterfly-knife }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: butterfly-knife }
+  - id: improved-critical-combat-scabbard
+    name: "Improved Critical (Combat scabbard)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: combat-scabbard }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Combat scabbard. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: combat-scabbard }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: combat-scabbard }
+  - id: improved-critical-sharpened-combat-scabbard
+    name: "Improved Critical (Combat scabbard, sharpened)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: sharpened-combat-scabbard }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Combat scabbard, sharpened. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: sharpened-combat-scabbard }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: sharpened-combat-scabbard }
+  - id: improved-critical-dwarven-maulaxe
+    name: "Improved Critical (Dwarven maulaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: dwarven-maulaxe }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Dwarven maulaxe. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-maulaxe }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: dwarven-maulaxe }
+  - id: improved-critical-flambard
+    name: "Improved Critical (Flambard)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: flambard }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Flambard. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: flambard }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: flambard }
+  - id: improved-critical-garrote
+    name: "Improved Critical (Garrote)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: garrote }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Garrote. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: garrote }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: garrote }
+  - id: improved-critical-hanbo
+    name: "Improved Critical (Hanbo)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: hanbo }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Hanbo. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: hanbo }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: hanbo }
+  - id: improved-critical-rope-gauntlet
+    name: "Improved Critical (Rope gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: rope-gauntlet }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Rope gauntlet. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: rope-gauntlet }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: rope-gauntlet }
+  - id: improved-critical-shoanti-bolas
+    name: "Improved Critical (Shoanti bolas)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: shoanti-bolas }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Shoanti bolas. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: shoanti-bolas }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: shoanti-bolas }
+  - id: improved-critical-sling-glove
+    name: "Improved Critical (Sling glove)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: sling-glove }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Sling glove. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: sling-glove }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: sling-glove }
+  - id: improved-critical-switchblade-knife
+    name: "Improved Critical (Switchblade knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: switchblade-knife }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Switchblade knife. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: switchblade-knife }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: switchblade-knife }
+  - id: improved-critical-syringe-spear
+    name: "Improved Critical (Syringe spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: syringe-spear }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Syringe spear. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: syringe-spear }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: syringe-spear }
+  - id: improved-critical-thorn-bow
+    name: "Improved Critical (Thorn bow)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: thorn-bow }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Thorn bow. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: thorn-bow }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: thorn-bow }
+  - id: improved-critical-war-razor
+    name: "Improved Critical (War razor)"
+    category: combat
+    parameter: { kind: weapon, baseId: improved-critical, target: war-razor }
+    note: "Benefit: When using the weapon you selected, your threat range is doubled. Special: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: War razor. Prerequisites: Proficient with weapon, base attack bonus +8."
+    prerequisites:
+      - { kind: proficiency, id: war-razor }
+      - { kind: minimum-bab, value: 8 }
+    effects:
+      - { kind: weapon-critical, weapon: war-razor }
+  - id: dazzling-display-aldori-dueling-sword
+    name: "Dazzling Display (Aldori dueling sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: aldori-dueling-sword }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Aldori dueling sword. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: aldori-dueling-sword }
+      - { kind: feat, id: weapon-focus-aldori-dueling-sword }
+    effects: []
+  - id: dazzling-display-battle-poi
+    name: "Dazzling Display (Battle poi)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: battle-poi }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Battle poi. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: battle-poi }
+      - { kind: feat, id: weapon-focus-battle-poi }
+    effects: []
+  - id: dazzling-display-blade-boot
+    name: "Dazzling Display (Blade boot)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: blade-boot }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Blade boot. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: blade-boot }
+      - { kind: feat, id: weapon-focus-blade-boot }
+    effects: []
+  - id: dazzling-display-bladed-scarf
+    name: "Dazzling Display (Bladed scarf)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: bladed-scarf }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Bladed scarf. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: bladed-scarf }
+      - { kind: feat, id: weapon-focus-bladed-scarf }
+    effects: []
+  - id: dazzling-display-butterfly-knife
+    name: "Dazzling Display (Butterfly knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: butterfly-knife }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Butterfly knife. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: butterfly-knife }
+      - { kind: feat, id: weapon-focus-butterfly-knife }
+    effects: []
+  - id: dazzling-display-combat-scabbard
+    name: "Dazzling Display (Combat scabbard)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: combat-scabbard }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Combat scabbard. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: combat-scabbard }
+      - { kind: feat, id: weapon-focus-combat-scabbard }
+    effects: []
+  - id: dazzling-display-sharpened-combat-scabbard
+    name: "Dazzling Display (Combat scabbard, sharpened)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: sharpened-combat-scabbard }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Combat scabbard, sharpened. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: sharpened-combat-scabbard }
+      - { kind: feat, id: weapon-focus-sharpened-combat-scabbard }
+    effects: []
+  - id: dazzling-display-dwarven-maulaxe
+    name: "Dazzling Display (Dwarven maulaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: dwarven-maulaxe }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Dwarven maulaxe. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-maulaxe }
+      - { kind: feat, id: weapon-focus-dwarven-maulaxe }
+    effects: []
+  - id: dazzling-display-flambard
+    name: "Dazzling Display (Flambard)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: flambard }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Flambard. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: flambard }
+      - { kind: feat, id: weapon-focus-flambard }
+    effects: []
+  - id: dazzling-display-garrote
+    name: "Dazzling Display (Garrote)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: garrote }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Garrote. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: garrote }
+      - { kind: feat, id: weapon-focus-garrote }
+    effects: []
+  - id: dazzling-display-hanbo
+    name: "Dazzling Display (Hanbo)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: hanbo }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Hanbo. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: hanbo }
+      - { kind: feat, id: weapon-focus-hanbo }
+    effects: []
+  - id: dazzling-display-rope-gauntlet
+    name: "Dazzling Display (Rope gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: rope-gauntlet }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Rope gauntlet. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: rope-gauntlet }
+      - { kind: feat, id: weapon-focus-rope-gauntlet }
+    effects: []
+  - id: dazzling-display-shoanti-bolas
+    name: "Dazzling Display (Shoanti bolas)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: shoanti-bolas }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Shoanti bolas. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: shoanti-bolas }
+      - { kind: feat, id: weapon-focus-shoanti-bolas }
+    effects: []
+  - id: dazzling-display-sling-glove
+    name: "Dazzling Display (Sling glove)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: sling-glove }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Sling glove. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: sling-glove }
+      - { kind: feat, id: weapon-focus-sling-glove }
+    effects: []
+  - id: dazzling-display-switchblade-knife
+    name: "Dazzling Display (Switchblade knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: switchblade-knife }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Switchblade knife. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: switchblade-knife }
+      - { kind: feat, id: weapon-focus-switchblade-knife }
+    effects: []
+  - id: dazzling-display-syringe-spear
+    name: "Dazzling Display (Syringe spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: syringe-spear }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Syringe spear. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: syringe-spear }
+      - { kind: feat, id: weapon-focus-syringe-spear }
+    effects: []
+  - id: dazzling-display-thorn-bow
+    name: "Dazzling Display (Thorn bow)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: thorn-bow }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: Thorn bow. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: thorn-bow }
+      - { kind: feat, id: weapon-focus-thorn-bow }
+    effects: []
+  - id: dazzling-display-war-razor
+    name: "Dazzling Display (War razor)"
+    category: combat
+    parameter: { kind: weapon, baseId: dazzling-display, target: war-razor }
+    note: "Benefit: While wielding the weapon in which you have Weapon Focus, you can perform a bewildering show of prowess as a full-round action. Make an Intimidate check to demoralize all foes within 30 feet who can see your display. Selected weapon: War razor. Prerequisites: Weapon Focus, proficiency with the selected weapon."
+    prerequisites:
+      - { kind: proficiency, id: war-razor }
+      - { kind: feat, id: weapon-focus-war-razor }
+    effects: []
+  - id: deadly-stroke-aldori-dueling-sword
+    name: "Deadly Stroke (Aldori dueling sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: aldori-dueling-sword }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Aldori dueling sword. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: aldori-dueling-sword }
+      - { kind: feat, id: dazzling-display-aldori-dueling-sword }
+      - { kind: feat, id: greater-weapon-focus-aldori-dueling-sword }
+      - { kind: feat, id: shatter-defenses-aldori-dueling-sword }
+      - { kind: feat, id: weapon-focus-aldori-dueling-sword }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-battle-poi
+    name: "Deadly Stroke (Battle poi)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: battle-poi }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Battle poi. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: battle-poi }
+      - { kind: feat, id: dazzling-display-battle-poi }
+      - { kind: feat, id: greater-weapon-focus-battle-poi }
+      - { kind: feat, id: shatter-defenses-battle-poi }
+      - { kind: feat, id: weapon-focus-battle-poi }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-blade-boot
+    name: "Deadly Stroke (Blade boot)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: blade-boot }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Blade boot. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: blade-boot }
+      - { kind: feat, id: dazzling-display-blade-boot }
+      - { kind: feat, id: greater-weapon-focus-blade-boot }
+      - { kind: feat, id: shatter-defenses-blade-boot }
+      - { kind: feat, id: weapon-focus-blade-boot }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-bladed-scarf
+    name: "Deadly Stroke (Bladed scarf)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: bladed-scarf }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Bladed scarf. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: bladed-scarf }
+      - { kind: feat, id: dazzling-display-bladed-scarf }
+      - { kind: feat, id: greater-weapon-focus-bladed-scarf }
+      - { kind: feat, id: shatter-defenses-bladed-scarf }
+      - { kind: feat, id: weapon-focus-bladed-scarf }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-butterfly-knife
+    name: "Deadly Stroke (Butterfly knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: butterfly-knife }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Butterfly knife. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: butterfly-knife }
+      - { kind: feat, id: dazzling-display-butterfly-knife }
+      - { kind: feat, id: greater-weapon-focus-butterfly-knife }
+      - { kind: feat, id: shatter-defenses-butterfly-knife }
+      - { kind: feat, id: weapon-focus-butterfly-knife }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-combat-scabbard
+    name: "Deadly Stroke (Combat scabbard)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: combat-scabbard }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Combat scabbard. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: combat-scabbard }
+      - { kind: feat, id: dazzling-display-combat-scabbard }
+      - { kind: feat, id: greater-weapon-focus-combat-scabbard }
+      - { kind: feat, id: shatter-defenses-combat-scabbard }
+      - { kind: feat, id: weapon-focus-combat-scabbard }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-sharpened-combat-scabbard
+    name: "Deadly Stroke (Combat scabbard, sharpened)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: sharpened-combat-scabbard }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Combat scabbard, sharpened. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: sharpened-combat-scabbard }
+      - { kind: feat, id: dazzling-display-sharpened-combat-scabbard }
+      - { kind: feat, id: greater-weapon-focus-sharpened-combat-scabbard }
+      - { kind: feat, id: shatter-defenses-sharpened-combat-scabbard }
+      - { kind: feat, id: weapon-focus-sharpened-combat-scabbard }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-dwarven-maulaxe
+    name: "Deadly Stroke (Dwarven maulaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: dwarven-maulaxe }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Dwarven maulaxe. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-maulaxe }
+      - { kind: feat, id: dazzling-display-dwarven-maulaxe }
+      - { kind: feat, id: greater-weapon-focus-dwarven-maulaxe }
+      - { kind: feat, id: shatter-defenses-dwarven-maulaxe }
+      - { kind: feat, id: weapon-focus-dwarven-maulaxe }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-flambard
+    name: "Deadly Stroke (Flambard)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: flambard }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Flambard. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: flambard }
+      - { kind: feat, id: dazzling-display-flambard }
+      - { kind: feat, id: greater-weapon-focus-flambard }
+      - { kind: feat, id: shatter-defenses-flambard }
+      - { kind: feat, id: weapon-focus-flambard }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-garrote
+    name: "Deadly Stroke (Garrote)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: garrote }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Garrote. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: garrote }
+      - { kind: feat, id: dazzling-display-garrote }
+      - { kind: feat, id: greater-weapon-focus-garrote }
+      - { kind: feat, id: shatter-defenses-garrote }
+      - { kind: feat, id: weapon-focus-garrote }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-hanbo
+    name: "Deadly Stroke (Hanbo)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: hanbo }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Hanbo. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: hanbo }
+      - { kind: feat, id: dazzling-display-hanbo }
+      - { kind: feat, id: greater-weapon-focus-hanbo }
+      - { kind: feat, id: shatter-defenses-hanbo }
+      - { kind: feat, id: weapon-focus-hanbo }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-rope-gauntlet
+    name: "Deadly Stroke (Rope gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: rope-gauntlet }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Rope gauntlet. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: rope-gauntlet }
+      - { kind: feat, id: dazzling-display-rope-gauntlet }
+      - { kind: feat, id: greater-weapon-focus-rope-gauntlet }
+      - { kind: feat, id: shatter-defenses-rope-gauntlet }
+      - { kind: feat, id: weapon-focus-rope-gauntlet }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-shoanti-bolas
+    name: "Deadly Stroke (Shoanti bolas)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: shoanti-bolas }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Shoanti bolas. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: shoanti-bolas }
+      - { kind: feat, id: dazzling-display-shoanti-bolas }
+      - { kind: feat, id: greater-weapon-focus-shoanti-bolas }
+      - { kind: feat, id: shatter-defenses-shoanti-bolas }
+      - { kind: feat, id: weapon-focus-shoanti-bolas }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-sling-glove
+    name: "Deadly Stroke (Sling glove)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: sling-glove }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Sling glove. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: sling-glove }
+      - { kind: feat, id: dazzling-display-sling-glove }
+      - { kind: feat, id: greater-weapon-focus-sling-glove }
+      - { kind: feat, id: shatter-defenses-sling-glove }
+      - { kind: feat, id: weapon-focus-sling-glove }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-switchblade-knife
+    name: "Deadly Stroke (Switchblade knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: switchblade-knife }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Switchblade knife. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: switchblade-knife }
+      - { kind: feat, id: dazzling-display-switchblade-knife }
+      - { kind: feat, id: greater-weapon-focus-switchblade-knife }
+      - { kind: feat, id: shatter-defenses-switchblade-knife }
+      - { kind: feat, id: weapon-focus-switchblade-knife }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-syringe-spear
+    name: "Deadly Stroke (Syringe spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: syringe-spear }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Syringe spear. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: syringe-spear }
+      - { kind: feat, id: dazzling-display-syringe-spear }
+      - { kind: feat, id: greater-weapon-focus-syringe-spear }
+      - { kind: feat, id: shatter-defenses-syringe-spear }
+      - { kind: feat, id: weapon-focus-syringe-spear }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-thorn-bow
+    name: "Deadly Stroke (Thorn bow)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: thorn-bow }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: Thorn bow. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: thorn-bow }
+      - { kind: feat, id: dazzling-display-thorn-bow }
+      - { kind: feat, id: greater-weapon-focus-thorn-bow }
+      - { kind: feat, id: shatter-defenses-thorn-bow }
+      - { kind: feat, id: weapon-focus-thorn-bow }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: deadly-stroke-war-razor
+    name: "Deadly Stroke (War razor)"
+    category: combat
+    parameter: { kind: weapon, baseId: deadly-stroke, target: war-razor }
+    note: "Benefit: As a standard action, make a single attack with the weapon for which you have Greater Weapon Focus against a stunned or flat-footed opponent. If you hit, you deal double the normal damage and the target takes 1 point of Constitution bleed (see Conditions). The additional damage and bleed is not multiplied on a critical hit. Selected weapon: War razor. Prerequisites: Dazzling Display, Greater Weapon Focus, Shatter Defenses, Weapon Focus, proficiency with the selected weapon, base attack bonus +11."
+    prerequisites:
+      - { kind: proficiency, id: war-razor }
+      - { kind: feat, id: dazzling-display-war-razor }
+      - { kind: feat, id: greater-weapon-focus-war-razor }
+      - { kind: feat, id: shatter-defenses-war-razor }
+      - { kind: feat, id: weapon-focus-war-razor }
+      - { kind: minimum-bab, value: 11 }
+    effects: []
+  - id: penetrating-strike-aldori-dueling-sword
+    name: "Penetrating Strike (Aldori dueling sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: aldori-dueling-sword }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Aldori dueling sword. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: aldori-dueling-sword }
+      - { kind: feat, id: weapon-focus-aldori-dueling-sword }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-battle-poi
+    name: "Penetrating Strike (Battle poi)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: battle-poi }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Battle poi. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: battle-poi }
+      - { kind: feat, id: weapon-focus-battle-poi }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-blade-boot
+    name: "Penetrating Strike (Blade boot)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: blade-boot }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Blade boot. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: blade-boot }
+      - { kind: feat, id: weapon-focus-blade-boot }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-bladed-scarf
+    name: "Penetrating Strike (Bladed scarf)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: bladed-scarf }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Bladed scarf. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: bladed-scarf }
+      - { kind: feat, id: weapon-focus-bladed-scarf }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-butterfly-knife
+    name: "Penetrating Strike (Butterfly knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: butterfly-knife }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Butterfly knife. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: butterfly-knife }
+      - { kind: feat, id: weapon-focus-butterfly-knife }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-combat-scabbard
+    name: "Penetrating Strike (Combat scabbard)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: combat-scabbard }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Combat scabbard. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: combat-scabbard }
+      - { kind: feat, id: weapon-focus-combat-scabbard }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-sharpened-combat-scabbard
+    name: "Penetrating Strike (Combat scabbard, sharpened)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: sharpened-combat-scabbard }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Combat scabbard, sharpened. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: sharpened-combat-scabbard }
+      - { kind: feat, id: weapon-focus-sharpened-combat-scabbard }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-dwarven-maulaxe
+    name: "Penetrating Strike (Dwarven maulaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: dwarven-maulaxe }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Dwarven maulaxe. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-maulaxe }
+      - { kind: feat, id: weapon-focus-dwarven-maulaxe }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-flambard
+    name: "Penetrating Strike (Flambard)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: flambard }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Flambard. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: flambard }
+      - { kind: feat, id: weapon-focus-flambard }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-garrote
+    name: "Penetrating Strike (Garrote)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: garrote }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Garrote. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: garrote }
+      - { kind: feat, id: weapon-focus-garrote }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-hanbo
+    name: "Penetrating Strike (Hanbo)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: hanbo }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Hanbo. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: hanbo }
+      - { kind: feat, id: weapon-focus-hanbo }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-rope-gauntlet
+    name: "Penetrating Strike (Rope gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: rope-gauntlet }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Rope gauntlet. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: rope-gauntlet }
+      - { kind: feat, id: weapon-focus-rope-gauntlet }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-shoanti-bolas
+    name: "Penetrating Strike (Shoanti bolas)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: shoanti-bolas }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Shoanti bolas. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: shoanti-bolas }
+      - { kind: feat, id: weapon-focus-shoanti-bolas }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-sling-glove
+    name: "Penetrating Strike (Sling glove)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: sling-glove }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Sling glove. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: sling-glove }
+      - { kind: feat, id: weapon-focus-sling-glove }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-switchblade-knife
+    name: "Penetrating Strike (Switchblade knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: switchblade-knife }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Switchblade knife. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: switchblade-knife }
+      - { kind: feat, id: weapon-focus-switchblade-knife }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-syringe-spear
+    name: "Penetrating Strike (Syringe spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: syringe-spear }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Syringe spear. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: syringe-spear }
+      - { kind: feat, id: weapon-focus-syringe-spear }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-thorn-bow
+    name: "Penetrating Strike (Thorn bow)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: thorn-bow }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: Thorn bow. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: thorn-bow }
+      - { kind: feat, id: weapon-focus-thorn-bow }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: penetrating-strike-war-razor
+    name: "Penetrating Strike (War razor)"
+    category: combat
+    parameter: { kind: weapon, baseId: penetrating-strike, target: war-razor }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 5 points of damage reduction. This feat does not apply to damage reduction without a type (such as DR 10/—). Selected weapon: War razor. Prerequisites: Weapon Focus, base attack bonus +1, 12th-level fighter, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: war-razor }
+      - { kind: feat, id: weapon-focus-war-razor }
+      - { kind: minimum-bab, value: 1 }
+      - { kind: minimum-class-level, id: fighter, value: 12 }
+    effects: []
+  - id: greater-penetrating-strike-aldori-dueling-sword
+    name: "Greater Penetrating Strike (Aldori dueling sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: aldori-dueling-sword }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Aldori dueling sword. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: aldori-dueling-sword }
+      - { kind: feat, id: penetrating-strike-aldori-dueling-sword }
+      - { kind: feat, id: weapon-focus-aldori-dueling-sword }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-battle-poi
+    name: "Greater Penetrating Strike (Battle poi)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: battle-poi }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Battle poi. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: battle-poi }
+      - { kind: feat, id: penetrating-strike-battle-poi }
+      - { kind: feat, id: weapon-focus-battle-poi }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-blade-boot
+    name: "Greater Penetrating Strike (Blade boot)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: blade-boot }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Blade boot. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: blade-boot }
+      - { kind: feat, id: penetrating-strike-blade-boot }
+      - { kind: feat, id: weapon-focus-blade-boot }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-bladed-scarf
+    name: "Greater Penetrating Strike (Bladed scarf)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: bladed-scarf }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Bladed scarf. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: bladed-scarf }
+      - { kind: feat, id: penetrating-strike-bladed-scarf }
+      - { kind: feat, id: weapon-focus-bladed-scarf }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-butterfly-knife
+    name: "Greater Penetrating Strike (Butterfly knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: butterfly-knife }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Butterfly knife. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: butterfly-knife }
+      - { kind: feat, id: penetrating-strike-butterfly-knife }
+      - { kind: feat, id: weapon-focus-butterfly-knife }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-combat-scabbard
+    name: "Greater Penetrating Strike (Combat scabbard)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: combat-scabbard }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Combat scabbard. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: combat-scabbard }
+      - { kind: feat, id: penetrating-strike-combat-scabbard }
+      - { kind: feat, id: weapon-focus-combat-scabbard }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-sharpened-combat-scabbard
+    name: "Greater Penetrating Strike (Combat scabbard, sharpened)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: sharpened-combat-scabbard }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Combat scabbard, sharpened. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: sharpened-combat-scabbard }
+      - { kind: feat, id: penetrating-strike-sharpened-combat-scabbard }
+      - { kind: feat, id: weapon-focus-sharpened-combat-scabbard }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-dwarven-maulaxe
+    name: "Greater Penetrating Strike (Dwarven maulaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: dwarven-maulaxe }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Dwarven maulaxe. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-maulaxe }
+      - { kind: feat, id: penetrating-strike-dwarven-maulaxe }
+      - { kind: feat, id: weapon-focus-dwarven-maulaxe }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-flambard
+    name: "Greater Penetrating Strike (Flambard)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: flambard }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Flambard. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: flambard }
+      - { kind: feat, id: penetrating-strike-flambard }
+      - { kind: feat, id: weapon-focus-flambard }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-garrote
+    name: "Greater Penetrating Strike (Garrote)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: garrote }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Garrote. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: garrote }
+      - { kind: feat, id: penetrating-strike-garrote }
+      - { kind: feat, id: weapon-focus-garrote }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-hanbo
+    name: "Greater Penetrating Strike (Hanbo)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: hanbo }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Hanbo. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: hanbo }
+      - { kind: feat, id: penetrating-strike-hanbo }
+      - { kind: feat, id: weapon-focus-hanbo }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-rope-gauntlet
+    name: "Greater Penetrating Strike (Rope gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: rope-gauntlet }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Rope gauntlet. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: rope-gauntlet }
+      - { kind: feat, id: penetrating-strike-rope-gauntlet }
+      - { kind: feat, id: weapon-focus-rope-gauntlet }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-shoanti-bolas
+    name: "Greater Penetrating Strike (Shoanti bolas)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: shoanti-bolas }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Shoanti bolas. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: shoanti-bolas }
+      - { kind: feat, id: penetrating-strike-shoanti-bolas }
+      - { kind: feat, id: weapon-focus-shoanti-bolas }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-sling-glove
+    name: "Greater Penetrating Strike (Sling glove)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: sling-glove }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Sling glove. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: sling-glove }
+      - { kind: feat, id: penetrating-strike-sling-glove }
+      - { kind: feat, id: weapon-focus-sling-glove }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-switchblade-knife
+    name: "Greater Penetrating Strike (Switchblade knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: switchblade-knife }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Switchblade knife. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: switchblade-knife }
+      - { kind: feat, id: penetrating-strike-switchblade-knife }
+      - { kind: feat, id: weapon-focus-switchblade-knife }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-syringe-spear
+    name: "Greater Penetrating Strike (Syringe spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: syringe-spear }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Syringe spear. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: syringe-spear }
+      - { kind: feat, id: penetrating-strike-syringe-spear }
+      - { kind: feat, id: weapon-focus-syringe-spear }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-thorn-bow
+    name: "Greater Penetrating Strike (Thorn bow)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: thorn-bow }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: Thorn bow. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: thorn-bow }
+      - { kind: feat, id: penetrating-strike-thorn-bow }
+      - { kind: feat, id: weapon-focus-thorn-bow }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: greater-penetrating-strike-war-razor
+    name: "Greater Penetrating Strike (War razor)"
+    category: combat
+    parameter: { kind: weapon, baseId: greater-penetrating-strike, target: war-razor }
+    note: "Benefit: Your attacks with weapons selected with Weapon Focus ignore up to 10 points of damage reduction. This amount is reduced to 5 points for damage reduction without a type (such as DR 10/—). Selected weapon: War razor. Prerequisites: Penetrating Strike, Weapon Focus, 16th-level fighter."
+    prerequisites:
+      - { kind: proficiency, id: war-razor }
+      - { kind: feat, id: penetrating-strike-war-razor }
+      - { kind: feat, id: weapon-focus-war-razor }
+      - { kind: minimum-class-level, id: fighter, value: 16 }
+    effects: []
+  - id: shatter-defenses-aldori-dueling-sword
+    name: "Shatter Defenses (Aldori dueling sword)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: aldori-dueling-sword }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Aldori dueling sword. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: aldori-dueling-sword }
+      - { kind: feat, id: weapon-focus-aldori-dueling-sword }
+      - { kind: feat, id: dazzling-display-aldori-dueling-sword }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-battle-poi
+    name: "Shatter Defenses (Battle poi)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: battle-poi }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Battle poi. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: battle-poi }
+      - { kind: feat, id: weapon-focus-battle-poi }
+      - { kind: feat, id: dazzling-display-battle-poi }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-blade-boot
+    name: "Shatter Defenses (Blade boot)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: blade-boot }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Blade boot. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: blade-boot }
+      - { kind: feat, id: weapon-focus-blade-boot }
+      - { kind: feat, id: dazzling-display-blade-boot }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-bladed-scarf
+    name: "Shatter Defenses (Bladed scarf)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: bladed-scarf }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Bladed scarf. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: bladed-scarf }
+      - { kind: feat, id: weapon-focus-bladed-scarf }
+      - { kind: feat, id: dazzling-display-bladed-scarf }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-butterfly-knife
+    name: "Shatter Defenses (Butterfly knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: butterfly-knife }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Butterfly knife. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: butterfly-knife }
+      - { kind: feat, id: weapon-focus-butterfly-knife }
+      - { kind: feat, id: dazzling-display-butterfly-knife }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-combat-scabbard
+    name: "Shatter Defenses (Combat scabbard)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: combat-scabbard }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Combat scabbard. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: combat-scabbard }
+      - { kind: feat, id: weapon-focus-combat-scabbard }
+      - { kind: feat, id: dazzling-display-combat-scabbard }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-sharpened-combat-scabbard
+    name: "Shatter Defenses (Combat scabbard, sharpened)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: sharpened-combat-scabbard }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Combat scabbard, sharpened. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: sharpened-combat-scabbard }
+      - { kind: feat, id: weapon-focus-sharpened-combat-scabbard }
+      - { kind: feat, id: dazzling-display-sharpened-combat-scabbard }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-dwarven-maulaxe
+    name: "Shatter Defenses (Dwarven maulaxe)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: dwarven-maulaxe }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Dwarven maulaxe. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: dwarven-maulaxe }
+      - { kind: feat, id: weapon-focus-dwarven-maulaxe }
+      - { kind: feat, id: dazzling-display-dwarven-maulaxe }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-flambard
+    name: "Shatter Defenses (Flambard)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: flambard }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Flambard. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: flambard }
+      - { kind: feat, id: weapon-focus-flambard }
+      - { kind: feat, id: dazzling-display-flambard }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-garrote
+    name: "Shatter Defenses (Garrote)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: garrote }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Garrote. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: garrote }
+      - { kind: feat, id: weapon-focus-garrote }
+      - { kind: feat, id: dazzling-display-garrote }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-hanbo
+    name: "Shatter Defenses (Hanbo)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: hanbo }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Hanbo. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: hanbo }
+      - { kind: feat, id: weapon-focus-hanbo }
+      - { kind: feat, id: dazzling-display-hanbo }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-rope-gauntlet
+    name: "Shatter Defenses (Rope gauntlet)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: rope-gauntlet }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Rope gauntlet. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: rope-gauntlet }
+      - { kind: feat, id: weapon-focus-rope-gauntlet }
+      - { kind: feat, id: dazzling-display-rope-gauntlet }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-shoanti-bolas
+    name: "Shatter Defenses (Shoanti bolas)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: shoanti-bolas }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Shoanti bolas. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: shoanti-bolas }
+      - { kind: feat, id: weapon-focus-shoanti-bolas }
+      - { kind: feat, id: dazzling-display-shoanti-bolas }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-sling-glove
+    name: "Shatter Defenses (Sling glove)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: sling-glove }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Sling glove. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: sling-glove }
+      - { kind: feat, id: weapon-focus-sling-glove }
+      - { kind: feat, id: dazzling-display-sling-glove }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-switchblade-knife
+    name: "Shatter Defenses (Switchblade knife)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: switchblade-knife }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Switchblade knife. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: switchblade-knife }
+      - { kind: feat, id: weapon-focus-switchblade-knife }
+      - { kind: feat, id: dazzling-display-switchblade-knife }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-syringe-spear
+    name: "Shatter Defenses (Syringe spear)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: syringe-spear }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Syringe spear. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: syringe-spear }
+      - { kind: feat, id: weapon-focus-syringe-spear }
+      - { kind: feat, id: dazzling-display-syringe-spear }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-thorn-bow
+    name: "Shatter Defenses (Thorn bow)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: thorn-bow }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: Thorn bow. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: thorn-bow }
+      - { kind: feat, id: weapon-focus-thorn-bow }
+      - { kind: feat, id: dazzling-display-thorn-bow }
+      - { kind: minimum-bab, value: 6 }
+    effects: []
+  - id: shatter-defenses-war-razor
+    name: "Shatter Defenses (War razor)"
+    category: combat
+    parameter: { kind: weapon, baseId: shatter-defenses, target: war-razor }
+    note: "Benefit: Any shaken, frightened, or panicked opponent hit by you this round is flat-footed to your attacks until the end of your next turn. This includes any additional attacks you make this round. Selected weapon: War razor. Prerequisites: Weapon Focus, Dazzling Display, base attack bonus +6, proficiency with weapon."
+    prerequisites:
+      - { kind: proficiency, id: war-razor }
+      - { kind: feat, id: weapon-focus-war-razor }
+      - { kind: feat, id: dazzling-display-war-razor }
+      - { kind: minimum-bab, value: 6 }
+    effects: []

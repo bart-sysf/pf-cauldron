@@ -115,9 +115,9 @@ const extraChoice = z.strictObject({
 });
 const startingWealth = z.strictObject({
   kind: z.literal('starting-wealth'),
-  gp: z.number().int().min(1).max(100_000),
+  gp: z.number().int().min(0).max(100_000),
   fixed: z.literal(true).optional(),
-});
+}).refine((effect) => effect.gp > 0 || effect.fixed, { path: ['gp'], message: 'only fixed starting wealth can be 0' });
 const naturalDice = z.string().regex(/^\d+d\d+$/);
 /** A racial natural attack, such as the tengu's bite. */
 const naturalAttack = z.strictObject({
@@ -257,7 +257,7 @@ const choiceOption = z.strictObject({
   groupId: id,
   grantId: id.optional(),
   repeatable: z.boolean().optional(),
-  traitList: z.enum(['combat', 'faith', 'magic', 'social', 'race', 'regional', 'religion', 'campaign']).optional(),
+  traitList: z.enum(['combat', 'faith', 'magic', 'social', 'race', 'regional', 'religion', 'campaign', 'equipment']).optional(),
   note: z.string().trim().min(1).optional(),
   /** Race feature ids this option replaces (alternate racial traits). */
   replaces: z.array(id).min(1).optional(),
@@ -615,6 +615,10 @@ const armor = z.strictObject({
   made: armorMade,
   speed: z.literal('half').optional(),
   fixed: fixedGear, modes: gearModes,
+  masterworkIncluded: z.literal(true).optional(),
+  builtInSpikes: z.literal(true).optional(),
+  keepsCategory: z.literal(true).optional(),
+  noteOnCard: z.literal(true).optional(),
 });
 const shield = z.strictObject({
   ...itemBase,
@@ -630,6 +634,8 @@ const shield = z.strictObject({
   bash: z.strictObject({
     category: z.enum(['light', 'one-handed']), damage: dicePair, damageType: z.string().trim().min(1),
     spiked: dicePair.optional(), groups: z.array(weaponGroup),
+    special: z.array(z.string().trim().min(1)).min(1).optional(),
+    weapon: id.optional(),
   }).optional(),
   made: armorMade,
   fixed: fixedGear, modes: gearModes,
@@ -648,7 +654,11 @@ const gear = z.strictObject({
   wornOnly: z.literal(true).optional(),
   kit: z.array(z.strictObject({
     item: id, quantity: z.number().int().min(1).max(100).optional(), spell: id.optional(),
-  })).min(1).optional(),
+    kind: z.enum(['arcane', 'divine']).optional(),
+    uses: z.number().int().min(1).max(50).optional(),
+    custom: z.strictObject({ masterwork: z.literal(true).optional(), material: id.optional() }).optional(),
+  }).refine((content) => content.uses === undefined || content.item === 'wand', { path: ['uses'], message: 'uses needs a wand' })
+    .refine((content) => !content.kind || content.spell, { path: ['kind'], message: 'kind needs a spell' })).min(1).optional(),
   container: z.strictObject({
     volume: z.string().trim().min(1).optional(), pounds: z.number().min(1).max(20_000).optional(),
     extradimensional: z.literal(true).optional(),
@@ -802,6 +812,36 @@ const itemAbility = z.strictObject({
     misfire: z.number().int().min(-4).max(-1).optional(),
   }).optional(),
 });
+const modificationKind = z.enum(['melee', 'ranged', 'ammunition', 'armor']);
+const itemModification = z.strictObject({
+  ...entity,
+  appliesTo: z.array(modificationKind).min(1),
+  price: cp,
+  weight: z.number().min(0).max(100),
+  requires: z.strictObject({
+    damageTypes: z.array(damageLetter).min(1).optional(),
+    notProjectile: z.literal(true).optional(),
+    bludgeoningMelee: z.literal(true).optional(),
+  }).optional(),
+  noShift: z.array(id).min(1).optional(),
+  choice: z.enum(['quality', 'group']).optional(),
+  weapon: z.strictObject({
+    note: z.string().trim().min(1).optional(),
+    critical: z.literal('multiplier').optional(),
+    razor: z.literal(true).optional(),
+    dualBalanced: z.literal(true).optional(),
+  }).optional(),
+  armor: z.strictObject({
+    bonus: integer.optional(), maxDex: integer.optional(), checkPenalty: integer.optional(),
+    spikes: z.literal(true).optional(), note: z.string().trim().min(1).optional(),
+  }).optional(),
+  drawback: z.strictObject({
+    bonus: integer.optional(), checkPenalty: integer.optional(), heavier: z.literal(true).optional(),
+    speed: z.number().int().min(5).max(30).optional(), effects: z.array(characterEffect).min(1).optional(),
+    note: z.string().trim().min(1).optional(),
+  }).optional(),
+  note: z.string().trim().min(1),
+});
 const componentUse = z.strictObject({
   item: id,
   quantity: z.number().int().min(0).max(10).optional(),
@@ -941,6 +981,7 @@ export const documentSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('services'), entries: z.array(service) }),
   z.strictObject({ kind: z.literal('item-materials'), entries: z.array(material) }),
   z.strictObject({ kind: z.literal('item-abilities'), entries: z.array(itemAbility) }),
+  z.strictObject({ kind: z.literal('item-modifications'), entries: z.array(itemModification) }),
   z.strictObject({ kind: z.literal('conditions'), entries: z.array(condition) }),
   z.strictObject({ kind: z.literal('companions'), entries: z.array(companion) }),
   z.strictObject({

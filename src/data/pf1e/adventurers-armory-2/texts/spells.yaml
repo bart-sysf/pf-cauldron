@@ -1,0 +1,57 @@
+# Adventurer's Armory 2 spell stat lines and summaries. See ../PROVENANCE.md.
+kind: spell-texts
+entries:
+  - id: allied-cloak
+    castingTime: "1 standard action"
+    components: "V, S, F (cloak)"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Allied%20Cloak"
+    description:
+      - "Your cloak gives a +2 shield bonus to AC and, once a round as a free action, aids another on a skill check, attack or AC with a bonus of your caster level + casting modifier."
+  - id: billowing-skirt
+    castingTime: "1 standard action"
+    components: "V, S, F (skirt, kilt or gown)"
+    range: "personal"
+    target: "you"
+    duration: "1 minute/level"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Billowing%20Skirt"
+    description:
+      - "You fall slowly as feather fall; a move action and DC 15 Fly check hovers for a round."
+  - id: grappling-scarf
+    castingTime: "1 standard action"
+    components: "V, S, F (scarf)"
+    range: "personal"
+    target: "you"
+    duration: "1 minute/level"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Grappling%20Scarf"
+    description:
+      - "Your scarf works as a grappling hook (20-ft. range increment) and stretches to 100 ft. of silk rope."
+  - id: restful-cloak
+    castingTime: "1 standard action"
+    components: "V, S, F (cloak)"
+    range: "personal"
+    target: "you"
+    duration: "1 hour/level"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Restful%20Cloak"
+    description:
+      - "Your cloak becomes a tent for four Medium creatures; each hour of rest heals 1 hp, and an hour removes fatigue once per casting."
+  - id: sculpted-cape
+    castingTime: "1 standard action"
+    components: "V, S, F (cape)"
+    range: "personal"
+    target: "you"
+    duration: "1 minute/level"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Sculpted%20Cape"
+    description:
+      - "Your garment holds its shape: hardness 2, hp equal to caster level, supports 1 lb. per level and can give cover."
+  - id: surefoot-boots
+    castingTime: "1 standard action"
+    components: "V, S, F (footwear)"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Surefoot%20Boots"
+    description:
+      - "Acrobatics checks to balance count as natural 20s."

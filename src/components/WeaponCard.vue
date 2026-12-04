@@ -14,7 +14,7 @@ const props = defineProps<{
   /** Poison on this weapon or its ammunition: the entry key and the text to show. */
   poisons?: { key: string; text: string }[];
 }>();
-const emit = defineEmits<{ draw: []; broken: [on: boolean, cause?: 'misfire']; 'poison-used': [key: string]; 'poison-wiped': [key: string] }>();
+const emit = defineEmits<{ draw: []; broken: [on: boolean, cause?: 'misfire']; 'poison-used': [key: string]; 'poison-wiped': [key: string]; 'edge-used': [] }>();
 const open = ref(false);
 
 const categoryNames = { unarmed: 'Unarmed', light: 'Light', 'one-handed': 'One-handed', 'two-handed': 'Two-handed', ranged: 'Ranged' } as const;
@@ -76,6 +76,12 @@ const f = computed(() => props.line.firearm);
       <div class="equipment-actions">
         <button type="button" class="button button-secondary" @click="emit('poison-used', poison.key)">Hit: poison used</button>
         <button type="button" class="button button-secondary" @click="emit('poison-wiped', poison.key)">Wipe off</button>
+      </div>
+    </div>
+    <div v-if="line.razor && !carried" class="weapon-razor" data-testid="weapon-razor">
+      <p class="weapon-note">Razor-sharp edge {{ line.razor.left }} / {{ line.razor.max }}</p>
+      <div class="equipment-actions">
+        <button type="button" class="button button-secondary" :disabled="line.razor.left < 1" @click="emit('edge-used')">Edge used</button>
       </div>
     </div>
     <p v-if="sneak" class="weapon-note">{{ sneak }}</p>

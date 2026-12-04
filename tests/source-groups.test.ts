@@ -23,7 +23,10 @@ it('groups bundled sources by category', () => {
   expect(rulebooks.rows.map(({ id, on }) => [id, on])).toEqual([
     ['acg', true], ['apg', true], ['arg', true], ['uca', true], ['uc', true], ['ue', true], ['ui', true], ['um', true], ['uw', false],
   ]);
-  expect(companion).toMatchObject({ label: 'Player Companion', on: 1, total: 1, rows: [{ id: 'dungeoneers-handbook' }] });
+  expect(companion).toMatchObject({
+    label: 'Player Companion', on: 3, total: 3,
+    rows: [{ id: 'adventurers-armory' }, { id: 'adventurers-armory-2' }, { id: 'dungeoneers-handbook' }],
+  });
   expect(adventurePath).toMatchObject({ label: 'Adventure Path', on: 0, total: 1, rows: [{ id: 'carrion-crown' }] });
   expect(homebrew).toEqual({ id: 'homebrew', label: 'Homebrew', on: 0, total: 0, rows: [] });
 });

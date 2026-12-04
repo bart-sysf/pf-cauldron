@@ -21,7 +21,7 @@ it('bundles Ultimate Campaign on by default', () => {
     id: 'uca', name: 'Ultimate Campaign catalog', book: 'Pathfinder RPG Ultimate Campaign', category: 'rulebook',
     version: '1.0.0', ruleset: 'pf1e', license: 'OGL-1.0a', sourceUrl: 'https://aonprd.com/Traits.aspx',
   });
-  expect(createCharacter(coreCatalog).disabledSources).toEqual(['carrion-crown', 'dungeoneers-handbook']);
+  expect(createCharacter(coreCatalog).disabledSources).toEqual(['adventurers-armory', 'adventurers-armory-2', 'carrion-crown', 'dungeoneers-handbook']);
 });
 
 // Requirement 2

@@ -1,0 +1,11 @@
+# Adventurer's Armory 2 ring. See PROVENANCE.md.
+kind: items
+entries:
+  - id: ring-of-balanced-grip
+    name: "Ring of balanced grip"
+    type: wondrous
+    slot: ring
+    price: 160000
+    weight: 0
+    effects: []
+    note: "Choose one kind of improvised weapon: no nonproficiency penalty with it, and +1 enhancement on attack rolls with it as if masterwork. CL 7."

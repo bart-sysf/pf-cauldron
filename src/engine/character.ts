@@ -429,7 +429,7 @@ export interface PreparedSpell {
 export interface SavedPreparation { id: string; name: string; prepared: PreparedSpell[] }
 
 export function createCharacter(catalog?: Pick<Catalog, 'manifests'>): CharacterChoices {
-  const disabledSources = catalog?.manifests.filter(({ defaultOff }) => defaultOff).map(({ id }) => id) ?? [];
+  const disabledSources = catalog?.manifests.filter(({ defaultOff }) => defaultOff).map(({ id }) => id).sort() ?? [];
   return {
     name: '',
     gender: '',

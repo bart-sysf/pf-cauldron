@@ -91,6 +91,8 @@ const gearCells = computed<[string, string | number][]>(() => {
         <div v-for="[label, value] in gearCells" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
       </dl>
     </section>
+    <p v-if="equipment?.armor?.needsAdept" class="defense-line" data-testid="armor-needs-adept">Needs {{ equipment.armor.needsAdept }}</p>
+    <p v-for="note in equipment?.armor?.notes ?? []" :key="note" class="defense-line">{{ note }}</p>
     <p v-if="equipment?.bardSpellFailure !== undefined" class="defense-line">Bard spells: {{ equipment.bardSpellFailure }}% (light armor ignored)</p>
     <div v-if="equipment?.weapons.length" class="weapon-lines">
       <h3>Weapons</h3>
