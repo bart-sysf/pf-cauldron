@@ -910,7 +910,7 @@ const deity = z.strictObject({
 const companionSize = z.enum(['diminutive', 'tiny', 'small', 'medium', 'large']);
 const companionAttack = z.strictObject({
   name: z.string().min(1), count: z.number().int().min(1).max(4),
-  damage: z.string().regex(/^\d+d\d+$/).optional(),
+  damage: z.string().regex(/^\d+(?:d\d+)?$/).optional(),
   secondary: z.literal(true).optional(), ranged: z.literal(true).optional(), touch: z.literal(true).optional(),
   or: z.literal(true).optional(), note: z.string().optional(),
 });
@@ -918,17 +918,18 @@ const companionScores = z.strictObject({
   str: z.number().int(), dex: z.number().int(), con: z.number().int(),
   int: z.number().int(), wis: z.number().int(), cha: z.number().int(),
 });
+const companionSpeed = z.strictObject({
+  land: z.number().int().min(0), climb: z.number().int().optional(), swim: z.number().int().optional(),
+  burrow: z.number().int().optional(), fly: z.number().int().optional(),
+  flyManeuver: z.enum(['clumsy', 'poor', 'average', 'good', 'perfect']).optional(),
+});
 const companion = z.strictObject({
-  ...entity, type: z.enum(['animal', 'familiar']), optionIds: z.array(id).min(1), size: companionSize,
-  speed: z.strictObject({
-    land: z.number().int().min(0), climb: z.number().int().optional(), swim: z.number().int().optional(),
-    burrow: z.number().int().optional(), fly: z.number().int().optional(),
-    flyManeuver: z.enum(['clumsy', 'poor', 'average', 'good', 'perfect']).optional(),
-  }),
+  ...entity, type: z.enum(['animal', 'familiar', 'vermin', 'plant']), optionIds: z.array(id), size: companionSize,
+  speed: companionSpeed,
   naturalArmor: z.number().int().min(0), abilities: companionScores, attacks: z.array(companionAttack), special: z.array(z.string()),
   skills: z.record(id, z.number().int()).optional(), racial: z.record(id, z.number().int()).optional(),
   advancement: z.strictObject({
-    level: z.union([z.literal(4), z.literal(7)]), size: companionSize.optional(),
+    level: z.union([z.literal(4), z.literal(7)]), size: companionSize.optional(), speed: companionSpeed.partial().optional(),
     naturalArmor: z.number().int().optional(), abilities: companionScores.partial(), attacks: z.array(companionAttack).optional(),
     special: z.array(z.string()).optional(), replaces: z.array(z.string()).optional(),
   }).optional(),

@@ -1,4 +1,4 @@
-import type { AbilityId, Catalog, Companion, CompanionAttack, CompanionSize } from '../catalog/types';
+import type { AbilityId, Catalog, Companion, CompanionAttack, CompanionSize, CompanionSpeed } from '../catalog/types';
 import type { CharacterChoices, CompanionChoices, evaluateCharacter } from './character';
 import { optionDetail } from './choices';
 import { companionTricks } from './companion-tricks';
@@ -17,10 +17,14 @@ export interface CompanionAttackView {
 export interface CompanionView {
   entryId: string; optionId: string; kind: CompanionKind; label: string; subLabel: string;
   name: string; species: string; classId: string; className: string; classLevel: number;
-  /** Effective level: the class levels that grant this companion added together (a ranger counts as level minus 3). */
+  /** Effective level: the class levels that grant this companion added together (a ranger counts as level minus 3), plus Boon Companion. */
   level: number;
-  /** Each contributing class with its level, such as `Druid 4`, in class order. */
+  /** Each contributing class with its level, such as `Druid 4`, in class order, then any Boon Companion increase. */
   levelParts: string[];
+  /** The species' advancement level, for animal companions and mounts that have one. */
+  advancementLevel?: 4 | 7;
+  /** Whether the +2 Dex and +2 Con option replaces the advancement. */
+  dexCon: boolean;
   hd: number; bab: number; size: CompanionSize;
   speed: Companion['speed'];
   abilities: Record<AbilityId, { score: number; modifier: number }>;
@@ -66,7 +70,10 @@ interface CompanionSource {
 
 const animalContributions = [
   { classId: 'druid', bondId: 'druid-bond-companion', offset: 0 },
+  { classId: 'druid', bondId: 'druid-bond-animal', offset: -3 },
   { classId: 'ranger', bondId: 'ranger-bond-animal', offset: -3 },
+  { classId: 'cleric', bondId: 'cleric-domain-animal', offset: -3 },
+  { classId: 'inquisitor', bondId: 'inquisitor-domain-animal', offset: -3 },
 ];
 const familiarContributions = [
   { classId: 'wizard', bondId: 'wizard-bond-familiar', offset: 0 },
@@ -77,6 +84,9 @@ const familiarContributions = [
 const sources: readonly CompanionSource[] = [
   { grantId: 'druid-companion', kind: 'animal', classId: 'druid', contributions: animalContributions },
   { grantId: 'ranger-companion', kind: 'animal', classId: 'ranger', contributions: animalContributions },
+  { grantId: 'cleric-companion', kind: 'animal', classId: 'cleric', contributions: animalContributions },
+  { grantId: 'inquisitor-companion', kind: 'animal', classId: 'inquisitor', contributions: animalContributions },
+  { grantId: 'druid-domain-companion', kind: 'animal', classId: 'druid', contributions: animalContributions },
   {
     grantId: 'paladin-mount', kind: 'mount', classId: 'paladin', subLabel: 'Divine bond mount', divine: true,
     contributions: [{ classId: 'paladin', bondId: 'paladin-bond-mount', offset: 0 }],
@@ -126,9 +136,10 @@ const signed = (value: number) => value < 0 ? String(value) : `+${value}`;
 const plural = (name: string) => name === 'Hoof' ? 'hooves' : `${name.toLowerCase()}s`;
 const count = (value: number, noun: string) => `${value} ${noun}${value === 1 ? '' : 's'}`;
 
-/** Dice with the signed bonus, for example `1d6+1` or `1d3-4`. Null without dice. */
+/** Dice with the signed bonus, for example `1d6+1` or `1d3-4`; flat damage adds the bonus, at least 1. Null without damage. */
 export function companionDamageText(dice: string | undefined, bonus: number): string | null {
   if (!dice) return null;
+  if (/^\d+$/.test(dice)) return String(Math.max(1, Number(dice) + bonus));
   return bonus ? `${dice}${signed(bonus)}` : dice;
 }
 
@@ -140,17 +151,19 @@ export function canRide(view: CompanionView | null, riderSize: string): boolean 
 }
 
 interface Block {
-  size: CompanionSize; abilities: Record<AbilityId, number>; naturalArmor: number; attacks: CompanionAttack[]; special: string[];
+  size: CompanionSize; speed: CompanionSpeed; abilities: Record<AbilityId, number>; naturalArmor: number; attacks: CompanionAttack[]; special: string[];
 }
 
-/** The entry's stat block after the 4th or 7th level advancement. */
-function advanced(entry: Companion, level: number): Block {
-  const advancement = entry.advancement && level >= entry.advancement.level ? entry.advancement : undefined;
+/** The entry's stat block after the 4th or 7th level advancement, or after +2 Dex and +2 Con taken instead of it. */
+function advanced(entry: Companion, level: number, dexCon = false): Block {
+  const reached = entry.advancement && level >= entry.advancement.level ? entry.advancement : undefined;
+  const advancement = dexCon ? undefined : reached;
   const abilities = { ...entry.abilities };
   for (const id of abilityOrder) abilities[id] += advancement?.abilities[id] ?? 0;
+  if (dexCon && reached) { abilities.dex += 2; abilities.con += 2; }
   const replaced = new Set(advancement?.replaces ?? []);
   return {
-    size: advancement?.size ?? entry.size, abilities,
+    size: advancement?.size ?? entry.size, speed: { ...entry.speed, ...advancement?.speed }, abilities,
     naturalArmor: entry.naturalArmor + (advancement?.naturalArmor ?? 0),
     attacks: advancement?.attacks ?? entry.attacks,
     special: [...entry.special.filter((item) => !replaced.has(item)), ...(advancement?.special ?? [])],
@@ -226,9 +239,10 @@ function companionSource(catalog: Catalog, result: Result) {
     const classLevel = result.classBreakdown.find(({ id }) => id === source.classId)?.level ?? 0;
     const horseMaster = source.classId === 'cavalier' && result.progression.ownedFeatIds.has('horse-master');
     const parts = result.classBreakdown.flatMap(({ id, name, level: classLevel }) => {
-      const share = source.contributions.find(({ classId }) => classId === id);
+      // A class with several bonds (a druid's nature bond companion or Animal domain) counts its best one.
+      const shares = source.contributions.filter(({ classId, bondId }) => classId === id && (!bondId || owned.has(bondId)));
       const value = horseMaster ? classLevel
-        : share && (!share.bondId || owned.has(share.bondId)) ? Math.max(0, classLevel + share.offset) : 0;
+        : Math.max(0, ...shares.map(({ offset }) => classLevel + offset));
       return value > 0 ? [{ name, classLevel, value }] : [];
     });
     const level = Math.min(20, parts.reduce((sum, { value }) => sum + value, 0));
@@ -264,10 +278,20 @@ function oracleCompanion(catalog: Catalog, choices: CharacterChoices, result: Re
   } : undefined;
 }
 
+/** Boon Companion: the effective level rises by 4, up to the character level (and 20). */
+function boonCompanion(result: Result, level: number, levelParts: string[]) {
+  if (!result.progression.ownedFeatIds.has('boon-companion')) return { level, levelParts };
+  const characterLevel = result.classBreakdown.reduce((sum, { level: classLevel }) => sum + classLevel, 0);
+  const boosted = Math.max(level, Math.min(20, characterLevel, level + 4));
+  const increase = boosted - level;
+  return { level: boosted, levelParts: [...levelParts, `Boon Companion +${increase}${increase < 4 ? ' (capped at character level)' : ''}`] };
+}
+
 export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, result: Result): CompanionView | null {
   const found = companionSource(catalog, result) ?? oracleCompanion(catalog, choices, result);
   if (!found) return null;
-  const { source, entry, option, classLevel, level, levelParts } = found;
+  const { source, entry, option, classLevel } = found;
+  const { level, levelParts } = boonCompanion(result, found.level, found.levelParts);
   const kind: CompanionKind = source.kind;
   const className = result.classBreakdown.find(({ id }) => id === source.classId)?.name ?? source.classId;
   const picks = choices.companion ?? {};
@@ -276,14 +300,15 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
     name: picks.name?.trim() || entry.name, species: entry.name,
     classId: source.classId, className, classLevel, level, levelParts,
   };
-  const maneuver = entry.speed.flyManeuver ?? 'average';
+  const dexCon = kind !== 'familiar' && picks.dexCon === true;
+  const block = advanced(entry, level, dexCon);
+  const maneuver = block.speed.flyManeuver ?? 'average';
   const skillName = (id: string) => catalog.skills.find((skill) => skill.id === id)?.name ?? id;
   const skillAbility = (id: string) => catalog.skills.find((skill) => skill.id === id)?.ability ?? 'int';
   const toAbilities = (scores: Record<AbilityId, number>) =>
     Object.fromEntries(abilityOrder.map((id) => [id, { score: scores[id], modifier: modifier(scores[id]) }])) as CompanionView['abilities'];
 
   if (kind === 'familiar') {
-    const block = advanced(entry, level);
     const band = Math.ceil(level / 2);
     const scores = { ...block.abilities, int: 5 + band };
     const abilities = toAbilities(scores);
@@ -304,9 +329,9 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
       ...((result.classBreakdown.find(({ id }) => id === 'witch')?.level ?? 0) >= 3 ? ['Deliver touch hexes'] : []),
     ];
     const masterRanks = new Map(result.skills.filter(({ rank }) => rank > 0).map(({ id, rank }) => [id, rank]));
-    const familiarClass = [...classSkills.filter((id) => id !== 'fly' || entry.speed.fly), ...Object.keys(entry.skills ?? {})];
+    const familiarClass = [...classSkills.filter((id) => id !== 'fly' || block.speed.fly), ...Object.keys(entry.skills ?? {})];
     const ids = [...new Set([...Object.keys(entry.skills ?? {}), ...familiarClass, ...masterRanks.keys()])]
-      .filter((id) => catalog.skills.some((skill) => skill.id === id) && (id !== 'fly' || entry.speed.fly));
+      .filter((id) => catalog.skills.some((skill) => skill.id === id) && (id !== 'fly' || block.speed.fly));
     const skills = ids.map((id) => {
       const abilityMod = abilities[skillAbility(id) as AbilityId].modifier;
       const racial = entry.racial?.[id] ?? 0;
@@ -321,7 +346,7 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
       bab, str: abilities.str.modifier, dex: abilities.dex.modifier, size, finesse: true, hd, con: abilities.con.modifier, level, animal: false,
     });
     return {
-      ...base, hd, bab, size, speed: entry.speed, abilities,
+      ...base, dexCon: false, hd, bab, size, speed: block.speed, abilities,
       hp: Math.floor((result.stats.hp ?? 0) / 2), ac, touchAc: ac - natural, flatFootedAc: ac - Math.max(0, abilities.dex.modifier),
       initiative: abilities.dex.modifier,
       saves: { fort: save(2, masterSaves.fort, 'con'), ref: save(2, masterSaves.ref, 'dex'), will: save(0, masterSaves.will, 'wis') },
@@ -337,7 +362,6 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
 
   // Animal companion or mount.
   const progression = companionProgression[level - 1]!;
-  const block = advanced(entry, level);
   const increaseCount = increaseLevels.filter((at) => at <= level).length;
   const requested = (picks.increases ?? []).filter((id): id is AbilityId => abilityOrder.includes(id));
   const scores = { ...block.abilities };
@@ -355,7 +379,7 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
   const allowedFeats = scores.int >= 3 ? catalog.feats.map(({ id }) => id)
     : [...simpleFeats, ...simpleSkills.map((id) => `skill-focus-${id}`)].filter((id) => catalog.feats.some((feat) => feat.id === id));
   const allowedSkills = (scores.int >= 3 ? catalog.skills.map(({ id }) => id) : simpleSkills)
-    .filter((id) => id !== 'fly' || entry.speed.fly);
+    .filter((id) => id !== 'fly' || block.speed.fly);
   const chosenFeats = (picks.feats ?? []).filter((id) => catalog.feats.some((feat) => feat.id === id));
   const featName = (id: string) => catalog.feats.find((feat) => feat.id === id)?.name ?? id;
   const effectiveFeats = new Set(chosenFeats.slice(0, progression.feats).filter((id) => allowedFeats.includes(id)));
@@ -403,7 +427,8 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
     bab, str: abilities.str.modifier, dex: abilities.dex.modifier, size, finesse: has('weapon-finesse'), hd, con: abilities.con.modifier, level, animal: true,
   });
   return {
-    ...base, hd, bab, size, speed: entry.speed, abilities,
+    ...base, ...(entry.advancement ? { advancementLevel: entry.advancement.level } : {}), dexCon,
+    hd, bab, size, speed: block.speed, abilities,
     hp: Math.floor(4.5 * hd) + abilities.con.modifier * hd + (has('toughness') ? Math.max(3, hd) : 0),
     ac, touchAc: ac - natural, flatFootedAc: ac - Math.max(0, abilities.dex.modifier) - dodge,
     initiative: abilities.dex.modifier + (has('improved-initiative') ? 4 : 0),

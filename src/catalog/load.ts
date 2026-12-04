@@ -702,8 +702,11 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (entry.optionIds.includes(option.id)) fail(location, `${option.id} is already listed by ${entry.id}`);
     catalog.companions[index] = { ...entry, optionIds: [...entry.optionIds, option.id] };
   }
+  for (const entry of catalog.companions) {
+    if ((entry.type === 'animal' || entry.type === 'familiar') && !entry.optionIds.length) fail('companions.yaml', `${entry.id} has no options`);
+  }
   const companionOptionGrants = ['druid-companion', 'ranger-companion', 'paladin-mount', 'wizard-familiar', 'sorcerer-familiar',
-    'cavalier-mount', 'samurai-mount', 'magus-familiar'];
+    'cavalier-mount', 'samurai-mount', 'magus-familiar', 'cleric-companion', 'inquisitor-companion', 'druid-domain-companion', 'witch-familiar'];
   const companionByOption = new Map<string, string>();
   for (const entry of catalog.companions) {
     const location = entryLocation('companions', entry.id);

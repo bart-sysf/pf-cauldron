@@ -439,7 +439,8 @@ function isCompanionChoices(value: unknown): boolean {
     && (value.feats === undefined || (stringList(value.feats) && (value.feats as string[]).length <= 10))
     && (value.tricks === undefined || (Array.isArray(value.tricks) && value.tricks.length <= trickIds.length
       && new Set(value.tricks).size === value.tricks.length && value.tricks.every((id) => trickIds.includes(id as string))))
-    && (value.skillRanks === undefined || (object(value.skillRanks) && Object.values(value.skillRanks).every((rank) => whole(rank, 1, 20))));
+    && (value.skillRanks === undefined || (object(value.skillRanks) && Object.values(value.skillRanks).every((rank) => whole(rank, 1, 20))))
+    && (value.dexCon === undefined || value.dexCon === true);
 }
 function isSnapshots(value: unknown): value is CharacterSnapshot[] {
   return Array.isArray(value) && value.length <= snapshotLimit

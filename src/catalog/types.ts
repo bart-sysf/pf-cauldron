@@ -871,14 +871,18 @@ export type CompanionSize = 'diminutive' | 'tiny' | 'small' | 'medium' | 'large'
 export interface CompanionAttack {
   name: string; count: number; damage?: string; secondary?: true; ranged?: true; touch?: true; or?: true; note?: string;
 }
+export interface CompanionSpeed {
+  land: number; climb?: number; swim?: number; burrow?: number; fly?: number; flyManeuver?: 'clumsy' | 'poor' | 'average' | 'good' | 'perfect';
+}
 export interface CompanionScores { str: number; dex: number; con: number; int: number; wis: number; cha: number }
 /** An animal companion, mount or familiar stat block. The engine derives the rest from the owner's level. */
 export interface Companion extends Entity {
-  type: 'animal' | 'familiar';
+  /** Vermin and plant records have no options until a rule unlocks them. */
+  type: 'animal' | 'familiar' | 'vermin' | 'plant';
   /** Class choice options that select this companion. */
   optionIds: string[];
   size: CompanionSize;
-  speed: { land: number; climb?: number; swim?: number; burrow?: number; fly?: number; flyManeuver?: 'clumsy' | 'poor' | 'average' | 'good' | 'perfect' };
+  speed: CompanionSpeed;
   naturalArmor: number;
   abilities: CompanionScores;
   attacks: CompanionAttack[];
@@ -886,7 +890,8 @@ export interface Companion extends Entity {
   skills?: Record<string, number>;
   racial?: Record<string, number>;
   advancement?: {
-    level: 4 | 7; size?: CompanionSize; naturalArmor?: number; abilities: Partial<CompanionScores>;
+    /** Replaces only the listed movement modes. */
+    level: 4 | 7; size?: CompanionSize; speed?: Partial<CompanionSpeed>; naturalArmor?: number; abilities: Partial<CompanionScores>;
     attacks?: CompanionAttack[]; special?: string[]; replaces?: string[];
   };
 }

@@ -241,7 +241,7 @@ it('shows the Animal domain companion power for inquisitors from level 4', () =>
 it('applies the new familiars’ master benefits', () => {
   const sheet = (familiar: string) => evaluateCharacter(coreCatalog, wizard(1, familiar));
   const cat = sheet('cat');
-  const skill = (result: ReturnType<typeof sheet>, id: string) => result.skills.find((entry) => entry.id === id)!.total;
+  const skill = (result: ReturnType<typeof sheet>, id: string) => result.skills.find((entry) => entry.id === id)!.total ?? 0;
   expect(sheet('arctic-hare').stats.initiative! - cat.stats.initiative!).toBe(4);
   expect(skill(sheet('squirrel'), 'escape-artist') - skill(cat, 'escape-artist')).toBe(3);
   const butterfly = sheet('butterfly');
