@@ -3,9 +3,11 @@ import { computed } from 'vue';
 import type { Catalog } from '../catalog/types';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { sectionHref } from '../engine/character-sections';
-import { groupSkills } from '../engine/skill-allocation';
+import { familyCount, groupSkills } from '../engine/skill-allocation';
 import HeartIcon from './HeartIcon.vue';
 import RankStepper from './RankStepper.vue';
+import SkillFamilyHeading from './SkillFamilyHeading.vue';
+import { useSkillFamilies } from './useSkillFamilies';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -25,6 +27,12 @@ const rows = computed(() => props.result.skills.map((skill) => ({
 })));
 const grouped = computed(() => groupSkills(rows.value));
 const issue = (id: string) => props.result.issues.find(({ field }) => field === `skill:${id}`)?.message;
+const lists = computed(() => [
+  { id: 'general', heading: '', skills: grouped.value.general.map((skill) => ({ ...skill, label: skill.name })) }, ...grouped.value.families,
+]);
+// A family starts collapsed unless one of its skills has a rank here, is a favorite or has an issue.
+const { isExpanded, toggle: toggleFamily, expand } = useSkillFamilies(() => props.characterId, () => grouped.value.families
+  .filter(({ skills }) => skills.some((skill) => skill.rank > 0 || favorites.value.has(skill.id) || issue(skill.id))).map(({ id }) => id));
 const noRoom = (rank: number) => rank === 0 && (remaining.value === null || remaining.value <= 0);
 // Creation buys one rank per skill; the cap is the character level, which is 1 here.
 const cap = computed(() => Math.min(1, props.result.totalLevel));
@@ -55,10 +63,12 @@ function remove(rank: number, id: string) {
       <p v-else-if="remaining < 0" class="section-note error">Refund ranks to reduce the overage. Totals omit ranks while the budget is exceeded.</p>
     </div>
     <p v-if="advanced" class="section-note">Level 1 ranks. Ranks from later levels are changed on that level's page.</p>
-    <template v-for="(list, index) in [{ id: 'general', heading: '', skills: grouped.general.map((skill) => ({ ...skill, label: skill.name })) }, ...grouped.families]" :key="list.id">
+    <template v-for="(list, index) in lists" :key="list.id">
       <section :class="index ? 'skill-family' : undefined" :aria-labelledby="index ? `skills-${list.id}` : undefined">
-        <h2 v-if="index" :id="`skills-${list.id}`">{{ list.heading }}</h2>
-        <div class="rank-tiles">
+        <SkillFamilyHeading v-if="index" level="h2" :heading-id="`skills-${list.id}`" :controls="`family-${list.id}`" :heading="list.heading"
+          :count="familyCount(list.skills)" :expanded="isExpanded(list.id)" @toggle="toggleFamily(list.id)" />
+        <div v-show="!index || isExpanded(list.id)" :id="index ? `family-${list.id}` : undefined" class="rank-tiles"
+          @cauldron-reveal="index && expand(list.id)">
           <div v-for="skill in list.skills" :id="`skill:${skill.id}`" :key="skill.id" class="rank-tile" tabindex="-1"
             :data-added="skill.rank > 0" :aria-describedby="issue(skill.id) ? `skill-issue-${skill.id}` : undefined">
             <button type="button" class="heart-button heart-inline" :class="{ on: favorites.has(skill.id) }" :aria-pressed="favorites.has(skill.id)"

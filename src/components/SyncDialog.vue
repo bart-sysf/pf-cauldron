@@ -6,6 +6,7 @@ import { icons } from '../icons';
 import type { SyncLink } from '../storage/character-storage';
 import { relativeTime, syncStatusLabels } from '../sync/relative-time';
 import type { SyncStatus } from '../sync/sync-service';
+import { shareData } from '../sync/share';
 import { editLink, viewLink } from '../sync/tokens';
 import SheetDialog from './SheetDialog.vue';
 
@@ -35,7 +36,7 @@ const statusLine = computed(() => {
   return props.status && props.status !== 'synced' ? label : `${label} · ${relativeTime(props.lastSyncedAt, new Date())}`;
 });
 const qr = (url: string) => renderSVG(url, { ecc: 'M', border: 2, pixelSize: 8, whiteColor: '#ffffff', blackColor: '#000000' });
-const canShare = (url: string) => typeof navigator !== 'undefined' && navigator.canShare?.({ url }) === true;
+const canShare = (url: string, key: string) => typeof navigator !== 'undefined' && navigator.canShare?.(shareData(props.name, url, key)) === true;
 
 async function copy(url: string, key: string) {
   try {
@@ -48,7 +49,7 @@ async function copy(url: string, key: string) {
 }
 async function share(url: string, key: string) {
   try {
-    await navigator.share({ title: `${props.name} in Cauldron`, text: 'Open this character in Cauldron.', url });
+    await navigator.share(shareData(props.name, url, key));
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') return;
     await copy(url, key);
@@ -93,7 +94,7 @@ const links = computed(() => [
           <div class="actions">
             <button type="button" class="button button-secondary" :aria-expanded="Boolean(shown[entry.key])" @click="shown[entry.key] = !shown[entry.key]"><FontAwesomeIcon :icon="icons.qrcode" class="button-icon" />{{ shown[entry.key] ? 'Hide QR code' : 'Show QR code' }}</button>
             <button type="button" class="button button-secondary" @click="copy(entry.url, entry.key)"><FontAwesomeIcon :icon="icons.copy" class="button-icon" />Copy link</button>
-            <button v-if="canShare(entry.url)" type="button" class="button button-secondary" @click="share(entry.url, entry.key)"><FontAwesomeIcon :icon="icons.share" class="button-icon" />Share</button>
+            <button v-if="canShare(entry.url, entry.key)" type="button" class="button button-secondary" @click="share(entry.url, entry.key)"><FontAwesomeIcon :icon="icons.share" class="button-icon" />Share</button>
           </div>
         </component>
       </section>

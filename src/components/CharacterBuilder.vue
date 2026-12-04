@@ -36,6 +36,7 @@ import CharacterHeader from './CharacterHeader.vue';
 import PrintSheet from './PrintSheet.vue';
 import CharacterNav from './CharacterNav.vue';
 import CharacterReview from './CharacterReview.vue';
+import { revealElement } from './useSkillFamilies';
 import DashboardStats from './DashboardStats.vue';
 import ChoiceEditor from './ChoiceEditor.vue';
 import ProfileContext from './ProfileContext.vue';
@@ -253,6 +254,9 @@ async function focusCorrection(field: string, navigation: number) {
   };
   const target = document.getElementById(targets[field] ?? field);
   target?.closest('details')?.setAttribute('open', '');
+  // A skill in a collapsed family opens its family first.
+  revealElement(target);
+  await nextTick();
   if (target && !target.matches(':disabled')) target.focus();
   else focusHeading();
 }

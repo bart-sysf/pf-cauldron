@@ -5,7 +5,7 @@ import type { Catalog, Feat } from '../src/catalog/types';
 import { abilityLines } from '../src/engine/ability-lines';
 import { activationRows } from '../src/engine/activation';
 import { createCharacter, evaluateCharacter, type AdvancementEntry, type CharacterChoices } from '../src/engine/character';
-import { replacementNotes } from '../src/engine/choices';
+import { replacementNotes, replacementNoteText, slotReplacements } from '../src/engine/choices';
 import { evaluateCompanion } from '../src/engine/companion';
 import { eligibleSpells } from '../src/engine/crafting';
 import { materialHint, materialHintText } from '../src/engine/material-hint';
@@ -58,6 +58,9 @@ test('explains the alternate racial traits Plagueborn makes unavailable', () => 
   expect(slot).toBeDefined();
   const traits = alternateTraits(catalog, choices.raceId, choices.picks);
   expect(replacementNotes(catalog, slot, traits)).toEqual([{ trait: 'Plagueborn', replaced: ['Intimidating', 'Orc ferocity'], blocked: 8 }]);
+  expect(replacementNotes(catalog, slot, slotReplacements(catalog, slot))).toEqual(replacementNotes(catalog, slot, traits));
+  expect(replacementNotes(catalog, slot, traits).map(replacementNoteText)).toEqual(
+    ['Plagueborn replaces Intimidating and Orc ferocity. 8 other traits replace one of those and are unavailable.']);
   const plagueborn = slot.selected.find(({ id }) => id === 'apg-half-orc-plagueborn');
   expect(plagueborn?.detail.find((line) => line.startsWith('Replaces'))).toBe('Replaces: Intimidating, Orc ferocity');
   const option = slot.options.find(({ id }) => id === 'apg-half-orc-plagueborn');

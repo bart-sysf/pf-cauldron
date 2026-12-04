@@ -8,7 +8,8 @@ import { disabledSourceMatches, type SourceSearchScope } from '../catalog/source
 import type { EvaluatedChoiceGroup } from '../engine/character';
 import { choiceTiles, showsTileDetails, usesTiles, type ChoiceTile } from '../engine/choice-tiles';
 import { icons } from '../icons';
-import { featChoices, type EvaluatedChoiceSlot } from '../engine/choices';
+import { featChoices, replacementNotes, replacementNoteText, slotReplacements, type EvaluatedChoiceSlot } from '../engine/choices';
+import { alternateTraitGroup } from '../engine/racial-traits';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
 import { domainGrants } from '../engine/domains';
 import { traitGrant } from '../engine/character-traits';
@@ -109,6 +110,9 @@ const openSlot = computed(() => !stacked.value ? undefined
 const openTiles = computed(() => openSlot.value ? choiceTiles(openSlot.value) : []);
 const unavailableCount = computed(() => openSlot.value && archetypeSlot(openSlot.value)
   ? 0 : openTiles.value.filter((tile) => tile.unavailable).length);
+/** Why alternate racial traits are unavailable, shown without opening them: one sentence per blocking pick. */
+const replacementLines = computed(() => openSlot.value && group.value?.id === alternateTraitGroup
+  ? replacementNotes(props.catalog, openSlot.value, slotReplacements(props.catalog, openSlot.value)).map(replacementNoteText) : []);
 const domainGrant = computed(() => domainGrants.find((grant) => openSlot.value?.id.startsWith(`${grant}:`)));
 const tileSearchable = computed(() => !!domainGrant.value || group.value?.id === traitGrant || (openSlot.value?.options.length ?? 0) > 12);
 function sourceScope(target: EvaluatedChoiceSlot | undefined): SourceSearchScope {
@@ -394,6 +398,7 @@ defineExpose({ focusField });
             </div>
             <p v-if="tileSearchable && targetSearch.trim() && !shownTiles.length && !disabledTileMatches.length" class="section-note" role="status">No matching options.</p>
             <p v-for="tile in ineffectiveReasons" :key="tile.id" class="error">{{ tile.name }}: {{ tile.reason }}</p>
+            <p v-for="line in replacementLines" :key="line" class="section-note choice-replacement-note">{{ line }}</p>
             <button v-if="unavailableCount" type="button" class="button button-quiet choice-unavailable-toggle"
               :aria-pressed="showUnavailable" @click="showUnavailable = !showUnavailable">
               {{ showUnavailable ? 'Hide unavailable' : `Show ${unavailableCount} unavailable` }}

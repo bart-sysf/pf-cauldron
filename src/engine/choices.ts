@@ -643,7 +643,7 @@ export interface ReplacementNote { trait: string; replaced: string[]; blocked: n
  * Why options of an alternate racial trait slot are unavailable: for each picked trait that blocks at least one unpicked
  * option, the features it replaces and how many options replace one of them too.
  */
-export function replacementNotes(catalog: Catalog, slot: EvaluatedChoiceSlot, traits: AlternateTraits): ReplacementNote[] {
+export function replacementNotes(catalog: Catalog, slot: EvaluatedChoiceSlot, traits: Pick<AlternateTraits, 'replaced'>): ReplacementNote[] {
   const picked = new Set(slot.selected.map(({ id }) => id));
   const options = new Map(catalog.choiceOptions.map((option) => [option.id, option]));
   const blockedBy = new Map<string, number>();
@@ -658,6 +658,16 @@ export function replacementNotes(catalog: Catalog, slot: EvaluatedChoiceSlot, tr
     return option?.replaces && blocked
       ? [{ trait: option.name, replaced: option.replaces.map((feature) => featureName(catalog, feature)), blocked }] : [];
   });
+}
+
+/** The replaced-feature map of a slot's effective picks, for views that have the slot but not the race and picks. */
+export function slotReplacements(catalog: Catalog, slot: EvaluatedChoiceSlot): Pick<AlternateTraits, 'replaced'> {
+  const replaced = new Map<string, string>();
+  for (const { id, effective } of slot.selected) {
+    const option = effective ? catalog.choiceOptions.find((candidate) => candidate.id === id) : undefined;
+    for (const feature of option?.replaces ?? []) if (!replaced.has(feature)) replaced.set(feature, option!.name);
+  }
+  return { replaced };
 }
 
 /** `Plagueborn replaces Intimidating and Orc ferocity. 8 other traits replace one of those and are unavailable.` */
