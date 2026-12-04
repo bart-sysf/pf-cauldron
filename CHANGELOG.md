@@ -1,3 +1,18 @@
+# [1.62.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.61.0...v1.62.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* let the Statistics card take current ability scores ([b1d27e0](https://github.com/bart-sysf/pf-cauldron/commit/b1d27e04215e761f430866619af2c1624c1151f1))
+* one animal companion in either class order and name item bonuses in the dashboard score line ([bc7bc24](https://github.com/bart-sysf/pf-cauldron/commit/bc7bc244f65c8243313912936dfa5940812d395a))
+* open a new favorite's skill family and assert the Replaces line comes first ([958fef2](https://github.com/bart-sysf/pf-cauldron/commit/958fef2dd99e5074e4b0a5a983c2e967bcf4232b))
+* raged scores, wielder-variant powers, Cutthroat's apprentice, list additions and one Animal companion ([75a5ca2](https://github.com/bart-sysf/pf-cauldron/commit/75a5ca25517d92bec89d9bc80ea426f30ab04975))
+
+
+### Features
+
+* collapsible skill families, raged dashboard scores, alternate-trait notes, material hint and link in share text ([3e0f4cc](https://github.com/bart-sysf/pf-cauldron/commit/3e0f4cc54117ce2300ad135c699a29de14a0c65b))
+
 # [1.61.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.60.0...v1.61.0) (2026-12-04)
 
 
