@@ -68,11 +68,11 @@ describe('catalog', () => {
       ...yamlFiles(armoryRoot, 'adventurers-armory/'), ...yamlFiles(armory2Root, 'adventurers-armory-2/'),
     }));
   }, 10_000);
-  // 94 book feats, plus 32 weapon feats for the wrist launchers and the spring blade.
-  it('owns 100 spells and 126 feats in the Ultimate Intrigue source', () => {
+  // 96 book feats, plus 32 weapon feats for the wrist launchers and the spring blade.
+  it('owns 100 spells and 128 feats in the Ultimate Intrigue source', () => {
     const owned = (kind: 'spells' | 'feats') => Object.values(coreCatalog.sourceIdByKind[kind]).filter((id) => id === 'ui');
     expect(owned('spells')).toHaveLength(100);
-    expect(owned('feats')).toHaveLength(126);
+    expect(owned('feats')).toHaveLength(128);
   });
   it('rejects a castable-spell prerequisite naming an unknown spell', () => {
     const input = ui();

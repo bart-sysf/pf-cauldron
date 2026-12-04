@@ -36,7 +36,7 @@ function witch(level: number, overrides: Partial<CharacterChoices> = {}): Charac
 const sheet = (choices: CharacterChoices) => evaluateCharacter(characterCatalog(coreCatalog, choices), choices);
 const casting = (choices: CharacterChoices) => sheet(choices).progression.classHistory.find(({ id }) => id === 'witch')?.casting;
 const nativeCounts = (choices: CharacterChoices) => {
-  const spells = characterCatalog(coreCatalog, { ...choices, disabledSources: [...(choices.disabledSources ?? []), 'ui', 'uw'] }).spells;
+  const spells = characterCatalog(coreCatalog, { ...choices, disabledSources: [...(choices.disabledSources ?? []), 'arg', 'uc', 'ui', 'uw'] }).spells;
   return Array.from({ length: 10 }, (_, level) => spells.filter(({ levels }) => levels.witch === level).length);
 };
 
@@ -65,7 +65,7 @@ it.each([
 
 it('loads the exact APG and UM native list counts', () => {
   expect(nativeCounts(witch(1, { disabledSources: ['um', 'adventurers-armory-2'] }))).toEqual([16, 24, 34, 32, 30, 28, 26, 22, 22, 15]);
-  expect(nativeCounts(witch(1, { disabledSources: ['adventurers-armory-2'] }))).toEqual([16, 45, 52, 52, 45, 35, 32, 29, 24, 20]);
+  expect(nativeCounts(witch(1, { disabledSources: ['adventurers-armory-2'] }))).toEqual([16, 45, 53, 52, 45, 35, 32, 29, 24, 20]);
   expect(nativeCounts(witch(1, { disabledSources: ['apg'] }))).toEqual(Array(10).fill(0));
 });
 

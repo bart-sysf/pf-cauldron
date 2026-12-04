@@ -1,0 +1,4 @@
+# Pathfinder RPG Ultimate Intrigue Witch levels from the Archives of Nethys class spell list. See PROVENANCE.md.
+kind: spell-levels
+entries:
+  - { spell: deflect-blame, levels: { witch: 3 } }

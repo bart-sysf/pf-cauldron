@@ -12,9 +12,12 @@ summarize the published mechanics in original wording.
 - `feats.yaml` contains 94 feats. `features-feats.yaml` provides four style
   stances. `class-choice-options.yaml` adds four teamwork feats each to the
   cavalier and inquisitor choices.
-- `spells.yaml` contains 49 spells with the levels Cauldron supports. Oracles
+- `spells.yaml` contains 57 spells with the levels Cauldron supports. Oracles
   use cleric levels, and alchemists use extracts. `texts/spells.yaml` contains
-  their stat lines and summaries.
+  their stat lines and summaries. Delectable Flesh, Grasping Vine, Leshy Swarm,
+  Seed Spies, Waft, Wing Bounty, Wing Thorns and Wooden Wing Shield were added
+  on 2026-12-04 from their AoN spell pages, with original summaries; levels of
+  classes Cauldron lacks are left out.
 - `items-gear.yaml` contains 43 mundane items, `items-wondrous.yaml` contains
   10 wondrous items, and `item-abilities.yaml` contains three magic properties.
 

@@ -307,7 +307,7 @@ export function turnedOffExpansionSpell(catalog: Catalog, id: string, action = '
   const overlay = classId === 'witch' ? turnedOff?.[`spell-levels:witch:${id}`] : undefined;
   if (overlay) return { ...overlay, message: inactiveSourceMessage(overlay, action) };
   const sourceId = catalog.sourceIdByKind.spells?.[id];
-  if (!['uc', 'um', 'ui', 'uw'].includes(sourceId ?? '') && !((classId === 'magus' || classId === 'witch') && sourceId === 'apg')) return;
+  if (!['arg', 'uc', 'um', 'ui', 'uw'].includes(sourceId ?? '') && !((classId === 'magus' || classId === 'witch') && sourceId === 'apg')) return;
   const entry = (catalog as Partial<CharacterCatalog>).turnedOff?.[`spells:${id}`];
   if (entry) return { ...entry, message: inactiveSourceMessage(entry, action) };
 }

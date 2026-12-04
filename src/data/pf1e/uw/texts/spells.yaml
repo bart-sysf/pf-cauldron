@@ -513,3 +513,87 @@ entries:
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=With%20the%20Wind"
     description:
       - "Protect the target against involuntary movement from winds below windstorm strength."
+  - id: delectable-flesh
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "creatures in a 15-ft.-radius burst centered on one living creature"
+    duration: "1 minute/level (D)"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Delectable%20Flesh"
+    description:
+      - "Creatures that see or smell the target grow bite and claws and attack it."
+  - id: grasping-vine
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 minute/level (D)"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Grasping%20Vine"
+    description:
+      - "A vine with 20-ft. reach delivers touch spells, carries small objects or works locks at −2."
+  - id: leshy-swarm
+    castingTime: "1 round"
+    components: "V, S, M/DF (a bundle of seeds)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "10-ft.-square swarm of leshys"
+    duration: "1 round/level"
+    save: "none"
+    spellResistance: "no"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Leshy%20Swarm"
+    description:
+      - "A leshy swarm (rat swarm statistics) attacks everyone in its area but you and plants."
+  - id: seed-spies
+    castingTime: "1 round"
+    components: "V, S, M (a drop of honey)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    effect: "up to one seed spy/4 levels"
+    duration: "10 minutes/level (D)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Seed%20Spies"
+    description:
+      - "As insect spies, with drifting seeds that hear but can't see."
+  - id: waft
+    castingTime: "1 standard action"
+    components: "V, S, M (a dandelion seed)"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature/2 levels, no two more than 30 ft. apart"
+    duration: "1 hour/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Waft"
+    description:
+      - "Targets count as two sizes lighter for wind and can drift like levitate or ride the wind."
+  - id: wing-bounty
+    castingTime: "1 standard action"
+    components: "V, S, DF"
+    range: "0 ft."
+    effect: "2d4 berries + 2 berries/level"
+    duration: "1 day/level"
+    save: "none"
+    spellResistance: "no"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Wing%20Bounty"
+    description:
+      - "Berries that work as goodberry; one may be poisonous."
+  - id: wing-thorns
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level"
+    save: "Fortitude (see text)"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Wing%20Thorns"
+    description:
+      - "Two thorned wing attacks and thorn armor spikes; damaged creatures save or are sickened."
+  - id: wooden-wing-shield
+    castingTime: "1 immediate action"
+    components: "S"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level or until you move"
+    save: "none"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Wooden%20Wing%20Shield"
+    description:
+      - "+4 shield bonus to AC until you move."

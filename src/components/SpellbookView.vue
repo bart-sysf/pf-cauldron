@@ -40,6 +40,8 @@ function sourceOf(id: string) {
   if (entry) return `${sourceNames[entry.source as keyof typeof sourceNames] ?? 'Scribed'} · ${formatCoins(-entry.cp)}`;
   const origin = ctx.value.casting.magusSpellOrigins?.[id];
   if (origin) return origin === 'spell-blending' ? 'Spell Blending' : 'Greater Spell Access';
+  const listed = ctx.value.casting.listOrigins?.[id];
+  if (listed) return listed;
   return learned.value.has(id) ? `Level ${Math.max(1, levelOf(id))} pick` : 'Starting cantrip';
 }
 const levels = computed(() => {

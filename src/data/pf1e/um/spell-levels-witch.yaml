@@ -101,3 +101,4 @@ entries:
   - { spell: symbol-of-strife, levels: { witch: 9 } }
   - { spell: symbol-of-vulnerability, levels: { witch: 9 } }
   - { spell: polar-midnight, levels: { witch: 9 } }
+  - { spell: blood-transcription, levels: { witch: 2 } }

@@ -1,0 +1,507 @@
+# Advanced Race Guide spells for supported classes. See PROVENANCE.md.
+kind: spells
+entries:
+  - id: aboleth-s-lung
+    name: "Aboleth's Lung"
+    levels: { cleric: 2, druid: 2, sorcerer: 2, witch: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: absorbing-inhalation
+    name: "Absorbing Inhalation"
+    levels: { alchemist: 4, druid: 4, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: [air]
+  - id: agonizing-rebuke
+    name: "Agonizing Rebuke"
+    levels: { cleric: 3, inquisitor: 3, witch: 3 }
+    school: illusion
+    subschool: phantasm
+    descriptors: [emotion, mind-affecting, pain]
+  - id: alchemical-tinkering
+    name: "Alchemical Tinkering"
+    levels: { cleric: 2, sorcerer: 1, witch: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: ancestral-regression
+    name: "Ancestral Regression"
+    levels: { alchemist: 2, cleric: 2, sorcerer: 3, witch: 2, wizard: 3 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: battle-trance
+    name: "Battle Trance"
+    levels: { alchemist: 3, cleric: 4, inquisitor: 3, ranger: 3, witch: 4 }
+    school: enchantment
+    subschool: compulsion
+    descriptors: [emotion, mind-affecting]
+  - id: bestow-insight
+    name: "Bestow Insight"
+    levels: { bard: 2, cleric: 3, inquisitor: 2, sorcerer: 2, witch: 2, wizard: 2 }
+    school: enchantment
+    subschool: compulsion
+    descriptors: []
+  - id: binding-earth
+    name: "Binding Earth"
+    levels: { druid: 2, witch: 2 }
+    school: transmutation
+    descriptors: [earth]
+    components: { df: required }
+  - id: binding-earth-mass
+    name: "Binding Earth, Mass"
+    levels: { druid: 6, witch: 6 }
+    school: transmutation
+    descriptors: [earth]
+    components: { df: required }
+  - id: black-mark
+    name: "Black Mark"
+    levels: { druid: 7, witch: 7 }
+    school: necromancy
+    descriptors: [curse, fear]
+  - id: blend
+    name: "Blend"
+    levels: { alchemist: 1, druid: 1, magus: 1, ranger: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: illusion
+    subschool: glamer
+    descriptors: []
+  - id: blessing-of-luck-and-resolve
+    name: "Blessing of Luck and Resolve"
+    levels: { cleric: 2, inquisitor: 2, paladin: 2 }
+    school: enchantment
+    subschool: compulsion
+    descriptors: [mind-affecting]
+  - id: blessing-of-luck-and-resolve-mass
+    name: "Blessing of Luck and Resolve, Mass"
+    levels: { cleric: 6, inquisitor: 6, paladin: 4 }
+    school: enchantment
+    subschool: compulsion
+    descriptors: [mind-affecting]
+  - id: blinding-ray
+    name: "Blinding Ray"
+    levels: { cleric: 2, inquisitor: 3, paladin: 2 }
+    school: evocation
+    descriptors: [good, light]
+    components: { df: required }
+  - id: blood-blaze
+    name: "Blood Blaze"
+    levels: { alchemist: 2, cleric: 2, magus: 2, sorcerer: 2, witch: 2, wizard: 2 }
+    school: transmutation
+    descriptors: [fire]
+  - id: blood-scent
+    name: "Blood Scent"
+    levels: { alchemist: 3, cleric: 3, druid: 3, inquisitor: 3, ranger: 2, sorcerer: 3, witch: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: chains-of-fire
+    name: "Chains of Fire"
+    levels: { magus: 6, sorcerer: 6, wizard: 6 }
+    school: evocation
+    descriptors: [fire]
+  - id: cloud-shape
+    name: "Cloud Shape"
+    levels: { druid: 4, ranger: 4, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: [air]
+    components: { df: instead-of-material }
+  - id: commune-with-birds
+    name: "Commune with Birds"
+    levels: { bard: 2, druid: 1, ranger: 1, sorcerer: 2, witch: 2, wizard: 2 }
+    school: divination
+    descriptors: []
+  - id: damnation-stride
+    name: "Damnation Stride"
+    levels: { sorcerer: 5, witch: 5, wizard: 5 }
+    school: conjuration
+    subschool: teleportation
+    descriptors: [fire]
+  - id: death-candle
+    name: "Death Candle"
+    levels: { cleric: 2, inquisitor: 2, witch: 2 }
+    school: necromancy
+    descriptors: [death, evil, fire]
+  - id: death-from-below
+    name: "Death from Below"
+    levels: { bard: 3, sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: []
+  - id: delay-disease
+    name: "Delay Disease"
+    levels: { alchemist: 2, cleric: 2, druid: 2, inquisitor: 2, paladin: 2, ranger: 2, witch: 1 }
+    school: conjuration
+    subschool: healing
+    descriptors: []
+    components: { df: required }
+  - id: earth-glide
+    name: "Earth Glide"
+    levels: { alchemist: 4, druid: 4, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: [earth]
+  - id: enemy-s-heart
+    name: "Enemy's Heart"
+    levels: { cleric: 2, witch: 2 }
+    school: necromancy
+    descriptors: [death, evil]
+  - id: escaping-ward
+    name: "Escaping Ward"
+    levels: { bard: 2, inquisitor: 2, magus: 2, ranger: 2, sorcerer: 2, wizard: 2 }
+    school: abjuration
+    descriptors: []
+  - id: fearsome-duplicate
+    name: "Fearsome Duplicate"
+    levels: { bard: 3, inquisitor: 3, sorcerer: 3, witch: 3, wizard: 3 }
+    school: illusion
+    subschool: figment
+    descriptors: []
+  - id: fins-to-feet
+    name: "Fins to Feet"
+    levels: { druid: 3, sorcerer: 3, witch: 3, wizard: 3 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: fire-trail
+    name: "Fire Trail"
+    levels: { alchemist: 3, magus: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: [fire]
+  - id: firestream
+    name: "Firestream"
+    levels: { magus: 3, sorcerer: 3, wizard: 3 }
+    school: evocation
+    descriptors: [fire]
+  - id: forgetful-slumber
+    name: "Forgetful Slumber"
+    levels: { bard: 4, sorcerer: 4, witch: 4, wizard: 4 }
+    school: enchantment
+    subschool: compulsion
+    descriptors: [mind-affecting]
+  - id: fury-of-the-sun
+    name: "Fury of the Sun"
+    levels: { druid: 2, witch: 2 }
+    school: transmutation
+    descriptors: [curse, fire]
+  - id: ghost-wolf
+    name: "Ghost Wolf"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: conjuration
+    subschool: creation
+    descriptors: []
+  - id: gloomblind-bolts
+    name: "Gloomblind Bolts"
+    levels: { magus: 3, sorcerer: 3, witch: 3, wizard: 3 }
+    school: conjuration
+    subschool: creation
+    descriptors: [shadow]
+  - id: groundswell
+    name: "Groundswell"
+    levels: { cleric: 2, druid: 2, magus: 2, ranger: 2 }
+    school: transmutation
+    descriptors: [earth]
+  - id: gusting-sphere
+    name: "Gusting Sphere"
+    levels: { druid: 2, magus: 2, sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: [air]
+  - id: half-blood-extraction
+    name: "Half-Blood Extraction"
+    levels: { alchemist: 5, cleric: 5, druid: 5, sorcerer: 5, witch: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: healing-warmth
+    name: "Healing Warmth"
+    levels: { alchemist: 4, cleric: 4, druid: 4, inquisitor: 4 }
+    school: abjuration
+    descriptors: []
+  - id: hellmouth-lash
+    name: "Hellmouth Lash"
+    levels: { sorcerer: 4, witch: 4, wizard: 4 }
+    school: transmutation
+    descriptors: [acid, electricity, fire]
+  - id: imbue-with-elemental-might
+    name: "Imbue with Elemental Might"
+    levels: { cleric: 2, magus: 2, sorcerer: 2, wizard: 2 }
+    school: evocation
+    descriptors: []
+  - id: improve-trap
+    name: "Improve Trap"
+    levels: { druid: 3, inquisitor: 3, ranger: 2, sorcerer: 3, witch: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: ironbeard
+    name: "Ironbeard"
+    levels: { cleric: 1, magus: 1, paladin: 1, ranger: 1 }
+    school: transmutation
+    descriptors: []
+  - id: jitterbugs
+    name: "Jitterbugs"
+    levels: { bard: 1, sorcerer: 2, wizard: 2 }
+    school: illusion
+    subschool: figment
+    descriptors: [mind-affecting]
+  - id: karmic-blessing
+    name: "Karmic Blessing"
+    levels: { cleric: 1, witch: 1 }
+    school: divination
+    descriptors: [good]
+  - id: life-channel
+    name: "Life Channel"
+    levels: { cleric: 2 }
+    school: transmutation
+    descriptors: []
+  - id: linebreaker
+    name: "Linebreaker"
+    levels: { alchemist: 1, inquisitor: 1, magus: 1, paladin: 1, ranger: 1 }
+    school: transmutation
+    descriptors: []
+  - id: major-phantom-object
+    name: "Major Phantom Object"
+    levels: { sorcerer: 5, wizard: 5 }
+    school: illusion
+    subschool: shadow
+    descriptors: [shadow]
+  - id: marid-s-mastery
+    name: "Marid's Mastery"
+    levels: { cleric: 1, druid: 1, ranger: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: transmutation
+    descriptors: [water]
+  - id: miasmatic-form
+    name: "Miasmatic Form"
+    levels: { alchemist: 4, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: [air, poison]
+  - id: mighty-fist-of-the-earth
+    name: "Mighty Fist of the Earth"
+    levels: { cleric: 1, druid: 1 }
+    school: conjuration
+    subschool: creation
+    descriptors: [earth]
+    components: { df: required }
+  - id: minor-dream
+    name: "Minor Dream"
+    levels: { alchemist: 2, bard: 3, sorcerer: 3, witch: 2, wizard: 3 }
+    school: illusion
+    subschool: figment
+    descriptors: [mind-affecting]
+  - id: minor-phantom-object
+    name: "Minor Phantom Object"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: illusion
+    subschool: shadow
+    descriptors: [shadow]
+  - id: mudball
+    name: "Mudball"
+    levels: { druid: 1, magus: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: conjuration
+    subschool: creation
+    descriptors: [earth]
+  - id: nereid-s-grace
+    name: "Nereid's Grace"
+    levels: { druid: 1, witch: 1 }
+    school: abjuration
+    descriptors: []
+  - id: nine-lives
+    name: "Nine Lives"
+    levels: { cleric: 8, witch: 8 }
+    school: abjuration
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: nixie-s-lure
+    name: "Nixie's Lure"
+    levels: { bard: 3, druid: 4, sorcerer: 4, witch: 4, wizard: 4 }
+    school: enchantment
+    subschool: charm
+    descriptors: [mind-affecting, sonic]
+  - id: old-salt-s-curse
+    name: "Old Salt's Curse"
+    levels: { druid: 5, witch: 5 }
+    school: necromancy
+    descriptors: [curse]
+  - id: paragon-surge
+    name: "Paragon Surge"
+    levels: { alchemist: 3, cleric: 3, magus: 4, paladin: 4, sorcerer: 3, witch: 3, wizard: 3 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: path-of-the-winds
+    name: "Path of the Winds"
+    levels: { druid: 6, sorcerer: 6, wizard: 6 }
+    school: evocation
+    descriptors: [air]
+  - id: prehensile-pilfer
+    name: "Prehensile Pilfer"
+    levels: { alchemist: 3, bard: 3, magus: 3, sorcerer: 3, wizard: 3 }
+    school: transmutation
+    descriptors: []
+  - id: raging-rubble
+    name: "Raging Rubble"
+    levels: { bard: 3, cleric: 3, druid: 3, sorcerer: 3, witch: 3, wizard: 3 }
+    school: transmutation
+    descriptors: [earth]
+    components: { df: required }
+  - id: recharge-innate-magic
+    name: "Recharge Innate Magic"
+    levels: { alchemist: 1, bard: 1, cleric: 1, druid: 1, inquisitor: 1, magus: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: resilient-reservoir
+    name: "Resilient Reservoir"
+    levels: { magus: 3, paladin: 3, sorcerer: 4, witch: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: sacred-space
+    name: "Sacred Space"
+    levels: { cleric: 2, paladin: 2 }
+    school: evocation
+    descriptors: [good]
+  - id: savage-maw
+    name: "Savage Maw"
+    levels: { cleric: 2, druid: 2, inquisitor: 2, magus: 2, ranger: 1 }
+    school: transmutation
+    descriptors: []
+  - id: scorching-ash-form
+    name: "Scorching Ash Form"
+    levels: { alchemist: 4, sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: [fire]
+  - id: sentry-skull
+    name: "Sentry Skull"
+    levels: { cleric: 2, sorcerer: 2, witch: 2, wizard: 2 }
+    school: necromancy
+    descriptors: [evil]
+  - id: shadow-anchor
+    name: "Shadow Anchor"
+    levels: { bard: 2, sorcerer: 2, witch: 2, wizard: 2 }
+    school: illusion
+    subschool: shadow
+    descriptors: [shadow]
+  - id: shadowy-haven
+    name: "Shadowy Haven"
+    levels: { sorcerer: 4, wizard: 4 }
+    school: transmutation
+    descriptors: []
+  - id: sickening-strikes
+    name: "Sickening Strikes"
+    levels: { alchemist: 2, druid: 2, magus: 3, ranger: 4, witch: 2 }
+    school: transmutation
+    descriptors: [disease]
+  - id: sow-thought
+    name: "Sow Thought"
+    levels: { bard: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: enchantment
+    subschool: compulsion
+    descriptors: [mind-affecting]
+  - id: spawn-ward
+    name: "Spawn Ward"
+    levels: { cleric: 5, inquisitor: 5 }
+    school: necromancy
+    descriptors: []
+  - id: squeeze
+    name: "Squeeze"
+    levels: { alchemist: 2, sorcerer: 2, witch: 2, wizard: 2 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: steal-breath
+    name: "Steal Breath"
+    levels: { bard: 2, druid: 2, sorcerer: 2, witch: 2, wizard: 2 }
+    school: transmutation
+    descriptors: [air]
+  - id: stone-shield
+    name: "Stone Shield"
+    levels: { cleric: 1, druid: 1, magus: 2, sorcerer: 1, wizard: 1 }
+    school: conjuration
+    subschool: creation
+    descriptors: [earth]
+    components: { df: required }
+  - id: strong-wings
+    name: "Strong Wings"
+    levels: { druid: 1, ranger: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: theft-ward
+    name: "Theft Ward"
+    levels: { cleric: 1, inquisitor: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: abjuration
+    descriptors: []
+  - id: toilsome-chant
+    name: "Toilsome Chant"
+    levels: { bard: 1 }
+    school: enchantment
+    subschool: compulsion
+    descriptors: [mind-affecting]
+  - id: touch-of-combustion
+    name: "Touch of Combustion"
+    levels: { druid: 1, inquisitor: 1, magus: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: evocation
+    descriptors: [fire]
+  - id: truespeak
+    name: "Truespeak"
+    levels: { bard: 4, cleric: 6, sorcerer: 5, witch: 5, wizard: 5 }
+    school: divination
+    descriptors: []
+  - id: undine-s-curse
+    name: "Undine's Curse"
+    levels: { sorcerer: 1, witch: 1, wizard: 1 }
+    school: necromancy
+    descriptors: [curse, evil]
+  - id: urban-grace
+    name: "Urban Grace"
+    levels: { alchemist: 1, bard: 1, ranger: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: transmutation
+    descriptors: []
+  - id: veil-of-heaven
+    name: "Veil of Heaven"
+    levels: { paladin: 1 }
+    school: abjuration
+    descriptors: [good]
+    components: { df: required }
+  - id: village-veil
+    name: "Village Veil"
+    levels: { bard: 5, cleric: 5, sorcerer: 5, witch: 5, wizard: 5 }
+    school: illusion
+    subschool: figment
+    descriptors: [mind-affecting]
+  - id: vomit-twin
+    name: "Vomit Twin"
+    levels: { alchemist: 3, magus: 3, sorcerer: 4, wizard: 4 }
+    school: conjuration
+    subschool: creation
+    descriptors: []
+  - id: ward-of-the-season
+    name: "Ward of the Season"
+    levels: { cleric: 4, druid: 3, ranger: 3, witch: 3 }
+    school: abjuration
+    descriptors: []
+  - id: web-bolt
+    name: "Web Bolt"
+    levels: { magus: 1, sorcerer: 1, witch: 1, wizard: 1 }
+    school: conjuration
+    subschool: creation
+    descriptors: []
+  - id: web-cloud
+    name: "Web Cloud"
+    levels: { sorcerer: 4, witch: 4, wizard: 4 }
+    school: conjuration
+    subschool: creation
+    descriptors: []
+  - id: whispering-lore
+    name: "Whispering Lore"
+    levels: { cleric: 2, druid: 1, ranger: 1, witch: 1 }
+    school: divination
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: wind-blades
+    name: "Wind Blades"
+    levels: { druid: 5, magus: 5, sorcerer: 5, witch: 5, wizard: 5 }
+    school: transmutation
+    descriptors: [air]
+  - id: windy-escape
+    name: "Windy Escape"
+    levels: { bard: 1, druid: 1, magus: 1, sorcerer: 1, wizard: 1 }
+    school: transmutation
+    descriptors: [air]
+  - id: winter-feathers
+    name: "Winter Feathers"
+    levels: { cleric: 1, druid: 1, inquisitor: 1, ranger: 1, sorcerer: 1, wizard: 1 }
+    school: abjuration
+    descriptors: []

@@ -263,6 +263,26 @@ entries:
       - { kind: feat, id: weapon-focus-rapier }
     effects:
       - { kind: ability-substitute, ability: dex, from: [str], target: damage, weapon: rapier, attack: melee, oneHanded: true, mode: best }
+  - id: fey-spell-lore
+    name: "Fey Spell Lore"
+    category: general
+    note: "Add ten fey spells to the druid list (see the effect). Prerequisites: Cha 13, Spellcraft 1 rank, ability to cast druid spells."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: skill-ranks, id: spellcraft, value: 1 }
+      - { kind: minimum-class-level, id: druid, value: 1 }
+    effects:
+      - { kind: spell-list, classId: druid, spells: { dancing-lights: 0, confusion-lesser: 1, charm-person: 2, invisibility: 3, bestow-curse: 4, charm-monster: 5, curse-major: 6, cloak-of-dreams: 7, insanity: 8, irresistible-dance: 9 } }
+  - id: fey-spell-versatility
+    name: "Fey Spell Versatility"
+    category: general
+    note: "Pick one enchantment, illusion or curse spell of each level 1–4 from the bard, sorcerer/wizard or witch lists for your ranger list. The choices are permanent. Prerequisites: Cha 13, Spellcraft 1 rank, ability to cast ranger spells."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: skill-ranks, id: spellcraft, value: 1 }
+      - { kind: minimum-class-level, id: ranger, value: 4 }
+    effects:
+      - { kind: spell-list-choice, classId: ranger, levels: [1, 2, 3, 4], fromClasses: [bard, sorcerer, wizard, witch], schools: [enchantment, illusion], descriptors: [curse] }
   - id: fleeting-spell
     name: "Fleeting Spell"
     category: general

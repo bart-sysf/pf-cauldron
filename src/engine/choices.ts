@@ -153,6 +153,8 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
     case 'natural-attack': return `${effect.name} (${effect.damage.medium} ${effect.damageType}) natural attack`;
     case 'casting-score': return `+${effect.value} ${catalog?.classes.find(({ id }) => id === effect.classId)?.name ?? effect.classId} casting ability score with the matching bloodline`;
     case 'domain-caster-level': return `+${effect.value} caster level for the matching domain`;
+    case 'spell-list': return `Adds ${Object.keys(effect.spells).length} spells to the ${catalog?.classes.find(({ id }) => id === effect.classId)?.name ?? effect.classId} spell list`;
+    case 'spell-list-choice': return `Choose ${effect.levels.length} spells for the ${catalog?.classes.find(({ id }) => id === effect.classId)?.name ?? effect.classId} spell list`;
     case 'extra-choice': {
       const name = catalog?.choiceGrants.find(({ id }) => id === effect.grant)?.name ?? effect.grant.replaceAll('-', ' ');
       return `+${effect.count} ${effect.count === 1 ? 'choice' : 'choices'}: ${capital(name)}`;

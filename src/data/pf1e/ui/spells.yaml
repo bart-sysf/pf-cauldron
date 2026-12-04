@@ -134,7 +134,7 @@ entries:
     components: { note: "Focus, tracked manually: ivory statuette of you worth 1,500 gp." }
   - id: deceitful-veneer
     name: "Deceitful Veneer"
-    levels: { bard: 4, inquisitor: 4, witch: 5 }
+    levels: { bard: 4, inquisitor: 4, wizard: 5 }
     school: illusion
     descriptors: []
   - id: deflect-blame
@@ -369,7 +369,7 @@ entries:
     descriptors: [poison]
   - id: pack-empathy
     name: "Pack Empathy"
-    levels: { druid: 3, inquisitor: 3, ranger: 2, sorcerer: 3, witch: 3, wizard: 3 }
+    levels: { druid: 3, inquisitor: 3, ranger: 2, sorcerer: 3, wizard: 3 }
     school: divination
     descriptors: []
   - id: peacebond-greater

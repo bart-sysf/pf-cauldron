@@ -1,0 +1,31 @@
+# Pathfinder RPG Ultimate Combat Alchemist levels from the Archives of Nethys class spell list. See PROVENANCE.md.
+kind: spell-levels
+entries:
+  - { spell: illusion-of-calm, levels: { alchemist: 1 } }
+  - { spell: longshot, levels: { alchemist: 1 } }
+  - { spell: see-alignment, levels: { alchemist: 1 } }
+  - { spell: shock-shield, levels: { alchemist: 1 } }
+  - { spell: ablative-barrier, levels: { alchemist: 2 } }
+  - { spell: animal-aspect, levels: { alchemist: 2 } }
+  - { spell: ant-haul-communal, levels: { alchemist: 2 } }
+  - { spell: bestow-weapon-proficiency, levels: { alchemist: 2 } }
+  - { spell: blistering-invective, levels: { alchemist: 2 } }
+  - { spell: bullet-shield, levels: { alchemist: 2 } }
+  - { spell: certain-grip, levels: { alchemist: 2 } }
+  - { spell: kinetic-reverberation, levels: { alchemist: 2 } }
+  - { spell: touch-injection, levels: { alchemist: 2 } }
+  - { spell: absorb-toxicity, levels: { alchemist: 3 } }
+  - { spell: animal-aspect-greater, levels: { alchemist: 3 } }
+  - { spell: burst-of-speed, levels: { alchemist: 3 } }
+  - { spell: darkvision-communal, levels: { alchemist: 3 } }
+  - { spell: delay-poison-communal, levels: { alchemist: 3 } }
+  - { spell: endure-elements-communal, levels: { alchemist: 3 } }
+  - { spell: protection-from-arrows-communal, levels: { alchemist: 3 } }
+  - { spell: resinous-skin, levels: { alchemist: 3 } }
+  - { spell: resist-energy-communal, levels: { alchemist: 3 } }
+  - { spell: spider-climb-communal, levels: { alchemist: 3 } }
+  - { spell: tongues-communal, levels: { alchemist: 4 } }
+  - { spell: air-walk-communal, levels: { alchemist: 5 } }
+  - { spell: dust-form, levels: { alchemist: 5 } }
+  - { spell: stoneskin-communal, levels: { alchemist: 5 } }
+  - { spell: walk-through-space, levels: { alchemist: 6 } }

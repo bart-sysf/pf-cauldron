@@ -82,7 +82,7 @@ it('blocks Call Truce and applies feat effects', () => {
   const ctx = { abilities: scores({ cha: 15 }), skillRanks: { diplomacy: 5 }, feats: new Set<string>() };
   expect(rules.map((rule) => prerequisiteReason(coreCatalog, rule, ctx)).find(Boolean)).toBe('Requires Persuasive.');
   expect(prerequisiteReason(coreCatalog, rules[0]!, { ...ctx, abilities: scores({ cha: 13 }) })).toBe('Requires Charisma 15.');
-  expect(coreCatalog.feats.filter(({ id }) => coreCatalog.sourceIdByKind.feats[id] === 'ui')).toHaveLength(94 + 32);
+  expect(coreCatalog.feats.filter(({ id }) => coreCatalog.sourceIdByKind.feats[id] === 'ui')).toHaveLength(96 + 32);
   for (const [id, metamagic] of [['fleeting-spell', 0], ['studied-spell', 2], ['stylized-spell', 1], ['tenacious-spell', 1]] as const) {
     expect(feat(id).metamagic).toBe(metamagic);
   }

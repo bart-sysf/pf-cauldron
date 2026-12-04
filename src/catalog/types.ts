@@ -93,7 +93,9 @@ export type Effect =
   | { kind: 'starting-wealth'; gp: number; fixed?: true }
   | { kind: 'natural-attack'; id: string; name: string; damage: { small: string; medium: string }; damageType: string; count?: number; unless?: string }
   | { kind: 'casting-score'; classId: string; value: number; requires: string[] }
-  | { kind: 'domain-caster-level'; options: string[]; value: number };
+  | { kind: 'domain-caster-level'; options: string[]; value: number }
+  | { kind: 'spell-list'; classId: string; spells: Record<string, number> }
+  | { kind: 'spell-list-choice'; classId: string; levels: number[]; fromClasses: string[]; schools?: string[]; descriptors?: string[] };
 
 export const creatureTypes = [
   'aberration', 'animal', 'construct', 'dragon', 'fey', 'humanoid', 'magical beast', 'monstrous humanoid', 'ooze', 'outsider',
