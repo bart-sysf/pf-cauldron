@@ -195,11 +195,12 @@ export function activationRows(catalog: Catalog, choices: CharacterChoices, cast
     const recovery = recoverable && !shownRecovery.has(recoveryKey) && resourceId
       ? { resource: resourceId, kind: definition.reset === 'recharge' ? 'recharge' as const : 'restore' as const,
         label: definition.reset === 'recharge' ? rechargeLabel : `Recover ${definition.event ?? 'allowance'}` } : undefined;
-    const gain = recovery && definition && definition.kind !== 'round-pool' && definition.gain ? { resource: recovery.resource, label: definition.gain } : undefined;
+    const gain = recovery && definition && definition.kind !== 'round-pool' && definition.gain && (balance ?? 0) < definition.capacity
+      ? { resource: recovery.resource, label: definition.gain } : undefined;
     if (recovery) shownRecovery.add(recoveryKey);
     // An empty round pool, such as a spent Hourglass of last chances, reads as such and can't start.
     const drained = poolResource !== undefined && poolResource === resourceId && balance === 0 && !own.some(({ kind }) => kind === 'active');
-    const unmet = placement ?? (cooldown ? `Ready again in ${plural(cooldown.rounds ?? 0, 'round')}.` : drained ? 'No rounds left' : undefined);
+    const unmet = placement ?? (cooldown ? `Ready again in ${plural(cooldown.rounds ?? 0, 'round')}.` : drained ? `No ${definition?.kind === 'charges' ? 'charges' : 'rounds'} left` : undefined);
     return [{
       id, entryKey: entry.key, ...(ref.propertyId ? { propertyId: ref.propertyId } : {}), power: activation.id,
       itemName: ref.ownerName, name: activation.name, action: actionText(activation.action), rules: activation.rules,

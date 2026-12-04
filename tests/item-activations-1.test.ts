@@ -237,6 +237,7 @@ test('the Bottle of shadows spends a charge each round, keeps its charges throug
   expect(balances(killed)).toEqual({ 'shadow-charges': 3 });
   const full = must(restore(catalogOf(killed), killed, 'e0', undefined, 'shadow-charges', 1)).choices;
   expect(balances(full)).toEqual({ 'shadow-charges': 4 });
+  expect(rowOf(full, 'shadow')!.gain).toBeUndefined();
   expect(restore(catalogOf(full), full, 'e0', undefined, 'shadow-charges', 1).ok).toBe(false);
   const sundown = must(restore(catalogOf(slept), slept, 'e0', undefined, 'shadow-charges')).choices;
   expect(balances(sundown)).toEqual({ 'shadow-charges': 4 });
@@ -282,4 +283,15 @@ test('disabling apg hides the APG items\' powers with the items', () => {
   // The Guarding blade is reprinted in Ultimate Equipment, so it stays with its powers.
   expect(rows.filter(({ entryKey }) => entryKey === 'e1').map(({ power }) => power)).toEqual(['guard', 'dance']);
   expect(rows.find(({ entryKey }) => entryKey === 'e2')?.power).toBe('daredevil');
+});
+
+test('the Crown of swords spends its pool each round on the attacker\'s timer and the empty bottle reads No charges left', () => {
+  let choices = inEncounter(fighter([worn('crown-of-swords')]));
+  choices = must(activate(catalogOf(choices), choices, request('e0', 'swords', 'a', { targets: ['Ogre'] }), ids('a'))).choices;
+  expect(choices.session!.itemActivations).toMatchObject([{ target: { name: 'Ogre' }, label: 'Spiritual weapon attacks' }]);
+  expect(balances(choices)).toEqual({ 'swords-rounds': 9 });
+  choices = turn(choices);
+  expect(balances(choices)).toEqual({ 'swords-rounds': 8 });
+  const empty = fighter([{ ...worn('bottle-of-shadows'), activationState: { balances: { 'shadow-charges': 0 } } }]);
+  expect(rowOf(empty, 'shadow')).toMatchObject({ unmet: 'No charges left' });
 });
