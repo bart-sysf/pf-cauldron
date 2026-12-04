@@ -25,11 +25,17 @@ its Archives of Nethys page.
   of Opportunity (antipaladin and mesmerist only) is left out.
   `texts/spells.yaml` holds their stat lines and short descriptions and loads on
   the Spells tab only.
-- `feats.yaml` holds 94 of the book's 104 feats (pp. 75–95). Left out until their
+- `feats.yaml` holds 96 of the book's 104 feats (pp. 75–95). Left out until their
   classes or rules land: Agent of Fear, Notorious Vigilante and Startling
   Getaway (vigilante); Cat and Mouse, Enrage Opponent, Lightning Draw and
-  Structural Strike (swashbuckler); True Deception (master of disguise talent);
-  Fey Spell Lore and Fey Spell Versatility (per-character spell lists).
+  Structural Strike (swashbuckler); True Deception (master of disguise talent).
+- Fey Spell Lore adds its ten spells to that druid's list, and Fey Spell
+  Versatility gives the ranger one pick per spell level 1–4 from the bard,
+  sorcerer/wizard and witch enchantment, illusion and curse spells, which then
+  joins that ranger's list ([AoN](https://aonprd.com/FeatDisplay.aspx?ItemName=Fey%20Spell%20Lore)).
+- `spell-levels-witch.yaml` adds Deflect Blame as witch 3. Corrections from the
+  AoN spell pages (2026-12-03): Deceitful Veneer is wizard 5, not witch 5, and
+  Pack Empathy is not a witch spell.
 - Fencing Grace and Starry Grace now use Dexterity for damage when it gives the higher modifier and the other hand is free.
 - `features-feats.yaml` holds one stance per style feat (Fox, Owl and Street
   Style). The combat Options panel switches it on and off.

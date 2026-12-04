@@ -23,6 +23,13 @@ the [Open Game License](../core/OGL-1.0a.txt). All files were collected on
   level, with those levels only. Communal spells take their school and
   descriptors from the spell they extend. `texts/spells.yaml` holds their stat
   lines and descriptions and loads on the Spells tab only.
+- Nine spells without a Core-class level were added on 2026-12-04 from their
+  AoN spell pages, with original summaries: Abjuring Step, the six bomb
+  admixtures (Caging, Languid, Lightning Lash, Shadow, Targeted and Viper),
+  Mask Dweomer (Communal) and Mutagenic Touch. That makes 145 spells.
+  `spell-levels-alchemist.yaml`, `spell-levels-magus.yaml` and
+  `spell-levels-witch.yaml` add the 28 alchemist, 31 magus and 43 witch levels
+  of the AoN class spell lists (read 2026-12-03).
   [UC spell lists](https://legacy.aonprd.com/ultimateCombat/ultimateCombatSpellLists.html) · [UC spell index](https://legacy.aonprd.com/ultimateCombat/ultimateCombatSpellIndex.html)
 - `items-firearms.yaml` holds the 21 firearms (16 early, 5 advanced) and 11
   kinds of firearm ammunition from the firearms chapter, at emerging-guns

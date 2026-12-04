@@ -1387,3 +1387,94 @@ entries:
       - "The daggers serving as focus of this spell take on a deadly sharpness as they animate and spin around you, creating a 5-foot-radius emanation of spinning mithral blades that moves with you. Any creature that starts its turn within the area of the spinning blades takes 1d4 points of damage for every two caster levels (maximum 10d4 at 20th level) and the damage bypasses DR/silver."
       - "Furthermore, the daggers ward off some attacks, in a way similar to the warding weapon spell. While subject to this spell, you do not provoke attacks of opportunity for casting spells, even from creatures with the Disruptive feat. Creatures with the Spellbreaker feat can easily bypass this defensive property, though they still take damage from the spell. Your casting (even failing to cast defensively) still provokes attacks of opportunity from creatures with that feat."
       - "Lastly, the blades that serve as the focus for this spell can be enchanted for greater effect. When all of the blades share the same enhancement bonus and special weapon qualities, a creature that is damaged by this spell is also treated as if hit by one of these weapons. For example, if a 12th-level magus casts this spell using four +1 frost mithral daggers as focus, the damage dealt by the blades would be 6d4+1 plus 1d6 cold damage, as long as the daggers were commanded to be sheathed in ice. No matter the modifications made to the focus weapons, they must always be mithral daggers. No other type of weapons can serve as a focus for this spell."
+  - id: abjuring-step
+    castingTime: "1 standard action"
+    components: "V, S, M (a rabbit's foot)"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level or until discharged"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Abjuring%20Step"
+    description:
+      - "Take two 5-ft. steps a round without provoking; it ends when you attack or move farther."
+  - id: caging-bomb-admixture
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Caging%20Bomb%20Admixture"
+    description:
+      - "A direct bomb hit traps creatures in a force cage the size of the splash (hardness 20, 20 hp per alchemist level)."
+  - id: languid-bomb-admixture
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level"
+    save: "Will negates"
+    spellResistance: "yes"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Languid%20Bomb%20Admixture"
+    description:
+      - "A bomb hit fatigues up to four creatures that fail a Will save."
+  - id: lightning-lash-bomb-admixture
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level"
+    save: "Reflex"
+    spellResistance: "see text"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Lightning%20Lash%20Bomb%20Admixture"
+    description:
+      - "Creatures hit by your bomb take 1d6 electricity whenever they move more than 5 ft. unless they save."
+  - id: mask-dweomer-communal
+    castingTime: "1 standard action"
+    components: "V, S, M (a piece of gauze)"
+    range: "touch"
+    target: "creatures or objects touched"
+    duration: "1 day/level (D)"
+    save: "none"
+    spellResistance: "no"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Mask%20Dweomer%2C%20Communal"
+    description:
+      - "As mask dweomer, with the days divided among the targets."
+  - id: mutagenic-touch
+    castingTime: "1 standard action"
+    components: "V, S, M (a whole fingernail)"
+    range: "touch"
+    target: "creature touched"
+    duration: "special"
+    save: "Fortitude negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Mutagenic%20Touch"
+    description:
+      - "Pass your mutagen to a creature at half the physical bonus and twice the mental penalty."
+  - id: shadow-bomb-admixture
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level"
+    save: "Fortitude"
+    spellResistance: "see text"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Shadow%20Bomb%20Admixture"
+    description:
+      - "Creatures hit by your bomb that fail a save treat everything as concealed and are concealed themselves."
+  - id: targeted-bomb-admixture
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Targeted%20Bomb%20Admixture"
+    description:
+      - "Bombs lose their splash but add twice your Int modifier to damage."
+  - id: viper-bomb-admixture
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "personal"
+    target: "you"
+    duration: "1 round/level"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Viper%20Bomb%20Admixture"
+    description:
+      - "Bomb hits release vipers that bite once (1d4 + Int and viper poison)."

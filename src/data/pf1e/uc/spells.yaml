@@ -728,3 +728,52 @@ entries:
     levels: { sorcerer: 5, wizard: 5 }
     school: abjuration
     descriptors: []
+  - id: abjuring-step
+    name: "Abjuring Step"
+    levels: { alchemist: 1, bard: 1, magus: 1, sorcerer: 1, wizard: 1 }
+    school: abjuration
+    descriptors: [force]
+  - id: caging-bomb-admixture
+    name: "Caging Bomb Admixture"
+    levels: { alchemist: 6 }
+    school: evocation
+    descriptors: [force]
+  - id: languid-bomb-admixture
+    name: "Languid Bomb Admixture"
+    levels: { alchemist: 5 }
+    school: enchantment
+    subschool: compulsion
+    descriptors: [mind-affecting]
+  - id: lightning-lash-bomb-admixture
+    name: "Lightning Lash Bomb Admixture"
+    levels: { alchemist: 3 }
+    school: evocation
+    descriptors: [electricity]
+  - id: mask-dweomer-communal
+    name: "Mask Dweomer, Communal"
+    levels: { witch: 2 }
+    school: illusion
+    subschool: glamer
+    descriptors: []
+  - id: mutagenic-touch
+    name: "Mutagenic Touch"
+    levels: { alchemist: 4 }
+    school: transmutation
+    descriptors: []
+  - id: shadow-bomb-admixture
+    name: "Shadow Bomb Admixture"
+    levels: { alchemist: 2 }
+    school: conjuration
+    subschool: creation
+    descriptors: []
+  - id: targeted-bomb-admixture
+    name: "Targeted Bomb Admixture"
+    levels: { alchemist: 1 }
+    school: transmutation
+    descriptors: []
+  - id: viper-bomb-admixture
+    name: "Viper Bomb Admixture"
+    levels: { alchemist: 4 }
+    school: conjuration
+    subschool: creation
+    descriptors: []

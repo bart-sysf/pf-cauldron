@@ -25,25 +25,26 @@ const spell = (id: string) => coreCatalog.spells.find((entry) => entry.id === id
 const learned = (choices: CharacterChoices) =>
   sheet(choices).progression.classHistory.find(({ id }) => id === choices.classId)?.casting?.learned.map(({ id }) => id);
 
-it('bundles 226 UM spells by default and loads their individual spell texts', () => {
+it('bundles 227 UM spells by default and loads their individual spell texts', () => {
   expect(coreCatalog.manifests).toContainEqual(expect.objectContaining({ id: 'um', book }));
   const catalog = characterCatalog(coreCatalog, character('wizard', { disabledSources: ['uc'] }));
   const spells = catalog.spells.filter(({ id }) => catalog.sourceIdByKind.spells[id] === 'um');
-  expect(spells).toHaveLength(226);
-  expect(new Set(spells.map(({ id }) => id)).size).toBe(226);
+  expect(spells).toHaveLength(227);
+  expect(new Set(spells.map(({ id }) => id)).size).toBe(227);
   expect(catalog.spells.some(({ id }) => id === 'litany-of-sloth')).toBe(false);
   const texts = allSpellTexts();
   for (const { id, levels } of spells) {
     expect(Object.keys(levels).length, id).toBeGreaterThan(0);
-    expect(texts.get(id)?.source, id).toContain('https://legacy.aonprd.com/ultimateMagic/spells/');
+    // Oracle's Vessel was added later from its current AoN page.
+    expect(texts.get(id)?.source, id).toContain(id === 'oracle-s-vessel' ? 'https://aonprd.com/SpellDisplay.aspx' : 'https://legacy.aonprd.com/ultimateMagic/spells/');
   }
   expect(texts.get('cold-ice-strike')).toMatchObject({ range: '30 ft.', area: '30-ft. line' });
 });
 
 it('uses the corrected class levels and descriptors', () => {
-  expect(spell('blood-transcription')?.levels).toEqual({ wizard: 2, magus: 2 });
+  expect(spell('blood-transcription')?.levels).toEqual({ wizard: 2, magus: 2, alchemist: 2, investigator: 2, witch: 2 });
   expect(spell('haunting-mists')?.levels.bard).toBe(2);
-  expect(spell('oracle-s-vessel')).toBeUndefined();
+  expect(spell('oracle-s-vessel')?.levels).toEqual({ oracle: 4 });
   expect(spell('ear-piercing-scream')).toMatchObject({
     school: 'evocation', descriptors: ['sonic'], levels: { bard: 1, inquisitor: 1, sorcerer: 1, wizard: 1 },
   });

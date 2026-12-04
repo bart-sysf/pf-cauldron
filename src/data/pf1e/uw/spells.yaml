@@ -283,3 +283,48 @@ entries:
     levels: { druid: 2, magus: 2, ranger: 2, sorcerer: 2, wizard: 2 }
     school: abjuration
     descriptors: [air]
+  - id: delectable-flesh
+    name: "Delectable Flesh"
+    levels: { druid: 7, sorcerer: 6, witch: 6, wizard: 6 }
+    school: transmutation
+    subschool: polymorph
+    descriptors: [mind-affecting]
+  - id: grasping-vine
+    name: "Grasping Vine"
+    levels: { alchemist: 2, druid: 2, ranger: 2, sorcerer: 2, witch: 2, wizard: 2 }
+    school: transmutation
+    descriptors: []
+  - id: leshy-swarm
+    name: "Leshy Swarm"
+    levels: { bard: 3, druid: 3, sorcerer: 3, wizard: 3 }
+    school: conjuration
+    subschool: summoning
+    descriptors: []
+    components: { df: instead-of-material }
+  - id: seed-spies
+    name: "Seed Spies"
+    levels: { druid: 2, ranger: 2, sorcerer: 3, witch: 3, wizard: 3 }
+    school: divination
+    descriptors: []
+  - id: waft
+    name: "Waft"
+    levels: { cleric: 5, druid: 5, magus: 5, sorcerer: 5, wizard: 5 }
+    school: transmutation
+    descriptors: []
+  - id: wing-bounty
+    name: "Wing Bounty"
+    levels: { druid: 2 }
+    school: conjuration
+    subschool: creation
+    descriptors: []
+    components: { df: required }
+  - id: wing-thorns
+    name: "Wing Thorns"
+    levels: { alchemist: 3, druid: 3, magus: 4, witch: 3 }
+    school: transmutation
+    descriptors: [poison]
+  - id: wooden-wing-shield
+    name: "Wooden Wing Shield"
+    levels: { druid: 4, magus: 5 }
+    school: transmutation
+    descriptors: []

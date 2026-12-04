@@ -1,0 +1,34 @@
+# Pathfinder RPG Ultimate Combat Magus levels from the Archives of Nethys class spell list. See PROVENANCE.md.
+kind: spell-levels
+entries:
+  - { spell: illusion-of-calm, levels: { magus: 1 } }
+  - { spell: jury-rig, levels: { magus: 1 } }
+  - { spell: lock-gaze, levels: { magus: 1 } }
+  - { spell: longshot, levels: { magus: 1 } }
+  - { spell: mirror-strike, levels: { magus: 1 } }
+  - { spell: negative-reaction, levels: { magus: 1 } }
+  - { spell: reinforce-armaments, levels: { magus: 1 } }
+  - { spell: returning-weapon, levels: { magus: 1 } }
+  - { spell: shock-shield, levels: { magus: 1 } }
+  - { spell: unerring-weapon, levels: { magus: 1 } }
+  - { spell: warding-weapon, levels: { magus: 1 } }
+  - { spell: ablative-barrier, levels: { magus: 2 } }
+  - { spell: animal-aspect, levels: { magus: 2 } }
+  - { spell: bestow-weapon-proficiency, levels: { magus: 2 } }
+  - { spell: brow-gasher, levels: { magus: 2 } }
+  - { spell: effortless-armor, levels: { magus: 2 } }
+  - { spell: mount-communal, levels: { magus: 2 } }
+  - { spell: pilfering-hand, levels: { magus: 2 } }
+  - { spell: reinforce-armaments-communal, levels: { magus: 2 } }
+  - { spell: reloading-hands, levels: { magus: 2 } }
+  - { spell: returning-weapon-communal, levels: { magus: 2 } }
+  - { spell: tactical-acumen, levels: { magus: 2 } }
+  - { spell: telekinetic-assembly, levels: { magus: 2 } }
+  - { spell: twisted-space, levels: { magus: 2 } }
+  - { spell: animal-aspect-greater, levels: { magus: 3 } }
+  - { spell: burst-of-speed, levels: { magus: 3 } }
+  - { spell: locate-weakness, levels: { magus: 3 } }
+  - { spell: pellet-blast, levels: { magus: 4 } }
+  - { spell: wreath-of-blades, levels: { magus: 4 } }
+  - { spell: symbol-of-striking, levels: { magus: 5 } }
+  - { spell: walk-through-space, levels: { magus: 6 } }

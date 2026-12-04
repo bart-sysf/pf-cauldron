@@ -2251,3 +2251,14 @@ entries:
     source: "https://legacy.aonprd.com/ultimateMagic/spells/cacklingSkull.html"
     description:
       - "Set a trigger as for Magic Mouth. When triggered, the skull cackles and listeners who fail the save are shaken for 1d4 rounds."
+  - id: oracle-s-vessel
+    castingTime: "1 standard action"
+    components: "V, S"
+    range: "close (25 ft. + 5 ft./2 levels)"
+    target: "one creature"
+    duration: "1 minute/level"
+    save: "Will negates (harmless)"
+    spellResistance: "yes (harmless)"
+    source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Oracle's%20Vessel"
+    description:
+      - "The target gains your oracle curse's benefits without its penalties."

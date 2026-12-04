@@ -1,0 +1,33 @@
+# Pathfinder RPG Ultimate Magic Alchemist levels from the Archives of Nethys class spell list. See PROVENANCE.md.
+kind: spell-levels
+entries:
+  - { spell: anticipate-peril, levels: { alchemist: 1 } }
+  - { spell: polypurpose-panacea, levels: { alchemist: 1 } }
+  - { spell: vocal-alteration, levels: { alchemist: 1 } }
+  - { spell: youthful-appearance, levels: { alchemist: 1 } }
+  - { spell: acute-senses, levels: { alchemist: 2 } }
+  - { spell: blood-transcription, levels: { alchemist: 2 } }
+  - { spell: defensive-shock, levels: { alchemist: 2 } }
+  - { spell: ghostly-disguise, levels: { alchemist: 2 } }
+  - { spell: skinsend, levels: { alchemist: 2 } }
+  - { spell: age-resistance-lesser, levels: { alchemist: 3 } }
+  - { spell: burrow, levels: { alchemist: 3 } }
+  - { spell: countless-eyes, levels: { alchemist: 3 } }
+  - { spell: eruptive-pustules, levels: { alchemist: 3 } }
+  - { spell: marionette-possession, levels: { alchemist: 3 } }
+  - { spell: monstrous-physique-i, levels: { alchemist: 3 } }
+  - { spell: undead-anatomy-i, levels: { alchemist: 3 } }
+  - { spell: age-resistance, levels: { alchemist: 4 } }
+  - { spell: darkvision-greater, levels: { alchemist: 4 } }
+  - { spell: echolocation, levels: { alchemist: 4 } }
+  - { spell: false-life-greater, levels: { alchemist: 4 } }
+  - { spell: monstrous-physique-ii, levels: { alchemist: 4 } }
+  - { spell: touch-of-slime, levels: { alchemist: 4 } }
+  - { spell: vermin-shape-i, levels: { alchemist: 4 } }
+  - { spell: vitriolic-mist, levels: { alchemist: 4 } }
+  - { spell: age-resistance-greater, levels: { alchemist: 5 } }
+  - { spell: monstrous-physique-iii, levels: { alchemist: 5 } }
+  - { spell: undead-anatomy-ii, levels: { alchemist: 5 } }
+  - { spell: vermin-shape-ii, levels: { alchemist: 5 } }
+  - { spell: monstrous-physique-iv, levels: { alchemist: 6 } }
+  - { spell: undead-anatomy-iii, levels: { alchemist: 6 } }

@@ -1,0 +1,46 @@
+# Pathfinder RPG Ultimate Combat Witch levels from the Archives of Nethys class spell list. See PROVENANCE.md.
+kind: spell-levels
+entries:
+  - { spell: air-bubble, levels: { witch: 1 } }
+  - { spell: compel-hostility, levels: { witch: 1 } }
+  - { spell: damp-powder, levels: { witch: 1 } }
+  - { spell: jury-rig, levels: { witch: 1 } }
+  - { spell: lock-gaze, levels: { witch: 1 } }
+  - { spell: negative-reaction, levels: { witch: 1 } }
+  - { spell: peacebond, levels: { witch: 1 } }
+  - { spell: reinforce-armaments, levels: { witch: 1 } }
+  - { spell: unerring-weapon, levels: { witch: 1 } }
+  - { spell: weaken-powder, levels: { witch: 1 } }
+  - { spell: adoration, levels: { witch: 2 } }
+  - { spell: bestow-weapon-proficiency, levels: { witch: 2 } }
+  - { spell: destabilize-powder, levels: { witch: 2 } }
+  - { spell: frost-fall, levels: { witch: 2 } }
+  - { spell: mount-communal, levels: { witch: 2 } }
+  - { spell: qualm, levels: { witch: 2 } }
+  - { spell: recoil-fire, levels: { witch: 2 } }
+  - { spell: reinforce-armaments-communal, levels: { witch: 2 } }
+  - { spell: returning-weapon, levels: { witch: 2 } }
+  - { spell: stabilize-powder, levels: { witch: 2 } }
+  - { spell: thunder-fire, levels: { witch: 2 } }
+  - { spell: delay-poison-communal, levels: { witch: 3 } }
+  - { spell: flash-fire, levels: { witch: 3 } }
+  - { spell: healing-thief, levels: { witch: 3 } }
+  - { spell: hostile-levitation, levels: { witch: 3 } }
+  - { spell: locate-weakness, levels: { witch: 3 } }
+  - { spell: pup-shape, levels: { witch: 3 } }
+  - { spell: returning-weapon-communal, levels: { witch: 3 } }
+  - { spell: absorb-toxicity, levels: { witch: 4 } }
+  - { spell: debilitating-portent, levels: { witch: 4 } }
+  - { spell: named-bullet, levels: { witch: 4 } }
+  - { spell: tongues-communal, levels: { witch: 4 } }
+  - { spell: hostile-juxtaposition, levels: { witch: 5 } }
+  - { spell: summoner-conduit, levels: { witch: 5 } }
+  - { spell: symbol-of-striking, levels: { witch: 5 } }
+  - { spell: wreath-of-blades, levels: { witch: 5 } }
+  - { spell: dust-form, levels: { witch: 6 } }
+  - { spell: named-bullet-greater, levels: { witch: 6 } }
+  - { spell: hostile-juxtaposition-greater, levels: { witch: 7 } }
+  - { spell: walk-through-space, levels: { witch: 7 } }
+  - { spell: frightful-aspect, levels: { witch: 8 } }
+  - { spell: heroic-invocation, levels: { witch: 9 } }
+  - { spell: mind-blank-communal, levels: { witch: 9 } }

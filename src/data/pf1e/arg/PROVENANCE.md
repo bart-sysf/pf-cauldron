@@ -42,12 +42,23 @@ no regional human languages. Changeling starting language is Common, and
 Draconic appears once for nagaji as a starting language.
 
 Not included yet: alternate racial traits, racial
-favored class options, feats, spells and archetypes, the age,
+favored class options, feats and archetypes, the age,
 height and weight tables, and the Race Builder. Race point values appear only
 on the Race Builder's example page and are not used.
 
 The Advanced Race Guide is on for new characters. Turn it off per character in
 Sources.
+
+## Spells
+
+`spells.yaml` holds the book's 92 spells and `texts/spells.yaml` their stat
+lines with original one-sentence summaries, collected on 2026-12-03 from their
+[Archives of Nethys spell pages](https://aonprd.com/SpellDisplay.aspx?ItemName=Blend).
+Levels list only the classes Cauldron has; the investigator uses the alchemist
+levels. The race a spell is associated with is noted in its text and doesn't
+restrict it: AoN's class lists include these spells for every race. Vomit Twin
+uses the creation subschool, and Hellmouth Lash lists the three energy
+descriptors it can take. Potions of these spells are not included.
 
 ## Weapons and ammunition
 
