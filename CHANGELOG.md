@@ -1,3 +1,12 @@
+# [1.61.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.60.0...v1.61.0) (2026-12-04)
+
+
+### Features
+
+* add feat spell list additions and oracle-only spells ([1571c5b](https://github.com/bart-sysf/pf-cauldron/commit/1571c5be62f8ecf78a5ae66d84f5c878b0d9f142))
+* add the Advanced Race Guide spells and the missing class spell levels ([578cfbf](https://github.com/bart-sysf/pf-cauldron/commit/578cfbf0976e63282bea3a6d4e8702acc5c06574))
+* show the Fey Spell Versatility origin and describe the expanded lists ([5a2188d](https://github.com/bart-sysf/pf-cauldron/commit/5a2188d8ea63a9a9f609827f4b98bdff52307196))
+
 # [1.60.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.59.0...v1.60.0) (2026-12-04)
 
 
