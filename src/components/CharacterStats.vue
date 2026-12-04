@@ -6,7 +6,8 @@ import { conditionalAmount, vsText } from '../engine/features';
 type Result = ReturnType<typeof evaluateCharacter>;
 const props = defineProps<{
   stats: Result['stats'];
-  abilities?: Result['abilities'];
+  /** Built or current scores: the dashboard passes the current ones, such as raged Strength. */
+  abilities?: Record<keyof Result['abilities'], { score: number | null; modifier: number | null }>;
   /** A line under a score that differs from the built one, such as `18 +4 Rage`. */
   abilityLines?: Partial<Record<keyof Result['abilities'], string>>;
   iterativeAttacks: number[];
