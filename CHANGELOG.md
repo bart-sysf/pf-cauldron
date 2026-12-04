@@ -1,3 +1,15 @@
+# [1.63.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.62.0...v1.63.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* apply Iomedaen Enforcer damage reduction against chaos ([9e3851f](https://github.com/bart-sysf/pf-cauldron/commit/9e3851f58316560d5357122974902a09f0e5f0cd))
+
+
+### Features
+
+* add Arcane and Divine Anthology packs ([4f4292d](https://github.com/bart-sysf/pf-cauldron/commit/4f4292d6989237bfca70674d4bfec4df101c49b1))
+
 # [1.62.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.61.0...v1.62.0) (2026-12-04)
 
 
