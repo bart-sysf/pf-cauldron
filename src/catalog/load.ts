@@ -458,6 +458,9 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         references(`${at}.requires`, effect.requires, new Set([...optionIds, ...featureIds]));
       }
       if (effect.kind === 'domain-caster-level') references(`${at}.options`, effect.options, optionIds);
+      if (effect.kind === 'spell-list' || effect.kind === 'spell-list-choice') references(`${at}.classId`, [effect.classId], classes);
+      if (effect.kind === 'spell-list') references(`${at}.spells`, Object.keys(effect.spells), spellIndexes);
+      if (effect.kind === 'spell-list-choice') references(`${at}.fromClasses`, effect.fromClasses, classes);
       if (effect.kind === 'skill-substitute') {
         references(`${at}.from`, [effect.from], skills);
         references(`${at}.skills`, effect.skills, skills);

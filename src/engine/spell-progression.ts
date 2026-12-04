@@ -9,6 +9,8 @@ export interface OracleSpellContext { curseLevel: number; favoredSpell?: boolean
 type OracleGrantOrigin = 'mystery' | 'curse' | 'cure' | 'inflict';
 export type MagusSpellOrigin = 'spell-blending' | 'greater-spell-access';
 type SpellLevels = { spellLevels?: Record<string, number> };
+/** A spell a feat adds to one class's list, with its level there and the feat's name. */
+export interface ListAddition { level: number; origin: string }
 const picked = (ids: ReadonlySet<string>, prefix: string) => [...ids].filter(id => id.startsWith(prefix)).map(id => id.slice(prefix.length));
 export const spellLevelFor = (spell: Spell, classId: string, casting?: SpellLevels | null) =>
   casting?.spellLevels?.[spell.id] ?? spell.levels[classId];
@@ -19,7 +21,7 @@ export function oracleLearnableLevel(spell: Spell, features: ReadonlySet<string>
   if (features.has(friendToAnimals) && /^summon-nature-s-ally-(i|ii|iii|iv|v|vi|vii|viii|ix)$/.test(spell.id)) {
     return spell.levels.druid;
   }
-  return spell.levels.cleric;
+  return spell.levels.oracle ?? spell.levels.cleric;
 }
 
 export function learnableSpellLevel(spell: Spell, classId: string, features: ReadonlySet<string>) {
@@ -51,8 +53,9 @@ function oracleAutomaticSpells(catalog: Catalog, level: number, max: number, fea
   return spells;
 }
 
-const eligible = (spell: Spell, cls: CharacterClass, max: number, features: ReadonlySet<string>) => {
-  const level = learnableSpellLevel(spell, cls.id, features);
+const eligible = (spell: Spell, cls: CharacterClass, max: number, features: ReadonlySet<string>,
+  additions?: ReadonlyMap<string, ListAddition>) => {
+  const level = learnableSpellLevel(spell, cls.id, features) ?? additions?.get(spell.id)?.level;
   return level !== undefined && level <= max;
 };
 function rowAt(cls: CharacterClass, level: number) {
@@ -96,6 +99,20 @@ function startingCantrips(catalog: Catalog, classId: string, features: ReadonlyS
     spellLevelFor(spell, classId) === 0 && (spell.id === 'read-magic' || !opposition.has(spell.school)));
 }
 
+/** Spells that owned `spell-list` effects and Fey Spell Versatility picks add to one class's list. */
+export function listAdditions(owned: readonly { effect: Effect; source: string }[], classId: string,
+  picked?: ReadonlyMap<string, ListAddition>) {
+  const result = new Map<string, ListAddition>();
+  for (const { effect, source } of owned) {
+    if (effect.kind !== 'spell-list' || effect.classId !== classId) continue;
+    for (const [spellId, level] of Object.entries(effect.spells)) {
+      if (!result.has(spellId)) result.set(spellId, { level, origin: source });
+    }
+  }
+  for (const [spellId, addition] of picked ?? []) if (!result.has(spellId)) result.set(spellId, addition);
+  return result;
+}
+
 /** Casting-score effects (ARG elemental and fiendish affinities) that apply to one class: any `requires` ID is held. */
 export function castingScoreBonus(owned: readonly { effect: Effect }[], classId: string, holds: (id: string) => boolean) {
   return owned.reduce((sum, { effect }) => effect.kind === 'casting-score' && effect.classId === classId
@@ -127,7 +144,7 @@ export function castingModifier(abilities: Record<AbilityId, { score: number | n
 
 export function classCasting(catalog: Catalog, characterClass: CharacterClass, level: number, score: number | null,
   featureIds: ReadonlySet<string>, learnedIds: ReadonlySet<string>, oracle?: OracleSpellContext,
-  magusOrigins?: ReadonlyMap<string, MagusSpellOrigin>, scoreBonus = 0) {
+  magusOrigins?: ReadonlyMap<string, MagusSpellOrigin>, scoreBonus = 0, additions?: ReadonlyMap<string, ListAddition>) {
   const progression = characterClass.progression;
   const casting = progression?.casting;
   if (!casting) return undefined;
@@ -210,10 +227,24 @@ export function classCasting(catalog: Catalog, characterClass: CharacterClass, l
   const borrowed = magusSpellOrigins && Object.fromEntries(catalog.spells.flatMap((spell) =>
     Object.hasOwn(magusSpellOrigins, spell.id) ? [[spell.id, spell.levels.wizard]] : []));
   const learned = catalog.spells.filter(spell => learnedIds.has(spell.id)
-    && (magusOrigins?.has(spell.id) || eligible(spell, characterClass, maxLevel, featureIds)));
+    && (magusOrigins?.has(spell.id) || eligible(spell, characterClass, maxLevel, featureIds, additions)));
+  // Feat additions never override a level the class already has for the spell.
+  const classLevels: Record<string, number> | undefined = oracleCasting?.spellLevels ?? witchCasting?.spellLevels ?? borrowed;
+  const added: Record<string, number> = {};
+  const listOrigins: Record<string, string> = {};
+  for (const spell of catalog.spells) {
+    const addition = additions?.get(spell.id);
+    if (!addition || classLevels?.[spell.id] !== undefined || spell.levels[characterClass.id] !== undefined) continue;
+    added[spell.id] = addition.level;
+    listOrigins[spell.id] = addition.origin;
+  }
+  const hasAdditions = Object.keys(added).length > 0;
+  const spellLevels = classLevels || hasAdditions ? { ...classLevels, ...added } : undefined;
   return {
     casterLevel, ability: casting.ability as AbilityId, slots, learned, granted, ...oracleCasting, ...witchCasting,
-    ...(borrowed ? { spellLevels: borrowed, magusSpellOrigins } : {}),
+    ...(borrowed ? { magusSpellOrigins } : {}),
+    ...(spellLevels ? { spellLevels } : {}),
+    ...(hasAdditions ? { listOrigins } : {}),
     ...(scoreBonus ? { scoreBonus } : {}),
   };
 }

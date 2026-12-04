@@ -134,6 +134,17 @@ const castingScore = z.strictObject({
 const domainCasterLevel = z.strictObject({
   kind: z.literal('domain-caster-level'), options: z.array(id).min(1), value: z.number().int().min(1).max(10),
 });
+const spellLevel = z.number().int().min(0).max(9);
+/** Adds spells to one class's list at the given levels (Fey Spell Lore). */
+const spellList = z.strictObject({
+  kind: z.literal('spell-list'), classId: id, spells: z.record(id, spellLevel),
+}).refine((effect) => Object.keys(effect.spells).length > 0, { path: ['spells'], message: 'spells must not be empty' });
+/** One chosen spell per listed level joins one class's list (Fey Spell Versatility). */
+const spellListChoice = z.strictObject({
+  kind: z.literal('spell-list-choice'), classId: id, levels: z.array(spellLevel).min(1),
+  fromClasses: z.array(id).min(1), schools: z.array(id).min(1).optional(), descriptors: z.array(id).min(1).optional(),
+}).refine((effect) => effect.schools || effect.descriptors, { path: ['schools'], message: 'needs schools or descriptors' })
+  .refine((effect) => new Set(effect.levels).size === effect.levels.length, { path: ['levels'], message: 'levels must be unique' });
 const substituteTarget = z.enum(['skill', 'fort', 'ref', 'will', 'ac', 'cmb', 'cmd', 'initiative', 'attack', 'damage']);
 const abilitySubstitute = z.strictObject({
   kind: z.literal('ability-substitute'),
@@ -155,6 +166,7 @@ const characterEffect = z.discriminatedUnion('kind', [
   skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
   extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel, abilitySubstitute,
+  spellList, spellListChoice,
 ]);
 
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });

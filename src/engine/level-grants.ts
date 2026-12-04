@@ -36,6 +36,8 @@ export interface LevelGrant {
   options: LevelOption[];
   /** Picks added by feats or items; already part of `count`. */
   extra?: ExtraAllowance;
+  /** A pick joins this class's spell list at this level instead of being learned (Fey Spell Versatility). */
+  listAddition?: { classId: string; level: number; origin: string };
 }
 
 function featToOption(catalog: Catalog, feat: Feat, ignorePrerequisites = false): LevelOption {

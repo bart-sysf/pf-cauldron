@@ -1,4 +1,4 @@
-import { type AbilityId, type Catalog, type CharacterClass } from '../catalog/types';
+import { type AbilityId, type Catalog, type CharacterClass, type Spell } from '../catalog/types';
 import { turnedOffMessage } from '../catalog/character-catalog';
 import type { AdvancementEntry, CharacterChoices } from './character';
 import type { CharacterIssue, EvaluatedChoiceGroup } from './choices';
@@ -12,7 +12,7 @@ import { classEligibility, featSubject, firstPrerequisite, ruleId, type RuleCont
 import { alternateTraits } from './racial-traits';
 import { favoredEffects, favoredOptions, favoredViews } from './favored';
 import { alignedCasters, opposedSpellReason } from './spell-preparation';
-import { castingScoreBonus, classCasting, raceCastingBonus, highestCastableLevel, learnableSpellLevel, spellChoices, spellReplacement, witchPatronSpells, type MagusSpellOrigin, type OracleSpellContext } from './spell-progression';
+import { castingScoreBonus, classCasting, listAdditions, raceCastingBonus, highestCastableLevel, learnableSpellLevel, spellChoices, spellReplacement, witchPatronSpells, type ListAddition, type MagusSpellOrigin, type OracleSpellContext } from './spell-progression';
 import { isWeaponProficient } from './proficiency';
 import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
 import { evaluateScale } from './scale';
@@ -283,6 +283,31 @@ function magusChoices(catalog: Catalog, entry: CharacterClass, level: number, co
   return result;
 }
 
+const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
+
+/** One grant per level of each `spell-list-choice` feat taken at this level (Fey Spell Versatility), and empty grants that keep old picks visible. */
+function listChoiceGrants(catalog: Catalog, selected: ReturnType<typeof evaluateGrants>['selected'], picks: Record<string, string[]>): LevelGrant[] {
+  return catalog.feats.flatMap((feat) => feat.effects.flatMap((effect) => {
+    if (effect.kind !== 'spell-list-choice') return [];
+    const taken = selected.some(({ option }) => option.featId === feat.id);
+    const lowest = (spell: Spell) => Math.min(...effect.fromClasses.flatMap((id) => spell.levels[id] ?? []));
+    return effect.levels.flatMap((level): LevelGrant[] => {
+      const id = `spells:${effect.classId}:fey:${level}`;
+      if (!taken && !picks[id]?.length) return [];
+      return [{
+        id, name: `Fey spell (${ordinal(level)})`, groupId: 'class-features', source: catalog.sourceByKind.feats[feat.id], count: Number(taken),
+        listAddition: { classId: effect.classId, level, origin: feat.name },
+        options: catalog.spells.filter((spell) => spell.levels[effect.classId] === undefined && lowest(spell) === level
+          && (effect.schools?.includes(spell.school) || spell.descriptors.some((descriptor) => effect.descriptors?.includes(descriptor))))
+          .map((spell) => ({
+            id: spell.id, name: spell.name, source: catalog.sourceByKind.spells[spell.id],
+            detail: [`Level ${level}`, spell.school, ...spell.descriptors], effects: [], prerequisites: [],
+          })),
+      }];
+    });
+  }));
+}
+
 // Stays in code: this generates extra choices (spells, talents, feats); it applies no mechanics.
 function secondaryChoices(catalog: Catalog, entry: CharacterClass, classLevel: number,
   selected: ReturnType<typeof evaluateGrants>['selected'], scores: AbilityScores): LevelGrant[] {
@@ -530,6 +555,7 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
       }
     }
     secondary.push(...magusChoices(catalog, entry, classLevel, context, features.selected, scores.int.score, learned));
+    secondary.push(...listChoiceGrants(catalog, features.selected, picks));
     if (context.classLevels?.has('oracle')) {
       const source = catalog.sourceByKind.classes.oracle;
       const weaponContext = { raceId: choices.raceId, proficiencies: new Set(context.proficiencies) };
@@ -607,6 +633,8 @@ interface ProgressState {
   selected: Set<string>;
   learned: Map<string, Set<string>>;
   magusOrigins: Map<string, MagusSpellOrigin>;
+  /** Spells that level-grant picks add to a class's list, by class (Fey Spell Versatility). */
+  listAdditions: Map<string, Map<string, ListAddition>>;
   gnomeOracleRewards: number;
   humanOracleRewards: number;
   oracleWeapons: Map<string, number>;
@@ -624,6 +652,7 @@ function detachedState(initial: ProgressState): ProgressState {
     selected: new Set(initial.selected),
     learned: new Map([...initial.learned.entries()].map(([id, spells]) => [id, new Set(spells)])),
     magusOrigins: new Map(initial.magusOrigins),
+    listAdditions: new Map([...initial.listAdditions].map(([id, spells]) => [id, new Map(spells)])),
     gnomeOracleRewards: initial.gnomeOracleRewards,
     humanOracleRewards: initial.humanOracleRewards,
     oracleWeapons: new Map(initial.oracleWeapons),
@@ -646,7 +675,7 @@ function startingState(catalog: Catalog, choices: CharacterChoices, starting: St
   const oracleWeapons = new Map<string, number>();
   for (const id of alternateTraits(catalog, choices.raceId, choices.picks).optionIds) selected.add(id);
   for (const { grant, option } of grants.selected) {
-    if (grant.id.startsWith('spells:')) learned.add(option.id);
+    if (grant.id.startsWith('spells:') && !grant.listAddition) learned.add(option.id);
     else if (grant.id.startsWith('oracle-favored-weapon:')) oracleWeapons.set(option.id, 1);
     else selected.add(gritSelection(grant.id, option.id));
     if (option.featId) purchasedFeats.push({ id: option.featId, grantId: grant.id, totalLevel: 1, classLevel: 1 });
@@ -660,6 +689,7 @@ function startingState(catalog: Catalog, choices: CharacterChoices, starting: St
     classes: new Map(startingClass(catalog, choices) ? [[choices.classId, 1]] : []),
     learned: new Map([[choices.classId, learned]]), issues: [], extraApplied: new Set(grants.extraApplied),
     magusOrigins: new Map<string, MagusSpellOrigin>(),
+    listAdditions: new Map<string, Map<string, ListAddition>>(),
     gnomeOracleRewards: Number(grants.favored === gnomeOracleReward),
     humanOracleRewards: grants.selected.filter(({ grant }) => grant.id === 'spells:oracle:1:favored').length,
     oracleWeapons,
@@ -728,7 +758,12 @@ function addFeatureChoices(state: ProgressState, entry: CharacterClass, totalLev
   const learned = state.learned.get(entry.id) ?? new Set<string>();
   state.learned.set(entry.id, learned);
   for (const { option, grant } of evaluated.selected) {
-    if (grant.id.startsWith('spells:')) {
+    if (grant.listAddition) {
+      const { classId, level, origin } = grant.listAddition;
+      const additions = state.listAdditions.get(classId) ?? new Map<string, ListAddition>();
+      state.listAdditions.set(classId, additions);
+      additions.set(option.id, { level, origin });
+    } else if (grant.id.startsWith('spells:')) {
       learned.add(option.id);
       if (grant.id === `spells:oracle:${classLevel}:favored`) state.humanOracleRewards++;
       if (grant.id === `spells:magus:${classLevel}:blend`) state.magusOrigins.set(option.id, 'spell-blending');
@@ -988,7 +1023,8 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
       casting: casting && classCasting(catalog, entry, level,
         boosted((id === 'witch' || isExtractCaster(id) ? sheet.scores : state.scores)[casting.ability].score, scoreBonus(id)), context.features ?? new Set(),
         state.learned.get(entry.id) ?? new Set(), { curseLevel: effectiveCurseLevel(state.classes, state.gnomeOracleRewards) },
-        id === 'magus' ? state.magusOrigins : undefined, scoreBonus(id)),
+        id === 'magus' ? state.magusOrigins : undefined, scoreBonus(id),
+        listAdditions(context.owned ?? [], id, state.listAdditions.get(id))),
     }];
   });
   // Only a session with effects needs a second pass to show what the effects change.
