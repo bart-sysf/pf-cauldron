@@ -1095,7 +1095,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
       }), ...featViews,
     ], states: sheet.states, stateChoices: sheet.stateChoices, masteredManeuver, magusManeuvers, grapple,
     baseSaves: { fort: basis.fort, ref: basis.ref, will: basis.will },
-    currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, saveAbilities: sheet.saveAbilities, saveParts: sheet.saveParts,
+    currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, abilitySources: sheet.abilitySources, saveAbilities: sheet.saveAbilities, saveParts: sheet.saveParts,
     rangedParts: sheet.rangedParts, damageParts: sheet.damageParts, meleeDamageParts: sheet.meleeDamageParts,
     baseline: { stats: baseline.stats, scores: baseline.scores, skills: baseline.skills, saveParts: baseline.saveParts },
     automaticLanguages, equipment: sheet.equipment, owned: context.owned ?? [], combatFlags: sheet.combatFlags, uncannyDodge: sheet.uncannyDodge, acParts: sheet.acParts, speedInfo: sheet.speedInfo,

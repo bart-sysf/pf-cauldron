@@ -5,7 +5,7 @@ type Score = { score: number | null };
 interface AbilityResult {
   abilities: Record<AbilityId, Score>;
   currentAbilities: Record<AbilityId, Score>;
-  abilityEffects: Record<AbilityId, { source: string }[]>;
+  abilitySources: Record<AbilityId, { source: string }[]>;
 }
 
 /**
@@ -19,7 +19,7 @@ export function abilityLines(result: AbilityResult): Partial<Record<AbilityId, s
     const now = result.currentAbilities[id].score;
     if (built === null || now === null || built === now) continue;
     const delta = now - built;
-    const sources = [...new Set(result.abilityEffects[id].map(({ source }) => source))].join(', ');
+    const sources = [...new Set(result.abilitySources[id].map(({ source }) => source))].join(', ');
     lines[id] = [built, `${delta > 0 ? '+' : ''}${delta}`, sources].filter((part) => part !== '').join(' ');
   }
   return lines;

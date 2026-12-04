@@ -39,6 +39,13 @@ test('shows current abilities while raging', () => {
   expect(abilityLines(evaluate(barbarian()))).toEqual({});
 });
 
+test('names permanent item bonuses in the dashboard score line', () => {
+  const belted = barbarian({ inventory: inventory([worn('belt-of-giant-strength-4')]) });
+  const name = coreCatalog.items.find(({ id }) => id === 'belt-of-giant-strength-4')!.name;
+  expect(abilityLines(evaluate(belted))).toEqual({ str: `18 +4 ${name}` });
+  expect(abilityLines(evaluate({ ...belted, activeStates: ['rage'] })).str).toBe(`18 +8 Rage, ${name}`);
+});
+
 test('counts the skills of a family', () => {
   expect(familyCount(Array.from({ length: 21 }, () => ({ rank: 0 })))).toBe('21 skills');
   expect(familyCount([...Array.from({ length: 8 }, () => ({ rank: 0 })), { rank: 1 }, { rank: 3 }])).toBe('10 skills, 2 ranked');
@@ -100,6 +107,22 @@ test('gives a cleric and inquisitor with Animal domains one companion', () => {
   const result = evaluate(choices, catalog);
   expect(result.issues.map(({ message }) => message).filter((message) => message.includes('companion'))).toEqual([]);
   expect(evaluateCompanion(catalog, choices, result)).toMatchObject({ entryId: 'wolfdog', level: 2, levelParts: ['Cleric 4', 'Inquisitor 4'] });
+});
+
+test('gives an inquisitor who later takes the cleric Animal domain one companion', () => {
+  const choices = base({
+    raceId: 'human', classId: 'inquisitor', favoredClassIds: ['inquisitor'], deityId: 'erastil', alignment: 'Lawful Neutral',
+    baseScores: { str: 14, dex: 14, con: 14, int: 10, wis: 16, cha: 10 },
+    picks: { 'inquisitor-domain:inquisitor:1': ['inquisitor-domain-animal'] },
+    advancement: [
+      step('inquisitor'), step('inquisitor'), step('inquisitor', { 'inquisitor-companion:inquisitor:4': ['inquisitor-companion-wolfdog'] }),
+      step('cleric', { 'cleric-domain:cleric:1': ['cleric-domain-animal', 'cleric-domain-plant'] }), step('cleric'), step('cleric'), step('cleric'),
+    ],
+  });
+  const catalog = characterCatalog(coreCatalog, choices);
+  const result = evaluate(choices, catalog);
+  expect(result.issues.map(({ message }) => message).filter((message) => message.includes('companion'))).toEqual([]);
+  expect(evaluateCompanion(catalog, choices, result)).toMatchObject({ entryId: 'wolfdog', level: 2, levelParts: ['Inquisitor 4', 'Cleric 4'] });
 });
 
 const wearer = (alignment: string) => base({
