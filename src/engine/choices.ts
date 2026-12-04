@@ -634,3 +634,7 @@ export function changePicks(picks: Picks, groups: EvaluatedChoiceGroup[], comman
   if (!values.length) delete next[slot.id];
   return next;
 }
+
+export function replacementNotes(_catalog: Catalog, _slot: EvaluatedChoiceSlot, _traits: AlternateTraits) {
+  return [] as { trait: string; replaced: string[]; blocked: number }[];
+}

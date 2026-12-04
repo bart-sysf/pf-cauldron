@@ -91,3 +91,7 @@ export function compressFamily<T extends FamilyRow>(skills: T[], favorites: read
     },
   };
 }
+
+export function familyCount(_skills: { rank: number }[]): string {
+  return '';
+}
