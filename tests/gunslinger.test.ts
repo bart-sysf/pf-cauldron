@@ -268,7 +268,7 @@ it('counts down No Name with tracked turns and resets Signature Deed on each new
   expect(applied(second, { deedId: 'no-name-time', rounds: 98 }).session?.grit?.noNameRounds).toBe(1000);
   expect(applied(second, { deedId: 'no-name-time', rounds: 'end' }).session?.grit?.noNameRounds).toBeUndefined();
   expect(rest(catalogOf(second), second, 0).session?.grit).toBeUndefined();
-}, 15_000);
+});
 
 it('puts character-side changes in the same resolved state as the spend', () => {
   const choices = gunslinger(19, {}, { 3: { 'level-feat:character:3': ['mobility'] }, 5: { 'level-feat:character:5': ['leaping-shot-deed'] } });
@@ -282,7 +282,7 @@ it('puts character-side changes in the same resolved state as the spend', () => 
   const stopped = applied(bleeding, { deedId: 'utility-shot', bleedId: 'ongoing:bite' });
   expect(stopped.session).toMatchObject({ effects: ['bleed'], ongoing: [], grit: { points: 2 } });
   expect(applied(stopped, { deedId: 'utility-shot', bleedId: 'bleed' }).session).toMatchObject({ effects: [], rounds: {}, amounts: {} });
-}, 15_000);
+});
 
 it('resolves Secret Stash as a single deed, charging the enabled load price and refusing partial Undo', () => {
   const choices = gunslinger(1, { house: { firearms: 'commonplace', freeAmmo: true }, trackTurns: false });
