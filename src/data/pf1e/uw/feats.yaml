@@ -87,6 +87,14 @@ entries:
       - { kind: skill-ranks, id: handle-animal, value: 1 }
       - { kind: any-of, rules: [{ kind: class-feature, id: druid-bond-companion }, { kind: class-feature, id: ranger-bond-animal }, { kind: class-feature, id: cavalier-mount }, { kind: class-feature, id: samurai-mount }, { kind: class-feature, id: paladin-bond-mount }, { kind: class-feature, id: oracle-revelation-nature-bonded-mount }], label: "an animal companion or mount" }
     effects: []
+  - id: boon-companion
+    name: "Boon Companion"
+    category: general
+    repeatable: true
+    note: "Your animal companion's or familiar's abilities count your class level as 4 higher, up to your character level."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: class-feature, id: druid-bond-companion }, { kind: class-feature, id: druid-bond-animal }, { kind: class-feature, id: ranger-bond-animal }, { kind: class-feature, id: cleric-domain-animal }, { kind: class-feature, id: inquisitor-domain-animal }, { kind: class-feature, id: cavalier-mount }, { kind: class-feature, id: samurai-mount }, { kind: class-feature, id: paladin-bond-mount }, { kind: class-feature, id: oracle-revelation-nature-bonded-mount }, { kind: class-feature, id: wizard-bond-familiar }, { kind: class-feature, id: sorcerer-bond-familiar }, { kind: class-feature, id: magus-arcana-familiar }, { kind: class-feature, id: witch-familiar-bond }], label: "Animal companion or familiar class feature" }
+    effects: []
   - id: branch-pounce
     name: "Branch Pounce"
     category: combat

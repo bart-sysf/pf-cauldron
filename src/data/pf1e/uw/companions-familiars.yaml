@@ -1,0 +1,697 @@
+# Ultimate Wilderness familiars (UW pp. 190-209). See PROVENANCE.md.
+# `skills` are the stat-block totals, `racial` the unconditional racial bonuses in them.
+kind: companions
+entries:
+  - id: arctic-fox
+    name: "Arctic fox"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 40 }
+    naturalArmor: 0
+    abilities: { str: 9, dex: 17, con: 11, int: 2, wis: 12, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision", "Scent", "Acrobatics +11 to jump", "Survival +5 tracking by scent", "+4 Stealth in snow"]
+    skills: { acrobatics: 3, perception: 8, survival: 1 }
+  - id: arctic-hare
+    name: "Arctic hare"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 50 }
+    naturalArmor: 0
+    abilities: { str: 3, dex: 16, con: 9, int: 2, wis: 12, cha: 5 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision", "+4 Stealth in snow"]
+    skills: { stealth: 15 }
+  - id: arctic-tern
+    name: "Arctic tern"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 10, fly: 40, flyManeuver: "average" }
+    naturalArmor: 0
+    abilities: { str: 2, dex: 15, con: 7, int: 2, wis: 14, cha: 5 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision"]
+    skills: { fly: 9, perception: 6 }
+  - id: armadillo
+    name: "Armadillo"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 30, burrow: 5 }
+    naturalArmor: 2
+    abilities: { str: 4, dex: 15, con: 11, int: 2, wis: 12, cha: 9 }
+    attacks:
+      - { name: "Claw", count: 1, damage: "1d2" }
+    special: ["Scent", "Natural diver (holds breath 6 minutes)", "Protective ball (swift: NA +3, speed 0)", "-8 on sight-based Perception"]
+    skills: { perception: 8, swim: 1 }
+    racial: { swim: 4 }
+  - id: butterfly
+    name: "Butterfly"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 5, fly: 30, flyManeuver: "average" }
+    naturalArmor: 0
+    abilities: { str: 1, dex: 13, con: 4, int: 0, wis: 12, cha: 7 }
+    attacks: []
+    special: ["Mindless", "Darkvision 60 ft.", "Scent", "Immune to mind-affecting effects"]
+    skills: { fly: 7 }
+  - id: moth
+    name: "Moth"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 5, fly: 30, flyManeuver: "average" }
+    naturalArmor: 0
+    abilities: { str: 1, dex: 13, con: 4, int: 0, wis: 12, cha: 7 }
+    attacks: []
+    special: ["Mindless", "Darkvision 60 ft.", "Scent", "Immune to mind-affecting effects"]
+    skills: { fly: 7 }
+  - id: margay-cat
+    name: "Margay cat"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 20, climb: 20 }
+    naturalArmor: 0
+    abilities: { str: 4, dex: 14, con: 10, int: 2, wis: 11, cha: 9 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+      - { name: "Claw", count: 2, damage: "1d2" }
+    special: ["Low-light vision", "Scent", "Sound mimicry (animals; +4 Bluff to mimic)"]
+    skills: { climb: 8, stealth: 14 }
+  - id: chicken
+    name: "Chicken"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 30, fly: 20, flyManeuver: "clumsy" }
+    naturalArmor: 0
+    abilities: { str: 3, dex: 11, con: 12, int: 2, wis: 12, cha: 13 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision", "Drift (can't hover)"]
+    skills: { fly: -4, perception: 5 }
+  - id: cockroach
+    name: "Cockroach"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 20, climb: 20, fly: 30, flyManeuver: "poor" }
+    naturalArmor: 0
+    abilities: { str: 1, dex: 15, con: 14, int: 0, wis: 11, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d2" }
+    special: ["Mindless", "Darkvision 60 ft.", "Low-light vision", "Hold breath", "Light sensitivity", "Immune to mind-affecting effects"]
+    skills: { climb: 3, fly: 4 }
+  - id: creeper-ivy
+    name: "Creeper ivy"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 15, climb: 15 }
+    naturalArmor: 1
+    abilities: { str: 7, dex: 14, con: 10, int: 0, wis: 10, cha: 5 }
+    attacks:
+      - { name: "Slam", count: 1, damage: "1d2", note: "plus grab" }
+    special: ["Mindless", "Low-light vision", "Plant traits", "Constrict (1d3)", "Grab (Medium)"]
+    skills: { climb: 6 }
+  - id: dodo
+    name: "Dodo"
+    type: familiar
+    optionIds: []
+    size: small
+    speed: { land: 20 }
+    naturalArmor: 0
+    abilities: { str: 7, dex: 11, con: 14, int: 2, wis: 9, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision"]
+    skills: { perception: 3 }
+  - id: popoto-dolphin
+    name: "Popoto dolphin"
+    type: familiar
+    optionIds: []
+    size: small
+    speed: { land: 0, swim: 60 }
+    naturalArmor: 1
+    abilities: { str: 8, dex: 17, con: 11, int: 2, wis: 13, cha: 6 }
+    attacks:
+      - { name: "Slam", count: 1, damage: "1d3" }
+    special: ["Blindsense 30 ft.", "Low-light vision", "Hold breath"]
+    skills: { perception: 5, swim: 7 }
+  - id: dwarf-caiman
+    name: "Dwarf caiman"
+    type: familiar
+    optionIds: []
+    size: small
+    speed: { land: 10, swim: 30 }
+    naturalArmor: 3
+    abilities: { str: 10, dex: 11, con: 15, int: 1, wis: 11, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Low-light vision", "Sprint (once a minute, base speed 30 ft. for 1 round)", "+8 Stealth in water"]
+    skills: { stealth: 11, swim: 8 }
+  - id: dweomer-cap
+    name: "Dweomer cap"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 5, climb: 5 }
+    naturalArmor: 0
+    abilities: { str: 1, dex: 8, con: 12, int: 0, wis: 12, cha: 2 }
+    attacks: []
+    special: ["Mindless", "Darkvision 60 ft.", "Low-light vision", "Plant traits", "Arcanophage (fast healing 1 after saving against a spell)", "Aura luminescence (dim light 10 ft.)", "+2 saves vs. spells"]
+    skills: { climb: 7 }
+  - id: ermine
+    name: "Ermine"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 20, climb: 20 }
+    naturalArmor: 1
+    abilities: { str: 3, dex: 15, con: 10, int: 2, wis: 12, cha: 5 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3", note: "plus attach" }
+    special: ["Attach", "Low-light vision", "Scent", "+4 Stealth in snow"]
+    skills: { acrobatics: 10, climb: 10, "escape-artist": 3, stealth: 14 }
+    racial: { acrobatics: 8, stealth: 4 }
+  - id: fire-salamander
+    name: "Fire salamander"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 10, swim: 20 }
+    naturalArmor: 0
+    abilities: { str: 2, dex: 14, con: 8, int: 1, wis: 8, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d2" }
+    special: ["Low-light vision", "Scent", "Skin secretions (an unarmed or natural attacker makes Fort DC 9 or is sickened 1 round)"]
+    skills: { "escape-artist": 6, stealth: 18, swim: 10 }
+    racial: { "escape-artist": 4 }
+  - id: flowering-lattice
+    name: "Flowering lattice"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 5, climb: 5 }
+    naturalArmor: 0
+    abilities: { str: 1, dex: 13, con: 9, int: 0, wis: 12, cha: 8 }
+    attacks: []
+    special: ["Mindless", "Low-light vision", "Plant traits", "Bountiful fruits (goodberries weekly)", "Pollen (10-ft. cone, dazzled 2 rounds, Fort DC 11)"]
+    skills: { climb: 3 }
+  - id: horned-lizard
+    name: "Horned lizard"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 20 }
+    naturalArmor: 1
+    abilities: { str: 1, dex: 12, con: 8, int: 1, wis: 10, cha: 3 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d2" }
+      - { name: "Blood squirt", count: 1, ranged: true, touch: true, note: "Fort DC 9 or sickened 1d4 rounds, 1/day" }
+    special: ["Low-light vision", "Scent", "Camouflage (desert)", "Puff up (+4 CMD vs. grapple with total defense)"]
+    skills: { stealth: 17 }
+  - id: ioun-wyrd
+    name: "Ioun wyrd"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 0, fly: 30, flyManeuver: "average" }
+    naturalArmor: 0
+    abilities: { str: 4, dex: 15, con: 0, int: 3, wis: 14, cha: 5 }
+    attacks:
+      - { name: "Slam", count: 1, damage: "1d4" }
+    special: ["Construct", "Blindsight 30 ft.", "Ioun affinity", "Share iouns", "+1 dodge AC"]
+    skills: { fly: 10 }
+  - id: giant-isopod
+    name: "Giant isopod"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 20, swim: 10 }
+    naturalArmor: 3
+    abilities: { str: 5, dex: 9, con: 14, int: 0, wis: 11, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Mindless", "Aquatic", "Darkvision 60 ft.", "Low-light vision", "Curl (standard: NA +2, no move actions)", "Immune to mind-affecting effects"]
+    skills: { swim: 5 }
+  - id: jerboa
+    name: "Jerboa"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 20 }
+    naturalArmor: 0
+    abilities: { str: 1, dex: 16, con: 8, int: 2, wis: 15, cha: 3 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d2" }
+    special: ["Low-light vision", "Scent"]
+    skills: { acrobatics: 11, perception: 6 }
+    racial: { acrobatics: 4, perception: 4 }
+  - id: kakapo
+    name: "Kakapo"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 30, climb: 10 }
+    naturalArmor: 0
+    abilities: { str: 3, dex: 13, con: 10, int: 2, wis: 8, cha: 12 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision", "Glide (5 ft. across per 10 ft. fallen, no falling damage)"]
+    skills: { climb: 4, perception: 3 }
+  - id: koala
+    name: "Koala"
+    type: familiar
+    optionIds: []
+    size: small
+    speed: { land: 20, climb: 20 }
+    naturalArmor: 0
+    abilities: { str: 6, dex: 11, con: 13, int: 2, wis: 9, cha: 8 }
+    attacks:
+      - { name: "Claw", count: 2, damage: "1d3" }
+    special: ["Low-light vision"]
+    skills: { climb: 6, perception: 3 }
+  - id: lamprey
+    name: "Lamprey"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 0, swim: 30 }
+    naturalArmor: 1
+    abilities: { str: 4, dex: 14, con: 14, int: 1, wis: 12, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4", note: "plus attach" }
+    special: ["Aquatic", "Low-light vision", "Blood drain (1 Str)"]
+    skills: { stealth: 14, swim: 5 }
+  - id: lemming
+    name: "Lemming"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 15 }
+    naturalArmor: 0
+    abilities: { str: 1, dex: 12, con: 6, int: 2, wis: 13, cha: 4 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d2" }
+    special: ["Low-light vision"]
+    skills: { stealth: 17 }
+  - id: leopard-slug
+    name: "Leopard slug"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 5, climb: 5 }
+    naturalArmor: 0
+    abilities: { str: 1, dex: 4, con: 12, int: 0, wis: 7, cha: 9 }
+    attacks: []
+    special: ["Mindless", "Darkvision 60 ft.", "Compression", "Slime strand (30 ft.)", "Suction", "Immune to mind-affecting effects"]
+    skills: { climb: 3 }
+  - id: marine-iguana
+    name: "Marine iguana"
+    type: familiar
+    optionIds: []
+    size: small
+    speed: { land: 10, swim: 30 }
+    naturalArmor: 3
+    abilities: { str: 10, dex: 11, con: 15, int: 1, wis: 11, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Low-light vision", "Sprint (once a minute, base speed 30 ft. for 1 round)", "+8 Stealth in water"]
+    skills: { stealth: 11, swim: 8 }
+  - id: meerkat
+    name: "Meerkat"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 30, burrow: 5 }
+    naturalArmor: 0
+    abilities: { str: 5, dex: 14, con: 13, int: 2, wis: 13, cha: 13 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision", "Scent", "Immune to scorpion venom", "Mob (two in one square flank)"]
+    skills: { stealth: 14 }
+  - id: mole
+    name: "Mole"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 20, burrow: 5 }
+    naturalArmor: 0
+    abilities: { str: 2, dex: 11, con: 14, int: 2, wis: 10, cha: 7 }
+    attacks:
+      - { name: "Claw", count: 2, damage: "1" }
+    special: ["Low-light vision", "Tremorsense 15 ft.", "Hold breath"]
+    skills: { stealth: 19 }
+  - id: mongoose
+    name: "Mongoose"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 20, climb: 20 }
+    naturalArmor: 1
+    abilities: { str: 3, dex: 15, con: 10, int: 2, wis: 12, cha: 5 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3", note: "plus attach" }
+    special: ["Attach", "Low-light vision", "Scent"]
+    skills: { acrobatics: 10, climb: 10, "escape-artist": 3, stealth: 14 }
+    racial: { acrobatics: 8, stealth: 4 }
+  - id: osprey
+    name: "Osprey"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 10, fly: 60, flyManeuver: "average" }
+    naturalArmor: 0
+    abilities: { str: 6, dex: 17, con: 11, int: 2, wis: 14, cha: 7 }
+    attacks:
+      - { name: "Talon", count: 2, damage: "1d4" }
+    special: ["Low-light vision"]
+    skills: { fly: 7, perception: 14 }
+    racial: { perception: 8 }
+  - id: parrot
+    name: "Parrot"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 10, fly: 40, flyManeuver: "average" }
+    naturalArmor: 0
+    abilities: { str: 2, dex: 15, con: 8, int: 2, wis: 15, cha: 7 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision", "Speaks one language of the master's choice"]
+    skills: { fly: 6, perception: 6 }
+  - id: peafowl
+    name: "Peafowl"
+    type: familiar
+    optionIds: []
+    size: small
+    speed: { land: 20, fly: 40, flyManeuver: "clumsy" }
+    naturalArmor: 0
+    abilities: { str: 7, dex: 12, con: 10, int: 2, wis: 6, cha: 13 }
+    attacks:
+      - { name: "Talon", count: 2, damage: "1d3" }
+    special: ["Low-light vision", "Drift (can't hover)"]
+    skills: { fly: -1 }
+  - id: penguin
+    name: "Penguin"
+    type: familiar
+    optionIds: []
+    size: small
+    speed: { land: 10, swim: 40 }
+    naturalArmor: 1
+    abilities: { str: 9, dex: 8, con: 13, int: 2, wis: 12, cha: 7 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision", "Hold breath", "Toboggan (30 ft. on snow or ice)"]
+    skills: { perception: 8, swim: 7 }
+  - id: petrifern
+    name: "Petrifern"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 20 }
+    naturalArmor: 2
+    abilities: { str: 2, dex: 9, con: 13, int: 0, wis: 6, cha: 9 }
+    attacks:
+      - { name: "Slam", count: 1, damage: "1d2" }
+    special: ["Mindless", "Blindsight 30 ft.", "Plant traits", "Self-petrification (standard: NA +5, cold and fire resistance 10, can't act)", "Toxic secretion (1/day: a toucher makes Fort DC 11 or is sickened 1d4 rounds)"]
+    skills: {}
+  - id: platypus
+    name: "Platypus"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 10, swim: 40 }
+    naturalArmor: 0
+    abilities: { str: 2, dex: 14, con: 8, int: 2, wis: 13, cha: 11 }
+    attacks:
+      - { name: "Spur", count: 1, damage: "1d3", note: "plus poison" }
+    special: ["Low-light vision", "Electrolocation 30 ft. (underwater)", "Hold breath", "Poison (spur): Fort DC 9, 1/round for 4 rounds, 1 nonlethal, cure 1 save", "+4 Perception underwater"]
+    skills: { perception: 0, swim: 14 }
+  - id: ptarmigan
+    name: "Ptarmigan"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 20, fly: 40, flyManeuver: "poor" }
+    naturalArmor: 0
+    abilities: { str: 2, dex: 14, con: 7, int: 2, wis: 14, cha: 5 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d2" }
+    special: ["Low-light vision", "+4 Stealth in snow"]
+    skills: { stealth: 14 }
+  - id: pufferfish
+    name: "Pufferfish"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 0, swim: 20 }
+    naturalArmor: 0
+    abilities: { str: 4, dex: 14, con: 15, int: 1, wis: 12, cha: 9 }
+    attacks: []
+    special: ["Low-light vision", "Spines (1 piercing and poison to unarmed or natural attackers)", "Poison (spines): Fort DC 12, once, staggered 1 round then 1 Str, cure 2 saves"]
+    skills: { perception: 5, swim: 5 }
+  - id: puffin
+    name: "Puffin"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 10, fly: 30, flyManeuver: "average", swim: 30 }
+    naturalArmor: 0
+    abilities: { str: 1, dex: 15, con: 6, int: 2, wis: 15, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d2" }
+    special: ["Low-light vision"]
+    skills: { fly: 8, perception: 6, swim: 6 }
+  - id: rabbit
+    name: "Rabbit"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 50 }
+    naturalArmor: 0
+    abilities: { str: 3, dex: 16, con: 9, int: 2, wis: 12, cha: 5 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision", "+8 Acrobatics when jumping"]
+    skills: { acrobatics: 0, stealth: 15 }
+  - id: ravenous-tumbleweed
+    name: "Ravenous tumbleweed"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 30 }
+    naturalArmor: 1
+    abilities: { str: 6, dex: 13, con: 12, int: 0, wis: 11, cha: 4 }
+    attacks:
+      - { name: "Slam", count: 1, damage: "1d4" }
+    special: ["Mindless", "Low-light vision", "Plant traits", "Wind-borne", "Hurtling charge (no attack of opportunity entering a foe's space after a 20-ft. charge)"]
+    skills: {}
+  - id: razor-fern
+    name: "Razor fern"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 15 }
+    naturalArmor: 0
+    abilities: { str: 5, dex: 15, con: 11, int: 0, wis: 10, cha: 6 }
+    attacks:
+      - { name: "Frond", count: 2, damage: "1d4", note: "slashing" }
+    special: ["Mindless", "Low-light vision", "Tremorsense 15 ft.", "Plant traits", "Shielding frond (move action: +2 shield AC)"]
+    skills: {}
+  - id: rhamphorhynchus
+    name: "Rhamphorhynchus"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 10, fly: 40, flyManeuver: "good" }
+    naturalArmor: 0
+    abilities: { str: 6, dex: 17, con: 11, int: 2, wis: 14, cha: 11 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision", "Scent", "Evasion", "Sudden swoop (charge while flying without attacks of opportunity, +2 bite damage)"]
+    skills: { fly: 11, perception: 6, stealth: 11 }
+  - id: sawleg-locust
+    name: "Sawleg locust"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 15, climb: 15, fly: 40, flyManeuver: "average" }
+    naturalArmor: 1
+    abilities: { str: 4, dex: 13, con: 11, int: 0, wis: 10, cha: 7 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Mindless", "Darkvision 60 ft.", "Leap", "Voracious (double damage to plants)", "Immune to mind-affecting effects", "+8 Acrobatics when jumping"]
+    skills: { acrobatics: 0, climb: 9, fly: 5 }
+  - id: sea-krait
+    name: "Sea krait"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 20, climb: 20, swim: 20 }
+    naturalArmor: 1
+    abilities: { str: 4, dex: 17, con: 8, int: 1, wis: 13, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d2", note: "plus poison (Fort DC {dc}, 1/round for 6 rounds, 1d2 Con damage, cure 1 save)" }
+    special: ["Low-light vision", "Scent"]
+    skills: { climb: 11, perception: 9, stealth: 15, swim: 11 }
+    racial: { perception: 4, stealth: 4 }
+  - id: seal
+    name: "Seal"
+    type: familiar
+    optionIds: []
+    size: small
+    speed: { land: 10, swim: 60 }
+    naturalArmor: 1
+    abilities: { str: 8, dex: 13, con: 11, int: 2, wis: 13, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Low-light vision", "Hold breath"]
+    skills: { perception: 5, swim: 14 }
+    racial: { perception: 4 }
+  - id: shimmerwing-dragonfly
+    name: "Shimmerwing dragonfly"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 10, fly: 60, flyManeuver: "perfect" }
+    naturalArmor: 0
+    abilities: { str: 6, dex: 14, con: 10, int: 0, wis: 12, cha: 9 }
+    attacks:
+      - { name: "Claw", count: 1, damage: "1d2" }
+    special: ["Mindless", "Darkvision 60 ft.", "Immune to mind-affecting effects", "Bonus feat Flyby Attack"]
+    skills: { fly: 14 }
+  - id: skunk
+    name: "Skunk"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 30 }
+    naturalArmor: 0
+    abilities: { str: 3, dex: 15, con: 9, int: 2, wis: 12, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+      - { name: "Claw", count: 2, damage: "1d2" }
+      - { name: "Spray", count: 1, ranged: true, touch: true, note: "musk, 10 ft., 2/day" }
+    special: ["Low-light vision", "Scent", "Musk (Fort DC 11 or nauseated 1d4 rounds, then sickened 1d4 minutes)"]
+    skills: { perception: 5 }
+  - id: snail-kite
+    name: "Snail kite"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 10, fly: 60, flyManeuver: "average" }
+    naturalArmor: 0
+    abilities: { str: 6, dex: 17, con: 11, int: 2, wis: 14, cha: 7 }
+    attacks:
+      - { name: "Talon", count: 2, damage: "1d4" }
+    special: ["Low-light vision"]
+    skills: { fly: 7, perception: 14 }
+    racial: { perception: 8 }
+  - id: spiny-starfish
+    name: "Spiny starfish"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 5, climb: 5, swim: 5 }
+    naturalArmor: 2
+    abilities: { str: 4, dex: 13, con: 14, int: 0, wis: 11, cha: 3 }
+    attacks:
+      - { name: "Slam", count: 1, damage: "1d2", note: "plus grab" }
+    special: ["Mindless", "Darkvision 60 ft.", "Tremorsense 20 ft.", "Rapid healing", "Firm grip (+6 on grapple)", "Immune to mind-affecting effects"]
+    skills: { climb: 5, swim: 5 }
+  - id: squirrel
+    name: "Squirrel"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 20, climb: 20 }
+    naturalArmor: 0
+    abilities: { str: 2, dex: 19, con: 9, int: 2, wis: 12, cha: 9 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d2" }
+    special: ["Low-light vision"]
+    skills: { acrobatics: 8, climb: 12 }
+  - id: suture-vine
+    name: "Suture vine"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 15, climb: 15 }
+    naturalArmor: 0
+    abilities: { str: 3, dex: 12, con: 10, int: 0, wis: 13, cha: 5 }
+    attacks:
+      - { name: "Vine", count: 1, damage: "1d2", note: "piercing and slashing" }
+    special: ["Mindless", "Low-light vision", "Blood sense", "Plant traits", "Seal wound (1/day: ends bleed)"]
+    skills: { climb: 4 }
+  - id: tarsier
+    name: "Tarsier"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 20, climb: 20 }
+    naturalArmor: 0
+    abilities: { str: 3, dex: 16, con: 10, int: 2, wis: 13, cha: 7 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d2" }
+    special: ["Low-light vision", "Tarsier's leap"]
+    skills: { acrobatics: 7, climb: 8, perception: 5, stealth: 19 }
+    racial: { acrobatics: 4, climb: 4, perception: 4 }
+  - id: toucan
+    name: "Toucan"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 10, fly: 40, flyManeuver: "average" }
+    naturalArmor: 0
+    abilities: { str: 2, dex: 15, con: 8, int: 2, wis: 15, cha: 7 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+    special: ["Low-light vision", "Can't speak"]
+    skills: { fly: 6, perception: 6 }
+  - id: vampire-squid
+    name: "Vampire squid"
+    type: familiar
+    optionIds: []
+    size: tiny
+    speed: { land: 0, swim: 20 }
+    naturalArmor: 0
+    abilities: { str: 6, dex: 15, con: 12, int: 2, wis: 13, cha: 3 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3" }
+      - { name: "Tentacles", count: 1, secondary: true, note: "grab" }
+    special: ["Darkvision 60 ft.", "Low-light vision", "Pressure adaptation", "Photophores (1/day underwater, 15-ft. cone, dazzled, Fort DC 11)"]
+    skills: { stealth: 14, swim: 10 }
+  - id: wallaby
+    name: "Wallaby"
+    type: familiar
+    optionIds: []
+    size: small
+    speed: { land: 40 }
+    naturalArmor: 0
+    abilities: { str: 8, dex: 14, con: 11, int: 2, wis: 10, cha: 4 }
+    attacks:
+      - { name: "Slam", count: 1, damage: "1d3" }
+    special: ["Low-light vision"]
+    skills: { acrobatics: 5, perception: 4 }
+  - id: giant-tardigrade
+    name: "Giant tardigrade"
+    type: familiar
+    optionIds: []
+    size: diminutive
+    speed: { land: 20, climb: 20, swim: 20 }
+    naturalArmor: 1
+    abilities: { str: 2, dex: 12, con: 17, int: 0, wis: 10, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d2" }
+    special: ["Mindless", "Amphibious", "Darkvision 60 ft.", "Hardy", "Acid, cold and fire resistance 2", "Immune to mind-affecting effects"]
+    skills: { climb: 9, swim: 9 }

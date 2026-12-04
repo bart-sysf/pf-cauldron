@@ -1,0 +1,196 @@
+# Ultimate Magic vermin companions (UM pp. 36-37). See PROVENANCE.md.
+# They have no options yet; archetypes that unlock them come later.
+# `{dc}` in a note or special is replaced by 10 + floor(HD / 2) + Con modifier.
+kind: companions
+entries:
+  - id: giant-ant
+    name: "Giant ant"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 30, climb: 20 }
+    naturalArmor: 2
+    abilities: { str: 10, dex: 12, con: 15, int: 0, wis: 12, cha: 10 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4", note: "plus grab" }
+    special: ["Mindless", "Low-light vision", "Scent", "+8 CMD vs. trip"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6", note: "plus grab" }
+        - { name: "Sting", count: 1, damage: "1d4", note: "plus poison" }
+      special: ["Poison (sting): Fort DC {dc}, 1/round for 4 rounds, 1 Str damage, cure 1 save"]
+  - id: giant-beetle
+    name: "Giant beetle"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 20, fly: 20, flyManeuver: "poor" }
+    naturalArmor: 6
+    abilities: { str: 13, dex: 12, con: 13, int: 0, wis: 11, cha: 4 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+    special: ["Mindless", "Darkvision", "+8 CMD vs. trip"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8" }
+      special: ["Trample (1d4)"]
+  - id: giant-centipede
+    name: "Giant centipede"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 20, climb: 20 }
+    naturalArmor: 2
+    abilities: { str: 8, dex: 17, con: 11, int: 0, wis: 10, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4", note: "plus poison" }
+    special: ["Mindless", "Darkvision 60 ft.", "Can't be tripped", "Poison (bite): Fort DC {dc}, 1/round for 6 rounds, 1 Dex damage, cure 1 save"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6", note: "plus poison" }
+  - id: giant-crab
+    name: "Giant crab"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 30, swim: 20 }
+    naturalArmor: 5
+    abilities: { str: 13, dex: 14, con: 13, int: 0, wis: 11, cha: 4 }
+    attacks:
+      - { name: "Claw", count: 2, damage: "1d3", note: "plus grab" }
+    special: ["Mindless", "Aquatic", "Darkvision", "Water dependency", "Constrict (1d3)", "+12 CMD vs. trip"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 2, dex: -2, con: 2 }
+      attacks:
+        - { name: "Claw", count: 2, damage: "1d4", note: "plus grab" }
+      special: ["Constrict (1d4)"]
+      replaces: ["Constrict (1d3)"]
+  - id: giant-leech
+    name: "Giant leech"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 5, swim: 20 }
+    naturalArmor: 0
+    abilities: { str: 9, dex: 14, con: 12, int: 0, wis: 10, cha: 1 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4", note: "plus attach" }
+    special: ["Mindless", "Amphibious", "Blindsense 30 ft.", "Scent", "Blood drain (1 Str)", "Susceptible to salt", "Can't be tripped"]
+    advancement:
+      level: 7
+      size: medium
+      abilities: { str: 2, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6", note: "plus attach" }
+      special: ["Blood drain (1 Str and 1 Con)", "Blindsight 30 ft."]
+      replaces: ["Blood drain (1 Str)", "Blindsense 30 ft."]
+  - id: giant-mantis
+    name: "Giant mantis"
+    type: vermin
+    optionIds: []
+    size: medium
+    speed: { land: 30, climb: 30, fly: 40, flyManeuver: "average" }
+    naturalArmor: 3
+    abilities: { str: 10, dex: 15, con: 10, int: 0, wis: 12, cha: 7 }
+    attacks:
+      - { name: "Claw", count: 2, damage: "1d4", note: "plus grab" }
+    special: ["Mindless", "Darkvision", "Lunge", "+12 CMD vs. trip"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Claw", count: 2, damage: "1d6" }
+      special: ["Mandibles (1d6 secondary bite against a grabbed foe)", "Sudden strike (full attack in the surprise round)"]
+  - id: giant-scorpion
+    name: "Giant scorpion"
+    type: vermin
+    optionIds: []
+    size: medium
+    speed: { land: 40 }
+    naturalArmor: 1
+    abilities: { str: 11, dex: 12, con: 12, int: 0, wis: 10, cha: 2 }
+    attacks:
+      - { name: "Claw", count: 2, damage: "1d4", note: "plus grab" }
+      - { name: "Sting", count: 1, damage: "1d4", note: "plus poison" }
+    special: ["Mindless", "Darkvision", "Tremorsense 30 ft.", "Poison (sting): Fort DC {dc}, 1/round for 6 rounds, 1 Str damage, cure 1 save", "+8 CMD vs. trip"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 3
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Claw", count: 2, damage: "1d6", note: "plus grab" }
+        - { name: "Sting", count: 1, damage: "1d6", note: "plus poison" }
+      special: ["Tremorsense 60 ft.", "Poison (sting): Fort DC {dc}, 1/round for 6 rounds, 1d2 Str damage, cure 1 save"]
+      replaces: ["Tremorsense 30 ft.", "Poison (sting): Fort DC {dc}, 1/round for 6 rounds, 1 Str damage, cure 1 save"]
+  - id: giant-slug
+    name: "Giant slug"
+    type: vermin
+    optionIds: []
+    size: medium
+    speed: { land: 20 }
+    naturalArmor: 4
+    abilities: { str: 13, dex: 8, con: 13, int: 0, wis: 10, cha: 1 }
+    attacks:
+      - { name: "Tongue", count: 1, damage: "1d4", note: "plus 1 acid" }
+      - { name: "Spit acid", count: 1, damage: "1d6", ranged: true, touch: true, note: "acid, 30 ft." }
+    special: ["Mindless", "Blindsense 30 ft.", "DR 5/slashing or piercing", "Susceptible to salt", "Can't be tripped"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 2, dex: -2, con: 2 }
+      attacks:
+        - { name: "Tongue", count: 1, damage: "1d6", note: "plus 1d2 acid" }
+        - { name: "Spit acid", count: 1, damage: "1d8", ranged: true, touch: true, note: "acid, 30 ft." }
+      special: ["Blindsight 30 ft."]
+      replaces: ["Blindsense 30 ft."]
+  - id: giant-spider
+    name: "Giant spider"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 30, climb: 30 }
+    naturalArmor: 0
+    abilities: { str: 6, dex: 17, con: 10, int: 0, wis: 10, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4", note: "plus poison" }
+    special: ["Mindless", "Darkvision", "Tremorsense 30 ft.", "Poison (bite): Fort DC {dc}, 1/round for 4 rounds, 1 Str damage, cure 1 save", "+12 CMD vs. trip"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 1
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6", note: "plus poison" }
+  - id: giant-wasp
+    name: "Giant wasp"
+    type: vermin
+    optionIds: []
+    size: medium
+    speed: { land: 20, fly: 60, flyManeuver: "good" }
+    naturalArmor: 2
+    abilities: { str: 10, dex: 14, con: 11, int: 0, wis: 13, cha: 4 }
+    attacks:
+      - { name: "Sting", count: 1, damage: "1d6", note: "plus poison" }
+    special: ["Mindless", "Darkvision", "Poison (sting): Fort DC {dc}, 1/round for 6 rounds, 1 Dex damage, cure 1 save", "+8 CMD vs. trip"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Sting", count: 1, damage: "1d8", note: "plus poison" }
