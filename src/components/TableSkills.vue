@@ -70,6 +70,9 @@ const results = computed(() => {
 
 function toggleHeart(id: string) {
   if (locked.value) return;
+  // A new favorite opens its Favorites family, so the skill doesn't seem to vanish.
+  const family = familyOf(id);
+  if (family && !favorites.value.includes(id)) expandFamily(`fav-${family}`);
   props.session.choices.favoriteSkills = toggleFavoriteSkill(props.choices, id);
   void props.session.flush();
 }
@@ -79,7 +82,7 @@ function toggleOpen(id: string) {
 // Craft and Perform keep their compression and start expanded; Knowledge and Profession start collapsed unless a skill in
 // them is ranked or a favorite. Favorites families always hold favorites, so they start expanded.
 const familyOf = (id: string) => skillFamilies.find((family) => id.startsWith(`${family.id}-`))?.id;
-const { isExpanded, toggle: toggleFamily } = useSkillFamilies(() => props.session.id, () => {
+const { isExpanded, toggle: toggleFamily, expand: expandFamily } = useSkillFamilies(() => props.session.id, () => {
   const sections = [...groups.value.favorite, ...groups.value.others].filter(({ heading }) => heading);
   const open = new Set(visible.value.filter(({ id, rank }) => rank > 0 || favorites.value.includes(id)).flatMap(({ id }) => familyOf(id) ?? []));
   return sections.filter(({ id }) => id.startsWith('fav-') || id === 'craft' || id === 'perform' || open.has(id as SkillFamily)).map(({ id }) => id);

@@ -62,9 +62,9 @@ test('explains the alternate racial traits Plagueborn makes unavailable', () => 
   expect(replacementNotes(catalog, slot, traits).map(replacementNoteText)).toEqual(
     ['Plagueborn replaces Intimidating and Orc ferocity. 8 other traits replace one of those and are unavailable.']);
   const plagueborn = slot.selected.find(({ id }) => id === 'apg-half-orc-plagueborn');
-  expect(plagueborn?.detail.find((line) => line.startsWith('Replaces'))).toBe('Replaces: Intimidating, Orc ferocity');
+  expect(plagueborn?.detail[0]).toBe('Replaces: Intimidating, Orc ferocity');
   const option = slot.options.find(({ id }) => id === 'apg-half-orc-plagueborn');
-  expect(option?.detail.filter((line) => !line.endsWith(' trait'))[0]).toBe('Replaces: Intimidating, Orc ferocity');
+  expect(option?.detail[0]).toBe('Replaces: Intimidating, Orc ferocity');
 });
 
 test('matches special materials named in a shop search', () => {
