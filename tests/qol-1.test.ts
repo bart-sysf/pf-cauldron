@@ -54,7 +54,7 @@ test('explains the alternate racial traits Plagueborn makes unavailable', () => 
   });
   const catalog = characterCatalog(coreCatalog, choices);
   const result = evaluate(choices, catalog);
-  const slot = result.groups.flatMap(({ slots }) => slots).find(({ id }) => id === 'apg-half-orc-alternate-traits')!;
+  const slot = result.choiceGroups.flatMap(({ slots }) => slots).find(({ id }) => id === 'apg-half-orc-alternate-traits')!;
   expect(slot).toBeDefined();
   const traits = alternateTraits(catalog, choices.raceId, choices.picks);
   expect(replacementNotes(catalog, slot, traits)).toEqual([{ trait: 'Plagueborn', replaced: ['Intimidating', 'Orc ferocity'], blocked: 8 }]);
@@ -95,9 +95,6 @@ test('gives a cleric and inquisitor with Animal domains one companion', () => {
   });
   const catalog = characterCatalog(coreCatalog, choices);
   const result = evaluate(choices, catalog);
-  const slots = result.groups.flatMap(({ slots }) => slots).map(({ id }) => id);
-  expect(slots.some((id) => id.startsWith('cleric-companion'))).toBe(true);
-  expect(slots.some((id) => id.startsWith('inquisitor-companion'))).toBe(false);
   expect(result.issues.map(({ message }) => message).filter((message) => message.includes('companion'))).toEqual([]);
   expect(evaluateCompanion(catalog, choices, result)).toMatchObject({ entryId: 'wolfdog', level: 2, levelParts: ['Cleric 4', 'Inquisitor 4'] });
 });

@@ -7,7 +7,7 @@ import { archetypeRemovalMessage, turnedOffMessage, type CharacterCatalog } from
 import { extraAllowance, extraChoiceSources, sameAllowance, type ExtraAllowance, type OwnedEffect } from './effects';
 import type { SourcedEffect } from './features';
 import { featSubject, firstPrerequisite, type RuleContext } from './prerequisites';
-import type { AlternateTraits } from './racial-traits';
+import { alternateTraitGroup, type AlternateTraits } from './racial-traits';
 
 export interface EvaluatedChoiceOption {
   id: string;
@@ -349,16 +349,19 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
   });
 }
 
+const featureName = (catalog: Catalog, id: string) => catalog.features.find((feature) => feature.id === id)?.name ?? id;
+
 function replacedAlready(catalog: Catalog, replaces: string[], context: Context) {
   const shared = replaces.find((id) => context.traits?.replaced.has(id));
   if (!shared) return;
-  const name = catalog.features.find(({ id }) => id === shared)?.name ?? shared;
-  return `Replaces ${name}, which ${context.traits!.replaced.get(shared)} already replaces.`;
+  return `Replaces ${featureName(catalog, shared)}, which ${context.traits!.replaced.get(shared)} already replaces.`;
 }
 
 /** The lines a class choice tile shows for an option: its effects, then its note. */
-export function optionDetail(catalog: Catalog, option: { name: string; effects: ChoiceEffect[]; note?: string }): string[] {
-  return [...option.effects.filter(({ kind }) => !quietEffects.has(kind)).map((effect) => effectDescription(effect, 'skill' in effect
+export function optionDetail(catalog: Catalog, option: { name: string; effects: ChoiceEffect[]; note?: string; groupId?: string; replaces?: string[] }): string[] {
+  const replaces = option.groupId === alternateTraitGroup && option.replaces?.length
+    ? [`Replaces: ${option.replaces.map((id) => featureName(catalog, id)).join(', ')}`] : [];
+  return [...replaces, ...option.effects.filter(({ kind }) => !quietEffects.has(kind)).map((effect) => effectDescription(effect, 'skill' in effect
     ? catalog.skills.find(({ id }) => id === effect.skill)?.name : undefined, catalog)).filter((detail) => detail !== option.name),
   ...(option.note ? [option.note] : [])];
 }
@@ -635,6 +638,31 @@ export function changePicks(picks: Picks, groups: EvaluatedChoiceGroup[], comman
   return next;
 }
 
-export function replacementNotes(_catalog: Catalog, _slot: EvaluatedChoiceSlot, _traits: AlternateTraits) {
-  return [] as { trait: string; replaced: string[]; blocked: number }[];
+export interface ReplacementNote { trait: string; replaced: string[]; blocked: number }
+/**
+ * Why options of an alternate racial trait slot are unavailable: for each picked trait that blocks at least one unpicked
+ * option, the features it replaces and how many options replace one of them too.
+ */
+export function replacementNotes(catalog: Catalog, slot: EvaluatedChoiceSlot, traits: AlternateTraits): ReplacementNote[] {
+  const picked = new Set(slot.selected.map(({ id }) => id));
+  const options = new Map(catalog.choiceOptions.map((option) => [option.id, option]));
+  const blockedBy = new Map<string, number>();
+  for (const { id } of slot.options) {
+    const shared = picked.has(id) ? undefined : options.get(id)?.replaces?.find((feature) => traits.replaced.has(feature));
+    const trait = shared && traits.replaced.get(shared);
+    if (trait) blockedBy.set(trait, (blockedBy.get(trait) ?? 0) + 1);
+  }
+  return slot.selected.flatMap(({ id }) => {
+    const option = options.get(id);
+    const blocked = option && blockedBy.get(option.name);
+    return option?.replaces && blocked
+      ? [{ trait: option.name, replaced: option.replaces.map((feature) => featureName(catalog, feature)), blocked }] : [];
+  });
+}
+
+/** `Plagueborn replaces Intimidating and Orc ferocity. 8 other traits replace one of those and are unavailable.` */
+export function replacementNoteText({ trait, replaced, blocked }: ReplacementNote): string {
+  const names = replaced.length < 2 ? replaced.join('') : `${replaced.slice(0, -1).join(', ')} and ${replaced.at(-1)}`;
+  const others = blocked === 1 ? '1 other trait replaces' : `${blocked} other traits replace`;
+  return `${trait} replaces ${names}. ${others} ${replaced.length === 1 ? 'it' : 'one of those'} and ${blocked === 1 ? 'is' : 'are'} unavailable.`;
 }

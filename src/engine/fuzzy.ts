@@ -52,3 +52,6 @@ export function highlightParts(label: string, indices: number[]) {
   }
   return parts;
 }
+
+/** The text with every regular-expression special character escaped, for use inside `new RegExp`. */
+export const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

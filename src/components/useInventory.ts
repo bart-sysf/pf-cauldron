@@ -8,7 +8,7 @@ import {
   adjustGold, gunsmithUpgradeKey, removeEntry, rollStartingGold, setAllowDebt, setSellPercent, startInventory, startingGold, startingGoldPending, startingWealthAdjustment, undoLast, wealthByLevel,
   type Ids, type Outcome, type WornSlot,
 } from '../engine/inventory';
-import { counterNotes, reconcileActivations } from '../engine/activation';
+import { choicesWielder, counterNotes, reconcileActivations } from '../engine/activation';
 import { isEntryProficient } from '../engine/proficiency';
 import type { DraftSession } from '../storage/draft-session';
 import { flash } from './useFlash';
@@ -159,7 +159,7 @@ export function useInventory(props: InventoryProps) {
   };
   const displayName = (entry: InventoryEntry) =>
     `${customName(props.catalog, entry)}${entry.strengthRating ? ` (rating ${entry.strengthRating})` : ''}${entry.size !== size.value ? ` (${entry.size})` : ''}`;
-  const activationNotes = (entry: InventoryEntry) => counterNotes(props.catalog, entry);
+  const activationNotes = (entry: InventoryEntry) => counterNotes(props.catalog, entry, choicesWielder(props.choices));
   const abilityNotes = (entry: InventoryEntry) => [...new Set([...(entry.abilities ?? []), ...(entry.second?.abilities ?? [])])].flatMap((id) => {
     const ability = props.catalog.itemAbilities.find((candidate) => candidate.id === id);
     const choice = entry.choices?.[id];

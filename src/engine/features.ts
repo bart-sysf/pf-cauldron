@@ -383,7 +383,8 @@ export function evaluateSheet(input: SheetInput) {
   for (const { effect, level, pickLevel, session, source } of abilityEntries) {
     if (effect.kind !== 'ability-bonus') continue;
     const value = evaluateScale(effect.value, { level, pickLevel, modifiers: baseModifiers });
-    if (value && session) abilityEffects[effect.ability].push({ source, value });
+    // Table effects and state-gated bonuses (Rage) are named on the sheet; permanent bonuses are part of the built score.
+    if (value && (session || effect.when !== undefined)) abilityEffects[effect.ability].push({ source, value });
     if (value) abilityBonuses.set(effect.ability, [...abilityBonuses.get(effect.ability) ?? [], { value, bonusType: effect.bonusType }]);
   }
   const current = {} as Scores;

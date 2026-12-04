@@ -92,6 +92,8 @@ export function compressFamily<T extends FamilyRow>(skills: T[], favorites: read
   };
 }
 
-export function familyCount(_skills: { rank: number }[]): string {
-  return '';
+/** The count a family heading shows: `21 skills`, or `10 skills, 2 ranked` when some have ranks. */
+export function familyCount(skills: { rank: number }[]): string {
+  const ranked = skills.filter(({ rank }) => rank > 0).length;
+  return `${skills.length} skill${skills.length === 1 ? '' : 's'}${ranked ? `, ${ranked} ranked` : ''}`;
 }

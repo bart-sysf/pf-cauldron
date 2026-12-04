@@ -21,6 +21,7 @@ entries:
     prerequisites:
       - { kind: class-feature, id: inquisitor-domain-animal }
       - { kind: without-class-feature, ids: [druid-bond-companion, druid-bond-animal, ranger-bond-animal] }
+      - { kind: without-choice, ids: [cleric-domain-animal] }
   - id: inquisitor-teamwork-feat
     name: "Inquisitor teamwork feat"
     groupId: class-features

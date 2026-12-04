@@ -486,6 +486,19 @@ entries:
     weight: 2
     fixed: { enhancement: 1, abilities: [ dancing ] }
     note: Dances 8 rounds twice per day and flanks.
+    hidesPropertyPowers: [ dancing ]
+    activationResources: { dance-uses: { kind: uses, capacity: 2, reset: rest } }
+    activations:
+      - id: dance
+        name: Dance
+        action: { kind: standard }
+        placement: wielded
+        spend: { resource: dance-uses, amount: 1 }
+        rules: "Let go of the weapon and it fights on its own with your base attack bonus; you aren't armed with it. After you grasp it again it can't dance for 4 rounds. Up to 8 rounds. Flanks with you."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Dancing: attacks on its own with your BAB", duration: { kind: rounds, rounds: 8 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: ghouls-lament
     name: Ghoul's lament
     type: weapon

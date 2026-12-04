@@ -184,6 +184,7 @@ const basePrerequisites = [
   ...(['feat', 'class-feature', 'proficiency'] as const)
     .map((kind) => z.strictObject({ kind: z.literal(kind), id })),
   z.strictObject({ kind: z.literal('without-class-feature'), ids: z.array(id).min(1) }),
+  z.strictObject({ kind: z.literal('without-choice'), ids: z.array(id).min(1) }),
   z.strictObject({ kind: z.literal('races'), ids: z.array(id).min(2) }),
   z.strictObject({ kind: z.literal('racial-trait'), ids: z.array(id).min(1) }),
   z.strictObject({ kind: z.literal('deity-domain'), id, subdomain: id.optional() }),
@@ -589,6 +590,8 @@ const weapon = z.strictObject({
   ...itemBase,
   type: z.literal('weapon'),
   fixed: fixedWeapon,
+  /** Fixed properties whose powers the item replaces with its own, such as Cutthroat's apprentice's dancing. */
+  hidesPropertyPowers: z.array(id).min(1).optional(),
   weaponForms,
   proficiency: z.enum(['simple', 'martial', 'exotic']),
   category: z.enum(['unarmed', 'light', 'one-handed', 'two-handed', 'ranged']),
