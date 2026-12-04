@@ -10,6 +10,17 @@ entries:
     pool: { kind: options }
     required: true
     trigger: { kind: class-level, classId: inquisitor, levels: [1] }
+  - id: inquisitor-companion
+    name: "Inquisitor animal companion"
+    groupId: class-features
+    owner: { kind: class, id: inquisitor }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: inquisitor, levels: [4] }
+    prerequisites:
+      - { kind: class-feature, id: inquisitor-domain-animal }
+      - { kind: without-class-feature, ids: [druid-bond-companion, druid-bond-animal, ranger-bond-animal] }
   - id: inquisitor-teamwork-feat
     name: "Inquisitor teamwork feat"
     groupId: class-features

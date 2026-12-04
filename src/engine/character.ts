@@ -327,6 +327,8 @@ export interface CompanionChoices {
   feats?: string[];
   tricks?: string[];
   skillRanks?: Record<string, number>;
+  /** Take +2 Dex and +2 Con instead of the species' 4th- or 7th-level advancement. */
+  dexCon?: true;
 }
 
 /** The character as it was when the snapshot was saved, without its own snapshots and homebrew. */

@@ -54,7 +54,7 @@ entries:
   });
   it('rejects a without-class-feature prerequisite for an unknown option', () => {
     const input = files();
-    input['class-choice-grants.yaml'] = input['class-choice-grants.yaml']!.replace('ids: [ranger-bond-animal]', 'ids: [unknown-bond]');
+    input['class-choice-grants.yaml'] = input['class-choice-grants.yaml']!.replace('ids: [ranger-bond-animal, cleric-domain-animal]', 'ids: [unknown-bond]');
     expect(() => loadCatalog(input)).toThrow(/class-choice-grants.yaml.*prerequisites.1.ids.*unknown-bond/);
   });
   it('reserves ids that start with hb- for homebrew', () => {

@@ -1,0 +1,972 @@
+# Ultimate Wilderness animal, vermin and plant companions (UW pp. 178-185). See PROVENANCE.md.
+# Vermin and plant companions have no options yet; archetypes that unlock them come later.
+# `{dc}` in a note or special is replaced by 10 + floor(HD / 2) + Con modifier.
+kind: companions
+entries:
+  - id: anglerfish
+    name: "Anglerfish"
+    type: animal
+    optionIds: []
+    size: small
+    speed: { land: 0, swim: 40 }
+    naturalArmor: 1
+    abilities: { str: 13, dex: 15, con: 12, int: 1, wis: 12, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d8", note: "plus grab" }
+    special: ["Aquatic", "Grab (Medium)", "Low-light vision", "Lure (sheds candlelight)", "Scent"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 2
+      abilities: { str: 2, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "2d6", note: "plus grab" }
+      special: ["Grab (Large)", "Swallow whole (Medium)"]
+      replaces: ["Grab (Medium)"]
+  - id: archaeopteryx
+    name: "Archaeopteryx"
+    type: animal
+    optionIds: []
+    size: small
+    speed: { land: 30, fly: 40, flyManeuver: "poor" }
+    naturalArmor: 1
+    abilities: { str: 8, dex: 15, con: 12, int: 2, wis: 13, cha: 7 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Low-light vision"]
+    advancement:
+      level: 4
+      abilities: { dex: 2, con: 2 }
+  - id: armorfish
+    name: "Armorfish"
+    type: animal
+    optionIds: []
+    size: small
+    speed: { land: 0, swim: 30 }
+    naturalArmor: 6
+    abilities: { str: 13, dex: 13, con: 15, int: 1, wis: 8, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Aquatic", "Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 2
+      abilities: { str: 2, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6" }
+  - id: bustard
+    name: "Bustard"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 20, fly: 50, flyManeuver: "poor" }
+    naturalArmor: 2
+    abilities: { str: 13, dex: 14, con: 13, int: 2, wis: 13, cha: 5 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+      - { name: "Talon", count: 2, damage: "1d4" }
+    special: ["Low-light vision"]
+    advancement:
+      level: 4
+      abilities: { str: 2, con: 2 }
+  - id: capybara
+    name: "Capybara"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 30, swim: 20 }
+    naturalArmor: 1
+    abilities: { str: 12, dex: 15, con: 12, int: 2, wis: 13, cha: 5 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      abilities: { str: 2, con: 2 }
+  - id: cattle
+    name: "Cattle"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 40 }
+    naturalArmor: 2
+    abilities: { str: 14, dex: 12, con: 12, int: 2, wis: 11, cha: 4 }
+    attacks:
+      - { name: "Gore", count: 1, damage: "1d6" }
+    special: ["Low-light vision"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Gore", count: 1, damage: "1d8" }
+      special: ["Powerful charge (gore, 1d8)", "Trample"]
+  - id: chimpanzee
+    name: "Chimpanzee"
+    type: animal
+    optionIds: []
+    size: small
+    speed: { land: 30, climb: 30 }
+    naturalArmor: 1
+    abilities: { str: 13, dex: 17, con: 12, int: 2, wis: 12, cha: 7 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+      - { name: "Slam", count: 1, damage: "1d4", note: "plus grab" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6" }
+        - { name: "Slam", count: 1, damage: "1d4", note: "plus grab" }
+  - id: eohippus
+    name: "Eohippus"
+    type: animal
+    optionIds: []
+    size: small
+    speed: { land: 40 }
+    naturalArmor: 2
+    abilities: { str: 11, dex: 15, con: 12, int: 2, wis: 11, cha: 4 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      abilities: { dex: 2, con: 2 }
+  - id: falcon
+    name: "Falcon"
+    type: animal
+    optionIds: []
+    size: small
+    speed: { land: 10, fly: 90, flyManeuver: "good" }
+    naturalArmor: 1
+    abilities: { str: 10, dex: 15, con: 11, int: 2, wis: 15, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+      - { name: "Talon", count: 2, damage: "1d3" }
+    special: ["Low-light vision"]
+    advancement:
+      level: 4
+      abilities: { dex: 2, con: 2 }
+  - id: giant-frilled-lizard
+    name: "Giant frilled lizard"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 30, climb: 30 }
+    naturalArmor: 4
+    abilities: { str: 13, dex: 15, con: 13, int: 2, wis: 14, cha: 10 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+      - { name: "Tail", count: 1, damage: "1d4", secondary: true }
+    special: ["Intimidating charge", "Low-light vision", "Scent"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8" }
+        - { name: "Tail", count: 1, damage: "1d6", secondary: true }
+  - id: grizzly-bear
+    name: "Grizzly bear"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 40 }
+    naturalArmor: 1
+    abilities: { str: 17, dex: 13, con: 13, int: 2, wis: 13, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+      - { name: "Claw", count: 2, damage: "1d4" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 4
+      abilities: { str: 4, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8" }
+        - { name: "Claw", count: 2, damage: "1d6", note: "plus grab" }
+  - id: hammerhead-shark
+    name: "Hammerhead shark"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 0, swim: 60 }
+    naturalArmor: 3
+    abilities: { str: 13, dex: 14, con: 12, int: 1, wis: 15, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+    special: ["Aquatic", "Low-light vision", "Scent"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 3
+      abilities: { str: 2, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8" }
+      special: ["Blindsense 30 ft."]
+  - id: llama
+    name: "Llama"
+    type: animal
+    optionIds: []
+    size: small
+    speed: { land: 40 }
+    naturalArmor: 1
+    abilities: { str: 11, dex: 16, con: 12, int: 2, wis: 13, cha: 9 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Low-light vision"]
+    advancement:
+      level: 4
+      size: medium
+      abilities: { str: 4, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6" }
+  - id: marsupial-devil
+    name: "Marsupial devil"
+    type: animal
+    optionIds: []
+    size: small
+    speed: { land: 20 }
+    naturalArmor: 1
+    abilities: { str: 15, dex: 13, con: 12, int: 2, wis: 10, cha: 7 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      abilities: { str: 4, con: 2 }
+  - id: marsupial-lion
+    name: "Marsupial lion"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 30, climb: 20 }
+    naturalArmor: 1
+    abilities: { str: 12, dex: 16, con: 13, int: 2, wis: 13, cha: 7 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+      - { name: "Claw", count: 2, damage: "1d4" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 7
+      size: large
+      speed: { climb: 30 }
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8" }
+        - { name: "Claw", count: 2, damage: "1d6", note: "plus grab" }
+  - id: giant-mole
+    name: "Giant mole"
+    type: animal
+    optionIds: []
+    size: small
+    speed: { land: 20, burrow: 10 }
+    naturalArmor: 1
+    abilities: { str: 12, dex: 15, con: 13, int: 2, wis: 10, cha: 5 }
+    attacks:
+      - { name: "Claw", count: 2, damage: "1d4" }
+    special: ["Low-light vision", "Tremorsense 30 ft."]
+    advancement:
+      level: 4
+      size: medium
+      speed: { burrow: 20 }
+      naturalArmor: 2
+      abilities: { str: 2, dex: -2, con: 4 }
+      attacks:
+        - { name: "Claw", count: 2, damage: "1d6" }
+      special: ["Rend (2 claws, 1d6)"]
+  - id: moose
+    name: "Moose"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 40 }
+    naturalArmor: 2
+    abilities: { str: 12, dex: 15, con: 14, int: 2, wis: 13, cha: 7 }
+    attacks:
+      - { name: "Gore", count: 1, damage: "1d6" }
+      - { name: "Hoof", count: 2, damage: "1d3", secondary: true }
+    special: ["Low-light vision"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 3
+      abilities: { str: 6, dex: -2, con: 4 }
+      attacks:
+        - { name: "Gore", count: 1, damage: "1d8" }
+        - { name: "Hoof", count: 2, damage: "1d4", secondary: true }
+      special: ["Powerful charge (gore, 1d8)"]
+  - id: ornithomimosaur
+    name: "Ornithomimosaur"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 40 }
+    naturalArmor: 1
+    abilities: { str: 11, dex: 15, con: 12, int: 2, wis: 13, cha: 8 }
+    attacks:
+      - { name: "Claw", count: 2, damage: "1d8" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 7
+      speed: { land: 60 }
+      naturalArmor: 2
+      abilities: { str: 2, dex: 2, con: 2 }
+      attacks:
+        - { name: "Claw", count: 2, damage: "1d8", note: "plus 1d4 bleed" }
+      special: ["Sprint"]
+  - id: giant-owl
+    name: "Giant owl"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 10, fly: 60, flyManeuver: "average" }
+    naturalArmor: 2
+    abilities: { str: 10, dex: 17, con: 13, int: 2, wis: 13, cha: 6 }
+    attacks:
+      - { name: "Talon", count: 2, damage: "1d4" }
+    special: ["Low-light vision"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Talon", count: 2, damage: "1d6" }
+      special: ["Rend (2 talons, 1d6)", "+4 racial bonus on Stealth"]
+  - id: panda
+    name: "Panda"
+    type: animal
+    optionIds: []
+    size: small
+    speed: { land: 30 }
+    naturalArmor: 2
+    abilities: { str: 13, dex: 12, con: 14, int: 2, wis: 13, cha: 9 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+      - { name: "Claw", count: 2, damage: "1d3" }
+    special: ["Low-light vision"]
+    advancement:
+      level: 7
+      size: medium
+      naturalArmor: 3
+      abilities: { str: 4, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6" }
+        - { name: "Claw", count: 2, damage: "1d4" }
+      special: ["Powerful bite"]
+  - id: giant-porcupine
+    name: "Giant porcupine"
+    type: animal
+    optionIds: []
+    size: small
+    speed: { land: 30 }
+    naturalArmor: 1
+    abilities: { str: 14, dex: 12, con: 15, int: 2, wis: 13, cha: 5 }
+    attacks:
+      - { name: "Tail slap", count: 1, damage: "1d4", secondary: true }
+    special: ["Low-light vision", "Scent", "Quills (as porcupine quills)"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 2
+      abilities: { str: 2, dex: -2, con: 4 }
+      attacks:
+        - { name: "Tail slap", count: 1, damage: "1d6", secondary: true }
+      special: ["Quills (as giant porcupine quills)"]
+      replaces: ["Quills (as porcupine quills)"]
+  - id: prionosuchus
+    name: "Prionosuchus"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 20, swim: 30 }
+    naturalArmor: 2
+    abilities: { str: 13, dex: 14, con: 15, int: 1, wis: 12, cha: 4 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d8", note: "plus grab" }
+    special: ["Constrict (1d8)", "Scent"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 4, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "2d6", note: "plus grab" }
+      special: ["Constrict (2d6)"]
+      replaces: ["Constrict (1d8)"]
+  - id: reef-snake
+    name: "Reef snake"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 10, swim: 40 }
+    naturalArmor: 2
+    abilities: { str: 10, dex: 15, con: 12, int: 1, wis: 13, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4", note: "plus poison" }
+    special: ["Hold breath", "Low-light vision", "Scent", "Poison (bite): Fort DC {dc}, 1/round for 6 rounds, 1 Str damage, cure 1 save"]
+    advancement:
+      level: 7
+      abilities: { str: 2, dex: 2 }
+      special: ["Poison (bite): Fort DC {dc}, 1/round for 6 rounds, 1d2 Str damage, cure 2 saves"]
+      replaces: ["Poison (bite): Fort DC {dc}, 1/round for 6 rounds, 1 Str damage, cure 1 save"]
+  - id: reindeer
+    name: "Reindeer"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 50 }
+    naturalArmor: 2
+    abilities: { str: 13, dex: 14, con: 13, int: 2, wis: 12, cha: 5 }
+    attacks:
+      - { name: "Gore", count: 1, damage: "1d6" }
+    special: ["Low-light vision", "Scent", "Snow adaptation (ignores difficult terrain from ice and snow)"]
+    advancement:
+      level: 4
+      abilities: { str: 2, dex: 2, con: 2 }
+  - id: saber-toothed-cat
+    name: "Saber-toothed cat"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 40 }
+    naturalArmor: 1
+    abilities: { str: 15, dex: 15, con: 13, int: 2, wis: 13, cha: 8 }
+    attacks:
+      - { name: "Claw", count: 2, damage: "1d4", note: "plus grab" }
+    special: ["Low-light vision", "Scent", "Saber-toothed bite (1d10 bite on a successful grapple check to deal damage)"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Claw", count: 2, damage: "1d6", note: "plus grab" }
+      special: ["Pounce", "Saber-toothed bite (2d8 bite on a successful grapple check to deal damage)"]
+      replaces: ["Saber-toothed bite (1d10 bite on a successful grapple check to deal damage)"]
+  - id: giant-salamander
+    name: "Giant salamander"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 20, swim: 30 }
+    naturalArmor: 3
+    abilities: { str: 13, dex: 14, con: 15, int: 1, wis: 12, cha: 4 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Amphibious", "Scent", "Tremorsense 30 ft. (underwater only)"]
+    advancement:
+      level: 4
+      naturalArmor: 2
+      abilities: { str: 2, dex: -2, con: 4 }
+      special: ["+4 racial bonus on Stealth"]
+  - id: giant-skunk
+    name: "Giant skunk"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 30 }
+    naturalArmor: 1
+    abilities: { str: 9, dex: 14, con: 13, int: 2, wis: 12, cha: 9 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+      - { name: "Claw", count: 2, damage: "1d4" }
+      - { name: "Spray", count: 1, ranged: true, touch: true, note: "musk" }
+    special: ["Low-light vision", "Scent", "Musk (Fort DC {dc} or sickened 1d6 rounds)", "Spray (30 ft., 1/day)"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8" }
+        - { name: "Claw", count: 2, damage: "1d6" }
+        - { name: "Spray", count: 1, ranged: true, touch: true, note: "musk" }
+      special: ["Musk (Fort DC {dc} or nauseated 1d3 rounds)", "Spray (30 ft., 2/day)"]
+      replaces: ["Musk (Fort DC {dc} or sickened 1d6 rounds)", "Spray (30 ft., 1/day)"]
+  - id: spitting-cobra
+    name: "Spitting cobra"
+    type: animal
+    optionIds: []
+    size: small
+    speed: { land: 20, climb: 20 }
+    naturalArmor: 2
+    abilities: { str: 8, dex: 15, con: 11, int: 1, wis: 12, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d3", note: "plus poison" }
+      - { name: "Spit", count: 1, ranged: true, touch: true, note: "poison" }
+    special: ["Low-light vision", "Scent", "Poison (bite or spit): Fort DC {dc}, 1/round for 6 rounds, blurred vision (20% miss chance) 1 round, cure 1 save", "Spit (10 ft., every 2d4 rounds)"]
+    advancement:
+      level: 7
+      abilities: { dex: 2, con: 2 }
+      special: ["Poison (bite or spit): Fort DC {dc}, 1/round for 6 rounds, blindness 1 round, cure 1 save"]
+      replaces: ["Poison (bite or spit): Fort DC {dc}, 1/round for 6 rounds, blurred vision (20% miss chance) 1 round, cure 1 save"]
+  - id: giant-squid
+    name: "Giant squid"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 0, swim: 40 }
+    naturalArmor: 1
+    abilities: { str: 12, dex: 15, con: 13, int: 2, wis: 12, cha: 3 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+      - { name: "Tentacles", count: 1, damage: "1d4", secondary: true, note: "plus grab" }
+    special: ["Aquatic", "Low-light vision", "Jet 90 ft."]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8" }
+        - { name: "Tentacles", count: 1, damage: "1d6", secondary: true, note: "plus grab" }
+      special: ["Constrict (1d6)", "Ink cloud (20-ft. radius)"]
+  - id: wolfdog
+    name: "Wolfdog"
+    type: animal
+    optionIds: []
+    size: medium
+    speed: { land: 40 }
+    naturalArmor: 2
+    abilities: { str: 15, dex: 15, con: 13, int: 2, wis: 12, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      abilities: { str: 2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6", note: "plus 1d4 bleed" }
+  - id: yak
+    name: "Yak"
+    type: animal
+    optionIds: []
+    size: large
+    speed: { land: 30 }
+    naturalArmor: 4
+    abilities: { str: 14, dex: 10, con: 12, int: 2, wis: 10, cha: 5 }
+    attacks:
+      - { name: "Gore", count: 1, damage: "1d8" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      naturalArmor: 2
+      abilities: { str: 4, con: 4 }
+      special: ["Pack animal (encumbrance never reduces its speed)"]
+  - id: zebra
+    name: "Zebra"
+    type: animal
+    optionIds: []
+    size: large
+    speed: { land: 50 }
+    naturalArmor: 2
+    abilities: { str: 14, dex: 15, con: 13, int: 2, wis: 14, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+      - { name: "Hoof", count: 2, damage: "1d4" }
+    special: ["Low-light vision", "Scent"]
+    advancement:
+      level: 4
+      abilities: { dex: 2, con: 2 }
+  - id: giant-assassin-bug
+    name: "Giant assassin bug"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 30, fly: 30, flyManeuver: "clumsy" }
+    naturalArmor: 2
+    abilities: { str: 13, dex: 15, con: 13, int: 0, wis: 10, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4", note: "plus poison" }
+      - { name: "Claw", count: 2, damage: "1d3" }
+    special: ["Mindless", "Darkvision 60 ft.", "Poison (bite): Fort DC {dc}, 1/round for 4 rounds, 1d2 Dex, cure 1 save", "Poison stream (15-ft. line, Reflex negates, every 1d4 rounds)", "+8 CMD vs. trip"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 1
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6", note: "plus poison" }
+        - { name: "Claw", count: 2, damage: "1d4" }
+      special: ["Poison (bite): Fort DC {dc}, 1/round for 4 rounds, 1d2 Dex, cure 2 saves"]
+      replaces: ["Poison (bite): Fort DC {dc}, 1/round for 4 rounds, 1d2 Dex, cure 1 save"]
+  - id: giant-caterpillar
+    name: "Giant caterpillar"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 30, climb: 30 }
+    naturalArmor: 2
+    abilities: { str: 14, dex: 13, con: 13, int: 0, wis: 11, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+      - { name: "Bristles", count: 1, damage: "1d4", secondary: true, note: "plus poison" }
+    special: ["Mindless", "Compression", "Darkvision 60 ft.", "Bristles (Reflex or take bristle damage when attacking it)", "Poison (bristles): Fort DC {dc}, 1/round for 4 rounds, 1d2 Str, cure 1 save", "Can't be tripped"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 1
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8" }
+        - { name: "Bristles", count: 1, damage: "1d6", note: "plus poison" }
+  - id: giant-cockroach
+    name: "Giant cockroach"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 30, climb: 30, fly: 20, flyManeuver: "poor" }
+    naturalArmor: 1
+    abilities: { str: 9, dex: 10, con: 17, int: 0, wis: 11, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Mindless", "Darkvision 60 ft.", "Hold breath", "Light sensitivity", "Tremorsense 60 ft.", "Bonus feat Endurance", "+8 CMD vs. trip"]
+    advancement:
+      level: 4
+      speed: { fly: 30, flyManeuver: "poor" }
+      naturalArmor: 2
+      abilities: { str: 2, dex: 2, con: 2 }
+      special: ["Bonus feat Diehard"]
+  - id: giant-dragonfly
+    name: "Giant dragonfly"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 20, fly: 40, flyManeuver: "perfect" }
+    naturalArmor: 2
+    abilities: { str: 13, dex: 17, con: 12, int: 0, wis: 12, cha: 9 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d8" }
+    special: ["Mindless", "Darkvision 60 ft.", "+8 CMD vs. trip"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 3
+      abilities: { str: 4, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "2d6" }
+      special: ["Bonus feat Flyby Attack"]
+  - id: eurypterid
+    name: "Eurypterid"
+    type: vermin
+    optionIds: []
+    size: medium
+    speed: { land: 20, swim: 40 }
+    naturalArmor: 2
+    abilities: { str: 10, dex: 11, con: 12, int: 0, wis: 13, cha: 2 }
+    attacks:
+      - { name: "Claw", count: 2, damage: "1d3" }
+      - { name: "Sting", count: 1, damage: "1d3", note: "plus poison" }
+    special: ["Mindless", "Darkvision 60 ft.", "Poison (sting): Fort DC {dc}, 1/round for 4 rounds, 1 Con, cure 1 save", "+8 CMD vs. trip"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 3
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Claw", count: 2, damage: "1d4" }
+        - { name: "Sting", count: 1, damage: "1d4", note: "plus poison" }
+      special: ["Poison (sting): Fort DC {dc}, 1/round for 6 rounds, 1d2 Con, cure 1 save"]
+      replaces: ["Poison (sting): Fort DC {dc}, 1/round for 4 rounds, 1 Con, cure 1 save"]
+  - id: giant-locust
+    name: "Giant locust"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 20, climb: 20, fly: 20, flyManeuver: "poor" }
+    naturalArmor: 3
+    abilities: { str: 12, dex: 17, con: 11, int: 0, wis: 10, cha: 7 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+      - { name: "Spit goo", count: 1, ranged: true, touch: true, note: "sickened 1 round, 30 ft." }
+    special: ["Mindless", "Darkvision 60 ft.", "+18 Acrobatics when jumping", "Leap", "+8 CMD vs. trip"]
+    advancement:
+      level: 4
+      size: medium
+      speed: { fly: 60, flyManeuver: "average" }
+      naturalArmor: 2
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8" }
+      special: ["Voracious (double damage to plants)"]
+  - id: giant-mantis-shrimp
+    name: "Giant mantis shrimp"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 40, swim: 30 }
+    naturalArmor: 3
+    abilities: { str: 12, dex: 17, con: 14, int: 0, wis: 13, cha: 6 }
+    attacks:
+      - { name: "Pincer", count: 2, damage: "1d6" }
+    special: ["Mindless", "Aquatic", "Blindsense 10 ft.", "Darkvision 60 ft.", "Sonic resistance 5", "+12 CMD vs. trip"]
+    advancement:
+      level: 7
+      size: medium
+      naturalArmor: 2
+      abilities: { str: 6, dex: -2, con: 2 }
+      attacks:
+        - { name: "Pincer", count: 2, damage: "1d8" }
+      special: ["Speedy pincers", "Blindsight 10 ft.", "Sonic resistance 10"]
+      replaces: ["Blindsense 10 ft.", "Sonic resistance 5"]
+  - id: giant-mosquito
+    name: "Giant mosquito"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 20, fly: 60, flyManeuver: "good" }
+    naturalArmor: 1
+    abilities: { str: 14, dex: 21, con: 15, int: 0, wis: 13, cha: 6 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6", note: "plus bleed and grab" }
+    special: ["Mindless", "Darkvision 60 ft.", "Bleed (1d4)", "+8 CMD vs. trip"]
+    advancement:
+      level: 7
+      size: medium
+      naturalArmor: 1
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8", note: "plus bleed and grab" }
+      special: ["Bleed (2d4)", "Blood drain (1d2 Con)"]
+      replaces: ["Bleed (1d4)"]
+  - id: giant-solifugid
+    name: "Giant solifugid"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 50, climb: 30 }
+    naturalArmor: 1
+    abilities: { str: 12, dex: 15, con: 15, int: 0, wis: 11, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+      - { name: "Claw", count: 2, damage: "1d3" }
+    special: ["Mindless", "Darkvision 60 ft.", "+12 CMD vs. trip"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 3
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8" }
+        - { name: "Claw", count: 2, damage: "1d4" }
+      special: ["Pounce", "Rend (2 claws, 1d4)"]
+  - id: web-tyrant-spider
+    name: "Web tyrant spider"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 30, climb: 30 }
+    naturalArmor: 1
+    abilities: { str: 10, dex: 17, con: 10, int: 0, wis: 10, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d4" }
+    special: ["Mindless", "Darkvision 60 ft.", "Web", "+12 CMD vs. trip"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 1
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d6" }
+  - id: giant-termite
+    name: "Giant termite"
+    type: vermin
+    optionIds: []
+    size: small
+    speed: { land: 30, climb: 30 }
+    naturalArmor: 2
+    abilities: { str: 12, dex: 11, con: 12, int: 0, wis: 12, cha: 7 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6" }
+    special: ["Mindless", "Darkvision 60 ft.", "Swarming", "+8 CMD vs. trip"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 3
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8", note: "plus 1d6 acid" }
+      special: ["Gnaw (ignores hardness 5 or less)"]
+  - id: giant-whiptail-centipede
+    name: "Giant whiptail centipede"
+    type: vermin
+    optionIds: []
+    size: medium
+    speed: { land: 40, climb: 40 }
+    naturalArmor: 3
+    abilities: { str: 9, dex: 13, con: 13, int: 0, wis: 10, cha: 2 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6", note: "plus poison" }
+    special: ["Mindless", "Darkvision 60 ft.", "Poison (bite): Fort DC {dc}, 1/round for 4 rounds, 1d2 Dex, cure 1 save", "Can't be tripped"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8", note: "plus poison" }
+        - { name: "Tail slap", count: 1, damage: "1d2", secondary: true, note: "nonlethal plus trip, no Str" }
+  - id: corpse-eater-fungus
+    name: "Corpse-eater fungus"
+    type: plant
+    optionIds: []
+    size: small
+    speed: { land: 30 }
+    naturalArmor: 2
+    abilities: { str: 14, dex: 13, con: 12, int: 1, wis: 11, cha: 4 }
+    attacks:
+      - { name: "Bite", count: 1, damage: "1d6", note: "plus 1d2 acid" }
+      - { name: "Spit acid", count: 1, damage: "1d6", ranged: true, touch: true, note: "acid, 30 ft." }
+    special: ["Darkvision 60 ft.", "+12 CMD vs. trip"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 2
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Bite", count: 1, damage: "1d8", note: "plus 1d4 acid" }
+        - { name: "Spit acid", count: 1, damage: "1d8", ranged: true, touch: true, note: "acid, 30 ft." }
+  - id: creeping-puffball
+    name: "Creeping puffball"
+    type: plant
+    optionIds: []
+    size: small
+    speed: { land: 30 }
+    naturalArmor: 1
+    abilities: { str: 12, dex: 15, con: 14, int: 1, wis: 12, cha: 9 }
+    attacks:
+      - { name: "Slam", count: 1, damage: "1d4", note: "plus poison" }
+    special: ["Darkvision 60 ft.", "Poison (slam): Fort DC {dc}, 1/round for 4 rounds, 1d2 Wis and dazzled, cure 1 save", "Defensive puff (1/minute, immediate)", "Can't be tripped"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 1
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Slam", count: 1, damage: "1d6", note: "plus poison" }
+  - id: gulper-plant
+    name: "Gulper plant"
+    type: plant
+    optionIds: []
+    size: medium
+    speed: { land: 20, climb: 10 }
+    naturalArmor: 1
+    abilities: { str: 12, dex: 11, con: 13, int: 1, wis: 10, cha: 3 }
+    attacks:
+      - { name: "Vine", count: 2, damage: "1d4", note: "plus grab" }
+    special: ["Freeze", "Low-light vision", "Swallow whole (1d6 acid)", "Can't be tripped"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 6, dex: -2, con: 2 }
+      attacks:
+        - { name: "Vine", count: 2, damage: "1d6", note: "plus grab" }
+      special: ["Swallow whole (1d8 acid)"]
+      replaces: ["Swallow whole (1d6 acid)"]
+  - id: hunting-cactus
+    name: "Hunting cactus"
+    type: plant
+    optionIds: []
+    size: medium
+    speed: { land: 30 }
+    naturalArmor: 3
+    abilities: { str: 14, dex: 13, con: 17, int: 2, wis: 13, cha: 6 }
+    attacks:
+      - { name: "Slam", count: 2, damage: "1d6", note: "bludgeoning and piercing" }
+    special: ["Needles (1d4 piercing to grapplers and natural or unarmed attackers)", "+6 CMD vs. trip"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 2 }
+      attacks:
+        - { name: "Slam", count: 2, damage: "1d8" }
+      special: ["Low-light vision"]
+  - id: rash-creeper
+    name: "Rash creeper"
+    type: plant
+    optionIds: []
+    size: small
+    speed: { land: 20, climb: 20 }
+    naturalArmor: 1
+    abilities: { str: 10, dex: 15, con: 13, int: 1, wis: 11, cha: 2 }
+    attacks:
+      - { name: "Slam", count: 1, damage: "1d4", note: "plus poison" }
+    special: ["Low-light vision", "Poison (slam): Fort DC {dc}, 1/round for 4 rounds, 1 Dex and sickened 1 round, cure 1 save", "Can't be tripped"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 2
+      abilities: { str: 4, dex: -2, con: 2 }
+      attacks:
+        - { name: "Slam", count: 1, damage: "1d6", note: "plus poison" }
+      special: ["Poison (slam): Fort DC {dc}, 1/round for 4 rounds, 1d2 Dex and sickened 1 round, cure 2 saves"]
+      replaces: ["Poison (slam): Fort DC {dc}, 1/round for 4 rounds, 1 Dex and sickened 1 round, cure 1 save"]
+  - id: slithering-sundew
+    name: "Slithering sundew"
+    type: plant
+    optionIds: []
+    size: medium
+    speed: { land: 20 }
+    naturalArmor: 1
+    abilities: { str: 14, dex: 17, con: 13, int: 1, wis: 12, cha: 6 }
+    attacks:
+      - { name: "Slam", count: 2, damage: "1d4", note: "plus 1d2 acid plus grab" }
+    special: ["Constrict (1d8 acid)", "Low-light vision", "Can't be tripped"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 6, dex: -2, con: 4 }
+      attacks:
+        - { name: "Slam", count: 2, damage: "1d6", note: "plus 1d3 acid plus grab" }
+      special: ["Constrict (2d6 acid)"]
+      replaces: ["Constrict (1d8 acid)"]
+  - id: snapping-flytrap
+    name: "Snapping flytrap"
+    type: plant
+    optionIds: []
+    size: medium
+    speed: { land: 20 }
+    naturalArmor: 2
+    abilities: { str: 12, dex: 15, con: 14, int: 1, wis: 12, cha: 5 }
+    attacks:
+      - { name: "Bite", count: 2, damage: "1d4", note: "plus grab" }
+    special: ["Low-light vision", "Can't be tripped"]
+    advancement:
+      level: 7
+      size: large
+      naturalArmor: 2
+      abilities: { str: 8, dex: -2, con: 4 }
+      attacks:
+        - { name: "Bite", count: 3, damage: "1d6", note: "plus grab" }
+  - id: sniper-cactus
+    name: "Sniper cactus"
+    type: plant
+    optionIds: []
+    size: small
+    speed: { land: 20 }
+    naturalArmor: 2
+    abilities: { str: 10, dex: 13, con: 14, int: 1, wis: 13, cha: 6 }
+    attacks:
+      - { name: "Gore", count: 1, damage: "1d4" }
+      - { name: "Thorn", count: 1, damage: "1d8", ranged: true, or: true, note: "60 ft., no Str" }
+    special: ["Low-light vision", "+2 CMD vs. trip"]
+    advancement:
+      level: 4
+      size: medium
+      naturalArmor: 2
+      abilities: { dex: 2, con: 2 }
+      attacks:
+        - { name: "Gore", count: 1, damage: "1d6" }
+        - { name: "Thorn", count: 2, damage: "2d6", ranged: true, or: true, note: "60 ft., no Str" }

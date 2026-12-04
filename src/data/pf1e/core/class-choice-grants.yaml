@@ -24,6 +24,17 @@ entries:
     pool: { kind: options }
     required: true
     trigger: { kind: class-level, classId: cleric, levels: [1] }
+  - id: cleric-companion
+    name: "Cleric animal companion"
+    groupId: class-features
+    owner: { kind: class, id: cleric }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: cleric, levels: [4] }
+    prerequisites:
+      - { kind: class-feature, id: cleric-domain-animal }
+      - { kind: without-class-feature, ids: [druid-bond-companion, druid-bond-animal, ranger-bond-animal] }
   - id: cleric-domain
     name: "Cleric domains"
     groupId: class-features
@@ -48,7 +59,16 @@ entries:
     pool: { kind: options }
     required: true
     trigger: { kind: class-level, classId: druid, levels: [1] }
-    prerequisites: [{ kind: class-feature, id: druid-bond-companion }, { kind: without-class-feature, ids: [ranger-bond-animal] }]
+    prerequisites: [{ kind: class-feature, id: druid-bond-companion }, { kind: without-class-feature, ids: [ranger-bond-animal, cleric-domain-animal] }]
+  - id: druid-domain-companion
+    name: "Animal domain companion"
+    groupId: class-features
+    owner: { kind: class, id: druid }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: druid, levels: [4] }
+    prerequisites: [{ kind: class-feature, id: druid-bond-animal }, { kind: without-class-feature, ids: [ranger-bond-animal, cleric-domain-animal] }]
   - id: fighter-weapon-training
     name: "Weapon training group"
     groupId: class-features
@@ -115,7 +135,7 @@ entries:
     pool: { kind: options }
     required: true
     trigger: { kind: class-level, classId: ranger, levels: [4] }
-    prerequisites: [{ kind: class-feature, id: ranger-bond-animal }, { kind: without-class-feature, ids: [druid-bond-companion] }]
+    prerequisites: [{ kind: class-feature, id: ranger-bond-animal }, { kind: without-class-feature, ids: [druid-bond-companion, druid-bond-animal, cleric-domain-animal] }]
   - id: ranger-favored-enemy
     name: "Favored enemy"
     groupId: class-features
