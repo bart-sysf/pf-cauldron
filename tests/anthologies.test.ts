@@ -421,11 +421,13 @@ it('combines Shizuru’s ordinary and apocryphal subdomains', () => {
   expect(coreCatalog.deities.find(({ id }) => id === 'kols')?.allowedAlignments).toEqual(['Lawful Neutral', 'Lawful Good', 'Neutral', 'Lawful Evil']);
 });
 
+const enforcer = (level: number) => character('paladin', {
+  deityId: 'iomedae', alignment: 'Lawful Good', advancement: levels('paladin', level),
+  picks: { 'paladin-archetype:paladin:1': ['paladin-archetype-iomedaen-enforcer'] },
+});
+
 it('applies the Iomedaen Enforcer features and smite state', () => {
-  const choices = character('paladin', {
-    deityId: 'iomedae', alignment: 'Lawful Good', advancement: levels('paladin', 4),
-    picks: { 'paladin-archetype:paladin:1': ['paladin-archetype-iomedaen-enforcer'] },
-  });
+  const choices = enforcer(4);
   const result = sheet(choices);
   expect(result.features).toEqual(expect.arrayContaining([
     expect.objectContaining({ name: 'Detect chaos' }), expect.objectContaining({ name: 'Smite chaos', usesMax: 2 }),
@@ -437,9 +439,18 @@ it('applies the Iomedaen Enforcer features and smite state', () => {
   expect(result.progression.classSkills.has('knowledge-local')).toBe(true);
   expect(result.progression.classSkills.has('diplomacy')).toBe(false);
   expect(result.progression.classSkills.has('knowledge-nobility')).toBe(false);
-  const advanced = sheet({ ...choices, advancement: levels('paladin', 14) });
+  const advanced = sheet(enforcer(14));
   expect(advanced.features.some(({ name }) => name === 'Aura of order')).toBe(true);
   expect(advanced.features.some(({ name }) => name === 'Aura of faith')).toBe(false);
+});
+
+it('applies damage reduction against chaos for the Iomedaen Enforcer', () => {
+  for (const [level, amount] of [[17, 5], [20, 10]]) {
+    const defenses = sheet(enforcer(level)).defenses.map(({ label }) => label);
+    expect(defenses).toContain(`DR ${amount}/chaos`);
+    expect(defenses).not.toContain(`DR ${amount}/evil`);
+    expect(defenses.some((label) => label.includes('compulsion'))).toBe(true);
+  }
 });
 
 it('replaces the witch’s initial hex and patron spells as a Rhetorician', () => {

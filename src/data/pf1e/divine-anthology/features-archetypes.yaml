@@ -75,6 +75,15 @@ entries:
       kind: class
       classId: paladin
       featureId: paladin-iomedaen-armor-of-law
-    summary: Aura of righteousness gives DR 5/chaos instead of DR 5/evil, and holy champion raises it to DR 10/chaos.
-    effects: []
+    summary: You gain DR 5/chaos and immunity to compulsion. Holy champion raises the damage reduction to DR 10/chaos.
+    effects:
+      - { kind: defense, defense: dr, label: chaos, value: 5 }
+      - { kind: defense, defense: immunity, label: compulsion }
+    type: Su
+  - id: paladin-iomedaen-holy-champion
+    name: Holy champion
+    source: { kind: class, classId: paladin, featureId: paladin-iomedaen-holy-champion }
+    summary: Your damage reduction rises to DR 10/chaos and your smite chaos reaches its full power.
+    effects:
+      - { kind: defense, defense: dr, label: chaos, value: 10 }
     type: Su

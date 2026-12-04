@@ -20,7 +20,6 @@ entries:
         - featureId: detect-evil
         - featureId: smite-evil
         - featureId: aura-of-faith-21
-      alters:
         - featureId: aura-of-righteousness
         - featureId: holy-champion
       adds:
@@ -71,3 +70,8 @@ entries:
             - Smite chaos
           featureIds:
             - paladin-iomedaen-smite-chaos
+        - level: 20
+          features:
+            - Holy champion
+          featureIds:
+            - paladin-iomedaen-holy-champion
