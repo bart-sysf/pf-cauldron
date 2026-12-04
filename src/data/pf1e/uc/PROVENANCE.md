@@ -88,3 +88,7 @@ Other archetypes join with the class options wave.
 ## Ninja
 
 `classes-ninja.yaml` and `features-ninja.yaml` cover the Ultimate Combat Ninja (pp. 13–17). `class-choice-grants-ninja.yaml` and `class-choice-options-ninja.yaml` cover the 42 direct tricks and 17 eligible Core Rogue talents. The class progression, action costs and trick rules follow the workspace Ninja ledger. The two talent paths expand into the eligible choices in the same picker. Archetypes and later-source talents are deferred.
+
+## Item activations, batch 1
+
+Activated powers were added on 2026-12-04 to existing records, following the workspace item activations batch 1 ledger, which re-read the rules from the legacy PRD on 2026-12-03. Records, prices and notes are unchanged. `items-specific-weapons.yaml` adds the hit and miss powers of the lesser and greater burrowing bullets.

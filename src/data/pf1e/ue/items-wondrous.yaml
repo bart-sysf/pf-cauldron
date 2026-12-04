@@ -277,6 +277,18 @@ entries:
     note: "Become incorporeal as a swift action for up to 10 rounds per day. While incorporeal, convert natural armor to deflection instead of using Charisma to set your deflection bonus."
     effects:
       - { kind: "ability-bonus", ability: "dex", value: 6, bonusType: "enhancement" }
+    activationResources:
+      shadowform-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: shadowform
+        name: "Become incorporeal"
+        action: { kind: swift }
+        placement: worn
+        rules: "Up to 10 rounds per day. While incorporeal, your natural armor converts to a deflection bonus instead of using Charisma."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Incorporeal (natural armor counts as deflection)", duration: { kind: round-pool, resource: shadowform-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: blazing-robe
     name: "Blazing robe"
     type: wondrous
@@ -606,6 +618,19 @@ entries:
     weight: 0
     note: "See invisible and ethereal creatures continuously. Once daily, become incorporeal for 10 rounds with perfect flight at half speed and no attacks, dismissible as a move action."
     effects: []
+    activationResources:
+      spectral-uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: spectral
+        name: "Spectral form"
+        action: { kind: standard }
+        placement: worn
+        spend: { resource: spectral-uses, amount: 1 }
+        rules: "Once per day, become incorporeal for 10 rounds with perfect flight at half speed and no attacks. Dismiss it as a move action."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Incorporeal; fly at half speed (perfect); can't attack", duration: { kind: rounds, rounds: 10 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter, dismiss] }
   - id: tunic-of-careful-casting
     name: "Tunic of careful casting"
     type: wondrous
@@ -910,6 +935,18 @@ entries:
     weight: 2
     note: "As a swift action for up to 10 rounds per day, scatter caltrops in every square you enter for the rest of the round. They affect you too and vanish when removed."
     effects: []
+    activationResources:
+      caltrops-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: caltrops
+        name: "Scatter caltrops"
+        action: { kind: swift }
+        placement: worn
+        rules: "Up to 10 rounds per day, caltrops fill every square you enter for the rest of the round. They affect you too and vanish when removed."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Caltrops in every square you enter this round", duration: { kind: round-pool, resource: caltrops-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: daredevil-boots
     name: "Daredevil boots"
     type: wondrous
@@ -918,6 +955,18 @@ entries:
     weight: 1
     note: "Click heels as a free action for +5 competence to Acrobatics through threatened or occupied squares for 10 rounds/day. Passing through a foe without provoking gives +1 to hit it that turn."
     effects: []
+    activationResources:
+      daredevil-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: daredevil
+        name: "Click heels"
+        action: { kind: free }
+        placement: worn
+        rules: "Up to 10 rounds per day. +5 competence on Acrobatics to move through threatened or occupied squares; passing through a foe without provoking gives +1 on attacks against it this turn."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Daredevil boots", duration: { kind: round-pool, resource: daredevil-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter], sheet: [{ kind: skill-modifier, skill: acrobatics, value: 5, bonusType: competence, vs: "to move through threatened or occupied squares" }] }
   - id: dryad-sandals
     name: "Dryad sandals"
     type: wondrous
@@ -1016,6 +1065,20 @@ entries:
     weight: 2
     note: "On command up to three times per day, move up to 15 ft. instead of taking a 5-ft. step, without provoking."
     effects: []
+    activationResources:
+      jaunt-uses: { kind: uses, capacity: 3, reset: rest }
+    activations:
+      - id: jaunt
+        name: "Jaunt"
+        action: { kind: free }
+        placement: worn
+        trigger: "Taking a 5-ft. step"
+        spend: { resource: jaunt-uses, amount: 1 }
+        rules: "Up to three times per day, move up to 15 ft. instead of taking a 5-ft. step, without provoking."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Jaunt: move up to 15 ft. without provoking", duration: { kind: rounds, rounds: 1 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: nightmare-boots
     name: "Nightmare boots"
     type: wondrous
@@ -1031,6 +1094,18 @@ entries:
     price: 900000
     weight: 12
     note: "The rider can command a mount's nightmare-like smoke and flaming hooves for up to 10 rounds per day. Its hoof attacks deal an extra 1d4 fire while active."
+    activationResources:
+      nightmare-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: nightmare
+        name: "Wake the horseshoes"
+        action: { kind: free, text: "Rider's command" }
+        placement: carried
+        rules: "Up to 10 rounds per day, the rider's mount wreathes itself in nightmare smoke and its hoof attacks deal an extra 1d4 fire."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Mount: smoke, and +1d4 fire on hoof attacks", duration: { kind: round-pool, resource: nightmare-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: sandals-of-quick-reaction
     name: "Sandals of quick reaction"
     type: wondrous
@@ -1122,6 +1197,19 @@ entries:
     note: "Ignore slippery surface penalties and gain +2 on Acrobatics using both hands, or wield the claws as spiked gauntlets. With hands free, use spider climb for 1 round as a swift action 3/day."
     effects:
       - { kind: "skill-modifier", skill: "climb", value: 2, bonusType: "competence" }
+    activationResources:
+      climb-uses: { kind: uses, capacity: 3, reset: rest }
+    activations:
+      - id: climb
+        name: "Spider climb"
+        action: { kind: swift }
+        placement: worn
+        spend: { resource: climb-uses, amount: 1 }
+        rules: "Three times per day with your hands free, spider climb for 1 round."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Spider climb (hands free)", duration: { kind: rounds, rounds: 1 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: deliquescent-gloves
     name: "Deliquescent gloves"
     type: wondrous
@@ -1179,6 +1267,19 @@ entries:
     weight: 0
     note: "As a standard action 1/day, see undead within 60 ft. for 10 rounds, even through 5 ft. of material, and channel positive energy as a ranged touch for d12s against one undead. You are blind to other foes."
     effects: []
+    activationResources:
+      ghostvision-uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: ghostvision
+        name: "See undead"
+        action: { kind: standard }
+        placement: worn
+        spend: { resource: ghostvision-uses, amount: 1 }
+        rules: "Once per day for 10 rounds, see undead within 60 ft., even through 5 ft. of material, and channel positive energy as a ranged touch against one undead. You are blind to other foes."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Ghostvision: see undead in 60 ft.; blind to other foes", duration: { kind: rounds, rounds: 10 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: giant-fist-gauntlets
     name: "Giant fist gauntlets"
     type: wondrous
@@ -1187,6 +1288,18 @@ entries:
     weight: 5
     note: "Enlarge your hands as a swift action for up to 20 rounds per day. On an unarmed or natural hit with them, attempt a bull rush as a free action."
     effects: []
+    activationResources:
+      giant-fist-rounds: { kind: round-pool, capacity: 20, reset: rest }
+    activations:
+      - id: giant-fist
+        name: "Enlarge hands"
+        action: { kind: swift }
+        placement: worn
+        rules: "Up to 20 rounds per day. On an unarmed or natural hit with the gauntlets, attempt a bull rush as a free action."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Giant fists: free bull rush on an unarmed or natural hit", duration: { kind: round-pool, resource: giant-fist-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: gloves-of-arcane-striking
     name: "Gloves of arcane striking"
     type: wondrous
@@ -1203,6 +1316,18 @@ entries:
     weight: 0
     note: "Place both hands on a barrier and command to see and hear through up to 15 ft. of solid material for a total of 10 rounds per day."
     effects: []
+    activationResources:
+      scout-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: scout
+        name: "See through walls"
+        action: { kind: standard, text: "Command word, both hands on the surface" }
+        placement: worn
+        rules: "With both hands on a barrier, see and hear through up to 15 ft. of solid material, for a total of 10 rounds per day."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Seeing and hearing through up to 15 ft. of material", duration: { kind: round-pool, resource: scout-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: gloves-of-shaping
     name: "Gloves of shaping"
     type: wondrous
@@ -1227,6 +1352,19 @@ entries:
     weight: 0
     note: "Command once daily to reach into a distant square in sight and line of effect for 10 rounds, retargeting as a swift action. Your arms are vulnerable there while you use them."
     effects: []
+    activationResources:
+      reach-uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: reach
+        name: "Shortened path"
+        action: { kind: standard, text: "Command word" }
+        placement: worn
+        spend: { resource: reach-uses, amount: 1 }
+        rules: "Once per day for 10 rounds, reach into a distant square in sight and line of effect, retargeting as a swift action. Your arms are vulnerable there."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Shortened path: reach into a square in sight", duration: { kind: rounds, rounds: 10 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter, dismiss] }
   - id: glyphbane-gloves
     name: "Glyphbane gloves"
     type: wondrous
@@ -1262,6 +1400,18 @@ entries:
     effects:
       - { kind: "skill-modifier", skill: "escape-artist", value: 5, bonusType: "enhancement" }
       - { kind: "skill-modifier", skill: "acrobatics", value: 5, bonusType: "enhancement", vs: "to avoid falling damage" }
+    activationResources:
+      pliant-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: pliant
+        name: "Extend reach"
+        action: { kind: swift }
+        placement: worn
+        rules: "Up to 10 rounds per day, reach grows by 5 ft. Attacks with extended arms take \u22122, or \u22124 with two-handed weapons."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Reach +5 ft.; \u22122 on attacks (\u22124 two-handed)", duration: { kind: round-pool, resource: pliant-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: poisoners-gloves
     name: "Poisoner's gloves"
     type: wondrous
@@ -1623,6 +1773,17 @@ entries:
     note: "A confirmed critical triggers prayer centered on you at CL 5. Leadership grants +1 to your score and gives followers and cohorts in sight +1 on attacks and saves against fear."
     effects:
       - { kind: "skill-modifier", skill: "intimidate", value: 4, bonusType: "competence" }
+    activations:
+      - id: conquest
+        name: "Prayer"
+        action: { kind: trigger }
+        placement: worn
+        trigger: "You confirm a critical hit"
+        rules: "Prayer at caster level 5, centered on you."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, condition: prayer, duration: { kind: rounds, rounds: 5 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: crown-of-heaven
     name: "Crown of heaven"
     type: wondrous
@@ -1639,6 +1800,19 @@ entries:
     weight: 3
     note: "Use up to ten charges daily. When hit, spend one as an immediate action to send a spiritual weapon at the attacker, and one per round to keep it attacking that target."
     effects: []
+    activationResources:
+      swords-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: swords
+        name: "Spiritual weapon"
+        action: { kind: immediate }
+        placement: worn
+        trigger: "You are hit by an attack"
+        rules: "Up to ten rounds per day. When hit, send a spiritual weapon at the attacker, and spend one round each round to keep it attacking that target. Name the attacker as the target."
+        outcomes:
+          - id: active
+            effects:
+              - { target: target, label: "Spiritual weapon attacks", duration: { kind: round-pool, resource: swords-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter] }
   - id: halo-of-inner-calm
     name: "Halo of inner calm"
     type: wondrous
@@ -2062,6 +2236,19 @@ entries:
     note: "As a swift action up to five times per day, gain a primary bite for 1 round (1d6 Medium, 1d4 Small). An existing bite increases one damage step instead."
     effects:
       - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "resistance" }
+    activationResources:
+      fangs-uses: { kind: uses, capacity: 5, reset: rest }
+    activations:
+      - id: fangs
+        name: "Grow fangs"
+        action: { kind: swift }
+        placement: worn
+        spend: { resource: fangs-uses, amount: 1 }
+        rules: "Up to five times per day, a primary bite for 1 round (1d6 Medium, 1d4 Small). An existing bite instead deals one damage step more."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Bite", duration: { kind: rounds, rounds: 1 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter], sheet: [{ kind: natural-attack, id: cloak-of-fangs-bite, name: "Bite", damage: { small: "1d4", medium: "1d6" }, damageType: "B, P and S" }] }
   - id: cloak-of-fiery-vanishing
     name: "Cloak of fiery vanishing"
     type: wondrous
@@ -2070,6 +2257,20 @@ entries:
     weight: 1
     note: "Once daily in damaging fire, turn invisible as an immediate action and leave phony ashes (Will DC 11 to disbelieve). Both last 5 rounds or until you attack."
     effects: []
+    activationResources:
+      vanish-uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: vanish
+        name: "Fiery vanishing"
+        action: { kind: immediate }
+        placement: worn
+        trigger: "You are in a fire effect that deals damage"
+        spend: { resource: vanish-uses, amount: 1 }
+        rules: "Once per day in damaging fire, turn invisible and leave phony ashes (Will DC 11 to disbelieve) for 5 rounds. Ends when you attack."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Invisible; phony ashes (Will DC 11 to disbelieve)", duration: { kind: rounds, rounds: 5 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter, dismiss] }
   - id: cloak-of-human-guise
     name: "Cloak of human guise"
     type: wondrous
@@ -2417,6 +2618,16 @@ entries:
     price: 60000
     weight: 0
     note: "Throw to an intersection within 50 ft. for 5 rounds of diverting small missiles passing adjacent into the hovering cube (hardness 8, 5 hp). Touching it destroys it."
+    activations:
+      - id: magnet
+        name: "Throw the magnet"
+        action: { kind: standard }
+        placement: held
+        rules: "Throw it to an intersection within 50 ft.; for 5 rounds it diverts small missiles passing adjacent into the hovering cube (hardness 8, 5 hp). Touching it destroys it."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Arrow magnet diverts small missiles", duration: { kind: rounds, rounds: 5 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter, dismiss] }
   - id: balm-of-impish-grace
     name: "Balm of impish grace"
     type: gear
@@ -2548,6 +2759,18 @@ entries:
     price: 700000
     weight: 0
     note: "Turn it upside down to summon an obedient shadow for one round per charge. It restores to 4 charges at sundown and gains one whenever the shadow kills a humanoid of 4 HD or more."
+    activationResources:
+      shadow-charges: { kind: charges, capacity: 4, reset: event, event: "Sundown", gain: "Shadow killed a humanoid" }
+    activations:
+      - id: shadow
+        name: "Summon the shadow"
+        action: { kind: standard }
+        placement: held
+        rules: "Turn the bottle over to summon an obedient shadow. Each round of service spends one charge, and it leaves when the charges run out. The bottle refills to 4 at sundown. A humanoid kill of 4 HD or more restores one charge: use Shadow killed a humanoid."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Shadow servant", duration: { kind: round-pool, resource: shadow-charges }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter, dismiss] }
   - id: bottled-misfortune
     name: "Bottled misfortune"
     type: gear
@@ -2636,6 +2859,19 @@ entries:
     price: 1000000
     weight: 1
     note: "Strike once daily for silence for up to 5 rounds, with a cumulative 20% chance per round of ending in a random shout. Strike again as a standard action to aim and release the shout early."
+    activationResources:
+      chime-uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: chime
+        name: "Strike the chime"
+        action: { kind: standard }
+        placement: held
+        spend: { resource: chime-uses, amount: 1 }
+        rules: "Once per day, silence for up to 5 rounds, with a cumulative 20% chance each round of ending in a random shout. Strike again as a standard action to aim and release the shout early."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Silence (20% cumulative chance a round to end in a shout)", duration: { kind: rounds, rounds: 5 }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter, dismiss] }
   - id: coin-of-the-untrodden-road
     name: "Coin of the untrodden road"
     type: gear
@@ -2852,6 +3088,18 @@ entries:
     price: 1000000
     weight: 0
     note: "Turn to grant freedom of movement and pause many adverse conditions on a creature within 30 ft. for up to five total rounds. End as a swift action, resuming suppressed conditions."
+    activationResources:
+      last-chance-rounds: { kind: round-pool, capacity: 5, reset: never }
+    activations:
+      - id: last-chance
+        name: "Turn the hourglass"
+        action: { kind: standard, text: "Turn it over" }
+        placement: held
+        rules: "Freedom of movement, and blinded, confused, dazed, dazzled, deafened, diseased, exhausted, fatigued, feebleminded, insanity, nauseated, poisoned, sickened and stunned are paused, on you or a creature within 30 ft. Five rounds in total, ever; when they run out, the hourglass is spent. End it as a swift action. The sheet pauses your own conditions; for another creature, the row is the reminder."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Freedom of movement; conditions paused", duration: { kind: round-pool, resource: last-chance-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter, dismiss], suspends: { conditions: [blinded, dazzled, deafened, exhausted, fatigued, sickened, stunned], pause: true } }
   - id: hybridization-funnel
     name: "Hybridization funnel"
     type: gear
@@ -2959,6 +3207,18 @@ entries:
     price: 2000000
     weight: 10
     note: "Ring with an unarmed strike for 1d6 rounds, up to 10 rounds daily, to reduce DR and SR by 5 for extraplanar creatures within 30 ft. Silence it as a standard action."
+    activationResources:
+      ring-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: ring
+        name: "Ring the bell"
+        action: { kind: standard, text: "Unarmed strike" }
+        placement: held
+        rules: "Up to 10 rounds per day, extraplanar creatures within 30 ft. have DR and SR reduced by 5. Each ring lasts 1d6 rounds; roll it and end the effect when it runs out. Silence it as a standard action."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Extraplanar DR and SR \u22125 within 30 ft.", duration: { kind: round-pool, resource: ring-rounds }, clock: owner-round, expiry: [deactivate, lose-placement, end-encounter, dismiss] }
   - id: migrus-locker
     name: "Migrus locker"
     type: gear
@@ -3213,6 +3473,18 @@ entries:
     price: 800000
     weight: 1
     note: "Start the disarm as a standard action. The picks work on their own for up to 10 rounds per day with your Disable Device bonus plus 2, and can take 10."
+    activationResources:
+      pick-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: pick
+        name: "Start the picks"
+        action: { kind: standard }
+        placement: held
+        rules: "The picks work on their own for up to 10 rounds per day with your Disable Device bonus +2, and can take 10. They keep working if you let go."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Lockpicks at work (Disable Device +2, can take 10)", duration: { kind: round-pool, resource: pick-rounds }, clock: owner-round, expiry: [deactivate, end-encounter] }
   - id: rope-of-knots
     name: "Rope of knots"
     type: gear
@@ -3365,6 +3637,18 @@ entries:
     price: 1400000
     weight: 1
     note: "A nonlawful user mounts and plants it for up to 10 rounds/day and can uproot it as a standard action. Teleporting into or out of 30 ft. nauseates for 1 round (Fort DC 18 reduces to sickened)."
+    activationResources:
+      plant-rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: plant
+        name: "Plant the pennant"
+        action: { kind: standard }
+        placement: carried
+        rules: "A nonlawful user plants it for up to 10 rounds per day and uproots it as a standard action. Teleporting into or out of 30 ft. nauseates for 1 round (Fort DC 18: sickened instead)."
+        outcomes:
+          - id: active
+            effects:
+              - { target: self, label: "Void field: teleporting within 30 ft. nauseates", duration: { kind: round-pool, resource: plant-rounds }, clock: owner-round, expiry: [deactivate, end-encounter] }
   - id: volatile-vaporizer-1st-level
     name: "Volatile vaporizer, 1st level"
     type: gear

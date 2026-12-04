@@ -165,3 +165,7 @@ Barding is a customization of any armor that can be customized: twice the armor 
 ## Poisons
 
 `items-poisons.yaml` adds 34 poisons from the "Sample Poisons" table, collected on 2026-12-03 from the [Core glossary](https://legacy.aonprd.com/coreRulebook/glossary.html#poison), with the Afflictions rules for doses, frequency and cure. Green prismatic poison is a spell effect with no price, so it has no record. Each record is `section: poison`, weighs 0, is consumable, can be crafted with Craft (alchemy) at the poison's DC, and carries a `poison` block: type, DC, onset, save frequency, number of saves, consecutive saves to cure, the effect and its ability or hit point damage. The Shop and Inventory show that block instead of a note. Core prints Oil of taggit's onset as "min." and Small centipede poison's cure as "save"; these records use the Ultimate Equipment values, 1 minute and 1 save. Ultimate Equipment adds confusion for 1 round to Bloodroot, which its note says.
+
+## Item activations, batch 1
+
+Activated powers were added on 2026-12-04 to existing records, following the workspace item activations batch 1 ledger, which re-read the rules from the legacy PRD on 2026-12-03. Records, prices and notes are unchanged. `item-abilities.yaml` adds the animated and dancing powers.

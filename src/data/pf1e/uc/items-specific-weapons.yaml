@@ -13,6 +13,23 @@ entries:
     countsAs: firearm-bullet
     fixed: { enhancement: 1 }
     note: The target is staggered 1d3 rounds; Heal DC 15 removes it.
+    activations:
+      - id: burrow
+        name: "Burrow"
+        action: { kind: trigger, text: "When fired" }
+        placement: carried
+        trigger: "Hit with this ammunition"
+        rules: "One bullet is spent whether it hits or misses. On a hit the target is staggered for 1d3 rounds; a DC 15 Heal check removes the bullet."
+        outcomes:
+          - id: hit
+            name: "Hit"
+            consume: true
+            effects:
+              - { target: target, label: "Staggered (Heal DC 15 removes)", duration: { kind: dice, count: 1, sides: 3 }, clock: reported, expiry: [] }
+          - id: miss
+            name: "Miss"
+            consume: true
+            effects: []
   - id: burrowing-bullet-greater
     name: "Burrowing bullet, greater"
     type: ammunition
@@ -24,3 +41,20 @@ entries:
     countsAs: firearm-bullet
     fixed: { enhancement: 1 }
     note: Staggered 1d3+2 rounds; Heal DC 20.
+    activations:
+      - id: burrow
+        name: "Burrow"
+        action: { kind: trigger, text: "When fired" }
+        placement: carried
+        trigger: "Hit with this ammunition"
+        rules: "One bullet is spent whether it hits or misses. On a hit the target is staggered for 1d3+2 rounds; a DC 20 Heal check removes the bullet."
+        outcomes:
+          - id: hit
+            name: "Hit"
+            consume: true
+            effects:
+              - { target: target, label: "Staggered (Heal DC 20 removes)", duration: { kind: dice, count: 1, sides: 3, bonus: 2 }, clock: reported, expiry: [] }
+          - id: miss
+            name: "Miss"
+            consume: true
+            effects: []

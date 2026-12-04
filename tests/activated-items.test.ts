@@ -201,7 +201,7 @@ test('every published activation row has valid timing and resources', () => {
       expect(power.outcomes.length).toBeGreaterThan(0);
       for (const outcome of power.outcomes) for (const effect of outcome.effects) {
         expect(effect.expiry).toBeInstanceOf(Array);
-        if (effect.duration.kind === 'round-pool') expect(item.activationResources![effect.duration.resource]!.kind).toBe('round-pool');
+        if (effect.duration.kind === 'round-pool') expect(['round-pool', 'charges']).toContain(item.activationResources![effect.duration.resource]!.kind);
       }
     }
   }

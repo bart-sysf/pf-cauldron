@@ -142,6 +142,8 @@ const showEndTurn = computed(() => endTurnRelevant(session.value));
             :disabled="locked || Boolean(row.unmet) || (!needsForm(row) && row.active && row.records.some(({ pool, concentrating }) => pool || concentrating))"
             @click="needsForm(row) ? open(row) : start(row)">{{ activateLabel(row) }}</button>
           <button v-if="row.recovery" type="button" class="button button-secondary" :disabled="locked" @click="recover(row)">{{ row.recovery.label }}</button>
+          <button v-if="row.gain" type="button" class="button button-secondary" :disabled="locked"
+            @click="commit(restore(props.catalog, props.choices, row.entryKey, row.propertyId, row.gain.resource, 1))">{{ row.gain.label }}</button>
           <button v-for="form in row.forms" :key="form.id ?? 'base'" type="button" class="button button-secondary" :disabled="locked"
             :title="form.action" @click="commit(switchForm(props.catalog, props.choices, row.entryKey, form.id))">{{ form.label }}</button>
           <button v-for="mode in row.modes" :key="mode.id" type="button" class="button button-secondary" :disabled="locked"

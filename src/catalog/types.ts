@@ -445,9 +445,12 @@ export type ActivationResource =
   /** Rounds per reset; the wearer pays one when the effect starts and one per later round. */
   | { kind: 'round-pool'; capacity: number; reset: 'rest' | 'never' }
   /** Activations per day, or per reported event such as a week or sundown. */
-  | { kind: 'uses'; capacity: number; reset: 'rest' | 'event' | 'never'; event?: string }
-  /** A finite pool, shared by every power naming it. A staff holds at most ten and recharges on its own action. */
-  | { kind: 'charges'; capacity: number; reset: 'recharge' | 'event' | 'never'; event?: string };
+  | { kind: 'uses'; capacity: number; reset: 'rest' | 'event' | 'never'; event?: string; gain?: string }
+  /**
+   * A finite pool, shared by every power naming it. A staff holds at most ten and recharges on its own action. A round pool
+   * may draw on it, one charge per round. `gain` names a table event that gives back one charge.
+   */
+  | { kind: 'charges'; capacity: number; reset: 'recharge' | 'event' | 'never'; event?: string; gain?: string };
 export const activationActionKinds = ['free', 'swift', 'immediate', 'move', 'standard', 'full-round', 'minutes', 'trigger', 'at-will'] as const;
 export interface ActivationAction { kind: typeof activationActionKinds[number]; text?: string }
 export type ActivationPlacement = 'worn' | 'wielded' | 'held' | 'carried';

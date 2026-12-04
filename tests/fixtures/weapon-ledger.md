@@ -58,7 +58,7 @@ Companion to the [specific weapons spec](../cauldron-specific-weapons.md). These
 
 | Weapon | ID | Price | Wt | Build | Powers and rules |
 | --- | --- | ---: | ---: | --- | --- |
-| Dustburst bullet | `dustburst-bullet` | 196 | 0.5 | `sling-bullets` +1 | Note: a dust cloud follows the target for 1d6 rounds; DC 13 Fortitude. |
+| Dustburst bullet | `dustburst-bullet` | 196 | 0.5 | `sling-bullets` +1 | `dust` "Dust cloud" (item activations batch 1). Note: a dust cloud follows the target for 1d6 rounds; DC 13 Fortitude. |
 | Tangle bolt | `tangle-bolt` | 226 | 0.1 | `crossbow-bolts` +1 [seeking] | Note: the target is entangled as by a tanglefoot bag. |
 | Searing arrow | `searing-arrow` | 1,516 | 0.1 | `arrows` +1 [flaming] | Note: 1d6 fire for 3 rounds; Heal DC 10 (self DC 15) removes it. |
 | Sizzling arrow | `sizzling-arrow` | 1,516 | 0.1 | `arrows` +1 [corrosive] | Note: 1d6 acid for 3 rounds; same removal. |
@@ -72,14 +72,14 @@ Companion to the [specific weapons spec](../cauldron-specific-weapons.md). These
 | Sparkwake starknife | `sparkwake-starknife` | 21,324 | 3 | `starknife` +1 [shock] | `bolt` "Lightning bolt" standard, 1/day → `cast`. Rules: 8d6, DC 14 Reflex half. |
 | Undercutting axe | `undercutting-axe` | 23,310 | 6 | `battleaxe` +1 [bane(humanoid)[giant]] | `enfeeble` "Maximized ray of enfeeblement" swift, 1/day → `cast` "Enfeebled" `{ kind: rounds, rounds: 7 }`. Rules: −11 Str, DC 16 Fortitude half. |
 | Spirit blade | `spirit-blade` | 48,502 | 1 | `dagger` +3 [ghost-touch] | `dispel` "Dispel magic" standard, 1/day → `cast`. |
-| Guarding blade | `guarding-blade` | 65,310 | 2 | `short-sword` +1 [dancing] | Note: guards an unconscious wielder for 4 rounds. |
+| Guarding blade | `guarding-blade` | 65,310 | 2 | `short-sword` +1 [dancing] | `guard` "Guard the fallen wielder" (item activations batch 1). Note: guards an unconscious wielder for 4 rounds. |
 
 ## Ultimate Combat (`uc`)
 
 | Weapon | ID | Price | Wt | Build | Powers and rules |
 | --- | --- | ---: | ---: | --- | --- |
-| Burrowing bullet, lesser | `burrowing-bullet-lesser` | 1,722 | 0 | `firearm-bullet` +1 | Note: the target is staggered 1d3 rounds; Heal DC 15 removes it. |
-| Burrowing bullet, greater | `burrowing-bullet-greater` | 3,447 | 0 | `firearm-bullet` +1 | Note: staggered 1d3+2 rounds; Heal DC 20. |
+| Burrowing bullet, lesser | `burrowing-bullet-lesser` | 1,722 | 0 | `firearm-bullet` +1 | `burrow` "Burrow" (item activations batch 1). Note: the target is staggered 1d3 rounds; Heal DC 15 removes it. |
+| Burrowing bullet, greater | `burrowing-bullet-greater` | 3,447 | 0 | `firearm-bullet` +1 | `burrow` "Burrow" (item activations batch 1). Note: staggered 1d3+2 rounds; Heal DC 20. |
 
 ## Ultimate Equipment (`ue`)
 
