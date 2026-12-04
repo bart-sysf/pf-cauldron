@@ -4,7 +4,7 @@ import { coreCatalog } from '../src/catalog/core';
 import { allSpellTexts } from '../src/catalog/spell-texts';
 import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 import { evaluateAdvancement } from '../src/engine/progression';
-import { prepare, prepContext } from '../src/engine/spell-preparation';
+import { prepare, prepContext, spellAvailability } from '../src/engine/spell-preparation';
 import { entry } from './seeds';
 
 // The 110 spells of the spell ledger (features/cauldron-spell-lists/spell-ledger.md in sysf-workspace): owning pack, id and
@@ -246,7 +246,9 @@ it('offers four Fey Spell Versatility choices', () => {
   expect(options(2)).toContain('hold-person');
   expect(options(1)).not.toContain('hold-person');
   expect(options(1)).not.toContain('magic-missile');
-  expect(options(2)).toContain('blindness-deafness');
+  expect(options(2)).toContain('invisibility');
+  expect(options(2)).not.toContain('blindness-deafness');
+  expect(options(2)).toContain('disfiguring-touch');
 });
 
 it('adds a Fey Spell Versatility pick to the ranger list', () => {
@@ -277,4 +279,10 @@ it('drops the ARG spells with their source and keeps a known one as source-disab
     message: expect.stringContaining('Blend comes from Pathfinder RPG Advanced Race Guide, which is turned off'),
   }));
   expect(off.picks['spells:sorcerer:1:1']).toEqual(['blend']);
+});
+
+it('marks a Fey Spell Versatility spell with its origin in preparation', () => {
+  const choices = ranger({ 'spells:ranger:fey:1': ['charm-person'] });
+  const context = prepContext(characterCatalog(coreCatalog, choices), choices, sheet(choices).progression, 'ranger')!;
+  expect(spellAvailability(spell('charm-person')!, context, { level: 1, slot: 'regular' })).toEqual({ ok: true, note: 'Fey Spell Versatility' });
 });

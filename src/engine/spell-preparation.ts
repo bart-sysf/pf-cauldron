@@ -183,6 +183,8 @@ export function spellAvailability(spell: Spell, ctx: PrepContext, target: Target
   if (!onList && !granted) return { ok: false, reason: `Not on the ${ctx.characterClass.name.toLowerCase()} spell list` };
   if (ctx.knowledge?.has(spell.id) && !ctx.spellbook?.has(spell.id)) return { ok: true, note: 'Knowledge Pool · temporary' };
   if (target.slot === 'regular' && isOpposition(spell, ctx)) return { ok: true, note: 'Opposition school · uses 2 slots' };
+  const origin = target.slot === 'domain' ? undefined : ctx.casting.listOrigins?.[spell.id];
+  if (origin) return { ok: true, note: origin };
   return { ok: true, ...(target.slot === 'domain' && granted?.note ? { note: granted.note } : {}) };
 }
 

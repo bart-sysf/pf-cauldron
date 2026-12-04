@@ -176,6 +176,7 @@ const status = computed(() => props.api.basedOnName.value
               <span v-if="unavailable(row)" class="slot-warning">{{ unavailable(row) }}</span>
               <span v-if="domainNote(row.entry)" class="slot-note">{{ domainNote(row.entry) }}</span>
               <span v-if="ctx.casting.patronNotes?.[row.entry.spellId]" class="slot-note">{{ ctx.casting.patronNotes[row.entry.spellId] }}</span>
+              <span v-if="ctx.casting.listOrigins?.[row.entry.spellId]" class="slot-note">{{ ctx.casting.listOrigins[row.entry.spellId] }}</span>
               <span v-for="id in row.entry.metamagic ?? []" :key="id" class="mm">{{ metamagicTag(id) }}</span>
               <span v-if="row.double" class="mm">Opposition · 2 slots</span>
               <span v-if="baseLevel(row.entry) !== row.entry.slotLevel" class="slot-note">Level {{ baseLevel(row.entry) }} spell in a level {{ row.entry.slotLevel }} slot</span>
