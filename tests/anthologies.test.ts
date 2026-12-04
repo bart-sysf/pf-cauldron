@@ -516,7 +516,7 @@ it('applies Stone Warder only with the listed bloodlines and removes just the le
 });
 
 it('sells the four magic items and exposes their activations on the sheet', () => {
-  const ids = { id: 't1', at: '2026-12-04T00:00:00Z' };
+  const ids = { id: 't1', key: 'purchased', at: '2026-12-04T00:00:00Z' };
   const shop = inventoryOf([], 20_000_000);
   for (const [itemId, price] of [
     ['staff-of-nethys', 13155000], ['icon-of-order', 2617000],
@@ -563,6 +563,6 @@ it('uses owned spellbooks to find Force Sword and Galtan Cookbook formulae', () 
   expect(ownedSpellbookSources(catalogOf(character('wizard', { disabledSources: [arcane] })), inventory, 'force-sword')).toEqual([]);
   expect(scribeCost(2)).toBe(4000);
   expect(scribe(inventory, coreCatalog, 'force-sword', 'spellbook', { book: new Set() }, {
-    id: 't2', at: '2026-12-04T00:00:00Z',
+    id: 't2', key: 'copied', at: '2026-12-04T00:00:00Z',
   })).toMatchObject({ ok: true, inventory: { coins: 46_000 } });
 });

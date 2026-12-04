@@ -98,7 +98,7 @@ it('shows what the Tactician changes before its note', () => {
   expect(slot).toMatchObject({ name: 'Archetype', allowed: 3 });
   expect(slot?.options.map(({ id }) => id)).toEqual([archer, twoHanded, tactician]);
   expect(slot?.options.find(({ id }) => id === tactician)?.detail.slice(0, -1)).toEqual(summary);
-  expect(slots(sheet(character('wizard'))).some(({ name }) => name === 'Archetype')).toBe(false);
+  expect(slots(sheet(character('wizard', { disabledSources: ['arcane-anthology'] }))).some(({ name }) => name === 'Archetype')).toBe(false);
   expect(slots(sheet(character('rogue', { disabledSources: ['apg'] }))).some(({ name }) => name === 'Archetype')).toBe(false);
 });
 

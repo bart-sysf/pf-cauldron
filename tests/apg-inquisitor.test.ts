@@ -62,7 +62,8 @@ it.each([['Lawful Good', 'your alignment'], ['Lawful Neutral', 'Iomedae']])('res
 });
 
 it('grants domain powers without requiring a cleric level', () => {
-  const domains = slot(sheet(), 'inquisitor-domain:inquisitor:1').options;
+  const choices = inquisitor(1, { disabledSources: ['divine-anthology'] });
+  const domains = slot(evaluateCharacter(characterCatalog(coreCatalog, choices), choices), 'inquisitor-domain:inquisitor:1').options;
   const subdomainIds = new Set(coreCatalog.choiceOptions.filter(({ subdomain }) => subdomain).map(({ id }) => id));
   expect(domains.filter(({ id }) => !subdomainIds.has(id))).toHaveLength(33);
   expect(domains.filter(({ id }) => subdomainIds.has(id))).toHaveLength(70);
