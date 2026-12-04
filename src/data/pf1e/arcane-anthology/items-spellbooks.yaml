@@ -1,0 +1,2104 @@
+kind: items
+entries:
+  - id: arrowsongs-sorrow
+    name: Arrowsong's Sorrow
+    type: gear
+    section: adventuring
+    price: 120000
+    weight: 3
+    note: Spellbook. Contains 16 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: cloak-of-winds
+          level: 3
+        - id: fireball
+          level: 3
+        - id: lightning-bolt
+          level: 3
+        - id: acid-arrow
+          level: 2
+        - id: arrow-eruption
+          level: 2
+        - id: protection-from-arrows
+          level: 2
+        - id: scorching-ray
+          level: 2
+        - id: stone-call
+          level: 2
+        - id: blend
+          level: 1
+        - id: gravity-bow
+          level: 1
+        - id: identify
+          level: 1
+        - id: longshot
+          level: 1
+        - id: magic-missile
+          level: 1
+        - id: shield
+          level: 1
+        - id: true-strike
+          level: 1
+      missing: contingent action (3)
+  - id: arrowsongs-sorrow-with-ritual
+    name: Arrowsong's Sorrow (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 220000
+    weight: 3
+    note: Spellbook. Contains 16 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: cloak-of-winds
+          level: 3
+        - id: fireball
+          level: 3
+        - id: lightning-bolt
+          level: 3
+        - id: acid-arrow
+          level: 2
+        - id: arrow-eruption
+          level: 2
+        - id: protection-from-arrows
+          level: 2
+        - id: scorching-ray
+          level: 2
+        - id: stone-call
+          level: 2
+        - id: blend
+          level: 1
+        - id: gravity-bow
+          level: 1
+        - id: identify
+          level: 1
+        - id: longshot
+          level: 1
+        - id: magic-missile
+          level: 1
+        - id: shield
+          level: 1
+        - id: true-strike
+          level: 1
+      missing: contingent action (3)
+      ritual:
+        name: Disruption Master (Ex)
+        summary: "Not spent: until you next prepare, a foe you damage or that fails a save against your spell takes −2 on concentration checks for 1 round."
+  - id: calamaes-fragment
+    name: Calamaes Fragment
+    type: gear
+    section: adventuring
+    price: 156500
+    weight: 3
+    note: Spellbook. Contains 24 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: dimension-door
+          level: 4
+        - id: age-resistance-lesser
+          level: 4
+        - id: liquefy
+          level: 4
+        - id: deft-digits
+          level: 3
+        - id: dispel-magic
+          level: 3
+        - id: magic-weapon-greater
+          level: 3
+        - id: haste
+          level: 3
+        - id: hostile-levitation
+          level: 3
+        - id: rags-to-riches
+          level: 3
+        - id: alter-self
+          level: 2
+        - id: darkvision
+          level: 2
+        - id: fool-s-gold
+          level: 2
+        - id: glide
+          level: 2
+        - id: glitterdust
+          level: 2
+        - id: scorching-ray
+          level: 2
+        - id: touch-of-idiocy
+          level: 2
+        - id: ant-haul
+          level: 1
+        - id: jury-rig
+          level: 1
+        - id: mage-armor
+          level: 1
+        - id: magic-missile
+          level: 1
+        - id: polypurpose-panacea
+          level: 1
+        - id: shocking-grasp
+          level: 1
+        - id: sleep
+          level: 1
+        - id: tears-to-wine
+          level: 1
+  - id: cold-irony
+    name: Cold Irony
+    type: gear
+    section: adventuring
+    price: 242000
+    weight: 3
+    note: Spellbook. Contains 25 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: foe-to-friend
+          level: 5
+        - id: heroism-greater
+          level: 5
+        - id: song-of-discord
+          level: 5
+        - id: unwilling-shield
+          level: 5
+        - id: break-enchantment
+          level: 4
+        - id: detect-scrying
+          level: 4
+        - id: dominate-person
+          level: 4
+        - id: foretell-failure
+          level: 4
+        - id: blink
+          level: 3
+        - id: find-fault
+          level: 3
+        - id: glibness
+          level: 3
+        - id: haste
+          level: 3
+        - id: reviving-finale
+          level: 3
+        - id: cure-moderate-wounds
+          level: 2
+        - id: gallant-inspiration
+          level: 2
+        - id: hold-person
+          level: 2
+        - id: locate-object
+          level: 2
+        - id: misdirection
+          level: 2
+        - id: perfect-placement
+          level: 2
+        - id: expeditious-retreat
+          level: 1
+        - id: memory-lapse
+          level: 1
+        - id: moment-of-greatness
+          level: 1
+        - id: obscure-object
+          level: 1
+        - id: undetectable-alignment
+          level: 1
+        - id: vanish
+          level: 1
+  - id: cold-irony-with-ritual
+    name: Cold Irony (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 279500
+    weight: 3
+    note: Spellbook. Contains 25 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: foe-to-friend
+          level: 5
+        - id: heroism-greater
+          level: 5
+        - id: song-of-discord
+          level: 5
+        - id: unwilling-shield
+          level: 5
+        - id: break-enchantment
+          level: 4
+        - id: detect-scrying
+          level: 4
+        - id: dominate-person
+          level: 4
+        - id: foretell-failure
+          level: 4
+        - id: blink
+          level: 3
+        - id: find-fault
+          level: 3
+        - id: glibness
+          level: 3
+        - id: haste
+          level: 3
+        - id: reviving-finale
+          level: 3
+        - id: cure-moderate-wounds
+          level: 2
+        - id: gallant-inspiration
+          level: 2
+        - id: hold-person
+          level: 2
+        - id: locate-object
+          level: 2
+        - id: misdirection
+          level: 2
+        - id: perfect-placement
+          level: 2
+        - id: expeditious-retreat
+          level: 1
+        - id: memory-lapse
+          level: 1
+        - id: moment-of-greatness
+          level: 1
+        - id: obscure-object
+          level: 1
+        - id: undetectable-alignment
+          level: 1
+        - id: vanish
+          level: 1
+      ritual:
+        name: Brain Wash (Su)
+        summary: "Spend when you cast a spell on a creature after succeeding at a Bluff, Diplomacy, Knowledge or Sense Motive check against it: +1 caster level and +1 DC."
+  - id: cyrusian-codex
+    name: Cyrusian Codex
+    type: gear
+    section: adventuring
+    price: 442500
+    weight: 3
+    note: Spellbook. Contains 36 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: age-resistance
+          level: 6
+        - id: disintegrate
+          level: 6
+        - id: heroism-greater
+          level: 6
+        - id: wall-of-iron
+          level: 6
+        - id: dissolution
+          level: 5
+        - id: major-creation
+          level: 5
+        - id: open-arms
+          level: 5
+        - id: treasure-stitching
+          level: 5
+        - id: calcific-touch
+          level: 4
+        - id: darkvision-greater
+          level: 4
+        - id: liquefy
+          level: 4
+        - id: rags-to-riches
+          level: 4
+        - id: shout
+          level: 4
+        - id: anthropomorphic-animal
+          level: 3
+        - id: deft-digits
+          level: 3
+        - id: dispel-magic
+          level: 3
+        - id: fly
+          level: 3
+        - id: lightning-bolt
+          level: 3
+        - id: arcane-lock
+          level: 2
+        - id: darkness
+          level: 2
+        - id: detect-thoughts
+          level: 2
+        - id: full-pouch
+          level: 2
+        - id: masterwork-transformation
+          level: 2
+        - id: shatter
+          level: 2
+        - id: silk-to-steel
+          level: 2
+        - id: twisted-space
+          level: 2
+        - id: ant-haul
+          level: 1
+        - id: burning-hands
+          level: 1
+        - id: endure-elements
+          level: 1
+        - id: jump
+          level: 1
+        - id: mage-armor
+          level: 1
+        - id: mirror-strike
+          level: 1
+        - id: true-strike
+          level: 1
+        - id: vocal-alteration
+          level: 1
+      missing: adjustable polymorph (4); disable construct (3)
+  - id: cyrusian-codex-with-ritual
+    name: Cyrusian Codex (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 912500
+    weight: 3
+    note: Spellbook. Contains 36 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: age-resistance
+          level: 6
+        - id: disintegrate
+          level: 6
+        - id: heroism-greater
+          level: 6
+        - id: wall-of-iron
+          level: 6
+        - id: dissolution
+          level: 5
+        - id: major-creation
+          level: 5
+        - id: open-arms
+          level: 5
+        - id: treasure-stitching
+          level: 5
+        - id: calcific-touch
+          level: 4
+        - id: darkvision-greater
+          level: 4
+        - id: liquefy
+          level: 4
+        - id: rags-to-riches
+          level: 4
+        - id: shout
+          level: 4
+        - id: anthropomorphic-animal
+          level: 3
+        - id: deft-digits
+          level: 3
+        - id: dispel-magic
+          level: 3
+        - id: fly
+          level: 3
+        - id: lightning-bolt
+          level: 3
+        - id: arcane-lock
+          level: 2
+        - id: darkness
+          level: 2
+        - id: detect-thoughts
+          level: 2
+        - id: full-pouch
+          level: 2
+        - id: masterwork-transformation
+          level: 2
+        - id: shatter
+          level: 2
+        - id: silk-to-steel
+          level: 2
+        - id: twisted-space
+          level: 2
+        - id: ant-haul
+          level: 1
+        - id: burning-hands
+          level: 1
+        - id: endure-elements
+          level: 1
+        - id: jump
+          level: 1
+        - id: mage-armor
+          level: 1
+        - id: mirror-strike
+          level: 1
+        - id: true-strike
+          level: 1
+        - id: vocal-alteration
+          level: 1
+      missing: adjustable polymorph (4); disable construct (3)
+      ritual:
+        name: Enduring Alteration (Su)
+        summary: Spend to apply Extend Spell to a transmutation spell without raising its level; its dispel DC rises by 4.
+  - id: erages-journeymans-manual
+    name: Erages Journeyman's Manual
+    type: gear
+    section: adventuring
+    price: 57500
+    weight: 3
+    note: Spellbook. Contains 16 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: dispel-magic
+          level: 3
+        - id: haste
+          level: 3
+        - id: alter-self
+          level: 2
+        - id: frigid-touch
+          level: 2
+        - id: invisibility
+          level: 2
+        - id: mirror-image
+          level: 2
+        - id: pyrotechnics
+          level: 2
+        - id: scorching-ray
+          level: 2
+        - id: chill-touch
+          level: 1
+        - id: color-spray
+          level: 1
+        - id: enlarge-person
+          level: 1
+        - id: grease
+          level: 1
+        - id: jump
+          level: 1
+        - id: reduce-person
+          level: 1
+        - id: shield
+          level: 1
+        - id: silent-image
+          level: 1
+  - id: erages-journeymans-manual-with-ritual
+    name: Erages Journeyman's Manual (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 110000
+    weight: 3
+    note: Spellbook. Contains 16 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: dispel-magic
+          level: 3
+        - id: haste
+          level: 3
+        - id: alter-self
+          level: 2
+        - id: frigid-touch
+          level: 2
+        - id: invisibility
+          level: 2
+        - id: mirror-image
+          level: 2
+        - id: pyrotechnics
+          level: 2
+        - id: scorching-ray
+          level: 2
+        - id: chill-touch
+          level: 1
+        - id: color-spray
+          level: 1
+        - id: enlarge-person
+          level: 1
+        - id: grease
+          level: 1
+        - id: jump
+          level: 1
+        - id: reduce-person
+          level: 1
+        - id: shield
+          level: 1
+        - id: silent-image
+          level: 1
+      ritual:
+        name: Avoiding Spell (Su)
+        summary: When you cast a transmutation spell, spend as a swift action for a +1 dodge bonus to AC for rounds equal to its level.
+  - id: galtan-cookbook
+    name: Galtan Cookbook
+    type: gear
+    section: adventuring
+    price: 67000
+    weight: 3
+    note: Formula book (alchemist 8). Contains 17 spells.
+    spellbook:
+      kind: formula-book
+      spells:
+        - id: absorbing-touch
+          level: 3
+        - id: arcane-sight
+          level: 3
+        - id: draconic-reservoir
+          level: 3
+        - id: seek-thoughts
+          level: 3
+        - id: cat-s-grace
+          level: 2
+        - id: invisibility
+          level: 2
+        - id: perceive-cues
+          level: 2
+        - id: resist-energy
+          level: 2
+        - id: see-invisibility
+          level: 2
+        - id: undetectable-alignment
+          level: 2
+        - id: ant-haul
+          level: 1
+        - id: bomber-s-eye
+          level: 1
+        - id: comprehend-languages
+          level: 1
+        - id: detect-secret-doors
+          level: 1
+        - id: disguise-self
+          level: 1
+        - id: expeditious-retreat
+          level: 1
+        - id: true-strike
+          level: 1
+  - id: galtan-cookbook-with-ritual
+    name: Galtan Cookbook (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 127000
+    weight: 3
+    note: Formula book (alchemist 8). Contains 17 spells.
+    spellbook:
+      kind: formula-book
+      spells:
+        - id: absorbing-touch
+          level: 3
+        - id: arcane-sight
+          level: 3
+        - id: draconic-reservoir
+          level: 3
+        - id: seek-thoughts
+          level: 3
+        - id: cat-s-grace
+          level: 2
+        - id: invisibility
+          level: 2
+        - id: perceive-cues
+          level: 2
+        - id: resist-energy
+          level: 2
+        - id: see-invisibility
+          level: 2
+        - id: undetectable-alignment
+          level: 2
+        - id: ant-haul
+          level: 1
+        - id: bomber-s-eye
+          level: 1
+        - id: comprehend-languages
+          level: 1
+        - id: detect-secret-doors
+          level: 1
+        - id: disguise-self
+          level: 1
+        - id: expeditious-retreat
+          level: 1
+        - id: true-strike
+          level: 1
+      ritual:
+        name: Blast Finesse (Su)
+        summary: When you throw a bomb, spend as an immediate action to add up to three adjacent 5-ft. squares to its splash.
+  - id: nyzams-remedies
+    name: Nyzam's Remedies
+    type: gear
+    section: adventuring
+    price: 5000
+    weight: 3
+    note: Formula book (alchemist 3). Contains 5 spells.
+    spellbook:
+      kind: formula-book
+      spells:
+        - id: cure-light-wounds
+          level: 1
+        - id: expeditious-retreat
+          level: 1
+        - id: keen-senses
+          level: 1
+        - id: polypurpose-panacea
+          level: 1
+        - id: youthful-appearance
+          level: 1
+  - id: nyzams-remedies-with-ritual
+    name: Nyzam's Remedies (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 11500
+    weight: 3
+    note: Formula book (alchemist 3). Contains 5 spells.
+    spellbook:
+      kind: formula-book
+      spells:
+        - id: cure-light-wounds
+          level: 1
+        - id: expeditious-retreat
+          level: 1
+        - id: keen-senses
+          level: 1
+        - id: polypurpose-panacea
+          level: 1
+        - id: youthful-appearance
+          level: 1
+      ritual:
+        name: Rejuvenating Infusion (Su)
+        summary: When you drink a conjuration extract, spend as a swift action to heal 1 damage and ignore fatigue for 1 round.
+  - id: runes-of-wealth
+    name: Runes of Wealth
+    type: gear
+    section: adventuring
+    price: 2636500
+    weight: 3
+    note: Spellbook. Contains 84 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: fiery-body
+          level: 9
+        - id: create-demiplane-greater
+          level: 9
+        - id: shapechange
+          level: 9
+        - id: time-stop
+          level: 9
+        - id: transmute-blood-to-acid
+          level: 9
+        - id: transmute-golem
+          level: 9
+        - id: frightful-aspect
+          level: 8
+        - id: planar-binding-greater
+          level: 8
+        - id: shout-greater
+          level: 8
+        - id: moment-of-prescience
+          level: 8
+        - id: polymorph-any-object
+          level: 8
+        - id: temporal-stasis
+          level: 8
+        - id: artificer-s-curse
+          level: 7
+        - id: control-construct
+          level: 7
+        - id: emblem-of-greed
+          level: 7
+        - id: firebrand
+          level: 7
+        - id: age-resistance-greater
+          level: 7
+        - id: teleport-greater
+          level: 7
+        - id: legendary-proportions
+          level: 7
+        - id: reverse-gravity
+          level: 7
+        - id: enemy-hammer
+          level: 6
+        - id: disintegrate
+          level: 6
+        - id: flesh-to-stone
+          level: 6
+        - id: globe-of-invulnerability
+          level: 6
+        - id: monstrous-physique-iv
+          level: 6
+        - id: tar-pool
+          level: 6
+        - id: transformation
+          level: 6
+        - id: baleful-polymorph
+          level: 5
+        - id: beast-shape-iii
+          level: 5
+        - id: contact-other-plane
+          level: 5
+        - id: monstrous-physique-iii
+          level: 5
+        - id: open-arms
+          level: 5
+        - id: permanency
+          level: 5
+        - id: polymorph
+          level: 5
+        - id: rune-of-ruin
+          level: 5
+        - id: telekinesis
+          level: 5
+        - id: treasure-stitching
+          level: 5
+        - id: arcane-eye
+          level: 4
+        - id: black-tentacles
+          level: 4
+        - id: dimension-door
+          level: 4
+        - id: fire-shield
+          level: 4
+        - id: darkvision-greater
+          level: 4
+        - id: monstrous-physique-ii
+          level: 4
+        - id: obsidian-flow
+          level: 4
+        - id: stoneskin
+          level: 4
+        - id: telekinetic-charge
+          level: 4
+        - id: true-form
+          level: 4
+        - id: deft-digits
+          level: 3
+        - id: enter-image
+          level: 3
+        - id: excruciating-deformation
+          level: 3
+        - id: fly
+          level: 3
+        - id: magic-weapon-greater
+          level: 3
+        - id: haste
+          level: 3
+        - id: heroism
+          level: 3
+        - id: lightning-bolt
+          level: 3
+        - id: monstrous-physique-i
+          level: 3
+        - id: protection-from-energy
+          level: 3
+        - id: strangling-hair
+          level: 3
+        - id: arcane-lock
+          level: 2
+        - id: continual-flame
+          level: 2
+        - id: disfiguring-touch
+          level: 2
+        - id: locate-object
+          level: 2
+        - id: make-whole
+          level: 2
+        - id: masterwork-transformation
+          level: 2
+        - id: protection-from-arrows
+          level: 2
+        - id: scorching-ray
+          level: 2
+        - id: see-invisibility
+          level: 2
+        - id: shatter
+          level: 2
+        - id: summon-swarm
+          level: 2
+        - id: telekinetic-assembly
+          level: 2
+        - id: ant-haul
+          level: 1
+        - id: burning-hands
+          level: 1
+        - id: color-spray
+          level: 1
+        - id: comprehend-languages
+          level: 1
+        - id: identify
+          level: 1
+        - id: jump
+          level: 1
+        - id: mage-armor
+          level: 1
+        - id: magic-missile
+          level: 1
+        - id: mirror-strike
+          level: 1
+        - id: reduce-person
+          level: 1
+        - id: youthful-appearance
+          level: 1
+      missing: sonic form (6); disable construct (3); thunderstomp (1)
+  - id: runes-of-wealth-with-ritual
+    name: Runes of Wealth (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 3136500
+    weight: 3
+    note: Spellbook. Contains 84 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: fiery-body
+          level: 9
+        - id: create-demiplane-greater
+          level: 9
+        - id: shapechange
+          level: 9
+        - id: time-stop
+          level: 9
+        - id: transmute-blood-to-acid
+          level: 9
+        - id: transmute-golem
+          level: 9
+        - id: frightful-aspect
+          level: 8
+        - id: planar-binding-greater
+          level: 8
+        - id: shout-greater
+          level: 8
+        - id: moment-of-prescience
+          level: 8
+        - id: polymorph-any-object
+          level: 8
+        - id: temporal-stasis
+          level: 8
+        - id: artificer-s-curse
+          level: 7
+        - id: control-construct
+          level: 7
+        - id: emblem-of-greed
+          level: 7
+        - id: firebrand
+          level: 7
+        - id: age-resistance-greater
+          level: 7
+        - id: teleport-greater
+          level: 7
+        - id: legendary-proportions
+          level: 7
+        - id: reverse-gravity
+          level: 7
+        - id: enemy-hammer
+          level: 6
+        - id: disintegrate
+          level: 6
+        - id: flesh-to-stone
+          level: 6
+        - id: globe-of-invulnerability
+          level: 6
+        - id: monstrous-physique-iv
+          level: 6
+        - id: tar-pool
+          level: 6
+        - id: transformation
+          level: 6
+        - id: baleful-polymorph
+          level: 5
+        - id: beast-shape-iii
+          level: 5
+        - id: contact-other-plane
+          level: 5
+        - id: monstrous-physique-iii
+          level: 5
+        - id: open-arms
+          level: 5
+        - id: permanency
+          level: 5
+        - id: polymorph
+          level: 5
+        - id: rune-of-ruin
+          level: 5
+        - id: telekinesis
+          level: 5
+        - id: treasure-stitching
+          level: 5
+        - id: arcane-eye
+          level: 4
+        - id: black-tentacles
+          level: 4
+        - id: dimension-door
+          level: 4
+        - id: fire-shield
+          level: 4
+        - id: darkvision-greater
+          level: 4
+        - id: monstrous-physique-ii
+          level: 4
+        - id: obsidian-flow
+          level: 4
+        - id: stoneskin
+          level: 4
+        - id: telekinetic-charge
+          level: 4
+        - id: true-form
+          level: 4
+        - id: deft-digits
+          level: 3
+        - id: enter-image
+          level: 3
+        - id: excruciating-deformation
+          level: 3
+        - id: fly
+          level: 3
+        - id: magic-weapon-greater
+          level: 3
+        - id: haste
+          level: 3
+        - id: heroism
+          level: 3
+        - id: lightning-bolt
+          level: 3
+        - id: monstrous-physique-i
+          level: 3
+        - id: protection-from-energy
+          level: 3
+        - id: strangling-hair
+          level: 3
+        - id: arcane-lock
+          level: 2
+        - id: continual-flame
+          level: 2
+        - id: disfiguring-touch
+          level: 2
+        - id: locate-object
+          level: 2
+        - id: make-whole
+          level: 2
+        - id: masterwork-transformation
+          level: 2
+        - id: protection-from-arrows
+          level: 2
+        - id: scorching-ray
+          level: 2
+        - id: see-invisibility
+          level: 2
+        - id: shatter
+          level: 2
+        - id: summon-swarm
+          level: 2
+        - id: telekinetic-assembly
+          level: 2
+        - id: ant-haul
+          level: 1
+        - id: burning-hands
+          level: 1
+        - id: color-spray
+          level: 1
+        - id: comprehend-languages
+          level: 1
+        - id: identify
+          level: 1
+        - id: jump
+          level: 1
+        - id: mage-armor
+          level: 1
+        - id: magic-missile
+          level: 1
+        - id: mirror-strike
+          level: 1
+        - id: reduce-person
+          level: 1
+        - id: youthful-appearance
+          level: 1
+      missing: sonic form (6); disable construct (3); thunderstomp (1)
+      ritual:
+        name: Change Magic (Su)
+        summary: As a swift action, make one non-transmutation spell count as transmutation for your abilities and feats.
+  - id: sarinis-workbook
+    name: Sarini's Workbook
+    type: gear
+    section: adventuring
+    price: 429500
+    weight: 3
+    note: Spellbook (magus 16, with bard spells). Contains 37 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: eagle-s-splendor-mass
+          level: 6
+        - id: transformation
+          level: 6
+        - id: baleful-polymorph
+          level: 5
+        - id: shadow-evocation
+          level: 5
+        - id: telekinesis
+          level: 5
+        - id: teleport
+          level: 5
+        - id: wall-of-force
+          level: 5
+        - id: black-tentacles
+          level: 4
+        - id: charm-monster
+          level: 4
+        - id: enlarge-person-mass
+          level: 4
+        - id: reduce-person-mass
+          level: 4
+        - id: tough-crowd
+          level: 4
+        - id: wreath-of-blades
+          level: 4
+        - id: burst-of-speed
+          level: 3
+        - id: dispel-magic
+          level: 3
+        - id: fly
+          level: 3
+        - id: heckle
+          level: 3
+        - id: major-image
+          level: 3
+        - id: stage-fright
+          level: 3
+        - id: alter-self
+          level: 2
+        - id: darkness
+          level: 2
+        - id: hold-person
+          level: 2
+        - id: minor-image
+          level: 2
+        - id: pilfering-hand
+          level: 2
+        - id: scorching-ray
+          level: 2
+        - id: charm-person
+          level: 1
+        - id: flare-burst
+          level: 1
+        - id: grease
+          level: 1
+        - id: jump
+          level: 1
+        - id: mirror-strike
+          level: 1
+        - id: mount
+          level: 1
+        - id: negative-reaction
+          level: 1
+        - id: silent-image
+          level: 1
+        - id: true-strike
+          level: 1
+        - id: unseen-servant
+          level: 1
+      missing: vampiric shadow shield (5); greater flaming sphere (4)
+  - id: sarinis-workbook-with-ritual
+    name: Sarini's Workbook (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 467000
+    weight: 3
+    note: Spellbook (magus 16, with bard spells). Contains 37 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: eagle-s-splendor-mass
+          level: 6
+        - id: transformation
+          level: 6
+        - id: baleful-polymorph
+          level: 5
+        - id: shadow-evocation
+          level: 5
+        - id: telekinesis
+          level: 5
+        - id: teleport
+          level: 5
+        - id: wall-of-force
+          level: 5
+        - id: black-tentacles
+          level: 4
+        - id: charm-monster
+          level: 4
+        - id: enlarge-person-mass
+          level: 4
+        - id: reduce-person-mass
+          level: 4
+        - id: tough-crowd
+          level: 4
+        - id: wreath-of-blades
+          level: 4
+        - id: burst-of-speed
+          level: 3
+        - id: dispel-magic
+          level: 3
+        - id: fly
+          level: 3
+        - id: heckle
+          level: 3
+        - id: major-image
+          level: 3
+        - id: stage-fright
+          level: 3
+        - id: alter-self
+          level: 2
+        - id: darkness
+          level: 2
+        - id: hold-person
+          level: 2
+        - id: minor-image
+          level: 2
+        - id: pilfering-hand
+          level: 2
+        - id: scorching-ray
+          level: 2
+        - id: charm-person
+          level: 1
+        - id: flare-burst
+          level: 1
+        - id: grease
+          level: 1
+        - id: jump
+          level: 1
+        - id: mirror-strike
+          level: 1
+        - id: mount
+          level: 1
+        - id: negative-reaction
+          level: 1
+        - id: silent-image
+          level: 1
+        - id: true-strike
+          level: 1
+        - id: unseen-servant
+          level: 1
+      missing: vampiric shadow shield (5); greater flaming sphere (4)
+      ritual:
+        name: Devilishly Reasonable (Su)
+        summary: Spend for +5 on a Diplomacy check to learn an important secret from a friendly or helpful creature.
+  - id: songs-of-the-linnorm-kings
+    name: Songs of the Linnorm Kings
+    type: gear
+    section: adventuring
+    price: 18000
+    weight: 3
+    note: Meditation book (skald 5). Contains 12 spells.
+    spellbook:
+      kind: meditation-book
+      spells:
+        - id: scare
+          level: 2
+        - id: cure-light-wounds
+          level: 1
+        - id: remove-fear
+          level: 1
+        - id: dancing-lights
+          level: 0
+        - id: ghost-sound
+          level: 0
+        - id: lullaby
+          level: 0
+        - id: mage-hand
+          level: 0
+        - id: mending
+          level: 0
+        - id: resistance
+          level: 0
+      missing: marching chant (2); path of glory (2); heightened awareness (1)
+  - id: songs-of-the-linnorm-kings-with-ritual
+    name: Songs of the Linnorm Kings (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 44000
+    weight: 3
+    note: Meditation book (skald 5). Contains 12 spells.
+    spellbook:
+      kind: meditation-book
+      spells:
+        - id: scare
+          level: 2
+        - id: cure-light-wounds
+          level: 1
+        - id: remove-fear
+          level: 1
+        - id: dancing-lights
+          level: 0
+        - id: ghost-sound
+          level: 0
+        - id: lullaby
+          level: 0
+        - id: mage-hand
+          level: 0
+        - id: mending
+          level: 0
+        - id: resistance
+          level: 0
+      missing: marching chant (2); path of glory (2); heightened awareness (1)
+      ritual:
+        name: Storied Spell Lore (Su)
+        summary: Pick a 2nd-level or lower spell from the book; when you cast a bard conjuration spell, spend as a swift action to know that spell for 1 round.
+  - id: the-guides-analects
+    name: The Guide's Analects
+    type: gear
+    section: adventuring
+    price: 69000
+    weight: 3
+    note: Spellbook (universalist 6). Contains 14 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: aroden-s-spellsword
+          level: 3
+        - id: heroism
+          level: 3
+        - id: guardian-monument-lesser
+          level: 3
+        - id: magic-circle-against-evil
+          level: 3
+        - id: human-potential
+          level: 2
+        - id: masterwork-transformation
+          level: 2
+        - id: winged-sword
+          level: 2
+        - id: detect-undead
+          level: 1
+        - id: endure-elements
+          level: 1
+        - id: expeditious-construction
+          level: 1
+        - id: linked-legacy
+          level: 1
+        - id: mage-armor
+          level: 1
+      missing: arcane disruption (2); heightened awareness (1)
+  - id: the-guides-analects-with-ritual
+    name: The Guide's Analects (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 99000
+    weight: 3
+    note: Spellbook (universalist 6). Contains 14 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: aroden-s-spellsword
+          level: 3
+        - id: heroism
+          level: 3
+        - id: guardian-monument-lesser
+          level: 3
+        - id: magic-circle-against-evil
+          level: 3
+        - id: human-potential
+          level: 2
+        - id: masterwork-transformation
+          level: 2
+        - id: winged-sword
+          level: 2
+        - id: detect-undead
+          level: 1
+        - id: endure-elements
+          level: 1
+        - id: expeditious-construction
+          level: 1
+        - id: linked-legacy
+          level: 1
+        - id: mage-armor
+          level: 1
+      missing: arcane disruption (2); heightened awareness (1)
+      ritual:
+        name: Glorious Blade (Su)
+        summary: When you attack with a sword, expend a prepared spell or slot as a free action for an insight bonus on the attack equal to its level.
+  - id: the-last-azlantis-analects
+    name: The Last Azlanti's Analects
+    type: gear
+    section: adventuring
+    price: 703000
+    weight: 3
+    note: Spellbook (universalist 15). Contains 34 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: dimensional-lock
+          level: 8
+        - id: iron-body
+          level: 8
+        - id: aroden-s-magic-army
+          level: 7
+        - id: delayed-blast-fireball
+          level: 7
+        - id: instant-summons
+          level: 7
+        - id: limited-wish
+          level: 7
+        - id: antimagic-field
+          level: 6
+        - id: last-azlanti-s-defending-sword
+          level: 6
+        - id: human-potential-mass
+          level: 6
+        - id: transformation
+          level: 6
+        - id: banishing-blade
+          level: 5
+        - id: cone-of-cold
+          level: 5
+        - id: fabricate
+          level: 5
+        - id: guardian-monument-greater
+          level: 5
+        - id: dimensional-anchor
+          level: 4
+        - id: fear
+          level: 4
+        - id: locate-creature
+          level: 4
+        - id: resilient-sphere
+          level: 4
+        - id: daylight
+          level: 3
+        - id: dispel-magic
+          level: 3
+        - id: fireball
+          level: 3
+        - id: magic-weapon-greater
+          level: 3
+        - id: continual-flame
+          level: 2
+        - id: false-life
+          level: 2
+        - id: human-potential
+          level: 2
+        - id: whispering-wind
+          level: 2
+        - id: alarm
+          level: 1
+        - id: anticipate-peril
+          level: 1
+        - id: expeditious-construction
+          level: 1
+        - id: floating-disk
+          level: 1
+        - id: hold-portal
+          level: 1
+        - id: magic-missile
+          level: 1
+        - id: protection-from-chaos
+          level: 1
+        - id: unseen-servant
+          level: 1
+  - id: the-last-azlantis-analects-with-ritual
+    name: The Last Azlanti's Analects (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 1003000
+    weight: 3
+    note: Spellbook (universalist 15). Contains 34 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: dimensional-lock
+          level: 8
+        - id: iron-body
+          level: 8
+        - id: aroden-s-magic-army
+          level: 7
+        - id: delayed-blast-fireball
+          level: 7
+        - id: instant-summons
+          level: 7
+        - id: limited-wish
+          level: 7
+        - id: antimagic-field
+          level: 6
+        - id: last-azlanti-s-defending-sword
+          level: 6
+        - id: human-potential-mass
+          level: 6
+        - id: transformation
+          level: 6
+        - id: banishing-blade
+          level: 5
+        - id: cone-of-cold
+          level: 5
+        - id: fabricate
+          level: 5
+        - id: guardian-monument-greater
+          level: 5
+        - id: dimensional-anchor
+          level: 4
+        - id: fear
+          level: 4
+        - id: locate-creature
+          level: 4
+        - id: resilient-sphere
+          level: 4
+        - id: daylight
+          level: 3
+        - id: dispel-magic
+          level: 3
+        - id: fireball
+          level: 3
+        - id: magic-weapon-greater
+          level: 3
+        - id: continual-flame
+          level: 2
+        - id: false-life
+          level: 2
+        - id: human-potential
+          level: 2
+        - id: whispering-wind
+          level: 2
+        - id: alarm
+          level: 1
+        - id: anticipate-peril
+          level: 1
+        - id: expeditious-construction
+          level: 1
+        - id: floating-disk
+          level: 1
+        - id: hold-portal
+          level: 1
+        - id: magic-missile
+          level: 1
+        - id: protection-from-chaos
+          level: 1
+        - id: unseen-servant
+          level: 1
+      ritual:
+        name: Efficient Creator (Su)
+        summary: Spend to craft magic items with the Craft skill for a day, paying half the item's price in materials.
+  - id: the-swordsmans-analects
+    name: The Swordsman's Analects
+    type: gear
+    section: adventuring
+    price: 25000
+    weight: 3
+    note: Spellbook (universalist 3). Contains 8 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: force-sword
+          level: 2
+        - id: human-potential
+          level: 2
+        - id: expeditious-construction
+          level: 1
+        - id: identify
+          level: 1
+        - id: magic-weapon
+          level: 1
+        - id: mirror-strike
+          level: 1
+        - id: protection-from-evil
+          level: 1
+        - id: unerring-weapon
+          level: 1
+  - id: the-swordsmans-analects-with-ritual
+    name: The Swordsman's Analects (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 40000
+    weight: 3
+    note: Spellbook (universalist 3). Contains 8 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: force-sword
+          level: 2
+        - id: human-potential
+          level: 2
+        - id: expeditious-construction
+          level: 1
+        - id: identify
+          level: 1
+        - id: magic-weapon
+          level: 1
+        - id: mirror-strike
+          level: 1
+        - id: protection-from-evil
+          level: 1
+        - id: unerring-weapon
+          level: 1
+      ritual:
+        name: Shielding Weapon (Su)
+        summary: When you cast an abjuration spell, as an immediate action a wielded weapon gives a shield bonus of 1 + half the spell's level for 1 round.
+  - id: tome-of-stone-wards
+    name: Tome of Stone Wards
+    type: gear
+    section: adventuring
+    price: 438500
+    weight: 3
+    note: Spellbook (abjurer 17). Contains 38 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: imprisonment
+          level: 9
+        - id: dimensional-lock
+          level: 8
+        - id: protection-from-spells
+          level: 8
+        - id: banishment
+          level: 7
+        - id: spell-turning
+          level: 7
+        - id: guards-and-wards
+          level: 6
+        - id: move-earth
+          level: 6
+        - id: symbol-of-sealing
+          level: 6
+        - id: life-bubble
+          level: 5
+        - id: major-creation
+          level: 5
+        - id: passwall
+          level: 5
+        - id: wall-of-stone
+          level: 5
+        - id: wreath-of-blades
+          level: 5
+        - id: curse-of-magic-negation
+          level: 4
+        - id: make-whole
+          level: 4
+        - id: stone-shape
+          level: 4
+        - id: stoneskin
+          level: 4
+        - id: burrow
+          level: 3
+        - id: spider-climb-communal
+          level: 3
+        - id: dispel-magic
+          level: 3
+        - id: explosive-runes
+          level: 3
+        - id: shrink-item
+          level: 3
+        - id: spiked-pit
+          level: 3
+        - id: arcane-lock
+          level: 2
+        - id: certain-grip
+          level: 2
+        - id: ant-haul-communal
+          level: 2
+        - id: create-pit
+          level: 2
+        - id: knock
+          level: 2
+        - id: resist-energy
+          level: 2
+        - id: spider-climb
+          level: 2
+        - id: stone-call
+          level: 2
+        - id: warding-weapon
+          level: 2
+        - id: alarm
+          level: 1
+        - id: ant-haul
+          level: 1
+        - id: expeditious-excavation
+          level: 1
+      missing: greater make whole (6); stunning barrier (3); invisibility alarm (1)
+  - id: tome-of-stone-wards-with-ritual
+    name: Tome of Stone Wards (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 838500
+    weight: 3
+    note: Spellbook (abjurer 17). Contains 38 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: imprisonment
+          level: 9
+        - id: dimensional-lock
+          level: 8
+        - id: protection-from-spells
+          level: 8
+        - id: banishment
+          level: 7
+        - id: spell-turning
+          level: 7
+        - id: guards-and-wards
+          level: 6
+        - id: move-earth
+          level: 6
+        - id: symbol-of-sealing
+          level: 6
+        - id: life-bubble
+          level: 5
+        - id: major-creation
+          level: 5
+        - id: passwall
+          level: 5
+        - id: wall-of-stone
+          level: 5
+        - id: wreath-of-blades
+          level: 5
+        - id: curse-of-magic-negation
+          level: 4
+        - id: make-whole
+          level: 4
+        - id: stone-shape
+          level: 4
+        - id: stoneskin
+          level: 4
+        - id: burrow
+          level: 3
+        - id: spider-climb-communal
+          level: 3
+        - id: dispel-magic
+          level: 3
+        - id: explosive-runes
+          level: 3
+        - id: shrink-item
+          level: 3
+        - id: spiked-pit
+          level: 3
+        - id: arcane-lock
+          level: 2
+        - id: certain-grip
+          level: 2
+        - id: ant-haul-communal
+          level: 2
+        - id: create-pit
+          level: 2
+        - id: knock
+          level: 2
+        - id: resist-energy
+          level: 2
+        - id: spider-climb
+          level: 2
+        - id: stone-call
+          level: 2
+        - id: warding-weapon
+          level: 2
+        - id: alarm
+          level: 1
+        - id: ant-haul
+          level: 1
+        - id: expeditious-excavation
+          level: 1
+      missing: greater make whole (6); stunning barrier (3); invisibility alarm (1)
+      ritual:
+        name: Keeper of Stone (Ex/Su)
+        summary: "Not spent: +1 insight on Knowledge (dungeoneering, geography, nature) and on Survival in hills, mountains and underground, and +1d6 hit points when you repair stone with mending or make whole."
+  - id: wisdom-of-jatembe-nine-warriors
+    name: Wisdom of Jatembe (Nine Warriors Edition)
+    type: gear
+    section: adventuring
+    price: 1341500
+    weight: 3
+    note: Spellbook (diviner 17). Contains 46 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: gate
+          level: 9
+        - id: mage-s-disjunction
+          level: 9
+        - id: meteor-swarm
+          level: 9
+        - id: time-stop
+          level: 9
+        - id: maze
+          level: 8
+        - id: polymorph-any-object
+          level: 8
+        - id: power-word-stun
+          level: 8
+        - id: summon-monster-viii
+          level: 8
+        - id: forcecage
+          level: 7
+        - id: mage-s-sword
+          level: 7
+        - id: invisibility-mass
+          level: 7
+        - id: summon-monster-vii
+          level: 7
+        - id: chain-lightning
+          level: 6
+        - id: globe-of-invulnerability
+          level: 6
+        - id: jatembe-s-ire
+          level: 6
+        - id: legend-lore
+          level: 6
+        - id: mislead
+          level: 6
+        - id: summon-monster-vi
+          level: 6
+        - id: true-seeing
+          level: 6
+        - id: baleful-polymorph
+          level: 5
+        - id: cloudkill
+          level: 5
+        - id: stoneskin-communal
+          level: 5
+        - id: cone-of-cold
+          level: 5
+        - id: mage-s-faithful-hound
+          level: 5
+        - id: overland-flight
+          level: 5
+        - id: protection-from-energy-communal
+          level: 4
+        - id: dimension-door
+          level: 4
+        - id: enervation
+          level: 4
+        - id: celestial-healing-greater
+          level: 4
+        - id: enlarge-person-mass
+          level: 4
+        - id: wall-of-fire
+          level: 4
+        - id: resist-energy-communal
+          level: 3
+        - id: fireball
+          level: 3
+        - id: haste
+          level: 3
+        - id: lightning-bolt
+          level: 3
+        - id: planar-inquiry
+          level: 3
+        - id: blur
+          level: 2
+        - id: protection-from-evil-communal
+          level: 2
+        - id: glitterdust
+          level: 2
+        - id: mirror-image
+          level: 2
+        - id: celestial-healing
+          level: 1
+        - id: expeditious-retreat
+          level: 1
+        - id: feather-fall
+          level: 1
+        - id: magic-missile
+          level: 1
+        - id: obscuring-mist
+          level: 1
+        - id: true-strike
+          level: 1
+  - id: wisdom-of-jatembe-nine-warriors-with-ritual
+    name: Wisdom of Jatembe (Nine Warriors Edition) (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 3841500
+    weight: 3
+    note: Spellbook (diviner 17). Contains 46 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: gate
+          level: 9
+        - id: mage-s-disjunction
+          level: 9
+        - id: meteor-swarm
+          level: 9
+        - id: time-stop
+          level: 9
+        - id: maze
+          level: 8
+        - id: polymorph-any-object
+          level: 8
+        - id: power-word-stun
+          level: 8
+        - id: summon-monster-viii
+          level: 8
+        - id: forcecage
+          level: 7
+        - id: mage-s-sword
+          level: 7
+        - id: invisibility-mass
+          level: 7
+        - id: summon-monster-vii
+          level: 7
+        - id: chain-lightning
+          level: 6
+        - id: globe-of-invulnerability
+          level: 6
+        - id: jatembe-s-ire
+          level: 6
+        - id: legend-lore
+          level: 6
+        - id: mislead
+          level: 6
+        - id: summon-monster-vi
+          level: 6
+        - id: true-seeing
+          level: 6
+        - id: baleful-polymorph
+          level: 5
+        - id: cloudkill
+          level: 5
+        - id: stoneskin-communal
+          level: 5
+        - id: cone-of-cold
+          level: 5
+        - id: mage-s-faithful-hound
+          level: 5
+        - id: overland-flight
+          level: 5
+        - id: protection-from-energy-communal
+          level: 4
+        - id: dimension-door
+          level: 4
+        - id: enervation
+          level: 4
+        - id: celestial-healing-greater
+          level: 4
+        - id: enlarge-person-mass
+          level: 4
+        - id: wall-of-fire
+          level: 4
+        - id: resist-energy-communal
+          level: 3
+        - id: fireball
+          level: 3
+        - id: haste
+          level: 3
+        - id: lightning-bolt
+          level: 3
+        - id: planar-inquiry
+          level: 3
+        - id: blur
+          level: 2
+        - id: protection-from-evil-communal
+          level: 2
+        - id: glitterdust
+          level: 2
+        - id: mirror-image
+          level: 2
+        - id: celestial-healing
+          level: 1
+        - id: expeditious-retreat
+          level: 1
+        - id: feather-fall
+          level: 1
+        - id: magic-missile
+          level: 1
+        - id: obscuring-mist
+          level: 1
+        - id: true-strike
+          level: 1
+      ritual:
+        name: Secrets of Jatembe (Su)
+        summary: Prepare one of barkskin, call lightning, cyclic reincarnation, entangle, forest friend, lesser restoration, plant growth, speak with animals or speak with plants as an arcane spell one level higher than its druid level.
+  - id: wisdom-of-jatembe-six-warriors
+    name: Wisdom of Jatembe (Six Warriors Edition)
+    type: gear
+    section: adventuring
+    price: 472500
+    weight: 3
+    note: Spellbook (diviner 11). Contains 27 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: chain-lightning
+          level: 6
+        - id: contagious-flame
+          level: 6
+        - id: jatembe-s-ire
+          level: 6
+        - id: legend-lore
+          level: 6
+        - id: planar-binding
+          level: 6
+        - id: dismissal
+          level: 5
+        - id: planar-binding-lesser
+          level: 5
+        - id: overland-flight
+          level: 5
+        - id: polymorph
+          level: 5
+        - id: sending
+          level: 5
+        - id: summon-monster-v
+          level: 5
+        - id: telepathic-bond
+          level: 5
+        - id: black-tentacles
+          level: 4
+        - id: dimensional-anchor
+          level: 4
+        - id: celestial-healing-greater
+          level: 4
+        - id: wall-of-fire
+          level: 4
+        - id: dispel-magic
+          level: 3
+        - id: haste
+          level: 3
+        - id: planar-inquiry
+          level: 3
+        - id: stinking-cloud
+          level: 3
+        - id: blindness-deafness
+          level: 2
+        - id: mirror-image
+          level: 2
+        - id: spectral-hand
+          level: 2
+        - id: celestial-healing
+          level: 1
+        - id: magic-missile
+          level: 1
+        - id: shocking-grasp
+          level: 1
+        - id: true-strike
+          level: 1
+  - id: wisdom-of-jatembe-six-warriors-with-ritual
+    name: Wisdom of Jatembe (Six Warriors Edition) (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 602500
+    weight: 3
+    note: Spellbook (diviner 11). Contains 27 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: chain-lightning
+          level: 6
+        - id: contagious-flame
+          level: 6
+        - id: jatembe-s-ire
+          level: 6
+        - id: legend-lore
+          level: 6
+        - id: planar-binding
+          level: 6
+        - id: dismissal
+          level: 5
+        - id: planar-binding-lesser
+          level: 5
+        - id: overland-flight
+          level: 5
+        - id: polymorph
+          level: 5
+        - id: sending
+          level: 5
+        - id: summon-monster-v
+          level: 5
+        - id: telepathic-bond
+          level: 5
+        - id: black-tentacles
+          level: 4
+        - id: dimensional-anchor
+          level: 4
+        - id: celestial-healing-greater
+          level: 4
+        - id: wall-of-fire
+          level: 4
+        - id: dispel-magic
+          level: 3
+        - id: haste
+          level: 3
+        - id: planar-inquiry
+          level: 3
+        - id: stinking-cloud
+          level: 3
+        - id: blindness-deafness
+          level: 2
+        - id: mirror-image
+          level: 2
+        - id: spectral-hand
+          level: 2
+        - id: celestial-healing
+          level: 1
+        - id: magic-missile
+          level: 1
+        - id: shocking-grasp
+          level: 1
+        - id: true-strike
+          level: 1
+      ritual:
+        name: Jatembe's Vindication (Su)
+        summary: When you cast a spell targeting creatures, spend to give it the good descriptor and +2 sacred on caster level checks against evil creatures' spell resistance. Evil casters can't use it.
+  - id: wisdom-of-jatembe-three-warriors
+    name: Wisdom of Jatembe (Three Warriors Edition)
+    type: gear
+    section: adventuring
+    price: 37500
+    weight: 3
+    note: Spellbook (diviner 5). Contains 17 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: beast-shape-i
+          level: 3
+        - id: clairaudience-clairvoyance
+          level: 3
+        - id: planar-inquiry
+          level: 3
+        - id: tongues
+          level: 3
+        - id: alter-self
+          level: 2
+        - id: detect-thoughts
+          level: 2
+        - id: locate-object
+          level: 2
+        - id: obscure-object
+          level: 2
+        - id: see-invisibility
+          level: 2
+        - id: celestial-healing
+          level: 1
+        - id: comprehend-languages
+          level: 1
+        - id: detect-undead
+          level: 1
+        - id: endure-elements
+          level: 1
+        - id: hydraulic-push
+          level: 1
+        - id: identify
+          level: 1
+        - id: obscuring-mist
+          level: 1
+      missing: heightened awareness (1)
+  - id: wisdom-of-jatembe-three-warriors-with-ritual
+    name: Wisdom of Jatembe (Three Warriors Edition) (with preparation ritual)
+    type: gear
+    section: adventuring
+    price: 87500
+    weight: 3
+    note: Spellbook (diviner 5). Contains 17 spells.
+    spellbook:
+      kind: spellbook
+      spells:
+        - id: beast-shape-i
+          level: 3
+        - id: clairaudience-clairvoyance
+          level: 3
+        - id: planar-inquiry
+          level: 3
+        - id: tongues
+          level: 3
+        - id: alter-self
+          level: 2
+        - id: detect-thoughts
+          level: 2
+        - id: locate-object
+          level: 2
+        - id: obscure-object
+          level: 2
+        - id: see-invisibility
+          level: 2
+        - id: celestial-healing
+          level: 1
+        - id: comprehend-languages
+          level: 1
+        - id: detect-undead
+          level: 1
+        - id: endure-elements
+          level: 1
+        - id: hydraulic-push
+          level: 1
+        - id: identify
+          level: 1
+        - id: obscuring-mist
+          level: 1
+      missing: heightened awareness (1)
+      ritual:
+        name: Eyes of Jatembe (Su)
+        summary: When you cast a divination spell, spend for +2 caster level.

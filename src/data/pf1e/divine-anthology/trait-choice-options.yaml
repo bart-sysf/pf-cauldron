@@ -1,0 +1,26 @@
+kind: choice-options
+entries:
+  - id: dan-trait-arcane-scholar-knowledge-arcana
+    name: Knowledge (arcana)
+    grantId: dan-trait-arcane-scholar-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        value: 1
+        skill: knowledge-arcana
+        bonusType: trait
+      - kind: class-skill
+        skill: knowledge-arcana
+  - id: dan-trait-arcane-scholar-spellcraft
+    name: Spellcraft
+    grantId: dan-trait-arcane-scholar-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        value: 1
+        skill: spellcraft
+        bonusType: trait
+      - kind: class-skill
+        skill: spellcraft

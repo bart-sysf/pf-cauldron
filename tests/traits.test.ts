@@ -17,7 +17,7 @@ const slot = (result: ReturnType<typeof sheet>, id = 'character-traits') =>
 const option = (result: ReturnType<typeof sheet>, id: string) => slot(result)?.options.find((entry) => entry.id === id);
 
 it('defaults Carrion Crown off when creating a character with the bundled catalog', () => {
-  expect(createCharacter(coreCatalog).disabledSources).toEqual(['adventurers-armory', 'adventurers-armory-2', 'carrion-crown', 'dungeoneers-handbook']);
+  expect(createCharacter(coreCatalog).disabledSources).toEqual(['adventurers-armory', 'adventurers-armory-2', 'arcane-anthology', 'carrion-crown', 'divine-anthology', 'dungeoneers-handbook']);
   expect(createCharacter().disabledSources).toBeUndefined();
 });
 
@@ -35,7 +35,7 @@ it('offers Carrion Crown campaign traits to a cleric with APG turned off', () =>
   expect(slot(result)).toMatchObject({ allowed: 2, used: 1, selected: [{ effective: true }] });
   expect(option(result, 'cc-trait-teachers-pet')).toMatchObject({ traitList: 'campaign' });
   expect(option(result, 'apg-trait-reactionary')).toBeUndefined();
-  const bothOff = sheet(character(['cc-trait-chance-savior'], { disabledSources: ['apg', 'uca', 'carrion-crown', 'adventurers-armory', 'adventurers-armory-2'] }));
+  const bothOff = sheet(character(['cc-trait-chance-savior'], { disabledSources: ['apg', 'uca', 'carrion-crown', 'adventurers-armory', 'adventurers-armory-2', 'arcane-anthology', 'divine-anthology'] }));
   expect(slot(bothOff)?.poolKind).toBe('unavailable');
 });
 

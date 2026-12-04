@@ -1,0 +1,12 @@
+kind: choice-grants
+entries:
+  - id: dan-trait-arcane-scholar-choice
+    name: Arcane Scholar skill
+    groupId: character-trait-choices
+    requiresOption: dan-trait-arcane-scholar
+    allowance:
+      kind: fixed
+      count: 1
+    pool:
+      kind: options
+    required: true

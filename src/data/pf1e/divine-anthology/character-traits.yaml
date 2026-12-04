@@ -1,0 +1,342 @@
+kind: choice-options
+entries:
+  - id: dan-trait-acolyte-of-apocrypha
+    name: Acolyte of Apocrypha
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: Choose one apocryphal subdomain your deity grants (see the domain choice).
+  - id: dan-trait-ancestors-blade
+    name: Ancestor's Blade
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: shizuru
+    effects: []
+    traitList: religion
+    note: Begin play with a masterwork heirloom weapon worth up to 400 gp; +1 trait bonus on attacks with that weapon type while smiting evil.
+  - id: dan-trait-andolettas-consolation
+    name: Andoletta's Consolation
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: andoletta
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on saves against emotion and fear effects (+4 against emotion if you are immune to fear).
+  - id: dan-trait-angradds-valor
+    name: Angradd's Valor
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: angradd
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on melee attacks when charging.
+  - id: dan-trait-apprentice
+    name: Apprentice
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: Choose a 0-level sorcerer/wizard spell; cast it once per day as a spell-like ability.
+  - id: dan-trait-arcane-scholar
+    name: Arcane Scholar
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: +1 trait bonus on Knowledge (arcana) or Spellcraft (your choice), and it is a class skill.
+  - id: dan-trait-avowed-inspiration
+    name: Avowed Inspiration
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: ragathiel
+    effects: []
+    traitList: religion
+    note: Once per day, when you attack a foe that injured you this combat, allies within 30 ft. who see you gain +2 morale on their next attack.
+  - id: dan-trait-blind-zeal
+    name: Blind Zeal
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: vildeis
+    effects: []
+    traitList: religion
+    note: While blinded, move at full speed, take only −4 on Acrobatics, Ride, Sleight of Hand and Stealth, and gain Blind-Fight. Lost while you can see.
+  - id: dan-trait-chaldiras-luck
+    name: Chaldira's Luck
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: chaldira
+    effects: []
+    traitList: religion
+    note: Once per day, roll a skill check twice and take the better result.
+  - id: dan-trait-crusader
+    name: Crusader
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: +1 trait bonus on attacks against chaotic outsiders.
+  - id: dan-trait-darkest-before-dawn
+    name: Darkest Before Dawn
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: +2 trait bonus on saves against emotion, fear and pain spells; once per day raise it to +4 for one save.
+  - id: dan-trait-enemy-of-delusion
+    name: Enemy of Delusion
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: andoletta
+    effects: []
+    traitList: religion
+    note: Once per day, when you confirm a critical, smite or lay on hands against a charmed or compelled creature, it gets a new save against that effect.
+  - id: dan-trait-eye-of-arqueros
+    name: Eye of Arqueros
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: arqueros
+    effects: []
+    traitList: religion
+    note: +3 trait bonus on Perception while alone on guard duty.
+  - id: dan-trait-folgrits-bounty
+    name: Folgrit's Bounty
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: folgrit
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Profession (cook). For 20 gp cook a meal of up to 8 portions; each eater gains +1 morale on one skill check or attack within 8 hours, once per day.
+  - id: dan-trait-folgrits-mercy
+    name: Folgrit's Mercy
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: folgrit
+    effects: []
+    traitList: religion
+    note: Once per day, your lay on hands also heals 1d4 Int, Wis or Cha damage.
+  - id: dan-trait-gemstone-collector
+    name: Gemstone Collector
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: yuelral
+    effects: []
+    traitList: religion
+    note: "While carrying bejeweled objects worth 200 gp × your level: +1 trait bonus on Will saves and +2 on one Charisma-based skill chosen when you take the trait."
+  - id: dan-trait-guardian-smite
+    name: Guardian Smite
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: trudd
+    effects: []
+    traitList: religion
+    note: Once per day, halve a smite evil hit's damage to reduce the foe's speed to 5 ft. for 1 round.
+  - id: dan-trait-heedful-readiness
+    name: Heedful Readiness
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: Once per day, add your Wis modifier to initiative.
+  - id: dan-trait-living-bulwark
+    name: Living Bulwark
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: arqueros
+    effects: []
+    traitList: religion
+    note: Once per day, as an immediate action before the roll, become the target of an attack aimed at an adjacent ally.
+  - id: dan-trait-masked
+    name: Masked
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: Once per day, roll a Disguise check twice and take the better result.
+  - id: dan-trait-meditative-rest
+    name: Meditative Rest
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: The first interruption of up to 15 minutes doesn't break the rest you need to regain spells.
+  - id: dan-trait-mighty-protector
+    name: Mighty Protector
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: trudd
+    effects: []
+    traitList: religion
+    note: Once per day, after a melee hit, aid another as a free action for an adjacent ally, granting +4 AC instead of +2.
+  - id: dan-trait-mischievous-smite
+    name: Mischievous Smite
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: chaldira
+    effects: []
+    traitList: religion
+    note: While smiting, dirty trick doesn't provoke; if it already doesn't, +2 trait bonus on dirty tricks against your smite target.
+  - id: dan-trait-natural-magic
+    name: Natural Magic
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: yuelral
+    effects: []
+    traitList: religion
+    note: Two 0-level druid spells count as on your class list and known for each of your spellcasting classes.
+  - id: dan-trait-oathkeepers-vow
+    name: Oathkeeper's Vow
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: kols
+    effects: []
+    traitList: religion
+    note: Adds command and forbid action (1st), suggestion (2nd, only to fulfill a promise), lesser geas (3rd) and geas/quest (4th) to the paladin list.
+  - id: dan-trait-pristine-reputation
+    name: Pristine Reputation
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: shizuru
+    effects: []
+    traitList: religion
+    note: The first failed save against charm or compulsion each day can be rerolled with a +2 trait bonus.
+  - id: dan-trait-redeemed-by-ragathiel
+    name: Redeemed by Ragathiel
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: ragathiel
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Sense Motive to see through an evil creature's Bluff.
+  - id: dan-trait-relentless-duty
+    name: Relentless Duty
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: kols
+    effects: []
+    traitList: religion
+    note: Once per day, take 10 on a skill check made to keep a promise, even in combat.
+  - id: dan-trait-resilient-martyr
+    name: Resilient Martyr
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: vildeis
+    effects: []
+    traitList: religion
+    note: Natural healing restores twice the normal hit points and ability damage (three times with complete bed rest).
+  - id: dan-trait-rousing-courage
+    name: Rousing Courage
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: angradd
+    effects: []
+    traitList: religion
+    note: Once per day, a morale bonus you create is 1 higher for everyone it affects.
+  - id: dan-trait-secret-keeper
+    name: Secret Keeper
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: +3 trait bonus on Bluff checks opposed by Sense Motive.
+  - id: dan-trait-strength-of-submission
+    name: Strength of Submission
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: While under a compulsion effect, +1 trait bonus on attack and damage rolls.
+  - id: dan-trait-student-of-history
+    name: Student of History
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: +1 trait bonus on Knowledge (history), and it is a class skill.
+  - id: dan-trait-traditionalist-prime-ascended
+    name: Traditionalist (Prime Ascended)
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: +1 trait bonus on Knowledge (nobility), and it is a class skill.
+  - id: dan-trait-undaunted
+    name: Undaunted
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: The DC to demoralize you rises by 2.
+  - id: dan-trait-unshackled
+    name: Unshackled
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: +1 trait bonus on Escape Artist, and it is a class skill.
+  - id: dan-trait-untrained-scholar
+    name: Untrained Scholar
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: faith
+    note: Once per day, attempt a Knowledge (geography, history or local) check untrained with a +2 trait bonus.

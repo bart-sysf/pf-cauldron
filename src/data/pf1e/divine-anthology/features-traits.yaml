@@ -1,0 +1,400 @@
+kind: features
+entries:
+  - id: dan-trait-acolyte-of-apocrypha
+    name: Acolyte of Apocrypha
+    summary: Choose one apocryphal subdomain your deity grants (see the domain choice).
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-acolyte-of-apocrypha
+      levelOf: []
+    effects: []
+  - id: dan-trait-ancestors-blade
+    name: Ancestor's Blade
+    summary: Begin play with a masterwork heirloom weapon worth up to 400 gp; +1 trait bonus on attacks with that weapon type while smiting evil.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-ancestors-blade
+      levelOf: []
+    effects: []
+  - id: dan-trait-andolettas-consolation
+    name: Andoletta's Consolation
+    summary: +2 trait bonus on saves against emotion and fear effects (+4 against emotion if you are immune to fear).
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-andolettas-consolation
+      levelOf: []
+    effects:
+      - kind: stat-modifier
+        value: 2
+        stat: saves
+        bonusType: trait
+        vs: against emotion and fear effects
+  - id: dan-trait-angradds-valor
+    name: Angradd's Valor
+    summary: +1 trait bonus on melee attacks when charging.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-angradds-valor
+      levelOf: []
+    effects:
+      - kind: stat-modifier
+        value: 1
+        stat: melee
+        bonusType: trait
+        vs: melee attacks when charging
+  - id: dan-trait-apprentice
+    name: Apprentice
+    summary: Choose a 0-level sorcerer/wizard spell; cast it once per day as a spell-like ability.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-apprentice
+      levelOf: []
+    effects: []
+  - id: dan-trait-arcane-scholar
+    name: Arcane Scholar
+    summary: +1 trait bonus on Knowledge (arcana) or Spellcraft (your choice), and it is a class skill.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-arcane-scholar
+      levelOf: []
+    effects: []
+  - id: dan-trait-avowed-inspiration
+    name: Avowed Inspiration
+    summary: Once per day, when you attack a foe that injured you this combat, allies within 30 ft. who see you gain +2 morale on their next attack.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-avowed-inspiration
+      levelOf: []
+    effects: []
+  - id: dan-trait-blind-zeal
+    name: Blind Zeal
+    summary: While blinded, move at full speed, take only −4 on Acrobatics, Ride, Sleight of Hand and Stealth, and gain Blind-Fight. Lost while you can see.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-blind-zeal
+      levelOf: []
+    effects: []
+  - id: dan-trait-chaldiras-luck
+    name: Chaldira's Luck
+    summary: Once per day, roll a skill check twice and take the better result.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-chaldiras-luck
+      levelOf: []
+    effects: []
+  - id: dan-trait-crusader
+    name: Crusader
+    summary: +1 trait bonus on attacks against chaotic outsiders.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-crusader
+      levelOf: []
+    effects:
+      - kind: stat-modifier
+        value: 1
+        stat: attack
+        bonusType: trait
+        vs: against chaotic outsiders
+  - id: dan-trait-darkest-before-dawn
+    name: Darkest Before Dawn
+    summary: +2 trait bonus on saves against emotion, fear and pain spells; once per day raise it to +4 for one save.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-darkest-before-dawn
+      levelOf: []
+    effects:
+      - kind: stat-modifier
+        value: 2
+        stat: saves
+        bonusType: trait
+        vs: against emotion, fear and pain spells
+  - id: dan-trait-enemy-of-delusion
+    name: Enemy of Delusion
+    summary: Once per day, when you confirm a critical, smite or lay on hands against a charmed or compelled creature, it gets a new save against that effect.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-enemy-of-delusion
+      levelOf: []
+    effects: []
+  - id: dan-trait-eye-of-arqueros
+    name: Eye of Arqueros
+    summary: +3 trait bonus on Perception while alone on guard duty.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-eye-of-arqueros
+      levelOf: []
+    effects:
+      - kind: skill-modifier
+        value: 3
+        skill: perception
+        bonusType: trait
+        vs: alone on guard duty
+  - id: dan-trait-folgrits-bounty
+    name: Folgrit's Bounty
+    summary: +1 trait bonus on Profession (cook). For 20 gp cook a meal of up to 8 portions; each eater gains +1 morale on one skill check or attack within 8 hours, once per day.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-folgrits-bounty
+      levelOf: []
+    effects:
+      - kind: skill-modifier
+        value: 1
+        skill: profession-cook
+        bonusType: trait
+  - id: dan-trait-folgrits-mercy
+    name: Folgrit's Mercy
+    summary: Once per day, your lay on hands also heals 1d4 Int, Wis or Cha damage.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-folgrits-mercy
+      levelOf: []
+    effects: []
+  - id: dan-trait-gemstone-collector
+    name: Gemstone Collector
+    summary: "While carrying bejeweled objects worth 200 gp × your level: +1 trait bonus on Will saves and +2 on one Charisma-based skill chosen when you take the trait."
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-gemstone-collector
+      levelOf: []
+    effects: []
+  - id: dan-trait-guardian-smite
+    name: Guardian Smite
+    summary: Once per day, halve a smite evil hit's damage to reduce the foe's speed to 5 ft. for 1 round.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-guardian-smite
+      levelOf: []
+    effects: []
+  - id: dan-trait-heedful-readiness
+    name: Heedful Readiness
+    summary: Once per day, add your Wis modifier to initiative.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-heedful-readiness
+      levelOf: []
+    effects: []
+  - id: dan-trait-living-bulwark
+    name: Living Bulwark
+    summary: Once per day, as an immediate action before the roll, become the target of an attack aimed at an adjacent ally.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-living-bulwark
+      levelOf: []
+    effects: []
+  - id: dan-trait-masked
+    name: Masked
+    summary: Once per day, roll a Disguise check twice and take the better result.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-masked
+      levelOf: []
+    effects: []
+  - id: dan-trait-meditative-rest
+    name: Meditative Rest
+    summary: The first interruption of up to 15 minutes doesn't break the rest you need to regain spells.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-meditative-rest
+      levelOf: []
+    effects: []
+  - id: dan-trait-mighty-protector
+    name: Mighty Protector
+    summary: Once per day, after a melee hit, aid another as a free action for an adjacent ally, granting +4 AC instead of +2.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-mighty-protector
+      levelOf: []
+    effects: []
+  - id: dan-trait-mischievous-smite
+    name: Mischievous Smite
+    summary: While smiting, dirty trick doesn't provoke; if it already doesn't, +2 trait bonus on dirty tricks against your smite target.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-mischievous-smite
+      levelOf: []
+    effects: []
+  - id: dan-trait-natural-magic
+    name: Natural Magic
+    summary: Two 0-level druid spells count as on your class list and known for each of your spellcasting classes.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-natural-magic
+      levelOf: []
+    effects: []
+  - id: dan-trait-oathkeepers-vow
+    name: Oathkeeper's Vow
+    summary: Adds command and forbid action (1st), suggestion (2nd, only to fulfill a promise), lesser geas (3rd) and geas/quest (4th) to the paladin list.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-oathkeepers-vow
+      levelOf: []
+    effects:
+      - kind: spell-list
+        classId: paladin
+        spells:
+          command: 1
+          forbid-action: 1
+          suggestion: 2
+          geas-lesser: 3
+          geas-quest: 4
+  - id: dan-trait-pristine-reputation
+    name: Pristine Reputation
+    summary: The first failed save against charm or compulsion each day can be rerolled with a +2 trait bonus.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-pristine-reputation
+      levelOf: []
+    effects: []
+  - id: dan-trait-redeemed-by-ragathiel
+    name: Redeemed by Ragathiel
+    summary: +2 trait bonus on Sense Motive to see through an evil creature's Bluff.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-redeemed-by-ragathiel
+      levelOf: []
+    effects:
+      - kind: skill-modifier
+        value: 2
+        skill: sense-motive
+        bonusType: trait
+        vs: against an evil creature's Bluff
+  - id: dan-trait-relentless-duty
+    name: Relentless Duty
+    summary: Once per day, take 10 on a skill check made to keep a promise, even in combat.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-relentless-duty
+      levelOf: []
+    effects: []
+  - id: dan-trait-resilient-martyr
+    name: Resilient Martyr
+    summary: Natural healing restores twice the normal hit points and ability damage (three times with complete bed rest).
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-resilient-martyr
+      levelOf: []
+    effects: []
+  - id: dan-trait-rousing-courage
+    name: Rousing Courage
+    summary: Once per day, a morale bonus you create is 1 higher for everyone it affects.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-rousing-courage
+      levelOf: []
+    effects: []
+  - id: dan-trait-secret-keeper
+    name: Secret Keeper
+    summary: +3 trait bonus on Bluff checks opposed by Sense Motive.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-secret-keeper
+      levelOf: []
+    effects:
+      - kind: skill-modifier
+        value: 3
+        skill: bluff
+        bonusType: trait
+        vs: opposed by Sense Motive
+  - id: dan-trait-strength-of-submission
+    name: Strength of Submission
+    summary: While under a compulsion effect, +1 trait bonus on attack and damage rolls.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-strength-of-submission
+      levelOf: []
+    effects: []
+  - id: dan-trait-student-of-history
+    name: Student of History
+    summary: +1 trait bonus on Knowledge (history), and it is a class skill.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-student-of-history
+      levelOf: []
+    effects:
+      - kind: skill-modifier
+        value: 1
+        skill: knowledge-history
+        bonusType: trait
+      - kind: class-skill
+        skill: knowledge-history
+  - id: dan-trait-traditionalist-prime-ascended
+    name: Traditionalist (Prime Ascended)
+    summary: +1 trait bonus on Knowledge (nobility), and it is a class skill.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-traditionalist-prime-ascended
+      levelOf: []
+    effects:
+      - kind: skill-modifier
+        value: 1
+        skill: knowledge-nobility
+        bonusType: trait
+      - kind: class-skill
+        skill: knowledge-nobility
+  - id: dan-trait-undaunted
+    name: Undaunted
+    summary: The DC to demoralize you rises by 2.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-undaunted
+      levelOf: []
+    effects: []
+  - id: dan-trait-unshackled
+    name: Unshackled
+    summary: +1 trait bonus on Escape Artist, and it is a class skill.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-unshackled
+      levelOf: []
+    effects:
+      - kind: skill-modifier
+        value: 1
+        skill: escape-artist
+        bonusType: trait
+      - kind: class-skill
+        skill: escape-artist
+  - id: dan-trait-untrained-scholar
+    name: Untrained Scholar
+    summary: Once per day, attempt a Knowledge (geography, history or local) check untrained with a +2 trait bonus.
+    source:
+      kind: option
+      optionIds:
+        - dan-trait-untrained-scholar
+      levelOf: []
+    effects: []

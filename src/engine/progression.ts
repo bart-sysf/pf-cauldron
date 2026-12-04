@@ -124,10 +124,11 @@ function maxCasterLevel(catalog: Catalog, classes: ReadonlyMap<string, number>) 
   return highest;
 }
 
-export function startingRuleContext(catalog: Catalog, choices: CharacterChoices, scores: AbilityScores, featIds: string[] = []) {
+export function startingRuleContext(catalog: Catalog, choices: CharacterChoices, scores: AbilityScores,
+  featIds: string[] = [], selected: ReadonlySet<string> = new Set()) {
   const classes = new Map(choices.classId ? [[choices.classId, 1]] : []);
   const ranks = Object.fromEntries(Object.entries(choices.skillRanks).filter(([, rank]) => rank === 1));
-  return makeRuleContext(catalog, choices, classes, scores, ranks, new Set(), featIds);
+  return makeRuleContext(catalog, choices, classes, scores, ranks, selected, featIds);
 }
 
 function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: Map<string, number>,
@@ -603,7 +604,8 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
 export function startingLevelGrants(catalog: Catalog, choices: CharacterChoices, starting: StartingState,
   outside: readonly OwnedEffect[] = []) {
   const entry = startingClass(catalog, choices);
-  const seed = startingRuleContext(catalog, choices, starting.abilities, starting.featSlots.map(({ id }) => id));
+  const seed = startingRuleContext(catalog, choices, starting.abilities,
+    starting.featSlots.map(({ id }) => id), new Set(starting.traitIds));
   const context = outside.length ? { ...seed, owned: [...(seed.owned ?? []), ...outside] } : seed;
   const favored = entry && favoredClasses(choices).includes(entry.id) && favoredOptions(catalog, choices.raceId, entry.id)
     .find(({ id }) => choices.picks['favored-benefit']?.length === 1 && id === choices.picks['favored-benefit'][0])?.id;

@@ -1,0 +1,76 @@
+kind: features
+entries:
+  - id: aan-trait-arodenite-historian
+    name: Arodenite Historian
+    summary: If you fail a Knowledge (arcana, history or religion) check, retry it 1 round later using your bonus in one of the other two.
+    source:
+      kind: option
+      optionIds:
+        - aan-trait-arodenite-historian
+      levelOf: []
+    effects: []
+  - id: aan-trait-arodenite-sword-training
+    name: Arodenite Sword Training
+    summary: Proficient with the longsword. If you already are, +1 trait bonus on attacks of opportunity with longswords.
+    source:
+      kind: option
+      optionIds:
+        - aan-trait-arodenite-sword-training
+      levelOf: []
+    effects:
+      - kind: proficiency
+        id: longsword
+  - id: aan-trait-founders-heritage
+    name: Founders' Heritage
+    summary: +1 trait bonus on Charisma-based checks to influence citizens of Absalom.
+    source:
+      kind: option
+      optionIds:
+        - aan-trait-founders-heritage
+      levelOf: []
+    effects: []
+  - id: aan-trait-reassuring-advice
+    name: Reassuring Advice
+    summary: Once per day, give a human ally +1 insight on one attack roll, save or skill check within the next hour, chosen before the roll.
+    source:
+      kind: option
+      optionIds:
+        - aan-trait-reassuring-advice
+      levelOf: []
+    effects: []
+  - id: aan-trait-scholar-of-the-analects
+    name: Scholar of the Analects
+    summary: Cast read magic as a spell-like ability three times per day (caster level = character level).
+    source:
+      kind: option
+      optionIds:
+        - aan-trait-scholar-of-the-analects
+      levelOf: []
+    effects: []
+    type: Sp
+    uses:
+      amount: 3
+      per: day
+  - id: aan-trait-siege-defender
+    name: Siege Defender
+    summary: +1 trait bonus on melee damage against a target below you.
+    source:
+      kind: option
+      optionIds:
+        - aan-trait-siege-defender
+      levelOf: []
+    effects:
+      - kind: stat-modifier
+        value: 1
+        stat: melee-damage
+        bonusType: trait
+        vs: in melee from higher ground
+  - id: aan-trait-stabbing-spells
+    name: Stabbing Spells
+    summary: After you hit a foe with a weapon, +2 trait bonus on caster level checks against its spell resistance until the end of your next turn.
+    source:
+      kind: option
+      optionIds:
+        - aan-trait-stabbing-spells
+      levelOf: []
+    effects: []

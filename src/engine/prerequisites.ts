@@ -150,12 +150,23 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
       if (rule.id === 'ray' || rule.id === 'grapple' || rule.id === 'unarmed-strike'
         || isWeaponProficient(catalog, rule.id, context)) break;
       return `Requires proficiency with ${rule.id.replaceAll('-', ' ')}.`;
+    case 'deity-alignment': {
+      const deity = catalog.deities.find(({ id }) => id === context.deityId);
+      if (!deity) return 'Requires a deity whose alignment matches yours.';
+      if (context.alignment !== deity.alignment) {
+        return `Requires your alignment to match ${deity.name}'s (${deity.alignment}).`;
+      }
+      break;
+    }
     case 'deity-domain': {
       const deity = catalog.deities.find(({ id }) => id === context.deityId);
       if (deity && !(deity.domains ?? []).includes(rule.id)) return `${deity.name} doesn't grant the ${domainName(catalog, rule.id)} domain.`;
-      if (deity && rule.subdomain && !catalog.deitySubdomains[deity.id]?.[rule.id]?.includes(rule.subdomain)) {
-        const name = catalog.subdomains.find(({ id }) => id === rule.subdomain)?.name ?? rule.subdomain;
-        return `${deity.name} doesn't grant the ${name} subdomain.`;
+      if (rule.subdomain) {
+        const subdomain = catalog.subdomains.find(({ id }) => id === rule.subdomain);
+        if (!deity && subdomain?.apocryphal) return `Requires a deity that grants the ${subdomain.name} subdomain.`;
+        if (deity && !catalog.deitySubdomains[deity.id]?.[rule.id]?.includes(rule.subdomain)) {
+          return `${deity.name} doesn't grant the ${subdomain?.name ?? rule.subdomain} subdomain.`;
+        }
       }
       break;
     }

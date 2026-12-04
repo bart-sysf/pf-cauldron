@@ -1,0 +1,91 @@
+kind: spell-texts
+entries:
+  - id: enlightened-step
+    castingTime: 1 hour
+    components: V, M (soothing incense worth 600 gp)
+    range: personal
+    duration: 24 hours or until discharged
+    target: you
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Enlightened%20Step
+    description:
+      - You gain air walk; you can discharge the rest of the spell for 1 minute of 120-ft. flight with perfect maneuverability.
+      - "Meditative spell: cast during the hour of contemplation that refreshes your spells."
+  - id: firewalker-s-meditation
+    castingTime: 1 hour
+    components: V, M (soothing incense worth 400 gp)
+    range: personal
+    duration: 24 hours or until discharged
+    target: you
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Firewalker's%20Meditation
+    description:
+      - You gain DR 5/magic, fire resistance 10 and +4 on saves against pain; discharging it gives stronger protection and pain immunity for 3 rounds.
+      - "Meditative spell: cast during the hour of contemplation that refreshes your spells."
+  - id: medusa-s-bane
+    castingTime: 1 standard action
+    components: V, S, M (a tiny fragment of a mirror)
+    range: personal
+    duration: 1 round/level
+    target: you
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Medusa's%20Bane
+    description:
+      - You are immune to gaze attacks and can reflect one gaze back on its user as an immediate action, ending the spell.
+  - id: rite-of-bodily-purity
+    castingTime: 1 hour
+    components: V, M (soothing incense worth 100 gp)
+    range: personal
+    duration: 24 hours or until discharged
+    target: you
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Rite%20of%20Bodily%20Purity
+    description:
+      - +2 resistance bonus on saves against disease, drugs and poison; discharge it to reroll one failed save of those kinds.
+      - "Meditative spell: cast during the hour of contemplation that refreshes your spells."
+  - id: rite-of-centered-mind
+    castingTime: 1 hour
+    components: V, M (soothing incense worth 100 gp)
+    range: personal
+    duration: 24 hours or until discharged
+    target: you
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Rite%20of%20Centered%20Mind
+    description:
+      - +1 resistance bonus on saves against mind-affecting effects (+2 against emotion and fear); discharge it to reroll one failed save of those kinds.
+      - "Meditative spell: cast during the hour of contemplation that refreshes your spells."
+  - id: see-beyond
+    castingTime: 1 hour
+    components: V, M (soothing incense worth 300 gp)
+    range: personal
+    duration: 24 hours or until discharged
+    target: you
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=See%20Beyond
+    description:
+      - +5 on Perception (+10 against invisible, incorporeal or ethereal creatures); discharge it as a swift action for 5 rounds of x-ray vision.
+      - "Meditative spell: cast during the hour of contemplation that refreshes your spells."
+  - id: spirit-bonds
+    castingTime: 1 hour
+    components: V, M (soothing incense worth 300 gp)
+    range: personal
+    duration: 24 hours or until discharged
+    target: you
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Spirit%20Bonds
+    description:
+      - You can locate one willing linked creature or object per 3 levels and send one 25-word telepathic message to a linked creature.
+      - "Meditative spell: cast during the hour of contemplation that refreshes your spells."
+  - id: visualization-of-the-body
+    castingTime: 1 hour
+    components: V, M (soothing incense worth 200 gp)
+    range: personal
+    duration: 24 hours or until discharged
+    target: you
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Visualization%20of%20the%20Body
+    description:
+      - You gain a bonus tied to one physical ability score and can discharge the spell for a one-time larger boost to it.
+      - "Meditative spell: cast during the hour of contemplation that refreshes your spells."
+  - id: visualization-of-the-mind
+    castingTime: 1 hour
+    components: V, M (soothing incense worth 200 gp)
+    range: personal
+    duration: 24 hours or until discharged
+    target: you
+    source: https://aonprd.com/SpellDisplay.aspx?ItemName=Visualization%20of%20the%20Mind
+    description:
+      - +5 on checks tied to one mental ability score; discharge the spell for a one-time larger boost to it.
+      - "Meditative spell: cast during the hour of contemplation that refreshes your spells."

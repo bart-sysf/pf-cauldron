@@ -1,0 +1,110 @@
+kind: choice-options
+entries:
+  - id: witch-archetype-rhetorician
+    name: Rhetorician
+    note: A debater whose patron teaches persuasion and confusion instead of its usual spells.
+    groupId: class-features
+    grantId: witch-archetype
+    prerequisites: []
+    effects: []
+    archetype:
+      classId: witch
+      classSkills:
+        add:
+          - perform-act
+          - perform-comedy
+          - perform-dance
+          - perform-keyboard-instruments
+          - perform-oratory
+          - perform-percussion-instruments
+          - perform-sing
+          - perform-string-instruments
+          - perform-wind-instruments
+      replaces:
+        - featureId: witch-hex
+          levels:
+            - 1
+      removesGrants:
+        - id: witch-hex
+          levels:
+            - 1
+      adds:
+        - level: 1
+          features:
+            - Debater
+            - Public speaker
+          featureIds:
+            - witch-rhetorician-debater
+            - witch-rhetorician-public-speaker
+        - level: 2
+          features:
+            - Eldritch glibness
+          featureIds:
+            - witch-rhetorician-eldritch-glibness
+  - id: wizard-archetype-sword-binder
+    name: Sword Binder
+    note: A wizard bound to a sword, who casts through the blade instead of studying a school.
+    groupId: class-features
+    grantId: wizard-archetype
+    prerequisites: []
+    effects: []
+    archetype:
+      classId: wizard
+      replaces:
+        - featureId: arcane-school
+        - featureId: bonus-feats-wizard
+          levels: [10]
+      alters:
+        - featureId: arcane-bond
+      removesGrants:
+        - id: wizard-school
+        - id: wizard-bond
+        - id: wizard-bonded-object
+        - id: wizard-bonus
+          levels:
+            - 10
+      adds:
+        - level: 1
+          features:
+            - Sword of the mage
+          featureIds:
+            - wizard-sword-binder-sword-of-the-mage
+        - level: 10
+          features:
+            - Telekinetic sword
+          featureIds:
+            - wizard-sword-binder-telekinetic-sword
+  - id: sorcerer-archetype-stone-warder
+    name: Stone Warder
+    note: A sorcerer of the deep earth who wards squares with runes and can't cast elemental spells of air, cold, electricity, fire or water.
+    groupId: class-features
+    grantId: sorcerer-archetype
+    prerequisites:
+      - kind: any-of
+        label: an earth bloodline (copper draconic or earth elemental)
+        rules:
+          - kind: class-feature
+            id: sorcerer-dragon-ancestry-copper
+          - kind: class-feature
+            id: sorcerer-element-earth
+    effects: []
+    archetype:
+      classId: sorcerer
+      replaces:
+        - featureId: eschew-materials
+        - featureId: bloodline-feat
+          levels: [7]
+      removesGrants:
+        - id: sorcerer-bloodline-feat
+          levels:
+            - 7
+      removesBloodlineSpellAt:
+        - 3
+      adds:
+        - level: 1
+          features:
+            - Power of stone
+            - Rune of warding
+          featureIds:
+            - sorcerer-stone-warder-power-of-stone
+            - sorcerer-stone-warder-rune-of-warding

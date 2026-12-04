@@ -1,0 +1,58 @@
+kind: choice-options
+entries:
+  - id: aan-trait-arodenite-historian
+    name: Arodenite Historian
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: social
+    note: If you fail a Knowledge (arcana, history or religion) check, retry it 1 round later using your bonus in one of the other two.
+  - id: aan-trait-arodenite-sword-training
+    name: Arodenite Sword Training
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: combat
+    note: Proficient with the longsword. If you already are, +1 trait bonus on attacks of opportunity with longswords.
+  - id: aan-trait-founders-heritage
+    name: Founders' Heritage
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: social
+    note: +1 trait bonus on Charisma-based checks to influence citizens of Absalom.
+  - id: aan-trait-reassuring-advice
+    name: Reassuring Advice
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: social
+    note: Once per day, give a human ally +1 insight on one attack roll, save or skill check within the next hour, chosen before the roll.
+  - id: aan-trait-scholar-of-the-analects
+    name: Scholar of the Analects
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: magic
+    note: Cast read magic as a spell-like ability three times per day (caster level = character level).
+  - id: aan-trait-siege-defender
+    name: Siege Defender
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: combat
+    note: +1 trait bonus on melee damage against a target below you.
+  - id: aan-trait-stabbing-spells
+    name: Stabbing Spells
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites: []
+    effects: []
+    traitList: magic
+    note: After you hit a foe with a weapon, +2 trait bonus on caster level checks against its spell resistance until the end of your next turn.

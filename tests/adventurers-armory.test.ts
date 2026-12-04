@@ -309,7 +309,7 @@ it("loads the Adventurer's Armory records", () => {
 });
 
 it("keeps both Adventurer's Armory sources off for new characters and hides their records until turned on", () => {
-  expect(createCharacter(coreCatalog).disabledSources).toEqual(['adventurers-armory', 'adventurers-armory-2', 'carrion-crown', 'dungeoneers-handbook']);
+  expect(createCharacter(coreCatalog).disabledSources).toEqual(['adventurers-armory', 'adventurers-armory-2', 'arcane-anthology', 'carrion-crown', 'divine-anthology', 'dungeoneers-handbook']);
   const off = characterCatalog(coreCatalog, { ...createCharacter(coreCatalog) });
   expect(off.items.some(({ id }) => id === 'cutlass' || id === 'field-plate')).toBe(false);
   expect(off.modifications).toEqual([]);

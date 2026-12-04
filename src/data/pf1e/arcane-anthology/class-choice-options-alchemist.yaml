@@ -1,0 +1,33 @@
+kind: choice-options
+entries:
+  - id: alchemist-discovery-eldritch-enhancement
+    name: Eldritch Enhancement (anointing)
+    note: "Anoint a weapon, shield or armor: its magical abilities use a caster level higher by your Int modifier."
+    prerequisites: []
+    grantId: alchemist-discovery
+    groupId: class-features
+    effects: []
+  - id: alchemist-discovery-essence-booster
+    name: Essence Booster (anointing)
+    note: "Anoint a weapon or armor: one graded special ability goes up a grade, or its enhancement bonus rises by 1 if it has none."
+    prerequisites:
+      - kind: minimum-class-level
+        id: alchemist
+        value: 8
+    grantId: alchemist-discovery
+    groupId: class-features
+    effects: []
+  - id: alchemist-discovery-mercurial-oil
+    name: Mercurial Oil (anointing)
+    note: "Anoint a magic metal weapon or armor: a weapon deals damage as one size larger; armor gives DR 2/— and impact resistance."
+    prerequisites: []
+    grantId: alchemist-discovery
+    groupId: class-features
+    effects: []
+  - id: alchemist-discovery-orichalcum-dust
+    name: Orichalcum Dust (anointing)
+    note: "Anoint a weapon: change the energy type it deals (a fire bomb can deal acid) until the anointing ends."
+    prerequisites: []
+    grantId: alchemist-discovery
+    groupId: class-features
+    effects: []

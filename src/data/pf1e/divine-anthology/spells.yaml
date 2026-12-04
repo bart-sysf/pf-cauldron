@@ -1,0 +1,85 @@
+kind: spells
+entries:
+  - id: enlightened-step
+    name: Enlightened Step
+    levels:
+      cleric: 6
+      druid: 6
+    school: transmutation
+    descriptors:
+      - air
+      - meditative
+  - id: firewalker-s-meditation
+    name: Firewalker's Meditation
+    levels:
+      cleric: 4
+      druid: 4
+      paladin: 3
+      wizard: 4
+    school: abjuration
+    descriptors:
+      - meditative
+  - id: medusa-s-bane
+    name: Medusa's Bane
+    levels:
+      sorcerer: 4
+      witch: 4
+      wizard: 4
+    school: abjuration
+    descriptors: []
+  - id: rite-of-bodily-purity
+    name: Rite of Bodily Purity
+    levels:
+      cleric: 1
+      druid: 1
+      paladin: 1
+      ranger: 1
+    school: abjuration
+    descriptors:
+      - meditative
+  - id: rite-of-centered-mind
+    name: Rite of Centered Mind
+    levels:
+      cleric: 1
+      druid: 1
+      wizard: 1
+    school: abjuration
+    descriptors:
+      - meditative
+  - id: see-beyond
+    name: See Beyond
+    levels:
+      cleric: 3
+      witch: 3
+      wizard: 3
+    school: divination
+    descriptors:
+      - meditative
+  - id: spirit-bonds
+    name: Spirit Bonds
+    levels:
+      cleric: 3
+      witch: 3
+      wizard: 3
+    school: divination
+    descriptors:
+      - meditative
+  - id: visualization-of-the-body
+    name: Visualization of the Body
+    levels:
+      cleric: 2
+      druid: 2
+      magus: 2
+      ranger: 2
+      wizard: 2
+    school: transmutation
+    descriptors:
+      - meditative
+  - id: visualization-of-the-mind
+    name: Visualization of the Mind
+    levels:
+      cleric: 2
+      wizard: 2
+    school: transmutation
+    descriptors:
+      - meditative

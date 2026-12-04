@@ -1,0 +1,58 @@
+kind: items
+entries:
+  - id: amulet-of-courage
+    name: Amulet of Courage
+    type: wondrous
+    slot: neck
+    price: 600000
+    weight: 0
+    effects: []
+    note: With bravery, +1 on Will saves against fear.
+    activationResources:
+      courage:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: remove-fear
+        name: Remove fear
+        action:
+          kind: trigger
+        placement: worn
+        spend:
+          resource: courage
+          amount: 1
+        rules: Casts remove fear on you automatically.
+        outcomes:
+          - id: cast
+            effects: []
+        trigger: A magical or supernatural fear effect hits you
+        spell:
+          id: remove-fear
+          level: 1
+          casterLevel: 3
+  - id: book-of-written-whispers
+    name: Book of Written Whispers
+    type: gear
+    section: wondrous
+    price: 600000
+    weight: 1
+    note: Tear out pages as secret letters. Writing up to 25 words in the book and the activation word in the margin copies the text onto its letter, hidden by secret page.
+    activationResources:
+      pages:
+        kind: charges
+        capacity: 25
+        reset: never
+    activations:
+      - id: send
+        name: Send a secret letter
+        action:
+          kind: standard
+        placement: carried
+        spend:
+          resource: pages
+          amount: 1
+        rules: Tear out a page as a linked secret letter.
+        outcomes:
+          - id: cast
+            effects: []

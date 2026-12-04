@@ -2,7 +2,7 @@
 export const prerender = true;
 import '@fontsource-variable/bitter';
 import '../styles/builder.css';
-import { acgProvenance, adventurersArmory2Provenance, adventurersArmoryProvenance, apgProvenance, argProvenance, carrionCrownProvenance, dungeoneersHandbookProvenance, openGameLicense, provenance, ucProvenance, ucaProvenance, ueProvenance, uiProvenance, umProvenance, uwProvenance } from '../catalog/notices';
+import { acgProvenance, adventurersArmory2Provenance, adventurersArmoryProvenance, apgProvenance, arcaneAnthologyProvenance, argProvenance, carrionCrownProvenance, divineAnthologyProvenance, dungeoneersHandbookProvenance, openGameLicense, provenance, ucProvenance, ucaProvenance, ueProvenance, uiProvenance, umProvenance, uwProvenance } from '../catalog/notices';
 import AppIcons from '../components/AppIcons.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import Wordmark from '../components/Wordmark.astro';
@@ -25,7 +25,7 @@ import SiteFooter from '../components/SiteFooter.astro';
     </header>
     <main class="app-shell sources-page">
       <h1>Rules sources and license</h1>
-      <p>Core Rulebook, Advanced Player's Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic, Ultimate Campaign, Ultimate Intrigue and Ultimate Wilderness catalogs for Pathfinder First Edition, and the optional Carrion Crown campaign traits, Dungeoneer's Handbook weapon properties and Adventurer's Armory 1 and 2 equipment.</p>
+      <p>Core Rulebook, Advanced Player's Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic, Ultimate Campaign, Ultimate Intrigue and Ultimate Wilderness catalogs for Pathfinder First Edition, and the optional Carrion Crown campaign traits, Dungeoneer's Handbook weapon properties, Adventurer's Armory 1 and 2 equipment, and Arcane Anthology and Divine Anthology rules.</p>
       <section class="community-use-notice" aria-labelledby="community-use-heading">
         <h2 id="community-use-heading">Paizo Community Use Policy</h2>
         <p>
@@ -70,6 +70,10 @@ import SiteFooter from '../components/SiteFooter.astro';
         <pre>{adventurersArmoryProvenance}</pre>
         <h3>Adventurer's Armory 2</h3>
         <pre>{adventurersArmory2Provenance}</pre>
+        <h3>Arcane Anthology</h3>
+        <pre>{arcaneAnthologyProvenance}</pre>
+        <h3>Divine Anthology</h3>
+        <pre>{divineAnthologyProvenance}</pre>
         <details>
           <summary>Open Game License Version 1.0a</summary>
           <pre>{openGameLicense}</pre>

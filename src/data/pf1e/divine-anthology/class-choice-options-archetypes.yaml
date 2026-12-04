@@ -1,0 +1,73 @@
+kind: choice-options
+entries:
+  - id: paladin-archetype-iomedaen-enforcer
+    name: Iomedaen Enforcer
+    note: A lawful crusader of Iomedae who hunts chaos instead of evil.
+    groupId: class-features
+    grantId: paladin-archetype
+    prerequisites: []
+    effects: []
+    archetype:
+      classId: paladin
+      classSkills:
+        add:
+          - intimidate
+          - knowledge-local
+        remove:
+          - diplomacy
+          - knowledge-nobility
+      replaces:
+        - featureId: detect-evil
+        - featureId: smite-evil
+        - featureId: aura-of-faith-21
+      alters:
+        - featureId: aura-of-righteousness
+        - featureId: holy-champion
+      adds:
+        - level: 1
+          features:
+            - Detect chaos
+            - Smite chaos
+          featureIds:
+            - paladin-iomedaen-detect-chaos
+            - paladin-iomedaen-smite-chaos
+        - level: 4
+          features:
+            - Smite chaos
+          featureIds:
+            - paladin-iomedaen-smite-chaos
+        - level: 7
+          features:
+            - Smite chaos
+          featureIds:
+            - paladin-iomedaen-smite-chaos
+        - level: 10
+          features:
+            - Smite chaos
+          featureIds:
+            - paladin-iomedaen-smite-chaos
+        - level: 13
+          features:
+            - Smite chaos
+          featureIds:
+            - paladin-iomedaen-smite-chaos
+        - level: 14
+          features:
+            - Aura of order
+          featureIds:
+            - paladin-iomedaen-aura-of-order
+        - level: 16
+          features:
+            - Smite chaos
+          featureIds:
+            - paladin-iomedaen-smite-chaos
+        - level: 17
+          features:
+            - Armor of law
+          featureIds:
+            - paladin-iomedaen-armor-of-law
+        - level: 19
+          features:
+            - Smite chaos
+          featureIds:
+            - paladin-iomedaen-smite-chaos

@@ -1,0 +1,49 @@
+kind: items
+entries:
+  - id: icon-of-order
+    name: Icon of Order
+    type: shield
+    price: 2617000
+    weight: 15
+    bonus: 2
+    checkPenalty: -2
+    spellFailure: 15
+    proficiency: shields
+    bash:
+      category: one-handed
+      damage:
+        small: 1d3
+        medium: 1d4
+      spiked:
+        small: 1d4
+        medium: 1d6
+      damageType: B
+      groups:
+        - close
+    made:
+      - metal
+    fixed:
+      enhancement: 2
+    note: +2 sacred bonus on saves against chaotic spells and effects.
+    activationResources:
+      order:
+        kind: uses
+        capacity: 1
+        reset: rest
+    activations:
+      - id: protection-from-chaos
+        name: Protection from chaos
+        action:
+          kind: swift
+        placement: worn
+        spend:
+          resource: order
+          amount: 1
+        rules: Once per day, cast protection from chaos on yourself.
+        outcomes:
+          - id: cast
+            effects: []
+        spell:
+          id: protection-from-chaos
+          level: 1
+          casterLevel: 9

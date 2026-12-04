@@ -1,0 +1,218 @@
+kind: choice-options
+entries:
+  - id: wizard-sword-binder-sword-short-sword
+    name: Short sword
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: short-sword
+  - id: wizard-sword-binder-sword-longsword
+    name: Longsword
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: longsword
+  - id: wizard-sword-binder-sword-rapier
+    name: Rapier
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: rapier
+  - id: wizard-sword-binder-sword-scimitar
+    name: Scimitar
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: scimitar
+  - id: wizard-sword-binder-sword-falchion
+    name: Falchion
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: falchion
+  - id: wizard-sword-binder-sword-greatsword
+    name: Greatsword
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: greatsword
+  - id: wizard-sword-binder-sword-bastard-sword
+    name: Bastard sword
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: bastard-sword
+  - id: wizard-sword-binder-sword-elven-curve-blade
+    name: Elven curve blade
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: elven-curve-blade
+  - id: wizard-sword-binder-sword-two-bladed-sword
+    name: Two-bladed sword
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: two-bladed-sword
+  - id: wizard-sword-binder-sword-butterfly-sword
+    name: Butterfly sword
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: butterfly-sword
+  - id: wizard-sword-binder-sword-double-chicken-saber
+    name: Double chicken saber
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: double-chicken-saber
+  - id: wizard-sword-binder-sword-nine-ring-broadsword
+    name: Nine-ring broadsword
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: nine-ring-broadsword
+  - id: wizard-sword-binder-sword-sword-cane
+    name: Sword cane
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: sword-cane
+  - id: wizard-sword-binder-sword-terbutje
+    name: Terbutje
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: terbutje
+  - id: wizard-sword-binder-sword-great-terbutje
+    name: Great terbutje
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: great-terbutje
+  - id: wizard-sword-binder-sword-nodachi
+    name: Nodachi
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: nodachi
+  - id: wizard-sword-binder-sword-tri-point-double-edged-sword
+    name: Tri-point double-edged sword
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: tri-point-double-edged-sword
+  - id: wizard-sword-binder-sword-wakizashi
+    name: Wakizashi
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: wakizashi
+  - id: wizard-sword-binder-sword-falcata
+    name: Falcata
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: falcata
+  - id: wizard-sword-binder-sword-katana
+    name: Katana
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: katana
+  - id: wizard-sword-binder-sword-khopesh
+    name: Khopesh
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: khopesh
+  - id: wizard-sword-binder-sword-rhoka-sword
+    name: Rhoka sword
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: rhoka-sword
+  - id: wizard-sword-binder-sword-sawtooth-sabre
+    name: Sawtooth sabre
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: sawtooth-sabre
+  - id: wizard-sword-binder-sword-shotel
+    name: Shotel
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: shotel
+  - id: wizard-sword-binder-sword-temple-sword
+    name: Temple sword
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: temple-sword
+  - id: wizard-sword-binder-sword-double-walking-stick-katana
+    name: Double walking stick katana
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: double-walking-stick-katana
+  - id: wizard-sword-binder-sword-seven-branched-sword
+    name: Seven-branched sword
+    grantId: wizard-sword-binder-sword
+    groupId: class-features
+    prerequisites: []
+    effects:
+      - kind: proficiency
+        id: seven-branched-sword

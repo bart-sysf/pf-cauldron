@@ -1,0 +1,80 @@
+kind: features
+entries:
+  - id: paladin-iomedaen-detect-chaos
+    name: Detect chaos
+    source:
+      kind: class
+      classId: paladin
+      featureId: paladin-iomedaen-detect-chaos
+    summary: Detect chaos at will, as the spell. As a move action, study one target within 60 ft. to learn whether it is chaotic and how strong its aura is.
+    effects: []
+    type: Sp
+    uses:
+      amount: 1
+      per: day
+      atWillFrom: 1
+  - id: paladin-iomedaen-smite-chaos
+    name: Smite chaos
+    source:
+      kind: class
+      classId: paladin
+      featureId: paladin-iomedaen-smite-chaos
+    summary: "Call down Iomedae's wrath on a chaotic foe: add your Charisma to attack and your paladin level to damage against it, and your Charisma to AC against its attacks. The damage bonus is doubled on the first hit against a chaotic aberration, chaotic outsider or fey."
+    effects:
+      - kind: stat-modifier
+        stat: attack
+        value:
+          ability: cha
+          abilityPositive: true
+        when: smite-chaos
+      - kind: stat-modifier
+        stat: damage
+        value:
+          level: {}
+        when: smite-chaos
+      - kind: stat-modifier
+        stat: ac
+        value:
+          ability: cha
+          abilityPositive: true
+        bonusType: deflection
+        when: smite-chaos
+    type: Su
+    uses:
+      amount:
+        level:
+          offset: 2
+          divisor: 3
+      per: day
+    state:
+      id: smite-chaos
+      name: Smiting
+      encounter: true
+    values:
+      - label: Attack bonus
+        amount:
+          ability: cha
+          abilityPositive: true
+        format: bonus
+      - label: Damage bonus
+        amount:
+          level: {}
+        format: bonus
+  - id: paladin-iomedaen-aura-of-order
+    name: Aura of order
+    source:
+      kind: class
+      classId: paladin
+      featureId: paladin-iomedaen-aura-of-order
+    summary: Your weapons count as lawful for overcoming damage reduction, and so do allies' attacks against enemies within 10 ft. of you.
+    effects: []
+    type: Su
+  - id: paladin-iomedaen-armor-of-law
+    name: Armor of law
+    source:
+      kind: class
+      classId: paladin
+      featureId: paladin-iomedaen-armor-of-law
+    summary: Aura of righteousness gives DR 5/chaos instead of DR 5/evil, and holy champion raises it to DR 10/chaos.
+    effects: []
+    type: Su

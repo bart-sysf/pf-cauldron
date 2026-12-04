@@ -1,0 +1,22 @@
+kind: choice-grants
+entries:
+  - id: wizard-sword-binder-sword
+    name: Bonded sword
+    groupId: class-features
+    owner:
+      kind: class
+      id: wizard
+    allowance:
+      kind: fixed
+      count: 1
+    pool:
+      kind: options
+    required: true
+    trigger:
+      kind: class-level
+      classId: wizard
+      levels:
+        - 1
+    prerequisites:
+      - kind: class-feature
+        id: wizard-archetype-sword-binder

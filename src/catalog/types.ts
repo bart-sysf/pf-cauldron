@@ -129,6 +129,7 @@ type BasePrerequisite =
   | { kind: 'feat' | 'class-feature' | 'proficiency'; id: string }
   | { kind: 'without-class-feature'; ids: string[] }
   | { kind: 'races' | 'racial-trait'; ids: string[] }
+  | { kind: 'deity-alignment' }
   | { kind: 'deity-domain'; id: string; subdomain?: string }
   | { kind: 'deity'; id: string }
   | { kind: 'alignment-domain'; component: 'Lawful' | 'Chaotic' | 'Good' | 'Evil' }
@@ -221,6 +222,8 @@ export interface SubdomainParent {
 export interface Subdomain extends Entity {
   powerIds: string[];
   parents: SubdomainParent[];
+  apocryphal?: true;
+  prerequisites?: Prerequisite[];
 }
 
 export interface SubdomainChoice {
@@ -275,7 +278,7 @@ export interface Feat extends Entity {
   category: 'general' | 'combat';
   prerequisites: Prerequisite[];
   effects: FeatEffect[];
-  parameter?: { kind: 'skill' | 'weapon' | 'school'; baseId: string; target: string };
+  parameter?: { kind: 'skill' | 'weapon' | 'school' | 'deity'; baseId: string; target: string };
   /** Metamagic feats: slot levels added, or 'heighten' for a chosen level. */
   metamagic?: number | 'heighten';
   /** Feature id whose uses this feat spends. */
@@ -404,6 +407,7 @@ export interface Archetype {
   alters?: ArchetypeTouch[];
   adds?: { level: number; features: string[]; featureIds: string[] }[];
   removesGrants?: { id: string; levels?: number[] }[];
+  removesBloodlineSpellAt?: number[];
   classSkills?: { add?: string[]; remove?: string[] };
   proficiencies?: { add?: string[]; remove?: string[] };
   skillRanks?: number;
@@ -689,6 +693,12 @@ export interface Gear extends ItemBase {
   priceRange?: PriceRange;
   wornOnly?: true;
   kit?: KitContent[];
+  spellbook?: {
+    kind: 'spellbook' | 'formula-book' | 'meditation-book';
+    spells: { id: string; level: number }[];
+    missing?: string;
+    ritual?: { name: string; summary: string };
+  };
   /** A container; `volume` is guide text, `pounds` an enforced capacity. A `carrier` is a pack animal or land vehicle. */
   container?: { volume?: string; pounds?: number; extradimensional?: true; carrier?: true };
   /** A bought animal; mounts and pack animals carry their size, Strength and speed. */

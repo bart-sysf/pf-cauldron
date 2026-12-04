@@ -140,6 +140,13 @@ export function ownedCount(inventory: Inventory | undefined, itemId: string): nu
   return (inventory?.entries ?? []).reduce((total, entry) => entry.itemId === itemId ? total + entry.quantity : total, 0);
 }
 
+export function ownedSpellbookSources(catalog: Catalog, inventory: Inventory | undefined, spellId: string): string[] {
+  return catalog.items.flatMap((item) =>
+    item.type === 'gear' && item.spellbook?.spells.some(({ id }) => id === spellId)
+      && ownedCount(inventory, item.id) > 0 ? [item.name] : [])
+    .sort((a, b) => a.localeCompare(b));
+}
+
 export const sameStack = (entry: InventoryEntry, other: InventoryEntry, holders: ReadonlySet<string> = new Set()) =>
   entry.itemId === other.itemId && entry.size === other.size
   && entry.paid === other.paid

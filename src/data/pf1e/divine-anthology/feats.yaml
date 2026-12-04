@@ -1,0 +1,193 @@
+kind: feats
+entries:
+  - id: divine-fighting-technique-asmodeus
+    name: Divine Fighting Technique (Asmodeus's Mandate)
+    category: combat
+    prerequisites:
+      - kind: deity
+        id: asmodeus
+    note: "Initial: A critical threat with a light or heavy mace sickens the foe for 1 round (2 rounds if confirmed). Advanced (Int 13, Combat Expertise, Improved Feint, BAB +10 or Bluff 10 ranks): a hit on a foe denied its Dex bonus also hinders it, and you may attempt a dirty trick as a swift action. A cleric or inquisitor can instead give up a domain power for the technique."
+    effects: []
+    parameter:
+      kind: deity
+      baseId: divine-fighting-technique
+      target: asmodeus
+  - id: divine-fighting-technique-desna
+    name: Divine Fighting Technique (Desna's Shooting Star)
+    category: combat
+    prerequisites:
+      - kind: deity
+        id: desna
+    note: "Initial: Use Charisma instead of Strength or Dexterity on attack and damage rolls with a starknife. Advanced (Dex 17, Point-Blank Shot, Rapid Shot, BAB +11 or Sleight of Hand 11 ranks): a full-round thrown starknife attack that strikes 1d4 times. A cleric or inquisitor can instead give up a domain power for the technique."
+    effects: []
+    parameter:
+      kind: deity
+      baseId: divine-fighting-technique
+      target: desna
+  - id: divine-fighting-technique-erastil
+    name: Divine Fighting Technique (Erastil's Distracting Shot)
+    category: combat
+    prerequisites:
+      - kind: deity
+        id: erastil
+    note: "Initial: A standard-action ranged attack gives an adjacent ally +2 AC against the target until your next turn. Advanced (Dex 17, Point-Blank Shot, Precise Shot, BAB +10): +4 to the adjacent ally and +2 to allies within 30 ft. A cleric or inquisitor can instead give up a domain power for the technique."
+    effects: []
+    parameter:
+      kind: deity
+      baseId: divine-fighting-technique
+      target: erastil
+  - id: divine-fighting-technique-irori
+    name: Divine Fighting Technique (Irori's Perfected Fist)
+    category: combat
+    prerequisites:
+      - kind: deity
+        id: irori
+    note: "Initial: Take −2 on an unarmed strike to deal average damage instead of rolling. Advanced (Critical Focus, Weapon Focus (unarmed strike), BAB +10 or monk 10): no penalty, and critical hits deal maximum weapon damage. A cleric or inquisitor can instead give up a domain power for the technique."
+    effects: []
+    parameter:
+      kind: deity
+      baseId: divine-fighting-technique
+      target: irori
+  - id: divine-fighting-technique-lamashtu
+    name: Divine Fighting Technique (Lamashtu's Carving)
+    category: combat
+    prerequisites:
+      - kind: deity
+        id: lamashtu
+    note: "Initial: A falchion or kukri hit can deal bleed equal to your Strength modifier instead of the modifier's normal damage. Advanced (Str 13, Dazing Assault, Power Attack): a hit on a bleeding creature can stagger it (Fortitude negates). A cleric or inquisitor can instead give up a domain power for the technique."
+    effects: []
+    parameter:
+      kind: deity
+      baseId: divine-fighting-technique
+      target: lamashtu
+  - id: divine-fighting-technique-norgorber
+    name: Divine Fighting Technique (Norgorber's Silent Shiv)
+    category: combat
+    prerequisites:
+      - kind: deity
+        id: norgorber
+    note: "Initial: Your first attack against an unaware target deals damage as if you were one size larger. Advanced (Stealth 10 ranks): a swift-action Stealth check each round can make a target count as unaware. A cleric or inquisitor can instead give up a domain power for the technique."
+    effects: []
+    parameter:
+      kind: deity
+      baseId: divine-fighting-technique
+      target: norgorber
+  - id: divine-fighting-technique-rovagug
+    name: Divine Fighting Technique (Rovagug's Thunder)
+    category: combat
+    prerequisites:
+      - kind: deity
+        id: rovagug
+    note: "Initial: A successful dirty trick also deals 1d6 + Cha nonlethal damage. Advanced (Power Attack, BAB +10): Power Attack ignores hardness or DR up to its attack penalty with a greataxe or natural attack. A cleric or inquisitor can instead give up a domain power for the technique."
+    effects: []
+    parameter:
+      kind: deity
+      baseId: divine-fighting-technique
+      target: rovagug
+  - id: divine-fighting-technique-sarenrae
+    name: Divine Fighting Technique (Sarenrae's Mercy)
+    category: combat
+    prerequisites:
+      - kind: deity
+        id: sarenrae
+    note: "Initial: No penalty for nonlethal damage with a scimitar, and extra damage can be nonlethal. Advanced (Great Fortitude, Weapon Focus (scimitar), Heal 10 ranks): once per round your nonlethal damage heals you 1d6 (2d6 with a scimitar). A cleric or inquisitor can instead give up a domain power for the technique."
+    effects: []
+    parameter:
+      kind: deity
+      baseId: divine-fighting-technique
+      target: sarenrae
+  - id: divine-fighting-technique-torag
+    name: Divine Fighting Technique (Torag's Patient Strikes)
+    category: combat
+    prerequisites:
+      - kind: deity
+        id: torag
+    note: "Initial: Add your Wis bonus to attacks of opportunity with a warhammer, and make them while flat-footed. Advanced (Vital Strike, Weapon Focus (warhammer), BAB +10): Vital Strike on a warhammer attack of opportunity, and a free disarm or trip on a confirmed critical. A cleric or inquisitor can instead give up a domain power for the technique."
+    effects: []
+    parameter:
+      kind: deity
+      baseId: divine-fighting-technique
+      target: torag
+  - id: divine-fighting-technique-urgathoa
+    name: Divine Fighting Technique (Urgathoa's Hunger)
+    category: combat
+    prerequisites:
+      - kind: deity
+        id: urgathoa
+    note: "Initial: Wis bonus times per day, gain temporary hit points equal to the damage of a scythe hit. Advanced (Heal 10 ranks, BAB +7): Wis bonus times per day, a scythe hit forces extra disease saves. A cleric or inquisitor can instead give up a domain power for the technique."
+    effects: []
+    parameter:
+      kind: deity
+      baseId: divine-fighting-technique
+      target: urgathoa
+  - id: bravery-in-action
+    name: Bravery in Action
+    category: general
+    prerequisites:
+      - kind: class-feature
+        id: bravery
+      - kind: deity
+        id: cayden-cailean
+    effects: []
+    note: "Benefit: Add your bravery bonus to initiative."
+  - id: crowd-control
+    name: Crowd Control
+    category: combat
+    prerequisites:
+      - kind: minimum-bab
+        value: 3
+    effects: []
+    note: Teamwork feat. +2 competence to CMD when an enemy uses Acrobatics to move through a square you threaten, +2 more for each adjacent ally with this feat within reach.
+  - id: divine-communion
+    name: Divine Communion
+    category: general
+    prerequisites:
+      - kind: minimum-ability
+        value: 13
+        ability: wis
+      - kind: deity-alignment
+    effects: []
+    note: "Benefit: Once per day as a swift action, ask whether your deity would approve an action. If the GM agrees, gain an insight bonus equal to your Wis modifier (minimum +1) on d20 rolls for it this round. One more use per 3 ranks of Knowledge (religion), to 6 per day."
+  - id: minor-miracle
+    name: Minor Miracle
+    category: general
+    prerequisites:
+      - kind: minimum-ability
+        value: 12
+        ability: wis
+      - kind: skill-ranks
+        id: knowledge-religion
+        value: 5
+      - kind: deity-alignment
+    effects: []
+    note: "Benefit: Choose two of your deity's domains. Once per day, cast the 1st-level domain spell of either as a spell-like ability (caster level = Hit Dice, Charisma-based DC)."
+  - id: reward-of-the-faithful
+    name: Reward of the Faithful
+    category: general
+    prerequisites:
+      - kind: skill-ranks
+        id: knowledge-religion
+        value: 1
+      - kind: deity-alignment
+    effects: []
+    note: "Benefit: Divine spells cast only on you by another follower of your deity gain +2 caster level, and their channeled energy and cure spells heal you 1 extra hit point per die."
+  - id: unbound-bravery
+    name: Unbound Bravery
+    category: general
+    prerequisites:
+      - kind: class-feature
+        id: bravery
+      - kind: deity
+        id: cayden-cailean
+    effects: []
+    note: "Benefit: Add bravery to Escape Artist and to CMB to escape a grapple. At bravery +2, once a day give it to an ally within 30 ft. for one such check or a Will save against fear."
+  - id: undaunted-bravery
+    name: Undaunted Bravery
+    category: general
+    prerequisites:
+      - kind: class-feature
+        id: bravery
+      - kind: deity
+        id: cayden-cailean
+    effects: []
+    note: "Benefit: Add bravery to Intimidate checks and to the DC to intimidate you."

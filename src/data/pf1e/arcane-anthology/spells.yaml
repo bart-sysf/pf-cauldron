@@ -1,0 +1,418 @@
+kind: spells
+entries:
+  - id: aroden-s-magic-army
+    name: Aroden's Magic Army
+    levels:
+      sorcerer: 7
+      wizard: 7
+    school: transmutation
+    descriptors: []
+    components:
+      df: required
+  - id: aroden-s-spellsword
+    name: Aroden's Spellsword
+    levels:
+      bard: 4
+      magus: 3
+      sorcerer: 3
+      witch: 4
+      wizard: 3
+    school: transmutation
+    descriptors: []
+  - id: artificer-s-curse
+    name: Artificer's Curse
+    levels:
+      bard: 6
+      cleric: 7
+      inquisitor: 6
+      sorcerer: 7
+      witch: 7
+      wizard: 7
+    school: transmutation
+    descriptors: []
+  - id: banishing-blade
+    name: Banishing Blade
+    levels:
+      inquisitor: 5
+      magus: 5
+      paladin: 4
+      sorcerer: 5
+      wizard: 5
+    school: abjuration
+    descriptors: []
+  - id: celestial-healing
+    name: Celestial Healing
+    levels:
+      cleric: 1
+      magus: 1
+      sorcerer: 1
+      witch: 1
+      wizard: 1
+    school: conjuration
+    subschool: healing
+    descriptors:
+      - good
+  - id: celestial-healing-greater
+    name: Celestial Healing, Greater
+    levels:
+      cleric: 4
+      magus: 4
+      sorcerer: 4
+      witch: 4
+      wizard: 4
+    school: conjuration
+    subschool: healing
+    descriptors:
+      - good
+  - id: create-armaments
+    name: Create Armaments
+    levels:
+      bard: 4
+      sorcerer: 4
+      witch: 4
+      wizard: 4
+    school: conjuration
+    subschool: creation
+    descriptors: []
+  - id: cyclic-reincarnation
+    name: Cyclic Reincarnation
+    levels:
+      druid: 6
+    school: transmutation
+    descriptors: []
+    components:
+      df: required
+  - id: deft-digits
+    name: Deft Digits
+    levels:
+      bard: 3
+      sorcerer: 3
+      wizard: 3
+    school: transmutation
+    descriptors: []
+  - id: dissolution
+    name: Dissolution
+    levels:
+      alchemist: 4
+      sorcerer: 5
+      wizard: 5
+    school: transmutation
+    descriptors: []
+  - id: emblem-of-greed
+    name: Emblem of Greed
+    levels:
+      cleric: 6
+      inquisitor: 6
+      magus: 6
+      sorcerer: 6
+      wizard: 6
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: expeditious-construction
+    name: Expeditious Construction
+    levels:
+      druid: 1
+      sorcerer: 1
+      wizard: 1
+    school: conjuration
+    subschool: creation
+    descriptors:
+      - earth
+  - id: find-fault
+    name: Find Fault
+    levels:
+      bard: 3
+      inquisitor: 3
+      magus: 3
+      oracle: 3
+      sorcerer: 3
+      witch: 3
+      wizard: 3
+    school: divination
+    descriptors: []
+  - id: fool-s-gold
+    name: Fool's Gold
+    levels:
+      alchemist: 1
+      bard: 1
+      sorcerer: 2
+      witch: 2
+      wizard: 2
+    school: transmutation
+    descriptors: []
+  - id: force-sword
+    name: Force Sword
+    levels:
+      magus: 2
+      sorcerer: 2
+      witch: 2
+      wizard: 2
+    school: evocation
+    descriptors:
+      - force
+  - id: foretell-failure
+    name: Foretell Failure
+    levels:
+      bard: 4
+      oracle: 4
+      sorcerer: 5
+      witch: 4
+      wizard: 5
+    school: divination
+    descriptors: []
+  - id: full-pouch
+    name: Full Pouch
+    levels:
+      alchemist: 2
+      bard: 2
+      druid: 2
+      inquisitor: 3
+      ranger: 3
+      sorcerer: 2
+      wizard: 2
+    school: transmutation
+    descriptors: []
+  - id: grand-destiny
+    name: Grand Destiny
+    levels:
+      alchemist: 5
+      bard: 4
+      sorcerer: 5
+      wizard: 5
+    school: enchantment
+    subschool: compulsion
+    descriptors:
+      - mind-affecting
+  - id: guardian-monument-greater
+    name: Guardian Monument, Greater
+    levels:
+      bard: 5
+      inquisitor: 5
+      sorcerer: 5
+      witch: 5
+      wizard: 5
+    school: abjuration
+    descriptors: []
+  - id: guardian-monument-lesser
+    name: Guardian Monument, Lesser
+    levels:
+      bard: 3
+      inquisitor: 3
+      magus: 3
+      paladin: 3
+      sorcerer: 3
+      witch: 3
+      wizard: 3
+    school: abjuration
+    descriptors: []
+  - id: heckle
+    name: Heckle
+    levels:
+      bard: 2
+      magus: 3
+      sorcerer: 2
+      wizard: 2
+    school: enchantment
+    subschool: compulsion
+    descriptors:
+      - emotion
+      - mind-affecting
+  - id: human-potential
+    name: Human Potential
+    levels:
+      alchemist: 2
+      bard: 2
+      sorcerer: 2
+      wizard: 2
+    school: transmutation
+    descriptors: []
+  - id: human-potential-mass
+    name: Human Potential, Mass
+    levels:
+      bard: 6
+      sorcerer: 6
+      wizard: 6
+    school: transmutation
+    descriptors: []
+  - id: jatembe-s-ire
+    name: Jatembe's Ire
+    levels:
+      druid: 6
+      sorcerer: 6
+      wizard: 6
+    school: transmutation
+    descriptors:
+      - good
+  - id: last-azlanti-s-defending-sword
+    name: Last Azlanti's Defending Sword
+    levels:
+      magus: 6
+      sorcerer: 6
+      wizard: 6
+    school: evocation
+    descriptors:
+      - force
+  - id: last-azlanti-s-defending-sword-mass
+    name: Last Azlanti's Defending Sword, Mass
+    levels:
+      sorcerer: 9
+      wizard: 9
+    school: evocation
+    descriptors:
+      - force
+  - id: legendary-proportions
+    name: Legendary Proportions
+    levels:
+      alchemist: 6
+      druid: 7
+      sorcerer: 7
+      witch: 7
+      wizard: 7
+    school: transmutation
+    descriptors: []
+  - id: linked-legacy
+    name: Linked Legacy
+    levels:
+      bard: 1
+      sorcerer: 1
+      witch: 1
+      wizard: 1
+    school: divination
+    descriptors: []
+  - id: liquefy
+    name: Liquefy
+    levels:
+      alchemist: 3
+      bard: 3
+      druid: 4
+      sorcerer: 4
+      wizard: 4
+    school: transmutation
+    descriptors: []
+  - id: mask-from-divination
+    name: Mask from Divination
+    levels:
+      alchemist: 5
+      magus: 5
+      sorcerer: 5
+      witch: 5
+      wizard: 5
+    school: divination
+    descriptors: []
+  - id: open-arms
+    name: Open Arms
+    levels:
+      sorcerer: 5
+      wizard: 5
+    school: transmutation
+    descriptors: []
+  - id: perfect-placement
+    name: Perfect Placement
+    levels:
+      bard: 2
+      magus: 3
+      sorcerer: 3
+      witch: 3
+      wizard: 3
+    school: divination
+    descriptors: []
+  - id: planar-inquiry
+    name: Planar Inquiry
+    levels:
+      cleric: 3
+      druid: 3
+      inquisitor: 3
+      sorcerer: 3
+      witch: 3
+      wizard: 3
+    school: conjuration
+    subschool: calling
+    descriptors: []
+  - id: rags-to-riches
+    name: Rags to Riches
+    levels:
+      alchemist: 3
+      bard: 3
+      cleric: 4
+      sorcerer: 4
+      witch: 4
+      wizard: 4
+    school: transmutation
+    descriptors: []
+  - id: rune-of-ruin
+    name: Rune of Ruin
+    levels:
+      alchemist: 4
+      bard: 4
+      inquisitor: 4
+      sorcerer: 5
+      witch: 5
+      wizard: 5
+    school: transmutation
+    descriptors:
+      - curse
+  - id: splinter-spell-resistance
+    name: Splinter Spell Resistance
+    levels:
+      magus: 2
+      sorcerer: 2
+      witch: 2
+      wizard: 2
+    school: transmutation
+    descriptors: []
+  - id: stage-fright
+    name: Stage Fright
+    levels:
+      bard: 3
+      inquisitor: 3
+      sorcerer: 3
+      witch: 3
+      wizard: 3
+    school: enchantment
+    subschool: compulsion
+    descriptors:
+      - emotion
+      - fear
+      - mind-affecting
+  - id: tears-to-wine
+    name: Tears to Wine
+    levels:
+      alchemist: 1
+      bard: 1
+      cleric: 2
+      druid: 1
+      sorcerer: 2
+      witch: 2
+      wizard: 2
+    school: transmutation
+    descriptors: []
+  - id: tough-crowd
+    name: Tough Crowd
+    levels:
+      bard: 4
+      inquisitor: 4
+      sorcerer: 4
+      witch: 3
+      wizard: 4
+    school: abjuration
+    descriptors: []
+  - id: transmute-golem
+    name: Transmute Golem
+    levels:
+      alchemist: 6
+      sorcerer: 9
+      wizard: 9
+    school: transmutation
+    subschool: polymorph
+    descriptors: []
+  - id: winged-sword
+    name: Winged Sword
+    levels:
+      inquisitor: 3
+      magus: 2
+      paladin: 2
+      sorcerer: 2
+      wizard: 2
+    school: transmutation
+    descriptors: []

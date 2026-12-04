@@ -1,0 +1,10 @@
+kind: manifest
+category: player-companion
+id: divine-anthology
+name: Divine Anthology
+book: "Pathfinder Player Companion: Divine Anthology"
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://aonprd.com/SourceDisplay.aspx?FixedSource=Divine%20Anthology
+defaultOff: true

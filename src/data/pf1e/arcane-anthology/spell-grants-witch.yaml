@@ -1,0 +1,30 @@
+kind: spell-grants
+witch:
+  witch-archetype-rhetorician:
+    - at: 2
+      level: 1
+      spell: confusion-lesser
+    - at: 4
+      level: 2
+      spell: detect-thoughts
+    - at: 6
+      level: 3
+      spell: glibness
+    - at: 8
+      level: 4
+      spell: sculpt-sound
+    - at: 10
+      level: 5
+      spell: modify-memory
+    - at: 12
+      level: 6
+      spell: symbol-of-persuasion
+    - at: 14
+      level: 7
+      spell: song-of-discord
+    - at: 16
+      level: 8
+      spell: shout-greater
+    - at: 18
+      level: 9
+      spell: weird

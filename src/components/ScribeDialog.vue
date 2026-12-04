@@ -6,7 +6,7 @@ import type { Catalog, Spell } from '../catalog/types';
 import type { Inventory } from '../engine/character';
 import { formatCoins } from '../engine/coins';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
-import { pageProblem, scribeCost, type ScribeSource } from '../engine/inventory';
+import { ownedSpellbookSources, pageProblem, scribeCost, type ScribeSource } from '../engine/inventory';
 import { spellAvailability, wizardSchool, type PrepContext } from '../engine/spell-preparation';
 import { characterHref } from '../engine/character-sections';
 import { isExtractCaster } from '../engine/extracts';
@@ -29,7 +29,10 @@ const levelOf = (spell: Spell) => spell.levels[owner.value];
 const missing = computed(() => props.catalog.spells.filter((spell) => levelOf(spell) !== undefined && !props.ctx.spellbook?.has(spell.id))
   .sort((a, b) => (levelOf(a) - levelOf(b)) || a.name.localeCompare(b.name)));
 const results = computed(() => fuzzyFilter(missing.value, search.value, ({ name }) => name).slice(0, 40)
-  .map(({ item, match }) => ({ spell: item, parts: highlightParts(item.name, match.indices) })));
+  .map(({ item, match }) => ({
+    spell: item, parts: highlightParts(item.name, match.indices),
+    books: ownedSpellbookSources(props.catalog, props.inventory, item.id),
+  })));
 const disabledMatches = computed(() => disabledSourceMatches(props.catalog, search.value, { spells: {
   classId: owner.value,
   accepts: (spell) => levelOf(spell) !== undefined && !props.ctx.spellbook?.has(spell.id),
@@ -74,6 +77,12 @@ function open(from?: Event) {
 function close() {
   dialog.value?.close();
 }
+function pick(id: string, books: string[]) {
+  picked.value = id;
+  if (!books.length) return;
+  source.value = 'spellbook';
+  if (alchemist.value) accessConfirmed.value = true;
+}
 function add() {
   if (!spell.value || problem.value) return;
   emit('add', spell.value.id, source.value, free.value, alchemist.value
@@ -97,10 +106,11 @@ defineExpose({ open });
         <input id="scribe-search" v-model="search" type="search" autocomplete="off" />
       </div>
       <ul class="spell-list scribe-list">
-        <li v-for="{ spell: option, parts } in results" :key="option.id" class="spell-row" :class="{ 'is-inspected': picked === option.id }">
-          <button type="button" class="spell-pick" :aria-pressed="picked === option.id" @click="picked = option.id">
+        <li v-for="{ spell: option, parts, books } in results" :key="option.id" class="spell-row" :class="{ 'is-inspected': picked === option.id }">
+          <button type="button" class="spell-pick" :aria-pressed="picked === option.id" @click="pick(option.id, books)">
             <span class="spell-pick-name"><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template>
               <span class="spell-level-tag">L{{ levelOf(option) }}</span></span>
+            <span v-if="books.length" class="equipment-tag">In {{ books[0] }}<template v-if="books.length > 1"> +{{ books.length - 1 }}</template></span>
             <span v-if="lateFrom(option)" class="spell-note">{{ lateFrom(option) }}</span>
           </button>
         </li>
