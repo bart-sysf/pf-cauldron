@@ -1,3 +1,16 @@
+# [1.64.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.63.0...v1.64.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* keep feat family names stable across source filters ([83b4e66](https://github.com/bart-sysf/pf-cauldron/commit/83b4e66afd43dbbca8fabd14fb73556e0f499927))
+* restore focus when closing paginated feat options ([14d30d2](https://github.com/bart-sysf/pf-cauldron/commit/14d30d251b3ddc0550b2790a7ee989653ad474fe))
+
+
+### Features
+
+* group feat variants in character choices ([8f6a5e8](https://github.com/bart-sysf/pf-cauldron/commit/8f6a5e8b2a0a6d8317a8af2f2d616fab5e9ce5e9))
+
 # [1.63.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.62.0...v1.63.0) (2026-12-04)
 
 
