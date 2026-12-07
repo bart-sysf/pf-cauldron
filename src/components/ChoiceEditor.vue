@@ -203,16 +203,18 @@ watch([visibleResults, selected], async ([shown, picks]) => {
   if (stacked.value) return;
   const active = document.activeElement;
   const resultLost = (element: Element | null | undefined) => {
-    const key = (element as HTMLElement | undefined)?.dataset.choiceResult;
+    const key = element instanceof HTMLElement ? element.dataset.choiceResult : undefined;
     return !!key && !shown.has(key);
   };
+  const familyOf = (element: Element | null | undefined) =>
+    element?.closest<HTMLElement>('[data-choice-family]')?.dataset.choiceFamily;
   const lostSelection = inspectionFromSelected.value
     && !picks.some(({ id, slotId }) => id === inspectedId.value && slotId === inspectedSlotId.value);
   const lostInspection = lostSelection || resultLost(inspectionOrigin.value);
   const focusedInspection = lostInspection && inspectionPanel.value?.contains(active);
-  const lostFocus = resultLost(active) || focusedInspection;
-  const origin = focusedInspection ? inspectionOrigin.value : active;
-  const family = origin?.closest<HTMLElement>('[data-choice-family]')?.dataset.choiceFamily;
+  const closedPanel = active?.closest('.choice-family-panel') && familyOf(active) !== openFamily.value;
+  const lostFocus = resultLost(active) || focusedInspection || closedPanel;
+  const family = familyOf(focusedInspection ? inspectionOrigin.value : active);
   if (lostInspection) clearInspection();
   if (!lostFocus) return;
   await nextTick();
