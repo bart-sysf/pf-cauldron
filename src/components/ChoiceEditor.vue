@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import ChoiceOptionRow from './ChoiceOptionRow.vue';
 import SearchableSelect from './SearchableSelect.vue';
 import DisabledSourceResults from './DisabledSourceResults.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, ref, watch } from 'vue';
+import { unfilteredCatalog } from '../catalog/character-catalog';
 import { standardGroups, type Catalog, type TraitList } from '../catalog/types';
 import { disabledSourceMatches, type SourceSearchScope } from '../catalog/source-search';
 import type { EvaluatedChoiceGroup } from '../engine/character';
@@ -10,7 +12,8 @@ import { choiceTiles, showsTileDetails, usesTiles, type ChoiceTile } from '../en
 import { icons } from '../icons';
 import { featChoices, replacementNotes, replacementNoteText, slotReplacements, type EvaluatedChoiceSlot } from '../engine/choices';
 import { alternateTraitGroup } from '../engine/racial-traits';
-import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
+import { choiceOptionGroups } from '../engine/choice-option-groups';
+import { fuzzyFilter, fuzzyMatch, highlightParts } from '../engine/fuzzy';
 import { domainGrants } from '../engine/domains';
 import { traitGrant } from '../engine/character-traits';
 import { learnableSpellLevel } from '../engine/spell-progression';
@@ -23,9 +26,13 @@ const emit = defineEmits<{
 const showAll = ref(false);
 const search = ref('');
 const traitList = ref<TraitList | ''>('');
-const limit = ref(20);
+const pageSize = 20;
+const limit = ref(pageSize);
+const childLimit = ref(pageSize);
+const openFamily = ref('');
 const targetId = ref('');
 const inspectedId = ref('');
+const inspectionFromSelected = ref(false);
 const inspectedSlotId = ref('');
 const featWorkspaceId = '$feats';
 const isFeatSlot = ({ poolKind }: EvaluatedChoiceSlot) => poolKind === 'feats' || poolKind === 'unavailable';
@@ -54,8 +61,10 @@ const workspaces = computed<EvaluatedChoiceGroup[]>(() => {
 });
 const group = computed(() => workspaces.value.find((entry) => entry.id === props.activeGroup) ?? workspaces.value[0]);
 const isFeats = computed(() => group.value?.id === featWorkspaceId);
-const listLayout = computed(() => isFeats.value
-  || group.value?.slots.some((entry) => !entry.replaceable && entry.options.length > 0));
+const isFeatList = computed(() => isFeats.value || group.value?.id === standardGroups.levelFeat
+  || group.value?.id === standardGroups.classFeats);
+const listLayout = computed(() => isFeatList.value
+  || !!group.value?.slots.some((entry) => !entry.replaceable && entry.options.length > 0));
 const slot = computed(() => group.value?.slots.find((entry) => entry.id === targetId.value)
   ?? group.value?.slots.find((entry) => entry.allowed > 0) ?? group.value?.slots[0]);
 const selected = computed(() => group.value?.slots.flatMap((entry) => entry.selected.map((pick) => ({
@@ -74,15 +83,14 @@ const traitLists = computed(() => [...new Set(options.value.flatMap(({ traitList
 const filtered = computed(() => {
   const candidates = options.value.filter((option) => (showAll.value || !option.reason)
     && (!traitList.value || option.traitList === traitList.value));
-  // Without a search, eligible choices come first and blocked ones follow with their reason.
-  if (!search.value.trim()) {
-    return [...candidates].sort((a, b) => Number(!!a.reason) - Number(!!b.reason)).map((option) => ({ option, indices: [] as number[] }));
-  }
-  return fuzzyFilter(candidates, search.value, (option) => option.name)
-    .map(({ item, match }) => ({ option: item, indices: match.indices }));
+  if (!isFeatList.value) return choiceOptionGroups(candidates, search.value);
+  return choiceOptionGroups(candidates, search.value, props.catalog.feats, unfilteredCatalog(props.catalog).feats);
 });
 const nameParts = (name: string, indices: number[]) => highlightParts(name, indices);
 const visible = computed(() => filtered.value.slice(0, limit.value));
+const visibleResults = computed(() => new Set(visible.value.flatMap((row) => row.kind === 'option'
+  ? [row.key]
+  : [row.key, ...(row.key === openFamily.value ? row.children.slice(0, childLimit.value).map(({ key }) => key) : [])])));
 const inspectedSlot = computed(() => isFeats.value
   ? group.value?.slots.find((entry) => entry.id === inspectedSlotId.value
     && entry.selected.some((pick) => pick.id === inspectedId.value))
@@ -93,7 +101,8 @@ const inspectedPick = computed(() => inspectedSlot.value?.selected.find(({ id })
 const slotReason = computed(() => isFeats.value ? undefined : slot.value?.reason);
 /** Languages with no bonus picks only list the known languages. */
 const compactLanguages = (entry?: EvaluatedChoiceGroup) => entry?.id === standardGroups.languages && entry.allowed === 0;
-const tileGroup = (entry?: EvaluatedChoiceGroup) => !!entry && entry.id !== featWorkspaceId && !compactLanguages(entry) && usesTiles(entry);
+const tileGroup = (entry?: EvaluatedChoiceGroup) => !!entry && !compactLanguages(entry)
+  && ![featWorkspaceId, standardGroups.levelFeat, standardGroups.classFeats].includes(entry.id) && usesTiles(entry);
 const stacked = computed(() => tileGroup(group.value));
 const archetypeSlot = (slot: EvaluatedChoiceSlot) => slot.id.split(':')[0].endsWith('-archetype');
 const hasDetails = computed(() => !stacked.value
@@ -158,27 +167,63 @@ const inspectionHeading = ref<HTMLElement>();
 const inspectionOrigin = ref<HTMLElement>();
 const selectedHeading = ref<HTMLElement>();
 const results = ref<HTMLElement>();
+const inspectionPanel = ref<HTMLElement>();
+function clearInspection() {
+  inspectedId.value = '';
+  inspectedSlotId.value = '';
+  inspectionFromSelected.value = false;
+  inspectionOrigin.value = undefined;
+}
 watch(() => group.value?.id, () => {
   openTargetId.value = !stacked.value || !group.value ? '' : singleSlot.value ? group.value.slots[0].id : firstWithRoom(group.value.slots);
   // Feats list every candidate so a blocked feat shows why; other groups start with what can be chosen.
   showAll.value = isFeats.value;
   search.value = '';
   traitList.value = '';
-  limit.value = 20;
+  limit.value = pageSize;
+  openFamily.value = '';
   targetId.value = group.value?.slots.find((entry) => entry.allowed > 0)?.id ?? group.value?.slots[0]?.id ?? '';
-  inspectedId.value = '';
-  inspectedSlotId.value = '';
+  clearInspection();
 }, { immediate: true });
 watch(traitLists, (lists) => {
   if (traitList.value && !lists.includes(traitList.value)) traitList.value = '';
 });
-watch([search, showAll, targetId, traitList], () => {
-  limit.value = 20;
-  inspectedId.value = '';
-  inspectedSlotId.value = '';
-  inspectionOrigin.value = undefined;
+watch(search, (query) => {
+  const first = filtered.value[0];
+  openFamily.value = query.trim() && first?.kind === 'family' && !fuzzyMatch(query, first.label) ? first.key : '';
+  childLimit.value = pageSize;
 });
-watch(() => slot.value?.id, () => { inspectedId.value = ''; });
+watch(openFamily, () => { childLimit.value = pageSize; });
+watch([search, showAll, targetId, traitList], () => { limit.value = pageSize; });
+watch(visible, (rows) => {
+  if (!rows.some(({ key }) => key === openFamily.value)) openFamily.value = '';
+});
+watch(() => slot.value?.id, () => {
+  if (!inspectionFromSelected.value) clearInspection();
+});
+watch([visibleResults, selected], async ([shown, picks]) => {
+  if (stacked.value) return;
+  const active = document.activeElement;
+  const resultLost = (element: Element | null | undefined) => {
+    const key = element instanceof HTMLElement ? element.dataset.choiceResult : undefined;
+    return !!key && !shown.has(key);
+  };
+  const familyOf = (element: Element | null | undefined) =>
+    element?.closest<HTMLElement>('[data-choice-family]')?.dataset.choiceFamily;
+  const lostSelection = inspectionFromSelected.value
+    && !picks.some(({ id, slotId }) => id === inspectedId.value && slotId === inspectedSlotId.value);
+  const lostInspection = lostSelection || resultLost(inspectionOrigin.value);
+  const focusedInspection = lostInspection && inspectionPanel.value?.contains(active);
+  const closedPanel = active?.closest('.choice-family-panel') && familyOf(active) !== openFamily.value;
+  const lostFocus = resultLost(active) || focusedInspection || closedPanel;
+  const family = familyOf(focusedInspection ? inspectionOrigin.value : active);
+  if (lostInspection) clearInspection();
+  if (!lostFocus) return;
+  await nextTick();
+  if (family && shown.has(family)) document.getElementById(`choice-family-${family}`)?.focus();
+  else if (lostSelection) (selectedHeading.value ?? searchInput.value)?.focus();
+  else searchInput.value?.focus();
+});
 watch(openTargetId, () => {
   targetSearch.value = '';
   showUnavailable.value = false;
@@ -234,6 +279,7 @@ async function inspect(id: string, event: MouseEvent) {
   }
   if (event.currentTarget instanceof HTMLElement) inspectionOrigin.value = event.currentTarget;
   inspectedSlotId.value = '';
+  inspectionFromSelected.value = false;
   inspectedId.value = id;
   if (listLayout.value && event.detail > 0 && !('pointerType' in event && event.pointerType === 'touch')) return;
   await nextTick();
@@ -242,10 +288,11 @@ async function inspect(id: string, event: MouseEvent) {
 
 async function inspectSelected(slotId: string, id: string, event: MouseEvent) {
   const origin = event.currentTarget;
-  if (isFeats.value) inspectedSlotId.value = slotId;
-  else targetId.value = slotId;
+  if (!isFeats.value) targetId.value = slotId;
   await nextTick();
   if (origin instanceof HTMLElement) inspectionOrigin.value = origin;
+  inspectionFromSelected.value = true;
+  inspectedSlotId.value = slotId;
   inspectedId.value = id;
   await nextTick();
   inspectionHeading.value?.focus();
@@ -265,11 +312,25 @@ function selectOption(id: string) {
   void send({ slotId: target.id, optionId: id });
 }
 
-async function loadMore() {
-  const shown = visible.value.length;
-  limit.value += 20;
+function closeInspectedFamily(event: KeyboardEvent) {
+  if (!openFamily.value || inspectionFromSelected.value
+    || inspectionOrigin.value?.closest<HTMLElement>('[data-choice-family]')?.dataset.choiceFamily !== openFamily.value) return;
+  event.preventDefault();
+  event.stopPropagation();
+  openFamily.value = '';
+}
+
+function toggleFamily(key: string) {
+  openFamily.value = openFamily.value === key ? '' : key;
+}
+
+async function loadMore(family?: string) {
+  const pageLimit = family ? childLimit : limit;
+  const shown = pageLimit.value;
+  pageLimit.value += pageSize;
   await nextTick();
-  results.value?.querySelectorAll<HTMLButtonElement>('.choice-option')[shown]?.focus();
+  const list = family ? document.getElementById(`choice-variants-${family}`) : results.value;
+  list?.querySelectorAll<HTMLButtonElement>(':scope > li > [data-choice-result]')[shown]?.focus();
 }
 
 function clearSearch() {
@@ -411,8 +472,8 @@ defineExpose({ focusField });
         <div class="choice-available">
           <div class="choice-filters">
             <div v-if="listLayout" class="choice-list-heading">
-              <h3 class="minor-heading">{{ isFeats ? 'Available feats' : 'Available choices' }}</h3>
-              <button type="button" class="button button-quiet choice-jump" @click="selectedHeading?.focus()">{{ isFeats ? 'Selected feats' : 'Selected choices' }}</button>
+              <h3 class="minor-heading">{{ isFeatList ? 'Available feats' : 'Available choices' }}</h3>
+              <button type="button" class="button button-quiet choice-jump" @click="selectedHeading?.focus()">{{ isFeatList ? 'Selected feats' : 'Selected choices' }}</button>
             </div>
             <div class="choice-toolbar">
               <div class="field">
@@ -439,28 +500,42 @@ defineExpose({ focusField });
               <button v-if="search" type="button" class="button button-quiet" @click="clearSearch">Clear search</button>
             </div>
             <ul v-else ref="results" class="choice-results" aria-label="Choice results">
-              <li v-for="{ option, indices } in visible" :key="option.id">
-                <button type="button" class="choice-option" :class="{ 'is-unavailable': !!option.reason }" :aria-expanded="inspectedId === option.id"
-                  :aria-controls="inspectedId === option.id ? 'choice-inspection' : undefined"
-                  :aria-describedby="option.reason
-                    ? option.reason === group.reason ? 'choice-group-reason'
-                      : option.reason === slotReason ? 'choice-slot-reason' : `candidate-reason-${option.id}`
-                    : undefined"
-                  @click="inspect(option.id, $event)"
-                  @dblclick="listLayout && selectOption(option.id)">
-                  <span><template v-for="(part, partIndex) in nameParts(option.name, indices)" :key="partIndex"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></span><span class="section-note">{{ option.automatic ? 'Automatic' : option.reason ? 'Unavailable' : 'Eligible' }}<template v-if="!listLayout"> · Inspect</template></span>
-                </button>
-                <p v-if="option.reason && option.reason !== slotReason && option.reason !== group.reason" :id="`candidate-reason-${option.id}`" class="candidate-reason">{{ option.reason }}</p>
-              </li>
+              <template v-for="row in visible" :key="row.key">
+                <ChoiceOptionRow v-if="row.kind === 'option'" :result="row" :list-layout="listLayout"
+                  :expanded="inspectedId === row.key" :group-reason="group.reason" :slot-reason="slotReason"
+                  @inspect="inspect(row.key, $event)" @select="selectOption(row.key)" />
+                <li v-else :data-choice-family="row.key">
+                  <button :id="`choice-family-${row.key}`" type="button" class="choice-option choice-family"
+                    :data-choice-result="row.key" :aria-expanded="openFamily === row.key"
+                    :aria-controls="`choice-family-panel-${row.key}`" @click="toggleFamily(row.key)"
+                    @keydown.esc.stop.prevent="openFamily = ''">
+                    <span><template v-for="(part, index) in nameParts(row.label, row.indices)" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></span>
+                    <span class="section-note">{{ row.children.length }} {{ row.children.length === 1 ? 'option' : 'options' }} <FontAwesomeIcon :icon="icons.chevronDown" /></span>
+                  </button>
+                  <div :id="`choice-family-panel-${row.key}`" :hidden="openFamily !== row.key"
+                    class="choice-family-panel" @keydown.esc.stop.prevent="openFamily = ''">
+                    <template v-if="openFamily === row.key">
+                      <ul :id="`choice-variants-${row.key}`" class="choice-variants" :aria-label="row.label">
+                        <ChoiceOptionRow v-for="child in row.children.slice(0, childLimit)" :key="child.key"
+                          :result="child" :list-layout="listLayout" :expanded="inspectedId === child.key"
+                          :group-reason="group.reason" :slot-reason="slotReason"
+                          @inspect="inspect(child.key, $event)" @select="selectOption(child.key)" />
+                      </ul>
+                      <button v-if="childLimit < row.children.length" type="button" class="button button-secondary choice-more"
+                        @click="loadMore(row.key)">Show next {{ Math.min(pageSize, row.children.length - childLimit) }} options</button>
+                    </template>
+                  </div>
+                </li>
+              </template>
             </ul>
-            <button v-if="visible.length < filtered.length" type="button" class="button button-secondary choice-more" @click="loadMore">Show next {{ Math.min(20, filtered.length - visible.length) }}</button>
+            <button v-if="visible.length < filtered.length" type="button" class="button button-secondary choice-more" @click="loadMore()">Show next {{ Math.min(pageSize, filtered.length - visible.length) }}</button>
             <DisabledSourceResults :matches="disabledListMatches" :sources-href="sourcesHref" />
           </div>
         </div>
         <div class="choice-side">
           <section v-if="selected.length || listLayout" class="choice-selected" aria-labelledby="selected-choices-heading">
-            <h3 id="selected-choices-heading" class="minor-heading" ref="selectedHeading" tabindex="-1">{{ isFeats ? 'Selected feats' : listLayout ? 'Selected choices' : 'Selected choices and conflicts' }}</h3>
-            <p v-if="!selected.length" class="section-note">{{ isFeats ? 'No feats selected.' : 'No choices selected.' }}</p>
+            <h3 id="selected-choices-heading" class="minor-heading" ref="selectedHeading" tabindex="-1">{{ isFeatList ? 'Selected feats' : listLayout ? 'Selected choices' : 'Selected choices and conflicts' }}</h3>
+            <p v-if="!selected.length" class="section-note">{{ isFeatList ? 'No feats selected.' : 'No choices selected.' }}</p>
             <div v-for="pick in selected" :key="`${pick.slotId}:${pick.index}`" class="selected-choice" :data-effective="pick.effective">
               <div>
                 <button v-if="pick.inspectable" type="button" class="issue-link selected-choice-name"
@@ -481,7 +556,8 @@ defineExpose({ focusField });
         </div>
       </div>
       <Teleport v-if="inspectorTarget && !compactLanguages(group) && (hasDetails || inspected)" :to="inspectorTarget">
-        <section v-if="inspected" id="choice-inspection" class="choice-inspection" aria-labelledby="inspected-choice-heading">
+        <section v-if="inspected" id="choice-inspection" ref="inspectionPanel" class="choice-inspection" aria-labelledby="inspected-choice-heading"
+          @keydown.esc="closeInspectedFamily">
           <h3 id="inspected-choice-heading" ref="inspectionHeading" tabindex="-1">{{ inspected.name }}</h3>
           <p class="section-note"><span v-if="(inspectedSlot ?? inspectedFeatTarget)?.owner">Granted by {{ (inspectedSlot ?? inspectedFeatTarget)?.owner }} · </span>Source: {{ inspected.source }}</p>
           <p v-for="detail in inspected.detail" :key="detail">{{ detail }}</p>
