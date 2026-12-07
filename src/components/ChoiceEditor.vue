@@ -4,6 +4,7 @@ import SearchableSelect from './SearchableSelect.vue';
 import DisabledSourceResults from './DisabledSourceResults.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, ref, watch } from 'vue';
+import { unfilteredCatalog } from '../catalog/character-catalog';
 import { standardGroups, type Catalog, type TraitList } from '../catalog/types';
 import { disabledSourceMatches, type SourceSearchScope } from '../catalog/source-search';
 import type { EvaluatedChoiceGroup } from '../engine/character';
@@ -82,7 +83,8 @@ const traitLists = computed(() => [...new Set(options.value.flatMap(({ traitList
 const filtered = computed(() => {
   const candidates = options.value.filter((option) => (showAll.value || !option.reason)
     && (!traitList.value || option.traitList === traitList.value));
-  return choiceOptionGroups(candidates, search.value, isFeatList.value ? props.catalog.feats : undefined);
+  if (!isFeatList.value) return choiceOptionGroups(candidates, search.value);
+  return choiceOptionGroups(candidates, search.value, props.catalog.feats, unfilteredCatalog(props.catalog).feats);
 });
 const nameParts = (name: string, indices: number[]) => highlightParts(name, indices);
 const visible = computed(() => filtered.value.slice(0, limit.value));

@@ -31,10 +31,10 @@ const standaloneFamilies = [
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const parameterKey = ({ kind, baseId }: NonNullable<Feat['parameter']>) => `feat:${kind}:${baseId}`;
 
-function featFamilies(feats: readonly Feat[]) {
-  const names = new Map(feats.map(({ id, name }) => [id, name]));
+function featFamilies(feats: readonly Feat[], labelFeats: readonly Feat[]) {
+  const names = new Map(labelFeats.map(({ id, name }) => [id, name]));
   const labels = new Map<string, string>();
-  for (const { parameter, name } of feats) {
+  for (const { parameter, name } of labelFeats) {
     if (!parameter) continue;
     const key = parameterKey(parameter);
     const prefix = name.split(' (', 1)[0];
@@ -57,8 +57,9 @@ function featFamilies(feats: readonly Feat[]) {
 }
 
 /** Project filtered choices into display rows while keeping each evaluated option intact. */
-export function choiceOptionGroups(options: readonly EvaluatedChoiceOption[], query: string, feats?: readonly Feat[]) {
-  const families = feats && featFamilies(feats);
+export function choiceOptionGroups(options: readonly EvaluatedChoiceOption[], query: string,
+  feats?: readonly Feat[], labelFeats = feats ?? []) {
+  const families = feats && featFamilies(feats, labelFeats);
   const search = query.trim();
   const matches = options.flatMap((option) => {
     const family = families?.get(option.id);

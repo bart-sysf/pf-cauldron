@@ -71,3 +71,14 @@ it.each([
 ])('prefers the declared parameter for %s', (id, key) => {
   expect(choiceOptionGroups([feat(id)], '', coreCatalog.feats)[0]).toMatchObject({ key });
 });
+
+it('uses the unfiltered catalog for the family label and the active catalog for membership', () => {
+  const shuriken = coreCatalog.feats.find(({ id }) => id === 'weapon-focus-shuriken')!;
+  const base = { ...shuriken, id: 'weapon-focus', name: 'Weapon Focus Specialization', parameter: undefined };
+  const evaluated = [feat(shuriken.id), dagger];
+  const rows = choiceOptionGroups(evaluated, '', [shuriken], [shuriken, base, ...coreCatalog.feats]);
+  expect(rows).toMatchObject([
+    { key: 'feat:weapon:weapon-focus', label: base.name, children: [{ option: evaluated[0] }] },
+    { kind: 'option', option: dagger },
+  ]);
+});
