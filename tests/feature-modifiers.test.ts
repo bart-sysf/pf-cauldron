@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
-import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
+import { applyChoice, createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
+import { featChoices } from '../src/engine/choices';
+import { evaluateAdvancement } from '../src/engine/progression';
 import { extendedCatalog, inventoryOf, owned } from './helpers';
 
 function cleric(picks: Record<string, string[]>, extra: Partial<CharacterChoices> = {}): CharacterChoices {
@@ -16,6 +18,41 @@ function cleric(picks: Record<string, string[]>, extra: Partial<CharacterChoices
 }
 const channel = (choices: CharacterChoices, catalog = coreCatalog) =>
   evaluateCharacter(catalog, choices).features.find(({ id }) => id === 'cleric-channel-energy')!;
+
+it('applies separate Weapon Focus picks and checks the exact weapon prerequisite at Fighter 8', () => {
+  const choices: CharacterChoices = {
+    ...createCharacter(), generation: { method: 'manual' }, raceId: 'human', classId: 'fighter', favoredClassIds: ['fighter'],
+    baseScores: { str: 14, dex: 13, con: 12, int: 10, wis: 10, cha: 10 },
+    picks: { 'human-adjustment': ['racial-str'], 'human-bonus': ['iron-will'] },
+  };
+  const evaluate = () => evaluateCharacter(coreCatalog, choices);
+  for (const [optionId, slotId] of [['weapon-focus-dagger', 'fighter-bonus'], ['weapon-focus-rapier', 'level-one']]) {
+    const current = evaluate();
+    const option = featChoices(current.choiceGroups.flatMap(({ slots }) => slots)).find(({ id }) => id === optionId);
+    expect(option?.target?.id).toBe(slotId);
+    choices.picks = applyChoice(choices, current, { optionId, slotId })!;
+    expect(choices.picks[slotId]).toEqual([optionId]);
+  }
+  expect(evaluate().choiceGroups.flatMap(({ slots }) => slots.flatMap(({ selected }) => selected)))
+    .toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: 'weapon-focus-dagger', effective: true }),
+      expect.objectContaining({ id: 'weapon-focus-rapier', effective: true }),
+    ]));
+
+  const throughSeven: CharacterChoices = {
+    ...choices, picks: { ...choices.picks, 'fighter-bonus': ['improved-initiative'] },
+    advancement: Array.from({ length: 6 }, () => ({
+      classId: 'fighter', hitDieResult: 5, skillRanks: {}, picks: {}, replacements: [],
+    })),
+  };
+  const atEight = evaluateAdvancement(coreCatalog, throughSeven, evaluateCharacter(coreCatalog, throughSeven), {
+    classId: 'fighter', hitDieResult: 5, skillRanks: {}, picks: {}, replacements: [],
+  });
+  const bonusSlot = atEight.groups.flatMap(({ slots }) => slots).find(({ id }) => id === 'fighter-bonus:fighter:8')!;
+  expect(bonusSlot.options.find(({ id }) => id === 'greater-weapon-focus-rapier'))
+    .toMatchObject({ id: 'greater-weapon-focus-rapier', reason: undefined });
+  expect(bonusSlot.options.find(({ id }) => id === 'greater-weapon-focus-dagger')?.reason).toMatch(/Weapon Focus \(Dagger\)/);
+});
 
 describe('feat feature modifiers', () => {
   it('shows the unmodified channel energy line', () => {

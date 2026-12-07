@@ -1026,7 +1026,10 @@ describe('character export and import', () => {
   it('round trips an exported record', () => {
     const { make } = setup();
     const storage = make();
-    const choices = { ...draft(), name: 'Brug' };
+    const choices = {
+      ...draft(), name: 'Brug', classId: 'fighter',
+      picks: { 'fighter-bonus': ['weapon-focus-dagger'], 'level-one': ['weapon-focus-rapier'] },
+    };
     const record = storage.exportRecord('abc', choices);
     expect(record.id).toBe('abc');
     expect(storage.readImport(wrap(record))).toEqual({ ok: true, choices });

@@ -1474,3 +1474,8 @@ summary.sync-link-heading { cursor: pointer; }
   .inv-list li:has(.inv-actions) { grid-template-columns: minmax(0, 1fr) auto; }
   .inv-list li:has(.inv-actions) .inv-actions { grid-column: 1 / -1; justify-content: start; }
 }
+
+.choice-family[aria-expanded="true"] svg { transform: rotate(180deg); }
+.choice-family-panel { padding-inline-start: .75rem; border-inline-start: 2px solid var(--line); }
+.choice-family-panel > .choice-more { margin: .5rem; }
+.choice-variants { list-style: none; padding: 0; margin: 0; }
