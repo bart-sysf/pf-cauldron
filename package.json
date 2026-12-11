@@ -36,10 +36,10 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.11",
-    "@vite-pwa/astro": "2.0.4",
+    "@vite-pwa/astro": "2.0.5",
     "fake-indexeddb": "^6.2.9",
     "magicast": "0.5.5",
-    "rolldown": "1.2.19",
+    "rolldown": "1.4.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
     "vue-tsc": "^3.4.0"
