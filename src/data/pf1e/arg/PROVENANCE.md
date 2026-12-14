@@ -76,6 +76,45 @@ under Alternate trait choices. Situational rules that the sheet has no
 calculation for appear as text in the option details and the dashboard feature
 summaries.
 
+Coverage by race (entries, added, reprinted, deferred):
+
+| Race | Entries | Added | Reprinted | Deferred |
+| --- | ---: | ---: | ---: | ---: |
+| dwarf | 17 | 7 | 8 | 2 |
+| gnome | 12 | 5 | 7 | 0 |
+| half-elf | 9 | 3 | 6 | 0 |
+| half-orc | 14 | 5 | 9 | 0 |
+| halfling | 13 | 3 | 8 | 2 |
+| human | 15 | 6 | 4 | 5 |
+| aasimar | 9 | 7 | 0 | 2 |
+| dhampir | 3 | 3 | 0 | 0 |
+| drow | 6 | 5 | 0 | 1 |
+| fetchling | 5 | 3 | 0 | 2 |
+| goblin | 7 | 5 | 0 | 2 |
+| hobgoblin | 9 | 8 | 0 | 1 |
+| ifrit | 8 | 8 | 0 | 0 |
+| kobold | 4 | 4 | 0 | 0 |
+| orc | 4 | 3 | 0 | 1 |
+| oread | 8 | 7 | 0 | 1 |
+| ratfolk | 4 | 4 | 0 | 0 |
+| sylph | 8 | 8 | 0 | 0 |
+| tengu | 4 | 2 | 0 | 2 |
+| tiefling | 7 | 7 | 0 | 0 |
+| undine | 9 | 8 | 0 | 1 |
+| changeling | 3 | 0 | 0 | 3 |
+| duergar | 4 | 3 | 0 | 1 |
+| gillman | 3 | 2 | 0 | 1 |
+| grippli | 4 | 4 | 0 | 0 |
+| kitsune | 2 | 2 | 0 | 0 |
+| nagaji | 1 | 1 | 0 | 0 |
+| samsaran | 1 | 0 | 0 | 1 |
+| strix | 5 | 5 | 0 | 0 |
+| suli | 1 | 0 | 0 | 1 |
+| svirfneblin | 2 | 2 | 0 | 0 |
+| vanara | 2 | 2 | 0 | 0 |
+| vishkanya | 2 | 2 | 0 | 0 |
+| wayang | 1 | 1 | 0 | 0 |
+
 Not included yet: the deferred entries listed in the ledger, racial
 favored class options, feats and archetypes, the age,
 height and weight tables, and the Race Builder. Race point values appear only
