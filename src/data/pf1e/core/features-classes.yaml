@@ -974,3 +974,44 @@ entries:
     values:
       - { label: Skills, amount: { base: 3, ability: int } }
     effects: []
+  # Arcane Trickster
+  - id: arcane-trickster-ranged-legerdemain
+    name: Ranged legerdemain
+    source: { kind: class, classId: arcane-trickster, featureId: ranged-legerdemain }
+    type: Su
+    summary: "Use Disable Device or Sleight of Hand at up to 30 feet. The DC rises by 5, you can't take 10, the object weighs 5 pounds or less, and you need at least 1 rank in the skill."
+    effects: []
+  - id: arcane-trickster-sneak-attack
+    name: Trickster sneak attack
+    source: { kind: class, classId: arcane-trickster, featureId: trickster-sneak-attack }
+    type: Ex
+    summary: "Your arcane trickster levels add sneak attack dice to the sneak attack you already have."
+    effects:
+      - { kind: feature-modifier, features: [rogue-sneak-attack], value: Extra damage, amount: { level: { divisor: 2 } } }
+  - id: arcane-trickster-impromptu-sneak-attack
+    name: Impromptu sneak attack
+    source: { kind: class, classId: arcane-trickster, featureId: impromptu-sneak-attack }
+    type: Ex
+    summary: "Declare one melee or ranged attack a sneak attack; the target loses its Dex bonus to AC against it. A ranged target must be within 30 feet."
+    uses: { amount: { table: [[3, 1], [7, 2]] }, per: day }
+    effects: []
+  - id: arcane-trickster-tricky-spells
+    name: Tricky spells
+    source: { kind: class, classId: arcane-trickster, featureId: tricky-spells }
+    type: Su
+    summary: "Cast a spell without verbal or somatic components, as Silent Spell and Still Spell, without raising its level or casting time."
+    uses: { amount: { table: [[5, 3], [7, 4], [9, 5]] }, per: day }
+    effects: []
+  - id: arcane-trickster-invisible-thief
+    name: Invisible thief
+    source: { kind: class, classId: arcane-trickster, featureId: invisible-thief }
+    type: Su
+    summary: "Become invisible as a free action, as greater invisibility, using your caster level. The rounds need not be consecutive."
+    uses: { amount: { level: {} }, per: rounds }
+    effects: []
+  - id: arcane-trickster-surprise-spells
+    name: Surprise spells
+    source: { kind: class, classId: arcane-trickster, featureId: surprise-spells }
+    type: Ex
+    summary: "Add your sneak attack damage to a damaging spell against a flat-footed target. A save that negates or halves the spell does the same to that damage."
+    effects: []

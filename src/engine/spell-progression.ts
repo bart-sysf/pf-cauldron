@@ -12,6 +12,8 @@ type SpellLevels = { spellLevels?: Record<string, number> };
 /** A spell a feat adds to one class's list, with its level there and the feat's name. */
 export interface ListAddition { level: number; origin: string }
 const picked = (ids: ReadonlySet<string>, prefix: string) => [...ids].filter(id => id.startsWith(prefix)).map(id => id.slice(prefix.length));
+/** The level a casting class casts at: its own level plus the levels a prestige class advances. */
+export const castingLevel = (classLevel: number, advances: number) => classLevel + advances;
 export const spellLevelFor = (spell: Spell, classId: string, casting?: SpellLevels | null) =>
   casting?.spellLevels?.[spell.id] ?? spell.levels[classId];
 
@@ -148,7 +150,8 @@ export function castingModifier(abilities: Record<AbilityId, { score: number | n
 
 export function classCasting(catalog: Catalog, characterClass: CharacterClass, level: number, score: number | null,
   featureIds: ReadonlySet<string>, learnedIds: ReadonlySet<string>, oracle?: OracleSpellContext,
-  magusOrigins?: ReadonlyMap<string, MagusSpellOrigin>, scoreBonus = 0, additions?: ReadonlyMap<string, ListAddition>) {
+  magusOrigins?: ReadonlyMap<string, MagusSpellOrigin>, scoreBonus = 0, additions?: ReadonlyMap<string, ListAddition>,
+  featureLevel = level) {
   const progression = characterClass.progression;
   const casting = progression?.casting;
   if (!casting) return undefined;
@@ -182,7 +185,7 @@ export function classCasting(catalog: Catalog, characterClass: CharacterClass, l
     }
   }
   if (characterClass.id === 'sorcerer') {
-    for (const spellId of bloodlineSpells(catalog, level, featureIds)) grantedIds.add(spellId);
+    for (const spellId of bloodlineSpells(catalog, featureLevel, featureIds)) grantedIds.add(spellId);
   }
   if (casting.mode === 'spellbook') {
     for (const spell of startingCantrips(catalog, characterClass.id, featureIds)) grantedIds.add(spell.id);
@@ -194,7 +197,7 @@ export function classCasting(catalog: Catalog, characterClass: CharacterClass, l
     castOnly: [] as Spell[],
   } : undefined;
   if (oracleCasting) {
-    const automatic = oracleAutomaticSpells(catalog, level, maxLevel, featureIds, oracle);
+    const automatic = oracleAutomaticSpells(catalog, featureLevel, maxLevel, featureIds, oracle);
     for (const spell of catalog.spells) {
       const learnable = oracleLearnableLevel(spell, featureIds);
       if (learnable !== undefined) {
@@ -217,7 +220,7 @@ export function classCasting(catalog: Catalog, characterClass: CharacterClass, l
   }
   const witchCasting = characterClass.id === 'witch' ? { spellLevels: {} as Record<string, number>, patronNotes: {} as Record<string, string> } : undefined;
   if (witchCasting) {
-    for (const row of witchPatronSpells(catalog, level, featureIds)) {
+    for (const row of witchPatronSpells(catalog, featureLevel, featureIds)) {
       const spell = catalog.spells.find(({ id }) => id === row.spell);
       if (!spell) continue;
       grantedIds.add(spell.id);
@@ -255,19 +258,19 @@ export function classCasting(catalog: Catalog, characterClass: CharacterClass, l
 
 export function spellChoices(catalog: Catalog, characterClass: CharacterClass, level: number, score: number | null,
   featureIds: ReadonlySet<string>, learnedIds: ReadonlySet<string>, oracle?: OracleSpellContext,
-  paid: ReadonlySet<string> = new Set()) {
+  paid: ReadonlySet<string> = new Set(), featureLevel = level) {
   const casting = characterClass.progression?.casting;
   if (!casting || level < casting.firstLevel) return [];
   const row = rowAt(characterClass, level);
   const max = highestCastableLevel(characterClass, level, score);
   const ids = new Set(learnedIds);
   if (characterClass.id === 'oracle') {
-    for (const id of oracleAutomaticSpells(catalog, level, highestTableLevel(characterClass, level), featureIds, oracle).keys()) ids.add(id);
+    for (const id of oracleAutomaticSpells(catalog, featureLevel, highestTableLevel(characterClass, level), featureIds, oracle).keys()) ids.add(id);
   }
   if (characterClass.id === 'witch') {
-    for (const { spell } of witchPatronSpells(catalog, level, featureIds)) ids.add(spell);
+    for (const { spell } of witchPatronSpells(catalog, featureLevel, featureIds)) ids.add(spell);
   }
-  if (characterClass.id === 'sorcerer') for (const id of bloodlineSpells(catalog, level, featureIds)) ids.add(id);
+  if (characterClass.id === 'sorcerer') for (const id of bloodlineSpells(catalog, featureLevel, featureIds)) ids.add(id);
   if (casting.mode === 'spellbook') for (const spell of startingCantrips(catalog, characterClass.id, featureIds)) ids.add(spell.id);
   const result: { id: string; name: string; count: number; spellIds: string[]; optional?: boolean }[] = [];
   const add = (spellLevel: number, count: number) => {
@@ -293,15 +296,15 @@ export function spellChoices(catalog: Catalog, characterClass: CharacterClass, l
       });
     }
   }
-  if (characterClass.id === 'sorcerer' && featureIds.has('sorcerer-bloodline-arcane') && [9, 13, 17].includes(level)) {
+  if (characterClass.id === 'sorcerer' && featureIds.has('sorcerer-bloodline-arcane') && [9, 13, 17].includes(featureLevel)) {
     const spellIds = catalog.spells.filter((spell) => eligible(spell, characterClass, max, featureIds) && !ids.has(spell.id)).map(({ id }) => id);
     if (spellIds.length > 0) result.push({
-      id: `spells:sorcerer:${level}:new-arcana`, name: 'New Arcana', count: 1, spellIds,
+      id: `spells:sorcerer:${featureLevel}:new-arcana`, name: 'New Arcana', count: 1, spellIds,
     });
   }
   if (characterClass.id === 'oracle' && oracle?.favoredSpell) {
     const spellIds = catalog.spells.filter((spell) => eligible(spell, characterClass, max - 1, featureIds) && !ids.has(spell.id)).map(({ id }) => id);
-    if (spellIds.length) result.push({ id: `spells:oracle:${level}:favored`, name: 'Favored class spell', count: 1, spellIds });
+    if (spellIds.length) result.push({ id: `spells:oracle:${featureLevel}:favored`, name: 'Favored class spell', count: 1, spellIds });
   }
   return result;
 }

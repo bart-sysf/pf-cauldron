@@ -1034,6 +1034,19 @@ describe('character snapshots', () => {
   });
 });
 
+it('stores an advancement entry with and without a spellcasting class', async () => {
+  const entry = { classId: 'arcane-trickster', hitDieResult: 3, skillRanks: {}, picks: {}, replacements: [] };
+  const store = setup().make();
+  const older: CharacterChoices = { ...draft(), advancement: [{ ...entry, classId: 'rogue' }] };
+  const newer: CharacterChoices = { ...draft(), advancement: [{ ...entry, castingClassId: 'wizard' }] };
+  expect(await store.create('older', older)).toMatchObject({ ok: true });
+  expect(await store.create('newer', newer)).toMatchObject({ ok: true });
+  expect(await store.load('older')).toMatchObject({ status: 'restored', record: { choices: older } });
+  expect(await store.load('newer')).toMatchObject({ status: 'restored', record: { choices: newer } });
+  const invalid = { ...draft(), advancement: [{ ...entry, castingClassId: '' }] } as CharacterChoices;
+  expect(await store.create('invalid', invalid)).toMatchObject({ ok: false, reason: 'error' });
+});
+
 describe('character export and import', () => {
   const wrap = (record: unknown) => JSON.stringify({ format: 'cauldron-character', formatVersion: 1, record });
   it('round trips an exported record', () => {

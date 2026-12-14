@@ -117,6 +117,7 @@ function isAdvancement(value: unknown): boolean {
   return Array.isArray(value) && value.length <= 19 && value.every((entry) =>
     object(entry) && typeof entry.classId === 'string' && Number.isSafeInteger(entry.hitDieResult)
     && (entry.abilityIncrease === undefined || abilities.includes(entry.abilityIncrease as AbilityId))
+    && (entry.castingClassId === undefined || (typeof entry.castingClassId === 'string' && entry.castingClassId.length > 0))
     && (entry.favoredBenefit === undefined || (typeof entry.favoredBenefit === 'string' && entry.favoredBenefit.length > 0))
     && object(entry.skillRanks) && Object.values(entry.skillRanks).every(Number.isSafeInteger)
     && object(entry.picks) && Object.values(entry.picks).every(stringList)

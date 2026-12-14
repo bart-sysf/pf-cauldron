@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import SearchableSelect from './SearchableSelect.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { computed, nextTick, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import type { AbilityId, Catalog } from '../catalog/types';
 import { abilities, abilityNames, evaluateCharacter, type AdvancementEntry, type CharacterChoices } from '../engine/character';
 import { changePicks, type ChoiceCommand } from '../engine/choices';
@@ -95,6 +95,8 @@ const visibleSkills = computed(() => {
 });
 const needed = computed(() => evaluation.value.issues.flatMap(({ field, message }) => {
   if (field === 'hit-die') return [{ field, label: 'Roll hit die' }];
+  if (field === 'prestige') return [{ field, label: 'Meet the class requirements' }];
+  if (field === 'casting-class') return [{ field, label: 'Choose a spellcasting class' }];
   if (field === 'class') return [{ field, label: 'Choose a class' }];
   if (field === 'ability-increase') return [{ field, label: 'Choose an ability increase' }];
   if (field === 'favored-benefit') return [{ field, label: 'Choose a favored class benefit' }];
@@ -104,13 +106,19 @@ const needed = computed(() => evaluation.value.issues.flatMap(({ field, message 
   }
   if (field === 'character') return [];
   return [{ field, label: message }];
-}));
+}).filter((item, index, items) => items.findIndex(({ field }) => field === item.field) === index));
+const requirements = computed(() => evaluation.value.issues.filter(({ field }) => field === 'prestige').map(({ message }) => message));
+const castingTargets = computed(() => evaluation.value.castingTargets);
+// One spellcasting class to advance needs no choice; with several the player picks.
+watch(castingTargets, (targets) => {
+  if (targets.length === 1 && draft.value.castingClassId !== targets[0].id) draft.value.castingClassId = targets[0].id;
+}, { immediate: true });
 onMounted(() => {
   if (props.focusField) void nextTick(() => focusNeeded(props.focusField!));
 });
 async function focusNeeded(field: string) {
   const targets: Record<string, string> = {
-    'hit-die': 'hit-die-result', class: 'advance-class', 'ability-increase': 'ability-increase',
+    'hit-die': 'hit-die-result', class: 'advance-class', prestige: 'advance-class', 'casting-class': 'casting-class', 'ability-increase': 'ability-increase',
     'favored-benefit': 'advance-favored', skills: 'advance-skill-search',
   };
   const direct = document.getElementById(targets[field] ?? field);
@@ -304,6 +312,16 @@ async function apply() {
               :disabled="editIndex !== undefined"
               :options="classOptions.map(({ id, title }) => ({ value: id, label: title }))" @update:model-value="changeClass" />
             <p v-if="editIndex !== undefined" class="section-note">The class of a past level can't change.</p>
+            <ul v-if="requirements.length" class="error prestige-requirements">
+              <li v-for="requirement in requirements" :key="requirement">{{ requirement }}</li>
+            </ul>
+          </div>
+          <div v-if="castingTargets.length > 1" class="field">
+            <label for="casting-class">Spellcasting class</label>
+            <SearchableSelect id="casting-class" :model-value="draft.castingClassId ?? ''" search-label="Search spellcasting classes"
+              placeholder="Choose a spellcasting class" :options="castingTargets.map(({ id, name }) => ({ value: id, label: name }))"
+              @update:model-value="draft.castingClassId = $event || undefined" />
+            <p class="section-note">Each level adds one casting level to this class.</p>
           </div>
           <div v-if="evaluation.entry" class="field">
             <label for="hit-die-result">Hit Die result</label>

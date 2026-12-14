@@ -43,8 +43,9 @@ describe('catalog', () => {
   it('loads every Core class, race and skill family', () => {
     const catalog = coreOnly();
     expect(catalog.races.map(({ id }) => id)).toEqual(['human', 'dwarf', 'elf', 'gnome', 'half-elf', 'half-orc', 'halfling']);
-    expect(catalog.classes.map(({ id }) => id)).toEqual(['barbarian', 'bard', 'cleric', 'druid', 'fighter', 'monk', 'paladin', 'ranger', 'rogue', 'sorcerer', 'wizard']);
-    expect(catalog.classes.every(({ progression }) => progression?.levels.length === 20)).toBe(true);
+    expect(catalog.classes.map(({ id }) => id)).toEqual(['arcane-trickster', 'barbarian', 'bard', 'cleric', 'druid', 'fighter', 'monk', 'paladin', 'ranger', 'rogue', 'sorcerer', 'wizard']);
+    expect(catalog.classes.filter(({ prestige }) => !prestige).every(({ progression }) => progression?.levels.length === 20)).toBe(true);
+    expect(catalog.classes.find(({ id }) => id === 'arcane-trickster')?.progression?.levels).toHaveLength(10);
     expect(catalog.skills.filter(({ id }) => id.startsWith('knowledge-'))).toHaveLength(10);
     expect(catalog.feats.find(({ id }) => id === 'weapon-focus-longsword')).toMatchObject({
       parameter: { kind: 'weapon', baseId: 'weapon-focus', target: 'longsword' },

@@ -136,6 +136,7 @@
         "src/data/pf1e/*/subdomains*.yaml"
       ],
       "tests": [
+        "tests/arcane-trickster.test.ts",
         "tests/class-features.test.ts",
         "tests/class-powers.test.ts",
         "tests/class-preview.test.ts",

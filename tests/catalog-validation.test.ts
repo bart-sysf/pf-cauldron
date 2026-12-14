@@ -100,6 +100,20 @@ entries:
     alternateOf: ${id}`);
     expect(() => loadCatalog(input)).toThrow(error);
   });
+  it.each([
+    ['requirements: [{ kind: sneak-attack-dice, value: 2 }]', /requirements and advancesSpellcasting need prestige: true/],
+    ['advancesSpellcasting: true', /requirements and advancesSpellcasting need prestige: true/],
+  ])('rejects prestige-only class fields that are misused %s', (fields, error) => {
+    const input = files();
+    input['classes.yaml'] = input['classes.yaml']!.replace('  - id: fighter', `  - id: fighter
+    ${fields}`);
+    expect(() => loadCatalog(input)).toThrow(error);
+  });
+  it('rejects an unknown skill in prestige class requirements', () => {
+    const input = files();
+    input['classes.yaml'] = input['classes.yaml']!.replace('{ kind: skill-ranks, id: disable-device, value: 4 }', '{ kind: skill-ranks, id: unknown-skill, value: 4 }');
+    expect(() => loadCatalog(input)).toThrow(/classes.yaml.*requirements\.0.*unknown reference unknown-skill/);
+  });
   it('rejects a state ID shared by unrelated classes', () => {
     const input = files();
     input['features-classes.yaml'] += `

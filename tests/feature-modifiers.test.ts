@@ -79,11 +79,11 @@ describe('feat feature modifiers', () => {
     expect(rage(['extra-rage'])).toMatchObject({ uses: '12 rounds/day', adjustments: ['Extra Rage +6 rounds/day'] });
   });
 
-  it('appends a modifier note to the feature values and ignores dice values for amounts', () => {
+  it('appends a modifier note to the feature values and adds a modifier amount to the dice count', () => {
     const view = channel(cleric({ 'level-one': ['test-channel-note'] }), extendedCatalog);
     expect(view.values).toContainEqual({ label: 'Test Channel Note', text: 'Also heals constructs.' });
-    expect(view.values).toContainEqual({ label: 'Damage or healing', text: '1d6' });
-    expect(view.adjustments).toEqual([]);
+    expect(view.values).toContainEqual({ label: 'Damage or healing', text: '2d6' });
+    expect(view.adjustments).toEqual(['Test Channel Note +1d6']);
   });
 
   it('applies an item feature modifier only while worn', () => {

@@ -32,6 +32,8 @@ export interface AdvancementEntry {
   classId: string;
   hitDieResult: number;
   abilityIncrease?: AbilityId;
+  /** The spellcasting class a prestige level advances. */
+  castingClassId?: string;
   /** `'hp'`, `'skill'` or a favored-benefit option id with `favored`. */
   favoredBenefit?: string;
   skillRanks: Record<string, number>;
@@ -518,11 +520,12 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   }
   if (!race) issue('race', choices.raceId ? turnedOffMessage(catalog, ['races'], choices.raceId) ?? 'Choose a race from the current catalog.' : 'Choose a race.');
   if (!characterClass) issue('class', choices.classId ? turnedOffMessage(catalog, ['classes'], choices.classId) ?? 'Choose a class from the current catalog.' : 'Choose a class.');
+  if (characterClass?.prestige) issue('class', `${characterClass.name} can't be a starting class.`);
 
   const favored = favoredClasses(choices);
   const traits = alternateTraits(catalog, choices.raceId, choices.picks);
   const favoredLimit = favoredClassLimit(race, traits.replaced);
-  const namedFavored = favored.filter((id) => catalog.classes.some((entry) => entry.id === id));
+  const namedFavored = favored.filter((id) => catalog.classes.some((entry) => entry.id === id && !entry.prestige));
   if (characterClass && (namedFavored.length !== favoredLimit || new Set(namedFavored).size !== favoredLimit)) {
     issue('favored-classes', favoredLimit === 1 ? 'Choose a favored class.' : 'Choose a second favored class.');
   }

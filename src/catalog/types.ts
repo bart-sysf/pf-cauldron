@@ -136,7 +136,8 @@ type BasePrerequisite =
   | { kind: 'deity'; id: string }
   | { kind: 'alignment-domain'; component: 'Lawful' | 'Chaotic' | 'Good' | 'Evil' }
   | { kind: 'special'; note: string }
-  | { kind: 'castable-spell-level'; value: number; prepared?: true }
+  | { kind: 'castable-spell-level'; value: number; prepared?: true; arcane?: true }
+  | { kind: 'sneak-attack-dice'; value: number }
   | { kind: 'castable-spell'; ids: string[]; label: string }
   | { kind: 'feat-count'; ids: string[]; count: number; label: string };
 
@@ -256,6 +257,11 @@ export interface CharacterClass extends Entity {
     bonusFeats: Record<string, string[]>;
   };
   alternateOf?: string;
+  prestige?: true;
+  /** Checked against the character before the first level of a prestige class. */
+  requirements?: Prerequisite[];
+  /** Each level adds one effective casting level to a casting class held before the first level. */
+  advancesSpellcasting?: true;
   hitDie: number;
   skillRanks: number;
   bab: number;
