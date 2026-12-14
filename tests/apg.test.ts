@@ -61,7 +61,7 @@ describe('alternate racial traits', () => {
     const { slot, result } = slotOf(base('dwarf', 'fighter'), dwarfTraits);
     expect(result.choiceGroups.find(({ id }) => id === 'alternate-racial-traits')?.slots.map(({ id }) => id)).toEqual([dwarfTraits]);
     expect(slot).toMatchObject({ name: 'Dwarf alternate racial traits', allowed: 7 });
-    expect(slot.options.every(({ id }) => id.startsWith('apg-dwarf-'))).toBe(true);
+    expect(slot.options.every(({ id }) => /^(apg|arg)-dwarf-/.test(id))).toBe(true);
   });
 
   it('replaces a trait and blocks a second replacement of it', () => {

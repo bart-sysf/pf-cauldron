@@ -280,8 +280,8 @@ describe('mechanic families', () => {
       return sheet(choices).progression.skillBudget;
     };
     const skilled = { [grantOf('half-orc')]: ['arg-half-orc-skilled'] };
-    expect(rankBudget(skilled, 1)).toBe(rankBudget({}, 1) + 1);
-    expect(rankBudget(skilled, 2)).toBe(rankBudget({}, 2) + 2);
+    expect(rankBudget(skilled, 1)).toBe(rankBudget({}, 1)! + 1);
+    expect(rankBudget(skilled, 2)).toBe(rankBudget({}, 2)! + 2);
     const apprentice = sheet(character('half-orc', { 'half-orc-adjustment': ['racial-str'], [grantOf('half-orc')]: ['arg-half-orc-shamans-apprentice'] }));
     expect(apprentice.progression.ownedFeatIds.has('endurance')).toBe(true);
   });

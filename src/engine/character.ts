@@ -2,7 +2,7 @@ import {
   abilityNames, alignmentNames, type AbilityId, type ActivationClock, type ActivationDuration, type ActivationExpiry, type BonusType, type Catalog, type CharacterEffect, type Slot,
 } from '../catalog/types';
 import { changePicks, makeChoiceEvaluator, type CharacterIssue, type ChoiceCommand } from './choices';
-import { extraAllowance, sameAllowance } from './effects';
+import { extraAllowance, sameAllowance, type OwnedEffect } from './effects';
 import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from './ability-generation';
 import { characterProgression, favoredClasses, oldLevelPicks, startingLevelGrants, startingRuleContext, type StartingState } from './progression';
 import { classEligibility } from './prerequisites';
@@ -24,7 +24,7 @@ export type { EvaluatedChoiceGroup } from './choices';
 export const abilities = abilityIds;
 export const level = 1;
 /** Skill ranks the owned effects add to the first level's budget; an effect object counts once. */
-const rankBonus = (owned: readonly { effect: CharacterEffect }[]) =>
+const rankBonus = (owned: readonly OwnedEffect[]) =>
   [...new Set(owned.map(({ effect }) => effect))].reduce((sum, effect) => effect.kind === 'skill-ranks' ? sum + effect.value : sum, 0);
 
 export const rulesetVersion = 'pf1e:advancement:1';

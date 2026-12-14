@@ -40,7 +40,7 @@ describe('ARG alternate racial traits', () => {
   });
 
   it('adds 13 ARG options and keeps the seven APG elf reprints in APG', () => {
-    const arg = coreCatalog.choiceOptions.filter(({ id }) => coreCatalog.sourceIdByKind['choice-options'][id] === 'arg' && id.startsWith('arg-') && coreCatalog.choiceOptions.find((o) => o.id === id)?.replaces);
+    const arg = coreCatalog.choiceOptions.filter(({ id }) => coreCatalog.sourceIdByKind['choice-options'][id] === 'arg' && /^arg-(elf|catfolk|merfolk)-/.test(id) && coreCatalog.choiceOptions.find((o) => o.id === id)?.replaces);
     expect(arg).toHaveLength(13);
     for (const id of ['desert-runner', 'dreamspeaker', 'eternal-grudge', 'lightbringer', 'silent-hunter', 'spirit-of-the-waters', 'woodcraft']) {
       expect(coreCatalog.sourceIdByKind['choice-options'][`apg-elf-${id}`]).toBe('apg');
