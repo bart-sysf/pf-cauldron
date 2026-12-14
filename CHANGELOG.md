@@ -1,3 +1,15 @@
+# [1.68.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.67.0...v1.68.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* satisfy the type check and keep first-batch counts scoped to their races ([8ede067](https://github.com/bart-sysf/pf-cauldron/commit/8ede067e1427afde0c98c70d3dbeced050a50970))
+
+
+### Features
+
+* add the remaining Advanced Race Guide alternate racial traits ([d071f6f](https://github.com/bart-sysf/pf-cauldron/commit/d071f6f8485502d7024e5aecfbe1574c24cdb588))
+
 # [1.67.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.66.1...v1.67.0) (2026-12-14)
 
 
