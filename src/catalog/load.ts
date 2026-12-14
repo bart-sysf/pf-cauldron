@@ -457,10 +457,14 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (raceId !== undefined && raceFeatureRaces.get(trait) !== raceId) fail(location, `${trait} is not a trait of ${raceId}`);
   }
   const grantIds = new Set(catalog.choiceGrants.map(({ id }) => id));
+  const classFeatureIds = new Set(catalog.classes.flatMap(({ progression }) => progression?.levels.flatMap(({ featureIds }) => featureIds ?? []) ?? []));
   function checkEffects(location: string, effects: Effect[]) {
     effects.forEach((effect, index) => {
       const at = `${location}.${index}`;
-      if (effect.kind === 'feature-modifier') references(`${at}.features`, effect.features, featureIds);
+      if (effect.kind === 'feature-modifier') {
+        if (effect.features) references(`${at}.features`, effect.features, featureIds);
+        if (effect.classFeatures) references(`${at}.classFeatures`, effect.classFeatures, classFeatureIds);
+      }
       if (effect.kind === 'extra-choice') references(`${at}.grant`, [effect.grant], grantIds);
       if (effect.kind === 'grant-feat') references(`${at}.id`, [effect.id], feats);
       if (effect.kind === 'language') references(`${at}.id`, [effect.id], languages);

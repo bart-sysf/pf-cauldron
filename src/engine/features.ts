@@ -1,7 +1,7 @@
 import { abilityAbbr, chooseAbility } from './ability-substitution';
 import { traitGrant } from './character-traits';
 import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
-import { abilityNames, combatOptionGates, gateIds, weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, type FeatureValue, type Race, type Skill, type SubstituteTarget } from '../catalog/types';
+import { abilityNames, combatOptionGates, gateIds, weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, modifiesFeature, type FeatureValue, type Race, type Skill, type SubstituteTarget } from '../catalog/types';
 import type { Inventory, TableSession } from './character';
 import {
   buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, type TwoWeapon, type WeaponEffect, type WeaponLine, type WeaponSubstitute,
@@ -727,8 +727,8 @@ export function evaluateSheet(input: SheetInput) {
   const sharedAbility = kiAbilities.find(({ id }) => input.selected.has(`shared-ki-ability-${id}`))?.id;
   const extraKi = catalog.feats.find(({ id }) => id === 'extra-ki')?.effects;
   const kiModifiers = modifiers_.filter(({ effect }) =>
-    (ninjaLevel > 0 && effect.features.includes(ninjaKiFeature))
-    || (monkLevel > 0 && effect.features.includes(kiCounter))
+    (ninjaLevel > 0 && effect.features?.includes(ninjaKiFeature))
+    || (monkLevel > 0 && effect.features?.includes(kiCounter))
     || (ninjaLevel > 0 && extraKi?.includes(effect)));
   const kiAdjustment = kiModifiers.reduce((sum, { effect, level, pickLevel }) => sum + (effect.uses === undefined
     ? 0 : evaluateScale(effect.uses, { level, pickLevel, totalLevel, modifiers: baseModifiers }) ?? 0), 0);
@@ -762,8 +762,8 @@ export function evaluateSheet(input: SheetInput) {
           : [2000, optionName(source.optionIds) ?? feature.name, feature.minLevel ?? 0];
     const oracleChannel = feature.id === 'oracle-revelation-life-channel' || feature.id === 'oracle-revelation-bones-undead-servitude';
     const kiFeature = feature.id === kiCounter || feature.id === ninjaKiFeature;
-    const mine = kiFeature ? (feature.id === kiTarget ? kiModifiers : []) : modifiers_.filter(({ effect }) => effect.features.includes(feature.id)
-      || (oracleChannel && effect.features.includes('cleric-channel-energy') && (effect.uses !== undefined || effect.dc !== undefined)));
+    const mine = kiFeature ? (feature.id === kiTarget ? kiModifiers : []) : modifiers_.filter(({ effect }) => modifiesFeature(effect, feature)
+      || (oracleChannel && effect.features?.includes('cleric-channel-energy') && (effect.uses !== undefined || effect.dc !== undefined)));
     const adjustments: string[] = [];
     const amountOf = (value: Amount, entry: typeof mine[number]) =>
       evaluateScale(value, { level: entry.level, pickLevel: entry.pickLevel, totalLevel, modifiers }) ?? 0;

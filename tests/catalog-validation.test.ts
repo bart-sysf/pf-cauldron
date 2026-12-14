@@ -36,6 +36,19 @@ entries:
       .toThrow(/minimumAbility only gates uses; move effects to another feature/);
   });
 
+  it('rejects a feature modifier for an unknown class feature', () => {
+    const yaml = `kind: features
+entries:
+  - id: test-race-power
+    name: Test racial power
+    source: { kind: race, raceId: gnome }
+    summary: A test power.
+    effects:
+      - { kind: feature-modifier, classFeatures: [missing-feature], value: Extra damage, amount: 1 }
+`;
+    expect(() => loadCatalog({ ...files(), 'test-features.yaml': yaml })).toThrow(/classFeatures\.0: unknown reference missing-feature/);
+  });
+
   it('rejects a natural attack suppressed by an unknown state', () => {
     const yaml = `kind: features
 entries:

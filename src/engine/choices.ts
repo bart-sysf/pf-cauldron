@@ -164,7 +164,11 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
       return `+${effect.count} ${effect.count === 1 ? 'choice' : 'choices'}: ${capital(name)}`;
     }
     case 'feature-modifier': {
-      const names = effect.features.map((id) => catalog?.features.find((feature) => feature.id === id)?.name ?? id.replaceAll('-', ' '));
+      const names = [
+        ...(effect.features ?? []).map((id) => catalog?.features.find((feature) => feature.id === id)?.name ?? id.replaceAll('-', ' ')),
+        ...(effect.classFeatures ?? []).map((id) => catalog?.features.find((feature) => feature.source.kind === 'class'
+          && 'featureId' in feature.source && feature.source.featureId === id)?.name ?? id.replaceAll('-', ' ')),
+      ];
       const label = capital(names.join(', '));
       const parts = [
         effect.uses !== undefined ? `${amountText(effect.uses)} ${unitNames.uses}` : '',

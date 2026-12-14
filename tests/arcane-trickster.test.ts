@@ -135,6 +135,16 @@ it('stacks sneak attack dice at Arcane Trickster 2', () => {
   expect(sneak.adjustments).toContain('Trickster sneak attack +1d6');
 });
 
+it('stacks Arcane Trickster dice on a ninja sneak attack', () => {
+  const choices = build([...repeat(3, 'ninja'), ...repeat(3, 'wizard'), trickster, trickster],
+    { entries: { 7: { castingClassId: 'wizard' }, 8: { castingClassId: 'wizard' } } });
+  expect(watch(sheet(choices).issues)).toEqual([]);
+  expect(history(choices, trickster)?.level).toBe(2);
+  const sneak = sheet(choices).features.find(({ id }) => id === 'ninja-sneak-attack')!;
+  expect(sneak.values).toContainEqual({ label: 'Extra damage', text: '3d6' });
+  expect(sneak.adjustments).toContain('Trickster sneak attack +1d6');
+});
+
 it('reports the nonlawful alignment on its own', () => {
   const result = apply(base('Lawful Neutral'), draftOf(trickster, { castingClassId: 'wizard' }));
   expect(watch(result.issues)).toEqual([{ field: 'alignment', message: 'Arcane Tricksters require a nonlawful alignment.' }]);
