@@ -88,7 +88,7 @@ export type Effect =
   | { kind: 'weapon-critical'; weapon: string }
   | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' | 'mighty-charge' | 'supreme-charge' }
   | { kind: 'combat-flag'; flag: CombatFlag; when?: string }
-  | { kind: 'feature-modifier'; features: string[]; uses?: Amount; dc?: Amount; value?: string; amount?: Amount; note?: string; minLevel?: number }
+  | { kind: 'feature-modifier'; features?: string[]; classFeatures?: string[]; uses?: Amount; dc?: Amount; value?: string; amount?: Amount; note?: string; minLevel?: number }
   | { kind: 'extra-choice'; grant: string; count: number }
   | { kind: 'starting-wealth'; gp: number; fixed?: true }
   | { kind: 'natural-attack'; id: string; name: string; damage: { small: string; medium: string }; damageType: string; count?: number; unless?: string }
@@ -950,4 +950,10 @@ export interface Catalog {
   modifications: ItemModification[];
   conditions: Condition[];
   companions: Companion[];
+}
+
+/** Whether a `feature-modifier` effect targets this feature, by id or by its class `featureId`. */
+export function modifiesFeature(effect: Extract<Effect, { kind: 'feature-modifier' }>, feature: Pick<Feature, 'id' | 'source'>) {
+  if (effect.features?.includes(feature.id)) return true;
+  return feature.source.kind === 'class' && 'featureId' in feature.source && !!effect.classFeatures?.includes(feature.source.featureId);
 }

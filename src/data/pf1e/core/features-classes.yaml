@@ -987,7 +987,7 @@ entries:
     type: Ex
     summary: "Your arcane trickster levels add sneak attack dice to the sneak attack you already have."
     effects:
-      - { kind: feature-modifier, features: [rogue-sneak-attack], value: Extra damage, amount: { level: { divisor: 2 } } }
+      - { kind: feature-modifier, classFeatures: [sneak-attack], value: Extra damage, amount: { level: { divisor: 2 } } }
   - id: arcane-trickster-impromptu-sneak-attack
     name: Impromptu sneak attack
     source: { kind: class, classId: arcane-trickster, featureId: impromptu-sneak-attack }

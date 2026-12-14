@@ -4,7 +4,7 @@ import { castingScoreBonus, highestCastableLevel, learnableSpellLevel, type List
 import { arcaneClasses } from './spell-items';
 import { evaluateScale } from './scale';
 import { subdomainRagePowerPrefix } from './domains';
-import { abilityNames, type AbilityId, type Catalog, type CharacterClass, type Feat, type Prerequisite } from '../catalog/types';
+import { abilityNames, modifiesFeature, type AbilityId, type Catalog, type CharacterClass, type Feat, type Prerequisite } from '../catalog/types';
 import { isExtractCaster } from './extracts';
 
 export interface RuleContext {
@@ -74,10 +74,9 @@ export function sneakAttackDice(catalog: Catalog, context: RuleContext) {
     if (feature.source.kind !== 'class' || !dice) continue;
     total += evaluateScale(dice.count, { level: context.classLevels!.get(feature.source.classId)!, totalLevel: context.level, modifiers }) ?? 0;
   }
-  const ids = new Set(mine.map(({ id }) => id));
   for (const { effect } of context.owned ?? []) {
     if (effect.kind !== 'feature-modifier' || effect.value !== 'Extra damage' || !effect.amount
-      || !effect.features.some((id) => ids.has(id))) continue;
+      || !mine.some((feature) => modifiesFeature(effect, feature))) continue;
     const owner = catalog.features.find((feature) => feature.effects.includes(effect));
     if (owner?.source.kind !== 'class') continue;
     total += evaluateScale(effect.amount, { level: context.classLevels?.get(owner.source.classId) ?? 0, totalLevel: context.level, modifiers }) ?? 0;

@@ -100,14 +100,17 @@ const minimumAbility = z.strictObject({
 
 const featureModifier = z.strictObject({
   kind: z.literal('feature-modifier'),
-  features: z.array(id).min(1),
+  features: z.array(id).min(1).optional(),
+  /** Class `featureId`s: modifies every class feature with that progression id, from any source (rogue and ninja sneak attack). */
+  classFeatures: z.array(id).min(1).optional(),
   uses: amount.optional(),
   dc: amount.optional(),
   value: z.string().trim().min(1).optional(),
   amount: amount.optional(),
   note: z.string().trim().min(1).optional(),
   minLevel: effectLevel.optional(),
-}).refine((e) => e.uses || e.dc || e.note || (e.value && e.amount), 'A feature modifier needs uses, dc, value+amount or note.');
+}).refine((e) => e.uses || e.dc || e.note || (e.value && e.amount), 'A feature modifier needs uses, dc, value+amount or note.')
+  .refine((e) => e.features || e.classFeatures, 'A feature modifier needs features or classFeatures.');
 const extraChoice = z.strictObject({
   kind: z.literal('extra-choice'),
   grant: id,
