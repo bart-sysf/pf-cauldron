@@ -50,7 +50,7 @@ entries:
   });
 
   it('rejects duplicate IDs with file and field', () => {
-    expect(() => loadCatalog({...files(), 'z-duplicate.yaml': 'kind: languages\nentries:\n  - id: common\n    name: Duplicate\n'})).toThrow(/z-duplicate.yaml.*entries.0.id.*duplicate.*languages.yaml/i);
+    expect(() => loadCatalog({...files(), 'z-duplicate.yaml': 'kind: languages\nentries:\n  - id: common\n    name: Duplicate\n    spokenBy: Nobody\n    summary: A copy.\n'})).toThrow(/z-duplicate.yaml.*entries.0.id.*duplicate.*languages.yaml/i);
   });
   it('rejects a without-class-feature prerequisite for an unknown option', () => {
     const input = files();
@@ -58,8 +58,22 @@ entries:
     expect(() => loadCatalog(input)).toThrow(/class-choice-grants.yaml.*prerequisites.1.ids.*unknown-bond/);
   });
   it('reserves ids that start with hb- for homebrew', () => {
-    expect(() => loadCatalog({ ...files(), 'z-reserved.yaml': 'kind: languages\nentries:\n  - id: hb-reserved\n    name: Reserved\n' }))
+    expect(() => loadCatalog({ ...files(), 'z-reserved.yaml': 'kind: languages\nentries:\n  - id: hb-reserved\n    name: Reserved\n    spokenBy: Nobody\n    summary: A reserved id.\n' }))
       .toThrow(/z-reserved.yaml.*IDs starting with hb- are reserved for homebrew/);
+  });
+  it('rejects a language without a summary or spoken-by text', () => {
+    const entry = (extra: string) => ({ ...files(), 'z-language.yaml': `kind: languages\nentries:\n  - id: z-tongue\n    name: Z tongue\n${extra}` });
+    expect(() => loadCatalog(entry('    spokenBy: Nobody\n'))).toThrow(/z-language.yaml.*summary/);
+    expect(() => loadCatalog(entry('    summary: Silence.\n'))).toThrow(/z-language.yaml.*spokenBy/);
+    expect(() => loadCatalog(entry('    spokenBy: Nobody\n    summary: " "\n'))).toThrow(/z-language.yaml.*summary/);
+  });
+  it('requires a language pool to use an Intelligence or skill-ranks allowance naming a known skill', () => {
+    const input = files();
+    input['choice-grants.yaml'] = input['choice-grants.yaml']!.replace('allowance: { kind: skill-ranks, skill: linguistics }', 'allowance: { kind: skill-ranks, skill: unknown-skill }');
+    expect(() => loadCatalog(input)).toThrow(/choice-grants.yaml.*allowance.skill.*unknown-skill/);
+    const fixed = files();
+    fixed['choice-grants.yaml'] = fixed['choice-grants.yaml']!.replace('allowance: { kind: skill-ranks, skill: linguistics }', 'allowance: { kind: fixed, count: 1 }');
+    expect(() => loadCatalog(fixed)).toThrow(/language pools require an Intelligence or skill-ranks allowance; other pools require a fixed count/);
   });
   it('rejects unknown references with file and field', () => {
     const input = files();

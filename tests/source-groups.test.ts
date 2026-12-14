@@ -19,9 +19,9 @@ it('groups bundled sources by category', () => {
   const groups = groupSources(manifests, [], disabled, '');
   const [rulebooks, companion, adventurePath, homebrew] = groups;
   expect(groups.map(({ id }) => id)).toEqual(['rulebook', 'player-companion', 'adventure-path', 'homebrew']);
-  expect(rulebooks).toMatchObject({ label: 'Rulebooks', on: 8, total: 9 });
+  expect(rulebooks).toMatchObject({ label: 'Rulebooks', on: 11, total: 12 });
   expect(rulebooks.rows.map(({ id, on }) => [id, on])).toEqual([
-    ['acg', true], ['apg', true], ['arg', true], ['uca', true], ['uc', true], ['ue', true], ['ui', true], ['um', true], ['uw', false],
+    ['acg', true], ['apg', true], ['arg', true], ['bestiary', true], ['bestiary-2', true], ['bestiary-6', true], ['uca', true], ['uc', true], ['ue', true], ['ui', true], ['um', true], ['uw', false],
   ]);
   expect(companion).toMatchObject({
     label: 'Player Companion', on: 5, total: 5,
@@ -34,7 +34,7 @@ it('groups bundled sources by category', () => {
 it('filters titles case-insensitively and keeps full-group counts', () => {
   const groupSources = getGroupSources();
   expect(groupSources(manifests, [], disabled, 'Ultimate C')).toMatchObject([
-    { id: 'rulebook', on: 8, total: 9, rows: [{ id: 'uca' }, { id: 'uc' }] },
+    { id: 'rulebook', on: 11, total: 12, rows: [{ id: 'uca' }, { id: 'uc' }] },
     { id: 'homebrew', rows: [] },
   ]);
 });

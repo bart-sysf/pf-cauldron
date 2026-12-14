@@ -1,0 +1,8 @@
+# Pathfinder RPG Bestiary 2 languages, collected from the legacy PRD.
+# Open Game Content under the OGL 1.0a. See PROVENANCE.md.
+kind: languages
+entries:
+  - id: protean
+    name: Protean
+    spokenBy: Proteans
+    summary: A shifting language that changes so fast that few outsiders follow it without magic.

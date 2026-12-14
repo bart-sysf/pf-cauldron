@@ -1,23 +1,87 @@
 kind: languages
 entries:
-  - { id: common, name: Common }
-  - { id: abyssal, name: Abyssal }
-  - { id: aklo, name: Aklo }
-  - { id: aquan, name: Aquan }
-  - { id: auran, name: Auran }
-  - { id: celestial, name: Celestial }
-  - { id: draconic, name: Draconic }
-  - { id: druidic, name: Druidic, secret: true }
-  - { id: dwarven, name: Dwarven }
-  - { id: elven, name: Elven }
-  - { id: giant, name: Giant }
-  - { id: gnoll, name: Gnoll }
-  - { id: gnome, name: Gnome }
-  - { id: goblin, name: Goblin }
-  - { id: halfling, name: Halfling }
-  - { id: ignan, name: Ignan }
-  - { id: infernal, name: Infernal }
-  - { id: orc, name: Orc }
-  - { id: sylvan, name: Sylvan }
-  - { id: terran, name: Terran }
-  - { id: undercommon, name: Undercommon }
+  - id: common
+    name: Common
+    spokenBy: Humans and the core races
+    summary: The everyday trade tongue most humanoids use to talk across racial lines.
+  - id: abyssal
+    name: Abyssal
+    spokenBy: Demons and other chaotic evil outsiders
+    summary: A harsh, guttural tongue of the chaotic evil planes, full of threats and curses.
+  - id: aklo
+    name: Aklo
+    spokenBy: Derros, inhuman or otherworldly monsters, evil fey
+    summary: An ancient, unsettling language of alien and otherworldly beings.
+  - id: aquan
+    name: Aquan
+    spokenBy: Aquatic creatures, water-based creatures
+    summary: The flowing elemental tongue of water creatures.
+  - id: auran
+    name: Auran
+    spokenBy: Flying creatures, air-based creatures
+    summary: The breathy elemental tongue of air creatures and many fliers.
+  - id: celestial
+    name: Celestial
+    spokenBy: Angels and other good outsiders
+    summary: The musical language of the good-aligned planes.
+  - id: draconic
+    name: Draconic
+    spokenBy: Dragons, reptilian humanoids
+    summary: An old, sibilant tongue of dragons and many reptilian peoples.
+  - id: druidic
+    name: Druidic
+    secret: true
+    spokenBy: Druids only
+    summary: A secret language that druids learn with their class and may not teach to anyone else.
+  - id: dwarven
+    name: Dwarven
+    spokenBy: Dwarves
+    summary: A blunt, consonant-heavy tongue rich in words for stone, metal and craft.
+  - id: elven
+    name: Elven
+    spokenBy: Elves, half-elves
+    summary: A fluid, melodic language with a long written tradition.
+  - id: giant
+    name: Giant
+    spokenBy: Cyclopses, ettins, giants, ogres, trolls
+    summary: The booming shared tongue of giants and their brutish kin.
+  - id: gnoll
+    name: Gnoll
+    spokenBy: Gnolls
+    summary: A yipping, barking language of gnolls.
+  - id: gnome
+    name: Gnome
+    spokenBy: Gnomes
+    summary: A quick, inventive tongue that readily borrows words from other languages.
+  - id: goblin
+    name: Goblin
+    spokenBy: Bugbears, goblins, hobgoblins
+    summary: The coarse common speech of goblinoids.
+  - id: halfling
+    name: Halfling
+    spokenBy: Halflings
+    summary: A homely tongue halflings use among family and friends.
+  - id: ignan
+    name: Ignan
+    spokenBy: Fire-based creatures
+    summary: The crackling elemental tongue of fire creatures.
+  - id: infernal
+    name: Infernal
+    spokenBy: Devils and other lawful evil outsiders
+    summary: The precise, legalistic language of devils and their contracts.
+  - id: orc
+    name: Orc
+    spokenBy: Orcs, half-orcs
+    summary: A harsh, guttural language of orcs.
+  - id: sylvan
+    name: Sylvan
+    spokenBy: Centaurs, fey creatures, plant creatures, unicorns
+    summary: The lilting tongue of fey and creatures of the wild.
+  - id: terran
+    name: Terran
+    spokenBy: Earth-based creatures
+    summary: The grinding elemental tongue of earth creatures.
+  - id: undercommon
+    name: Undercommon
+    spokenBy: Drow, duergar, morlocks, svirfneblin
+    summary: The trade tongue of peoples who live deep underground.

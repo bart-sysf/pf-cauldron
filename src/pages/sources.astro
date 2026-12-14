@@ -2,7 +2,7 @@
 export const prerender = true;
 import '@fontsource-variable/bitter';
 import '../styles/builder.css';
-import { acgProvenance, adventurersArmory2Provenance, adventurersArmoryProvenance, apgProvenance, arcaneAnthologyProvenance, argProvenance, carrionCrownProvenance, divineAnthologyProvenance, dungeoneersHandbookProvenance, openGameLicense, provenance, ucProvenance, ucaProvenance, ueProvenance, uiProvenance, umProvenance, uwProvenance } from '../catalog/notices';
+import { acgProvenance, adventurersArmory2Provenance, adventurersArmoryProvenance, apgProvenance, arcaneAnthologyProvenance, argProvenance, bestiaryProvenance, bestiary2Provenance, bestiary6Provenance, carrionCrownProvenance, divineAnthologyProvenance, dungeoneersHandbookProvenance, openGameLicense, provenance, ucProvenance, ucaProvenance, ueProvenance, uiProvenance, umProvenance, uwProvenance } from '../catalog/notices';
 import AppIcons from '../components/AppIcons.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import Wordmark from '../components/Wordmark.astro';
@@ -25,7 +25,7 @@ import SiteFooter from '../components/SiteFooter.astro';
     </header>
     <main class="app-shell sources-page">
       <h1>Rules sources and license</h1>
-      <p>Core Rulebook, Advanced Player's Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic, Ultimate Campaign, Ultimate Intrigue and Ultimate Wilderness catalogs for Pathfinder First Edition, and the optional Carrion Crown campaign traits, Dungeoneer's Handbook weapon properties, Adventurer's Armory 1 and 2 equipment, and Arcane Anthology and Divine Anthology rules.</p>
+      <p>Core Rulebook, Advanced Player's Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic, Ultimate Campaign, Ultimate Intrigue and Ultimate Wilderness catalogs for Pathfinder First Edition, the Bestiary, Bestiary 2 and Bestiary 6 languages, and the optional Carrion Crown campaign traits, Dungeoneer's Handbook weapon properties, Adventurer's Armory 1 and 2 equipment, and Arcane Anthology and Divine Anthology rules.</p>
       <section class="community-use-notice" aria-labelledby="community-use-heading">
         <h2 id="community-use-heading">Paizo Community Use Policy</h2>
         <p>
@@ -60,6 +60,12 @@ import SiteFooter from '../components/SiteFooter.astro';
         <pre>{uwProvenance}</pre>
         <h3 id="advanced-race-guide">Advanced Race Guide</h3>
         <pre>{argProvenance}</pre>
+        <h3 id="bestiary-languages">Bestiary languages</h3>
+        <pre>{bestiaryProvenance}</pre>
+        <h3 id="bestiary-2-languages">Bestiary 2 languages</h3>
+        <pre>{bestiary2Provenance}</pre>
+        <h3 id="bestiary-6-languages">Bestiary 6 languages</h3>
+        <pre>{bestiary6Provenance}</pre>
         <h3 id="advanced-class-guide">Advanced Class Guide</h3>
         <pre>{acgProvenance}</pre>
         <h3>Carrion Crown Player's Guide</h3>

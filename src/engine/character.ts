@@ -467,6 +467,18 @@ interface AbilityResult {
   modifier: number | null;
 }
 
+/** Total saved ranks per skill: the level 1 rank plus every rank bought at an advancement level. */
+export function savedSkillRanks(choices: Pick<CharacterChoices, 'skillRanks' | 'advancement'>): Record<string, number> {
+  const total: Record<string, number> = {};
+  for (const [id, rank] of Object.entries(choices.skillRanks ?? {})) if (rank === 1) total[id] = 1;
+  for (const entry of choices.advancement ?? []) {
+    for (const [id, rank] of Object.entries(entry.skillRanks ?? {})) {
+      if (Number.isInteger(rank) && rank >= 0) total[id] = (total[id] ?? 0) + rank;
+    }
+  }
+  return total;
+}
+
 export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   const generation = evaluateAbilityGeneration(choices);
   const issues: CharacterIssue[] = [...generation.issues];
@@ -520,7 +532,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   }
   const choiceEvaluator = makeChoiceEvaluator(catalog, oldLevelPicks(choices), {
     race, characterClass, favoredAtStart: Boolean(characterClass && favored.includes(characterClass.id)), traits,
-    activeStates: choices.activeStates ?? [],
+    activeStates: choices.activeStates ?? [], skillRanks: savedSkillRanks(choices),
   });
   const automaticEffects: SourcedEffect[] = [
     ...raceEffects(race, traits.replaced).map((effect) => ({ effect, source: race!.name })),

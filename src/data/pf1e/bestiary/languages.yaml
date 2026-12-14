@@ -1,0 +1,28 @@
+# Pathfinder RPG Bestiary languages, collected from the legacy PRD.
+# Open Game Content under the OGL 1.0a. See PROVENANCE.md.
+kind: languages
+entries:
+  - id: cyclops
+    name: Cyclops
+    spokenBy: Cyclopses
+    summary: The ancient language of cyclopses, who also speak Giant.
+  - id: dark-folk
+    name: Dark Folk
+    spokenBy: Dark creepers, dark stalkers and other dark folk
+    summary: A whispering tongue the dark folk use among themselves.
+  - id: necril
+    name: Necril
+    spokenBy: Many intelligent undead
+    summary: A muttering language of the dead and of those who deal with them.
+  - id: sphinx
+    name: Sphinx
+    spokenBy: Sphinxes
+    summary: The language sphinxes prefer among themselves. Most also speak Common and Draconic.
+  - id: treant
+    name: Treant
+    spokenBy: Treants
+    summary: The slow, rumbling speech of treants.
+  - id: vegepygmy
+    name: Vegepygmy
+    spokenBy: Vegepygmies
+    summary: "Not spoken: vegepygmies communicate with rhythmic taps, beats and clicks."
