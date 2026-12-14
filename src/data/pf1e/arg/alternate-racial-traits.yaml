@@ -1,0 +1,108 @@
+# Advanced Race Guide alternate racial traits for elf, catfolk and merfolk. Collected 2026-12-14 from the legacy PRD
+# (https://legacy.aonprd.com/advancedRaceGuide/), Open Game Content under the OGL 1.0a.
+kind: choice-options
+entries:
+  - id: arg-elf-arcane-focus
+    name: "Arcane Focus"
+    groupId: alternate-racial-traits
+    grantId: apg-elf-alternate-traits
+    replaces: [elf-weapon-familiarity]
+    note: "+2 racial bonus on concentration checks to cast arcane spells defensively."
+    prerequisites: [{ kind: race, id: elf }]
+    effects: []
+  - id: arg-elf-darkvision
+    name: "Darkvision"
+    groupId: alternate-racial-traits
+    grantId: apg-elf-alternate-traits
+    replaces: [elf-low-light-vision]
+    note: "Darkvision 60 ft., but light sensitivity."
+    prerequisites: [{ kind: race, id: elf }]
+    effects: []
+  - id: arg-elf-elemental-resistance
+    name: "Elemental Resistance"
+    groupId: alternate-racial-traits
+    grantId: apg-elf-alternate-traits
+    replaces: [elf-elven-immunities]
+    note: "Resistance 5 to one chosen element: acid, cold, electricity or fire."
+    prerequisites: [{ kind: race, id: elf }]
+    effects: []
+  - id: arg-elf-envoy
+    name: "Envoy"
+    groupId: alternate-racial-traits
+    grantId: apg-elf-alternate-traits
+    replaces: [elf-elven-magic]
+    note: "With Intelligence 11 or higher: comprehend languages, detect magic, detect poison and read magic once per day each."
+    prerequisites: [{ kind: race, id: elf }]
+    effects: []
+  - id: arg-elf-fleet-footed
+    name: "Fleet-Footed"
+    groupId: alternate-racial-traits
+    grantId: apg-elf-alternate-traits
+    replaces: [elf-keen-senses, elf-weapon-familiarity]
+    note: "Run as a bonus feat and +2 racial bonus on initiative."
+    prerequisites: [{ kind: race, id: elf }]
+    effects: []
+  - id: arg-elf-urbanite
+    name: "Urbanite"
+    groupId: alternate-racial-traits
+    grantId: apg-elf-alternate-traits
+    replaces: [elf-keen-senses]
+    note: "+2 racial bonus on Diplomacy to gather information and Sense Motive to get a hunch."
+    prerequisites: [{ kind: race, id: elf }]
+    effects: []
+  - id: arg-catfolk-cats-claws
+    name: "Cat's Claws"
+    groupId: alternate-racial-traits
+    grantId: arg-catfolk-alternate-traits
+    replaces: [catfolk-natural-hunter]
+    note: "Two primary claw attacks."
+    prerequisites: [{ kind: race, id: catfolk }]
+    effects: []
+  - id: arg-catfolk-clever-cat
+    name: "Clever Cat"
+    groupId: alternate-racial-traits
+    grantId: arg-catfolk-alternate-traits
+    replaces: [catfolk-natural-hunter]
+    note: "+2 racial bonus on Bluff, Diplomacy and Sense Motive."
+    prerequisites: [{ kind: race, id: catfolk }]
+    effects: []
+  - id: arg-catfolk-climber
+    name: "Climber"
+    groupId: alternate-racial-traits
+    grantId: arg-catfolk-alternate-traits
+    replaces: [catfolk-sprinter]
+    note: "Climb speed 20 ft. and +8 racial bonus on Climb."
+    prerequisites: [{ kind: race, id: catfolk }]
+    effects: []
+  - id: arg-catfolk-nimble-faller
+    name: "Nimble Faller"
+    groupId: alternate-racial-traits
+    grantId: arg-catfolk-alternate-traits
+    replaces: [catfolk-sprinter]
+    note: "+1 CMD against trip, and you land on your feet after a fall."
+    prerequisites: [{ kind: race, id: catfolk }]
+    effects: []
+  - id: arg-catfolk-scent
+    name: "Scent"
+    groupId: alternate-racial-traits
+    grantId: arg-catfolk-alternate-traits
+    replaces: [catfolk-low-light-vision]
+    note: "Scent."
+    prerequisites: [{ kind: race, id: catfolk }]
+    effects: []
+  - id: arg-merfolk-darkvision
+    name: "Darkvision"
+    groupId: alternate-racial-traits
+    grantId: arg-merfolk-alternate-traits
+    replaces: [merfolk-low-light-vision]
+    note: "Darkvision 60 ft., but light sensitivity."
+    prerequisites: [{ kind: race, id: merfolk }]
+    effects: []
+  - id: arg-merfolk-seasinger
+    name: "Seasinger"
+    groupId: alternate-racial-traits
+    grantId: arg-merfolk-alternate-traits
+    replaces: [merfolk-low-light-vision]
+    note: "+2 racial bonus on Perform (sing), and +1 to the DC of language-dependent spells."
+    prerequisites: [{ kind: race, id: merfolk }]
+    effects: []

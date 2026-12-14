@@ -27,7 +27,7 @@ describe('APG source', () => {
     const apg = (kind: 'feats' | 'spells') => coreCatalog[kind].filter(({ id }) => coreCatalog.sourceByKind[kind][id] === 'Pathfinder RPG Advanced Player\'s Guide');
     expect(apg('feats')).toHaveLength(162);
     expect(apg('spells')).toHaveLength(252);
-    expect(coreCatalog.choiceOptions.filter(({ replaces }) => replaces)).toHaveLength(50);
+    expect(coreCatalog.choiceOptions.filter(({ id, replaces }) => replaces && coreCatalog.sourceIdByKind['choice-options'][id] === 'apg')).toHaveLength(50);
     expect(coreCatalog.choiceOptions.filter(({ id, favored }) => favored && !id.startsWith('acg-'))).toHaveLength(51);
   });
 

@@ -30,3 +30,25 @@ entries:
     allowance: { kind: fixed, count: 1 }
     pool: { kind: options }
     required: true
+  - id: arg-catfolk-alternate-traits
+    name: Catfolk alternate racial traits
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: catfolk }
+    allowance: { kind: fixed, count: 3 }
+    pool: { kind: options }
+    required: false
+  - id: arg-merfolk-alternate-traits
+    name: Merfolk alternate racial traits
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: merfolk }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: false
+  - id: arg-elf-elemental-resistance-element
+    name: Elemental Resistance element
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: elf }
+    requiresOption: arg-elf-elemental-resistance
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true

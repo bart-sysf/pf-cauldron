@@ -13,7 +13,7 @@ entries:
     name: Elf alternate racial traits
     groupId: alternate-racial-traits
     owner: { kind: race, id: elf }
-    allowance: { kind: fixed, count: 2 }
+    allowance: { kind: fixed, count: 5 }
     pool: { kind: options }
     required: false
   - id: apg-gnome-alternate-traits

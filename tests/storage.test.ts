@@ -32,6 +32,19 @@ it('keeps subdomain selections, preparations and counters in storage and file ex
     .toMatchObject({ ok: true, choices });
 });
 
+it('round-trips ARG alternate racial trait picks through storage and file exports', async () => {
+  const storage = setup().make();
+  const choices: CharacterChoices = {
+    ...draft(), raceId: 'elf', classId: 'fighter',
+    picks: { 'apg-elf-alternate-traits': ['arg-elf-envoy', 'arg-elf-fleet-footed'], 'arg-elf-elemental-resistance-element': ['arg-elf-elemental-resistance-fire'] },
+  };
+  expect(await storage.create('envoy', choices)).toMatchObject({ ok: true });
+  expect(await storage.load('envoy')).toMatchObject({ status: 'restored', record: { choices } });
+  const record = storage.exportRecord('envoy', choices);
+  expect(storage.readImport(JSON.stringify(exportDocument(record, '1.64.3', new Date('2026-12-14T10:00:00Z')))))
+    .toMatchObject({ ok: true, choices });
+});
+
 it('round-trips grit, restoration, the starter award and transactional deed purchases', async () => {
   const { make } = setup();
   const at = '2026-11-30T10:00:00Z';

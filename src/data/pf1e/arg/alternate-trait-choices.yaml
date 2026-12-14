@@ -1,0 +1,27 @@
+# Advanced Race Guide elf Elemental Resistance element choice.
+kind: choice-options
+entries:
+  - id: arg-elf-elemental-resistance-acid
+    name: "Acid"
+    groupId: alternate-trait-choices
+    grantId: arg-elf-elemental-resistance-element
+    prerequisites: []
+    effects: [{ kind: defense, defense: resist, label: acid, value: 5 }]
+  - id: arg-elf-elemental-resistance-cold
+    name: "Cold"
+    groupId: alternate-trait-choices
+    grantId: arg-elf-elemental-resistance-element
+    prerequisites: []
+    effects: [{ kind: defense, defense: resist, label: cold, value: 5 }]
+  - id: arg-elf-elemental-resistance-electricity
+    name: "Electricity"
+    groupId: alternate-trait-choices
+    grantId: arg-elf-elemental-resistance-element
+    prerequisites: []
+    effects: [{ kind: defense, defense: resist, label: electricity, value: 5 }]
+  - id: arg-elf-elemental-resistance-fire
+    name: "Fire"
+    groupId: alternate-trait-choices
+    grantId: arg-elf-elemental-resistance-element
+    prerequisites: []
+    effects: [{ kind: defense, defense: resist, label: fire, value: 5 }]
