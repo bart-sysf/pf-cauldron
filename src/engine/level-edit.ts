@@ -1,6 +1,8 @@
 import type { Catalog } from '../catalog/types';
 import { evaluateCharacter, type AdvancementEntry, type CharacterChoices } from './character';
 import { baseProgression, evaluateAdvancement } from './progression';
+import { castingLevel } from './spell-progression';
+import { isExtractCaster } from './extracts';
 
 /** Evaluates a replacement for choices.advancement[index] against the character before that level. */
 export function evaluateLevelEdit(catalog: Catalog, choices: CharacterChoices, index: number, draft: AdvancementEntry) {
@@ -31,8 +33,30 @@ export interface ClassLevelRow {
   casterLevel: number | null;
 }
 
+/** Casting levels each spellcasting prestige class adds, as the replay assigns them. */
+function castingAdvances(catalog: Catalog, choices: CharacterChoices) {
+  const advances = new Map<string, number>();
+  const targets = new Map<string, string[]>();
+  const held: string[] = choices.classId ? [choices.classId] : [];
+  for (const { classId, castingClassId } of choices.advancement) {
+    const entry = catalog.classes.find(({ id }) => id === classId);
+    if (entry?.advancesSpellcasting) {
+      if (!targets.has(classId)) {
+        targets.set(classId, held.filter((id) => !isExtractCaster(id)
+          && catalog.classes.find((candidate) => candidate.id === id)?.progression?.casting));
+      }
+      const options = targets.get(classId)!;
+      const chosen = options.find((id) => id === castingClassId) ?? (options.length === 1 ? options[0] : undefined);
+      if (chosen) advances.set(chosen, (advances.get(chosen) ?? 0) + 1);
+    }
+    if (!held.includes(classId)) held.push(classId);
+  }
+  return advances;
+}
+
 /** One row per class, in the order the classes were first taken, with its own base attack and base saves. */
 export function classLevelRows(catalog: Catalog, choices: CharacterChoices): ClassLevelRow[] {
+  const advances = castingAdvances(catalog, choices);
   const taken = new Map<string, number[]>();
   [choices.classId, ...choices.advancement.map(({ classId }) => classId)].forEach((classId, index) => {
     if (classId) taken.set(classId, [...taken.get(classId) ?? [], index + 1]);
@@ -51,7 +75,8 @@ export function classLevelRows(catalog: Catalog, choices: CharacterChoices): Cla
     return {
       id, name: entry?.name ?? id, level, levels: runs.join(', '),
       ...(entry ? baseProgression(entry, level) : { bab: 0, fort: 0, ref: 0, will: 0 }),
-      casterLevel: casting && level >= casting.firstLevel ? level - casting.casterLevelOffset : null,
+      casterLevel: casting && castingLevel(level, advances.get(id) ?? 0) >= casting.firstLevel
+        ? castingLevel(level, advances.get(id) ?? 0) - casting.casterLevelOffset : null,
     };
   });
 }

@@ -770,6 +770,7 @@ export function evaluateSheet(input: SheetInput) {
     let extraUses = 0;
     let extraDc = 0;
     const adjustedValues: Record<string, number> = {};
+    const adjustedDice: Record<string, number> = {};
     const notes: { label: string; text: string }[] = [];
     const atWill = feature.uses?.atWillFrom !== undefined && level >= feature.uses.atWillFrom;
     for (const entry of mine) {
@@ -786,10 +787,15 @@ export function evaluateSheet(input: SheetInput) {
       }
       if (effect.value && effect.amount !== undefined) {
         const target = feature.values?.find(({ label, amount }) => label === effect.value && amount !== undefined);
+        const diceTarget = feature.values?.find(({ label, dice }) => label === effect.value && dice !== undefined);
         if (target) {
           const amount = amountOf(effect.amount, entry);
           adjustedValues[target.label] = (adjustedValues[target.label] ?? 0) + amount;
           if (amount) adjustments.push(`${source} ${signed(amount)} ${target.label.toLowerCase()}`);
+        } else if (diceTarget?.dice) {
+          const amount = amountOf(effect.amount, entry);
+          adjustedDice[diceTarget.label] = (adjustedDice[diceTarget.label] ?? 0) + amount;
+          if (amount) adjustments.push(`${source} ${signed(amount)}d${diceTarget.dice.sides}`);
         }
       }
       if (effect.note) notes.push({ label: source, text: effect.note });
@@ -799,7 +805,10 @@ export function evaluateSheet(input: SheetInput) {
     const dc = base === undefined || base === null ? base : base + extraDc;
     const rendered = (feature.values ?? []).flatMap((value) => {
       const extra = adjustedValues[value.label];
-      return renderValue(extra ? { ...value, amount: addAmount(value.amount!, extra) } : value, level, featureMods, size, totalLevel) ?? [];
+      const dice = adjustedDice[value.label];
+      const adjusted = extra ? { ...value, amount: addAmount(value.amount!, extra) }
+        : dice ? { ...value, dice: { ...value.dice!, count: addAmount(value.dice!.count, dice) } } : value;
+      return renderValue(adjusted, level, featureMods, size, totalLevel) ?? [];
     });
     const sharedRage = sharedRageLevel && feature.id === 'barbarian-rage' ? sharedRageLevel : 0;
     const minimum = feature.minimumAbility;

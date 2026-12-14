@@ -908,7 +908,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
               <label for="character-class">Class</label>
               <SearchableSelect id="character-class" :model-value="choices.classId" @update:model-value="chooseClass" search-label="Search classes"
                 placeholder="Select a class" :disabled="committed" :aria-describedby="issue('class') ? 'class-error' : undefined"
-                :options="catalogOptions(catalog.classes, choices.classId)" />
+                :options="catalogOptions(catalog.classes.filter(({ prestige, id }) => !prestige || id === choices.classId), choices.classId)" />
               <p v-if="committed" class="section-note">Class and favored classes were set when this character advanced. You can still change the choices below.</p>
               <p v-if="issue('class')" id="class-error" class="section-note">{{ issue('class') }}</p>
               <p v-if="isExtractCaster(choices.classId)" class="section-note">Formulae require Intelligence of at least 10 plus their level. If your historical Intelligence is below 11, no opening formula choice is available; improve the score to recover it.</p>
@@ -922,7 +922,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
               <label for="character-favored">Second favored class</label>
               <SearchableSelect id="character-favored" :model-value="secondFavored" search-label="Search favored classes"
                 placeholder="Choose a second favored class" :disabled="committed" :aria-describedby="issue('favored-classes') ? 'favored-error' : 'favored-note'"
-                :options="catalog.classes.filter(({ id }) => id !== choices.classId).map(({ id, name }) => ({ value: id, label: name }))"
+                :options="catalog.classes.filter(({ id, prestige }) => id !== choices.classId && !prestige).map(({ id, name }) => ({ value: id, label: name }))"
                 @update:model-value="choices.favoredClassIds = withSecondFavored(choices.classId, $event)" />
               <p id="favored-note" class="section-note">Half-elves have two favored classes. Your starting class, {{ current.characterClass.name }}, is the first.</p>
               <p v-if="issue('favored-classes')" id="favored-error" class="section-note">{{ issue('favored-classes') }}</p>

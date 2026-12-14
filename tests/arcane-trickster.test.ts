@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
 import { coreCatalog } from '../src/catalog/core';
+import { loadCatalog } from '../src/catalog/load';
+import { files } from './catalog-files';
 import {
   createCharacter, evaluateCharacter, type AdvancementEntry, type CharacterChoices,
 } from '../src/engine/character';
@@ -66,9 +68,14 @@ const watched = ['class', 'prestige', 'alignment', 'casting-class'];
 const watch = (issues: { field: string; message: string }[]) => issues.filter(({ field }) => watched.includes(field));
 const apply = (choices: CharacterChoices, draft: AdvancementEntry) =>
   evaluateAdvancement(coreCatalog, choices, evaluateCharacter(coreCatalog, choices), draft);
-/** The base character with `count` Arcane Trickster levels advancing the wizard. */
-const withTrickster = (count: number, castingClassId = 'wizard') => build([...repeat(3, 'rogue'), ...repeat(3, 'wizard'), ...repeat(count, trickster)],
-  { entries: Object.fromEntries(Array.from({ length: count }, (_, index) => [index + 7, { castingClassId }])) });
+/** The base character with `count` Arcane Trickster levels advancing the wizard: a prefix of one long build. */
+const longest = (castingClassId: string) => build([...repeat(3, 'rogue'), ...repeat(3, 'wizard'), ...repeat(10, trickster)],
+  { entries: Object.fromEntries(Array.from({ length: 10 }, (_, index) => [index + 7, { castingClassId }])) });
+let cached: CharacterChoices | undefined;
+const withTrickster = (count: number): CharacterChoices => {
+  cached ??= longest('wizard');
+  return { ...cached, advancement: cached.advancement.slice(0, 5 + count) };
+};
 const sheet = (choices: CharacterChoices) => evaluateCharacter(coreCatalog, choices);
 const history = (choices: CharacterChoices, id: string) => sheet(choices).progression.classHistory.find((entry) => entry.id === id);
 const view = (choices: CharacterChoices, name: string) => sheet(choices).features.find((feature) => feature.name === name);
@@ -88,7 +95,7 @@ it('defines the Core Rulebook class with its saves and attack bonus', () => {
   expect(table.map(({ fort }) => fort)).toEqual([0, 1, 1, 1, 2, 2, 2, 3, 3, 3]);
   expect(table.map(({ ref }) => ref)).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
   expect(table.map(({ will }) => will)).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
-  expect(coreCatalog.classes[0].id).toBe(trickster);
+  expect(loadCatalog(files()).classes[0].id).toBe(trickster);
 });
 
 it('does not allow a prestige class as the starting class', () => {
@@ -148,9 +155,9 @@ it('does not count ranks bought at the same level', () => {
 
 it('checks the requirements when a level is edited, and never on replay', () => {
   const choices = withTrickster(2);
-  expect(watch(evaluateLevelEdit(coreCatalog, choices, 6, choices.advancement[6]).issues)).toEqual([]);
+  expect(watch(evaluateLevelEdit(coreCatalog, choices, 5, choices.advancement[5]).issues)).toEqual([]);
   const early = build([...repeat(2, 'rogue'), ...repeat(4, 'wizard'), trickster], { entries: { 7: { castingClassId: 'wizard' } } });
-  expect(watch(evaluateLevelEdit(coreCatalog, early, 6, early.advancement[5]).issues.filter(({ field }) => field !== 'class')))
+  expect(watch(evaluateLevelEdit(coreCatalog, early, 5, early.advancement[5]).issues.filter(({ field }) => field !== 'class')))
     .toEqual([{ field: 'prestige', message: 'Requires sneak attack +2d6.' }]);
   // Replay keeps the saved level: the character still advances the wizard.
   expect(sheet(early).issues.filter(({ field }) => field === 'prestige')).toEqual([]);
@@ -209,7 +216,7 @@ it('shows the Arcane Trickster features and counters', () => {
   expect(view(at(9), 'Invisible thief')).toMatchObject({ uses: '9 rounds/day', usesMax: 9, usesPer: 'rounds' });
   expect(view(at(9), 'Surprise spells')).toBeUndefined();
   expect(view(at(10), 'Surprise spells')?.summary).toMatch(/sneak attack damage/);
-  expect(view(at(10), 'Sneak attack')?.values).toContainEqual({ label: 'Extra damage', text: '5d6' });
+  expect(view(at(10), 'Sneak attack')?.values).toContainEqual({ label: 'Extra damage', text: '7d6' });
 });
 
 it('keeps the character without prestige levels unchanged', () => {

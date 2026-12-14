@@ -1,6 +1,8 @@
 import type { OwnedEffect } from './effects';
 import { isWeaponProficient } from './proficiency';
 import { castingScoreBonus, highestCastableLevel, learnableSpellLevel, type ListAddition } from './spell-progression';
+import { arcaneClasses } from './spell-items';
+import { evaluateScale } from './scale';
 import { subdomainRagePowerPrefix } from './domains';
 import { abilityNames, type AbilityId, type Catalog, type CharacterClass, type Feat, type Prerequisite } from '../catalog/types';
 import { isExtractCaster } from './extracts';
@@ -25,6 +27,8 @@ export interface RuleContext {
   selected?: ReadonlySet<string>;
   /** Spells that feats and picks add to each class's list, by class id. */
   listAdditions?: ReadonlyMap<string, ReadonlyMap<string, ListAddition>>;
+  /** Effective casting level of each class: its level plus the levels prestige classes advance. */
+  castingLevels?: ReadonlyMap<string, number>;
 }
 
 export const ruleId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -54,10 +58,33 @@ function castingClasses(catalog: Catalog, context: RuleContext) {
     if (!cls || !casting || isExtractCaster(classId)) return [];
     const score = context.abilities?.[casting.ability]?.score ?? null;
     const bonus = castingScoreBonus(context.owned ?? [], classId, (id) => context.features?.has(id) ?? false);
-    const highest = highestCastableLevel(cls, level, score === null ? null : score + bonus);
+    const highest = highestCastableLevel(cls, context.castingLevels?.get(classId) ?? level, score === null ? null : score + bonus);
     return highest >= 0 ? [{ cls, highest, prepared: casting.mode !== 'known' }] : [];
   });
 }
+/** Sneak attack dice from every class's sneak attack, plus the dice modifiers owned features add to it. */
+export function sneakAttackDice(catalog: Catalog, context: RuleContext) {
+  if (!context.features?.has('sneak-attack')) return 0;
+  const mine = catalog.features.filter(({ source }) => source.kind === 'class' && 'featureId' in source
+    && source.featureId === 'sneak-attack' && context.classLevels?.has(source.classId));
+  const modifiers = { str: null, dex: null, con: null, int: null, wis: null, cha: null };
+  let total = 0;
+  for (const feature of mine) {
+    const dice = feature.values?.find(({ label }) => label === 'Extra damage')?.dice;
+    if (feature.source.kind !== 'class' || !dice) continue;
+    total += evaluateScale(dice.count, { level: context.classLevels!.get(feature.source.classId)!, totalLevel: context.level, modifiers }) ?? 0;
+  }
+  const ids = new Set(mine.map(({ id }) => id));
+  for (const { effect } of context.owned ?? []) {
+    if (effect.kind !== 'feature-modifier' || effect.value !== 'Extra damage' || !effect.amount
+      || !effect.features.some((id) => ids.has(id))) continue;
+    const owner = catalog.features.find((feature) => feature.effects.includes(effect));
+    if (owner?.source.kind !== 'class') continue;
+    total += evaluateScale(effect.amount, { level: context.classLevels?.get(owner.source.classId) ?? 0, totalLevel: context.level, modifiers }) ?? 0;
+  }
+  return total;
+}
+
 const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
 
 /** A class that grants a proficiency counts as having the proficiency feat, e.g. a fighter's Shield Proficiency. */
@@ -186,9 +213,13 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
       }
       break;
     case 'castable-spell-level':
-      if (!castingClasses(catalog, context).some(({ highest, prepared }) => highest >= rule.value && (!rule.prepared || prepared))) {
-        return `Requires the ability to ${rule.prepared ? 'prepare' : 'cast'} ${ordinal(rule.value)}-level spells.`;
+      if (!castingClasses(catalog, context).some(({ cls, highest, prepared }) =>
+        highest >= rule.value && (!rule.prepared || prepared) && (!rule.arcane || arcaneClasses.includes(cls.id)))) {
+        return `Requires the ability to ${rule.prepared ? 'prepare' : 'cast'} ${ordinal(rule.value)}-level ${rule.arcane ? 'arcane ' : ''}spells.`;
       }
+      break;
+    case 'sneak-attack-dice':
+      if (sneakAttackDice(catalog, context) < rule.value) return `Requires sneak attack +${rule.value}d6.`;
       break;
     case 'castable-spell': {
       const classes = castingClasses(catalog, context);
@@ -218,7 +249,7 @@ export function classEligibility(catalog: Catalog, characterClass: CharacterClas
   const issue = (message: string, field = 'alignment') => ({ field, message });
   switch (characterClass.progression?.alignment) {
     case 'nonlawful':
-      if (!alignment || alignment.startsWith('Lawful')) return issue('Barbarians require a nonlawful alignment.');
+      if (!alignment || alignment.startsWith('Lawful')) return issue(`${characterClass.name}s require a nonlawful alignment.`);
       break;
     case 'neutral-axis':
       if (!alignment.includes('Neutral')) return issue('Druids require a neutral alignment on at least one axis.');
