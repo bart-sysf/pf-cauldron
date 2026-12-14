@@ -106,3 +106,1083 @@ entries:
     note: "+2 racial bonus on Perform (sing), and +1 to the DC of language-dependent spells."
     prerequisites: [{ kind: race, id: merfolk }]
     effects: []
+  - id: arg-dwarf-giant-hunter
+    name: "Giant Hunter"
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-hatred]
+    note: "Hit humanoids of the giant subtype more reliably (+1 attack) and track them better (+2 Survival)."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: arg-dwarf-minesight
+    name: "Minesight"
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-darkvision]
+    note: "Darkvision 90 ft., but -2 on saves against light effects. Bright light dazzles you; apply that yourself."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: arg-dwarf-mountaineer
+    name: "Mountaineer"
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-stability]
+    note: "Immune to altitude sickness. You keep your Dexterity bonus to AC while climbing or crossing narrow or slippery surfaces; apply that yourself."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: arg-dwarf-rock-stepper
+    name: "Rock Stepper"
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-stonecunning]
+    note: "Take 5-foot steps through difficult terrain from rubble, broken ground or steep stairs. Apply that yourself."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: arg-dwarf-sky-sentinel
+    name: "Sky Sentinel"
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-defensive-training, dwarf-hatred, dwarf-stonecunning]
+    note: "Against flying creatures: +1 racial attack, +2 dodge AC and +2 Perception. Enemies lose their higher-ground attack bonus; apply that yourself."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: arg-dwarf-surface-survivalist
+    name: "Surface Survivalist"
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-darkvision]
+    note: "Choose hot or cold climate. You treat that climate and the wind category for being checked or blown away as one step less severe; apply that yourself."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: arg-dwarf-wyrmscourged
+    name: "Wyrmscourged"
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-defensive-training, dwarf-hatred, dwarf-stonecunning]
+    note: "Against dragons: +1 attack, +2 dodge AC, +2 saves against their abilities and +2 Knowledge (arcana) to identify them. You may make that check untrained; apply that yourself."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: arg-gnome-bond-to-the-land
+    name: "Bond to the Land"
+    groupId: alternate-racial-traits
+    grantId: apg-gnome-alternate-traits
+    replaces: [gnome-defensive-training, gnome-hatred]
+    note: "Choose a terrain: +2 dodge AC while you are in it. The choice stays for play."
+    prerequisites: [{ kind: race, id: gnome }]
+    effects: []
+  - id: arg-gnome-darkvision
+    name: "Darkvision"
+    groupId: alternate-racial-traits
+    grantId: apg-gnome-alternate-traits
+    replaces: [gnome-low-light-vision, gnome-keen-senses]
+    note: "Darkvision 60 ft."
+    prerequisites: [{ kind: race, id: gnome }]
+    effects: []
+  - id: arg-gnome-explorer
+    name: "Explorer"
+    groupId: alternate-racial-traits
+    grantId: apg-gnome-alternate-traits
+    replaces: [gnome-hatred, gnome-obsessive]
+    note: "+2 racial Climb and +2 racial on one Knowledge skill you choose."
+    prerequisites: [{ kind: race, id: gnome }]
+    effects: []
+  - id: arg-gnome-fell-magic
+    name: "Fell Magic"
+    groupId: alternate-racial-traits
+    grantId: apg-gnome-alternate-traits
+    replaces: [gnome-gnome-magic]
+    note: "With Wisdom 11 or higher, cast Bleed, Chill Touch, Detect Poison and Touch of Fatigue once per day each. You also add +1 to the DC of necromancy spells; apply that yourself."
+    prerequisites: [{ kind: race, id: gnome }]
+    effects: []
+  - id: arg-gnome-knack-with-poison
+    name: "Knack with Poison"
+    groupId: alternate-racial-traits
+    grantId: apg-gnome-alternate-traits
+    replaces: [gnome-illusion-resistance, gnome-obsessive]
+    note: "+2 racial Fortitude against poison and +2 Craft (alchemy) when making poison, with +2 more on Fortitude after accidental exposure while applying or readying it."
+    prerequisites: [{ kind: race, id: gnome }]
+    effects: []
+  - id: arg-half-elf-drow-blooded
+    name: "Drow-Blooded"
+    groupId: alternate-racial-traits
+    grantId: apg-half-elf-alternate-traits
+    replaces: [half-elf-low-light-vision]
+    note: "Darkvision 60 ft., but light blindness. Apply that yourself."
+    prerequisites: [{ kind: race, id: half-elf }]
+    effects: []
+  - id: arg-half-elf-drow-magic
+    name: "Drow Magic"
+    groupId: alternate-racial-traits
+    grantId: apg-half-elf-alternate-traits
+    replaces: [half-elf-adaptability, half-elf-multitalented]
+    note: "Cast dancing lights, darkness and faerie fire once per day each at a caster level equal to your character level."
+    prerequisites: [{ kind: race, id: half-elf }]
+    effects: []
+  - id: arg-half-elf-wary
+    name: "Wary"
+    groupId: alternate-racial-traits
+    grantId: apg-half-elf-alternate-traits
+    replaces: [half-elf-keen-senses]
+    note: "+1 racial on Sense Motive and Bluff."
+    prerequisites: [{ kind: race, id: half-elf }]
+    effects: []
+  - id: arg-half-orc-acute-darkvision
+    name: "Acute Darkvision"
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-orc-ferocity]
+    note: "Darkvision 90 ft."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: arg-half-orc-city-raised
+    name: "City-Raised"
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-weapon-familiarity]
+    note: "Proficient with the whip and longsword, and +2 racial Knowledge (local)."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: arg-half-orc-forest-walker
+    name: "Forest Walker"
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-darkvision]
+    note: "Low-light vision and +2 racial Climb."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: arg-half-orc-shamans-apprentice
+    name: "Shaman's Apprentice"
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-intimidating]
+    note: "Gain Endurance as a bonus feat."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: arg-half-orc-skilled
+    name: "Skilled"
+    groupId: alternate-racial-traits
+    grantId: apg-half-orc-alternate-traits
+    replaces: [half-orc-darkvision]
+    note: "+1 skill rank at 1st level and each level after it."
+    prerequisites: [{ kind: race, id: half-orc }]
+    effects: []
+  - id: arg-halfling-adaptable-luck
+    name: "Adaptable Luck"
+    groupId: alternate-racial-traits
+    grantId: apg-halfling-alternate-traits
+    replaces: [halfling-halfling-luck]
+    note: "Three times per day, add +2 luck to one ability check, attack, save or skill check before you roll, or +1 after. Apply it yourself."
+    prerequisites: [{ kind: race, id: halfling }]
+    effects: []
+  - id: arg-halfling-ingratiating
+    name: "Ingratiating"
+    groupId: alternate-racial-traits
+    grantId: apg-halfling-alternate-traits
+    replaces: [halfling-keen-senses, halfling-sure-footed]
+    note: "+2 on Craft and Profession checks and +2 on one Perform skill you choose. Every Perform skill becomes a class skill."
+    prerequisites: [{ kind: race, id: halfling }]
+    effects: []
+  - id: arg-halfling-shiftless
+    name: "Shiftless"
+    groupId: alternate-racial-traits
+    grantId: apg-halfling-alternate-traits
+    replaces: [halfling-sure-footed]
+    note: "+2 racial Bluff and Sleight of Hand, and Sleight of Hand is a class skill."
+    prerequisites: [{ kind: race, id: halfling }]
+    effects: []
+  - id: arg-human-heart-of-the-mountains
+    name: "Heart of the Mountains"
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-skilled]
+    note: "+2 racial Climb, and +2 racial Acrobatics on narrow or uneven surfaces. You are acclimated to high altitude; apply that yourself."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []
+  - id: arg-human-heart-of-the-sea
+    name: "Heart of the Sea"
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-skilled]
+    note: "+2 racial Profession (sailor) and Swim, both class skills. You hold your breath twice as long and gain +4 concentration underwater; apply that yourself."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []
+  - id: arg-human-heart-of-the-slums
+    name: "Heart of the Slums"
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-skilled]
+    note: "+2 racial Sleight of Hand and Stealth, and +4 racial Survival in urban or underground areas. Roll twice against disease and take the better result; apply that yourself."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []
+  - id: arg-human-heart-of-the-snows
+    name: "Heart of the Snows"
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-skilled]
+    note: "+2 racial Fortitude against cold climate, +2 racial CMD against trip, and +2 racial on checks and saves to avoid slipping or falling. Treat cold climate as one category less severe; apply that yourself."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []
+  - id: arg-human-heart-of-the-sun
+    name: "Heart of the Sun"
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-skilled]
+    note: "+2 racial Fortitude against hot climate, and against poison or distraction from swarms and vermin. Treat hot climate as one category less severe; apply that yourself."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []
+  - id: arg-human-silver-tongued
+    name: "Silver Tongued"
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-skilled]
+    note: "+2 racial Diplomacy and Bluff. Attitude shifts can reach up to three steps; apply that yourself."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []
+  - id: arg-aasimar-celestial-crusader
+    name: "Celestial Crusader"
+    groupId: alternate-racial-traits
+    grantId: arg-aasimar-alternate-traits
+    replaces: [aasimar-celestial-resistance, aasimar-skilled]
+    note: "+1 insight attack and AC against evil outsiders, and +2 racial Knowledge (planes) and Spellcraft to identify them, their items or effects. You may make those checks untrained; apply that yourself."
+    prerequisites: [{ kind: race, id: aasimar }]
+    effects: []
+  - id: arg-aasimar-deathless-spirit
+    name: "Deathless Spirit"
+    groupId: alternate-racial-traits
+    grantId: arg-aasimar-alternate-traits
+    replaces: [aasimar-celestial-resistance]
+    note: "Negative energy resistance 5 and +2 racial saves against death, energy drain, negative energy and necromancy spells and spell-like abilities. Negative levels do not cost you HP; apply that yourself."
+    prerequisites: [{ kind: race, id: aasimar }]
+    effects: []
+  - id: arg-aasimar-exalted-resistance
+    name: "Exalted Resistance"
+    groupId: alternate-racial-traits
+    grantId: arg-aasimar-alternate-traits
+    replaces: [aasimar-celestial-resistance]
+    note: "Spell resistance of 5 + your character level against spells and spell-like abilities with the evil descriptor and those of evil outsiders. Apply it yourself."
+    prerequisites: [{ kind: race, id: aasimar }]
+    effects: []
+  - id: arg-aasimar-halo
+    name: "Halo"
+    groupId: alternate-racial-traits
+    grantId: arg-aasimar-alternate-traits
+    replaces: [aasimar-darkvision]
+    note: "Light at will, centered on your head. While it is lit: +2 circumstance Intimidate against evil creatures and +2 circumstance on saves against blindness and dazzling. Apply the light yourself."
+    prerequisites: [{ kind: race, id: aasimar }]
+    effects: []
+  - id: arg-aasimar-heavenborn
+    name: "Heavenborn"
+    groupId: alternate-racial-traits
+    grantId: arg-aasimar-alternate-traits
+    replaces: [aasimar-skilled, aasimar-daylight]
+    note: "+2 Knowledge (planes). Your good and light spells have +1 caster level; apply that yourself."
+    prerequisites: [{ kind: race, id: aasimar }]
+    effects: []
+  - id: arg-aasimar-immortal-spark
+    name: "Immortal Spark"
+    groupId: alternate-racial-traits
+    grantId: arg-aasimar-alternate-traits
+    replaces: [aasimar-skilled, aasimar-daylight]
+    note: "+2 Knowledge (history), +2 saves against death effects, and Lesser Age Resistance once per day."
+    prerequisites: [{ kind: race, id: aasimar }]
+    effects: []
+  - id: arg-aasimar-incorruptible
+    name: "Incorruptible"
+    groupId: alternate-racial-traits
+    grantId: arg-aasimar-alternate-traits
+    replaces: [aasimar-daylight]
+    note: "Cast Corruption Resistance against evil once per day. It lasts one hour per level when cast on yourself; apply that yourself."
+    prerequisites: [{ kind: race, id: aasimar }]
+    effects: []
+  - id: arg-dhampir-dayborn
+    name: "Dayborn"
+    groupId: alternate-racial-traits
+    grantId: arg-dhampir-alternate-traits
+    replaces: [dhampir-detect-undead, dhampir-light-sensitivity]
+    note: "You lose Detect Undead and your light sensitivity."
+    prerequisites: [{ kind: race, id: dhampir }]
+    effects: []
+  - id: arg-dhampir-fangs
+    name: "Fangs"
+    groupId: alternate-racial-traits
+    grantId: arg-dhampir-alternate-traits
+    replaces: [dhampir-detect-undead]
+    note: "Bite for 1d3 damage in a grapple, or as a standard action against an opponent unable to defend itself. Apply it yourself."
+    prerequisites: [{ kind: race, id: dhampir }]
+    effects: []
+  - id: arg-dhampir-vampiric-empathy
+    name: "Vampiric Empathy"
+    groupId: alternate-racial-traits
+    grantId: arg-dhampir-alternate-traits
+    replaces: [dhampir-manipulative]
+    note: "+2 racial Diplomacy with bats, rats and wolves. You can communicate with them as with speak with animals at half your Hit Dice, and they start indifferent; apply that yourself."
+    prerequisites: [{ kind: race, id: dhampir }]
+    effects: []
+  - id: arg-drow-ambitious-schemer
+    name: "Ambitious Schemer"
+    groupId: alternate-racial-traits
+    grantId: arg-drow-alternate-traits
+    replaces: [drow-keen-senses]
+    note: "Choose Bluff or Diplomacy: it becomes a class skill and gains +2 racial."
+    prerequisites: [{ kind: race, id: drow }]
+    effects: []
+  - id: arg-drow-ancestral-grudge
+    name: "Ancestral Grudge"
+    groupId: alternate-racial-traits
+    grantId: arg-drow-alternate-traits
+    replaces: [drow-poison-use]
+    note: "+1 attack against humanoids of the dwarf or elf subtype, other than drow."
+    prerequisites: [{ kind: race, id: drow }]
+    effects: []
+  - id: arg-drow-blasphemous-covenant
+    name: "Blasphemous Covenant"
+    groupId: alternate-racial-traits
+    grantId: arg-drow-alternate-traits
+    replaces: [drow-keen-senses, drow-poison-use]
+    note: "+2 Diplomacy against unbound demons. Summoned demons gain +2 HP per Hit Die and Planar Ally costs 20% less for demons; apply that yourself."
+    prerequisites: [{ kind: race, id: drow }]
+    effects: []
+  - id: arg-drow-seducer
+    name: "Seducer"
+    groupId: alternate-racial-traits
+    grantId: arg-drow-alternate-traits
+    replaces: [drow-immunities]
+    note: "With Wisdom 15 or higher, cast charm person once per day at a caster level equal to your character level. Your enchantment spells and spell-like abilities have +1 DC; apply that yourself."
+    prerequisites: [{ kind: race, id: drow }]
+    effects: []
+  - id: arg-drow-surface-infiltrator
+    name: "Surface Infiltrator"
+    groupId: alternate-racial-traits
+    grantId: arg-drow-alternate-traits
+    replaces: [drow-darkvision, drow-light-blindness]
+    note: "Low-light vision instead of darkvision, and no light blindness. Your spell-like abilities remain."
+    prerequisites: [{ kind: race, id: drow }]
+    effects: []
+  - id: arg-fetchling-emissary
+    name: "Emissary"
+    groupId: alternate-racial-traits
+    grantId: arg-fetchling-alternate-traits
+    replaces: [fetchling-shadow-blending]
+    note: "Once per day, roll a Bluff or Diplomacy check twice and take the better result. Apply it yourself."
+    prerequisites: [{ kind: race, id: fetchling }]
+    effects: []
+  - id: arg-fetchling-shadow-magic
+    name: "Shadow Magic"
+    groupId: alternate-racial-traits
+    grantId: arg-fetchling-alternate-traits
+    replaces: [fetchling-skilled]
+    note: "+1 racial DC for your illusion spells of the shadow subschool. Apply it yourself."
+    prerequisites: [{ kind: race, id: fetchling }]
+    effects: []
+  - id: arg-fetchling-world-walker
+    name: "World Walker"
+    groupId: alternate-racial-traits
+    grantId: arg-fetchling-alternate-traits
+    replaces: [fetchling-skilled]
+    note: "+2 racial Stealth, +1 racial Knowledge (nature) and +1 racial Knowledge (local)."
+    prerequisites: [{ kind: race, id: fetchling }]
+    effects: []
+  - id: arg-goblin-city-scavenger
+    name: "City Scavenger"
+    groupId: alternate-racial-traits
+    grantId: arg-goblin-alternate-traits
+    replaces: [goblin-skilled]
+    note: "+2 racial Perception and Survival. You can forage in cities; apply that yourself."
+    prerequisites: [{ kind: race, id: goblin }]
+    effects: []
+  - id: arg-goblin-eat-anything
+    name: "Eat Anything"
+    groupId: alternate-racial-traits
+    grantId: arg-goblin-alternate-traits
+    replaces: [goblin-skilled]
+    note: "+4 Survival when foraging and +4 racial saves against effects that nauseate or sicken."
+    prerequisites: [{ kind: race, id: goblin }]
+    effects: []
+  - id: arg-goblin-hard-head-big-teeth
+    name: "Hard Head, Big Teeth"
+    groupId: alternate-racial-traits
+    grantId: arg-goblin-alternate-traits
+    replaces: [goblin-skilled]
+    note: "A primary bite attack that deals 1d6 damage for a Medium goblin."
+    prerequisites: [{ kind: race, id: goblin }]
+    effects: []
+  - id: arg-goblin-over-sized-ears
+    name: "Over-Sized Ears"
+    groupId: alternate-racial-traits
+    grantId: arg-goblin-alternate-traits
+    replaces: [goblin-skilled]
+    note: "+4 Perception."
+    prerequisites: [{ kind: race, id: goblin }]
+    effects: []
+  - id: arg-goblin-tree-runner
+    name: "Tree Runner"
+    groupId: alternate-racial-traits
+    grantId: arg-goblin-alternate-traits
+    replaces: [goblin-skilled]
+    note: "+4 racial Acrobatics and Climb."
+    prerequisites: [{ kind: race, id: goblin }]
+    effects: []
+  - id: arg-hobgoblin-battle-hardened
+    name: "Battle-Hardened"
+    groupId: alternate-racial-traits
+    grantId: arg-hobgoblin-alternate-traits
+    replaces: [hobgoblin-sneaky]
+    note: "+1 CMD."
+    prerequisites: [{ kind: race, id: hobgoblin }]
+    effects: []
+  - id: arg-hobgoblin-engineer
+    name: "Engineer"
+    groupId: alternate-racial-traits
+    grantId: arg-hobgoblin-alternate-traits
+    replaces: [hobgoblin-sneaky]
+    note: "+2 racial Craft (alchemy) and Knowledge (engineering)."
+    prerequisites: [{ kind: race, id: hobgoblin }]
+    effects: []
+  - id: arg-hobgoblin-fearsome
+    name: "Fearsome"
+    groupId: alternate-racial-traits
+    grantId: arg-hobgoblin-alternate-traits
+    replaces: [hobgoblin-sneaky]
+    note: "+4 racial Intimidate."
+    prerequisites: [{ kind: race, id: hobgoblin }]
+    effects: []
+  - id: arg-hobgoblin-magehunter
+    name: "Magehunter"
+    groupId: alternate-racial-traits
+    grantId: arg-hobgoblin-alternate-traits
+    replaces: [hobgoblin-sneaky]
+    note: "+2 racial Spellcraft to identify a spell being cast and +1 racial attack against creatures casting arcane spells. Spell-like abilities alone do not qualify."
+    prerequisites: [{ kind: race, id: hobgoblin }]
+    effects: []
+  - id: arg-hobgoblin-pit-boss
+    name: "Pit Boss"
+    groupId: alternate-racial-traits
+    grantId: arg-hobgoblin-alternate-traits
+    replaces: [hobgoblin-sneaky]
+    note: "Proficient with the whip, and +1 racial CMB to disarm or trip with a whip."
+    prerequisites: [{ kind: race, id: hobgoblin }]
+    effects: []
+  - id: arg-hobgoblin-scarred
+    name: "Scarred"
+    groupId: alternate-racial-traits
+    grantId: arg-hobgoblin-alternate-traits
+    replaces: [hobgoblin-darkvision]
+    note: "+1 natural armor."
+    prerequisites: [{ kind: race, id: hobgoblin }]
+    effects: []
+  - id: arg-hobgoblin-slave-hunter
+    name: "Slave Hunter"
+    groupId: alternate-racial-traits
+    grantId: arg-hobgoblin-alternate-traits
+    replaces: [hobgoblin-sneaky]
+    note: "+2 racial Survival and +2 racial Fortitude against disease."
+    prerequisites: [{ kind: race, id: hobgoblin }]
+    effects: []
+  - id: arg-hobgoblin-unfit
+    name: "Unfit"
+    groupId: alternate-racial-traits
+    grantId: arg-hobgoblin-alternate-traits
+    replaces: [hobgoblin-sneaky]
+    note: "+1 racial Bluff and Diplomacy, and proficiency with one martial weapon you choose."
+    prerequisites: [{ kind: race, id: hobgoblin }]
+    effects: []
+  - id: arg-ifrit-desert-mirage
+    name: "Desert Mirage"
+    groupId: alternate-racial-traits
+    grantId: arg-ifrit-alternate-traits
+    replaces: [ifrit-fire-affinity]
+    note: "+2 racial Stealth in deserts and +2 racial saves against starvation and thirst."
+    prerequisites: [{ kind: race, id: ifrit }]
+    effects: []
+  - id: arg-ifrit-efreeti-magic
+    name: "Efreeti Magic"
+    groupId: alternate-racial-traits
+    grantId: arg-ifrit-alternate-traits
+    replaces: [ifrit-burning-hands]
+    note: "Once per day, cast enlarge person or reduce person (your choice when you spend the use) at a caster level equal to your character level. It can affect other ifrits."
+    prerequisites: [{ kind: race, id: ifrit }]
+    effects: []
+  - id: arg-ifrit-fire-in-the-blood
+    name: "Fire in the Blood"
+    groupId: alternate-racial-traits
+    grantId: arg-ifrit-alternate-traits
+    replaces: [ifrit-fire-affinity]
+    note: "Keep a daily pool of 2 HP per level. When you are exposed to fire damage, even damage resistance stops, you gain fast healing 2 for one round and spend the healed amount from the pool. Apply it yourself."
+    prerequisites: [{ kind: race, id: ifrit }]
+    effects: []
+  - id: arg-ifrit-fire-insight
+    name: "Fire Insight"
+    groupId: alternate-racial-traits
+    grantId: arg-ifrit-alternate-traits
+    replaces: [ifrit-fire-affinity]
+    note: "Your fire-subtype summons from Summon Monster or Summon Nature's Ally last two additional rounds. Apply it yourself."
+    prerequisites: [{ kind: race, id: ifrit }]
+    effects: []
+  - id: arg-ifrit-fire-starter
+    name: "Fire-Starter"
+    groupId: alternate-racial-traits
+    grantId: arg-ifrit-alternate-traits
+    replaces: [ifrit-fire-affinity]
+    note: "After you first ignite a creature, gain +1 morale to your next attack, skill or ability check, or save made by the end of the next round. Apply it yourself."
+    prerequisites: [{ kind: race, id: ifrit }]
+    effects: []
+  - id: arg-ifrit-forge-hardened
+    name: "Forge-Hardened"
+    groupId: alternate-racial-traits
+    grantId: arg-ifrit-alternate-traits
+    replaces: [ifrit-burning-hands]
+    note: "+2 racial Craft (armor) and Craft (weapons), and +2 racial saves against fatigue and exhaustion."
+    prerequisites: [{ kind: race, id: ifrit }]
+    effects: []
+  - id: arg-ifrit-hypnotic
+    name: "Hypnotic"
+    groupId: alternate-racial-traits
+    grantId: arg-ifrit-alternate-traits
+    replaces: [ifrit-fire-affinity]
+    note: "Your fascinating effects have +1 DC. Once per day, force a target to reroll its save as an immediate action, declared before you see the result, and use the second roll. Apply it yourself."
+    prerequisites: [{ kind: race, id: ifrit }]
+    effects: []
+  - id: arg-ifrit-wildfire-heart
+    name: "Wildfire Heart"
+    groupId: alternate-racial-traits
+    grantId: arg-ifrit-alternate-traits
+    replaces: [ifrit-energy-resistance]
+    note: "+4 racial initiative."
+    prerequisites: [{ kind: race, id: ifrit }]
+    effects: []
+  - id: arg-kobold-beast-bond
+    name: "Beast Bond"
+    groupId: alternate-racial-traits
+    grantId: arg-kobold-alternate-traits
+    replaces: [kobold-crafty]
+    note: "+2 racial Handle Animal and Ride, both class skills."
+    prerequisites: [{ kind: race, id: kobold }]
+    effects: []
+  - id: arg-kobold-dragon-scaled
+    name: "Dragon-Scaled"
+    groupId: alternate-racial-traits
+    grantId: arg-kobold-alternate-traits
+    replaces: [kobold-armor]
+    note: "Choose a scale color for resistance 5: black or green acid, blue electricity, red fire, white cold."
+    prerequisites: [{ kind: race, id: kobold }]
+    effects: []
+  - id: arg-kobold-gliding-wings
+    name: "Gliding Wings"
+    groupId: alternate-racial-traits
+    grantId: arg-kobold-alternate-traits
+    replaces: [kobold-crafty]
+    note: "A DC 15 Fly check lets you fall as with feather fall. A second DC 15 Fly check lets you glide 5 feet horizontally per 20 feet fallen. Apply it yourself."
+    prerequisites: [{ kind: race, id: kobold }]
+    effects: []
+  - id: arg-kobold-jester
+    name: "Jester"
+    groupId: alternate-racial-traits
+    grantId: arg-kobold-alternate-traits
+    replaces: [kobold-crafty]
+    note: "+2 racial Diplomacy and every Perform skill, all class skills."
+    prerequisites: [{ kind: race, id: kobold }]
+    effects: []
+  - id: arg-orc-dayrunner
+    name: "Dayrunner"
+    groupId: alternate-racial-traits
+    grantId: arg-orc-alternate-traits
+    replaces: [orc-light-sensitivity]
+    note: "No light sensitivity, but -2 on ranged attacks."
+    prerequisites: [{ kind: race, id: orc }]
+    effects: []
+  - id: arg-orc-smeller
+    name: "Smeller"
+    groupId: alternate-racial-traits
+    grantId: arg-orc-alternate-traits
+    replaces: [orc-ferocity, orc-weapon-familiarity]
+    note: "Scent at half the usual range."
+    prerequisites: [{ kind: race, id: orc }]
+    effects: []
+  - id: arg-orc-squalid
+    name: "Squalid"
+    groupId: alternate-racial-traits
+    grantId: arg-orc-alternate-traits
+    replaces: [orc-ferocity]
+    note: "+2 racial saves against disease, nausea and sickened effects."
+    prerequisites: [{ kind: race, id: orc }]
+    effects: []
+  - id: arg-oread-crystalline-form
+    name: "Crystalline Form"
+    groupId: alternate-racial-traits
+    grantId: arg-oread-alternate-traits
+    replaces: [oread-earth-affinity]
+    note: "+2 racial AC against rays. Once per day, deflect a ray as with Deflect Arrows. Apply it yourself."
+    prerequisites: [{ kind: race, id: oread }]
+    effects: []
+  - id: arg-oread-earth-insight
+    name: "Earth Insight"
+    groupId: alternate-racial-traits
+    grantId: arg-oread-alternate-traits
+    replaces: [oread-earth-affinity]
+    note: "Your earth-subtype summons from Summon Monster or Summon Nature's Ally last two additional rounds. Apply it yourself."
+    prerequisites: [{ kind: race, id: oread }]
+    effects: []
+  - id: arg-oread-ferrous-growth
+    name: "Ferrous Growth"
+    groupId: alternate-racial-traits
+    grantId: arg-oread-alternate-traits
+    replaces: [oread-magic-stone]
+    note: "Once per day, turn touched mundane iron or steel into an object of up to 10 pounds. It holds its shape for up to ten minutes and ends if broken or destroyed. Apply it yourself."
+    prerequisites: [{ kind: race, id: oread }]
+    effects: []
+  - id: arg-oread-granite-skin
+    name: "Granite Skin"
+    groupId: alternate-racial-traits
+    grantId: arg-oread-alternate-traits
+    replaces: [oread-energy-resistance]
+    note: "+1 natural armor."
+    prerequisites: [{ kind: race, id: oread }]
+    effects: []
+  - id: arg-oread-mountain-born
+    name: "Mountain-Born"
+    groupId: alternate-racial-traits
+    grantId: arg-oread-alternate-traits
+    replaces: [oread-magic-stone]
+    note: "+2 racial Acrobatics on narrow ledges and +2 racial saves against altitude fatigue and sickness."
+    prerequisites: [{ kind: race, id: oread }]
+    effects: []
+  - id: arg-oread-stone-in-the-blood
+    name: "Stone in the Blood"
+    groupId: alternate-racial-traits
+    grantId: arg-oread-alternate-traits
+    replaces: [oread-earth-affinity]
+    note: "Keep a daily pool of 2 HP per level. When you are exposed to acid damage, even damage resistance stops, you gain fast healing 2 for one round and spend the healed amount from the pool. Apply it yourself."
+    prerequisites: [{ kind: race, id: oread }]
+    effects: []
+  - id: arg-oread-treacherous-earth
+    name: "Treacherous Earth"
+    groupId: alternate-racial-traits
+    grantId: arg-oread-alternate-traits
+    replaces: [oread-magic-stone]
+    note: "Once per day, turn a touched patch of earth, rough stone or sand within a 10-foot radius into difficult terrain for one minute per level. Apply it yourself."
+    prerequisites: [{ kind: race, id: oread }]
+    effects: []
+  - id: arg-ratfolk-cornered-fury
+    name: "Cornered Fury"
+    groupId: alternate-racial-traits
+    grantId: arg-ratfolk-alternate-traits
+    replaces: [ratfolk-swarming]
+    note: "+2 racial melee attack and AC when at half HP or less with no conscious ally within 30 feet."
+    prerequisites: [{ kind: race, id: ratfolk }]
+    effects: []
+  - id: arg-ratfolk-scent
+    name: "Scent"
+    groupId: alternate-racial-traits
+    grantId: arg-ratfolk-alternate-traits
+    replaces: [ratfolk-tinker]
+    note: "Scent, but -2 Perception when sight or hearing is the main sense involved."
+    prerequisites: [{ kind: race, id: ratfolk }]
+    effects: []
+  - id: arg-ratfolk-skulk
+    name: "Skulk"
+    groupId: alternate-racial-traits
+    grantId: arg-ratfolk-alternate-traits
+    replaces: [ratfolk-tinker]
+    note: "+2 racial Stealth. Hiding from a creature you just distracted with Bluff takes -5 instead of -10; apply that yourself."
+    prerequisites: [{ kind: race, id: ratfolk }]
+    effects: []
+  - id: arg-ratfolk-unnatural
+    name: "Unnatural"
+    groupId: alternate-racial-traits
+    grantId: arg-ratfolk-alternate-traits
+    replaces: [ratfolk-rodent-empathy]
+    note: "+2 dodge AC against animals, but -4 on Charisma-based skills when affecting animals. Animals start one attitude step worse; apply that yourself."
+    prerequisites: [{ kind: race, id: ratfolk }]
+    effects: []
+  - id: arg-sylph-air-insight
+    name: "Air Insight"
+    groupId: alternate-racial-traits
+    grantId: arg-sylph-alternate-traits
+    replaces: [sylph-air-affinity]
+    note: "Your air-subtype summons from Summon Monster or Summon Nature's Ally last two additional rounds. Apply it yourself."
+    prerequisites: [{ kind: race, id: sylph }]
+    effects: []
+  - id: arg-sylph-breeze-kissed
+    name: "Breeze-Kissed"
+    groupId: alternate-racial-traits
+    grantId: arg-sylph-alternate-traits
+    replaces: [sylph-air-affinity]
+    note: "+2 racial AC against ranged nonmagical attacks while your winds are active. Once per day, send a gust to bull rush or trip a creature within 30 feet. The winds are a swift-action toggle and fade for 24 hours after the gust. Apply it yourself."
+    prerequisites: [{ kind: race, id: sylph }]
+    effects: []
+  - id: arg-sylph-like-the-wind
+    name: "Like the Wind"
+    groupId: alternate-racial-traits
+    grantId: arg-sylph-alternate-traits
+    replaces: [sylph-energy-resistance]
+    note: "+5 ft. land speed before armor and load adjustments."
+    prerequisites: [{ kind: race, id: sylph }]
+    effects: []
+  - id: arg-sylph-sky-speaker
+    name: "Sky Speaker"
+    groupId: alternate-racial-traits
+    grantId: arg-sylph-alternate-traits
+    replaces: [sylph-feather-fall]
+    note: "Cast speak with animals once per day at a caster level equal to your character level, only with birds and other flying animals."
+    prerequisites: [{ kind: race, id: sylph }]
+    effects: []
+  - id: arg-sylph-storm-in-the-blood
+    name: "Storm in the Blood"
+    groupId: alternate-racial-traits
+    grantId: arg-sylph-alternate-traits
+    replaces: [sylph-air-affinity]
+    note: "Keep a daily pool of 2 HP per level. When you are exposed to electricity damage, even damage resistance stops, you gain fast healing 2 for one round and spend the healed amount from the pool. Apply it yourself."
+    prerequisites: [{ kind: race, id: sylph }]
+    effects: []
+  - id: arg-sylph-thunderous-resilience
+    name: "Thunderous Resilience"
+    groupId: alternate-racial-traits
+    grantId: arg-sylph-alternate-traits
+    replaces: [sylph-energy-resistance]
+    note: "Sonic resistance 5."
+    prerequisites: [{ kind: race, id: sylph }]
+    effects: []
+  - id: arg-sylph-weather-savvy
+    name: "Weather Savvy"
+    groupId: alternate-racial-traits
+    grantId: arg-sylph-alternate-traits
+    replaces: [sylph-feather-fall]
+    note: "Spend a full-round action to predict the local nonmagical weather for the next 24 hours. Apply it yourself."
+    prerequisites: [{ kind: race, id: sylph }]
+    effects: []
+  - id: arg-sylph-whispering-wind
+    name: "Whispering Wind"
+    groupId: alternate-racial-traits
+    grantId: arg-sylph-alternate-traits
+    replaces: [sylph-feather-fall]
+    note: "+4 racial Stealth."
+    prerequisites: [{ kind: race, id: sylph }]
+    effects: []
+  - id: arg-tengu-carrion-sense
+    name: "Carrion Sense"
+    groupId: alternate-racial-traits
+    grantId: arg-tengu-alternate-traits
+    replaces: [tengu-gifted-linguist]
+    note: "Scent, but only for corpses and creatures at half HP or less."
+    prerequisites: [{ kind: race, id: tengu }]
+    effects: []
+  - id: arg-tengu-glide
+    name: "Glide"
+    groupId: alternate-racial-traits
+    grantId: arg-tengu-alternate-traits
+    replaces: [tengu-gifted-linguist]
+    note: "A DC 15 Fly check lets you fall as with feather fall. A second DC 15 Fly check lets you glide 5 feet horizontally per 20 feet fallen. Apply it yourself."
+    prerequisites: [{ kind: race, id: tengu }]
+    effects: []
+  - id: arg-tiefling-beguiling-liar
+    name: "Beguiling Liar"
+    groupId: alternate-racial-traits
+    grantId: arg-tiefling-alternate-traits
+    replaces: [tiefling-skilled]
+    note: "+4 racial Bluff to convince someone of a lie."
+    prerequisites: [{ kind: race, id: tiefling }]
+    effects: []
+  - id: arg-tiefling-fiendish-sprinter
+    name: "Fiendish Sprinter"
+    groupId: alternate-racial-traits
+    grantId: arg-tiefling-alternate-traits
+    replaces: [tiefling-skilled]
+    note: "+10 ft. racial speed when you charge, run or withdraw."
+    prerequisites: [{ kind: race, id: tiefling }]
+    effects: []
+  - id: arg-tiefling-maw-or-claw
+    name: "Maw or Claw"
+    groupId: alternate-racial-traits
+    grantId: arg-tiefling-alternate-traits
+    replaces: [tiefling-darkness]
+    note: "Choose a primary bite (1d6 Medium) or two primary claws (1d4 Medium)."
+    prerequisites: [{ kind: race, id: tiefling }]
+    effects: []
+  - id: arg-tiefling-prehensile-tail
+    name: "Prehensile Tail"
+    groupId: alternate-racial-traits
+    grantId: arg-tiefling-alternate-traits
+    replaces: [tiefling-fiendish-sorcery]
+    note: "Retrieve small stowed objects with your tail as a swift action. You cannot use it to wield a weapon. Apply it yourself."
+    prerequisites: [{ kind: race, id: tiefling }]
+    effects: []
+  - id: arg-tiefling-scaled-skin
+    name: "Scaled Skin"
+    groupId: alternate-racial-traits
+    grantId: arg-tiefling-alternate-traits
+    replaces: [tiefling-fiendish-resistance]
+    note: "+1 natural armor and resistance 5 to one element you choose: cold, electricity or fire."
+    prerequisites: [{ kind: race, id: tiefling }]
+    effects: []
+  - id: arg-tiefling-soul-seer
+    name: "Soul Seer"
+    groupId: alternate-racial-traits
+    grantId: arg-tiefling-alternate-traits
+    replaces: [tiefling-darkness, tiefling-fiendish-sorcery]
+    note: "Cast deathwatch at will. Apply it yourself; there is nothing to count."
+    prerequisites: [{ kind: race, id: tiefling }]
+    effects: []
+  - id: arg-tiefling-vestigial-wings
+    name: "Vestigial Wings"
+    groupId: alternate-racial-traits
+    grantId: arg-tiefling-alternate-traits
+    replaces: [tiefling-skilled]
+    note: "+4 racial Fly. The wings give no fly speed."
+    prerequisites: [{ kind: race, id: tiefling }]
+    effects: []
+  - id: arg-undine-acid-breath
+    name: "Acid Breath"
+    groupId: alternate-racial-traits
+    grantId: arg-undine-alternate-traits
+    replaces: [undine-hydraulic-push]
+    note: "Once per day, breathe a 5-foot cone of acid for 1d8 damage per two levels, up to 5d8. Reflex half; you roll the damage and adjudicate targets."
+    prerequisites: [{ kind: race, id: undine }]
+    effects: []
+  - id: arg-undine-deepsight
+    name: "Deepsight"
+    groupId: alternate-racial-traits
+    grantId: arg-undine-alternate-traits
+    replaces: [undine-darkvision]
+    note: "Darkvision 120 ft., but only underwater."
+    prerequisites: [{ kind: race, id: undine }]
+    effects: []
+  - id: arg-undine-flesh-chameleon
+    name: "Flesh Chameleon"
+    groupId: alternate-racial-traits
+    grantId: arg-undine-alternate-traits
+    replaces: [undine-energy-resistance]
+    note: "+4 Disguise while using this trait to look human. Switching to a human skin tone takes a standard action; reverting is a free action."
+    prerequisites: [{ kind: race, id: undine }]
+    effects: []
+  - id: arg-undine-hydrated-vitality
+    name: "Hydrated Vitality"
+    groupId: alternate-racial-traits
+    grantId: arg-undine-alternate-traits
+    replaces: [undine-water-affinity]
+    note: "Keep a daily pool of 2 HP per level. When you are fully immersed in natural fresh, salt or brackish water, you gain fast healing 2 for one round and spend the healed amount from the pool. Stagnant, poisoned or trapped water does not count. Apply it yourself."
+    prerequisites: [{ kind: race, id: undine }]
+    effects: []
+  - id: arg-undine-nereid-fascination
+    name: "Nereid Fascination"
+    groupId: alternate-racial-traits
+    grantId: arg-undine-alternate-traits
+    replaces: [undine-hydraulic-push]
+    note: "Once per day, as a standard action, fascinate humanoids within 20 feet for half your level in rounds (minimum 1). Will negates. Apply it yourself."
+    prerequisites: [{ kind: race, id: undine }]
+    effects: []
+  - id: arg-undine-ooze-breath
+    name: "Ooze Breath"
+    groupId: alternate-racial-traits
+    grantId: arg-undine-alternate-traits
+    replaces: [undine-hydraulic-push]
+    note: "Once per day, breathe a 5-foot cone of ooze for 1d4 damage per two levels, up to 5d4, and sicken for three rounds. A successful Reflex save halves the damage and avoids sickened. You roll the damage and adjudicate targets."
+    prerequisites: [{ kind: race, id: undine }]
+    effects: []
+  - id: arg-undine-terrain-chameleon
+    name: "Terrain Chameleon"
+    groupId: alternate-racial-traits
+    grantId: arg-undine-alternate-traits
+    replaces: [undine-energy-resistance]
+    note: "+4 Stealth underwater while you use your coloration. Starting it takes a standard action and ending it is free."
+    prerequisites: [{ kind: race, id: undine }]
+    effects: []
+  - id: arg-undine-water-sense
+    name: "Water Sense"
+    groupId: alternate-racial-traits
+    grantId: arg-undine-alternate-traits
+    replaces: [undine-energy-resistance]
+    note: "Blindsense 30 ft. against creatures touching the same body of water."
+    prerequisites: [{ kind: race, id: undine }]
+    effects: []
+  - id: arg-duergar-blood-enmity
+    name: "Blood Enmity"
+    groupId: alternate-racial-traits
+    grantId: arg-duergar-alternate-traits
+    replaces: [duergar-invisibility]
+    note: "+1 attack against humanoids of the dwarf or elf subtype. You keep enlarge person."
+    prerequisites: [{ kind: race, id: duergar }]
+    effects: []
+  - id: arg-duergar-daysighted
+    name: "Daysighted"
+    groupId: alternate-racial-traits
+    grantId: arg-duergar-alternate-traits
+    replaces: [duergar-darkvision, duergar-light-sensitivity]
+    note: "Darkvision 60 ft. and no light sensitivity."
+    prerequisites: [{ kind: race, id: duergar }]
+    effects: []
+  - id: arg-duergar-deep-magic
+    name: "Deep Magic"
+    groupId: alternate-racial-traits
+    grantId: arg-duergar-alternate-traits
+    replaces: [duergar-enlarge-person, duergar-invisibility]
+    note: "+2 racial on caster level checks to overcome spell resistance and on dispel checks. Apply it yourself."
+    prerequisites: [{ kind: race, id: duergar }]
+    effects: []
+  - id: arg-gillman-riverfolk
+    name: "Riverfolk"
+    groupId: alternate-racial-traits
+    grantId: arg-gillman-alternate-traits
+    replaces: [gillman-water-dependent]
+    note: "You no longer need to stay immersed, but you are vulnerable to fire. Apply the extra fire damage yourself."
+    prerequisites: [{ kind: race, id: gillman }]
+    effects: []
+  - id: arg-gillman-slimehunter
+    name: "Slimehunter"
+    groupId: alternate-racial-traits
+    grantId: arg-gillman-alternate-traits
+    replaces: [gillman-enchantment-resistance]
+    note: "+2 racial saves against spells, spell-like abilities and supernatural abilities of aboleths."
+    prerequisites: [{ kind: race, id: gillman }]
+    effects: []
+  - id: arg-grippli-glider
+    name: "Glider"
+    groupId: alternate-racial-traits
+    grantId: arg-grippli-alternate-traits
+    replaces: [grippli-swamp-stride]
+    note: "Treat falls as half the distance and steer horizontally up to half the vertical distance. You need to react, with neither heavy armor nor a heavy load. Apply it yourself."
+    prerequisites: [{ kind: race, id: grippli }]
+    effects: []
+  - id: arg-grippli-jumper
+    name: "Jumper"
+    groupId: alternate-racial-traits
+    grantId: arg-grippli-alternate-traits
+    replaces: [grippli-camouflage]
+    note: "Treat Acrobatics jumps as having a running start. Apply it yourself."
+    prerequisites: [{ kind: race, id: grippli }]
+    effects: []
+  - id: arg-grippli-princely
+    name: "Princely"
+    groupId: alternate-racial-traits
+    grantId: arg-grippli-alternate-traits
+    replaces: [grippli-swamp-stride, grippli-weapon-familiarity]
+    note: "Proficient with the rapier, and +2 racial Diplomacy and Intimidate."
+    prerequisites: [{ kind: race, id: grippli }]
+    effects: []
+  - id: arg-grippli-toxic-skin
+    name: "Toxic Skin"
+    groupId: alternate-racial-traits
+    grantId: arg-grippli-alternate-traits
+    replaces: [grippli-swamp-stride, grippli-camouflage]
+    note: "Once per day, make poison as a swift action for a touch or a weapon, or apply it to your body as a standard action to affect the first creature that hits you with an unarmed strike or natural weapon. It lasts one hour and you are immune. Fortitude each round for six rounds; 1d2 Dexterity damage; one save cures. Apply it yourself."
+    prerequisites: [{ kind: race, id: grippli }]
+    effects: []
+  - id: arg-kitsune-fast-shifter
+    name: "Fast Shifter"
+    groupId: alternate-racial-traits
+    grantId: arg-kitsune-alternate-traits
+    replaces: [kitsune-kitsune-magic]
+    note: "Changing shape takes a move action. You lose the kitsune magic dancing lights use."
+    prerequisites: [{ kind: race, id: kitsune }]
+    effects: []
+  - id: arg-kitsune-gregarious
+    name: "Gregarious"
+    groupId: alternate-racial-traits
+    grantId: arg-kitsune-alternate-traits
+    replaces: [kitsune-agile]
+    note: "After a successful Diplomacy persuasion, the target resists your Charisma-based checks at -2 for 24 hours. Apply it yourself."
+    prerequisites: [{ kind: race, id: kitsune }]
+    effects: []
+  - id: arg-nagaji-hypnotic-gaze
+    name: "Hypnotic Gaze"
+    groupId: alternate-racial-traits
+    grantId: arg-nagaji-alternate-traits
+    replaces: [nagaji-serpents-sense]
+    note: "Once per day, cast hypnotism on one target for one round at a caster level equal to your Hit Dice. Will DC 11 + Charisma modifier."
+    prerequisites: [{ kind: race, id: nagaji }]
+    effects: []
+  - id: arg-strix-dayguard
+    name: "Dayguard"
+    groupId: alternate-racial-traits
+    grantId: arg-strix-alternate-traits
+    replaces: [strix-nocturnal]
+    note: "+2 racial Perception, and Perception is a class skill."
+    prerequisites: [{ kind: race, id: strix }]
+    effects: []
+  - id: arg-strix-frightening
+    name: "Frightening"
+    groupId: alternate-racial-traits
+    grantId: arg-strix-alternate-traits
+    replaces: [strix-nocturnal]
+    note: "+2 racial Intimidate."
+    prerequisites: [{ kind: race, id: strix }]
+    effects: []
+  - id: arg-strix-nimble
+    name: "Nimble"
+    groupId: alternate-racial-traits
+    grantId: arg-strix-alternate-traits
+    replaces: [strix-suspicious]
+    note: "+1 racial Reflex."
+    prerequisites: [{ kind: race, id: strix }]
+    effects: []
+  - id: arg-strix-tough
+    name: "Tough"
+    groupId: alternate-racial-traits
+    grantId: arg-strix-alternate-traits
+    replaces: [strix-suspicious]
+    note: "+1 racial Fortitude."
+    prerequisites: [{ kind: race, id: strix }]
+    effects: []
+  - id: arg-strix-wing-clipped
+    name: "Wing-Clipped"
+    groupId: alternate-racial-traits
+    grantId: arg-strix-alternate-traits
+    replaces: [strix-flight]
+    note: "Fly 20 ft. (poor) and +2 racial Bluff, Climb and Diplomacy. Moving upward needs a DC 30 Fly check; apply that yourself."
+    prerequisites: [{ kind: race, id: strix }]
+    effects: []
+  - id: arg-svirfneblin-healthy
+    name: "Healthy"
+    groupId: alternate-racial-traits
+    grantId: arg-svirfneblin-alternate-traits
+    replaces: [svirfneblin-fortunate]
+    note: "+4 Fortitude against poison and disease, including magical disease."
+    prerequisites: [{ kind: race, id: svirfneblin }]
+    effects: []
+  - id: arg-svirfneblin-stoneseer
+    name: "Stoneseer"
+    groupId: alternate-racial-traits
+    grantId: arg-svirfneblin-alternate-traits
+    replaces: [svirfneblin-svirfneblin-magic]
+    note: "Constant nondetection, and +1 caster level for earth spells. Cast magic stone, stone shape and stone tell once per day each at your class level. Apply the constant effects yourself."
+    prerequisites: [{ kind: race, id: svirfneblin }]
+    effects: []
+  - id: arg-vanara-tree-stranger
+    name: "Tree Stranger"
+    groupId: alternate-racial-traits
+    grantId: arg-vanara-alternate-traits
+    replaces: [vanara-climb]
+    note: "No climb speed or Climb bonus, but every Knowledge skill becomes a class skill."
+    prerequisites: [{ kind: race, id: vanara }]
+    effects: []
+  - id: arg-vanara-whitecape
+    name: "Whitecape"
+    groupId: alternate-racial-traits
+    grantId: arg-vanara-alternate-traits
+    replaces: [vanara-prehensile-tail]
+    note: "+4 racial CMD against bull rush or trip."
+    prerequisites: [{ kind: race, id: vanara }]
+    effects: []
+  - id: arg-vishkanya-sensual
+    name: "Sensual"
+    groupId: alternate-racial-traits
+    grantId: arg-vishkanya-alternate-traits
+    replaces: [vishkanya-keen-senses]
+    note: "Choose a Perform skill for +2 racial."
+    prerequisites: [{ kind: race, id: vishkanya }]
+    effects: []
+  - id: arg-vishkanya-subtle-appearance
+    name: "Subtle Appearance"
+    groupId: alternate-racial-traits
+    grantId: arg-vishkanya-alternate-traits
+    replaces: [vishkanya-low-light-vision]
+    note: "+4 Disguise to appear fully human."
+    prerequisites: [{ kind: race, id: vishkanya }]
+    effects: []
+  - id: arg-wayang-dissolutions-child
+    name: "Dissolution's Child"
+    groupId: alternate-racial-traits
+    grantId: arg-wayang-alternate-traits
+    replaces: [wayang-shadow-magic]
+    note: "Once per day, your shadow disguise works like invisibility for one round per level, up to five. You stay corporeal. Apply it yourself."
+    prerequisites: [{ kind: race, id: wayang }]
+    effects: []

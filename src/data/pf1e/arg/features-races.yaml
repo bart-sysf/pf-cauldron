@@ -1208,3 +1208,814 @@ entries:
     summary: "+2 racial bonus on Perform (sing) checks, and +1 to the save DC of your language-dependent spells. Apply the DC yourself."
     effects:
       - { kind: skill-modifier, skill: perform-sing, value: 2, bonusType: racial }
+  - id: arg-dwarf-giant-hunter
+    name: "Giant Hunter"
+    source: { kind: option, optionIds: [arg-dwarf-giant-hunter], levelOf: [] }
+    summary: "Hit humanoids of the giant subtype more reliably (+1 attack) and track them better (+2 Survival)."
+    effects: [{"kind":"stat-modifier","stat":"attack","value":1,"vs":"humanoids of the giant subtype"}, {"kind":"skill-modifier","skill":"survival","value":2,"bonusType":"racial","vs":"to track humanoids of the giant subtype"}]
+  - id: arg-dwarf-minesight
+    name: "Minesight"
+    source: { kind: option, optionIds: [arg-dwarf-minesight], levelOf: [] }
+    summary: "Darkvision 90 ft., but -2 on saves against light effects. Bright light dazzles you; apply that yourself."
+    effects: [{"kind":"defense","defense":"sense","label":"Darkvision","value":90}, {"kind":"stat-modifier","stat":"saves","value":-2,"vs":"against light effects"}]
+  - id: arg-dwarf-mountaineer
+    name: "Mountaineer"
+    source: { kind: option, optionIds: [arg-dwarf-mountaineer], levelOf: [] }
+    summary: "Immune to altitude sickness. You keep your Dexterity bonus to AC while climbing or crossing narrow or slippery surfaces; apply that yourself."
+    effects: [{"kind":"defense","defense":"immunity","label":"Altitude sickness"}]
+  - id: arg-dwarf-rock-stepper
+    name: "Rock Stepper"
+    source: { kind: option, optionIds: [arg-dwarf-rock-stepper], levelOf: [] }
+    summary: "Take 5-foot steps through difficult terrain from rubble, broken ground or steep stairs. Apply that yourself."
+    effects: []
+  - id: arg-dwarf-sky-sentinel
+    name: "Sky Sentinel"
+    source: { kind: option, optionIds: [arg-dwarf-sky-sentinel], levelOf: [] }
+    summary: "Against flying creatures: +1 racial attack, +2 dodge AC and +2 Perception. Enemies lose their higher-ground attack bonus; apply that yourself."
+    effects: [{"kind":"stat-modifier","stat":"attack","value":1,"bonusType":"racial","vs":"flying creatures"}, {"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"flying creatures"}, {"kind":"skill-modifier","skill":"perception","value":2,"bonusType":"racial","vs":"flying creatures"}]
+  - id: arg-dwarf-surface-survivalist
+    name: "Surface Survivalist"
+    source: { kind: option, optionIds: [arg-dwarf-surface-survivalist], levelOf: [] }
+    summary: "Choose hot or cold climate. You treat that climate and the wind category for being checked or blown away as one step less severe; apply that yourself."
+    effects: []
+  - id: arg-dwarf-surface-survivalist-hot
+    name: "Surface Survivalist: Hot"
+    source: { kind: option, optionIds: [arg-dwarf-surface-survivalist-hot], levelOf: [] }
+    summary: "Treat hot climate as one category less severe, and the wind category for being checked or blown away as one step lower. Apply it yourself."
+    effects: []
+  - id: arg-dwarf-surface-survivalist-cold
+    name: "Surface Survivalist: Cold"
+    source: { kind: option, optionIds: [arg-dwarf-surface-survivalist-cold], levelOf: [] }
+    summary: "Treat cold climate as one category less severe, and the wind category for being checked or blown away as one step lower. Apply it yourself."
+    effects: []
+  - id: arg-dwarf-wyrmscourged
+    name: "Wyrmscourged"
+    source: { kind: option, optionIds: [arg-dwarf-wyrmscourged], levelOf: [] }
+    summary: "Against dragons: +1 attack, +2 dodge AC, +2 saves against their abilities and +2 Knowledge (arcana) to identify them. You may make that check untrained; apply that yourself."
+    effects: [{"kind":"stat-modifier","stat":"attack","value":1,"vs":"dragons"}, {"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"dragons"}, {"kind":"stat-modifier","stat":"saves","value":2,"bonusType":"racial","vs":"against dragons' extraordinary, supernatural and spell-like abilities"}, {"kind":"skill-modifier","skill":"knowledge-arcana","value":2,"bonusType":"racial","vs":"to identify dragons"}]
+  - id: arg-gnome-bond-to-the-land
+    name: "Bond to the Land"
+    source: { kind: option, optionIds: [arg-gnome-bond-to-the-land], levelOf: [] }
+    summary: "Choose a terrain: +2 dodge AC while you are in it. The choice stays for play."
+    effects: []
+  - id: arg-gnome-darkvision
+    name: "Darkvision"
+    source: { kind: option, optionIds: [arg-gnome-darkvision], levelOf: [] }
+    summary: "Darkvision 60 ft."
+    effects: [{"kind":"defense","defense":"sense","label":"Darkvision","value":60}]
+  - id: arg-gnome-explorer
+    name: "Explorer"
+    source: { kind: option, optionIds: [arg-gnome-explorer], levelOf: [] }
+    summary: "+2 racial Climb and +2 racial on one Knowledge skill you choose."
+    effects: [{"kind":"skill-modifier","skill":"climb","value":2,"bonusType":"racial"}]
+  - id: arg-gnome-fell-magic
+    name: "Fell Magic"
+    source: { kind: option, optionIds: [arg-gnome-fell-magic], levelOf: [] }
+    summary: "With Wisdom 11 or higher, cast Bleed, Chill Touch, Detect Poison and Touch of Fatigue once per day each. You also add +1 to the DC of necromancy spells; apply that yourself."
+    effects: []
+  - id: arg-gnome-fell-magic-bleed
+    name: "Bleed"
+    source: { kind: option, optionIds: [arg-gnome-fell-magic], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    dc: {"base":10,"ability":"wis"}
+    minimumAbility: {"ability":"wis","value":11}
+    summary: "Cast bleed once per day at a caster level equal to your character level."
+    effects: []
+  - id: arg-gnome-fell-magic-chill-touch
+    name: "Chill touch"
+    source: { kind: option, optionIds: [arg-gnome-fell-magic], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    dc: {"base":11,"ability":"wis"}
+    minimumAbility: {"ability":"wis","value":11}
+    summary: "Cast chill touch once per day at a caster level equal to your character level."
+    effects: []
+  - id: arg-gnome-fell-magic-detect-poison
+    name: "Detect poison"
+    source: { kind: option, optionIds: [arg-gnome-fell-magic], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    dc: {"base":10,"ability":"wis"}
+    minimumAbility: {"ability":"wis","value":11}
+    summary: "Cast detect poison once per day at a caster level equal to your character level."
+    effects: []
+  - id: arg-gnome-fell-magic-touch-of-fatigue
+    name: "Touch of fatigue"
+    source: { kind: option, optionIds: [arg-gnome-fell-magic], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    dc: {"base":10,"ability":"wis"}
+    minimumAbility: {"ability":"wis","value":11}
+    summary: "Cast touch of fatigue once per day at a caster level equal to your character level."
+    effects: []
+  - id: arg-gnome-knack-with-poison
+    name: "Knack with Poison"
+    source: { kind: option, optionIds: [arg-gnome-knack-with-poison], levelOf: [] }
+    summary: "+2 racial Fortitude against poison and +2 Craft (alchemy) when making poison, with +2 more on Fortitude after accidental exposure while applying or readying it."
+    effects: [{"kind":"stat-modifier","stat":"fort","value":2,"bonusType":"racial","vs":"against poison"}, {"kind":"skill-modifier","skill":"craft-alchemy","value":2,"bonusType":"racial","vs":"when making poison"}, {"kind":"stat-modifier","stat":"fort","value":2,"bonusType":"racial","vs":"against accidental exposure while applying or readying poison"}]
+  - id: arg-half-elf-drow-blooded
+    name: "Drow-Blooded"
+    source: { kind: option, optionIds: [arg-half-elf-drow-blooded], levelOf: [] }
+    summary: "Darkvision 60 ft., but light blindness. Apply that yourself."
+    effects: [{"kind":"defense","defense":"sense","label":"Darkvision","value":60}]
+  - id: arg-half-elf-drow-magic
+    name: "Drow Magic"
+    source: { kind: option, optionIds: [arg-half-elf-drow-magic], levelOf: [] }
+    summary: "Cast dancing lights, darkness and faerie fire once per day each at a caster level equal to your character level."
+    effects: []
+  - id: arg-half-elf-drow-magic-dancing-lights
+    name: "Dancing lights"
+    source: { kind: option, optionIds: [arg-half-elf-drow-magic], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    summary: "Cast dancing lights once per day at a caster level equal to your character level."
+    effects: []
+  - id: arg-half-elf-drow-magic-darkness
+    name: "Darkness"
+    source: { kind: option, optionIds: [arg-half-elf-drow-magic], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    summary: "Cast darkness once per day at a caster level equal to your character level."
+    effects: []
+  - id: arg-half-elf-drow-magic-faerie-fire
+    name: "Faerie fire"
+    source: { kind: option, optionIds: [arg-half-elf-drow-magic], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    summary: "Cast faerie fire once per day at a caster level equal to your character level."
+    effects: []
+  - id: arg-half-elf-wary
+    name: "Wary"
+    source: { kind: option, optionIds: [arg-half-elf-wary], levelOf: [] }
+    summary: "+1 racial on Sense Motive and Bluff."
+    effects: [{"kind":"skill-modifier","skill":"sense-motive","value":1,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"bluff","value":1,"bonusType":"racial"}]
+  - id: arg-half-orc-acute-darkvision
+    name: "Acute Darkvision"
+    source: { kind: option, optionIds: [arg-half-orc-acute-darkvision], levelOf: [] }
+    summary: "Darkvision 90 ft."
+    effects: [{"kind":"defense","defense":"sense","label":"Darkvision","value":90}]
+  - id: arg-half-orc-city-raised
+    name: "City-Raised"
+    source: { kind: option, optionIds: [arg-half-orc-city-raised], levelOf: [] }
+    summary: "Proficient with the whip and longsword, and +2 racial Knowledge (local)."
+    effects: [{"kind":"proficiency","id":"whip"}, {"kind":"proficiency","id":"longsword"}, {"kind":"skill-modifier","skill":"knowledge-local","value":2,"bonusType":"racial"}]
+  - id: arg-half-orc-forest-walker
+    name: "Forest Walker"
+    source: { kind: option, optionIds: [arg-half-orc-forest-walker], levelOf: [] }
+    summary: "Low-light vision and +2 racial Climb."
+    effects: [{"kind":"rule-feature","id":"low-light-vision"}, {"kind":"defense","defense":"sense","label":"Low-light vision"}, {"kind":"skill-modifier","skill":"climb","value":2,"bonusType":"racial"}]
+  - id: arg-half-orc-shamans-apprentice
+    name: "Shaman's Apprentice"
+    source: { kind: option, optionIds: [arg-half-orc-shamans-apprentice], levelOf: [] }
+    summary: "Gain Endurance as a bonus feat."
+    effects: [{"kind":"grant-feat","id":"endurance"}]
+  - id: arg-half-orc-skilled
+    name: "Skilled"
+    source: { kind: option, optionIds: [arg-half-orc-skilled], levelOf: [] }
+    summary: "+1 skill rank at 1st level and each level after it."
+    effects: [{"kind":"skill-ranks","value":1,"perLevel":true}]
+  - id: arg-halfling-adaptable-luck
+    name: "Adaptable Luck"
+    source: { kind: option, optionIds: [arg-halfling-adaptable-luck], levelOf: [] }
+    uses: {"amount":3,"per":"day"}
+    summary: "Three times per day, add +2 luck to one ability check, attack, save or skill check before you roll, or +1 after. Apply it yourself."
+    effects: []
+  - id: arg-halfling-ingratiating
+    name: "Ingratiating"
+    source: { kind: option, optionIds: [arg-halfling-ingratiating], levelOf: [] }
+    summary: "+2 on Craft and Profession checks and +2 on one Perform skill you choose. Every Perform skill becomes a class skill."
+    effects: [{"kind":"skill-modifier","skill":"craft","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-architect","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-baker","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-barrister","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-brewer","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-butcher","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-clerk","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-cook","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-courtesan","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-driver","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-engineer","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-farmer","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-fisherman","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-gambler","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-gardener","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-herbalist","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-hunter","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-innkeeper","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-librarian","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-merchant","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-midwife","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-miller","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-miner","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-porter","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-sailor","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-scribe","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-shepherd","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-soldier","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-stable-master","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-tanner","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-trapper","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-warden","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"profession-woodcutter","value":2,"bonusType":"racial"}, {"kind":"class-skill","skill":"perform-act"}, {"kind":"class-skill","skill":"perform-comedy"}, {"kind":"class-skill","skill":"perform-dance"}, {"kind":"class-skill","skill":"perform-keyboard-instruments"}, {"kind":"class-skill","skill":"perform-oratory"}, {"kind":"class-skill","skill":"perform-percussion-instruments"}, {"kind":"class-skill","skill":"perform-sing"}, {"kind":"class-skill","skill":"perform-string-instruments"}, {"kind":"class-skill","skill":"perform-wind-instruments"}]
+  - id: arg-halfling-shiftless
+    name: "Shiftless"
+    source: { kind: option, optionIds: [arg-halfling-shiftless], levelOf: [] }
+    summary: "+2 racial Bluff and Sleight of Hand, and Sleight of Hand is a class skill."
+    effects: [{"kind":"skill-modifier","skill":"bluff","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"sleight-of-hand","value":2,"bonusType":"racial"}, {"kind":"class-skill","skill":"sleight-of-hand"}]
+  - id: arg-human-heart-of-the-mountains
+    name: "Heart of the Mountains"
+    source: { kind: option, optionIds: [arg-human-heart-of-the-mountains], levelOf: [] }
+    summary: "+2 racial Climb, and +2 racial Acrobatics on narrow or uneven surfaces. You are acclimated to high altitude; apply that yourself."
+    effects: [{"kind":"skill-modifier","skill":"climb","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"acrobatics","value":2,"bonusType":"racial","vs":"on narrow or uneven surfaces"}]
+  - id: arg-human-heart-of-the-sea
+    name: "Heart of the Sea"
+    source: { kind: option, optionIds: [arg-human-heart-of-the-sea], levelOf: [] }
+    summary: "+2 racial Profession (sailor) and Swim, both class skills. You hold your breath twice as long and gain +4 concentration underwater; apply that yourself."
+    effects: [{"kind":"skill-modifier","skill":"profession-sailor","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"swim","value":2,"bonusType":"racial"}, {"kind":"class-skill","skill":"profession-sailor"}, {"kind":"class-skill","skill":"swim"}]
+  - id: arg-human-heart-of-the-slums
+    name: "Heart of the Slums"
+    source: { kind: option, optionIds: [arg-human-heart-of-the-slums], levelOf: [] }
+    summary: "+2 racial Sleight of Hand and Stealth, and +4 racial Survival in urban or underground areas. Roll twice against disease and take the better result; apply that yourself."
+    effects: [{"kind":"skill-modifier","skill":"sleight-of-hand","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"stealth","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"survival","value":4,"bonusType":"racial","vs":"in urban or underground areas"}]
+  - id: arg-human-heart-of-the-snows
+    name: "Heart of the Snows"
+    source: { kind: option, optionIds: [arg-human-heart-of-the-snows], levelOf: [] }
+    summary: "+2 racial Fortitude against cold climate, +2 racial CMD against trip, and +2 racial on checks and saves to avoid slipping or falling. Treat cold climate as one category less severe; apply that yourself."
+    effects: [{"kind":"stat-modifier","stat":"fort","value":2,"bonusType":"racial","vs":"against cold climate"}, {"kind":"stat-modifier","stat":"cmd","value":2,"bonusType":"racial","vs":"against trip"}, {"kind":"skill-modifier","skill":"acrobatics","value":2,"bonusType":"racial","vs":"to avoid slipping or falling on slippery surfaces"}, {"kind":"skill-modifier","skill":"climb","value":2,"bonusType":"racial","vs":"to avoid slipping or falling on slippery surfaces"}]
+  - id: arg-human-heart-of-the-sun
+    name: "Heart of the Sun"
+    source: { kind: option, optionIds: [arg-human-heart-of-the-sun], levelOf: [] }
+    summary: "+2 racial Fortitude against hot climate, and against poison or distraction from swarms and vermin. Treat hot climate as one category less severe; apply that yourself."
+    effects: [{"kind":"stat-modifier","stat":"fort","value":2,"bonusType":"racial","vs":"against hot climate"}, {"kind":"stat-modifier","stat":"fort","value":2,"bonusType":"racial","vs":"against poison or distraction from swarms and vermin"}]
+  - id: arg-human-silver-tongued
+    name: "Silver Tongued"
+    source: { kind: option, optionIds: [arg-human-silver-tongued], levelOf: [] }
+    summary: "+2 racial Diplomacy and Bluff. Attitude shifts can reach up to three steps; apply that yourself."
+    effects: [{"kind":"skill-modifier","skill":"diplomacy","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"bluff","value":2,"bonusType":"racial"}]
+  - id: arg-aasimar-celestial-crusader
+    name: "Celestial Crusader"
+    source: { kind: option, optionIds: [arg-aasimar-celestial-crusader], levelOf: [] }
+    summary: "+1 insight attack and AC against evil outsiders, and +2 racial Knowledge (planes) and Spellcraft to identify them, their items or effects. You may make those checks untrained; apply that yourself."
+    effects: [{"kind":"stat-modifier","stat":"attack","value":1,"bonusType":"insight","vs":"evil outsiders"}, {"kind":"stat-modifier","stat":"ac","value":1,"bonusType":"insight","vs":"evil outsiders"}, {"kind":"skill-modifier","skill":"knowledge-planes","value":2,"bonusType":"racial","vs":"to identify evil outsiders, their items or effects"}, {"kind":"skill-modifier","skill":"spellcraft","value":2,"bonusType":"racial","vs":"to identify evil outsiders, their items or effects"}]
+  - id: arg-aasimar-deathless-spirit
+    name: "Deathless Spirit"
+    source: { kind: option, optionIds: [arg-aasimar-deathless-spirit], levelOf: [] }
+    summary: "Negative energy resistance 5 and +2 racial saves against death, energy drain, negative energy and necromancy spells and spell-like abilities. Negative levels do not cost you HP; apply that yourself."
+    effects: [{"kind":"defense","defense":"resist","label":"negative energy","value":5}, {"kind":"stat-modifier","stat":"saves","value":2,"bonusType":"racial","vs":"against death effects, energy drain, negative energy and necromancy spells and spell-like abilities"}]
+  - id: arg-aasimar-exalted-resistance
+    name: "Exalted Resistance"
+    source: { kind: option, optionIds: [arg-aasimar-exalted-resistance], levelOf: [] }
+    summary: "Spell resistance of 5 + your character level against spells and spell-like abilities with the evil descriptor and those of evil outsiders. Apply it yourself."
+    effects: []
+  - id: arg-aasimar-halo
+    name: "Halo"
+    source: { kind: option, optionIds: [arg-aasimar-halo], levelOf: [] }
+    summary: "Light at will, centered on your head. While it is lit: +2 circumstance Intimidate against evil creatures and +2 circumstance on saves against blindness and dazzling. Apply the light yourself."
+    effects: [{"kind":"skill-modifier","skill":"intimidate","value":2,"bonusType":"circumstance","vs":"against evil creatures while your halo is lit"}, {"kind":"stat-modifier","stat":"saves","value":2,"bonusType":"circumstance","vs":"against blindness and dazzling while your halo is lit"}]
+  - id: arg-aasimar-heavenborn
+    name: "Heavenborn"
+    source: { kind: option, optionIds: [arg-aasimar-heavenborn], levelOf: [] }
+    summary: "+2 Knowledge (planes). Your good and light spells have +1 caster level; apply that yourself."
+    effects: [{"kind":"skill-modifier","skill":"knowledge-planes","value":2,"bonusType":"racial"}]
+  - id: arg-aasimar-immortal-spark
+    name: "Immortal Spark"
+    source: { kind: option, optionIds: [arg-aasimar-immortal-spark], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    summary: "+2 Knowledge (history), +2 saves against death effects, and Lesser Age Resistance once per day."
+    effects: [{"kind":"skill-modifier","skill":"knowledge-history","value":2,"bonusType":"racial"}, {"kind":"stat-modifier","stat":"saves","value":2,"vs":"against death effects"}]
+  - id: arg-aasimar-incorruptible
+    name: "Incorruptible"
+    source: { kind: option, optionIds: [arg-aasimar-incorruptible], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    summary: "Cast Corruption Resistance against evil once per day. It lasts one hour per level when cast on yourself; apply that yourself."
+    effects: []
+  - id: arg-dhampir-dayborn
+    name: "Dayborn"
+    source: { kind: option, optionIds: [arg-dhampir-dayborn], levelOf: [] }
+    summary: "You lose Detect Undead and your light sensitivity."
+    effects: []
+  - id: arg-dhampir-fangs
+    name: "Fangs"
+    source: { kind: option, optionIds: [arg-dhampir-fangs], levelOf: [] }
+    summary: "Bite for 1d3 damage in a grapple, or as a standard action against an opponent unable to defend itself. Apply it yourself."
+    effects: []
+  - id: arg-dhampir-vampiric-empathy
+    name: "Vampiric Empathy"
+    source: { kind: option, optionIds: [arg-dhampir-vampiric-empathy], levelOf: [] }
+    summary: "+2 racial Diplomacy with bats, rats and wolves. You can communicate with them as with speak with animals at half your Hit Dice, and they start indifferent; apply that yourself."
+    effects: [{"kind":"skill-modifier","skill":"diplomacy","value":2,"bonusType":"racial","vs":"with bats, rats and wolves"}]
+  - id: arg-drow-ambitious-schemer
+    name: "Ambitious Schemer"
+    source: { kind: option, optionIds: [arg-drow-ambitious-schemer], levelOf: [] }
+    summary: "Choose Bluff or Diplomacy: it becomes a class skill and gains +2 racial."
+    effects: []
+  - id: arg-drow-ancestral-grudge
+    name: "Ancestral Grudge"
+    source: { kind: option, optionIds: [arg-drow-ancestral-grudge], levelOf: [] }
+    summary: "+1 attack against humanoids of the dwarf or elf subtype, other than drow."
+    effects: [{"kind":"stat-modifier","stat":"attack","value":1,"vs":"humanoids of the dwarf or elf subtype (not drow)"}]
+  - id: arg-drow-blasphemous-covenant
+    name: "Blasphemous Covenant"
+    source: { kind: option, optionIds: [arg-drow-blasphemous-covenant], levelOf: [] }
+    summary: "+2 Diplomacy against unbound demons. Summoned demons gain +2 HP per Hit Die and Planar Ally costs 20% less for demons; apply that yourself."
+    effects: [{"kind":"skill-modifier","skill":"diplomacy","value":2,"bonusType":"racial","vs":"against unbound demons"}]
+  - id: arg-drow-seducer
+    name: "Seducer"
+    source: { kind: option, optionIds: [arg-drow-seducer], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    minimumAbility: {"ability":"wis","value":15}
+    summary: "With Wisdom 15 or higher, cast charm person once per day at a caster level equal to your character level. Your enchantment spells and spell-like abilities have +1 DC; apply that yourself."
+    effects: []
+  - id: arg-drow-surface-infiltrator
+    name: "Surface Infiltrator"
+    source: { kind: option, optionIds: [arg-drow-surface-infiltrator], levelOf: [] }
+    summary: "Low-light vision instead of darkvision, and no light blindness. Your spell-like abilities remain."
+    effects: [{"kind":"rule-feature","id":"low-light-vision"}, {"kind":"defense","defense":"sense","label":"Low-light vision"}]
+  - id: arg-fetchling-emissary
+    name: "Emissary"
+    source: { kind: option, optionIds: [arg-fetchling-emissary], levelOf: [] }
+    uses: {"amount":1,"per":"day"}
+    summary: "Once per day, roll a Bluff or Diplomacy check twice and take the better result. Apply it yourself."
+    effects: []
+  - id: arg-fetchling-shadow-magic
+    name: "Shadow Magic"
+    source: { kind: option, optionIds: [arg-fetchling-shadow-magic], levelOf: [] }
+    summary: "+1 racial DC for your illusion spells of the shadow subschool. Apply it yourself."
+    effects: []
+  - id: arg-fetchling-world-walker
+    name: "World Walker"
+    source: { kind: option, optionIds: [arg-fetchling-world-walker], levelOf: [] }
+    summary: "+2 racial Stealth, +1 racial Knowledge (nature) and +1 racial Knowledge (local)."
+    effects: [{"kind":"skill-modifier","skill":"stealth","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"knowledge-nature","value":1,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"knowledge-local","value":1,"bonusType":"racial"}]
+  - id: arg-goblin-city-scavenger
+    name: "City Scavenger"
+    source: { kind: option, optionIds: [arg-goblin-city-scavenger], levelOf: [] }
+    summary: "+2 racial Perception and Survival. You can forage in cities; apply that yourself."
+    effects: [{"kind":"skill-modifier","skill":"perception","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"survival","value":2,"bonusType":"racial"}]
+  - id: arg-goblin-eat-anything
+    name: "Eat Anything"
+    source: { kind: option, optionIds: [arg-goblin-eat-anything], levelOf: [] }
+    summary: "+4 Survival when foraging and +4 racial saves against effects that nauseate or sicken."
+    effects: [{"kind":"skill-modifier","skill":"survival","value":4,"bonusType":"racial","vs":"when foraging"}, {"kind":"stat-modifier","stat":"saves","value":4,"bonusType":"racial","vs":"against effects that nauseate or sicken"}]
+  - id: arg-goblin-hard-head-big-teeth
+    name: "Hard Head, Big Teeth"
+    source: { kind: option, optionIds: [arg-goblin-hard-head-big-teeth], levelOf: [] }
+    summary: "A primary bite attack that deals 1d6 damage for a Medium goblin."
+    effects: [{"kind":"natural-attack","id":"bite","name":"Bite","damage":{"small":"1d4","medium":"1d6"},"damageType":"B/P/S"}]
+  - id: arg-goblin-over-sized-ears
+    name: "Over-Sized Ears"
+    source: { kind: option, optionIds: [arg-goblin-over-sized-ears], levelOf: [] }
+    summary: "+4 Perception."
+    effects: [{"kind":"skill-modifier","skill":"perception","value":4,"bonusType":"untyped"}]
+  - id: arg-goblin-tree-runner
+    name: "Tree Runner"
+    source: { kind: option, optionIds: [arg-goblin-tree-runner], levelOf: [] }
+    summary: "+4 racial Acrobatics and Climb."
+    effects: [{"kind":"skill-modifier","skill":"acrobatics","value":4,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"climb","value":4,"bonusType":"racial"}]
+  - id: arg-hobgoblin-battle-hardened
+    name: "Battle-Hardened"
+    source: { kind: option, optionIds: [arg-hobgoblin-battle-hardened], levelOf: [] }
+    summary: "+1 CMD."
+    effects: [{"kind":"stat-modifier","stat":"cmd","value":1,"bonusType":"untyped"}]
+  - id: arg-hobgoblin-engineer
+    name: "Engineer"
+    source: { kind: option, optionIds: [arg-hobgoblin-engineer], levelOf: [] }
+    summary: "+2 racial Craft (alchemy) and Knowledge (engineering)."
+    effects: [{"kind":"skill-modifier","skill":"craft-alchemy","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"knowledge-engineering","value":2,"bonusType":"racial"}]
+  - id: arg-hobgoblin-fearsome
+    name: "Fearsome"
+    source: { kind: option, optionIds: [arg-hobgoblin-fearsome], levelOf: [] }
+    summary: "+4 racial Intimidate."
+    effects: [{"kind":"skill-modifier","skill":"intimidate","value":4,"bonusType":"racial"}]
+  - id: arg-hobgoblin-magehunter
+    name: "Magehunter"
+    source: { kind: option, optionIds: [arg-hobgoblin-magehunter], levelOf: [] }
+    summary: "+2 racial Spellcraft to identify a spell being cast and +1 racial attack against creatures casting arcane spells. Spell-like abilities alone do not qualify."
+    effects: [{"kind":"skill-modifier","skill":"spellcraft","value":2,"bonusType":"racial","vs":"to identify a spell being cast"}, {"kind":"stat-modifier","stat":"attack","value":1,"bonusType":"racial","vs":"creatures casting arcane spells (not spell-like abilities alone)"}]
+  - id: arg-hobgoblin-pit-boss
+    name: "Pit Boss"
+    source: { kind: option, optionIds: [arg-hobgoblin-pit-boss], levelOf: [] }
+    summary: "Proficient with the whip, and +1 racial CMB to disarm or trip with a whip."
+    effects: [{"kind":"proficiency","id":"whip"}, {"kind":"stat-modifier","stat":"cmb","value":1,"bonusType":"racial","vs":"to disarm or trip with a whip"}]
+  - id: arg-hobgoblin-scarred
+    name: "Scarred"
+    source: { kind: option, optionIds: [arg-hobgoblin-scarred], levelOf: [] }
+    summary: "+1 natural armor."
+    effects: [{"kind":"stat-modifier","stat":"ac","value":1,"bonusType":"natural"}]
+  - id: arg-hobgoblin-slave-hunter
+    name: "Slave Hunter"
+    source: { kind: option, optionIds: [arg-hobgoblin-slave-hunter], levelOf: [] }
+    summary: "+2 racial Survival and +2 racial Fortitude against disease."
+    effects: [{"kind":"skill-modifier","skill":"survival","value":2,"bonusType":"racial"}, {"kind":"stat-modifier","stat":"fort","value":2,"bonusType":"racial","vs":"against disease"}]
+  - id: arg-hobgoblin-unfit
+    name: "Unfit"
+    source: { kind: option, optionIds: [arg-hobgoblin-unfit], levelOf: [] }
+    summary: "+1 racial Bluff and Diplomacy, and proficiency with one martial weapon you choose."
+    effects: [{"kind":"skill-modifier","skill":"bluff","value":1,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"diplomacy","value":1,"bonusType":"racial"}]
+  - id: arg-ifrit-desert-mirage
+    name: "Desert Mirage"
+    source: { kind: option, optionIds: [arg-ifrit-desert-mirage], levelOf: [] }
+    summary: "+2 racial Stealth in deserts and +2 racial saves against starvation and thirst."
+    effects: [{"kind":"skill-modifier","skill":"stealth","value":2,"bonusType":"racial","vs":"in deserts"}, {"kind":"stat-modifier","stat":"saves","value":2,"bonusType":"racial","vs":"against starvation and thirst"}]
+  - id: arg-ifrit-efreeti-magic
+    name: "Efreeti Magic"
+    source: { kind: option, optionIds: [arg-ifrit-efreeti-magic], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    summary: "Once per day, cast enlarge person or reduce person (your choice when you spend the use) at a caster level equal to your character level. It can affect other ifrits."
+    effects: []
+  - id: arg-ifrit-fire-in-the-blood
+    name: "Fire in the Blood"
+    source: { kind: option, optionIds: [arg-ifrit-fire-in-the-blood], levelOf: [] }
+    uses: {"amount":{"level":{"multiplier":2}},"per":"points"}
+    summary: "Keep a daily pool of 2 HP per level. When you are exposed to fire damage, even damage resistance stops, you gain fast healing 2 for one round and spend the healed amount from the pool. Apply it yourself."
+    effects: []
+  - id: arg-ifrit-fire-insight
+    name: "Fire Insight"
+    source: { kind: option, optionIds: [arg-ifrit-fire-insight], levelOf: [] }
+    summary: "Your fire-subtype summons from Summon Monster or Summon Nature's Ally last two additional rounds. Apply it yourself."
+    effects: []
+  - id: arg-ifrit-fire-starter
+    name: "Fire-Starter"
+    source: { kind: option, optionIds: [arg-ifrit-fire-starter], levelOf: [] }
+    summary: "After you first ignite a creature, gain +1 morale to your next attack, skill or ability check, or save made by the end of the next round. Apply it yourself."
+    effects: []
+  - id: arg-ifrit-forge-hardened
+    name: "Forge-Hardened"
+    source: { kind: option, optionIds: [arg-ifrit-forge-hardened], levelOf: [] }
+    summary: "+2 racial Craft (armor) and Craft (weapons), and +2 racial saves against fatigue and exhaustion."
+    effects: [{"kind":"skill-modifier","skill":"craft-armor","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"craft-weapons","value":2,"bonusType":"racial"}, {"kind":"stat-modifier","stat":"saves","value":2,"bonusType":"racial","vs":"against fatigue or exhaustion"}]
+  - id: arg-ifrit-hypnotic
+    name: "Hypnotic"
+    source: { kind: option, optionIds: [arg-ifrit-hypnotic], levelOf: [] }
+    uses: {"amount":1,"per":"day"}
+    summary: "Your fascinating effects have +1 DC. Once per day, force a target to reroll its save as an immediate action, declared before you see the result, and use the second roll. Apply it yourself."
+    effects: []
+  - id: arg-ifrit-wildfire-heart
+    name: "Wildfire Heart"
+    source: { kind: option, optionIds: [arg-ifrit-wildfire-heart], levelOf: [] }
+    summary: "+4 racial initiative."
+    effects: [{"kind":"stat-modifier","stat":"initiative","value":4,"bonusType":"racial"}]
+  - id: arg-kobold-beast-bond
+    name: "Beast Bond"
+    source: { kind: option, optionIds: [arg-kobold-beast-bond], levelOf: [] }
+    summary: "+2 racial Handle Animal and Ride, both class skills."
+    effects: [{"kind":"skill-modifier","skill":"handle-animal","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"ride","value":2,"bonusType":"racial"}, {"kind":"class-skill","skill":"handle-animal"}, {"kind":"class-skill","skill":"ride"}]
+  - id: arg-kobold-dragon-scaled
+    name: "Dragon-Scaled"
+    source: { kind: option, optionIds: [arg-kobold-dragon-scaled], levelOf: [] }
+    summary: "Choose a scale color for resistance 5: black or green acid, blue electricity, red fire, white cold."
+    effects: []
+  - id: arg-kobold-gliding-wings
+    name: "Gliding Wings"
+    source: { kind: option, optionIds: [arg-kobold-gliding-wings], levelOf: [] }
+    summary: "A DC 15 Fly check lets you fall as with feather fall. A second DC 15 Fly check lets you glide 5 feet horizontally per 20 feet fallen. Apply it yourself."
+    effects: []
+  - id: arg-kobold-jester
+    name: "Jester"
+    source: { kind: option, optionIds: [arg-kobold-jester], levelOf: [] }
+    summary: "+2 racial Diplomacy and every Perform skill, all class skills."
+    effects: [{"kind":"skill-modifier","skill":"diplomacy","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"perform","value":2,"bonusType":"racial"}, {"kind":"class-skill","skill":"diplomacy"}, {"kind":"class-skill","skill":"perform-act"}, {"kind":"class-skill","skill":"perform-comedy"}, {"kind":"class-skill","skill":"perform-dance"}, {"kind":"class-skill","skill":"perform-keyboard-instruments"}, {"kind":"class-skill","skill":"perform-oratory"}, {"kind":"class-skill","skill":"perform-percussion-instruments"}, {"kind":"class-skill","skill":"perform-sing"}, {"kind":"class-skill","skill":"perform-string-instruments"}, {"kind":"class-skill","skill":"perform-wind-instruments"}]
+  - id: arg-orc-dayrunner
+    name: "Dayrunner"
+    source: { kind: option, optionIds: [arg-orc-dayrunner], levelOf: [] }
+    summary: "No light sensitivity, but -2 on ranged attacks."
+    effects: [{"kind":"stat-modifier","stat":"ranged","value":-2}]
+  - id: arg-orc-smeller
+    name: "Smeller"
+    source: { kind: option, optionIds: [arg-orc-smeller], levelOf: [] }
+    summary: "Scent at half the usual range."
+    effects: [{"kind":"defense","defense":"sense","label":"Scent (half range)"}]
+  - id: arg-orc-squalid
+    name: "Squalid"
+    source: { kind: option, optionIds: [arg-orc-squalid], levelOf: [] }
+    summary: "+2 racial saves against disease, nausea and sickened effects."
+    effects: [{"kind":"stat-modifier","stat":"saves","value":2,"bonusType":"racial","vs":"against disease, nausea and sickened effects"}]
+  - id: arg-oread-crystalline-form
+    name: "Crystalline Form"
+    source: { kind: option, optionIds: [arg-oread-crystalline-form], levelOf: [] }
+    uses: {"amount":1,"per":"day"}
+    summary: "+2 racial AC against rays. Once per day, deflect a ray as with Deflect Arrows. Apply it yourself."
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"racial","vs":"against rays"}]
+  - id: arg-oread-earth-insight
+    name: "Earth Insight"
+    source: { kind: option, optionIds: [arg-oread-earth-insight], levelOf: [] }
+    summary: "Your earth-subtype summons from Summon Monster or Summon Nature's Ally last two additional rounds. Apply it yourself."
+    effects: []
+  - id: arg-oread-ferrous-growth
+    name: "Ferrous Growth"
+    source: { kind: option, optionIds: [arg-oread-ferrous-growth], levelOf: [] }
+    uses: {"amount":1,"per":"day"}
+    summary: "Once per day, turn touched mundane iron or steel into an object of up to 10 pounds. It holds its shape for up to ten minutes and ends if broken or destroyed. Apply it yourself."
+    effects: []
+  - id: arg-oread-granite-skin
+    name: "Granite Skin"
+    source: { kind: option, optionIds: [arg-oread-granite-skin], levelOf: [] }
+    summary: "+1 natural armor."
+    effects: [{"kind":"stat-modifier","stat":"ac","value":1,"bonusType":"natural"}]
+  - id: arg-oread-mountain-born
+    name: "Mountain-Born"
+    source: { kind: option, optionIds: [arg-oread-mountain-born], levelOf: [] }
+    summary: "+2 racial Acrobatics on narrow ledges and +2 racial saves against altitude fatigue and sickness."
+    effects: [{"kind":"skill-modifier","skill":"acrobatics","value":2,"bonusType":"racial","vs":"on narrow ledges"}, {"kind":"stat-modifier","stat":"saves","value":2,"bonusType":"racial","vs":"against altitude fatigue and sickness"}]
+  - id: arg-oread-stone-in-the-blood
+    name: "Stone in the Blood"
+    source: { kind: option, optionIds: [arg-oread-stone-in-the-blood], levelOf: [] }
+    uses: {"amount":{"level":{"multiplier":2}},"per":"points"}
+    summary: "Keep a daily pool of 2 HP per level. When you are exposed to acid damage, even damage resistance stops, you gain fast healing 2 for one round and spend the healed amount from the pool. Apply it yourself."
+    effects: []
+  - id: arg-oread-treacherous-earth
+    name: "Treacherous Earth"
+    source: { kind: option, optionIds: [arg-oread-treacherous-earth], levelOf: [] }
+    uses: {"amount":1,"per":"day"}
+    summary: "Once per day, turn a touched patch of earth, rough stone or sand within a 10-foot radius into difficult terrain for one minute per level. Apply it yourself."
+    effects: []
+  - id: arg-ratfolk-cornered-fury
+    name: "Cornered Fury"
+    source: { kind: option, optionIds: [arg-ratfolk-cornered-fury], levelOf: [] }
+    summary: "+2 racial melee attack and AC when at half HP or less with no conscious ally within 30 feet."
+    effects: [{"kind":"stat-modifier","stat":"melee","value":2,"bonusType":"racial","vs":"at half HP or less with no conscious ally within 30 ft."}, {"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"racial","vs":"at half HP or less with no conscious ally within 30 ft."}]
+  - id: arg-ratfolk-scent
+    name: "Scent"
+    source: { kind: option, optionIds: [arg-ratfolk-scent], levelOf: [] }
+    summary: "Scent, but -2 Perception when sight or hearing is the main sense involved."
+    effects: [{"kind":"defense","defense":"sense","label":"Scent"}, {"kind":"skill-modifier","skill":"perception","value":-2,"bonusType":"untyped","vs":"when sight or hearing is the main sense involved"}]
+  - id: arg-ratfolk-skulk
+    name: "Skulk"
+    source: { kind: option, optionIds: [arg-ratfolk-skulk], levelOf: [] }
+    summary: "+2 racial Stealth. Hiding from a creature you just distracted with Bluff takes -5 instead of -10; apply that yourself."
+    effects: [{"kind":"skill-modifier","skill":"stealth","value":2,"bonusType":"racial"}]
+  - id: arg-ratfolk-unnatural
+    name: "Unnatural"
+    source: { kind: option, optionIds: [arg-ratfolk-unnatural], levelOf: [] }
+    summary: "+2 dodge AC against animals, but -4 on Charisma-based skills when affecting animals. Animals start one attitude step worse; apply that yourself."
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"animals"}, {"kind":"skill-modifier","skill":"bluff","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"diplomacy","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"disguise","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"handle-animal","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"intimidate","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"perform-act","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"perform-comedy","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"perform-dance","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"perform-keyboard-instruments","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"perform-oratory","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"perform-percussion-instruments","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"perform-sing","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"perform-string-instruments","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"perform-wind-instruments","value":-4,"bonusType":"untyped","vs":"when affecting animals"}, {"kind":"skill-modifier","skill":"use-magic-device","value":-4,"bonusType":"untyped","vs":"when affecting animals"}]
+  - id: arg-sylph-air-insight
+    name: "Air Insight"
+    source: { kind: option, optionIds: [arg-sylph-air-insight], levelOf: [] }
+    summary: "Your air-subtype summons from Summon Monster or Summon Nature's Ally last two additional rounds. Apply it yourself."
+    effects: []
+  - id: arg-sylph-breeze-kissed
+    name: "Breeze-Kissed"
+    source: { kind: option, optionIds: [arg-sylph-breeze-kissed], levelOf: [] }
+    uses: {"amount":1,"per":"day"}
+    summary: "+2 racial AC against ranged nonmagical attacks while your winds are active. Once per day, send a gust to bull rush or trip a creature within 30 feet. The winds are a swift-action toggle and fade for 24 hours after the gust. Apply it yourself."
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"racial","vs":"ranged nonmagical attacks while your winds are active"}]
+  - id: arg-sylph-like-the-wind
+    name: "Like the Wind"
+    source: { kind: option, optionIds: [arg-sylph-like-the-wind], levelOf: [] }
+    summary: "+5 ft. land speed before armor and load adjustments."
+    effects: [{"kind":"stat-modifier","stat":"speed","value":5,"bonusType":"untyped"}]
+  - id: arg-sylph-sky-speaker
+    name: "Sky Speaker"
+    source: { kind: option, optionIds: [arg-sylph-sky-speaker], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    summary: "Cast speak with animals once per day at a caster level equal to your character level, only with birds and other flying animals."
+    effects: []
+  - id: arg-sylph-storm-in-the-blood
+    name: "Storm in the Blood"
+    source: { kind: option, optionIds: [arg-sylph-storm-in-the-blood], levelOf: [] }
+    uses: {"amount":{"level":{"multiplier":2}},"per":"points"}
+    summary: "Keep a daily pool of 2 HP per level. When you are exposed to electricity damage, even damage resistance stops, you gain fast healing 2 for one round and spend the healed amount from the pool. Apply it yourself."
+    effects: []
+  - id: arg-sylph-thunderous-resilience
+    name: "Thunderous Resilience"
+    source: { kind: option, optionIds: [arg-sylph-thunderous-resilience], levelOf: [] }
+    summary: "Sonic resistance 5."
+    effects: [{"kind":"defense","defense":"resist","label":"sonic","value":5}]
+  - id: arg-sylph-weather-savvy
+    name: "Weather Savvy"
+    source: { kind: option, optionIds: [arg-sylph-weather-savvy], levelOf: [] }
+    summary: "Spend a full-round action to predict the local nonmagical weather for the next 24 hours. Apply it yourself."
+    effects: []
+  - id: arg-sylph-whispering-wind
+    name: "Whispering Wind"
+    source: { kind: option, optionIds: [arg-sylph-whispering-wind], levelOf: [] }
+    summary: "+4 racial Stealth."
+    effects: [{"kind":"skill-modifier","skill":"stealth","value":4,"bonusType":"racial"}]
+  - id: arg-tengu-carrion-sense
+    name: "Carrion Sense"
+    source: { kind: option, optionIds: [arg-tengu-carrion-sense], levelOf: [] }
+    summary: "Scent, but only for corpses and creatures at half HP or less."
+    effects: [{"kind":"defense","defense":"sense","label":"Scent (corpses and creatures at half HP or less)"}]
+  - id: arg-tengu-glide
+    name: "Glide"
+    source: { kind: option, optionIds: [arg-tengu-glide], levelOf: [] }
+    summary: "A DC 15 Fly check lets you fall as with feather fall. A second DC 15 Fly check lets you glide 5 feet horizontally per 20 feet fallen. Apply it yourself."
+    effects: []
+  - id: arg-tiefling-beguiling-liar
+    name: "Beguiling Liar"
+    source: { kind: option, optionIds: [arg-tiefling-beguiling-liar], levelOf: [] }
+    summary: "+4 racial Bluff to convince someone of a lie."
+    effects: [{"kind":"skill-modifier","skill":"bluff","value":4,"bonusType":"racial","vs":"to convince someone of a lie"}]
+  - id: arg-tiefling-fiendish-sprinter
+    name: "Fiendish Sprinter"
+    source: { kind: option, optionIds: [arg-tiefling-fiendish-sprinter], levelOf: [] }
+    summary: "+10 ft. racial speed when you charge, run or withdraw."
+    effects: [{"kind":"stat-modifier","stat":"speed","value":10,"bonusType":"racial","vs":"when charging, running or withdrawing"}]
+  - id: arg-tiefling-maw-or-claw
+    name: "Maw or Claw"
+    source: { kind: option, optionIds: [arg-tiefling-maw-or-claw], levelOf: [] }
+    summary: "Choose a primary bite (1d6 Medium) or two primary claws (1d4 Medium)."
+    effects: []
+  - id: arg-tiefling-maw-or-claw-bite
+    name: "Maw or Claw: Bite"
+    source: { kind: option, optionIds: [arg-tiefling-maw-or-claw-bite], levelOf: [] }
+    summary: "A primary bite attack that deals 1d6 damage for a Medium tiefling."
+    effects: [{"kind":"natural-attack","id":"bite","name":"Bite","damage":{"small":"1d4","medium":"1d6"},"damageType":"B/P/S"}]
+  - id: arg-tiefling-maw-or-claw-claws
+    name: "Maw or Claw: Claws"
+    source: { kind: option, optionIds: [arg-tiefling-maw-or-claw-claws], levelOf: [] }
+    summary: "Two primary claw attacks that each deal 1d4 damage for a Medium tiefling."
+    effects: [{"kind":"natural-attack","id":"claw","name":"Claws","damage":{"small":"1d3","medium":"1d4"},"damageType":"B/S","count":2}]
+  - id: arg-tiefling-prehensile-tail
+    name: "Prehensile Tail"
+    source: { kind: option, optionIds: [arg-tiefling-prehensile-tail], levelOf: [] }
+    summary: "Retrieve small stowed objects with your tail as a swift action. You cannot use it to wield a weapon. Apply it yourself."
+    effects: []
+  - id: arg-tiefling-scaled-skin
+    name: "Scaled Skin"
+    source: { kind: option, optionIds: [arg-tiefling-scaled-skin], levelOf: [] }
+    summary: "+1 natural armor and resistance 5 to one element you choose: cold, electricity or fire."
+    effects: [{"kind":"stat-modifier","stat":"ac","value":1,"bonusType":"natural"}]
+  - id: arg-tiefling-soul-seer
+    name: "Soul Seer"
+    source: { kind: option, optionIds: [arg-tiefling-soul-seer], levelOf: [] }
+    summary: "Cast deathwatch at will. Apply it yourself; there is nothing to count."
+    effects: []
+  - id: arg-tiefling-vestigial-wings
+    name: "Vestigial Wings"
+    source: { kind: option, optionIds: [arg-tiefling-vestigial-wings], levelOf: [] }
+    summary: "+4 racial Fly. The wings give no fly speed."
+    effects: [{"kind":"skill-modifier","skill":"fly","value":4,"bonusType":"racial"}]
+  - id: arg-undine-acid-breath
+    name: "Acid Breath"
+    source: { kind: option, optionIds: [arg-undine-acid-breath], levelOf: [] }
+    type: Su
+    uses: {"amount":1,"per":"day"}
+    dc: {"base":10,"level":{"divisor":2},"ability":"con"}
+    summary: "Once per day, breathe a 5-foot cone of acid for 1d8 damage per two levels, up to 5d8. Reflex half; you roll the damage and adjudicate targets."
+    effects: []
+  - id: arg-undine-deepsight
+    name: "Deepsight"
+    source: { kind: option, optionIds: [arg-undine-deepsight], levelOf: [] }
+    summary: "Darkvision 120 ft., but only underwater."
+    effects: [{"kind":"defense","defense":"sense","label":"Darkvision (underwater only)","value":120}]
+  - id: arg-undine-flesh-chameleon
+    name: "Flesh Chameleon"
+    source: { kind: option, optionIds: [arg-undine-flesh-chameleon], levelOf: [] }
+    summary: "+4 Disguise while using this trait to look human. Switching to a human skin tone takes a standard action; reverting is a free action."
+    effects: [{"kind":"skill-modifier","skill":"disguise","value":4,"bonusType":"untyped","vs":"to appear human using this trait"}]
+  - id: arg-undine-hydrated-vitality
+    name: "Hydrated Vitality"
+    source: { kind: option, optionIds: [arg-undine-hydrated-vitality], levelOf: [] }
+    uses: {"amount":{"level":{"multiplier":2}},"per":"points"}
+    summary: "Keep a daily pool of 2 HP per level. When you are fully immersed in natural fresh, salt or brackish water, you gain fast healing 2 for one round and spend the healed amount from the pool. Stagnant, poisoned or trapped water does not count. Apply it yourself."
+    effects: []
+  - id: arg-undine-nereid-fascination
+    name: "Nereid Fascination"
+    source: { kind: option, optionIds: [arg-undine-nereid-fascination], levelOf: [] }
+    type: Su
+    uses: {"amount":1,"per":"day"}
+    dc: {"base":10,"level":{"divisor":2},"ability":"cha"}
+    summary: "Once per day, as a standard action, fascinate humanoids within 20 feet for half your level in rounds (minimum 1). Will negates. Apply it yourself."
+    effects: []
+  - id: arg-undine-ooze-breath
+    name: "Ooze Breath"
+    source: { kind: option, optionIds: [arg-undine-ooze-breath], levelOf: [] }
+    type: Su
+    uses: {"amount":1,"per":"day"}
+    dc: {"base":10,"level":{"divisor":2},"ability":"con"}
+    summary: "Once per day, breathe a 5-foot cone of ooze for 1d4 damage per two levels, up to 5d4, and sicken for three rounds. A successful Reflex save halves the damage and avoids sickened. You roll the damage and adjudicate targets."
+    effects: []
+  - id: arg-undine-terrain-chameleon
+    name: "Terrain Chameleon"
+    source: { kind: option, optionIds: [arg-undine-terrain-chameleon], levelOf: [] }
+    summary: "+4 Stealth underwater while you use your coloration. Starting it takes a standard action and ending it is free."
+    effects: [{"kind":"skill-modifier","skill":"stealth","value":4,"bonusType":"untyped","vs":"underwater while using this coloration"}]
+  - id: arg-undine-water-sense
+    name: "Water Sense"
+    source: { kind: option, optionIds: [arg-undine-water-sense], levelOf: [] }
+    summary: "Blindsense 30 ft. against creatures touching the same body of water."
+    effects: [{"kind":"defense","defense":"sense","label":"Blindsense (creatures touching the same body of water)","value":30}]
+  - id: arg-duergar-blood-enmity
+    name: "Blood Enmity"
+    source: { kind: option, optionIds: [arg-duergar-blood-enmity], levelOf: [] }
+    summary: "+1 attack against humanoids of the dwarf or elf subtype. You keep enlarge person."
+    effects: [{"kind":"stat-modifier","stat":"attack","value":1,"vs":"humanoids of the dwarf or elf subtype"}]
+  - id: arg-duergar-daysighted
+    name: "Daysighted"
+    source: { kind: option, optionIds: [arg-duergar-daysighted], levelOf: [] }
+    summary: "Darkvision 60 ft. and no light sensitivity."
+    effects: [{"kind":"defense","defense":"sense","label":"Darkvision","value":60}]
+  - id: arg-duergar-deep-magic
+    name: "Deep Magic"
+    source: { kind: option, optionIds: [arg-duergar-deep-magic], levelOf: [] }
+    summary: "+2 racial on caster level checks to overcome spell resistance and on dispel checks. Apply it yourself."
+    effects: []
+  - id: arg-gillman-riverfolk
+    name: "Riverfolk"
+    source: { kind: option, optionIds: [arg-gillman-riverfolk], levelOf: [] }
+    summary: "You no longer need to stay immersed, but you are vulnerable to fire. Apply the extra fire damage yourself."
+    effects: []
+  - id: arg-gillman-slimehunter
+    name: "Slimehunter"
+    source: { kind: option, optionIds: [arg-gillman-slimehunter], levelOf: [] }
+    summary: "+2 racial saves against spells, spell-like abilities and supernatural abilities of aboleths."
+    effects: [{"kind":"stat-modifier","stat":"saves","value":2,"bonusType":"racial","vs":"against aboleth spells, spell-like abilities and supernatural abilities"}]
+  - id: arg-grippli-glider
+    name: "Glider"
+    source: { kind: option, optionIds: [arg-grippli-glider], levelOf: [] }
+    summary: "Treat falls as half the distance and steer horizontally up to half the vertical distance. You need to react, with neither heavy armor nor a heavy load. Apply it yourself."
+    effects: []
+  - id: arg-grippli-jumper
+    name: "Jumper"
+    source: { kind: option, optionIds: [arg-grippli-jumper], levelOf: [] }
+    summary: "Treat Acrobatics jumps as having a running start. Apply it yourself."
+    effects: []
+  - id: arg-grippli-princely
+    name: "Princely"
+    source: { kind: option, optionIds: [arg-grippli-princely], levelOf: [] }
+    summary: "Proficient with the rapier, and +2 racial Diplomacy and Intimidate."
+    effects: [{"kind":"proficiency","id":"rapier"}, {"kind":"skill-modifier","skill":"diplomacy","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"intimidate","value":2,"bonusType":"racial"}]
+  - id: arg-grippli-toxic-skin
+    name: "Toxic Skin"
+    source: { kind: option, optionIds: [arg-grippli-toxic-skin], levelOf: [] }
+    uses: {"amount":1,"per":"day"}
+    dc: {"base":10,"level":{"divisor":2},"ability":"con"}
+    summary: "Once per day, make poison as a swift action for a touch or a weapon, or apply it to your body as a standard action to affect the first creature that hits you with an unarmed strike or natural weapon. It lasts one hour and you are immune. Fortitude each round for six rounds; 1d2 Dexterity damage; one save cures. Apply it yourself."
+    effects: []
+  - id: arg-kitsune-fast-shifter
+    name: "Fast Shifter"
+    source: { kind: option, optionIds: [arg-kitsune-fast-shifter], levelOf: [] }
+    summary: "Changing shape takes a move action. You lose the kitsune magic dancing lights use."
+    effects: []
+  - id: arg-kitsune-gregarious
+    name: "Gregarious"
+    source: { kind: option, optionIds: [arg-kitsune-gregarious], levelOf: [] }
+    summary: "After a successful Diplomacy persuasion, the target resists your Charisma-based checks at -2 for 24 hours. Apply it yourself."
+    effects: []
+  - id: arg-nagaji-hypnotic-gaze
+    name: "Hypnotic Gaze"
+    source: { kind: option, optionIds: [arg-nagaji-hypnotic-gaze], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    dc: {"base":11,"ability":"cha"}
+    summary: "Once per day, cast hypnotism on one target for one round at a caster level equal to your Hit Dice. Will DC 11 + Charisma modifier."
+    effects: []
+  - id: arg-strix-dayguard
+    name: "Dayguard"
+    source: { kind: option, optionIds: [arg-strix-dayguard], levelOf: [] }
+    summary: "+2 racial Perception, and Perception is a class skill."
+    effects: [{"kind":"skill-modifier","skill":"perception","value":2,"bonusType":"racial"}, {"kind":"class-skill","skill":"perception"}]
+  - id: arg-strix-frightening
+    name: "Frightening"
+    source: { kind: option, optionIds: [arg-strix-frightening], levelOf: [] }
+    summary: "+2 racial Intimidate."
+    effects: [{"kind":"skill-modifier","skill":"intimidate","value":2,"bonusType":"racial"}]
+  - id: arg-strix-nimble
+    name: "Nimble"
+    source: { kind: option, optionIds: [arg-strix-nimble], levelOf: [] }
+    summary: "+1 racial Reflex."
+    effects: [{"kind":"stat-modifier","stat":"ref","value":1,"bonusType":"racial"}]
+  - id: arg-strix-tough
+    name: "Tough"
+    source: { kind: option, optionIds: [arg-strix-tough], levelOf: [] }
+    summary: "+1 racial Fortitude."
+    effects: [{"kind":"stat-modifier","stat":"fort","value":1,"bonusType":"racial"}]
+  - id: arg-strix-wing-clipped
+    name: "Wing-Clipped"
+    source: { kind: option, optionIds: [arg-strix-wing-clipped], levelOf: [] }
+    summary: "Fly 20 ft. (poor) and +2 racial Bluff, Climb and Diplomacy. Moving upward needs a DC 30 Fly check; apply that yourself."
+    effects: [{"kind":"defense","defense":"movement","label":"Fly (poor)","value":20}, {"kind":"skill-modifier","skill":"bluff","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"climb","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"diplomacy","value":2,"bonusType":"racial"}]
+  - id: arg-svirfneblin-healthy
+    name: "Healthy"
+    source: { kind: option, optionIds: [arg-svirfneblin-healthy], levelOf: [] }
+    summary: "+4 Fortitude against poison and disease, including magical disease."
+    effects: [{"kind":"stat-modifier","stat":"fort","value":4,"bonusType":"untyped","vs":"against poison and disease, including magical disease"}]
+  - id: arg-svirfneblin-stoneseer
+    name: "Stoneseer"
+    source: { kind: option, optionIds: [arg-svirfneblin-stoneseer], levelOf: [] }
+    summary: "Constant nondetection, and +1 caster level for earth spells. Cast magic stone, stone shape and stone tell once per day each at your class level. Apply the constant effects yourself."
+    effects: []
+  - id: arg-svirfneblin-stoneseer-magic-stone
+    name: "Magic stone"
+    source: { kind: option, optionIds: [arg-svirfneblin-stoneseer], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    summary: "Cast magic stone once per day at a caster level equal to your class level."
+    effects: []
+  - id: arg-svirfneblin-stoneseer-stone-shape
+    name: "Stone shape"
+    source: { kind: option, optionIds: [arg-svirfneblin-stoneseer], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    summary: "Cast stone shape once per day at a caster level equal to your class level."
+    effects: []
+  - id: arg-svirfneblin-stoneseer-stone-tell
+    name: "Stone tell"
+    source: { kind: option, optionIds: [arg-svirfneblin-stoneseer], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    summary: "Cast stone tell once per day at a caster level equal to your class level."
+    effects: []
+  - id: arg-vanara-tree-stranger
+    name: "Tree Stranger"
+    source: { kind: option, optionIds: [arg-vanara-tree-stranger], levelOf: [] }
+    summary: "No climb speed or Climb bonus, but every Knowledge skill becomes a class skill."
+    effects: [{"kind":"class-skill","skill":"knowledge-arcana"}, {"kind":"class-skill","skill":"knowledge-dungeoneering"}, {"kind":"class-skill","skill":"knowledge-engineering"}, {"kind":"class-skill","skill":"knowledge-geography"}, {"kind":"class-skill","skill":"knowledge-history"}, {"kind":"class-skill","skill":"knowledge-local"}, {"kind":"class-skill","skill":"knowledge-nature"}, {"kind":"class-skill","skill":"knowledge-nobility"}, {"kind":"class-skill","skill":"knowledge-planes"}, {"kind":"class-skill","skill":"knowledge-religion"}]
+  - id: arg-vanara-whitecape
+    name: "Whitecape"
+    source: { kind: option, optionIds: [arg-vanara-whitecape], levelOf: [] }
+    summary: "+4 racial CMD against bull rush or trip."
+    effects: [{"kind":"stat-modifier","stat":"cmd","value":4,"bonusType":"racial","vs":"against bull rush or trip"}]
+  - id: arg-vishkanya-sensual
+    name: "Sensual"
+    source: { kind: option, optionIds: [arg-vishkanya-sensual], levelOf: [] }
+    summary: "Choose a Perform skill for +2 racial."
+    effects: []
+  - id: arg-vishkanya-subtle-appearance
+    name: "Subtle Appearance"
+    source: { kind: option, optionIds: [arg-vishkanya-subtle-appearance], levelOf: [] }
+    summary: "+4 Disguise to appear fully human."
+    effects: [{"kind":"skill-modifier","skill":"disguise","value":4,"bonusType":"untyped","vs":"to appear fully human"}]
+  - id: arg-wayang-dissolutions-child
+    name: "Dissolution's Child"
+    source: { kind: option, optionIds: [arg-wayang-dissolutions-child], levelOf: [] }
+    type: Sp
+    uses: {"amount":1,"per":"day"}
+    summary: "Once per day, your shadow disguise works like invisibility for one round per level, up to five. You stay corporeal. Apply it yourself."
+    effects: []

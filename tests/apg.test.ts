@@ -60,8 +60,8 @@ describe('alternate racial traits', () => {
   it('lists one optional slot per race with its allowance', () => {
     const { slot, result } = slotOf(base('dwarf', 'fighter'), dwarfTraits);
     expect(result.choiceGroups.find(({ id }) => id === 'alternate-racial-traits')?.slots.map(({ id }) => id)).toEqual([dwarfTraits]);
-    expect(slot).toMatchObject({ name: 'Dwarf alternate racial traits', allowed: 6 });
-    expect(slot.options.every(({ id }) => id.startsWith('apg-dwarf-'))).toBe(true);
+    expect(slot).toMatchObject({ name: 'Dwarf alternate racial traits', allowed: 7 });
+    expect(slot.options.every(({ id }) => /^(apg|arg)-dwarf-/.test(id))).toBe(true);
   });
 
   it('replaces a trait and blocks a second replacement of it', () => {
@@ -136,7 +136,7 @@ describe('alternate racial traits', () => {
   });
 
   it('turns APG picks into open actions when the source is off', () => {
-    const choices = base('dwarf', 'fighter', { [dwarfTraits]: ['apg-dwarf-craftsman'] }, { disabledSources: ['apg'] } as Partial<CharacterChoices>);
+    const choices = base('dwarf', 'fighter', { [dwarfTraits]: ['apg-dwarf-craftsman'] }, { disabledSources: ['apg', 'arg'] } as Partial<CharacterChoices>);
     const catalog = characterCatalog(coreCatalog, choices);
     const { slot } = slotOf(choices, dwarfTraits, catalog as typeof coreCatalog);
     expect(slot.options).toEqual([]);

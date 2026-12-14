@@ -52,3 +52,258 @@ entries:
     allowance: { kind: fixed, count: 1 }
     pool: { kind: options }
     required: true
+  - id: arg-wayang-alternate-traits
+    name: "Wayang alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: wayang }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: false
+  - id: arg-vishkanya-alternate-traits
+    name: "Vishkanya alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: vishkanya }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: false
+  - id: arg-vanara-alternate-traits
+    name: "Vanara alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: vanara }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: false
+  - id: arg-svirfneblin-alternate-traits
+    name: "Svirfneblin alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: svirfneblin }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: false
+  - id: arg-strix-alternate-traits
+    name: "Strix alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: strix }
+    allowance: { kind: fixed, count: 3 }
+    pool: { kind: options }
+    required: false
+  - id: arg-nagaji-alternate-traits
+    name: "Nagaji alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: nagaji }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: false
+  - id: arg-kitsune-alternate-traits
+    name: "Kitsune alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: kitsune }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: false
+  - id: arg-grippli-alternate-traits
+    name: "Grippli alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: grippli }
+    allowance: { kind: fixed, count: 3 }
+    pool: { kind: options }
+    required: false
+  - id: arg-gillman-alternate-traits
+    name: "Gillman alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: gillman }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: false
+  - id: arg-duergar-alternate-traits
+    name: "Duergar alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: duergar }
+    allowance: { kind: fixed, count: 4 }
+    pool: { kind: options }
+    required: false
+  - id: arg-undine-alternate-traits
+    name: "Undine alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: undine }
+    allowance: { kind: fixed, count: 4 }
+    pool: { kind: options }
+    required: false
+  - id: arg-tiefling-alternate-traits
+    name: "Tiefling alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: tiefling }
+    allowance: { kind: fixed, count: 4 }
+    pool: { kind: options }
+    required: false
+  - id: arg-tengu-alternate-traits
+    name: "Tengu alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: tengu }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: false
+  - id: arg-sylph-alternate-traits
+    name: "Sylph alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: sylph }
+    allowance: { kind: fixed, count: 3 }
+    pool: { kind: options }
+    required: false
+  - id: arg-ratfolk-alternate-traits
+    name: "Ratfolk alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: ratfolk }
+    allowance: { kind: fixed, count: 3 }
+    pool: { kind: options }
+    required: false
+  - id: arg-oread-alternate-traits
+    name: "Oread alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: oread }
+    allowance: { kind: fixed, count: 3 }
+    pool: { kind: options }
+    required: false
+  - id: arg-orc-alternate-traits
+    name: "Orc alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: orc }
+    allowance: { kind: fixed, count: 3 }
+    pool: { kind: options }
+    required: false
+  - id: arg-kobold-alternate-traits
+    name: "Kobold alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: kobold }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: false
+  - id: arg-ifrit-alternate-traits
+    name: "Ifrit alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: ifrit }
+    allowance: { kind: fixed, count: 3 }
+    pool: { kind: options }
+    required: false
+  - id: arg-hobgoblin-alternate-traits
+    name: "Hobgoblin alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: hobgoblin }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: false
+  - id: arg-goblin-alternate-traits
+    name: "Goblin alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: goblin }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: false
+  - id: arg-fetchling-alternate-traits
+    name: "Fetchling alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: fetchling }
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: options }
+    required: false
+  - id: arg-drow-alternate-traits
+    name: "Drow alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: drow }
+    allowance: { kind: fixed, count: 5 }
+    pool: { kind: options }
+    required: false
+  - id: arg-dhampir-alternate-traits
+    name: "Dhampir alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: dhampir }
+    allowance: { kind: fixed, count: 3 }
+    pool: { kind: options }
+    required: false
+  - id: arg-aasimar-alternate-traits
+    name: "Aasimar alternate racial traits"
+    groupId: alternate-racial-traits
+    owner: { kind: race, id: aasimar }
+    allowance: { kind: fixed, count: 4 }
+    pool: { kind: options }
+    required: false
+  - id: arg-dwarf-surface-survivalist-climate
+    name: "Surface Survivalist climate"
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: dwarf }
+    requiresOption: arg-dwarf-surface-survivalist
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: arg-gnome-bond-to-the-land-terrain
+    name: "Bond to the Land terrain"
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: gnome }
+    requiresOption: arg-gnome-bond-to-the-land
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: arg-gnome-explorer-skill
+    name: "Explorer Knowledge skill"
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: gnome }
+    requiresOption: arg-gnome-explorer
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: arg-halfling-ingratiating-skill
+    name: "Ingratiating Perform skill"
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: halfling }
+    requiresOption: arg-halfling-ingratiating
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: arg-drow-ambitious-schemer-skill
+    name: "Ambitious Schemer skill"
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: drow }
+    requiresOption: arg-drow-ambitious-schemer
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: arg-hobgoblin-unfit-weapon
+    name: "Unfit weapon"
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: hobgoblin }
+    requiresOption: arg-hobgoblin-unfit
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: arg-kobold-dragon-scaled-color
+    name: "Dragon-Scaled color"
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: kobold }
+    requiresOption: arg-kobold-dragon-scaled
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: arg-tiefling-maw-or-claw-attack
+    name: "Maw or Claw attack"
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: tiefling }
+    requiresOption: arg-tiefling-maw-or-claw
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: arg-tiefling-scaled-skin-energy
+    name: "Scaled Skin element"
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: tiefling }
+    requiresOption: arg-tiefling-scaled-skin
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: arg-vishkanya-sensual-skill
+    name: "Sensual Perform skill"
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: vishkanya }
+    requiresOption: arg-vishkanya-sensual
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true

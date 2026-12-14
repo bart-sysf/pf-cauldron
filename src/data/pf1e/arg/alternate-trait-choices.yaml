@@ -25,3 +25,639 @@ entries:
     grantId: arg-elf-elemental-resistance-element
     prerequisites: []
     effects: [{ kind: defense, defense: resist, label: fire, value: 5 }]
+  - id: arg-dwarf-surface-survivalist-hot
+    name: "Hot"
+    groupId: alternate-trait-choices
+    grantId: arg-dwarf-surface-survivalist-climate
+    prerequisites: []
+    effects: []
+  - id: arg-dwarf-surface-survivalist-cold
+    name: "Cold"
+    groupId: alternate-trait-choices
+    grantId: arg-dwarf-surface-survivalist-climate
+    prerequisites: []
+    effects: []
+  - id: arg-gnome-bond-to-the-land-cold
+    name: "Cold"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in cold terrain"}]
+  - id: arg-gnome-bond-to-the-land-desert
+    name: "Desert"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in desert terrain"}]
+  - id: arg-gnome-bond-to-the-land-forest
+    name: "Forest"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in forest terrain"}]
+  - id: arg-gnome-bond-to-the-land-jungle
+    name: "Jungle"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in jungle terrain"}]
+  - id: arg-gnome-bond-to-the-land-mountain
+    name: "Mountain"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in mountain terrain"}]
+  - id: arg-gnome-bond-to-the-land-plains
+    name: "Plains"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in plains terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-abaddon
+    name: "Planes (Abaddon)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (abaddon) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-abyss
+    name: "Planes (Abyss)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (abyss) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-air
+    name: "Planes (Air)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (air) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-astral
+    name: "Planes (Astral)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (astral) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-axis
+    name: "Planes (Axis)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (axis) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-boneyard
+    name: "Planes (Boneyard)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (boneyard) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-earth
+    name: "Planes (Earth)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (earth) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-elysium
+    name: "Planes (Elysium)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (elysium) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-ethereal
+    name: "Planes (Ethereal)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (ethereal) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-fire
+    name: "Planes (Fire)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (fire) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-heaven
+    name: "Planes (Heaven)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (heaven) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-hell
+    name: "Planes (Hell)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (hell) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-maelstrom
+    name: "Planes (Maelstrom)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (maelstrom) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-negative-energy
+    name: "Planes (Negative Energy)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (negative energy) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-nirvana
+    name: "Planes (Nirvana)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (nirvana) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-positive-energy
+    name: "Planes (Positive Energy)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (positive energy) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-shadow
+    name: "Planes (Shadow)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (shadow) terrain"}]
+  - id: arg-gnome-bond-to-the-land-planes-water
+    name: "Planes (Water)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in planes (water) terrain"}]
+  - id: arg-gnome-bond-to-the-land-swamp
+    name: "Swamp"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in swamp terrain"}]
+  - id: arg-gnome-bond-to-the-land-underground
+    name: "Underground"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in underground terrain"}]
+  - id: arg-gnome-bond-to-the-land-urban
+    name: "Urban"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in urban terrain"}]
+  - id: arg-gnome-bond-to-the-land-water
+    name: "Water"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-bond-to-the-land-terrain
+    prerequisites: []
+    effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"dodge","vs":"while in water terrain"}]
+  - id: arg-gnome-explorer-knowledge-arcana
+    name: "Knowledge (arcana)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-explorer-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"knowledge-arcana","value":2,"bonusType":"racial"}]
+  - id: arg-gnome-explorer-knowledge-dungeoneering
+    name: "Knowledge (dungeoneering)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-explorer-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"knowledge-dungeoneering","value":2,"bonusType":"racial"}]
+  - id: arg-gnome-explorer-knowledge-engineering
+    name: "Knowledge (engineering)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-explorer-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"knowledge-engineering","value":2,"bonusType":"racial"}]
+  - id: arg-gnome-explorer-knowledge-geography
+    name: "Knowledge (geography)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-explorer-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"knowledge-geography","value":2,"bonusType":"racial"}]
+  - id: arg-gnome-explorer-knowledge-history
+    name: "Knowledge (history)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-explorer-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"knowledge-history","value":2,"bonusType":"racial"}]
+  - id: arg-gnome-explorer-knowledge-local
+    name: "Knowledge (local)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-explorer-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"knowledge-local","value":2,"bonusType":"racial"}]
+  - id: arg-gnome-explorer-knowledge-nature
+    name: "Knowledge (nature)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-explorer-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"knowledge-nature","value":2,"bonusType":"racial"}]
+  - id: arg-gnome-explorer-knowledge-nobility
+    name: "Knowledge (nobility)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-explorer-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"knowledge-nobility","value":2,"bonusType":"racial"}]
+  - id: arg-gnome-explorer-knowledge-planes
+    name: "Knowledge (planes)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-explorer-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"knowledge-planes","value":2,"bonusType":"racial"}]
+  - id: arg-gnome-explorer-knowledge-religion
+    name: "Knowledge (religion)"
+    groupId: alternate-trait-choices
+    grantId: arg-gnome-explorer-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"knowledge-religion","value":2,"bonusType":"racial"}]
+  - id: arg-halfling-ingratiating-perform-act
+    name: "Perform (act)"
+    groupId: alternate-trait-choices
+    grantId: arg-halfling-ingratiating-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-act","value":2,"bonusType":"racial"}]
+  - id: arg-halfling-ingratiating-perform-comedy
+    name: "Perform (comedy)"
+    groupId: alternate-trait-choices
+    grantId: arg-halfling-ingratiating-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-comedy","value":2,"bonusType":"racial"}]
+  - id: arg-halfling-ingratiating-perform-dance
+    name: "Perform (dance)"
+    groupId: alternate-trait-choices
+    grantId: arg-halfling-ingratiating-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-dance","value":2,"bonusType":"racial"}]
+  - id: arg-halfling-ingratiating-perform-keyboard-instruments
+    name: "Perform (keyboard instruments)"
+    groupId: alternate-trait-choices
+    grantId: arg-halfling-ingratiating-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-keyboard-instruments","value":2,"bonusType":"racial"}]
+  - id: arg-halfling-ingratiating-perform-oratory
+    name: "Perform (oratory)"
+    groupId: alternate-trait-choices
+    grantId: arg-halfling-ingratiating-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-oratory","value":2,"bonusType":"racial"}]
+  - id: arg-halfling-ingratiating-perform-percussion-instruments
+    name: "Perform (percussion instruments)"
+    groupId: alternate-trait-choices
+    grantId: arg-halfling-ingratiating-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-percussion-instruments","value":2,"bonusType":"racial"}]
+  - id: arg-halfling-ingratiating-perform-sing
+    name: "Perform (sing)"
+    groupId: alternate-trait-choices
+    grantId: arg-halfling-ingratiating-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-sing","value":2,"bonusType":"racial"}]
+  - id: arg-halfling-ingratiating-perform-string-instruments
+    name: "Perform (string instruments)"
+    groupId: alternate-trait-choices
+    grantId: arg-halfling-ingratiating-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-string-instruments","value":2,"bonusType":"racial"}]
+  - id: arg-halfling-ingratiating-perform-wind-instruments
+    name: "Perform (wind instruments)"
+    groupId: alternate-trait-choices
+    grantId: arg-halfling-ingratiating-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-wind-instruments","value":2,"bonusType":"racial"}]
+  - id: arg-drow-ambitious-schemer-bluff
+    name: "Bluff"
+    groupId: alternate-trait-choices
+    grantId: arg-drow-ambitious-schemer-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"bluff","value":2,"bonusType":"racial"}, {"kind":"class-skill","skill":"bluff"}]
+  - id: arg-drow-ambitious-schemer-diplomacy
+    name: "Diplomacy"
+    groupId: alternate-trait-choices
+    grantId: arg-drow-ambitious-schemer-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"diplomacy","value":2,"bonusType":"racial"}, {"kind":"class-skill","skill":"diplomacy"}]
+  - id: arg-hobgoblin-unfit-throwing-axe
+    name: "Axe, throwing"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-throwing-axe"}]
+  - id: arg-hobgoblin-unfit-light-hammer
+    name: "Hammer, light"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-light-hammer"}]
+  - id: arg-hobgoblin-unfit-handaxe
+    name: "Handaxe"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-handaxe"}]
+  - id: arg-hobgoblin-unfit-kukri
+    name: "Kukri"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-kukri"}]
+  - id: arg-hobgoblin-unfit-light-pick
+    name: "Pick, light"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-light-pick"}]
+  - id: arg-hobgoblin-unfit-sap
+    name: "Sap"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-sap"}]
+  - id: arg-hobgoblin-unfit-light-shield
+    name: "Shield, light"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-light-shield"}]
+  - id: arg-hobgoblin-unfit-spiked-armor
+    name: "Spiked armor"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-spiked-armor"}]
+  - id: arg-hobgoblin-unfit-light-spiked-shield
+    name: "Spiked shield, light"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-light-spiked-shield"}]
+  - id: arg-hobgoblin-unfit-starknife
+    name: "Starknife"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-starknife"}]
+  - id: arg-hobgoblin-unfit-short-sword
+    name: "Sword, short"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-short-sword"}]
+  - id: arg-hobgoblin-unfit-battleaxe
+    name: "Battleaxe"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-battleaxe"}]
+  - id: arg-hobgoblin-unfit-flail
+    name: "Flail"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-flail"}]
+  - id: arg-hobgoblin-unfit-longsword
+    name: "Longsword"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-longsword"}]
+  - id: arg-hobgoblin-unfit-heavy-pick
+    name: "Pick, heavy"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-heavy-pick"}]
+  - id: arg-hobgoblin-unfit-rapier
+    name: "Rapier"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-rapier"}]
+  - id: arg-hobgoblin-unfit-scimitar
+    name: "Scimitar"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-scimitar"}]
+  - id: arg-hobgoblin-unfit-heavy-shield
+    name: "Shield, heavy"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-heavy-shield"}]
+  - id: arg-hobgoblin-unfit-heavy-spiked-shield
+    name: "Spiked shield, heavy"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-heavy-spiked-shield"}]
+  - id: arg-hobgoblin-unfit-trident
+    name: "Trident"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-trident"}]
+  - id: arg-hobgoblin-unfit-warhammer
+    name: "Warhammer"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-warhammer"}]
+  - id: arg-hobgoblin-unfit-falchion
+    name: "Falchion"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-falchion"}]
+  - id: arg-hobgoblin-unfit-glaive
+    name: "Glaive"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-glaive"}]
+  - id: arg-hobgoblin-unfit-greataxe
+    name: "Greataxe"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-greataxe"}]
+  - id: arg-hobgoblin-unfit-greatclub
+    name: "Greatclub"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-greatclub"}]
+  - id: arg-hobgoblin-unfit-heavy-flail
+    name: "Flail, heavy"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-heavy-flail"}]
+  - id: arg-hobgoblin-unfit-greatsword
+    name: "Greatsword"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-greatsword"}]
+  - id: arg-hobgoblin-unfit-guisarme
+    name: "Guisarme"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-guisarme"}]
+  - id: arg-hobgoblin-unfit-halberd
+    name: "Halberd"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-halberd"}]
+  - id: arg-hobgoblin-unfit-lance
+    name: "Lance"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-lance"}]
+  - id: arg-hobgoblin-unfit-ranseur
+    name: "Ranseur"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-ranseur"}]
+  - id: arg-hobgoblin-unfit-scythe
+    name: "Scythe"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-scythe"}]
+  - id: arg-hobgoblin-unfit-longbow
+    name: "Longbow"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-longbow"}]
+  - id: arg-hobgoblin-unfit-composite-longbow
+    name: "Longbow, composite"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-composite-longbow"}]
+  - id: arg-hobgoblin-unfit-shortbow
+    name: "Shortbow"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-shortbow"}]
+  - id: arg-hobgoblin-unfit-composite-shortbow
+    name: "Shortbow, composite"
+    groupId: alternate-trait-choices
+    grantId: arg-hobgoblin-unfit-weapon
+    prerequisites: []
+    effects: [{"kind":"grant-feat","id":"martial-weapon-proficiency-composite-shortbow"}]
+  - id: arg-kobold-dragon-scaled-black
+    name: "Black (acid)"
+    groupId: alternate-trait-choices
+    grantId: arg-kobold-dragon-scaled-color
+    prerequisites: []
+    effects: [{"kind":"defense","defense":"resist","label":"acid","value":5}]
+  - id: arg-kobold-dragon-scaled-blue
+    name: "Blue (electricity)"
+    groupId: alternate-trait-choices
+    grantId: arg-kobold-dragon-scaled-color
+    prerequisites: []
+    effects: [{"kind":"defense","defense":"resist","label":"electricity","value":5}]
+  - id: arg-kobold-dragon-scaled-green
+    name: "Green (acid)"
+    groupId: alternate-trait-choices
+    grantId: arg-kobold-dragon-scaled-color
+    prerequisites: []
+    effects: [{"kind":"defense","defense":"resist","label":"acid","value":5}]
+  - id: arg-kobold-dragon-scaled-red
+    name: "Red (fire)"
+    groupId: alternate-trait-choices
+    grantId: arg-kobold-dragon-scaled-color
+    prerequisites: []
+    effects: [{"kind":"defense","defense":"resist","label":"fire","value":5}]
+  - id: arg-kobold-dragon-scaled-white
+    name: "White (cold)"
+    groupId: alternate-trait-choices
+    grantId: arg-kobold-dragon-scaled-color
+    prerequisites: []
+    effects: [{"kind":"defense","defense":"resist","label":"cold","value":5}]
+  - id: arg-tiefling-maw-or-claw-bite
+    name: "Bite"
+    groupId: alternate-trait-choices
+    grantId: arg-tiefling-maw-or-claw-attack
+    prerequisites: []
+    effects: []
+  - id: arg-tiefling-maw-or-claw-claws
+    name: "Claws"
+    groupId: alternate-trait-choices
+    grantId: arg-tiefling-maw-or-claw-attack
+    prerequisites: []
+    effects: []
+  - id: arg-tiefling-scaled-skin-cold
+    name: "Cold"
+    groupId: alternate-trait-choices
+    grantId: arg-tiefling-scaled-skin-energy
+    prerequisites: []
+    effects: [{"kind":"defense","defense":"resist","label":"cold","value":5}]
+  - id: arg-tiefling-scaled-skin-electricity
+    name: "Electricity"
+    groupId: alternate-trait-choices
+    grantId: arg-tiefling-scaled-skin-energy
+    prerequisites: []
+    effects: [{"kind":"defense","defense":"resist","label":"electricity","value":5}]
+  - id: arg-tiefling-scaled-skin-fire
+    name: "Fire"
+    groupId: alternate-trait-choices
+    grantId: arg-tiefling-scaled-skin-energy
+    prerequisites: []
+    effects: [{"kind":"defense","defense":"resist","label":"fire","value":5}]
+  - id: arg-vishkanya-sensual-perform-act
+    name: "Perform (act)"
+    groupId: alternate-trait-choices
+    grantId: arg-vishkanya-sensual-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-act","value":2,"bonusType":"racial"}]
+  - id: arg-vishkanya-sensual-perform-comedy
+    name: "Perform (comedy)"
+    groupId: alternate-trait-choices
+    grantId: arg-vishkanya-sensual-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-comedy","value":2,"bonusType":"racial"}]
+  - id: arg-vishkanya-sensual-perform-dance
+    name: "Perform (dance)"
+    groupId: alternate-trait-choices
+    grantId: arg-vishkanya-sensual-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-dance","value":2,"bonusType":"racial"}]
+  - id: arg-vishkanya-sensual-perform-keyboard-instruments
+    name: "Perform (keyboard instruments)"
+    groupId: alternate-trait-choices
+    grantId: arg-vishkanya-sensual-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-keyboard-instruments","value":2,"bonusType":"racial"}]
+  - id: arg-vishkanya-sensual-perform-oratory
+    name: "Perform (oratory)"
+    groupId: alternate-trait-choices
+    grantId: arg-vishkanya-sensual-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-oratory","value":2,"bonusType":"racial"}]
+  - id: arg-vishkanya-sensual-perform-percussion-instruments
+    name: "Perform (percussion instruments)"
+    groupId: alternate-trait-choices
+    grantId: arg-vishkanya-sensual-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-percussion-instruments","value":2,"bonusType":"racial"}]
+  - id: arg-vishkanya-sensual-perform-sing
+    name: "Perform (sing)"
+    groupId: alternate-trait-choices
+    grantId: arg-vishkanya-sensual-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-sing","value":2,"bonusType":"racial"}]
+  - id: arg-vishkanya-sensual-perform-string-instruments
+    name: "Perform (string instruments)"
+    groupId: alternate-trait-choices
+    grantId: arg-vishkanya-sensual-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-string-instruments","value":2,"bonusType":"racial"}]
+  - id: arg-vishkanya-sensual-perform-wind-instruments
+    name: "Perform (wind instruments)"
+    groupId: alternate-trait-choices
+    grantId: arg-vishkanya-sensual-skill
+    prerequisites: []
+    effects: [{"kind":"skill-modifier","skill":"perform-wind-instruments","value":2,"bonusType":"racial"}]

@@ -1,0 +1,5072 @@
+{
+ "counts": {
+  "dwarf": 7,
+  "gnome": 7,
+  "half-elf": 4,
+  "half-orc": 4,
+  "halfling": 4,
+  "human": 2,
+  "aasimar": 4,
+  "dhampir": 3,
+  "drow": 5,
+  "fetchling": 2,
+  "goblin": 1,
+  "hobgoblin": 2,
+  "ifrit": 3,
+  "kobold": 2,
+  "orc": 3,
+  "oread": 3,
+  "ratfolk": 3,
+  "sylph": 3,
+  "tengu": 1,
+  "tiefling": 4,
+  "undine": 4,
+  "changeling": 0,
+  "duergar": 4,
+  "gillman": 2,
+  "grippli": 3,
+  "kitsune": 2,
+  "nagaji": 1,
+  "samsaran": 0,
+  "strix": 3,
+  "suli": 0,
+  "svirfneblin": 2,
+  "vanara": 2,
+  "vishkanya": 2,
+  "wayang": 1
+ },
+ "options": [
+  {
+   "id": "arg-dwarf-giant-hunter",
+   "race": "dwarf",
+   "grantId": "apg-dwarf-alternate-traits",
+   "replaces": [
+    "dwarf-hatred"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "attack",
+     "value": 1,
+     "vs": "humanoids of the giant subtype"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "survival",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "to track humanoids of the giant subtype"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-dwarf-minesight",
+   "race": "dwarf",
+   "grantId": "apg-dwarf-alternate-traits",
+   "replaces": [
+    "dwarf-darkvision"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "sense",
+     "label": "Darkvision",
+     "value": 90
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "saves",
+     "value": -2,
+     "vs": "against light effects"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-dwarf-mountaineer",
+   "race": "dwarf",
+   "grantId": "apg-dwarf-alternate-traits",
+   "replaces": [
+    "dwarf-stability"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "immunity",
+     "label": "Altitude sickness"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-dwarf-rock-stepper",
+   "race": "dwarf",
+   "grantId": "apg-dwarf-alternate-traits",
+   "replaces": [
+    "dwarf-stonecunning"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-dwarf-sky-sentinel",
+   "race": "dwarf",
+   "grantId": "apg-dwarf-alternate-traits",
+   "replaces": [
+    "dwarf-defensive-training",
+    "dwarf-hatred",
+    "dwarf-stonecunning"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "attack",
+     "value": 1,
+     "bonusType": "racial",
+     "vs": "flying creatures"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 2,
+     "bonusType": "dodge",
+     "vs": "flying creatures"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "perception",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "flying creatures"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-dwarf-surface-survivalist",
+   "race": "dwarf",
+   "grantId": "apg-dwarf-alternate-traits",
+   "replaces": [
+    "dwarf-darkvision"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-dwarf-surface-survivalist-hot",
+     "grantId": "arg-dwarf-surface-survivalist-climate",
+     "effects": [],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-dwarf-surface-survivalist-cold",
+     "grantId": "arg-dwarf-surface-survivalist-climate",
+     "effects": [],
+     "featureEffects": null
+    }
+   ]
+  },
+  {
+   "id": "arg-dwarf-wyrmscourged",
+   "race": "dwarf",
+   "grantId": "apg-dwarf-alternate-traits",
+   "replaces": [
+    "dwarf-defensive-training",
+    "dwarf-hatred",
+    "dwarf-stonecunning"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "attack",
+     "value": 1,
+     "vs": "dragons"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 2,
+     "bonusType": "dodge",
+     "vs": "dragons"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "saves",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against dragons' extraordinary, supernatural and spell-like abilities"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "knowledge-arcana",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "to identify dragons"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-gnome-bond-to-the-land",
+   "race": "gnome",
+   "grantId": "apg-gnome-alternate-traits",
+   "replaces": [
+    "gnome-defensive-training",
+    "gnome-hatred"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-gnome-bond-to-the-land-cold",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in cold terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-desert",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in desert terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-forest",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in forest terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-jungle",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in jungle terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-mountain",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in mountain terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-plains",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in plains terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-abaddon",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (abaddon) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-abyss",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (abyss) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-air",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (air) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-astral",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (astral) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-axis",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (axis) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-boneyard",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (boneyard) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-earth",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (earth) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-elysium",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (elysium) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-ethereal",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (ethereal) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-fire",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (fire) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-heaven",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (heaven) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-hell",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (hell) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-maelstrom",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (maelstrom) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-negative-energy",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (negative energy) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-nirvana",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (nirvana) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-positive-energy",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (positive energy) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-shadow",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (shadow) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-planes-water",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in planes (water) terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-swamp",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in swamp terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-underground",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in underground terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-urban",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in urban terrain"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-bond-to-the-land-water",
+     "grantId": "arg-gnome-bond-to-the-land-terrain",
+     "effects": [
+      {
+       "kind": "stat-modifier",
+       "stat": "ac",
+       "value": 2,
+       "bonusType": "dodge",
+       "vs": "while in water terrain"
+      }
+     ],
+     "featureEffects": null
+    }
+   ]
+  },
+  {
+   "id": "arg-gnome-darkvision",
+   "race": "gnome",
+   "grantId": "apg-gnome-alternate-traits",
+   "replaces": [
+    "gnome-low-light-vision",
+    "gnome-keen-senses"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "sense",
+     "label": "Darkvision",
+     "value": 60
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-gnome-explorer",
+   "race": "gnome",
+   "grantId": "apg-gnome-alternate-traits",
+   "replaces": [
+    "gnome-hatred",
+    "gnome-obsessive"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "climb",
+     "value": 2,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-gnome-explorer-knowledge-arcana",
+     "grantId": "arg-gnome-explorer-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "knowledge-arcana",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-explorer-knowledge-dungeoneering",
+     "grantId": "arg-gnome-explorer-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "knowledge-dungeoneering",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-explorer-knowledge-engineering",
+     "grantId": "arg-gnome-explorer-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "knowledge-engineering",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-explorer-knowledge-geography",
+     "grantId": "arg-gnome-explorer-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "knowledge-geography",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-explorer-knowledge-history",
+     "grantId": "arg-gnome-explorer-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "knowledge-history",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-explorer-knowledge-local",
+     "grantId": "arg-gnome-explorer-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "knowledge-local",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-explorer-knowledge-nature",
+     "grantId": "arg-gnome-explorer-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "knowledge-nature",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-explorer-knowledge-nobility",
+     "grantId": "arg-gnome-explorer-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "knowledge-nobility",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-explorer-knowledge-planes",
+     "grantId": "arg-gnome-explorer-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "knowledge-planes",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-gnome-explorer-knowledge-religion",
+     "grantId": "arg-gnome-explorer-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "knowledge-religion",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    }
+   ]
+  },
+  {
+   "id": "arg-gnome-fell-magic",
+   "race": "gnome",
+   "grantId": "apg-gnome-alternate-traits",
+   "replaces": [
+    "gnome-gnome-magic"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [
+    {
+     "id": "arg-gnome-fell-magic-bleed",
+     "type": "Sp",
+     "uses": {
+      "amount": 1,
+      "per": "day"
+     },
+     "dc": {
+      "base": 10,
+      "ability": "wis"
+     },
+     "min": {
+      "ability": "wis",
+      "value": 11
+     }
+    },
+    {
+     "id": "arg-gnome-fell-magic-chill-touch",
+     "type": "Sp",
+     "uses": {
+      "amount": 1,
+      "per": "day"
+     },
+     "dc": {
+      "base": 11,
+      "ability": "wis"
+     },
+     "min": {
+      "ability": "wis",
+      "value": 11
+     }
+    },
+    {
+     "id": "arg-gnome-fell-magic-detect-poison",
+     "type": "Sp",
+     "uses": {
+      "amount": 1,
+      "per": "day"
+     },
+     "dc": {
+      "base": 10,
+      "ability": "wis"
+     },
+     "min": {
+      "ability": "wis",
+      "value": 11
+     }
+    },
+    {
+     "id": "arg-gnome-fell-magic-touch-of-fatigue",
+     "type": "Sp",
+     "uses": {
+      "amount": 1,
+      "per": "day"
+     },
+     "dc": {
+      "base": 10,
+      "ability": "wis"
+     },
+     "min": {
+      "ability": "wis",
+      "value": 11
+     }
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "arg-gnome-knack-with-poison",
+   "race": "gnome",
+   "grantId": "apg-gnome-alternate-traits",
+   "replaces": [
+    "gnome-illusion-resistance",
+    "gnome-obsessive"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "fort",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against poison"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "craft-alchemy",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "when making poison"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "fort",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against accidental exposure while applying or readying poison"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-half-elf-drow-blooded",
+   "race": "half-elf",
+   "grantId": "apg-half-elf-alternate-traits",
+   "replaces": [
+    "half-elf-low-light-vision"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "sense",
+     "label": "Darkvision",
+     "value": 60
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-half-elf-drow-magic",
+   "race": "half-elf",
+   "grantId": "apg-half-elf-alternate-traits",
+   "replaces": [
+    "half-elf-adaptability",
+    "half-elf-multitalented"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [
+    {
+     "id": "arg-half-elf-drow-magic-dancing-lights",
+     "type": "Sp",
+     "uses": {
+      "amount": 1,
+      "per": "day"
+     },
+     "dc": null,
+     "min": null
+    },
+    {
+     "id": "arg-half-elf-drow-magic-darkness",
+     "type": "Sp",
+     "uses": {
+      "amount": 1,
+      "per": "day"
+     },
+     "dc": null,
+     "min": null
+    },
+    {
+     "id": "arg-half-elf-drow-magic-faerie-fire",
+     "type": "Sp",
+     "uses": {
+      "amount": 1,
+      "per": "day"
+     },
+     "dc": null,
+     "min": null
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "arg-half-elf-wary",
+   "race": "half-elf",
+   "grantId": "apg-half-elf-alternate-traits",
+   "replaces": [
+    "half-elf-keen-senses"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "sense-motive",
+     "value": 1,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "bluff",
+     "value": 1,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-half-orc-acute-darkvision",
+   "race": "half-orc",
+   "grantId": "apg-half-orc-alternate-traits",
+   "replaces": [
+    "half-orc-orc-ferocity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "sense",
+     "label": "Darkvision",
+     "value": 90
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-half-orc-city-raised",
+   "race": "half-orc",
+   "grantId": "apg-half-orc-alternate-traits",
+   "replaces": [
+    "half-orc-weapon-familiarity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "proficiency",
+     "id": "whip"
+    },
+    {
+     "kind": "proficiency",
+     "id": "longsword"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "knowledge-local",
+     "value": 2,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-half-orc-forest-walker",
+   "race": "half-orc",
+   "grantId": "apg-half-orc-alternate-traits",
+   "replaces": [
+    "half-orc-darkvision"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "rule-feature",
+     "id": "low-light-vision"
+    },
+    {
+     "kind": "defense",
+     "defense": "sense",
+     "label": "Low-light vision"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "climb",
+     "value": 2,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-half-orc-shamans-apprentice",
+   "race": "half-orc",
+   "grantId": "apg-half-orc-alternate-traits",
+   "replaces": [
+    "half-orc-intimidating"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "grant-feat",
+     "id": "endurance"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-half-orc-skilled",
+   "race": "half-orc",
+   "grantId": "apg-half-orc-alternate-traits",
+   "replaces": [
+    "half-orc-darkvision"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-ranks",
+     "value": 1,
+     "perLevel": true
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-halfling-adaptable-luck",
+   "race": "halfling",
+   "grantId": "apg-halfling-alternate-traits",
+   "replaces": [
+    "halfling-halfling-luck"
+   ],
+   "type": null,
+   "uses": {
+    "amount": 3,
+    "per": "day"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-halfling-ingratiating",
+   "race": "halfling",
+   "grantId": "apg-halfling-alternate-traits",
+   "replaces": [
+    "halfling-keen-senses",
+    "halfling-sure-footed"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "craft",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-architect",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-baker",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-barrister",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-brewer",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-butcher",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-clerk",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-cook",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-courtesan",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-driver",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-engineer",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-farmer",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-fisherman",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-gambler",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-gardener",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-herbalist",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-hunter",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-innkeeper",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-librarian",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-merchant",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-midwife",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-miller",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-miner",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-porter",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-sailor",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-scribe",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-shepherd",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-soldier",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-stable-master",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-tanner",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-trapper",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-warden",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-woodcutter",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-act"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-comedy"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-dance"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-keyboard-instruments"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-oratory"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-percussion-instruments"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-sing"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-string-instruments"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-wind-instruments"
+    }
+   ],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-halfling-ingratiating-perform-act",
+     "grantId": "arg-halfling-ingratiating-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-act",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-halfling-ingratiating-perform-comedy",
+     "grantId": "arg-halfling-ingratiating-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-comedy",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-halfling-ingratiating-perform-dance",
+     "grantId": "arg-halfling-ingratiating-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-dance",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-halfling-ingratiating-perform-keyboard-instruments",
+     "grantId": "arg-halfling-ingratiating-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-keyboard-instruments",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-halfling-ingratiating-perform-oratory",
+     "grantId": "arg-halfling-ingratiating-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-oratory",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-halfling-ingratiating-perform-percussion-instruments",
+     "grantId": "arg-halfling-ingratiating-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-percussion-instruments",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-halfling-ingratiating-perform-sing",
+     "grantId": "arg-halfling-ingratiating-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-sing",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-halfling-ingratiating-perform-string-instruments",
+     "grantId": "arg-halfling-ingratiating-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-string-instruments",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-halfling-ingratiating-perform-wind-instruments",
+     "grantId": "arg-halfling-ingratiating-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-wind-instruments",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    }
+   ]
+  },
+  {
+   "id": "arg-halfling-shiftless",
+   "race": "halfling",
+   "grantId": "apg-halfling-alternate-traits",
+   "replaces": [
+    "halfling-sure-footed"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "bluff",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "sleight-of-hand",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "sleight-of-hand"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-human-heart-of-the-mountains",
+   "race": "human",
+   "grantId": "apg-human-alternate-traits",
+   "replaces": [
+    "human-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "climb",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "acrobatics",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "on narrow or uneven surfaces"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-human-heart-of-the-sea",
+   "race": "human",
+   "grantId": "apg-human-alternate-traits",
+   "replaces": [
+    "human-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "profession-sailor",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "swim",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "profession-sailor"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "swim"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-human-heart-of-the-slums",
+   "race": "human",
+   "grantId": "apg-human-alternate-traits",
+   "replaces": [
+    "human-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "sleight-of-hand",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "stealth",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "survival",
+     "value": 4,
+     "bonusType": "racial",
+     "vs": "in urban or underground areas"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-human-heart-of-the-snows",
+   "race": "human",
+   "grantId": "apg-human-alternate-traits",
+   "replaces": [
+    "human-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "fort",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against cold climate"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "cmd",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against trip"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "acrobatics",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "to avoid slipping or falling on slippery surfaces"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "climb",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "to avoid slipping or falling on slippery surfaces"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-human-heart-of-the-sun",
+   "race": "human",
+   "grantId": "apg-human-alternate-traits",
+   "replaces": [
+    "human-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "fort",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against hot climate"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "fort",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against poison or distraction from swarms and vermin"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-human-silver-tongued",
+   "race": "human",
+   "grantId": "apg-human-alternate-traits",
+   "replaces": [
+    "human-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "diplomacy",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "bluff",
+     "value": 2,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-aasimar-celestial-crusader",
+   "race": "aasimar",
+   "grantId": "arg-aasimar-alternate-traits",
+   "replaces": [
+    "aasimar-celestial-resistance",
+    "aasimar-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "attack",
+     "value": 1,
+     "bonusType": "insight",
+     "vs": "evil outsiders"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 1,
+     "bonusType": "insight",
+     "vs": "evil outsiders"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "knowledge-planes",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "to identify evil outsiders, their items or effects"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "spellcraft",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "to identify evil outsiders, their items or effects"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-aasimar-deathless-spirit",
+   "race": "aasimar",
+   "grantId": "arg-aasimar-alternate-traits",
+   "replaces": [
+    "aasimar-celestial-resistance"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "resist",
+     "label": "negative energy",
+     "value": 5
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "saves",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against death effects, energy drain, negative energy and necromancy spells and spell-like abilities"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-aasimar-exalted-resistance",
+   "race": "aasimar",
+   "grantId": "arg-aasimar-alternate-traits",
+   "replaces": [
+    "aasimar-celestial-resistance"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-aasimar-halo",
+   "race": "aasimar",
+   "grantId": "arg-aasimar-alternate-traits",
+   "replaces": [
+    "aasimar-darkvision"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "intimidate",
+     "value": 2,
+     "bonusType": "circumstance",
+     "vs": "against evil creatures while your halo is lit"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "saves",
+     "value": 2,
+     "bonusType": "circumstance",
+     "vs": "against blindness and dazzling while your halo is lit"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-aasimar-heavenborn",
+   "race": "aasimar",
+   "grantId": "arg-aasimar-alternate-traits",
+   "replaces": [
+    "aasimar-skilled",
+    "aasimar-daylight"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "knowledge-planes",
+     "value": 2,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-aasimar-immortal-spark",
+   "race": "aasimar",
+   "grantId": "arg-aasimar-alternate-traits",
+   "replaces": [
+    "aasimar-skilled",
+    "aasimar-daylight"
+   ],
+   "type": "Sp",
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "knowledge-history",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "saves",
+     "value": 2,
+     "vs": "against death effects"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-aasimar-incorruptible",
+   "race": "aasimar",
+   "grantId": "arg-aasimar-alternate-traits",
+   "replaces": [
+    "aasimar-daylight"
+   ],
+   "type": "Sp",
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-dhampir-dayborn",
+   "race": "dhampir",
+   "grantId": "arg-dhampir-alternate-traits",
+   "replaces": [
+    "dhampir-detect-undead",
+    "dhampir-light-sensitivity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-dhampir-fangs",
+   "race": "dhampir",
+   "grantId": "arg-dhampir-alternate-traits",
+   "replaces": [
+    "dhampir-detect-undead"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-dhampir-vampiric-empathy",
+   "race": "dhampir",
+   "grantId": "arg-dhampir-alternate-traits",
+   "replaces": [
+    "dhampir-manipulative"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "diplomacy",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "with bats, rats and wolves"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-drow-ambitious-schemer",
+   "race": "drow",
+   "grantId": "arg-drow-alternate-traits",
+   "replaces": [
+    "drow-keen-senses"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-drow-ambitious-schemer-bluff",
+     "grantId": "arg-drow-ambitious-schemer-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "bluff",
+       "value": 2,
+       "bonusType": "racial"
+      },
+      {
+       "kind": "class-skill",
+       "skill": "bluff"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-drow-ambitious-schemer-diplomacy",
+     "grantId": "arg-drow-ambitious-schemer-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "diplomacy",
+       "value": 2,
+       "bonusType": "racial"
+      },
+      {
+       "kind": "class-skill",
+       "skill": "diplomacy"
+      }
+     ],
+     "featureEffects": null
+    }
+   ]
+  },
+  {
+   "id": "arg-drow-ancestral-grudge",
+   "race": "drow",
+   "grantId": "arg-drow-alternate-traits",
+   "replaces": [
+    "drow-poison-use"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "attack",
+     "value": 1,
+     "vs": "humanoids of the dwarf or elf subtype (not drow)"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-drow-blasphemous-covenant",
+   "race": "drow",
+   "grantId": "arg-drow-alternate-traits",
+   "replaces": [
+    "drow-keen-senses",
+    "drow-poison-use"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "diplomacy",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against unbound demons"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-drow-seducer",
+   "race": "drow",
+   "grantId": "arg-drow-alternate-traits",
+   "replaces": [
+    "drow-immunities"
+   ],
+   "type": "Sp",
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": null,
+   "min": {
+    "ability": "wis",
+    "value": 15
+   },
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-drow-surface-infiltrator",
+   "race": "drow",
+   "grantId": "arg-drow-alternate-traits",
+   "replaces": [
+    "drow-darkvision",
+    "drow-light-blindness"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "rule-feature",
+     "id": "low-light-vision"
+    },
+    {
+     "kind": "defense",
+     "defense": "sense",
+     "label": "Low-light vision"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-fetchling-emissary",
+   "race": "fetchling",
+   "grantId": "arg-fetchling-alternate-traits",
+   "replaces": [
+    "fetchling-shadow-blending"
+   ],
+   "type": null,
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-fetchling-shadow-magic",
+   "race": "fetchling",
+   "grantId": "arg-fetchling-alternate-traits",
+   "replaces": [
+    "fetchling-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-fetchling-world-walker",
+   "race": "fetchling",
+   "grantId": "arg-fetchling-alternate-traits",
+   "replaces": [
+    "fetchling-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "stealth",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "knowledge-nature",
+     "value": 1,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "knowledge-local",
+     "value": 1,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-goblin-city-scavenger",
+   "race": "goblin",
+   "grantId": "arg-goblin-alternate-traits",
+   "replaces": [
+    "goblin-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "perception",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "survival",
+     "value": 2,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-goblin-eat-anything",
+   "race": "goblin",
+   "grantId": "arg-goblin-alternate-traits",
+   "replaces": [
+    "goblin-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "survival",
+     "value": 4,
+     "bonusType": "racial",
+     "vs": "when foraging"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "saves",
+     "value": 4,
+     "bonusType": "racial",
+     "vs": "against effects that nauseate or sicken"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-goblin-hard-head-big-teeth",
+   "race": "goblin",
+   "grantId": "arg-goblin-alternate-traits",
+   "replaces": [
+    "goblin-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "natural-attack",
+     "id": "bite",
+     "name": "Bite",
+     "damage": {
+      "small": "1d4",
+      "medium": "1d6"
+     },
+     "damageType": "B/P/S"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-goblin-over-sized-ears",
+   "race": "goblin",
+   "grantId": "arg-goblin-alternate-traits",
+   "replaces": [
+    "goblin-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "perception",
+     "value": 4,
+     "bonusType": "untyped"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-goblin-tree-runner",
+   "race": "goblin",
+   "grantId": "arg-goblin-alternate-traits",
+   "replaces": [
+    "goblin-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "acrobatics",
+     "value": 4,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "climb",
+     "value": 4,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-hobgoblin-battle-hardened",
+   "race": "hobgoblin",
+   "grantId": "arg-hobgoblin-alternate-traits",
+   "replaces": [
+    "hobgoblin-sneaky"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "cmd",
+     "value": 1,
+     "bonusType": "untyped"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-hobgoblin-engineer",
+   "race": "hobgoblin",
+   "grantId": "arg-hobgoblin-alternate-traits",
+   "replaces": [
+    "hobgoblin-sneaky"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "craft-alchemy",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "knowledge-engineering",
+     "value": 2,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-hobgoblin-fearsome",
+   "race": "hobgoblin",
+   "grantId": "arg-hobgoblin-alternate-traits",
+   "replaces": [
+    "hobgoblin-sneaky"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "intimidate",
+     "value": 4,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-hobgoblin-magehunter",
+   "race": "hobgoblin",
+   "grantId": "arg-hobgoblin-alternate-traits",
+   "replaces": [
+    "hobgoblin-sneaky"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "spellcraft",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "to identify a spell being cast"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "attack",
+     "value": 1,
+     "bonusType": "racial",
+     "vs": "creatures casting arcane spells (not spell-like abilities alone)"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-hobgoblin-pit-boss",
+   "race": "hobgoblin",
+   "grantId": "arg-hobgoblin-alternate-traits",
+   "replaces": [
+    "hobgoblin-sneaky"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "proficiency",
+     "id": "whip"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "cmb",
+     "value": 1,
+     "bonusType": "racial",
+     "vs": "to disarm or trip with a whip"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-hobgoblin-scarred",
+   "race": "hobgoblin",
+   "grantId": "arg-hobgoblin-alternate-traits",
+   "replaces": [
+    "hobgoblin-darkvision"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 1,
+     "bonusType": "natural"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-hobgoblin-slave-hunter",
+   "race": "hobgoblin",
+   "grantId": "arg-hobgoblin-alternate-traits",
+   "replaces": [
+    "hobgoblin-sneaky"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "survival",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "fort",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against disease"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-hobgoblin-unfit",
+   "race": "hobgoblin",
+   "grantId": "arg-hobgoblin-alternate-traits",
+   "replaces": [
+    "hobgoblin-sneaky"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "bluff",
+     "value": 1,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "diplomacy",
+     "value": 1,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-hobgoblin-unfit-throwing-axe",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-throwing-axe"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-light-hammer",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-light-hammer"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-handaxe",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-handaxe"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-kukri",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-kukri"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-light-pick",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-light-pick"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-sap",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-sap"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-light-shield",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-light-shield"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-spiked-armor",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-spiked-armor"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-light-spiked-shield",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-light-spiked-shield"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-starknife",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-starknife"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-short-sword",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-short-sword"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-battleaxe",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-battleaxe"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-flail",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-flail"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-longsword",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-longsword"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-heavy-pick",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-heavy-pick"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-rapier",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-rapier"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-scimitar",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-scimitar"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-heavy-shield",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-heavy-shield"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-heavy-spiked-shield",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-heavy-spiked-shield"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-trident",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-trident"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-warhammer",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-warhammer"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-falchion",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-falchion"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-glaive",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-glaive"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-greataxe",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-greataxe"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-greatclub",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-greatclub"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-heavy-flail",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-heavy-flail"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-greatsword",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-greatsword"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-guisarme",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-guisarme"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-halberd",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-halberd"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-lance",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-lance"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-ranseur",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-ranseur"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-scythe",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-scythe"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-longbow",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-longbow"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-composite-longbow",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-composite-longbow"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-shortbow",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-shortbow"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-hobgoblin-unfit-composite-shortbow",
+     "grantId": "arg-hobgoblin-unfit-weapon",
+     "effects": [
+      {
+       "kind": "grant-feat",
+       "id": "martial-weapon-proficiency-composite-shortbow"
+      }
+     ],
+     "featureEffects": null
+    }
+   ]
+  },
+  {
+   "id": "arg-ifrit-desert-mirage",
+   "race": "ifrit",
+   "grantId": "arg-ifrit-alternate-traits",
+   "replaces": [
+    "ifrit-fire-affinity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "stealth",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "in deserts"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "saves",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against starvation and thirst"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-ifrit-efreeti-magic",
+   "race": "ifrit",
+   "grantId": "arg-ifrit-alternate-traits",
+   "replaces": [
+    "ifrit-burning-hands"
+   ],
+   "type": "Sp",
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-ifrit-fire-in-the-blood",
+   "race": "ifrit",
+   "grantId": "arg-ifrit-alternate-traits",
+   "replaces": [
+    "ifrit-fire-affinity"
+   ],
+   "type": null,
+   "uses": {
+    "amount": {
+     "level": {
+      "multiplier": 2
+     }
+    },
+    "per": "points"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-ifrit-fire-insight",
+   "race": "ifrit",
+   "grantId": "arg-ifrit-alternate-traits",
+   "replaces": [
+    "ifrit-fire-affinity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-ifrit-fire-starter",
+   "race": "ifrit",
+   "grantId": "arg-ifrit-alternate-traits",
+   "replaces": [
+    "ifrit-fire-affinity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-ifrit-forge-hardened",
+   "race": "ifrit",
+   "grantId": "arg-ifrit-alternate-traits",
+   "replaces": [
+    "ifrit-burning-hands"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "craft-armor",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "craft-weapons",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "saves",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against fatigue or exhaustion"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-ifrit-hypnotic",
+   "race": "ifrit",
+   "grantId": "arg-ifrit-alternate-traits",
+   "replaces": [
+    "ifrit-fire-affinity"
+   ],
+   "type": null,
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-ifrit-wildfire-heart",
+   "race": "ifrit",
+   "grantId": "arg-ifrit-alternate-traits",
+   "replaces": [
+    "ifrit-energy-resistance"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "initiative",
+     "value": 4,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-kobold-beast-bond",
+   "race": "kobold",
+   "grantId": "arg-kobold-alternate-traits",
+   "replaces": [
+    "kobold-crafty"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "handle-animal",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "ride",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "handle-animal"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "ride"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-kobold-dragon-scaled",
+   "race": "kobold",
+   "grantId": "arg-kobold-alternate-traits",
+   "replaces": [
+    "kobold-armor"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-kobold-dragon-scaled-black",
+     "grantId": "arg-kobold-dragon-scaled-color",
+     "effects": [
+      {
+       "kind": "defense",
+       "defense": "resist",
+       "label": "acid",
+       "value": 5
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-kobold-dragon-scaled-blue",
+     "grantId": "arg-kobold-dragon-scaled-color",
+     "effects": [
+      {
+       "kind": "defense",
+       "defense": "resist",
+       "label": "electricity",
+       "value": 5
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-kobold-dragon-scaled-green",
+     "grantId": "arg-kobold-dragon-scaled-color",
+     "effects": [
+      {
+       "kind": "defense",
+       "defense": "resist",
+       "label": "acid",
+       "value": 5
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-kobold-dragon-scaled-red",
+     "grantId": "arg-kobold-dragon-scaled-color",
+     "effects": [
+      {
+       "kind": "defense",
+       "defense": "resist",
+       "label": "fire",
+       "value": 5
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-kobold-dragon-scaled-white",
+     "grantId": "arg-kobold-dragon-scaled-color",
+     "effects": [
+      {
+       "kind": "defense",
+       "defense": "resist",
+       "label": "cold",
+       "value": 5
+      }
+     ],
+     "featureEffects": null
+    }
+   ]
+  },
+  {
+   "id": "arg-kobold-gliding-wings",
+   "race": "kobold",
+   "grantId": "arg-kobold-alternate-traits",
+   "replaces": [
+    "kobold-crafty"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-kobold-jester",
+   "race": "kobold",
+   "grantId": "arg-kobold-alternate-traits",
+   "replaces": [
+    "kobold-crafty"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "diplomacy",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "perform",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "diplomacy"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-act"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-comedy"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-dance"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-keyboard-instruments"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-oratory"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-percussion-instruments"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-sing"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-string-instruments"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perform-wind-instruments"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-orc-dayrunner",
+   "race": "orc",
+   "grantId": "arg-orc-alternate-traits",
+   "replaces": [
+    "orc-light-sensitivity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "ranged",
+     "value": -2
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-orc-smeller",
+   "race": "orc",
+   "grantId": "arg-orc-alternate-traits",
+   "replaces": [
+    "orc-ferocity",
+    "orc-weapon-familiarity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "sense",
+     "label": "Scent (half range)"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-orc-squalid",
+   "race": "orc",
+   "grantId": "arg-orc-alternate-traits",
+   "replaces": [
+    "orc-ferocity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "saves",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against disease, nausea and sickened effects"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-oread-crystalline-form",
+   "race": "oread",
+   "grantId": "arg-oread-alternate-traits",
+   "replaces": [
+    "oread-earth-affinity"
+   ],
+   "type": null,
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against rays"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-oread-earth-insight",
+   "race": "oread",
+   "grantId": "arg-oread-alternate-traits",
+   "replaces": [
+    "oread-earth-affinity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-oread-ferrous-growth",
+   "race": "oread",
+   "grantId": "arg-oread-alternate-traits",
+   "replaces": [
+    "oread-magic-stone"
+   ],
+   "type": null,
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-oread-granite-skin",
+   "race": "oread",
+   "grantId": "arg-oread-alternate-traits",
+   "replaces": [
+    "oread-energy-resistance"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 1,
+     "bonusType": "natural"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-oread-mountain-born",
+   "race": "oread",
+   "grantId": "arg-oread-alternate-traits",
+   "replaces": [
+    "oread-magic-stone"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "acrobatics",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "on narrow ledges"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "saves",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against altitude fatigue and sickness"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-oread-stone-in-the-blood",
+   "race": "oread",
+   "grantId": "arg-oread-alternate-traits",
+   "replaces": [
+    "oread-earth-affinity"
+   ],
+   "type": null,
+   "uses": {
+    "amount": {
+     "level": {
+      "multiplier": 2
+     }
+    },
+    "per": "points"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-oread-treacherous-earth",
+   "race": "oread",
+   "grantId": "arg-oread-alternate-traits",
+   "replaces": [
+    "oread-magic-stone"
+   ],
+   "type": null,
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-ratfolk-cornered-fury",
+   "race": "ratfolk",
+   "grantId": "arg-ratfolk-alternate-traits",
+   "replaces": [
+    "ratfolk-swarming"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "melee",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "at half HP or less with no conscious ally within 30 ft."
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "at half HP or less with no conscious ally within 30 ft."
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-ratfolk-scent",
+   "race": "ratfolk",
+   "grantId": "arg-ratfolk-alternate-traits",
+   "replaces": [
+    "ratfolk-tinker"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "sense",
+     "label": "Scent"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "perception",
+     "value": -2,
+     "bonusType": "untyped",
+     "vs": "when sight or hearing is the main sense involved"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-ratfolk-skulk",
+   "race": "ratfolk",
+   "grantId": "arg-ratfolk-alternate-traits",
+   "replaces": [
+    "ratfolk-tinker"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "stealth",
+     "value": 2,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-ratfolk-unnatural",
+   "race": "ratfolk",
+   "grantId": "arg-ratfolk-alternate-traits",
+   "replaces": [
+    "ratfolk-rodent-empathy"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 2,
+     "bonusType": "dodge",
+     "vs": "animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "bluff",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "diplomacy",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "disguise",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "handle-animal",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "intimidate",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "perform-act",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "perform-comedy",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "perform-dance",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "perform-keyboard-instruments",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "perform-oratory",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "perform-percussion-instruments",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "perform-sing",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "perform-string-instruments",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "perform-wind-instruments",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "use-magic-device",
+     "value": -4,
+     "bonusType": "untyped",
+     "vs": "when affecting animals"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-sylph-air-insight",
+   "race": "sylph",
+   "grantId": "arg-sylph-alternate-traits",
+   "replaces": [
+    "sylph-air-affinity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-sylph-breeze-kissed",
+   "race": "sylph",
+   "grantId": "arg-sylph-alternate-traits",
+   "replaces": [
+    "sylph-air-affinity"
+   ],
+   "type": null,
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "ranged nonmagical attacks while your winds are active"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-sylph-like-the-wind",
+   "race": "sylph",
+   "grantId": "arg-sylph-alternate-traits",
+   "replaces": [
+    "sylph-energy-resistance"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "speed",
+     "value": 5,
+     "bonusType": "untyped"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-sylph-sky-speaker",
+   "race": "sylph",
+   "grantId": "arg-sylph-alternate-traits",
+   "replaces": [
+    "sylph-feather-fall"
+   ],
+   "type": "Sp",
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-sylph-storm-in-the-blood",
+   "race": "sylph",
+   "grantId": "arg-sylph-alternate-traits",
+   "replaces": [
+    "sylph-air-affinity"
+   ],
+   "type": null,
+   "uses": {
+    "amount": {
+     "level": {
+      "multiplier": 2
+     }
+    },
+    "per": "points"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-sylph-thunderous-resilience",
+   "race": "sylph",
+   "grantId": "arg-sylph-alternate-traits",
+   "replaces": [
+    "sylph-energy-resistance"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "resist",
+     "label": "sonic",
+     "value": 5
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-sylph-weather-savvy",
+   "race": "sylph",
+   "grantId": "arg-sylph-alternate-traits",
+   "replaces": [
+    "sylph-feather-fall"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-sylph-whispering-wind",
+   "race": "sylph",
+   "grantId": "arg-sylph-alternate-traits",
+   "replaces": [
+    "sylph-feather-fall"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "stealth",
+     "value": 4,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-tengu-carrion-sense",
+   "race": "tengu",
+   "grantId": "arg-tengu-alternate-traits",
+   "replaces": [
+    "tengu-gifted-linguist"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "sense",
+     "label": "Scent (corpses and creatures at half HP or less)"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-tengu-glide",
+   "race": "tengu",
+   "grantId": "arg-tengu-alternate-traits",
+   "replaces": [
+    "tengu-gifted-linguist"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-tiefling-beguiling-liar",
+   "race": "tiefling",
+   "grantId": "arg-tiefling-alternate-traits",
+   "replaces": [
+    "tiefling-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "bluff",
+     "value": 4,
+     "bonusType": "racial",
+     "vs": "to convince someone of a lie"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-tiefling-fiendish-sprinter",
+   "race": "tiefling",
+   "grantId": "arg-tiefling-alternate-traits",
+   "replaces": [
+    "tiefling-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "speed",
+     "value": 10,
+     "bonusType": "racial",
+     "vs": "when charging, running or withdrawing"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-tiefling-maw-or-claw",
+   "race": "tiefling",
+   "grantId": "arg-tiefling-alternate-traits",
+   "replaces": [
+    "tiefling-darkness"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-tiefling-maw-or-claw-bite",
+     "grantId": "arg-tiefling-maw-or-claw-attack",
+     "effects": [],
+     "featureEffects": [
+      {
+       "kind": "natural-attack",
+       "id": "bite",
+       "name": "Bite",
+       "damage": {
+        "small": "1d4",
+        "medium": "1d6"
+       },
+       "damageType": "B/P/S"
+      }
+     ]
+    },
+    {
+     "id": "arg-tiefling-maw-or-claw-claws",
+     "grantId": "arg-tiefling-maw-or-claw-attack",
+     "effects": [],
+     "featureEffects": [
+      {
+       "kind": "natural-attack",
+       "id": "claw",
+       "name": "Claws",
+       "damage": {
+        "small": "1d3",
+        "medium": "1d4"
+       },
+       "damageType": "B/S",
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arg-tiefling-prehensile-tail",
+   "race": "tiefling",
+   "grantId": "arg-tiefling-alternate-traits",
+   "replaces": [
+    "tiefling-fiendish-sorcery"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-tiefling-scaled-skin",
+   "race": "tiefling",
+   "grantId": "arg-tiefling-alternate-traits",
+   "replaces": [
+    "tiefling-fiendish-resistance"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 1,
+     "bonusType": "natural"
+    }
+   ],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-tiefling-scaled-skin-cold",
+     "grantId": "arg-tiefling-scaled-skin-energy",
+     "effects": [
+      {
+       "kind": "defense",
+       "defense": "resist",
+       "label": "cold",
+       "value": 5
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tiefling-scaled-skin-electricity",
+     "grantId": "arg-tiefling-scaled-skin-energy",
+     "effects": [
+      {
+       "kind": "defense",
+       "defense": "resist",
+       "label": "electricity",
+       "value": 5
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tiefling-scaled-skin-fire",
+     "grantId": "arg-tiefling-scaled-skin-energy",
+     "effects": [
+      {
+       "kind": "defense",
+       "defense": "resist",
+       "label": "fire",
+       "value": 5
+      }
+     ],
+     "featureEffects": null
+    }
+   ]
+  },
+  {
+   "id": "arg-tiefling-soul-seer",
+   "race": "tiefling",
+   "grantId": "arg-tiefling-alternate-traits",
+   "replaces": [
+    "tiefling-darkness",
+    "tiefling-fiendish-sorcery"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-tiefling-vestigial-wings",
+   "race": "tiefling",
+   "grantId": "arg-tiefling-alternate-traits",
+   "replaces": [
+    "tiefling-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "fly",
+     "value": 4,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-undine-acid-breath",
+   "race": "undine",
+   "grantId": "arg-undine-alternate-traits",
+   "replaces": [
+    "undine-hydraulic-push"
+   ],
+   "type": "Su",
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": {
+    "base": 10,
+    "level": {
+     "divisor": 2
+    },
+    "ability": "con"
+   },
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-undine-deepsight",
+   "race": "undine",
+   "grantId": "arg-undine-alternate-traits",
+   "replaces": [
+    "undine-darkvision"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "sense",
+     "label": "Darkvision (underwater only)",
+     "value": 120
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-undine-flesh-chameleon",
+   "race": "undine",
+   "grantId": "arg-undine-alternate-traits",
+   "replaces": [
+    "undine-energy-resistance"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "disguise",
+     "value": 4,
+     "bonusType": "untyped",
+     "vs": "to appear human using this trait"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-undine-hydrated-vitality",
+   "race": "undine",
+   "grantId": "arg-undine-alternate-traits",
+   "replaces": [
+    "undine-water-affinity"
+   ],
+   "type": null,
+   "uses": {
+    "amount": {
+     "level": {
+      "multiplier": 2
+     }
+    },
+    "per": "points"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-undine-nereid-fascination",
+   "race": "undine",
+   "grantId": "arg-undine-alternate-traits",
+   "replaces": [
+    "undine-hydraulic-push"
+   ],
+   "type": "Su",
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": {
+    "base": 10,
+    "level": {
+     "divisor": 2
+    },
+    "ability": "cha"
+   },
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-undine-ooze-breath",
+   "race": "undine",
+   "grantId": "arg-undine-alternate-traits",
+   "replaces": [
+    "undine-hydraulic-push"
+   ],
+   "type": "Su",
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": {
+    "base": 10,
+    "level": {
+     "divisor": 2
+    },
+    "ability": "con"
+   },
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-undine-terrain-chameleon",
+   "race": "undine",
+   "grantId": "arg-undine-alternate-traits",
+   "replaces": [
+    "undine-energy-resistance"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "stealth",
+     "value": 4,
+     "bonusType": "untyped",
+     "vs": "underwater while using this coloration"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-undine-water-sense",
+   "race": "undine",
+   "grantId": "arg-undine-alternate-traits",
+   "replaces": [
+    "undine-energy-resistance"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "sense",
+     "label": "Blindsense (creatures touching the same body of water)",
+     "value": 30
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-duergar-blood-enmity",
+   "race": "duergar",
+   "grantId": "arg-duergar-alternate-traits",
+   "replaces": [
+    "duergar-invisibility"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "attack",
+     "value": 1,
+     "vs": "humanoids of the dwarf or elf subtype"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-duergar-daysighted",
+   "race": "duergar",
+   "grantId": "arg-duergar-alternate-traits",
+   "replaces": [
+    "duergar-darkvision",
+    "duergar-light-sensitivity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "sense",
+     "label": "Darkvision",
+     "value": 60
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-duergar-deep-magic",
+   "race": "duergar",
+   "grantId": "arg-duergar-alternate-traits",
+   "replaces": [
+    "duergar-enlarge-person",
+    "duergar-invisibility"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-gillman-riverfolk",
+   "race": "gillman",
+   "grantId": "arg-gillman-alternate-traits",
+   "replaces": [
+    "gillman-water-dependent"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-gillman-slimehunter",
+   "race": "gillman",
+   "grantId": "arg-gillman-alternate-traits",
+   "replaces": [
+    "gillman-enchantment-resistance"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "saves",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "against aboleth spells, spell-like abilities and supernatural abilities"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-grippli-glider",
+   "race": "grippli",
+   "grantId": "arg-grippli-alternate-traits",
+   "replaces": [
+    "grippli-swamp-stride"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-grippli-jumper",
+   "race": "grippli",
+   "grantId": "arg-grippli-alternate-traits",
+   "replaces": [
+    "grippli-camouflage"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-grippli-princely",
+   "race": "grippli",
+   "grantId": "arg-grippli-alternate-traits",
+   "replaces": [
+    "grippli-swamp-stride",
+    "grippli-weapon-familiarity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "proficiency",
+     "id": "rapier"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "diplomacy",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "intimidate",
+     "value": 2,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-grippli-toxic-skin",
+   "race": "grippli",
+   "grantId": "arg-grippli-alternate-traits",
+   "replaces": [
+    "grippli-swamp-stride",
+    "grippli-camouflage"
+   ],
+   "type": null,
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": {
+    "base": 10,
+    "level": {
+     "divisor": 2
+    },
+    "ability": "con"
+   },
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-kitsune-fast-shifter",
+   "race": "kitsune",
+   "grantId": "arg-kitsune-alternate-traits",
+   "replaces": [
+    "kitsune-kitsune-magic"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-kitsune-gregarious",
+   "race": "kitsune",
+   "grantId": "arg-kitsune-alternate-traits",
+   "replaces": [
+    "kitsune-agile"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-nagaji-hypnotic-gaze",
+   "race": "nagaji",
+   "grantId": "arg-nagaji-alternate-traits",
+   "replaces": [
+    "nagaji-serpents-sense"
+   ],
+   "type": "Sp",
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": {
+    "base": 11,
+    "ability": "cha"
+   },
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-strix-dayguard",
+   "race": "strix",
+   "grantId": "arg-strix-alternate-traits",
+   "replaces": [
+    "strix-nocturnal"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "perception",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "perception"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-strix-frightening",
+   "race": "strix",
+   "grantId": "arg-strix-alternate-traits",
+   "replaces": [
+    "strix-nocturnal"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "intimidate",
+     "value": 2,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-strix-nimble",
+   "race": "strix",
+   "grantId": "arg-strix-alternate-traits",
+   "replaces": [
+    "strix-suspicious"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "ref",
+     "value": 1,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-strix-tough",
+   "race": "strix",
+   "grantId": "arg-strix-alternate-traits",
+   "replaces": [
+    "strix-suspicious"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "fort",
+     "value": 1,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-strix-wing-clipped",
+   "race": "strix",
+   "grantId": "arg-strix-alternate-traits",
+   "replaces": [
+    "strix-flight"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "movement",
+     "label": "Fly (poor)",
+     "value": 20
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "bluff",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "climb",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "diplomacy",
+     "value": 2,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-svirfneblin-healthy",
+   "race": "svirfneblin",
+   "grantId": "arg-svirfneblin-alternate-traits",
+   "replaces": [
+    "svirfneblin-fortunate"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "fort",
+     "value": 4,
+     "bonusType": "untyped",
+     "vs": "against poison and disease, including magical disease"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-svirfneblin-stoneseer",
+   "race": "svirfneblin",
+   "grantId": "arg-svirfneblin-alternate-traits",
+   "replaces": [
+    "svirfneblin-svirfneblin-magic"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [
+    {
+     "id": "arg-svirfneblin-stoneseer-magic-stone",
+     "type": "Sp",
+     "uses": {
+      "amount": 1,
+      "per": "day"
+     },
+     "dc": null,
+     "min": null
+    },
+    {
+     "id": "arg-svirfneblin-stoneseer-stone-shape",
+     "type": "Sp",
+     "uses": {
+      "amount": 1,
+      "per": "day"
+     },
+     "dc": null,
+     "min": null
+    },
+    {
+     "id": "arg-svirfneblin-stoneseer-stone-tell",
+     "type": "Sp",
+     "uses": {
+      "amount": 1,
+      "per": "day"
+     },
+     "dc": null,
+     "min": null
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "arg-vanara-tree-stranger",
+   "race": "vanara",
+   "grantId": "arg-vanara-alternate-traits",
+   "replaces": [
+    "vanara-climb"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "class-skill",
+     "skill": "knowledge-arcana"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "knowledge-dungeoneering"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "knowledge-engineering"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "knowledge-geography"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "knowledge-history"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "knowledge-local"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "knowledge-nature"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "knowledge-nobility"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "knowledge-planes"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "knowledge-religion"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-vanara-whitecape",
+   "race": "vanara",
+   "grantId": "arg-vanara-alternate-traits",
+   "replaces": [
+    "vanara-prehensile-tail"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "cmd",
+     "value": 4,
+     "bonusType": "racial",
+     "vs": "against bull rush or trip"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-vishkanya-sensual",
+   "race": "vishkanya",
+   "grantId": "arg-vishkanya-alternate-traits",
+   "replaces": [
+    "vishkanya-keen-senses"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-vishkanya-sensual-perform-act",
+     "grantId": "arg-vishkanya-sensual-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-act",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-vishkanya-sensual-perform-comedy",
+     "grantId": "arg-vishkanya-sensual-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-comedy",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-vishkanya-sensual-perform-dance",
+     "grantId": "arg-vishkanya-sensual-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-dance",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-vishkanya-sensual-perform-keyboard-instruments",
+     "grantId": "arg-vishkanya-sensual-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-keyboard-instruments",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-vishkanya-sensual-perform-oratory",
+     "grantId": "arg-vishkanya-sensual-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-oratory",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-vishkanya-sensual-perform-percussion-instruments",
+     "grantId": "arg-vishkanya-sensual-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-percussion-instruments",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-vishkanya-sensual-perform-sing",
+     "grantId": "arg-vishkanya-sensual-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-sing",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-vishkanya-sensual-perform-string-instruments",
+     "grantId": "arg-vishkanya-sensual-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-string-instruments",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-vishkanya-sensual-perform-wind-instruments",
+     "grantId": "arg-vishkanya-sensual-skill",
+     "effects": [
+      {
+       "kind": "skill-modifier",
+       "skill": "perform-wind-instruments",
+       "value": 2,
+       "bonusType": "racial"
+      }
+     ],
+     "featureEffects": null
+    }
+   ]
+  },
+  {
+   "id": "arg-vishkanya-subtle-appearance",
+   "race": "vishkanya",
+   "grantId": "arg-vishkanya-alternate-traits",
+   "replaces": [
+    "vishkanya-low-light-vision"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "disguise",
+     "value": 4,
+     "bonusType": "untyped",
+     "vs": "to appear fully human"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-wayang-dissolutions-child",
+   "race": "wayang",
+   "grantId": "arg-wayang-alternate-traits",
+   "replaces": [
+    "wayang-shadow-magic"
+   ],
+   "type": "Sp",
+   "uses": {
+    "amount": 1,
+    "per": "day"
+   },
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  }
+ ]
+}

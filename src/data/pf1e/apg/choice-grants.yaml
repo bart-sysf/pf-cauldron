@@ -6,7 +6,7 @@ entries:
     name: Dwarf alternate racial traits
     groupId: alternate-racial-traits
     owner: { kind: race, id: dwarf }
-    allowance: { kind: fixed, count: 6 }
+    allowance: { kind: fixed, count: 7 }
     pool: { kind: options }
     required: false
   - id: apg-elf-alternate-traits
@@ -20,28 +20,28 @@ entries:
     name: Gnome alternate racial traits
     groupId: alternate-racial-traits
     owner: { kind: race, id: gnome }
-    allowance: { kind: fixed, count: 3 }
+    allowance: { kind: fixed, count: 7 }
     pool: { kind: options }
     required: false
   - id: apg-half-elf-alternate-traits
     name: Half-Elf alternate racial traits
     groupId: alternate-racial-traits
     owner: { kind: race, id: half-elf }
-    allowance: { kind: fixed, count: 2 }
+    allowance: { kind: fixed, count: 4 }
     pool: { kind: options }
     required: false
   - id: apg-half-orc-alternate-traits
     name: Half-Orc alternate racial traits
     groupId: alternate-racial-traits
     owner: { kind: race, id: half-orc }
-    allowance: { kind: fixed, count: 3 }
+    allowance: { kind: fixed, count: 4 }
     pool: { kind: options }
     required: false
   - id: apg-halfling-alternate-traits
     name: Halfling alternate racial traits
     groupId: alternate-racial-traits
     owner: { kind: race, id: halfling }
-    allowance: { kind: fixed, count: 3 }
+    allowance: { kind: fixed, count: 4 }
     pool: { kind: options }
     required: false
   - id: apg-human-alternate-traits
