@@ -509,12 +509,15 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (parent.alternateOf) fail(`${location}.alternateOf`, `${parent.id} cannot itself be an alternate class`);
     }
     references(`${location}.classSkills`, entry.classSkills, skills);
+    if (!entry.prestige && (entry.requirements || entry.advancesSpellcasting)) {
+      fail(location, 'requirements and advancesSpellcasting need prestige: true');
+    }
     const progression = entry.progression;
     if (!progression) continue;
     const first = progression.levels[0];
     const firstBab = progression.bab === 'fast' ? 1 : 0;
     if (entry.bab !== firstBab || (['fort', 'ref', 'will'] as const).some((save) =>
-      entry[save] !== (progression.goodSaves.includes(save) ? 2 : 0))) fail(location, 'first class level disagrees with progression');
+      entry[save] !== (progression.goodSaves.includes(save) ? (entry.prestige ? 1 : 2) : 0))) fail(location, 'first class level disagrees with progression');
     for (const row of progression.levels) {
       if (row.slots?.some((slot) => slot !== null) && (!progression.casting || row.level < progression.casting.firstLevel)) {
         fail(`${location}.progression.levels.${row.level - 1}.slots`, 'slots granted before casting begins');
@@ -638,6 +641,9 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     }
   }
   const spellIds = new Set(catalog.spells.map(({ id }) => id));
+  for (const entry of catalog.classes) {
+    entry.requirements?.forEach((predicate, index) => checkOwner(`${entryLocation('classes', entry.id)}.requirements.${index}`, predicate));
+  }
   const weaponIds = new Set(catalog.items.filter(({ type }) => type === 'weapon').map(({ id }) => id));
   const materialIds = new Set(catalog.materials.map(({ id }) => id));
   const classIds = new Set(catalog.classes.map(({ id }) => id));

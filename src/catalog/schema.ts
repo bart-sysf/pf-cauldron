@@ -191,7 +191,11 @@ const basePrerequisites = [
   z.strictObject({ kind: z.literal('deity-domain'), id, subdomain: id.optional() }),
   z.strictObject({ kind: z.literal('deity'), id }),
   z.strictObject({ kind: z.literal('alignment-domain'), component: z.enum(['Lawful', 'Chaotic', 'Good', 'Evil']) }),
-  z.strictObject({ kind: z.literal('castable-spell-level'), value: z.number().int().min(1).max(9), prepared: z.literal(true).optional() }),
+  z.strictObject({
+    kind: z.literal('castable-spell-level'), value: z.number().int().min(1).max(9),
+    prepared: z.literal(true).optional(), arcane: z.literal(true).optional(),
+  }),
+  z.strictObject({ kind: z.literal('sneak-attack-dice'), value: z.number().int().min(1).max(20) }),
   z.strictObject({ kind: z.literal('castable-spell'), ids: z.array(id).min(1), label: z.string().trim().min(1) }),
   z.strictObject({ kind: z.literal('special'), note: z.string().trim().min(1) }),
   z.strictObject({
@@ -335,6 +339,11 @@ const characterClass = z.strictObject({
   ...entity,
   ...descriptions,
   alternateOf: id.optional(),
+  prestige: z.literal(true).optional(),
+  /** Checked against the character before the first level of a prestige class. */
+  requirements: z.array(prerequisite).optional(),
+  /** Each level adds one effective casting level to a casting class held before the first level. */
+  advancesSpellcasting: z.literal(true).optional(),
   hitDie: z.union([z.literal(6), z.literal(8), z.literal(10), z.literal(12)]),
   skillRanks: z.number().int().min(1).max(20),
   bab: z.number().int().min(0).max(1),

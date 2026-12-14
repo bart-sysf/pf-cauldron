@@ -4043,3 +4043,42 @@ entries:
         firstLevel: 1
         casterLevelOffset: 0
         atWill: true
+  - id: arcane-trickster
+    name: Arcane Trickster
+    prestige: true
+    advancesSpellcasting: true
+    hitDie: 6
+    skillRanks: 4
+    bab: 0
+    fort: 0
+    ref: 1
+    will: 1
+    classSkills: [acrobatics, appraise, bluff, climb, diplomacy, disable-device, disguise, escape-artist,
+      knowledge-arcana, knowledge-dungeoneering, knowledge-engineering, knowledge-geography, knowledge-history,
+      knowledge-local, knowledge-nature, knowledge-nobility, knowledge-planes, knowledge-religion,
+      perception, sense-motive, sleight-of-hand, spellcraft, stealth, swim]
+    effects: []
+    features: [Ranged legerdemain, Sneak attack, Impromptu sneak attack, Tricky spells, Invisible thief, Surprise spells]
+    proficiencies: []
+    requirements:
+      - { kind: skill-ranks, id: disable-device, value: 4 }
+      - { kind: skill-ranks, id: escape-artist, value: 4 }
+      - { kind: skill-ranks, id: knowledge-arcana, value: 4 }
+      - { kind: castable-spell, ids: [mage-hand], label: mage hand }
+      - { kind: castable-spell-level, value: 2, arcane: true }
+      - { kind: sneak-attack-dice, value: 2 }
+    progression:
+      bab: slow
+      goodSaves: [ref, will]
+      alignment: nonlawful
+      levels:
+        - { level: 1, features: [+1 level of existing spellcasting class, Ranged legerdemain], featureIds: [ranged-legerdemain] }
+        - { level: 2, features: [+1 level of existing spellcasting class, Sneak attack +1d6], featureIds: [trickster-sneak-attack] }
+        - { level: 3, features: [+1 level of existing spellcasting class, Impromptu sneak attack 1/day], featureIds: [impromptu-sneak-attack] }
+        - { level: 4, features: [+1 level of existing spellcasting class, Sneak attack +2d6], featureIds: [trickster-sneak-attack] }
+        - { level: 5, features: [+1 level of existing spellcasting class, Tricky spells 3/day], featureIds: [tricky-spells] }
+        - { level: 6, features: [+1 level of existing spellcasting class, Sneak attack +3d6], featureIds: [trickster-sneak-attack] }
+        - { level: 7, features: [+1 level of existing spellcasting class, Impromptu sneak attack 2/day, Tricky spells 4/day], featureIds: [impromptu-sneak-attack, tricky-spells] }
+        - { level: 8, features: [+1 level of existing spellcasting class, Sneak attack +4d6], featureIds: [trickster-sneak-attack] }
+        - { level: 9, features: [+1 level of existing spellcasting class, Invisible thief, Tricky spells 5/day], featureIds: [invisible-thief, tricky-spells] }
+        - { level: 10, features: [+1 level of existing spellcasting class, Sneak attack +5d6, Surprise spells], featureIds: [trickster-sneak-attack, surprise-spells] }
