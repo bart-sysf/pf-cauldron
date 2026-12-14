@@ -1,3 +1,17 @@
+# [1.66.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.65.0...v1.66.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* keep checking alignment after the first prestige level ([2484c9a](https://github.com/bart-sysf/pf-cauldron/commit/2484c9af722d921a7e427e92c1b5df5f0d3a30fa))
+
+
+### Features
+
+* add prestige class requirements, spellcasting advancement and stacking sneak attack dice ([e8b3015](https://github.com/bart-sysf/pf-cauldron/commit/e8b30156cc50282e5debb02dbd1009bd3bd66004))
+* add prestige class schema and the Arcane Trickster data ([116d198](https://github.com/bart-sysf/pf-cauldron/commit/116d198743f1ee3677bf68196867beabd168d47f))
+* show prestige requirements and the spellcasting class in Level Up ([83cff98](https://github.com/bart-sysf/pf-cauldron/commit/83cff9866c1c70ef5ad4d849ed4bf905d0981b13))
+
 # [1.65.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.64.2...v1.65.0) (2026-12-14)
 
 
