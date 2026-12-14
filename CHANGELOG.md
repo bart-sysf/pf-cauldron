@@ -1,3 +1,16 @@
+# [1.67.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.66.1...v1.67.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* keep alternate racial trait names whole on narrow screens ([0283d3f](https://github.com/bart-sysf/pf-cauldron/commit/0283d3f5f7cf923009a336f0222c4b3f06b1df1e))
+* satisfy the type check in the alternate trait test ([06f44f7](https://github.com/bart-sysf/pf-cauldron/commit/06f44f7515f094e8384dcebaf845de761f919af5))
+
+
+### Features
+
+* add Advanced Race Guide alternate racial traits for elf, catfolk and merfolk ([c64febb](https://github.com/bart-sysf/pf-cauldron/commit/c64febbbc9812e46ceafac12d96c30944ee92cce))
+
 ## [1.66.1](https://github.com/bart-sysf/pf-cauldron/compare/v1.66.0...v1.66.1) (2026-12-14)
 
 
