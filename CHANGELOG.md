@@ -1,3 +1,10 @@
+# [1.65.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.64.2...v1.65.0) (2026-12-14)
+
+
+### Features
+
+* let Linguistics ranks teach languages and describe every language ([27dd60b](https://github.com/bart-sysf/pf-cauldron/commit/27dd60b882853c103d576314e3b981f3be89e3d3))
+
 ## [1.64.2](https://github.com/bart-sysf/pf-cauldron/compare/v1.64.1...v1.64.2) (2026-12-11)
 
 ## [1.64.1](https://github.com/bart-sysf/pf-cauldron/compare/v1.64.0...v1.64.1) (2026-12-11)
