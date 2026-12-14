@@ -41,7 +41,29 @@ The catalog omits “any human language” bonus-language entries because it has
 no regional human languages. Changeling starting language is Common, and
 Draconic appears once for nagaji as a starting language.
 
-Not included yet: alternate racial traits, racial
+## Alternate racial traits
+
+`alternate-racial-traits.yaml`, `features-alternate-racial-traits.yaml`,
+`alternate-trait-choices.yaml` and `reprints-alternate-racial-traits.yaml`
+hold the elf, catfolk and merfolk alternate racial traits, collected on
+2026-12-14 from the legacy PRD's alternate racial traits sections for the
+[elf](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/elves.html#alternate-racial-traits),
+[catfolk](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/catfolk.html#alternate-racial-traits) and
+[merfolk](https://legacy.aonprd.com/advancedRaceGuide/uncommonRaces/merfolk.html#alternate-racial-traits).
+There are 13 new options: elf Arcane Focus, Darkvision, Elemental Resistance
+(with its element choice), Envoy, Fleet-Footed and Urbanite; catfolk Cat's
+Claws, Clever Cat, Climber, Nimble Faller and Scent; merfolk Darkvision and
+Seasinger. The seven elf options the Advanced Player's Guide also prints (Desert
+Runner, Dreamspeaker, Eternal Grudge, Lightbringer, Silent Hunter, Spirit of the
+Waters and Woodcraft) are reprints that stay owned by the APG.
+Light sensitivity, the Arcane Focus concentration bonus, the Nimble Faller
+landing rule and the Seasinger spell DC bonus appear as text for the player.
+
+Deferred: catfolk Curiosity (its skill bonus depends on the class skills of
+the selected class) and merfolk Strongtail (it changes both base land speed
+and the swim profile), plus the other races' alternate traits.
+
+Not included yet: other races' alternate racial traits, racial
 favored class options, feats and archetypes, the age,
 height and weight tables, and the Race Builder. Race point values appear only
 on the Race Builder's example page and are not used.

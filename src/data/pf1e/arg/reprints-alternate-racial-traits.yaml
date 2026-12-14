@@ -1,0 +1,9 @@
+# Advanced Player's Guide elf alternate racial traits that the Advanced Race Guide also prints. See PROVENANCE.md.
+kind: reprints
+entries:
+  - kind: choice-grants
+    ids: [apg-elf-alternate-traits]
+  - kind: choice-options
+    ids: [apg-elf-desert-runner, apg-elf-dreamspeaker, apg-elf-eternal-grudge, apg-elf-lightbringer, apg-elf-silent-hunter, apg-elf-spirit-of-the-waters, apg-elf-woodcraft]
+  - kind: features
+    ids: [elf-desert-runner, elf-dreamspeaker, elf-eternal-grudge, elf-lightbringer, elf-silent-hunter, elf-spirit-of-the-waters, elf-woodcraft]

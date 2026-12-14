@@ -204,6 +204,7 @@
         "tests/races.test.ts",
         "tests/arg-races.test.ts",
         "tests/arg-uncommon-races.test.ts",
+        "tests/arg-alternate-traits.test.ts",
         "tests/catalog-items-races.test.ts",
         "tests/choice-tiles.test.ts",
         "tests/linguistics.test.ts",
