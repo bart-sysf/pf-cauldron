@@ -313,6 +313,19 @@ describe('versioned character roster', () => {
     expect(await readRaw(indexedDB)).toBeUndefined();
   });
 
+  it('loads a saved level 1 character with the new language sources on and no Linguistics picks', async () => {
+    const { make, indexedDB } = setup();
+    const original = legacyRecord();
+    await seed(indexedDB, original);
+    const loaded = await make().load(original.id);
+    if (loaded.status !== 'restored') throw new Error('expected a restored record');
+    const choices = loaded.record.choices;
+    for (const id of ['bestiary', 'bestiary-2', 'bestiary-6']) expect(choices.disabledSources ?? []).not.toContain(id);
+    expect(choices.picks['linguistics-languages']).toBeUndefined();
+    const { languages } = evaluateCharacter(coreCatalog, choices);
+    expect(languages).toMatchObject({ automatic: ['common'], validChoices: ['dwarven'], bonusChoices: ['dwarven'], linguisticsChoices: [], linguisticsRanks: 0 });
+  });
+
   it('normalizes a compatible schema-2 record in the upgrade transaction', async () => {
     const { make, indexedDB } = setup();
     const previous = {

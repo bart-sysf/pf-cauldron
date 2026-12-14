@@ -1,0 +1,9 @@
+kind: manifest
+category: rulebook
+id: bestiary-2
+name: Bestiary 2 languages
+book: Pathfinder RPG Bestiary 2
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://legacy.aonprd.com/bestiary2/

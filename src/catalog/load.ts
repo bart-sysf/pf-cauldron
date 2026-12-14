@@ -879,9 +879,11 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       const max = progression?.levels.length ?? 1;
       if (trigger.levels.some((level) => level > max)) fail(location, 'trigger references an unavailable class level');
     }
-    if ((grant.pool.kind === 'languages') !== (grant.allowance.kind === 'intelligence')) {
-      fail(location, 'language pools require an Intelligence allowance; other pools require a fixed count');
+    const ranked = grant.allowance.kind === 'intelligence' || grant.allowance.kind === 'skill-ranks';
+    if ((grant.pool.kind === 'languages') !== ranked) {
+      fail(location, 'language pools require an Intelligence or skill-ranks allowance; other pools require a fixed count');
     }
+    if (grant.allowance.kind === 'skill-ranks') references(`${location}.allowance.skill`, [grant.allowance.skill], skills);
     if (grant.pool.kind === 'ability-adjustments' && (grant.allowance.kind !== 'fixed' || grant.allowance.count !== 1)) {
       fail(location, 'an ability adjustment takes one pick');
     }

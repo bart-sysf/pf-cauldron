@@ -1,0 +1,9 @@
+kind: manifest
+category: rulebook
+id: bestiary-6
+name: Bestiary 6 languages
+book: Pathfinder RPG Bestiary 6
+version: 1.0.0
+ruleset: pf1e
+license: OGL-1.0a
+sourceUrl: https://aonprd.com/MonsterDisplay.aspx?ItemName=Rougarou

@@ -142,6 +142,8 @@ type BasePrerequisite =
 
 export type Prerequisite = BasePrerequisite | { kind: 'any-of'; rules: BasePrerequisite[]; label?: string };
 
+export type Language = Entity & { secret?: boolean; spokenBy: string; summary: string };
+
 export interface Entity {
   id: string;
   name: string;
@@ -381,7 +383,7 @@ export interface ChoiceGrant extends Entity {
   groupId: string;
   source: string;
   owner?: GrantOwner;
-  allowance: { kind: 'fixed'; count: number } | { kind: 'intelligence' };
+  allowance: { kind: 'fixed'; count: number } | { kind: 'intelligence' } | { kind: 'skill-ranks'; skill: string };
   pool: ChoicePool;
   required: boolean;
   trigger?: { kind: 'character-level'; levels: number[] } | { kind: 'class-level'; classId: string; levels: number[] };
@@ -934,7 +936,7 @@ export interface Catalog {
   spellGrants: { domains: SpellGrantMap; bloodlines: SpellGrantMap; oracle: Record<string, OracleSpellGrant[]>; witch: Record<string, WitchSpellGrant[]> };
   subdomains: Subdomain[];
   deitySubdomains: Record<string, Record<string, string[]>>;
-  languages: (Entity & { secret?: boolean })[];
+  languages: Language[];
   items: Item[];
   services: Service[];
   materials: Material[];

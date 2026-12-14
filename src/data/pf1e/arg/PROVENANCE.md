@@ -76,3 +76,5 @@ descriptors it can take. Potions of these spells are not included.
 ## Poisons
 
 `items-poisons.yaml` adds black spider marsh poison and spellscorch, and `items-gear.yaml` the poison tattoo, collected on 2026-12-03 from the Archives of Nethys poison and equipment entries, with original notes. The tattoo's DC increase stays in its note.
+
+`languages.yaml` entries carry `spokenBy` and `summary` text; the summaries are original Cauldron text.

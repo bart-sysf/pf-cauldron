@@ -42,3 +42,9 @@ entries:
     allowance: { kind: intelligence }
     pool: { kind: languages }
     required: true
+  - id: linguistics-languages
+    name: Linguistics languages
+    groupId: bonus-languages
+    allowance: { kind: skill-ranks, skill: linguistics }
+    pool: { kind: languages }
+    required: false

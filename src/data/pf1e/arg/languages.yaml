@@ -2,16 +2,55 @@
 # Open Game Content under the OGL 1.0a. See PROVENANCE.md.
 kind: languages
 entries:
-  - { id: catfolk, name: Catfolk }
-  - { id: tengu, name: Tengu }
-  - { id: drow-sign-language, name: Drow Sign Language }
-  - { id: dziriak, name: "D'ziriak" }
-  - { id: aboleth, name: Aboleth }
-  - { id: boggard, name: Boggard }
-  - { id: grippli, name: Grippli }
-  - { id: nagaji, name: Nagaji }
-  - { id: samsaran, name: Samsaran }
-  - { id: strix, name: Strix }
-  - { id: vanaran, name: Vanaran }
-  - { id: vishkanya, name: Vishkanya }
-  - { id: wayang, name: Wayang }
+  - id: catfolk
+    name: Catfolk
+    spokenBy: Catfolk
+    summary: The racial tongue of catfolk.
+  - id: tengu
+    name: Tengu
+    spokenBy: Tengus
+    summary: The croaking racial tongue of tengus.
+  - id: drow-sign-language
+    name: Drow Sign Language
+    spokenBy: Drow
+    summary: A silent hand language drow use to communicate without sound.
+  - id: dziriak
+    name: "D'ziriak"
+    spokenBy: "D'ziriaks"
+    summary: "The clicking tongue of d'ziriaks. Fetchlings understand it but cannot speak it."
+  - id: aboleth
+    name: Aboleth
+    spokenBy: Aboleths and other deep-sea aberrations
+    summary: An ancient, alien tongue of aboleths and the creatures they rule.
+  - id: boggard
+    name: Boggard
+    spokenBy: Boggards
+    summary: The croaking language of the frog-like boggards.
+  - id: grippli
+    name: Grippli
+    spokenBy: Gripplis
+    summary: The chirping language of the frog-like gripplis.
+  - id: nagaji
+    name: Nagaji
+    spokenBy: Nagaji
+    summary: The sibilant racial tongue of nagaji.
+  - id: samsaran
+    name: Samsaran
+    spokenBy: Samsarans
+    summary: The racial tongue of samsarans.
+  - id: strix
+    name: Strix
+    spokenBy: Strix
+    summary: The racial tongue of the winged strix.
+  - id: vanaran
+    name: Vanaran
+    spokenBy: Vanaras
+    summary: The racial tongue of vanaras.
+  - id: vishkanya
+    name: Vishkanya
+    spokenBy: Vishkanyas
+    summary: The soft-spoken racial tongue of vishkanyas.
+  - id: wayang
+    name: Wayang
+    spokenBy: Wayangs
+    summary: The racial tongue of wayangs.

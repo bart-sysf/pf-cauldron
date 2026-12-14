@@ -100,7 +100,8 @@ const inspected = computed(() => (inspectedSlot.value?.options ?? options.value)
 const inspectedPick = computed(() => inspectedSlot.value?.selected.find(({ id }) => id === inspectedId.value));
 const slotReason = computed(() => isFeats.value ? undefined : slot.value?.reason);
 /** Languages with no bonus picks only list the known languages. */
-const compactLanguages = (entry?: EvaluatedChoiceGroup) => entry?.id === standardGroups.languages && entry.allowed === 0;
+const compactLanguages = (entry?: EvaluatedChoiceGroup) => entry?.id === standardGroups.languages && entry.allowed === 0
+  && !entry.slots.some(({ selected }) => selected.length);
 const tileGroup = (entry?: EvaluatedChoiceGroup) => !!entry && !compactLanguages(entry)
   && ![featWorkspaceId, standardGroups.levelFeat, standardGroups.classFeats].includes(entry.id) && usesTiles(entry);
 const stacked = computed(() => tileGroup(group.value));

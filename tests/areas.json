@@ -204,7 +204,10 @@
         "tests/arg-races.test.ts",
         "tests/arg-uncommon-races.test.ts",
         "tests/catalog-items-races.test.ts",
-        "tests/choice-tiles.test.ts"
+        "tests/choice-tiles.test.ts",
+        "tests/linguistics.test.ts",
+        "tests/languages.test.ts",
+        "tests/bestiary.test.ts"
       ]
     },
     {

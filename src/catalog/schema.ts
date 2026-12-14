@@ -221,6 +221,7 @@ const choiceGrant = z.strictObject({
   allowance: z.discriminatedUnion('kind', [
     z.strictObject({ kind: z.literal('fixed'), count: z.number().int().min(1).max(10) }),
     z.strictObject({ kind: z.literal('intelligence') }),
+    z.strictObject({ kind: z.literal('skill-ranks'), skill: id }),
   ]),
   pool: z.discriminatedUnion('kind', [
     z.strictObject({ kind: z.literal('feats'), category }),
@@ -960,7 +961,10 @@ const companion = z.strictObject({
     special: z.array(z.string()).optional(), replaces: z.array(z.string()).optional(),
   }).optional(),
 });
-const language = z.strictObject({ ...entity, secret: z.boolean().optional() });
+const language = z.strictObject({
+  ...entity, secret: z.boolean().optional(),
+  spokenBy: z.string().trim().min(1), summary: z.string().trim().min(1),
+});
 const manifest = z.strictObject({
   category: z.enum(['rulebook', 'campaign-setting', 'player-companion', 'adventure-path']),
   kind: z.literal('manifest'),
