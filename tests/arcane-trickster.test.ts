@@ -226,3 +226,9 @@ it('keeps the character without prestige levels unchanged', () => {
   expect(wizard.casting?.casterLevel).toBe(3);
   expect(wizard.casting?.slots.map(({ base }) => base)).toEqual([4, 2, 1]);
 });
+
+it('keeps checking the alignment at later Arcane Trickster levels', () => {
+  const choices = { ...withTrickster(1), alignment: 'Lawful Neutral' };
+  const result = apply(choices, draftOf(trickster, { castingClassId: 'wizard' }));
+  expect(watch(result.issues)).toEqual([{ field: 'alignment', message: 'Arcane Tricksters require a nonlawful alignment.' }]);
+});

@@ -834,7 +834,7 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
   });
   const classIssue = alternate
     ? { field: 'class', message: `A character can't have levels in both ${(parent ?? entry).name} and ${alternate.name}.` }
-    : validateAlignment && !entry.prestige ? alignmentIssue : undefined;
+    : validateAlignment && !(entry.prestige && classLevel === 1) ? alignmentIssue : undefined;
   // A prestige class checks its requirements against the character before its first level.
   const unmet: CharacterIssue[] = [];
   if (!alternate && validateAlignment && entry.prestige && classLevel === 1) {
