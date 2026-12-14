@@ -429,7 +429,7 @@ defineExpose({ focusField });
               <label :for="`choice-tile-search-${target.id}`">Search {{ target.name }}</label>
               <input :id="`choice-tile-search-${target.id}`" v-model="targetSearch" type="search" autocomplete="off" />
             </div>
-            <div :id="`choice-tiles-${target.id}`" class="choice-tiles" :class="{ 'trait-choice-tiles': group.id === 'character-trait-choices', 'archetype-choice-tiles': archetypeSlot(target) }"
+            <div :id="`choice-tiles-${target.id}`" class="choice-tiles" :class="{ 'trait-choice-tiles': group.id === 'character-trait-choices' || group.id === 'alternate-racial-traits', 'archetype-choice-tiles': archetypeSlot(target) }"
               tabindex="-1" :role="target.allowed === 1 ? 'radiogroup' : 'group'" :aria-label="target.name">
               <div v-for="{ tile, indices } in shownTiles" :key="tile.id" class="choice-tile-wrap">
                 <button :id="tileField(target, tile) ? `choice-clear-${tileField(target, tile)}` : undefined" type="button"
