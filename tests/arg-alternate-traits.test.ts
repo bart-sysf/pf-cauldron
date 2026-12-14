@@ -23,7 +23,7 @@ it('Fleet-Footed trades Keen Senses and Weapon Familiarity for Run and initiativ
   expect(fleet.features.map(({ id }) => id)).not.toContain('elf-keen-senses');
   expect(fleet.features.map(({ id }) => id)).not.toContain('elf-weapon-familiarity');
   expect(fleet.features.map(({ id }) => id)).toContain('arg-elf-fleet-footed');
-  expect(fleet.stats.initiative).toBe(plain.stats.initiative + 2);
+  expect(fleet.stats.initiative).toBe(plain.stats.initiative! + 2);
   expect(fleet.progression.ownedFeatIds.has('run')).toBe(true);
 });
 
