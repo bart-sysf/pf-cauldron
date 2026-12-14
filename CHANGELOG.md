@@ -1,3 +1,10 @@
+## [1.66.1](https://github.com/bart-sysf/pf-cauldron/compare/v1.66.0...v1.66.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* stack Arcane Trickster sneak attack dice on a ninja's sneak attack ([f5bfaeb](https://github.com/bart-sysf/pf-cauldron/commit/f5bfaebace1e3d9f10a3fef06a2e09b1528b6300))
+
 # [1.66.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.65.0...v1.66.0) (2026-12-14)
 
 
