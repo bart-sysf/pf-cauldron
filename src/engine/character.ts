@@ -23,6 +23,10 @@ export type { EvaluatedChoiceGroup } from './choices';
 
 export const abilities = abilityIds;
 export const level = 1;
+/** Skill ranks the owned effects add to the first level's budget; an effect object counts once. */
+const rankBonus = (owned: readonly { effect: CharacterEffect }[]) =>
+  [...new Set(owned.map(({ effect }) => effect))].reduce((sum, effect) => effect.kind === 'skill-ranks' ? sum + effect.value : sum, 0);
+
 export const rulesetVersion = 'pf1e:advancement:1';
 
 export const handednessOptions = ['', 'left', 'right', 'ambidextrous'] as const;
@@ -566,7 +570,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     const effects = [...automaticEffects, ...evaluated.effects];
     const passIssues: CharacterIssue[] = [];
     // A feat arrives through its pick and through the owned list; each effect counts once.
-    const ranksFrom = [...new Set([...effects.map(({ effect }) => effect), ...(rules.owned ?? []).map(({ effect }) => effect)])];
+    const ranksFrom = [...new Set([...effects.map(({ effect }) => effect), ...outside.map(({ effect }) => effect)])];
     const skillBudget = characterClass && intelligence !== null
       ? Math.max(1, characterClass.skillRanks + intelligence) + ranksFrom.reduce((sum, effect) => effect.kind === 'skill-ranks' ? sum + effect.value : sum, 0)
       : null;
@@ -592,7 +596,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
       slot.featCategory ? slot.selected.filter(({ effective }) => effective).map(({ id }) => ({ id, grantId: slot.id })) : [],
     ));
     // Traits, their choices and the Ultimate Campaign drawback behind an extra trait take effect as selected options.
-    const traitIds = ['character-traits', 'character-trait-choices', 'drawbacks'].flatMap((groupId) =>
+    const traitIds = ['character-traits', 'character-trait-choices', 'alternate-trait-choices', 'drawbacks'].flatMap((groupId) =>
       evaluated.choiceGroups.find(({ id }) => id === groupId)?.slots
         .flatMap(({ selected }) => selected.filter(({ effective }) => effective).map(({ id }) => id)) ?? []);
     const starting: StartingState = { abilities: scores, effects, skillRanks: validRanks, featSlots, traitIds };
@@ -600,7 +604,8 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     const progression = characterProgression(catalog, choices, starting, grants);
     const oracleChannel = !oracleFeatures && characterClass?.id === 'oracle'
       && ['oracle-revelation-life-channel', 'oracle-revelation-bones-undead-servitude'].some((id) => grants.features.has(id));
-    if (pass < 2 && (oracleChannel || !sameAllowance(extraAllowance(outside), extraAllowance(progression.owned)))) {
+    if (pass < 2 && (oracleChannel || !sameAllowance(extraAllowance(outside), extraAllowance(progression.owned))
+      || rankBonus(outside) !== rankBonus(progression.owned))) {
       if (oracleChannel) oracleFeatures = grants.features;
       outside = progression.owned;
       continue;

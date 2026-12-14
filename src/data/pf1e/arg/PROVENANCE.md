@@ -61,9 +61,22 @@ landing rule and the Seasinger spell DC bonus appear as text for the player.
 
 Deferred: catfolk Curiosity (its skill bonus depends on the class skills of
 the selected class) and merfolk Strongtail (it changes both base land speed
-and the swim profile), plus the other races' alternate traits.
+and the swim profile).
 
-Not included yet: other races' alternate racial traits, racial
+The other 34 races' alternate racial traits were collected the same way and are
+reconciled entry by entry in [ALTERNATE-TRAITS.md](ALTERNATE-TRAITS.md). Of its
+206 printed entries, 135 are new options (`arg-<race>-<trait>`), 42 are
+Advanced Player's Guide options the ARG also prints (they keep their APG IDs and
+stay available while either book is on), and 29 are deferred with the capability
+each needs. The Core races use the APG `apg-<race>-alternate-traits` slots and
+the other races use `arg-<race>-alternate-traits`. Races without a deliverable
+option (changeling, samsaran, suli) have no picker. Options that need a fixed
+sub-choice (a skill, a terrain, an element or a weapon) add a required choice
+under Alternate trait choices. Situational rules that the sheet has no
+calculation for appear as text in the option details and the dashboard feature
+summaries.
+
+Not included yet: the deferred entries listed in the ledger, racial
 favored class options, feats and archetypes, the age,
 height and weight tables, and the Race Builder. Race point values appear only
 on the Race Builder's example page and are not used.

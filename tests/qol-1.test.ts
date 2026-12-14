@@ -58,6 +58,8 @@ test('explains the alternate racial traits Plagueborn makes unavailable', () => 
     raceId: 'half-orc', classId: 'fighter', favoredClassIds: ['fighter'],
     baseScores: { str: 14, dex: 12, con: 14, int: 10, wis: 10, cha: 10 },
     picks: { 'half-orc-adjustment': ['racial-str'], 'apg-half-orc-alternate-traits': ['apg-half-orc-plagueborn'] },
+    // The Advanced Race Guide adds options to the same pool, so the APG-only count needs it off.
+    disabledSources: ['arg'],
   });
   const catalog = characterCatalog(coreCatalog, choices);
   const result = evaluate(choices, catalog);

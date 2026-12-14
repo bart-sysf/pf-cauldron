@@ -45,6 +45,22 @@ it('round-trips ARG alternate racial trait picks through storage and file export
     .toMatchObject({ ok: true, choices });
 });
 
+it('round-trips remaining ARG alternate racial trait picks and loads an older save unchanged', async () => {
+  const storage = setup().make();
+  const old: CharacterChoices = { ...draft(), raceId: 'dwarf', classId: 'fighter', picks: { 'apg-dwarf-alternate-traits': ['apg-dwarf-craftsman'] } };
+  expect(await storage.create('old', old)).toMatchObject({ ok: true });
+  expect(await storage.load('old')).toMatchObject({ status: 'restored', record: { choices: old } });
+  const choices: CharacterChoices = {
+    ...draft(), raceId: 'tiefling', classId: 'fighter',
+    picks: { 'arg-tiefling-alternate-traits': ['arg-tiefling-scaled-skin'], 'arg-tiefling-scaled-skin-energy': ['arg-tiefling-scaled-skin-fire'] },
+    session: { ...emptySession(), spentUses: { 'arg-ifrit-efreeti-magic': 1 } },
+  };
+  expect(await storage.create('scaled', choices)).toMatchObject({ ok: true });
+  expect(await storage.load('scaled')).toMatchObject({ status: 'restored', record: { choices } });
+  const record = storage.exportRecord('scaled', choices);
+  expect(storage.readImport(JSON.stringify(exportDocument(record, '1.66.2', new Date('2026-12-14T10:00:00Z'))))).toMatchObject({ ok: true, choices });
+});
+
 it('round-trips grit, restoration, the starter award and transactional deed purchases', async () => {
   const { make } = setup();
   const at = '2026-11-30T10:00:00Z';
