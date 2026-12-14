@@ -43,7 +43,7 @@ Draconic appears once for nagaji as a starting language.
 
 ## Alternate racial traits
 
-`alternate-racial-traits.yaml`, `features-alternate-racial-traits.yaml`,
+`alternate-racial-traits.yaml`, `features-races.yaml`,
 `alternate-trait-choices.yaml` and `reprints-alternate-racial-traits.yaml`
 hold the elf, catfolk and merfolk alternate racial traits, collected on
 2026-12-14 from the legacy PRD's alternate racial traits sections for the

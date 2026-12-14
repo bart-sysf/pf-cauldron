@@ -61,8 +61,6 @@ describe('ARG alternate racial traits', () => {
     expect(cat.features.map(({ id }) => id)).not.toContain('catfolk-natural-hunter');
     expect(cat.features.map(({ id }) => id)).not.toContain('catfolk-sprinter');
     expect(JSON.stringify(cat)).toContain('Claws');
-    const off = character('catfolk', picks, { disabledSources: ['arg'] } as Partial<CharacterChoices>);
-    expect(off.picks[catGrant]).toEqual(picks[catGrant]);
     const mer = sheet(character('merfolk', { [mermaidGrant]: ['arg-merfolk-seasinger'] }));
     expect(mer.features.map(({ id }) => id)).not.toContain('merfolk-low-light-vision');
   });
@@ -89,11 +87,45 @@ describe('ARG alternate racial traits', () => {
     expect(resists('cold')[0]).toMatch(/cold/i);
     const stale = character('elf', { 'arg-elf-elemental-resistance-element': ['arg-elf-elemental-resistance-fire'] });
     expect(sheet(stale).defenses.filter(({ kind }) => kind === 'resist')).toHaveLength(0);
+    const element = slotOf(stale, 'arg-elf-elemental-resistance-element')!.selected[0]!;
+    expect(element).toMatchObject({ effective: false, reason: 'Requires Elemental Resistance. Clear this choice.' });
+    expect(sheet(stale).issues).toContainEqual(expect.objectContaining({ field: 'choice:arg-elf-elemental-resistance-element:0', message: 'Requires Elemental Resistance. Clear this choice.' }));
+  });
+
+  it('applies the remaining delivery table effects and shows manual rules', () => {
+    const feature = (result: ReturnType<typeof sheet>, id: string) => result.features.find((entry) => entry.id === id);
+    const skillOf = (result: ReturnType<typeof sheet>, id: string) => result.skills.find((entry) => entry.id === id)!;
+    const plain = sheet(character('catfolk'));
+    const clever = sheet(character('catfolk', { [catGrant]: ['arg-catfolk-clever-cat'] }));
+    for (const id of ['bluff', 'diplomacy', 'sense-motive']) expect(skillOf(clever, id).total).toBe(skillOf(plain, id).total! + 2);
+    expect(feature(clever, 'catfolk-natural-hunter')).toBeUndefined();
+    const scent = sheet(character('catfolk', { [catGrant]: ['arg-catfolk-scent'] }));
+    expect(scent.defenses).toEqual(expect.arrayContaining([expect.objectContaining({ kind: 'sense', label: expect.stringContaining('Scent') })]));
+    expect(feature(scent, 'catfolk-low-light-vision')).toBeUndefined();
+    const faller = sheet(character('catfolk', { [catGrant]: ['arg-catfolk-nimble-faller'] }));
+    expect(faller.conditionals).toContainEqual(expect.objectContaining({ target: 'cmd', value: 1 }));
+    expect(feature(faller, 'arg-catfolk-nimble-faller')?.summary).toContain('land on your feet');
+    const sing = sheet(character('merfolk', { [mermaidGrant]: ['arg-merfolk-seasinger'] }));
+    const plainMer = sheet(character('merfolk'));
+    expect(skillOf(sing, 'perform-sing').total).toBe(skillOf(plainMer, 'perform-sing').total! + 2);
+    expect(feature(sing, 'arg-merfolk-seasinger')?.summary).toContain('language-dependent spells');
+    for (const [race, grant, id] of [['merfolk', mermaidGrant, 'arg-merfolk-darkvision'], ['elf', elfGrant, 'arg-elf-darkvision']] as const) {
+      const result = sheet(character(race, { [grant]: [id] }));
+      expect(result.defenses).toEqual(expect.arrayContaining([expect.objectContaining({ kind: 'sense', label: expect.stringMatching(/Darkvision.*60/) })]));
+      expect(feature(result, id)?.summary).toMatch(/Light sensitivity.*daylight/);
+    }
+    const focus = sheet(character('elf', { [elfGrant]: ['arg-elf-arcane-focus'] }));
+    expect(feature(focus, 'arg-elf-arcane-focus')?.summary).toContain('concentration');
+    expect(feature(focus, 'elf-weapon-familiarity')).toBeUndefined();
+    const urbanite = sheet(character('elf', { [elfGrant]: ['arg-elf-urbanite'] }));
+    expect(JSON.stringify(urbanite.conditionals ?? [])).toMatch(/gather information/);
+    expect(JSON.stringify(urbanite.conditionals ?? [])).toMatch(/get a hunch/);
   });
 
   it('gives Cat\'s Claws two claw attacks and Climber a climb speed', () => {
     const result = sheet(character('catfolk', { [catGrant]: ['arg-catfolk-cats-claws', 'arg-catfolk-climber'] }));
-    expect(result.equipment.weapons.filter(({ name }) => /claw/i.test(name))).not.toHaveLength(0);
+    const claws = result.equipment.weapons.find(({ key }) => key === 'natural-claw');
+    expect(claws).toMatchObject({ name: 'Claws', attacks: [3, 3], damage: '1d4+2' });
     expect(result.defenses).toEqual(expect.arrayContaining([expect.objectContaining({ kind: 'movement', label: expect.stringMatching(/Climb.*20/) })]));
   });
 
@@ -105,7 +137,11 @@ describe('ARG alternate racial traits', () => {
   it('turns ARG picks into source issues when ARG is off and restores them when on', () => {
     const picks = { [catGrant]: ['arg-catfolk-scent'] };
     const off = character('catfolk', picks, { disabledSources: ['arg'] } as Partial<CharacterChoices>);
+    const issues = sheet(off).issues;
+    expect(issues.map(({ field }) => field)).toEqual(expect.arrayContaining(['race', `choice:${catGrant}:0`]));
+    expect(issues.find(({ field }) => field === 'race')?.message).toContain('turned off');
     expect(sheet(off).features.map(({ id }) => id)).not.toContain('arg-catfolk-scent');
+    expect(sheet(off).features.map(({ id }) => id)).not.toContain('catfolk-low-light-vision');
     expect(sheet(character('catfolk', picks)).features.map(({ id }) => id)).toContain('arg-catfolk-scent');
   });
 
@@ -116,6 +152,11 @@ describe('ARG alternate racial traits', () => {
     expect(names(arg)).toContain('elf-woodcraft');
     const both = character('elf', { [elfGrant]: ['apg-elf-woodcraft'] }, { disabledSources: ['arg', 'apg'] } as Partial<CharacterChoices>);
     expect(names(both)).not.toContain('elf-woodcraft');
-    expect(both.picks[elfGrant]).toEqual(['apg-elf-woodcraft']);
+    const kept = slotOf(both, elfGrant)!.selected;
+    expect(kept.map(({ id }) => id)).toEqual(['apg-elf-woodcraft']);
+    expect(kept[0]!.reason).toBeDefined();
+    const restored = character('elf', both.picks);
+    expect(slotOf(restored, elfGrant)!.selected[0]!.reason).toBeUndefined();
+    expect(names(restored)).toContain('elf-woodcraft');
   });
 });
