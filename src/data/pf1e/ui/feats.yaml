@@ -75,7 +75,8 @@ entries:
     prerequisites:
       - { kind: minimum-ability, ability: dex, value: 13 }
       - { kind: skill-ranks, id: stealth, value: 3 }
-    effects: []
+    effects:
+      - { kind: armor-adjustment, ignorePenalty: armor, skill: stealth, categories: [light, medium] }
   - id: cartogramancer
     name: "Cartogramancer"
     category: general
@@ -227,7 +228,8 @@ entries:
       - { kind: minimum-ability, ability: dex, value: 15 }
       - { kind: feat, id: careful-sneak }
       - { kind: skill-ranks, id: stealth, value: 6 }
-    effects: []
+    effects:
+      - { kind: armor-adjustment, ignorePenalty: armor, skill: stealth, categories: [light, medium] }
   - id: extra-contingency
     name: "Extra Contingency"
     category: general
@@ -737,8 +739,8 @@ entries:
     note: "Benefit: You get a +2 bonus on Knowledge (local) and Sense Motive checks, and Knowledge (local) is always a class skill for you. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill. The bonus on Sense Motive checks doesn't stack with Alertness."
     prerequisites: []
     effects:
-      - { kind: skill-modifier, skill: knowledge-local, value: 2, bonusType: untyped }
-      - { kind: skill-modifier, skill: sense-motive, value: 2, bonusType: untyped }
+      - { kind: skill-modifier, skill: knowledge-local, value: 2, atTenRanks: 4, bonusType: untyped }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, atTenRanks: 4, bonusType: untyped }
       - { kind: class-skill, skill: knowledge-local }
   - id: street-style
     name: "Street Style"

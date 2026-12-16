@@ -8,6 +8,7 @@ import { allowedGrips, handsTaken } from './inventory';
 import type { combatSummary } from './progression';
 import { spendUse } from './session';
 import { restorePrepared } from './spell-casting';
+import { concentrationFor } from './spell-modifiers';
 import { findSpell, isPreparedCaster, prepContext, preparationLevel, spellAvailability, validPreparedInstance } from './spell-preparation';
 import { spellLevelFor } from './spell-progression';
 
@@ -265,13 +266,13 @@ export function magusRolls(sheet: Sheet, mode: MagusAction, weapon: WeaponLine, 
   const penalty = combat && castingDefensively && Number.isSafeInteger(options.penalty) ? Math.max(0, Math.min(int, options.penalty)) : 0;
   const trueBonus = combat && level >= 20 && options.sameTarget ? options.bonus : '';
   const attackModifier = (combat ? -2 - penalty : 0) + (trueBonus === 'attacks' ? 2 : 0);
+  const checked = concentrationFor(sheet.spellModifiers, spell.classId, spell.casterLevel, spell.modifier);
   return {
     attackModifier,
     attacks: combat ? weapon.attacks.map((attack) => attack + attackModifier) : [],
     delivery: includesStrike(mode) ? weapon.hit + attackModifier : undefined,
     concentration: castingDefensively ? {
-      modifier: spell.casterLevel + spell.modifier + (sheet.ownedFeatIds.has('combat-casting') ? 4 : 0)
-        + (combat && level >= 8 ? 2 : 0) + penalty * (level >= 14 ? 2 : 1),
+      modifier: (checked.defensive ?? checked.value) + (combat && level >= 8 ? 2 : 0) + penalty * (level >= 14 ? 2 : 1),
       dc: 15 + 2 * spell.slotLevel,
     } : undefined,
     trueBonus,

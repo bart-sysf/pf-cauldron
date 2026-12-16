@@ -42,6 +42,16 @@ A `feat-count` prerequisite checks whether the character has at least `count` of
 
 A stat or skill modifier with a `when` list applies while every listed gate is on. Crane Style's extra dodge AC while fighting defensively uses `when: [crane-style, fighting-defensively]`.
 
+A `skill-modifier` can add `atTenRanks`, the value it takes once the character has 10 ranks in that skill (Alertness: `value: 2, atTenRanks: 4`). It needs a single skill. The `skill` groups are `knowledge`, `craft`, `perform`, `profession` and `all`.
+
+Three effects change what armor, shields and spells do. Put each on the feat or its feature record, never on both.
+
+- `armor-adjustment` changes the armor worn: `maxDex`, `checkPenalty` (how much the penalty shrinks), `ignorePenalty` (`armor`, or `all` to include the shield) and `normalSpeed`. `categories` limits it to `light`, `medium` or `heavy` armor, and `skill` or `ability` (`str`, `dex`) narrows a penalty rule. The item's own numbers on Inventory don't change.
+- `shield-bonus` raises the AC bonus of the shield in use.
+- `spell-modifier` adds to `stat: dc`, `caster-level`, `concentration` or `spell-resistance`. `schools`, `subschools` and `descriptors` limit a DC or caster level to matching spells, `classId` or `arcane: true` to a class, and `defensive: true` to casting defensively. With `vs` it is only a line with its condition, never a number, and takes no spell filter.
+
+The gate `equipment-armored` is on with armor or a shield. `equipment-two-weapons` is on with a main-hand and an off-hand weapon, or a double weapon in two hands. Unarmed weapons don't count.
+
 The `fighting-defensively` and `total-defense` gates follow the corresponding combat options.
 
 Set `state.stance: true` on a feat feature to add a style toggle. Stances spend no uses. The usual limit is one active style, or two with Combat Style Master. Set `state.encounter: true` to end the stance when the encounter ends or the character rests.

@@ -355,7 +355,10 @@ entries:
     summary: "Reduce the armor check penalty and raise the maximum Dexterity bonus of armor you wear."
     values:
       - { label: Adjustment, amount: { table: [[3, 1], [7, 2], [11, 3], [15, 4]] } }
-    effects: []
+    effects:
+      - { kind: armor-adjustment, maxDex: { table: [[3, 1], [7, 2], [11, 3], [15, 4]] }, checkPenalty: { table: [[3, 1], [7, 2], [11, 3], [15, 4]] } }
+      - { kind: armor-adjustment, normalSpeed: true, categories: [medium], minLevel: 3 }
+      - { kind: armor-adjustment, normalSpeed: true, categories: [heavy], minLevel: 7 }
   - id: fighter-weapon-training
     name: Weapon training
     source: { kind: class, classId: fighter, featureId: weapon-training }
@@ -367,7 +370,8 @@ entries:
     source: { kind: class, classId: fighter, featureId: armor-mastery }
     type: Ex
     summary: "While wearing armor or carrying a shield you gain DR 5/—."
-    effects: []
+    effects:
+      - { kind: defense, defense: dr, label: "—", value: 5, when: equipment-armored }
   - id: fighter-weapon-mastery
     name: Weapon mastery
     source: { kind: class, classId: fighter, featureId: weapon-mastery }

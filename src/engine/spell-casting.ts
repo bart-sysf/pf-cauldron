@@ -33,18 +33,12 @@ export function saveLabel(save: string | undefined, dc: number): string {
 /** "1 min./level" at caster level 3 reads "3 min."; other text stays as written, with a capital. */
 export function durationLabel(text: string | undefined, casterLevel: number): string {
   if (!text) return '';
-  const match = /^(\d+) (min\.|minutes?|rounds?|hours?|hr\.|days?)\/level$/i.exec(text.trim());
+  const match = /^(\d+) (min\.|minutes?|rounds?|hours?|hr\.|days?)\/level( \(D\))?$/i.exec(text.trim());
   if (!match) return text.trim().charAt(0).toUpperCase() + text.trim().slice(1);
   const unit = match[2]!.toLowerCase();
   const total = Number(match[1]) * casterLevel;
   const name = unit.startsWith('round') ? (total === 1 ? 'round' : 'rounds') : unit.startsWith('min') ? 'min.' : unit.startsWith('h') ? (total === 1 ? 'hour' : 'hours') : (total === 1 ? 'day' : 'days');
-  return `${total} ${name}`;
-}
-
-/** Concentration is caster level plus the casting modifier; Combat Casting adds +4 when casting defensively. */
-export function concentration(casterLevel: number, modifier: number, combatCasting: boolean): { value: number; defensive?: number } {
-  const value = casterLevel + modifier;
-  return combatCasting ? { value, defensive: value + 4 } : { value };
+  return `${total} ${name}${match[3] ?? ''}`;
 }
 
 const cures = ['cure-light-wounds', 'cure-moderate-wounds', 'cure-serious-wounds', 'cure-critical-wounds',

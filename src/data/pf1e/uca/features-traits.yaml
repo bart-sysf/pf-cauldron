@@ -49,6 +49,7 @@ entries:
     summary: "+1 trait bonus on attack rolls and on caster level checks to overcome spell resistance while adjacent to a dying or disabled ally, animal companion, familiar or mount."
     effects:
       - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "trait", vs: "while adjacent to a dying or disabled ally" }
+      - { kind: spell-modifier, stat: spell-resistance, value: 1, bonusType: trait, vs: "with an adjacent dying or disabled ally" }
   - id: "uca-trait-dispelled-battler"
     name: "Dispelled Battler"
     source: { kind: "option", optionIds: ["uca-trait-dispelled-battler"], levelOf: [] }
@@ -316,6 +317,7 @@ entries:
     summary: "+1 trait bonus on concentration checks and initiative checks."
     effects:
       - { kind: "stat-modifier", stat: "initiative", value: 1, bonusType: "trait" }
+      - { kind: spell-modifier, stat: concentration, value: 1, bonusType: trait }
   - id: "uca-trait-ascendant-recollection"
     name: "Ascendant Recollection"
     source: { kind: "option", optionIds: ["uca-trait-ascendant-recollection"], levelOf: [] }
@@ -340,7 +342,9 @@ entries:
     name: "Desperate Resolve"
     source: { kind: "option", optionIds: ["uca-trait-desperate-resolve"], levelOf: [] }
     summary: "+1 trait bonus on concentration checks, +4 instead while grappled, pinned, entangled or in violent weather."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: concentration, value: 1, bonusType: trait }
+      - { kind: spell-modifier, stat: concentration, value: 4, bonusType: trait, vs: "to cast while grappled, pinned, entangled or in violent weather" }
   - id: "uca-trait-earth-touched"
     name: "Earth-Touched"
     source: { kind: "option", optionIds: ["uca-trait-earth-touched"], levelOf: [] }
@@ -354,6 +358,7 @@ entries:
     effects:
       - { kind: "skill-modifier", skill: "knowledge-dungeoneering", value: 1, bonusType: "trait" }
       - { kind: "skill-modifier", skill: "knowledge-history", value: 1, bonusType: "trait" }
+      - { kind: spell-modifier, stat: caster-level, value: 1, vs: "for teleportation spells" }
   - id: "uca-trait-enduring-mutagen"
     name: "Enduring Mutagen"
     source: { kind: "option", optionIds: ["uca-trait-enduring-mutagen"], levelOf: [] }
@@ -409,6 +414,7 @@ entries:
     effects:
       - { kind: "skill-modifier", skill: "sense-motive", value: 1, bonusType: "trait" }
       - { kind: "class-skill", skill: "sense-motive" }
+      - { kind: spell-modifier, stat: caster-level, value: 1, vs: "against attempts to dispel your magic" }
   - id: "uca-trait-partial-protege"
     name: "Partial Protege"
     source: { kind: "option", optionIds: ["uca-trait-partial-protege"], levelOf: [] }
@@ -452,7 +458,8 @@ entries:
     name: "Resilient Caster"
     source: { kind: "option", optionIds: ["uca-trait-resilient-caster"], levelOf: [] }
     summary: "+1 caster level against attempts to dispel your spells."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 1, vs: "against attempts to dispel your spells" }
   - id: "uca-trait-self-taught-scholar"
     name: "Self-Taught Scholar"
     source: { kind: "option", optionIds: ["uca-trait-self-taught-scholar"], levelOf: [] }

@@ -12,7 +12,8 @@ entries:
     name: "Armor Expert"
     source: { kind: "option", optionIds: ["apg-trait-armor-expert"], levelOf: [] }
     summary: "Reduce the armor check penalty of armor you wear by 1, to a minimum of 0."
-    effects: []
+    effects:
+      - { kind: armor-adjustment, checkPenalty: 1 }
   - id: "trait-bullied"
     name: "Bullied"
     source: { kind: "option", optionIds: ["apg-trait-bullied"], levelOf: [] }
@@ -141,7 +142,8 @@ entries:
     name: "Focused Mind"
     source: { kind: "option", optionIds: ["apg-trait-focused-mind"], levelOf: [] }
     summary: "+2 trait bonus on concentration checks."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: concentration, value: 2, bonusType: trait }
   - id: "trait-gifted-adept"
     name: "Gifted Adept"
     source: { kind: "option", optionIds: ["apg-trait-gifted-adept"], levelOf: [] }
@@ -205,6 +207,7 @@ entries:
     effects:
       - { kind: "skill-modifier", skill: "bluff", value: 1, bonusType: "trait", vs: "against characters attracted to you" }
       - { kind: "skill-modifier", skill: "diplomacy", value: 1, bonusType: "trait", vs: "against characters attracted to you" }
+      - { kind: spell-modifier, stat: dc, value: 1, bonusType: trait, vs: "for language-dependent spells on characters attracted to you" }
   - id: "trait-child-of-the-streets"
     name: "Child of the Streets"
     source: { kind: "option", optionIds: ["apg-trait-child-of-the-streets"], levelOf: [] }

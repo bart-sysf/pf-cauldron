@@ -2,10 +2,12 @@ import { traitGrant, traitListHolders } from './character-traits';
 import {
   abilityNames, standardGroups, type AbilityId, type Catalog, type CharacterClass, type ChoiceEffect, type Effect,
   type ChoiceGrant, type ChoicePool, type Feat, type GrantOwner, type Prerequisite, type Race, type StatTarget, type TraitList,
+  type BonusType, type SpellStat,
 } from '../catalog/types';
 import { archetypeRemovalMessage, turnedOffMessage, type CharacterCatalog } from '../catalog/character-catalog';
 import { extraAllowance, extraChoiceSources, sameAllowance, type ExtraAllowance, type OwnedEffect } from './effects';
 import type { SourcedEffect } from './features';
+import { vsText } from './modifiers';
 import { featSubject, firstPrerequisite, type RuleContext } from './prerequisites';
 import { alternateTraitGroup, type AlternateTraits } from './racial-traits';
 
@@ -118,6 +120,22 @@ function amountText(value: number | object) {
 const unitNames = { uses: 'uses', dc: 'DC' };
 const capital = (text: string) => text.replace(/^./, (char) => char.toUpperCase());
 
+const spellStatNames: Record<SpellStat, string> = {
+  dc: 'save DC', 'caster-level': 'caster level', concentration: 'concentration', 'spell-resistance': 'caster level checks against spell resistance',
+};
+
+/** `+1 racial save DC for shadow spells`, the wording of an effect and of a DC note. */
+export function spellModifierText(modifier: { stat: SpellStat; value: number | object; bonusType?: BonusType; schools?: string[];
+  subschools?: string[]; descriptors?: string[]; classId?: string; arcane?: true; defensive?: true; vs?: string }, className = modifier.classId) {
+  const tags = [...new Set([...modifier.schools ?? [], ...modifier.subschools ?? [], ...modifier.descriptors ?? []])];
+  const type = modifier.bonusType && modifier.bonusType !== 'untyped' ? ` ${modifier.bonusType.replaceAll('-', ' ')}` : '';
+  return `${amountText(modifier.value)}${type} ${spellStatNames[modifier.stat]}`
+    + (tags.length ? ` for ${tags.join(' or ')} spells` : '')
+    + (modifier.arcane ? ' for arcane spells' : modifier.classId ? ` for ${className} spells` : '')
+    + (modifier.defensive ? ' when casting defensively' : '')
+    + (modifier.vs ? ` ${vsText(modifier.vs)}` : '');
+}
+
 export function effectDescription(effect: Effect, skillName?: string, catalog?: Catalog): string {
   const bound = 'weapon' in effect && effect.weapon ? ` with ${effect.weapon.replaceAll('-', ' ')}` : '';
   const vs = 'vs' in effect && effect.vs ? ` ${effect.vs}` : bound;
@@ -125,7 +143,21 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
     case 'proficiency': return `Proficiency with ${effect.id.replaceAll('-', ' ')}`;
     case 'grant-feat': return `Grants the ${skillName ?? effect.id} feat`;
     case 'skill-focus': return `+3 ${skillName ?? effect.skill} (+6 at 10 ranks)`;
-    case 'skill-modifier': return `${amountText(effect.value)} ${skillName ?? effect.skill}${vs}`;
+    case 'skill-modifier': return `${amountText(effect.value)} ${skillName ?? effect.skill}${vs}`
+      + (effect.atTenRanks === undefined ? '' : ` (${amountText(effect.atTenRanks)} at 10 ranks)`);
+    case 'armor-adjustment': {
+      const where = effect.categories ? ` in ${effect.categories.join(' or ')} armor` : '';
+      const skill = effect.skill && (catalog?.skills.find(({ id }) => id === effect.skill)?.name ?? capital(effect.skill.replaceAll('-', ' ')));
+      if (effect.normalSpeed) return `Normal speed${where || ' in armor'}`;
+      if (effect.ignorePenalty) return `No armor check penalty${skill ? ` on ${skill}` : ''}${where}`;
+      if (effect.checkPenalty !== undefined && effect.maxDex !== undefined) return `Higher maximum Dexterity bonus and smaller armor check penalty${where}`;
+      if (effect.maxDex !== undefined) return `Higher maximum Dexterity bonus${where}`;
+      const on = effect.ability ? ` on ${abilityNames[effect.ability]} skills` : skill ? ` on ${skill}` : '';
+      return `Smaller armor check penalty${on}${where}`;
+    }
+    case 'shield-bonus': return `${amountText(effect.value)} AC from your shield`;
+    case 'spell-modifier': return spellModifierText(effect,
+      catalog?.classes.find(({ id }) => id === effect.classId)?.name.toLowerCase() ?? effect.classId);
     case 'stat-modifier': return `${amountText(effect.value)} ${stats[effect.stat]}${vs}`;
     case 'starting-wealth': return effect.fixed ? `Starting wealth ${effect.gp} gp` : `+${effect.gp} gp starting wealth`;
     case 'skill-ranks': return `+${effect.value} skill ${effect.value === 1 ? 'rank' : 'ranks'}`;

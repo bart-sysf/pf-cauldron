@@ -39,7 +39,7 @@ function steps(option: ChoiceOption, count: number) {
 }
 
 function scaled(effect: Effect, factor: number): Effect {
-  if (effect.kind === 'stat-modifier' || effect.kind === 'skill-modifier') {
+  if (effect.kind === 'stat-modifier' || effect.kind === 'skill-modifier' || effect.kind === 'spell-modifier') {
     return { ...effect, value: (effect.value as number) * factor };
   }
   if (effect.kind === 'feature-modifier') return { ...effect, uses: (effect.uses as number) * factor };

@@ -1171,7 +1171,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   return {
     trace,
     totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures, grit: sheet.grit, ki: sheet.ki,
-    conditionals: sheet.conditionals, defenses: sheet.defenses, features: [
+    conditionals: sheet.conditionals, spellModifiers: sheet.spellModifiers, defenses: sheet.defenses, features: [
       ...sheet.features, ...favoredViews(catalog, choices, {
         curseRewards: state.gnomeOracleRewards, learnedRewards: state.humanOracleRewards, weapons: state.oracleWeapons,
       }), ...featViews,

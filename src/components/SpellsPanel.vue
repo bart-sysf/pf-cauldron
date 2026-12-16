@@ -3,7 +3,7 @@ import { turnedOffExpansionSpell } from '../catalog/character-catalog';
 import { computed, onMounted, ref } from 'vue';
 import type { PreparedSpell } from '../engine/character';
 import { materialList, returnComponents } from '../engine/spell-components';
-import { concentration, actionLabel, buffForSpell, castCure, castPrepared, cureCandidates, cureDice, cureSpellId, durationLabel, resolveRange, restorePrepared, saveLabel, startBuff } from '../engine/spell-casting';
+import { actionLabel, buffForSpell, castCure, castPrepared, cureCandidates, cureDice, cureSpellId, durationLabel, resolveRange, restorePrepared, saveLabel, startBuff } from '../engine/spell-casting';
 import { findSpell, isPreparedCaster, prepContext, validPreparedInstance } from '../engine/spell-preparation';
 import { castingModifier, domainSpellBonus, spellLevelFor } from '../engine/spell-progression';
 import { useSlot } from '../engine/session';
@@ -22,6 +22,7 @@ import type { CombatProps } from './useCombat';
 import { signed, useTable } from './useTable';
 import { useTableUndo } from './useTableUndo';
 import { isExtractCaster } from '../engine/extracts';
+import { concentrationFor, situationalSpellLines, spellNumbers, spellResistanceFor } from '../engine/spell-modifiers';
 
 const props = defineProps<CombatProps>();
 const { state } = useTable(props);
@@ -62,7 +63,12 @@ const ordinal = (level: number) => `${level}${level === 1 ? 'st' : level === 2 ?
 /** Spell names read as sentence case here: Cure light wounds, Shield of faith. */
 const sentence = (name: string) => name.charAt(0) + name.slice(1).toLowerCase();
 const spellName = (id: string) => sentence(props.catalog.spells.find((spell) => spell.id === id)?.name ?? id);
-const combatCasting = computed(() => props.result.progression.ownedFeatIds.has('combat-casting'));
+const mods = computed(() => props.result.progression.spellModifiers);
+/** A spell's caster level and save DC with the bonuses that always apply to it. */
+function numbers(classId: string, spellId: string, casterLevel: number, dc: number) {
+  const bonus = spellNumbers(mods.value, classId, findSpell(props.catalog, spellId));
+  return { cl: casterLevel + bonus.casterLevel, dc: dc + bonus.dc };
+}
 const silent = computed(() => props.result.progression.ownedFeatureIds.has('oracle-curse-deaf'));
 
 /** Action, range and save of a spell at a caster level and DC. */
@@ -94,7 +100,7 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
     const base = found && spellLevelFor(found, entry.id, casting);
     const saveLevel = checksPreparation(entry.id) ? spell.heightenTo ?? base ?? spell.slotLevel : spell.slotLevel;
     const rowCl = spell.slot === 'domain' ? cl + domainSpellBonus(props.result.progression.owned, entry.id, spell.domain) : cl;
-    return [{ spell, index, dc: 10 + modifier + saveLevel, cl: rowCl }];
+    return [{ spell, index, ...numbers(entry.id, spell.spellId, rowCl, 10 + modifier + saveLevel) }];
   });
   const slotLevels = casting.slots.filter(({ level, accessible }) => level >= 1 && accessible);
   const levels = slotLevels.map((slot) => {
@@ -108,18 +114,22 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
     const count = prepares ? preparedCount : total;
     return {
       level: slot.level, total, count, left: count - used, dc, defensive: 15 + 2 * slot.level, rows,
-      known: prepares ? [] : unique(known.filter((spell) => spellLevelFor(spell, entry.id, casting) === slot.level)),
+      known: prepares ? [] : unique(known.filter((spell) => spellLevelFor(spell, entry.id, casting) === slot.level))
+        .map((spell) => ({ ...spell, ...numbers(entry.id, spell.id, cl, dc) })),
       cure: entry.id === 'cleric' ? cureSpellId(slot.level) : undefined,
+      cureCl: numbers(entry.id, cureSpellId(slot.level) ?? '', cl, dc).cl,
     };
   });
   const orisons = prepares
     ? available.filter(({ spell }) => spell.slotLevel === 0).map(({ spell }) => ({ id: spell.spellId, name: spellName(spell.spellId) }))
     : unique(known.filter((spell) => casting.slots[0]?.atWill && spellLevelFor(spell, entry.id, casting) === 0)).map(({ id, name }) => ({ id, name: sentence(name) }));
-  return [{ id: entry.id, name: entry.name, prepares, cl, modifier, levels, orisons, patronNotes: casting.patronNotes, conc: concentration(cl, modifier, combatCasting.value) }];
+  return [{ id: entry.id, name: entry.name, prepares, cl, modifier, levels, orisons, patronNotes: casting.patronNotes, conc: concentrationFor(mods.value, entry.id, cl, modifier),
+    resistance: spellResistanceFor(mods.value, entry.id, cl), situational: situationalSpellLines(mods.value, entry.id) }];
 }));
 const touchLine = computed(() => `Melee touch ${signed(props.combat.stats.melee)} · Ranged touch ${signed(props.combat.stats.ranged)}`);
-const concLine = (conc: { value: number; defensive?: number }) =>
-  `Concentration ${signed(conc.value)}${conc.defensive !== undefined ? ` (${signed(conc.defensive)} defensively)` : ''}`;
+const casterLine = ({ conc, resistance }: { conc: { value: number; defensive?: number }; resistance?: number }) =>
+  `Concentration ${signed(conc.value)}${conc.defensive !== undefined ? ` (${signed(conc.defensive)} defensively)` : ''}`
+  + (resistance === undefined ? '' : ` · Spell resistance ${signed(resistance)}`);
 
 // Casting
 function afterCast(next: typeof props.choices, name: string, spellId: string, cl: number, result?: CastResult) {
@@ -158,10 +168,11 @@ const cureFor = ref<{ classId: string; level: number; cl: number; id: string }>(
 const cureChoices = computed<CureChoice[]>(() => {
   const target = cureFor.value;
   if (!target) return [];
+  const caster = casters.value.find(({ id }) => id === target.classId);
   return cureCandidates(props.choices, target.classId, target.level, props.catalog).map((index) => {
     const spell = props.choices.spells!.classes[target.classId]!.prepared[index]!;
-    const cl = casters.value.find(({ id }) => id === target.classId)?.cl ?? 1;
-    return { index, name: spellName(spell.spellId), level: spell.slotLevel, line: detail(spell.spellId, cl, 10 + spell.slotLevel + (casters.value.find(({ id }) => id === target.classId)?.modifier ?? 0)).line };
+    const { cl, dc } = numbers(target.classId, spell.spellId, caster?.cl ?? 1, 10 + spell.slotLevel + (caster?.modifier ?? 0));
+    return { index, name: spellName(spell.spellId), level: spell.slotLevel, line: detail(spell.spellId, cl, dc).line };
   });
 });
 function openCure(classId: string, level: number, cl: number, id: string) {
@@ -222,8 +233,11 @@ const restoreText = computed(() => {
       <h2 id="spells-heading">Spells</h2>
       <span v-if="silent" class="section-note">Silent casting</span>
     </div>
-    <p class="spell-line">{{ touchLine }}<template v-if="casters.length === 1"> · {{ concLine(casters[0]!.conc) }}</template></p>
-    <p v-for="caster in casters.length > 1 ? casters : []" :key="caster.id" class="spell-line">{{ caster.name }}: {{ concLine(caster.conc) }}</p>
+    <p class="spell-line">{{ touchLine }}<template v-if="casters.length === 1"> · {{ casterLine(casters[0]!) }}</template></p>
+    <template v-for="caster in casters" :key="caster.id">
+      <p v-if="casters.length > 1" class="spell-line">{{ caster.name }}: {{ casterLine(caster) }}</p>
+      <p v-for="line in caster.situational" :key="line" class="section-note">{{ line }}</p>
+    </template>
     <template v-for="caster in casters" :key="caster.id">
       <h3 v-if="casters.length > 1" class="skill-heading">{{ caster.name }}</h3>
       <ul v-if="caster.orisons.length" class="pill-row" aria-label="At will"><li v-for="(orison, index) in caster.orisons" :key="index" class="pill"><button type="button" class="spell-open" aria-haspopup="dialog" @click="openText(orison.id, caster.id)">{{ orison.name }}</button></li></ul>
@@ -254,23 +268,23 @@ const restoreText = computed(() => {
             </li>
             <li v-if="level.cure && caster.id === 'cleric'" class="spell-row">
               <div class="spell-text">
-                <strong><button type="button" class="spell-open" aria-haspopup="dialog" @click="openText(level.cure, caster.id)">{{ cureLabel(level.cure, caster.cl) }}</button></strong>
+                <strong><button type="button" class="spell-open" aria-haspopup="dialog" @click="openText(level.cure, caster.id)">{{ cureLabel(level.cure, level.cureCl) }}</button></strong>
                 <span class="section-note">Spontaneous: gives up a prepared {{ ordinal(level.level) }}-level spell that isn't a domain spell</span>
               </div>
               <button type="button" class="button button-secondary" :disabled="!cureCandidates(choices, caster.id, level.level, catalog).length"
-                :aria-label="`Cast ${spellName(level.cure)}`" @click="openCure(caster.id, level.level, caster.cl, level.cure)">Cast</button>
+                :aria-label="`Cast ${spellName(level.cure)}`" @click="openCure(caster.id, level.level, level.cureCl, level.cure)">Cast</button>
             </li>
           </template>
           <template v-else>
             <li v-for="spell in level.known" :key="spell.id" class="spell-row">
               <div class="spell-text">
                 <strong><button type="button" class="spell-open" aria-haspopup="dialog" @click="openText(spell.id, caster.id)">{{ sentence(spell.name) }}</button></strong>
-                <span class="section-note">{{ detail(spell.id, caster.cl, level.dc).line }}</span>
-                <span class="section-note">{{ detail(spell.id, caster.cl, level.dc).duration }}</span>
+                <span class="section-note">{{ detail(spell.id, spell.cl, spell.dc).line }}</span>
+                <span class="section-note">{{ detail(spell.id, spell.cl, spell.dc).duration }}</span>
                 <span v-if="lineOf(spell.id, caster.id)" class="component-line" :class="{ error: lineOf(spell.id, caster.id)!.missing }">{{ lineOf(spell.id, caster.id)!.text }}</span>
               </div>
               <button type="button" class="button button-secondary" :disabled="level.left < 1" :aria-label="`Cast ${sentence(spell.name)}${lineOf(spell.id, caster.id)?.missing ? ' anyway' : ''}`"
-                @click="castKnown(caster.id, level.level, level.total, spell.id, caster.cl)">{{ lineOf(spell.id, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
+                @click="castKnown(caster.id, level.level, level.total, spell.id, spell.cl)">{{ lineOf(spell.id, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
             </li>
             <li class="spell-pips">
               <span class="pips" role="group" :aria-label="`${caster.name} level ${level.level} slots`">

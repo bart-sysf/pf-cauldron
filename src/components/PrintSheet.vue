@@ -290,6 +290,7 @@ const levelLabel = (level: number) => level === 0 ? 'Level 0' : `Level ${level}`
       <h2>{{ sheet.casters.some(caster => caster.prepares) ? 'Prepared Spells' : 'Spells' }}</h2>
       <div v-for="caster in sheet.casters" :key="caster.classId" class="print-caster">
         <h3 class="caster-head">{{ caster.name }} — caster level {{ caster.casterLevel }} · {{ caster.ability }}</h3>
+        <p v-if="caster.notes.length" class="help-text">{{ caster.notes.join(' · ') }}</p>
         <section v-for="row in caster.levels" :key="row.level" class="print-block spell-level-block">
           <h4 class="spell-level-head">
             {{ row.head }}

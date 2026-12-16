@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CharacterChoices, PreparedSpell } from '../src/engine/character';
 import {
-  actionLabel, buffForSpell, castCure, castPrepared, concentration, cureCandidates, cureDice, cureSpellId, durationLabel, resolveRange,
+  actionLabel, buffForSpell, castCure, castPrepared, cureCandidates, cureDice, cureSpellId, durationLabel, resolveRange,
   restorePrepared, saveLabel, startBuff,
 } from '../src/engine/spell-casting';
 import { cleric, coreCatalog, withSession } from './seeds';
@@ -49,10 +49,7 @@ describe('spell text helpers', () => {
     expect(durationLabel('1 round/level', 3)).toBe('3 rounds');
     expect(durationLabel('10 min./level', 3)).toBe('30 min.');
     expect(durationLabel('instantaneous', 3)).toBe('Instantaneous');
-  });
-  it('computes concentration with and without Combat Casting', () => {
-    expect(concentration(3, 3, false)).toEqual({ value: 6 });
-    expect(concentration(3, 3, true)).toEqual({ value: 6, defensive: 10 });
+    expect(durationLabel('10 min./level (D)', 6)).toBe('60 min. (D)');
   });
   it('picks the cure spell for a spell level and fills in its dice', () => {
     expect(cureSpellId(1)).toBe('cure-light-wounds');

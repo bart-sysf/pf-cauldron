@@ -649,7 +649,8 @@ entries:
       optionIds:
         - isg-trait-gifted-medium
       levelOf: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 1, bonusType: trait, vs: "for divinations that contact other entities" }
   - id: isg-trait-good-natured
     name: Good-Natured
     summary: +2 trait bonus on saves against fear effects.
@@ -763,7 +764,8 @@ entries:
       optionIds:
         - isg-trait-inspiring-leader
       levelOf: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 1, vs: "for spells that grant allies a morale bonus" }
   - id: isg-trait-intense-artist
     name: Intense Artist
     summary: Choose two Perform skills. +1 trait bonus on checks with them, and
@@ -815,7 +817,8 @@ entries:
       optionIds:
         - isg-trait-kuthite-caster
       levelOf: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: concentration, value: 4, bonusType: trait, vs: "to cast darkness, pain or shadow spells" }
   - id: isg-trait-lessons-of-chaldira
     name: Lessons of Chaldira
     summary: Once per day before the result is known, reroll a saving throw. You
@@ -893,7 +896,8 @@ entries:
       optionIds:
         - isg-trait-loyal-bond
       levelOf: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 1, vs: "for spells that protect an ally at your expense or divide their duration" }
   - id: isg-trait-magics-might
     name: Magic's Might
     summary: +1 trait bonus on caster level checks to overcome spell resistance.
@@ -902,7 +906,8 @@ entries:
       optionIds:
         - isg-trait-magics-might
       levelOf: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: spell-resistance, value: 1, bonusType: trait }
   - id: isg-trait-natural-philosopher
     name: Natural Philosopher
     summary: You can attempt Knowledge (geography) and Knowledge (nature) checks as
@@ -1255,7 +1260,8 @@ entries:
       optionIds:
         - isg-trait-steady-strength
       levelOf: []
-    effects: []
+    effects:
+      - { kind: armor-adjustment, checkPenalty: 2, ability: str, categories: [medium, heavy] }
   - id: isg-trait-stoic-optimism
     name: Stoic Optimism
     summary: +2 trait bonus on saves against fear effects.
@@ -1542,6 +1548,7 @@ entries:
         value: 1
         bonusType: trait
         vs: as part of a readied action
+      - { kind: spell-modifier, stat: caster-level, value: 1, bonusType: trait, vs: "for checks with a readied spell" }
   - id: isg-trait-wise-teacher
     name: Wise Teacher
     summary: With 4 or more ranks in Knowledge (nature) or Survival, aiding another

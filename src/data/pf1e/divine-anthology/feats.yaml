@@ -19,7 +19,9 @@ entries:
       - kind: deity
         id: desna
     note: "Initial: Use Charisma instead of Strength or Dexterity on attack and damage rolls with a starknife. Advanced (Dex 17, Point-Blank Shot, Rapid Shot, BAB +11 or Sleight of Hand 11 ranks): a full-round thrown starknife attack that strikes 1d4 times. A cleric or inquisitor can instead give up a domain power for the technique."
-    effects: []
+    effects:
+      - { kind: ability-substitute, ability: cha, from: [str, dex], target: attack, weapon: starknife, mode: best }
+      - { kind: ability-substitute, ability: cha, from: [str, dex], target: damage, weapon: starknife, mode: best }
     parameter:
       kind: deity
       baseId: divine-fighting-technique

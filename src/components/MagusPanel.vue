@@ -14,6 +14,7 @@ import {
 import { combatSummary } from '../engine/progression';
 import { spendUse, useSlot } from '../engine/session';
 import { buffForSpell, castPrepared, startBuff } from '../engine/spell-casting';
+import { spellNumbers } from '../engine/spell-modifiers';
 import SheetDialog from './SheetDialog.vue';
 import SpellComponentSheet from './SpellComponentSheet.vue';
 import type { CombatProps } from './useCombat';
@@ -163,8 +164,9 @@ function cast(failed: boolean) {
       next.session = useSlot(state, current.classId, current.slotLevel, 1, current.total);
     }
     let label = `${failed ? 'Recorded failed cast of' : 'Cast'} ${current.spell.name}`;
-    if (!failed && !includesStrike(mode) && /^you\.?$/i.test(current.text?.target?.trim() ?? '') && buffForSpell(catalog, current.spell.id, current.casterLevel)) {
-      const buff = startBuff(catalog, next, current.spell.name, current.spell.id, current.casterLevel);
+    const buffLevel = current.casterLevel + spellNumbers(props.combat.spellModifiers, current.classId, current.spell).casterLevel;
+    if (!failed && !includesStrike(mode) && /^you\.?$/i.test(current.text?.target?.trim() ?? '') && buffForSpell(catalog, current.spell.id, buffLevel)) {
+      const buff = startBuff(catalog, next, current.spell.name, current.spell.id, buffLevel);
       next = { ...buff.choices, session: buff.choices.session ?? state };
       label = buff.flash;
     }

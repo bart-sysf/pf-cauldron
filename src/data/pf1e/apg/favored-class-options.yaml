@@ -36,7 +36,8 @@ entries:
     favored: { perPicks: 1 }
     note: "Add a +1 bonus on concentration checks when casting paladin spells."
     prerequisites: [{ kind: race, id: dwarf }, { kind: class, id: paladin }]
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: concentration, value: 1, classId: paladin }
   - id: apg-favored-dwarf-ranger
     name: "+1/2 wild empathy underground"
     groupId: favored-benefit
@@ -312,7 +313,8 @@ entries:
     favored: { perPicks: 1 }
     note: "Add +1 on caster level checks made to overcome the spell resistance of outsiders."
     prerequisites: [{ kind: race, id: human }, { kind: class, id: cleric }]
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: spell-resistance, value: 1, classId: cleric, vs: "against outsiders" }
   - id: apg-favored-human-druid
     name: "+1/2 Diplomacy and Intimidate to change attitudes"
     groupId: favored-benefit

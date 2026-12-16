@@ -40,6 +40,7 @@ const levels = computed(() => ctx.value.casting.slots.filter((slot) => slot.acce
 <template>
   <div class="known-spells">
     <p class="section-note">Spell picks stay in creation and level up.</p>
+    <p v-for="line in api.dcNotes.value" :key="line" class="section-note">{{ line }}</p>
     <section v-for="group in levels" :key="group.level" class="form-section equipment-block known-level" :aria-labelledby="`known-${group.level}`">
       <div class="board-level">
         <h3 :id="`known-${group.level}`">{{ group.level === 0 ? (ctx.characterClass.id === 'oracle' ? 'Orisons' : 'Cantrips') : `Level ${group.level}` }}</h3>

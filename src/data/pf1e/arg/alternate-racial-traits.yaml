@@ -191,7 +191,7 @@ entries:
     groupId: alternate-racial-traits
     grantId: apg-gnome-alternate-traits
     replaces: [gnome-gnome-magic]
-    note: "With Wisdom 11 or higher, cast Bleed, Chill Touch, Detect Poison and Touch of Fatigue once per day each. You also add +1 to the DC of necromancy spells; apply that yourself."
+    note: "With Wisdom 11 or higher, cast Bleed, Chill Touch, Detect Poison and Touch of Fatigue once per day each. You also add +1 to the DC of necromancy spells."
     prerequisites: [{ kind: race, id: gnome }]
     effects: []
   - id: arg-gnome-knack-with-poison
@@ -303,7 +303,7 @@ entries:
     groupId: alternate-racial-traits
     grantId: apg-human-alternate-traits
     replaces: [human-skilled]
-    note: "+2 racial Profession (sailor) and Swim, both class skills. You hold your breath twice as long and gain +4 concentration underwater; apply that yourself."
+    note: "+2 racial Profession (sailor) and Swim, both class skills. You gain +4 concentration underwater. You hold your breath twice as long; apply that yourself."
     prerequisites: [{ kind: race, id: human }]
     effects: []
   - id: arg-human-heart-of-the-slums
@@ -375,7 +375,7 @@ entries:
     groupId: alternate-racial-traits
     grantId: arg-aasimar-alternate-traits
     replaces: [aasimar-skilled, aasimar-daylight]
-    note: "+2 Knowledge (planes). Your good and light spells have +1 caster level; apply that yourself."
+    note: "+2 Knowledge (planes). Your good and light spells have +1 caster level."
     prerequisites: [{ kind: race, id: aasimar }]
     effects: []
   - id: arg-aasimar-immortal-spark
@@ -447,9 +447,9 @@ entries:
     groupId: alternate-racial-traits
     grantId: arg-drow-alternate-traits
     replaces: [drow-immunities]
-    note: "With Wisdom 15 or higher, cast charm person once per day at a caster level equal to your character level. Your enchantment spells and spell-like abilities have +1 DC; apply that yourself."
+    note: "With Wisdom 15 or higher, cast charm person once per day at a caster level equal to your character level. Your enchantment spells have +1 DC. Add it to your spell-like abilities yourself."
     prerequisites: [{ kind: race, id: drow }]
-    effects: []
+    effects: [{ kind: spell-modifier, stat: dc, value: 1, schools: [enchantment] }]
   - id: arg-drow-surface-infiltrator
     name: "Surface Infiltrator"
     groupId: alternate-racial-traits
@@ -471,7 +471,7 @@ entries:
     groupId: alternate-racial-traits
     grantId: arg-fetchling-alternate-traits
     replaces: [fetchling-skilled]
-    note: "+1 racial DC for your illusion spells of the shadow subschool. Apply it yourself."
+    note: "+1 racial DC for your illusion spells of the shadow subschool."
     prerequisites: [{ kind: race, id: fetchling }]
     effects: []
   - id: arg-fetchling-world-walker
@@ -1015,7 +1015,7 @@ entries:
     groupId: alternate-racial-traits
     grantId: arg-duergar-alternate-traits
     replaces: [duergar-enlarge-person, duergar-invisibility]
-    note: "+2 racial on caster level checks to overcome spell resistance and on dispel checks. Apply it yourself."
+    note: "+2 racial on caster level checks to overcome spell resistance and on dispel checks."
     prerequisites: [{ kind: race, id: duergar }]
     effects: []
   - id: arg-gillman-riverfolk
@@ -1143,7 +1143,7 @@ entries:
     groupId: alternate-racial-traits
     grantId: arg-svirfneblin-alternate-traits
     replaces: [svirfneblin-svirfneblin-magic]
-    note: "Constant nondetection, and +1 caster level for earth spells. Cast magic stone, stone shape and stone tell once per day each at your class level. Apply the constant effects yourself."
+    note: "Constant nondetection, and +1 caster level for earth spells. Cast magic stone, stone shape and stone tell once per day each at your class level. Apply nondetection yourself."
     prerequisites: [{ kind: race, id: svirfneblin }]
     effects: []
   - id: arg-vanara-tree-stranger

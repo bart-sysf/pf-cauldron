@@ -36,6 +36,31 @@ entries:
       .toThrow(/minimumAbility only gates uses; move effects to another feature/);
   });
 
+  it.each([
+    ['{ kind: armor-adjustment }', /needs maxDex, checkPenalty, ignorePenalty or normalSpeed/],
+    ['{ kind: armor-adjustment, checkPenalty: -1 }', /effects\.0/],
+    ['{ kind: armor-adjustment, maxDex: 1, skill: stealth }', /skill and ability apply to checkPenalty and ignorePenalty only/],
+    ['{ kind: armor-adjustment, ignorePenalty: armor, skill: missing-skill }', /skill\.0: unknown reference missing-skill/],
+    ['{ kind: spell-modifier, stat: concentration, value: 1, schools: [evocation] }', /apply to dc and caster-level only/],
+    ['{ kind: spell-modifier, stat: dc, value: 1, schools: [evocation], vs: "for traps" }', /takes no schools, subschools or descriptors/],
+    ['{ kind: spell-modifier, stat: dc, value: 1, defensive: true }', /defensive applies to concentration only/],
+    ['{ kind: spell-modifier, stat: dc, value: 1, classId: missing-class }', /classId\.0: unknown reference missing-class/],
+    ['{ kind: spell-modifier, stat: dc, value: 1, schools: [missing-school] }', /schools\.0: unknown reference missing-school/],
+    ['{ kind: spell-modifier, stat: dc, value: 1, subschools: [missing] }', /subschools/],
+    ['{ kind: spell-modifier, stat: dc, value: 1, descriptors: [missing-tag] }', /descriptors\.0: unknown reference missing-tag/],
+    ['{ kind: skill-modifier, skill: knowledge, value: 2, atTenRanks: 4 }', /atTenRanks needs a single skill/],
+  ])('rejects the effect %s', (effect, error) => {
+    const yaml = `kind: features
+entries:
+  - id: test-race-power
+    name: Test racial power
+    source: { kind: race, raceId: gnome }
+    summary: A test power.
+    effects: [${effect}]
+`;
+    expect(() => loadCatalog({ ...files(), 'test-features.yaml': yaml })).toThrow(error);
+  });
+
   it('rejects a feature modifier for an unknown class feature', () => {
     const yaml = `kind: features
 entries:

@@ -943,6 +943,8 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .domain-toggle button { min-height: 2.25rem; padding-inline: .6rem; font-size: .8125rem; }
 .board-note { margin: .1rem 0 0; font-size: .8125rem; color: var(--muted); }
 .board-note b { color: var(--ink); }
+.board-dc-note { margin: .75rem 1rem 0; }
+.board-dc-note + .board-dc-note { margin-top: 0; }
 .saved-menu { position: relative; }
 .saved-panel { position: absolute; z-index: 5; inset-block-start: calc(100% + .25rem); inset-inline-start: 0; inline-size: min(24rem, 90vw); display: grid; gap: .5rem; padding: .75rem; background: var(--paper); border: 1px solid var(--line); border-radius: .5rem; box-shadow: 0 .5rem 1.25rem var(--shadow); }
 .saved-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }

@@ -15,7 +15,8 @@ entries:
     note: "Teamwork feat. Benefit: Whenever you are adjacent to an ally who also has this feat, you receive a +2 competence bonus on level checks made to overcome spell resistance. If your ally has the same spell prepared (or known with a slot available if they are spontaneous spellcasters), this bonus increases to +4 and you receive a +1 bonus to the caster level for all level-dependent variables, such as duration, range, and effect. Prerequisites: Caster level 1st."
     prerequisites:
       - { kind: "minimum-caster-level", value: 1 }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: spell-resistance, value: 2, bonusType: competence, vs: "with an adjacent ally who has this feat" }
   - id: arcane-blast
     name: "Arcane Blast"
     category: general
@@ -84,7 +85,11 @@ entries:
     note: "Benefit: You get a +2 bonus on all Knowledge and Profession skill checks, and can make checks with those skills untrained. Prerequisites: Dwarf, elf, or gnome; 100+ years old."
     prerequisites:
       - { kind: "races", ids: ["dwarf", "elf", "gnome"] }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge, value: 2 }
+      - { kind: skill-modifier, skill: profession, value: 2 }
+      - { kind: untrained-skill, skill: knowledge }
+      - { kind: untrained-skill, skill: profession }
   - id: bull-rush-strike
     name: "Bull Rush Strike"
     category: combat
@@ -251,7 +256,8 @@ entries:
     note: "Benefit: You gain a +2 bonus on caster level checks with divinations to overcome spell resistance or effects that impede divination (for example, nondetection). When using a divination spell that requires concentration, you gain information from the spell 1 round sooner than normal (so you gain information from the first 2 rounds with 1 round of concentration, and information from the third round in the second round of concentration). Prerequisites: Spell Focus (divination)."
     prerequisites:
       - { kind: "feat", id: "spell-focus-divination" }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: spell-resistance, value: 2, vs: "for divination spells" }
   - id: dreadful-carnage
     name: "Dreadful Carnage"
     category: combat
@@ -643,9 +649,10 @@ entries:
     category: general
     note: "Benefit: You gain a +1 natural armor bonus due to your unusually tough hide. Prerequisites: Con 13; dwarf, half-orc, or orc."
     prerequisites:
-      - { kind: "races", ids: ["dwarf", "half-orc"] }
+      - { kind: "races", ids: ["dwarf", "half-orc", "orc"] }
       - { kind: "minimum-ability", ability: "con", value: 13 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: natural }
   - id: keen-scent
     name: "Keen Scent"
     category: general
@@ -728,7 +735,8 @@ entries:
     note: "Benefit: You receive a +2 bonus on Craft (alchemy) checks, and you may create mundane alchemical items much more quickly than normal. When making poisons, you can create a number of doses equal to your Intelligence modifier (minimum 1) at one time. These additional doses do not increase the time required, but they do increase the raw material cost. In addition, whenever you make alchemical items or poisons using Craft (alchemy), use the item's gp value as its sp value when determining your progress (do not multiply the item's gp cost by 10 to determine its sp cost). Prerequisites: Craft (alchemy) 5 ranks."
     prerequisites:
       - { kind: "skill-ranks", id: "craft-alchemy", value: 5 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: craft-alchemy, value: 2 }
   - id: merciful-spell
     name: "Merciful Spell"
     category: general
@@ -896,7 +904,8 @@ entries:
     note: "Benefit: You can make a bite attack for 1d4 points of damage, plus your Strength modifier. You're considered proficient in this attack and can apply feats or effects appropriate to natural attacks to it. If used as part of a full attack action, the bite is considered a secondary attack and is made at your full base attack bonus –5, and adds half your Strength modifier to damage. Prerequisites: Half-orc."
     prerequisites:
       - { kind: "race", id: "half-orc" }
-    effects: []
+    effects:
+      - { kind: natural-attack, id: bite, name: Bite, damage: { small: "1d3", medium: "1d4" }, damageType: B/P/S }
   - id: reach-spell
     name: "Reach Spell"
     category: general
@@ -967,7 +976,8 @@ entries:
     note: "Benefit: You receive a +4 racial bonus on Perception skill checks. This replaces the normal bonus from the keen senses racial trait. Normal: The keen senses trait normally grants a +2 racial bonus on Perception skill checks. Prerequisites: Keen senses racial trait."
     prerequisites:
       - { kind: "racial-trait", ids: ["elf-keen-senses", "gnome-keen-senses", "half-elf-keen-senses", "halfling-keen-senses"] }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 4, bonusType: racial }
   - id: shield-of-swings
     name: "Shield of Swings"
     category: combat
@@ -998,7 +1008,8 @@ entries:
     category: general
     note: "Teamwork feat. Benefit: Whenever you are adjacent to an ally who also has this feat, you receive a +4 competence bonus on concentration checks. If your ally is wielding a buckler or a light shield, this bonus increases by +1. If your ally is wielding a heavy shield or a tower shield, this bonus increases by +2. Finally, if an enemy threatening you and your ally has the Disruptive feat, or another ability that increases the DC of concentration checks, the amount of the increase is halved."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: concentration, value: 4, bonusType: competence, vs: "with an adjacent ally who has this feat" }
   - id: sickening-spell
     name: "Sickening Spell"
     category: general

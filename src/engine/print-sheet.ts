@@ -6,7 +6,9 @@ import { proficiencyLabels } from './class-preview';
 import { formatCoins } from './coins';
 import { evaluateCompanion, type CompanionView } from './companion';
 import { customName, entryWeight } from './customization';
-import { conditionalAmount } from './features';
+import { conditionalAmount, vsText } from './features';
+import { isExtractCaster } from './extracts';
+import { situationalSpellLines, spellNumbers, spellResistanceFor } from './spell-modifiers';
 import { combatSummary } from './progression';
 import { durationLabel, resolveRange } from './spell-casting';
 import { fillDomainSlots, findSpell, isPreparedCaster, prepContext, preparationSlots } from './spell-preparation';
@@ -48,6 +50,8 @@ export interface PrintSpellRow {
 type PrintLocation = 'Equipped' | 'Carried' | 'Stored';
 export interface PrintCaster {
   classId: string; name: string; casterLevel: number; ability: string; prepares: boolean;
+  /** Spell resistance and the bonuses with a condition. */
+  notes: string[];
   levels: {
     level: number; boxes: number; marks: ('D' | 'S')[]; atWill: boolean; dc: number | null;
     spells: { spell: PrintSpell; box: boolean }[];
@@ -119,10 +123,10 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
     const text = `${conditionalAmount(entry)} `;
     const skillId = entry.target.startsWith('skill:') ? entry.target.slice(6) : undefined;
     if (skillId) {
-      skillNotes.set(skillId, [...skillNotes.get(skillId) ?? [], `${text}vs ${entry.vs} (${entry.sources.join(', ')})`]);
+      skillNotes.set(skillId, [...skillNotes.get(skillId) ?? [], `${text}${vsText(entry.vs)} (${entry.sources.join(', ')})`]);
       return [];
     }
-    const note = `${text}${saveTargets[entry.target] ?? entry.target} vs ${entry.vs} (${entry.sources.join(', ')})`;
+    const note = `${text}${saveTargets[entry.target] ?? entry.target} ${vsText(entry.vs)} (${entry.sources.join(', ')})`;
     (['fort', 'ref', 'will', 'saves'].includes(entry.target) ? saveNotes : combatNotes).push(note);
     return [note];
   });
@@ -177,7 +181,9 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
       const ctx = prepContext(catalog, clean, result.progression, entry.id);
       if (!ctx) continue;
       const casterLevel = ctx.casting.casterLevel ?? ctx.classLevel;
-      const printSpell = (id: string, extra: Partial<PrintSpell> = {}, cl = casterLevel): PrintSpell => {
+      const mods = isExtractCaster(entry.id) ? [] : result.progression.spellModifiers;
+      const bonusFor = (id: string) => spellNumbers(mods, entry.id, findSpell(catalog, id));
+      const printSpell = (id: string, extra: Partial<PrintSpell> = {}, cl = casterLevel + bonusFor(id).casterLevel): PrintSpell => {
         const spell = findSpell(catalog, id);
         const text = texts?.get(id);
         const line = text ? [
@@ -202,8 +208,8 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
         const entries = prepares
           ? prepared.filter(({ slotLevel }) => slotLevel === row.level).map((spell) => {
             const feats = (spell.metamagic ?? []).map((id) => catalog.feats.find((feat) => feat.id === id)?.name ?? id);
-            const cl = spell.slot === 'domain'
-              ? casterLevel + domainSpellBonus(result.progression.owned, entry.id, spell.domain) : casterLevel;
+            const cl = casterLevel + bonusFor(spell.spellId).casterLevel
+              + (spell.slot === 'domain' ? domainSpellBonus(result.progression.owned, entry.id, spell.domain) : 0);
             const base = printSpell(spell.spellId, spell.slot === 'domain' ? { tag: 'D' } : spell.slot === 'school' ? { tag: 'S' } : {},
               cl);
             const line = feats.length ? [base.line, `+ ${feats.join(', ')}`].filter(Boolean).join(' · ') : base.line;
@@ -211,7 +217,7 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
           })
           : known.filter((spell) => spellLevelFor(spell, entry.id, ctx.casting) === row.level)
             .sort((a, b) => a.name.localeCompare(b.name))
-            .map((spell) => ({ spell: printSpell(spell.id), cl: casterLevel, metamagic: '' }));
+            .map((spell) => ({ spell: printSpell(spell.id), cl: casterLevel + bonusFor(spell.id).casterLevel, metamagic: '' }));
         const boxes = atWill ? 0 : row.regular;
         const levelName = `Level ${row.level}`;
         const slotsText = [String(boxes), ...marks].join(' + ');
@@ -231,7 +237,7 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
           const duration = text?.duration && durationLabel(text.duration, cl);
           rows.set(key, {
             spell, metamagic, uses: prepares ? (row.level === 0 ? 'at-will' : 1) : 0,
-            save: text ? [text.save, row.dc !== null ? `DC ${row.dc}` : '', text.spellResistance && `SR ${text.spellResistance}`]
+            save: text ? [text.save, row.dc !== null ? `DC ${row.dc + bonusFor(spell.id).dc}` : '', text.spellResistance && `SR ${text.spellResistance}`]
               .filter(Boolean).join(', ') || '—' : '—',
             range: range || '—',
             time: [range, text?.castingTime, duration].filter(Boolean).join(' · ') || '—',
@@ -256,8 +262,10 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
           level, spells: spells.sort((a, b) => a.name.localeCompare(b.name)).map((spell) => printSpell(spell.id)),
         }));
       }
+      const resistance = spellResistanceFor(mods, entry.id, casterLevel);
       casters.push({
         classId: entry.id, name: entry.name, casterLevel, ability: capital(ctx.casting.ability), prepares, levels,
+        notes: [...(resistance === undefined ? [] : [`Spell resistance ${signed(resistance)}`]), ...situationalSpellLines(mods, entry.id)],
         ...(spellbook ? { spellbook } : {}),
       });
     }

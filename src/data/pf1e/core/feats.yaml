@@ -6,8 +6,8 @@ entries:
     note: "Benefit: You get a +2 bonus on all Acrobatics and Fly skill checks. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill."
     prerequisites: []
     effects:
-      - { kind: "skill-modifier", skill: "acrobatics", value: 2 }
-      - { kind: "skill-modifier", skill: "fly", value: 2 }
+      - { kind: "skill-modifier", skill: "acrobatics", value: 2, atTenRanks: 4 }
+      - { kind: "skill-modifier", skill: "fly", value: 2, atTenRanks: 4 }
   - id: acrobatic-steps
     name: "Acrobatic Steps"
     category: general
@@ -29,8 +29,8 @@ entries:
     note: "Benefit: You get a +2 bonus on Perception and Sense Motive skill checks. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill."
     prerequisites: []
     effects:
-      - { kind: "skill-modifier", skill: "perception", value: 2 }
-      - { kind: "skill-modifier", skill: "sense-motive", value: 2 }
+      - { kind: "skill-modifier", skill: "perception", value: 2, atTenRanks: 4 }
+      - { kind: "skill-modifier", skill: "sense-motive", value: 2, atTenRanks: 4 }
   - id: alignment-channel
     name: "Alignment Channel"
     category: general
@@ -46,8 +46,8 @@ entries:
     note: "Benefit: You get a +2 bonus on all Handle Animal and Ride skill checks. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill."
     prerequisites: []
     effects:
-      - { kind: "skill-modifier", skill: "handle-animal", value: 2 }
-      - { kind: "skill-modifier", skill: "ride", value: 2 }
+      - { kind: "skill-modifier", skill: "handle-animal", value: 2, atTenRanks: 4 }
+      - { kind: "skill-modifier", skill: "ride", value: 2, atTenRanks: 4 }
   - id: arcane-armor-mastery
     name: "Arcane Armor Mastery"
     category: combat
@@ -101,8 +101,8 @@ entries:
     note: "Benefit: You get a +2 bonus on Climb and Swim skill checks. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill."
     prerequisites: []
     effects:
-      - { kind: "skill-modifier", skill: "climb", value: 2 }
-      - { kind: "skill-modifier", skill: "swim", value: 2 }
+      - { kind: "skill-modifier", skill: "climb", value: 2, atTenRanks: 4 }
+      - { kind: "skill-modifier", skill: "swim", value: 2, atTenRanks: 4 }
   - id: augment-summoning
     name: "Augment Summoning"
     category: general
@@ -168,7 +168,8 @@ entries:
     category: general
     note: "Benefit: You get a +4 bonus on concentration checks made to cast a spell or use a spell-like ability when casting on the defensive or while grappled."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: concentration, value: 4, defensive: true }
   - id: combat-expertise
     name: "Combat Expertise"
     category: combat
@@ -263,8 +264,8 @@ entries:
     note: "Benefit: You get a +2 bonus on all Bluff and Disguise skill checks. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill."
     prerequisites: []
     effects:
-      - { kind: "skill-modifier", skill: "bluff", value: 2 }
-      - { kind: "skill-modifier", skill: "disguise", value: 2 }
+      - { kind: "skill-modifier", skill: "bluff", value: 2, atTenRanks: 4 }
+      - { kind: "skill-modifier", skill: "disguise", value: 2, atTenRanks: 4 }
   - id: defensive-combat-training
     name: "Defensive Combat Training"
     category: combat
@@ -285,8 +286,8 @@ entries:
     note: "Benefit: You get a +2 bonus on Disable Device and Sleight of Hand skill checks. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill."
     prerequisites: []
     effects:
-      - { kind: "skill-modifier", skill: "disable-device", value: 2 }
-      - { kind: "skill-modifier", skill: "sleight-of-hand", value: 2 }
+      - { kind: "skill-modifier", skill: "disable-device", value: 2, atTenRanks: 4 }
+      - { kind: "skill-modifier", skill: "sleight-of-hand", value: 2, atTenRanks: 4 }
   - id: diehard
     name: "Diehard"
     category: general
@@ -525,7 +526,8 @@ entries:
       - { kind: "minimum-bab", value: 1 }
       - { kind: "minimum-class-level", id: "fighter", value: 8 }
       - { kind: "proficiency", id: "shields" }
-    effects: []
+    effects:
+      - { kind: shield-bonus, value: 1 }
   - id: greater-spell-focus-abjuration
     name: "Greater Spell Focus (Abjuration)"
     category: general
@@ -533,7 +535,8 @@ entries:
     note: "Choose one school of magic. Add +2 total to the saving throw DC of spells from that school. Prerequisites: Spell Focus."
     prerequisites:
       - { kind: "feat", id: "spell-focus" }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [abjuration] }
   - id: greater-spell-focus-conjuration
     name: "Greater Spell Focus (Conjuration)"
     category: general
@@ -541,7 +544,8 @@ entries:
     note: "Choose one school of magic. Add +2 total to the saving throw DC of spells from that school. Prerequisites: Spell Focus."
     prerequisites:
       - { kind: "feat", id: "spell-focus" }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [conjuration] }
   - id: greater-spell-focus-divination
     name: "Greater Spell Focus (Divination)"
     category: general
@@ -549,7 +553,8 @@ entries:
     note: "Choose one school of magic. Add +2 total to the saving throw DC of spells from that school. Prerequisites: Spell Focus."
     prerequisites:
       - { kind: "feat", id: "spell-focus" }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [divination] }
   - id: greater-spell-focus-enchantment
     name: "Greater Spell Focus (Enchantment)"
     category: general
@@ -557,7 +562,8 @@ entries:
     note: "Choose one school of magic. Add +2 total to the saving throw DC of spells from that school. Prerequisites: Spell Focus."
     prerequisites:
       - { kind: "feat", id: "spell-focus" }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [enchantment] }
   - id: greater-spell-focus-evocation
     name: "Greater Spell Focus (Evocation)"
     category: general
@@ -565,7 +571,8 @@ entries:
     note: "Choose one school of magic. Add +2 total to the saving throw DC of spells from that school. Prerequisites: Spell Focus."
     prerequisites:
       - { kind: "feat", id: "spell-focus" }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [evocation] }
   - id: greater-spell-focus-illusion
     name: "Greater Spell Focus (Illusion)"
     category: general
@@ -573,7 +580,8 @@ entries:
     note: "Choose one school of magic. Add +2 total to the saving throw DC of spells from that school. Prerequisites: Spell Focus."
     prerequisites:
       - { kind: "feat", id: "spell-focus" }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [illusion] }
   - id: greater-spell-focus-necromancy
     name: "Greater Spell Focus (Necromancy)"
     category: general
@@ -581,7 +589,8 @@ entries:
     note: "Choose one school of magic. Add +2 total to the saving throw DC of spells from that school. Prerequisites: Spell Focus."
     prerequisites:
       - { kind: "feat", id: "spell-focus" }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [necromancy] }
   - id: greater-spell-focus-transmutation
     name: "Greater Spell Focus (Transmutation)"
     category: general
@@ -589,14 +598,16 @@ entries:
     note: "Choose one school of magic. Add +2 total to the saving throw DC of spells from that school. Prerequisites: Spell Focus."
     prerequisites:
       - { kind: "feat", id: "spell-focus" }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [transmutation] }
   - id: greater-spell-penetration
     name: "Greater Spell Penetration"
     category: general
     note: "Benefit: You get a +2 bonus on caster level checks (1d20 + caster level) made to overcome a creature's spell resistance. This bonus stacks with the one from Spell Penetration. Prerequisites: Spell Penetration."
     prerequisites:
       - { kind: "feat", id: "spell-penetration" }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: spell-resistance, value: 2 }
   - id: greater-sunder
     name: "Greater Sunder"
     category: combat
@@ -851,8 +862,8 @@ entries:
     note: "Benefit: You get a +2 bonus on all Spellcraft checks and Use Magic Device checks. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill."
     prerequisites: []
     effects:
-      - { kind: "skill-modifier", skill: "spellcraft", value: 2 }
-      - { kind: "skill-modifier", skill: "use-magic-device", value: 2 }
+      - { kind: "skill-modifier", skill: "spellcraft", value: 2, atTenRanks: 4 }
+      - { kind: "skill-modifier", skill: "use-magic-device", value: 2, atTenRanks: 4 }
   - id: manyshot
     name: "Manyshot"
     category: combat
@@ -930,8 +941,8 @@ entries:
     note: "Benefit: You get a +2 bonus on Diplomacy and Intimidate skill checks. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill."
     prerequisites: []
     effects:
-      - { kind: "skill-modifier", skill: "diplomacy", value: 2 }
-      - { kind: "skill-modifier", skill: "intimidate", value: 2 }
+      - { kind: "skill-modifier", skill: "diplomacy", value: 2, atTenRanks: 4 }
+      - { kind: "skill-modifier", skill: "intimidate", value: 2, atTenRanks: 4 }
   - id: pinpoint-targeting
     name: "Pinpoint Targeting"
     category: combat
@@ -1028,8 +1039,8 @@ entries:
     note: "Benefit: You get a +2 bonus on all Heal checks and Survival checks. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill."
     prerequisites: []
     effects:
-      - { kind: "skill-modifier", skill: "heal", value: 2 }
-      - { kind: "skill-modifier", skill: "survival", value: 2 }
+      - { kind: "skill-modifier", skill: "heal", value: 2, atTenRanks: 4 }
+      - { kind: "skill-modifier", skill: "survival", value: 2, atTenRanks: 4 }
   - id: shield-focus
     name: "Shield Focus"
     category: combat
@@ -1038,7 +1049,8 @@ entries:
       - { kind: "feat", id: "shield-proficiency" }
       - { kind: "minimum-bab", value: 1 }
       - { kind: "proficiency", id: "shields" }
-    effects: []
+    effects:
+      - { kind: shield-bonus, value: 1 }
   - id: shield-master
     name: "Shield Master"
     category: combat
@@ -1869,56 +1881,64 @@ entries:
     parameter: { kind: school, baseId: spell-focus, target: abjuration }
     note: "Choose one school of magic. Add +1 to the saving throw DC of spells from that school."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [abjuration] }
   - id: spell-focus-conjuration
     name: "Spell Focus (Conjuration)"
     category: general
     parameter: { kind: school, baseId: spell-focus, target: conjuration }
     note: "Choose one school of magic. Add +1 to the saving throw DC of spells from that school."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [conjuration] }
   - id: spell-focus-divination
     name: "Spell Focus (Divination)"
     category: general
     parameter: { kind: school, baseId: spell-focus, target: divination }
     note: "Choose one school of magic. Add +1 to the saving throw DC of spells from that school."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [divination] }
   - id: spell-focus-enchantment
     name: "Spell Focus (Enchantment)"
     category: general
     parameter: { kind: school, baseId: spell-focus, target: enchantment }
     note: "Choose one school of magic. Add +1 to the saving throw DC of spells from that school."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [enchantment] }
   - id: spell-focus-evocation
     name: "Spell Focus (Evocation)"
     category: general
     parameter: { kind: school, baseId: spell-focus, target: evocation }
     note: "Choose one school of magic. Add +1 to the saving throw DC of spells from that school."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [evocation] }
   - id: spell-focus-illusion
     name: "Spell Focus (Illusion)"
     category: general
     parameter: { kind: school, baseId: spell-focus, target: illusion }
     note: "Choose one school of magic. Add +1 to the saving throw DC of spells from that school."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [illusion] }
   - id: spell-focus-necromancy
     name: "Spell Focus (Necromancy)"
     category: general
     parameter: { kind: school, baseId: spell-focus, target: necromancy }
     note: "Choose one school of magic. Add +1 to the saving throw DC of spells from that school."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [necromancy] }
   - id: spell-focus-transmutation
     name: "Spell Focus (Transmutation)"
     category: general
     parameter: { kind: school, baseId: spell-focus, target: transmutation }
     note: "Choose one school of magic. Add +1 to the saving throw DC of spells from that school."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [transmutation] }
   - id: spell-mastery
     name: "Spell Mastery"
     category: general
@@ -1931,7 +1951,8 @@ entries:
     category: general
     note: "Benefit: You get a +2 bonus on caster level checks (1d20 + caster level) made to overcome a creature's spell resistance."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: spell-resistance, value: 2 }
   - id: spellbreaker
     name: "Spellbreaker"
     category: combat
@@ -1979,8 +2000,8 @@ entries:
     note: "Benefit: You get a +2 bonus on all Escape Artist and Stealth skill checks. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill."
     prerequisites: []
     effects:
-      - { kind: "skill-modifier", skill: "escape-artist", value: 2 }
-      - { kind: "skill-modifier", skill: "stealth", value: 2 }
+      - { kind: "skill-modifier", skill: "escape-artist", value: 2, atTenRanks: 4 }
+      - { kind: "skill-modifier", skill: "stealth", value: 2, atTenRanks: 4 }
   - id: step-up
     name: "Step Up"
     category: combat
@@ -2075,7 +2096,10 @@ entries:
     prerequisites:
       - { kind: "feat", id: "two-weapon-fighting" }
       - { kind: "minimum-ability", ability: "dex", value: 15 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: shield, when: equipment-two-weapons }
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: shield, when: [equipment-two-weapons, fighting-defensively] }
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: shield, when: [equipment-two-weapons, total-defense] }
   - id: two-weapon-fighting
     name: "Two-Weapon Fighting"
     category: combat

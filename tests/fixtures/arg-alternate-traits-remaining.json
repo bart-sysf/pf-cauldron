@@ -838,7 +838,16 @@
    "uses": null,
    "dc": null,
    "min": null,
-   "effects": [],
+   "effects": [
+    {
+     "kind": "spell-modifier",
+     "stat": "dc",
+     "value": 1,
+     "schools": [
+      "necromancy"
+     ]
+    }
+   ],
    "features": [
     {
      "id": "arg-gnome-fell-magic-bleed",
@@ -1645,6 +1654,12 @@
     {
      "kind": "class-skill",
      "skill": "swim"
+    },
+    {
+     "kind": "spell-modifier",
+     "stat": "concentration",
+     "value": 4,
+     "vs": "to cast underwater"
     }
    ],
    "features": [],
@@ -1924,6 +1939,15 @@
      "skill": "knowledge-planes",
      "value": 2,
      "bonusType": "racial"
+    },
+    {
+     "kind": "spell-modifier",
+     "stat": "caster-level",
+     "value": 1,
+     "descriptors": [
+      "good",
+      "light"
+     ]
     }
    ],
    "features": [],
@@ -2205,7 +2229,20 @@
    "uses": null,
    "dc": null,
    "min": null,
-   "effects": [],
+   "effects": [
+    {
+     "kind": "spell-modifier",
+     "stat": "dc",
+     "value": 1,
+     "bonusType": "racial",
+     "subschools": [
+      "shadow"
+     ],
+     "descriptors": [
+      "shadow"
+     ]
+    }
+   ],
    "features": [],
    "children": []
   },
@@ -4433,7 +4470,21 @@
    "uses": null,
    "dc": null,
    "min": null,
-   "effects": [],
+   "effects": [
+    {
+     "kind": "spell-modifier",
+     "stat": "spell-resistance",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "spell-modifier",
+     "stat": "caster-level",
+     "value": 2,
+     "bonusType": "racial",
+     "vs": "for dispel checks"
+    }
+   ],
    "features": [],
    "children": []
   },
@@ -4780,7 +4831,16 @@
    "uses": null,
    "dc": null,
    "min": null,
-   "effects": [],
+   "effects": [
+    {
+     "kind": "spell-modifier",
+     "stat": "caster-level",
+     "value": 1,
+     "descriptors": [
+      "earth"
+     ]
+    }
+   ],
    "features": [
     {
      "id": "arg-svirfneblin-stoneseer-magic-stone",

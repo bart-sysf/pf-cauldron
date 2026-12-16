@@ -31,7 +31,8 @@ entries:
     note: "Gain +2 on Swim checks. Ignore the usual underwater melee attack penalties, and deal full damage with slashing melee attacks and unarmed bludgeoning attacks."
     prerequisites:
       - { kind: skill-ranks, id: swim, value: 1 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: swim, value: 2 }
   - id: aquatic-spell
     name: "Aquatic Spell"
     category: general
@@ -338,7 +339,8 @@ entries:
     prerequisites:
       - { kind: castable-spell-level, value: 1 }
       - { kind: class-feature, id: ranger-favored-enemy }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, vs: "against your favored enemies" }
   - id: forester
     name: "Forester"
     category: general
@@ -698,7 +700,8 @@ entries:
     category: general
     note: "Automatically succeed at concentration against vigorous or violent motion while swimming or aboard a ship. Gain +4 on concentration to cast underwater."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: concentration, value: 4, vs: "to cast underwater" }
   - id: wild-growth-channel
     name: "Wild Growth Channel"
     category: general
