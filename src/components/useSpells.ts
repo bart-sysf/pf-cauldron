@@ -10,6 +10,7 @@ import {
 import type { DraftSession } from '../storage/draft-session';
 import { flash } from './useFlash';
 import { isExtractCaster } from '../engine/extracts';
+import { dcNotes } from '../engine/spell-modifiers';
 
 export interface SpellsProps {
   catalog: Catalog;
@@ -47,6 +48,9 @@ export function useSpells(props: SpellsProps) {
   const caster = computed(() => casters.value.find(({ id }) => id === classId.value));
   const ctx = computed<PrepContext | undefined>(() =>
     caster.value && prepContext(props.catalog, props.choices, props.result.progression, caster.value.id));
+
+  const notes = computed(() => caster.value && !isExtractCaster(caster.value.id)
+    ? dcNotes(props.result.progression.spellModifiers, caster.value.id) : []);
 
   const stored = computed<ClassSpells>(() => props.choices.spells?.classes[classId.value] ?? empty());
   /** What the board shows: stored entries plus the domain slots that fill themselves. */
@@ -193,7 +197,7 @@ export function useSpells(props: SpellsProps) {
   }
 
   return {
-    casters, classId, caster, chooseClass, ctx, state, prepared, favorites, changed, basedOnName, texts, textsFailed, toggleFavorite,
+    casters, classId, caster, chooseClass, dcNotes: notes, ctx, state, prepared, favorites, changed, basedOnName, texts, textsFailed, toggleFavorite,
     active: active as Ref<ActiveSlot | undefined>, sheetOpen, activate, prepareSpell, removeAt, domainAt, fillSlots, fillable,
     clearSlots, saveSet, updateSet, loadSet, renameSet, deleteSet, spellName: (id: string) => spellName(props.catalog, id),
     spell: (id: string): Spell | undefined => findSpell(props.catalog, id),

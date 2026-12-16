@@ -78,6 +78,7 @@ entries:
     summary: "+2 on caster level checks to overcome spell resistance, and a bonus to identify magic item properties."
     effects:
       - { kind: skill-modifier, skill: spellcraft, value: 2, bonusType: racial, vs: to identify magic item properties }
+      - { kind: spell-modifier, stat: spell-resistance, value: 2, bonusType: racial }
   - id: elf-keen-senses
     name: Keen senses
     source: { kind: race, raceId: elf }
@@ -114,7 +115,8 @@ entries:
     source: { kind: race, raceId: gnome }
     type: Sp
     summary: "Illusion spells you cast are harder to resist (+1 DC). With Charisma 11 or more, cast dancing lights, ghost sound, prestidigitation and speak with animals once per day each."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [illusion] }
   - id: gnome-dancing-lights
     name: "Dancing lights"
     source: { kind: race, raceId: gnome }

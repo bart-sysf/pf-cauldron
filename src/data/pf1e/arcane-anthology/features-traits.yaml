@@ -73,4 +73,5 @@ entries:
       optionIds:
         - aan-trait-stabbing-spells
       levelOf: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: spell-resistance, value: 2, bonusType: trait, vs: "against a foe you just hit with a weapon" }

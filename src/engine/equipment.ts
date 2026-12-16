@@ -57,6 +57,32 @@ export function equippedGear(inventory: Inventory | undefined, catalog: Catalog,
   return gear;
 }
 
+/** Weapons held in a hand, with the form in use applied. */
+function equippedWeapons(inventory: Inventory | undefined, catalog: Catalog): { entry: InventoryEntry; weapon: Weapon }[] {
+  const equipped: { entry: InventoryEntry; weapon: Weapon }[] = [];
+  for (const entry of inventory?.entries ?? []) {
+    if (entry.location !== 'equipped' || !entry.grip) continue;
+    const item = catalog.items.find(({ id }) => id === entry.itemId);
+    const form = (item?.type === 'gear' || item?.type === 'weapon') && item.weaponForms?.find(({ id }) => id === entry.form);
+    if (form) {
+      const weapon = catalog.items.find(({ id }) => id === form.weapon);
+      if (weapon?.type === 'weapon') equipped.push({
+        entry: { ...entry, enhancement: form.enhancement, abilities: form.abilities, second: form.second, choices: undefined }, weapon,
+      });
+    } else if (item?.type === 'weapon' && !item.wornAttack) {
+      equipped.push({ entry, weapon: item });
+    }
+  }
+  return equipped;
+}
+
+/** A main-hand and an off-hand weapon, or a double weapon in two hands. Unarmed weapons don't count. */
+export function wieldsTwoWeapons(inventory: Inventory | undefined, catalog: Catalog): boolean {
+  const held = equippedWeapons(inventory, catalog).filter(({ weapon }) => weapon.category !== 'unarmed');
+  return (held.some(({ entry }) => entry.grip === 'main') && held.some(({ entry }) => entry.grip === 'off'))
+    || held.some(({ entry, weapon }) => entry.grip === 'two-handed' && weapon.special.includes('double'));
+}
+
 export interface InventoryEffect { effect: Effect; source: string }
 
 /** Effects of gear that is carried or worn, armor and shield abilities, and worn magic items. */
@@ -572,20 +598,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     return { ...line, name: `${customName(catalog, entry)} (${melee.name.toLowerCase()})` };
   };
 
-  const equipped: { entry: InventoryEntry; weapon: Weapon }[] = [];
-  for (const entry of input.inventory?.entries ?? []) {
-    if (entry.location !== 'equipped' || !entry.grip) continue;
-    const item = catalog.items.find(({ id }) => id === entry.itemId);
-    const form = (item?.type === 'gear' || item?.type === 'weapon') && item.weaponForms?.find(({ id }) => id === entry.form);
-    if (form) {
-      const weapon = catalog.items.find(({ id }) => id === form.weapon);
-      if (weapon?.type === 'weapon') equipped.push({
-        entry: { ...entry, enhancement: form.enhancement, abilities: form.abilities, second: form.second, choices: undefined }, weapon,
-      });
-    } else if (item?.type === 'weapon' && !item.wornAttack) {
-      equipped.push({ entry, weapon: item });
-    }
-  }
+  const equipped = equippedWeapons(input.inventory, catalog);
   for (const { entry, weapon } of equipped) {
     const mode = weapon.category === 'ranged' ? 'ranged' : 'melee';
     // In the combat view an off-hand weapon shows its numbers as if it were wielded alone.

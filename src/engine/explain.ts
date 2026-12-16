@@ -6,6 +6,8 @@ import { acCmdTypes, conditionalAmount, matchesSkill, partsOf, vsText, type Cond
 import { stack } from './modifiers';
 import type { characterProgression } from './progression';
 import { scaleParts } from './scale';
+import { isExtractCaster } from './extracts';
+import { dcNotes } from './spell-modifiers';
 import { castingModifier } from './spell-progression';
 
 export type StatKey = 'hp' | 'initiative' | 'ac' | 'touch' | 'flat' | 'fort' | 'ref' | 'will' | 'bab' | 'cmb' | 'cmd' | 'melee' | 'ranged' | 'speed';
@@ -114,7 +116,7 @@ function modifierParts(items: readonly TraceModifier[], href: (item: TraceModifi
     return part(item.source, item.value, {
       ...(item.bonusType && item.bonusType !== 'untyped' ? { bonusType: item.bonusType } : {}),
       ...(item.session ? { session: item.session } : {}), ...(link ? { href: link } : {}),
-      ...(ignored ? { dropped: 'stacking' as const } : {}), ...(equal ? { equal: true as const } : {}),
+      ...(ignored ? { dropped: 'stacking' as const } : {}), ...(equal ? { equal: true as const } : {}), ...(item.note ? { note: item.note } : {}),
     });
   });
 }
@@ -400,6 +402,11 @@ function targetsOf(input: ExplainInput, key: ExplainKey): string[] {
 }
 
 function situationalFor(input: ExplainInput, key: ExplainKey) {
+  const [kind, classId = ''] = key.split(':');
+  if (kind === 'slots') {
+    const mods = isExtractCaster(classId) ? [] : input.sheet.spellModifiers;
+    return dcNotes(mods, classId).map((text) => ({ text, sources: [] as string[] }));
+  }
   const targets = targetsOf(input, key);
   return input.sheet.trace.conditionals.flatMap(({ target, vs, items }) => {
     if (vs === 'always' || !targets.includes(target)) return [];
@@ -448,8 +455,12 @@ function unappliedFor(input: ExplainInput, key: ExplainKey, counted: readonly st
   if (!about) return [];
   const { catalog, sheet } = input;
   const targets = targetsOf(input, key);
+  const skill = key.startsWith('skill:') ? catalog.skills.find(({ id }) => `skill:${id}` === key) : undefined;
+  const armorTouches = ['ac', 'touch', 'flat', 'speed'].includes(key) || skill?.ability === 'str' || skill?.ability === 'dex';
   const applies = (effects: readonly Effect[]) => effects.some((effect) =>
-    (effect.kind === 'stat-modifier' && targets.includes(effect.stat))
+    (effect.kind === 'armor-adjustment' && armorTouches)
+    || (effect.kind === 'shield-bonus' && (key === 'ac' || key === 'flat'))
+    || (effect.kind === 'stat-modifier' && targets.includes(effect.stat))
     || (effect.kind === 'skill-modifier' && key.startsWith('skill:') && matchesSkill(effect.skill, key.slice('skill:'.length))));
   const candidates = [
     ...sheet.features.map(({ id, name, summary }) => ({ name, text: summary, effects: catalog.features.find((entry) => entry.id === id)?.effects ?? [] })),

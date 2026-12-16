@@ -65,11 +65,18 @@ export interface PowerCombat {
 
 export type SubstituteTarget = 'skill' | 'fort' | 'ref' | 'will' | 'ac' | 'cmb' | 'cmd' | 'initiative' | 'attack' | 'damage';
 
+export type SpellStat = 'dc' | 'caster-level' | 'concentration' | 'spell-resistance';
+
 export type Effect =
   | { kind: 'ability-adjustment'; ability: AbilityId | 'chosen'; value: number }
   | { kind: 'extra-feat'; id: string; category: 'general' | 'combat'; count: number; trait?: string }
   | { kind: 'skill-ranks'; value: number; perLevel?: boolean; trait?: string }
-  | ({ kind: 'skill-modifier'; skill: SkillTarget; value: Amount } & Qualifiers)
+  | ({ kind: 'skill-modifier'; skill: SkillTarget; value: Amount; atTenRanks?: number } & Qualifiers)
+  | { kind: 'armor-adjustment'; maxDex?: Amount; checkPenalty?: Amount; ignorePenalty?: 'armor' | 'all'; normalSpeed?: true;
+      categories?: ('light' | 'medium' | 'heavy')[]; skill?: string; ability?: 'str' | 'dex'; minLevel?: number }
+  | { kind: 'shield-bonus'; value: Amount; minLevel?: number }
+  | { kind: 'spell-modifier'; stat: SpellStat; value: Amount; bonusType?: BonusType; schools?: string[]; subschools?: string[];
+      descriptors?: string[]; classId?: string; arcane?: true; defensive?: true; vs?: string; when?: string; minLevel?: number }
   | { kind: 'skill-focus'; skill: string }
   | { kind: 'grant-feat'; id: string }
   | { kind: 'proficiency'; id: string }

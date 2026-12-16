@@ -110,7 +110,11 @@ function applyArchetypes(catalog: CharacterCatalog, choices: Choices): Character
           case 'ability-bonus':
           case 'skill-modifier':
           case 'stat-modifier':
+          case 'shield-bonus':
+          case 'spell-modifier':
             return { ...effect, value: delay(effect.value) };
+          case 'armor-adjustment':
+            return { ...effect, maxDex: delay(effect.maxDex), checkPenalty: delay(effect.checkPenalty) };
           default:
             return effect;
         }

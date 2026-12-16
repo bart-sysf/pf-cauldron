@@ -39,6 +39,7 @@
         "src/engine/modifiers.ts",
         "src/engine/scale.ts",
         "src/engine/explain.ts",
+        "src/engine/spell-modifiers.ts",
         "src/catalog/load.ts",
         "src/catalog/schema.ts",
         "src/catalog/types.ts",
@@ -67,6 +68,8 @@
         "tests/companion.test.ts",
         "tests/explain.test.ts",
         "tests/use-explain.test.ts",
+        "tests/wrong-totals.test.ts",
+        "tests/spell-modifiers.test.ts",
         "tests/deferred.test.ts"
       ]
     },

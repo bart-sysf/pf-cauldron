@@ -339,7 +339,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (predicate.kind === 'any-of') predicate.rules.forEach((rule, index) => checkOwner(`${location}.rules.${index}`, rule));
     if (predicate.kind === 'without-class-feature') references(`${location}.ids`, predicate.ids, new Set([...optionIds, ...featureIds]));
     if (predicate.kind === 'without-choice') references(`${location}.ids`, predicate.ids, optionIds);
-    if (predicate.kind === 'races') references(`${location}.ids`, predicate.ids, races);
+    // APG's Ironhide names the orc, which only the Advanced Race Guide adds.
+    if (predicate.kind === 'races') references(`${location}.ids`, predicate.ids, new Set([...races, 'orc']));
     if (predicate.kind === 'castable-spell') references(`${location}.ids`, predicate.ids, spellIds);
     if (predicate.kind === 'racial-trait') references(`${location}.ids`, predicate.ids, raceFeatureIds);
   }
@@ -444,8 +445,10 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     });
   }
   const substituteSkills = new Set([...skills, 'knowledge', 'craft', 'perform']);
-  const skillTargets = new Set([...substituteSkills, 'all']);
-  const equipmentStates = new Set(['equipment-unarmored', 'equipment-not-heavy']);
+  const skillTargets = new Set([...substituteSkills, 'profession', 'all']);
+  const equipmentStates = new Set(['equipment-unarmored', 'equipment-not-heavy', 'equipment-armored', 'equipment-two-weapons']);
+  const spellSchools = new Set(catalog.spells.map(({ school }) => school));
+  const spellDescriptors = new Set(catalog.spells.flatMap(({ descriptors }) => descriptors ?? []));
   const optionGates = new Set<string>([...combatOptionGates, ...sessionGates]);
   const weaponTargets = new Set([
     ...catalog.items.filter(({ type }) => type === 'weapon').map(({ id }) => id),
@@ -472,6 +475,14 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (effect.kind === 'grant-feat') references(`${at}.id`, [effect.id], feats);
       if (effect.kind === 'language') references(`${at}.id`, [effect.id], languages);
       if (effect.kind === 'cmb-class-level') references(`${at}.classId`, [effect.classId], classes);
+      if (effect.kind === 'spell-modifier') {
+        if (effect.classId) references(`${at}.classId`, [effect.classId], classes);
+        references(`${at}.schools`, effect.schools ?? [], spellSchools);
+        references(`${at}.descriptors`, effect.descriptors ?? [], spellDescriptors);
+      }
+      if (effect.kind === 'skill-modifier' && effect.atTenRanks !== undefined && !skills.has(effect.skill)) {
+        fail(`${at}.atTenRanks`, 'atTenRanks needs a single skill');
+      }
       if (effect.kind === 'casting-score') {
         references(`${at}.classId`, [effect.classId], classes);
         references(`${at}.requires`, effect.requires, new Set([...optionIds, ...featureIds]));
@@ -943,7 +954,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (option.favored) {
       const numeric = option.effects.every((effect) =>
         (effect.kind === 'stat-modifier' || effect.kind === 'skill-modifier') && typeof effect.value === 'number'
-        || effect.kind === 'feature-modifier' && typeof effect.uses === 'number');
+        || effect.kind === 'feature-modifier' && typeof effect.uses === 'number'
+        || effect.kind === 'spell-modifier' && typeof effect.value === 'number');
       if (option.groupId !== standardGroups.favored) fail(`${location}.favored`, 'favored options belong to the favored-benefit group');
       if (!numeric) fail(`${location}.favored`, 'favored options take numeric stat, skill or feature-use effects');
     }

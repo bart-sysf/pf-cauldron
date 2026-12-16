@@ -364,7 +364,8 @@ entries:
     note: "Skip concentration checks due to vigorous or violent motion or violent weather. Add +2 on other concentration checks."
     prerequisites:
       - { kind: feat, id: combat-casting }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: concentration, value: 2 }
   - id: unsanctioned-detection
     name: "Unsanctioned Detection"
     category: general
@@ -644,8 +645,8 @@ entries:
     prerequisites:
       - { kind: class-feature, id: oracle-mystery }
     effects:
-      - { kind: skill-modifier, skill: sense-motive, value: 2 }
-      - { kind: skill-modifier, skill: spellcraft, value: 2 }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, atTenRanks: 4 }
+      - { kind: skill-modifier, skill: spellcraft, value: 2, atTenRanks: 4 }
   - id: prodigy
     name: "Prodigy"
     category: general
@@ -766,10 +767,12 @@ entries:
       - { kind: any-of, rules: [{ kind: class-feature, id: domains }, { kind: class-feature, id: domain }, { kind: class-feature, id: oracle-mystery }], label: "a domain or mystery" }
     effects:
       - { kind: stat-modifier, stat: initiative, value: 1 }
+      - { kind: spell-modifier, stat: concentration, value: 2, defensive: true }
   - id: witch-knife
     name: "Witch Knife"
     category: general
     note: "A masterwork or magic dagger chosen when you prepare spells serves as a focus for patron spells and adds +1 to their DC."
     prerequisites:
       - { kind: minimum-class-level, id: witch, value: 1 }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, classId: witch, vs: "for patron spells cast with the knife" }

@@ -346,6 +346,7 @@ entries:
     summary: "Ignore armor check penalties on Ride checks. On a mounted charge, gain +4 dodge to AC against attacks made during the charge and add your mount's Strength modifier to damage. Gain one bonus feat: Mounted Combat, Ride-By Attack, Skill Focus (Ride), Spirited Charge, Trample or Unseat."
     effects:
       - { kind: stat-modifier, stat: ac, value: 4, bonusType: dodge, when: [charge, mounted] }
+      - { kind: armor-adjustment, ignorePenalty: all, skill: ride }
   - id: cavalier-order-sword-knights-challenge
     name: "Knight's challenge"
     source: { kind: option, optionIds: [cavalier-order-sword], levelOf: [cavalier] }

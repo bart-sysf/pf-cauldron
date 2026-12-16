@@ -50,7 +50,45 @@ const skillRanks = z.strictObject({
   value: z.number().int().min(1).max(100),
   perLevel: z.boolean().optional(),
 });
-const skillModifier = z.strictObject({ kind: z.literal('skill-modifier'), skill: id, value: amount, ...qualifiers });
+const skillModifier = z.strictObject({
+  kind: z.literal('skill-modifier'), skill: id, value: amount, atTenRanks: integer.optional(), ...qualifiers,
+});
+const armorAdjustment = z.strictObject({
+  kind: z.literal('armor-adjustment'),
+  maxDex: amount.optional(),
+  /** How much the armor check penalty shrinks. */
+  checkPenalty: z.union([z.number().int().min(1).max(20), scale]).optional(),
+  ignorePenalty: z.enum(['armor', 'all']).optional(),
+  normalSpeed: z.literal(true).optional(),
+  categories: z.array(z.enum(['light', 'medium', 'heavy'])).min(1).optional(),
+  skill: id.optional(),
+  ability: z.enum(['str', 'dex']).optional(),
+  minLevel: effectLevel.optional(),
+}).refine((e) => e.maxDex !== undefined || e.checkPenalty !== undefined || e.ignorePenalty || e.normalSpeed,
+  'An armor adjustment needs maxDex, checkPenalty, ignorePenalty or normalSpeed.')
+  .refine((e) => !(e.skill || e.ability) || ((e.checkPenalty !== undefined || e.ignorePenalty !== undefined)
+    && e.maxDex === undefined && !e.normalSpeed),
+  { path: ['skill'], error: 'skill and ability apply to checkPenalty and ignorePenalty only.' });
+const shieldBonus = z.strictObject({ kind: z.literal('shield-bonus'), value: amount, minLevel: effectLevel.optional() });
+const spellModifier = z.strictObject({
+  kind: z.literal('spell-modifier'),
+  stat: z.enum(['dc', 'caster-level', 'concentration', 'spell-resistance']),
+  value: amount,
+  bonusType: bonusType.optional(),
+  schools: z.array(id).min(1).optional(),
+  subschools: z.array(z.enum(spellSubschools)).min(1).optional(),
+  descriptors: z.array(id).min(1).optional(),
+  classId: id.optional(),
+  arcane: z.literal(true).optional(),
+  defensive: z.literal(true).optional(),
+  vs: z.string().trim().min(1).optional(),
+  when: id.optional(),
+  minLevel: effectLevel.optional(),
+}).refine((e) => !(e.schools || e.subschools || e.descriptors) || e.stat === 'dc' || e.stat === 'caster-level',
+  { path: ['stat'], error: 'schools, subschools and descriptors apply to dc and caster-level only.' })
+  .refine((e) => !(e.schools || e.subschools || e.descriptors) || e.vs === undefined,
+    { path: ['vs'], error: 'A modifier with vs takes no schools, subschools or descriptors.' })
+  .refine((e) => !e.defensive || e.stat === 'concentration', { path: ['defensive'], error: 'defensive applies to concentration only.' });
 const skillFocus = z.strictObject({ kind: z.literal('skill-focus'), skill: id });
 const proficiency = z.strictObject({ kind: z.literal('proficiency'), id });
 const grantFeat = z.strictObject({ kind: z.literal('grant-feat'), id });
@@ -169,7 +207,7 @@ const characterEffect = z.discriminatedUnion('kind', [
   skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
   extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel, abilitySubstitute,
-  spellList, spellListChoice,
+  spellList, spellListChoice, armorAdjustment, shieldBonus, spellModifier,
 ]);
 
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });
@@ -293,7 +331,7 @@ const choiceOption = z.strictObject({
   effects: z.array(z.discriminatedUnion('kind', [
     abilityAdjustment.extend({ ability }), skillRanks, statModifier, skillModifier, skillFocus, grantFeat, proficiency,
     abilityBonus, classSkill, untrainedSkill, skillSubstitute, defense, ruleFeature, languageEffect,
-    featureModifier, extraChoice, abilitySubstitute,
+    featureModifier, extraChoice, abilitySubstitute, spellModifier,
   ])),
 });
 

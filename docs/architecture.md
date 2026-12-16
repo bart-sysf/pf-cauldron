@@ -26,6 +26,8 @@ flowchart LR
 
 `src/engine/` turns the catalog and a character's saved choices into the sheet. It covers character derivation (`character.ts`), features and effects, prerequisites, inventory, crafting and spells, among other topics. It has no UI code.
 
+Spell save DCs and caster levels are worked out per spell (`spell-modifiers.ts`): the DC in a spell level's heading is the base DC, and each spell adds the bonuses that match its school, subschool or descriptors.
+
 `evaluateSheet` also returns a `trace` of what it used, and `src/engine/explain.ts` rebuilds each number's parts from it for the "Explain numbers" popup, taking the totals from the sheet. A new part of a number must also be added to `explain.ts`; `tests/explain.test.ts` fails if it isn't.
 
 ## Storage

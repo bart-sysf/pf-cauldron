@@ -48,7 +48,9 @@ entries:
     values:
       - { label: "Goal", text: "Trade your soul to an evil outsider." }
       - { label: "Completion", text: "+2 enhancement bonus to one ability score that only a deity can dispel, and +2 on caster level checks against good outsiders. If you die under the deal, you can be raised only with the outsider's consent." }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, vs: "against evil outsiders" }
+      - { kind: spell-modifier, stat: caster-level, value: 2, vs: "for checks against good outsiders", when: damned-story-goal }
   - id: "deny-the-reaper-story"
     name: "Deny the Reaper"
     source: { kind: "feat", featId: "deny-the-reaper-story" }
@@ -59,6 +61,7 @@ entries:
       - { label: "Completion", text: "You and allies within 10 feet get +2 on saves against death effects. Once per day, convert a conjuration (healing) spell of 5th level or higher into breath of life." }
     effects:
       - { kind: stat-modifier, stat: saves, value: 2, bonusType: untyped, vs: "death effects", when: deny-the-reaper-story-goal }
+      - { kind: skill-modifier, skill: heal, value: 2, atTenRanks: 4 }
   - id: "eldritch-researcher-story"
     name: "Eldritch Researcher"
     source: { kind: "feat", featId: "eldritch-researcher-story" }
@@ -67,7 +70,8 @@ entries:
     values:
       - { label: "Goal", text: "Create a new spell of 6th level or higher." }
       - { label: "Completion", text: "+1 to the save DC of spells you created. Metamagic on your own spells costs 1 level less, not below the spell's level." }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: spellcraft, value: 2, atTenRanks: 4 }
   - id: "fearless-zeal-story"
     name: "Fearless Zeal"
     source: { kind: "feat", featId: "fearless-zeal-story" }
@@ -94,7 +98,8 @@ entries:
     values:
       - { label: "Goal", text: "Recover a major part of your memories and defeat a challenging foe in the process." }
       - { label: "Completion", text: "Roll twice on saving throws against mind-affecting effects and take the better result." }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, atTenRanks: 4 }
   - id: "innocent-blood-story"
     name: "Innocent Blood"
     source: { kind: "feat", featId: "innocent-blood-story" }
@@ -103,7 +108,8 @@ entries:
     values:
       - { label: "Goal", text: "Slay 200 more noncombatants, then slay a challenging foe who hunts you." }
       - { label: "Completion", text: "Shaken creatures take double the penalties against you." }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: intimidate, value: 2, atTenRanks: 4 }
   - id: "liberator-story"
     name: "Liberator"
     source: { kind: "feat", featId: "liberator-story" }
@@ -142,7 +148,8 @@ entries:
     values:
       - { label: "Goal", text: "Design and build a building worth 100,000 gp or more that has great meaning to you." }
       - { label: "Completion", text: "Buildings you build are worth 10% more, and you and your workers do double work when you supervise." }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge-engineering, value: 2, atTenRanks: 4 }
   - id: "nation-builder-story"
     name: "Nation Builder"
     source: { kind: "feat", featId: "nation-builder-story" }
@@ -155,6 +162,9 @@ entries:
       - { kind: "stat-modifier", stat: "initiative", value: 2, bonusType: "untyped", vs: "in your claimed area", when: "nation-builder-story-goal" }
       - { kind: "stat-modifier", stat: "attack", value: 2, bonusType: "untyped", vs: "in your claimed area", when: "nation-builder-story-goal" }
       - { kind: "stat-modifier", stat: "saves", value: 2, bonusType: "untyped", vs: "in your claimed area", when: "nation-builder-story-goal" }
+      - { kind: skill-modifier, skill: perception, value: 2, atTenRanks: 4, vs: "in unclaimed wilderness or land you control" }
+      - { kind: skill-modifier, skill: stealth, value: 2, atTenRanks: 4, vs: "in unclaimed wilderness or land you control" }
+      - { kind: skill-modifier, skill: survival, value: 2, atTenRanks: 4, vs: "in unclaimed wilderness or land you control" }
   - id: "nemesis-story"
     name: "Nemesis"
     source: { kind: "feat", featId: "nemesis-story" }
@@ -231,6 +241,9 @@ entries:
     effects:
       - { kind: stat-modifier, stat: attack, value: 2, bonusType: untyped, vs: "below one-quarter hit points", when: true-love-story-goal }
       - { kind: stat-modifier, stat: saves, value: 2, bonusType: untyped, vs: "below one-quarter hit points", when: true-love-story-goal }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, atTenRanks: 4 }
+      - { kind: spell-modifier, stat: dc, value: 1, vs: "for emotion spells" }
+      - { kind: spell-modifier, stat: caster-level, value: 1, vs: "for emotion spells" }
   - id: "unforgotten-story"
     name: "Unforgotten"
     source: { kind: "feat", featId: "unforgotten-story" }

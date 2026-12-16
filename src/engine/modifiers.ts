@@ -18,3 +18,9 @@ export function stack(values: readonly TypedValue[]): number {
   for (const value of highest.values()) total += value;
   return total;
 }
+
+const vsPrefixes = ['with ', 'in ', 'to ', 'for ', 'against '];
+/** Conditional wording: "vs evil outsiders" but "with Axes weapons". */
+export function vsText(vs: string) {
+  return vsPrefixes.some((prefix) => vs.startsWith(prefix)) ? vs : `vs ${vs}`;
+}

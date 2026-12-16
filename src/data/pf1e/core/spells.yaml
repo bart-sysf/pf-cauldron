@@ -2310,6 +2310,7 @@ entries:
     name: "Project Image"
     levels: { bard: 6, sorcerer: 7, wizard: 7 }
     school: illusion
+    subschool: shadow
     descriptors: []
     components: { materials: [{ item: replica-of-yourself-5 }] }
   - id: protection-from-arrows
@@ -2672,31 +2673,37 @@ entries:
     name: "Shades"
     levels: { sorcerer: 9, wizard: 9 }
     school: illusion
+    subschool: shadow
     descriptors: []
   - id: shadow-conjuration
     name: "Shadow Conjuration"
     levels: { bard: 4, sorcerer: 4, wizard: 4 }
     school: illusion
+    subschool: shadow
     descriptors: []
   - id: shadow-conjuration-greater
     name: "Shadow Conjuration, Greater"
     levels: { sorcerer: 7, wizard: 7 }
     school: illusion
+    subschool: shadow
     descriptors: []
   - id: shadow-evocation
     name: "Shadow Evocation"
     levels: { bard: 5, sorcerer: 5, wizard: 5 }
     school: illusion
+    subschool: shadow
     descriptors: []
   - id: shadow-evocation-greater
     name: "Shadow Evocation, Greater"
     levels: { sorcerer: 8, wizard: 8 }
     school: illusion
+    subschool: shadow
     descriptors: []
   - id: shadow-walk
     name: "Shadow Walk"
     levels: { bard: 5, sorcerer: 6, wizard: 6 }
     school: illusion
+    subschool: shadow
     descriptors: []
   - id: shambler
     name: "Shambler"
@@ -2783,6 +2790,7 @@ entries:
     name: "Simulacrum"
     levels: { sorcerer: 7, wizard: 7 }
     school: illusion
+    subschool: shadow
     descriptors: []
     components: { materials: [{ item: ruby-dust-500, quantity: 0, per: { label: "Hit Die of the simulacrum", quantity: 1, min: 1 } }] }
   - id: slay-living

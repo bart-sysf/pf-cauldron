@@ -390,7 +390,8 @@ entries:
     category: general
     note: "Benefit: After using abundant step or casting dimension door, you can take any actions you still have remaining on your turn. You also gain a +4 bonus on Concentration checks when casting teleportation spells. Prerequisites: Ability to use the abundant step class feature or cast dimension door."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: concentration, value: 4, vs: "to cast teleportation spells" }
   - id: dimensional-assault
     name: "Dimensional Assault"
     category: general
@@ -1857,7 +1858,8 @@ entries:
     note: "Benefit: While your bane class feature is affecting a creature type, the saving throw's DCs for your spells increase by +2 for creatures of that type. Prerequisites: Bane class feature."
     prerequisites:
       - { kind: class-feature, id: bane }
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 2, vs: "against the creature type of your bane" }
   - id: spinning-throw
     name: "Spinning Throw"
     category: combat

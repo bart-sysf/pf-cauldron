@@ -3724,14 +3724,14 @@ entries:
     grantId: sorcerer-bloodline
     note: "Use Knowledge (nature) as a class skill. Increase save DCs for compulsion spells."
     prerequisites: []
-    effects: [{ kind: class-skill, skill: knowledge-nature }]
+    effects: [{ kind: class-skill, skill: knowledge-nature }, { kind: spell-modifier, stat: dc, value: 2, vs: "for compulsion spells" }]
   - id: sorcerer-bloodline-infernal
     name: "Infernal"
     groupId: class-features
     grantId: sorcerer-bloodline
     note: "Use Diplomacy as a class skill. Increase save DCs for charm spells."
     prerequisites: []
-    effects: [{ kind: class-skill, skill: diplomacy }]
+    effects: [{ kind: class-skill, skill: diplomacy }, { kind: spell-modifier, stat: dc, value: 2, vs: "for charm spells" }]
   - id: sorcerer-bloodline-undead
     name: "Undead"
     groupId: class-features
@@ -3987,56 +3987,64 @@ entries:
     grantId: sorcerer-school-power
     note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 2, schools: [abjuration] }
   - id: sorcerer-school-power-conjuration
     name: "Conjuration"
     groupId: class-features
     grantId: sorcerer-school-power
     note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 2, schools: [conjuration] }
   - id: sorcerer-school-power-divination
     name: "Divination"
     groupId: class-features
     grantId: sorcerer-school-power
     note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 2, schools: [divination] }
   - id: sorcerer-school-power-enchantment
     name: "Enchantment"
     groupId: class-features
     grantId: sorcerer-school-power
     note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 2, schools: [enchantment] }
   - id: sorcerer-school-power-evocation
     name: "Evocation"
     groupId: class-features
     grantId: sorcerer-school-power
     note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 2, schools: [evocation] }
   - id: sorcerer-school-power-illusion
     name: "Illusion"
     groupId: class-features
     grantId: sorcerer-school-power
     note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 2, schools: [illusion] }
   - id: sorcerer-school-power-necromancy
     name: "Necromancy"
     groupId: class-features
     grantId: sorcerer-school-power
     note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 2, schools: [necromancy] }
   - id: sorcerer-school-power-transmutation
     name: "Transmutation"
     groupId: class-features
     grantId: sorcerer-school-power
     note: "Increase the save DC of spells from this school by 2, stacking with Spell Focus."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 2, schools: [transmutation] }
   - id: wizard-bond-familiar
     name: "Familiar"
     groupId: class-features

@@ -60,7 +60,9 @@ entries:
     name: Dreamspeaker
     source: { kind: option, optionIds: [apg-elf-dreamspeaker], levelOf: [] }
     summary: "+1 to the DCs of your divination spells and sleep effects. With Charisma 15 or higher, cast dream once per day as a spell-like ability."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [divination] }
+      - { kind: spell-modifier, stat: dc, value: 1, vs: "for sleep effects" }
   - id: elf-eternal-grudge
     name: Eternal grudge
     source: { kind: option, optionIds: [apg-elf-eternal-grudge], levelOf: [] }
@@ -121,6 +123,7 @@ entries:
     summary: "+1 to the DC of your language-dependent spells and magical writings, +2 on saves against them. With Charisma 11 or higher: arcane mark, comprehend languages, message and read magic once per day each."
     effects:
       - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: "against language-dependent spells and spells that create glyphs, symbols or other magical writings" }
+      - { kind: spell-modifier, stat: dc, value: 1, descriptors: [language-dependent] }
   - id: gnome-master-tinker
     name: Master tinker
     source: { kind: option, optionIds: [apg-gnome-master-tinker], levelOf: [] }
@@ -237,7 +240,8 @@ entries:
     name: Toothy
     source: { kind: option, optionIds: [apg-half-orc-toothy], levelOf: [] }
     summary: "A primary bite attack that deals 1d4 piercing damage."
-    effects: []
+    effects:
+      - { kind: natural-attack, id: bite, name: Bite, damage: { small: "1d3", medium: "1d4" }, damageType: P }
   - id: halfling-craven
     name: Craven
     source: { kind: option, optionIds: [apg-halfling-craven], levelOf: [] }
@@ -284,6 +288,7 @@ entries:
     effects:
       - { kind: skill-modifier, skill: knowledge-geography, value: 2 }
       - { kind: skill-modifier, skill: survival, value: 2 }
+      - { kind: spell-modifier, stat: caster-level, value: 1, vs: "for spells that provide or enhance movement" }
   - id: halfling-warslinger
     name: Warslinger
     source: { kind: option, optionIds: [apg-halfling-warslinger], levelOf: [] }

@@ -687,7 +687,8 @@ entries:
     name: "Kitsune magic"
     source: { kind: race, raceId: kitsune }
     summary: "Your enchantment spells gain +1 to their save DCs."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [enchantment] }
   - id: kitsune-dancing-lights
     name: "Dancing lights"
     source: { kind: race, raceId: kitsune }
@@ -937,7 +938,8 @@ entries:
     name: "Svirfneblin magic"
     source: { kind: race, raceId: svirfneblin }
     summary: "Your illusion spells gain +1 to their save DCs. Nondetection is always active."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [illusion] }
   - id: svirfneblin-blindness-deafness
     name: Blindness/deafness
     source: { kind: race, raceId: svirfneblin }
@@ -1062,7 +1064,8 @@ entries:
     name: "Shadow magic"
     source: { kind: race, raceId: wayang }
     summary: "Your shadow-subschool spells gain +1 to their save DCs."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, subschools: [shadow], descriptors: [shadow] }
   - id: wayang-ghost-sound
     name: "Ghost sound"
     source: { kind: race, raceId: wayang }
@@ -1099,8 +1102,9 @@ entries:
   - id: arg-elf-arcane-focus
     name: "Arcane Focus"
     source: { kind: option, optionIds: [arg-elf-arcane-focus], levelOf: [] }
-    summary: "+2 racial bonus on concentration checks when casting arcane spells defensively. Apply it yourself."
-    effects: []
+    summary: "+2 racial bonus on concentration checks when casting arcane spells defensively."
+    effects:
+      - { kind: spell-modifier, stat: concentration, value: 2, bonusType: racial, arcane: true, defensive: true }
   - id: arg-elf-darkvision
     name: "Darkvision"
     source: { kind: option, optionIds: [arg-elf-darkvision], levelOf: [] }
@@ -1205,9 +1209,10 @@ entries:
   - id: arg-merfolk-seasinger
     name: "Seasinger"
     source: { kind: option, optionIds: [arg-merfolk-seasinger], levelOf: [] }
-    summary: "+2 racial bonus on Perform (sing) checks, and +1 to the save DC of your language-dependent spells. Apply the DC yourself."
+    summary: "+2 racial bonus on Perform (sing) checks, and +1 to the save DC of your language-dependent spells."
     effects:
       - { kind: skill-modifier, skill: perform-sing, value: 2, bonusType: racial }
+      - { kind: spell-modifier, stat: dc, value: 1, descriptors: [language-dependent] }
   - id: arg-dwarf-giant-hunter
     name: "Giant Hunter"
     source: { kind: option, optionIds: [arg-dwarf-giant-hunter], levelOf: [] }
@@ -1271,8 +1276,9 @@ entries:
   - id: arg-gnome-fell-magic
     name: "Fell Magic"
     source: { kind: option, optionIds: [arg-gnome-fell-magic], levelOf: [] }
-    summary: "With Wisdom 11 or higher, cast Bleed, Chill Touch, Detect Poison and Touch of Fatigue once per day each. You also add +1 to the DC of necromancy spells; apply that yourself."
-    effects: []
+    summary: "With Wisdom 11 or higher, cast Bleed, Chill Touch, Detect Poison and Touch of Fatigue once per day each. You also add +1 to the DC of necromancy spells."
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, schools: [necromancy] }
   - id: arg-gnome-fell-magic-bleed
     name: "Bleed"
     source: { kind: option, optionIds: [arg-gnome-fell-magic], levelOf: [] }
@@ -1399,8 +1405,8 @@ entries:
   - id: arg-human-heart-of-the-sea
     name: "Heart of the Sea"
     source: { kind: option, optionIds: [arg-human-heart-of-the-sea], levelOf: [] }
-    summary: "+2 racial Profession (sailor) and Swim, both class skills. You hold your breath twice as long and gain +4 concentration underwater; apply that yourself."
-    effects: [{"kind":"skill-modifier","skill":"profession-sailor","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"swim","value":2,"bonusType":"racial"}, {"kind":"class-skill","skill":"profession-sailor"}, {"kind":"class-skill","skill":"swim"}]
+    summary: "+2 racial Profession (sailor) and Swim, both class skills. You gain +4 concentration underwater. You hold your breath twice as long; apply that yourself."
+    effects: [{"kind":"skill-modifier","skill":"profession-sailor","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"swim","value":2,"bonusType":"racial"}, {"kind":"class-skill","skill":"profession-sailor"}, {"kind":"class-skill","skill":"swim"}, { kind: spell-modifier, stat: concentration, value: 4, vs: "to cast underwater" }]
   - id: arg-human-heart-of-the-slums
     name: "Heart of the Slums"
     source: { kind: option, optionIds: [arg-human-heart-of-the-slums], levelOf: [] }
@@ -1444,8 +1450,8 @@ entries:
   - id: arg-aasimar-heavenborn
     name: "Heavenborn"
     source: { kind: option, optionIds: [arg-aasimar-heavenborn], levelOf: [] }
-    summary: "+2 Knowledge (planes). Your good and light spells have +1 caster level; apply that yourself."
-    effects: [{"kind":"skill-modifier","skill":"knowledge-planes","value":2,"bonusType":"racial"}]
+    summary: "+2 Knowledge (planes). Your good and light spells have +1 caster level."
+    effects: [{"kind":"skill-modifier","skill":"knowledge-planes","value":2,"bonusType":"racial"}, { kind: spell-modifier, stat: caster-level, value: 1, descriptors: [good, light] }]
   - id: arg-aasimar-immortal-spark
     name: "Immortal Spark"
     source: { kind: option, optionIds: [arg-aasimar-immortal-spark], levelOf: [] }
@@ -1496,7 +1502,7 @@ entries:
     type: Sp
     uses: {"amount":1,"per":"day"}
     minimumAbility: {"ability":"wis","value":15}
-    summary: "With Wisdom 15 or higher, cast charm person once per day at a caster level equal to your character level. Your enchantment spells and spell-like abilities have +1 DC; apply that yourself."
+    summary: "With Wisdom 15 or higher, cast charm person once per day at a caster level equal to your character level. Your enchantment spells have +1 DC. Add it to your spell-like abilities yourself."
     effects: []
   - id: arg-drow-surface-infiltrator
     name: "Surface Infiltrator"
@@ -1512,8 +1518,9 @@ entries:
   - id: arg-fetchling-shadow-magic
     name: "Shadow Magic"
     source: { kind: option, optionIds: [arg-fetchling-shadow-magic], levelOf: [] }
-    summary: "+1 racial DC for your illusion spells of the shadow subschool. Apply it yourself."
-    effects: []
+    summary: "+1 racial DC for your illusion spells of the shadow subschool."
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, bonusType: racial, subschools: [shadow], descriptors: [shadow] }
   - id: arg-fetchling-world-walker
     name: "World Walker"
     source: { kind: option, optionIds: [arg-fetchling-world-walker], levelOf: [] }
@@ -1884,8 +1891,10 @@ entries:
   - id: arg-duergar-deep-magic
     name: "Deep Magic"
     source: { kind: option, optionIds: [arg-duergar-deep-magic], levelOf: [] }
-    summary: "+2 racial on caster level checks to overcome spell resistance and on dispel checks. Apply it yourself."
-    effects: []
+    summary: "+2 racial on caster level checks to overcome spell resistance and on dispel checks."
+    effects:
+      - { kind: spell-modifier, stat: spell-resistance, value: 2, bonusType: racial }
+      - { kind: spell-modifier, stat: caster-level, value: 2, bonusType: racial, vs: "for dispel checks" }
   - id: arg-gillman-riverfolk
     name: "Riverfolk"
     source: { kind: option, optionIds: [arg-gillman-riverfolk], levelOf: [] }
@@ -1969,8 +1978,9 @@ entries:
   - id: arg-svirfneblin-stoneseer
     name: "Stoneseer"
     source: { kind: option, optionIds: [arg-svirfneblin-stoneseer], levelOf: [] }
-    summary: "Constant nondetection, and +1 caster level for earth spells. Cast magic stone, stone shape and stone tell once per day each at your class level. Apply the constant effects yourself."
-    effects: []
+    summary: "Constant nondetection, and +1 caster level for earth spells. Cast magic stone, stone shape and stone tell once per day each at your class level. Apply nondetection yourself."
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 1, descriptors: [earth] }
   - id: arg-svirfneblin-stoneseer-magic-stone
     name: "Magic stone"
     source: { kind: option, optionIds: [arg-svirfneblin-stoneseer], levelOf: [] }

@@ -4,10 +4,12 @@ import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './
 import { abilityNames, combatOptionGates, gateIds, weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, modifiesFeature, type FeatureValue, type Race, type Skill, type SubstituteTarget } from '../catalog/types';
 import type { Inventory, TableSession } from './character';
 import {
-  buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, type TwoWeapon, type WeaponEffect, type WeaponLine, type WeaponSubstitute,
+  buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, wieldsTwoWeapons,
+  type TwoWeapon, type WeaponEffect, type WeaponLine, type WeaponSubstitute,
 } from './equipment';
 import type { Wielder } from './customization';
-import { stack, type TypedValue } from './modifiers';
+import { stack, vsText, type TypedValue } from './modifiers';
+import type { SpellModifier } from './spell-modifiers';
 import { mergeClassFeatures } from './multiclass';
 import { evaluateScale } from './scale';
 import { enhancedInventory } from './magus';
@@ -22,6 +24,7 @@ type Scores = Record<AbilityId, { score: number | null; modifier: number | null 
 export const slowedSpeed = (base: number) => Math.ceil(base * 2 / 3 / 5) * 5;
 
 export type { TwoWeapon, WeaponLine };
+export { vsText };
 export interface SourcedEffect {
   effect: Effect;
   /** Display name of the option, feat or race that supplied the effect. */
@@ -215,13 +218,7 @@ function pickRow<T>(table: readonly [number, T][], level: number) {
 
 export function matchesSkill(target: string, skill: string) {
   return target === skill || target === 'all'
-    || ((target === 'knowledge' || target === 'craft' || target === 'perform') && skill.startsWith(`${target}-`));
-}
-
-const vsPrefixes = ['with ', 'in ', 'to ', 'for ', 'against '];
-/** Conditional wording: "vs evil outsiders" but "with Axes weapons". */
-export function vsText(vs: string) {
-  return vsPrefixes.some((prefix) => vs.startsWith(prefix)) ? vs : `vs ${vs}`;
+    || ((target === 'knowledge' || target === 'craft' || target === 'perform' || target === 'profession') && skill.startsWith(`${target}-`));
 }
 
 function unique(values: string[]) {
@@ -276,7 +273,7 @@ function renderUses(feature: Feature, level: number, modifiers: Modifiers, total
 }
 
 /** A modifier with where it came from, kept for the explanations. */
-export interface TraceModifier extends TypedValue { source: string; session?: true; effect?: Effect; item?: true }
+export interface TraceModifier extends TypedValue { source: string; session?: true; effect?: Effect; item?: true; note?: string }
 
 /** What the sheet used to reach its numbers. `explain.ts` reads it; nothing else does. */
 export type SheetTrace = ReturnType<typeof evaluateSheet>['trace'];
@@ -421,6 +418,8 @@ export function evaluateSheet(input: SheetInput) {
   const equipmentStates = [
     ...(!gear.armor && !gear.shield && load.category === 'light' ? ['equipment-unarmored'] : []),
     ...(gear.armor?.category !== 'heavy' && (load.category === 'light' || load.category === 'medium') ? ['equipment-not-heavy'] : []),
+    ...(gear.armor || gear.shield ? ['equipment-armored'] : []),
+    ...(wieldsTwoWeapons(inventory, catalog) ? ['equipment-two-weapons'] : []),
   ];
   const itemEntries = itemEffects.filter(({ effect }) => effect.kind !== 'ability-bonus');
   const optionStates = [...combatOptionGates.filter((id) => input.options?.[id]), ...(input.mounted ? ['mounted'] : [])];
@@ -450,7 +449,9 @@ export function evaluateSheet(input: SheetInput) {
   const weaponEffects: WeaponEffect[] = [];
   for (const { effect, level, pickLevel, source, session, item: fromItem } of entries) {
     if (effect.kind !== 'stat-modifier' && effect.kind !== 'skill-modifier') continue;
-    const value = evaluateScale(effect.value, { level, pickLevel, modifiers });
+    const trained = effect.kind === 'skill-modifier' && effect.atTenRanks !== undefined
+      && Object.hasOwn(input.ranks, effect.skill) && input.ranks[effect.skill]! >= 10;
+    const value = evaluateScale(trained ? (effect as { atTenRanks: number }).atTenRanks : effect.value, { level, pickLevel, modifiers });
     if (!value) continue;
     const item: Modifier = { value, bonusType: effect.bonusType, source, effect, ...(session ? { session } : {}), ...(fromItem ? { item: fromItem } : {}) };
     if (effect.kind === 'stat-modifier' && (effect.weapon || effect.weaponGroup)) {
@@ -474,9 +475,22 @@ export function evaluateSheet(input: SheetInput) {
       bySkill.set(effect.skill, [...bySkill.get(effect.skill) ?? [], item]);
     }
   }
+  const scaledAmount = (value: Amount, { level, pickLevel }: Entry) => evaluateScale(value, { level, pickLevel, modifiers }) ?? 0;
   if (gear.armor) byStat.set('ac', [...byStat.get('ac') ?? [], { value: gear.armor.bonus, bonusType: 'armor', source: gear.armor.name, item: true }]);
-  const wornShield: Modifier | undefined = gear.shield && { value: gear.shield.bonus, bonusType: 'shield', source: gear.shield.name, item: true };
+  const shieldBonuses = entries.flatMap((entry) => entry.effect.kind === 'shield-bonus'
+    ? [{ source: entry.source, value: scaledAmount(entry.effect.value, entry) }] : []).filter(({ value }) => value);
+  const wornShield: Modifier | undefined = gear.shield && {
+    value: gear.shield.bonus + shieldBonuses.reduce((sum, { value }) => sum + value, 0), bonusType: 'shield', source: gear.shield.name, item: true,
+    ...(shieldBonuses.length ? { note: `includes ${shieldBonuses.map(({ source, value }) => `${source} ${signed(value)}`).join(', ')}` } : {}),
+  };
   if (wornShield) byStat.set('ac', [wornShield, ...byStat.get('ac') ?? []]);
+  const spellModifiers = entries.flatMap(({ effect, level, pickLevel, source, session }): SpellModifier[] => {
+    if (effect.kind !== 'spell-modifier') return [];
+    const value = evaluateScale(effect.value, { level, pickLevel, modifiers });
+    if (!value) return [];
+    const { kind: _kind, value: _value, when: _when, minLevel: _minLevel, ...rest } = effect;
+    return [{ ...rest, value, source, ...(session ? { session } : {}) }];
+  });
   const stat = (...targets: string[]) => stack(targets.flatMap((target) => byStat.get(target) ?? []));
   const flatFootedKept = entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'uncanny-dodge');
   const combatFlags = new Set<CombatFlag>(entries.flatMap(({ effect }) => effect.kind === 'combat-flag' ? [effect.flag] : []));
@@ -512,17 +526,34 @@ export function evaluateSheet(input: SheetInput) {
     effect.kind === 'cmb-class-level' ? [(classLevels.get(effect.classId) ?? 0) - input.classBab(effect.classId)] : []));
   const armorBonus = stack(acModifiers.filter(({ bonusType }) => bonusType === 'armor'));
   const shieldBonus = stack(acModifiers.filter(({ bonusType }) => bonusType === 'shield'));
-  const maxDexCaps = [gear.armor?.maxDex, gear.shield?.maxDex, loadMaxDex(load.category)].filter((value) => value !== undefined);
+  // Armor adjustments change what armor does to Dexterity, checks and speed; the item's own numbers stay as they are.
+  const armorAdjustments = entries.flatMap((entry) => entry.effect.kind === 'armor-adjustment' && gear.armor
+    && (!entry.effect.categories || entry.effect.categories.includes(gear.armor.category))
+    ? [{ ...entry.effect, maxDex: entry.effect.maxDex === undefined ? 0 : scaledAmount(entry.effect.maxDex, entry),
+      checkPenalty: entry.effect.checkPenalty === undefined ? 0 : scaledAmount(entry.effect.checkPenalty, entry) }] : []);
+  const covers = ({ skill: id, ability }: { skill?: string; ability?: AbilityId }, skill?: Skill) =>
+    (!id && !ability) || (skill !== undefined && (id === skill.id || ability === skill.ability));
+  const armorMaxDex = gear.armor?.maxDex === undefined ? undefined
+    : gear.armor.maxDex + armorAdjustments.filter((entry) => covers(entry)).reduce((sum, { maxDex }) => sum + maxDex, 0);
+  const armorPenaltyFor = (skill?: Skill) => {
+    const relevant = armorAdjustments.filter((entry) => covers(entry, skill));
+    if (relevant.some(({ ignorePenalty }) => ignorePenalty)) return 0;
+    return Math.min(0, (gear.armor?.checkPenalty ?? 0) + relevant.reduce((sum, { checkPenalty }) => sum + checkPenalty, 0));
+  };
+  // Looked up in the entries: it also holds with a shield and no armor.
+  const shieldPenaltyFor = (skill?: Skill) => entries.some(({ effect }) => effect.kind === 'armor-adjustment'
+    && effect.ignorePenalty === 'all' && covers(effect, skill)) ? 0 : gear.shield?.checkPenalty ?? 0;
+  const penaltyFor = (skill?: Skill) => Math.min(armorPenaltyFor(skill) + shieldPenaltyFor(skill), loadCheckPenalty(load.category));
+  const maxDexCaps = [armorMaxDex, gear.shield?.maxDex, loadMaxDex(load.category)].filter((value) => value !== undefined);
   const maxDex = maxDexCaps.length ? Math.min(...maxDexCaps) : undefined;
   const capAbility = (modifier: number | null) => modifier === null || maxDex === undefined ? modifier : Math.min(modifier, maxDex);
   const dexToAc = capAbility(acAbility);
   // Apply the cap to substituted CMD contributions while preserving the ordinary CMD calculation.
   const cmdAbility = cmdChoice.source === undefined ? cmdChoice.modifier : capAbility(cmdChoice.modifier);
-  const armorCheck = (gear.armor?.checkPenalty ?? 0) + (gear.shield?.checkPenalty ?? 0);
-  const checkPenalty = Math.min(armorCheck, loadCheckPenalty(load.category));
+  const checkPenalty = penaltyFor();
   const proficient = equipment?.proficiencies;
   const attackPenalty = proficient
-    ? (gear.armor && (!proficient.has(gear.armor.proficiency) || gear.armor.needsAdept) ? gear.armor.checkPenalty : 0)
+    ? (gear.armor && (!proficient.has(gear.armor.proficiency) || gear.armor.needsAdept) ? armorPenaltyFor() : 0)
       + (gear.shield && !proficient.has(gear.shield.proficiency) ? gear.shield.checkPenalty : 0) + (gear.shield?.attackPenalty ?? 0)
     : 0;
   const dodge = stack(acModifiers.filter(({ bonusType }) => bonusType === 'dodge'));
@@ -539,8 +570,8 @@ export function evaluateSheet(input: SheetInput) {
   const steady = entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'steady-speed');
   const armorSlows = !lame || (input.oracleCurseLevel ?? 0) < 10;
   const halfSpeed = armorSlows && gear.armor?.speed === 'half';
-  const slowed = halfSpeed || (armorSlows && (gear.armor?.category === 'medium' || gear.armor?.category === 'heavy'))
-    || (!lame && load.category !== 'light');
+  const heavyEnough = (gear.armor?.category === 'medium' || gear.armor?.category === 'heavy') && !armorAdjustments.some(({ normalSpeed }) => normalSpeed);
+  const slowed = halfSpeed || (armorSlows && heavyEnough) || (!lame && load.category !== 'light');
   let speed = baseSpeed;
   if (baseSpeed !== null && slowed && !steady) {
     speed = halfSpeed ? Math.floor(baseSpeed / 2 / 5) * 5 : slowedSpeed(baseSpeed);
@@ -583,7 +614,7 @@ export function evaluateSheet(input: SheetInput) {
     const passive = stack([...bySkill].filter(([target]) => matchesSkill(target, skill.id)).flatMap(([, list]) => list));
     const focus = entries.some(({ effect }) => effect.kind === 'skill-focus' && effect.skill === skill.id) ? (rank >= 10 ? 6 : 3) : 0;
     const sizeBonus = small ? ({ stealth: 4, fly: 2 } as Record<string, number>)[skill.id] ?? 0 : 0;
-    const penalty = skill.ability === 'str' || skill.ability === 'dex' ? checkPenalty : 0;
+    const penalty = skill.ability === 'str' || skill.ability === 'dex' ? penaltyFor(skill) : 0;
     const total = modifier === null || unavailable ? null
       : modifier + rank + (classSkill && rank ? 3 : 0) + passive + focus + sizeBonus + penalty;
     const block = blocks.find((effect) => effect.abilities.includes(skill.ability) && !effect.except.includes(skill.id));
@@ -636,7 +667,9 @@ export function evaluateSheet(input: SheetInput) {
     finesse: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'weapon-finesse'),
     proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies, nonproficiencyReductions: input.nonproficiencyReductions },
     wielder: equipment.wielder,
-    natural: entries.flatMap(({ effect }) => effect.kind === 'natural-attack' ? [effect] : []),
+        // One attack per id: Razortusk and Toothy give the same bite.
+    natural: entries.flatMap(({ effect }) => effect.kind === 'natural-attack' ? [effect] : [])
+      .filter(({ id }, index, all) => all.findIndex((other) => other.id === id) === index),
     improvedShieldBash: input.feats.has('improved-shield-bash'),
     unarmed: showUnarmed || (combat && magusLevel)
       ? { damage: unarmedFeature && unarmedRows ? pickRow(unarmedRows, unarmedFeature.level) : undefined } : undefined,
@@ -673,7 +706,7 @@ export function evaluateSheet(input: SheetInput) {
     base: racialSpeed,
     parts: partsOf(byStat.get('speed') ?? []).filter(({ ignored }) => !ignored),
     slowed: baseSpeed !== null && afterSlowing !== null && afterSlowing < baseSpeed
-      ? { source: gear.armor && ((armorSlows && (halfSpeed || gear.armor.category !== 'light')) || gear.armor.speedPenalty) ? gear.armor.name : 'Load', amount: afterSlowing - baseSpeed } : undefined,
+      ? { source: gear.armor && ((armorSlows && (halfSpeed || heavyEnough)) || gear.armor.speedPenalty) ? gear.armor.name : 'Load', amount: afterSlowing - baseSpeed } : undefined,
   };
   const equipmentView = {
     load,
@@ -885,5 +918,5 @@ export function evaluateSheet(input: SheetInput) {
   return { trace, stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, abilitySources, saveAbilities, saveParts,
     rangedParts: partsOf([...byStat.get('attack') ?? [], ...byStat.get('ranged') ?? []]),
     damageParts: partsOf(alwaysDamage), meleeDamageParts: partsOf(meleeDamage),
-    skills, conditionals, defenses, features, states, stateChoices, active, equipment: equipmentView, grit, ki };
+    skills, conditionals, spellModifiers, defenses, features, states, stateChoices, active, equipment: equipmentView, grit, ki };
 }

@@ -68,7 +68,8 @@ entries:
       classId: sorcerer
       featureId: sorcerer-stone-warder-power-of-stone
     summary: +1 caster level in hills, mountains and underground (+2 at 5th, +1 more every 5 levels). You can't cast spells with the air, cold, electricity, fire or water descriptor.
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: { table: [[1, 1], [5, 2], [10, 3], [15, 4], [20, 5]] }, classId: sorcerer, vs: "in hills, mountains or underground" }
     type: Su
     values:
       - label: Caster level in hills, mountains or underground

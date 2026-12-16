@@ -111,8 +111,9 @@ describe('worked examples: human fighter 4', () => {
     expect(melee).toMatchObject({ total: 6, without: 8, adds: true });
     expect(counted(melee)).toEqual([['Base attack bonus', 4], ['STR', 4], ['Shaken', -2]]);
     const speed = only(explained('speed'));
-    expect(speed).toMatchObject({ total: 20, format: 'feet', adds: true });
-    expect(counted(speed)).toEqual([['Human', 30], ['Breastplate', -10]]);
+    // Armor Training: a fighter 4 in medium armor keeps normal speed.
+    expect(speed).toMatchObject({ total: 30, format: 'feet', adds: true });
+    expect(counted(speed)).toEqual([['Human', 30]]);
   });
 
   it('explains Strength and Stealth', () => {
@@ -120,8 +121,8 @@ describe('worked examples: human fighter 4', () => {
     expect(strength.sections.map(({ total, adds }) => [total, adds])).toEqual([[18, true], [4, true]]);
     expect(counted(strength.sections[0]!)).toEqual([['Starting score', 15], ['Human', 2], ['Level 4 increase', 1]]);
     const stealth = only(explained('skill:stealth'));
-    expect(stealth).toMatchObject({ total: -5, without: -3, adds: true });
-    expect(counted(stealth)).toEqual([['DEX', 3], ['Armor check penalty', -6], ['Shaken', -2]]);
+    expect(stealth).toMatchObject({ total: -4, without: -2, adds: true });
+    expect(counted(stealth)).toEqual([['DEX', 3], ['Armor check penalty', -5], ['Shaken', -2]]);
   });
 
   it('explains the longsword in the Combat view only', () => {
@@ -254,6 +255,17 @@ function check(choices: CharacterChoices) {
 
 const fixtures: Record<string, () => CharacterChoices> = {
   'shaken fighter': shaken,
+  'fighter with Armor Training and Shield Focus': () => base({
+    raceId: 'human', classId: 'fighter', favoredClassIds: ['fighter'], baseScores: { str: 14, dex: 16, con: 14, int: 10, wis: 12, cha: 10 },
+    picks: { 'human-adjustment': ['racial-str'], 'level-one': ['shield-focus'] },
+    advancement: Array.from({ length: 6 }, () => level('fighter')),
+    inventory: inventory([worn('full-plate'), worn('heavy-steel-shield')]),
+  }),
+  'evoker with spell feats': () => base({
+    raceId: 'human', classId: 'wizard', favoredClassIds: ['wizard'], baseScores: { str: 10, dex: 12, con: 12, int: 16, wis: 14, cha: 12 },
+    picks: { 'human-adjustment': ['racial-int'], 'level-one': ['spell-focus-evocation'], 'human-bonus': ['greater-spell-focus-evocation'] },
+    advancement: Array.from({ length: 9 }, () => level('wizard')),
+  }),
   'raging barbarian': () => barbarian(),
   'sorcerer with a headband': sorcerer,
   'flat-footed fighter': () => withSession(fighter(), { effects: ['flat-footed'] }),
