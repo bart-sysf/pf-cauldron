@@ -73,13 +73,30 @@ describe('armor and shield', () => {
     const one = inventory([worn('short-sword', 'main')]);
     const ac = (picks: string[], gear: typeof two, defensive = false) => sheet(character('fighter', 3, {
       picks: feats(...picks), inventory: gear,
-      ...(defensive ? { session: { ...emptySession(), options: { 'fighting-defensively': true } } } : {}),
+      ...(defensive ? { session: { ...emptySession(), options: { 'fighting-defensively': 'turn' as const } } } : {}),
     })).stats.ac!;
     expect(ac(['two-weapon-fighting', 'two-weapon-defense'], two) - ac(['two-weapon-fighting'], two)).toBe(1);
     expect(ac(['two-weapon-fighting', 'two-weapon-defense'], two, true) - ac(['two-weapon-fighting'], two, true)).toBe(2);
     expect(ac(['two-weapon-fighting', 'two-weapon-defense'], one)).toBe(ac(['two-weapon-fighting'], one));
     expect(ac(['two-weapon-fighting', 'two-weapon-defense'], inventory([worn('quarterstaff', 'two-handed')])))
       .toBe(ac(['two-weapon-fighting', 'two-weapon-defense'], two));
+  });
+
+  it('applies Armor Expert to armor and Mounted Mastery to Ride only', () => {
+    const penalties = (changes: Partial<CharacterChoices>) => {
+      const result = sheet(character('cavalier', 8, { inventory: plate(), ...changes }));
+      return ['climb', 'ride'].map((id) => skill(result, id).bits.penalty);
+    };
+    expect(penalties({})).toEqual([-8, -8]);
+    expect(penalties({ picks: { 'character-traits': ['apg-trait-armor-expert'] } })).toEqual([-7, -7]);
+    expect(penalties({ picks: { 'cavalier-order:cavalier:1': ['cavalier-order-sword'] } })).toEqual([-8, 0]);
+  });
+
+  it('does not count unarmed weapons as a second weapon', () => {
+    const choices = (second: string) => sheet(character('fighter', 3, {
+      picks: feats('two-weapon-fighting', 'two-weapon-defense'), inventory: inventory([worn('short-sword', 'main'), worn(second, 'off')]),
+    })).stats.ac!;
+    expect(choices('short-sword') - choices('gauntlet')).toBe(1);
   });
 
   it('gives Armor Mastery DR only with armor or a shield', () => {
@@ -109,6 +126,25 @@ describe('skills and always-on bonuses', () => {
       expect(skill(result, id).parts).toContainEqual(expect.objectContaining({ source: 'Breadth of Experience', value: 2 }));
       expect(skill(result, id).unavailable).toBe(false);
     }
+  });
+
+  it('counts Sharp Senses in place of keen senses, and Master Alchemist and Aquatic Combatant', () => {
+    const elf = sheet(character('fighter', 1, { raceId: 'elf', picks: { 'level-one': ['sharp-senses'] } }));
+    expect(skill(elf, 'perception').parts.filter(({ ignored }) => !ignored).map(({ source, value }) => [source, value]))
+      .toEqual([['Sharp Senses', 4]]);
+    for (const [feat, id] of [['master-alchemist', 'craft-alchemy'], ['aquatic-combatant', 'swim']] as const) {
+      // Master Alchemist needs 5 ranks, so the feat is taken at level 5.
+      const result = sheet(character('fighter', 5, { skillRanks: { [id]: 1 }, advancement: Array.from({ length: 4 }, (_, index) =>
+        ({ ...level('fighter', { [id]: 1 }), picks: index === 3 ? { 'level-feat:character:5': [feat] } : {} })) }));
+      expect(skill(result, id).parts.map(({ value }) => value)).toContain(2);
+    }
+  });
+
+  it("uses Charisma for a starknife with Desna's Shooting Star", () => {
+    expect(coreCatalog.feats.find(({ id }) => id === 'divine-fighting-technique-desna')!.effects)
+      .toEqual(['attack', 'damage'].map((target) => ({
+        kind: 'ability-substitute', ability: 'cha', from: ['str', 'dex'], target, weapon: 'starknife', mode: 'best',
+      })));
   });
 
   it('raises AC with Ironhide for an orc', () => {

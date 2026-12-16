@@ -118,8 +118,13 @@ describe('worked examples', () => {
   });
 
   it('adds the wayang shadow bonus to shadow conjuration', () => {
-    const { mods } = evaluate(caster('wizard', 10, 'wayang', 'racial-int'));
-    expect(spellBonus(mods, 'dc', 'wizard', spell('shadow-conjuration'))).toBe(1);
+    const dc = (race: string) => {
+      const choices = caster('wizard', 10, race, 'racial-int', [], {
+        spells: { favorites: [], classes: { wizard: { prepared: [row('shadow-conjuration', 4)], saved: [] } } },
+      });
+      return /DC (\d+)/.exec(printed(choices, 'wizard').levels.find(({ level }) => level === 4)!.rows[0]!.save)?.[1];
+    };
+    expect(Number(dc('wayang')) - Number(dc('human'))).toBe(1);
   });
 
   it('raises the caster level of light spells for Heavenborn', () => {
@@ -131,6 +136,15 @@ describe('worked examples', () => {
       .find(({ spell }) => spell.id === 'daylight')!;
     expect(daylight.timeAndDuration).toContain('60 min.');
     expect(spellNumbers(evaluate(choices).mods, 'cleric', spell('daylight'))).toEqual({ dc: 0, casterLevel: 1 });
+  });
+
+  it('gives a cure spell in the cure sheet its own numbers', () => {
+    const mods: SpellModifier[] = [
+      { stat: 'dc', value: 1, source: 'Made up', schools: ['conjuration'] },
+      { stat: 'caster-level', value: 1, source: 'Made up', schools: ['conjuration'] },
+    ];
+    expect(spellNumbers(mods, 'cleric', spell('cure-light-wounds'))).toEqual({ dc: 1, casterLevel: 1 });
+    expect(spellNumbers(mods, 'cleric', spell('bless'))).toEqual({ dc: 0, casterLevel: 0 });
   });
 
   it('lengthens a started buff for a matching descriptor', () => {

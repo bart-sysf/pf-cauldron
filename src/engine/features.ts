@@ -667,7 +667,7 @@ export function evaluateSheet(input: SheetInput) {
     finesse: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'weapon-finesse'),
     proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies, nonproficiencyReductions: input.nonproficiencyReductions },
     wielder: equipment.wielder,
-        // One attack per id: Razortusk and Toothy give the same bite.
+    // One attack per id: Razortusk and Toothy give the same bite.
     natural: entries.flatMap(({ effect }) => effect.kind === 'natural-attack' ? [effect] : [])
       .filter(({ id }, index, all) => all.findIndex((other) => other.id === id) === index),
     improvedShieldBash: input.feats.has('improved-shield-bash'),

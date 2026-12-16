@@ -314,6 +314,24 @@ const fixtures: Record<string, () => CharacterChoices> = {
   }),
 };
 
+describe('spell levels and armor rules', () => {
+  it('lists the DC notes in the popup of a spell level', () => {
+    const choices = fixtures['evoker with spell feats']!();
+    expect(explainer(choices)('slots:wizard:3')!.situational).toEqual(expect.arrayContaining([
+      '+1 save DC for evocation spells (Spell Focus (Evocation))',
+    ]));
+  });
+
+  it('does not ask to apply armor and shield rules that already count', () => {
+    const choices = fixtures['fighter with Armor Training and Shield Focus']!();
+    const unapplied = (key: ExplainKey) => explainer(choices)(key)!.unapplied.map(({ name }) => name);
+    for (const key of ['ac', 'flat', 'speed'] as const) {
+      expect(unapplied(key)).not.toContain('Armor training');
+      expect(unapplied(key)).not.toContain('Shield Focus');
+    }
+  });
+});
+
 describe('adds up', () => {
   it.each(Object.keys(fixtures))('%s', (name) => {
     check(fixtures[name]!());

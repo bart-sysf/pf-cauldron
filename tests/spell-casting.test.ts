@@ -49,6 +49,7 @@ describe('spell text helpers', () => {
     expect(durationLabel('1 round/level', 3)).toBe('3 rounds');
     expect(durationLabel('10 min./level', 3)).toBe('30 min.');
     expect(durationLabel('instantaneous', 3)).toBe('Instantaneous');
+    expect(durationLabel('10 min./level (D)', 6)).toBe('60 min. (D)');
   });
   it('picks the cure spell for a spell level and fills in its dice', () => {
     expect(cureSpellId(1)).toBe('cure-light-wounds');
