@@ -13,6 +13,8 @@ import CureSheet, { type CureChoice } from './CureSheet.vue';
 import ExplainNumber from './ExplainNumber.vue';
 import MagusRecall from './MagusRecall.vue';
 import RestoreSpellSheet from './RestoreSpellSheet.vue';
+import SheetDialog from './SheetDialog.vue';
+import SpellInspector from './SpellInspector.vue';
 import SpellComponentSheet from './SpellComponentSheet.vue';
 import { ids } from './useInventory';
 import { useSpellComponents, type CastResult } from './useSpellComponents';
@@ -36,7 +38,25 @@ function validClassCast(classId: string, index: number, choices = props.choices)
 }
 
 const texts = ref<Map<string, SpellText>>(new Map());
-onMounted(async () => { texts.value = await loadSpellTexts(); });
+const textsFailed = ref(false);
+onMounted(async () => {
+  try {
+    texts.value = await loadSpellTexts();
+  } catch {
+    textsFailed.value = true;
+  }
+});
+
+// The full spell text, opened by its name.
+const reading = ref<{ spellId: string; classId: string }>();
+const read = computed(() => {
+  const target = reading.value;
+  if (!target) return undefined;
+  const spell = findSpell(props.catalog, target.spellId);
+  const casting = props.result.progression.classHistory.find(({ id }) => id === target.classId)?.casting;
+  return spell && casting ? { ...target, spell, level: spellLevelFor(spell, target.classId, casting) } : undefined;
+});
+const openText = (spellId: string, classId: string) => { reading.value = { spellId, classId }; };
 
 const ordinal = (level: number) => `${level}${level === 1 ? 'st' : level === 2 ? 'nd' : level === 3 ? 'rd' : 'th'}`;
 /** Spell names read as sentence case here: Cure light wounds, Shield of faith. */
@@ -93,8 +113,8 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
     };
   });
   const orisons = prepares
-    ? available.filter(({ spell }) => spell.slotLevel === 0).map(({ spell }) => spellName(spell.spellId))
-    : unique(known.filter((spell) => casting.slots[0]?.atWill && spellLevelFor(spell, entry.id, casting) === 0)).map(({ name }) => sentence(name));
+    ? available.filter(({ spell }) => spell.slotLevel === 0).map(({ spell }) => ({ id: spell.spellId, name: spellName(spell.spellId) }))
+    : unique(known.filter((spell) => casting.slots[0]?.atWill && spellLevelFor(spell, entry.id, casting) === 0)).map(({ id, name }) => ({ id, name: sentence(name) }));
   return [{ id: entry.id, name: entry.name, prepares, cl, modifier, levels, orisons, patronNotes: casting.patronNotes, conc: concentration(cl, modifier, combatCasting.value) }];
 }));
 const touchLine = computed(() => `Melee touch ${signed(props.combat.stats.melee)} · Ranged touch ${signed(props.combat.stats.ranged)}`);
@@ -206,7 +226,7 @@ const restoreText = computed(() => {
     <p v-for="caster in casters.length > 1 ? casters : []" :key="caster.id" class="spell-line">{{ caster.name }}: {{ concLine(caster.conc) }}</p>
     <template v-for="caster in casters" :key="caster.id">
       <h3 v-if="casters.length > 1" class="skill-heading">{{ caster.name }}</h3>
-      <ul v-if="caster.orisons.length" class="pill-row" aria-label="At will"><li v-for="name in caster.orisons" :key="name" class="pill">{{ name }}</li></ul>
+      <ul v-if="caster.orisons.length" class="pill-row" aria-label="At will"><li v-for="(orison, index) in caster.orisons" :key="index" class="pill"><button type="button" class="spell-open" aria-haspopup="dialog" @click="openText(orison.id, caster.id)">{{ orison.name }}</button></li></ul>
       <div v-for="level in caster.levels" :key="level.level" class="spell-level">
         <div class="spell-level-head">
           <h4>{{ ordinal(level.level) }} level</h4>
@@ -216,7 +236,7 @@ const restoreText = computed(() => {
           <template v-if="caster.prepares">
             <li v-for="{ spell, index, dc, cl: rowCl } in level.rows" :key="index" class="spell-row" :class="{ cast: spell.cast }">
               <div class="spell-text">
-                <strong>{{ spellName(spell.spellId) }}<span v-if="spell.slot === 'domain'" class="pill pill-d" title="Domain slot">D</span></strong>
+                <strong><button type="button" class="spell-open" aria-haspopup="dialog" @click="openText(spell.spellId, caster.id)">{{ spellName(spell.spellId) }}</button><span v-if="spell.slot === 'domain'" class="pill pill-d" title="Domain slot">D</span></strong>
                 <span class="section-note">{{ detail(spell.spellId, rowCl, dc).line }}</span>
                 <span v-if="caster.patronNotes?.[spell.spellId]" class="section-note">{{ caster.patronNotes[spell.spellId] }}</span>
                 <span class="section-note">{{ spell.castAs ? `Cast as ${spellName(spell.castAs)}` : spell.cast ? 'Cast' : detail(spell.spellId, rowCl, level.dc).duration }}</span>
@@ -234,7 +254,7 @@ const restoreText = computed(() => {
             </li>
             <li v-if="level.cure && caster.id === 'cleric'" class="spell-row">
               <div class="spell-text">
-                <strong>{{ cureLabel(level.cure, caster.cl) }}</strong>
+                <strong><button type="button" class="spell-open" aria-haspopup="dialog" @click="openText(level.cure, caster.id)">{{ cureLabel(level.cure, caster.cl) }}</button></strong>
                 <span class="section-note">Spontaneous: gives up a prepared {{ ordinal(level.level) }}-level spell that isn't a domain spell</span>
               </div>
               <button type="button" class="button button-secondary" :disabled="!cureCandidates(choices, caster.id, level.level, catalog).length"
@@ -244,7 +264,7 @@ const restoreText = computed(() => {
           <template v-else>
             <li v-for="spell in level.known" :key="spell.id" class="spell-row">
               <div class="spell-text">
-                <strong>{{ sentence(spell.name) }}</strong>
+                <strong><button type="button" class="spell-open" aria-haspopup="dialog" @click="openText(spell.id, caster.id)">{{ sentence(spell.name) }}</button></strong>
                 <span class="section-note">{{ detail(spell.id, caster.cl, level.dc).line }}</span>
                 <span class="section-note">{{ detail(spell.id, caster.cl, level.dc).duration }}</span>
                 <span v-if="lineOf(spell.id, caster.id)" class="component-line" :class="{ error: lineOf(spell.id, caster.id)!.missing }">{{ lineOf(spell.id, caster.id)!.text }}</span>
@@ -265,6 +285,12 @@ const restoreText = computed(() => {
     </template>
   </section>
 
+  <SheetDialog v-if="read" title="Spell details" label-id="spell-details-title" @close="reading = undefined">
+    <div class="spell-details">
+      <SpellInspector :spell="read.spell" :text="texts.get(read.spellId)" :failed="textsFailed" :catalog="catalog" :class-id="read.classId"
+        :inventory="choices.inventory" :resolved-level="read.level" :silent="silent" />
+    </div>
+  </SheetDialog>
   <CureSheet v-if="cureFor" :cure="spellName(cureFor.id)" :choices="cureChoices" @close="cureFor = undefined" @confirm="confirmCure" />
   <MagusRecall v-if="recalling !== undefined" :index="recalling" v-bind="props" @close="recalling = undefined" />
 

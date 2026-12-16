@@ -20,7 +20,6 @@ const more = computed(() => [
   { id: 'initiative' as const, label: 'Init', value: stats.value.initiative, text: signed(stats.value.initiative), tone: tone(stats.value.initiative, plain.value.initiative) },
   { id: 'speed' as const, label: 'Speed', value: stats.value.speed, text: stats.value.speed === null ? '—' : `${stats.value.speed} ft`, tone: tone(stats.value.speed, plain.value.speed) },
 ]);
-const parts = computed(() => props.combat.acParts.map(({ label, value, source }) => `${label} ${signed(value)}${source ? ` (${source})` : ''}`).join(' · '));
 const flags = computed(() => props.combat.combatFlags);
 const denied = computed(() => flags.value.has('denied-dex') || (flags.value.has('flat-footed') && !props.combat.uncannyDodge));
 const situational = computed(() => {
@@ -53,7 +52,6 @@ const situational = computed(() => {
         <strong><ExplainNumber :k="cell.id" :label="cell.label" :none="cell.value === null">{{ cell.value ?? '—' }}</ExplainNumber></strong>
       </li>
     </ul>
-    <p v-if="parts" class="section-note ac-parts">{{ parts }}</p>
     <ul class="defense-row">
       <li v-for="cell in more" :key="cell.id" :class="cell.tone">
         <span class="cell-label">{{ cell.label }}</span>

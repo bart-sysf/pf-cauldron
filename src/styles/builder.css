@@ -1117,7 +1117,6 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .save-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 .75rem; padding-block: .5rem; border-block-start: 1px solid var(--line); }
 .save-list li:first-child { border-block-start: 0; }
 .save-total { font: 700 1.25rem/1.2 var(--sans); font-variant-numeric: tabular-nums; }
-.save-parts { grid-column: 1 / -1; font-size: .8125rem; color: var(--muted); }
 
 /* Today */
 .use-list, .cast-list, .inv-list, .change-list { list-style: none; margin: 0; padding: 0; }
@@ -1342,7 +1341,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .cell-label { color: var(--muted); font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; }
 .defense-grid .higher, .defense-row .higher { background: var(--buff-ground); border-color: var(--buff-line); }
 .defense-grid .lower, .defense-row .lower { background: var(--error-ground); border-color: var(--error-line); }
-.ac-parts, .movement-note { margin-block: .5rem; }
+.movement-note { margin-block: .5rem; }
 .terrain-row { margin-block-start: .5rem; }
 .power-list, .power-alternatives, .spell-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
 .power { display: grid; gap: .25rem; padding-block: .5rem; border-block-start: 1px solid var(--line); }
@@ -1367,6 +1366,8 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .table-stack { display: grid; gap: 1rem; margin-block-end: 2rem; }
 
 /* Spell components: the line under a spell that names what a cast uses or lacks. */
+.spell-open { background: none; border: 0; padding: 0; min-block-size: 24px; color: inherit; font: inherit; text-align: start; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.spell-details { padding: 1rem; }
 .component-line { display: block; color: var(--muted); font-size: .875rem; }
 .component-line.error, .change-list li.error { color: var(--error); }
 

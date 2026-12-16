@@ -17,7 +17,7 @@ const props = defineProps<{
 }>();
 defineEmits<{ toggleState: [id: string] }>();
 const activeEffects = computed(() => activeEffectNames(props.catalog, props.choices.session ?? emptySession()));
-// The card shows the current scores, such as raged Strength, with the built score in the line under them.
+// The card shows the current scores, such as raged Strength. A shared sheet also shows the built score under them.
 const lines = computed(() => abilityLines(props.result));
 const tableHref = computed(() => characterHref({ mode: 'table' }, props.characterId));
 </script>
@@ -27,7 +27,7 @@ const tableHref = computed(() => characterHref({ mode: 'table' }, props.characte
     <div class="review-body">
       <section class="review-section">
         <h2 id="statistics-heading">Statistics</h2>
-        <CharacterStats :stats="result.stats" :abilities="result.currentAbilities" :ability-lines="lines" :iterative-attacks="result.progression.iterativeAttacks"
+        <CharacterStats :stats="result.stats" :abilities="result.currentAbilities" :ability-lines="readonly ? lines : undefined" :iterative-attacks="result.progression.iterativeAttacks"
           :conditionals="result.conditionals" :defenses="result.defenses" :states="readonly ? [] : result.states.filter(({ story }) => !story)"
           :spell-failure="result.stats.spellFailure" :equipment="result.equipment" @toggle-state="$emit('toggleState', $event)" />
         <p v-if="activeEffects.length" class="active-effects">Active: {{ activeEffects.join(', ') }}<template v-if="!readonly"> · <a :href="tableHref">At the table</a></template></p>

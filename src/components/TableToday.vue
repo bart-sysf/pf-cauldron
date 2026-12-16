@@ -322,7 +322,7 @@ function applyRest() {
             </div>
             <ul class="cast-list">
               <li v-for="spell in slot.spells" :key="spell.id">
-                <span>{{ spell.name }}<span v-if="casts.lineFor(spell.id, caster.id)" class="component-line" :class="{ error: casts.lineFor(spell.id, caster.id)!.missing }">{{ casts.lineFor(spell.id, caster.id)!.text }}</span></span>
+                <span>{{ spell.name }}</span>
                 <button type="button" class="button button-secondary" :disabled="slot.left < 1"
                   :aria-label="`Cast ${spell.name}${casts.lineFor(spell.id, caster.id)?.missing ? ' anyway' : ''}`"
                   @click="cast(caster.id, slot.level, slot.total, spell.id, spell.name)">{{ casts.lineFor(spell.id, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
@@ -338,7 +338,7 @@ function applyRest() {
                 <label class="check-row">
                   <input type="checkbox" :checked="Boolean(spell.cast)" :disabled="checksPreparation(caster.id) && !spell.cast && !validClassCast(caster.id, index)"
                     @change="setCast(caster.id, index, ($event.target as HTMLInputElement).checked, $event.target as HTMLInputElement)" />
-                  <span>{{ spellName(spell.spellId) }}<span v-if="!spell.cast && casts.lineFor(spell.spellId, caster.id)" class="component-line" :class="{ error: casts.lineFor(spell.spellId, caster.id)!.missing }">{{ casts.lineFor(spell.spellId, caster.id)!.text }}</span></span>
+                  <span>{{ spellName(spell.spellId) }}</span>
                 </label>
                 <button v-if="spell.cast && caster.id === 'magus' && canRecall" type="button" class="button button-secondary"
                   :aria-label="`Recall ${spellName(spell.spellId)}`" @click="recalling = index">Recall</button>
