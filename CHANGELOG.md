@@ -1,3 +1,10 @@
+## [1.70.1](https://github.com/bart-sysf/pf-cauldron/compare/v1.70.0...v1.70.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* count ability boosts in spell save DCs and bonus spells ([2b286c4](https://github.com/bart-sysf/pf-cauldron/commit/2b286c47d50ef497ba1ce8ffc09561c275016315))
+
 # [1.70.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.69.0...v1.70.0) (2026-12-16)
 
 
